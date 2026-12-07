@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T01:21:54.275Z",
-    "lastVerified": "2026-12-07T01:21:54.275Z",
+    "lastChecked": "2026-12-07T01:31:00.149Z",
+    "lastVerified": "2026-12-07T01:31:00.149Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T00:45:41.449Z",
-    "lastVerified": "2026-12-07T00:45:41.449Z",
+    "lastChecked": "2026-12-07T01:31:00.138Z",
+    "lastVerified": "2026-12-07T01:31:00.138Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2126,8 +2126,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T19:33:38.121Z",
-    "lastVerified": "2026-12-06T19:33:38.121Z",
+    "lastChecked": "2026-12-07T01:30:55.260Z",
+    "lastVerified": "2026-12-07T01:30:55.260Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -3558,8 +3558,8 @@
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T00:47:29.178Z",
-    "lastVerified": "2026-12-06T00:47:29.178Z",
+    "lastChecked": "2026-12-07T01:30:52.944Z",
+    "lastVerified": "2026-12-07T01:30:52.944Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflyoss-dragonfly",
@@ -5183,9 +5183,9 @@
   "thecodingmachine-react-native-boilerplate": {
     "name": "react-native-boilerplate",
     "officialUrl": "https://github.com/thecodingmachine/react-native-boilerplate",
-    "lastChecked": "2026-12-04T05:35:24.440Z",
+    "lastChecked": "2026-12-07T01:30:50.118Z",
     "revisionIdentifier": "1a8b1d5b",
-    "lastVerified": "2026-12-04T05:35:24.440Z"
+    "lastVerified": "2026-12-07T01:30:50.118Z"
   },
   "infracost-infracost": {
     "name": "infracost",
@@ -6392,14 +6392,14 @@
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T17:21:29.480Z",
-    "lastVerified": "2026-12-05T17:21:29.480Z",
+    "lastChecked": "2026-12-07T01:30:49.775Z",
+    "lastVerified": "2026-12-07T01:30:49.775Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "4d96f78a104730c28adcee3b31fbb8c6128ec429a4e624f6ccabf9d4176721f9",
+    "contentHash": "2c0b7e66bf39b2a87e013dba146e132d216b7598b0f8f6933ce40590ead619cc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7667,12 +7667,12 @@
     "lastVerified": "2026-12-04T16:17:46.087Z"
   },
   "apache-pinot": {
-    "name": "apache/pinot",
+    "name": "pinot",
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-05T23:07:43.401Z",
-    "lastVerified": "2026-12-05T23:07:43.401Z",
+    "lastChecked": "2026-12-07T01:30:57.725Z",
+    "lastVerified": "2026-12-07T01:30:57.725Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
@@ -7681,7 +7681,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "94cd9fbb"
   },
   "arxanas-git-branchless": {
     "name": "git-branchless",
@@ -10252,9 +10253,9 @@
   "berkaycubuk-kitsune": {
     "name": "kitsune",
     "officialUrl": "https://github.com/berkaycubuk/kitsune",
-    "lastChecked": "2026-12-02T21:19:30.814Z",
+    "lastChecked": "2026-12-07T01:30:47.547Z",
     "revisionIdentifier": "616da5b1",
-    "lastVerified": "2026-12-02T21:19:30.814Z"
+    "lastVerified": "2026-12-07T01:30:47.547Z"
   },
   "prof18-feed-flow": {
     "name": "prof18/feed-flow",

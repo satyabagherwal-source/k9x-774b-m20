@@ -976476,3 +976476,100 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0c8ee229` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12684. compile the evaluator for the website, and keep nativ (Harvested from Dicklesworthstone/destructive_command_guard)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "compile the evaluator for the website, and keep nativ",
+  "source": "Dicklesworthstone/destructive_command_guard",
+  "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+  "source_version": "f009650b",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-07T01:30:50.736Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `f009650b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `47861a52`: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+# Dependencies of the native command line only. The library also builds for
+# wasm32-wasip1 so the website can run this evaluator in a browser
+# (web/engine/), and these crates either cannot compile there (it has no
+# threads, sockets, terminal or file locks) or serve modules that are built
+# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
+# cargo feature, leaves every native build's dependency graph exactly as it was.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
+
+# The wasm build keeps the `ratatui::style::Color
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
+rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `47861a52` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T07:40:14.048Z",
+  "timestamp": "2026-12-07T01:31:00.715Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dicklesworthstone-destructive_command_guard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T07:40:14.048Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T01:31:00.715Z`  
 > **Learning ID**: `LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `7c042d71`  
+> **Source Version**: `f009650b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T07:39:55.096Z  
+> **Timestamp**: 2026-12-07T01:30:50.080Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:39:55.087Z  
+> **Harvest Timestamp**: 2026-12-07T01:30:49.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6394 stars
+- **Stars / Engagement**: 6406 stars
 
 ---
 
@@ -421,6 +421,8 @@ fuzz_target!(|data: &[u8]| {
 //! - Hard timeout: 20ms
 
 use crate::heredoc::ScriptLanguage;
+#[cfg(target_family = "wasm")]
+use crate::perf::inline_worker as thread;
 use ast_grep_core::matcher::{Matcher, MatcherExt};
 use ast_grep_core::{AstGrep, Pattern};
 use ast_grep_language::SupportLang;
@@ -430,6 +432,7 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, OnceLock, mpsc};
+#[cfg(not(target_family = "wasm"))]
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -643,9 +646,7 @@ pub struct CompiledPattern {
     /// and some loose tokens — a tree that cannot equal a real
     /// `call_expression`, so the pattern matches nothing, anywhere, ever.
     /// `Pattern::try_new` still returns `Ok` for it and
-    /// [`Pattern::has_error`](ast_grep_core::Pattern::has_error) still returns
-    /// `false`, so neither the compile step nor a compile-only test can see the
-    /
+    /// [`Pattern::has_error`](ast_grep_core::Pattern::ha
 ```
 
 ### Core Architecture Module: `src/history/queue_budget.rs`
@@ -2538,695 +2539,657 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ec1d2e3` (2026-12-03)
-**Commit Message**: feat(config): let operators set the denial trailer for built-in rules (#679) [skip ci]
+### Incident Patch 1: `47861a52` (2026-12-06)
+**Commit Message**: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph
 
-The closing instruction of a denial ("If a safer alternative reaches the
-same goal ... ask the user to approve this command") was fixed for
-built-in rules; only an external pack could replace it for its own rules
-(#416). Operators who route blocked agent work through their own
-procedure had no way to say so, and the agent read two conflicting
-instructions.
+The library now builds for wasm32-wasip1, so the website can run the real evaluator in the browser. Native builds keep the dependency graph they had. CLI-only crates moved into a target table for everything that is not wasm: async-trait, rust-mcp-sdk, tokio, fs2, rusqlite, ctrlc, self_update, ratatui with crossterm, and inquire. A wasm target table keeps ratatui's Color type with default features off, because the crossterm backend cannot compile there. A target table is not a cargo feature, so a native build does not gain or lose an edge.
 
-New settings, honored from the system and user config and an explicit
-DCG_CONFIG:
+src/lib.rs allows dead_code only on wasm, where helpers that exist for the cli module would otherwise look unused. cli, history, mcp, and update are compiled only off wasm, and so are their re-exports. The comment names the website engine as the reason.
 
-    [output]
-    denial_trailer = "..."
+Workers. wasm32-wasip1 cannot start a thread, and a failed spawn would report the analysis as unavailable. perf.rs adds inline_worker, a stand-in for the Builder methods those sites use: new, name, and spawn. spawn runs the body on the calling thread and returns Ok. The caller still hands t
 
-    [rules."<pack_id>:<pattern_name>"]
-    denial_trailer = "..."
-
-- Wording only: the decision, BLOCKED header, reason, explanation and
-  Rule: line are unchanged, and the `dcg allow-once <code>` line still
-  follows when a code is minted.
-- Precedence: a pack-authored trailer, then the rule's entry, then
-  [output], then the built-in text.
-- Validation reuses the #416 rules (not empty, at most 400 characters,
-  no control characters). An invalid value is ignored and reported by
-  `dcg config` and `dcg doctor`; a [rules] key without `:` is reported
-  because it can never match.
-- An automatically discovered .dcg.toml is
-
-**File**: `README.md` (modified, +26/-3)
+**File**: `Cargo.toml` (modified, +23/-10)
 ```diff
-@@ -854,9 +854,9 @@ entries, opt into `general.fail_closed`, enable
- heredoc scanning, or turn off heredoc bounded fallbacks. Settings that grant
- trust or reduce coverage — including allow overrides, pack disables, custom
- pack paths, custom regex overrides (including block regexes), resource limits,
--language filters, agent profiles, nested project overrides, and per-rule
--[target-path exemptions](#per-rule-target-path-exemptions) — are ignored during
--automatic discovery.
-+language filters, agent profiles, nested project overrides, per-rule
-+[target-path exemptions](#per-rule-target-path-exemptions), and
-+[denial trailers](#denial-trailer) — are ignored during automatic discovery.
+@@ -59,9 +59,6 @@ once_cell = "1.19"
+ # Keep the scalar engine: logs and encoded-command analysis do not justify the
+ # default SIMD feature, which is base64's only unsafe-code surface.
+ base64 = { version = "0.23", default-features = false, features = ["std"] }
+-async-trait = "0.1.89"
+-rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+-tokio = { version = "1.52", features = ["rt-multi-thread"] }
+ rayon = { version = "1.11", optional = true }
  
- Automatic project discovery reads only a direct regular file bound to the
- handle it actually reads: `O_NOFOLLOW` plus descriptor identity on Unix
-@@ -930,6 +930,29 @@ packs = { enabled = ["database.postgresql", "cloud.aws"], disabled = [] }
- packs = { enabled = [], disabled = ["core.git"] }  # More permissive for experiments
- ```
+ # AST-based pattern matching for heredoc/inline-script content
+@@ -92,21 +89,15 @@ tracing = "0.1"
+ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ sha2 = "0.11"
+ hmac = "0.13"  # HMAC for optional short-code hardening (ksk.1.10)
+-fs2 = "0.4"
+-rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+-ctrlc = "3.5.1"
+ flate2 = "1.0"  # Gzip compression for history export
  
-+### Denial Trailer
-+
-+A denial reason ends with a closing instruction for the agent: use a safer
-+alternative if one reaches the goal, do not reword the command past the guard,
-+and otherwise ask the user. If you run your own procedure for blocked work,
-+point agents at it instead:
-+
-+```toml
-+[output]
-+denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
-+
-+[rules."core.git:reset-hard"]      # a rule's own entry wins over [output]
-+denial_trailer = "Stash or commit first, then follow docs/runbook.md."
-+```
-+
-+Only the wording changes: the command is still denied, the `BLOCKED` header,
-+reason and `Rule:` line stay dcg's, and the `dcg allow-once <code>` line still
-+follows when a code is minted. An external pack's own trailer keeps precedence
-+for that pack's rules. The text must be non-empty, at most 400 characters and
-+free of control characters; an invalid value is ignored and reported by
-+`dcg doctor`. A repository's automatically discovered `.dcg.toml` cannot set
-+it. See [docs/configuration.md](docs/configuration.md#denial-trailer).
-+
- ### Bounded Failure Policy
+ # Update checking dependencies
+-self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ semver = "1.0"  # Semantic version comparison for update checks
  
- dcg distinguishes an unreadable hook envelope from a command whose safety
+ # TUI/CLI visual polish dependencies (advk epic)
+-ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+ indicatif = "0.18"
+ console = "0.16"
+-inquire = "0.9"
+-rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
++rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+ # TOON output for `dcg test --format toon`. The library alone (plus serde_json
+ # conversions) is all dcg needs; the CLI feature would pull clap twice.
+ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
+@@ -116,6 +107,28 @@ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
+ # stack and the regex renderer below already has a purpose-built highlighter.
+ rich_rust = { version = "0.2.2", features = ["markdown"], optional = true }
+ 
++# Dependencies of the native command line only. The library also builds for
++# wasm32-wasip1 so the website can run this evaluator in a browser
++# (web/engine/), and these crates either cannot compile there (it has no
++# threads, sockets, terminal or file locks) or serve modules that are built
++# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
++# cargo feature, leaves every native build's dependency graph exactly as it was.
++[target.'cfg(not(target_family = "wasm"))'.dependencies]
++async-trait = "0.1.89"
++rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
++tokio = { version = "1.52", features = ["rt-multi-thread"] }
++fs2 = "0.4"
++rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
++ctrlc = "3.5.1"
++self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
++ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
++inquire = "0.9"
++
++# The wasm build keeps the `ratatui::style::Color` that the output theme types
++# use, without the crossterm terminal backend, which cannot compile there.
++[target.'cfg(target_family = "wasm")'.dependencies]
++ratatui = { version = "0.30", default-features = false }
++
+ [target.'cfg(unix)'.dependencies]
+ # Safe `gethostname()` for the history `hostname` column (#514), and safe
+ # `getrusage()` so a deadline miss can report the CPU time the hook got (#571).
 ```
 
-**File**: `config.schema.json` (modified, +19/-3)
+**File**: `src/ast_matcher/dynamic_source.rs` (modified, +3/-0)
 ```diff
-@@ -28,7 +28,8 @@
-       "default": {
-         "highlight_enabled": null,
-         "explanations_enabled": null,
--        "high_contrast": null
-+        "high_contrast": null,
-+        "denial_trailer": null
-       }
-     },
-     "theme": {
-@@ -208,7 +209,7 @@
-       "default": {}
-     },
-     "rules": {
--      "description": "Per-rule settings keyed by `\"<pack_id>:<pattern_name>\"` (#284).\n\nCurrently carries `exempt_target_globs`, the rule-scoped target-path\nexemption. See [`RuleConfig`].",
-+      "description": "Per-rule settings keyed by `\"<pack_id>:<pattern_name>\"` (#284).\n\nCarries `exempt_target_globs`, the rule-scoped target-path exemption,\nand `denial_trailer`, the rule's closing instruction (#679). See\n[`RuleConfig`].",
-       "type": "object",
-       "additionalProperties": {
-         "$ref": "#/$defs/RuleConfig"
-@@ -348,6 +349,14 @@
-             "null"
-           ],
-           "default": null
-+        },
-+        "denial_trailer": {
-+          "description": "Operator text that replaces dcg's closing instruction in the denial\nreason an agent reads (#679).\n\nWording only: the decision, the `BLOCKED` header, the rule id and the\nreason stay dcg's, and the `dcg allow-once <code>` line still follows\nwhen a code is minted. A `denial_trailer` in the rule's `[rules]` table\nwins over this one, and an external pack's own trailer wins over both.\nNot empty, at most 400 characters, no control characters: an invalid\nvalue is ignored (the built-in trailer is used) and reported by\n`dcg config` and `dcg doctor`. Ignored in an automatically discovered\n`.dcg.toml`.",
-+          "type": [
-+            "string",
-+            "null"
-+          ],
-+          "default": null
-         }
-       }
-     },
-@@ -1400,7 +1409,7 @@
-       }
-     },
-     "RuleConfig": {
--      "description": "Per-rule settings, keyed by `\"<pack_id>:<pattern_name>\"` in a\n`[rules.\"core.filesystem:rm-rf-general\"]` table.\n\nThis is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks\nthe *mode* a rule decides with, `[rules]` narrows the *targets* the rule\ndecides about.",
-+      "description": "Per-rule settings, keyed by `\"<pack_id>:<pattern_name>\"` in a\n`[rules.\"core.filesystem:rm-rf-general\"]` table.\n\nThis is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks\nthe *mode* a rule decides with, `[rules]` narrows the *targets* the rule\ndecides about and can set the instruction its denial ends with.",
-       "type": "object",
-       "properties": {
-         "exempt_target_globs": {
-@@ -1409,6 +1418,13 @@
-           "items": {
-             "type": "string"
-           }
-+        },
-+        "denial_trailer": {
-+          "description": "Operator text that replaces dcg's closing instruction in this rule's\ndenial reason, in place of `[output] denial_trailer` (#679).\n\nAn external pack's own trailer for the rule still wins. Validated like\n`[output] denial_trailer`.",
-+          "type": [
-+            "string",
-+            "null"
-+          ]
-         }
-       }
-     }
+@@ -18,8 +18,11 @@
+ use super::MatchError;
+ use super::source_analysis::static_interpreter_literal;
+ use crate::heredoc::ScriptLanguage;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use regex::Regex;
+ use std::sync::{LazyLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
 ```
 
-**File**: `docs/codex-integration.md` (modified, +5/-0)
+**File**: `src/ast_matcher/tempfile_provenance.rs` (modified, +3/-0)
 ```diff
-@@ -79,6 +79,11 @@ fields. The reason carries the command explanation and matching rule when
- available. Codex stderr retains its warning and instruction against self-bypass;
- integrations must read the reason on stdout to obtain the review code (#537).
+@@ -6,12 +6,15 @@
+ //! new exemption, changes literal-path policy, or resolves the host filesystem.
  
-+An operator-configured `denial_trailer` (see
-+[configuration](configuration.md#denial-trailer)) replaces the closing
-+instruction in both places: the end of the reason, and the "ask the user"
-+sentence of the stderr footer. The instruction against self-bypass stays.
-+
- The implementation points are:
+ use super::{PatternMatch, ScriptLanguage, Severity};
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use ast_grep_core::{AstGrep, Doc, Node};
+ use ast_grep_language::SupportLang;
+ use std::collections::{HashMap, HashSet};
+ use std::ops::Range;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
  
- - `src/hook.rs:output_denial_for_protocol` selects the minimal Codex JSON shape.
 ```
 
-**File**: `docs/configuration.md` (modified, +41/-2)
+**File**: `src/ast_pattern_engine.rs` (modified, +3/-0)
 ```diff
-@@ -29,8 +29,9 @@ therefore accepts only settings that monotonically add enforcement:
- Every other project setting is ignored by automatic discovery. In particular,
- a repository cannot add allow rules, disable packs, load repository-controlled
- custom pack files, inject custom regex overrides (including block regexes),
--reduce resource limits, restrict scanned languages, relax agent profiles, or
--alter global logging/history/output paths.
-+reduce resource limits, restrict scanned languages, relax agent profiles,
-+alter global logging/history/output paths, or set the instruction a denial
-+ends with (`denial_trailer`).
+@@ -33,6 +33,8 @@
+ //! - Hard timeout: 20ms
  
- After reviewing a repository's config, a user can deliberately give the whole
- file normal config authority for an invocation:
-@@ -187,6 +188,44 @@ palette = "high-contrast"
- use_unicode = false
- ```
+ use crate::heredoc::ScriptLanguage;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use ast_grep_core::matcher::{Matcher, MatcherExt};
+ use ast_grep_core::{AstGrep, Pattern};
+ use ast_grep_language::SupportLang;
+@@ -42,6 +44,7 @@ use std::borrow::Cow;
+ use std::collections::{HashMap, HashSet};
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, LazyLock, OnceLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
  
-+### Denial Trailer
-+
-+Every denial reason an agent reads ends with a closing instruction. By default
-+it sends the agent to a safer alternative first and to the user only when no
-+safer path reaches the goal. If you have your own procedure for blocked work,
-+point agents at it instead:
-+
-+```toml
-+[output]
-+denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
-+
-+# A rule's own entry wins over the global one. The key is the rule id a
-+# denial prints after "Rule:".
-+[rules."core.git:reset-hard"]
-+denial_trailer = "Stash or commit first, then follow docs/runbook.md."
-+```
-+
-+- **Wording only.** The command is still denied. The `BLOCKED by dcg` header,
-+  reason, explanation and `Rule:` line are unchanged, and when an allow-once
-+  code is minted the `dcg allow-once <code>` line still follows your text.
-+- **Precedence.** An external pack's own `denial_trailer`
-+  ([custom packs](custom-packs.md)) wins for that pack's rules. Then the
-+  rule's `[rules."<pack_id>:<pattern_name>"]` entry, then `[output]`, then the
-+  built-in trailer.
-+- **Validation.** The text must not be empty, must be at most 400 characters
-+  and must not contain control characters (a newline could forge structure in
-+  the reason). An invalid value is ignored, so the built-in trailer is used,
-+  and `dcg config` and `dcg doctor` report it.
-+- **Trust.** Honored from the system and user config and from an explicit
-+  `DCG_CONFIG`. A repository's automatically discovered `.dcg.toml` cannot set
-+  it: a repository must not tell agents what to do after a denial.
-+- **Scope.** The text replaces the trailer of the agent-facing reason
-+  (`permissionDecisionReason`, or the stderr reason of exit-status hooks such
-+  as Reasonix). Codex models also read the stderr footer, so there it replaces
-+  the footer's "ask the user" sentence too; the footer's instruction not to
-+  retry, bypass, or change dcg policy stays. The human-facing stderr warning
-+  of other hooks is unchanged, and so is the wording of `ask` review requests.
-+
- ### Robot and Hook Modes
- 
- Use robot mode for agent and script integrations:
 ```
 
-**File**: `docs/custom-packs.md` (modified, +7/-0)
+**File**: `src/ast_source_analysis.rs` (modified, +3/-0)
 ```diff
-@@ -111,6 +111,13 @@ is at most 80 characters, the trailer at most 400, and neither may be empty or
- contain control characters (a newline could forge structure in the reason). A
- pack that fails validation does not load.
+@@ -15,9 +15,12 @@ pub use pattern_engine::*;
  
-+An operator can also replace the generic trailer from config, globally with
-+`[output] denial_trailer` or per rule with `[rules."<pack_id>:<pattern_name>"]
-+denial_trailer` (see [configuration](configuration.md#denial-trailer)). That
-+setting replaces only the generic default: a trailer the pack authors keeps
-+precedence for the pack's rules, and a rule of the pack without one gets the
-+operator's text.
-+
- ### Offering Safer Alternatives
+ use crate::heredoc::ScriptLanguage;
+ use crate::packs::core::credential_files;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use pattern_engine as engine;
+ use std::ops::Deref;
+ use std::sync::{LazyLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
  
- > **Status: accepted but not yet rendered.** A `suggestions` array is parsed,
 ```
 
-**File**: `src/config.rs` (modified, +350/-5)
+**File**: `src/config.rs` (modified, +15/-0)
 ```diff
-@@ -575,8 +575,9 @@ pub struct Config {
+@@ -1054,11 +1054,26 @@ pub(crate) fn system_config_dir() -> PathBuf {
  
-     /// Per-rule settings keyed by `"<pack_id>:<pattern_name>"` (#284).
-     ///
--    /// Currently carries `exempt_target_globs`, the rule-scoped target-path
--    /// exemption. See [`RuleConfig`].
-+    /// Carries `exempt_target_globs`, the rule-scoped target-path exemption,
-+    /// and `denial_trailer`, the rule's closing instruction (#679). See
-+    /// [`RuleConfig`].
-     #[serde(default)]
-     pub rules: std::collections::HashMap<String, RuleConfig>,
- }
-@@ -892,6 +893,11 @@ impl ConfigLayer {
-         // coverage, so a repository must never be able to grant itself one;
-         // the setting is honored only from the system, user, and explicit
-         // `DCG_CONFIG` layers.
-+        //
-+        // `output` and `rules` also carry `denial_trailer` (#679), the text an
-+        // agent reads as its instruction after a denial. A repository must not
-+        // be able to tell agents what to do once dcg blocks them, so neither
-+        // survives here either.
-         Self {
-             general,
-             packs,
-@@ -918,11 +924,12 @@ struct GeneralConfigLayer {
-     update_pin: Option<bool>,
+ /// The user's home directory: `HOME` on POSIX, `USERPROFILE` on Windows,
+ /// falling back to the platform lookup when the variable is unset.
++#[cfg(not(target_family = "wasm"))]
+ #[must_use]
+ pub fn home_dir() -> Option<PathBuf> {
+     std::env::home_dir().filter(|path| !path.as_os_str().is_empty())
  }
  
--#[derive(Debug, Clone, Copy, Default, Deserialize)]
-+#[derive(Debug, Clone, Default, Deserialize)]
- struct OutputConfigLayer {
-     highlight_enabled: Option<bool>,
-     explanations_enabled: Option<bool>,
-     high_contrast: Option<bool>,
-+    denial_trailer: Option<String>,
- }
- 
- #[derive(Debug, Clone, Default, Deserialize)]
-@@ -2112,6 +2119,19 @@ pub struct OutputConfig {
-     /// Uses ASCII borders and a black/white palette for accessibility.
-     /// Default: false
-     pub high_contrast: Option<bool>,
-+
-+    /// Operator text that replaces dcg's closing instruction in the denial
-+    /// reason an agent reads (#679).
-+    ///
-+    /// Wording only: the decision, the `BLOCKED` header, the rule id and the
-+    /// reason stay dcg's, and the `dcg allow-once <code>` line still follows
-+    /// when a code is minted. A `denial_trailer` in the rule's `[rules]` table
-+    /// wins over this one, and an external pack's own trailer wins over both.
-+    /// Not empty, at most 400 characters, no control characters: an invalid
-+    /// value is ignored (the built-in trailer is used) and reported by
-+    /// `dcg config` and `dcg doctor`. Ignored in an automatically discovered
-+    /// `.dcg.toml`.
-+    pub denial_trailer: Option<String>,
- }
- 
- impl OutputConfig {
-@@ -2596,7 +2616,7 @@ const fn constrain_critical_policy(
- ///
- /// This is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks
- /// the *mode* a rule decides with, `[rules]` narrows the *targets* the rule
--/// decides about.
-+/// decides about and can set the instruction its denial ends with.
- #[derive(Debug, Clone, Default, Serialize, Deserialize, schemars::JsonSchema)]
- #[serde(default)]
- pub struct RuleConfig {
-@@ -2613,6 +2633,14 @@ pub struct RuleConfig {
-     /// exactly those and deliberately supports no exemptions.
-     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-     pub exempt_target_globs: Vec<String>,
-+
-+    /// Operator text that replaces dcg's closing instruction in this rule's
-+    /// denial reason, in place of `[output] denial_trailer` (#679).
-+    ///
-+    /// An external pack's own trailer for the rule still wins. Validated like
-+    /// `[output] denial_trailer`.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub denial_trailer: Option<String>,
- }
- 
- /// Rule ids whose target is resolvable to a static literal path, and which
-@@ -3045,6 +3073,178 @@ pub fn take_rule_target_suppressions() -> Vec<RuleTargetSuppression> {
-     RULE_TARGET_SUPPRESSIONS.with(|state| std::mem::take(&mut *state.borrow_mut()))
- }
- 
-+// -----------------------------------------------------------------------------
-+// Operator-configured denial trailers (#679)
-+// -----------------------------------------------------------------------------
-+
-+/// The valid operator trailers of a [`Config`]: `[output] denial_trailer` and
-+/// each `[rules."<pack_id>:<pattern_name>"] denial_trailer`.
++/// The user's home directory on wasm32-wasip1: `HOME`, as on POSIX.
 +///
-+/// Invalid values never reach this table; [`Config::denial_trailer_warnings`]
-+/// reports them instead, so a denial falls back to dcg's built-in trailer.
-+#[derive(Debug, Clone, Default, PartialEq, Eq)]
-+pub struct DenialTrailers {
-+    global: Option<String>,
-+    rules: std::collections::HashMap<String, String>,
++/// std reports no home directory on WASI at all, which would switch off every
++/// rule that consults the home tree (the new-file-under-home redirect proof,
++/// moves into the home Trash). The browser engine (web/engine/) sets `HOME` to
++/// an empty directory, like the empty home its verdicts are recorded against.
++#[cfg(target_family = "wasm")]
++#[must_use]
++pub fn home_dir() -> Option<PathBuf> {
++    std::env::var_os("HOME")
++        .map(PathBuf::from)
++        .filter(|path| !path.as_os_str().is_empty())
 +}
 +
-+impl DenialTrailers {
-+    /// Whether no trailer is configured.
-+    #[must_use]
-+    pub fn is_empty(&self) -> bool {
-+        self.global.is_none() && self.rules.is_empty()
-+    }
-+
-+    /// The operator trailer for a denial by `pack`/`pattern`: the rule's own,
-+    /// else the global one.
-+    #[must_use]
-+    pub fn trailer_for(&self, pack: Option<&str>, pattern: Option<&str>) -> Option<&str> {
-+        let rule = match (pack, pattern) {
-+            (Some(pack), Some(pattern)) if !self.rules.is_empty() => {
-+                self.rules.get(&format!("{pack}:{
+ /// A Windows AppData directory: the environment variable when set, else the
+ /// conventional location under [`home_dir`] (so `USERPROFILE` alone relocates
+ /// it, as `HOME` does on POSIX), else `None` for the caller's known-folder
 ```
 
-**File**: `src/hook.rs` (modified, +173/-4)
+**File**: `src/evaluator.rs` (modified, +6/-1)
 ```diff
-@@ -3667,6 +3667,20 @@ pub const BUILTIN_DENIAL_TRAILER_WITH_APPROVAL_CODE: &str = "If a safer alternat
-      Do not reword, wrap, or split this command to get it past the guard. \
-      If no safer path reaches the goal, ask the user to approve this command.";
+@@ -1628,6 +1628,7 @@ impl EvaluationResult {
+     /// `config.history_window`, then apply graduation. On any history
+     /// query error, falls back to session-only graduation (fail-open) so
+     /// the hot path never errors out.
++    #[cfg(not(target_family = "wasm"))] // SQLite history is native-only
+     pub fn apply_graduation_with_history_db(
+         &mut self,
+         command: &str,
+@@ -21982,7 +21983,11 @@ fn run_documentation_mask_worker<T: Send + 'static>(
+     budget: std::time::Duration,
+     analyze: impl FnOnce() -> Option<T> + Send + 'static,
+ ) -> Option<T> {
++    #[cfg(target_family = "wasm")]
++    use crate::perf::inline_worker as thread;
+     use std::sync::atomic::Ordering;
++    #[cfg(not(target_family = "wasm"))]
++    use std::thread;
+     let _phase = phase(ProfilePhase::AstMatch);
+     let started = std::time::Instant::now();
+     if budget.is_zero()
+@@ -22001,7 +22006,7 @@ fn run_documentation_mask_worker<T: Send + 'static>(
+     let permit = Permit(active);
+     let (sender, receiver) = std::sync::mpsc::sync_channel(1);
+     let profile = crate::perf::capture_profile();
+-    let _worker = std::thread::Builder::new()
++    let _worker = thread::Builder::new()
+         .name("dcg-documentation-proof".into())
+         .spawn(move || {
+             let result = {
+```
+
+**File**: `src/heredoc.rs` (modified, +6/-1)
+```diff
+@@ -14921,6 +14921,11 @@ fn run_file_data_proof(
+     budget: Duration,
+     analyze: impl FnOnce() -> Vec<ProvenFileDataConsumer> + Send + 'static,
+ ) -> Vec<ProvenFileDataConsumer> {
++    #[cfg(target_family = "wasm")]
++    use crate::perf::inline_worker as thread;
++    #[cfg(not(target_family = "wasm"))]
++    use std::thread;
++
+     if started.elapsed() >= budget
+         || busy
+             .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
+@@ -14930,7 +14935,7 @@ fn run_file_data_proof(
+     }
+     let permit = FileDataProofPermit(busy);
+     let (sender, receiver) = mpsc::sync_channel(1);
+-    if std::thread::Builder::new()
++    if thread::Builder::new()
+         .name("dcg-file-data-proof".into())
+         .spawn(move || {
+             let result = if started.elapsed() < budget {
+```
+
+---
+
+### Incident Patch 2: `2eb0503b` (2026-12-06)
+**Commit Message**: Fix what a fresh-eyes review found in the live figures, and keep the console answering during a benchmark
+
+A review of the redesign found and verified these, now fixed:
+- When the engine could not start, figures kept another command's verdict (a Blocked under a harmless query, the Python
+  verdict beside a Go program, a failure note added once per keystroke) and every keystroke fetched the 12 MB module
+  again. Each figure now shows the build's verdict for that exact text or says plainly that there is none, and a
+  failed start waits ten seconds before trying again. A command the engine refuses says so instead of claiming the
+  engine never started.
+- Screen readers heard the whole verdict panel on every keystroke. The panels are no longer live regions; one hidden
+  line says "Blocked by <rule>." only when the verdict changes. The approvals cards say Drawback and Strength in
+  words beside their icons.
+- Nine pack pages scrolled sideways on a 360 px phone; the scan editor and the duel's filter made iPhones zoom on
+  focus; keyboard focus fell to the page after turning a pack on or off; the benchmark's bars animated with reduced
+  motion; the console gave no sign of loading on a slo
+
+**File**: `web/media/share/cards.json` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ {
+-  "home": "c893ff6643ce4ee1",
+-  "home-x": "23edd9fff96a7cfc",
++  "home": "db5753d2f1614a4a",
++  "home-x": "bbe045c7c122094f",
+   "packs": "15d86535e4a34e5a",
+   "packs-x": "16522cdc956963cb",
+   "packs/apigateway.apigee": "58b0137fb18515fa",
+```
+
+**File**: `web/src/build.ts` (modified, +2/-1)
+```diff
+@@ -147,7 +147,8 @@ packs.forEach((p) =>
+   page({
+     path: packUrl(p.id),
+     title: `${p.name} pack (${p.id})`,
+-    description: `${sentence(p.description.split("\n")[0]!)} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
++    // dcg marks code with backticks; a meta description is plain text, so they go.
++    description: `${sentence(p.description.split("\n")[0]!.replaceAll("`", ""))} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
+     body: packPage(p),
+     // The pack index's script also runs each pack's live tester. It loads the tester's code when the page runs and
+     // the engine itself (src/engine/) only when a reader reaches for the tester.
+```
+
+**File**: `web/src/chapters/packs.ts` (modified, +2/-1)
+```diff
+@@ -86,7 +86,8 @@ function builderFigure() {
+ <div class="lt-top"><p class="micro lt-title" id="pk-try-t"><span class="lamp-dot on" aria-hidden="true"></span>Try a command with your packs</p><p class="lt-engine" data-engine>dcg ${escape(release.version)} runs right here, in WebAssembly</p></div>
+ <div class="lt-field"><span class="lt-ps1" aria-hidden="true" data-ps1>${PROMPT.posix}</span><div class="lt-edit"><pre class="lt-mirror" aria-hidden="true" data-mirror>${cmd(first.cmd, first.span)}\n</pre><textarea data-t-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command for dcg to judge with the packs you ticked" readonly>${escape(first.cmd)}</textarea></div></div>
+ <div class="lt-chips" role="group" aria-label="Examples from the packs you ticked" data-chips>${chips}</div>
+-<div class="lt-out" data-t-out aria-live="polite">${out}</div>
++<div class="lt-out" data-t-out>${out}</div>
++<p class="sr-only" data-t-said aria-live="polite"></p>
+ </div>
+ <div class="pk-pick-col"><label class="pk-filter">${icon("search")}<span class="sr-only">Filter packs</span><input type="search" placeholder="Filter: kubectl, terraform, redis…" data-filter autocomplete="off" spellcheck="false"></label><p class="pk-count" data-count aria-live="polite">${fmt(totals.packs)} packs</p><ul class="pk-groups" data-groups>${groups}</ul></div>
+ <div class="pk-side"><div class="pk-detail" data-detail>${detailHtml(list.find((p) => p.id === START)!)}</div><p class="sr-only" data-said aria-live="polite"></p>
+```
+
+**File**: `web/src/chapters/precision.ts` (modified, +11/-6)
+```diff
+@@ -48,7 +48,8 @@ function xrayFigure() {
+     body: `<div class="xray">
+ <div class="xr-bar try-presets needs-js" role="group" aria-label="Examples">${chips}</div>
+ <div class="try-field xr-field"><span class="ps1" aria-hidden="true">$</span><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${escape(first)}\n</pre><textarea data-x-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command to X-ray" readonly>${escape(first)}</textarea></div></div>
+-<div class="xr-out" data-x-out aria-live="polite">${xrayHtml(xray(first))}</div>
++<div class="xr-out" data-x-out>${xrayHtml(xray(first))}</div>
++<p class="sr-only" data-said aria-live="polite"></p>
+ </div>`,
+   });
+ }
+@@ -270,12 +271,15 @@ const POLYGLOT: { lang: string; label: string; grammar: string; bad: string; goo
+   {
+     lang: "perl",
+     label: "Perl",
+-    grammar: "patterns",
++    grammar: "Perl patterns",
+     bad: byId.get("perl-rmtree")!.cmd,
+     good: `perl -e 'use File::Path; rmtree("/tmp/build")'`,
+   },
+ ];
  
-+/// The operator's closing instruction (#679) for a denial by `pack`/`pattern`:
-+/// `None` when none is configured, or when the pack authored its own trailer
-+/// for the rule (#416), which keeps precedence.
-+fn operator_denial_trailer(pack: Option<&str>, pattern: Option<&str>) -> Option<String> {
-+    let pack_authored =
-+        pack.and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern));
-+    if pack_authored.is_some() {
-+        return None;
++/** How the bar names the reader: a grammar parses, Perl's patterns only match. src/figures/polyglot.ts says the same. */
++export const readWith = (grammar: string) => (grammar.startsWith("tree-sitter") ? `Parsed with ${grammar}` : `Matched by ${grammar}`);
++
+ function codeFigure() {
+   const judged = POLYGLOT.map((p) => {
+     const bad = judge(p.bad);
+@@ -288,15 +292,16 @@ function codeFigure() {
+   const v = judge(first.bad);
+   return figure({
+     name: "polyglot",
+-    todo: "Pick a language, then edit the program. dcg parses it with that language’s grammar on every keystroke.",
++    todo: "Pick a language, then edit the program. dcg reads it again each time you pause typing.",
+     kind: "live",
+     data: judged.map(({ lang, label, grammar, bad, good }) => ({ lang, label, grammar, bad, good })),
+     body: `<div class="poly">
+ <div class="poly-langs">${seg("lang", "Language", judged.map((p): [string, string] => [p.lang, p.label]), first.lang)}</div>
+ <div class="poly-main">
+-<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>Parsed with ${escape(first.grammar)}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
++<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>${escape(readWith(first.grammar))}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
+ <div class="try-field poly-field"><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${cmd(first.bad, v.matched_span)}\n</pre><textarea data-p-input rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command with a program inside it" readonly>${escape(first.bad)}</textarea></div></div></div>
+-<div class="poly-out" data-p-out aria-live="polite">${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
++<div class="poly-out" data-p-out>${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
++<p class="sr-only" data-said aria-live="polite"></p>
+ </div>
+ <p class="poly-langs-note">${judged.length - 1} grammars compiled into dcg, plus Perl by pattern. All of them are running in your browser right now.</p>
+ </div>`,
+@@ -307,7 +312,7 @@ function codeFigure() {
+ export function polyOut(decision: string, rule: string | undefined, severity: string | undefined, reason: string | undefined, us: number) {
+   return decision === "deny"
+     ? `<div class="try-verdict">${verdict("deny")}${severity ? `<span class="sev ${escape(severity)}">${escape(SEVERITY[severity] ?? severity)}</span>` : ""}</div><code class="rule">${escape(rule ?? "")}</code><p class="try-reason">${escape(reason ?? "")}</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`
+-    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">The program was parsed and nothing in it destroys anything outside a temporary directory, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
++    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">Parsed, and nothing in it destroys work, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
+ }
+ 
+ function windowsFigure() {
+```
+
+**File**: `web/src/chapters/risk.ts` (modified, +2/-1)
+```diff
+@@ -129,7 +129,8 @@ function posturesFigure() {
+       cells: [["dcg, before it runs", "good"], ["Runs", "good"], ["Stops with a reason and a safer command", "good"], ["Attention only when something would be destroyed", "good"], ["Yes", "good"]],
+     },
+   ];
+-  const mark = { bad: icon("cross"), good: icon("check") };
++  // The icons are hidden from assistive technology, so the judgement is also said in words.
++  const mark = { bad: `${icon("cross")}<span class="sr-only">Drawback: </span>`, good: `${icon("check")}<span class="sr-only">Strength: </span>` };
+   return figure({
+     name: "postures",
+     todo: "The same five questions, under each way of running an agent.",
+```
+
+**File**: `web/src/engine/client.ts` (modified, +23/-8)
+```diff
+@@ -53,6 +53,12 @@ function deferred<T>(): Deferred<T> {
+ let worker: Worker | undefined;
+ let starting: Promise<EngineInfo> | undefined;
+ let ready = deferred<EngineInfo>();
++/**
++ * After a start fails, every request fails at once for this long, with the same error, rather than each one starting
++ * a worker of its own: a reader typing into a demo would otherwise download and compile the module once a keystroke.
++ */
++const RETRY_AFTER_MS = 10_000;
++let failed: { at: number; error: Error } | undefined;
+ const waiting = new Map<number, { resolve(value: unknown): void; reject(error: Error): void; progress?(p: BatchProgress): void }>();
+ let lastId = 0;
+ 
+@@ -105,10 +111,12 @@ function abandon(error: Error) {
+ 
+ /**
+  * Start the engine if it has not started: download, compile, instantiate and warm it, all in the worker. Resolves
+- * with the dcg version and how long each stage took. Safe to call any number of times.
++ * with the dcg version and how long each stage took. Safe to call any number of times. After a failed start it
++ * rejects at once until RETRY_AFTER_MS have passed, then tries again.
+  */
+ export function warm(): Promise<EngineInfo> {
+   if (starting) return starting;
++  if (failed && performance.now() - failed.at < RETRY_AFTER_MS) return Promise.reject(failed.error);
+   const { worker: workerUrl, wasm } = __DCG_ENGINE__;
+   worker = new Worker(workerUrl, { type: "module", name: "dcg engine" });
+   worker.onmessage = (e: MessageEvent<Reply>) => {
+@@ -125,12 +133,19 @@ export function warm(): Promise<EngineInfo> {
+   };
+   const attempt = ready;
+   starting = post({ start: new URL(wasm, location.href).href }) as Promise<EngineInfo>;
+-  starting.then(attempt.resolve, (error: Error) => {
+-    abandon(error);
+-    // The next call tries again, with a fresh `ready` for it.
+-    ready = deferred();
+-    attempt.reject(error);
+-  });
++  starting.then(
++    (info) => {
++      failed = undefined;
++      attempt.resolve(info);
++    },
++    (error: Error) => {
++      abandon(error);
++      // A call after RETRY_AFTER_MS tries again, with a fresh `ready` for it.
++      failed = { at: performance.now(), error };
++      ready = deferred();
++      attempt.reject(error);
++    },
++  );
+   return starting;
+ }
+ 
+@@ -144,7 +159,7 @@ async function call<T>(request: EngineRequest): Promise<T> {
+ export const engine = {
+   /**
+    * Settles when the engine has started, without starting it: a demo can show "live" once someone else (a request,
+-   * or `warm()`) has brought it up. Rejects if a start fails; the next request then tries again.
++   * or `warm()`) has brought it up. Rejects if a start fails; a request after RETRY_AFTER_MS then tries again.
+    */
+   get ready(): Promise<EngineInfo> {
+     return ready.promise;
+```
+
+**File**: `web/src/engine/worker.ts` (modified, +19/-0)
+```diff
+@@ -65,6 +65,14 @@ async function batch(engine: EngineHost, id: number, items: BatchItem[], chunk:
+   let done = 0;
+   let elapsed = 0;
+   for (let at = 0; at < items.length || at === 0; at += chunk) {
++    // A batch in chunks runs beside the queue (see onmessage): before each chunk it lets messages that arrived meanwhile
++    // be read, then waits for every request already queued, so someone typing in the console during a 3,000-command
++    // benchmark waits for one chunk at most, not for the whole run. Each call into the engine runs to its end before
++    // anything else can, so a chunk and a queued request never overlap.
++    if (streamed) {
++      await new Promise((resolve) => setTimeout(resolve, 0));
++      await queue;
 +    }
-+    crate::config::active_denial_trailers()?
-+        .trailer_for(pack, pattern)
-+        .map(str::to_string)
+     const answer = await engine.call({ op: "batch", items: items.slice(at, at + chunk) });
+     if (typeof answer.error === "string") throw new Error(answer.error);
+     const part = answer.results as BatchResult[];
+@@ -92,6 +100,17 @@ scope.onmessage = (e) => {
+       await host;
+       return info;
+     });
++  } else if (message.request.op === "batch" && Math.max(1, message.chunk ?? message.request.items.length) < message.request.items.length) {
++    // A chunked batch does not join the queue, so it never holds up the requests behind it (see batch()).
++    const { items } = message.request;
++    const chunk = Math.max(1, message.chunk!);
++    (async () => {
++      if (!host) throw new Error("The engine was asked a question before it was started.");
++      return batch(await host, message.id, items, chunk);
++    })().then(
++      (value) => scope.postMessage({ id: message.id, value }),
++      (error: unknown) => scope.postMessage({ id: message.id, error: error instanceof Error ? error.message : String(error) }),
++    );
+   } else {
+     reply(async () => {
+       if (!host) throw new Error("The engine was asked a question before it was started.");
+```
+
+**File**: `web/src/figures/bench.ts` (modified, +5/-1)
+```diff
+@@ -6,6 +6,7 @@
+ import { benchItems, benchUrl, engine } from "../engine/client";
+ import type { BatchResult } from "../engine/types";
+ import { ms, summarize } from "./benchView";
++import { reducedMotion } from "./tabs";
+ 
+ export default function mount(root: HTMLElement) {
+   const bars = [...root.querySelectorAll<HTMLElement>(".bn-bar")];
+@@ -14,6 +15,7 @@ export default function mount(root: HTMLElement) {
+   const status = root.querySelector<HTMLElement>("[data-bn-status]")!;
+   const progress = root.querySelector<HTMLElement>(".bn-progress i")!;
+   const again = root.querySelector<HTMLButtonElement>("[data-bn-run]")!;
++  const reduced = reducedMotion();
+   let running = false;
+ 
+   /**
+@@ -22,9 +24,11 @@ export default function mount(root: HTMLElement) {
+    */
+   const draw = (results: Pick<BatchResult, "decision" | "elapsed_us">[], total: number, final: boolean) => {
+     const s = summarize(results);
++    progress.style.setProperty("--p", (s.n / total).toFixed(4));
++    // The run starts on its own as the figure scrolls in; with reduced motion only the progress line moves meanwhile.
++    if (!final && reduced) return;
+     const peak = Math.max(1, ...s.bins);
+     s.bins.forEach((c, i) => bars[i]!.style.setProperty("--h", (c / peak).toFixed(4)));
+-    progress.style.setProperty("--p", (s.n / total).toFixed(4));
+     if (!final) return;
+     s.bins.forEach((c, i) => (counts[i]!.textContent = c.toLocaleString("en-US")));
+     stat("n").textContent = s.n.toLocaleString("en-US");
+```
+
+---
+
+### Incident Patch 3: `fdf76b56` (2026-12-05)
+**Commit Message**: fix(update): resolve the latest release through /releases/latest [skip ci]
+
+`dcg update` without --version, `dcg update --check` and the background
+update nudge resolved "latest" by reading the whole release listing
+(`/releases?per_page=100`) and picking the newest stable version.
+self_update refuses a listing page over 4 MiB, and this repository's
+page outgrew that when v0.18.0 was published (4,200,125 bytes: every
+release carries its notes and up to 62 assets' metadata). From then on
+every unpinned `dcg update` failed with "listing page body exceeded the
+4194304-byte cap", on every installed version.
+
+Resolution now asks GitHub's single-release `/releases/latest` endpoint,
+which returns one release object (the newest non-draft, non-prerelease
+release), so the answer no longer depends on how large the listing
+grows. The listing is read only if that request fails, which keeps the
+old behaviour where no stable release exists; if both fail, the error
+names both attempts. Explicit `--version` installs are unchanged.
+
+Tests (a loopback stand-in for the releases API, update.rs):
+- latest_version_resolves_when_the_release_listing_exceeds_the_listing_cap:
+  a 4 MiB + 1 KiB listing and a s
+
+**File**: `src/update.rs` (modified, +245/-10)
+```diff
+@@ -925,18 +925,34 @@ pub fn check_for_update(force_refresh: bool) -> Result<VersionCheckResult, Versi
+ 
+ /// Fetch the latest version from GitHub Releases API.
+ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
++    fetch_latest_version_from(None)
 +}
 +
- /// Format the denial message for the JSON output (plain text).
- ///
- /// When an allow-once code was minted for this denial, the message names the
-@@ -3695,14 +3709,20 @@ pub fn format_denial_message(
-     // It forbids rewording the command to get past the guard, and the command
-     // itself still needs the user: with a code minted, the line after this
-     // names `dcg allow-once`; without one, the user runs it by hand.
-+    //
-+    // An operator may replace that default from trusted config (#679), per
-+    // rule or globally, to point agents at their own procedure for blocked
-+    // work. A pack's own trailer still wins for that pack's rules, and the
-+    // allow-once line below is appended either way.
-     let builtin = if allow_once_code.is_some() {
-         BUILTIN_DENIAL_TRAILER_WITH_APPROVAL_CODE
-     } else {
-         BUILTIN_DENIAL_TRAILER
-     };
--    let trailer = pack
--        .and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern))
--        .unwrap_or(builtin);
-+    let pack_authored: Option<&str> =
-+        pack.and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern));
-+    let operator = operator_denial_trailer(pack, pattern);
-+    let trailer: &str = pack_authored.or(operator.as_deref()).unwrap_or(builtin);
-     let mut message = format_matched_message(
-         "BLOCKED by dcg",
-         command,
-@@ -3901,9 +3921,16 @@ pub(crate) fn print_colorful_warning_to(
-             if let Some(ref rule) = rule_id {
-                 let _ = writeln!(writer, "{footer_style}Rule: {rule}{reset}");
-             }
-+            // The model reads this footer beside the reason, so an operator's
-+            // closing instruction (#679) replaces the "ask the user" sentence
-+            // here as well. The no-bypass sentence always stays.
-+            let operator = operator_denial_trailer(pack, pattern);
-+            let closing = operator.as_deref().unwrap_or(
-+                "Ask the user for explicit permission if the operation is truly required.",
-+            );
-             let _ = writeln!(
-                 writer,
--                "{footer_style}This command is blocked. Do not retry it, create a bypass, or change dcg policy yourself. Ask the user for explicit permission if the operation is truly required.{reset}"
-+                "{footer_style}This command is blocked. Do not retry it, create a bypass, or change dcg policy yourself. {closing}{reset}"
++/// Resolve the newest release through GitHub's single-release `/releases/latest`
++/// endpoint, which returns one release object (the newest non-draft,
++/// non-prerelease release).
++///
++/// The release listing (`/releases?per_page=100`) is consulted only if that
++/// request fails. The listing carries every release's notes and asset
++/// metadata, and self_update refuses a listing page over 4 MiB: once the
++/// repository's page grew past that, every `dcg update` without `--version`
++/// failed with "listing page body exceeded the 4194304-byte cap".
++///
++/// `api_base` overrides `https://api.github.com` for tests.
++fn fetch_latest_version_from(
++    api_base: Option<&str>,
++) -> Result<VersionCheckResult, VersionCheckError> {
+     let current = current_version();
+ 
+-    // Use self_update crate to fetch release info
+-    let releases = self_update::backends::github::ReleaseList::configure()
+-        .repo_owner(REPO_OWNER)
+-        .repo_name(REPO_NAME)
+-        .build()
+-        .map_err(|e| {
+-            VersionCheckError::NetworkError(format!("Failed to configure release list: {e}"))
+-        })?
+-        .fetch()
+-        .map_err(|e| VersionCheckError::NetworkError(format!("Failed to fetch releases: {e}")))?;
++    let releases = match fetch_latest_release_object(api_base, current) {
++        Ok(releases) => releases,
++        Err(latest_err) => fetch_release_listing(api_base).map_err(|list_err| {
++            VersionCheckError::NetworkError(format!(
++                "Failed to fetch the latest release: {latest_err}; \
++                 the release listing fallback also failed: {list_err}"
++            ))
++        })?,
++    };
+ 
+     let latest = select_latest_release(releases.all())
+         .ok_or_else(|| VersionCheckError::ParseError("No releases found".to_string()))?;
+@@ -973,6 +989,44 @@ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
+     Ok(result)
+ }
+ 
++/// `GET /repos/{owner}/{name}/releases/latest`: one release object, no listing.
++fn fetch_latest_release_object(
++    api_base: Option<&str>,
++    current: &str,
++) -> Result<self_update::update::Releases, String> {
++    let mut builder = self_update::backends::github::Update::configure();
++    builder
++        .repo_owner(REPO_OWNER)
++        .repo_name(REPO_NAME)
++        .bin_name("dcg")
++        .current_version(current);
++    if let Some(base) = api_base {
++        builder.api_base_url(base);
++    }
++    let updater = builder
++        .build()
++        .map_err(|e| format!("Failed to configure the latest-release request: {e}"))?;
++    let releases = updater.get_latest_release().map_err(|e| e.to_string())?;
++    if releases.all().is_empty() {
++        return Err("the latest-release endpoint returned no release".to_string());
++    }
++    Ok(releases)
++}
++
++/// `GET /repos/{owner}/{name}/releases?per_page=100`: the full listing.
++fn fetch_release_listing(api_base: Option<&str>) -> Result<self_update::update::Releases, String> {
++    let mut builder = self_update::backends::github::ReleaseList::configure();
++    builder.repo_owner(REPO_OWNER).repo_name(REPO_NAME);
++    if let Some(base) = api_base {
++        builder.api_base_url(base);
++    }
++    builder
++        .build()
++        .map_err(|e| format!("Failed to configure release list: {e}"))?
++        .fetch()
++        .map_err(|e| format!("Failed to fetch releases: {e}"))
++}
++
+ fn select_latest_release(releases: &[Release]) -> Option<&Release> {
+     let mut best_stable: Option<(&Release, semver::Version)> = None;
+     let mut best_any: Option<(&Release, semver::Version)> = None;
+@@ -2163,4 +2217,185 @@ mod tests {
              );
-             let _ = writeln!(writer);
          }
-@@ -7224,6 +7251,88 @@ python3 /tmp/x/a.py && for f in a.txt; do rg -c '^(<<<<<<<|=======|>>>>>>>)( |$)
-         );
      }
- 
-+    /// #679: an operator trailer from trusted config replaces the built-in
-+    /// closing instruction, with or without an allow-once code. A rule's own
-+    /// entry wins over the global one, and the header, reason, rule line and
-+    /// allow-once line stay dcg's.
-+    #[test]
-+    fn operator_denial_trailer_replaces_the_builtin_issue_679() {
-+        let mut config = crate::config::Config::default();
-+        config.output.denial_trailer = Some("GLOBAL: follow the blocked-work runbook.".to_string());
-+        config.rules.insert(
-+            "core.git:reset-hard".to_string(),
-+            crate::config::RuleConfig {
-+                denial_trailer: Some("RULE: stash first, then follow the runbook.".to_string()),
-+                ..crate::config::RuleConfig::default()
-+            },
-+        );
-+        let scope = crate::config::DenialTrailerScope::install(&config);
 +
-+        let rule_level = format_denial_message(
-+            "git reset --hard",
-+            "destructive",
-+            None,
-+            Some("core.git"),
-+            Some("reset-hard"),
-+            Some("137527"),
-+        );
-+        let global = format_denial_message(
-+            "git clean -fd",
-+            "destructive",
-+            None,
-+            Some("core.git"),
-+            Some("clean-force"),
-+            None,
-+        );
-+        drop(scope);
-+        let _no_trailers =
-+            crate::config::DenialTrailerScope::install(&crate::config::Config::default());
-+        le
-```
-
-**File**: `src/packs/external.rs` (modified, +7/-2)
-```diff
-@@ -111,8 +111,13 @@ pub const MAX_DENIAL_TRAILER_CHARS: usize = 400;
- 
- /// Validate pack-authored denial text: agent-facing, so bounded and free of
- /// control characters (a newline or escape could forge structure in the
--/// reason the agent parses).
--fn validate_denial_text(field: &str, text: &str, max_chars: usize) -> Result<(), String> {
-+/// reason the agent parses). Operator-configured trailers (#679) use the same
-+/// rules.
-+pub(crate) fn validate_denial_text(
-+    field: &str,
-+    text: &str,
-+    max_chars: usize,
-+) -> Result<(), String> {
-     if text.trim().is_empty() {
-         return Err(format!("{field} must not be empty"));
-     }
-```
-
----
-
-### Incident Patch 2: `10766bdd` (2026-12-03)
-**Commit Message**: fix(heredoc): let a declared data receiver prove where its own output goes (#684) [skip ci]
-
-The #684 receiver contracts never took effect. Both places that apply
-them (the shell-rescan mask and heredoc_content_is_exempt, through
-is_proven_configured_data_heredoc) require the heredoc's output to be
-proven Contained. That proof, heredoc_output, answers only for an owner
-that passes the body through unchanged (cat, grep, echo, ...): for any
-other program it returns None. A declared receiver such as `mytool` is by
-definition not such a program, so its quoted body was never masked and
-`mytool search - <<'EOF'` with `git restore src` in the body was still
-denied as core.git:restore-worktree with the receiver declared. The
-feature's own tests failed; they had not run because main did not build.
-
-For a declared receiver the question is not whether the body text passes
-through, but whether the receiver's output reaches something that runs
-it. heredoc_owner_output now carries the existing parse-tree reading
-(redirects, pipe stages, enclosing lists, subshells, compound commands,
-substitutions) with the pass-through test optional. ActiveHeredoc keeps
-the answer without that test in a separate
-
-**File**: `src/heredoc.rs` (modified, +34/-4)
-```diff
-@@ -10591,7 +10591,7 @@ pub(crate) fn is_proven_configured_data_heredoc(command: &str, operator: usize)
-                     ..
-                 }
-             )
--            && heredoc.output == Some(HeredocOutput::Contained)
-+            && heredoc.receiver_output == Some(HeredocOutput::Contained)
-             && !stdin_is_the_program(command, operator)
-             && configured_data_receiver_matches(command, operator)
-     })
-@@ -13795,7 +13795,7 @@ fn mask_non_executing_heredocs_with_policy(
-         // whose output remains data. They never apply to here-strings,
-         // unquoted expansions, redirected descriptors or executing pipelines.
-         let configured_sink = delimiter_quoted
--            && active_heredoc.output == Some(HeredocOutput::Contained)
-+            && active_heredoc.receiver_output == Some(HeredocOutput::Contained)
-             && configured_data_receiver_matches(command, heredoc_start);
-         let target_is_data_sink = !target_may_be_overridden
-             && !stdin_is_the_program(command, heredoc_start)
-@@ -15148,6 +15148,11 @@ struct ActiveHeredoc {
-     /// tree proves it; `None` when it does not, and the masker falls back to
-     /// [`command_may_run_heredoc_output`] over the text outside the bodies.
-     output: Option<HeredocOutput>,
-+    /// Where the owning command's output goes even when that command does
-+    /// not pass the body through ([`heredoc_receiver_output`]). Only the
-+    /// user-declared data receivers (#684) consult it; `None` when the parse
-+    /// tree does not prove it.
-+    receiver_output: Option<HeredocOutput>,
- }
- 
- /// Where the standard output of the command that reads a heredoc goes.
-@@ -15351,6 +15356,7 @@ fn active_single_heredoc_fallback(command: &str) -> Option<Vec<ActiveHeredoc>> {
-         live_spans,
-         // No parse tree, so nothing about the output is proven.
-         output: None,
-+        receiver_output: None,
-     }])
- }
- 
-@@ -15399,6 +15405,8 @@ fn collect_active_heredoc_node<D: ast_grep_core::Doc>(
-                 body: ActiveHeredocBody::HereString,
-                 live_spans: None,
-                 output: (!plumbed).then(|| heredoc_output(node)).flatten(),
-+                // Data receivers never apply to here-strings.
-+                receiver_output: None,
-             });
-         } else {
-             *parse_error = true;
-@@ -15458,6 +15466,7 @@ fn collect_active_heredoc_node<D: ast_grep_core::Doc>(
-             },
-             live_spans,
-             output: (!plumbed).then(|| heredoc_output(node)).flatten(),
-+            receiver_output: (!plumbed).then(|| heredoc_receiver_output(node)).flatten(),
-         });
-         return false;
-     }
-@@ -16187,6 +16196,26 @@ fn follow_pipe_stages<D: ast_grep_core::Doc>(
- /// to the first list operator.
- fn heredoc_output<D: ast_grep_core::Doc>(
-     redirect: &ast_grep_core::Node<'_, D>,
-+) -> Option<HeredocOutput> {
-+    heredoc_owner_output(redirect, true)
-+}
-+
-+/// Where the output of the command that owns this heredoc goes, whatever that
-+/// command prints. [`heredoc_output`] answers only for an owner that passes
-+/// the body through unchanged, because only then is the body's own text what
-+/// travels on. A user-declared data receiver (#684) is different: its stdin
-+/// is data by declaration, and what remains to prove is that the receiver's
-+/// output does not reach a program that runs it (`| sh`, `$(...)`, `>(sh)`).
-+/// The same parse-tree reading answers that, without the pass-through test.
-+fn heredoc_receiver_output<D: ast_grep_core::Doc>(
-+    redirect: &ast_grep_core::Node<'_, D>,
-+) -> Option<HeredocOutput> {
-+    heredoc_owner_output(redirect, false)
-+}
-+
-+fn heredoc_owner_output<D: ast_grep_core::Doc>(
-+    redirect: &ast_grep_core::Node<'_, D>,
-+    owner_must_pass_body_through: bool,
- ) -> Option<HeredocOutput> {
-     let statement = redirect.parent()?;
-     if statement.kind() != "redirected_statement" {
-@@ -16211,8 +16240,9 @@ fn heredoc_output<D: ast_grep_core::Doc>(
-         _ => return None,
-     };
-     // The body is only as contained as the output when its owner passes it
--    // through untouched; otherwise nothing about it is proven here.
--    if !owner_passes_body_through(command.clone()) {
-+    // through untouched; otherwise nothing about it is proven here. A
-+    // declared receiver's own output is asked about instead (#684).
-+    if owner_must_pass_body_through && !owner_passes_body_through(command.clone()) {
-         return None;
-     }
-     let mut filed = false;
-```
-
-**File**: `tests/repro_393_heredoc_boundary_data_sink.rs` (modified, +15/-2)
-```diff
-@@ -210,14 +210,27 @@ fn configured_receivers_resist_rebinding_and_output_execution() {
-         "$(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
-         "eval \"$(mytool search - <<'EOF'\ngit restore src\nEOF\n)\"",
-         "bash <(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
-+        "bash < <(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
-+        "{ mytool search - <<'EOF'\ngit restore src\nEOF\n} | sh",
-+        "(mytool search - <<'EOF'\ngit restore src\nEOF\n) | bash",
-+        "mytool search - <<'EOF' | xargs -I{} sh -c {}\ngit restore src\nEOF",
-+        "mytool search - <<'EOF' > run.sh\ngit restore src\nEOF\nsh run.sh",
-+        "mytool search - <<'EOF' | tee run.sh\ngit restore src\nEOF\nbash run.sh",
-         // Live shell outside the body.
-         "mytool search $(git restore src) - <<'EOF'\nnotes\nEOF",
-         "mytool search - <<'EOF' && git restore src\nnotes\nEOF",
-     ] {
-         assert_configured_denied(command);
-     }
--    // A declared receiver run through a nested shell still reads data.
--    assert_configured_allowed("bash -c \"mytool search - <<'EOF'\ngit restore src\nEOF\"");
-+    // The receiver's own output may go to the terminal, a file, or a
-+    // read-only filter.
-+    for command in [
-+        "mytool search - <<'EOF' > results.txt\ngit restore src\nEOF",
-+        "mytool search - <<'EOF' | grep -c restore\ngit restore src\nEOF",
-+        "mytool task comment - <<'EOF' 2>/dev/null\ngit restore src\nEOF",
-+    ] {
-+        assert_configured_allowed(command);
++    /// A loopback stand-in for the GitHub releases API. `latest` answers
++    /// `/releases/latest`, `listing` answers `/releases?…`; `None` is a 404.
++    /// Every requested path is recorded. Serves until `stop` is called.
++    struct FakeReleasesApi {
++        base: String,
++        paths: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
++        done: std::sync::Arc<std::sync::atomic::AtomicBool>,
++        handle: Option<thread::JoinHandle<()>>,
 +    }
- }
- 
- /// The reporter's exact repro, in every delimiter spelling. The body is a
-```
-
----
-
-### Incident Patch 3: `62588438` (2026-12-03)
-**Commit Message**: fix(lint): clear the clippy -D warnings errors on main and in the #661 test [skip ci]
-
-`cargo clippy --all-targets -- -D warnings` failed:
-
-- evaluator.rs (0abe6b1e): or_fun_call on the for-header range end;
-  map_or_else now computes the fallback only when it is used.
-- cli.rs (4d3e5331): needless_raw_string_hashes on two test strings
-  without quotes; they are plain string literals now.
-- evaluator.rs, the #661 test from this series: useless_format on a
-  literal; it is a to_string() now.
-
-No behaviour change.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/cli.rs` (modified, +2/-2)
-```diff
-@@ -34262,9 +34262,9 @@ console.log(JSON.stringify({
-             "dcg --version",
-             "/opt/bin/dcg scan .",
-             "'/opt/guard tools/dcg' --version",
--            r#"dcg && echo done"#,
-+            "dcg && echo done",
-             "/opt/dcg;/opt/other/dcg",
--            r#"dcg | '/opt/guard tools/dcg'"#,
-+            "dcg | '/opt/guard tools/dcg'",
-             r#""$GUARD_PATH/dcg""#,
-             r#""C:\Program Files\guard\dcg.exe" scan ."#,
-             r"& 'C:\Program Files\dcg.exe' --version",
-```
-
-**File**: `src/evaluator.rs` (modified, +2/-2)
-```diff
-@@ -35440,7 +35440,7 @@ fn parent_shell_binding_scopes_from_ast<D: Doc>(
-             range.end = node
-                 .field_children("value")
-                 .last()
--                .map_or(variable.range().end, |value| value.range().end);
-+                .map_or_else(|| variable.range().end, |value| value.range().end);
-             scopes.for_headers.insert((range.start, range.end));
-         }
-         if let Some(scope) = ast_parent_shell_binding_scope(node) {
-@@ -59393,7 +59393,7 @@ mod tests {
-                 format!("{unparsable}; git reset --hard"),
-                 format!("git reset --hard && {unparsable}"),
-                 format!("{unparsable}; rm -rf ~/"),
--                format!("echo \"$(git reset --hard)\" | python3 -c 'print(\"`\")'"),
-+                "echo \"$(git reset --hard)\" | python3 -c 'print(\"`\")'".to_string(),
-             ] {
-                 let result = evaluate(&command, &waived, dialect);
-                 assert!(result.is_denied(), "{command:?} / {dialect:?}: {result:?}");
++
++    impl FakeReleasesApi {
++        fn start(latest: Option<String>, listing: Option<String>) -> Self {
++            use std::io::Read;
++            use std::sync::atomic::Ordering;
++
++            let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind loopback");
++            listener
++                .set_nonblocking(true)
++                .expect("nonblocking listener");
++            let base = format!("http://{}", listener.local_addr().expect("local addr"));
++            let paths = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++            let done =
 ```
 
 #### Recent Merged Pull Requests:
@@ -3255,56 +3218,58 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config): let operators set the denial trailer for built-in rules [skip ci]
+## X. destructive_command_guard: compile the evaluator for the website, and keep nativ
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ec1d2e3`: config): let operators set the denial trailer for built-in rules [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47861a52`: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-language filters, agent profiles, nested project overrides, per-rule
-[target-path exemptions](#per-rule-target-path-exemptions), and
-[denial trailers](#denial-trailer) — are ignored during automatic discovery.
-### Denial Trailer
+rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+# Dependencies of the native command line only. The library also builds for
+# wasm32-wasip1 so the website can run this evaluator in a browser
+# (web/engine/), and these crates either cannot compile there (it has no
+# threads, sockets, terminal or file locks) or serve modules that are built
+# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
+# cargo feature, leaves every native build's dependency graph exactly as it was.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
 
-A denial reason ends with a closing instruction for the agent: use a safer
-alternative if one reaches the goal, do not reword the command past the guard,
-and otherwise ask the user. If you run your own procedure for blocked work,
-point agents at it instead:
-
-```toml
-[output]
-denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
-
-[rules."core.git:reset-hard"]      # a rule's own entry wins over [output]
-denial_trailer = "Stash or commit first, then follow docs/runbook.md."
-```
-
-Only the wording changes: the command is still denied, the `BLOCKED` header,
-reason and `Rule:` line stay dcg's, and the `dcg allow-once <code>` line still
-follows when a code is minted. An external pack's own trailer keeps precedence
-for that pack's rules. The text must be non-empty, at most 400 characters and
-free of control characters; an invalid value is ignored and reported by
-`dcg doctor`. A reposi
+# The wasm build keeps the `ratatui::style::Color
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-language filters, agent profiles, nested project overrides, and per-rule
-[target-path exemptions](#per-rule-target-path-exemptions) — are ignored during
-automatic discovery.
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
+rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ec1d2e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47861a52` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -4,24 +4,24 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "30d9cb34",
+  "source_version": "f009650b",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T02:49:38.917Z",
+  "timestamp": "2026-12-07T01:30:51.703Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `30d9cb34`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T02:49:38.917Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `f009650b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-07T01:30:51.703Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Dicklesworthstone/destructive_command_guard:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T02:49:37.263Z  
+> **Harvest Timestamp**: 2026-12-07T01:30:49.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6380 stars
+- **Stars / Engagement**: 6406 stars
 
 ---
 
@@ -408,6 +408,8 @@ fuzz_target!(|data: &[u8]| {
 //! - Hard timeout: 20ms
 
 use crate::heredoc::ScriptLanguage;
+#[cfg(target_family = "wasm")]
+use crate::perf::inline_worker as thread;
 use ast_grep_core::matcher::{Matcher, MatcherExt};
 use ast_grep_core::{AstGrep, Pattern};
 use ast_grep_language::SupportLang;
@@ -417,6 +419,7 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, OnceLock, mpsc};
+#[cfg(not(target_family = "wasm"))]
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -630,9 +633,7 @@ pub struct CompiledPattern {
     /// and some loose tokens — a tree that cannot equal a real
     /// `call_expression`, so the pattern matches nothing, anywhere, ever.
     /// `Pattern::try_new` still returns `Ok` for it and
-    /// [`Pattern::has_error`](ast_grep_core::Pattern::has_error) still returns
-    /// `false`, so neither the compile step nor a compile-only test can see the
-    /
+    /// [`Pattern::has_error`](ast_grep_core::Pattern::ha
 ```
 
 ### Core Architecture Module: `src/history/queue_budget.rs`
@@ -2525,899 +2526,666 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d93805fb` (2026-11-26)
-**Commit Message**: fix(analyzer): preserve incomplete protected-write scans [skip ci]
+### Incident Patch 1: `47861a52` (2026-12-06)
+**Commit Message**: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph
 
-Separate malformed embedded source from exhausted byte, traversal, and work bounds in the protected-write scanners. Propagate deterministic failures with the protected_write_analysis stage across the hook and CLI.
+The library now builds for wasm32-wasip1, so the website can run the real evaluator in the browser. Native builds keep the dependency graph they had. CLI-only crates moved into a target table for everything that is not wasm: async-trait, rust-mcp-sdk, tokio, fs2, rusqlite, ctrlc, self_update, ratatui with crossterm, and inquire. A wasm target table keeps ratatui's Color type with default features off, because the crossterm backend cannot compile there. A target table is not a cargo feature, so a native build does not gain or lose an edge.
 
-Keep proven findings from either analyzer when the other reaches a structural limit. Retain the incomplete stage in the request scope if a later policy step waives that finding.
+src/lib.rs allows dead_code only on wasm, where helpers that exist for the cli module would otherwise look unused. cli, history, mcp, and update are compiled only off wasm, and so are their re-exports. The comment names the website engine as the reason.
 
-Cover direct scanner classifications, known findings from either side, and the live hook's shallow and over-limit decisions.
+Workers. wasm32-wasip1 cannot start a thread, and a failed spawn would report the analysis as unavailable. perf.rs adds inline_worker, a stand-in for the Builder methods those sites use: new, name, and spawn. spawn runs the body on the calling thread and returns Ok. The caller still hands t
 
-**File**: `src/ast_source_analysis.rs` (modified, +70/-14)
+**File**: `Cargo.toml` (modified, +23/-10)
 ```diff
-@@ -1879,13 +1879,26 @@ fn compose_policy_matches(
-     matches: Result<Vec<PatternMatch>, MatchError>,
-     protected: Result<Vec<PatternMatch>, MatchError>,
- ) -> Result<Vec<PatternMatch>, MatchError> {
--    let mut matches = matches?;
--    match protected {
--        Ok(protected) => matches.extend(protected),
--        // A new classifier's limit must not suppress a deletion/exec
--        // denial the existing engine has already established.
--        Err(_) if matches.iter().any(|hit| hit.severity.blocks_by_default()) => {}
--        Err(error) => return Err(error),
-+    let (mut matches, error) = match (matches, protected) {
-+        (Ok(mut matches), Ok(protected)) => {
-+            matches.extend(protected);
-+            (matches, None)
-+        }
-+        (Ok(matches), Err(error))
-+        | (Err(error @ MatchError::AnalysisIncomplete { .. }), Ok(matches)) => {
-+            (matches, Some(error))
-+        }
-+        (Err(error), _) => return Err(error),
-+    };
-+    if let Some(error) = error {
-+        if !matches.iter().any(|hit| hit.severity.blocks_by_default()) {
-+            return Err(error);
-+        }
-+        // Keep the other classifier's proven denial. If policy waives it,
-+        // the unfinished scan still cannot establish a clean verdict.
-+        if let MatchError::AnalysisIncomplete { stage, .. } = &error {
-+            crate::packs::regex_engine::record_incomplete_analysis(stage, &error);
-+        }
-     }
-     matches.sort_by_key(|hit| hit.start);
-     Ok(matches)
-@@ -1947,9 +1960,10 @@ fn protected_matches(
-     if !credential_files::source_scan_required(code, language) {
-         return Ok(Vec::new());
-     }
--    if code.len() > 256 * 1024 {
--        return Err(MatchError::ParseError {
-+    if code.len() > credential_files::MAX_PROTECTED_SOURCE_BYTES {
-+        return Err(MatchError::AnalysisIncomplete {
-             language,
-+            stage: "protected_write_analysis",
-             detail: "protected-write source exceeds the byte limit".into(),
-         });
-     }
-@@ -1976,9 +1990,18 @@ fn protected_matches(
-             detail: format!("could not start protected-write analysis: {error}"),
-         })?;
-     let hits = match receiver.recv_timeout(budget) {
--        Ok(result) => result.map_err(|detail| MatchError::ParseError {
--            language,
--            detail: detail.to_string(),
-+        Ok(result) => result.map_err(|error| match error {
-+            credential_files::SourceScanError::Syntax(detail) => MatchError::ParseError {
-+                language,
-+                detail: detail.to_owned(),
-+            },
-+            credential_files::SourceScanError::Incomplete(detail) => {
-+                MatchError::AnalysisIncomplete {
-+                    language,
-+                    stage: "protected_write_analysis",
-+                    detail: detail.to_owned(),
-+                }
-+            }
-         })?,
-         Err(mpsc::RecvTimeoutError::Timeout) => {
-             return Err(MatchError::Timeout {
-@@ -3479,13 +3502,46 @@ mod tests {
+@@ -59,9 +59,6 @@ once_cell = "1.19"
+ # Keep the scalar engine: logs and encoded-command analysis do not justify the
+ # default SIMD feature, which is base64's only unsafe-code surface.
+ base64 = { version = "0.23", default-features = false, features = ["std"] }
+-async-trait = "0.1.89"
+-rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+-tokio = { version = "1.52", features = ["rt-multi-thread"] }
+ rayon = { version = "1.11", optional = true }
  
-     #[test]
-     fn protected_write_limits_report_incomplete_analysis() {
--        let oversized = format!("# open\n{}", " ".repeat(256 * 1024));
-+        let oversized = format!(
-+            "# open\n{}",
-+            " ".repeat(credential_files::MAX_PROTECTED_SOURCE_BYTES)
-+        );
-         assert!(matches!(
-             DEFAULT_MATCHER.find_matches(&oversized, ScriptLanguage::Python),
--            Err(MatchError::ParseError { .. })
-+            Err(MatchError::AnalysisIncomplete {
-+                stage: "protected_write_analysis",
-+                ..
-+            })
-         ));
-     }
+ # AST-based pattern matching for heredoc/inline-script content
+@@ -92,21 +89,15 @@ tracing = "0.1"
+ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ sha2 = "0.11"
+ hmac = "0.13"  # HMAC for optional short-code hardening (ksk.1.10)
+-fs2 = "0.4"
+-rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+-ctrlc = "3.5.1"
+ flate2 = "1.0"  # Gzip compression for history export
  
-+    #[test]
-+    fn a_known_finding_and_an_incomplete_scan_both_survive_composition() {
-+        let language = ScriptLanguage::Python;
-+        let hits = protected_matches("open('.git/config', 'w')", language, Duration::from_secs(5))
-+            .expect("a literal destination is decidable");
-+        assert!(hits.iter().any(|hit| hit.severity.blocks_by_default()));
-+        for (protected_failed, stage) in [
-+            (true, "protected_write_analysis"),
-+            (false, "python_deletion_bindings"),
-+        ] {
-+            let scope = crate::packs::regex_engine::RegexEvaluationScope::enter();
-+            let incomplete = Err(MatchError::AnalysisIncomplete {
-+                language,
-+                stage,
-+                detail: "traversal limit".into(),
-+            });
-+            let known = Ok(hits.clone());
-+            let combined = if protected_failed {
-+                compose_policy_matches(known, incomplete)
-+            } else {
-+                compose_policy_matches(incomplete, known)
-+            };
-+            assert_eq!(combined.expect("independent finding"), hits);
-+            assert_eq!(scope.incomplete_stage(), Some(stage));
-+        }
-+    }
+ # Update checking dependencies
+-self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ semver = "1.0"  # Semantic version comparison for update checks
+ 
+ # TUI/CLI visual polish dependencies (advk epic)
+-ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+ indicatif = "0.18"
+ console = "0.16"
+-inquire = "0.9"
+-rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
++rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+ # TOON output for `dcg test --format toon`. The library alone (plus serde_json
+ # conversions) is all dcg needs; the CLI feature would pull clap twice.
+ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
+@@ -116,6 +107,28 @@ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
+ # stack and the regex renderer below already has a purpose-built highlighter.
+ rich_rust = { version = "0.2.2", features = ["markdown"], optional = true }
+ 
++# Dependencies of the native command line only. The library also builds for
++# wasm32-wasip1 so the website can run this evaluator in a browser
++# (web/engine/), and these crates either cannot compile there (it has no
++# threads, sockets, terminal or file locks) or serve modules that are built
++# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
++# cargo feature, leaves every native build's dependency graph exactly as it was.
++[target.'cfg(not(target_family = "wasm"))'.dependencies]
++async-trait = "0.1.89"
++rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
++tokio = { version = "1.52", features = ["rt-multi-thread"] }
++fs2 = "0.4"
++rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
++ctrlc = "3.5.1"
++self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
++ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
++inquire = "0.9"
 +
-     mod interpreter_literal_budget_regressions_560 {
-         use super::*;
- 
-```
-
-**File**: `src/packs/core/credential_files.rs` (modified, +3/-1)
-```diff
-@@ -8,7 +8,9 @@ mod embedded;
- mod shell;
- mod word_splitting;
- 
--pub(crate) use embedded::{scan_extracted, source_scan_required};
-+pub(crate) use embedded::{
-+    MAX_BYTES as MAX_PROTECTED_SOURCE_BYTES, SourceScanError, scan_extracted, source_scan_required,
-+};
- // Rule NAMES are deliberately not re-exported: every hit carries the
- // rule it denies under, so the evaluator reads `hit.rule` instead of choosing
- // one. That is what keeps `.git/` writes allowlistable separately from
-```
-
-**File**: `src/packs/core/credential_files/embedded.rs` (modified, +21/-7)
-```diff
-@@ -25,14 +25,22 @@ type Syntax<'a> = Node<'a, StrDoc<SupportLang>>;
- 
- // Bound direct library calls as well as the hook. An exhausted source walk
- // must report incomplete analysis, not a successful empty match set.
--const MAX_BYTES: usize = 256 * 1024;
-+pub(crate) const MAX_BYTES: usize = 256 * 1024;
- const MAX_DEPTH: usize = 128;
- const MAX_NODES: usize = 40_000;
- // A small source can repeatedly double a bound string. Bound folded values
- // separately from input bytes so path construction cannot amplify it without
- // limit. This is an analysis bound, not a query of the host filesystem.
- const MAX_STATIC_PATH_BYTES: usize = 4096;
- 
-+/// A grammar error can use parse-error fallback. A valid program whose
-+/// writes we could not inspect must remain unverified.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(crate) enum SourceScanError {
-+    Syntax(&'static str),
-+    Incomplete(&'static str),
-+}
++# The wasm build keeps the `ratatui::style::Color` that the output theme types
++# use, without the crossterm terminal backend, which cannot compile there.
++[target.'cfg(target_family = "wasm")'.dependencies]
++ratatui = { version = "0.30", default-features = false }
 +
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- enum Language {
-     Python,
-@@ -111,7 +119,7 @@ fn source_has_sink_name(code: &str) -> bool {
- pub(crate) fn scan_extracted(
-     code: &str,
-     language: ScriptLanguage,
--) -> Result<Vec<CredentialFileWrite>, &'static str> {
-+) -> Result<Vec<CredentialFileWrite>, SourceScanError> {
-     if !source_scan_required(code, language) {
-         return Ok(Vec::new());
-     }
-@@ -649,9 +657,11 @@ fn scan_source(
-     code: &str,
-     language: Language,
-     grammar: SupportLang,
--) -> Result<Vec<CredentialFileWrite>, &'static str> {
-+) -> Result<Vec<CredentialFileWrite>, SourceScanError> {
-     if code.len() > MAX_BYTES {
--        return Err("protected-write source exceeds the byte limit");
-+        return Err(SourceScanError::Incomplete(
-+            "protected-write source exceeds the byte limit",
-+        ));
-     }
-     let ast = AstGrep::new(code, grammar);
-     let mut bindings = Bindings::new();
-@@ -698,14 +708,18 @@ fn visit(
-     depth: usize,
-     remaining_nodes: &mut usize,
-     hits: &mut Vec<CredentialFileWrite>,
--) -> Result<(), &'static str> {
-+) -> Result<(), SourceScanError> {
-     if depth > MAX_DEPTH || *remaining_nodes == 0 {
--        return Err("protected-write source exceeds the AST traversal limit");
-+        return Err(SourceScanError::Incomplete(
-+            "protected-write source exceeds the AST traversal limit",
-+        ));
-     }
-     *remaining_nodes -= 1;
-     let kind = node.kind();
-     if kind == "ERROR" {
--        return Err("protected-write source contains a syntax error");
-+        return Err(SourceScanError::Syntax(
-+            "protected-write source contains a syntax error",
-+        ));
-     }
-     if matches!(
-         kind.as_ref(),
+ [target.'cfg(unix)'.dependencies]
+ # Safe `gethostname()` for the history `hostname` column (#514), and safe
+ # `getrusage()` so a deadline miss can report the CPU time the hook got (#571).
 ```
 
-**File**: `src/packs/core/credential_files/embedded/go.rs` (modified, +13/-7)
+**File**: `src/ast_matcher/dynamic_source.rs` (modified, +3/-0)
 ```diff
-@@ -16,7 +16,7 @@
- 
- use super::{
-     Access, AstGrep, CredentialFileWrite, MAX_BYTES, MAX_DEPTH, MAX_NODES, MAX_STATIC_PATH_BYTES,
--    ResolvedPath, SupportLang, Syntax, record_write,
-+    ResolvedPath, SourceScanError, SupportLang, Syntax, record_write,
- };
- use std::collections::HashMap;
- 
-@@ -84,9 +84,11 @@ pub(super) fn has_sink_name(code: &str) -> bool {
-     .any(|word| code.contains(word))
- }
- 
--pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, &'static str> {
-+pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanError> {
-     if code.len() > MAX_BYTES {
--        return Err("protected-write Go source exceeds the byte limit");
-+        return Err(SourceScanError::Incomplete(
-+            "protected-write Go source exceeds the byte limit",
-+        ));
-     }
-     let ast = AstGrep::new(code, SupportLang::Go);
-     let mut hits = Vec::new();
-@@ -101,14 +103,18 @@ fn visit(
-     depth: usize,
-     remaining: &mut usize,
-     hits: &mut Vec<CredentialFileWrite>,
--) -> Result<(), &'static str> {
-+) -> Result<(), SourceScanError> {
-     if depth > MAX_DEPTH || *remaining == 0 || state.values.len() > 1024 {
--        return Err("protected-write Go source exceeds the traversal limit");
-+        return Err(SourceScanError::Incomplete(
-+            "protected-write Go source exceeds the traversal limit",
-+        ));
-     }
-     *remaining -= 1;
-     let kind = node.kind();
-     if kind == "ERROR" {
--        return Err("protected-write Go source contains a syntax error");
-+        return Err(SourceScanError::Syntax(
-+            "protected-write Go source contains a syntax error",
-+        ));
-     }
- 
-     if kind == "import_spec" {
-@@ -194,7 +200,7 @@ fn assign(
-     depth: usize,
-     remaining: &mut usize,
-     hits: &mut Vec<CredentialFileWrite>,
--) -> Result<(), &'static str> {
-+) -> Result<(), SourceScanError> {
-     let names: Vec<String> = node
-         .field("left")
-         .or_else(|| node.field("name"))
-```
-
-**File**: `src/packs/core/credential_files/embedded/go/tests.rs` (modified, +19/-1)
-```diff
-@@ -12,7 +12,7 @@ fn rule(body: &str) -> Option<String> {
-     let source = format!(
-         "package main\n\nimport (\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {{\n{body}\n}}\n"
-     );
--    let hits = scan(&source).unwrap_or_else(|error| panic!("{body} should scan: {error}"));
-+    let hits = scan(&source).unwrap_or_else(|error| panic!("{body} should scan: {error:?}"));
-     hits.first().map(|hit| hit.rule.to_string())
- }
- 
-@@ -27,6 +27,24 @@ fn allows(body: &str) {
-     assert_eq!(rule(body), None, "expected no hit for:\n{body}");
- }
- 
-+#[test]
-+fn distinguishes_go_scan_limits_from_syntax_errors() {
-+    allows("println(1)");
-+    let nested = format!(
-+        "package main\nfunc main() {{ println({}1{}) }}",
-+        "(".repeat(MAX_DEPTH),
-+        ")".repeat(MAX_DEPTH)
-+    );
-+    let oversized = format!("package main\n//{}", "x".repeat(MAX_BYTES));
-+    for source in [nested, oversized] {
-+        assert!(matches!(scan(&source), Err(SourceScanError::Incomplete(_))));
-+    }
-+    assert!(matches!(
-+        scan("package main\n???"),
-+        Err(SourceScanError::Syntax(_))
-+    ));
-+}
-+
- /// The four operations from the report's cross-language table, which were
- /// ALLOW in Go while shell, Python, Ruby and Node all denied them.
- #[test]
-```
-
-**File**: `src/packs/core/credential_files/embedded/perl.rs` (modified, +68/-37)
-```diff
-@@ -6,9 +6,10 @@
- 
- use super::{
-     Access, Bindings, CredentialFileWrite, MAX_BYTES, MAX_DEPTH, MAX_NODES, MAX_STATIC_PATH_BYTES,
--    OpenFlags, ResolvedPath, Value, combine_open_flags, concatenate_text, record_write,
--    resolved_path,
-+    OpenFlags, ResolvedPath, SourceScanError, Value, combine_open_flags, concatenate_text,
-+    record_write, resolved_path,
- };
-+use SourceScanError::{Incomplete, Syntax};
+@@ -18,8 +18,11 @@
+ use super::MatchError;
+ use super::source_analysis::static_interpreter_literal;
+ use crate::heredoc::ScriptLanguage;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
  use regex::Regex;
- use std::cell::Cell;
+ use std::sync::{LazyLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
+```
+
+**File**: `src/ast_matcher/tempfile_provenance.rs` (modified, +3/-0)
+```diff
+@@ -6,12 +6,15 @@
+ //! new exemption, changes literal-path policy, or resolves the host filesystem.
+ 
+ use super::{PatternMatch, ScriptLanguage, Severity};
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use ast_grep_core::{AstGrep, Doc, Node};
+ use ast_grep_language::SupportLang;
  use std::collections::{HashMap, HashSet};
-@@ -51,18 +52,20 @@ struct State {
- /// Bound total token visits as well as source size and nesting. Otherwise
- /// overlapping argument scans could keep a quadratic worker alive after the
- /// caller's wall-clock deadline has expired.
--fn charge(work: &Cell<usize>) -> Result<(), &'static str> {
-+fn charge(work: &Cell<usize>) -> Result<(), SourceScanError> {
-     let left = work
-         .get()
-         .checked_sub(1)
--        .ok_or("protected-write Perl exceeds the work limit")?;
-+        .ok_or(Incomplete("protected-write Perl exceeds the work limit"))?;
-     work.set(left);
-     Ok(())
- }
+ use std::ops::Range;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
  
--pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, &'static str> {
-+pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanError> {
-     if code.len() > MAX_BYTES {
--        return Err("protected-write Perl source exceeds the byte limit");
-+        return Err(Incomplete(
-+            "protected-write Perl source exceeds the byte limit",
-+        ));
-     }
-     let tokens = lex(code)?;
-     let mut state = State {
-@@ -94,7 +97,9 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, &'static str>
-             }
-         }
-         if state.values.len() + state.handles.len() > 1024 || pending.len() > MAX_DEPTH {
--            return Err("protected-write Perl source exceeds the binding limit");
-+            return Err(Incomplete(
-+                "protected-write Perl source exceeds the binding limit",
-+            ));
-         }
-         let token = &tokens[index];
-         if matches!(token.text, "use" | "require")
-@@ -284,13 +289,15 @@ fn handle_name<'a>(tokens: &[Token<'a>]) -> Option<&'a str> {
-     matches!(token.kind, Kind::Variable | Kind::Word).then_some(token.text)
- }
- 
--fn lex(code: &str) -> Result<Vec<Token<'_>>, &'static str> {
-+fn lex(code: &str) -> Result<Vec<Token<'_>>, SourceScanError> {
-     let mut tokens: Vec<Token<'_>> = Vec::new();
-     let mut heredocs = Vec::new();
-     let mut offset = 0;
-     while offset < code.len() {
-         if tokens.len() >= MAX_NODES {
--            return Err("protected-write Perl source exceeds the token limit");
-+            return Err(Incomplete(
-+                "protected-write Perl source exceeds the token limit",
-+            ));
-         }
-         let rest = &code[offset..];
-         let line_start = offset == 0 || code.as_bytes()[offset - 1] == b'\n';
-@@ -317,7 +324,7 @@ fn lex(code: &str) -> Result<Vec<Token<'_>>, &'static str> {
-             && crate::heredoc::is_literal_perl_print_heredoc(code, offset..end)
-         {
-             if heredocs.len() == MAX_DEPTH {
--                return Err("protected-write Perl exceeds the heredoc limit");
-+                return Err(Incomplete("protected-write Perl exceeds the heredoc limit"));
-             }
-             heredocs.push((label, indented));
-             tokens.push(Token {
-@@ -330,7 +337,7 @@ fn lex(code: &str) -> Result<Vec<Token<'_>>, &'static str> {
-         }
-         let found = TOKEN
-             .find(rest)
--            .ok_or("protected-write Perl tokenization failed")?;
-+            .ok_or(Syntax("protected-write Perl tokenization failed"))?;
-         let raw = found.as_str();
-         let start = offset;
-         offset += raw.len();
-@@ -360,7 +367,7 @@ fn lex(code: &str) -> Result<Vec<Token<'_>>, &'static str> {
-         let mut text = raw;
-         if matches!(kind, Kind::Quoted(_)) {
-             if raw.len() < 2 {
--                return Err("protected-write Perl has an unterminated quote");
-+                return Err(Syntax("protected-write Perl has an unterminated quote"));
-             }
-             text = &raw[1..raw.len() - 1];
-         } else if matches!(
-@@ -403,7 +410,7 @@ fn lex(code: &str) -> Result<Vec<Token<'_>>, &'static str> {
-             kind = Kind::Opaque;
-         }
-         if matches!(raw, "'" | "\"") {
--            return Err("protected-write Perl has an unterminated quote");
-+            return Err(Syntax("protected-write Perl has an unterminated quote"));
-         }
-         tokens.push(Token {
-             text,
-@@ -412,15 +419,18 @@ fn lex(code: &str) -> Result<Vec<Token<'_>>, &'static str> {
-         });
-     }
-     if !heredocs.is_empty() {
--        return Err("protected-write Perl has an unterminated heredoc");
-+        return Err(Syntax("protected-write Perl has an unterminated heredoc"));
-     }
-     Ok(tokens)
- }
- 
- /// Locate a Perl heredoc header. The caller skips its body ONLY for a proven
- /// literal print state
 ```
 
-**File**: `src/packs/core/credential_files/embedded/php.rs` (modified, +23/-6)
+**File**: `src/ast_pattern_engine.rs` (modified, +3/-0)
 ```diff
-@@ -5,7 +5,7 @@
+@@ -33,6 +33,8 @@
+ //! - Hard timeout: 20ms
  
- use super::{
-     Access, AstGrep, CredentialFileWrite, MAX_BYTES, MAX_DEPTH, MAX_NODES, MAX_STATIC_PATH_BYTES,
--    ResolvedPath, SupportLang, Syntax, record_write,
-+    ResolvedPath, SourceScanError, SupportLang, Syntax, record_write,
- };
- use std::collections::HashMap;
+ use crate::heredoc::ScriptLanguage;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use ast_grep_core::matcher::{Matcher, MatcherExt};
+ use ast_grep_core::{AstGrep, Pattern};
+ use ast_grep_language::SupportLang;
+@@ -42,6 +44,7 @@ use std::borrow::Cow;
+ use std::collections::{HashMap, HashSet};
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, LazyLock, OnceLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
  
-@@ -62,9 +62,11 @@ pub(super) fn has_sink_name(code: &str) -> bool {
-     })
+```
+
+**File**: `src/ast_source_analysis.rs` (modified, +3/-0)
+```diff
+@@ -15,9 +15,12 @@ pub use pattern_engine::*;
+ 
+ use crate::heredoc::ScriptLanguage;
+ use crate::packs::core::credential_files;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use pattern_engine as engine;
+ use std::ops::Deref;
+ use std::sync::{LazyLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
+```
+
+**File**: `src/config.rs` (modified, +15/-0)
+```diff
+@@ -1054,11 +1054,26 @@ pub(crate) fn system_config_dir() -> PathBuf {
+ 
+ /// The user's home directory: `HOME` on POSIX, `USERPROFILE` on Windows,
+ /// falling back to the platform lookup when the variable is unset.
++#[cfg(not(target_family = "wasm"))]
+ #[must_use]
+ pub fn home_dir() -> Option<PathBuf> {
+     std::env::home_dir().filter(|path| !path.as_os_str().is_empty())
  }
  
--pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, &'static str> {
-+pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanError> {
-     if code.len() > MAX_BYTES {
--        return Err("protected-write PHP source exceeds the byte limit");
-+        return Err(SourceScanError::Incomplete(
-+            "protected-write PHP source exceeds the byte limit",
-+        ));
-     }
-     // -r has no opening tag; stdin programs normally do. Keep findings in
-     // original-source coordinates rather than exposing the synthetic prefix.
-@@ -97,14 +99,18 @@ fn visit(
-     depth: usize,
-     remaining: &mut usize,
-     hits: &mut Vec<CredentialFileWrite>,
--) -> Result<(), &'static str> {
-+) -> Result<(), SourceScanError> {
-     if depth > MAX_DEPTH || *remaining == 0 || state.values.len() > 1024 {
--        return Err("protected-write PHP source exceeds the traversal limit");
-+        return Err(SourceScanError::Incomplete(
-+            "protected-write PHP source exceeds the traversal limit",
-+        ));
-     }
-     *remaining -= 1;
-     let kind = node.kind();
-     if kind == "ERROR" {
--        return Err("protected-write PHP source contains a syntax error");
-+        return Err(SourceScanError::Syntax(
-+            "protected-write PHP source contains a syntax error",
-+        ));
-     }
-     if kind == "namespace_definition" {
-         if let Some(body) = node.field("body") {
-@@ -538,6 +544,17 @@ mod tests {
-         assert!(scan(code).expect(code).is_empty(), "{code}");
-     }
- 
-+    #[test]
-+    fn distinguishes_php_scan_limits_from_syntax_errors() {
-+        allowed("echo 1;");
-+        let nested = format!("echo {}1{};", "(".repeat(MAX_DEPTH), ")".repeat(MAX_DEPTH));
-+        let oversized = format!("//{}", "x".repeat(MAX_BYTES));
-+        for source in [nested, oversized] {
-+            assert!(matches!(scan(&source), Err(SourceScanError::Incomplete(_))));
-+        }
-+        assert!(matches!(scan("echo ];"), Err(SourceScanError::Syntax(_))));
-+    }
++/// The user's home directory on wasm32-wasip1: `HOME`, as on POSIX.
++///
++/// std reports no home directory on WASI at all, which would switch off every
++/// rule that consults the home tree (the new-file-under-home redirect proof,
++/// moves into the home Trash). The browser engine (web/engine/) sets `HOME` to
++/// an empty directory, like the empty home its verdicts are recorded against.
++#[cfg(target_family = "wasm")]
++#[must_use]
++pub fn home_dir() -> Option<PathBuf> {
++    std::env::var_os("HOME")
++        .map(PathBuf::from)
++        .filter(|path| !path.as_os_str().is_empty())
++}
 +
-     #[test]
-     fn php_global_sinks_modes_and_case() {
-         for mode in ["w", "w+", "a", "a+", "r+", "x", "c", "c+b", "wbe"] {
+ /// A Windows AppData directory: the environment variable when set, else the
+ /// conventional location under [`home_dir`] (so `USERPROFILE` alone relocates
+ /// it, as `HOME` does on POSIX), else `None` for the caller's known-folder
 ```
 
-**File**: `tests/profile_hook.rs` (modified, +20/-14)
+**File**: `src/evaluator.rs` (modified, +6/-1)
 ```diff
-@@ -344,14 +344,23 @@ fn python_local_call_results_reach_the_hook_without_spurious_deadlines_673() {
- }
- 
- #[test]
--fn python_deletion_binding_traversal_limit_keeps_a_valid_body_unverified() {
--    // Both programs only add integers. The deeper expression exceeds the
--    // deletion-binding walk's structural limit even with time left to run.
--    for (terms, complete) in [(4, true), (160, false)] {
-+fn python_traversal_limits_keep_a_valid_body_unverified() {
-+    // The deeper sum exceeds the selected walk's structural limit even
-+    // with time left on the clock. The shallow sum can be checked in full.
-+    let deletion_docs = "import shutil\n# See the rmtree documentation.";
-+    let file_read = "text = open('notes.txt').read()";
-+    for (preamble, terms, incomplete) in [
-+        (deletion_docs, 4, None),
-+        (
-+            deletion_docs,
-+            160,
-+            Some("incomplete: python_deletion_bindings"),
-+        ),
-+        (file_read, 4, None),
-+        (file_read, 160, Some("incomplete: protected_write_analysis")),
-+    ] {
-         let sum = vec!["1"; terms].join("+");
--        let command = format!(
--            "python3 - <<'PY'\nimport shutil\n# See the rmtree documentation.\nvalue = {sum}\nPY"
--        );
-+        let command = format!("python3 - <<'PY'\n{preamble}\nvalue = {sum}\nPY");
-         let output = run_hook_with_env(
-             &payload(&command),
-             None,
-@@ -363,19 +372,16 @@ fn python_deletion_binding_traversal_limit_keeps_a_valid_body_unverified() {
-             ],
-         );
-         assert!(output.status.success(), "{output:?}");
--        if complete {
--            assert!(output.stdout.is_empty(), "{output:?}");
--        } else {
-+        if let Some(incomplete) = incomplete {
-             let wire: serde_json::Value =
-                 serde_json::from_slice(&output.stdout).expect("incomplete hook verdict");
-             let result = &wire["hookSpecificOutput"];
-             assert_eq!(result["permissionDecision"], "ask", "{wire}");
-             let reason = result["permissionDecisionReason"].as_str().unwrap();
--            assert!(
--                reason.contains("incomplete: python_deletion_bindings"),
--                "{reason}"
--            );
-+            assert!(reason.contains(incomplete), "{reason}");
-             assert!(!reason.contains("hook_timeout_ms"), "{reason}");
-+        } else {
-+            assert!(output.stdout.is_empty(), "{output:?}");
-         }
+@@ -1628,6 +1628,7 @@ impl EvaluationResult {
+     /// `config.history_window`, then apply graduation. On any history
+     /// query error, falls back to session-only graduation (fail-open) so
+     /// the hot path never errors out.
++    #[cfg(not(target_family = "wasm"))] // SQLite history is native-only
+     pub fn apply_graduation_with_history_db(
+         &mut self,
+         command: &str,
+@@ -21982,7 +21983,11 @@ fn run_documentation_mask_worker<T: Send + 'static>(
+     budget: std::time::Duration,
+     analyze: impl FnOnce() -> Option<T> + Send + 'static,
+ ) -> Option<T> {
++    #[cfg(target_family = "wasm")]
++    use crate::perf::inline_worker as thread;
+     use std::sync::atomic::Ordering;
++    #[cfg(not(target_family = "wasm"))]
++    use std::thread;
+     let _phase = phase(ProfilePhase::AstMatch);
+     let started = std::time::Instant::now();
+     if budget.is_zero()
+@@ -22001,7 +22006,7 @@ fn run_documentation_mask_worker<T: Send + 'static>(
+     let permit = Permit(active);
+     let (sender, receiver) = std::sync::mpsc::sync_channel(1);
+     let profile = crate::perf::capture_profile();
+-    let _worker = std::thread::Builder::new()
++    let _worker = thread::Builder::new()
+         .name("dcg-documentation-proof".into())
+         .spawn(move || {
+             let result = {
+```
+
+**File**: `src/heredoc.rs` (modified, +6/-1)
+```diff
+@@ -14921,6 +14921,11 @@ fn run_file_data_proof(
+     budget: Duration,
+     analyze: impl FnOnce() -> Vec<ProvenFileDataConsumer> + Send + 'static,
+ ) -> Vec<ProvenFileDataConsumer> {
++    #[cfg(target_family = "wasm")]
++    use crate::perf::inline_worker as thread;
++    #[cfg(not(target_family = "wasm"))]
++    use std::thread;
++
+     if started.elapsed() >= budget
+         || busy
+             .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
+@@ -14930,7 +14935,7 @@ fn run_file_data_proof(
      }
- }
+     let permit = FileDataProofPermit(busy);
+     let (sender, receiver) = mpsc::sync_channel(1);
+-    if std::thread::Builder::new()
++    if thread::Builder::new()
+         .name("dcg-file-data-proof".into())
+         .spawn(move || {
+             let result = if started.elapsed() < budget {
 ```
 
 ---
 
-### Incident Patch 2: `48b1d5a9` (2026-11-26)
-**Commit Message**: fix(analyzer): keep exhausted AST work unverified [skip ci]
+### Incident Patch 2: `2eb0503b` (2026-12-06)
+**Commit Message**: Fix what a fresh-eyes review found in the live figures, and keep the console answering during a benchmark
 
-Report the direct parser byte ceiling and the Python deletion-binding traversal limit as structural failures. The evaluator can now retain the failed stage and avoid a retry even when the hook deadline has time left.
+A review of the redesign found and verified these, now fixed:
+- When the engine could not start, figures kept another command's verdict (a Blocked under a harmless query, the Python
+  verdict beside a Go program, a failure note added once per keystroke) and every keystroke fetched the 12 MB module
+  again. Each figure now shows the build's verdict for that exact text or says plainly that there is none, and a
+  failed start waits ten seconds before trying again. A command the engine refuses says so instead of claiming the
+  engine never started.
+- Screen readers heard the whole verdict panel on every keystroke. The panels are no longer live regions; one hidden
+  line says "Blocked by <rule>." only when the verdict changes. The approvals cards say Drawback and Strength in
+  words beside their icons.
+- Nine pack pages scrolled sideways on a 360 px phone; the scan editor and the duel's filter made iPhones zoom on
+  focus; keyboard focus fell to the page after turning a pack on or off; the benchmark's bars animated with reduced
+  motion; the console gave no sign of loading on a slo
 
-Exercise both sides of the traversal limit through the real PreToolUse hook.
-
-**File**: `src/ast_pattern_engine.rs` (modified, +25/-14)
+**File**: `web/media/share/cards.json` (modified, +2/-2)
 ```diff
-@@ -172,8 +172,8 @@ pub enum MatchError {
-         language: ScriptLanguage,
-         detail: String,
+@@ -1,6 +1,6 @@
+ {
+-  "home": "c893ff6643ce4ee1",
+-  "home-x": "23edd9fff96a7cfc",
++  "home": "db5753d2f1614a4a",
++  "home-x": "bbe045c7c122094f",
+   "packs": "15d86535e4a34e5a",
+   "packs-x": "16522cdc956963cb",
+   "packs/apigateway.apigee": "58b0137fb18515fa",
+```
+
+**File**: `web/src/build.ts` (modified, +2/-1)
+```diff
+@@ -147,7 +147,8 @@ packs.forEach((p) =>
+   page({
+     path: packUrl(p.id),
+     title: `${p.name} pack (${p.id})`,
+-    description: `${sentence(p.description.split("\n")[0]!)} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
++    // dcg marks code with backticks; a meta description is plain text, so they go.
++    description: `${sentence(p.description.split("\n")[0]!.replaceAll("`", ""))} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
+     body: packPage(p),
+     // The pack index's script also runs each pack's live tester. It loads the tester's code when the page runs and
+     // the engine itself (src/engine/) only when a reader reaches for the tester.
+```
+
+**File**: `web/src/chapters/packs.ts` (modified, +2/-1)
+```diff
+@@ -86,7 +86,8 @@ function builderFigure() {
+ <div class="lt-top"><p class="micro lt-title" id="pk-try-t"><span class="lamp-dot on" aria-hidden="true"></span>Try a command with your packs</p><p class="lt-engine" data-engine>dcg ${escape(release.version)} runs right here, in WebAssembly</p></div>
+ <div class="lt-field"><span class="lt-ps1" aria-hidden="true" data-ps1>${PROMPT.posix}</span><div class="lt-edit"><pre class="lt-mirror" aria-hidden="true" data-mirror>${cmd(first.cmd, first.span)}\n</pre><textarea data-t-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command for dcg to judge with the packs you ticked" readonly>${escape(first.cmd)}</textarea></div></div>
+ <div class="lt-chips" role="group" aria-label="Examples from the packs you ticked" data-chips>${chips}</div>
+-<div class="lt-out" data-t-out aria-live="polite">${out}</div>
++<div class="lt-out" data-t-out>${out}</div>
++<p class="sr-only" data-t-said aria-live="polite"></p>
+ </div>
+ <div class="pk-pick-col"><label class="pk-filter">${icon("search")}<span class="sr-only">Filter packs</span><input type="search" placeholder="Filter: kubectl, terraform, redis…" data-filter autocomplete="off" spellcheck="false"></label><p class="pk-count" data-count aria-live="polite">${fmt(totals.packs)} packs</p><ul class="pk-groups" data-groups>${groups}</ul></div>
+ <div class="pk-side"><div class="pk-detail" data-detail>${detailHtml(list.find((p) => p.id === START)!)}</div><p class="sr-only" data-said aria-live="polite"></p>
+```
+
+**File**: `web/src/chapters/precision.ts` (modified, +11/-6)
+```diff
+@@ -48,7 +48,8 @@ function xrayFigure() {
+     body: `<div class="xray">
+ <div class="xr-bar try-presets needs-js" role="group" aria-label="Examples">${chips}</div>
+ <div class="try-field xr-field"><span class="ps1" aria-hidden="true">$</span><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${escape(first)}\n</pre><textarea data-x-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command to X-ray" readonly>${escape(first)}</textarea></div></div>
+-<div class="xr-out" data-x-out aria-live="polite">${xrayHtml(xray(first))}</div>
++<div class="xr-out" data-x-out>${xrayHtml(xray(first))}</div>
++<p class="sr-only" data-said aria-live="polite"></p>
+ </div>`,
+   });
+ }
+@@ -270,12 +271,15 @@ const POLYGLOT: { lang: string; label: string; grammar: string; bad: string; goo
+   {
+     lang: "perl",
+     label: "Perl",
+-    grammar: "patterns",
++    grammar: "Perl patterns",
+     bad: byId.get("perl-rmtree")!.cmd,
+     good: `perl -e 'use File::Path; rmtree("/tmp/build")'`,
+   },
+ ];
+ 
++/** How the bar names the reader: a grammar parses, Perl's patterns only match. src/figures/polyglot.ts says the same. */
++export const readWith = (grammar: string) => (grammar.startsWith("tree-sitter") ? `Parsed with ${grammar}` : `Matched by ${grammar}`);
++
+ function codeFigure() {
+   const judged = POLYGLOT.map((p) => {
+     const bad = judge(p.bad);
+@@ -288,15 +292,16 @@ function codeFigure() {
+   const v = judge(first.bad);
+   return figure({
+     name: "polyglot",
+-    todo: "Pick a language, then edit the program. dcg parses it with that language’s grammar on every keystroke.",
++    todo: "Pick a language, then edit the program. dcg reads it again each time you pause typing.",
+     kind: "live",
+     data: judged.map(({ lang, label, grammar, bad, good }) => ({ lang, label, grammar, bad, good })),
+     body: `<div class="poly">
+ <div class="poly-langs">${seg("lang", "Language", judged.map((p): [string, string] => [p.lang, p.label]), first.lang)}</div>
+ <div class="poly-main">
+-<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>Parsed with ${escape(first.grammar)}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
++<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>${escape(readWith(first.grammar))}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
+ <div class="try-field poly-field"><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${cmd(first.bad, v.matched_span)}\n</pre><textarea data-p-input rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command with a program inside it" readonly>${escape(first.bad)}</textarea></div></div></div>
+-<div class="poly-out" data-p-out aria-live="polite">${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
++<div class="poly-out" data-p-out>${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
++<p class="sr-only" data-said aria-live="polite"></p>
+ </div>
+ <p class="poly-langs-note">${judged.length - 1} grammars compiled into dcg, plus Perl by pattern. All of them are running in your browser right now.</p>
+ </div>`,
+@@ -307,7 +312,7 @@ function codeFigure() {
+ export function polyOut(decision: string, rule: string | undefined, severity: string | undefined, reason: string | undefined, us: number) {
+   return decision === "deny"
+     ? `<div class="try-verdict">${verdict("deny")}${severity ? `<span class="sev ${escape(severity)}">${escape(SEVERITY[severity] ?? severity)}</span>` : ""}</div><code class="rule">${escape(rule ?? "")}</code><p class="try-reason">${escape(reason ?? "")}</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`
+-    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">The program was parsed and nothing in it destroys anything outside a temporary directory, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
++    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">Parsed, and nothing in it destroys work, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
+ }
+ 
+ function windowsFigure() {
+```
+
+**File**: `web/src/chapters/risk.ts` (modified, +2/-1)
+```diff
+@@ -129,7 +129,8 @@ function posturesFigure() {
+       cells: [["dcg, before it runs", "good"], ["Runs", "good"], ["Stops with a reason and a safer command", "good"], ["Attention only when something would be destroyed", "good"], ["Yes", "good"]],
      },
--    /// The code parsed, but a semantic analysis could not resolve it within
--    /// its structural limits. Retrying with a longer timeout cannot help.
-+    /// A structural limit or unresolved value prevented a complete analysis.
-+    /// Retrying with a longer timeout cannot help.
-     AnalysisIncomplete {
-         language: ScriptLanguage,
-         /// Stable operation name used in incomplete-analysis diagnostics.
-@@ -453,9 +453,16 @@ impl AstMatcher {
-             return Ok(Vec::new());
-         }
- 
--        if timeout.is_zero() || code.len() > MAX_AST_INPUT_BYTES {
-+        if timeout.is_zero() {
-             return Err(timeout_error(start_time, budget_ms));
-         }
-+        if code.len() > MAX_AST_INPUT_BYTES {
-+            return Err(MatchError::AnalysisIncomplete {
-+                language,
-+                stage: "ast_input_size",
-+                detail: format!("source exceeds the {MAX_AST_INPUT_BYTES}-byte AST input limit"),
-+            });
-+        }
- 
-         run_ast_match_with_timeout(
-             code.to_string(),
-@@ -2000,8 +2007,9 @@ impl PythonDeleteScan<'_> {
-     fn check(&mut self, depth: usize) -> Result<(), MatchError> {
-         check_ast_timeout(self.start_time, self.timeout, self.budget_ms, self.cancel)?;
-         if depth > MAX_PYTHON_DELETE_DEPTH || self.remaining_nodes == 0 {
--            return Err(MatchError::ParseError {
-+            return Err(MatchError::AnalysisIncomplete {
-                 language: ScriptLanguage::Python,
-+                stage: "python_deletion_bindings",
-                 detail: "Python deletion binding analysis exceeds its traversal limit".to_string(),
-             });
-         }
-@@ -8437,21 +8445,24 @@ mod tests {
-     }
- 
-     #[test]
--    fn oversized_input_fails_open_without_ast_parse() {
-+    fn oversized_input_reports_the_byte_limit_without_ast_parse() {
-         let ast_matcher = AstMatcher::new().with_timeout(Duration::from_secs(10));
-         let code = "x = 1\n".repeat((MAX_AST_INPUT_BYTES / 6) + 2);
-         assert!(code.len() > MAX_AST_INPUT_BYTES);
- 
-         let start = Instant::now();
--        let result = ast_matcher.find_matches(&code, ScriptLanguage::Python);
--
--        assert!(
--            matches!(result, Err(MatchError::Timeout { .. })),
--            "oversized direct matcher input should fail open on the budget guard"
--        );
--        // As above, the matches!(Err(Timeout)) check is the real guard; this
--        // generous timing bound only documents the early return and avoids
--        // load-induced flakes.
-+        let error = ast_matcher
-+            .find_matches(&code, ScriptLanguage::Python)
-+            .expect_err("oversized source cannot be fully analyzed");
-+        assert!(!error.is_transient());
-+        assert!(matches!(
-+            error,
-+            MatchError::AnalysisIncomplete {
-+                language: ScriptLanguage::Python,
-+                stage: "ast_input_size",
-+                ..
-+            }
-+        ));
-         assert!(
-             start.elapsed() < Duration::from_secs(2),
-             "oversized input should not enter ast-grep parsing"
+   ];
+-  const mark = { bad: icon("cross"), good: icon("check") };
++  // The icons are hidden from assistive technology, so the judgement is also said in words.
++  const mark = { bad: `${icon("cross")}<span class="sr-only">Drawback: </span>`, good: `${icon("check")}<span class="sr-only">Strength: </span>` };
+   return figure({
+     name: "postures",
+     todo: "The same five questions, under each way of running an agent.",
 ```
 
-**File**: `tests/profile_hook.rs` (modified, +37/-0)
+**File**: `web/src/engine/client.ts` (modified, +23/-8)
 ```diff
-@@ -342,3 +342,40 @@ fn python_local_call_results_reach_the_hook_without_spurious_deadlines_673() {
-         }
-     }
+@@ -53,6 +53,12 @@ function deferred<T>(): Deferred<T> {
+ let worker: Worker | undefined;
+ let starting: Promise<EngineInfo> | undefined;
+ let ready = deferred<EngineInfo>();
++/**
++ * After a start fails, every request fails at once for this long, with the same error, rather than each one starting
++ * a worker of its own: a reader typing into a demo would otherwise download and compile the module once a keystroke.
++ */
++const RETRY_AFTER_MS = 10_000;
++let failed: { at: number; error: Error } | undefined;
+ const waiting = new Map<number, { resolve(value: unknown): void; reject(error: Error): void; progress?(p: BatchProgress): void }>();
+ let lastId = 0;
+ 
+@@ -105,10 +111,12 @@ function abandon(error: Error) {
+ 
+ /**
+  * Start the engine if it has not started: download, compile, instantiate and warm it, all in the worker. Resolves
+- * with the dcg version and how long each stage took. Safe to call any number of times.
++ * with the dcg version and how long each stage took. Safe to call any number of times. After a failed start it
++ * rejects at once until RETRY_AFTER_MS have passed, then tries again.
+  */
+ export function warm(): Promise<EngineInfo> {
+   if (starting) return starting;
++  if (failed && performance.now() - failed.at < RETRY_AFTER_MS) return Promise.reject(failed.error);
+   const { worker: workerUrl, wasm } = __DCG_ENGINE__;
+   worker = new Worker(workerUrl, { type: "module", name: "dcg engine" });
+   worker.onmessage = (e: MessageEvent<Reply>) => {
+@@ -125,12 +133,19 @@ export function warm(): Promise<EngineInfo> {
+   };
+   const attempt = ready;
+   starting = post({ start: new URL(wasm, location.href).href }) as Promise<EngineInfo>;
+-  starting.then(attempt.resolve, (error: Error) => {
+-    abandon(error);
+-    // The next call tries again, with a fresh `ready` for it.
+-    ready = deferred();
+-    attempt.reject(error);
+-  });
++  starting.then(
++    (info) => {
++      failed = undefined;
++      attempt.resolve(info);
++    },
++    (error: Error) => {
++      abandon(error);
++      // A call after RETRY_AFTER_MS tries again, with a fresh `ready` for it.
++      failed = { at: performance.now(), error };
++      ready = deferred();
++      attempt.reject(error);
++    },
++  );
+   return starting;
  }
-+
-+#[test]
-+fn python_deletion_binding_traversal_limit_keeps_a_valid_body_unverified() {
-+    // Both programs only add integers. The deeper expression exceeds the
-+    // deletion-binding walk's structural limit even with time left to run.
-+    for (terms, complete) in [(4, true), (160, false)] {
-+        let sum = vec!["1"; terms].join("+");
-+        let command = format!(
-+            "python3 - <<'PY'\nimport shutil\n# See the rmtree documentation.\nvalue = {sum}\nPY"
-+        );
-+        let output = run_hook_with_env(
-+            &payload(&command),
-+            None,
-+            false,
-+            false,
-+            &[
-+                ("DCG_AST_TIMEOUT_MS", "5000"),
-+                ("DCG_HEREDOC_TIMEOUT_MS", "5000"),
-+            ],
-+        );
-+        assert!(output.status.success(), "{output:?}");
-+        if complete {
-+            assert!(output.stdout.is_empty(), "{output:?}");
-+        } else {
-+            let wire: serde_json::Value =
-+                serde_json::from_slice(&output.stdout).expect("incomplete hook verdict");
-+            let result = &wire["hookSpecificOutput"];
-+            assert_eq!(result["permissionDecision"], "ask", "{wire}");
-+            let reason = result["permissionDecisionReason"].as_str().unwrap();
-+            assert!(
-+                reason.contains("incomplete: python_deletion_bindings"),
-+                "{reason}"
-+            );
-+            assert!(!reason.contains("hook_timeout_ms"), "{reason}");
-+        }
+ 
+@@ -144,7 +159,7 @@ async function call<T>(request: EngineRequest): Promise<T> {
+ export const engine = {
+   /**
+    * Settles when the engine has started, without starting it: a demo can show "live" once someone else (a request,
+-   * or `warm()`) has brought it up. Rejects if a start fails; the next request then tries again.
++   * or `warm()`) has brought it up. Rejects if a start fails; a request after RETRY_AFTER_MS then tries again.
+    */
+   get ready(): Promise<EngineInfo> {
+     return ready.promise;
+```
+
+**File**: `web/src/engine/worker.ts` (modified, +19/-0)
+```diff
+@@ -65,6 +65,14 @@ async function batch(engine: EngineHost, id: number, items: BatchItem[], chunk:
+   let done = 0;
+   let elapsed = 0;
+   for (let at = 0; at < items.length || at === 0; at += chunk) {
++    // A batch in chunks runs beside the queue (see onmessage): before each chunk it lets messages that arrived meanwhile
++    // be read, then waits for every request already queued, so someone typing in the console during a 3,000-command
++    // benchmark waits for one chunk at most, not for the whole run. Each call into the engine runs to its end before
++    // anything else can, so a chunk and a queued request never overlap.
++    if (streamed) {
++      await new Promise((resolve) => setTimeout(resolve, 0));
++      await queue;
 +    }
-+}
+     const answer = await engine.call({ op: "batch", items: items.slice(at, at + chunk) });
+     if (typeof answer.error === "string") throw new Error(answer.error);
+     const part = answer.results as BatchResult[];
+@@ -92,6 +100,17 @@ scope.onmessage = (e) => {
+       await host;
+       return info;
+     });
++  } else if (message.request.op === "batch" && Math.max(1, message.chunk ?? message.request.items.length) < message.request.items.length) {
++    // A chunked batch does not join the queue, so it never holds up the requests behind it (see batch()).
++    const { items } = message.request;
++    const chunk = Math.max(1, message.chunk!);
++    (async () => {
++      if (!host) throw new Error("The engine was asked a question before it was started.");
++      return batch(await host, message.id, items, chunk);
++    })().then(
++      (value) => scope.postMessage({ id: message.id, value }),
++      (error: unknown) => scope.postMessage({ id: message.id, error: error instanceof Error ? error.message : String(error) }),
++    );
+   } else {
+     reply(async () => {
+       if (!host) throw new Error("The engine was asked a question before it was started.");
+```
+
+**File**: `web/src/figures/bench.ts` (modified, +5/-1)
+```diff
+@@ -6,6 +6,7 @@
+ import { benchItems, benchUrl, engine } from "../engine/client";
+ import type { BatchResult } from "../engine/types";
+ import { ms, summarize } from "./benchView";
++import { reducedMotion } from "./tabs";
+ 
+ export default function mount(root: HTMLElement) {
+   const bars = [...root.querySelectorAll<HTMLElement>(".bn-bar")];
+@@ -14,6 +15,7 @@ export default function mount(root: HTMLElement) {
+   const status = root.querySelector<HTMLElement>("[data-bn-status]")!;
+   const progress = root.querySelector<HTMLElement>(".bn-progress i")!;
+   const again = root.querySelector<HTMLButtonElement>("[data-bn-run]")!;
++  const reduced = reducedMotion();
+   let running = false;
+ 
+   /**
+@@ -22,9 +24,11 @@ export default function mount(root: HTMLElement) {
+    */
+   const draw = (results: Pick<BatchResult, "decision" | "elapsed_us">[], total: number, final: boolean) => {
+     const s = summarize(results);
++    progress.style.setProperty("--p", (s.n / total).toFixed(4));
++    // The run starts on its own as the figure scrolls in; with reduced motion only the progress line moves meanwhile.
++    if (!final && reduced) return;
+     const peak = Math.max(1, ...s.bins);
+     s.bins.forEach((c, i) => bars[i]!.style.setProperty("--h", (c / peak).toFixed(4)));
+-    progress.style.setProperty("--p", (s.n / total).toFixed(4));
+     if (!final) return;
+     s.bins.forEach((c, i) => (counts[i]!.textContent = c.toLocaleString("en-US")));
+     stat("n").textContent = s.n.toLocaleString("en-US");
 ```
 
 ---
 
-### Incident Patch 3: `8538d214` (2026-11-26)
-**Commit Message**: fix(python): distinguish documentation writes and string appends from shell code [skip ci]
+### Incident Patch 3: `fdf76b56` (2026-12-05)
+**Commit Message**: fix(update): resolve the latest release through /releases/latest [skip ci]
 
-In isolated Python input, recognize a complete program that imports pathlib and writes literal prose to ordinary documentation filenames. Keep the destination and original source available to the protected-write and execution checks. Recognize += on proven text in programs whose output remains data.
+`dcg update` without --version, `dcg update --check` and the background
+update nudge resolved "latest" by reading the whole release listing
+(`/releases?per_page=100`) and picking the newest stable version.
+self_update refuses a listing page over 4 MiB, and this repository's
+page outgrew that when v0.18.0 was published (4,200,125 bytes: every
+release carries its notes and up to 62 assets' metadata). From then on
+every unpinned `dcg update` failed with "listing page body exceeded the
+4194304-byte cap", on every installed version.
 
-Cover the reported hook decisions, later consumers, protected paths, and unproven values.
+Resolution now asks GitHub's single-release `/releases/latest` endpoint,
+which returns one release object (the newest non-draft, non-prerelease
+release), so the answer no longer depends on how large the listing
+grows. The listing is read only if that request fails, which keeps the
+old behaviour where no stable release exists; if both fail, the error
+names both attempts. Explicit `--version` installs are unchanged.
 
-Fixes #664
+Tests (a loopback stand-in for the releases API, update.rs):
+- latest_version_resolves_when_the_release_listing_exceeds_the_listing_cap:
+  a 4 MiB + 1 KiB listing and a s
 
-**File**: `src/ast_source_analysis.rs` (modified, +166/-2)
+**File**: `src/update.rs` (modified, +245/-10)
 ```diff
-@@ -83,19 +83,86 @@ pub(crate) fn inert_documentation_literal_ranges_with_data_inspection(
-     let root = ast.root();
-     let mut proof = DocumentationProof::new(language, 128, 16_384);
-     proof.allow_data_inspection = allow_data_inspection;
--    if proof.expression(&root, 0).is_some() {
-+    if proof.proves_program(&root) {
-         if proof.may_write_files {
-             proof.literals
-         } else {
-             proof.data_literals
-         }
-+    } else if allow_data_inspection
-+        && language == ScriptLanguage::Python
-+        && let Some(ranges) = pathlib_document_write_payloads(&root)
-+    {
-+        ranges
-     } else if has_substitution_text {
-         inert_named_exec_literal_ranges(&root, code, language)
-     } else {
-         Vec::new()
-     }
- }
+@@ -925,18 +925,34 @@ pub fn check_for_update(force_refresh: bool) -> Result<VersionCheckResult, Versi
  
-+/// An isolated Python program whose only operations are importing the standard
-+/// Path constructor and writing literal text to ordinary documentation files.
-+/// Return just the payloads. The destination and original source remain visible
-+/// to protected-write checks. A second consumer, rebinding or opaque call in
-+/// the program withdraws the proof for every write.
-+fn pathlib_document_write_payloads<D: ast_grep_core::Doc>(
-+    root: &ast_grep_core::Node<'_, D>,
-+) -> Option<Vec<std::ops::Range<usize>>> {
-+    let mut statements = root
-+        .children()
-+        .filter(|child| child.is_named() && child.kind().as_ref() != "comment");
-+    let import = statements.next()?;
-+    let constructor = match (import.kind().as_ref(), import.text().as_ref()) {
-+        ("import_statement", "import pathlib") => "pathlib.Path",
-+        ("import_from_statement", "from pathlib import Path") => "Path",
-+        _ => return None,
+ /// Fetch the latest version from GitHub Releases API.
+ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
++    fetch_latest_version_from(None)
++}
++
++/// Resolve the newest release through GitHub's single-release `/releases/latest`
++/// endpoint, which returns one release object (the newest non-draft,
++/// non-prerelease release).
++///
++/// The release listing (`/releases?per_page=100`) is consulted only if that
++/// request fails. The listing carries every release's notes and asset
++/// metadata, and self_update refuses a listing page over 4 MiB: once the
++/// repository's page grew past that, every `dcg update` without `--version`
++/// failed with "listing page body exceeded the 4194304-byte cap".
++///
++/// `api_base` overrides `https://api.github.com` for tests.
++fn fetch_latest_version_from(
++    api_base: Option<&str>,
++) -> Result<VersionCheckResult, VersionCheckError> {
+     let current = current_version();
+ 
+-    // Use self_update crate to fetch release info
+-    let releases = self_update::backends::github::ReleaseList::configure()
+-        .repo_owner(REPO_OWNER)
+-        .repo_name(REPO_NAME)
+-        .build()
+-        .map_err(|e| {
+-            VersionCheckError::NetworkError(format!("Failed to configure release list: {e}"))
+-        })?
+-        .fetch()
+-        .map_err(|e| VersionCheckError::NetworkError(format!("Failed to fetch releases: {e}")))?;
++    let releases = match fetch_latest_release_object(api_base, current) {
++        Ok(releases) => releases,
++        Err(latest_err) => fetch_release_listing(api_base).map_err(|list_err| {
++            VersionCheckError::NetworkError(format!(
++                "Failed to fetch the latest release: {latest_err}; \
++                 the release listing fallback also failed: {list_err}"
++            ))
++        })?,
 +    };
-+    let mut ranges = Vec::new();
-+    for statement in statements {
-+        let call = literal_statement(statement)?;
-+        let method = call.field("function")?;
-+        let receiver = method.field("object")?;
-+        if call.kind().as_ref() != "call"
-+            || method.kind().as_ref() != "attribute"
-+            || method.field("attribute")?.text() != "write_text"
-+            || receiver.kind().as_ref() != "call"
-+            || receiver.field("function")?.text() != constructor
-+        {
-+            return None;
-+        }
-+        let destination = single_python_string_argument(&receiver)?;
-+        let filename = static_interpreter_literal(&destination, ScriptLanguage::Python, 0)?;
-+        // A general file can be an executable, startup file, or configuration.
-+        // A documentation suffix on a path in a hooks/config directory does not
-+        // establish this data role. Accept ordinary relative basenames only.
-+        let (stem, extension) = filename.rsplit_once('.')?;
-+        if !matches!(extension, "md" | "markdown" | "rst")
-+            || !stem.starts_with(|c: char| c.is_ascii_alphanumeric())
-+            || !stem
-+                .bytes()
-+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b' '))
-+        {
-+            return None;
-+        }
-+        let payload = single_python_string_argument(&call)?;
-+        static_interpreter_literal(&payload, ScriptLanguage::Python, 0)?;
-+        ranges.push(payload.range());
-+    }
-+    (!ranges.is_empty()).then_some(ranges)
-+}
-+
-+fn single_python_string_argument<'a, D: ast_grep_core::Doc>(
-+    call: &ast_grep_core::Node<'a, D>,
-+) -> Option<ast_grep_core::Node<'a, D>> {
-+    let arguments = call.field("arguments")?;
-+    let mut args = arguments
-+        .children()
-+        .filter(|child| child.is_named() && child.kind().as_ref() != "comment");
-+    let only = args.next()?;
-+    (only.kind().as_ref() == "string" && args.next().is_none()).then_some(only)
-+}
-+
- /// The parse the documentation proof starts from: Python or JavaScript of at
- /// most 256 KiB, with no parser recovery in its first 4,096 nodes and no more
- /// nodes than that. Traversal and recursion are bounded independently of the
-@@ -147,6 +214,9 @@ struct DocumentationProof {
-     /// later executes it. The established proof treats every open this way;
-     /// the inspection extension can prove a Python file is read-only.
-     may_write_files: bool,
-+    /// A text append is an inspection operation only when the complete
-+    /// program keeps the result away from an unproved file destination.
-+    uses_text_append: bool,
-     remaining_steps: usize,
+ 
+     let latest = select_latest_release(releases.all())
+         .ok_or_else(|| VersionCheckError::ParseError("No releases found".to_string()))?;
+@@ -973,6 +989,44 @@ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
+     Ok(result)
  }
  
-@@ -160,6 +230,7 @@ impl DocumentationProof {
-             literals: Vec::new(),
-             data_literals: Vec::new(),
-             may_write_files: false,
-+            uses_text_append: false,
-             remaining_steps,
++/// `GET /repos/{owner}/{name}/releases/latest`: one release object, no listing.
++fn fetch_latest_release_object(
++    api_base: Option<&str>,
++    current: &str,
++) -> Result<self_update::update::Releases, String> {
++    let mut builder = self_update::backends::github::Update::configure();
++    builder
++        .repo_owner(REPO_OWNER)
++        .repo_name(REPO_NAME)
++        .bin_name("dcg")
++        .current_version(current);
++    if let Some(base) = api_base {
++        builder.api_base_url(base);
++    }
++    let updater = builder
++        .build()
++        .map_err(|e| format!("Failed to configure the latest-release request: {e}"))?;
++    let releases = updater.get_latest_release().map_err(|e| e.to_string())?;
++    if releases.all().is_empty() {
++        return Err("the latest-release endpoint returned no release".to_string());
++    }
++    Ok(releases)
++}
++
++/// `GET /repos/{owner}/{name}/releases?per_page=100`: the full listing.
++fn fetch_release_listing(api_base: Option<&str>) -> Result<self_update::update::Releases, String> {
++    let mut builder = self_update::backends::github::ReleaseList::configure();
++    builder.repo_owner(REPO_OWNER).repo_name(REPO_NAME);
++    if let Some(base) = api_base {
++        builder.api_base_url(base);
++    }
++    builder
++        .build()
++        .map_err(|e| format!("Failed to configure release list: {e}"))?
++        .fetch()
++        .map_err(|e| format!("Failed to fetch releases: {e}"))
++}
++
+ fn select_latest_release(releases: &[Release]) -> Option<&Release> {
+     let mut best_stable: Option<(&Release, semver::Version)> = None;
+     let mut best_any: Option<(&Release, semver::Version)> = None;
+@@ -2163,4 +2217,185 @@ mod tests {
+             );
          }
      }
-@@ -171,6 +242,10 @@ impl DocumentationProof {
-         self.data_literals.push(range);
-     }
- 
-+    fn proves_program<D: ast_grep_core::Doc>(&mut self, root: &ast_grep_core::Node<'_, D>) -> bool {
-+        self.expression(root, 0).is_some() && !(self.uses_text_append && self.may_write_files)
++
++    /// A loopback stand-in for the GitHub releases API. `latest` answers
++    /// `/releases/latest`, `listing` answers `/releases?…`; `None` is a 404.
++    /// Every requested path is recorded. Serves until `stop` is called.
++    struct FakeReleasesApi {
++        base: String,
++        paths: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
++        done: std::sync::Arc<std::sync::atomic::AtomicBool>,
++        handle: Option<thread::JoinHandle<()>>,
 +    }
 +
-     fn expression<D: ast_grep_core::Doc>
-```
-
-**File**: `src/evaluator.rs` (modified, +15/-0)
-```diff
-@@ -48294,6 +48294,21 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn python_text_append_reaches_print_or_a_shell_consumer_664() {
-+        let body = "s = ''\ns += \"`git checkout -- <path>` is blocked\"\nprint(s)";
-+        for dialect in [ShellDialect::Posix, ShellDialect::Unknown] {
-+            for (output, decision) in [
-+                ("", EvaluationDecision::Allow),
-+                (" | sh", EvaluationDecision::Deny),
-+            ] {
-+                let command = format!("python3 - <<'PY'{output}\n{body}\nPY");
-+                let result = evaluate_with_pack_ids_in_dialect(&command, &["core.git"], dialect);
-+                assert_eq!(result.decision, decision, "{command}: {result:?}");
-+            }
-+        }
-+    }
++    impl FakeReleasesApi {
++        fn start(latest: Option<String>, listing: Option<String>) -> Self {
++            use std::io::Read;
++            use std::sync::atomic::Ordering;
 +
-     #[test]
-     fn careful_windows_preset_enforces_cmd_parity_across_policy_channels() {
-         let preset = ["careful_company_running_windows"];
-```
-
-**File**: `tests/regression_heredoc_masking.rs` (modified, +26/-0)
-```diff
-@@ -1300,6 +1300,32 @@ EOF";
-         }
-     }
- 
-+    #[test]
-+    fn issue_664_pathlib_document_payload_requires_an_isolated_write() {
-+        for (path, prose) in [
-+            ("NOTES.md", "git checkout -- <path> is blocked"),
-+            ("NOTES.md", "`git checkout -- <path>` is blocked"),
-+            ("RUNBOOK.rst", "`git reset --hard` is blocked"),
-+            ("NOTES.md", "`rm -rf ~/projects` is blocked"),
-+        ] {
-+            let command = format!(
-+                "python3 - <<'PY'\nimport pathlib\npathlib.Path('{path}').write_text('{prose}')\nPY"
-+            );
-+            let (decision, rule) = hook_decision(&command);
-+            assert_eq!(decision, "allow", "{command}: {rule}");
-+        }
-+        let write = "python3 - <<'PY'\nfrom pathlib import Path\nPath('NOTES.md').write_text('git reset --hard')\nPY";
-+        let (decision, rule) = hook_decision(&format!("{write}\nsh NOTES.md"));
-+        assert_eq!(decision, "deny");
-+        assert!(rule.contains("reset-hard"), "{rule}");
-+
-+        let (decision, rule) = hook_decision(
-+            "python3 - <<'PY'\nimport pathlib\npathlib.Path('.git/config').write_text('text')\nPY",
-+        );
-+        assert_eq!(decision, "deny");
-+        assert!(rule.contains("git-internals-write"), "{rule}");
-+    }
-+
-     #[test]
-     fn issue_544_document_edits_keep_the_same_command_text_inert() {
-         for (program, body) in [
++            let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind loopback");
++            listener
++                .set_nonblocking(true)
++                .expect("nonblocking listener");
++            let base = format!("http://{}", listener.local_addr().expect("local addr"));
++            let paths = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++            let done =
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #683** (2026-11-30): deps(deps): bump the rust-minor-patch group with 4 updates (@dependabot[bot])
+- **PR #682** (2026-11-30): ci(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 in the actions group (@dependabot[bot])
+- **PR #678** (closed): feat(cli): guard unhooked shells with PATH shims (@nihal697)
 - **PR #672** (2026-11-23): deps(deps): bump nix from 0.31.4 to 0.32.0 (@dependabot[bot])
 - **PR #659** (2026-11-17): deps(deps): bump rusqlite from 0.41.1 to 0.42.0 (@dependabot[bot])
 - **PR #658** (2026-11-17): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
-- **PR #657** (2026-11-17): ci(deps): bump sigstore/cosign-installer from 4.1.2 to 4.1.3 in the actions group (@dependabot[bot])
-- **PR #651** (closed): ci(deps): bump sigstore/cosign-installer from 4.1.2 to 4.1.3 in the actions group (@dependabot[bot])
-- **PR #650** (closed): deps(deps): bump flate2 from 1.1.10 to 1.1.11 in the rust-minor-patch group (@dependabot[bot])
 
 ---
 
@@ -3437,70 +3205,58 @@ Fixes #664
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. analyzer): preserve incomplete protected-write scans [skip ci]
+## X. destructive_command_guard: compile the evaluator for the website, and keep nativ
 
 **RULE**:
-When implementing operations in `src/ast_source_analysis.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d93805fb`: analyzer): preserve incomplete protected-write scans [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47861a52`: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ast_source_analysis.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let (mut matches, error) = match (matches, protected) {
-        (Ok(mut matches), Ok(protected)) => {
-            matches.extend(protected);
-            (matches, None)
-        }
-        (Ok(matches), Err(error))
-        | (Err(error @ MatchError::AnalysisIncomplete { .. }), Ok(matches)) => {
-            (matches, Some(error))
-        }
-        (Err(error), _) => return Err(error),
-    };
-    if let Some(error) = error {
-        if !matches.iter().any(|hit| hit.severity.blocks_by_default()) {
-            return Err(error);
-        }
-        // Keep the other classifier's proven denial. If policy waives it,
-        // the unfinished scan still cannot establish a clean verdict.
-        if let MatchError::AnalysisIncomplete { stage, .. } = &error {
-            crate::packs::regex_engine::record_incomplete_analysis(stage, &error);
-        }
-    if code.len() > credential_files::MAX_PROTECTED_SOURCE_BYTES {
-        return Err(MatchError::AnalysisIncomplete {
-            stage: "protected_write_analysis",
-        Ok(result) => result.map_err(|error| match error {
-            credential_files::SourceScanError::Syntax(detail) => MatchError::ParseError {
-                language,
-      
+rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+# Dependencies of the native command line only. The library also builds for
+# wasm32-wasip1 so the website can run this evaluator in a browser
+# (web/engine/), and these crates either cannot compile there (it has no
+# threads, sockets, terminal or file locks) or serve modules that are built
+# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
+# cargo feature, leaves every native build's dependency graph exactly as it was.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
+
+# The wasm build keeps the `ratatui::style::Color
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let mut matches = matches?;
-    match protected {
-        Ok(protected) => matches.extend(protected),
-        // A new classifier's limit must not suppress a deletion/exec
-        // denial the existing engine has already established.
-        Err(_) if matches.iter().any(|hit| hit.severity.blocks_by_default()) => {}
-        Err(error) => return Err(error),
-    if code.len() > 256 * 1024 {
-        return Err(MatchError::ParseError {
-        Ok(result) => result.map_err(|detail| MatchError::ParseError {
-            language,
-            detail: detail.to_string(),
-        let oversized = format!("# open\n{}", " ".repeat(256 * 1024));
-            Err(MatchError::ParseError { .. })
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
+rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d93805fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47861a52` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

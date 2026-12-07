@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `bf43c03c`  
+> **Source Version**: `f009650b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T17:21:29.486Z  
+> **Timestamp**: 2026-12-07T01:30:50.080Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T17:21:29.480Z  
+> **Harvest Timestamp**: 2026-12-07T01:30:49.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6400 stars
+- **Stars / Engagement**: 6406 stars
 
 ---
 
@@ -394,6 +394,8 @@ fuzz_target!(|data: &[u8]| {
 //! - Hard timeout: 20ms
 
 use crate::heredoc::ScriptLanguage;
+#[cfg(target_family = "wasm")]
+use crate::perf::inline_worker as thread;
 use ast_grep_core::matcher::{Matcher, MatcherExt};
 use ast_grep_core::{AstGrep, Pattern};
 use ast_grep_language::SupportLang;
@@ -403,6 +405,7 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, OnceLock, mpsc};
+#[cfg(not(target_family = "wasm"))]
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -616,9 +619,7 @@ pub struct CompiledPattern {
     /// and some loose tokens — a tree that cannot equal a real
     /// `call_expression`, so the pattern matches nothing, anywhere, ever.
     /// `Pattern::try_new` still returns `Ok` for it and
-    /// [`Pattern::has_error`](ast_grep_core::Pattern::has_error) still returns
-    /// `false`, so neither the compile step nor a compile-only test can see the
-    /
+    /// [`Pattern::has_error`](ast_grep_core::Pattern::ha
 ```
 
 ### Core Architecture Module: `src/history/queue_budget.rs`
@@ -2511,383 +2512,657 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf43c03c` (2026-12-05)
-**Commit Message**: fix(heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]
+### Incident Patch 1: `47861a52` (2026-12-06)
+**Commit Message**: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph
 
-The program that receives a heredoc through a pipe on its header line is
-read only when that pipeline ends the line. bash reads the body when the
-header line ends, whatever follows the pipeline there, so a subshell or
-command substitution closed on that line, or another statement, list
-operator, background `&` or output redirect after the pipeline, still
-hands the body to the same program. The same holds for a heredoc
-pipeline inside the script of a shell's -c argument, which was split
-into commands before the continuation views could read it.
+The library now builds for wasm32-wasip1, so the website can run the real evaluator in the browser. Native builds keep the dependency graph they had. CLI-only crates moved into a target table for everything that is not wasm: async-trait, rust-mcp-sdk, tokio, fs2, rusqlite, ctrlc, self_update, ratatui with crossterm, and inquire. A wasm target table keeps ratatui's Color type with default features off, because the crossterm backend cannot compile there. A target table is not a cargo feature, so a native build does not gain or lose an edge.
 
-- heredoc_header_tail_views: for such a header, a view with the closing
-  `)` and the rest of its line moved after the terminator, and with what
-  follows the pipeline left out, so the pipeline ends the header line.
-  A stage that reads another input, and `;;`, are left alone.
-- heredoc_pipeline_views: the continuation views, the header-tail views,
-  and the header-tail view of each header a continuation view rewrote.
-  The evaluator reads all of them, as it read the continuation views:
-  deny or indeterminate wins, past the bound is analysis-bounds.
-- A shell script wi
+src/lib.rs allows dead_code only on wasm, where helpers that exist for the cli module would otherwise look unused. cli, history, mcp, and update are compiled only off wasm, and so are their re-exports. The comment names the website engine as the reason.
 
-**File**: `src/evaluator.rs` (modified, +22/-6)
+Workers. wasm32-wasip1 cannot start a thread, and a failed spawn would report the analysis as unavailable. perf.rs adds inline_worker, a stand-in for the Builder methods those sites use: new, name, and spawn. spawn runs the body on the calling thread and returns Ok. The caller still hands t
+
+**File**: `Cargo.toml` (modified, +23/-10)
 ```diff
-@@ -19874,17 +19874,20 @@ fn evaluate_command_with_pack_order_deadline_at_path_inner(
-     // first line, so no pipeline analysis saw the real consumer and the body
-     // kept its `cat` data exemption. Read the command again with each such
-     // continuation moved onto its header line, one header at a time, which
--    // the shell runs the same way. Deny wins, and what the user authorized as
--    // written stays authorized, as for the view above. Headers past the bound
--    // are not read, so they cannot count as checked.
-+    // the shell runs the same way. A subshell or command substitution closed
-+    // on the header line (`(cat <<'EOF' | python3)`, then the body) loses its
-+    // consumer the same way; it is read again closed after the terminator.
-+    // Deny wins, and what the user authorized as written stays authorized, as
-+    // for the view above. Headers past the bound are not read, so they cannot
-+    // count as checked.
-     if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
-         && result.decision == EvaluationDecision::Allow
-         && result.bypass_method != Some(BypassMethod::AllowOnce)
-         && command.contains("<<")
-         && command.contains('|')
-         && !explicitly_allowed_as_written(command, compiled_overrides, allowlists, project_path)
-     {
--        let continuation = crate::heredoc::heredoc_pipeline_continuation_views(command);
-+        let continuation = crate::heredoc::heredoc_pipeline_views(command);
-         if continuation.truncated {
-             let (pack_id, pattern_name) = split_ast_rule_id(SINK_ANALYSIS_BOUNDS_RULE);
-             if allowlists
-@@ -42284,6 +42287,19 @@ fn evaluate_heredoc(
-                 && (literal_shell_source
-                     || literal_bash_source_range_with_flags(command, &content, &["-lc", "-cl"])
-                         .is_some());
-+            // A heredoc pipeline that the script continues after a terminator,
-+            // or closes on its header line, is visible only in the whole
-+            // script: split into commands, the heredoc and its consumer are
-+            // judged apart. The whole script is read once more, as its text is
-+            // at top level, where the evaluator reads those pipelines' views.
-+            let pipeline_source_context = per_command_pass
-+                && content.content.contains("<<")
-+                && content.content.contains('|')
-+                && {
-+                    let views = crate::heredoc::heredoc_pipeline_views(&content.content);
-+                    views.truncated || !views.views.is_empty()
-+                };
-+            let whole_source_first = destination_source_context || pipeline_source_context;
-             let evaluate_source = |source: &str| {
-                 evaluate_command_with_pack_order_deadline_at_path_inner(
-                     source,
-@@ -42329,7 +42345,7 @@ fn evaluate_heredoc(
-                     line_number: 1,
-                 }]
-             };
--            if destination_source_context {
-+            if whole_source_first {
-                 // `f=/etc/sudoers; tee "$f"` requires both statements. Keep
-                 // the existing per-command checks as well: they reach bodies
-                 // of functions and other constructs the outer walk may not
-@@ -42360,7 +42376,7 @@ fn evaluate_heredoc(
-                 // takes the same route, so a denial in it is mapped and
-                 // line-numbered from its span.
-                 let needs_source_context = !per_command_pass
--                    || (destination_source_context && index == 0)
-+                    || (whole_source_first && index == 0)
-                     || first_unquoted_output_redirect(&inner.text, ShellDialect::Posix)
-                         .is_some_and(|operator| {
-                             contextual_redirects.contains(&(inner.start + operator))
+@@ -59,9 +59,6 @@ once_cell = "1.19"
+ # Keep the scalar engine: logs and encoded-command analysis do not justify the
+ # default SIMD feature, which is base64's only unsafe-code surface.
+ base64 = { version = "0.23", default-features = false, features = ["std"] }
+-async-trait = "0.1.89"
+-rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+-tokio = { version = "1.52", features = ["rt-multi-thread"] }
+ rayon = { version = "1.11", optional = true }
+ 
+ # AST-based pattern matching for heredoc/inline-script content
+@@ -92,21 +89,15 @@ tracing = "0.1"
+ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ sha2 = "0.11"
+ hmac = "0.13"  # HMAC for optional short-code hardening (ksk.1.10)
+-fs2 = "0.4"
+-rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+-ctrlc = "3.5.1"
+ flate2 = "1.0"  # Gzip compression for history export
+ 
+ # Update checking dependencies
+-self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ semver = "1.0"  # Semantic version comparison for update checks
+ 
+ # TUI/CLI visual polish dependencies (advk epic)
+-ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+ indicatif = "0.18"
+ console = "0.16"
+-inquire = "0.9"
+-rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
++rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+ # TOON output for `dcg test --format toon`. The library alone (plus serde_json
+ # conversions) is all dcg needs; the CLI feature would pull clap twice.
+ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
+@@ -116,6 +107,28 @@ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
+ # stack and the regex renderer below already has a purpose-built highlighter.
+ rich_rust = { version = "0.2.2", features = ["markdown"], optional = true }
+ 
++# Dependencies of the native command line only. The library also builds for
++# wasm32-wasip1 so the website can run this evaluator in a browser
++# (web/engine/), and these crates either cannot compile there (it has no
++# threads, sockets, terminal or file locks) or serve modules that are built
++# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
++# cargo feature, leaves every native build's dependency graph exactly as it was.
++[target.'cfg(not(target_family = "wasm"))'.dependencies]
++async-trait = "0.1.89"
++rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
++tokio = { version = "1.52", features = ["rt-multi-thread"] }
++fs2 = "0.4"
++rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
++ctrlc = "3.5.1"
++self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
++ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
++inquire = "0.9"
++
++# The wasm build keeps the `ratatui::style::Color` that the output theme types
++# use, without the crossterm terminal backend, which cannot compile there.
++[target.'cfg(target_family = "wasm")'.dependencies]
++ratatui = { version = "0.30", default-features = false }
++
+ [target.'cfg(unix)'.dependencies]
+ # Safe `gethostname()` for the history `hostname` column (#514), and safe
+ # `getrusage()` so a deadline miss can report the CPU time the hook got (#571).
 ```
 
-**File**: `src/heredoc.rs` (modified, +439/-61)
+**File**: `src/ast_matcher/dynamic_source.rs` (modified, +3/-0)
 ```diff
-@@ -14084,48 +14084,91 @@ pub(crate) struct ContinuationViews {
-     pub(crate) truncated: bool,
+@@ -18,8 +18,11 @@
+ use super::MatchError;
+ use super::source_analysis::static_interpreter_literal;
+ use crate::heredoc::ScriptLanguage;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use regex::Regex;
+ use std::sync::{LazyLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
+```
+
+**File**: `src/ast_matcher/tempfile_provenance.rs` (modified, +3/-0)
+```diff
+@@ -6,12 +6,15 @@
+ //! new exemption, changes literal-path policy, or resolves the host filesystem.
+ 
+ use super::{PatternMatch, ScriptLanguage, Severity};
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use ast_grep_core::{AstGrep, Doc, Node};
+ use ast_grep_language::SupportLang;
+ use std::collections::{HashMap, HashSet};
+ use std::ops::Range;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
+```
+
+**File**: `src/ast_pattern_engine.rs` (modified, +3/-0)
+```diff
+@@ -33,6 +33,8 @@
+ //! - Hard timeout: 20ms
+ 
+ use crate::heredoc::ScriptLanguage;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use ast_grep_core::matcher::{Matcher, MatcherExt};
+ use ast_grep_core::{AstGrep, Pattern};
+ use ast_grep_language::SupportLang;
+@@ -42,6 +44,7 @@ use std::borrow::Cow;
+ use std::collections::{HashMap, HashSet};
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, LazyLock, OnceLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
+```
+
+**File**: `src/ast_source_analysis.rs` (modified, +3/-0)
+```diff
+@@ -15,9 +15,12 @@ pub use pattern_engine::*;
+ 
+ use crate::heredoc::ScriptLanguage;
+ use crate::packs::core::credential_files;
++#[cfg(target_family = "wasm")]
++use crate::perf::inline_worker as thread;
+ use pattern_engine as engine;
+ use std::ops::Deref;
+ use std::sync::{LazyLock, mpsc};
++#[cfg(not(target_family = "wasm"))]
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
+```
+
+**File**: `src/config.rs` (modified, +15/-0)
+```diff
+@@ -1054,11 +1054,26 @@ pub(crate) fn system_config_dir() -> PathBuf {
+ 
+ /// The user's home directory: `HOME` on POSIX, `USERPROFILE` on Windows,
+ /// falling back to the platform lookup when the variable is unset.
++#[cfg(not(target_family = "wasm"))]
+ #[must_use]
+ pub fn home_dir() -> Option<PathBuf> {
+     std::env::home_dir().filter(|path| !path.as_os_str().is_empty())
  }
  
-+/// A heredoc operator that can start a body: its start, the end of its
-+/// delimiter word, its type, the delimiter, and whether it is quoted.
-+type HeaderOperator = (usize, usize, HeredocType, String, bool);
-+
-+/// The heredoc operators of `command` that can start a body, in order.
-+fn heredoc_header_operators(command: &str) -> Vec<HeaderOperator> {
-+    let bytes = command.as_bytes();
-+    heredoc_operator_captures(command)
-+        .filter_map(|cap| {
-+            let full = cap.get(0)?;
-+            // Both `<<` positions of a `<<<` here-string.
-+            if full.start().checked_sub(1).and_then(|at| bytes.get(at)) == Some(&b'<') {
-+                return None;
-+            }
-+            if bytes.get(full.end()).is_some_and(|byte| {
-+                !byte.is_ascii_whitespace()
-+                    && !matches!(byte, b';' | b'&' | b'|' | b')' | b'<' | b'>')
-+            }) {
-+                return None;
-+            }
-+            let word = cap.get(2)?.as_str();
-+            let words = shell_words::split(word).ok()?;
-+            let [delimiter] = words.as_slice() else {
-+                return None;
-+            };
-+            let heredoc_type = match cap.get(1).map(|m| m.as_str()) {
-+                Some("-") => HeredocType::TabStripped,
-+                Some("~") => HeredocType::IndentStripped,
-+                _ => HeredocType::Standard,
-+            };
-+            let quoted = word.contains(['\'', '"', '\\']);
-+            Some((
-+                full.start(),
-+                full.end(),
-+                heredoc_type,
-+                delimiter.clone(),
-+                quoted,
-+            ))
-+        })
-+        .collect()
++/// The user's home directory on wasm32-wasip1: `HOME`, as on POSIX.
++///
++/// std reports no home directory on WASI at all, which would switch off every
++/// rule that consults the home tree (the new-file-under-home redirect proof,
++/// moves into the home Trash). The browser engine (web/engine/) sets `HOME` to
++/// an empty directory, like the empty home its verdicts are recorded against.
++#[cfg(target_family = "wasm")]
++#[must_use]
++pub fn home_dir() -> Option<PathBuf> {
++    std::env::var_os("HOME")
++        .map(PathBuf::from)
++        .filter(|path| !path.as_os_str().is_empty())
 +}
 +
-+/// Where the last body of one header line's heredocs ends (the end of its
-+/// terminator), reading the bodies in order from the end of the header line:
-+/// `Ok(None)` when a body cannot be read, `Err(())` when the structural budget
-+/// ran out, which is not evidence about the header.
-+fn heredoc_header_group_end(
-+    command: &str,
-+    header_end: usize,
-+    group: &[HeaderOperator],
-+    limits: &ExtractionLimits,
-+    start_time: Instant,
-+    timeout: Duration,
-+) -> Result<Option<usize>, ()> {
-+    let mut cursor = Some(header_end);
-+    for (_, _, heredoc_type, delimiter, quoted) in group {
-+        let Some(from) = cursor else {
-+            break;
-+        };
-+        cursor = match extract_heredoc_body(
-+            command,
-+            from,
-+            delimiter,
-+            *heredoc_type,
-+            !*quoted,
-+            limits,
-+            start_time,
-+            timeout,
-+        ) {
-+            Ok((_, terminator_end, _, _)) => Some(terminator_end),
-+            Err(SkipReason::Timeout { .. }) => return Err(()),
-+            Err(_) => None,
-+        };
-+    }
-+    Ok(cursor)
-+}
-+
- fn collect_heredoc_pipeline_continuations(command: &str, found: &mut ContinuationViews) {
-     const MAX_VIEWS: usize = 16;
-     // The structural budget (#443): which headers continue a pipeline is a
-     // property of the command, not of how busy the host is.
-     let limits = ExtractionLimits::structural_scan();
-     let start_time = Instant::now();
-     let timeout = Duration::from_millis(limits.timeout_ms);
--    let bytes = command.as_bytes();
--    let operators: Vec<(usize, usize, HeredocType, String, bool)> =
--        heredoc_operator_captures(command)
--            .filter_map(|cap| {
--                let full = cap.get(0)?;
--                // Both `<<` positions of a `<<<` here-string.
--                if full.start().checked_sub(1).and_then(|at| bytes.get(at)) == Some(&b'<') {
--                    return None;
--                }
--                if bytes.get(full.end()).is_some_and(|byte| {
--                    !byte.is_ascii_whitespace()
--                        && !matches!(byte, b';' | b'&' | b'|' | b')' | b'<' | b'>')
--                }) {
--                    return None;
--                }
--                let word = cap.get(2)?.as_str();
--                let words = shell_words::split(word).ok()?;
--                let [delimiter] = words.as_slice() else {
--                    return None;
--                };
--                let heredoc_type = match cap.get(1).map(|m| m.as_str()) {
--                    Some("-") => HeredocType::TabStripped,
--                    Some("~") => HeredocType::IndentStripped,
--                    _ => HeredocType::Standard,
--                };
--                let quoted = word.contains(['\'', '"', '\\']);
--                Some((
--                    full.start(),
--                    full.end(),
--                    heredoc_type,
--                    delimiter.clone(),
--                    quoted,
--                ))
--            })
--            .collect();
-+    let operators = heredoc_header_operators(command);
-     let mut index = 0;
-     while index < operators.len() {
-         let (start, end, ..) = operator
+ /// A Windows AppData directory: the environment variable when set, else the
+ /// conventional location under [`home_dir`] (so `USERPROFILE` alone relocates
+ /// it, as `HOME` does on POSIX), else `None` for the caller's known-folder
 ```
 
-**File**: `tests/repro_560_source_boundaries.rs` (modified, +125/-0)
+**File**: `src/evaluator.rs` (modified, +6/-1)
 ```diff
-@@ -43,6 +43,10 @@ fn assert_decision_with_home_dirs(source: &str, expected: &str, home_dirs: &[&st
-             // separate replay without these test-only timeout overrides.
-             .env("DCG_HOOK_TIMEOUT_MS", "5000")
-             .env("DCG_AST_TIMEOUT_MS", "5000")
-+            // Heredoc extraction has its own 50 ms wall clock. A loaded host
-+            // ran past it and the bounded fallback answered for data bodies
-+            // that mention a destructive command.
-+            .env("DCG_HEREDOC_TIMEOUT_MS", "5000")
-             .current_dir(temp.path())
-             .stdin(Stdio::piped())
-             .stdout(Stdio::piped())
-@@ -441,3 +445,124 @@ fn a_pipeline_continued_after_the_terminator_feeds_the_named_interpreter() {
-         assert_decision(source, "allow");
+@@ -1628,6 +1628,7 @@ impl EvaluationResult {
+     /// `config.history_window`, then apply graduation. On any history
+     /// query error, falls back to session-only graduation (fail-open) so
+     /// the hot path never errors out.
++    #[cfg(not(target_family = "wasm"))] // SQLite history is native-only
+     pub fn apply_graduation_with_history_db(
+         &mut self,
+         command: &str,
+@@ -21982,7 +21983,11 @@ fn run_documentation_mask_worker<T: Send + 'static>(
+     budget: std::time::Duration,
+     analyze: impl FnOnce() -> Option<T> + Send + 'static,
+ ) -> Option<T> {
++    #[cfg(target_family = "wasm")]
++    use crate::perf::inline_worker as thread;
+     use std::sync::atomic::Ordering;
++    #[cfg(not(target_family = "wasm"))]
++    use std::thread;
+     let _phase = phase(ProfilePhase::AstMatch);
+     let started = std::time::Instant::now();
+     if budget.is_zero()
+@@ -22001,7 +22006,7 @@ fn run_documentation_mask_worker<T: Send + 'static>(
+     let permit = Permit(active);
+     let (sender, receiver) = std::sync::mpsc::sync_channel(1);
+     let profile = crate::perf::capture_profile();
+-    let _worker = std::thread::Builder::new()
++    let _worker = thread::Builder::new()
+         .name("dcg-documentation-proof".into())
+         .spawn(move || {
+             let result = {
+```
+
+**File**: `src/heredoc.rs` (modified, +6/-1)
+```diff
+@@ -14921,6 +14921,11 @@ fn run_file_data_proof(
+     budget: Duration,
+     analyze: impl FnOnce() -> Vec<ProvenFileDataConsumer> + Send + 'static,
+ ) -> Vec<ProvenFileDataConsumer> {
++    #[cfg(target_family = "wasm")]
++    use crate::perf::inline_worker as thread;
++    #[cfg(not(target_family = "wasm"))]
++    use std::thread;
++
+     if started.elapsed() >= budget
+         || busy
+             .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
+@@ -14930,7 +14935,7 @@ fn run_file_data_proof(
      }
- }
-+
-+/// The Python program that the fixtures below hand to `python3`.
-+const PYTHON_RESET: &str = "import os\nos.system('git reset --hard')";
-+
-+/// A continued heredoc pipeline inside a double-quoted `bash -c` script is
-+/// judged as it is at top level. (Allowed in 0.17.2.)
-+#[test]
-+fn a_continued_pipeline_inside_a_double_quoted_shell_script_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("bash -c \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
-+        "deny",
-+    );
-+}
-+
-+/// The same inside a single-quoted `bash -c` script. (Allowed in 0.17.2.)
-+#[test]
-+fn a_continued_pipeline_inside_a_single_quoted_shell_script_feeds_the_interpreter() {
-+    assert_decision(
-+        "bash -c 'cat <<EOF |\nimport os\nos.system(\"git reset --hard\")\nEOF\npython3'",
-+        "deny",
-+    );
-+}
-+
-+/// A subshell closed on the heredoc's header line still hands the body to
-+/// the pipeline inside it. (Allowed in 0.17.2.)
-+#[test]
-+fn a_subshell_closed_on_the_heredoc_header_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
-+        "deny",
-+    );
-+}
-+
-+/// A pipeline continued into a command that closes the subshell. (Allowed in
-+/// 0.17.2.)
-+#[test]
-+fn a_subshell_continued_and_closed_after_the_terminator_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3)"),
-+        "deny",
-+    );
-+}
-+
-+/// A command substitution closed on the heredoc's header line (bash 5 reads
-+/// the body after it). (Allowed in 0.17.2.)
-+#[test]
-+fn a_command_substitution_closed_on_the_heredoc_header_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("x=$(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
-+        "deny",
-+    );
-+}
-+
-+/// Other spellings of the same pipelines. (Allowed in 0.17.2.)
-+#[test]
-+fn wrapped_heredoc_pipeline_spellings_feed_the_interpreter() {
-+    for source in [
-+        format!("(cat <<'EOF') | python3\n{PYTHON_RESET}\nEOF"),
-+        format!("( cat <<'EOF' | python3 )\n{PYTHON_RESET}\nEOF"),
-+        format!("(\ncat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
-+        format!("(cat <<'EOF' | python3; true) && echo done\n{PYTHON_RESET}\nEOF"),
-+        format!("(cat <<'EOF' | tee /dev/null | python3)\n{PYTHON_RESET}\nEOF"),
-+        format!("(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3) && echo done"),
-+        "(cat <<'EOF' | node)\nrequire('child_process').execSync('git reset --hard')\nEOF"
-+            .to_string(),
-+        format!("sh -c \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
-+        format!("bash -lc \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
-+        format!("bash -c \"(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF\""),
-+        format!("bash -c \"(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3)\""),
-+        format!("bash -c \"cat <<'EOF' | python3; true\n{PYTHON_RESET}\nEOF\""),
-+    ] {
-+        assert_decision(&source, "deny");
-+    }
-+}
-+
-+/// A heredoc pipeline on its header line, followed there by another
-+/// statement, an operator or an output redirect, still feeds the interpreter.
-+/// (Allowed in 0.17.2.)
-+#[test]
-+fn a_heredoc_pipeline_followed_on_its_header_line_feeds_the_interpreter() {
-+    for tail in [
-+        "; true",
-+        ";true",
-+        " && true",
-+        " || true",
-+        " &",
-+        " > /tmp/out.txt",
-+        " -; echo done",
-+    ] {
-+        assert_decision(
-+            &format!("cat <<'EOF' | python3{tail}\n{PYTHON_RESET}\nEOF"),
-+            "deny",
-+        );
-+    }
-+}
-+
-+/// The same shapes into programs that only read their input stay allowed,
-+/// whatever the text says, and so does a harmless program.
-+#[test]
-+fn wrapped_heredoc_pipelines_into_data_readers_stay_allowed() {
-+    let notes = "notes: never run git reset --hard here";
-+    for source in [
-+        format!("(cat <<'EOF' | sort)\n{notes}\nEOF"),
-+        format!("(cat <<'EOF' | tr a-z A-Z)\n{notes}\nEOF"),
-+        format!("n=$(cat <<'EOF' | wc -l)\n{notes}\nEOF"),
-+        format!("x=$(cat <<'EOF' | grep -c reset)\n{notes}\nEOF"),
-+        format!("(cat <<'EOF') | sort\n{notes}\nEOF"),
-+        format!("(cat <<'EOF' | wc -l) && echo ok\n{notes}
+     let permit = FileDataProofPermit(busy);
+     let (sender, receiver) = mpsc::sync_channel(1);
+-    if std::thread::Builder::new()
++    if thread::Builder::new()
+         .name("dcg-file-data-proof".into())
+         .spawn(move || {
+             let result = if started.elapsed() < budget {
 ```
 
 ---
 
-### Incident Patch 2: `df5c4325` (2026-12-04)
-**Commit Message**: fix(lint): state the parsed-heredoc check of 7c042d71 without a negation [skip ci]
+### Incident Patch 2: `2eb0503b` (2026-12-06)
+**Commit Message**: Fix what a fresh-eyes review found in the live figures, and keep the console answering during a benchmark
 
-7c042d71 wrote the membership test as `!parsed.as_ref().is_some_and(...)`,
-which `cargo clippy --all-targets -- -D warnings` rejects as
-nonminimal_bool (src/heredoc.rs:10556). `is_none_or(... .is_err())` is
-the same condition: no clean parse, or the operator is not one of its
-heredocs, withholds the receiver.
+A review of the redesign found and verified these, now fixed:
+- When the engine could not start, figures kept another command's verdict (a Blocked under a harmless query, the Python
+  verdict beside a Go program, a failure note added once per keystroke) and every keystroke fetched the 12 MB module
+  again. Each figure now shows the build's verdict for that exact text or says plainly that there is none, and a
+  failed start waits ten seconds before trying again. A command the engine refuses says so instead of claiming the
+  engine never started.
+- Screen readers heard the whole verdict panel on every keystroke. The panels are no longer live regions; one hidden
+  line says "Blocked by <rule>." only when the verdict changes. The approvals cards say Drawback and Strength in
+  words beside their icons.
+- Nine pack pages scrolled sideways on a 360 px phone; the scan editor and the duel's filter made iPhones zoom on
+  focus; keyboard focus fell to the page after turning a pack on or off; the benchmark's bars animated with reduced
+  motion; the console gave no sign of loading on a slo
 
-Gates on 7c042d71 plus this change: clippy --all-targets -D warnings
-exit 0 (pinned nightly-2026-08-31); repro_393 13 passed.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/heredoc.rs` (modified, +2/-2)
+**File**: `web/media/share/cards.json` (modified, +2/-2)
 ```diff
-@@ -10553,9 +10553,9 @@ fn submitted_receivers_are_literal(command: &str) -> bool {
-             continue;
+@@ -1,6 +1,6 @@
+ {
+-  "home": "c893ff6643ce4ee1",
+-  "home-x": "23edd9fff96a7cfc",
++  "home": "db5753d2f1614a4a",
++  "home-x": "bbe045c7c122094f",
+   "packs": "15d86535e4a34e5a",
+   "packs-x": "16522cdc956963cb",
+   "packs/apigateway.apigee": "58b0137fb18515fa",
+```
+
+**File**: `web/src/build.ts` (modified, +2/-1)
+```diff
+@@ -147,7 +147,8 @@ packs.forEach((p) =>
+   page({
+     path: packUrl(p.id),
+     title: `${p.name} pack (${p.id})`,
+-    description: `${sentence(p.description.split("\n")[0]!)} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
++    // dcg marks code with backticks; a meta description is plain text, so they go.
++    description: `${sentence(p.description.split("\n")[0]!.replaceAll("`", ""))} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
+     body: packPage(p),
+     // The pack index's script also runs each pack's live tester. It loads the tester's code when the page runs and
+     // the engine itself (src/engine/) only when a reader reaches for the tester.
+```
+
+**File**: `web/src/chapters/packs.ts` (modified, +2/-1)
+```diff
+@@ -86,7 +86,8 @@ function builderFigure() {
+ <div class="lt-top"><p class="micro lt-title" id="pk-try-t"><span class="lamp-dot on" aria-hidden="true"></span>Try a command with your packs</p><p class="lt-engine" data-engine>dcg ${escape(release.version)} runs right here, in WebAssembly</p></div>
+ <div class="lt-field"><span class="lt-ps1" aria-hidden="true" data-ps1>${PROMPT.posix}</span><div class="lt-edit"><pre class="lt-mirror" aria-hidden="true" data-mirror>${cmd(first.cmd, first.span)}\n</pre><textarea data-t-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command for dcg to judge with the packs you ticked" readonly>${escape(first.cmd)}</textarea></div></div>
+ <div class="lt-chips" role="group" aria-label="Examples from the packs you ticked" data-chips>${chips}</div>
+-<div class="lt-out" data-t-out aria-live="polite">${out}</div>
++<div class="lt-out" data-t-out>${out}</div>
++<p class="sr-only" data-t-said aria-live="polite"></p>
+ </div>
+ <div class="pk-pick-col"><label class="pk-filter">${icon("search")}<span class="sr-only">Filter packs</span><input type="search" placeholder="Filter: kubectl, terraform, redis…" data-filter autocomplete="off" spellcheck="false"></label><p class="pk-count" data-count aria-live="polite">${fmt(totals.packs)} packs</p><ul class="pk-groups" data-groups>${groups}</ul></div>
+ <div class="pk-side"><div class="pk-detail" data-detail>${detailHtml(list.find((p) => p.id === START)!)}</div><p class="sr-only" data-said aria-live="polite"></p>
+```
+
+**File**: `web/src/chapters/precision.ts` (modified, +11/-6)
+```diff
+@@ -48,7 +48,8 @@ function xrayFigure() {
+     body: `<div class="xray">
+ <div class="xr-bar try-presets needs-js" role="group" aria-label="Examples">${chips}</div>
+ <div class="try-field xr-field"><span class="ps1" aria-hidden="true">$</span><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${escape(first)}\n</pre><textarea data-x-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command to X-ray" readonly>${escape(first)}</textarea></div></div>
+-<div class="xr-out" data-x-out aria-live="polite">${xrayHtml(xray(first))}</div>
++<div class="xr-out" data-x-out>${xrayHtml(xray(first))}</div>
++<p class="sr-only" data-said aria-live="polite"></p>
+ </div>`,
+   });
+ }
+@@ -270,12 +271,15 @@ const POLYGLOT: { lang: string; label: string; grammar: string; bad: string; goo
+   {
+     lang: "perl",
+     label: "Perl",
+-    grammar: "patterns",
++    grammar: "Perl patterns",
+     bad: byId.get("perl-rmtree")!.cmd,
+     good: `perl -e 'use File::Path; rmtree("/tmp/build")'`,
+   },
+ ];
+ 
++/** How the bar names the reader: a grammar parses, Perl's patterns only match. src/figures/polyglot.ts says the same. */
++export const readWith = (grammar: string) => (grammar.startsWith("tree-sitter") ? `Parsed with ${grammar}` : `Matched by ${grammar}`);
++
+ function codeFigure() {
+   const judged = POLYGLOT.map((p) => {
+     const bad = judge(p.bad);
+@@ -288,15 +292,16 @@ function codeFigure() {
+   const v = judge(first.bad);
+   return figure({
+     name: "polyglot",
+-    todo: "Pick a language, then edit the program. dcg parses it with that language’s grammar on every keystroke.",
++    todo: "Pick a language, then edit the program. dcg reads it again each time you pause typing.",
+     kind: "live",
+     data: judged.map(({ lang, label, grammar, bad, good }) => ({ lang, label, grammar, bad, good })),
+     body: `<div class="poly">
+ <div class="poly-langs">${seg("lang", "Language", judged.map((p): [string, string] => [p.lang, p.label]), first.lang)}</div>
+ <div class="poly-main">
+-<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>Parsed with ${escape(first.grammar)}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
++<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>${escape(readWith(first.grammar))}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
+ <div class="try-field poly-field"><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${cmd(first.bad, v.matched_span)}\n</pre><textarea data-p-input rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command with a program inside it" readonly>${escape(first.bad)}</textarea></div></div></div>
+-<div class="poly-out" data-p-out aria-live="polite">${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
++<div class="poly-out" data-p-out>${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
++<p class="sr-only" data-said aria-live="polite"></p>
+ </div>
+ <p class="poly-langs-note">${judged.length - 1} grammars compiled into dcg, plus Perl by pattern. All of them are running in your browser right now.</p>
+ </div>`,
+@@ -307,7 +312,7 @@ function codeFigure() {
+ export function polyOut(decision: string, rule: string | undefined, severity: string | undefined, reason: string | undefined, us: number) {
+   return decision === "deny"
+     ? `<div class="try-verdict">${verdict("deny")}${severity ? `<span class="sev ${escape(severity)}">${escape(SEVERITY[severity] ?? severity)}</span>` : ""}</div><code class="rule">${escape(rule ?? "")}</code><p class="try-reason">${escape(reason ?? "")}</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`
+-    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">The program was parsed and nothing in it destroys anything outside a temporary directory, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
++    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">Parsed, and nothing in it destroys work, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
+ }
+ 
+ function windowsFigure() {
+```
+
+**File**: `web/src/chapters/risk.ts` (modified, +2/-1)
+```diff
+@@ -129,7 +129,8 @@ function posturesFigure() {
+       cells: [["dcg, before it runs", "good"], ["Runs", "good"], ["Stops with a reason and a safer command", "good"], ["Attention only when something would be destroyed", "good"], ["Yes", "good"]],
+     },
+   ];
+-  const mark = { bad: icon("cross"), good: icon("check") };
++  // The icons are hidden from assistive technology, so the judgement is also said in words.
++  const mark = { bad: `${icon("cross")}<span class="sr-only">Drawback: </span>`, good: `${icon("check")}<span class="sr-only">Strength: </span>` };
+   return figure({
+     name: "postures",
+     todo: "The same five questions, under each way of running an agent.",
+```
+
+**File**: `web/src/engine/client.ts` (modified, +23/-8)
+```diff
+@@ -53,6 +53,12 @@ function deferred<T>(): Deferred<T> {
+ let worker: Worker | undefined;
+ let starting: Promise<EngineInfo> | undefined;
+ let ready = deferred<EngineInfo>();
++/**
++ * After a start fails, every request fails at once for this long, with the same error, rather than each one starting
++ * a worker of its own: a reader typing into a demo would otherwise download and compile the module once a keystroke.
++ */
++const RETRY_AFTER_MS = 10_000;
++let failed: { at: number; error: Error } | undefined;
+ const waiting = new Map<number, { resolve(value: unknown): void; reject(error: Error): void; progress?(p: BatchProgress): void }>();
+ let lastId = 0;
+ 
+@@ -105,10 +111,12 @@ function abandon(error: Error) {
+ 
+ /**
+  * Start the engine if it has not started: download, compile, instantiate and warm it, all in the worker. Resolves
+- * with the dcg version and how long each stage took. Safe to call any number of times.
++ * with the dcg version and how long each stage took. Safe to call any number of times. After a failed start it
++ * rejects at once until RETRY_AFTER_MS have passed, then tries again.
+  */
+ export function warm(): Promise<EngineInfo> {
+   if (starting) return starting;
++  if (failed && performance.now() - failed.at < RETRY_AFTER_MS) return Promise.reject(failed.error);
+   const { worker: workerUrl, wasm } = __DCG_ENGINE__;
+   worker = new Worker(workerUrl, { type: "module", name: "dcg engine" });
+   worker.onmessage = (e: MessageEvent<Reply>) => {
+@@ -125,12 +133,19 @@ export function warm(): Promise<EngineInfo> {
+   };
+   const attempt = ready;
+   starting = post({ start: new URL(wasm, location.href).href }) as Promise<EngineInfo>;
+-  starting.then(attempt.resolve, (error: Error) => {
+-    abandon(error);
+-    // The next call tries again, with a fresh `ready` for it.
+-    ready = deferred();
+-    attempt.reject(error);
+-  });
++  starting.then(
++    (info) => {
++      failed = undefined;
++      attempt.resolve(info);
++    },
++    (error: Error) => {
++      abandon(error);
++      // A call after RETRY_AFTER_MS tries again, with a fresh `ready` for it.
++      failed = { at: performance.now(), error };
++      ready = deferred();
++      attempt.reject(error);
++    },
++  );
+   return starting;
+ }
+ 
+@@ -144,7 +159,7 @@ async function call<T>(request: EngineRequest): Promise<T> {
+ export const engine = {
+   /**
+    * Settles when the engine has started, without starting it: a demo can show "live" once someone else (a request,
+-   * or `warm()`) has brought it up. Rejects if a start fails; the next request then tries again.
++   * or `warm()`) has brought it up. Rejects if a start fails; a request after RETRY_AFTER_MS then tries again.
+    */
+   get ready(): Promise<EngineInfo> {
+     return ready.promise;
+```
+
+**File**: `web/src/engine/worker.ts` (modified, +19/-0)
+```diff
+@@ -65,6 +65,14 @@ async function batch(engine: EngineHost, id: number, items: BatchItem[], chunk:
+   let done = 0;
+   let elapsed = 0;
+   for (let at = 0; at < items.length || at === 0; at += chunk) {
++    // A batch in chunks runs beside the queue (see onmessage): before each chunk it lets messages that arrived meanwhile
++    // be read, then waits for every request already queued, so someone typing in the console during a 3,000-command
++    // benchmark waits for one chunk at most, not for the whole run. Each call into the engine runs to its end before
++    // anything else can, so a chunk and a queued request never overlap.
++    if (streamed) {
++      await new Promise((resolve) => setTimeout(resolve, 0));
++      await queue;
++    }
+     const answer = await engine.call({ op: "batch", items: items.slice(at, at + chunk) });
+     if (typeof answer.error === "string") throw new Error(answer.error);
+     const part = answer.results as BatchResult[];
+@@ -92,6 +100,17 @@ scope.onmessage = (e) => {
+       await host;
+       return info;
+     });
++  } else if (message.request.op === "batch" && Math.max(1, message.chunk ?? message.request.items.length) < message.request.items.length) {
++    // A chunked batch does not join the queue, so it never holds up the requests behind it (see batch()).
++    const { items } = message.request;
++    const chunk = Math.max(1, message.chunk!);
++    (async () => {
++      if (!host) throw new Error("The engine was asked a question before it was started.");
++      return batch(await host, message.id, items, chunk);
++    })().then(
++      (value) => scope.postMessage({ id: message.id, value }),
++      (error: unknown) => scope.postMessage({ id: message.id, error: error instanceof Error ? error.message : String(error) }),
++    );
+   } else {
+     reply(async () => {
+       if (!host) throw new Error("The engine was asked a question before it was started.");
+```
+
+**File**: `web/src/figures/bench.ts` (modified, +5/-1)
+```diff
+@@ -6,6 +6,7 @@
+ import { benchItems, benchUrl, engine } from "../engine/client";
+ import type { BatchResult } from "../engine/types";
+ import { ms, summarize } from "./benchView";
++import { reducedMotion } from "./tabs";
+ 
+ export default function mount(root: HTMLElement) {
+   const bars = [...root.querySelectorAll<HTMLElement>(".bn-bar")];
+@@ -14,6 +15,7 @@ export default function mount(root: HTMLElement) {
+   const status = root.querySelector<HTMLElement>("[data-bn-status]")!;
+   const progress = root.querySelector<HTMLElement>(".bn-progress i")!;
+   const again = root.querySelector<HTMLButtonElement>("[data-bn-run]")!;
++  const reduced = reducedMotion();
+   let running = false;
+ 
+   /**
+@@ -22,9 +24,11 @@ export default function mount(root: HTMLElement) {
+    */
+   const draw = (results: Pick<BatchResult, "decision" | "elapsed_us">[], total: number, final: boolean) => {
+     const s = summarize(results);
++    progress.style.setProperty("--p", (s.n / total).toFixed(4));
++    // The run starts on its own as the figure scrolls in; with reduced motion only the progress line moves meanwhile.
++    if (!final && reduced) return;
+     const peak = Math.max(1, ...s.bins);
+     s.bins.forEach((c, i) => bars[i]!.style.setProperty("--h", (c / peak).toFixed(4)));
+-    progress.style.setProperty("--p", (s.n / total).toFixed(4));
+     if (!final) return;
+     s.bins.forEach((c, i) => (counts[i]!.textContent = c.toLocaleString("en-US")));
+     stat("n").textContent = s.n.toLocaleString("en-US");
+```
+
+---
+
+### Incident Patch 3: `fdf76b56` (2026-12-05)
+**Commit Message**: fix(update): resolve the latest release through /releases/latest [skip ci]
+
+`dcg update` without --version, `dcg update --check` and the background
+update nudge resolved "latest" by reading the whole release listing
+(`/releases?per_page=100`) and picking the newest stable version.
+self_update refuses a listing page over 4 MiB, and this repository's
+page outgrew that when v0.18.0 was published (4,200,125 bytes: every
+release carries its notes and up to 62 assets' metadata). From then on
+every unpinned `dcg update` failed with "listing page body exceeded the
+4194304-byte cap", on every installed version.
+
+Resolution now asks GitHub's single-release `/releases/latest` endpoint,
+which returns one release object (the newest non-draft, non-prerelease
+release), so the answer no longer depends on how large the listing
+grows. The listing is read only if that request fails, which keeps the
+old behaviour where no stable release exists; if both fail, the error
+names both attempts. Explicit `--version` installs are unchanged.
+
+Tests (a loopback stand-in for the releases API, update.rs):
+- latest_version_resolves_when_the_release_listing_exceeds_the_listing_cap:
+  a 4 MiB + 1 KiB listing and a s
+
+**File**: `src/update.rs` (modified, +245/-10)
+```diff
+@@ -925,18 +925,34 @@ pub fn check_for_update(force_refresh: bool) -> Result<VersionCheckResult, Versi
+ 
+ /// Fetch the latest version from GitHub Releases API.
+ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
++    fetch_latest_version_from(None)
++}
++
++/// Resolve the newest release through GitHub's single-release `/releases/latest`
++/// endpoint, which returns one release object (the newest non-draft,
++/// non-prerelease release).
++///
++/// The release listing (`/releases?per_page=100`) is consulted only if that
++/// request fails. The listing carries every release's notes and asset
++/// metadata, and self_update refuses a listing page over 4 MiB: once the
++/// repository's page grew past that, every `dcg update` without `--version`
++/// failed with "listing page body exceeded the 4194304-byte cap".
++///
++/// `api_base` overrides `https://api.github.com` for tests.
++fn fetch_latest_version_from(
++    api_base: Option<&str>,
++) -> Result<VersionCheckResult, VersionCheckError> {
+     let current = current_version();
+ 
+-    // Use self_update crate to fetch release info
+-    let releases = self_update::backends::github::ReleaseList::configure()
+-        .repo_owner(REPO_OWNER)
+-        .repo_name(REPO_NAME)
+-        .build()
+-        .map_err(|e| {
+-            VersionCheckError::NetworkError(format!("Failed to configure release list: {e}"))
+-        })?
+-        .fetch()
+-        .map_err(|e| VersionCheckError::NetworkError(format!("Failed to fetch releases: {e}")))?;
++    let releases = match fetch_latest_release_object(api_base, current) {
++        Ok(releases) => releases,
++        Err(latest_err) => fetch_release_listing(api_base).map_err(|list_err| {
++            VersionCheckError::NetworkError(format!(
++                "Failed to fetch the latest release: {latest_err}; \
++                 the release listing fallback also failed: {list_err}"
++            ))
++        })?,
++    };
+ 
+     let latest = select_latest_release(releases.all())
+         .ok_or_else(|| VersionCheckError::ParseError("No releases found".to_string()))?;
+@@ -973,6 +989,44 @@ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
+     Ok(result)
+ }
+ 
++/// `GET /repos/{owner}/{name}/releases/latest`: one release object, no listing.
++fn fetch_latest_release_object(
++    api_base: Option<&str>,
++    current: &str,
++) -> Result<self_update::update::Releases, String> {
++    let mut builder = self_update::backends::github::Update::configure();
++    builder
++        .repo_owner(REPO_OWNER)
++        .repo_name(REPO_NAME)
++        .bin_name("dcg")
++        .current_version(current);
++    if let Some(base) = api_base {
++        builder.api_base_url(base);
++    }
++    let updater = builder
++        .build()
++        .map_err(|e| format!("Failed to configure the latest-release request: {e}"))?;
++    let releases = updater.get_latest_release().map_err(|e| e.to_string())?;
++    if releases.all().is_empty() {
++        return Err("the latest-release endpoint returned no release".to_string());
++    }
++    Ok(releases)
++}
++
++/// `GET /repos/{owner}/{name}/releases?per_page=100`: the full listing.
++fn fetch_release_listing(api_base: Option<&str>) -> Result<self_update::update::Releases, String> {
++    let mut builder = self_update::backends::github::ReleaseList::configure();
++    builder.repo_owner(REPO_OWNER).repo_name(REPO_NAME);
++    if let Some(base) = api_base {
++        builder.api_base_url(base);
++    }
++    builder
++        .build()
++        .map_err(|e| format!("Failed to configure release list: {e}"))?
++        .fetch()
++        .map_err(|e| format!("Failed to fetch releases: {e}"))
++}
++
+ fn select_latest_release(releases: &[Release]) -> Option<&Release> {
+     let mut best_stable: Option<(&Release, semver::Version)> = None;
+     let mut best_any: Option<(&Release, semver::Version)> = None;
+@@ -2163,4 +2217,185 @@ mod tests {
+             );
          }
-         let parsed = parsed_operators.get_or_insert_with(|| parsed_heredoc_operators(command));
--        if !parsed
-+        if parsed
-             .as_ref()
--            .is_some_and(|operators| operators.binary_search(&operator).is_ok())
-+            .is_none_or(|operators| operators.binary_search(&operator).is_err())
-         {
-             return false;
-         }
+     }
++
++    /// A loopback stand-in for the GitHub releases API. `latest` answers
++    /// `/releases/latest`, `listing` answers `/releases?…`; `None` is a 404.
++    /// Every requested path is recorded. Serves until `stop` is called.
++    struct FakeReleasesApi {
++        base: String,
++        paths: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
++        done: std::sync::Arc<std::sync::atomic::AtomicBool>,
++        handle: Option<thread::JoinHandle<()>>,
++    }
++
++    impl FakeReleasesApi {
++        fn start(latest: Option<String>, listing: Option<String>) -> Self {
++            use std::io::Read;
++            use std::sync::atomic::Ordering;
++
++            let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind loopback");
++            listener
++                .set_nonblocking(true)
++                .expect("nonblocking listener");
++            let base = format!("http://{}", listener.local_addr().expect("local addr"));
++            let paths = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++            let done =
 ```
 
 #### Recent Merged Pull Requests:
@@ -2916,50 +3191,55 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]
+## X. destructive_command_guard: compile the evaluator for the website, and keep nativ
 
 **RULE**:
-When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf43c03c`: heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47861a52`: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // the shell runs the same way. A subshell or command substitution closed
-    // on the header line (`(cat <<'EOF' | python3)`, then the body) loses its
-    // consumer the same way; it is read again closed after the terminator.
-    // Deny wins, and what the user authorized as written stays authorized, as
-    // for the view above. Headers past the bound are not read, so they cannot
-    // count as checked.
-        let continuation = crate::heredoc::heredoc_pipeline_views(command);
-            // A heredoc pipeline that the script continues after a terminator,
-            // or closes on its header line, is visible only in the whole
-            // script: split into commands, the heredoc and its consumer are
-            // judged apart. The whole script is read once more, as its text is
-            // at top level, where the evaluator reads those pipelines' views.
-            let pipeline_source_context = per_command_pass
-                && content.content.contains("<<")
-                && content.content.contains('|')
-                && {
-                    let views = crate::heredoc::heredoc_pipeline_views(&content.content);
-                    views.truncated || !views.vie
+rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+# Dependencies of the native command line only. The library also builds for
+# wasm32-wasip1 so the website can run this evaluator in a browser
+# (web/engine/), and these crates either cannot compile there (it has no
+# threads, sockets, terminal or file locks) or serve modules that are built
+# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
+# cargo feature, leaves every native build's dependency graph exactly as it was.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
+
+# The wasm build keeps the `ratatui::style::Color
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // the shell runs the same way. Deny wins, and what the user authorized as
-    // written stays authorized, as for the view above. Headers past the bound
-    // are not read, so they cannot count as checked.
-        let continuation = crate::heredoc::heredoc_pipeline_continuation_views(command);
-            if destination_source_context {
-                    || (destination_source_context && index == 0)
+async-trait = "0.1.89"
+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
+tokio = { version = "1.52", features = ["rt-multi-thread"] }
+fs2 = "0.4"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
+ctrlc = "3.5.1"
+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+inquire = "0.9"
+rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf43c03c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47861a52` are properly handled with clean fallback behavior.

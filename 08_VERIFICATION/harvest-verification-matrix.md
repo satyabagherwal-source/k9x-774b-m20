@@ -16782,3 +16782,4 @@
 | `CYCLE-20261207-RAFM` | `2026-12-07T01:11:26.866Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12681` | Yes (`7031efd4...`) |
 | `CYCLE-20261207-RDEL` | `2026-12-07T01:11:30.717Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12682` | Yes (`0ce3d2df...`) |
 | `CYCLE-20261207-4MID` | `2026-12-07T01:21:49.045Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12683` | Yes (`b861a962...`) |
+| `CYCLE-20261207-G900` | `2026-12-07T01:30:51.408Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12684` | Yes (`2c0b7e66...`) |

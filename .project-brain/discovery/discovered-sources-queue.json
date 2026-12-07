@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T01:21:55.612Z",
+  "updated_at": "2026-12-07T01:31:00.417Z",
   "stats": {
-    "total_discovered": 15154,
-    "approved_pending_harvest": 14404,
+    "total_discovered": 15155,
+    "approved_pending_harvest": 14405,
     "harvested_count": 0,
     "rejected_count": 750,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14399,
+      "COMMUNITY_AND_EXPERT": 14400,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -328168,6 +328168,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-metro-learnings.md",
         "fileName": "react-metro-learnings.md"
+      }
+    },
+    "SRC-7CFAC1E05A57": {
+      "id": "SRC-7CFAC1E05A57",
+      "url": "https://api.github.com`/",
+      "title": "https://api.github.com`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T01:31:00.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
+        "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
       }
     }
   }
