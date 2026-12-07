@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T15:13:44.359Z",
+  "last_updated": "2026-12-07T15:25:06.556Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32001,
+  "total_items": 32009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230260,8 +230260,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "3eb33f53",
-      "content_hash": "8a8d1716f2954de17615985387ab2b280c5d5e0082a66fc8f52705c909fb261a",
+      "source_version": "96497cd8",
+      "content_hash": "ff3a7ef11213875fa8660dae3c55a51a6c1ad8c6ba222c92e05dfaf2f4363244",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -230354,6 +230354,11 @@
           "number": 12617,
           "title": "close stale MySQL and MariaDB binlog connections non-gracefully by default",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12787,
+          "title": "pin Foyer to upstream",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230361,7 +230366,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T12:08:23.855Z",
+      "verified_at": "2026-12-07T15:24:29.751Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230415,10 +230420,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "3eb33f53",
-      "content_hash": "5a581229f05b881bdb378d1ac77075cdc61d74848f2df9a0f10a592732e99df1",
+      "source_version": "96497cd8",
+      "content_hash": "97d28863783089c987f22969a46bf24e4363e8647fc138a7382d2f9b4eecbdcf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T12:08:24.968Z"
+      "persisted_at": "2026-12-07T15:24:30.848Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -278778,8 +278783,8 @@
       "slug": "solidjs-solid",
       "platform": "github",
       "source_url": "https://github.com/solidjs/solid",
-      "source_version": "a50909b1",
-      "content_hash": "ba089996097986c99fce2455170e83e19e723ed3d3ddedf622290834f28928fc",
+      "source_version": "c6b68980",
+      "content_hash": "131a71cf46726c147cf7d99d8f85a4da32fc4744d44ec36dad870050d0d4dae9",
       "dossier_path": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "promoted_rules": [
@@ -278807,6 +278812,11 @@
           "number": 11945,
           "title": "release a removed spread key once instead of re-clearing it",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12786,
+          "title": "keep pending sibling boundaries and hold hydration for root preloads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278814,7 +278824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:54:20.117Z",
+      "verified_at": "2026-12-07T15:24:18.280Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278868,10 +278878,10 @@
       "relative_path": "08_VERIFICATION/solidjs-solid-verification-protocol-empirical-defect-shield-for-solidjs-solid.md",
       "title": "Verification Protocol: Empirical Defect Shield for solidjs/solid",
       "repository": "solidjs/solid",
-      "source_version": "a50909b1",
-      "content_hash": "f706105827116d771e95eb39a2206526eab45ebdfc391658df4b2ff7ee8c3aa3",
+      "source_version": "c6b68980",
+      "content_hash": "ad59e346d79007686a186761d713d5c968d27da47a68cf36ba7fe3b64e7480fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:54:21.120Z"
+      "persisted_at": "2026-12-07T15:24:19.381Z"
     },
     "learn-github-software-mansion-react-native-screens": {
       "learning_id": "learn-github-software-mansion-react-native-screens",
@@ -279032,9 +279042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for solidjs-solid-learnings",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d1a86b9b5fbf86c2e9289520e49b12fd841345480c236d0a93f28d7c7a7063a",
+      "content_hash": "710bfe3df0e9e8a87ad836bfe29a2f570e857ac74ca432fbbc346c1b3f8d1684",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:55:05.407Z"
+      "persisted_at": "2026-12-07T15:25:05.255Z"
     },
     "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops": {
       "item_id": "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops",
@@ -314011,10 +314021,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "412e625e",
-      "content_hash": "d8f58621f79fa5dc79513b240a6bf3ceb2264065334a426ad5ff8fc549cb6950",
+      "source_version": "96497cd8",
+      "content_hash": "f303af9f24b290d5629c3387ffcaf723608bf21e624c6eca124c5d9dfbe363e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:09:52.383Z"
+      "persisted_at": "2026-12-07T15:24:30.607Z"
     },
     "rule-9478": {
       "learning_id": "rule-9478",
@@ -323861,13 +323871,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
+      "source_url": "https://github.com/dosco/deeporg",
       "source_version": "b3aeefda",
-      "content_hash": "ca6c8620e1e34837e384eeb8320a3015fc2de90b0ea1de4c21a070aaa979bf7b",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "content_hash": "acd3f80339601205d08bb259e8719af7ca00360192d76ea902871c78a1140b0b",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -323972,7 +323982,7 @@
         {
           "number": 12687,
           "title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -323980,7 +323990,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T02:03:22.096Z",
+      "verified_at": "2026-12-07T15:24:23.603Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324005,13 +324015,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
       "source_version": "b3aeefda",
-      "content_hash": "bd67ef7e654a0e09ac3dbfdf39f46a79778c13696b210b826cfc19267b1a548f",
+      "content_hash": "a3f0aef8a680705ae3da39286e0e3af4c6adadffbf3bb4c0304f110d074673ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:03:23.233Z"
+      "persisted_at": "2026-12-07T15:24:24.711Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -324085,9 +324095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e29b80b6c75748845eafca53643005e771f6ddbc84738e71fbf34907abf40b6",
+      "content_hash": "2fd3443297ab7f8c0faf61e0899d166d7ef8295f8f74d8cd329dc233dc9a1779",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:31:34.533Z"
+      "persisted_at": "2026-12-07T15:25:06.556Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -331931,13 +331941,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
       "source_version": "b3aeefda",
-      "content_hash": "2e88da36f23dabf3ec15a765a0c370eaabe62a64f47b6cae3ab5f5576e14b9d0",
+      "content_hash": "7c543af7df6d301c2f362f3a8e71e29b1a886258fbfd9674efe9ee93c5c7e24f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T02:03:22.981Z"
+      "persisted_at": "2026-12-07T15:24:24.476Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -332701,9 +332711,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb92dac9ad60740fc717779b42445cb8a0f409c3536894ee76c8aead3d69a090",
+      "content_hash": "2bbca7769f4301b7056454fea3e73bbe458252b70d93315989ef1fa284fd505e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T15:31:34.266Z"
+      "persisted_at": "2026-12-07T15:25:06.277Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -339011,8 +339021,8 @@
       "slug": "el4cteo-fast-anything",
       "platform": "github",
       "source_url": "https://github.com/EL4CTEO/fast-anything",
-      "source_version": "029942b8",
-      "content_hash": "e034b40d062035f89ec39d3eae0ebbf4a593a050fcc5c6da0a915f57373e1a7b",
+      "source_version": "0b51d12b",
+      "content_hash": "48e2e7e52c223b2be8b5e9bcd5e3ce4bd8aa34134ca453a33047c4b43e0baab6",
       "dossier_path": "07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
       "promoted_rules": [
@@ -339055,6 +339065,11 @@
           "number": 12322,
           "title": "scaffold *args and **kwargs in the port stub",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12785,
+          "title": "run Codex with --sandbox workspace-write",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -339062,7 +339077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:44:53.847Z",
+      "verified_at": "2026-12-07T15:24:16.263Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339104,10 +339119,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "repository": "EL4CTEO/fast-anything",
-      "source_version": "029942b8",
-      "content_hash": "61814243400bdb641309baf723c90b54882b728e63f0ec7e62fa9e884935fb02",
+      "source_version": "0b51d12b",
+      "content_hash": "51176cd41495e7d29eeba26eab5ec46f317a56ba0b2f6a9858afcb4800d8b7c8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T23:44:54.805Z"
+      "persisted_at": "2026-12-07T15:24:17.186Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-el4cteo-fast-anything": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-el4cteo-fast-anything",
@@ -339116,10 +339131,10 @@
       "relative_path": "08_VERIFICATION/el4cteo-fast-anything-verification-protocol-empirical-defect-shield-for-el4cteo-.md",
       "title": "Verification Protocol: Empirical Defect Shield for EL4CTEO/fast-anything",
       "repository": "EL4CTEO/fast-anything",
-      "source_version": "029942b8",
-      "content_hash": "d1899c54918eac950a44b3842425b06b0239d125d6446896ff27b2035f5f08bd",
+      "source_version": "0b51d12b",
+      "content_hash": "f270a677922e37de821975e5fadba2053eedfa54582d87c4e178585088c6cd09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:44:55.068Z"
+      "persisted_at": "2026-12-07T15:24:17.454Z"
     },
     "rule-10043": {
       "learning_id": "rule-10043",
@@ -339179,9 +339194,9 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "repository": "el4cteo-fast-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "50d72ded12dedc64c2fdaed27edffa2a9129a5a0fc082cc918cc9713e7d3208f",
+      "content_hash": "8d35d0a46d22a006772a6cf26edb89897103e29dcd6c2ad4bfaf30eabd4acabf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T23:45:11.909Z"
+      "persisted_at": "2026-12-07T15:24:34.397Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-el4cteo-fast-anything-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-el4cteo-fast-anything-learning",
@@ -339191,9 +339206,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for el4cteo-fast-anything-learnings",
       "repository": "el4cteo-fast-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "27f05ce852754178803b7ba0eaff8aa6ab302fdff69c262dbef9d13a6941a93d",
+      "content_hash": "485a03d5bb113a388ea9f84bc4506843a6e0384a767c1242fc7439a925078db5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:45:12.172Z"
+      "persisted_at": "2026-12-07T15:24:34.643Z"
     },
     "candidate_directive-general-support-cyclonedx-python-lib-up-to-11-x": {
       "item_id": "candidate_directive-general-support-cyclonedx-python-lib-up-to-11-x",
@@ -352750,10 +352765,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-solidjs-solid-technical-construction-intelligence-solidjs-solid-core-invariants.md",
       "title": "Technical Construction Intelligence: solidjs/solid Core Invariants",
       "repository": "solidjs/solid",
-      "source_version": "72b5111f",
-      "content_hash": "9e6646565cb2c7de01ec532d17f3fc2b2d6f4eca61ddd94243f73feb39eb77d5",
+      "source_version": "c6b68980",
+      "content_hash": "c7034e7b51fc50e60035c3b05b8ef7beebf404808d9e99f515db059baa20931a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T23:04:27.532Z"
+      "persisted_at": "2026-12-07T15:24:19.138Z"
     },
     "learn-github-zilliztech-claude-context": {
       "learning_id": "learn-github-zilliztech-claude-context",
@@ -352858,9 +352873,9 @@
       "title": "Technical Construction Intelligence: solidjs-solid-learnings Core Invariants",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "513fe7f5ff52fd07967eeb7a29cda152ea1aae68b136e838b40acb1ef25f59a0",
+      "content_hash": "75b56dd078796b53886da4833e4add1a31b11c6cc96c13619d7880f124650250",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T23:04:41.185Z"
+      "persisted_at": "2026-12-07T15:25:04.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv",
@@ -440956,26 +440971,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12687,
       "title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
-      "source_url": "https://github.com/dosco/graphjin",
+      "source_url": "https://github.com/dosco/deeporg",
       "source_version": "b3aeefda",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T02:03:22.096Z"
+      "verified_at": "2026-12-07T15:24:23.603Z"
     },
     "candidate_directive-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns": {
       "item_id": "candidate_directive-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M2MX-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-874Y-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
       "title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
       "repository": "dosco/deeporg",
       "source_version": "b3aeefda",
-      "content_hash": "c6ba7a57d3db3d65d3088048d495940fd0a5355e99781f05f7b49c15319a3974",
+      "content_hash": "c83e8b10eff4bc8cf68a01be25b110324edfd09aa34f3ea0a91e7befd6f1672c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T02:03:22.717Z"
+      "persisted_at": "2026-12-07T15:24:24.230Z"
     },
     "rule-12688": {
       "learning_id": "rule-12688",
@@ -441007,13 +441022,13 @@
       "item_id": "candidate_directive-eval-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M8QY-eval-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-93CX-eval-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
       "title": "eval): public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
-      "repository": "dosco-graphjin-learnings",
+      "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e6040dcc60e14e5169269b487360ee546be77e3de7d459d8f0544f59eeb77d8",
+      "content_hash": "902a165b518149fac6f283e953c48101c9206952a7d9de34889cee908b2d3d1a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T02:03:30.638Z"
+      "persisted_at": "2026-12-07T15:25:05.998Z"
     },
     "candidate_directive-replication-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh": {
       "item_id": "candidate_directive-replication-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh",
@@ -444856,6 +444871,108 @@
       "content_hash": "5a188dfd13d0bfd76a3ee9ae242037df5c8d2b5d15f03df02e1e59aa5bbabb78",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T15:13:43.827Z"
+    },
+    "rule-12785": {
+      "learning_id": "rule-12785",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12785,
+      "title": "run Codex with --sandbox workspace-write",
+      "source_url": "https://github.com/EL4CTEO/fast-anything",
+      "source_version": "0b51d12b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:24:16.263Z"
+    },
+    "candidate_directive-run-codex-with-sandbox-workspace-write": {
+      "item_id": "candidate_directive-run-codex-with-sandbox-workspace-write",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-81HK-run-codex-with-sandbox-workspace-write.md",
+      "title": "run Codex with --sandbox workspace-write",
+      "repository": "EL4CTEO/fast-anything",
+      "source_version": "0b51d12b",
+      "content_hash": "357dde5e2a04e15feb7a1a23e1deec53c57f3d631ea8d7c0ecdb57878988c001",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T15:24:16.905Z"
+    },
+    "rule-12786": {
+      "learning_id": "rule-12786",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12786,
+      "title": "keep pending sibling boundaries and hold hydration for root preloads",
+      "source_url": "https://github.com/solidjs/solid",
+      "source_version": "c6b68980",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:24:18.280Z"
+    },
+    "candidate_directive-keep-pending-sibling-boundaries-and-hold-hydration-for-root-preloads": {
+      "item_id": "candidate_directive-keep-pending-sibling-boundaries-and-hold-hydration-for-root-preloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8309-keep-pending-sibling-boundaries-and-hold-hydration-for-root-preloads.md",
+      "title": "keep pending sibling boundaries and hold hydration for root preloads",
+      "repository": "solidjs/solid",
+      "source_version": "c6b68980",
+      "content_hash": "df8746e606caf1629f48b99beafff45825183e34922961186769789b09813c2d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T15:24:18.874Z"
+    },
+    "rule-12787": {
+      "learning_id": "rule-12787",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12787,
+      "title": "pin Foyer to upstream",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "96497cd8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:24:29.751Z"
+    },
+    "candidate_directive-pin-foyer-to-upstream": {
+      "item_id": "candidate_directive-pin-foyer-to-upstream",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8BUS-pin-foyer-to-upstream.md",
+      "title": "pin Foyer to upstream",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "96497cd8",
+      "content_hash": "d0a6cc0e4298858d167461fb7f4500b74f43701430c1376f7d3c258b67e18b71",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:24:30.341Z"
+    },
+    "candidate_directive-agent-run-codex-with-sandbox-workspace-write": {
+      "item_id": "candidate_directive-agent-run-codex-with-sandbox-workspace-write",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ERV-agent-run-codex-with-sandbox-workspace-write.md",
+      "title": "agent): run Codex with --sandbox workspace-write",
+      "repository": "el4cteo-fast-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50f976665f2164817dde6500c9e6cd9ed85b89d824393b64ed617ec78c8fb277",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T15:24:34.124Z"
+    },
+    "candidate_directive-web-keep-pending-sibling-boundaries-and-hold-hydration-for-root-preloads": {
+      "item_id": "candidate_directive-web-keep-pending-sibling-boundaries-and-hold-hydration-for-root-preloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-92D8-web-keep-pending-sibling-boundaries-and-hold-hydration-for-root-preloads.md",
+      "title": "web): keep pending sibling boundaries and hold hydration for root preloads",
+      "repository": "solidjs-solid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7def3a041890761bd321da31cfad872a43420f52ee7cc05c574012d3f2db47a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T15:25:04.701Z"
     }
   },
   "ai-builder-brain": {

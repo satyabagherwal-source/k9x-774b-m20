@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "3eb33f53",
+    "sourceVersion": "96497cd8",
     "license": "Apache-2.0",
-    "contentHash": "8a8d1716f2954de17615985387ab2b280c5d5e0082a66fc8f52705c909fb261a",
-    "lastHarvestedAt": "2026-12-06T12:08:24.164Z",
+    "contentHash": "ff3a7ef11213875fa8660dae3c55a51a6c1ad8c6ba222c92e05dfaf2f4363244",
+    "lastHarvestedAt": "2026-12-07T15:24:30.045Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -9973,10 +9973,10 @@
     "repository": "solidjs/solid",
     "platform": "github",
     "sourceUrl": "https://github.com/solidjs/solid",
-    "sourceVersion": "a50909b1",
+    "sourceVersion": "c6b68980",
     "license": "MIT",
-    "contentHash": "ba089996097986c99fce2455170e83e19e723ed3d3ddedf622290834f28928fc",
-    "lastHarvestedAt": "2026-12-03T07:54:20.403Z",
+    "contentHash": "131a71cf46726c147cf7d99d8f85a4da32fc4744d44ec36dad870050d0d4dae9",
+    "lastHarvestedAt": "2026-12-07T15:24:18.580Z",
     "learningId": "learn-github-solidjs-solid"
   },
   "zekunyan-ttgtagcollectionview": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "04ceb1f2",
+    "sourceVersion": "b3aeefda",
     "license": "Apache-2.0",
-    "contentHash": "9fcff254c295a65835ee014c8b26e3f7c6002f8652755af3b87bdb8d213fc9ea",
-    "lastHarvestedAt": "2026-12-06T15:31:28.752Z",
+    "contentHash": "acd3f80339601205d08bb259e8719af7ca00360192d76ea902871c78a1140b0b",
+    "lastHarvestedAt": "2026-12-07T15:24:23.895Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "029942b8",
+    "sourceVersion": "0b51d12b",
     "license": "Apache-2.0",
-    "contentHash": "e034b40d062035f89ec39d3eae0ebbf4a593a050fcc5c6da0a915f57373e1a7b",
-    "lastHarvestedAt": "2026-12-04T23:44:54.166Z",
+    "contentHash": "48e2e7e52c223b2be8b5e9bcd5e3ce4bd8aa34134ca453a33047c4b43e0baab6",
+    "lastHarvestedAt": "2026-12-07T15:24:16.597Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {

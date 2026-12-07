@@ -4,24 +4,24 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "412e625e",
+  "source_version": "96497cd8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T20:09:52.155Z",
+  "timestamp": "2026-12-07T15:24:30.340Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `412e625e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T20:09:52.155Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `96497cd8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T15:24:30.340Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs/risingwave:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T20:09:50.531Z  
+> **Harvest Timestamp**: 2026-12-07T15:24:28.555Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9436 stars
+- **Stars / Engagement**: 9445 stars
 
 ---
 
@@ -893,8 +893,7 @@ use itertools::Itertools;
 use rustc_ast::{Crate, Expr, ExprKind, FormatArgs};
 use rustc_data_structures::fx::FxHashMap;
 use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
-use rustc_lint::{EarlyContext, EarlyLintPass};
-use rustc_session::impl_lint_pass;
+use rustc_lint::{EarlyContext, EarlyLintPass, impl_lint_pass};
 use rustc_span::{Span, hygiene};
 
 /// Populates [`FormatArgsStorage`] with AST [`FormatArgs`] nodes
@@ -1091,746 +1090,535 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `412e625e` (2026-12-01)
-**Commit Message**: fix(cdc): enforce cross-system ordering for CDC keys (#26444)
+### Incident Patch 1: `96497cd8` (2026-12-07)
+**Commit Message**: chore(deps): pin Foyer to upstream (#27829)
 
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +72/-35)
 ```diff
-@@ -13589,6 +13589,7 @@ dependencies = [
-  "moka",
-  "mongodb",
-  "mysql_async",
-+ "mysql_common",
-  "nexmark",
-  "num-bigint 0.4.6",
-  "opendal",
-```
-
-**File**: `docs/dev/src/connector/intro.md` (modified, +34/-1)
-```diff
-@@ -279,4 +279,37 @@ and [#16514](https://github.com/risingwavelabs/risingwave/pull/16514) (Docker ba
- 3. Add environment variables you want to use in the `slt` tests in `src/risedevtool/src/risedev_env.rs`.
- 4. Write tests according to the style explained in the previous section.
- 
--<!-- That's all?? -->
-+### CDC primary-key ordering validation
-+
-+CDC snapshot/stream merging compares primary keys in RisingWave, so upstream snapshot
-+ordering must agree with RisingWave ordering. PostgreSQL, MySQL, and SQL Server readers
-+reject known incompatible key types or text collations. Unknown types are not rejected
-+solely because ordering equivalence has not been established; existing schema and type
-+decoding restrictions still apply.
-+
-+SQL Server alias types are checked using their underlying system type and the column's
-+collation. Column names are resolved by SQL Server's catalog collation, so identifier
-+case/accent handling agrees with the snapshot query. PostgreSQL matching B-tree indexes
-+must provide `ASC NULLS LAST` for every leading primary-key column, either by a forward
-+scan of `ASC NULLS LAST` keys or a backward scan of `DESC NULLS FIRST` keys.
-+
-+For PostgreSQL TEXT/VARCHAR keys, collation identity must match between the query and
-+the index, even when different collations have identical sorting behavior. Native libc
-+C/POSIX columns keep their collation, so an ordinary primary-key index in a default-C
-+database is sufficient. Columns with other locale rules still require explicit C
-+ordering and a matching index. Selection is per column, including composite keys;
-+existing explicit-C secondary indexes remain usable. The database provider is checked
-+before treating its default locale as bytewise (an ICU database's libc locale is not
-+its actual ordering).
-+
-+A CDC table can opt out with `WITH (bypass_pk_order_validation = 'true')` (default:
-+`false`). This bypasses primary-key ordering checks, including PostgreSQL's encoding
-+and matching-index checks, and logs a warning. PostgreSQL TEXT/VARCHAR snapshot
-+expressions still use bytewise ordering: native libc C/POSIX column collations (including
-+a database default with those semantics), or explicit `COLLATE pg_catalog."C"` otherwise.
-+Connection, schema, and value decoding errors remain errors. The option applies to both serial snapshot readers and
-+parallel snapshot split generation/readers.
-+
-+Bypassing validation does not make incompatible orders equivalent: snapshot/CDC merging
-+can produce incorrect results if the upstream key order differs. It also does not make
-+previously persisted snapshot positions compatible with a changed ordering contract.
-```
-
-**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_cdc.slt.serial` (modified, +5/-1)
-```diff
-@@ -244,12 +244,16 @@ sleep 5s
- statement ok
- DROP table shared_sqlserver_all_data_types;
- 
-+# SQL Server uniqueidentifier ordering differs from RisingWave's string ordering.
-+# This static UUID fixture tests decoding and snapshot ingestion without concurrent writes;
-+# explicitly bypass ordering validation to retain this compatibility coverage.
- statement ok
- CREATE TABLE test_pk_uuid (
-     "id" CHARACTER VARYING,
-     "NAME" CHARACTER VARYING,
-     PRIMARY KEY ("id")
--) from mssql_source table 'mydb.dbo.test_pk_uuid';
-+) with (bypass_pk_order_validation = 'true')
-+from mssql_source table 'mydb.dbo.test_pk_uuid';
- 
- 
- statement ok
-```
-
-**File**: `e2e_test/source_legacy/cdc/cdc.share_stream.slt` (modified, +61/-0)
-```diff
-@@ -389,6 +389,20 @@ psql -c "
- CREATE SCHEMA parallelized_cdc;
- CREATE TABLE parallelized_cdc.parallelized_cdc_backfill_test (id INT PRIMARY KEY, name VARCHAR);
- insert into parallelized_cdc.parallelized_cdc_backfill_test values (1,11),(2,22),(3,33),(4,44),(5,55),(6,66),(7,77),(8,88),(9,99),(10,1010),(11,1111),(15,1515);
-+CREATE TABLE parallelized_cdc.text_pk_binary_ordering_test (
-+    id TEXT COLLATE \"en-x-icu\",
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+);
-+CREATE INDEX ON parallelized_cdc.text_pk_binary_ordering_test
-+    (id COLLATE \"C\", seq);
-+INSERT INTO parallelized_cdc.text_pk_binary_ordering_test VALUES
-+    ('B', 1, 'uppercase'),
-+    ('a', 2, 'lowercase'),
-+    ('z', 3, 'ascii'),
-+    ('é', 4, 'precomposed'),
-+    ('中', 5, 'cjk');
- "
- 
- statement ok
-@@ -442,6 +456,53 @@ SELECT COUNT(*) FROM pg_parallelized_cdc_backfill_test_table_2
- ----
- 23
- 
-+# A locale-aware PostgreSQL PK order differs from RisingWave's UTF-8 byte order.
-+# Serial pagination and parallel split generation/scans must nevertheless use the
-+# explicit C/binary contract.
-+statement ok
-+CREATE TABLE pg_text_pk_binary_ordering_serial (
-+    id TEXT,
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+)
-+WITH (
-+    snapshot.batch_size='2'
-+)
-+FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
-+
-+statement ok
-+CREATE TABLE pg_text_pk_binary_ordering_parallel (
-+    id TEXT,
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+)
-+WITH (
-+    backfill.num_rows_per_split='2',
-+    backfill.parallelism='3',
-+    backfill.as_even_splits='false'
-+)
-+FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
-+
-+query TIT retry 15 backoff 1s
-+SELECT id, seq, payload FROM pg_text_pk_binary_ordering_serial ORDER BY id, seq;
-+----
-+B 1 uppercase
-+a 2 lowercase
-+z 3 ascii
-+é 4 precomposed
-+中 5 cjk
-+
-+query TIT retry 15 backoff 1s
-+SELECT id, seq, payload FROM pg_text_pk_binary_ordering_parallel ORDER BY id, seq;
-+----
-+B 1 uppercase
-+a 2 lowercase
-+z 3 ascii
-+é 4 precomposed
-+中 5 cjk
-+
- # test postgres backfill data types
- statement ok
- CREATE TABLE IF NOT EXISTS postgres_all_types(
-```
-
-**File**: `src/common/src/util/sort_util.rs` (modified, +30/-1)
-```diff
-@@ -625,7 +625,36 @@ mod tests {
-     use super::*;
-     use crate::array::{ListValue, StructValue};
-     use crate::row::OwnedRow;
--    use crate::types::{DataType, Datum, ScalarImpl, StructType};
-+    use crate::types::{DataType, Datum, ScalarImpl, ScalarRefImpl, StructType};
-+
-+    #[test]
-+    fn test_varchar_comparison_is_utf8_binary() {
-+        let values = ["", "A", "a", "aa", "z", "é", "中", "😀"];
-+        for pair in values.windows(2) {
-+            let lhs = Some(ScalarRefImpl::Utf8(pair[0]));
-+            let rhs = Some(ScalarRefImpl::Utf8(pair[1]));
-+            assert_eq!(
-+                cmp_datum(lhs, rhs, OrderType::ascending()),
-+                pair[0].as_bytes().cmp(pair[1].as_bytes())
-+            );
-+            assert_eq!(
-+                cmp_datum(lhs, rhs, OrderType::descending()),
-+                pair[0].as_bytes().cmp(pair[1].as_bytes()).reverse()
-+            );
-+        }
-+
-+        // Canonically equivalent Unicode strings remain distinct under the C/binary contract.
-+        let decomposed = "e\u{301}";
-+        let precomposed = "é";
-+        assert_eq!(
-+            cmp_datum(
-+                Some(ScalarRefImpl::Utf8(decomposed)),
-+                Some(ScalarRefImpl::Utf8(precomposed)),
-+                OrderType::ascending(),
-+            ),
-+            decomposed.as_bytes().cmp(precomposed.as_bytes())
-+        );
-+    }
- 
-     #[test]
-     fn test_order_type() {
-```
-
-**File**: `src/connector/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -231,6 +231,7 @@ lance = { workspace = true }
- lance-table = { workspace = true }
- lancedb = { workspace = true }
- mysql_async = { workspace = true, features = ["binlog"] }
-+mysql_common = { version = "0.37", default-features = false }
- paste = "1"
- pretty_assertions = "1"
- proc-macro2 = "1.0"
-```
-
-**File**: `src/connector/src/source/cdc/external/mod.rs` (modified, +34/-0)
-```diff
-@@ -310,6 +310,11 @@ pub enum ExternalTableReaderImpl {
- pub struct ExternalTableConfig {
-     pub connector: String,
- 
-+    /// Skip CDC primary-key ordering validation, accepting possible snapshot/CDC inconsistencies.
-+    /// This does not change snapshot ordering expressions or relax type decoding.
-+    #[serde(default, deserialize_with = "crate::deserialize_bool_from_string")]
-+    pub bypass_pk_order_validation: bool,
-+
-     #[serde(rename = "hostname")]
-     pub host: String,
-     pub port: String,
-@@ -360,6 +365,10 @@ impl ExternalTableConfig {
-             LocalSecretManager::global().fill_secrets(connect_properties, secret_refs)?;
-         let json_value = serde_json::to_value(options_with_secret)?;
-         let config = serde_json::from_value::<ExternalTableConfig>(json_value)?;
-+        if config.bypass_pk_order_validation {
-+            tracing::warn!(connector = %config.connector, table = %config.table,
-+                "CDC primary-key ordering validation is bypassed; snapshot/CDC ordering may be inconsistent");
-+        }
-         Ok(config)
-     }
- 
-@@ -655,4 +664,29 @@ mod tests {
-         assert_eq!(serde_json::to_string(&offset).unwrap(), json);
-         assert_eq!(serde_json::from_str::<CdcOffset>(json).unwrap(), offset);
-     }
-+
-+    #[test]
-+    fn test_bypass_pk_order_validation_config() {
-+        // Connection properties arrive from persisted CDC table descriptors as strings.
-+        let mut properties = serde_json::json!({
-+            "connector": "postgres-cdc", "hostname": "localhost", "port": "5432",
-+            "username": "user", "password": "", "database.name": "db", "table.name": "t"
-+        });
-+        assert!(
-+            !serde_json::from_value::<ExternalTableConfig>(properties.clone())
-+                .unwrap()
-+                .bypass_pk_order_validation
-+        );
-+        for (value, expected) in [("true", true), ("false", false), ("TRUE", true)] {
-+            properties["bypass_pk_order_validation"] = value.into();
-+            assert_eq!(
-+                serde_json::from_value::<ExternalTableConfig>(properties.clone())
-+                    .unwrap()
-+                    .bypass_pk_order_validation,
-+                expected
-+            );
-+        }
-+        properties["bypass_pk_order_validation"] = "typo".into();
-+        assert!(serde_json::from_value::<ExternalTableConfig>(properties).is_err());
-+    }
- }
-```
-
-**File**: `src/connector/src/source/cdc/external/mysql.rs` (modified, +301/-23)
-```diff
-@@ -498,17 +498,17 @@ fn mysql_type_is_unsigned_bigint(col_type: &ColumnType) -> bool {
- }
- 
- fn pk_column_comparisons_from_infos(
--    pk_infos: &[(String, ColumnType)],
-+    pk_infos: &[MySqlPkInfo],
-     pk_names: &[String],
- ) -> ConnectorResult<Vec<CdcKeyComparison>> {
-     pk_names
-         .iter()
-         .map(|pk_name| {
-             pk_infos
-                 .iter()
--                .find(|(name, _)| name.eq_ignore_ascii_case(pk_name))
--                .map(|(_, col_type)| {
--                    if mysql_type_is_unsigned_bigint(col_type) {
-+                .find(|info| info.column_name.eq_ignore_ascii_case(pk_name))
-+                .map(|info| {
-+                    if mysql_type_is_unsigned_bigint(&info.column_type) {
-                         CdcKeyComparison::UnsignedInt64
-                     } else {
-                         CdcKeyComparison::Native
-@@ -624,11 +624,24 @@ pub struct MysqlExternalTableReader {
-     pk_indices: Vec<usize>,
-     field_names: String,
-     pool: mysql_async::Pool,
--    upstream_mysql_pk_infos: Vec<(String, ColumnType)>, // (column_name, column_type)
-+    upstream_mysql_pk_infos: Vec<MySqlPkInfo>,
-     mysql_version: (u8, u8),
-     is_mariadb: bool,
- }
- 
-+#[derive(Debug)]
-+struct MySqlPkInfo {
-+    column_name: String,
-+    column_type: ColumnType,
-+    text_ordering: Option<MySqlTextOrdering>,
-+}
-+
-+#[derive(Debug)]
-+struct MySqlTextOrdering {
-+    character_set_name: String,
-+    collation_name: String,
-+}
-+
- impl ExternalTableReader for MysqlExternalTableReader {
-     async fn current_cdc_offset(&self) -> ConnectorResult<CdcOffset> {
-         let mut conn = self.pool.get_conn().await?;
-@@ -741,6 +754,9 @@ impl MysqlExternalTableReader {
-         Self::validate_upstream_pk_columns(&upstream_mysql_pk_infos, &rw_schema, &pk_indices)?;
-         // Get MySQL version
-         let (major_version, minor_version, is_mariadb) = Self::get_mysql_version(&pool).await?;
-+        if !config.bypass_pk_order_validation {
-+            Self::validate_pk_ordering(&upstream_mysql_pk_infos, is_mariadb)?;
-+        }
-         let mysql_version = (major_version, minor_version);
-         tracing::info!(
-             "MySQL version detected: {}.{} (is_mariadb={})",
-@@ -782,11 +798,11 @@ impl MysqlExternalTableReader {
-         pool: &mysql_async::Pool,
-         database: &str,
-         table: &str,
--    ) -> ConnectorResult<Vec<(String, ColumnType)>> {
-+    ) -> ConnectorResult<Vec<MySqlPkInfo>> {
-         let mut conn = pool.get_conn().await?;
- 
-         // Query primary key columns and their data types.
--        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE
-+        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE, c.CHARACTER_SET_NAME, c.COLLATION_NAME
-             FROM INFORMATION_SCHEMA.STATISTICS AS s
-             JOIN INFORMATION_SCHEMA.COLUMNS AS c
-               ON c.TABLE_SCHEMA = s.TABLE_SCHEMA
-@@ -799,22 +815,18 @@ impl MysqlExternalTableReader {
- 
-         let rs: Vec<mysql_async::Row> = conn.exec(sql, (database, table)).await?;
- 
--        let mut column_infos = Vec::new();
--        for row in &rs {
--            let column_name: String = row.get(0).unwrap();
--            let column_type: String = row.get(1).unwrap();
--            let column_type =
--                type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
--            column_infos.push((column_name, column_type));
--        }
-+        let column_infos = rs
-+            .into_iter()
-+            .map(Self::decode_pk_info)
-+            .collect::<ConnectorResult<Vec<_>>>()?;
- 
-         drop(conn);
- 
-         Ok(column_infos)
-     }
- 
-     fn validate_upstream_pk_columns(
--        upstream_pk_infos: &[(String, ColumnType)],
-+        upstream_pk_infos: &[MySqlPkInfo],
-         rw_schema: &Schema,
-         pk_indices: &[usize],
-     ) -> ConnectorResult<()> {
-@@ -824,7 +836,7 @@ impl MysqlExternalTableReader {
-             .collect_vec();
-         let upstream_pk_names = upstream_pk_infos
-             .iter()
--            .map(|(name, _)| name.as_str())
-+            .map(|info| info.column_name.as_str())
-             .collect_vec();
- 
-         if upstream_pk_names.is_empty() {
-@@ -852,6 +864,119 @@ impl MysqlExternalTableReader {
-         Ok(())
-     }
- 
-+    fn decode_pk_info(row: mysql_async::Row) -> ConnectorResult<MySqlPkInfo> {
-+        // The catalog returns SQL NULL for charset/collation on non-character keys.
-+        // Row::get::<String> panics on SQL NULL; its outer Option only means a missing cell.
-+        let (column_name, column_type, character_set_name, collation_name): (
-+            String,
-+            String,
-+            Option<String>,
-+            Option<String>,
-+        ) = mysql_async::from_row_opt(row)
-+            .context("failed to decode MySQL primary-key catalog metadata")?;
-+        let column_type =
-+            type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
-+        let text_ordering = match (character_set_name, collation_n
-```
-
----
-
-### Incident Patch 2: `a5e11642` (2026-12-01)
-**Commit Message**: fix(dev-tools): make cargo dylint and cargo hakari work again (#28205)
-
-**File**: `.config/hakari.toml` (modified, +3/-3)
-```diff
-@@ -35,11 +35,11 @@ workspace-members = [
- third-party = [
-     { name = "opendal" },
-     # For some reasons, tikv-jemalloc-sys would be compiled twice if being added into `workspace-hack`
--    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
--    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
-+    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
-+    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
-     # These are solely dev-dependencies. Unifying them may slow down build.
-     { name = "criterion" },
-     { name = "console" },
-     { name = "similar" },
--    { name = "deltalake", git = "https://github.com/risingwavelabs/delta-rs", rev = "5c2dccd4640490202ffe98adbd13b09cef8e007b" },
-+    { name = "deltalake" },
+@@ -284,7 +284,7 @@ dependencies = [
+  "strum_macros 0.27.2",
+  "thiserror 2.0.21",
+  "uuid",
+- "zstd",
++ "zstd 0.13.3",
  ]
+ 
+ [[package]]
+@@ -504,7 +504,7 @@ dependencies = [
+  "arrow-select",
+  "flatbuffers",
+  "lz4_flex 0.13.0",
+- "zstd",
++ "zstd 0.13.3",
+ ]
+ 
+ [[package]]
+@@ -871,6 +871,12 @@ version = "0.7.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f2d85fd3d291fabcc40c7232c92c280ec1754fd7b5d7ea769f143222143e179a"
+ 
++[[package]]
++name = "asyncband"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5e53c31fb18f42e765610b2146531390e56966f601d8ffca530d292a34fe4218"
++
+ [[package]]
+ name = "asynchronous-codec"
+ version = "0.7.0"
+@@ -2733,8 +2739,8 @@ dependencies = [
+  "flate2",
+  "liblzma",
+  "memchr",
+- "zstd",
+- "zstd-safe",
++ "zstd 0.13.3",
++ "zstd-safe 7.2.1",
+ ]
+ 
+ [[package]]
+@@ -3709,7 +3715,7 @@ dependencies = [
+  "tokio",
+  "url",
+  "uuid",
+- "zstd",
++ "zstd 0.13.3",
+ ]
+ 
+ [[package]]
+@@ -3830,7 +3836,7 @@ dependencies = [
+  "tokio",
+  "tokio-util",
+  "url",
+- "zstd",
++ "zstd 0.13.3",
+ ]
+ 
+ [[package]]
+@@ -4318,9 +4324,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "datasketches"
+-version = "0.3.0"
++version = "0.7.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46c4cf71a36b46dcfc00e5014c0c20ccad2b1b6a008304d7d57d2749b2d41b3d"
++checksum = "aecf54f9bc061790ad1a73c9f5b39bdcd0abf3f576abad113f822a9d94ea9ff0"
+ 
+ [[package]]
+ name = "deadpool"
+@@ -5530,14 +5536,15 @@ dependencies = [
+ [[package]]
+ name = "foyer"
+ version = "0.22.6"
+-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
++source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+ dependencies = [
+  "anyhow",
+- "asyncband",
++ "asyncband 0.8.0",
+  "equivalent",
+  "fastrace",
+  "foyer-common",
+  "foyer-memory",
++ "foyer-opendal",
+  "foyer-storage",
+  "foyer-tokio",
+  "futures-util",
+@@ -5550,7 +5557,7 @@ dependencies = [
+ [[package]]
+ name = "foyer-common"
+ version = "0.22.6"
+-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
++source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+ dependencies = [
+  "anyhow",
+  "bincode 1.3.3",
+@@ -5577,10 +5584,10 @@ dependencies = [
+ [[package]]
+ name = "foyer-memory"
+ version = "0.22.6"
+-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
++source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+ dependencies = [
+  "anyhow",
+- "asyncband",
++ "asyncband 0.8.0",
+  "bitflags 2.13.1",
+  "datasketches",
+  "equivalent",
+@@ -5599,14 +5606,26 @@ dependencies = [
+  "tracing",
+ ]
+ 
++[[package]]
++name = "foyer-opendal"
++version = "0.22.6"
++source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
++dependencies = [
++ "foyer-common",
++ "foyer-storage",
++ "foyer-tokio",
++ "futures-util",
++ "opendal-core",
++ "parking_lot 0.12.5",
++]
++
+ [[package]]
+ name = "foyer-storage"
+ version = "0.22.6"
+-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
++source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+ dependencies = [
+- "allocator-api2",
+  "anyhow",
+- "asyncband",
++ "asyncband 0.8.0",
+  "bytes",
+  "core_affinity",
+  "equivalent",
+@@ -5629,13 +5648,13 @@ dependencies = [
+  "serde",
+  "tracing",
+  "twox-hash",
+- "zstd",
++ "zstd 0.14.4",
+ ]
+ 
+ [[package]]
+ name = "foyer-tokio"
+ version = "0.22.6"
+-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
++source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+ dependencies = [
+  "madsim-tokio",
+  "tokio",
+@@ -6853,7 +6872,7 @@ dependencies = [
+  "url",
+  "uuid",
+  "zeroize",
+- "zstd",
++ "zstd 0.13.3",
+ ]
+ 
+ [[package]]
+@@ -7966,7 +7985,7 @@ dependencies = [
+  "tokio",
+  "tracing",
+  "xxhash-rust",
+- "zstd",
++ "zstd 0.13.3",
+ ]
+ 
+ [[package]]
+@@ -9483,7 +9502,7 @@ dependencies = [
+  "sha2 0.10.9",
+  "thiserror 2.0.21",
+  "uuid",
+- "zstd",
++ "zstd 0.13.3",
+ ]
+ 
+ [[package]]
+@@ -9961,7 +9980,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "33d5a635dfea36a7a0c3bbb2ca34c97af17f98dd69b0cdf31a1d436a346e0a12"
+ dependencies = [
+  "anyhow",
+- "asyncband",
++ "asyncband 0.7.2",
+  "base64 0.23.1",
+  "bytes",
+  "futures",
+@@ -10000,7 +10019,7 @@ version
 ```
 
-**File**: `lints/Cargo.toml` (modified, +3/-0)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -4,6 +4,9 @@ version = "0.1.0"
- edition = "2024"
- publish = false
- 
-+# Keep the lint crate independent, including in worktrees nested in another checkout.
-+[workspace]
-+
- [package.metadata.rust-analyzer]
- rustc_private = true
- 
+@@ -464,8 +464,8 @@ rquickjs-core = { git = "https://github.com/DelSkayn/rquickjs.git", rev = "52631
+ krb5-src = { git = "https://github.com/risingwavelabs/krb5-src.git", rev = "a8ecc9a93a3e202a6c9993fb2fb0f901b3b59806" }
+ # Use explicit prototypes and ANSI C definitions in bundled SASL for C23 compilers.
+ sasl2-sys = { git = "https://github.com/risingwavelabs/rust-sasl.git", rev = "230097ce18ffde26d511f58f32eff23039c48522" }
+-# Backport https://github.com/foyer-rs/foyer/pull/1296 onto v0.22.6 for faster recovery.
+-foyer = { git = "https://github.com/Li0k/foyer.git", rev = "02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5" }
++# Upstream Foyer includes recovery acceleration and the matching OpenDAL version.
++foyer = { git = "https://github.com/foyer-rs/foyer.git", rev = "66753449513d2292e702f0ad66dea2b173a52702" }
+ faiss = { git = "https://github.com/risingwavelabs/faiss-rs.git", rev = "f6f0acb" }
+ # Keep transitive madsim-family resolution aligned to the same upstream rev.
+ madsim = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
 ```
 
 ---
 
-### Incident Patch 3: `8573cb8c` (2026-12-01)
-**Commit Message**: fix(meta): register heartbeats before publishing compaction assignments (#27745)
+### Incident Patch 2: `0bc069f4` (2026-12-07)
+**Commit Message**: ci: check the Debezium submodule per target branch, and cover CDC upgrades in the backwards compat test (#28262)
 
-**File**: `src/meta/Cargo.toml` (modified, +1/-0)
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/debezium-submodule-check.yml` (modified, +20/-1)
 ```diff
-@@ -10,6 +10,7 @@ repository = { workspace = true }
- [features]
- test = ["risingwave_hummock_sdk/test"]
- failpoints = ["fail/failpoints"]
-+sync_point = ["sync-point/sync_point"]
+@@ -5,7 +5,7 @@ permissions:
  
- [dependencies]
- anyhow = "1"
+ on:
+   pull_request:
+-    branches: [ main ]
++    branches: [ main, 'release-*' ]
+   merge_group:
+     types: [ checks_requested ]
+ 
+@@ -16,12 +16,31 @@ jobs:
+     steps:
+       - uses: actions/checkout@v5
+       - name: Check that the submodule commit is on the fork branch
++        env:
++          BASE_REF: ${{ github.event.merge_group.base_ref || github.base_ref }}
+         run: |
+           set -euo pipefail
+ 
+           url="$(git config -f .gitmodules submodule.java/debezium.url)"
+           branch="$(git config -f .gitmodules submodule.java/debezium.branch)"
+           commit="$(git ls-tree HEAD java/debezium | awk '{print $3}')"
++          base="${BASE_REF#refs/heads/}"
++
++          if [[ "${base}" == release-* ]]; then
++            expected="release-risingwave-${base#release-}"
++            if [[ "${branch}" != "${expected}" ]]; then
++              echo "::error::.gitmodules sets the java/debezium branch to ${branch}, but a pull request into ${base} must use ${expected}. Cherry-pick the Debezium change into ${expected} in the fork, then point the submodule at that commit."
++              exit 1
++            fi
++          elif [[ ! "${branch}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+\.rw$ ]]; then
++            echo "::error::.gitmodules sets the java/debezium branch to ${branch}, but a pull request into ${base} must use a vX.Y.Z.rw branch of the fork."
++            exit 1
++          fi
++
++          if ! git ls-remote --exit-code --heads "${url}" "refs/heads/${branch}" >/dev/null; then
++            echo "::error::The ${branch} branch does not exist in ${url}. Create it from the commit that ${base} pins."
++            exit 1
++          fi
+ 
+           git init -q fork
+           git -C fork fetch -q --filter=tree:0 "${url}" "refs/heads/${branch}"
 ```
 
-**File**: `src/meta/src/hummock/manager/compaction/mod.rs` (modified, +7/-4)
+**File**: `ci/scripts/backwards-compat-test.sh` (modified, +1/-0)
 ```diff
-@@ -618,8 +618,15 @@ impl HummockManager {
-                 compact_task_assignment
-             )?;
-         }
-+        // Publish heartbeat tracking before cancellation can observe the committed assignments.
-+        // Register only after commit succeeds, using the same lock order as task reporting.
-+        for compact_task in &pick_tasks {
-+            self.compactor_manager
-+                .initiate_task_heartbeat(compact_task.clone());
-+        }
-         drop(compaction_guard);
-         if !pick_tasks.is_empty() {
-+            sync_point::sync_point!("COMPACTION_ASSIGNMENT_PUBLISHED");
-             self.metrics
-                 .compact_task_batch_count
-                 .with_label_values(&["batch_get_compact_task"])
-@@ -629,10 +636,6 @@ impl HummockManager {
-         for compact_task in &mut pick_tasks {
-             let compaction_group_id = compact_task.compaction_group_id;
+@@ -192,6 +192,7 @@ setup_new_cluster() {
+   download_and_prepare_rw "$profile" common
+   # Reuse the Java connector artifact produced by the `build-other` step
+   # instead of rebuilding it from source during `risedev d`.
++  rm -rf ./connector-node
+   download_connector_node_artifact
+   # Make sure we always start w/o old config
+   rm -r .risingwave/config
+```
+
+**File**: `ci/workflows/main-cron.yml` (modified, +9/-9)
+```diff
+@@ -855,15 +855,15 @@ steps:
+       - ./ci/plugins/upload-failure-logs
+     matrix:
+       setup:
+-        # Test the 4 latest versions against the latest main. Each matrix entry
+-        # upgrades through the latest stable patch of every intermediate release line.
+-        # e.g.
+-        # 1: 2.0.0
+-        # 2: 1.1.1
+-        # 3: 1.0.1
+-        # 4: 1.0.0
+-        # It is ordered by the full version number, rather than minor / major version.
+-        # We can change to just be on major version in the future.
++        # Test at most the two newest releases of the two newest release lines at or below
++        # the version in Cargo.toml (see `get_old_version`). Each matrix entry upgrades
++        # through the latest stable patch of every intermediate release line.
++        # e.g. for 3.3.0-alpha
++        # 1: 3.1.2
++        # 2: 3.1.1
++        # 3: 3.0.6
++        # 4: 3.0.5
++        # An entry is skipped when its release does not exist yet.
+         version_offset:
+           - "1"
+           - "2"
+```
+
+**File**: `ci/workflows/pull-request.yml` (modified, +9/-9)
+```diff
+@@ -896,15 +896,15 @@ steps:
+       - ./ci/plugins/upload-failure-logs
+     matrix:
+       setup:
+-        # Test the 4 latest versions against the latest main. Each matrix entry
+-        # upgrades through the latest stable patch of every intermediate release line.
+-        # e.g.
+-        # 1: 2.0.0
+-        # 2: 1.1.1
+-        # 3: 1.0.1
+-        # 4: 1.0.0
+-        # It is ordered by the full version number, rather than minor / major version.
+-        # We can change to just be on major version in the future.
++        # Test at most the two newest releases of the two newest release lines at or below
++        # the version in Cargo.toml (see `get_old_version`). Each matrix entry upgrades
++        # through the latest stable patch of every intermediate release line.
++        # e.g. for 3.3.0-alpha
++        # 1: 3.1.2
++        # 2: 3.1.1
++        # 3: 3.0.6
++        # 4: 3.0.5
++        # An entry is skipped when its release does not exist yet.
+         version_offset:
+           - "1"
+           - "2"
+```
+
+**File**: `e2e_test/backwards-compat-tests/README.md` (modified, +5/-0)
+```diff
+@@ -11,6 +11,10 @@ The backwards compatibility tests run in the following manner:
+ 8. Start the new-cluster.
+ 9. Verify results of step 4.
  
--            // Initiate heartbeat for the task to track its progress.
--            self.compactor_manager
--                .initiate_task_heartbeat(compact_task.clone());
++The old version is one of at most the two newest releases of the two newest release lines
++at or below the version in `Cargo.toml`, picked by `VERSION_OFFSET` (1 to 4) in
++`get_old_version` (`scripts/utils.sh`).
++
+ We currently cover the following:
+ 1. Basic mv
+ 2. Hash join with watermark / EOWC
+@@ -21,3 +25,4 @@ We currently cover the following:
+ 7. AsOf join
+ 8. Hummock stale SST table ids after dropping one table from a mixed-table SST (2.8.0 <= old version < 2.8.4)
+ 9. Decimal keys: vnode placement, point lookups, upserts, deletes and aggregation states
++10. MySQL and PostgreSQL CDC: DML and schema changes upstream before the shutdown, while the cluster is down (read first by the new cluster), and after the upgrade
+```
+
+**File**: `e2e_test/backwards-compat-tests/scripts/utils.sh` (modified, +43/-42)
+```diff
+@@ -501,57 +501,55 @@ validate_cross_db_subscription_after_upgrade() {
+ 
+ ################################### Entry Points
+ 
++# Pick $OLD_VERSION, the release that the test upgrades from.
++#
++# Candidates are the stable releases (vX.Y.Z tags, without suffixes such as -rc.1) at or
++# below $NEW_VERSION, the version in Cargo.toml:
++#   - On main, the version is X.Y.0-alpha and matches no tag.
++#   - On a release branch, Cargo.toml only changes in the PR that makes the next patch
++#     release. Until then it keeps the version of the last release, while the branch
++#     already holds the changes for the next one, so that last release is a candidate.
++#
++# From the two newest release lines (X.Y), take at most the two newest releases of each.
++# VERSION_OFFSET picks one of them:
++#   1: newest release of the newer line    2: the release before it
++#   3: newest release of the older line    4: the release before it
++#
++# Offsets 1 and 3 always find a release, since a line only exists because it has one.
++# Offsets 2 and 4 find none while their line has a single release, such as only vX.Y.0,
++# and the test is then skipped.
++#
++# The test fails instead when no release is found at all, or offset 1 or 3 finds none,
++# since the git tags are then missing or incomplete and nothing would be tested.
+ get_old_version() {
+-  # For backwards compat test we assume we are testing the latest version of RW (i.e. latest main commit)
+-  # against the Nth latest release candidate, where N > 1. N can be larger,
+-  # in case some old cluster did not upgrade.
+-  if [[ -z ${VERSION_OFFSET:-} ]]; then
+-    local VERSION_OFFSET=1
+-  fi
++  local offset=${VERSION_OFFSET:-1}
+ 
+-  # First get the new version to offset against
+   get_new_version
+   echo "--- NEW VERSION: $NEW_VERSION"
+ 
+-  # Extract X.Y.Z tags
+-  echo "--- VERSION BRANCHES"
+-  local tags=$(git tag | grep -E "^v[0-9]+\.[0-9]+\.[0-9]+$" | tr -d 'v' | tr -d ' ')
+-  echo "$tags"
 -
-             // this task has been finished.
-             compact_task.task_status = TaskStatus::Pending;
-             let compact_task_statistics = statistics_compact_task(compact_task);
-```
-
-**File**: `src/meta/src/hummock/manager/tests.rs` (modified, +69/-0)
-```diff
-@@ -1461,6 +1461,75 @@ async fn test_manual_l0_compaction_rejects_pending_middle_sublevel() {
-     }
+-  # Then we sort them in descending order.
+-  echo "--- VERSIONS"
+-  local sorted_versions=$(echo -e "$tags" | sort -V)
+-  echo "$sorted_versions"
+-
+-  # Find the index of NEW_VERSION in the sorted list
+-  local new_version_index=$(echo -e "$sorted_versions" | grep -n "$NEW_VERSION" | cut -d: -f1)
+-  if [[ -z $new_version_index ]]; then
+-    echo "Could not find NEW_VERSION ($NEW_VERSION) in git tags, looking for latest version in same minor series"
+-    # Extract major.minor from NEW_VERSION
+-    local major_minor=$(echo "$NEW_VERSION" | cut -d. -f1,2)
+-    # Find the latest version in the same minor series
+-    local latest_in_series=$(echo -e "$sorted_versions" | grep "^$major_minor\." | tail -n1)
+-    if [[ -n "$latest_in_series" ]]; then
+-      echo "Found latest version in series $major_minor: $latest_in_series"
+-      new_version_index=$(echo -e "$sorted_versions" | grep -n "$latest_in_series" | cut -d: -f1)
+-    else
+-      echo "No version found in series $major_minor, using latest tag as reference"
+-      # Get the total number of versions
+-      local total_versions=$(echo -e "$sorted_versions" | wc -l)
+-      # Use the latest version's index + 1 as reference
+-      new_version_index=$((total_versions + 1))
++  local tags
++  tags=$(git tag)
++  local releases=$(echo "$tags" | grep -E "^v[0-9]+\.[0-9]+\.[0-9]+$" | tr -d 'v' | sort -V | while read -r version; do
++    if version_le "$version" "$NEW_VERSION"; then
++      echo "$version"
+     fi
+-    echo "Using reference index: $new_version_index"
++  done)
++  echo "--- RELEASES AT OR BELOW $NEW_VERSION"
++  echo "$releases"
++  if [[ -z $releases ]]; then
++    echo "Error: no release at or below $NEW_VERSION in the git tags"
++    exit 1
+   fi
+ 
+-  # Calculate the target index by subtracting the offset
+-  local target_index=$((new_version_index - VERSION_OFFSET))
+-
+-  # Get the version at the target index
+-  OLD_VERSION=$(echo -e "$sorted_versions" | sed -n "${target_index}p")
++  local release_line=$(echo "$releases" | cut -d. -f1,2 | uniq | tail -n 2 | sort -rV | sed -n "$(( (offset - 1) / 2 + 1 ))p")
++  OLD_VERSION=$(echo "$releases" | awk -F. -v line="$release_line" '$1 "." $2 == line' | sort -rV | sed -n "$(( (offset - 1) % 2 + 1 ))p")
+   if [[ -z $OLD_VERSION ]]; then
+-    echo "Error: Could not find version at offset $VERSION_OFFSET from reference version"
+-    exit 1
++    if (( offset % 2 == 1 )); then
++      echo "Error: no release for VERSION_OFFSET=$offset"
++      exit 1
++    fi
++    echo "--- No release to test for VERSION_OFFSET=$offset, skipping"
++    exit 0
+   fi
+   echo "--- OLD VERSION: $OLD_VERSION"
+ }
+@@ -753,6 +751,9 @@ seed_old_cluster() {
  }
  
-+#[cfg(feature = "sync_point")]
-+#[tokio::test]
-+async fn test_cancel_compaction_between_assignment_and_heartbeat() {
-+    let (_, manager, _, worker_id) = setup_compute_env(80).await;
-+    let client = MockHummockMetaClient::new(manager.clone(), worker_id as _);
-+    let group_id = StaticCompactionGroupId::StateDefault;
-+    register_table_ids_to_compaction_group(&manager, &[1], group_id).await;
+ validate_new_cluster() {
++  echo "--- CDC TEST: Writing upstream changes while the cluster is down"
++  sqllogictest -d dev -h localhost -p 4566 "$TEST_DIR/cdc/write_while_down.slt"
 +
-+    let sst_id = get_sst_ids(&manager, 1).await[0];
-+    let epoch = test_epoch(1);
-+    let sst = SstableInfoInner {
-+        min_epoch: epoch,
-+        max_epoch: epoch,
-+        ..gen_sstable_info_impl(sst_id, vec![1], epoch)
-+    };
-+    client
-+        .commit_epoch(
-+            epoch,
-+            SyncResult {
-+                uncommitted_ssts: vec![LocalSstableInfo::for_test(sst.into())],
-+                ..Default::default()
-+            },
-+        )
-+        .await
-+        .unwrap();
-+
-+    let (pause, reached, resume) = sync_point::Pause::at("COMPACTION_ASSIGNMENT_PUBLISHED");
-+    let select = pause.scope(manager.manual_get_compact_task(
-+        worker_id,
-+        group_id,
-+        ManualCompactionOption {
-+            level: 0,
-+            sst_ids: vec![sst_id.into()],
-+            ..Default::default()
-+        },
-+    ));
-+    let cancel = async {
-+        reached
-+            .await
-+            .expect("selection did not publish an assignment");
-+        let (_, assignments) = manager.list_compaction_status().await;
-+        let [assignment] = assignments.as_slice() else {
-+            panic!("expected one published assignment");
-+        };
-+        let task_id = assignment.compact_task.as_ref().unwrap().task_id;
-+        assert!(
-+            manager
-+                .cancel_compact_task(task_id, TaskStatus::ManualCanceled)
-+                .await
-+                .unwrap()
-+        );
-+        resume.send(()).unwrap();
-+        task_id
-+    };
-+
-+    let (selected, cancelled_task_id) =
-+        Box::pin(tokio::time::timeout(Duration::from_secs(10), async {
-+            tokio::join!(select, cancel)
-+        }))
-+        .await
-+        .expect("selection and cancellation did not finish");
-+    assert_eq!(selected.unwrap().unwrap().task_id, cancelled_task_id);
-+    assert_eq!(manager.get_assigned_compact_task_num().await, 0);
-+    assert!(
-+        manager.compactor_manager.get_progress().is_empty(),
-+        "cancelled task regained a heartbeat"
-+    );
-+}
-+
- #[tokio::test]
- async fn test_trigger_manual_compaction() {
-     let (_, hummock_manager, _, worker_id) = setup_compute_env(80).await;
+   echo "--- Start cluster on latest"
+   ENABLE_UDF=1 ./risedev d full-without-monitoring
+ 
 ```
 
-**File**: `src/utils/sync-point/src/lib.rs` (modified, +10/-0)
+**File**: `e2e_test/backwards-compat-tests/slt/cdc/seed.slt` (modified, +1/-1)
 ```diff
-@@ -19,6 +19,12 @@ use std::time::Duration;
+@@ -35,7 +35,7 @@ system ok
+ PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc createdb
  
- use futures_util::future::{BoxFuture, FutureExt};
- 
-+#[cfg(feature = "sync_point")]
-+mod pause;
-+
-+#[cfg(feature = "sync_point")]
-+pub use pause::Pause;
-+
- #[derive(thiserror::Error, Debug)]
- pub enum Error {
-     #[error("Wait for signal {0} timeout")]
-@@ -108,6 +114,10 @@ pub fn remove_action(sync_point: SyncPoint) {
- 
- /// Mark a sync point.
- pub async fn on(sync_point: SyncPoint) {
-+    #[cfg(feature = "sync_point")]
-+    if pause::on(sync_point).await {
-+        return;
-+    }
-     if let Some(sync_facility) = SYNC_FACILITY.get() {
-         sync_facility.on(sync_point).await;
-     }
+ system ok
+-PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql << EOF
++PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql -v ON_ERROR_STOP=1 << EOF
+ CREATE TABLE table_in_postgres (
+     id INT PRIMARY KEY,
+     name VARCHAR(255)
 ```
 
-**File**: `src/utils/sync-point/src/pause.rs` (added, +134/-0)
+**File**: `e2e_test/backwards-compat-tests/slt/cdc/validate_original.slt` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,134 @@
-+// Copyright 2026 RisingWave Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::cell::RefCell;
-+use std::future::Future;
-+
-+use tokio::sync::oneshot;
-+
-+use crate::SyncPoint;
-+
-+tokio::task_local! {
-+    static PAUSE: RefCell<Option<Pause>>;
-+}
-+
-+/// Pauses a scoped future once at the named sync point.
-+pub struct Pause {
-+    point: SyncPoint,
-+    reached: oneshot::Sender<()>,
-+    resume: oneshot::Receiver<()>,
-+}
-+
-+impl Pause {
-+    /// Returns the pause and the handles used to wait for its arrival and resume it.
-+    /// Dropping the resume sender also releases the pause.
-+    pub fn at(point: SyncPoint) -> (Self, oneshot::Receiver<()>, oneshot::Sender<()>) {
-+        let (reached, wait_reached) = oneshot::channel();
-+        let (release, resume) = oneshot::channel();
-+        (
-+            Self {
-+                point,
-+                reached,
-+                resume,
-+            },
-+            wait_reached,
-+            release,
-+        )
-+    }
-+
-+    /// Uses this pause in place of the global registry while polling the future.
-+    /// Independently spawned tasks require their own scope.
-+    pub async fn scope<F: Future>(self, future: F) -> F::Output {
-+        PAUSE.scope(RefCell::new(Some(self)), future).await
-+    }
-+}
-+
-+/// Returns whether the point was reached within a pause scope.
-+pub(super) async fn on(point: SyncPoint) -> bool {
-+    let Ok(pause) = PAUSE.try_with(|slot| {
-+        let mut slot = slot.borrow_mut();
-+        if slot.as_ref().is_some_and(|pause| pause.point == point) {
-+            slot.take()
-+        } else {
-+            None
-+        }
-+    }) else {
-+        return false;
-+    };
-+
-+    if let Some(Pause {
-+        reached, resume, ..
-+    }) = pause
-+    {
-+        let _ = reached.send(());
-+        let _ = resume.await;
-+    }
-+    true
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::sync::Arc;
-+    use std::sync::atomic::{AtomicBool, Ordering};
-+    use std::time::Duration;
-+
-+    use tokio::time::timeout;
-+
-+    use super::Pause;
-+
-+    #[tokio::test]
-+    async fn scoped_pauses_are_isolated_and_release_on_drop() {
-+        const POINT: &str = "PAUSE_SCOPE_TEST";
-+        let legacy_called = Arc::new(AtomicBool::new(false));
-+        crate::reset();
-+        crate::hook(POINT, {
-+            let legacy_called = legacy_called.clone();
-+            move || {
-+                assert!(!legacy_called.swap(true, Ordering::Relaxed));
-+                async {}
-+            }
-+        });
-+
-+        let (first, first_reached, resume_first) = Pause::at(POINT);
-+        let (second, second_reached, resume_second) = Pause::at(POINT);
-+        let first_task = tokio::spawn(first.scope(async {
-+            tokio::spawn(crate::on(POINT)).await.unwrap();
-+            let mut other = std::pin::pin!(crate::on("OTHER_POINT"));
-+            assert!(
-+                futures_util::poll!(other.as_mut()).is_ready(),
-+                "paused at a different sync point"
-+            );
-+            crate::on(POINT).await;
-+            crate::on(POINT).await;
-+        }));
-+        let second_task = tokio::spawn(second.scope(crate::on(POINT)));
-+
-+        timeout(Duration::from_secs(10), async {
-+            first_reached.await.unwrap();
-+            second_reached.await.unwrap();
-+            assert!(legacy_called.load(Ordering::Relaxed));
-+
-+            resume_first.send(()).unwrap();
-+            first_task.await.unwrap();
-+            assert!(!second_task.is_finished());
-+
-+            drop(resume_second);
-+            second_task.await.unwrap();
-+        })
-+        .await
-+        .unwrap();
-+
-+        crate::remove_action(POINT);
-+    }
-+}
+@@ -9,13 +9,16 @@ SELECT * FROM mysql_table_in_rw;
+ system ok
+ mysql --host=mysql --port=3306 -u root -p123456 -D rwcdc << EOF
+ UPDATE table_in_mysql SET name='xxx' WHERE id=1;
++ALTER TABLE table_in_mysql ADD COLUMN tag VARCHAR(20) AFTER id;
++INSERT INTO table_in_mysql VALUES (7,'t7','77');
+ EOF
+ 
+ query II rowsort retry 10 backoff 3s
+ SELECT * FROM mysql_table_in_rw;
+ ----
+ 1 xxx
+ 2 22
++7 77
+ 
+ # postgres
+ 
+@@ -26,12 +29,15 @@ SELECT * FROM postgres_table_in_rw;
+ 2 22
+ 
+ system ok
+-PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql << EOF
++PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql -v ON_ERROR_STOP=1 << EOF
+ UPDATE table_in_postgres SET name='xxx' WHERE id=1;
++ALTER TABLE table_in_postgres ADD COLUMN tag VARCHAR(20);
++INSERT INTO table_in_postgres VALUES (7,'77','t7');
+ EOF
+ 
+ query II rowsort retry 10 backoff 3s
+ SELECT * FROM postgres_table_in_rw;
+ ----
+ 1 xxx
+ 2 22
++7 77
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28205** (2026-12-01): fix(dev-tools): make cargo dylint and cargo hakari work again (@silver-ymz)
-- **PR #28204** (2026-12-01): chore: bump main branch version to 3.3.0-alpha (@risingwave-ci)
-- **PR #28199** (2026-12-01): chore(deps): update jiff from 0.2.35 to 0.2.46 (@dependabot[bot])
-- **PR #28189** (closed): chore(deps): Bump zstd from 0.13.3 to 0.14.4 (@dependabot[bot])
-- **PR #28186** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28185** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
+- **PR #28306** (closed): chore(meta): make risingwave_meta_model_migration inherit workspace lints (@howenyap)
+- **PR #28298** (closed): chore(deps): pin Foyer to upstream (#27829) (@risingwave-ci)
+- **PR #28294** (2026-12-06): fix(cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default (#28290) (@risingwave-ci)
+- **PR #28291** (2026-12-06): test(stream): enqueue buffered exchange requests before flushing (@hzxa21)
+- **PR #28290** (2026-12-06): fix(cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default (@anlowee)
+- **PR #28284** (2026-12-05): fix(batch): fix duplicate hash agg groups and spill writer memory growth (#27860) (@risingwave-ci)
 
 ---
 
@@ -1850,13 +1638,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cdc): enforce cross-system ordering for CDC keys
+## X. deps): pin Foyer to upstream
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `412e625e`: cdc): enforce cross-system ordering for CDC keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96497cd8`: deps): pin Foyer to upstream. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1864,17 +1652,71 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "mysql_common",
+ "zstd 0.13.3",
+ "zstd 0.13.3",
+[[package]]
+name = "asyncband"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5e53c31fb18f42e765610b2146531390e56966f601d8ffca530d292a34fe4218"
+
+ "zstd 0.13.3",
+ "zstd-safe 7.2.1",
+ "zstd 0.13.3",
+ "zstd 0.13.3",
+version = "0.7.0"
+checksum = "aecf54f9bc061790ad1a73c9f5b39bdcd0abf3f576abad113f822a9d94ea9ff0"
+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+ "asyncband 0.8.0",
+ "foyer-opendal",
+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+ "asyncband 0.8.0",
+[[package]]
+name = "foyer-opendal"
+version = "0.22.6"
+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
+dependencies = [
+ "foyer-common",
+ "foyer-storage",
+ "foyer-tokio",
+ "futures-util",
+ "opendal-core",
+ "parking_lot 0.12.5",
+]
+
+source = "git+h
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "zstd",
+ "zstd",
+ "zstd",
+ "zstd-safe",
+ "zstd",
+ "zstd",
+version = "0.3.0"
+checksum = "46c4cf71a36b46dcfc00e5014c0c20ccad2b1b6a008304d7d57d2749b2d41b3d"
+source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
+ "asyncband",
+source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
+source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
+ "asyncband",
+source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
+ "allocator-api2",
+ "asyncband",
+ "zstd",
+source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
+ "zstd",
+ "zstd",
+ "zstd",
+ "asyncband",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `412e625e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96497cd8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

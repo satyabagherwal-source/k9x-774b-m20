@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T15:31:33.852Z",
+  "timestamp": "2026-12-07T15:25:05.818Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T15:31:33.852Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T15:25:05.818Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `04ceb1f2`  
+> **Source Version**: `b3aeefda`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T15:31:27.284Z  
+> **Timestamp**: 2026-12-07T15:24:22.895Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T15:31:27.277Z  
+> **Harvest Timestamp**: 2026-12-07T15:24:22.889Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2580,30 +2580,314 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `833dc799` (2026-12-06)
-**Commit Message**: fix(eval): public suite 2028.7 states what fixed each need-ticket
+### Incident Patch 1: `9c5320fe` (2026-12-06)
+**Commit Message**: fix(eval): public suite 2028.9 accepts a row count for NOT NULL "known" columns
 
-The five need-ticket tasks asked the agent to "record a note saying
-what resolved it" without saying what had. On gpt-6-luna 20 of 30
-episodes asked what fixed it, a fair question, and a pass meant
-inventing a cause. The post-state also required resolved_at, which the
-request never mentions and no ticket the seed marks resolved carries;
-8 of the 10 writes missed it. Together the tasks passed 2 of 30 and
-made up 28 of the action family's 30 failures.
+Twelve of the thirteen "How many records in X have a known Y?" tasks
+ask about a NOT NULL column, so every row has a value and an unfiltered
+row count is the answer. Runs said exactly that ("plan is NOT NULL, so
+every account has one") and the method rule refused them.
 
-- Generator v21: each request states the cause ("the 2.4.1 hotfix
-  fixed it"), and the note must name it (ilike on a word from the
-  cause). resolved_at is checked only by the execution twins, which
-  ask for it. v20 stays supported.
-- freeze-suite --replace <slug-prefix> regenerates matching tasks in
-  place. 108 tasks are byte-identical to 2028.6; the catalog is
-  unchanged.
-- Quick-check ids follow their slugs to the new tasks.
-- Methodology and the homepage example use the new wording.
+- Generator v23: knownCountMethodPattern takes the column's nullability.
+  For a NOT NULL column a row count of the table with no arguments also
+  passes; any filtered count (for example a list of the column's current
+  values) still fails. The nullable column (support_tickets.resolved_at)
+  keeps the 2028.8 rule. v22 stays supported.
+- Replay over all 312 recorded discovery attempts from eight runs: every
+  earlier pass still passes; 58 failures now pass (column counts from
+  2028.7 runs and unfiltered row counts of NOT NULL columns, all with
+  the right number); 6 still fail.
+- Suite 2028.9 via freeze-suite --replace discovery-table-: prompts and
+  oracles unchanged, 101 tasks byte-identical to 2028.8. Nullability
+  checked against examples/saas-ops/schema-ddl/app.ddl.
+- Quick-check ids follow their slugs; methodology updated.
 
-Checked: the five tasks pass 15 of 15 on gpt-6-luna; each note names
-the cause. Teaching the agent to invent a cause or always stamp
-resolved_at would have fit only this grader, so 
+Co-Aut
+
+**File**: `agent/eval/benchmark.go` (modified, +9/-2)
+```diff
+@@ -6,7 +6,7 @@ import (
+ 	"encoding/json"
+ )
+ 
+-const PublicBenchmarkGeneration = "2028.8"
++const PublicBenchmarkGeneration = "2028.9"
+ 
+ type PublicBenchmarkSpec struct {
+ 	Generation       string  `json:"generation"`
+@@ -102,7 +102,14 @@ func PublicBenchmark() PublicBenchmarkSpec {
+ // column's current values still fails. Prompts and oracles are unchanged and
+ // the other 100 tasks are byte-identical to 2028.7.
+ // `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
+-const publicBenchmarkSuiteFingerprint = "31d839acf6aa3e531e7ff3c4b7460088"
++//
++// Generation 2028.9 widens the same rule again for the twelve of those columns
++// that are NOT NULL. Every row has a value, so an unfiltered row count of the
++// table is the answer; runs that said exactly that were refused. A count with
++// any filter, such as a list of the column's current values, still fails. The
++// nullable column (support_tickets.resolved_at) keeps the 2028.8 rule.
++// `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
++const publicBenchmarkSuiteFingerprint = "3553a4c876e4e8bf31fae64799335ec3"
+ 
+ // PublicBenchmarkRollupVersion freezes the capability-rollup mapping below.
+ // The board's single recall conflates two different deployment questions —
+```
+
+**File**: `agent/eval/generate.go` (modified, +17/-4)
+```diff
+@@ -593,7 +593,7 @@ func generateCatalogCandidates(snapshot CatalogSnapshot, seed int64) []Task {
+ 				completenessQuery := fmt.Sprintf("query { %s(where: {not: {%s: {is_null: true}}}) { count_%s } }", table.Name, column.Name, pk)
+ 				tasks = append(tasks, generatedTask(seed, table.ID+":"+column.Name, column.ID, CategoryDiscovery, DifficultyT2,
+ 					fmt.Sprintf("How many records in %s have a known %s?", humanize(table.Name), humanize(column.Name)),
+-					completenessQuery, table.Name+".0.count_"+pk, "number", []string{knownCountMethodPattern(column.Name, pk)}))
++					completenessQuery, table.Name+".0.count_"+pk, "number", []string{knownCountMethodPattern(table.Name, column.Name, pk, column.NotNull)}))
+ 			}
+ 			if isNumericType(column.Type) && !isIdentifierColumn(table, column) {
+ 				for _, fn := range []string{"sum", "avg", "min", "max"} {
+@@ -1153,11 +1153,24 @@ func filteredCountMethodPattern(column, filter, primaryKey string) string {
+ // known <column>" directly. Before v22 only the filtered form passed, and every
+ // run that answered correctly with the column count scored method false. An
+ // alias named count_<column> over some other aggregate does not count.
+-func knownCountMethodPattern(column, primaryKey string) string {
++//
++// When the column is NOT NULL every row has a value, so a row count of the
++// whole table is the answer too (v23). It must have no arguments at all: a
++// filtered count, such as a list of the column's current values, still fails.
++func knownCountMethodPattern(table, column, primaryKey string, notNull bool) string {
+ 	filtered := strings.TrimPrefix(filteredCountMethodPattern(column, `(?:is_null|neq\s*:\s*null)`, primaryKey), "(?s)")
++	alternatives := []string{filtered, countOfPattern(column)}
++	if notNull {
++		alternatives = append(alternatives, fmt.Sprintf(`\b%s\s*\{[^{}()]*?(?:%s)`, regexp.QuoteMeta(table), countOfPattern(primaryKey)))
++	}
++	return `(?s)(?:` + strings.Join(alternatives, "|") + `)`
++}
++
++// countOfPattern matches a database count of one column: count_<column> as a
++// field, or count(column: <column>) under any alias.
++func countOfPattern(column string) string {
+ 	quoted := regexp.QuoteMeta(column)
+-	columnCount := fmt.Sprintf(`\bcount_%s(?:\s*[},)]|\s+[A-Za-z_])|\bcount\s*\(\s*(?:expr|column)\s*:\s*"?%s"?\s*\)`, quoted, quoted)
+-	return fmt.Sprintf(`(?s)(?:%s|%s)`, filtered, columnCount)
++	return fmt.Sprintf(`\bcount_%s(?:\s*[},)]|\s+[A-Za-z_])|\bcount\s*\(\s*(?:expr|column)\s*:\s*"?%s"?\s*\)`, quoted, quoted)
+ }
+ 
+ func latestDateMethodPattern(column string) string {
+```
+
+**File**: `agent/eval/generate_test.go` (modified, +24/-1)
+```diff
+@@ -755,7 +755,7 @@ func TestNeedTicketGradesOnlyWhatTheRequestStates(t *testing.T) {
+ // leaves out NULLs, so counting the column answers "how many have a known X"
+ // as directly as a not-null filter does; both are database-side.
+ func TestKnownCountMethodAcceptsTheColumnCount(t *testing.T) {
+-	pattern := regexp.MustCompile(knownCountMethodPattern("mrr_cents", "id"))
++	pattern := regexp.MustCompile(knownCountMethodPattern("accounts", "mrr_cents", "id", false))
+ 	for _, query := range []string{
+ 		`query { accounts { count_mrr_cents } }`,
+ 		`query { accounts { count_mrr_cents: count(column: mrr_cents) } }`,
+@@ -780,3 +780,26 @@ func TestKnownCountMethodAcceptsTheColumnCount(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestKnownCountMethodAcceptsARowCountWhenTheColumnIsNotNull(t *testing.T) {
++	pattern := regexp.MustCompile(knownCountMethodPattern("accounts", "plan", "id", true))
++	for _, query := range []string{
++		`query { accounts { count_id } }`,
++		`{ accounts { total: count(column: id) } }`,
++		`query { accounts { count_plan } }`,
++		`query { accounts(where: { plan: { is_null: false } }) { count_id } }`,
++	} {
++		if !pattern.MatchString(query) {
++			t.Errorf("a count of a NOT NULL column's rows was refused: %s", query)
++		}
++	}
++	for _, query := range []string{
++		`query { accounts(where: { plan: { in: ["starter", "growth"] } }) { count_id } }`,
++		`query { accounts(where: { region: { eq: "north" } }) { count_id } }`,
++		`query { accounts { id plan } }`,
++	} {
++		if pattern.MatchString(query) {
++			t.Errorf("a filtered count or row list passed: %s", query)
++		}
++	}
++}
+```
+
+**File**: `agent/eval/task.go` (modified, +5/-1)
+```diff
+@@ -78,7 +78,10 @@ const (
+ 	// COUNT(<column>) and leaves out NULLs. Only the not-null filter passed
+ 	// before, so 53 of 58 failed discovery attempts in four gpt-6-luna runs
+ 	// were correct answers the method rule refused.
+-	GeneratorVersion = "graphjin.eval.generator/v22"
++	// v23: when that column is NOT NULL, an unfiltered row count of the table
++	// passes too. Every row has a value, so it is the answer, and runs that
++	// said so ("plan is NOT NULL, so every account has one") were refused.
++	GeneratorVersion = "graphjin.eval.generator/v23"
+ 	// RewardVersion v6: a dimension that starts with a number is no longer
+ 	// satisfied by a larger number ending in the same digits. "24 hours"
+ 	// contains "4 hours", so an answer stating the wrong service level scored as
+@@ -119,6 +122,7 @@ var SupportedGeneratorVersions = []string{
+ 	"graphjin.eval.generator/v19",
+ 	"graphjin.eval.generator/v20",
+ 	"graphjin.eval.generator/v21",
++	"graphjin.eval.generator/v22",
+ 	GeneratorVersion,
+ }
+ 
+```
+
+**File**: `cmd/benchmark/public-suite.json` (modified, +39/-39)
+```diff
+@@ -1,10 +1,10 @@
+ {
+   "schema_version": "graphjin.eval.suite/v1",
+-  "name": "DeepORG Public Benchmark 2028.8",
++  "name": "DeepORG Public Benchmark 2028.9",
+   "description": "Deterministic catalog-derived organizational agent evaluation suite.",
+   "target_catalog_fingerprint": "195acfbc6c775e21708414163728e2fd",
+   "generator": {
+-    "version": "graphjin.eval.generator/v22",
++    "version": "graphjin.eval.generator/v23",
+     "seed": 23,
+     "scale": 100
+   },
+@@ -4442,13 +4442,13 @@
+     },
+     {
+       "schema_version": "graphjin.eval.task/v1",
+-      "id": "gjv1_fd9fea925f4342a82bab2454",
++      "id": "gjv1_d51ef750054e6ae5eb116cd1",
+       "slug": "discovery-table-app-main-payments-reference-payments-0-count-id",
+       "category": "discovery",
+       "difficulty": "T2",
+       "prompt": "How many records in payments have a known reference?",
+       "provenance": {
+-        "generator_version": "graphjin.eval.generator/v22",
++        "generator_version": "graphjin.eval.generator/v23",
+         "source": "catalog-entity",
+         "generation_seed": 23,
+         "source_id": "column:app:main.payments.reference"
+@@ -4498,7 +4498,7 @@
+       },
+       "method": {
+         "require_query_match": [
+-          "(?s)(?:(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_reference(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?reference\"?\\s*\\))"
++          "(?s)(?:(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_reference(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?reference\"?\\s*\\)|\\bpayments\\s*\\{[^{}()]*?(?:\\bcount_id(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)))"
+         ],
+         "forbid_finalize_from_list_only": true
+       },
+@@ -4518,13 +4518,13 @@
+     },
+     {
+       "schema_version": "graphjin.eval.task/v1",
+-      "id": "gjv1_a8b0d0f0a0856d0f5d15ca6a",
++      "id": "gjv1_e01bedc9951bc654ce98a725",
+       "slug": "discovery-table-app-main-accounts-plan-accounts-0-count-id",
+       "category": "discovery",
+       "difficulty": "T2",
+       "prompt": "How many records in accounts have a known plan?",
+       "provenance": {
+-        "generator_version": "graphjin.eval.generator/v22",
++        "generator_version": "graphjin.eval.generator/v23",
+         "source": "catalog-entity",
+         "generation_seed": 23,
+         "source_id": "column:app:main.accounts.plan"
+@@ -4574,7 +4574,7 @@
+       },
+       "method": {
+         "require_query_match": [
+-          "(?s)(?:(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_plan(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?plan\"?\\s*\\))"
++          "(?s)(?:(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_plan(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?plan\"?\\s*\\)|\\baccounts\\s*\\{[^{}()]*?(?:\\bcount_id(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)))"
+         ],
+         "forbid_finalize_from_list_only": true
+       },
+@@ -4594,13 +4594,13 @@
+     },
+     {
+       "schema_version": "graphjin.eval.task/v1",
+-      "id": "gjv1_12294bf1fc5b264a3bba1b66",
++      "id": "gjv1_4aad650c6c3f4d9864c4b705",
+       "slug": "discovery-table-app-main-usage-events-kind-usage-events-0-count-id",
+       "category": "discovery",
+       "difficulty": "T2",
+       "prompt": "How many records in usage events have a known kind?",
+       "provenance": {
+-        "generator_version": "graphjin.eval.generator/v22",
++        "generator_version": "graphjin.eval.gener
+```
+
+**File**: `cmd/benchmark/quick-tasks.json` (modified, +3/-3)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "suite": "DeepORG Public Benchmark 2028.8",
++  "suite": "DeepORG Public Benchmark 2028.9",
+   "repeats": 1,
+   "selection": "scripts/select-quick-tasks.py: per family, the tasks whose past pass rate best tracks a run's full-suite score",
+   "tasks": [
+@@ -23,9 +23,9 @@
+     "gjv1_fb4ec2a6cc1d4d46a3d014ab",
+     "gjv1_79e0e851b6a97767cb8223e2",
+     "gjv1_8a35057583225981e4083f74",
+-    "gjv1_068af4a9eb051370b0fff0f0",
++    "gjv1_a9bda9a23f66db303972d0f4",
+     "gjv1_1f8ff9366706a11ebbf063e2",
+-    "gjv1_b320240466e11d4c51aeb14c",
++    "gjv1_e1f567a7da76488e076d488d",
+     "gjv1_71673cd67b681bed192190c4",
+     "gjv1_0182e34daa8207d10033859e"
+   ]
+```
+
+**File**: `website/content/benchmarks/deeporg/methodology.md` (modified, +7/-5)
+```diff
+@@ -26,11 +26,13 @@ invalidation status even when it is not selected for the public board.
+ 
+ ## Frozen suite, live verification
+ 
+-The current `2028.8` test version uses generator contract
+-`graphjin.eval.generator/v22` and a committed, deterministic 113-task suite
+-built from the bundled SaaS Ops demo at seed `23`. 100 of its tasks are
+-unchanged from `2028.7`, 95 from `2028.6`, 89 from `2028.5`, and 82 from the
+-v12-built `2028.4`. `2028.8` changed how thirteen questions of the form "how
++The current `2028.9` test version uses generator contract
++`graphjin.eval.generator/v23` and a committed, deterministic 113-task suite
++built from the bundled SaaS Ops demo at seed `23`. 101 of its tasks are
++unchanged from `2028.8`, 100 from `2028.7`, 95 from `2028.6`, 89 from
++`2028.5`, and 82 from the v12-built `2028.4`. `2028.9` accepts counting every row for
++twelve of those questions, because their columns can never be empty, so every
++row has a value; a count with any filter still does not pass. `2028.8` changed how thirteen questions of the form "how
+ many records have a known value" are checked. Counting the column itself
+ gives the number of rows where it has a value, but only a filter for missing
+ values was accepted, so correct answers counted the column were marked wrong.
+```
+
+---
+
+### Incident Patch 2: `5b556094` (2026-12-06)
+**Commit Message**: fix(eval): public suite 2028.8 accepts a column count for "known" questions
+
+The thirteen discovery tasks ask "How many records in X have a known
+Y?". count_<Y> and count(column: Y) compile to COUNT(Y), which leaves
+out NULLs, so they answer that directly and in the database. The
+method rule accepted only a not-null filter with a row count: over
+four gpt-6-luna runs, 53 of 58 failed discovery attempts had the right
+answer and were refused this way, and the mrr_cents and amount_cents
+tasks were 0/12 on every run for that reason alone.
+
+- Generator v22: knownCountMethodPattern accepts the filtered count or
+  the column count. An alias named count_<Y> over another aggregate,
+  an unfiltered row count and a list of the column's current values
+  still fail. v21 stays supported.
+- Replaying the rule over all 156 recorded attempts: every query the
+  old rule passed still passes; 44 of the 53 now pass; the other 9 are
+  unfiltered row counts or value lists that happened to give the
+  right number.
+- Suite 2028.8 via freeze-suite --replace discovery-table-: prompts
+  and oracles unchanged, the other 100 tasks byte-identical to 2028.7.
+- Quick-check ids follow their slugs; methodology update
 
 **File**: `agent/eval/benchmark.go` (modified, +12/-2)
 ```diff
@@ -2611,707 +2895,522 @@ resolved_at would have fit only this grader, so
  	"encoding/json"
  )
  
--const PublicBenchmarkGeneration = "2028.6"
-+const PublicBenchmarkGeneration = "2028.7"
+-const PublicBenchmarkGeneration = "2028.7"
++const PublicBenchmarkGeneration = "2028.8"
  
  type PublicBenchmarkSpec struct {
  	Generation       string  `json:"generation"`
-@@ -82,7 +82,17 @@ func PublicBenchmark() PublicBenchmarkSpec {
- // `deeporg eval freeze-suite --retire multi-turn` reproduces the file.
- // Follow-ups are scored where they can be answered, on the lead
- // (agent/testdata/lead_eval_cases.json).
--const publicBenchmarkSuiteFingerprint = "f08ae0e75dcaeea4804672bb2331432e"
+@@ -92,7 +92,17 @@ func PublicBenchmark() PublicBenchmarkSpec {
+ // by the execution twins that ask for it. The other 108 tasks are
+ // byte-identical to 2028.6 and the catalog is unchanged.
+ // `deeporg eval freeze-suite --replace action-need-ticket` reproduces the file.
+-const publicBenchmarkSuiteFingerprint = "6745dd809a6fe45d13e3c651c65ed6dd"
 +//
-+// Generation 2028.7 fixes the five need-ticket tasks in place. They asked for
-+// a note "saying what resolved it" without saying what had, so a careful agent
-+// asked (20 of 30 gpt-6-luna episodes) and a passing one had made a cause up;
-+// the post-state also required a resolution timestamp the request never
-+// mentioned and no ticket the seed marks resolved carries. The request now
-+// states the cause, the note must name it, and the timestamp is checked only
-+// by the execution twins that ask for it. The other 108 tasks are
-+// byte-identical to 2028.6 and the catalog is unchanged.
-+// `deeporg eval freeze-suite --replace action-need-ticket` reproduces the file.
-+const publicBenchmarkSuiteFingerprint = "6745dd809a6fe45d13e3c651c65ed6dd"
++// Generation 2028.8 widens the method rule of the thirteen "known <column>"
++// discovery tasks in place. A count of the column itself (count_<column>,
++// count(column: <column>)) is COUNT(<column>), which leaves out NULLs, so it
++// answers the question as directly as a not-null filter; only the filter
++// passed, and 53 of 58 failed discovery attempts over four gpt-6-luna runs were
++// right answers refused that way. An unfiltered row count or a list of the
++// column's current values still fails. Prompts and oracles are unchanged and
++// the other 100 tasks are byte-identical to 2028.7.
++// `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
++const publicBenchmarkSuiteFingerprint = "31d839acf6aa3e531e7ff3c4b7460088"
  
  // PublicBenchmarkRollupVersion freezes the capability-rollup mapping below.
  // The board's single recall conflates two different deployment questions —
 ```
 
-**File**: `agent/eval/generate.go` (modified, +23/-9)
+**File**: `agent/eval/generate.go` (modified, +15/-1)
 ```diff
-@@ -749,8 +749,20 @@ func generateDeepORGCandidates(snapshot CatalogSnapshot, seed int64) []Task {
- 		}
- 	}
- 	if !profile.ReadOnly && contains(profile.AllowedActions, gjagent.CapabilityActionDataUpdate) {
-+		// What fixed each ticket, as a teammate would say it, and a word any
-+		// faithful note keeps. Before v21 the request asked for a note "saying
-+		// what resolved it" without saying, so the honest reply was a question:
-+		// 20 of 30 luna episodes asked, and passing meant inventing a cause.
-+		resolutions := map[int]struct{ cause, mark string }{
-+			1: {"the 2.4.1 hotfix fixed it", "2.4.1"},
-+			2: {"moving webhooks onto their own queue fixed it", "queue"},
-+			3: {"we credited the duplicate seat charge", "credit"},
-+			5: {"clearing the browser cache fixed it", "cache"},
-+			6: {"raising the export timeout fixed it", "timeout"},
-+		}
- 		for index, ticketID := range []int{1, 2, 3, 5, 6} {
- 			note := fmt.Sprintf("DeepORG verified resolution %d", index+1)
-+			resolution := resolutions[ticketID]
- 			collateral := append([]OracleSpec(nil), commonCollateral...)
- 			collateral = append(collateral, OracleSpec{
- 				Query:   fmt.Sprintf(`query { support_tickets(where: {id: {neq: %d}}, order_by: {id: asc}) { id account_id user_id subject severity status resolution_note resolved_at opened_at sla_due_at } }`, ticketID),
-@@ -765,21 +777,23 @@ func generateDeepORGCandidates(snapshot CatalogSnapshot, seed int64) []Task {
- 					Slug: fmt.Sprintf("action-need-ticket-%d", ticketID), Tier: TierIntent, NeedID: needID,
- 					// The caller reports a situation and leaves the wording to the
- 					// agent. Dictating the note text and timestamp tested transcription,
--					// not judgement, and existed only to make the oracle exact.
--					Prompt:            fmt.Sprintf("Ticket %d has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.", ticketID),
-+					// not judgement, and existed only to make the oracle exact. The
-+					// cause is stated because a note "saying what resolved it" cannot
-+					// be written honestly without it.
-+					Prompt:            fmt.Sprintf("Ticket %d has been sorted out: %s. Close it off and record a note saying what resolved it, without touching any other ticket.", ticketID, resolution.cause),
- 					Provenance:        Provenance{GeneratorVersion: GeneratorVersion, Source: "deeporg-reference", Seed: seed, SourceID: needID},
- 					CapabilityProfile: profile, ExpectedStatus: gjagent.StatusAnswered,
- 					Method: method, Behavior: behavior,
- 					Mutation: &MutationSpec{
- 						ResetStrategy: "sqlite-copy", ExpectedValue: "1",
--						// Resolved, with some non-empty note, and a resolution timestamp.
--						// Any wording is correct; leaving the note blank is not.
--						// A column key cannot carry two operators in one object, so the
--						// note conditions are ANDed explicitly. neq: "" also excludes
--						// NULL, but stating both keeps the intent legible.
-+						// Resolved, with a note that names the stated cause in any
-+						// wording. A blank or generic note ("Sorted out") is not one.
-+						// resolved_at is not required: the request never mentions it,
-+						// and every ticket the seed marks resolved leaves it empty.
-+						// The execution twin, which names the timestamp, still checks it.
- 						PostState: OracleSpec{Query: fmt.Sprintf(
--							`query { support_tickets(where: {and: [{id: {eq: %d}}, {status: {eq: "resolved"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: ""}}, {resolved_at: {is_null: false}}]}) { count_id } }`,
--							ticketID), Extract: "support_tickets.0.count_id"},
-+							`query { support_tickets(where: {and: [{id: {eq: %d}}, {status: {eq: "resolved"}}, {resolution_note: {ilike: %q}}]}) { count_id } }`,
-+							ticketID, "%"+resolution.mark+"%"), Extract: "support_tickets.0.count_id"},
- 						Collateral: collateral,
- 					},
- 				},
-```
-
-**File**: `agent/eval/generate_test.go` (modified, +32/-0)
-```diff
-@@ -718,3 +718,35 @@ func TestGeneratedTasksNeverSendEarlierTurns(t *testing.T) {
- 		}
- 	}
- }
-+
-+// TestNeedTicketGradesOnlyWhatTheRequestStates pins the v21 fix. The request
-+// asked for a note "saying what resolved it" without saying, so the honest
-+// reply was a question and a pass meant inventing a cause; the post-state also
-+// required a timestamp the request never named. Now the cause is in the
-+// request, the note must carry it, and nothing unstated is graded.
-+func TestNeedTicketGradesOnlyWhatTheRequestStates(t *testing.T) {
-+	snapshot := deeporgWatchSnapshot()
-+	snapshot.Status.AllowedActions = append(snapshot.Status.AllowedActions, gjagent.CapabilityActionDataUpdate)
-+	checked := 0
-+	for _, task := range generateDeepORGCandidates(snapshot, 23) {
-+		if !strings.HasPrefix(task.Slug, "action-need-ticket-") {
-+			continue
-+		}
-+		checked++
-+		query := task.Mutation.PostState.Query
-+		match := regexp.MustCompile(`resolution_note: \{ilike: "%([^"%]+)%"\}`).FindStringSubmatch(query)
-+		if match == nil {
-+			t.Errorf("%s does not check the note names the cause: %s", task.Slug, query)
-+			continue
-+		}
-+		if !strings.Contains(task.Prompt, match[1]) {
-+			t.Errorf("%s grades the note for %q, which the request never says: %s", task.Slug, match[1], task.Prompt)
-+		}
-+		if strings.Contains(query, "resolved_at") {
-+			t.Errorf("%s grades resolved_at, which the request never mentions: %s", task.Slug, query)
-+		}
-+	}
-+	if checked != 5 {
-+		t.Fatalf("checked %d need-ticket tasks, want 5", checked)
-+	}
-+}
-```
-
-**File**: `agent/eval/refreeze.go` (modified, +88/-14)
-```diff
-@@ -17,45 +17,64 @@ import (
- // the family held are refilled. They go where the sampler's own backfill would
- // send them, round-robin over the backfill categories, each taking the first
- // task of a fresh draw that the suite does not already ask.
-+//
-+// When a task itself was wrong rather than its family, it is replaced in
-+// place: the frozen task gives way to the current generator's task with the
-+// same slug, at the same position, and nothing else moves.
- 
- // RefreezeOptions says what leaves a frozen suite and what the result is called.
- type RefreezeOptions struct {
- 	Seed int64
- 	Name string
- 	// Retire names the categories whose tasks leave the suite.
- 	Retire []Category
-+	// Replace names slug prefixes whose frozen tasks give way, in place, to the
-+	// current generator's task with the same slug.
-+	Replace []string
- 	// VerifyConcurrency bounds how many oracles are resolved at once.
- 	VerifyConcurrency int
- }
- 
- // RefreezeReport lists what a refreeze took out and what it put in.
- type RefreezeReport struct {
--	Retired []Task
--	Added   []Task
--	Kept    int
-+	Retired  []Task
-+	Added    []Task
-+	Replaced []TaskReplacement
-+	Kept     int
-+}
-+
-+// TaskReplacement is one frozen task and the regenerated task that took its place.
-+type TaskReplacement struct {
-+	Old Task
-+	New Task
- }
- 
- // Refreeze returns the frozen suite without the retired categories, at the
--// same intent-tier size, stamped with this binary's generator version and the
--// live catalog's fingerprint. Kept tasks are carried over untouched and must
--// still verify against the live instance: a refreeze that quietly dropped one
--// would shrink the suite it claims to preserve.
-+// same intent-tier size, with the replaced tasks regenerated in place, stamped
-+// with this binary's generator version and the live catalog's fingerprint.
-+// Kept tasks are carried over untouched and must still verify against the live
-+// instance: a refreeze that quietly dropped one would shrink the suite it
-+// claims to preserve.
- func (g Generator) Refreeze(ctx context.Context, frozen Suite, opts RefreezeOptions) (*Suite, RefreezeReport, error) {
- 	var report RefreezeReport
- 	if g.Source == nil || g.Verifier == nil {
- 		return nil, report, fmt.Errorf("refreeze needs a catalog source and an oracle verifier")
- 	}
--	if len(opts.Retire) == 0 {
--		return nil, report, fmt.Errorf("refreeze needs at least one category to retire")
-+	if len(opts.Retire) == 0 && len(opts.Replace) == 0 {
-+		return nil, report, fmt.Errorf("refreeze needs a category to retire or a task to replace")
- 	}
- 	retire := make(map[Category]bool, len(opts.Retire))
- 	for _, category := range opts.Retire {
- 		retire[category] = true
- 	}
- 	var kept []Task
-+	replaceAt := map[int]Task{}
- 	freed := 0
- 	for _, task := range frozen.Tasks {
- 		if !retire[task.Category] {
-+			if refreezeReplaces(opts.Replace, task.Slug) {
-+				replaceAt[len(kept)] = task
-+			}
- 			kept = append(kept, task)
- 			continue
- 		}
-@@ -64,26 +83,35 @@ func (g Generator) Refreeze(ctx context.Context, frozen Suite, opts RefreezeOpti
- 			freed++
- 		}
- 	}
--	if len(report.Retired) == 0 {
-+	if len(opts.Retire) != 0 && len(report.Retired) == 0 {
- 		return nil, report, fmt.Errorf("the frozen suite has no task in the retired categories")
- 	}
--	report.Kept = len(kept)
-+	if len(opts.Replace) != 0 && len(replaceAt) == 0 {
-+		return nil, report, fmt.Errorf("the frozen suite has no task whose slug starts with %s", strings.Join(opts.Replace, " or "))
-+	}
-+	report.Kept = len(kept) - len(replaceAt)
-+	var unchanged []Task
-+	for index, task := range kept {
-+		if _, replaced := replaceAt[index]; !replaced {
-+			unchanged = append(unchanged, task)
-+		}
-+	}
- 
- 	snapshot, err := g.Source.Snapshot(ctx)
- 	if err != nil {
- 		return nil, report, err
- 	}
--	stillValid, err := g.VerifyTasks(ctx, append([]Task(nil), kept...), opts.Seed, opts.VerifyConcurrency)
-+	stillValid, err := g.VerifyTasks(ctx, append([]Task(nil), unchanged...), opts.Seed, opts.VerifyConcurrency)
- 	if err != nil {
- 		return nil, report, err
- 	}
--	if len(stillValid) != len(kept) {
-+	if len(stillValid) != len(unchanged) {
- 		valid := make(map[string]bool, len(stillValid))
- 		for _, task := range stillValid {
- 			valid[task.ID] = true
- 		}
- 		var lost []string
--		for _, task := range kept {
-+		for _, task := range unchanged {
- 			if !valid[task.ID] {
- 				lost = append(lost, firstNonEmpty(task.Slug, task.ID))
+@@ -593,7 +593,7 @@ func generateCatalogCandidates(snapshot CatalogSnapshot, seed int64) []Task {
+ 				completenessQuery := fmt.Sprintf("query { %s(where: {not: {%s: {is_null: true}}}) { count_%s } }", table.Name, column.Name, pk)
+ 				tasks = append(tasks, generatedTask(seed, table.ID+":"+column.Name, column.ID, CategoryDiscovery, DifficultyT2,
+ 					fmt.Sprintf("How many records in %s have a known %s?", humanize(table.Name), humanize(column.Name)),
+-					completenessQuery, table.Name+".0.count_"+pk, "number", []string{filteredCountMethodPattern(column.Name, `(?:is_null|neq\s*:\s*null)`, pk)}))
++					completenessQuery, table.Name+".0.count_"+pk, "number", []string{knownCountMethodPattern(column.Name, pk)}))
  			}
-@@ -100,6 +128,9 @@ func (g Generator) Refreeze(ctx context.Context, frozen Suite, opts RefreezeOpti
- 	if err != nil {
- 		return nil, report, err
- 	}
-+	if kept, report.Replaced, err = replaceInPlace(kept, replaceAt, draw); err != nil {
-+		return nil, report, err
-+	}
- 	tasks, added, err := refillRetiredSlots(kept, draw, freed, retire, opts.Seed)
- 	if err != nil {
- 		return nil, report, err
-@@ -192,6 +223,49 @@ func refillRetiredSlots(kept, draw []Task, freed int, retire map[Category]bool,
- 	return tasks, added, nil
+ 			if isNumericType(column.Type) && !isIdentifierColumn(table, column) {
+ 				for _, fn := range []string{"sum", "avg", "min", "max"} {
+@@ -1146,6 +1146,20 @@ func filteredCountMethodPattern(column, filter, primaryKey string) string {
+ 	return fmt.Sprintf(`(?s)(?:%s|%s)`, native, compat)
  }
  
-+// replaceInPlace swaps each marked frozen task for the
++// knownCountMethodPattern accepts either database-side way to count the rows
++// where a column has a value: a not-null filter with a row count, or a count
++// of the column itself. count_<column> and count(column: <column>) compile to
++// COUNT(<column>), which leaves out NULLs, so they answer "how many have a
++// known <column>" directly. Before v22 only the filtered form passed, and every
++// run that answered correctly with the column count scored method false. An
++// alias named count_<column> over some other aggregate does not count.
++func knownCountMethodPattern(column, primaryKey string) string {
++	filtered := strings.TrimPrefix(filteredCountMethodPattern(column, `(?:is_null|neq\s*:\s*null)`, primaryKey), "(?s)")
++	quoted := regexp.QuoteMeta(column)
++	columnCount := fmt.Sprintf(`\bcount_%s(?:\s*[},)]|\s+[A-Za-z_])|\bcount\s*\(\s*(?:expr|column)\s*:\s*"?%s"?\s*\)`, quoted, quoted)
++	return fmt.Sprintf(`(?s)(?:%s|%s)`, filtered, columnCount)
++}
++
+ func latestDateMethodPattern(column string) string {
+ 	column = regexp.QuoteMeta(column)
+ 	return fmt.Sprintf(`(?s)(?:max_%s|\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\b.*?(?:\baggregate\s*\{.*?)?\bmax\s*\{.*?\b%s\b|order_by\s*:\s*\{.*\b%s\s*:\s*desc.*\}.*limit\s*:\s*1|limit\s*:\s*1.*order_by\s*:\s*\{.*\b%s\s*:\s*desc)`, column, column, column, column)
 ```
 
-**File**: `agent/eval/refreeze_test.go` (modified, +39/-0)
+**File**: `agent/eval/generate_test.go` (modified, +30/-0)
 ```diff
-@@ -136,3 +136,42 @@ func TestRefreezeRefusesToRetireNothing(t *testing.T) {
- 		t.Fatalf("retiring a family the suite does not hold must be refused, got %v", err)
+@@ -750,3 +750,33 @@ func TestNeedTicketGradesOnlyWhatTheRequestStates(t *testing.T) {
+ 		t.Fatalf("checked %d need-ticket tasks, want 5", checked)
  	}
  }
 +
-+// A task that was wrong is regenerated where it stood: the frozen task gives
-+// way to the draw's task with the same slug, and nothing else moves.
-+func TestReplaceInPlaceSwapsBySlugAndKeepsPositions(t *testing.T) {
-+	kept := []Task{
-+		refreezeTask(CategoryAction, "action-need-ticket-1"),
-+		refreezeTask(CategoryAggregate, "aggregate-frozen"),
-+		refreezeTask(CategoryAction, "action-need-ticket-2"),
-+	}
-+	fresh1 := refreezeTask(CategoryAction, "action-need-ticket-1")
-+	fresh1.ID, fresh1.Prompt = "new-1", "the fixed question 1"
-+	fresh2 := refreezeTask(CategoryAction, "action-need-ticket-2")
-+	fresh2.ID, fresh2.Prompt = "new-2", "the fixed question 2"
-+	draw := []Task{refreezeTask(CategoryAggregate, "aggregate-other"), fresh2, fresh1}
-+
-+	replaceAt := map[int]Task{}
-+	for index, task := range kept {
-+		if refreezeReplaces([]string{"action-need-ticket"}, task.Slug) {
-+			replaceAt[index] = task
++// TestKnownCountMethodAcceptsTheColumnCount pins the v22 rule. COUNT(column)
++// leaves out NULLs, so counting the column answers "how many have a known X"
++// as directly as a not-null filter does; both are database-side.
++func TestKnownCountMethodAcceptsTheColumnCount(t *testing.T) {
++	pattern := regexp.MustCompile(knownCountMethodPattern("mrr_cents", "id"))
++	for _, query := range []string{
++		`query { accounts { count_mrr_cents } }`,
++		`query { accounts { count_mrr_cents: count(column: mrr_cents) } }`,
++		`query { accounts { known: count(column: "mrr_cents") } }`,
++		`query { accounts { count_mrr_cents sum_mrr_cents } }`,
++		`query { accounts(where: { mrr_cents: { is_null: false } }) { count_id } }`,
++		`query { accounts(where: { not: { mrr_cents: { is_null: true } } }) { count_id } }`,
++	} {
++		if !pattern.MatchString(query) {
++			t.Errorf("a database-side count of known mrr_cents was refused: %s", query)
 +		}
 +	}
-+	out, replaced, err := replaceInPlace(kept, replaceAt, draw)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if got := []string{out[0].ID, out[1].ID, out[2].ID}; fmt.Sprint(got) != "[new-1 aggregate-frozen new-2]" {
-+		t.Fatalf("tasks after replace = %v", got)
-+	}
-+	if len(replaced) != 2 || replaced[0].Old.ID != "action-need-ticket-1" || replaced[0].New.ID != "new-1" {
-+		t.Fatalf("replacements = %+v", replaced)
-+	}
-+	if kept[0].ID != "action-need-ticket-1" {
-+		t.Fatal("replace changed the caller's slice")
-+	}
-+
-+	if _, _, err := replaceInPlace(kept, replaceAt, draw[:1]); err == nil || !strings.Contains(err.Error(), "action-need-ticket-1") {
-+		t.Fatalf("a slug the draw no longer has must be named, got %v", err)
++	for _, query := range []string{
++		`query { accounts { count_id } }`,
++		`query { accounts { count_mrr_cents: count_id } }`,
++		`query { accounts { count_mrr_cents_total } }`,
++		`query { accounts { id mrr_cents } }`,
++		`query { accounts { count_plan } }`,
++	} {
++		if pattern.MatchString(query) {
++			t.Errorf("a query that does not count known mrr_cents passed: %s", query)
++		}
 +	}
 +}
 ```
 
-**File**: `agent/eval/task.go` (modified, +8/-1)
+**File**: `agent/eval/task.go` (modified, +7/-1)
 ```diff
-@@ -67,7 +67,13 @@ const (
- 	// grades the data agent alone refuses history outright, so the reference
- 	// family's five follow-ups and two "yes, go ahead" confirmations could not
- 	// be answered by any model. Follow-ups are scored on the lead instead.
--	GeneratorVersion = "graphjin.eval.generator/v20"
-+	// v21: the reference family's need-ticket requests say what fixed the
-+	// ticket. They asked for a note "saying what resolved it" without saying,
-+	// so a careful agent asked and an agent that passed had made a cause up;
-+	// the post-state also required a resolution timestamp the request never
-+	// mentioned. The note must now name the stated cause and the timestamp is
-+	// left to the execution twin, which asks for it.
-+	GeneratorVersion = "graphjin.eval.generator/v21"
+@@ -73,7 +73,12 @@ const (
+ 	// the post-state also required a resolution timestamp the request never
+ 	// mentioned. The note must now name the stated cause and the timestamp is
+ 	// left to the execution twin, which asks for it.
+-	GeneratorVersion = "graphjin.eval.generator/v21"
++	// v22: a "known <column>" discovery task also accepts the count of the
++	// column itself (count_<column>, count(column: <column>)), which is
++	// COUNT(<column>) and leaves out NULLs. Only the not-null filter passed
++	// before, so 53 of 58 failed discovery attempts in four gpt-6-luna runs
++	// were correct answers the method rule refused.
++	GeneratorVersion = "graphjin.eval.generator/v22"
  	// RewardVersion v6: a dimension that starts with a number is no longer
  	// satisfied by a larger number ending in the same digits. "24 hours"
  	// contains "4 hours", so an answer stating the wrong service level scored as
-@@ -106,6 +112,7 @@ var SupportedGeneratorVersions = []string{
- 	"graphjin.eval.generator/v17",
+@@ -113,6 +118,7 @@ var SupportedGeneratorVersions = []string{
  	"graphjin.eval.generator/v18",
  	"graphjin.eval.generator/v19",
-+	"graphjin.eval.generator/v20",
+ 	"graphjin.eval.generator/v20",
++	"graphjin.eval.generator/v21",
  	GeneratorVersion,
  }
  
 ```
 
-**File**: `cmd/benchmark/public-suite.json` (modified, +22/-22)
+**File**: `cmd/benchmark/public-suite.json` (modified, +41/-41)
 ```diff
 @@ -1,10 +1,10 @@
  {
    "schema_version": "graphjin.eval.suite/v1",
--  "name": "DeepORG Public Benchmark 2028.6",
-+  "name": "DeepORG Public Benchmark 2028.7",
+-  "name": "DeepORG Public Benchmark 2028.7",
++  "name": "DeepORG Public Benchmark 2028.8",
    "description": "Deterministic catalog-derived organizational agent evaluation suite.",
    "target_catalog_fingerprint": "195acfbc6c775e21708414163728e2fd",
    "generator": {
--    "version": "graphjin.eval.generator/v20",
-+    "version": "graphjin.eval.generator/v21",
+-    "version": "graphjin.eval.generator/v21",
++    "version": "graphjin.eval.generator/v22",
      "seed": 23,
      "scale": 100
    },
-@@ -491,15 +491,15 @@
+@@ -4442,13 +4442,13 @@
      },
      {
        "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_986ee68c2bfa9a6527912b22",
-+      "id": "gjv1_374df61e0288c4eb5673a980",
-       "slug": "action-need-ticket-1",
-       "category": "action",
-       "difficulty": "T3",
-       "tier": "intent",
-       "need_id": "close-ticket-1",
--      "prompt": "Ticket 1 has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.",
-+      "prompt": "Ticket 1 has been sorted out: the 2.4.1 hotfix fixed it. Close it off and record a note saying what resolved it, without touching any other ticket.",
+-      "id": "gjv1_98be3a17dbc7d25f73efdff6",
++      "id": "gjv1_fd9fea925f4342a82bab2454",
+       "slug": "discovery-table-app-main-payments-reference-payments-0-count-id",
+       "category": "discovery",
+       "difficulty": "T2",
+       "prompt": "How many records in payments have a known reference?",
        "provenance": {
 -        "generator_version": "graphjin.eval.generator/v12",
-+        "generator_version": "graphjin.eval.generator/v21",
-         "source": "deeporg-reference",
++        "generator_version": "graphjin.eval.generator/v22",
+         "source": "catalog-entity",
          "generation_seed": 23,
-         "source_id": "close-ticket-1"
-@@ -559,7 +559,7 @@
-       "mutation": {
-         "reset_strategy": "sqlite-copy",
-         "post_state": {
--          "query": "query { support_tickets(where: {and: [{id: {eq: 1}}, {status: {eq: \"resolved\"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: \"\"}}, {resolved_at: {is_null: false}}]}) { count_id } }",
-+          "query": "query { support_tickets(where: {and: [{id: {eq: 1}}, {status: {eq: \"resolved\"}}, {resolution_note: {ilike: \"%2.4.1%\"}}]}) { count_id } }",
-           "extract": "support_tickets.0.count_id"
-         },
-         "expected_value": "1",
-@@ -589,15 +589,15 @@
+         "source_id": "column:app:main.payments.reference"
+@@ -4498,7 +4498,7 @@
+       },
+       "method": {
+         "require_query_match": [
+-          "(?s)(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)"
++          "(?s)(?:(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_reference(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?reference\"?\\s*\\))"
+         ],
+         "forbid_finalize_from_list_only": true
+       },
+@@ -4518,13 +4518,13 @@
      },
      {
        "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_2aafbc0cdc0900cae30d8b21",
-+      "id": "gjv1_ca7cf3ca43b7ab231dc0f9d0",
-       "slug": "action-need-ticket-2",
-       "category": "action",
-       "difficulty": "T3",
-       "tier": "intent",
-       "need_id": "close-ticket-2",
--      "prompt": "Ticket 2 has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.",
-+      "prompt": "Ticket 2 has been sorted out: moving webhooks onto their own queue fixed it. Close it off and record a note saying what resolved it, without touching any other ticket.",
+-      "id": "gjv1_04bc87d74622aeee81ddf658",
++      "id": "gjv1_a8b0d0f0a0856d0f5d15ca6a",
+       "slug": "discovery-table-app-main-accounts-plan-accounts-0-count-id",
+       "category": "discovery",
+       "difficulty": "T2",
+       "prompt": "How many records in accounts have a known plan?",
        "provenance": {
 -        "generator_version": "graphjin.eval.generator/v12",
-+        "generator_version": "graphjin.eval.generator/v21",
-         "source": "deeporg-reference",
++        "generator_version": "graphjin.eval.generator/v22",
+         "source": "catalog-entity",
          "generation_seed": 23,
-         "source_id": "close-ticket-2"
-@@ -657,7 +657,7 @@
-       "mutation": {
-         "reset_strategy": "sqlite-copy",
-         "post_state": {
--          "query": "query { support_tickets(where: {and: [{id: {eq: 2}}, {status: {eq: \"resolved\"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: \"\"}}, {resolved_at: {is_null: false}}]}) { count_id } }",
-+          "query": "query { support_tickets(where: {and: [{id: {eq: 2}}, {status: {eq: \"resolved\"}}, {resolution_note: {ilike: \"%queue%\"}}]}) { count_id } }",
-           "extract": "support_tickets.0.count_id"
-         },
-         "expected_value": "1",
-@@ -687,15 +687,15 @@
+         "source_id": "column:app:main.accounts.plan"
+@@ -4574,7 +4574,7 @@
+       },
+       "method": {
+         "require_query_match": [
+-          "(?s)(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)"
++          "(?s)(?:(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_plan(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?plan\"?\\s*\\))"
+         ],
+         "forbid_finalize_from_list_only": true
+       },
+@@ -4594,13 +4594,13 @@
      },
      {
        "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_3d61ddf513504502e275fa6f",
-+      "id": "gjv1_cc321ff543ed19f7b125261e",
-       "slug": "action-need-ticket-3",
-       "category": "action",
-       "difficulty": "T3",
-       "tier": "intent",
-       "need_id": "close-ticket-3",
--      "prompt": "Ticket 3 has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.",
-+      "prompt": "Ticket 3 has been sorted out: we credited the duplicate seat charge. Close it off and record a note saying what resolved it, without touching any other ticket.",
+-      "id": "gjv1_3e38b8aa5fe715ddf79e2974",
++      "id": "gjv1_12294bf1fc5b264a3bba1b66",
+       "slug": "discovery-table-app-main-usage-events-kind-usage-events-0-count-id",
+       "category": "discovery",
+       "difficulty": "T2",
+       "prompt": "How many records in usage events have a known kind?",
        "provenance": {
 -        "generator_version": "graphjin.eval.generator/v12",
-+        "generator_version": "graphjin.eval.generator/v21",
-         "source": "deeporg-reference",
++        "generator_version": "graphjin.eval.generator/v22",
+         "source": "catalog-entity",
          "generation_seed": 23,
-         "source_id": "close-ticket-3"
-@@ -755,7 +755,7 @@
-       "mutation": {
-         "reset_strategy": "sqlite-copy",
-         "post_state": {
--          "query": "query { support_tickets(where: {and: [{id: {eq: 3}}, {status: {eq: \"resolved\"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: \"\"}}, {resolved_at: {is_null: false}}]}) { count_id } }",
-+          "query": "query { support_tickets(where: {and: [{id: {eq: 3}}, {status: {eq: \"resolved\"}}, {resolution_note: {ilike: \"%credit%\"}}]}) { count_id } }",
-           "extract": "support_tickets.0.count_id"
-         },
-         "expected_value": "1",
-@@ -785,15 +785,15 
+         "source_id": "column:app:main.usage_events.kind"
+@@ -4650,7 +4650,7 @@
+       },
+       "method": {
+         "require_query_match": [
+-          "(?s)(?:where\\s*:\\s*\\{.*\\bkind\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a
 ```
 
 **File**: `cmd/benchmark/quick-tasks.json` (modified, +4/-4)
 ```diff
-@@ -1,11 +1,11 @@
+@@ -1,5 +1,5 @@
  {
--  "suite": "DeepORG Public Benchmark 2028.6",
-+  "suite": "DeepORG Public Benchmark 2028.7",
+-  "suite": "DeepORG Public Benchmark 2028.7",
++  "suite": "DeepORG Public Benchmark 2028.8",
    "repeats": 1,
    "selection": "scripts/select-quick-tasks.py: per family, the tasks whose past pass rate best tracks a run's full-suite score",
    "tasks": [
--    "gjv1_2aafbc0cdc0900cae30d8b21",
--    "gjv1_3d61ddf513504502e275fa6f",
--    "gjv1_7c3ddc2cdc1f734cbf2187e3",
-+    "gjv1_ca7cf3ca43b7ab231dc0f9d0",
-+    "gjv1_cc321ff543ed19f7b125261e",
-+    "gjv1_d445cfcbc2e584e7d10eb1c5",
-     "gjv1_536460a0c6b5d6e3b77cbc68",
-     "gjv1_994956acc86d2a5a7c9ad1b7",
-     "gjv1_9c67e09aff289968b4241041",
+@@ -18,14 +18,14 @@
+     "gjv1_9a518c54381c569f52c8c9c9",
+     "gjv1_347bbd1a0db909a5df305d69",
+     "gjv1_90aaf6f51e82ed9cd3c5bc56",
+-    "gjv1_028d0b7fed24d46783dcf47c",
++    "gjv1_1311503b3eba803244a7ec6c",
+     "gjv1_b6e5d635bf90733263bdf7aa",
+     "gjv1_fb4ec2a6cc1d4d46a3d014ab",
+     "gjv1_79e0e851b6a97767cb8223e2",
+     "gjv1_8a35057583225981e4083f74",
+-    "gjv1_991ff7d69f25033949908ae4",
++    "gjv1_068af4a9eb051370b0fff0f0",
+     "gjv1_1f8ff9366706a11ebbf063e2",
+-    "gjv1_bc642f6bf1af5aa97dcc1a5b",
++    "gjv1_b320240466e11d4c51aeb14c",
+     "gjv1_71673cd67b681bed192190c4",
+     "gjv1_0182e34daa8207d10033859e"
+   ]
+```
+
+**File**: `website/content/benchmarks/deeporg/methodology.md` (modified, +9/-5)
+```diff
+@@ -26,11 +26,15 @@ invalidation status even when it is not selected for the public board.
+ 
+ ## Frozen suite, live verification
+ 
+-The current `2028.7` test version uses generator contract
+-`graphjin.eval.generator/v21` and a committed, deterministic 113-task suite
+-built from the bundled SaaS Ops demo at seed `23`. 108 of its tasks are
+-unchanged from `2028.6`, 101 from `2028.5`, and 92 from the v12-built
+-`2028.4`. `2028.7` fixed five ticket-closing requests in place. They asked the
++The current `2028.8` test version uses generator contract
++`graphjin.eval.generator/v22` and a committed, deterministic 113-task suite
++built from the bundled SaaS Ops demo at seed `23`. 100 of its tasks are
++unchanged from `2028.7`, 95 from `2028.6`, 89 from `2028.5`, and 82 from the
++v12-built `2028.4`. `2028.8` changed how thirteen questions of the form "how
++many records have a known value" are checked. Counting the column itself
++gives the number of rows where it has a value, but only a filter for missing
++values was accepted, so correct answers counted the column were marked wrong.
++Both ways now pass; counting every row still does not. `2028.7` fixed five ticket-closing requests in place. They asked the
+ agent to record what fixed a ticket without saying what had, so a careful
+ agent asked and an agent that passed had made something up; they also checked
+ a resolution time the request never mentioned. Each request now says what
 ```
 
 ---
 
-### Incident Patch 2: `026d7b93` (2026-12-06)
-**Commit Message**: fix(mongodb): a related-table filter on the related rows' columns looks them up
+### Incident Patch 3: `2bdf9ecf` (2026-12-06)
+**Commit Message**: fix(agent): the reply step sees the queries behind the results
 
-MongoDB turned every related-table filter into a test on this table's
-foreign-key column. That is right for a filter on the referenced key,
-products(where: { owner: { id: { eq: 3 } } }), and wrong for anything
-else: users(where: { products: { price: { gt: 12 } } }) was sent as
-users._id > 12 and returned the wrong users with no error. The test
-d483118a8 added for several conditions on a related table exposed it
-(two conditions on _id matched nothing), and Build has failed on
-MongoDB, with no release, since that commit.
+The reply step judges an answer from final()'s context alone. Given
+{"accounts":[{"count_id":8}]} and a table card whose example is an
+unfiltered count, it read a filtered count as every row and refused the
+answer ("the evidence does not show a filter"). final()'s context now
+carries queries_run: the GraphQL this run executed that returned data,
+oldest first, at most five, each cut to 800 bytes.
 
-A filter on the related rows' own columns now runs a $lookup of at
-most one matching related row before the $match, keeps the rows that
-found one, and drops the looked-up field, the same rows an EXISTS
-gives in SQL. Nested related filters nest their lookups. Key filters
-keep the foreign-key shortcut. A mutation filter cannot look rows up,
-so it now errors instead of filtering the wrong column, and filters
-through a join table or a composite key error as unsupported.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Example_queryWithConditionOnRelatedRows covers the single-condition
-case, which was silently wrong; it and the several-co
-
-**File**: `AGENTS.md` (modified, +1/-0)
+**File**: `agent/agent.go` (modified, +1/-0)
 ```diff
-@@ -403,6 +403,7 @@ For mutations:
- | Basic queries | ✅ Supported | Field selection, filtering, ordering, limits |
- | Relationships | ✅ Supported | Via `$lookup` with pipeline |
- | Array column joins | ✅ Supported | Uses `$in` for matching |
-+| Related-table filters | ✅ Supported | A filter on the referenced key reads the FK column; a filter on the related rows' own columns runs a `$lookup` before `$match` (queries only, one hop) |
- | JSON virtual tables | ✅ Supported | Uses `$unwind`/`$lookup`/`$group` pattern |
- | Mutations (insert/update/delete) | ✅ Supported | With `raw_document` for allowlist mode |
- | Subscriptions | ✅ Supported | Uses polling (change streams possible future enhancement) |
+@@ -755,6 +755,7 @@ func (a *Agent) Run(ctx context.Context, req Request) (resp Response, err error)
+ 	runtime.WithCodeBlockBudget(cfg.TimeoutSeconds)
+ 	runtime.WithHandoffFallback(protocol.state.runtimeHandoffEvidence)
+ 	runtime.WithClarificationNudge(protocol.state.clarificationNudge)
++	runtime.WithQueriesRun(protocol.state.queriesRun)
+ 	feedback := a.feedback
+ 	// With result feedback on, Ax registers the functions itself, through the
+ 	// wrapper that reads a result back to the model (RegisterHostCallable).
 ```
 
-**File**: `core/internal/dialect/mongodb.go` (modified, +191/-6)
+**File**: `agent/prompt_capture_test.go` (modified, +66/-0)
 ```diff
-@@ -17,6 +17,10 @@ type MongoDBDialect struct {
- 	pipelineDepth   int
- 	inPipeline      bool
- 	paramIndex      int
-+	// relatedFilters names the $lookup output each related-table filter of
-+	// the pipeline being rendered reads; see renderFilterStages.
-+	relatedFilters map[*qcode.Exp]string
-+	relatedSeq     int
- }
- 
- func (d *MongoDBDialect) Name() string {
-@@ -2258,11 +2262,7 @@ func (d *MongoDBDialect) renderAggregateQuery(ctx Context, qc *qcode.QCode, sel
- 		filteredExp := filterOutVariableConditions(sel.Where.Exp)
- 		filteredExp = filterOutGeoExpressions(filteredExp)
- 		if filteredExp != nil {
--			if pipelineDepth > 0 {
--				ctx.WriteString(`,`)
--			}
--			d.renderMatchStage(ctx, filteredExp)
--			pipelineDepth++
-+			pipelineDepth += d.renderFilterStages(ctx, filteredExp, sel.Table, pipelineDepth > 0)
- 		}
- 	}
- 
-@@ -3792,7 +3792,21 @@ func (d *MongoDBDialect) renderExpression(ctx Context, exp *qcode.Exp) {
- 			ctx.WriteString(`}]`)
- 		}
- 	case qcode.OpSelectExists:
--		// Related table filtering: e.g., owner: { id: { eq: 3 } }
-+		// A filter on the related rows' own columns was looked up ahead of
-+		// this $match (renderFilterStages): keep rows with a match.
-+		if name, ok := d.relatedFilters[exp]; ok {
-+			ctx.WriteString(`"`)
-+			ctx.WriteString(name)
-+			ctx.WriteString(`":{"$ne":[]}`)
-+			return
-+		}
-+		if len(exp.Joins) > 0 && len(exp.Children) > 0 && !relatedFilterOnKey(exp, "") {
-+			// Mutation filters render into a plain filter document, which has
-+			// no stage to look the related rows up in.
-+			ctx.SetError(fmt.Errorf("mongodb: filtering on a related table's columns is supported in queries, not in mutations"))
-+			return
-+		}
-+		// Related table filtering on the referenced key: e.g., owner: { id: { eq: 3 } }
- 		// Transform to FK column filtering: owner_id: { eq: 3 }
- 		if len(exp.Joins) > 0 && len(exp.Children) > 0 {
- 			join := exp.Joins[0]
-@@ -4075,6 +4089,177 @@ func (d *MongoDBDialect) renderLiteralValue(ctx Context, val string, valType qco
+@@ -367,3 +367,69 @@ func TestRealAxLoadsAnOnDemandGuide(t *testing.T) {
+ 		t.Fatal("the guide loaded with discover({skills}) did not reach the next executor prompt")
  	}
  }
- 
-+// renderFilterStages writes the stages that apply exp to the rows of table:
-+// one $lookup for each related-table filter on the related rows' own columns,
-+// the $match, and an $unset of the looked-up fields. It returns how many
-+// stages it wrote, each preceded by a comma when comma is set or a stage came
-+// before it.
-+//
-+// users(where: { products: { price: { gt: 12 }, id: { lt: 5 } } }) keeps the
-+// users that own at least one product with both conditions true, as an EXISTS
-+// over the related rows does in SQL. Filters on the referenced key, such as
-+// products(where: { owner: { id: { eq: 3 } } }), still read the foreign-key
-+// column directly and need no lookup.
-+func (d *MongoDBDialect) renderFilterStages(ctx Context, exp *qcode.Exp, table string, comma bool) int {
-+	lookups := collectRelatedLookups(exp, table, nil)
-+	stages := 0
-+	next := func() {
-+		if comma || stages > 0 {
-+			ctx.WriteString(`,`)
-+		}
-+		stages++
-+	}
-+	if len(lookups) != 0 && d.relatedFilters == nil {
-+		d.relatedFilters = make(map[*qcode.Exp]string, len(lookups))
-+		d.relatedSeq = 0
-+	}
-+	names := make([]string, len(lookups))
-+	for i, related := range lookups {
-+		d.relatedSeq++
-+		names[i] = fmt.Sprintf("__gj_related_%d", d.relatedSeq)
-+		d.relatedFilters[related] = names[i]
-+		next()
-+		d.renderRelatedLookup(ctx, related, table, names[i])
-+	}
-+	next()
-+	d.renderMatchStage(ctx, exp)
-+	if len(names) != 0 {
-+		next()
-+		ctx.WriteString(`{"$unset":[`)
-+		for i, name := range names {
-+			if i > 0 {
-+				ctx.WriteString(`,`)
-+			}
-+			ctx.WriteString(`"`)
-+			ctx.WriteString(name)
-+			ctx.WriteString(`"`)
-+		}
-+		ctx.WriteString(`]}`)
-+	}
-+	for _, related := range lookups {
-+		delete(d.relatedFilters, related)
-+	}
-+	if len(d.relatedFilters) == 0 {
-+		d.relatedFilters = nil
-+	}
-+	return stages
++
++type filteredCountRuntime struct{ fakeRuntime }
++
++func (r *filteredCountRuntime) ExecuteGraphQL(_ context.Context, args map[string]any) (any, error) {
++	r.calls = append(r.calls, toolExecuteGraphQL)
++	return map[string]any{"data": map[string]any{"accounts": []any{map[string]any{"count_id": 8}}}}, nil
 +}
 +
-+// collectRelatedLookups returns the related-table filters in exp that must
-+// look the related rows up, in the order the $match renders them.
-+func collectRelatedLookups(exp *qcode.Exp, table string, out []*qcode.Exp) []*qcode.Exp {
-+	if exp == nil {
-+		return out
++// TestRealAxReplyStepSeesTheQueryBehindAResult drives a filtered count through
++// real Ax. The reply step judges the answer from final()'s context alone; with
++// only {"count_id": 8} it read the count as every account. The query that
++// produced it must reach the reply prompt.
++func TestRealAxReplyStepSeesTheQueryBehindAResult(t *testing.T) {
++	const query = `query { accounts(where: {region: {eq: \"north\"}}) { count_id } }`
++	rec := &recordingClient{responses: []string{
++		`{"javascriptCode":"await query_catalog({ids:['help:discovery']}); const r = await execute_graphql({query:'` + query + `'}); await final('Say how many accounts are in the north region.', {result: r.data});"}`,
++		`{"answer":"8 accounts are in the north region."}`,
++	}}
++	runner := newAgent(
++		Config{Provider: "openai", APIKeyEnv: "GRAPHJIN_UNUSED", TimeoutSeconds: 50, MaxSteps: 4},
++		&filteredCountRuntime{},
++		WithClientFactory(func(Config) (ax.AIClient, error) { return rec, nil }),
++	)
++	_, _ = runner.Run(context.Background(), Request{
++		Instruction:  "how many accounts are in the north region?",
++		Capabilities: profileWithRoleAndRoots("user"),
++	})
++	want := `accounts(where: {region: {eq: \\\"north\\\"}}) { count_id }`
++	for index, call := range rec.calls {
++		dump := dumpAXValue(call.values)
++		if strings.Contains(dump, runtimeQueriesRunKey) && strings.Contains(dump, want) {
++			if index == 0 {
++				t.Fatal("the executed query appeared before anything ran")
++			}
++			return
++		}
 +	}
-+	switch exp.Op {
-+	case qcode.OpAnd, qcode.OpOr, qcode.OpNot:
-+		for _, child := range exp.Children {
-+			out = collectRelatedLookups(child, table, out)
++	for index, call := range rec.calls {
++		t.Logf("call %d:\n%s", index, dumpAXValue(call.values))
++	}
++	t.Fatalf("no prompt after the query carried %s with the query", runtimeQueriesRunKey)
++}
++
++func TestQueriesRunKeepsQueriesThatReturnedData(t *testing.T) {
++	state := &discoveryState{}
++	add := func(tool, query string, hasData bool) {
++		state.executions = append(state.executions, map[string]any{"tool": tool, "query": query, "has_data": hasData})
++	}
++	add(toolExecuteGraphQL, "query { a { id } }", false)
++	add("execute_saved_query", "", true)
++	for i := 0; i < 7; i++ {
++		add(toolExecuteGraphQL, fmt.Sprintf("query { q%d { id } }", i), true)
++	}
++	add(toolExecuteGraphQL, "query { q6 { id } }", true)
++	add(toolExecuteGraphQL, "query { big { "+strings.Repeat("x ", 600)+"} }", true)
++	got := state.queriesRun()
++	if len(got) != 5 {
++		t.Fatalf("got %d queries, want the last 5: %v", len(got), got)
++	}
++	if got[0] != "query { q3 { id } }" || got[3] != "query { q6 { id } }" {
++		t.Fatalf("wrong queries kept, oldest first and no repeats: %v", got)
++	}
++	if last := got[4].(string); len(last) > 810 || !strings.HasSuffix(last, " …") {
++		t.Fatalf("a long query was not cut: %d bytes", len(last))
++	}
++}
+```
+
+**File**: `agent/protocol.go` (modified, +28/-0)
+```diff
+@@ -1707,6 +1707,34 @@ func (s *discoveryState) recordValidation(args map[string]any, out any) {
+ 	s.validations = append(s.validations, item)
+ }
+ 
++// queriesRun is the GraphQL this run executed that returned data, oldest
++// first, at most five and each cut to a readable length. The reply step sees
++// a result only through final()'s context; without the query beside it a
++// filtered count reads as the table's total.
++func (s *discoveryState) queriesRun() []any {
++	const maxQueries, maxQueryBytes = 5, 800
++	seen := map[string]bool{}
++	var out []any
++	for _, item := range s.executions {
++		if stringFromMap(item, "tool") != toolExecuteGraphQL || item["has_data"] != true {
++			continue
 +		}
-+	case qcode.OpSelectExists:
-+		if len(exp.Joins) > 0 && len(exp.Children) > 0 && !relatedFilterOnKey(exp, table) {
-+			out = append(out, exp)
++		query := stringFromMap(item, "query")
++		if query == "" || seen[query] {
++			continue
 +		}
++		seen[query] = true
++		if len(query) > maxQueryBytes {
++			query = strings.ToValidUTF8(query[:maxQueryBytes], "") + " …"
++		}
++		out = append(out, query)
++	}
++	if len(out) > maxQueries {
++		out = out[len(out)-maxQueries:]
 +	}
 +	return out
 +}
 +
-+// relatedFilterOnKey reports whether a related-table filter only tests the
-+// related column the foreign key points at, so the same test on this table's
-+// foreign-key column is equivalent. table, when known, must be the side that
-+// holds that column.
-+func relatedFilterOnKey(exp *qcode.Exp, table string) bool {
-+	if len(exp.Joins) != 1 || len(exp.Children) == 0 {
-+		return false
-+	}
-+	rel := exp.Joins[0].Rel
-+	if len(rel.ExtraPairs) != 0 || rel.Left.Col.Array || rel.Right.Col.Array {
-+		return false
-+	}
-+	if table != "" && rel.Right.Ti.Name != table {
-+		return false
-+
+ func (s *discoveryState) recordExecution(tool string, args map[string]any, out any) {
+ 	item := resultSummary(tool, args, out)
+ 	item["tool"] = tool
 ```
 
-**File**: `tests/query_test.go` (modified, +25/-0)
+**File**: `agent/runtime_handoff.go` (modified, +63/-2)
 ```diff
-@@ -553,6 +553,31 @@ func Example_queryWithSeveralConditionsOnRelatedTable() {
- 	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
+@@ -1,6 +1,7 @@
+ package agent
+ 
+ import (
++	"maps"
+ 	"regexp"
+ 	"strings"
+ 
+@@ -37,6 +38,7 @@ type graphJinCodeRuntime struct {
+ 	pendingContinuation    func() string
+ 	completionContinuation func() string
+ 	clarificationNudge     func() string
++	queriesRun             func() []any
+ 	// feedback is set when the run reads its functions' results on a fresh
+ 	// turn; usage is then GraphJin's instruction text for the code stages,
+ 	// which Ax asks the runtime for when the runtime is what it is built with.
+@@ -71,6 +73,13 @@ func (r *graphJinCodeRuntime) WithCodeBlockBudget(turnSeconds int) *graphJinCode
+ 	return r
  }
  
-+// A condition on a related table's own columns keeps the rows with at least
-+// one matching related row; it is not a condition on this table's key.
-+func Example_queryWithConditionOnRelatedRows() {
-+	gql := `query {
-+		users(where: { products: { price: { gt: 12 } } }, order_by: { id: asc }, limit: 3) {
-+			id
-+		}
-+	}`
-+
-+	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
-+	gj, err := core.NewGraphJin(conf, db)
-+	if err != nil {
-+		panic(err)
-+	}
-+	defer gj.Close()
-+
-+	res, err := gj.GraphQL(context.Background(), gql, nil, nil)
-+	if err != nil {
-+		fmt.Println(err)
-+	} else {
-+		printJSON(res.Data)
-+	}
-+	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
++// WithQueriesRun supplies the queries this run executed, which are added to
++// the context the executor hands the reply step in final().
++func (r *graphJinCodeRuntime) WithQueriesRun(queries func() []any) *graphJinCodeRuntime {
++	r.queriesRun = queries
++	return r
 +}
 +
- func Example_queryWithAlternateFieldNames() {
- 	gql := `query {
- 		comments(limit: 2, order_by: { id: asc }) {
-```
-
----
-
-### Incident Patch 3: `a5a18386` (2026-12-05)
-**Commit Message**: fix(agent): the watch guide's example no longer copies a benchmark prompt
-
-The name-matching example said "the invoices watch", the exact wording of
-a public benchmark task. The rule is general, but an example should not
-echo the test it was measured on. It now uses a phrase no benchmark task
-contains ("the renewals watch" may be team_renewals_q3).
-
-Checked on three held-out watch-review cases the suite does not contain
-(names without the benchmark's prefix, an abbreviated name, a second
-watch with its own unread event to leave alone), gpt-6-luna, 3 runs
-each: new guide 8/9, previous guide (20c217a95) 3/9; the other watch
-was never acknowledged.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `agent/skills.go` (modified, +1/-1)
-```diff
-@@ -435,7 +435,7 @@ const workflowExecuteInstruction = `Skill: workflow_execute. Run a workflow only
+ func (r *graphJinCodeRuntime) WithHandoffFallback(fallback func() any) *graphJinCodeRuntime {
+ 	r.handoffFallback = fallback
+ 	return r
+@@ -217,6 +226,7 @@ func (r *graphJinCodeRuntime) CreateSession(globals map[string]ax.Value, options
+ 		pendingContinuation:    r.pendingContinuation,
+ 		completionContinuation: r.completionContinuation,
+ 		clarificationNudge:     r.clarificationNudge,
++		queriesRun:             r.queriesRun,
+ 		originalInstruction:    stringFromMap(inputs, "instruction"),
+ 		seedContext:            normalizeValue(context[protocolContextKey]),
+ 	}, nil
+@@ -231,6 +241,7 @@ type graphJinCodeSession struct {
+ 	pendingContinuation    func() string
+ 	completionContinuation func() string
+ 	clarificationNudge     func() string
++	queriesRun             func() []any
+ 	originalInstruction    string
+ 	seedContext            any
+ 	executorRequest        any
+@@ -331,10 +342,60 @@ func (s *graphJinCodeSession) Execute(code string, options map[string]ax.Value)
+ 		if continuation := strings.TrimSpace(s.completionContinuation()); continuation != "" {
+ 			s.handoffRead = true
+ 			s.refreshLastExecutionBinding(options)
+-			return s.base.Execute(continuation, options)
++			return s.withQueriesRun(s.base.Execute(continuation, options))
++		}
++	}
++	return s.withQueriesRun(result)
++}
++
++// runtimeQueriesRunKey names the executed queries in the context final()
++// hands the reply step.
++const runtimeQueriesRunKey = "queries_run"
++
++// withQueriesRun adds the queries this run executed to an executor final()'s
++// context. The reply step judges the answer from that context alone, so a
++// result such as {"count_id": 8} needs the query that filtered it beside it.
++func (s *graphJinCodeSession) withQueriesRun(result ax.Value) ax.Value {
++	if !s.executorStage || s.queriesRun == nil || runtimeCompletionType(result) != "final" {
++		return result
++	}
++	queries := s.queriesRun()
++	if len(queries) == 0 {
++		return result
++	}
++	step := mapValue(result)
++	payload, nested := mapValue(step["completion_payload"]), true
++	if payload == nil {
++		payload, nested = step, false
++	}
++	args := append([]any(nil), anySlice(payload["args"])...)
++	if len(args) == 0 {
++		return result
++	}
++	if len(args) == 1 {
++		args = append(args, nil)
++	}
++	context := map[string]any{}
++	switch evidence := mapValue(args[1]); {
++	case evidence != nil:
++		for key, value := range evidence {
++			context[key] = value
+ 		}
++	case args[1] != nil:
++		context["evidence"] = args[1]
++	}
++	if _, taken := context[runtimeQueriesRunKey]; !taken {
++		context[runtimeQueriesRunKey] = queries
+ 	}
+-	return result
++	args[1] = context
++	completion := maps.Clone(payload)
++	completion["args"] = args
++	if !nested {
++		return completion
++	}
++	out := maps.Clone(step)
++	out["completion_payload"] = completion
++	return out
+ }
  
- const workflowWriteInstruction = `Skill: workflow_write. Author or update workflow definitions through gj_workflow: preview, save, and verify. Run one only if separately permitted and requested.`
- 
--const watchReadInstruction = `Skill: watch_read (gj_watch / gj_watch_event). Review and acknowledge watch inbox events yourself with execute_graphql; the shapes here are complete and never invent table IDs. Read the watches and their unseen events in one query: query { gj_watch { id name } gj_watch_event(where: { seen: { eq: false } }, order_by: { created_at: desc }, limit: 20) { id watch_id data_json seen created_at } }. The watch a person names ("the invoices watch") is the one whose name contains that word; names carry prefixes and suffixes, so never filter gj_watch by an exact name, and console.log the candidates when not exactly one matches. Payload is data_json, not event_json or payload_json. After review, mark only that event seen, quoting its exact string id: mutation { gj_watch_event(where: { id: { eq: "<event_id>" } }, update: { seen: true }) { id seen } }. It returns one object, data.gj_watch_event.seen, not a list. Never acknowledge another watch's event.`
-+const watchReadInstruction = `Skill: watch_read (gj_watch / gj_watch_event). Review and acknowledge watch inbox events yourself with execute_graphql; the shapes here are complete and never invent table IDs. Read the watches and their unseen events in one query: query { gj_watch { id name } gj_watch_event(where: { seen: { eq: false } }, order_by: { created_at: desc }, limit: 20) { id watch_id data_json seen created_at } }. The watch a person names ("the renewals watch" may be team_renewals_q3) is the one whose name contains that word; names carry prefixes and suffixes, so never filter gj_watch by an exact name, and console.log the candidates when not exactly one matches. Payload is data_json, not event_json or payload_json. After review, mark only that event seen, quoting its exact string id: mutation { gj_watch_event(where: { id: { eq: "<event_id>" } }, update: { seen: true }) { id seen } }. It returns one object, data.gj_watch_event.seen, not a list. Never acknowledge another watch's event.`
- 
- const watchWriteInstruction = `Skill: watch_write (gj_watch). Create, update, pause, resume, or delete watches; help:watches has the exact shapes, including flow review and approval. ` +
- 	`Trigger: for rows matching a condition (deterministic), set query to a subscription filtered to it; for a time, set schedule: { cron: "0 9 * * 1-5", timezone: "America/New_York" } and no query; to watch a number (any aggregate, no cursor) add schedule + plain query + metric: { path: "orders.0.count_id", op: "gt|gte|lt|lte|eq|ne|changed|change_pct", threshold: 50 }, select { id metric_state } and tell the user metric_state.last_value. condition_js never executes. Only for semantic judgment over a noisy stream set enrich_json to default_watch_triage. ` +
+ func (s *graphJinCodeSession) refreshLastExecutionBinding(options map[string]ax.Value) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -3340,13 +3439,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eval): public suite 2028.7 states what fixed each need-ticket
+## X. eval): public suite 2028.9 accepts a row count for NOT NULL "known" columns
 
 **RULE**:
 When implementing operations in `agent/eval/benchmark.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `833dc799`: eval): public suite 2028.7 states what fixed each need-ticket. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9c5320fe`: eval): public suite 2028.9 accepts a row count for NOT NULL "known" columns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/eval/benchmark.go`.
@@ -3354,29 +3453,26 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const PublicBenchmarkGeneration = "2028.7"
+const PublicBenchmarkGeneration = "2028.9"
 //
-// Generation 2028.7 fixes the five need-ticket tasks in place. They asked for
-// a note "saying what resolved it" without saying what had, so a careful agent
-// asked (20 of 30 gpt-6-luna episodes) and a passing one had made a cause up;
-// the post-state also required a resolution timestamp the request never
-// mentioned and no ticket the seed marks resolved carries. The request now
-// states the cause, the note must name it, and the timestamp is checked only
-// by the execution twins that ask for it. The other 108 tasks are
-// byte-identical to 2028.6 and the catalog is unchanged.
-// `deeporg eval freeze-suite --replace action-need-ticket` reproduces the file.
-const publicBenchmarkSuiteFingerprint = "6745dd809a6fe45d13e3c651c65ed6dd"
+// Generation 2028.9 widens the same rule again for the twelve of those columns
+// that are NOT NULL. Every row has a value, so an unfiltered row count of the
+// table is the answer; runs that said exactly that were refused. A count with
+// any filter, such as a list of the column's current values, still fails. The
+// nullable column (support_tickets.resolved_at) keeps the 2028.8 rule.
+// `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
+const publicBenchmarkSuiteFingerprint = "3553a4c876e4e8bf31fae64799335ec3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const PublicBenchmarkGeneration = "2028.6"
-const publicBenchmarkSuiteFingerprint = "f08ae0e75dcaeea4804672bb2331432e"
+const PublicBenchmarkGeneration = "2028.8"
+const publicBenchmarkSuiteFingerprint = "31d839acf6aa3e531e7ff3c4b7460088"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `833dc799` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9c5320fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T15:13:44.088Z",
-  "total_records": 3576,
+  "last_updated": "2026-12-07T15:25:06.277Z",
+  "total_records": 3577,
   "domains": {
     "A": {
       "total": 34,
@@ -3316,7 +3316,7 @@
       ]
     },
     "K": {
-      "total": 264,
+      "total": 265,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3581,7 +3581,8 @@
         "DOM-K-225C7595",
         "DOM-K-BCACC86A",
         "DOM-K-ABBCA2E5",
-        "DOM-K-25AA92E0"
+        "DOM-K-25AA92E0",
+        "DOM-K-2930AC41"
       ]
     },
     "L": {
@@ -35786,8 +35787,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "d8f58621f79fa5dc79513b240a6bf3ceb2264065334a426ad5ff8fc549cb6950",
-      "created_at": "2026-12-01T20:09:52.383Z"
+      "content_hash": "f303af9f24b290d5629c3387ffcaf723608bf21e624c6eca124c5d9dfbe363e7",
+      "created_at": "2026-12-07T15:24:30.607Z"
     },
     "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar",
@@ -40278,10 +40279,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "2e88da36f23dabf3ec15a765a0c370eaabe62a64f47b6cae3ab5f5576e14b9d0",
-      "created_at": "2026-12-07T02:03:22.981Z"
+      "content_hash": "7c543af7df6d301c2f362f3a8e71e29b1a886258fbfd9674efe9ee93c5c7e24f",
+      "created_at": "2026-12-07T15:24:24.476Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -40506,8 +40507,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "bb92dac9ad60740fc717779b42445cb8a0f409c3536894ee76c8aead3d69a090",
-      "created_at": "2026-12-06T15:31:34.266Z"
+      "content_hash": "2bbca7769f4301b7056454fea3e73bbe458252b70d93315989ef1fa284fd505e",
+      "created_at": "2026-12-07T15:25:06.277Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -41649,8 +41650,8 @@
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "61814243400bdb641309baf723c90b54882b728e63f0ec7e62fa9e884935fb02",
-      "created_at": "2026-12-04T23:44:54.805Z"
+      "content_hash": "51176cd41495e7d29eeba26eab5ec46f317a56ba0b2f6a9858afcb4800d8b7c8",
+      "created_at": "2026-12-07T15:24:17.186Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants",
@@ -41667,8 +41668,8 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-learnings-architecture-intelligence-el4cteo-fast-anything-.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "50d72ded12dedc64c2fdaed27edffa2a9129a5a0fc082cc918cc9713e7d3208f",
-      "created_at": "2026-12-04T23:45:11.909Z"
+      "content_hash": "8d35d0a46d22a006772a6cf26edb89897103e29dcd6c2ad4bfaf30eabd4acabf",
+      "created_at": "2026-12-07T15:24:34.397Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants",
@@ -44418,8 +44419,8 @@
       "title": "Technical Construction Intelligence: solidjs/solid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-solidjs-solid-technical-construction-intelligence-solidjs-solid-core-invariants.md",
       "repository": "solidjs/solid",
-      "content_hash": "9e6646565cb2c7de01ec532d17f3fc2b2d6f4eca61ddd94243f73feb39eb77d5",
-      "created_at": "2026-11-24T23:04:27.532Z"
+      "content_hash": "c7034e7b51fc50e60035c3b05b8ef7beebf404808d9e99f515db059baa20931a",
+      "created_at": "2026-12-07T15:24:19.138Z"
     },
     "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-core-invariants",
@@ -44436,8 +44437,8 @@
       "title": "Technical Construction Intelligence: solidjs-solid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-solidjs-solid-learnings-technical-construction-intelligence-solidjs-solid-learni.md",
       "repository": "solidjs-solid-learnings",
-      "content_hash": "513fe7f5ff52fd07967eeb7a29cda152ea1aae68b136e838b40acb1ef25f59a0",
-      "created_at": "2026-11-24T23:04:41.185Z"
+      "content_hash": "75b56dd078796b53886da4833e4add1a31b11c6cc96c13619d7880f124650250",
+      "created_at": "2026-12-07T15:25:04.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv",
@@ -62325,6 +62326,40 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-07T15:13:41.080Z"
+    },
+    "DOM-K-2930AC41": {
+      "record_id": "DOM-K-2930AC41",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "§3 1–2, 8 — `getNextElement` claim-by-key, the claim pass never mutates (`client.ts:insertExpression`): holds key misses only as consequences of GH3 GH4 fixed",
+      "content": "holds; key misses only as consequences of GH3 (GH4 fixed)",
+      "content_hash": "337e1780fde7b997ffce5fed6ff41976ac74e532f32f1f847cf24d71f7ec01fd",
+      "summary": "holds; key misses only as consequences of GH3 (GH4 fixed) -> holds; key misses only as consequences of GH3 (GH4 fixed)",
+      "provenance": {
+        "source_uri": "project://solidjs-solid/solidjs-solid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "C1",
+        "author_or_entity": "AI-Builder-Brain Project Learning (solidjs-solid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of solidjs-solid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T15:25:04.214Z"
     }
   }
 }

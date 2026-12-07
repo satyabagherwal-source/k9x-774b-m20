@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T15:12:37.976Z",
+  "last_updated": "2026-12-07T15:24:30.055Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "8a8d1716f2954de17615985387ab2b280c5d5e0082a66fc8f52705c909fb261a",
-      "verified_at": "2026-12-06T12:08:24.173Z",
+      "content_hash": "ff3a7ef11213875fa8660dae3c55a51a6c1ad8c6ba222c92e05dfaf2f4363244",
+      "verified_at": "2026-12-07T15:24:30.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T12:08:24.173Z"
+      "last_updated": "2026-12-07T15:24:30.054Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -15006,14 +15006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-solidjs-solid",
-      "content_hash": "ba089996097986c99fce2455170e83e19e723ed3d3ddedf622290834f28928fc",
-      "verified_at": "2026-12-03T07:54:20.411Z",
+      "content_hash": "131a71cf46726c147cf7d99d8f85a4da32fc4744d44ec36dad870050d0d4dae9",
+      "verified_at": "2026-12-07T15:24:18.588Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:54:20.411Z"
+      "last_updated": "2026-12-07T15:24:18.588Z"
     },
     "zekunyan/TTGTagCollectionView": {
       "repository": "zekunyan/TTGTagCollectionView",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "ca6c8620e1e34837e384eeb8320a3015fc2de90b0ea1de4c21a070aaa979bf7b",
-      "verified_at": "2026-12-07T02:03:22.417Z",
+      "content_hash": "acd3f80339601205d08bb259e8719af7ca00360192d76ea902871c78a1140b0b",
+      "verified_at": "2026-12-07T15:24:23.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T02:03:22.417Z"
+      "last_updated": "2026-12-07T15:24:23.904Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "e034b40d062035f89ec39d3eae0ebbf4a593a050fcc5c6da0a915f57373e1a7b",
-      "verified_at": "2026-12-04T23:44:54.176Z",
+      "content_hash": "48e2e7e52c223b2be8b5e9bcd5e3ce4bd8aa34134ca453a33047c4b43e0baab6",
+      "verified_at": "2026-12-07T15:24:16.606Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:44:54.176Z"
+      "last_updated": "2026-12-07T15:24:16.606Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",

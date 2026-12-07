@@ -16935,3 +16935,8 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `72c4b1d7` | Multi-dimensional audit evidence | 2026-12-07T15:12:37.967Z |
 | `learn-dom-h-5047d6b0` | `project://apache-maka` | `11126592` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2026-12-07T15:13:09.793Z |
 | `learn-dom-h-8daceb5d` | `project://sveltejs-svelte` | `09b3f114` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sveltejs-svelte-learnings.md` | 2026-12-07T15:13:41.117Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `0b51d12b` | Multi-dimensional audit evidence | 2026-12-07T15:24:16.597Z |
+| `learn-github-solidjs-solid` | `https://github.com/solidjs/solid` | `c6b68980` | Multi-dimensional audit evidence | 2026-12-07T15:24:18.580Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `b3aeefda` | Multi-dimensional audit evidence | 2026-12-07T15:24:23.895Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `96497cd8` | Multi-dimensional audit evidence | 2026-12-07T15:24:30.045Z |
+| `learn-dom-k-2930ac41` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-07T15:25:04.261Z |

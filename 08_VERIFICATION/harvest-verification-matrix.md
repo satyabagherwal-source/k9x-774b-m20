@@ -16902,3 +16902,8 @@
 | `CYCLE-20261207-T26I` | `2026-12-07T15:12:37.962Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12784` | Yes (`a53dd2aa...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T15:13:09.793Z` | `apache-maka` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5047D6B0` [Domain H] | Yes (`269d3c54...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T15:13:41.117Z` | `sveltejs-svelte` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8DACEB5D` [Domain H] | Yes (`62496ad7...`) |
+| `CYCLE-20261207-818V` | `2026-12-07T15:24:16.591Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12785` | Yes (`48e2e7e5...`) |
+| `CYCLE-20261207-82RY` | `2026-12-07T15:24:18.574Z` | `solidjs/solid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12786` | Yes (`131a71cf...`) |
+| `CYCLE-20261207-86VL` | `2026-12-07T15:24:23.889Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12687` | Yes (`acd3f803...`) |
+| `CYCLE-20261207-8BMG` | `2026-12-07T15:24:30.040Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12787` | Yes (`ff3a7ef1...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T15:25:04.261Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-2930AC41` [Domain K] | Yes (`337e1780...`) |

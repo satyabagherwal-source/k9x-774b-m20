@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T23:45:11.441Z",
+  "timestamp": "2026-12-07T15:24:33.964Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-el4cteo-fast-anything-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [el4cteo-fast-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T23:45:11.441Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T15:24:33.964Z`  
 > **Learning ID**: `LEARN-EVO-el4cteo-fast-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source**: github ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
-> **Source Version**: `029942b8`  
+> **Source Version**: `0b51d12b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:44:52.651Z  
+> **Timestamp**: 2026-12-07T15:24:15.106Z  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:44:52.645Z  
+> **Harvest Timestamp**: 2026-12-07T15:24:14.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6446 stars
+- **Stars / Engagement**: 6921 stars
 
 ---
 
@@ -215,8 +215,16 @@ fn without_blocks(text: &str) -> String {
     let text = without_inline(text.strip_prefix('\u{feff}').unwrap_or(text));
     let mut out = String::with_capacity(text.len());
     let mut inside = false;
-    for line in text.split_inclusive('\n') {
+    let mut lines = text.split_inclusive('\n').peekable();
+    while let Some(line) = lines.next() {
         if !inside && line.contains(">>> fast-anything: ") {
+            if lines.peek().is_some_and(|next| next.trim_end_matches(['\r', '\n']) == crate::backend::OWNED_LINE_BREAK)
+            {
+                let nl = if line.ends_with("\r\n") { "\r\n" } else { "\n" };
+                if out.ends_with(nl) {
+                    out.truncate(out.len() - nl.len());
+                }
+            }
             inside = true;
         }
         if !inside {
@@ -370,22 +378,15 @@ impl Ctx {
         util::count_lines(&self.holdout(port))
     }
 
-    pub fn base_dir(&self) -> PathBuf {
-        self.root.join(if self.state.base.is_empty() { "." } else { &self.state.base })
-    }
-
-    /// Accepts a full id, a bare function name, or nothing when there's exactly one port.
-    pub fn resolve_port(&self, id: Option<&str>) -> Result<String> {
-        let ports = &self.state.ports;
-        let names = || ports.keys().cloned().collect::<Vec<_>>().join(", ");
-    
+    pub fn base_dir(&
 ```
 
 ### Core Architecture Module: `src/util.rs`
 ```
 //! Small helpers: paths, processes, number formatting.
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, anyhow};
+use std::ffi::OsString;
 use std::io::Read;
 use std::path::{Component, Path, PathBuf};
 use std::process::{Command, Output, Stdio};
@@ -393,6 +394,21 @@ use std::time::{Duration, Instant};
 
 pub fn absolute(p: &Path) -> PathBuf {
     std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf())
+}
+
+/// `std::env::join_paths` for PYTHONPATH, DOTNET_STARTUP_HOOKS and the like, but an entry holding the
+/// separator (`:` on Unix, `;` on Windows, where join_paths would quote it and Python wouldn't unquote it)
+/// is an error that names it.
+pub fn join_search_path(paths: impl IntoIterator<Item = PathBuf>) -> Result<OsString> {
+    let paths: Vec<PathBuf> = paths.into_iter().collect();
+    let sep = if cfg!(windows) { ';' } else { ':' };
+    for p in &paths {
+        let s = p.to_string_lossy();
+        if let Some(c) = s.chars().find(|&c| c == sep || (cfg!(windows) && c == '"')) {
+            return Err(anyhow!("`{s}` can't go on a search path: it contains `{c}`"));
+        }
+    }
+    Ok(std::env::join_paths(&paths)?)
 }
 
 /// Path from directory from to to, both absolute.
@@ -423,6 +439,32 @@ pub fn forward_slashes(p: &Path) -> String {
 /// A name safe for Rust crates and Python modules.
 pub fn slug(id: &str) -> String {
     id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
+}
+
+/// Strict and reserved Rust 2024 keywords that are valid after `r#`.
+const RAWABLE_KEYWORDS: &[&str] = &[
+    "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "do", "dyn", "else", "enum",
+    "extern", "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move",
+    "mut", "override", "priv", "pub", "ref", "return", "static", "struct", "trait", "true", "try", "type", "typeof",
+    "unsafe", "unsized", "use", "virtual", "where", "while", "yield",
+];
+
+/// Escape a sanitized ASCII identifier so it is a valid Rust 2024 identifier.
+/// `crate`, `self`, `super`, and `Self` cannot be raw identifiers (`r#...`), so they take a trailing `_`.
+pub fn rust_ident(s: &str) -> String {
+    if s.is_empty() {
+        "_arg".into()
+    } else if s == "_" {
+        "__".into()
+    } else if s.starts_with(|c: char| c.is_ascii_digit()) {
+        format!("_{s}")
+    } else if matches!(s, "crate" | "self" | "super" | "Self") {
+        format!("{s}_")
+    } else if RAWABLE_KEYWORDS.contains(&s) {
+        format!("r#{s}")
+    } else {
+        s.to_string()
+    }
 }
 
 /// Non-blank lines in a file, 0 if it can't be read.
@@ -591,6 +633,15 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_search_path_entry_with_the_separator_is_named_in_the_error() {
+        let sep = if cfg!(windows) { ';' } else { ':' };
+        let ok = join_search_path([PathBuf::from("a"), PathBuf::from("b")]).unwrap();
+        assert_eq!(std::env::split_paths(&ok).count(), 2);
+        let err = join_search_path([PathBuf::from("a"), PathBuf::from(format!("x{sep}y"))]).unwrap_err().to_string();
+        assert!(err.contains(&format!("x{sep}y")) && err.contains("can't go on a search path"), "{err}");
+    }
+
+    #[test]
     fn relative_paths() {
         let r = relative(Path::new("/a/b/c"), Path::new("/a/.fast/lib"));
         assert_eq!(forward_slashes(&r), "../../.fast/lib");
@@ -600,30 +651,24 @@ mod tests {
     #[test]
     fn formatting() {
         assert_eq!(thousands(1234567), "1,234,567");
-        assert_eq!(thousands(12), "12");
-        assert_eq!(times(87.4), "87×");
-        assert_eq!(times(3.21), "3.2×");
-        assert_eq!(slug("text.utils.Lev-1"), "text_utils_lev_1");
-        assert_eq!(nanos(350.0), "350ns");
-        assert_eq!(secs(0.25), "250ms");
-    }
+        assert_eq!(th
+```
 
-    #[test]
-    fn days_since_1970_become_dates() {
-        assert_eq!(civil_date(0), (1970, 1, 1));
-        assert_eq!(civil_date(10_956), (1999, 12, 31));
-        assert_eq!(civil_date(11_016), (2000, 2, 29), "a leap day in a year divisible by 400");
-        assert_eq!(civil_date(19_782), (2024, 2, 29));
-        assert_eq!(civil_date(19_783), (2024, 3, 1));
-        assert_eq!(civil_date(20_783), (2026, 11, 26));
-        assert_eq!((civil_date(47_540), civil_date(47_541)), ((2100, 2, 28), (2100, 3, 1)), "2100 has no leap day");
-        assert_eq!(civil_date(-1), (1969, 12, 31));
-        let today = today().unwrap();
-        assert!(today.len() == 10 && today.starts_with("20"), "{today}");
-        assert_eq!(utc(0), "1970-01-01T00:00:00Z");
-        assert_eq!(utc(20_783 * 86_400 + 18 * 3600 + 40 * 60 + 5), "2026-11-26T18:40:05Z");
-        assert!(now_utc().unwrap().starts_with(&today));
-    }
+### Core Architecture Module: `examples/cuda-host/device.rs`
+```
+#![no_std]
+
+#[unsafe(no_mangle)]
+pub extern "C" fn rust_scale_cell(index: i32, factor: i32) -> i32 {
+    index.wrapping_mul(factor)
+}
+
+```
+
+### Core Architecture Module: `examples/cuda-host/reference/port.rs`
+```
+pub fn count_multiples(limit: i32, divisor: i32) -> Result<i32, String> {
+    Ok(if limit <= 0 || divisor <= 0 { 0 } else { (limit - 1) / divisor + 1 })
 }
 
 ```
@@ -940,144 +985,17 @@ func findDuplicates(names []string, maxDistance int) [][2]int {
 
 ```
 
-### Core Architecture Module: `examples/fuzzy-dedupe-go/main.go`
-```
-// Find near-duplicate customer names, the slow way.
-//
-//	go run .
-package main
-
-import (
-	"fmt"
-	"math/rand"
-)
-
-var first = []string{"Maria", "Giulia", "Sofia", "Luca", "Marco", "Matteo", "José", "Zoë", "Łukasz", "Aiko",
-	"Chen", "Olga", "Ahmed", "Fatima", "Liam", "Emma", "Noah", "Ava", "Mateo", "Ingrid"}
-var last = []string{"Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "García", "Müller", "Nowak", "Tanaka",
-	"Wang", "Ivanova", "Haddad", "Smith", "Johnson", "Brown", "Silva", "Kowalski", "Novák", "Dubois", "Larsen"}
-
-func makeNames(count int, seed int64) []string {
-	rng := rand.New(rand.NewSource(seed))
-	names := make([]string, count)
-	for k := range names {
-		name := []rune(first[rng.Intn(len(first))] + " " + last[rng.Intn(len(last))])
-		if rng.Float64() < 0.35 {
-			name[rng.Intn(len(name))] = rune("aeiourstln"[rng.Intn(10)])
-		}
-		names[k] = string(name)
-	}
-	return names
-}
-
-func main() {
-	names := makeNames(3000, 7)
-	pairs := findDuplicates(names, 2)
-	fmt.Printf("%d names, %d likely duplicate pairs\n", len(names), len(pairs))
-	shown := 0
-	for _, p := range pairs {
-		if shown == 5 {
-			break
-		}
-		if names[p[0]] != names[p[1]] {
-			fmt.Printf("  %s ~ %s\n", names[p[0]], names[p[1]])
-			shown++
-		}
-	}
-}
-
-```
-
-### Core Architecture Module: `examples/fuzzy-dedupe-go/reference/port.rs`
-```
-//! Reference port of findDuplicates (with levenshtein and normalize inside it):
-//! what a good agent run produces. CI uses it to test the pipeline without an agent.
-#![allow(non_snake_case)]
-
-/// Go's strings.Join(strings.Fields(strings.ToLower(name)), " "), as characters.
-fn normalize(name: &str) -> Vec<char> {
-    let lower = name.to_lowercase();
-    let mut out = Vec::with_capacity(lower.len());
-    for word in lower.split(char::is_whitespace).filter(|w| !w.is_empty()) {
-        if !out.is_empty() {
-            out.push(' ');
-        }
-        out.extend(word.chars());
-    }
-    out
-}
-
-pub fn findDuplicates(names: Vec<String>, maxDistance: i64) -> Result<Vec<[i64; 2]>, String> {
-    if maxDistance < 0 {
-        return Ok(Vec::new());
-    }
-    let clean: Vec<Vec<char>> = names.iter().map(|n| normalize(n)).collect();
-    Ok(pairs(&clean, maxDistance as usize).into_iter().map(|(i, j)| [i as i64, j as i64]).collect())
-}
-
-/// Edit distance, one row on the shorter side, common prefix and suffix skipped.
-fn distance<T: PartialEq>(a: &[T], b: &[T], row: &mut Vec<usize>) -> usize {
-    let prefix = a.iter().zip(b).take_while(|(x, y)| x == y).count();
-    let (a, b) = (&a[prefix..], &b[prefix..]);
-    let suffix = a.iter().rev().zip(b.iter().rev()).take_while(|(x, y)| x == y).count();
-    let (a, b) = (&a[..a.len() - suffix], &b[..b.len() - suffix]);
-    let (long, short) = if a.len() >= b.len() { (a, b) } else { (b, a) };
-    if short.is_empty() {
-        return long.len();
-    }
-    row.clear();
-    row.extend(0..=short.len());
-    for (i, ca) in long.iter().enumerate() {
-        let mut diagonal = row[0];
-        row[0] = i + 1;
-        for (j, cb) in short.iter().enumerate() {
-            let above = row[j + 1];
-            row[j + 1] = (above + 1).min(row[j] + 1).min(diagonal + usize::from(ca != cb));
-            diagonal = above;
-        }
-    }
-    row[short.len()]
-}
-
-/// All (i, j) with i < j and distance <= max, in the original loop order, spread over threads.
-fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize)> {
-    let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(clean.len().max(1));
-    let mut found: Vec<(usize, usize)> = std::thread::scope(|s| {
-        let workers: Vec<_> = (0..threads)
-            .map(|t| {
-                s.spawn(move || {
-                    let mut row = Vec::new();
-                    let mut out = Vec::new();
-                    for i in (t..clean.len()).step_by(threads) {
-                        for j in i + 1..clean.len() {
-                            if clean[i].len().abs_diff(clean[j].len()) <= max && distance(&clean[i], &clean[j], &mut row) <= max {
-                                out.push((i, j));
-                            }
-                        }
-                    }
-                    out
-                })
-            })
-            .collect();
-        workers.into_iter().flat_map(|w| w.join().expect("worker panicked")).collect()
-    });
-    found.sort_unstable();
-    found
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #205** (2026-12-04): **report: include Android captures in nested output folders**
-  *Symptoms*: An import with `--out .fast/android/pixel/baseline` succeeds, but `fast-anything report --include-android` then says there is no on-device evidence. Import accepts folders at that depth, while report only checks immediate children of `.fast/android`.  Walk the evidence directories and sort all discovered report paths. Existing captures become visible on the next report. The regression test imports one capture in the default folder and one in a nested folder and checks that both appear in order.  I also ran `import gfxinfo` followed by `report --include-android --json` in a project with only the nested capture. The JSON lists its path and the generated Markdown includes its frame measurements.  Checked on macOS with `cargo test report_finds_captures_in_nested_output_folders`, `cargo fmt --check`, Clippy with warnings denied, and a release build. 
+- **Issue #215** (2026-12-07): **scan: judge 'port it' by own time, and --keep-failed keeps a failing run's profile**
+  *Symptoms*: Closes #214.  **Verdict by own time.** `rank()` now fills `own_share`: the function's self share plus the self share of helpers it covers (so a driver whose time is in a portable helper it would take along stays portable). `worth_it()` also requires `own_share >= WORTH_IT`, reusing the existing 2% rather than adding a new threshold, since a port can't save more than that time. - The table shows `· time is in callees/I/O` for those rows; `why_not` explains (`0.2% self of 60.0% total`); the no-candidate hint mentions I/O-bound runs. - State saved before this change (`own_share: None`) keeps its old verdict.  **`scan --keep-failed`** (Python only). The runner keeps and ranks the profile when the app exits non-zero or raises, with a note naming the status or exception; the traceback stays in the app output. Other backends give a clear error, and the flag conflicts with `--android` and `--explain`. The default is unchanged.  Choices you may want differently: - The `hs()` test fixture now gives functions all their time as self time (one existing assert updated). - 2% own time may be strict for some drivers. - Only the Python backend gets `--keep-failed`.  Tests: new hotspot rank tests (time in callees; covered helpers count for their caller; legacy state), a CLI parse test and a Python end-to-end test (exit 3 and a raised exception). `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` clean; `cargo test` 219 passed, 1 failed: `java::tests::duration_stops_an_app_that
 
-- **Issue #204** (2026-12-04): **python: preserve zero-dimensional NumPy arrays in recorded calls**
-  *Symptoms*: A function returning `x.ndim` gives 0 for `np.array(7)`. On main, `fast-anything port` records that input with shape `[1]` and the expected result 0. A Rust port returning the same attribute then gives 1 during replay. I reproduced this through `scan`, `port`, and `verify` on 12 calls.  Record the original shape and use `ndarray.tobytes()` to pack values in C order. The round-trip test now exercises both a zero-dimensional array and a view with a negative stride. The same Rust port passes all 12 calls after recording again, including both held-out calls. Previously recorded one-element shapes are ambiguous and need to be recorded again if affected.  Checked on macOS with Python 3.12 and NumPy 2.5.5, including `cargo test numpy_values_in_the_runner`, `cargo fmt --check`, Clippy with warnings denied, and a release build. 
+- **Issue #214** (2026-12-07): **scan: 'port it' ignores self time, and a failing profiled command leaves no profile**
+  *Symptoms*: Two things hit while scanning a DB-bound Python test suite (1.6.0):  **1. "✓ port it" from total time alone.** `worth_it()` (src/hotspot.rs) only checks the cumulative share. On a suite whose time is Postgres/Redis round trips and async waits, every top row was marked "port it" while the highest self share was 0.16%. A port can only speed up the function's own body (plus helpers it would take along), so the verdict should account for that.  **2. No profile when the command fails.** If the profiled command exits non-zero, scan aborts and keeps nothing. Some suites fail only under the profiler: a Hypothesis property test missed its own coverage assert because tracing changed what got generated, while passing normally. An opt-in flag that keeps and ranks the profile anyway, with a clear warning, would help.  I have a PR for both ready.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1094,264 +1012,422 @@ fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9afe2503` (2026-12-03)
-**Commit Message**: fix(python): scaffold *args and **kwargs in the port stub
+### Incident Patch 1: `c024b577` (2026-12-05)
+**Commit Message**: fix(agent): run Codex with --sandbox workspace-write (#206)
 
-describe() dropped *args and **kwargs from the parameter list, so the
-generated lib.rs took no arguments for a function like f(*args, **kw).
-scan still said 'port it', and every recorded call then failed verify
-with "takes no arguments" / "takes no keyword arguments".
+Codex removed `--full-auto` from `codex exec` in 0.147.0, so the codex
+preset failed before the agent ran. `--sandbox workspace-write` is the
+replacement that Codex's deprecation warning named.
 
-describe() now reports them (splat / kwsplat) and lib_rs emits
-signature = (a, *args, scale = 2, **kw) with &Bound<PyTuple> and
-Option<&Bound<PyDict>>, plus a TASK.md note. They are added after the
-missing-type-hint check, since their annotation types the items, not
-the tuple or dict.
-
-**File**: `src/cfamily.rs` (modified, +8/-1)
+**File**: `src/agent.rs` (modified, +3/-2)
 ```diff
-@@ -405,7 +405,14 @@ fn parse_params(list: &str) -> Vec<Param> {
-             let (ty, name) = (decl[..name_start].trim(), &decl[name_start..]);
-             let (ty, name) = if ty.is_empty() || ty.ends_with("::") { (decl, "") } else { (ty, name) };
-             let ty = if array { format!("{}*", ty.trim()) } else { ty.to_string() };
--            Param { name: name.to_string(), annotation: Some(squash(&ty)), default, kwonly: false, splat: false }
-+            Param {
-+                name: name.to_string(),
-+                annotation: Some(squash(&ty)),
-+                default,
-+                kwonly: false,
-+                splat: false,
-+                kwsplat: false,
-+            }
-         })
-         .collect()
+@@ -17,7 +17,8 @@ pub fn argv(spec: &str) -> Vec<String> {
+             "--allowedTools",
+             "Read Edit Write Glob Grep Bash(cargo check:*) Bash(cargo build:*) Bash(cargo test:*) Bash(cargo fmt:*)",
+         ],
+-        "codex" => &["codex", "exec", "--full-auto", "-"],
++        // `codex exec` dropped `--full-auto` in 0.147; `--sandbox workspace-write` is what it meant.
++        "codex" => &["codex", "exec", "--sandbox", "workspace-write", "-"],
+         _ => &[],
+     };
+     if preset.is_empty() {
+@@ -71,7 +72,7 @@ mod tests {
+     #[test]
+     fn presets_and_custom() {
+         assert_eq!(super::argv("claude")[0], "claude");
+-        assert_eq!(super::argv("codex"), ["codex", "exec", "--full-auto", "-"]);
++        assert_eq!(super::argv("codex"), ["codex", "exec", "--sandbox", "workspace-write", "-"]);
+         assert_eq!(super::argv("aider --yes"), ["aider", "--yes"]);
+     }
  }
 ```
 
-**File**: `src/hotspot.rs` (modified, +3/-1)
-```diff
-@@ -14,8 +14,10 @@ pub struct Param {
-     pub default: Option<String>,
-     /// Keyword-only (after `*` in Python; Ruby's keyword arguments).
-     pub kwonly: bool,
--    /// Takes the remaining positional arguments, as one array (Ruby's `*rest`).
-+    /// Takes the remaining positional arguments, as one array (Ruby's `*rest`, Python's `*args`).
-     pub splat: bool,
-+    /// Takes the remaining keyword arguments, as one mapping (Python's `**kwargs`).
-+    pub kwsplat: bool,
- }
- 
- #[derive(Debug, Clone, Default, Serialize, Deserialize)]
-```
+---
 
-**File**: `src/python.rs` (modified, +119/-7)
+### Incident Patch 2: `f738fdc5` (2026-12-06)
+**Commit Message**: fix(scaffold): escape non-rawable and Rust 2024 keywords in generated identifiers
+
+**File**: `src/native.rs` (modified, +14/-7)
 ```diff
-@@ -669,6 +669,13 @@ fn record_structs(hs: &Hotspot) -> Vec<(String, String)> {
+@@ -38,13 +38,7 @@ pub struct Flavor {
+ 
+ pub fn snake(name: &str) -> String {
+     let s: String = name.chars().map(|c| if c.is_ascii_alphanumeric() || c == '_' { c } else { '_' }).collect();
+-    match s.as_str() {
+-        "type" | "match" | "fn" | "ref" | "move" | "loop" | "mod" | "use" | "impl" | "self" | "box" | "gen" | "in"
+-        | "where" | "trait" | "struct" | "enum" | "crate" | "super" | "unsafe" | "async" | "await" | "dyn" => {
+-            format!("r#{s}")
+-        }
+-        _ => s,
+-    }
++    util::rust_ident(&s)
  }
  
- fn param_rust_type(p: &crate::hotspot::Param, known: &dyn Fn(&str) -> Option<String>) -> String {
-+    // `*args` arrives as one tuple and `**kwargs` as an optional dict (None when no keyword was passed).
-+    if p.splat {
-+        return "&Bound<'_, PyTuple>".into();
-+    }
-+    if p.kwsplat {
-+        return "Option<&Bound<'_, PyDict>>".into();
-+    }
-     p.annotation.as_deref().and_then(|a| rust_type_in(a, false, known)).unwrap_or_else(|| "&Bound<'_, PyAny>".into())
- }
- 
-@@ -689,15 +696,22 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
-             format!("{}: {ty}", ident(&p.name))
-         })
-         .collect();
--    let signature = if hs.params.iter().any(|p| p.default.is_some() || p.kwonly) {
-+    let signature = if hs.params.iter().any(|p| p.default.is_some() || p.kwonly || p.splat || p.kwsplat) {
-         let mut parts = vec![];
-         for (i, (p, base_ty)) in hs.params.iter().zip(&param_tys).enumerate() {
--            if p.kwonly && (i == 0 || !hs.params[i - 1].kwonly) {
-+            // A bare `*` starts the keyword-only parameters, unless `*args` already did.
-+            if p.kwonly && (i == 0 || !(hs.params[i - 1].kwonly || hs.params[i - 1].splat)) {
-                 parts.push("*".to_string());
-             }
--            parts.push(match signature_default(p, base_ty) {
--                Some(d) => format!("{} = {d}", ident(&p.name)),
--                None => ident(&p.name),
-+            parts.push(if p.splat {
-+                format!("*{}", ident(&p.name))
-+            } else if p.kwsplat {
-+                format!("**{}", ident(&p.name))
-+            } else {
-+                match signature_default(p, base_ty) {
-+                    Some(d) => format!("{} = {d}", ident(&p.name)),
-+                    None => ident(&p.name),
-+                }
-             });
+ /// How NaN and infinity travel in the JSON: the tag, then the names for NaN, +inf and -inf.
+@@ -815,4 +809,17 @@ mod tests {
+             assert_eq!(serde_json::to_string(&write(-0.0_f64)).unwrap(), "-0.0");
          }
-         format!("#[pyo3(signature = ({}))]\n", parts.join(", "))
-@@ -713,7 +727,8 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+     }
++
++    #[test]
++    fn snake_produces_valid_rust_2024_identifiers() {
++        for kw in ["self", "super", "crate", "Self"] {
++            let id = snake(kw);
++            assert_eq!(id, format!("{kw}_"), "{kw} cannot be a raw identifier in Rust");
++        }
++        for kw in ["type", "for", "const", "let", "mut", "return", "final", "override", "abstract", "become", "try"] {
++            assert_eq!(snake(kw), format!("r#{kw}"), "{kw} must be raw-escaped");
++        }
++        assert_eq!(snake("_"), "__");
++        assert_eq!(snake("1st"), "_1st");
++    }
+ }
+```
+
+**File**: `src/node.rs` (modified, +7/-9)
+```diff
+@@ -5,7 +5,7 @@ use crate::backend::{self, Profile, Recording};
+ use crate::hotspot::Hotspot;
+ use crate::python::DISABLE_ENV;
+ use crate::state::{Ctx, Port, Verify};
+-use crate::util::{combined, forward_slashes, output, relative, slug, tail};
++use crate::util::{combined, forward_slashes, output, relative, rust_ident, slug, tail};
+ use anyhow::{Context, Result, bail, ensure};
+ use serde_json::{Value, json};
+ use std::fs;
+@@ -379,14 +379,7 @@ fn snake(name: &str) -> String {
+             s.push(c);
+         }
+     }
+-    match s.as_str() {
+-        "type" | "match" | "fn" | "ref" | "move" | "loop" | "mod" | "use" | "impl" | "trait" | "struct" | "enum"
+-        | "where" | "mut" | "self" | "super" | "crate" | "box" | "gen" | "dyn" | "unsafe" | "extern" | "pub" | "as"
+-        | "in" => {
+-            format!("r#{s}")
+-        }
+-        _ => s,
+-    }
++    rust_ident(&s)
+ }
+ 
+ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+@@ -2506,6 +2499,11 @@ assert.ok(!same([Number.MAX_VALUE, Infinity], [Number.MAX_VALUE, Number.MAX_VALU
+         assert!(is_node("node") && is_node("/usr/bin/node") && is_node("C:\\nodejs\\node.exe") && !is_node("python"));
+         assert_eq!(snake("editDistance"), "edit_distance");
+         assert_eq!(snake("type"), "r#type");
++        assert_eq!(snake("self"), "self_");
++        assert_eq!(snake("super"), "super_");
++        assert_eq!(snake("crate"), "crate_");
++        assert_eq!(snake("final"), "r#final");
++        assert_eq!(snake("$"), "__");
+     }
+ 
+     #[test]
+```
+
+**File**: `src/python.rs` (modified, +27/-11)
+```diff
+@@ -4,7 +4,7 @@
+ use crate::backend::{self, Profile, Recording};
+ use crate::hotspot::Hotspot;
+ use crate::state::{Ctx, Port, Verify};
+-use crate::util::{combined, forward_slashes, output, relative, tail};
++use crate::util::{combined, forward_slashes, output, relative, rust_ident, tail};
+ use anyhow::{Context, Result, bail, ensure};
+ use serde_json::{Value, json};
+ use std::fs;
+@@ -472,15 +472,8 @@ fn split_top(s: &str) -> Vec<String> {
+     out
+ }
+ 
+-const RUST_KEYWORDS: &[&str] = &[
+-    "as", "async", "await", "box", "break", "const", "continue", "crate", "do", "dyn", "else", "enum", "extern",
+-    "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move", "mut",
+-    "override", "priv", "pub", "ref", "return", "static", "struct", "trait", "true", "try", "type", "typeof", "unsafe",
+-    "unsized", "use", "virtual", "where", "while", "yield",
+-];
+-
+ fn ident(name: &str) -> String {
+-    if RUST_KEYWORDS.contains(&name) { format!("r#{name}") } else { name.to_string() }
++    rust_ident(name)
+ }
+ 
+ /// Unescape a single Python string literal (as emitted by `ast.unparse`, e.g. `'\\n'`, `"don't"`).
+@@ -723,14 +716,20 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+     if ret.contains("PyTuple") {
+         params.insert(0, "py: Python<'_>".into());
+     }
++    let func = ident(&hs.name);
++    let pyfunction = if func.strip_prefix("r#").unwrap_or(&func) == hs.name {
++        "#[pyfunction]".to_string()
++    } else {
++        format!("#[pyfunction(name = {:?})]", hs.name)
++    };
+     format!(
          "//! Rust port of {id} ({file}:{line}), generated by fast-anything.\n\
           //! Replace the todo!() with a faithful, fast port. TASK.md has the original and real calls.\n\
           //! Check it with:  fast-anything verify {id}\n\n\
--         use pyo3::prelude::*;\n\n\
-+         use pyo3::prelude::*;\n\
-+         {types}\n\
+          use pyo3::prelude::*;\n\
+          {types}\n\
           {structs}\
-          #[pyfunction]\n\
+-         #[pyfunction]\n\
++         {pyfunction}\n\
           {signature}\
-@@ -727,6 +742,12 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
-         func = ident(&hs.name),
+          #[allow(unused_variables)]\n\
+          fn {func}({params}) -> PyResult<{ret}> {{\n    todo!(\"port {id}\")\n}}\n\n\
+@@ -739,7 +738,6 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+         id = port.id,
+         file = hs.file,
+         line = hs.line,
+-        func = ident(&hs.name),
          params = params.join(", "),
          ext = port.ext,
-+        types = match (hs.params.iter().any(|p| p.splat), hs.params.iter().any(|p| p.kwsplat),) {
-+            (true, true) => "use pyo3::types::{PyDict, PyTuple};\n",
-+            (true, false) => "use pyo3::types::PyTuple;\n",
-+            (false, true) => "use pyo3::types::PyDict;\n",
-+            (false, false) => "",
-+        },
-         structs = structs.iter().map(|(_, def)| def.as_str()).collect::<String>(),
-     )
- }
-@@ -858,7 +879,19 @@ pub fn task_md(hs: &Hotspot, helpers: &[Hotspot], port: &Port, crate_dir: &Path,
-         notes.push_str("- Note: NDArray parameters arrive as `numpy::PyReadonlyArrayDyn` (`.as_array()` gives an ndarray view, `.as_slice()` a slice when contiguous); return arrays as `Py<numpy::PyArrayDyn<T>>`, e.g. `numpy::ndarray::Array::from(vec).into_dyn().into_pyarray(py).unbind()` with `use numpy::IntoPyArray`. verify compares shape, dtype and values.\n");
+         types = match (hs.params.iter().any(|p| p.splat), hs.params.iter().any(|p| p.kwsplat),) {
+@@ -1966,6 +1964,24 @@ sys.exit(1 if fails else 0)
+ 
+         let v: Value = serde_json::from_str(r#"{"$obj": ["geo", "Point", [["x", 1.5], ["type", "a"]]]}"#).unwrap();
+         assert_eq!(py_value(&v), r#"Point(x=1.5, type="a")"#);
++
++        // Non-rawable Rust keywords (crate, self, super, Self) must not emit invalid r#crate / r#self.
++        let mut kw_hs = Hotspot {
++            name: "crate".into(),
++            params: vec![
++                Param { name: "super".into(), annotation: Some("str".into()), ..Param::default() },
++                Param { name: "rec".into(), annotation: Some("Rec".into()), ..Param::default() },
++            ],
++            returns: Some("int".into()),
++            ..Hotspot::default()
++        };
++        kw_hs.records.insert("Rec".into(), vec![field("crate", "int"), field("self", "str")]);
++        let kw_lib = lib_rs(&kw_hs, &port());
++        assert!(kw_lib.contains("#[pyfunction(name = \"crate\")]"), "{kw_lib}");
++        assert!(kw_lib.contains("fn crate_(super_: &str, rec: Rec) -> PyResult<i64>"), "{kw_lib}");
++        assert!(kw_lib.contains("#[pyo3(attribute(\"crate\"))]\n    crate_: i64,"), "{kw_lib}");
++        assert!(kw_lib.contains("#[pyo3(attribute(\"self\"))]\n    self_: String,"), "{kw_lib}");
++        assert!(!kw_lib.contains("r#crate") && !kw_lib.contains("r#self") && !kw_lib.contains("r#super"), "{kw_lib}");
      }
-     let known = |a: &str| structs.iter().any(|name| name == a).then(|| struct_name(a));
--    for p in &hs.params {
-+    for p in hs.params.iter().filter(|p| p.splat || p.kwsplat) {
-+        notes.push_str(&format!(
-+            "- Note: `{}{}` arrives as {}.\n",
-+            if p.splat { "*" } else { "**" },
-+            p.name,
-+            if p.splat {
-+                "a `PyTuple` of the extra positional arguments"
-+            } else {
-+                "an `Option<&Bound<PyDict>>`: None when no keyword argument was passed"
-+            },
-+        ));
+ 
+     #[test]
+```
+
+**File**: `src/util.rs` (modified, +70/-0)
+```diff
+@@ -40,6 +40,32 @@ pub fn slug(id: &str) -> String {
+     id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
+ }
+ 
++/// Strict and reserved Rust 2024 keywords that are valid after `r#`.
++const RAWABLE_KEYWORDS: &[&str] = &[
++    "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "do", "dyn", "else", "enum",
++    "extern", "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move",
++    "mut", "override", "priv", "pub", "ref", "return", "static", "struct", "trait", "true", "try", "type", "typeof",
++    "unsafe", "unsized", "use", "virtual", "where", "while", "yield",
++];
++
++/// Escape a sanitized ASCII identifier so it is a valid Rust 2024 identifier.
++/// `crate`, `self`, `super`, and `Self` cannot be raw identifiers (`r#...`), so they take a trailing `_`.
++pub fn rust_ident(s: &str) -> String {
++    if s.is_empty() {
++        "_arg".into()
++    } else if s == "_" {
++        "__".into()
++    } else if s.starts_with(|c: char| c.is_ascii_digit()) {
++        format!("_{s}")
++    } else if matches!(s, "crate" | "self" | "super" | "Self") {
++        format!("{s}_")
++    } else if RAWABLE_KEYWORDS.contains(&s) {
++        format!("r#{s}")
++    } else {
++        s.to_string()
 +    }
-+    for p in hs.params.iter().filter(|p| !p.splat && !p.kwsplat) {
-         let ty = param_rust_type(p, &known);
-         if let Some(d) = p.default.as_deref().filter(|d| rust_default(d, &ty).is_none()) {
-             notes.push_str(&format!(
-@@ -1282,6 +1315,44 @@ mod tests {
-         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
++}
++
+ /// Non-blank lines in a file, 0 if it can't be read.
+ pub fn count_lines(path: &Path) -> usize {
+     std::fs::read_to_string(path).map(|t| t.lines().filter(|l| !l.trim().is_empty()).count()).unwrap_or(0)
+@@ -239,4 +265,48 @@ mod tests {
+         assert_eq!(utc(20_783 * 86_400 + 18 * 3600 + 40 * 60 + 5), "2026-11-26T18:40:05Z");
+         assert!(now_utc().unwrap().starts_with(&today));
+     }
++
++    #[test]
++    fn rust_ident_compiles_for_all_rust_2024_keywords() {
++        assert_eq!(rust_ident("crate"), "crate_");
++        assert_eq!(rust_ident("self"), "self_");
++        assert_eq!(rust_ident("super"), "super_");
++        assert_eq!(rust_ident("Self"), "Self_");
++        assert_eq!(rust_ident("_"), "__");
++        assert_eq!(rust_ident("1st"), "_1st");
++        assert_eq!(rust_ident(""), "_arg");
++        assert_eq!(rust_ident("normal"), "normal");
++        assert_eq!(rust_ident("type"), "r#type");
++        assert_eq!(rust_ident("gen"), "r#gen");
++
++        // Compile every keyword (both rawable and non-rawable) as a fn name and param under Rust 2024.
++        let mut src = String::from("#![allow(non_snake_case, unused_variables, dead_code)]\n");
++        for (i, kw) in
++            RAWABLE_KEYWORDS.iter().copied().chain(["crate", "self", "super", "Self", "_", "1st", ""]).enumerate()
++        {
++            let id = rust_ident(kw);
++            src.push_str(&format!("pub fn f_{i}({id}: i64) -> i64 {{ {id} }}\n"));
++            if !kw.is_empty() && kw != "_" && kw != "1st" {
++                src.push_str(&format!("pub mod m_{i} {{ pub fn {id}() {{}} }}\n"));
++            }
++        }
++        let mut child = Command::new("rustc")
++            .args(["--edition=2024", "--crate-type=lib", "--emit=metadata", "-o"])
++            .arg(std::env::temp_dir().join(format!("fa-rust-ident-{}.rmeta", std::process::id())))
++            .arg("-")
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped())
++            .stderr(Stdio::piped())
++            .spawn()
++            .expect("rustc must run");
++        use std::io::Write;
++        child.stdin.take().unwrap().write_all(src.as_bytes()).unwrap();
++        let out = child.wait_with_output().unwrap();
++        let _ = std::fs::remove_file(std::env::temp_dir().join(format!("fa-rust-ident-{}.rmeta", std::process::id())));
++        assert!(
++            out.status.success(),
++            "rustc rejected generated identifiers:\n{}",
++            String::from_utf8_lossy(&out.stderr)
++        );
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `77933c60` (2026-12-05)
+**Commit Message**: fix(cfamily): record declaration start so Allman and multiline signatures keep line and source
+
+**File**: `src/cfamily.rs` (modified, +81/-11)
+```diff
+@@ -322,6 +322,7 @@ struct CFunc {
+     class: Option<String>,
+     is_static: bool,
+     template: bool,
++    decl_start: usize,
+     body_open: usize,
+     body_close: usize,
+     params: Vec<Param>,
+@@ -433,7 +434,10 @@ fn parse(src: &str) -> Vec<CFunc> {
+                     stack.push(Scope::Other);
+                     continue;
+                 }
+-                let head = text[stmt..i].trim();
++                let raw_head = &text[stmt..i];
++                let head = raw_head.trim_start();
++                let decl_start = stmt + (raw_head.len() - head.len());
++                let head = head.trim_end();
+                 let w: Vec<&str> = words(head).collect();
+                 let scope = if w.first() == Some(&"namespace") {
+                     Scope::Namespace(w.get(1).map(|s| s.to_string()).unwrap_or_default())
+@@ -449,7 +453,7 @@ fn parse(src: &str) -> Vec<CFunc> {
+                     } else {
+                         Scope::Class(w.get(k + 1).map(|s| s.to_string()).unwrap_or_default())
+                     }
+-                } else if let Some(f) = function_head(head, i, &stack) {
++                } else if let Some(f) = function_head(head, decl_start, i, &stack) {
+                     found.push(f);
+                     Scope::Body(found.len() - 1)
+                 } else {
+@@ -480,7 +484,7 @@ fn parse(src: &str) -> Vec<CFunc> {
+     found
+ }
+ 
+-fn function_head(head: &str, brace: usize, stack: &[Scope]) -> Option<CFunc> {
++fn function_head(head: &str, decl_start: usize, brace: usize, stack: &[Scope]) -> Option<CFunc> {
+     let hb = head.as_bytes();
+     let close = head.rfind(')')?;
+     let after = &head[close + 1..];
+@@ -520,6 +524,7 @@ fn function_head(head: &str, brace: usize, stack: &[Scope]) -> Option<CFunc> {
+         class,
+         is_static,
+         template,
++        decl_start,
+         body_open: brace,
+         body_close: 0,
+         params: parse_params(&head[open + 1..close]),
+@@ -829,11 +834,7 @@ fn describe(ctx: &Ctx, b: &Build, lang: Lang) -> Result<Vec<Described>> {
+         for f in &funcs {
+             let body = &text[f.body_open + 1..f.body_close];
+             let (blockers, warnings, calls) = blockers(f, body, cpp, &funcs);
+-            // the declaration starts at the line of its return type
+-            let decl_start = src[..f.body_open]
+-                .rfind(&f.ret.split_whitespace().next().unwrap_or(&f.name).to_string())
+-                .unwrap_or(f.body_open);
+-            let line = line_of(&src, decl_start.min(f.body_open));
++            let line = line_of(&src, f.decl_start);
+             let mut qual: Vec<String> = f.namespaces.iter().filter(|n| !n.is_empty()).cloned().collect();
+             qual.extend(f.class.clone());
+             qual.push(f.name.clone());
+@@ -850,9 +851,7 @@ fn describe(ctx: &Ctx, b: &Build, lang: Lang) -> Result<Vec<Described>> {
+                 warnings,
+                 params: f.params.clone(),
+                 returns: Some(f.ret.clone()),
+-                source: src[src[..f.body_open].rfind(['\n', ';', '}']).map(|i| i + 1).unwrap_or(0)..=f.body_close]
+-                    .trim()
+-                    .replace('\r', ""),
++                source: src[f.decl_start..=f.body_close].trim().replace('\r', ""),
+                 calls,
+                 owner: f.class.clone(),
+                 ..Hotspot::default()
+@@ -2504,6 +2503,77 @@ mod tests {
+         forced.unwrap();
      }
  
 +    #[test]
-+    fn star_args_and_kwargs_are_parameters() {
-+        let Some(python) = ["python3", "python"]
-+            .into_iter()
-+            .find(|p| Command::new(p).arg("--version").output().is_ok_and(|o| o.status.success()))
-+        else {
-+            eprintln!("no python on PATH, skipping");
-+            return;
-+        };
-+        let dir = std::env::temp_dir().join(format!("fa-varargs-test-{}", std::process::id()));
++    fn describe_preserves_multiline_and_allman_signatures() {
++        let dir = std::env::temp_dir().join(format!("fa-cfamily-desc-{}", std::process::id()));
++        let _ = fs::remove_dir_all(&dir);
 +        fs::create_dir_all(&dir).unwrap();
-+        fs::write(dir.join("run
-```
-
-**File**: `src/python/runner.py` (modified, +6/-0)
-```diff
-@@ -786,6 +786,12 @@ def describe(path, line, name, entry, base):
-     if returns is None or any(p["annotation"] is None for p in params):
-         warnings.append("missing type hints, types are inferred from recorded calls")
-         factor *= 0.9
-+    # *args and **kwargs come after the hint check: their annotation is the type of each item, not of the
-+    # tuple or dict the function receives, so they never count as missing hints.
-+    if args.vararg:
-+        params.insert(len(positional), {"name": args.vararg.arg, "annotation": None, "splat": True})
-+    if args.kwarg:
-+        params.append({"name": args.kwarg.arg, "annotation": None, "kwsplat": True})
- 
-     # dataclasses and NamedTuples from this file that the signature uses, with their fields
-     names = {n.id for p in [node.returns] + [a.annotation for a in positional + args.kwonlyargs] if p is not None
-```
-
----
-
-### Incident Patch 2: `4a9d555e` (2026-12-03)
-**Commit Message**: Merge pull request #196 from EL4CTEO/fix-too-cheap-flake
-
-test: stop the too-cheap-to-time test from flipping at the threshold
-
-**File**: `src/cfamily.rs` (modified, +8/-2)
-```diff
-@@ -2452,8 +2452,13 @@ mod tests {
-             crate::pipeline::disable(&dir, Some(id)).unwrap();
-         }
-         // other tests building meanwhile can slow the recorded calls down: record those again
-+        // the clock is measured afresh by every replay: keep the one that judged it, so a second
-+        // reading a hair faster can't flip a function sitting right at the threshold
-+        let mut judged = None;
-         for _ in 0..5 {
--            if replay(&dir, "geo.dist2").too_cheap() {
-+            let v = replay(&dir, "geo.dist2");
-+            if v.too_cheap() {
-+                judged = Some(v);
-                 break;
-             }
-             let out = crate::pipeline::port(&dir, Some("geo.dist2"), 200).unwrap();
-@@ -2464,7 +2469,8 @@ mod tests {
-         // what verify keeps for enable
-         let mut ctx = Ctx::open(&dir).unwrap();
-         let [cheap, costly] = ports.map(|(id, _)| {
--            let v = Verify { built: true, lang: Lang::C, ..replay(&dir, id) };
-+            let measured = judged.clone().filter(|_| id == "geo.dist2").unwrap_or_else(|| replay(&dir, id));
-+            let v = Verify { built: true, lang: Lang::C, ..measured };
-             ctx.state.ports.get_mut(id).unwrap().verify = Some(v.clone());
-             v
-         });
-```
-
----
-
-### Incident Patch 3: `1cfe5bda` (2026-12-03)
-**Commit Message**: Merge pull request #202 from viwe-monai/fix/scan-symlink-project-root
-
-fix(python): find project files when -C is a symbolic link (#199)
-
-**File**: `src/python/runner.py` (modified, +15/-9)
-```diff
-@@ -812,15 +812,21 @@ def describe(path, line, name, entry, base):
- 
- 
- def project_relative(root, path):
--    try:
--        rel = os.path.relpath(os.path.abspath(path), root)
--    except ValueError:
--        return None
--    if rel == os.pardir or rel.startswith(os.pardir + os.sep):
--        return None
--    if any(part in SKIP_DIRS for part in rel.split(os.sep)[:-1]):
--        return None
--    return rel
-+    # the supplied root and the recorded source path can spell the same directory
-+    # differently (a symbolic link alias vs its resolved path, #199): try the spellings
-+    # as given first, then fall back to comparing their canonical forms
-+    candidates = [(root, os.path.abspath(path)), (os.path.realpath(root), os.path.realpath(path))]
-+    for base, candidate in candidates:
-+        try:
-+            rel = os.path.relpath(candidate, base)
-+        except ValueError:
-+            continue
-+        if rel == os.pardir or rel.startswith(os.pardir + os.sep):
-+            continue
-+        if any(part in SKIP_DIRS for part in rel.split(os.sep)[:-1]):
-+            return None
-+        return rel
-+    return None
- 
- 
- # ------------------------------------------------------------------ modes
++        let c_src = concat!(
++            "#include <stddef.h>\n",
++            "// leading comment\n",
++            "long count(const int *xs, size_t n, int max)\n",
++            "{\n",
++            "    return (long) n + max;\n",
++            "}\n\n",
++            "int weighted_sum(\n",
++            "    const int *xs,\n",
++            "    size_t n,\n",
++            "    int weight\n",
++            ") {\n",
++            "    return weight;\n",
++            "}\n\n",
++            "int *first_ptr(int *xs)\n",
++            "{\n",
++            "    return xs;\n",
++            "}\n\n",
++            "int inline_ok(int a) { return a + 1; }\n",
++        );
++        let cpp_src = concat!(
++            "#include <utility>\n",
++            "std::pair<int, int> make_pair_fn(\n",
++            "    int a,\n",
++            "    int b\n",
++            ")\n",
++            "{\n",
++            "    return {a, b};\n",
++            "}\n",
++        );
++        fs::write(dir.join("demo.c"), c_src).unwrap();
++        fs::write(dir.join("demo.cpp"), cpp_src).unwrap();
++
++        let ctx = Ctx::open(&dir).unwrap();
++        let c_desc = describe(&ctx, &Build::parse(&["cc".into(), "demo.c".into()]).unwrap(), Lang::C).unwrap();
++        fn by<'a>(items: &'a [Described], name: &str) -> &'a Hotspot {
++            &item
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #205** (2026-12-04): report: include Android captures in nested output folders (@shiaho777)
-- **PR #204** (2026-12-04): python: preserve zero-dimensional NumPy arrays in recorded calls (@shiaho777)
-- **PR #203** (2026-12-04): fix(python): scaffold *args and **kwargs in the port stub (@Raktim94)
-- **PR #202** (2026-12-03): fix(python): find project files when -C is a symbolic link (#199) (@viwe-monai)
-- **PR #196** (2026-12-03): test: stop the too-cheap-to-time test from flipping at the threshold (@EL4CTEO)
-- **PR #195** (2026-12-01): fast-anything 1.5.0: PowerShell, languages command, roadmap (@EL4CTEO)
+- **PR #215** (2026-12-07): scan: judge 'port it' by own time, and --keep-failed keeps a failing run's profile (@nasif-naseef)
+- **PR #213** (2026-12-07): Python: warn the port brief about str.split()'s extra whitespace and round()'s ties-to-even (@aidless)
+- **PR #211** (2026-12-07): fix(scaffold): escape non-rawable and Rust 2024 keywords in generated identifiers (@brixtonpham)
+- **PR #210** (2026-12-07): fix(cfamily): preserve declaration start and full signature for Allman and multi-line C/C++ functions (@Sinfinal)
+- **PR #209** (2026-12-07): fix(python): fall back to Py<PyAny> when returning a parameter dataclass (@Sinfinal)
+- **PR #207** (2026-12-07): fix(agent): run Codex with --sandbox workspace-write instead of the removed --full-auto (#206) (@Phat0101)
 
 ---
 
@@ -1371,38 +1447,34 @@ fix(python): find project files when -C is a symbolic link (#199)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): scaffold *args and **kwargs in the port stub
+## X. agent): run Codex with --sandbox workspace-write
 
 **RULE**:
-When implementing operations in `src/cfamily.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/agent.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9afe2503`: python): scaffold *args and **kwargs in the port stub. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c024b577`: agent): run Codex with --sandbox workspace-write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cfamily.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agent.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            Param {
-                name: name.to_string(),
-                annotation: Some(squash(&ty)),
-                default,
-                kwonly: false,
-                splat: false,
-                kwsplat: false,
-            }
+        // `codex exec` dropped `--full-auto` in 0.147; `--sandbox workspace-write` is what it meant.
+        "codex" => &["codex", "exec", "--sandbox", "workspace-write", "-"],
+        assert_eq!(super::argv("codex"), ["codex", "exec", "--sandbox", "workspace-write", "-"]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Param { name: name.to_string(), annotation: Some(squash(&ty)), default, kwonly: false, splat: false }
+        "codex" => &["codex", "exec", "--full-auto", "-"],
+        assert_eq!(super::argv("codex"), ["codex", "exec", "--full-auto", "-"]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9afe2503` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c024b577` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
