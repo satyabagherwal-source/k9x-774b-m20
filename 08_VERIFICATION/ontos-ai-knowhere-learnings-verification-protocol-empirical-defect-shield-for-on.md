@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T07:14:28.146Z",
+  "timestamp": "2026-12-07T10:14:20.385Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T07:14:28.146Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T10:14:20.385Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `7d1948db`  
+> **Source Version**: `e42c2153`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T07:14:19.766Z  
+> **Timestamp**: 2026-12-07T10:14:13.024Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T07:14:19.760Z  
+> **Harvest Timestamp**: 2026-12-07T10:14:13.019Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4246 stars
+- **Stars / Engagement**: 4270 stars
 
 ---
 
@@ -1027,651 +1027,291 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b6e1473` (2026-12-04)
-**Commit Message**: Time the blocked native wait, not the whole run, in the execution-timeout test
+### Incident Patch 1: `e42c2153` (2026-12-06)
+**Commit Message**: Merge pull request #611 from Ontos-AI/fix/wangbinqi/sqlalchemy-cancel-cleanup
 
-The test bounded the whole worker run, settlement included, by the budget
-plus 0.32s. The settlement's database work takes about 0.1s locally but
-0.8s on the CI runner, so the test failed there without any regression.
+Return cancelled database connections to the pool
 
-It now measures how long the blocked native wait lasted and asserts the
-deadline ended it before its own end. Settlement keeps its own deadline;
-missing it makes the run return "pending", which the test already rejects.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/tests/contract/test_indexing_execution_contract.py` (modified, +12/-5)
+**File**: `apps/api/app/repositories/api_key_repository.py` (modified, +4/-3)
 ```diff
-@@ -211,24 +211,31 @@ def test_execution_timeout_stops_native_wait_and_returns_without_replay(
-     # check measures cancellation of the blocked native wait itself.
-     monkeypatch.setattr(OpenSearchRuntime, "resolve", lambda endpoint: SimpleNamespace(client=None, release=lambda: None))
+@@ -8,6 +8,7 @@
+ from sqlalchemy.ext.asyncio import AsyncSession
  
-+    nativeWaitSeconds: float = executionBudget * 20
-+    waitedSeconds: list[float] = []
-+
-     def blockedNative(self: OpenSearchLexicalIndex, *, isExact: bool,
-                       timeoutSeconds: float) -> NativeLifecycleSnapshot:
-         calls.append("native")
--        gevent.sleep(executionBudget * 20)
-+        waitStartedAt: float = time.monotonic()
-+        try:
-+            gevent.sleep(nativeWaitSeconds)
-+        finally:
-+            waitedSeconds.append(time.monotonic() - waitStartedAt)
-         raise LexicalIndexError("Native wait reached its deliberately long end")
- 
-     monkeypatch.setattr(settings, "KNOWHERE_INDEXING_TIMEOUT_SECONDS", executionBudget)
-     monkeypatch.setattr(OpenSearchLexicalIndex, "getLifecycleSnapshot", blockedNative)
-     # The failure transition's audit metadata goes through make_json_safe, which imports numpy and
--    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
-+    # pandas on first use. Load them here so a cold import does not spend the settlement deadline.
-     from shared.utils.json_utils import make_json_safe
-     make_json_safe({})
--    startedAt: float = time.monotonic()
-     worker: IndexingWorker = IndexingWorker(sessionFactory=sessionmaker(engine, expire_on_commit=False))
-     assert worker.run(jobId) == "failed"
--    assert time.monotonic() - startedAt < executionBudget + 0.32 + (
--        settings.KNOWHERE_INDEXING_SETTLEMENT_TIMEOUT_SECONDS if executionBudget > 0.08 else 0)
-     assert calls == ["native"]
-+    # Time the blocked native wait itself: the deadline must end it before its own end. The
-+    # settlement that follows has its own deadline, and missing it would return "pending" above.
-+    assert len(waitedSeconds) == 1 and waitedSeconds[0] < nativeWaitSeconds
-     with Session(engine) as session:
-         attempt: IndexingAttempt = session.scalars(select(IndexingAttempt)).one()
-         job: Job = session.scalars(select(Job)).one()
-```
-
----
-
-### Incident Patch 2: `57711df4` (2026-12-04)
-**Commit Message**: Potential fix for pull request finding 'CodeQL / An assert statement has a side-effect'
-
-Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
-
-**File**: `apps/worker/tests/unit/test_pymupdf_subprocess_queue.py` (modified, +2/-1)
-```diff
-@@ -34,7 +34,8 @@ def _ok(queue: _FakeQueue, value: str) -> None:
-     payload = queue.items[0]
-     assert isinstance(payload, dict)
-     # The wrapper adds the child's own CPU time; the parent logs and drops it.
--    assert payload.pop("child_cpu_ms") >= 0
-+    child_cpu_ms = payload.pop("child_cpu_ms")
-+    assert child_cpu_ms >= 0
-     assert payload == {"ok": True, "value": "payload"}
-     assert queue.closed is True
-     assert queue.joined is True
-```
-
----
-
-### Incident Patch 3: `78dd49a3` (2026-12-04)
-**Commit Message**: Merge pull request #606 from Ontos-AI/fix/wangbinqi/pdf-main-loop-blocking
-
-Keep PDF CPU work off the worker event loop
-
-**File**: `apps/worker/app/core/event_loop_monitor.py` (added, +115/-0)
-```diff
-@@ -0,0 +1,115 @@
-+"""Log gevent loop stalls in the worker process together with the blocking stack.
-+
-+A stall on the hub thread stops every greenlet in the process: parse lease
-+renewal, heartbeats and all concurrent tasks. The heartbeat already measures
-+how late the loop is; this module also records *what* blocked it.
-+
-+gevent's monitor thread checks the main hub every ``max_blocking_time``
-+seconds and emits ``EventLoopBlocked`` on each check that saw no greenlet
-+switch, so one long stall emits many events, and the event's
-+``blocking_time`` is the threshold rather than the stall's length. The
-+monitor thread therefore only keeps the stack from the first event of a
-+stall. A reporter greenlet on the hub measures how late it woke, the stall's
-+real length, and logs one warning with that stack. Logging stays on the hub
-+thread: the monitor thread never touches the process's gevent-patched locks.
-+"""
-+
-+from __future__ import annotations
-+
-+import os
-+import sys
-+import time
-+import traceback
-+from dataclasses import dataclass
-+from typing import ClassVar
-+
-+import gevent
-+from gevent.events import EventLoopBlocked, subscribers
-+from gevent.hub import Hub
-+from loguru import logger
-+
-+# The monitor thread checks the hub this often (seconds).
-+_DETECTION_INTERVAL_SECONDS = 1.0
-+# Stalls shorter than this are not logged; it matches the heartbeat's
-+# runtime-pressure threshold.
-+_REPORT_THRESHOLD_SECONDS = 2.0
-+# How often the reporter greenlet wakes to measure its own delay.
-+_REPORTER_INTERVAL_SECONDS = 1.0
-+# Innermost frames kept from the blocked stack.
-+_STACK_FRAMES = 30
-+
-+
-+@dataclass(frozen=True)
-+class _BlockedStack:
-+    greenlet: str
-+    stack: str
-+
-+
-+class EventLoopMonitor:
-+    """Install once per worker process, from the hub thread, after monkey patching."""
-+
-+    _hub: ClassVar[Hub | None] = None
-+    _captured: ClassVar[_BlockedStack | None] = None
-+    _reporter: ClassVar[gevent.Greenlet | None] = None
-+
-+    @classmethod
-+    def install(cls) -> None:
-+        if cls._reporter is not None and not cls._reporter.dead:
-+            return
-+        gevent.config.monitor_thread = True
-+        gevent.config.max_blocking_time = _DETECTION_INTERVAL_SECONDS
-+        # The default report prints every greenlet to stderr on every check.
-+        gevent.config.print_blocking_reports = False
-+        cls._hub = gevent.get_hub()
-+        if cls._record_first_stack not in subscribers:
-+            subscribers.append(cls._record_first_stack)
-+        cls._hub.start_periodic_monitoring_thread()
-+        cls._reporter = gevent.spawn(cls._report_stalls)
-+        logger.info(
-+            "Event loop monitor started: detection={}s report_threshold={}s",
-+            _DETECTION_INTERVAL_SECONDS,
-+            _REPORT_THRESHOLD_SECONDS,
-+        )
-+
-+    @classmethod
-+    def stop(cls) -> None:
-+        reporter, cls._reporter = cls._reporter, None
-+        if reporter is not None and not reporter.dead:
-+            reporter.kill(block=True, timeout=1)
-+
-+    @classmethod
-+    def _record_first_stack(cls, event: object) -> None:
-+        """Runs in gevent's monitor thread: no gevent API, no logging."""
-+        hub = cls._hub
-+        if not isinstance(event, EventLoopBlocked) or hub is None or event.hub is not hub:
-+            # Thread-pool hubs block natively by design; only the main hub matters.
-+            return
-+        if cls._captured is not None:
-+            return
-+        frame = sys._current_frames().get(hub.thread_ident)
-+        stack = (
-+            "".join(traceback.format_stack(frame)[-_STACK_FRAMES:])
-+            if frame is not None
-+            else "unavailable"
-+        )
-+        cls._captured = _BlockedStack(greenlet=str(event.greenlet), stack=stack)
-+
-+    @classmethod
-+    def _report_stalls(cls) -> None:
-+        while True:
-+            expected = time.monotonic() + _REPORTER_INTERVAL_SECONDS
-+            gevent.sleep(_REPORTER_INTERVAL_SECONDS)
-+            blocked_seconds = max(0.0, time.monotonic() - expected)
-+            captured, cls._captured = cls._captured, None
-+            if blocked_seconds < _REPORT_THRESHOLD_SECONDS:
-+                continue
-+            logger.bind(
-+                event="worker.event_loop_blocked",
-+                worker_pid=os.getpid(),
-+                blocked_ms=round(blocked_seconds * 1000),
-+                blocking_greenlet=captured.greenlet if captured else None,
-+                blocked_stack=captured.stack if captured else None,
-+            ).warning(
-+                "Worker event loop blocked for {} ms",
-+                round(blocked_seconds * 1000),
-+            )
-```
-
-**File**: `apps/worker/app/core/worker_bootstrap.py` (modified, +10/-0)
-```diff
-@@ -72,6 +72,9 @@ def init_worker(**kwargs: object) -> None:
-     from shared.services.retrieval.lexical.preparation import LexicalPreparation
-     LexicalPreparation.warmCompiler()
-     start_worker_heartbeat()
-+    from app.core.event_loop_monitor import EventLoopMonitor
-+
-+    EventLoopMonitor.install()
- 
-     # Do not cancel gevent tasks from Celery's reconnect or shutdown lifecycle.
-     # Staging proved that forced greenlet cancellation races with parser child
-@@ -141,6 +144,13 @@ def shutdown_worker(**kwargs: object) -> None:
-     except Exception as exc:
-         logger.warning(f"Worker OCR runner cleanup failed: {exc}")
- 
-+    try:
-+        from app.core.event_loop_monitor import EventLoopMonitor
-+
-+        EventLoopMonitor.stop()
-+    except Exception as exc:
-+        logger.warning(f"Event loop monitor cleanup failed: {exc}")
-+
-     try:
-         stop_worker_heartbeat()
-         logger.info("Worker heartbeat stopped")
-```
-
-**File**: `apps/worker/app/services/document_agent/page_screen/contact_sheet.py` (modified, +99/-52)
-```diff
-@@ -1,17 +1,26 @@
--"""Render pages and tile them into grids, each cell tagged with its page number."""
-+"""Render pages and tile them into grids, each cell tagged with its page number.
-+
-+Tiling and PNG encoding run in a spawned child, as page rendering does. On a
-+long document they cost tens of CPU seconds; run on the gevent worker thread,
-+that time blocks every greenlet in the process, parse lease renewal included.
-+"""
- 
- from __future__ import annotations
- 
- import base64
--import io
- import math
- import os
-+from pathlib import Path
- from typing import Any
- 
- from PIL import Image, ImageDraw, ImageFont
- 
- from app.services.document_agent.page_screen.config import GridLayout
- from app.services.document_agent.visual import render_pages, visual_output_dir
-+from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
-+    run_in_child_process,
-+    worker,
-+)
- 
- # Grid drawing. The prompts refer to the red number tag at each cell's top-left.
- _CELL_GAP_PX = 8
-@@ -20,6 +29,12 @@
- _TAG_PADDING_PX = (4, 2)
- _TAG_FILL = "#d00"
- _CELL_OUTLINE = "#888"
-+# Child budget: 90 grids of an 804-page PDF took about 31 CPU seconds locally.
-+_TILE_TIMEOUT_MIN_SECONDS = 120
-+_TILE_TIMEOUT_PER_GRID_SECONDS = 2
-+
-+# One grid: the pages it shows, each with its rendered thumbnail source path.
-+GridCells = list[tuple[int, str]]
+ from shared.models.database.api_key import APIKey
++from shared.utils.affected_rows import count_affected_rows
  
  
- class ContactSheets:
-@@ -41,13 +56,28 @@ def __init__(self, ctx: Any, *, folder_name: str) -> None:
-     def grids(self, pages: list[int], layout: GridLayout, *, name: str) -> list[str]:
-         """Tile ``pages`` into as many grids as needed; return base64 PNGs."""
-         self._render(pages, layout.thumb_width)
--        images: list[str] = []
--        for index, start in enumerate(range(0, len(pages), layout.cells), start=1):
--            chunk = pages[start : start + layout.cells]
--            grid = self._tile(chunk, layout)
--            grid.save(os.path.join(self._out_dir, f"{name}_{index:02d}.png"))
--            images.append(_png_base64(grid))
--        return images
-+        sheets: list[GridCells] = [
-+            [
-+                (page, self._paths[(layout.thumb_width, page)])
-+                for page in pages[start : start + layout.cells]
-+            ]
-+            for start in range(0, len(pages), layout.cells)
-+        ]
-+        if not sheets:
-+            return []
-+        result = run_in_child_process(
-+            _tile_grids_worker,
-+            sheets,
-+            layout.cols,
-+            layout.thumb_width,
-+            self._out_dir,
-+            name,
-+            timeout=max(
-+                _TILE_TIMEOUT_MIN_SECONDS,
-+                _TILE_TIMEOUT_PER_GRID_SECONDS * len(sheets),
-+            ),
-+        )
-+        return [_file_base64(path) for path in result["paths"]]
- 
-     def _render(self, pages: list[int], width: int) -> None:
-         missing = [page for page in pages if (width, page) not in self._paths]
-@@ -64,48 +94,65 @@ def _render(self, pages: list[int], width: int) -> None:
-         ):
-             self._paths[(width, int(item["page"]))] = str(item["png_path"])
- 
--    def _thumb(self, page: int, width: int) -> Image.Image:
--        with Image.open(self._paths[(width, page)]) as image:
--            rgb = image.convert("RGB")
--        height = round(rgb.height * width / rgb.width)
--        return rgb.resize((width, height))
--
--    def _tile(self, pages: list[int], layout: GridLayout) -> Image.Image:
--        width = layout.thumb_width
--        thumbs = [self._thumb(page, width) for page in pages]
--        cell_height = max(thumb.height for thumb in thumbs)
--        cols = min(layout.cols, len(pages))
--        rows = math.ceil(len(pages) / cols)
--        grid = Image.new(
--            "RGB",
--            (
--                cols * (width + _CELL_GAP_PX) + _CELL_GAP_PX,
--                rows * (cell_height + _CELL_GAP_PX) + _CELL_GAP_PX,
--            ),
--            "white",
-+
-+@worker
-+def _tile_grids_worker(
-+    queue,
-+    sheets: list[GridCells],
-+    cols: int,
-+    width: int,
-+    out_dir: str,
-+    name: str,
-+) -> None:
-+    """Tile and save each grid once; the parent reads the saved PNG bytes."""
-+    paths: list[str] = []
-+    for index, cells in enumerate(sheets, start=1):
-+        path = os.path.join(out_dir, f"{name}_{index:02d}.png")
-+        _tile(cells, cols, width).save(path)
-+        paths.append(path)
-+    queue.put({"ok": True, "paths": paths})
-+
-+
-+def _thumb(path: str, width: int) -> Image.Image:
-+    with Image.open(path) as image:
-+        rgb = image.convert("RGB")
-+    height = round(rgb.height * width / rgb.width)
-+    return rgb.resize((width, height))
-+
-+
-+def _tile(cells: GridCells, layout_cols: int, width: int) -> Image.Image:
-+    thumbs = [_thumb(path, width) for _page, path in cells]
-+    cell_height = max(thumb.height for thumb in thumbs)
-+    cols = min(layout_cols, len(cells))
-+    rows = math.ceil(len(cells) / cols)
-+    grid = Image.new(
-+        "RGB",
-+        (
-+            cols * (width + _CELL_GAP_PX) 
-```
-
-**File**: `apps/worker/app/services/document_agent/tools/probe_page_features.py` (modified, +14/-9)
-```diff
-@@ -313,8 +313,12 @@ def _probe_visual_assets(
-         image_count=image_count, drawings_count=drawings_count
-     )
- 
-+    # Only the has_asset gate reads this geometry. Once one asset is found, the
-+    # table search and drawing clustering (most of the probe's CPU) cannot
-+    # change the result, so they are skipped and table_count stays 0, as on
-+    # dense pages.
-     table_count = 0
--    if not dense_visual:
-+    if not dense_visual and not bboxes:
-         try:
-             finder = page.find_tables()
-             tables = getattr(finder, "tables", []) or []
-@@ -334,15 +338,16 @@ def _probe_visual_assets(
-                     bboxes.append({"kind": "table", "bbox": box})
-         except Exception:
-             table_count = 0
--        bboxes.extend(
--            _figure_bboxes_from_drawings(
--                drawings,
--                page_rect=page_rect,
--                page_area=page_area,
--                header_y=header_y,
--                footer_y=footer_y,
-+        if not bboxes:
-+            bboxes.extend(
-+                _figure_bboxes_from_drawings(
-+                    drawings,
-+                    page_rect=page_rect,
-+                    page_area=page_area,
-+                    header_y=header_y,
-+                    footer_y=footer_y,
-+                )
-             )
--        )
- 
-     coverage = min(image_area / page_area, 1.0) if page_area > 0 else 0.0
-     return {
-```
-
-**File**: `apps/worker/app/services/document_parser/formats/pdf/pymupdf_subprocess.py` (modified, +43/-5)
-```diff
-@@ -47,6 +47,12 @@
- POST_RESULT_EXIT_GRACE_SECONDS = 5
- # Child can exit 0 before multiprocessing.Queue's feeder flushes; retry once.
- EMPTY_QUEUE_EXIT_RETRIES = 1
-+# Children run below the worker process's CPU priority. When the task's CPU is
-+# saturated the kernel schedules the gevent loop (lease renewal, heartbeats,
-+# VLM I/O) first; idle CPU still goes to the children at full speed.
-+CHILD_NICE_INCREMENT = 10
-+# Payload key the child adds with its own CPU time; the parent logs and drops it.
-+_CHILD_CPU_KEY = "child_cpu_ms"
- PROCESS_POOL_SIZE = read_pymupdf_max_concurrent()
- PROCESS_POOL_CONTEXT = multiprocessing.get_context("spawn")
- 
-@@ -279,9 +285,11 @@ def _run_worker_in_spawned_process_once(
- 
-     _close_result_queue(result_queue)
- 
--    result = wait_result.result or {}
-+    result = dict(wait_result.result or {})
-+    child_cpu_ms = result.pop(_CHILD_CPU_KEY, None)
-+    child_log = child_log.bind(child_cpu_ms=child_cpu_ms)
-     if not result.get("ok"):
--        logger.error(
-+        child_log.error(
-             f"[pymupdf-subprocess] FAILED pid={child_pid} fn={worker_fn.__name__} "
-             f"elapsed={elapsed:.1f}s — {result.get('error_type')}: {result.get('error_msg')}"
+ class APIKeyRepository(BaseRepository[APIKey, dict, dict]):
+@@ -82,19 +83,19 @@ async def update_last_used(self, session: AsyncSession, api_key_id: str) -> bool
+             .where(APIKey.id == api_key_id)
+             .values(last_used_at=datetime.now(timezone.utc).replace(tzinfo=None))
          )
-@@ -353,20 +361,23 @@ def worker(fn):
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
  
-     The decorated function still receives (queue, *args). On unhandled
-     exception, the error is serialized to the queue as a plain dict
--    so the parent can raise a clean RuntimeError.
-+    so the parent can raise a clean RuntimeError. The child lowers its own
-+    CPU priority first and reports the CPU time it spent with its payload.
-     """
+     async def deactivate(self, session: AsyncSession, api_key_id: str) -> bool:
+         """Deactivate an API key."""
+         result = await session.execute(
+             update(APIKey).where(APIKey.id == api_key_id).values(is_active=False)
+         )
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
  
-     @functools.wraps(fn)
-     def wrapped(queue, *args):
-+        _lower_child_priority()
-+        measured_queue = _CpuReportingQueue(queue)
-         try:
--            fn(queue, *args)
-+            fn(measured_queue, *args)
-         except Exception as exc:
-             # Log in child before serializing — child stderr may be the only
-             # trace if the parent loses the queue result.
-             import traceback
+     async def delete_by_id(self, session: AsyncSession, api_key_id: str) -> bool:
+         """Delete an API key."""
+         result = await session.execute(delete(APIKey).where(APIKey.id == api_key_id))
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
  
-             traceback.print_exc()
--            queue.put(
-+            measured_queue.put(
-                 {
-                     "ok": False,
-                     "error_type": type(exc).__name__,
-@@ -379,6 +390,33 @@ def wrapped(queue, *args):
-     return wrapped
- 
- 
-+def _lower_child_priority() -> None:
-+    # Only a spawned child: a direct in-process call must never slow the worker.
-+    nice = getattr(os, "nice", None)
-+    if nice is None or multiprocessing.parent_process() is None:
-+        return
-+    try:
-+        nice(CHILD_NICE_INCREMENT)
-+    except OSError as exc:
-+        logger.debug(f"[pymupdf-subprocess] could not lower child priority: {exc}")
-+
-+
-+class _CpuReportingQueue:
-+    """Adds the child's CPU time since it started work to each payload it puts."""
-+
-+    def __init__(self, queue: object) -> None:
-+        self._queue = queue
-+        self._cpu_started = time.process_time()
-+
-+    def put(self, payload: object) -> None:
-+        if isinstance(payload, dict):
-+            payload = {
-+                **payload,
-+                _CHILD_CPU_KEY: round((time.process_time() - self._cpu_started) * 1_000),
-+            }
-+        self._queue.put(payload)  # type: ignore[attr-defined]
-+
-+
- def run_in_child_process(
-     worker_fn,
-     *args,
+     async def get_by_user_and_name(
+         self, session: AsyncSession, user_id: str, name: str
 ```
 
-**File**: `apps/worker/tests/contract/test_event_loop_monitor_contract.py` (added, +42/-0)
+**File**: `apps/api/app/repositories/base_repository.py` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,42 @@
-+"""A stall on the worker's hub thread is logged once, with what blocked it."""
+@@ -12,6 +12,8 @@
+ from sqlalchemy.future import select
+ from sqlalchemy.orm import DeclarativeBase
+ 
++from shared.utils.affected_rows import count_affected_rows
++
+ # Generic type definitions.
+ ModelType = TypeVar("ModelType", bound=DeclarativeBase)
+ CreateSchemaType = TypeVar("CreateSchemaType")
+@@ -166,7 +168,7 @@ async def delete(self, db: AsyncSession, id: Any) -> bool:
+             raise AttributeError(f"Model {self.model.__name__} does not define an id")
+         result = await db.execute(delete(self.model).where(model_id == id))
+         await db.commit()
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
+ 
+     async def exists(self, db: AsyncSession, id: Any) -> bool:
+         """
+```
+
+**File**: `apps/api/app/repositories/job_repository.py` (modified, +4/-3)
+```diff
+@@ -15,6 +15,7 @@
+ from shared.models.database.job import Job
+ from shared.models.database.job_state_history import JobStateHistory
+ from shared.models.schemas.job_metadata import JobMetadataHelper
++from shared.utils.affected_rows import count_affected_rows
+ 
+ 
+ class JobRepository:
+@@ -198,7 +199,7 @@ async def update_job_s3_key(
+             stmt = update(Job).where(Job.job_id == job_id).values(s3_key=s3_key)
+             result = await db.execute(stmt)
+             await db.commit()
+-            return result.rowcount > 0
++            return count_affected_rows(result) > 0
+ 
+         except Exception as e:
+             logger.error(f"Failed to update S3 key for job {job_id}: {e}")
+@@ -235,7 +236,7 @@ async def update_job_file_url(
+             result = await db.execute(stmt)
+             await db.commit()
+ 
+-            if result.rowcount == 0:
++            if count_affected_rows(result) == 0:
+                 return False
+ 
+             # Update Redis cache
+@@ -313,7 +314,7 @@ async def update_job_status(
+             result = await db.execute(stmt)
+             await db.commit()
+ 
+-            if result.rowcount > 0:
++            if count_affected_rows(result) > 0:
+                 logger.info(f"Job {job_id} status updated to {status}")
+                 return True
+             return False
+```
+
+**File**: `apps/api/pyproject.toml` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ dependencies = [
+     "fastapi==0.135.1",
+     "uvicorn==0.34.3",
+     "starlette==0.52.1",
+-    "sqlalchemy==2.0.42",
++    "sqlalchemy==2.0.58",
+     "alembic==1.13.1",
+     "redis==5.3.1",
+     "celery==5.5.3",
+```
+
+**File**: `apps/api/tests/contract/test_api_pool_cancellation_contract.py` (added, +108/-0)
+```diff
+@@ -0,0 +1,108 @@
++"""Owned PostgreSQL checks for how the API pool treats cancelled database work.
++
++A v2 retrieval request is cancelled when its client disconnects. The
++cancellation can reach SQLAlchemy while it is already closing a connection,
++and whatever that request left on the connection reaches the pool's reset.
++"""
 +
 +from __future__ import annotations
 +
-+import time
++import asyncio
++from importlib import import_module
++from types import ModuleType
++from typing import Any
 +
-+import gevent
-+from app.core.event_loop_monitor import EventLoopMonitor
-+from gevent.events import subscribers
-+from loguru import logger
++import pytest
++from sqlalchemy import text
++from sqlalchemy.engine import URL, make_url
++from sqlalchemy.util import greenlet_spawn
++
++from shared.testing.contract_runtime import (
++    PostgreSQLProcess,
++    clear_application_modules,
++    configure_contract_environment,
++    get_contract_database_url,
++)
++
++CANCELLATION_REPEATS: int = 20
 +
 +
-+def _hold_the_hub(seconds: float) -> None:
-+    deadline = time.monotonic() + seconds
-+    while time.monotonic() < deadline:
-+        pass
++def loadApiDatabase(
++    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
++) -> ModuleType:
++    configure_contract_environment(monkeypatch, postgresql_proc)
++    # Production runs the queue pool; the contract default of NullPool has no slots to leak.
++    monkeypatch.setenv("DB_USE_NULL_POOL", "false")
++    url: URL = make_url(get_contract_database_url()).set(database="postgres")
++    monkeypatch.setenv("DATABASE_URL", url.render_as_string(hide_password=False))
++    clear_application_modules()
++    return import_module("shared.core.database")
 +
 +
-+def test_a_long_stall_is_logged_once_with_the_blocking_stack() -> None:
-+    captured: list[dict[str, object]] = []
-+    sink = logger.add(lambda message: captured.append(dict(message.record["extra"])))
-+    hub = gevent.get_hub()
++@pytest.mark.asyncio
++async def test_repeated_cancellation_returns_the_connection(
++    monkeypatch: pytest.MonkeyPatch,
++    postgresql_proc: PostgreSQLProcess,
++) -> None:
++    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
++    pool: Any = database.engine.sync_engine.pool
++    isQueryRunning: asyncio.Event = asyncio.Event()
++
++    async def runSlowQuery() -> None:
++        async with database.AsyncSessionFactory() as session:
++            await session.scalar(text("SELECT 1"))
++            isQueryRunning.set()
++            await session.execute(text("SELECT pg_sleep(30)"))
++
 +    try:
-+        EventLoopMonitor.install()
-+        gevent.sleep(1.2)  # Let the reporter and the monitor thread settle.
-+        _hold_the_hub(4.5)
-+        gevent.sleep(2.5)  # The reporter wakes late once, then on time.
-+    finally:
-+        EventLoopMonitor.stop()
-+        monitor = hub.periodic_monitoring_thread
-+        if monitor is not None:
-+            monitor.kill()
-+            hub.periodic_monitoring_thread = None
-+        gevent.config.monitor_thread = False
-+        if EventLoopMonitor._record_first_stack in subscribers:
-+            subscribers.remove(EventLoopMonitor._record_first_stack)
-+        logger.remove(sink)
++        query: asyncio.Task[None] = asyncio.create_task(runSlowQuery())
++        await asyncio.wait_for(isQueryRunning.wait(), timeout=10)
++        await asyncio.sleep(0.2)
++        # Nested task cancellation or an AnyIO cancel scope delivers the
++        # cancellation again while SQLAlchemy closes the invalidated connection.
++        for _ in range(CANCELLATION_REPEATS):
++            if query.done():
++                break
++            query.cancel()
++            await asyncio.sleep(0)
++        await asyncio.wait_for(asyncio.gather(query, return_exceptions=True), timeout=10)
 +
-+    stalls = [record for record in captured if record.get("event") == "worker.event_loop_blocked"]
-+    assert len(stalls) == 1
-+    assert 3_000 <= int(stalls[0]["blocked_ms"]) <= 5_000  # type: ignore[arg-type]
-+    assert "_hold_the_hub" in str(stalls[0]["blocked_stack"])
++        assert query.cancelled()
++        assert pool.checkedout() == 0
++        async with database.AsyncSessionFactory() as session:
++            assert await session.scalar(text("SELECT 1")) == 1
++    finally:
++        await database.dispose_all_engines()
++
++
++@pytest.mark.asyncio
++async def test_pool_reset_discards_stranded_writes(
++    monkeypatch: pytest.MonkeyPatch,
++    postgresql_proc: PostgreSQLProcess,
++) -> None:
++    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
++    pool: Any = database.engine.sync_engine.pool
++
++    def strandWrite() -> None:
++        # A connection released without its transaction being ended is reset by the pool.
++        pooledConnection: Any = pool.connect()
++        cursor: Any = pooledConnection.cursor()
++        cursor.execute("INSERT INTO pool_reset_probe (value) VALUES (1)")
++        cursor.close()
++        pooledConnection.close()
++
++    try:
++        async with database.engine.begin() as connection:
++            await connection.exec_driver_sql(
++                "CREATE TABLE IF NOT EXISTS pool_reset_probe (value integer NOT NULL)"
++            )
++            await connection.exec_driver_sql("TRUNCATE pool_reset_probe")
++
++        await greenlet_spawn(strandWrite)
++
++        async with database.engine.connect() as connection:
++            assert await connection.scalar(text("SELECT count(*) FROM pool_reset_probe")) == 0
++    finally:
++        async with database.engine.begin() as connection:
++            await connection.exec_driver_sql("DROP TABLE IF EXISTS pool_reset_probe")
++        await database.dispose_all_engines()
 ```
 
-**File**: `apps/worker/tests/contract/test_page_screen_contract.py` (modified, +17/-0)
+**File**: `packages/shared-python/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -2,13 +2,15 @@
- 
- from __future__ import annotations
- 
-+import base64
- import os
- from pathlib import Path
- from types import SimpleNamespace
- from typing import Any, cast
- 
- import pymupdf
- import pytest
-+from PIL import Image
- 
- os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost/test")
- os.environ.setdefault("TMP_PATH", "/tmp/knowhere-test")
-@@ -145,6 +147,14 @@ def render_in_process(
-         return items
- 
-     monkeypatch.setattr(sheet_module, "render_pages", render_in_process)
-+    children: list[str] = []
-+    run_child = sheet_module.run_in_child_process
-+
-+    def record_child(worker_fn: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
-+        children.append(worker_fn.__name__)
-+        return run_child(worker_fn, *args, **kwargs)
-+
-+    monkeypatch.setattr(sheet_module, "run_in_child_process", record_child)
-     blackboard = ProfileBlackboard(page_count=5)
-     # The sheets only read each page's number and width.
-     blackboard.page_features = cast(
-@@ -171,3 +181,10 @@ def render_in_process(
-     assert rendered == [([1, 2, 3, 4, 5], 12, "sheets_dir")]
-     saved = sorted(path.name for path in (tmp_path / "sheets_dir").glob("screen_*.png"))
-     assert saved == ["screen_01.png", "screen_02.png"]
-+    # Tiling and encoding stay off the gevent worker thread, and the VLM
-+    # receives exactly the PNG that was encoded once and saved.
-+    assert children == ["_tile_grids_worker", "_tile_grids_worker"]
-+    assert base64.b64decode(images[0]) == (tmp_path / "sheets_dir" / "screen_01.png").read_bytes()
-+    with Image.open(tmp_path / "sheets_dir" / "screen_02.png") as grid:
-+        # One thumbnail cell 120 px wide plus the gaps on both sides.
-+        assert grid.width == 120 + 2 * 8
+@@ -9,7 +9,7 @@ description = "Knowhere Shared Python Package - Core Infrastructure: Models, Con
+ requires-python = ">=3.11"
+ dependencies = [
+     # Database
+-    "sqlalchemy==2.0.42",
++    "sqlalchemy==2.0.58",
+     "sqlalchemy[asyncio]",
+     "asyncpg==0.31.0",
+     "psycopg2-binary==2.9.12",
 ```
 
-**File**: `apps/worker/tests/contract/test_parse_runtime_observation.py` (modified, +26/-0)
+**File**: `packages/shared-python/shared/core/constants/processing.py` (modified, +4/-2)
 ```diff
-@@ -1,5 +1,6 @@
- """Exercise bounded Worker diagnostics and the production indexing limit."""
+@@ -45,8 +45,10 @@ class ProcessingConstants:
+     DB_POOL_TIMEOUT = 30
+     # Pre-ping connections to ensure they are still valid.
+     DB_POOL_PRE_PING = True
+-    # Reset-on-return strategy for pooled connections.
+-    DB_POOL_RESET_ON_RETURN = "commit"
++    # Reset-on-return strategy for pooled connections. Sessions end their own
++    # transactions, so this only reaches a connection whose work was stranded,
++    # as by a cancelled request; rolling back keeps that half-done work out.
++    DB_POOL_RESET_ON_RETURN = "rollback"
+     # Maximum connection lifetime in seconds.
+     DB_MAX_CONNECTION_LIFETIME = 3600
  
-+import os
- import time
- from pathlib import Path
+```
+
+**File**: `packages/shared-python/shared/core/state_machine/service.py` (modified, +2/-1)
+```diff
+@@ -39,6 +39,7 @@
+ from shared.models.database.job_state_audit_log import JobStateAuditLog
+ from shared.services.redis import RedisServiceFactory
+ from shared.services.redis.key_builder import RedisKeyType, redis_key_builder
++from shared.utils.affected_rows import count_affected_rows
  
-@@ -60,3 +61,28 @@ def test_pymupdf_timeout_keeps_job_context_after_pool_handoff() -> None:
-     assert matching[0]["child_timeout_seconds"] == 2
-     assert "pymupdf_queue_wait_ms" in matching[0]
-     assert "child_cpu_ms" in matching[0]
-+
-+
-+@pymupdf_subprocess.worker
-+def _report_niceness_in_child(queue: object) -> None:
-+    deadline = time.process_time() + 0.2
-+    while time.process_time() < deadline:
-+        pass
-+    queue.put({"ok": True, "niceness": os.nice(0)})  # type: ignore[attr-defined]
-+
-+
-+def test_pymupdf_child_runs_below_worker_priority_and_reports_its_cpu() -> None:
-+    captured: list[dict[str, object]] = []
-+    sink = logger.add(lambda message: captured.append(dict(message.record["extra"])))
-+    try:
-+        result = pymupdf_subprocess.run_in_child_process(_report_niceness_in_child, timeout=30)
-+    finally:
-+        logger.remove(sink)
-+
-+    assert result == {
-+        "ok": True,
-+        "niceness": os.nice(0) + pymupdf_subprocess.CHILD_NICE_INCREMENT,
-+    }
-+    done = [record for record in captured if "child_elapsed_ms" in record]
-+    assert len(done) == 1
-+    assert int(done[0]["child_cpu_ms"]) >= 200  # type: ignore[arg-type]
+ 
+ class AsyncStateMachineService:
+@@ -439,7 +440,7 @@ async def _cas_update_state(
+                 updated_at=utc_now_naive(),
+             )
+         )
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
+ 
+     async def _record_audit_log(
+         self,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #611** (2026-12-06): Return cancelled database connections to the pool (@suguanYang)
 - **PR #610** (2026-12-04): Fix the execution-timeout test budget on slow runners (@EricNGOntos)
 - **PR #609** (2026-12-04): chore: promote main to staging (page screen gating, scan evidence in coarse profile, PDF CPU off event loop) (@EricNGOntos)
 - **PR #608** (closed): Time only the cancellation in the indexing execution-timeout test (@suguanYang)
 - **PR #607** (2026-12-04): Give the coarse profile scanning evidence and probe images in one pass (@EricNGOntos)
 - **PR #606** (2026-12-04): Keep PDF CPU work off the worker event loop (@suguanYang)
-- **PR #605** (2026-12-04): Screen page images only for slides and text-less PDFs (@EricNGOntos)
 
 ---
 
@@ -1691,46 +1331,36 @@ Keep PDF CPU work off the worker event loop
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Time the blocked native wait, not the whole run, in the execution-timeout test
+## X. Empirical Invariant Guard in api_key_repository.py
 
 **RULE**:
-When implementing operations in `apps/api/tests/contract/test_indexing_execution_contract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/api/app/repositories/api_key_repository.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b6e1473`: Time the blocked native wait, not the whole run, in the execution-timeout test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e42c2153`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_indexing_execution_contract.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/app/repositories/api_key_repository.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    nativeWaitSeconds: float = executionBudget * 20
-    waitedSeconds: list[float] = []
-
-        waitStartedAt: float = time.monotonic()
-        try:
-            gevent.sleep(nativeWaitSeconds)
-        finally:
-            waitedSeconds.append(time.monotonic() - waitStartedAt)
-    # pandas on first use. Load them here so a cold import does not spend the settlement deadline.
-    # Time the blocked native wait itself: the deadline must end it before its own end. The
-    # settlement that follows has its own deadline, and missing it would return "pending" above.
-    assert len(waitedSeconds) == 1 and waitedSeconds[0] < nativeWaitSeconds
+from shared.utils.affected_rows import count_affected_rows
+        return count_affected_rows(result) > 0
+        return count_affected_rows(result) > 0
+        return count_affected_rows(result) > 0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        gevent.sleep(executionBudget * 20)
-    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
-    startedAt: float = time.monotonic()
-    assert time.monotonic() - startedAt < executionBudget + 0.32 + (
-        settings.KNOWHERE_INDEXING_SETTLEMENT_TIMEOUT_SECONDS if executionBudget > 0.08 else 0)
+        return result.rowcount > 0
+        return result.rowcount > 0
+        return result.rowcount > 0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b6e1473` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e42c2153` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

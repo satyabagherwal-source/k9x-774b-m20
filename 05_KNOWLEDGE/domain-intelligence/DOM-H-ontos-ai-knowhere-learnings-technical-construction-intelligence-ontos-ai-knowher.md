@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T15:45:44.791Z",
+  "timestamp": "2026-12-07T10:14:20.385Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T15:45:44.791Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T10:14:20.385Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ontos-ai-knowhere-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `7036495c`  
+> **Source Version**: `e42c2153`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T15:45:38.157Z  
+> **Timestamp**: 2026-12-07T10:14:13.024Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:45:38.152Z  
+> **Harvest Timestamp**: 2026-12-07T10:14:13.019Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4142 stars
+- **Stars / Engagement**: 4270 stars
 
 ---
 
@@ -1030,1000 +1030,291 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `53aeaf0b` (2026-11-27)
-**Commit Message**: Merge pull request #589 from Ontos-AI/fix/wangbinqi/move-indexing-input-cleanup-to-ops
+### Incident Patch 1: `e42c2153` (2026-12-06)
+**Commit Message**: Merge pull request #611 from Ontos-AI/fix/wangbinqi/sqlalchemy-cancel-cleanup
 
-Move S3 indexing input cleanup to an operator script
+Return cancelled database connections to the pool
 
-**File**: `apps/api/tests/contract/test_lexical_index_resolution_contract.py` (modified, +1/-2)
+**File**: `apps/api/app/repositories/api_key_repository.py` (modified, +4/-3)
 ```diff
-@@ -117,8 +117,7 @@ def resolutionRuntime(monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreS
-     clear_application_modules()
-     asyncio.run(prepare_contract_storage())
-     from shared.core.celery_app import celery_app
--    for taskName in ("maintainLexical", "cleanBuild", "cleanArchivedDocument", "cleanFailedAttempt",
--            "collectOrphanInputs", "resolveIndex"):
-+    for taskName in ("maintainLexical", "cleanBuild", "cleanArchivedDocument", "cleanFailedAttempt", "resolveIndex"):
-         celery_app.tasks.pop(f"shared.services.retrieval.lexical.maintenance.{taskName}", None)
-     from shared.services.retrieval.lexical import resolution
-     from shared.services.retrieval.lexical.maintenance_signals import LexicalMaintenanceSignals
+@@ -8,6 +8,7 @@
+ from sqlalchemy.ext.asyncio import AsyncSession
+ 
+ from shared.models.database.api_key import APIKey
++from shared.utils.affected_rows import count_affected_rows
+ 
+ 
+ class APIKeyRepository(BaseRepository[APIKey, dict, dict]):
+@@ -82,19 +83,19 @@ async def update_last_used(self, session: AsyncSession, api_key_id: str) -> bool
+             .where(APIKey.id == api_key_id)
+             .values(last_used_at=datetime.now(timezone.utc).replace(tzinfo=None))
+         )
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
+ 
+     async def deactivate(self, session: AsyncSession, api_key_id: str) -> bool:
+         """Deactivate an API key."""
+         result = await session.execute(
+             update(APIKey).where(APIKey.id == api_key_id).values(is_active=False)
+         )
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
+ 
+     async def delete_by_id(self, session: AsyncSession, api_key_id: str) -> bool:
+         """Delete an API key."""
+         result = await session.execute(delete(APIKey).where(APIKey.id == api_key_id))
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
+ 
+     async def get_by_user_and_name(
+         self, session: AsyncSession, user_id: str, name: str
 ```
 
-**File**: `apps/api/tests/contract/test_lexical_maintenance_contract.py` (modified, +101/-5)
+**File**: `apps/api/app/repositories/base_repository.py` (modified, +3/-1)
 ```diff
-@@ -4,6 +4,10 @@
+@@ -12,6 +12,8 @@
+ from sqlalchemy.future import select
+ from sqlalchemy.orm import DeclarativeBase
  
- import asyncio
- from collections.abc import Iterator
-+import json
-+from pathlib import Path
-+import runpy
-+import sys
- from uuid import uuid4
- from typing import TypeVar
- from types import SimpleNamespace
-@@ -35,7 +39,7 @@ def publishedInput(monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLP
-     clear_application_modules()
-     asyncio.run(prepare_contract_storage())
-     from shared.core.celery_app import celery_app
--    for taskName in ("maintainLexical", "cleanBuild", "cleanArchivedDocument", "cleanFailedAttempt", "collectOrphanInputs"):
-+    for taskName in ("maintainLexical", "cleanBuild", "cleanArchivedDocument", "cleanFailedAttempt"):
-         celery_app.tasks.pop(f"shared.services.retrieval.lexical.maintenance.{taskName}", None)
-     from shared.models.database.user import User
-     from shared.models.database.job import Job
-@@ -297,26 +301,39 @@ def test_orphan_inventory_keeps_winner_and_live_preparation_then_reclaims(monkey
-     bucket: str = LexicalInputStorage().bucket
-     adapter.upload_fileobj(BytesIO(b"orphan"), orphan, bucket=bucket)
-     collector = LexicalInputCollector(sessionFactory=sessionmaker(engine, expire_on_commit=False))
--    assert collector.discover() == 2
-+    page = collector.discover()
-+    assert page is not None and len(page.objects) == 2
-     assert not collector.collectOrphan(winner)
-     assert not collector.collectOrphan(orphan)
-+    assert collector.findCandidates() == ((), ())
-     identity: str = LexicalInputRetention.getIdentity(bucket=bucket, key=orphan)
-     with Session(engine) as db:
-         requireRow(db, LexicalInputInventory, identity).firstSeenAt -= timedelta(days=1)
-+        requireRow(db, LexicalInputInventory, identity).nextScanAt -= timedelta(days=1)
-         db.commit()
-     assert not collector.collectOrphan(orphan)  # Even expired but unsettled work retains it.
-+    assert collector.findCandidates() == ((), ())
-     with Session(engine) as db:
-         requireRow(db, IndexingAttempt, attemptId).state = "succeeded"
-         db.commit()
-+    assert collector.findCandidates() == ((), (orphan,))
-+    with Session(engine) as db:
-+        requireRow(db, JobResult, revisionId).indexing_input_key = orphan
-+        db.commit()
-+    assert not collector.collectOrphan(orphan)
-+    assert adapter.exists(orphan, bucket=bucket)
-+    with Session(engine) as db:
-+        requireRow(db, JobResult, revisionId).indexing_input_key = winner
-+        db.commit()
-     assert collector.collectOrphan(orphan)
-     assert not adapter.exists(orphan, bucket=bucket)
-     assert adapter.exists(winner, bucket=bucket)
- 
- 
- @pytest.mark.parametrize("controlState", [
--    None, ("postgresql", "serving"), ("postgresql", "gated"), ("opensearch", "gated"),
-+    None, ("postgresql", "serving"), ("postgresql", "gated"), ("opensearch", "gated"), ("opensearch", "serving"),
- ])
--def test_worker_maintenance_waits_for_persisted_opensearch_serving(
-+def test_worker_maintenance_does_not_collect_indexing_inputs(
-     monkeypatch: pytest.MonkeyPatch,
-     publishedInput: tuple[Engine, str, str, str],
-     controlState: tuple[str, str] | None,
-@@ -345,6 +362,7 @@ def test_worker_maintenance_waits_for_persisted_opensearch_serving(
-         maintenance, "get_sync_session_factory", lambda: sessionmaker(engine, expire_on_commit=False),
-     )
-     monkeypatch.setattr(LexicalCleanup, "closeEmptyNamespaces", lambda self: 0)
-+    monkeypatch.setattr(maintenance, "turnOverIndexes", lambda: 0)
- 
-     assert maintenance.sweepLexical() == 0
-     with Session(engine) as db:
-@@ -357,6 +375,83 @@ def test_worker_maintenance_waits_for_persisted_opensearch_serving(
-             assert db.get(LexicalBackendControl, 1) is None
- 
- 
-+def test_indexing_input_script_dry_run_and_apply_recheck_current_revision(
-+    monkeypatch: pytest.MonkeyPatch,
-+    capsys: pytest.CaptureFixture[str],
-+    publishedInput: tuple[Engine, str, str, str],
-+) -> None:
-+    from shared.core.config.storage import get_cached_storage_adapter
-+    from shared.models.database.document import Document
-+    from shared.models.database.job_result import JobResult
-+    from shared.models.database.lexicalbuild import LexicalBuild
-+    from shared.services.retrieval.lexical import input_collector, maintenance
-+    from shared.services.retrieval.lexical.additivecleanup import AdditiveCleanup
-+    from shared.services.retrieval.lexical.cleanup import LexicalCleanup
-+    from shared.services.retrieval.lexical.coordination import LexicalCoordination
++from shared.utils.affected_rows import count_affected_rows
 +
-+    engine, buildId, _, revisionId = publishedInput
-+    sessions: sessionmaker[Session] = sessionmaker(engine, expire_on_commit=False)
-+    with sessions.begin() as db:
-+        build: LexicalBuild = requireRow(db, LexicalBuild, buildId)
-+        build.legacyCopyState = "completed"
-+        documentId: str = build.documentId
-+        document: Document = requireRow(db, Document, documentId)
-+        document.status = "archived"
-+        document.index_cleanup_after = Lexical
+ # Generic type definitions.
+ ModelType = TypeVar("ModelType", bound=DeclarativeBase)
+ CreateSchemaType = TypeVar("CreateSchemaType")
+@@ -166,7 +168,7 @@ async def delete(self, db: AsyncSession, id: Any) -> bool:
+             raise AttributeError(f"Model {self.model.__name__} does not define an id")
+         result = await db.execute(delete(self.model).where(model_id == id))
+         await db.commit()
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
+ 
+     async def exists(self, db: AsyncSession, id: Any) -> bool:
+         """
 ```
 
-**File**: `deploy/opensearch/README.md` (modified, +27/-0)
+**File**: `apps/api/app/repositories/job_repository.py` (modified, +4/-3)
 ```diff
-@@ -309,6 +309,33 @@ rechecks their actual UUIDs before each native snapshot delete, and uses no
- object TTL. File-only `manage.py snapshot-verify` is catalog review; a
- caller-provided digest cannot satisfy the restored payload proof or retention floor.
+@@ -15,6 +15,7 @@
+ from shared.models.database.job import Job
+ from shared.models.database.job_state_history import JobStateHistory
+ from shared.models.schemas.job_metadata import JobMetadataHelper
++from shared.utils.affected_rows import count_affected_rows
  
-+## On-demand S3 indexing input cleanup
-+
-+Run the operator script from the repository root on a DevOps host or one-off job
-+with access to the target environment's PostgreSQL database. Use the target
-+environment's database and object storage settings. Discovery and apply also
-+need access to the results bucket configured for indexing inputs.
-+
-+```bash
-+uv run --package knowhere-shared python scripts/collect-indexing-inputs.py --dry-run
-+uv run --package knowhere-shared python scripts/collect-indexing-inputs.py --apply
-+```
-+
-+Dry-run is the default. It counts eligible assigned inputs and inventoried
-+orphans in a read-only database transaction. Apply inspects fresh candidates
-+and rechecks references and active consumers under locks before deleting each
-+object. The JSON report includes the number collected and the number left
-+untouched. Apply exits with status 1 when any candidate was left untouched,
-+including when a new reference or consumer appeared after inspection.
-+
-+To inventory objects that have yet to be registered, run the discovery mode.
-+It lists the indexing input prefix in S3 and updates the database inventory.
-+Newly observed orphans become eligible after the existing two-hour grace period.
-+
-+```bash
-+uv run --package knowhere-shared python scripts/collect-indexing-inputs.py --discover
-+```
-+
- ## Manual native recovery
  
- An `uncertain` registry row on its own does not need this section. Resolution
+ class JobRepository:
+@@ -198,7 +199,7 @@ async def update_job_s3_key(
+             stmt = update(Job).where(Job.job_id == job_id).values(s3_key=s3_key)
+             result = await db.execute(stmt)
+             await db.commit()
+-            return result.rowcount > 0
++            return count_affected_rows(result) > 0
+ 
+         except Exception as e:
+             logger.error(f"Failed to update S3 key for job {job_id}: {e}")
+@@ -235,7 +236,7 @@ async def update_job_file_url(
+             result = await db.execute(stmt)
+             await db.commit()
+ 
+-            if result.rowcount == 0:
++            if count_affected_rows(result) == 0:
+                 return False
+ 
+             # Update Redis cache
+@@ -313,7 +314,7 @@ async def update_job_status(
+             result = await db.execute(stmt)
+             await db.commit()
+ 
+-            if result.rowcount > 0:
++            if count_affected_rows(result) > 0:
+                 logger.info(f"Job {job_id} status updated to {status}")
+                 return True
+             return False
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/lexical/input_collector.py` (modified, +95/-100)
+**File**: `apps/api/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@
- import re
- 
- from loguru import logger
--from sqlalchemy import func, or_, select
-+from sqlalchemy import Select, or_, select, text
- from sqlalchemy.dialects.postgresql import insert
- from sqlalchemy.orm import Session, noload, sessionmaker
- 
-@@ -20,7 +20,6 @@
- from shared.models.database.lexicallease import LexicalLease
- from shared.services.retrieval.corpus_storage import CorpusStorage
- from shared.services.retrieval.demo_authorization import authorize_demo_transaction
--from shared.services.retrieval.lexical.cleanupbatch import CleanupBatch
- from shared.services.retrieval.lexical.coordination import LexicalCoordination
- from shared.services.retrieval.lexical.error import LexicalIndexError
- from shared.services.retrieval.lexical.input_retention import LexicalInputRetention
-@@ -29,80 +28,73 @@
- 
- _INPUT_PATTERN: re.Pattern[str] = re.compile(r"indexing-input/v1/([^/]{1,36})/([^/]{1,36})/[a-f0-9]{64}(?:-[a-f0-9]{32})?\.json\.zlib")
- _SCAN_INTERVAL: timedelta = timedelta(minutes=5)
--# A current published input stays needed until its document is archived, and
--# archival dispatches its own collection. The safety sweep only rechecks it daily.
-+# An input can become current between the operator's inspection and collection.
- _CURRENT_INPUT_RECHECK_INTERVAL: timedelta = timedelta(days=1)
- _ORPHAN_GRACE: timedelta = timedelta(seconds=7200)
--MAXIMUM_SCAN: int = 100
--_MAXIMUM_BATCH: int = 20
--_MAXIMUM_BYTES: int = 64 * 1024 * 1024
-+_MAXIMUM_SCAN: int = 100
- _CURSOR_KEY: str = "__indexing_input_cursor__"
-+_Revision = tuple[JobResult, Job, Document | DemoDocument | None]
- 
- 
- class LexicalInputCollector:
-     def __init__(self, *, sessionFactory: sessionmaker[Session] | None = None) -> None:
-         self.sessions: sessionmaker[Session] = sessionFactory or get_sync_session_factory()
-         self.bucket: str = LexicalInputStorage().bucket
- 
--    def run(self) -> int:
--        """List new bucket objects, then process one fair batch from each queue."""
--        try:
--            self.discover()
--        except Exception as error:
--            logger.warning("Indexing input inventory deferred: error_type={}", type(error).__name__)
--        completed: int = self.runBatch().succeeded
--        self._logBacklog()
--        return completed
--
--    def runBatch(self) -> CleanupBatch:
--        """Process one fair batch from each queue without listing the bucket; no age cutoff on eligibility."""
-+    def findCandidates(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
-+        """Inspect due revisions and inventoried orphans in one read-only snapshot."""
-+        assigned: list[str] = []
-+        orphans: list[str] = []
-         with self.sessions.begin() as db:
-+            db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"))
-             now: datetime = LexicalCoordination.getDatabaseTime(db)
--            results: list[JobResult] = list(db.scalars(select(JobResult).options(noload("*")).where(
--                JobResult.indexing_input_key.is_not(None), JobResult.indexing_input_gc_state != "deleted",
--                or_(JobResult.indexing_input_next_scan_at.is_(None), JobResult.indexing_input_next_scan_at <= now),
--            ).order_by(JobResult.indexing_input_next_scan_at.asc().nullsfirst(), JobResult.id)
--                .limit(_MAXIMUM_BATCH).with_for_update(of=JobResult, skip_locked=True)))
--            revisions: tuple[str, ...] = tuple(result.id for result in results)
--            for result in results:
--                result.indexing_input_next_scan_at = now + _SCAN_INTERVAL
--            objects: list[LexicalInputInventory] = list(db.scalars(select(LexicalInputInventory).where(
--                LexicalInputInventory.bucket == self.bucket,
--                LexicalInputInventory.state.in_(("observed", "deleting")),
--                LexicalInputInventory.nextScanAt <= now,
--            ).order_by(LexicalInputInventory.nextScanAt, LexicalInputInventory.id)
--                .limit(_MAXIMUM_BATCH).with_for_update(skip_locked=True)))
--            keys: tuple[tuple[str, int], ...] = tuple((item.objectKey, item.sizeBytes or 0) for item in objects)
--            for item in objects:
--                item.nextScanAt = now + _SCAN_INTERVAL
--        completed: int = 0
--        reclaimedBytes: int = 0
--        for revision in revisions:
--            with self.sessions.begin() as db:
--                source = db.execute(select(JobResult.indexing_input_key, JobResult.indexing_input_bytes)
--                    .where(JobResult.id == revision)).one_or_none()
--            if source is None or source[0] is None:
--                continue
--            try:
--                size: int = source[1] if source[1] is not None else (
--                    get_cached_storage_adapter().get_object_size(source[0], bucket=self.bucket) or 0)
--            except Exception as error:
--                self._recordFailure(source[0], revision, error)
--                continue
--            if reclaimedBytes and reclaimedBy
+@@ -8,7 +8,7 @@ dependencies = [
+     "fastapi==0.135.1",
+     "uvicorn==0.34.3",
+     "starlette==0.52.1",
+-    "sqlalchemy==2.0.42",
++    "sqlalchemy==2.0.58",
+     "alembic==1.13.1",
+     "redis==5.3.1",
+     "celery==5.5.3",
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance.py` (modified, +1/-23)
+**File**: `apps/api/tests/contract/test_api_pool_cancellation_contract.py` (added, +108/-0)
 ```diff
-@@ -34,7 +34,6 @@
- from shared.services.retrieval.lexical.cleanup import LexicalCleanup
- from shared.services.retrieval.lexical.cleanupbatch import CleanupBatch
- from shared.services.retrieval.lexical.copy_dispatch import LegacyCopyDispatch
--from shared.services.retrieval.lexical.input_collector import MAXIMUM_SCAN, LexicalInputCollector
- from shared.services.retrieval.lexical.coordination import LexicalCoordination
- from shared.services.retrieval.lexical.maintenance_signals import (
-     CLEAN_ARCHIVED_DOCUMENT_TASK, CLEAN_BUILD_TASK, CLEAN_FAILED_ATTEMPT_TASK, RESOLVE_INDEX_TASK,
-@@ -46,7 +45,6 @@
- from shared.services.retrieval.lexical.turnover import turnOverIndexes
- 
- MAINTAIN_TASK: Final[str] = "shared.services.retrieval.lexical.maintenance.maintainLexical"
--COLLECT_ORPHAN_INPUTS_TASK: Final[str] = "shared.services.retrieval.lexical.maintenance.collectOrphanInputs"
- # Matches the hourly beat_schedule slot in celery_app.py.
- _SWEEP_PERIOD_SECONDS: Final[int] = 3600
- # The sweep drains due work in bounded passes and stops well before the next slot.
-@@ -87,7 +85,6 @@ def sweepLexical() -> int:
-         completed += _runSafely("Index resolution",
-             lambda: LexicalIndexResolution(sessionFactory=sessions).resolveDue(deadline))
-         completed += _drain("Additive index", lambda: AdditiveCleanup(sessions).runBatch(), deadline)
--        completed += _drain("Indexing input", lambda: LexicalInputCollector(sessionFactory=sessions).runBatch(), deadline)
-         completed += _runSafely("Empty namespace", lambda: LexicalCleanup(sessionFactory=sessions).closeEmptyNamespaces())
-         completed += _runSafely("Index turnover", turnOverIndexes)
-     completed += _runSafely("Manifest", lambda: collectPublishedManifests(sessions))
-@@ -122,7 +119,7 @@ def cleanBuild(buildId: str, hop: int = 0) -> _Outcome:
- 
- @celery_app.task(name=CLEAN_ARCHIVED_DOCUMENT_TASK)
- def cleanArchivedDocument(documentId: str, hop: int = 0) -> _Outcome:
--    """Remove one archived document from its index, then release its input and empty namespace."""
-+    """Remove one archived document from its index and close an empty namespace."""
-     sessions: sessionmaker[Session] = get_sync_session_factory()
-     with sessions.begin() as db:
-         document: Document | None = db.get(Document, documentId)
-@@ -132,12 +129,8 @@ def cleanArchivedDocument(documentId: str, hop: int = 0) -> _Outcome:
-         if document.index_cleanup_after > now:
-             return _reschedule(CLEAN_ARCHIVED_DOCUMENT_TASK, documentId, document.index_cleanup_after - now, hop)
-         namespaceIndexId: str = LexicalScope(ownerId=document.user_id, namespace=document.namespace).fingerprint
--        revisionId: str | None = document.current_job_result_id
-     if not AdditiveCleanup(sessions).collectDocument(documentId):
-         return _reschedule(CLEAN_ARCHIVED_DOCUMENT_TASK, documentId, _CLAIM_LEASE, hop)
--    if revisionId is not None:
--        _runSafely("Indexing input", lambda: int(
--            LexicalInputCollector(sessionFactory=sessions).collectAssigned(revisionId)))
-     _runSafely("Empty namespace", lambda: int(
-         LexicalCleanup(sessionFactory=sessions).closeEmptyNamespace(namespaceIndexId)))
-     return "completed"
-@@ -167,21 +160,6 @@ def resolveIndex(registryId: str, hop: int = 0) -> _Outcome:
-     return LexicalIndexResolution().resolveDispatched(registryId, hop)
- 
- 
--@celery_app.task(name=COLLECT_ORPHAN_INPUTS_TASK)
--def collectOrphanInputs() -> int:
--    """Operator-run only: list the input bucket and delete unreferenced objects.
--
--    Not scheduled, because listing S3 is the one maintenance step with no committed
--    row to trigger it. Run it by hand when orphan inputs need reclaiming.
--    """
--    deadline: float = time.monotonic() + _SWEEP_BUDGET_SECONDS
--    collector: LexicalInputCollector = LexicalInputCollector()
--    # A short page is the end of the bucket; the cursor then restarts from the beginning.
--    while time.monotonic() < deadline and collector.discover(isImmediate=True) >= MAXIMUM_SCAN:
--        pass
--    return _drain("Indexing input", collector.runBatch, deadline)
--
--
- def _claimPendingBuilds(sessions: sessionmaker[Session],
-                         isNativeServing: bool) -> tuple[tuple[str, str, str], ...] | None:
-     """Claim one batch of due builds; None when the backend is not serving."""
-```
-
-**File**: `scripts/collect-indexing-inputs.py` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+"""Inspect or collect retained indexing inputs as an on-demand operation."""
+@@ -0,0 +1,108 @@
++"""Owned PostgreSQL checks for how the API pool treats cancelled database work.
 +
-+import argparse
-+import json
-+import sys
-+
-+
-+def run() -> int:
-+    parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__)
-+    modes: argparse._MutuallyExclusiveGroup = parser.add_mutually_exclusive_group()
-+    modes.add_argument("--dry-run", action="store_true", help="Count eligible inputs (default)")
-+    modes.add_argument("--apply", action="store_true", help="Recheck and delete eligible inputs")
-+    modes.add_argument("--discover", action="store_true", help="Refresh the S3 input inventory")
-+    options: argparse.Namespace = parser.parse_args()
-+
-+    try:
-+        from shared.services.retrieval.lexical.input_collector import LexicalInputCollector
-+        from shared.services.storage.object_inventory_page import ObjectInventoryPage
-+
-+        collector: LexicalInputCollector = LexicalInputCollector()
-+        if options.discover:
-+            listedObjects: int = 0
-+            while True:
-+                page: ObjectInventoryPage | None = collector.discover(isImmediate=True)
-+                if page is None:
-+                    raise RuntimeError("Input inventory cursor moved during discovery")
-+                listedObjects += len(page.objects)
-+                if page.nextCursor is None:
-+                    break
-+            print(json.dumps({"mode": "discover", "listed_objects": listedObjects}))
-+            return 0
-+
-+        assigned: tuple[str, ...]
-+        orphans: tuple[str, ...]
-+        assigned, orphans = collector.findCandidates()
-+        candidates: int = len(assigned) + len(orphans)
-+        report: dict[str, int | str] = {
-+            "mode": "apply" if options.apply else "dry-run",
-+            "candidates": candidates,
-+            "assigned_candidates": len(assigned),
-+            "orphan_candidates": len(orphans),
-+        }
-+        if not options.apply:
-+            print(json.dumps(report))
-+            return 0
-+
-+        collected: int = sum(collector.collectAssigned(revision) for revision in assigned)
-+        collected += sum(collector.collectOrphan(key) for key in orphans)
-+        report.update(collected=collected, not_collected=candidates - collected)
-+        print(json.dumps(report))
-+        return int(collected != candidates)
-+    except Exception as error:
-+        print(f"Indexing input maintenance failed: {type(error).__name__}", file=sys.stderr)
-+        return 1
-+
-+
-+if __name__ == "__main__":
-+    raise SystemExit(run())
-```
-
----
-
-### Incident Patch 2: `dbbe2f35` (2026-11-27)
-**Commit Message**: Merge branch 'main' into fix/wangbinqi/move-indexing-input-cleanup-to-ops
-
-**File**: `AGENTS.md` (modified, +6/-0)
-```diff
-@@ -604,6 +604,12 @@ after successful retrieval.
- Tracks per-chunk and per-document retrieval usage. `hit_count` and `last_hit_at`
- feed into `compute_importance_score()` for ranking boost.
- 
-+#### `retrieval_active_days`
-+
-+The UTC days each caller searched each namespace (explicit or automatic
-+retrieval, or a corpus tool call). Importance ages by these days, so documents
-+in a namespace nobody searches do not grow older.
-+
- #### `retrieval_runs` / `retrieval_steps`
- 
- Append-only agentic retrieval analytics. One `retrieval_runs` row per query,
-```
-
-**File**: `apps/api/alembic/versions/e71664cb1cee_add_retrieval_active_days.py` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+"""Record the UTC days each caller searched each namespace.
-+
-+Document importance ages by these days instead of calendar days, so documents
-+in a namespace nobody uses do not grow older. The backfill takes the days of
-+recorded retrieval runs. Days before those records, and days with only cache
-+hits or tool calls, are not restored; documents uploaded before then rank as
-+slightly fresher.
++A v2 retrieval request is cancelled when its client disconnects. The
++cancellation can reach SQLAlchemy while it is already closing a connection,
++and whatever that request left on the connection reaches the pool's reset.
 +"""
 +
 +from __future__ import annotations
 +
-+from collections.abc import Sequence
-+
-+import sqlalchemy as sa
-+from alembic import op
-+
-+revision: str = "e71664cb1cee"
-+down_revision: str | None = "809ee432a5f6"
-+branch_labels: Sequence[str] | None = None
-+depends_on: Sequence[str] | None = None
-+
-+
-+def upgrade() -> None:
-+    op.create_table(
-+        "retrieval_active_days",
-+        sa.Column("user_id", sa.Text(), primary_key=True),
-+        sa.Column("namespace", sa.String(255), primary_key=True),
-+        sa.Column("day", sa.Date(), primary_key=True),
-+    )
-+    # Run times are stored as naive UTC, so their date is the UTC day.
-+    op.execute(
-+        "INSERT INTO retrieval_active_days (user_id, namespace, day) "
-+        "SELECT DISTINCT user_id, namespace, created_at::date FROM retrieval_runs "
-+        "ON CONFLICT DO NOTHING"
-+    )
-+
-+
-+def downgrade() -> None:
-+    op.drop_table("retrieval_active_days")
-```
-
-**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +4/-1)
-```diff
-@@ -105,7 +105,10 @@ class RetrievalQueryRequest(BaseModel):
-             "Why the caller retrieved. explicit (default): a person or agent "
-             "asked, and the hits count toward document importance. automatic: "
-             "context the caller fetched on its own, such as per-turn recall; "
--            "hits are not recorded. Does not affect caching or result content."
-+            "hits are not recorded. Both make today an active day, by which "
-+            "the namespace's documents age. background: work the caller runs "
-+            "without a person or agent turn; neither is recorded. Does not "
-+            "affect caching or result content."
-         ),
-     )
- 
-```
-
-**File**: `apps/api/app/api/v2/routes/retrieval.py` (modified, +6/-1)
-```diff
-@@ -20,7 +20,10 @@
- from shared.models.schemas.llm_config import LLMConfig
- from shared.models.schemas.retrieval_namespace import normalize_retrieval_namespace
- from shared.services.retrieval.agent_tools import REGISTRY, ToolContext
--from shared.services.retrieval.stats.recorder import schedule_document_usage_update
-+from shared.services.retrieval.stats.recorder import (
-+    schedule_active_day_update,
-+    schedule_document_usage_update,
-+)
- from shared.services.retrieval.stats.service import record_document_usage
- 
- router = APIRouter(tags=["Retrieval"])
-@@ -118,6 +121,8 @@ async def invoke_retrieval_tool(
-     namespace = normalize_retrieval_namespace(
-         request.headers.get(KNOWHERE_NAMESPACE_HEADER)
-     )
-+    # A corpus tool call is an Agent working in the namespace, so the day is active.
-+    schedule_active_day_update(user_id=current_user.user_id, namespace=namespace)
-     result = await REGISTRY.dispatch(
-         payload.tool,
-         ToolContext(
-```
-
-**File**: `apps/api/tests/contract/test_retrieval_active_days_contract.py` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+"""Ranking importance ages a namespace's documents by its active days only."""
-+
-+from __future__ import annotations
-+
-+from collections.abc import Callable
-+from contextlib import AbstractAsyncContextManager
-+from datetime import date, datetime, timedelta, timezone
-+from uuid import uuid4
++import asyncio
++from importlib import import_module
++from types import ModuleType
++from typing import Any
 +
 +import pytest
-+from httpx import AsyncClient
-+
-+from shared.services.retrieval.search.ranking import load_importance_scores
-+from shared.services.retrieval.stats.active_days import record_active_day
-+from tests.contract.test_retrieval_classic_map_unit_contract import _USER_ID, _publish_document
-+from tests.support.contract_database import ContractDatabase
-+from tests.support.retrieval_snapshot_support import contract_db_session
-+
-+_TODAY: date = datetime.now(timezone.utc).date()
-+
-+
-+async def _publish_old_document(namespace: str, chunk_id: str) -> str:
-+    published = await _publish_document(
-+        namespace=namespace,
-+        source_file_name="aging.pdf",
-+        chunks=[
-+            {
-+                "chunk_id": chunk_id,
-+                "type": "text",
-+                "content": "aging evidence",
-+                "path": "aging.pdf/Root/body",
-+                "order": 1,
-+            }
-+        ],
-+    )
-+    document_id = published["document_id"]
-+    await ContractDatabase.execute(
-+        "UPDATE documents SET created_at = NOW() - interval '100 days' "
-+        "WHERE document_id = :document_id",
-+        {"document_id": document_id},
-+    )
-+    return document_id
-+
-+
-+async def _record_days(*, user_id: str, namespace: str, days: list[date]) -> None:
-+    async with contract_db_session() as db:
-+        for day in days:
-+            await record_active_day(db, user_id=user_id, namespace=namespace, day=day)
-+        await db.commit()
-+
-+
-+async def _importance(namespace: str, document_id: str, chunk_id: str) -> dict[str, float]:
-+    async with contract_db_session() as db:
-+        return await load_importance_scores(
-+            db,
-+            user_id=_USER_ID,
-+            namespace=namespace,
-+            rows=[{"document_id": document_id, "chunk_id": chunk_id}],
-+        )
-+
-+
-+async def test_documents_age_only_by_the_caller_s_active_days_in_the_namespace(
-+    developer_api_client_factory: Callable[[], AbstractAsyncContextManager[AsyncClient]],
-+) -> None:
-+    namespace = f"aging-{uuid4().hex[:8]}"
-+    chunk_id = f"{namespace}-body"
-+    async with developer_api_client_factory():
-+        document_id = await _publish_old_document(namespace, chunk_id)
-+
-+        # Nobody searched since the upload, so only today's search adds age.
-+        idle = await _importance(namespace, document_id, chunk_id)
-+        assert idle == {f"{document_id}:": pytest.approx(0.3 * 0.5 ** (1 / 30), abs=1e-3)}
-+
-+        past_days = [_TODAY - timedelta(days=offset) for offset in range(1, 30)]
-+        await _record_days(user_id=_USER_ID, namespace=namespace, days=past_days)
-+        await _record_days(user_id=_USER_ID, namespace=namespace, days=past_days[:1])
-+        await _record_days(user_id="someone-else", namespace=namespace, days=[_TODAY - timedelta(days=40)])
-+        await _record_days(user_id=_USER_ID, namespace=f"{namespace}-other", days=[_TODAY - timedelta(days=50)])
-+
-+        month = await _importance(namespace, document_id, chunk_id)
-+        assert month == {f"{document_id}:": pytest.approx(0.15, abs=1e-3)}
-+
-+        await ContractDatabase.execute(
-+            "INSERT INTO retrieval_hit_stats (id, user_id, namespace, hit_kind, document_id, "
-+            "chunk_id, hit_count, last_hit_at, created_at, updated_at) VALUES "
-+            "(:id, :user_id, :namespace, 'chunk', :document_id, :chunk_id, 1, "
-+            "NOW() - interval '200 days', NOW(), NOW())",
-+            {
-+                "id": f"rhs_{uuid4().hex[:12]}",
-+                "user_id": _USER_ID,
-+                "namespace": namespace,
-+                "document_id": document_id,
-+                "chunk_id": chunk_id,
-+            },
-+        )
-+        used = await _importance(namespace, document_id, chunk_id)
-+        assert used[f"{document_id}:{chunk_id}"] == pytest.approx(
-+            0.7 * (1 / 3) * 0.5 + 0.3 * 0.5, abs=1e-3
-+        )
-```
-
-**File**: `apps/api/tests/contract/test_retrieval_tools_invoke_contract.py` (modified, +17/-2)
-```diff
-@@ -42,7 +42,20 @@ async def override_db():
-     return app
- 
- 
--async def test_invoke_rejects_tools_outside_the_hipo_whitelist() -> None:
-+@pytest.fixture(autouse=True)
-+def active_days(monkeypatch: Any) -> list[dict[str, str]]:
-+    from app.api.v2.routes import retrieval as retrieval_routes
-+
-+    scheduled: list[dict[str, str]] = []
-+    monkeypatch.setattr(
-+        retrieval_routes, "schedule_active_day_update", lambda **day: scheduled.append(day)
-+    )
-+    return scheduled
-+
-+
-+async def test_invoke_rejects_tools_outside_the_hipo_whitelist(
-+    active_days: list[dict[str, str]],
-+) -> None:
-     transport = ASGITransport(app=_create_invoke_app())
-     async with AsyncClient(transport=transport, base_url="http://test") as client:
-         response = await client.post(
-@@ -52,10 +65,11 @@ async def test_invoke_rejects_tools_outside_the_hipo_whitelist() -> None:
- 
-     assert response.status_code == 400
-     assert response.json() == {"detail": "tool is not supported"}
-+    assert active_days == []
- 
- 
- async def test_invoke_dispatches_whitelisted_tool_with_namespace_header(
--    monkeypatch: Any,
-+    monkeypatch: Any, active_days: list[dict[str, str]]
- ) -> None:
-     from app.api.v2.routes import retrieval as retrieval_routes
- 
-@@ -112,6 +126,7 @@ async def fake_dispatch(name: str, ctx: object, args: dict[str, Any]) -> ToolRes
-             "items": [{"document_id": "doc-1", "chunk_id": None}],
-         },
-     }
-+    assert active_days == [{"user_id": "user_invoke", "namespace": "brain-ns"}]
- 
- 
- async def test_invoke_defaults_namespace_when_header_is_omitted(
-```
-
-**File**: `apps/api/tests/migrations/test_retrieval_active_days_backfill_contract.py` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+"""Real PostgreSQL contract for backfilling active days from retrieval runs."""
-+
-+from __future__ import annotations
-+
-+from datetime import date, datetime
-+from pathlib import Path
-+
-+from alembic import command
-+from alembic.config import Config
-+from sqlalchemy import inspect, text
-+from sqlalchemy.engine import Engine
-+
-+_ROOT: Path = Path(__file__).resolve().parents[4]
-+_PARENT_REVISION: str = "809ee432a5f6"
-+_REVISION: str = "e71664cb1cee"
-+
-+
-+def _build_config() -> Config:
-+    config: Config = Config(str(_ROOT / "apps/api/alembic.ini"))
-+    config.set_main_option("script_location", str(_ROOT / "apps/api/alembic"))
-+    return config
-+
-+
-+def _active_days(engine: Engine) -> set[tuple[str, str, date]]:
-+    with engine.connect() as connection:
-+        return {
-+            (row[0], row[1], row[2])
-+            for row in connection.execute(
-+                text("SELECT user_id, namespace, day FROM retrieval_active_days")
-+            )
-+        }
-+
-+
-+def test_should_backfill_one_active_day_per_caller_namespace_and_utc_day(
-+    alembic_engine: Engine,
-+) -> None:
-+    config: Config = _build_config()
-+    command.upgrade(config, _PARENT_REVISION)
-+    runs: list[tuple[str, str, datetime]] = [
-+        ("reader", "brain", datetime(2026, 11, 20, 0, 5)),
-+        ("reader", "brain", datetime(2026, 11, 20, 23, 55)),
-+        ("reader", "brain", datetime(2026, 11, 22, 8)),
-+        ("reader", "other", datetime(2026, 11, 20, 8)),
-+        ("writer", "brain", datetime(2026, 11, 21, 8)),
-+    ]
-+    with alembic_engine.begin() as connection:
-+        for index, (user_id, namespace, created_at) in enumerate(runs):
-+            connection.execute(
-+                text(
-+                    "INSERT INTO retrieval_runs (run_id, user_id, namespace, query, query_hash, "
-+                    "top_k, policy_name, agentic_enabled, cache_hit, result_count, latency_ms, "
-+                    "created_at) VALUES (:run_id, :user_id, :namespace, 'q', '', 10, "
-+                    "'rule_based_v1', false, false, 0, 0, :created_at)"
-+                ),
-+                {
-+                    "run_id": f"aret_{index}",
-+                    "user_id": user_id,
-+                    "namespace": namespace,
-+                    "created_at": created_at,
-+                },
-+            )
-+
-+    command.upgrade(config, _REVISION)
-+    assert _active_days(alembic_engine) == {
-+        ("reader", "brain", date(2026, 11, 20)),
-+        ("reader", "brain", date(2026, 11, 22)),
-+        ("reader", "other", date(2026, 11, 20)),
-+        ("writer", "brain", date(2026, 11, 21)),
-+    }
-+
-+    command.downgrade(config, _PARENT_REVISION)
-+    assert "retrieval_active_days" not in inspect(alembic_engine).get_table_names()
-```
-
-**File**: `apps/api/tests/unit/test_retrieval_purpose.py` (modified, +7/-2)
-```diff
-@@ -13,7 +13,12 @@
- @pytest.mark.asyncio
- @pytest.mark.parametrize(
-     ("body", "expected"),
--    [({}, "explicit"), ({"purpose": "explicit"}, "explicit"), ({"purpose": "automatic"}, "automatic")],
-+    [
-+        ({}, "explicit"),
-+        ({"purpose": "explicit"}, "explicit"),
-+        ({"purpose": "automatic"}, "automatic"),
-+        ({"purpose": "background"}, "background"),
-+    ],
- )
- async def test_purpose_reaches_retrieval(
-     monkeypatch: pytest.MonkeyPatch, body: dict[str, str], expected: str
-@@ -37,4 +42,4 @@ async def run(**keywords: Any) -> dict[str, Any]:
- 
- def test_unknown_purpose_is_rejected() -> None:
-     with pytest.raises(ValidationError):
--        retrieval.RetrievalQueryRequest(query="topic", purpose="background")
-+        retrieval.RetrievalQueryRequest(query="topic", purpose="scheduled")
-```
-
----
-
-### Incident Patch 3: `7036495c` (2026-11-27)
-**Commit Message**: Merge pull request #591 from Ontos-AI/fix/wangbinqi/prepare-neon-database-cutover
-
-Prepare database TLS and API timeouts for Neon
-
-**File**: `.github/workflows/build-images.yml` (modified, +6/-5)
-```diff
-@@ -37,6 +37,7 @@ env:
-   AWS_ECS_PROD_SECRETS_ARN: ${{ secrets.AWS_ECS_PROD_SECRETS_ARN }}
-   AWS_ECS_PROD_API_SERVICE_NAME: knowhere-api-prod
-   AWS_ECS_PROD_WORKER_SERVICE_NAME: knowhere-worker-prod
-+  PROD_DB_SSL_MODE: ${{ vars.PROD_DB_SSL_MODE || 'disable' }}
- 
- jobs:
-   build-and-publish:
-@@ -292,7 +293,7 @@ jobs:
-             -m alembic upgrade heads
- 
-   migrate-ecs-production:
--    name: Run production Aurora database migration
-+    name: Run production database migration
-     runs-on: ubuntu-latest
-     needs: build-and-publish
-     if: ${{ github.event_name == 'release' && github.event.action == 'published' }}
-@@ -327,7 +328,7 @@ jobs:
-           aws ecr get-login-password --region "${AWS_ECS_PROD_REGION}" \
-             | docker login --username AWS --password-stdin "${ECR_REGISTRY}"
- 
--      - name: Run migration against production Aurora
-+      - name: Run migration against the production database
-         env:
-           DATABASE_URL: ${{ secrets.PRODUCTION_MIGRATION_DATABASE_URL }}
-           # The image build metadata uses the short release label `prod`, but
-@@ -345,7 +346,7 @@ jobs:
-             --env S3_BUCKET_NAME \
-             --env TMP_PATH \
-             --env S3_TEMP_PATH \
--            --env DB_SSL_MODE=disable \
-+            --env "DB_SSL_MODE=${PROD_DB_SSL_MODE}" \
-             --env ENVIRONMENT \
-             --entrypoint python \
-             "${image_uri}" \
-@@ -843,7 +844,7 @@ jobs:
-             --env S3_BUCKET_NAME \
-             --env S3_TEMP_PATH \
-             --env TMP_PATH \
--            --env DB_SSL_MODE=disable \
-+            --env "DB_SSL_MODE=${PROD_DB_SSL_MODE}" \
-             --env ENVIRONMENT \
-             --entrypoint python \
-             "${API_IMAGE}" \
-@@ -871,7 +872,7 @@ jobs:
-           DEPLOYMENT_ENVIRONMENT: prod
-           RUNTIME_ENVIRONMENT: production
-           APP_ENV: production
--          DB_SSL_MODE: disable
-+          DB_SSL_MODE: ${{ env.PROD_DB_SSL_MODE }}
-           API_DB_POOL_SIZE: "50"
-           API_DB_MAX_OVERFLOW: "50"
-           WORKER_DB_SYNC_POOL_SIZE: "5"
-```
-
-**File**: `apps/api/tests/contract/test_statement_deadline_contract.py` (modified, +47/-2)
-```diff
-@@ -1,8 +1,9 @@
--"""Owned PostgreSQL checks for the worker's client-side statement deadline (green mode)."""
-+"""Owned PostgreSQL checks for API and worker database deadlines."""
- 
- from __future__ import annotations
- 
- from collections.abc import Callable, Iterator
-+from importlib import import_module
- import time
- from typing import Any
- 
-@@ -12,13 +13,57 @@
- from loguru import logger
- from psycopg2 import errors
- from sqlalchemy import create_engine, text
++from sqlalchemy import text
 +from sqlalchemy.engine import URL, make_url
-+from sqlalchemy.exc import DBAPIError
- 
- from shared.core.statement_deadline import StatementDeadline
--from shared.testing.contract_runtime import PostgreSQLProcess
++from sqlalchemy.util import greenlet_spawn
++
 +from shared.testing.contract_runtime import (
 +    PostgreSQLProcess,
 +    clear_application_modules,
 +    configure_contract_environment,
 +    get_contract_database_url,
 +)
- 
- Connect = Callable[[], Any]
- 
- 
-+@pytest.mark.asyncio
-+async def testApiTransactionTimeouts(
-+    monkeypatch: pytest.MonkeyPatch,
-+    postgresql_proc: PostgreSQLProcess,
-+) -> None:
++
++CANCELLATION_REPEATS: int = 20
++
++
++def loadApiDatabase(
++    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
++) -> ModuleType:
 +    configure_contract_environment(monkeypatch, postgresql_proc)
++    # Production runs the queue pool; the contract default of NullPool has no slots to leak.
++    monkeypatch.setenv("DB_USE_NULL_POOL", "false")
 +    url: URL = make_url(get_contract_database_url()).set(database="postgres")
 +    monkeypatch.setenv("DATABASE_URL", url.render_as_string(hide_password=False))
 +    clear_application_modules()
-+    database = import_module("shared.core.database")
++    return import_module("shared.core.database")
++
++
++@pytest.mark.asyncio
++async def test_repeated_cancellation_returns_the_connection(
++    monkeypatch: pytest.MonkeyPatch,
++    postgresql_proc: PostgreSQLProcess,
++) -> None:
++    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
++    pool: Any = database.engine.sync_engine.pool
++    isQueryRunning: asyncio.Event = asyncio.Event()
++
++    async def runSlowQuery() -> None:
++        async with database.AsyncSessionFactory() as session:
++            await session.scalar(text("SELECT 1"))
++            isQueryRunning.set()
++            await session.execute(text("SELECT pg_sleep(30)"))
++
 +    try:
-+        async with database.engine.connect() as connection:
-+            async with connection.begin():
-+                await connection.exec_driver_sql("SET statement_timeout = 0")
-+                await connection.exec_driver_sql("SET idle_in_transaction_session_timeout = 0")
++        query: asyncio.Task[None] = asyncio.create_task(runSlowQuery())
++        await asyncio.wait_for(isQueryRunning.wait(), timeout=10)
++        await asyncio.sleep(0.2)
++        # Nested task cancellation or an AnyIO cancel scope delivers the
++        # cancellation again while SQLAlchemy closes the invalidated connection.
++        for _ in range(CANCELLATION_REPEATS):
++            if query.done():
++                break
++            query.cancel()
++            await asyncio.sleep(0)
++        await asyncio.wait_for(asyncio.gather(query, return_exceptions=True), timeout=10)
 +
-+            async with connection.begin():
-+                await connection.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-+                assert await connection.scalar(text("SHOW transaction_isolation")) == "repeatable read"
-+                assert await connection.scalar(text("SHOW transaction_read_only")) == "on"
-+                assert await connection.scalar(text("SHOW statement_timeout")) == "30s"
-+                assert await connection.scalar(text("SHOW idle_in_transaction_session_timeout")) == "1min"
-+
-+        async with database.get_db_context_with_timeouts(120, 6) as session:
-+            await session.execute(text("SET statement_timeout = 0"))
-+            await session.commit()
-+            assert await session.scalar(text("SHOW statement_timeout")) == "120ms"
-+            with pytest.raises(DBAPIError) as error:
-+                await session.execute(text("SELECT pg_sleep(2)"))
-+            assert getattr(error.value.orig, "sqlstate", None) == "57014"
-+            await session.rollback()
-+            assert await session.scalar(text("SHOW statement_timeout")) == "120ms"
++        assert query.cancelled()
++        assert pool.checkedout() == 0
++        async with database.AsyncSessionFactory() as session:
 +            assert await session.scalar(text("SELECT 1")) == 1
 +    finally:
 +        await database.dispose_all_engines()
 +
 +
- @pytest.fixture
- def greenDatabase(postgresql_proc: PostgreSQLProcess) -> Iterator[tuple[Connect, str, list[str]]]:
-     url: str = (f"postgresql+psycopg2://{postgresql_proc.user}:{postgresql_proc.password or ''}"
++@pytest.mark.asyncio
++async def test_pool_reset_discards_stranded_writes(
++    monkeypatch: pytest.MonkeyPatch,
++    postgresql_proc: PostgreSQLProcess,
++) -> None:
++    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
++    pool: Any = database.engine.sync_engine.pool
++
++    def strandWrite() -> None:
++        # A connection released without its transaction being ended is reset by the pool.
++        pooledConnection: Any = pool.connect()
++        cursor: Any = pooledConnection.cursor()
++        cursor.execute("INSERT INTO pool_reset_probe (value) VALUES (1)")
++        cursor.close()
++        pooledConnection.close()
++
++    try:
++        async with database.engine.begin() as connection:
++            await connection.exec_driver_sql(
++                "CREATE TABLE IF NOT EXISTS pool_reset_probe (value integer NOT NULL)"
++            )
++            await connection.exec_driver_sql("TRUNCATE pool_reset_probe")
++
++        await greenlet_spawn(strandWrite)
++
++        async with database.engine.connect() as connection:
++            assert await connection.scalar(text("SELECT count(*) FROM pool_reset_probe")) == 0
++    finally:
++        async with database.engine.begin() as connection:
++            await connection.exec_driver_sql("DROP TABLE IF EXISTS pool_reset_probe")
++        await database.dispose_all_engines()
 ```
 
-**File**: `deploy/ecs/README.md` (modified, +7/-0)
+**File**: `packages/shared-python/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -75,6 +75,13 @@ additional GitHub Actions secrets:
- - `AWS_ECS_PROD_SECRETS_ARN`
- - `PRODUCTION_MIGRATION_DATABASE_URL` (direct migration-only database URL)
- 
-+The repository variable `PROD_DB_SSL_MODE` controls the production migration,
-+the lexical backend database check, and both ECS task definitions. The default
-+is `disable` for the current Aurora configuration. Set it to `require` when
-+switching production to Neon. At that point, use Neon pooler URLs for the API
-+and worker runtime secret and a direct Neon URL for
-+`PRODUCTION_MIGRATION_DATABASE_URL`.
-+
- Before publishing the production release, an operator must create and verify
- the production runtime secret, IAM roles, API and worker ECS services, API
- target group/listener rule, production ACM certificate attachment, and
+@@ -9,7 +9,7 @@ description = "Knowhere Shared Python Package - Core Infrastructure: Models, Con
+ requires-python = ">=3.11"
+ dependencies = [
+     # Database
+-    "sqlalchemy==2.0.42",
++    "sqlalchemy==2.0.58",
+     "sqlalchemy[asyncio]",
+     "asyncpg==0.31.0",
+     "psycopg2-binary==2.9.12",
 ```
 
-**File**: `packages/shared-python/shared/core/database.py` (modified, +29/-15)
+**File**: `packages/shared-python/shared/core/constants/processing.py` (modified, +4/-2)
 ```diff
-@@ -5,6 +5,7 @@
- from typing import Any, AsyncGenerator, Awaitable, Callable, TypeVar
+@@ -45,8 +45,10 @@ class ProcessingConstants:
+     DB_POOL_TIMEOUT = 30
+     # Pre-ping connections to ensure they are still valid.
+     DB_POOL_PRE_PING = True
+-    # Reset-on-return strategy for pooled connections.
+-    DB_POOL_RESET_ON_RETURN = "commit"
++    # Reset-on-return strategy for pooled connections. Sessions end their own
++    # transactions, so this only reaches a connection whose work was stranded,
++    # as by a cancelled request; rolling back keeps that half-done work out.
++    DB_POOL_RESET_ON_RETURN = "rollback"
+     # Maximum connection lifetime in seconds.
+     DB_MAX_CONNECTION_LIFETIME = 3600
  
- from sqlalchemy import event, text
-+from sqlalchemy.engine import Connection
- from sqlalchemy.ext.asyncio import (
-     AsyncEngine,
-     AsyncSession,
-@@ -24,6 +25,7 @@
- is_async_database_pool_disabled: bool = (
-     os.getenv("DB_USE_NULL_POOL", "false").lower() == "true"
- )
-+IDLE_TRANSACTION_TIMEOUT_MS: int = 60_000
- 
- 
- def _async_engine_options(
-@@ -40,7 +42,7 @@ def _async_engine_options(
-                 "application_name": "knowhere_api",
-                 "timezone": "UTC",
-                 "statement_timeout": str(statement_timeout_ms),
--                "idle_in_transaction_session_timeout": "60000",
-+                "idle_in_transaction_session_timeout": str(IDLE_TRANSACTION_TIMEOUT_MS),
-             },
-             "command_timeout": command_timeout_seconds,
-             **ssl_connect_args,
-@@ -60,15 +62,30 @@ def _async_engine_options(
-     return options
+```
+
+**File**: `packages/shared-python/shared/core/state_machine/service.py` (modified, +2/-1)
+```diff
+@@ -39,6 +39,7 @@
+ from shared.models.database.job_state_audit_log import JobStateAuditLog
+ from shared.services.redis import RedisServiceFactory
+ from shared.services.redis.key_builder import RedisKeyType, redis_key_builder
++from shared.utils.affected_rows import count_affected_rows
  
  
--engine_options: dict[str, Any] = _async_engine_options(
--    statement_timeout_ms=30000,
--    command_timeout_seconds=30,
--)
-+def _createApiEngine(
-+    *, statementTimeoutMs: int, commandTimeoutSeconds: int
-+) -> AsyncEngine:
-+    apiEngine: AsyncEngine = create_async_engine(
-+        settings.DATABASE_URL,
-+        **_async_engine_options(
-+            statement_timeout_ms=statementTimeoutMs,
-+            command_timeout_seconds=commandTimeoutSeconds,
-+        ),
-+    )
+ class AsyncStateMachineService:
+@@ -439,7 +440,7 @@ async def _cas_update_state(
+                 updated_at=utc_now_naive(),
+             )
+         )
+-        return result.rowcount > 0
++        return count_affected_rows(result) > 0
  
--engine = create_async_engine(
--    settings.DATABASE_URL,
--    **engine_options,
--)
-+    @event.listens_for(apiEngine.sync_engine, "begin")
-+    def applyTransactionTimeouts(connection: Connection) -> None:
-+        # Pooled PostgreSQL connections can ignore the driver's startup settings.
-+        # SET also leaves callers free to issue SET TRANSACTION before their first query.
-+        connection.exec_driver_sql(f"SET LOCAL statement_timeout = {statementTimeoutMs:d}")
-+        connection.exec_driver_sql(
-+            f"SET LOCAL idle_in_transaction_session_timeout = {IDLE_TRANSACTION_TIMEOUT_MS:d}"
-+        )
-+
-+    return apiEngine
-+
-+
-+engine: AsyncEngine = _createApiEngine(statementTimeoutMs=30_000, commandTimeoutSeconds=30)
- # Create the async session factory.
- AsyncSessionFactory = async_sessionmaker(
-     bind=engine,
-@@ -89,12 +106,9 @@ def _session_factory_for_timeouts(
-     factory = _timeout_session_factories.get(key)
-     if factory is not None:
-         return factory
--    extra_engine = create_async_engine(
--        settings.DATABASE_URL,
--        **_async_engine_options(
--            statement_timeout_ms=statement_timeout_ms,
--            command_timeout_seconds=command_timeout_seconds,
--        ),
-+    extra_engine: AsyncEngine = _createApiEngine(
-+        statementTimeoutMs=statement_timeout_ms,
-+        commandTimeoutSeconds=command_timeout_seconds,
-     )
-     factory = async_sessionmaker(bind=extra_engine, expire_on_commit=False)
-     _timeout_session_factories[key] = factory
+     async def _record_audit_log(
+         self,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #591** (2026-11-27): Prepare database TLS and API timeouts for Neon (@suguanYang)
-- **PR #590** (2026-11-27): chore: promote main to staging (active-day importance aging, lazy lexical maintenance) (@EricNGOntos)
-- **PR #589** (2026-11-27): Move S3 indexing input cleanup to an operator script (@suguanYang)
-- **PR #588** (2026-11-27): Age document importance by a namespace's active days (@EricNGOntos)
-- **PR #587** (2026-11-26): feat: bound each worker database statement on the client (@suguanYang)
-- **PR #586** (2026-11-26): fix: resolve uncertain lexical indexes automatically (@suguanYang)
+- **PR #611** (2026-12-06): Return cancelled database connections to the pool (@suguanYang)
+- **PR #610** (2026-12-04): Fix the execution-timeout test budget on slow runners (@EricNGOntos)
+- **PR #609** (2026-12-04): chore: promote main to staging (page screen gating, scan evidence in coarse profile, PDF CPU off event loop) (@EricNGOntos)
+- **PR #608** (closed): Time only the cancellation in the indexing execution-timeout test (@suguanYang)
+- **PR #607** (2026-12-04): Give the coarse profile scanning evidence and probe images in one pass (@EricNGOntos)
+- **PR #606** (2026-12-04): Keep PDF CPU work off the worker event loop (@suguanYang)
 
 ---
 
@@ -2043,32 +1334,36 @@ Prepare database TLS and API timeouts for Neon
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test_lexical_index_resolution_contract.py
+## X. Empirical Invariant Guard in api_key_repository.py
 
 **RULE**:
-When implementing operations in `apps/api/tests/contract/test_lexical_index_resolution_contract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/api/app/repositories/api_key_repository.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `53aeaf0b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e42c2153`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_lexical_index_resolution_contract.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/app/repositories/api_key_repository.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    for taskName in ("maintainLexical", "cleanBuild", "cleanArchivedDocument", "cleanFailedAttempt", "resolveIndex"):
+from shared.utils.affected_rows import count_affected_rows
+        return count_affected_rows(result) > 0
+        return count_affected_rows(result) > 0
+        return count_affected_rows(result) > 0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    for taskName in ("maintainLexical", "cleanBuild", "cleanArchivedDocument", "cleanFailedAttempt",
-            "collectOrphanInputs", "resolveIndex"):
+        return result.rowcount > 0
+        return result.rowcount > 0
+        return result.rowcount > 0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `53aeaf0b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e42c2153` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

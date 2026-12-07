@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T09:51:12.058Z",
+  "last_updated": "2026-12-07T10:14:22.276Z",
   "total_records": 3561,
   "domains": {
     "A": {
@@ -25242,8 +25242,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "894d3e383089484cc757961b965fefd3fd0abd0e8c8ec93dc60edcda6a440e62",
-      "created_at": "2026-12-06T00:14:09.736Z"
+      "content_hash": "300e63fc3223a9eba8e0f49d32dfd4bc476822ba186cfbf94498ffa8a1bd2cca",
+      "created_at": "2026-12-07T10:14:03.956Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25251,8 +25251,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "0b5a416ec3f44408c2944f8c7731a7917c137eaa2c1b5c4e1ab72841414decfd",
-      "created_at": "2026-12-06T00:14:25.146Z"
+      "content_hash": "b06acf7e5f4e400c273be2068de50780b95b4d26205d56fd6b45dc98cb87f42b",
+      "created_at": "2026-12-07T10:14:19.723Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -34691,8 +34691,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e7c7e5dfcefa671ea24e797e34c47bada8850be542db0b663cc68030400c045f",
-      "created_at": "2026-12-07T09:29:54.091Z"
+      "content_hash": "11673538f7922ed3c31a0d20c1faaf0ffdfedd5fc3eb9e05076b0d41bd5e1def",
+      "created_at": "2026-12-07T10:14:22.276Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -40326,8 +40326,8 @@
       "title": "Technical Construction Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-technical-construction-intelligence-ontos-ai-knowhere-core-inv.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "40fa13539fa37737218b0823268e3a134aac73dd09bf92d60831845e05365ea4",
-      "created_at": "2026-11-27T15:45:39.834Z"
+      "content_hash": "f31d1a7462438daa4837956bb77bc70ca34b5e76fdcca6ded14fe2524325f9a5",
+      "created_at": "2026-12-07T10:14:15.056Z"
     },
     "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -40335,8 +40335,8 @@
       "title": "Technical Construction Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-learnings-technical-construction-intelligence-ontos-ai-knowher.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "c4325310fe6d80a5ce8cb61ac418cfb76b1075b09b50140086165afe13c007d2",
-      "created_at": "2026-11-27T15:45:45.140Z"
+      "content_hash": "05e61d7dc49ede436adc396eea2983596d038da613be1ff09fb822ae8970fc68",
+      "created_at": "2026-12-07T10:14:20.813Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants",

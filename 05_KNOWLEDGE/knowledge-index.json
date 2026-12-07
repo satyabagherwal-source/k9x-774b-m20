@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T09:51:12.322Z",
+  "last_updated": "2026-12-07T10:14:22.748Z",
   "total_verified_learnings": 9247,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31852,
+  "total_items": 31857,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "264b1cf7703b3e1567dbc9cdc97c4b6d48a3d6c9528f5adf5f0394fa92a5480e",
+      "content_hash": "7025fc47adc7f8e91d4121da5e2aa97e5d3145bce3ad6bd68fc53254d3b0aa6a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:29:54.349Z"
+      "persisted_at": "2026-12-07T10:14:22.530Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "10cb292019f4e38bc91540ec96cf03630fd0c8bef274f4facd28d2de1ad77239",
+      "content_hash": "49dd0cdf2833a3993c09a13fca01851210205078565507b4d3671c1c056bcda2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:29:54.563Z"
+      "persisted_at": "2026-12-07T10:14:22.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -221621,8 +221621,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "7d1948db",
-      "content_hash": "073f7940000f8fc3e1cd44bc303cd5ab059d18a39cc49afafcdd9f40bd940fe0",
+      "source_version": "e42c2153",
+      "content_hash": "5db17d09063946ffe79ff04cbe7278e3d1b91cfa5ebe718b6511834f74c08653",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -221695,6 +221695,11 @@
           "number": 12376,
           "title": "Time the blocked native wait, not the whole run, in the execution-timeout test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12735,
+          "title": "Empirical Invariant Guard in api_key_repository.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221702,7 +221707,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:14:21.117Z",
+      "verified_at": "2026-12-07T10:14:14.191Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221756,10 +221761,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "7d1948db",
-      "content_hash": "0bd2f96f69f127472ec2a5e297820f67bfb9306434a822ed84597d83741adabf",
+      "source_version": "e42c2153",
+      "content_hash": "c01e85f07f9a18f0c3ec3003c8ab62f474906f49ec2c9d1ddb96016194683a6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:14:22.563Z"
+      "persisted_at": "2026-12-07T10:14:15.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -221793,9 +221798,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f73520736317829abe08233a18113f9169e666ac8eeae6d37f07bd67beb03f3",
+      "content_hash": "4de1e125bbdf88fd9da1a7a7676ff0a96f3afd9b9ed005e54bc65aaf920c29cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:14:28.952Z"
+      "persisted_at": "2026-12-07T10:14:21.054Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -238669,8 +238674,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "6586d515",
-      "content_hash": "916b772ca1ff3b136ec57f0ce0d3e4be8b31a7ca5e9572748a30579d7215ba3a",
+      "source_version": "99ec1465",
+      "content_hash": "763972f666189c33f1710345a677032aefd45c0d1bb32ea37c90a7bf9bd9fa35",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -238758,6 +238763,11 @@
           "number": 12496,
           "title": "linter/react/forward-ref-uses-ref): preserve syntax when adding ref or unwrappin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12734,
+          "title": "print a `prettier-ignore`d self-closing element as written w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238765,7 +238775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:14:08.813Z",
+      "verified_at": "2026-12-07T10:14:03.050Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238819,10 +238829,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "6586d515",
-      "content_hash": "5c939d8e2ccd0582013cfe757c23e34f3e614caa82cb21828f85644d052fc0b6",
+      "source_version": "99ec1465",
+      "content_hash": "f94f2642cc5c9688ca90cc49db24e9c638bbb829d3c93daeacdb17a020ff5918",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:14:09.996Z"
+      "persisted_at": "2026-12-07T10:14:04.214Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -239187,9 +239197,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "735e03ac777a824b876c2921dee41d7ce57ff228f9ecd9894950b34148a7ac70",
+      "content_hash": "155f726504ff12ad6bdb323f37e5421592dae3cce7cfe32c05bb3210ed61fb44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:14:25.408Z"
+      "persisted_at": "2026-12-07T10:14:19.969Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -267466,10 +267476,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "6586d515",
-      "content_hash": "894d3e383089484cc757961b965fefd3fd0abd0e8c8ec93dc60edcda6a440e62",
+      "source_version": "99ec1465",
+      "content_hash": "300e63fc3223a9eba8e0f49d32dfd4bc476822ba186cfbf94498ffa8a1bd2cca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:14:09.736Z"
+      "persisted_at": "2026-12-07T10:14:03.956Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -267479,9 +267489,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b5a416ec3f44408c2944f8c7731a7917c137eaa2c1b5c4e1ab72841414decfd",
+      "content_hash": "b06acf7e5f4e400c273be2068de50780b95b4d26205d56fd6b45dc98cb87f42b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:14:25.146Z"
+      "persisted_at": "2026-12-07T10:14:19.723Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -309173,9 +309183,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7c7e5dfcefa671ea24e797e34c47bada8850be542db0b663cc68030400c045f",
+      "content_hash": "11673538f7922ed3c31a0d20c1faaf0ffdfedd5fc3eb9e05076b0d41bd5e1def",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:29:54.091Z"
+      "persisted_at": "2026-12-07T10:14:22.276Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -331924,10 +331934,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-technical-construction-intelligence-ontos-ai-knowhere-core-inv.md",
       "title": "Technical Construction Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "7036495c",
-      "content_hash": "40fa13539fa37737218b0823268e3a134aac73dd09bf92d60831845e05365ea4",
+      "source_version": "e42c2153",
+      "content_hash": "f31d1a7462438daa4837956bb77bc70ca34b5e76fdcca6ded14fe2524325f9a5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T15:45:39.834Z"
+      "persisted_at": "2026-12-07T10:14:15.056Z"
     },
     "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -331937,9 +331947,9 @@
       "title": "Technical Construction Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4325310fe6d80a5ce8cb61ac418cfb76b1075b09b50140086165afe13c007d2",
+      "content_hash": "05e61d7dc49ede436adc396eea2983596d038da613be1ff09fb822ae8970fc68",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T15:45:45.140Z"
+      "persisted_at": "2026-12-07T10:14:20.813Z"
     },
     "rule-9889": {
       "learning_id": "rule-9889",
@@ -441444,13 +441454,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KAST-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5HKZ-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fd9270be981025f07a00cc68488b18242d8c7949142bdabb26c5becc0a36713",
+      "content_hash": "97d56d06ce04cd021a49862f572ba648be2bb82228913537085d9f8110f7a67d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:29:53.838Z"
+      "persisted_at": "2026-12-07T10:14:22.020Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -442634,6 +442644,70 @@
       "content_hash": "74c1f0be1e5aafebefc6ff74dd729af6c7f968a4e9df9d0b3a11115595281432",
       "domain_letter": "I",
       "persisted_at": "2026-12-07T09:51:10.645Z"
+    },
+    "rule-12734": {
+      "learning_id": "rule-12734",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12734,
+      "title": "print a `prettier-ignore`d self-closing element as written w",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "99ec1465",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T10:14:03.051Z"
+    },
+    "candidate_directive-print-a-prettier-ignore-d-self-closing-element-as-written-w": {
+      "item_id": "candidate_directive-print-a-prettier-ignore-d-self-closing-element-as-written-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-53EY-print-a-prettier-ignore-d-self-closing-element-as-written-w.md",
+      "title": "print a `prettier-ignore`d self-closing element as written w",
+      "repository": "oxc-project/oxc",
+      "source_version": "99ec1465",
+      "content_hash": "90d941ac974f0571327e330b5f1464073ddd099b0e58149e8c7a8327242a1a35",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T10:14:03.662Z"
+    },
+    "rule-12735": {
+      "learning_id": "rule-12735",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12735,
+      "title": "Empirical Invariant Guard in api_key_repository.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "e42c2153",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T10:14:14.191Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-api_key_repository-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-api_key_repository-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5GFU-empirical-invariant-guard-in-api_key_repository-py.md",
+      "title": "Empirical Invariant Guard in api_key_repository.py",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0014da97a81c0bd5278eb22381180f96a19561844e05027768122bdc5f2e42e1",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T10:14:20.539Z"
+    },
+    "candidate_directive-formatter_htmlish-print-a-prettier-ignore-d-self-closing-element-as-written-w": {
+      "item_id": "candidate_directive-formatter_htmlish-print-a-prettier-ignore-d-self-closing-element-as-written-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5FLO-formatter_htmlish-print-a-prettier-ignore-d-self-closing-element-as-written-w.md",
+      "title": "formatter_htmlish): print a `prettier-ignore`d self-closing element as written w",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79490989c6e5aa717c9f0de9a65261329cd1c32a744a753cf1f69fe0f6c20ec5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T10:14:19.457Z"
     }
   },
   "ai-builder-brain": {

@@ -16840,3 +16840,5 @@
 | `CYCLE-20261207-K52E` | `2026-12-07T09:29:46.406Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12731` | Yes (`0a08e2e1...`) |
 | `CYCLE-20261207-BDWU` | `2026-12-07T09:50:57.582Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12732` | Yes (`72732998...`) |
 | `CYCLE-20261207-BJGT` | `2026-12-07T09:51:04.781Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12733` | Yes (`de5c61cd...`) |
+| `CYCLE-20261207-5369` | `2026-12-07T10:14:03.345Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12734` | Yes (`763972f6...`) |
+| `CYCLE-20261207-5BS2` | `2026-12-07T10:14:14.498Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12735` | Yes (`5db17d09...`) |

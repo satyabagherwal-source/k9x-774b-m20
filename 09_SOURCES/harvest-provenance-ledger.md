@@ -16873,3 +16873,5 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `28d25ca9` | Multi-dimensional audit evidence | 2026-12-07T09:29:46.411Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `e6593f93` | Multi-dimensional audit evidence | 2026-12-07T09:50:57.588Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `2782fe17` | Multi-dimensional audit evidence | 2026-12-07T09:51:04.787Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `99ec1465` | Multi-dimensional audit evidence | 2026-12-07T10:14:03.351Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `e42c2153` | Multi-dimensional audit evidence | 2026-12-07T10:14:14.503Z |

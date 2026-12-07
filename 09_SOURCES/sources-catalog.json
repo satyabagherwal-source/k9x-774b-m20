@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "7d1948db",
+    "sourceVersion": "e42c2153",
     "license": "Apache-2.0",
-    "contentHash": "073f7940000f8fc3e1cd44bc303cd5ab059d18a39cc49afafcdd9f40bd940fe0",
-    "lastHarvestedAt": "2026-12-05T07:14:21.493Z",
+    "contentHash": "5db17d09063946ffe79ff04cbe7278e3d1b91cfa5ebe718b6511834f74c08653",
+    "lastHarvestedAt": "2026-12-07T10:14:14.503Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "6586d515",
+    "sourceVersion": "99ec1465",
     "license": "MIT",
-    "contentHash": "916b772ca1ff3b136ec57f0ce0d3e4be8b31a7ca5e9572748a30579d7215ba3a",
-    "lastHarvestedAt": "2026-12-06T00:14:09.135Z",
+    "contentHash": "763972f666189c33f1710345a677032aefd45c0d1bb32ea37c90a7bf9bd9fa35",
+    "lastHarvestedAt": "2026-12-07T10:14:03.351Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {

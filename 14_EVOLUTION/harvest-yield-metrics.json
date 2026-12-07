@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T09:51:04.793Z",
-  "total_cycles_completed": 15915,
-  "total_learnings_persisted": 15915,
-  "total_rules_promoted": 13785,
+  "last_updated": "2026-12-07T10:14:14.509Z",
+  "total_cycles_completed": 15917,
+  "total_learnings_persisted": 15917,
+  "total_rules_promoted": 13787,
   "history": [
-    {
-      "timestamp": "2026-12-06T05:15:19.862Z",
-      "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T05:15:28.795Z",
-      "repository": "jithin-sabu/purge-app",
-      "learningId": "learn-github-jithin-sabu-purge-app",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T05:24:16.194Z",
       "repository": "microsoft/FrogNano-4B-2609",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T09:51:04.793Z",
       "repository": "biomejs/biome",
       "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T10:14:03.357Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T10:14:14.509Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

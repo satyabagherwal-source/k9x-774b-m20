@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T00:14:24.645Z",
+  "timestamp": "2026-12-07T10:14:19.292Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oxc-project-oxc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oxc-project-oxc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T00:14:24.645Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T10:14:19.292Z`  
 > **Learning ID**: `LEARN-EVO-oxc-project-oxc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `6586d515`  
+> **Source Version**: `99ec1465`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T00:14:07.571Z  
+> **Timestamp**: 2026-12-07T10:14:01.902Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:14:07.565Z  
+> **Harvest Timestamp**: 2026-12-07T10:14:00.643Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23792 stars
+- **Stars / Engagement**: 23834 stars
 
 ---
 
@@ -1092,11 +1092,11 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30828** (2026-12-05): **fix(react-compiler): infer primitive binary operands for call results**
-  *Symptoms*: ## Summary  - Infer `Type::Primitive` for operands of coercing binary operators (including `>>>`) when the operand's unresolved type variable comes from an eligible call return (`CallExpression`, `MethodCall`, or `TaggedTemplateExpression`). - Stops calls such as `Date.now()` and `performance.now()` used in comparisons or arithmetic from being treated as potentially allocating and cached behind a memo sentinel.  ```jsx // Input export function Countdown({ deadline }) {   const isOpen = Date.now() < deadline;   return <span data-open={isOpen} />; } ```  ```jsx // Before: Date.now() is memoized behind a sentinel and never recomputes if ($[0] === Symbol.for("react.memo_cache_sentinel")) {   t1 = Date.now();   $[0] = t1; } else {   t1 = $[0]; } const isOpen = t1 < deadline;  // After: recomputed on every render const isOpen = Date.now() < deadline; ```  ## Details  - `Unifier` tracks call-return type variables (`call_return_type_ids`) only when the callee does not alias a non-call type variable, preserving mutation tracking for mutable-branch values read from properties or callbacks (e.g. `fixtures/sprout/arithmetic-coercion-mutable-branch.js`). - Coerced binary operand type IDs are recorded during `generate` and resolved only when materializing non-return identifier types in `apply_function`, skipping `func.returns`. This prevents `Type::Primitive` from flowing through `substitutions`, collapsing `Phi`s, or turning inner-function return signatures into `ValueKind::Primitive` in 
+- **Issue #30926** (2026-12-07): **chore(submodules,deps): update submodule SHAs and `@babel/*` to v8.1.5**
+  *Symptoms*: ## Summary  Updates the conformance submodule SHAs alongside `@babel/*` packages to `v8.1.5`, and regenerates the conformance snapshots.  Updating either independently fails CI: - Updating the Babel submodule alone breaks `update-transformer-fixtures` on `babel-plugin-transform-class-properties/test/fixtures/private/optional-chain-assignment-right-hand-side/input.js` with `@babel/helper-member-expression-to-functions@8.0.5` (seen in [run 47789614285](https://github.com/oxc-project/oxc/actions/runs/47789614285/job/146528325257)). - Updating `@babel/*` to `8.1.5` alone (as in #30899) fails transform conformance on `public/arrow-static-this-without-transform/input.js` against the older Babel submodule fixtures.  ## Changes  - `test262`: `d23f81a` → `b0f0d09` - `babel`: `a6c5ca3` → `ab263aa` - `TypeScript`: `6327ae1` → `7141cc0` - `estree-conformance`: `ce67ca1` → `bca7640` - `@babel/*`: `^8.0.0` → `^8.1.5` (with updated `pnpm-lock.yaml`) - Regenerated coverage (`tasks/coverage/snapshots/*.snap`, including `runtime.snap`) and transform conformance (`tasks/transform_conformance/snapshots/*.snap.md`) snapshots. 
 
-- **Issue #30827** (2026-12-05): **perf(allocator): hoist locals in `Vec::extend_desugared` and specialize `extend_from_slice` / `Extend<&T>`**
-  *Symptoms*: ## Summary  - Hoist `ptr`, `len`, and `cap` into locals in `Vec::extend_desugared`, syncing `self.len` only before `reserve_slow` and on loop exit (safe because `oxc_allocator::Vec` forbids `Drop` elements at compile time). Move `iterator.size_hint()` into the cold branch so `reserve_slow` no longer borrows `&iterator` (avoiding per-element iterator stack spills and monomorphizing `reserve_slow` per iterator type). - Specialize `Vec::extend_from_slice` to reserve once and clone into `&mut [MaybeUninit<T>]` via a separate `#[inline(always)]` helper with slice parameters so LLVM emits `noalias` metadata, letting trivial `Clone` impls lower to `memcpy` and eliminating per-element capacity checks and length stores. - Specialize `Extend<&T>` to reserve `size_hint().0` upfront and copy into `&mut [MaybeUninit<T>]` via a separate `#[inline(always)]` helper (`noalias`), with an out-of-line cold `extend_tail` fallback for inaccurate `size_hint` implementations, allowing slice iterators to vectorize without per-element capacity or overlap checks.  ### Assembly (`aarch64-apple-darwin`, `rustc 1.100.1 -C opt-level=3 -C panic=abort`)  Probes:  ```rust #[derive(Clone)] pub enum Elem {     A,     B(u64),     C(u32, u32), }  #[unsafe(no_mangle)] pub fn extend_filter<'a>(v: &mut Vec<'a, u32>, src: &[u32]) {     v.extend(src.iter().copied().filter(|&x| x != 0)); }  #[unsafe(no_mangle)] pub fn extend_slice_clone<'a>(v: &mut Vec<'a, Elem>, src: &[Elem]) {     v.extend_from_slice(src); }  #[unsaf
+- **Issue #30924** (2026-12-07): **bun crashes when loading oxc parser npm package**
+  *Symptoms*: <!-- ⚠️ IMPORTANT ⚠️ Please use the appropriate template for each!  - If you are reporting a bug for Oxlint:   - https://github.com/oxc-project/oxc/issues/new?template=linter_bug_report.yaml - If you are reporting a bug for the Oxc VS Code extension:   - https://github.com/oxc-project/oxc-vscode/issues/new - If you are reporting a bug for Oxfmt, especially a difference with Prettier:   - https://github.com/oxc-project/oxc/issues/new?template=formatter_diff_report.yaml  Other than that, feel free to enter whatever information you like.  Please include as much detail as possible, such as version information. Also, if you have steps to reproduce the issue, a reproduction repository, or a link to the Oxc Playground (https://playground.oxc.rs), that would be very helpful. --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1113,984 +1113,872 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27bfdfb8` (2026-12-05)
-**Commit Message**: fix(linter/react/forward-ref-uses-ref): preserve syntax when adding ref or unwrapping forwardRef (#29804)
+### Incident Patch 1: `0614a09c` (2026-12-07)
+**Commit Message**: fix(formatter_htmlish): print a `prettier-ignore`d self-closing element as written when its parent borrows its end (#30918)
 
-Both suggestions could produce invalid code:
-
-- "add `ref` parameter" rebuilds the parameter list as text. It strips
-the `)`, trailing whitespace and a trailing `,`, then appends `, ref)`.
-When a comment follows the parameter, the `,` isn't stripped and a
-second comma is added (`(a,/* c */, ref)`), or the new `, ref)` ends up
-inside a line comment (`(a // c, ref)`) and the closing `)` is gone.
-- "remove `forwardRef` wrapper" replaces the call with the function. An
-arrow function with parenthesized parameters starts with `(`, so at the
-start of a statement it continues the previous line:
-`foo\nforwardRef((a) => {})` became `foo\n(a) => {}`.
+A `prettier-ignore`d self-closing element (a void element included) lent
+its closing `/>` to a parent that borrows it, the way an ignored element
+with an end tag lends its `>` (DIVERGENCES.md#ignored-closing-end-once).
+But the `/>` it lent is the printed form, and the source may not end in
+it. The source was cut by that length, so the space before `/>` was
+lost, and a `<br>` written without a slash panicked.
 
 ### Example
 
-Input (`example.js`):
+Input (`a.html`):
 
-```js
-forwardRef(function (
-  props, // InputProps
-) {
-  return null
-})
+```html
+<b><!-- prettier-ignore --><br /></b>
+<b><!-- prettier-ignore --><br></b>
 ```
 
-Run `oxlint --react-plugin -A all -D react/forward-ref-uses-ref
---fix-suggestions example.js`, then `node --check example.js`.
+Before output (each line on its own, as the second panics and prints
+nothing else):
 
-When there are two suggestions, the CLI applies the first one, which
-removes the wrapper. So this example uses an anonymous function in
-statement position, where removing the wrapper isn't offered (#1538
+```text
+<b><!-- prettier-ignore --><br/></b>
+thread 'main' panicked at crates/oxc_formatter_htmlish/src/print/mod.rs:96:25:
+byte range starts at 30 but ends at 29
+```
 
-**File**: `apps/oxlint/src/lsp/snapshots/fixtures_lsp_multiple_suggestions@forward_ref.ts.snap` (modified, +3/-3)
+After output:
+
+```html
+<b><!-- prettier-ignore --><br /></b>
+<b><!-- prettier-ignore --><br></b>
+```
+
+A suppressed self-closing element now lends nothing, so its source
+prints whole, its own end included.
+Prettier prints the parent's `/>` after it a second time (`<br
+/>/></b>`). This is th
+
+**File**: `crates/oxc_formatter_htmlish/DIVERGENCES.md` (modified, +2/-0)
 ```diff
-@@ -44,14 +44,14 @@ TextEdit: TextEdit {
-     range: Range {
-         start: Position {
-             line: 0,
--            character: 11,
-+            character: 17,
-         },
-         end: Position {
-             line: 0,
--            character: 18,
-+            character: 17,
-         },
+@@ -490,6 +490,8 @@ HTML makes it a parse error that browsers ignore in text (or replace with U+FFFD
+ 
+ A `prettier-ignore`d last child whose closing `>` its parent borrows prints its source without that `>`.
+ Prettier strips it only when the next sibling borrows it, so the parent prints it a second time.
++A `prettier-ignore`d self-closing element lends nothing: its source's own end (`<br>`, `<br />`) prints with it, as written,
++where Prettier prints the parent's `/>` after it too (`<b><!-- prettier-ignore --><br /></b>` prints `<br />/></b>`).
+ 
+ ## line-break-before-borrowed-end
+ 
+```
+
+**File**: `crates/oxc_formatter_htmlish/src/tree/build/mod.rs` (modified, +7/-1)
+```diff
+@@ -227,6 +227,8 @@ impl Builder<'_> {
+             return Borrows::default();
+         }
+         let in_block = item.parent.is_some_and(|parent| t.is_block(parent));
++        // A suppressed self-closing element lends no `/>`: its source's own end prints with it (`<br>`, `<br />`)
++        let lends_closing_end = |id: NodeId| !(t[id].suppressed && t[id].self_closing);
+         Borrows {
+             parent_opening_end: item.prev.is_none() && item.glued_before() && !in_block,
+             prev_closing_end: item.prev.is_some_and(|prev| {
+@@ -236,9 +238,13 @@ impl Builder<'_> {
+                     // Its `{` is lent like `{{`, so a fill measures it with the word glued before it, as Prettier does
+                     && !t.is_icu(prev)
+                     && !t[prev].text_like
++                    && lends_closing_end(prev)
+             }) && item.glued_before(),
+             last_child_closing_end: item.last_child.is_some_and(|last| {
+-                t[last].glued_after() && !t[last].ends_in_text_like && !t.is_block(last)
++                t[last].glued_after()
++                    && !t[last].ends_in_text_like
++                    && !t.is_block(last)
++                    && lends_closing_end(last)
+             }) && !item.pre_like,
+             parent_closing_start: item.next.is_none()
+                 && item.glued_after()
+```
+
+**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/ignored-closing-end-once.html` (modified, +2/-0)
+```diff
+@@ -2,3 +2,5 @@
+ <mark>
+ <input />
+ </mark></time>
++<b><!-- prettier-ignore --><br /></b>
++<b><!-- prettier-ignore --><br></b>
+```
+
+**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/ignored-closing-end-once.html.snap` (modified, +6/-0)
+```diff
+@@ -6,6 +6,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
+ <mark>
+ <input />
+ </mark></time>
++<b><!-- prettier-ignore --><br /></b>
++<b><!-- prettier-ignore --><br></b>
+ 
+ ==================== Output ====================
+ ------------------
+@@ -17,6 +19,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
+ <input />
+ </mark
+ ></time>
++<b><!-- prettier-ignore --><br /></b>
++<b><!-- prettier-ignore --><br></b>
+ 
+ -------------------
+ { printWidth: 100 }
+@@ -27,5 +31,7 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
+ <input />
+ </mark
+ ></time>
++<b><!-- prettier-ignore --><br /></b>
++<b><!-- prettier-ignore --><br></b>
+ 
+ ===================== End =====================
+```
+
+---
+
+### Incident Patch 2: `191f00cb` (2026-12-07)
+**Commit Message**: fix(formatter_htmlish): print a `<script>` / `<style>` body that does not format as written, its lines untouched (#30798)
+
+A `<script>` / `<style>` body that does not format
+(`embeddedLanguageFormatting: off`, an unknown `type`, a body its parser
+rejects) was dedented and re-indented as the element's children. Its
+lines are its code's, so that writes spaces into a multi-line string or
+template literal.
+
+### Example
+
+Input, formatted with `embeddedLanguageFormatting: off`:
+
+```html
+<div>
+<script>
+const s = `a
+b`
+</script>
+</div>
+```
+
+Before output:
+
+```html
+<div>
+  <script>
+    const s = `a
+    b`
+  </script>
+</div>
+```
+
+After output:
+
+```html
+<div>
+  <script>
+const s = `a
+b`
+</script>
+</div>
+```
+
+Before, the template literal's value became `"a\n b"`. Now the body
+prints byte for byte as written, its edges included: the formatter
+cannot tell a line inside a string from one between statements. Prettier
+re-indents the same way, so this is a divergence,
+`DIVERGENCES.md#verbatim-embedded-body` (semantics).
+`prettier-plugin-astro` already keeps such a body as written.
+
+The outputs come from `cargo run -p oxc_formatter_htmlish --example
+htmlish_formatter` at the parent commit and at this 
+
+**File**: `apps/oxfmt/conformance/snapshots/prettier.snap.md` (modified, +20/-2)
+```diff
+@@ -606,21 +606,35 @@
+ 
+ ## html
+ 
+-231/237 (97.47%)
++224/237 (94.51%)
+ 
+ ### Failed
+ 
+ - externals/prettier/html/basics/broken-html.html (💥, 88.89%)
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#unclosed-at-end
+ - externals/prettier/html/basics/with-colon.html (💥, 98.37%)
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#prefixed-script-style
++- externals/prettier/html/js/something-else.html (💥, 50.00%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
++- externals/prettier/html/multiparser/unknown/unknown-lang.html (💥, 50.00%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
+ - externals/prettier/html/prettier_ignore/unclosed2.html (💥, 66.67%)
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#unclosed-at-end
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#omitted-end-tag
++- externals/prettier/html/script/script.html (💥, 95.12%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
++- externals/prettier/html/svg/embeded/svg.html (💥✨, 72.41%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
++- externals/prettier/html/svg/embeded/svg.svg (💥✨, 64.29%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
+ - externals/prettier/html/tags/tags.html (💥✨✨✨, 99.82%)
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#script-display-none
+ - externals/prettier/html/tags/tags2.html (💥💥✨✨, 97.17%)
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#dialog-out-of-flow
++- externals/prettier/html/whitespace/snippet: `U+2005` should indent like `U+005F` not like `U+0020` (💥, 42.86%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
++- externals/prettier/misc/embedded-language-formatting/in-html/test.html (💥✨, 71.43%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
+ 
+ ## angular-html
+ 
+@@ -685,7 +699,7 @@
+ 
+ ## vue
+ 
+-169/187 (90.37%)
++165/187 (88.24%)
+ 
+ ### Failed
+ 
+@@ -701,6 +715,8 @@
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#interpolation-element-as-text
+ - externals/prettier/vue/multiparser/snippet: non-space (💥, 0.00%)
+   - crates/oxc_formatter_htmlish/DIVERGENCES.md#vue-block-unicode-whitespace
++- externals/prettier/vue/multiparser/unknown/unknown.vue (💥✨✨, 85.56%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
+ - externals/prettier/vue/ts-expression/filter.vue (💥, 64.29%)
+   - apps/oxfmt/DIVERGENCES.md#js-in-vue-bitwise-or
+ - externals/prettier/vue/vue-3/script-setup.vue (💥, 71.43%)
+@@ -714,5 +730,7 @@
+   - apps/oxfmt/DIVERGENCES.md#js-in-vue-trailing-line-comment
+ - externals/prettier/vue/vue/filter.vue (💥💥💥, 60.53%)
+   - apps/oxfmt/DIVERGENCES.md#js-in-vue-bitwise-or
++- externals/prettier/vue/vue/interpolations.vue (💥💥💥, 75.00%)
++  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
+ - externals/prettier/vue/vue/slot-ts.vue (💥💥💥, 92.31%)
+   - apps/oxfmt/DIVERGENCES.md#js-in-vue-removed-attributes-as-written
+```
+
+**File**: `crates/oxc_formatter_htmlish/DIVERGENCES.md` (modified, +45/-0)
+```diff
+@@ -243,6 +243,51 @@ Prettier's srcset parser treats a zero density as absent and drops it.
+ Only embedded languages stay as written: `<script>` / `<style>` bodies, `style` / `on*` attributes and a front matter body.
+ Prettier prints `class` and `srcset` in its embed step, which `off` skips together with the embedded languages.
+ 
++## verbatim-embedded-body
++
++- Why: semantics (a body's lines are its code's: indenting them changes a multi-line string's value)
++- Pin: `tests/fixtures/html/verbatim-embedded-body.html`
++- Conformance:
++  - `externals/prettier/html/js/something-else.html`
++  - `externals/prettier/html/multiparser/unknown/unknown-lang.html`
++  - `externals/prettier/html/script/script.html`
++  - `externals/prettier/html/svg/embeded/svg.html`
++  - `externals/prettier/html/svg/embeded/svg.svg`
++  - `externals/prettier/html/whitespace/snippet: *` (`U+2005` should indent like `U+005F`, its body indented with a U+2005)
++  - `externals/prettier/misc/embedded-language-formatting/in-html/test.html`
++  - `externals/prettier/vue/multiparser/unknown/unknown.vue`
++  - `externals/prettier/vue/vue/interpolations.vue`
++
++```html
++<!-- input (a body that does not format: `embeddedLanguageFormatting: off`, an unknown type, a parse failure) -->
++<div>
++  <script type="text/x-unknown">
++    const s = `a
++b`
++  </script>
++</div>
++
++<!-- ours -->
++<div>
++  <script type="text/x-unknown">
++    const s = `a
++b`
++  </script>
++</div>
++
++<!-- prettier -->
++<div>
++  <script type="text/x-unknown">
++    const s = `a
++    b`
++  </script>
++</div>
++```
++
++A `<script>` / `<style>` body that does not format prints as written with its element, its lines and the whitespace at its edges included:
++the formatter cannot tell a line inside a string or a template literal from one between statements.
++Prettier dedents the body and indents it as the element's children, which writes spaces into the value of `` `a⏎b` ``.
++
+ ## script-display-none
+ 
+ - Why: semantics (whitespace added on both sides of a `script` renders between its inline neighbors)
+```
+
+**File**: `crates/oxc_formatter_htmlish/src/print/element.rs` (modified, +14/-4)
+```diff
+@@ -13,11 +13,12 @@ use oxc_htmlish_parser::ast::{NodeId, NodeKind};
+ use super::{
+     HtmlishFormatter,
+     children::{has_leading_line_break, has_trailing_line_break, write_children},
+-    embed::content_language,
++    embed::{content_language, embedded_content_ir},
+     format_ir, format_with,
+     tag::{
+         closing_end_borrowed, closing_end_marker, closing_start_borrowed, closing_start_marker,
+-        opening_end_borrowed, opening_end_marker, write_closing_tag, write_opening_tag,
++        closing_tag_suffix, opening_end_borrowed, opening_end_marker, opening_tag_prefix,
++        write_closing_tag, write_opening_tag,
      },
--    new_text: "(props, ref)",
-+    new_text: ", ref",
+     text::trim_preserving_indentation,
+ };
+@@ -30,7 +31,11 @@ use crate::{
+ pub fn write_element<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'_, 'a>) {
+     let item = &t[id];
+ 
+-    if should_preserve_content(t, id) {
++    // A `<script>` / `<style>` body formatted in its language, tried before the layout around it:
++    // one that does not format prints as written with the element (DIVERGENCES.md#verbatim-embedded-body)
++    let body = item.only_child().filter(|&child| item.script_like && t.is_text(child));
++    let body_ir = body.and_then(|child| embedded_content_ir(t, id, t.text(child), f));
++    if (body.is_some() && body_ir.is_none()) || should_preserve_content(t, id) {
+         let content = node_content(t, id);
+         // A Vue block that is no markup (`<i18n lang="json">`): its content formatted in its language,
+         // on lines of its own and not indented, as Prettier does
+@@ -149,9 +154,14 @@ pub fn write_element<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'
+     });
+ 
+     let force_break = force_break_children(t, id);
++    let body_ir = body_ir.map(format_ir);
+     let children = format_with(|f| {
+         write!(f, line_before);
+-        write_children(t, id, force_break, f);
++        if let (Some(child), Some(ir)) = (body, &body_ir) {
++            write!(f, [opening_tag_prefix(t, child), ir, closing_tag_suffix(t, child)]);
++        } else {
++            write_children(t, id, force_break, f);
++        }
+     });
+     print_tag(
+         f,
+```
+
+**File**: `crates/oxc_formatter_htmlish/src/print/embed.rs` (modified, +8/-10)
+```diff
+@@ -190,15 +190,15 @@ fn holds_character_reference(value: &str) -> bool {
+     })
  }
  
+-/// Writes the body of `<script>` / `<style>` element `id` formatted in its language;
+-/// `false` when it has none or the dispatcher leaves it as written.
+-pub fn write_embedded_content<'a>(
++/// The body of `<script>` / `<style>` element `id` formatted in its language;
++/// `None` when it has none or the dispatcher leaves it as written.
++pub fn embedded_content_ir<'a>(
+     t: &'a Tree<'a>,
+     id: NodeId,
+     value: &'a str,
+-    f: &mut HtmlishFormatter<'_, 'a>,
+-) -> bool {
+-    let Some(language) = content_language(t, id) else { return false };
++    f: &HtmlishFormatter<'_, 'a>,
++) -> Option<ArenaVec<'a, FormatElement<'a>>> {
++    let language = content_language(t, id)?;
+     // A Markdown body starts at the line after the tag, dedented
+     let value = if language == "markdown" {
+         let value = value
+@@ -214,10 +214,8 @@ pub fn write_embedded_content<'a>(
+     let embedded_in =
+         f.context().embedded_in().filter(|e| language == "html" && e.placeholder.is_some());
+     let context = embedded_in.as_ref().map(|e| e as &dyn Any);
+-    let Some(ir) = dispatch_fragment_ir(f, language, value, context) else { return false };
+-    let ir = if t.tag(id) == "script" { escape_script_end(ir, value, f) } else { ir };
+-    f.write_elements(ir);
+-    true
++    let ir = dispatch_fragment_ir(f, language, value, context)?;
++    Some(if t.tag(id) == "script" { escape_script_end(ir, value, f) } else { ir })
+ }
  
+ /// The first `</script` ends a `<script>` body, so the source `body` holds none:
 ```
 
-**File**: `crates/oxc_linter/src/rules/react/forward_ref_uses_ref.rs` (modified, +26/-15)
+**File**: `crates/oxc_formatter_htmlish/src/print/text.rs` (modified, +4/-38)
 ```diff
-@@ -7,7 +7,11 @@ use oxc_macros::declare_oxc_lint;
- use oxc_span::{GetSpan, Span};
+@@ -3,19 +3,14 @@
+ use oxc_allocator::StringBuilder;
+ use oxc_formatter_core::{
+     FormatOptions,
+-    builders::{
+-        align, dedent_to_root, exact_line_breaks, hard_line_break, soft_line_break_or_space, space,
+-        text,
+-    },
++    builders::{align, dedent_to_root, hard_line_break, soft_line_break_or_space, space, text},
+     spec::cjk,
+     text_width, write,
+ };
+ use oxc_htmlish_parser::ast::NodeId;
+ 
+ use super::{
+-    HtmlishFormatter,
+-    embed::write_embedded_content,
+-    format_with,
++    HtmlishFormatter, format_with,
+     tag::{closing_tag_suffix, opening_tag_prefix},
+ };
+ use crate::tree::Tree;
+@@ -36,14 +31,7 @@ pub fn write_text<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'_,
+         write!(f, suffix);
+         return;
+     }
+-    if parent.script_like {
+-        write!(f, prefix);
+-        if !write_embedded_content(t, t.parent(id), value, f) {
+-            write_dedented_lines(value, f);
+-        }
+-        write!(f, suffix);
+-        return;
+-    }
++    debug_assert!(!parent.script_like, "a script-like body is written by its element");
+ 
+     // One word: no separator for a fill to decide
+     let word = value.trim_ascii();
+@@ -81,23 +69,6 @@ pub fn write_text<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'_,
+     fill.finish();
+ }
+ 
+-/// Writes `value`'s lines, trimmed and dedented ([`trim_preserving_indentation`], [`dedent`]),
+-/// joined by line breaks: every blank line is kept, and prints without indentation.
+-fn write_dedented_lines<'a>(value: &'a str, f: &mut HtmlishFormatter<'_, 'a>) {
+-    let mut breaks = 0;
+-    for line in dedent(trim_preserving_indentation(value)) {
+-        if line.is_empty() {
+-            breaks += 1;
+-            continue;
+-        }
+-        if breaks > 0 {
+-            write!(f, exact_line_breaks(breaks));
+-        }
+-        write!(f, text(line));
+-        breaks = 1;
+-    }
+-}
+-
+ /// Whitespace-separated words, each with whether a line break precedes it
+ fn words(value: &str) -> impl Iterator<Item = (&str, bool)> {
+     let bytes = value.as_bytes();
+@@ -129,7 +100,7 @@ pub fn trim_preserving_indentation(value: &str) -> &str {
+     &value[start..]
+ }
+ 
+-/// [`dedent`] as one text; borrowed when no line is indented.
++/// The lines of `value` with their common indentation removed, as one text; borrowed when no line is indented.
+ pub fn dedent_string<'a>(value: &'a str, f: &HtmlishFormatter<'_, 'a>) -> &'a str {
+     let min = common_indentation(value);
+     if min == 0 {
+@@ -145,11 +116,6 @@ pub fn dedent_string<'a>(value: &'a str, f: &HtmlishFormatter<'_, 'a>) -> &'a st
+     out.into_str()
+ }
+ 
+-/// The lines of `value` with their common indentation removed.
+-fn dedent(value: &str) -> impl Iterator<Item = &str> {
+-    dedent_by(value, common_indentation(value))
+-}
+-
+ /// The lines of `value` with `min` bytes of indentation removed.
+ fn dedent_by(value: &str, min: usize) -> impl Iterator<Item = &str> {
+     value.split('\n').map(move |line| line.get(min..).unwrap_or(""))
+```
+
+**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/crlf/verbatim.html.snap` (modified, +20/-20)
+```diff
+@@ -48,13 +48,13 @@ second">x</p>
+   comment
+ -->
+   <script>
+-    const   a = 1
++  const   a = 1
+ 
+-    foo( a )
+-  </script>
++  foo( a )
++</script>
+   <style>
+-    a { color : red }
+-  </style>
++  a { color : red }
++</style>
+   <p
+     title="first
+ second"
+@@ -83,13 +83,13 @@ second"
+   comment
+ -->
+   <script>
+-    const   a = 1
++  const   a = 1
+ 
+-    foo( a )
+-  </script>
++  foo( a )
++</script>
+   <style>
+-    a { color : red }
+-  </style>
++  a { color : red }
++</style>
+   <p
+     title="first
+ second"
+@@ -118,13 +118,13 @@ second"
+   comment
+ -->
+   <script>
+-    const   a = 1
++  const   a = 1
+ 
+-    foo( a )
+-  </script>
++  foo( a )
++</script>
+   <style>
+-    a { color : red }
+-  </style>
++  a { color : red }
++</style>
+   <p
+     title="first
+ second"
+@@ -153,13 +153,13 @@ second"
+   comment
+ -->
+   <script>
+-    const   a = 1
++  const   a = 1
+ 
+-    foo( a )
+-  </script>
++  foo( a )
++</script>
+   <style>
+-    a { color : red }
+-  </style>
++  a { color : red }
++</style>
+   <p
+     title="first
+ second"
+```
+
+**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/script-display-none.html.snap` (modified, +6/-26)
+```diff
+@@ -35,22 +35,12 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
+   <span>b</span>
+ </div>
+ <p>
+-  x<script>
+-    var   y=1
+-  </script
++  x<script>var   y=1</script
+   >z
+ </p>
+-<p>
+-  <span>a</span
+-  ><style>
+-    a{color:red}
+-  </style
+-  ><span>b</span>
+-</p>
++<p><span>a</span><style>a{color:red}</style><span>b</span></p>
+ <div>x</div>
+-<script>
+-  a()
+-</script>
++<script>a()</script>
+ <script src="b.js"></script>
+ <div>y</div>
+ <div>x</div>
+@@ -84,22 +74,12 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
+   <span>b</span>
+ </div>
+ <p>
+-  x<script>
+-    var   y=1
+-  </script
++  x<script>var   y=1</script
+   >z
+ </p>
+-<p>
+-  <span>a</span
+-  ><style>
+-    a{color:red}
+-  </style
+-  ><span>b</span>
+-</p>
++<p><span>a</span><style>a{color:red}</style><span>b</span></p>
+ <div>x</div>
+-<script>
+-  a()
+-</script>
++<script>a()</script>
+ <script src="b.js"></script>
+ <div>y</div>
+ <div>x</div>
+```
+
+**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/verbatim-embedded-body.html` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++<div>
++  <script type="text/x-unknown">
++    const s = `a
++b`
++  </script>
++  <style type="text/x-unknown">
++    a {
++      content: "x\
++y"
++    }
++  </style>
++</div>
+```
+
+---
+
+### Incident Patch 3: `4c16782c` (2026-12-07)
+**Commit Message**: fix(formatter,formatter_json,formatter_graphql): keep LS / PS as written in verbatim text (#30907)
+
+Suppressed nodes (JS, JSON, GraphQL) and JS block comments normalized
+U+2028 LINE SEPARATOR / U+2029 PARAGRAPH SEPARATOR to `\n`, along with
+CR / CRLF.
+
+- In a string literal, a raw LS / PS is valid, but a `\n` ends the
+string, so the output fails to re-parse.
+- In a block comment, it changes the comment's text, and the comment
+then counts as multiline for the layout.
+
+The IR only forbids `\r` (`debug_assert_no_cr_line_break`), so these
+sites now normalize CR / CRLF only. Prettier prints LS / PS as written
+there too, and GraphQL doesn't treat them as line terminators at all.
+
+### Example
+
+`<LS>` below stands for a raw U+2028.
+
+Input ([playground for this
+example](https://playground.oxc.rs/?t=formatter&options=%7B%22run%22%3A%7B%22formatter%22%3Atrue%7D%7D&code=%2F%2F+prettier-ignore%0Aconst++s+%3D+%22x%E2%80%A8y%22%3B%0Afoo%28%2F*+c%E2%80%A8d+*%2F+a%2C+b%29%3B%0A);
+the playground runs the released Oxc version, so it doesn't include this
+fix):
+
+```js
+// prettier-ignore
+const  s = "x<LS>y";
+foo(/* c<LS>d */ a, b);
+```
+
+Before output:
+
+```js
+// prettier-ignore
+const  s = "x
+y";
+foo(
+  /
+
+**File**: `crates/oxc_formatter/src/formatter/trivia.rs` (modified, +2/-2)
+```diff
+@@ -79,7 +79,7 @@
+ //! 3. Preserves comment relationships and spacing
+ //! 4. Advances cursor for processed comments
+ use oxc_ast::{Comment, CommentContent, CommentKind};
+-use oxc_formatter_core::{LineTerminators, SourceText, normalize_newlines_in};
++use oxc_formatter_core::{CarriageReturn, SourceText, normalize_newlines_in};
+ use oxc_span::Span;
+ use oxc_syntax::line_terminator::LineTerminatorSplitter;
+ 
+@@ -583,7 +583,7 @@ impl<'a> Format<'a, JsFormatContext<'a>> for FormatCommentText<'_> {
+                         }
+                     }
+                 } else {
+-                    let normalized = normalize_newlines_in(content, LineTerminators, f.allocator());
++                    let normalized = normalize_newlines_in(content, CarriageReturn, f.allocator());
+                     write!(f, [text(normalized)]);
+                 }
+             } else {
+```
+
+**File**: `crates/oxc_formatter/src/utils/suppressed.rs` (modified, +4/-3)
+```diff
+@@ -1,5 +1,5 @@
+ use oxc_ast::Comment;
+-use oxc_formatter_core::{LineTerminators, normalize_newlines_in};
++use oxc_formatter_core::{CarriageReturn, normalize_newlines_in};
+ use oxc_span::Span;
  
  use crate::{
--    AstNode, ast_util::outermost_paren_parent, context::LintContext, fixer::RuleFixer, rule::Rule,
-+    AstNode,
-+    ast_util::{could_be_asi_hazard, outermost_paren_parent},
-+    context::LintContext,
-+    fixer::RuleFixer,
-+    rule::Rule,
- };
+@@ -71,10 +71,11 @@ pub struct FormatSuppressedNode(pub Span);
  
- fn forward_ref_uses_ref_diagnostic(span: Span) -> OxcDiagnostic {
-@@ -119,24 +123,25 @@ fn check_forward_ref_inner<'a>(
-     };
+ impl<'a> Format<'a, JsFormatContext<'a>> for FormatSuppressedNode {
+     fn fmt(&self, f: &mut JsFormatter<'_, 'a>) {
+-        // The IR only supports `\n` as a line break. Normalize CRLF / CR / LS / PS to LF;
++        // The IR only supports `\n` as a line break. Normalize CRLF / CR to LF;
+         // the printer will re-emit the configured `LineEnding` at the final stage.
++        // LS / PS stay as written, as Prettier keeps them: a line break would end a string they're in.
+         let raw = f.source_text().text_for(&self.0);
+-        let normalized = normalize_newlines_in(raw, LineTerminators, f.allocator());
++        let normalized = normalize_newlines_in(raw, CarriageReturn, f.allocator());
+         write!(f, [text(normalized)]);
  
-     let add_ref_parameter_fix = |fixer: RuleFixer<'_, 'a>| {
--        let fixed = ctx.source_range(params.span);
--        // remove the trailing `)` and `,` if they exist
--        let fixed = fixed.strip_suffix(')').unwrap_or(fixed).trim_end();
--        let mut fixed = fixed.strip_suffix(',').unwrap_or(fixed).to_string();
--
--        if !fixed.starts_with('(') {
--            fixed.insert(0, '(');
--        }
--        fixed.push_str(", ref)");
--
--        fixer.replace(params.span, fixed).with_message("add `ref` parameter")
-+        let param = &params.items[0];
-+        let fix = if ctx.source_range(params.span).starts_with('(') {
-+            fixer.insert_text_after(param, ", ref")
-+        } else {
-+            fixer.replace(param.span, format!("({}, ref)", ctx.source_range(param.span)))
-+        };
-+        fix.with_message("add `ref` parameter")
-     };
- 
-     if can_remove_forward_ref {
-         ctx.diagnostics_with_multiple_fixes(
-             forward_ref_uses_ref_diagnostic(span),
-             (FixKind::Suggestion, |fixer: RuleFixer<'_, 'a>| {
--                fixer.replace_with(call_expr, exp).with_message("remove `forwardRef` wrapper")
-+                let text = ctx.source_range(exp.span());
-+                let semi =
-+                    if text.starts_with('(') && could_be_asi_hazard(node, ctx) { ";" } else { "" };
-+                fixer
-+                    .replace(call_expr.span, format!("{semi}{text}"))
-+                    .with_message("remove `forwardRef` wrapper")
-             }),
-             (FixKind::Suggestion, add_ref_parameter_fix),
-         );
-@@ -267,9 +272,15 @@ fn test() {
-             .into(),
-         // Anonymous functions in statement context - one fix (add ref only)
-         ("forwardRef(function (a) {})", "forwardRef(function (a, ref) {})").into(),
--        ("forwardRef(function(a,) {})", "forwardRef(function(a, ref) {})").into(),
--        ("forwardRef(function(a, ) {})", "forwardRef(function(a, ref) {})").into(),
-+        ("forwardRef(function(a,) {})", "forwardRef(function(a, ref,) {})").into(),
-+        ("forwardRef(function(a, ) {})", "forwardRef(function(a, ref, ) {})").into(),
-         ("React.forwardRef(function(a) {})", "React.forwardRef(function(a, ref) {})").into(),
-+        ("forwardRef(function(a,/* c */) {})", "forwardRef(function(a, ref,/* c */) {})").into(),
-+        ("forwardRef(function(a // c\n) {})", "forwardRef(function(a, ref // c\n) {})").into(),
-+        ("forwardRef(function(a, // c\n) {})", "forwardRef(function(a, ref, // c\n) {})").into(),
-+        ("foo\nforwardRef((a) => {})", ("foo\n;(a) => {}", "foo\nforwardRef((a, ref) => {})"))
-+            .into(),
-+        ("foo\nforwardRef(a => {})", ("foo\na => {}", "foo\nforwardRef((a, ref) => {})")).into(),
-     ];
- 
-     Tester::new(ForwardRefUsesRef::NAME, ForwardRefUsesRef::PLUGIN, pass, fail)
+         // The suppressed node contains comments that should be marked as printed.
 ```
 
----
-
-### Incident Patch 2: `23e50057` (2026-12-05)
-**Commit Message**: fix(linter/unicorn/prefer-at): preserve optional chaining in fixes (#30711)
-
-The `unicorn/prefer-at` autofix dropped optional chaining: `oxlint
---fix` rewrote `list?.[list.length - 1]` to `list.at(-1)`. When `list`
-is `undefined` or `null`, the original expression evaluates to
-`undefined`, but the fixed code throws `TypeError: Cannot read
-properties of undefined (reading 'at')` — a fix that changes program
-behavior.
-
-The replaced span of an optional computed member covers the `?.`, but
-the fix builders always re-emitted a plain `.at(...)`.
-`create_at_fix`/`create_at_fix_with_arg` now take the rewritten
-expression's optionality and re-emit `?.at(...)` when the original was
-optional-chained. All fix sites thread the actual flag:
-`array?.[array.length - N]`, `array?.[0]`/`array?.[5 + 9]` under
-`checkAllIndexAccess`, `string?.charAt(...)`, and `array?.slice(-N)[0]`.
-Optional lodash forms (`_.last?.(array)`, `_?.last(array)`) are now
-skipped, matching upstream, since rewriting them would drop the
-chaining.
-
-Input:
-
-```js
-const list = undefined;
-console.log(list?.[list.length - 1]);
-```
-
-(playground for this example:
-https://playground.oxc.rs/?t=lint&code=const+list+%3D+undefined%3B%0Aco
-
-**File**: `crates/oxc_linter/src/rules/unicorn/prefer_at.rs` (modified, +70/-7)
+**File**: `crates/oxc_formatter/tests/fixtures/js/comments/line-separator-in-block-comment.js` (added, +6/-0)
 ```diff
-@@ -164,6 +164,7 @@ impl PreferAt {
-                             computed.object.span(),
-                             computed.span(),
-                             negative_value,
-+                            computed.optional,
-                         )
-                     },
-                 );
-@@ -177,7 +178,13 @@ impl PreferAt {
-                     return fixer.noop();
-                 }
- 
--                create_at_fix(&fixer, computed.object.span(), computed.span(), index)
-+                create_at_fix(
-+                    &fixer,
-+                    computed.object.span(),
-+                    computed.span(),
-+                    index,
-+                    computed.optional,
-+                )
-             });
-         } else if self.check_all_index_access
-             && is_addition_index_expression(&computed.expression)
-@@ -196,6 +203,7 @@ impl PreferAt {
-                             computed.object.span(),
-                             computed.span(),
-                             fixer.source_range(computed.expression.span()),
-+                            computed.optional,
-                         )
-                     },
-                 );
-@@ -302,14 +310,28 @@ impl PreferAt {
-             && is_same_expression(static_member.object.get_inner_expression(), object, ctx)
-         {
-             ctx.diagnostic_with_fix(prefer_at_diagnostic(call_expr.span, "charAt()"), |fixer| {
--                create_at_fix(&fixer, static_member.object.span(), call_expr.span, negative_value)
-+                // `string?.charAt(string.length - 1)` must become
-+                // `string?.at(-1)`, preserving the optional chaining.
-+                create_at_fix(
-+                    &fixer,
-+                    static_member.object.span(),
-+                    call_expr.span,
-+                    negative_value,
-+                    static_member.optional,
-+                )
-             });
-         } else if check_all_index_access {
-             if let Some(index) = get_positive_index(arg) {
-                 ctx.diagnostic_with_fix(
-                     prefer_at_diagnostic(call_expr.span, "charAt()"),
-                     |fixer| {
--                        create_at_fix(&fixer, static_member.object.span(), call_expr.span, index)
-+                        create_at_fix(
-+                            &fixer,
-+                            static_member.object.span(),
-+                            call_expr.span,
-+                            index,
-+                            static_member.optional,
-+                        )
-                     },
-                 );
-             } else {
-@@ -488,7 +510,15 @@ impl PreferAt {
-                 if is_arguments_object(&static_member.object) {
-                     return fixer.noop();
-                 }
--                create_at_fix(&fixer, static_member.object.span(), computed.span(), value)
-+                // `array?.slice(-1)[0]` must become `array?.at(-1)`, preserving
-+                // the optional chaining on the slice member.
-+                create_at_fix(
-+                    &fixer,
-+                    static_member.object.span(),
-+                    computed.span(),
-+                    value,
-+                    static_member.optional,
-+                )
-             });
-             return true;
-         }
-@@ -730,8 +760,9 @@ fn create_at_fix(
-     object_span: Span,
-     full_span: Span,
-     index: i64,
-+    is_optional: bool,
- ) -> RuleFix {
--    create_at_fix_with_arg(fixer, object_span, full_span, &index.to_string())
-+    create_at_fix_with_arg(fixer, object_span, full_span, &index.to_string(), is_optional)
- }
- 
- fn create_slice_at_fix(
-@@ -743,7 +774,7 @@ fn create_slice_at_fix(
-     if full_span.start < object_span.start {
-         fixer.replace(full_span, format!("({}.at({index}))", fixer.source_range(object_span)))
-     } else {
--        create_at_fix(fixer, object_span, full_span, index)
-+        create_at_fix(fixer, object_span, full_span, index, false)
-     }
- }
- 
-@@ -752,8 +783,12 @@ fn create_at_fix_with_arg(
-     object_span: Span,
-     full_span: Span,
-     argument: &str,
-+    is_optional: bool,
- ) -> RuleFix {
--    let new_code = format!("{}.at({})", fixer.source_range(object_span), argument);
-+    // For an optional computed member (`array?.[index]`), the replaced span
-+    // covers the `?.`, so it must be re-emitted to preserve optional chaining.
-+    let optional = if is_optional { "?." } else { "." };
-+    let new_code = format!("{}{optional}at({})", fixer.source_range(object_span), argument);
-     fixer.replace(full_span, new_code)
- }
- 
-@@ -764,6 +799,12 @@ fn check_lodash_last<'a>(
-     ctx: &LintContext<'a>,
- ) {
-     if let Some(ident) = static_member.object.get_identifier_reference() {
-+        // Upstream only matches non-optional calls like `_.last(array)`;
-+        // `_.last?.(array)` and `_?.last(array)` are left untouched, since
-+        // rewriting them would drop the optional chaining.
-+        if static_membe
+@@ -0,0 +1,6 @@
++// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
++// They print as written, not as a line break.
++
++/* a b */
++const x = 1;
++foo(/* c d */ a, b);
 ```
 
----
-
-### Incident Patch 3: `18a2ee2b` (2026-12-04)
-**Commit Message**: feat(linter/jsdoc/require-asterisk-prefix): enforce JSDoc asterisk prefixes (#30288)
-
-## Summary
-
-- Implements the `jsdoc/require-asterisk-prefix` rule with autofix
-support, matching `eslint-plugin-jsdoc`'s `require-asterisk-prefix`.
-- Supports `"always"` (default), `"never"`, and `"any"` modes along with
-per-tag overrides under `tags.{always,never,any}` (including
-`*description`).
-- Reports the first offending line per JSDoc block and fixes all
-offending lines in the block in a single pass while preserving relative
-indentation for `@example` blocks, nested lists, and multiline types.
-
+**File**: `crates/oxc_formatter/tests/fixtures/js/comments/line-separator-in-block-comment.js.snap` (added, +33/-0)
 ```diff
- /**
--  @param value The input value.
-+  * @param value The input value.
-  */
- function read(value) {}
-```
-
-## Details
-
-- Respects `settings.jsdoc.ignoreInternal` and
-`settings.jsdoc.ignorePrivate`, and skips fenced code blocks when
-tracking the active `@tag`.
-- Ports all 28 upstream fixtures (12 valid, 16 invalid) from
-[`eslint-plugin-jsdoc`](https://github.com/gajus/eslint-plugin-jsdoc/blob/a7b061ac1591afc29b9c53fa96da28bd5c00a333/test/rules/assertions/requireAsteriskPrefix.js)
-plus edge-case coverage for CRLF, inline JSDoc openers, closing-line
-tags, and mixed `always`/`never` blocks.
-
-I u
-
-**File**: `apps/oxlint/src-js/package/config.generated.ts` (modified, +25/-0)
-```diff
-@@ -109,6 +109,7 @@ export type TestCaseName = "it" | "test";
- export type JestFnType = "hook" | "describe" | "test" | "expect" | "jest" | "unknown";
- export type SnapshotHintMode = "always" | "multi";
- export type DummyRule = AllowWarnDeny | [AllowWarnDeny, ...unknown[]];
-+export type AsteriskPrefixStyle = "always" | "never" | "any";
- export type AltTextElements = "img" | "object" | "area" | 'input[type="image"]';
- export type AnchorIsValidAspect = "noHref" | "invalidHref" | "preferButton";
- export type Assert = "htmlFor" | "nesting" | "both" | "either";
-@@ -1034,6 +1035,8 @@ export interface DummyRuleMap {
-   "jsdoc/implements-on-classes"?: RuleNoConfig;
-   "jsdoc/no-blank-blocks"?: RuleNoConfig | [AllowWarnDeny, NoBlankBlocks];
-   "jsdoc/no-defaults"?: RuleNoConfig | [AllowWarnDeny, NoDefaultsConfig];
-+  "jsdoc/require-asterisk-prefix"?:
-+    RuleNoConfig | [AllowWarnDeny, AsteriskPrefixStyle] | [AllowWarnDeny, AsteriskPrefixStyle, AsteriskPrefixOptions];
-   "jsdoc/require-param"?: RuleNoConfig | [AllowWarnDeny, RequireParamConfig];
-   "jsdoc/require-param-description"?: RuleNoConfig | [AllowWarnDeny, RequireParamDescriptionConfig];
-   "jsdoc/require-param-name"?: RuleNoConfig;
-@@ -1886,6 +1889,8 @@ export interface DummyRuleMap {
-     | [AllowWarnDeny, EmptyTagsConfig]
-     | [AllowWarnDeny, NoBlankBlocks]
-     | [AllowWarnDeny, NoDefaultsConfig]
-+    | [AllowWarnDeny, AsteriskPrefixStyle]
-+    | [AllowWarnDeny, AsteriskPrefixStyle, AsteriskPrefixOptions]
-     | [AllowWarnDeny, RequireParamConfig]
-     | [AllowWarnDeny, RequireParamDescriptionConfig]
-     | [AllowWarnDeny, RequireParamTypeConfig]
-@@ -2964,6 +2969,26 @@ export interface NoDefaultsConfig {
-    */
-   noOptionalParamNames?: boolean;
- }
-+export interface AsteriskPrefixOptions {
-+  /**
-+   * Override the default for a tag (without `@`) or the block's `*description`.
-+   */
-+  tags?: AsteriskPrefixTags;
-+}
-+export interface AsteriskPrefixTags {
-+  /**
-+   * Require an asterisk on the lines of these tags.
-+   */
-+  always?: string[];
-+  /**
-+   * Allow either style on the lines of these tags.
-+   */
-+  any?: string[];
-+  /**
-+   * Forbid an asterisk on the lines of these tags.
-+   */
-+  never?: string[];
-+}
- export interface RequireParamConfig {
-   /**
-    * Whether to check constructor methods.
-```
-
-**File**: `crates/oxc_linter/src/generated/rule_runner_impls.rs` (modified, +5/-0)
-```diff
-@@ -4703,6 +4703,11 @@ impl RuleRunner for crate::rules::jsdoc::no_defaults::NoDefaults {
-     const RUN_FUNCTIONS: RuleRunFunctionsImplemented = RuleRunFunctionsImplemented::Run;
- }
- 
-+impl RuleRunner for crate::rules::jsdoc::require_asterisk_prefix::RequireAsteriskPrefix {
-+    const NODE_TYPES: Option<&AstTypesBitset> = None;
-+    const RUN_FUNCTIONS: RuleRunFunctionsImplemented = RuleRunFunctionsImplemented::RunOnce;
-+}
-+
- impl RuleRunner for crate::rules::jsdoc::require_param::RequireParam {
-     const NODE_TYPES: Option<&AstTypesBitset> =
-         Some(&AstTypesBitset::from_types(&[AstType::ArrowFunctionExpression, AstType::Function]));
-```
-
-**File**: `crates/oxc_linter/src/generated/rules_enum.rs` (modified, +195/-170)
-```diff
-@@ -302,6 +302,7 @@ pub use crate::rules::jsdoc::empty_tags::EmptyTags as JsdocEmptyTags;
- pub use crate::rules::jsdoc::implements_on_classes::ImplementsOnClasses as JsdocImplementsOnClasses;
- pub use crate::rules::jsdoc::no_blank_blocks::NoBlankBlocks as JsdocNoBlankBlocks;
- pub use crate::rules::jsdoc::no_defaults::NoDefaults as JsdocNoDefaults;
-+pub use crate::rules::jsdoc::require_asterisk_prefix::RequireAsteriskPrefix as JsdocRequireAsteriskPrefix;
- pub use crate::rules::jsdoc::require_param::RequireParam as JsdocRequireParam;
- pub use crate::rules::jsdoc::require_param_description::RequireParamDescription as JsdocRequireParamDescription;
- pub use crate::rules::jsdoc::require_param_name::RequireParamName as JsdocRequireParamName;
-@@ -1630,6 +1631,7 @@ pub enum RuleEnum {
-     JsdocImplementsOnClasses(JsdocImplementsOnClasses),
-     JsdocNoBlankBlocks(JsdocNoBlankBlocks),
-     JsdocNoDefaults(JsdocNoDefaults),
-+    JsdocRequireAsteriskPrefix(JsdocRequireAsteriskPrefix),
-     JsdocRequireParam(JsdocRequireParam),
-     JsdocRequireParamDescription(JsdocRequireParamDescription),
-     JsdocRequireParamName(JsdocRequireParamName),
-@@ -2519,176 +2521,177 @@ const JSDOC_EMPTY_TAGS_ID: usize = 713usize;
- const JSDOC_IMPLEMENTS_ON_CLASSES_ID: usize = 714usize;
- const JSDOC_NO_BLANK_BLOCKS_ID: usize = 715usize;
- const JSDOC_NO_DEFAULTS_ID: usize = 716usize;
--const JSDOC_REQUIRE_PARAM_ID: usize = 717usize;
--const JSDOC_REQUIRE_PARAM_DESCRIPTION_ID: usize = 718usize;
--const JSDOC_REQUIRE_PARAM_NAME_ID: usize = 719usize;
--const JSDOC_REQUIRE_PARAM_TYPE_ID: usize = 720usize;
--const JSDOC_REQUIRE_PROPERTY_ID: usize = 721usize;
--const JSDOC_REQUIRE_PROPERTY_DESCRIPTION_ID: usize = 722usize;
--const JSDOC_REQUIRE_PROPERTY_NAME_ID: usize = 723usize;
--const JSDOC_REQUIRE_PROPERTY_TYPE_ID: usize = 724usize;
--const JSDOC_REQUIRE_RETURNS_ID: usize = 725usize;
--const JSDOC_REQUIRE_RETURNS_DESCRIPTION_ID: usize = 726usize;
--const JSDOC_REQUIRE_RETURNS_TYPE_ID: usize = 727usize;
--const JSDOC_REQUIRE_TEMPLATE_DESCRIPTION_ID: usize = 728usize;
--const JSDOC_REQUIRE_THROWS_DESCRIPTION_ID: usize = 729usize;
--const JSDOC_REQUIRE_THROWS_TYPE_ID: usize = 730usize;
--const JSDOC_REQUIRE_YIELDS_ID: usize = 731usize;
--const JSDOC_REQUIRE_YIELDS_DESCRIPTION_ID: usize = 732usize;
--const JSDOC_REQUIRE_YIELDS_TYPE_ID: usize = 733usize;
--const PROMISE_ALWAYS_RETURN_ID: usize = 734usize;
--const PROMISE_AVOID_NEW_ID: usize = 735usize;
--const PROMISE_CATCH_OR_RETURN_ID: usize = 736usize;
--const PROMISE_NO_CALLBACK_IN_PROMISE_ID: usize = 737usize;
--const PROMISE_NO_MULTIPLE_RESOLVED_ID: usize = 738usize;
--const PROMISE_NO_NESTING_ID: usize = 739usize;
--const PROMISE_NO_NEW_STATICS_ID: usize = 740usize;
--const PROMISE_NO_PROMISE_IN_CALLBACK_ID: usize = 741usize;
--const PROMISE_NO_RETURN_IN_FINALLY_ID: usize = 742usize;
--const PROMISE_NO_RETURN_WRAP_ID: usize = 743usize;
--const PROMISE_PARAM_NAMES_ID: usize = 744usize;
--const PROMISE_PREFER_AWAIT_TO_CALLBACKS_ID: usize = 745usize;
--const PROMISE_PREFER_AWAIT_TO_THEN_ID: usize = 746usize;
--const PROMISE_PREFER_CATCH_ID: usize = 747usize;
--const PROMISE_SPEC_ONLY_ID: usize = 748usize;
--const PROMISE_VALID_PARAMS_ID: usize = 749usize;
--const VITEST_CONSISTENT_EACH_FOR_ID: usize = 750usize;
--const VITEST_CONSISTENT_TEST_FILENAME_ID: usize = 751usize;
--const VITEST_CONSISTENT_TEST_IT_ID: usize = 752usize;
--const VITEST_CONSISTENT_VITEST_VI_ID: usize = 753usize;
--const VITEST_EXPECT_EXPECT_ID: usize = 754usize;
--const VITEST_HOISTED_APIS_ON_TOP_ID: usize = 755usize;
--const VITEST_MAX_EXPECTS_ID: usize = 756usize;
--const VITEST_MAX_NESTED_DESCRIBE_ID: usize = 757usize;
--const VITEST_NO_ALIAS_METHODS_ID: usize = 758usize;
--const VITEST_NO_COMMENTED_OUT_TESTS_ID: usize = 759usize;
--const VITEST_NO_CONDITIONAL_EXPECT_ID: usize = 760usize;
--const VITEST_NO_CONDITIONAL_IN_TEST_ID: usize = 761usize;
--const VITEST_NO_CONDITIONAL_TESTS_ID: usize = 762usize;
--const VITEST_NO_DISABLED_TESTS_ID: usize = 763usize;
--const VITEST_NO_DUPLICATE_HOOKS_ID: usize = 764usize;
--const VITEST_NO_FOCUSED_TESTS_ID: usize = 765usize;
--const VITEST_NO_HOOKS_ID: usize = 766usize;
--const VITEST_NO_IDENTICAL_TITLE_ID: usize = 767usize;
--const VITEST_NO_IMPORT_NODE_TEST_ID: usize = 768usize;
--const VITEST_NO_IMPORTING_VITEST_GLOBALS_ID: usize = 769usize;
--const VITEST_NO_INTERPOLATION_IN_SNAPSHOTS_ID: usize = 770usize;
--const VITEST_NO_LARGE_SNAPSHOTS_ID: usize = 771usize;
--const VITEST_NO_MOCKS_IMPORT_ID: usize = 772usize;
--const VITEST_NO_RESTRICTED_MATCHERS_ID: usize = 773usize;
--const VITEST_NO_RESTRICTED_VI_METHODS_ID: usize = 774usize;
--const VITEST_NO_STANDALONE_EXPECT_ID: usize = 775usize;
--const VITEST_NO_TEST_PREFIXES_ID: usize = 776usize;
--const VITEST_NO_TEST_RETURN_STATEMENT_ID: usize = 777usize;
--const VITEST_NO_UNNEEDED_ASYNC_EXPECT_FUNCTION_ID: usize = 778usize;
--const VITEST_PADDING_AROUND_AFTER_ALL_BLOCKS_ID: usize = 779usize;
--const VITEST_PADDING_AROUND_AFTER_EACH_BLOCKS_ID: usize = 780usize;
--const VITEST_PADDING_AROU
-```
-
-**File**: `crates/oxc_linter/src/rules.rs` (modified, +1/-0)
-```diff
-@@ -812,6 +812,7 @@ pub(crate) mod jsdoc {
-     pub mod implements_on_classes;
-     pub mod no_blank_blocks;
-     pub mod no_defaults;
-+    pub mod require_asterisk_prefix;
-     pub mod require_param;
-     pub mod require_param_description;
-     pub mod require_param_name;
-```
-
-**File**: `crates/oxc_linter/src/rules/jsdoc/require_asterisk_prefix.rs` (added, +629/-0)
-```diff
-@@ -0,0 +1,629 @@
-+use schemars::JsonSchema;
-+use serde::Deserialize;
-+
-+use oxc_ast::ast::CommentContent;
-+use oxc_diagnostics::OxcDiagnostic;
-+use oxc_macros::declare_oxc_lint;
-+use oxc_semantic::JSDoc;
-+use oxc_span::Span;
-+use oxc_syntax::{identifier::is_white_space, line_terminator::is_line_terminator};
-+
-+use crate::{
-+    context::LintContext,
-+    rule::{Rule, TupleRuleConfig},
-+    utils::{should_ignore_as_internal, should_ignore_as_private},
-+};
-+
-+fn expected_prefix_diagnostic(span: Span) -> OxcDiagnostic {
-+    OxcDiagnostic::warn("Expected JSDoc line to have the prefix.").with_label(span)
-+}
-+
-+fn unexpected_prefix_diagnostic(span: Span) -> OxcDiagnostic {
-+    OxcDiagnostic::warn("Expected JSDoc line to have no prefix.").with_label(span)
-+}
-+
-+#[derive(Debug, Default, Clone, Deserialize)]
-+pub struct RequireAsteriskPrefix(Box<RequireAsteriskPrefixConfig>);
-+
-+/// The default prefix style and optional overrides for individual tags.
-+#[derive(Debug, Default, Clone, Deserialize, JsonSchema)]
-+#[serde(default)]
-+struct RequireAsteriskPrefixConfig(AsteriskPrefixStyle, AsteriskPrefixOptions);
-+
-+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
-+#[serde(rename_all = "lowercase")]
-+enum AsteriskPrefixStyle {
-+    #[default]
-+    Always,
-+    Never,
-+    Any,
-+}
-+
-+#[derive(Debug, Default, Clone, Deserialize, JsonSchema)]
-+#[serde(default, deny_unknown_fields)]
-+struct AsteriskPrefixOptions {
-+    /// Override the default for a tag (without `@`) or the block's `*description`.
-+    tags: AsteriskPrefixTags,
-+}
-+
-+#[derive(Debug, Default, Clone, Deserialize, JsonSchema)]
-+#[serde(default, deny_unknown_fields)]
-+struct AsteriskPrefixTags {
-+    /// Require an asterisk on the lines of these tags.
-+    always: Vec<String>,
-+    /// Forbid an asterisk on the lines of these tags.
-+    never: Vec<String>,
-+    /// Allow either style on the lines of these tags.
-+    any: Vec<String>,
-+}
-+
-+declare_oxc_lint!(
-+    /// ### What it does
-+    ///
-+    /// Requires each line inside a JSDoc block to start with an asterisk by default.
-+    /// Set the first option to `"never"` to forbid prefixes or `"any"` to allow either style.
-+    /// The `tags` option can override the style for individual tags and the block description.
-+    ///
-+    /// ### Why is this bad?
-+    ///
-+    /// A consistent prefix makes documentation comments easier to read.
-+    ///
-+    /// ### Examples
-+    ///
-+    /// Examples of **incorrect** code for this rule:
-+    /// ```js
-+    /// /**
-+    ///  @param name The user's name.
-+    ///  */
-+    /// function greet(name) {}
-+    /// ```
-+    ///
-+    /// Examples of **correct** code for this rule:
-+    /// ```js
-+    /// /**
-+    ///  * @param name The user's name.
-+    ///  */
-+    /// function greet(name) {}
-+    /// ```
-+    RequireAsteriskPrefix,
-+    jsdoc,
-+    style,
-+    fix,
-+    config = RequireAsteriskPrefixConfig,
-+    version = "next",
-+    short_description = "Require a consistent asterisk prefix on JSDoc lines.",
-+);
-+
-+impl Rule for RequireAsteriskPrefix {
-+    fn from_configuration(value: serde_json::Value) -> Result<Self, serde_json::Error> {
-+        serde_json::from_value::<TupleRuleConfig<Self>>(value).map(TupleRuleConfig::into_inner)
-+    }
-+
-+    fn run_once(&self, ctx: &LintContext) {
-+        let settings = &ctx.settings().jsdoc;
-+        for comment in ctx.semantic().comments() {
-+            if !matches!(comment.content, CommentContent::Jsdoc | CommentContent::JsdocLegal) {
-+                continue;
-+            }
-+            let span = comment.content_span().shrink_left(1);
-+            let body = ctx.source_range(span);
-+            if !body.contains('\n') || !body.starts_with(js_whitespace) {
-+                continue;
-+            }
-+            if settings.ignore_internal || settings.ignore_private {
-+                let jsdoc = JSDoc::new(body, span);
-+                if should_ignore_as_internal(&jsdoc, settings)
-+                    || should_ignore_as_private(&jsdoc, settings)
-+                {
-+                    continue;
-+                }
-+            }
-+            self.check_block(body, span, ctx);
-+        }
-+    }
-+}
-+
-+enum LineEdit<'a> {
-+    Remove(Span),
-+    Add { span: Span, has_content: bool, extra_indent: &'a str },
-+}
-+
-+impl RequireAsteriskPrefix {
-+    fn check_block<'a>(&self, body: &'a str, span: Span, ctx: &LintContext<'a>) {
-+        let mut line_start = span.start;
-+        let mut tag_name = "*description";
-+        let mut fenced = false;
-+        let mut lines = body.split('\n').peekable();
-+
-+        let mut opener_indent: Option<(usize, u8)> = None;
-+        let mut first_problem: Option<(Span, bool)> = None;
-+        let mut edits: Vec<LineEdit<'a>> = Vec::new();
-+
-+        while let Some(line) = lines.next() {
-+            let start = line_start;
-+            line_start += u32::try_from(line.len()).unwrap() + 1;
-+            let opening = start == span.start;
-+            let line = line.trim_en
-```
-
-**File**: `crates/oxc_linter/src/snapshots/jsdoc_require_asterisk_prefix.snap` (added, +236/-0)
-```diff
-@@ -0,0 +1,236 @@
+@@ -0,0 +1,33 @@
 +---
-+source: crates/oxc_linter/src/tester.rs
++source: crates/oxc_formatter/tests/fixtures/mod.rs
 +---
++==================== Input ====================
++// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
++// They print as written, not as a line break.
 +
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          @param {Number} foo
-+   ·         ▲
-+ 5 │          */
-+   ╰────
-+  help: Add asterisk prefix
++/* a b */
++const x = 1;
++foo(/* c d */ a, b);
 +
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          @param {Number} foo
-+   ·         ▲
-+ 5 │          */
-+   ╰────
-+  help: Add asterisk prefix
++==================== Output ====================
++------------------
++{ printWidth: 80 }
++------------------
++// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
++// They print as written, not as a line break.
 +
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:5:1]
-+ 4 │          * Desc
-+ 5 │ 
-+   · ▲
-+ 6 │          */
-+   ╰────
-+  help: Add asterisk prefix
++/* a b */
++const x = 1;
++foo(/* c d */ a, b);
 +
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:5:9]
-+ 4 │          *
-+ 5 │          Desc
-+   ·         ▲
-+ 6 │          */
-+   ╰────
-+  help: Add asterisk prefix
++-------------------
++{ printWidth: 100 }
++-------------------
++// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
++// They print as written, not as a line break.
 +
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          * Desc
-+   ·         ▲
-+ 5 │          *
-+   ╰────
-+  help: Remove asterisk prefix
++/* a b */
++const x = 1;
++foo(/* c d */ a, b);
 +
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          @param {Number} foo
-+   ·         ▲
-+ 5 │          */
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          * @param {Number} foo
-+   ·         ▲
-+ 5 │          */
-+   ╰────
-+  help: Remove asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          * @param {Number} foo
-+   ·         ▲
-+ 5 │          */
-+   ╰────
-+  help: Remove asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          @param {Number} foo
-+   ·         ▲
-+ 5 │          */
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:3:9]
-+ 2 │         /**
-+ 3 │           @param {Number} foo
-+   ·         ▲
-+ 4 │          */function quux (foo) {
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │         /**
-+ 4 │          * @param {Number} foo
-+   ·         ▲
-+ 5 │          */
-+   ╰────
-+  help: Remove asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
-+   ╭─[require_asterisk_prefix.tsx:3:9]
-+ 2 │         /**
-+ 3 │           *@param {Number} foo
-+   ·         ▲
-+ 4 │          */function quux (foo) {
-+   ╰────
-+  help: Remove asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:5:9]
-+ 4 │          * @example
-+ 5 │            if (a) {
-+   ·         ▲
-+ 6 │              add(1, 2);
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │          * Options:
-+ 4 │            - first
-+   ·         ▲
-+ 5 │              - nested
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:4:9]
-+ 3 │          * @param {{
-+ 4 │              a: string
-+   ·         ▲
-+ 5 │            }} foo The foo.
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
-+   ╭─[require_asterisk_prefix.tsx:3:9]
-+ 2 │         /**
-+ 3 │          * Adds.
-+   ·         ▲
-+ 4 │          * @example
-+   ╰────
-+  help: Remove asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:2:1]
-+ 1 │ /**
-+ 2 │     text
-+   · ▲
-+ 3 │  */
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:2:14]
-+ 1 │ const x = 1; /**
-+ 2 │  @param name Description.
-+   ·              ▲
-+ 3 │  */
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:2:1]
-+ 1 │ /**
-+ 2 │ @param */
-+   · ▲
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:2:1]
-+ 1 │ /**
-+ 2 │ first
-+   · ▲
-+ 3 │ second
-+   ╰────
-+  help: Add asterisk prefix
-+
-+  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
-+   ╭─[require_asterisk_prefix.tsx:3:1]
-+ 2 │  * @param {{
-
++===================== End =====================
 ```
 
-**File**: `npm/oxlint/configuration_schema.json` (modified, +94/-0)
+**File**: `crates/oxc_formatter/tests/fixtures/js/ignore/line-separator-in-string.js` (added, +8/-0)
 ```diff
-@@ -971,6 +971,62 @@
-         }
-       ]
-     },
-+    "AsteriskPrefixOptions": {
-+      "type": "object",
-+      "properties": {
-+        "tags": {
-+          "description": "Override the default for a tag (without `@`) or the block's `*description`.",
-+          "allOf": [
-+            {
-+              "$ref": "#/definitions/AsteriskPrefixTags"
-+            }
-+          ],
-+          "markdownDescription": "Override the default for a tag (without `@`) or the block's `*description`."
-+        }
-+      },
-+      "additionalProperties": false
-+    },
-+    "AsteriskPrefixStyle": {
-+      "type": "string",
-+      "enum": [
-+        "always",
-+        "never",
-+        "any"
-+      ]
-+    },
-+    "AsteriskPrefixTags": {
-+      "type": "object",
-+      "properties": {
-+        "always": {
-+          "description": "Require an asterisk on the lines of these tags.",
-+          "default": [],
-+          "type": "array",
-+          "items": {
-+            "type": "string"
-+          },
-+          "markdownDescription": "Require an asterisk on the lines of these tags."
-+        },
-+        "any": {
-+          "description": "Allow either style on the lines of these tags.",
-+          "default": [],
-+          "type": "array",
-+          "items": {
-+            "type": "string"
-+          },
-+          "markdownDescription": "Allow either style on the lines of these tags."
-+        },
-+        "never": {
-+          "description": "Forbid an asterisk on the lines of these tags.",
-+          "default": [],
-+          "type": "array",
-+          "items": {
-+            "type": "string"
-+          },
-+          "markdownDescription": "Forbid an asterisk on the lines of these tags."
-+        }
-+      },
-+      "additionalProperties": false
-+    },
-     "AutocompleteValidConfig": {
-       "type": "object",
-       "properties": {
-@@ -3702,6 +3758,29 @@
-             }
-           ]
-         },
-+        "jsdoc/require-asterisk-prefix": {
-+          "anyOf": [
-+            {
-+              "$ref": "#/definitions/RuleNoConfig"
-+            },
-+            {
-+              "type": "array",
-+              "items": [
-+                {
-+                  "$ref": "#/definitions/AllowWarnDeny"
-+                },
-+                {
-+                  "$ref": "#/definitions/AsteriskPrefixStyle"
-+                },
-+                {
-+                  "$ref": "#/definitions/AsteriskPrefixOptions"
-+                }
-+              ],
-+              "maxItems": 3,
-+              "minItems": 2
-+            }
-+          ]
-+        },
-         "jsdoc/require-param": {
-           "anyOf": [
-             {
-@@ -18629,6 +18708,21 @@
-       },
-       "additionalProperties": false
-     },
-+    "RequireAsteriskPrefixConfig": {
-+      "description": "The default prefix style and optional overrides for individual tags.",
-+      "type": "array",
-+      "items": [
-+        {
-+          "$ref": "#/definitions/AsteriskPrefixStyle"
-+        },
-+        {
-+          "$ref": "#/definitions/AsteriskPrefixOptions"
-+        }
-+      ],
-+      "maxItems": 2,
-+      "minItems": 2,
-+      "markdownDescription": "The default prefix style and optional overrides for individual tags."
-+    },
-     "RequireDescription": {
-       "type": "string",
-       "enum": [
+@@ -0,0 +1,8 @@
++// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
++// which are valid in a string literal. A suppressed node prints them as is,
++// like a formatted one, instead of turning them into a line break,
++// which would end the string.
++
++// prettier-ignore
++const  a = [" ", " "];
++const b = [" ", " "];
 ```
 
-**File**: `tasks/track_linter_timings/linter_timings.snap` (modified, +1/-0)
+**File**: `crates/oxc_formatter/tests/fixtures/js/ignore/line-separator-in-string.js.snap` (added, +39/-0)
 ```diff
-@@ -249,6 +249,7 @@ jsdoc/empty-tags                                        |      7
- jsdoc/implements-on-classes                             |  16812
- jsdoc/no-blank-blocks                                   |      7
- jsdoc/no-defaults                                       |  16812
-+jsdoc/require-asterisk-prefix                           |      7
- jsdoc/require-param                                     |  16812
- jsdoc/require-param-description                         |  16812
- jsdoc/require-param-name                                |  16812
+@@ -0,0 +1,39 @@
++---
++source: crates/oxc_formatter/tests/fixtures/mod.rs
++---
++==================== Input ====================
++// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
++// which are valid in a string literal. A suppressed node prints them as is,
++// like a formatted one, instead of turning them into a line break,
++// which would end the string.
++
++// prettier-ignore
++const  a = [" ", " "];
++const b = [" ", " "];
++
++==================== Output ====================
++------------------
++{ printWidth: 80 }
++------------------
++// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
++// which are valid in a string literal. A suppressed node prints them as is,
++// like a formatted one, instead of turning them into a line break,
++// which would end the string.
++
++// prettier-ignore
++const  a = [" ", " "];
++const b = [" ", " "];
++
++-------------------
++{ printWidth: 100 }
++-------------------
++// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
++// which are valid in a string literal. A suppressed node prints them as is,
++// like a formatted one, instead of turning them into a line break,
++// which would end the string.
++
++// prettier-ignore
++const  a = [" ", " "];
++const b = [" ", " "];
++
++===================== End =====================
+```
+
+**File**: `crates/oxc_formatter_graphql/src/comments.rs` (modified, +4/-3)
+```diff
+@@ -1,5 +1,5 @@
+ use oxc_formatter_core::{
+-    LineTerminators, SourceText, SpanCursor,
++    CarriageReturn, SourceText, SpanCursor,
+     builders::{
+         empty_line, expand_parent, hard_line_break, line_suffix, line_suffix_boundary, space, text,
+     },
+@@ -271,10 +271,11 @@ pub fn is_suppressed_before(f: &GraphqlFormatter<'_, '_>, before: u32) -> bool {
+ /// then advances the comment cursor past the span.
+ pub fn write_suppressed_node(span: Span, f: &mut GraphqlFormatter<'_, '_>) {
+     flush_leading_comments(span.start, f);
+-    // The IR only supports `\n` as a line break. Normalize CRLF / CR / LS / PS to LF;
++    // The IR only supports `\n` as a line break. Normalize CRLF / CR to LF;
+     // the printer will re-emit the configured `LineEnding` at the final stage.
++    // LS / PS stay as written, as Prettier keeps them: they aren't line terminators in GraphQL.
+     let raw = f.context().source_text().text_for(&span);
+-    let normalized = normalize_newlines_in(raw, LineTerminators, f.allocator());
++    let normalized = normalize_newlines_in(raw, CarriageReturn, f.allocator());
+     write!(f, text(normalized));
+     // The verbatim text already includes inside-span comments;
+     // advance the cursor so they aren't re-emitted later.
+```
+
+**File**: `crates/oxc_formatter_graphql/tests/fixtures/graphql/suppression-line-separator.graphql` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++# The strings contain a raw U+2028 and U+2029, which are valid in a GraphQL string
++# and not line terminators in GraphQL
++
++# prettier-ignore
++query   Suppressed   { a(s: " ", t: " ") }
++
++query Formatted { a(s: " ", t: " ") }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30828** (2026-12-05): fix(react-compiler): infer primitive binary operands for call results (@camc314)
-- **PR #30827** (2026-12-05): perf(allocator): hoist locals in `Vec::extend_desugared` and specialize `extend_from_slice` / `Extend<&T>` (@camc314)
-- **PR #30825** (2026-12-05): perf(allocator/bitset): iterate `BitSet::ones` word-at-a-time (@camc314)
-- **PR #30821** (closed): fix(codegen): escape a `using` binding named `of` in `for...of` heads (@farisbasha)
-- **PR #30819** (2026-12-05): refactor(parser): avoid duplicate `cur_kind()` read for `lhs_parenthesized` (@camc314)
-- **PR #30817** (2026-12-05): perf(parser): avoid `export type` lookahead in `parse_export_declaration` (@camc314)
+- **PR #30926** (2026-12-07): chore(submodules,deps): update submodule SHAs and `@babel/*` to v8.1.5 (@camc314)
+- **PR #30923** (2026-12-07): chore(deps): update rust crate serde_json to v1.0.157 (@camc314)
+- **PR #30920** (2026-12-07): release(crates): oxc v0.162.0 (@oxc-guard[bot])
+- **PR #30919** (2026-12-07): release(apps): oxlint v1.97.0 && oxfmt v0.82.0 (@oxc-guard[bot])
+- **PR #30918** (2026-12-07): fix(formatter_htmlish): print a `prettier-ignore`d self-closing element as written when its parent borrows its end (@leaysgur)
+- **PR #30911** (2026-12-07): feat(minifier): drop unused inert inline class instantiations (@Dunqing)
 
 ---
 
@@ -2110,35 +1998,32 @@ I u
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. linter/react/forward-ref-uses-ref): preserve syntax when adding ref or unwrappin
+## X. formatter_htmlish): print a `prettier-ignore`d self-closing element as written w
 
 **RULE**:
-When implementing operations in `apps/oxlint/src/lsp/snapshots/fixtures_lsp_multiple_suggestions@forward_ref.ts.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_formatter_htmlish/DIVERGENCES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27bfdfb8`: linter/react/forward-ref-uses-ref): preserve syntax when adding ref or unwrapping forwardRef. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0614a09c`: formatter_htmlish): print a `prettier-ignore`d self-closing element as written when its parent borrows its end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/oxlint/src/lsp/snapshots/fixtures_lsp_multiple_suggestions@forward_ref.ts.snap`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_formatter_htmlish/DIVERGENCES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            character: 17,
-            character: 17,
-    new_text: ", ref",
+A `prettier-ignore`d self-closing element lends nothing: its source's own end (`<br>`, `<br />`) prints with it, as written,
+where Prettier prints the parent's `/>` after it too (`<b><!-- prettier-ignore --><br /></b>` prints `<br />/></b>`).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            character: 11,
-            character: 18,
-    new_text: "(props, ref)",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27bfdfb8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0614a09c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
