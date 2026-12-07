@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-MZ2H",
-    "timestamp": "2026-12-05T06:40:40.457Z",
-    "repository": "moonshotai/Kimi-K3",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3",
-    "contentHash": "d6f7e5fec43e5696a9dc4166aba0a99ebd1c64b3743f85ae058202b659082e1c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-N79Y",
-    "timestamp": "2026-12-05T06:40:51.094Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "51ec17c0c5dc41c444a4de8615b5f130c44cad25048fc7ac7fbfc0a106e2faeb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-NAF4",
-    "timestamp": "2026-12-05T06:40:55.168Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "04d0dbe12416c0da8b2b00cf58b4a78131ee38f1d6bf0c688a6c678db0c83c01",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-20LH",
-    "timestamp": "2026-12-05T06:52:22.277Z",
-    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "19c6a9788e925a84fa04aa2deb80a3e85ad92f7273e9a35d9bb8d0b1fa1cc889",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-21CV",
-    "timestamp": "2026-12-05T06:52:23.263Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "100cc93be41eed891f8b56c45c075e8a97cb1a7bb5300ff9093c8b5e1e9cb623",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-2AST",
     "timestamp": "2026-12-05T06:52:35.501Z",
     "repository": "CaviraOSS/LongMemory",
@@ -7490,6 +7415,81 @@
     "repository": "argoproj/argo-workflows",
     "learningId": "learn-github-argoproj-argo-workflows",
     "contentHash": "bac765c77cf4b74dfb8a2a640b65296b4ee3627fe9e6fef0c665730691891276",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WIGD",
+    "timestamp": "2026-12-07T12:55:20.941Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "4ea7f2490d37afb485f3408a7a371e81a642c91ba327f0f3de113a752cb0f86c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WN13",
+    "timestamp": "2026-12-07T12:55:26.871Z",
+    "repository": "erkamyaman/unslop-anything",
+    "learningId": "learn-github-erkamyaman-unslop-anything",
+    "contentHash": "2a488349121686fdb1d6e4a68847f60f9c1c40949e67bc2056c9c44a9c6d09d4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WPQL",
+    "timestamp": "2026-12-07T12:55:30.381Z",
+    "repository": "RustCrypto/hashes",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "510ed7a2f2805fa09e47277f1bb9e4e8d55d21cbb51a94587cea298171c4741c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WPT9",
+    "timestamp": "2026-12-07T12:55:30.477Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WU7F",
+    "timestamp": "2026-12-07T12:55:36.172Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T12:44:58.105Z",
+  "last_updated": "2026-12-07T12:55:43.030Z",
   "total_verified_learnings": 9249,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31907,
+  "total_items": 31916,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "41f79535",
-      "content_hash": "6cf1adcd76315022f3e1205f5438a898007ba3feb613895591ea7a5cefbbb427",
+      "source_version": "e391f140",
+      "content_hash": "b4603e1edf20ef2e0409d327098b24d6e5b3bee1a0b961ca7be99d9dac3df38a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:49:12.523Z"
+      "persisted_at": "2026-12-07T12:55:36.991Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -212937,8 +212937,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "983abf6e",
-      "content_hash": "47a0eb6b0c8ec68057721cfa69d5d60c78fac12366eb37835d8a06f5b556ff9c",
+      "source_version": "5f2645db",
+      "content_hash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -213026,6 +213026,11 @@
           "number": 12242,
           "title": "evict deleted inode from openfiles cache",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12756,
+          "title": "reset stat flags in attrToStat to avoid leaking hidden attribute across",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213033,7 +213038,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T16:06:34.025Z",
+      "verified_at": "2026-12-07T12:55:30.161Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222230,8 +222235,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "41f79535",
-      "content_hash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
+      "source_version": "e391f140",
+      "content_hash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222634,6 +222639,11 @@
           "number": 12638,
           "title": "apply and enforce map_unwrap_or",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12757,
+          "title": "build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222641,7 +222651,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T15:49:11.056Z",
+      "verified_at": "2026-12-07T12:55:35.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224083,10 +224093,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "41f79535",
-      "content_hash": "f87b597eaef1f6b270a39548410e3e464c0b558f23ace6d57f93ddcdecf8a2b7",
+      "source_version": "e391f140",
+      "content_hash": "c780786a19763daed764ba823917ddb5ca09f8824f8369e114f38f6fba2a64c0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T15:49:12.200Z"
+      "persisted_at": "2026-12-07T12:55:36.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -242579,8 +242589,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "c50cc421",
-      "content_hash": "a5abb97c5dfe478c5d89a87aa3d08628a612333232d6158137a051eb6b1a038a",
+      "source_version": "45a315ad",
+      "content_hash": "4ea7f2490d37afb485f3408a7a371e81a642c91ba327f0f3de113a752cb0f86c",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -242653,6 +242663,11 @@
           "number": 12508,
           "title": "Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12754,
+          "title": "Restore ResizeSizeClasses() on the classic path.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242660,7 +242675,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:50:42.737Z",
+      "verified_at": "2026-12-07T12:55:20.635Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242702,10 +242717,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "a61e912e",
-      "content_hash": "83e89ec743c9c08845ad09ee76036b5981fd079ee7a5cfadfecc29f5b080dad0",
+      "source_version": "45a315ad",
+      "content_hash": "4dea04313b35077f62b5027e3ee20718bec4c05f6d6b52b60e7a00ce91425bc1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T21:22:24.362Z"
+      "persisted_at": "2026-12-07T12:55:21.512Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -242714,10 +242729,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "c50cc421",
-      "content_hash": "dc8d32e1c7d7e66de6bccc139bafc77a4321f157df9a907244f9a54788bcde94",
+      "source_version": "45a315ad",
+      "content_hash": "d2eba8957ee03ac156e1d81e6a9f7e526cbd5e1b24b93610e30c320eca871371",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:50:43.751Z"
+      "persisted_at": "2026-12-07T12:55:21.747Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -242842,9 +242857,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7e9a78546922533db54b669b6255d5dcd7c58ed71f16525bf646ab8c3ab8fba",
+      "content_hash": "b4c701d668d24cb0d6cc7894ac17e937f9026c32ca59e530d406770166bcb1e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T21:22:34.321Z"
+      "persisted_at": "2026-12-07T12:55:40.622Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -242854,9 +242869,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b4164b806d49e35302047786d7f0fe0e743cb3060db8d5fb0c7a093c3a31c52",
+      "content_hash": "41a76900e86c5763c826d9f0c879e9e5f1e36ac3b6dd27c1228b6e31e19e5883",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:50:53.322Z"
+      "persisted_at": "2026-12-07T12:55:40.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -267870,9 +267885,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a893cf792f4ad8476a8c692911bafada5f6677da166db80ab43e8dc041d514c",
+      "content_hash": "5d0cad01478112272d952f806b8224b258d5f024a95d1c62de208669c31cba09",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T16:06:47.611Z"
+      "persisted_at": "2026-12-07T12:55:42.788Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -267894,9 +267909,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b7f0b39e89ec5fc9b2db06d309b97e0c19be64d1a3ebbeec53ca1b18cc33553",
+      "content_hash": "0cee1a3983f6c3ad74eea33c91059b88dec68048bdc432a036c178435ea8cfb5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T16:06:47.823Z"
+      "persisted_at": "2026-12-07T12:55:43.030Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -304089,10 +304104,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "5f186a8d",
-      "content_hash": "af06323dc874bd5021025b037a86b2ad5ee47abd7ab725773803903177be038b",
+      "source_version": "28aaa3f3",
+      "content_hash": "b721f0eed16bc101cccc1bb028f6f97863d39ea2adcfe48aa4ec5d05077161b3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T10:48:38.141Z"
+      "persisted_at": "2026-12-07T12:55:31.137Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -304101,10 +304116,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "5f186a8d",
-      "content_hash": "bd08162f80dc0373af1999cb552408385a31168e2ffc7f9b3958cd771941595d",
+      "source_version": "28aaa3f3",
+      "content_hash": "99b02b0a88d7a29a1ac4036dc0d7cfa7671682fafe4de4343d8510db8eeacb45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:48:38.408Z"
+      "persisted_at": "2026-12-07T12:55:31.434Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -404243,8 +404258,8 @@
       "slug": "erkamyaman-unslop-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/unslop-anything",
-      "source_version": "8d86d9b6",
-      "content_hash": "37ed6f63c99a007dc6a4c436c39c2f51ceb868be21c59960a43bd1983cd4422b",
+      "source_version": "88363dd5",
+      "content_hash": "2a488349121686fdb1d6e4a68847f60f9c1c40949e67bc2056c9c44a9c6d09d4",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "promoted_rules": [
@@ -404257,6 +404272,11 @@
           "number": 12268,
           "title": "apply the identifier check to every space-less buzzword",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12755,
+          "title": "Blank Liquid {% comment %} blocks and {% # %} comments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -404264,7 +404284,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:25:17.061Z",
+      "verified_at": "2026-12-07T12:55:26.580Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -404306,10 +404326,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
       "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "45e97c36",
-      "content_hash": "6e40235cd4c8d2a37e657eeca8d9b518a8ad205cab56fdb7854e1435ff9ba154",
+      "source_version": "88363dd5",
+      "content_hash": "3fa52c8e4fad8e50069e133232ca73e63cab952a7a11f788745538c775e50619",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T06:54:16.443Z"
+      "persisted_at": "2026-12-07T12:55:27.422Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything",
@@ -404318,10 +404338,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-unslop-anything-verification-protocol-empirical-defect-shield-for-erk.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/unslop-anything",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "8d86d9b6",
-      "content_hash": "425d6b296ea17dbb64de8e64628c75932d215b1a0b1a8a7d36ba0b545e4eef16",
+      "source_version": "88363dd5",
+      "content_hash": "74c0f2f7d85569688abfbce1630f6bf2ddc869e3689d21cc2f333123ba0ebc55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T18:25:18.180Z"
+      "persisted_at": "2026-12-07T12:55:27.651Z"
     },
     "rule-11726": {
       "learning_id": "rule-11726",
@@ -404369,9 +404389,9 @@
       "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee4bfdf60119f54b1e69b712e618b07207ca29ba5e9c446c25097a1dc167beb6",
+      "content_hash": "aff8e835bb3c032e36a68b4a37124ccc80d77ad2dcd15bd240895da62c57c3c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T06:54:30.764Z"
+      "persisted_at": "2026-12-07T12:55:41.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea",
@@ -404381,9 +404401,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-unslop-anything-learnings",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "0796d318c9d4c2aee0efe593bf1b60b0ef6fe7223776a7cb4b545dfa46cc3caf",
+      "content_hash": "d9724b4b5abaf8b06c61ca02d38a32b47ec88fcccb8be74e4989964c63412dd6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T18:25:33.789Z"
+      "persisted_at": "2026-12-07T12:55:41.941Z"
     },
     "rule-11727": {
       "learning_id": "rule-11727",
@@ -443463,6 +443483,122 @@
       "content_hash": "e0ef7c7a8abf3afec611c7175d65a33c6782e1a634dd53d9a18526498f6b0aa2",
       "domain_letter": "D",
       "persisted_at": "2026-12-07T12:44:10.837Z"
+    },
+    "rule-12754": {
+      "learning_id": "rule-12754",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12754,
+      "title": "Restore ResizeSizeClasses() on the classic path.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "45a315ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:55:20.635Z"
+    },
+    "candidate_directive-restore-resizesizeclasses-on-the-classic-path": {
+      "item_id": "candidate_directive-restore-resizesizeclasses-on-the-classic-path",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WXG9-restore-resizesizeclasses-on-the-classic-path.md",
+      "title": "Restore ResizeSizeClasses() on the classic path.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5abe7ee82d151a8ec033ce914caadfcd175db67f0d96cbfeaa0e60b2c1648af4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T12:55:40.377Z"
+    },
+    "rule-12755": {
+      "learning_id": "rule-12755",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12755,
+      "title": "Blank Liquid {% comment %} blocks and {% # %} comments",
+      "source_url": "https://github.com/erkamyaman/unslop-anything",
+      "source_version": "88363dd5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:55:26.580Z"
+    },
+    "candidate_directive-blank-liquid-comment-blocks-and-comments": {
+      "item_id": "candidate_directive-blank-liquid-comment-blocks-and-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WYAC-blank-liquid-comment-blocks-and-comments.md",
+      "title": "Blank Liquid {% comment %} blocks and {% # %} comments",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "35e336369350278b2f64ba2d79dba37c0a03452ff509a8481082810b8d6a39ad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T12:55:41.464Z"
+    },
+    "rule-12756": {
+      "learning_id": "rule-12756",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12756,
+      "title": "reset stat flags in attrToStat to avoid leaking hidden attribute across",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "5f2645db",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:55:30.161Z"
+    },
+    "candidate_directive-do-not-use-aarch64_sha2-3-backends-on-miri": {
+      "item_id": "candidate_directive-do-not-use-aarch64_sha2-3-backends-on-miri",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQ41-do-not-use-aarch64_sha2-3-backends-on-miri.md",
+      "title": "do not use `aarch64_sha2/3` backends on Miri",
+      "repository": "RustCrypto/hashes",
+      "source_version": "28aaa3f3",
+      "content_hash": "46b924418d90faea27183424b24e35561ff064d5fa961ffe83b27713bed467ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T12:55:30.866Z"
+    },
+    "rule-12757": {
+      "learning_id": "rule-12757",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12757,
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "e391f140",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:55:35.888Z"
+    },
+    "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-291-to-1-0-294": {
+      "item_id": "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-291-to-1-0-294",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WUG3-build-deps-bump-anthropics-claude-code-action-from-1-0-291-to-1-0-294.md",
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294",
+      "repository": "dathere/qsv",
+      "source_version": "e391f140",
+      "content_hash": "2e3781f18d1a796434e3f1306d5451140e51a650f5f2600ea0fb00da83ed6a24",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T12:55:36.487Z"
+    },
+    "candidate_directive-winfsp-reset-stat-flags-in-attrtostat-to-avoid-leaking-hidden-attribute-across": {
+      "item_id": "candidate_directive-winfsp-reset-stat-flags-in-attrtostat-to-avoid-leaking-hidden-attribute-across",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZ4I-winfsp-reset-stat-flags-in-attrtostat-to-avoid-leaking-hidden-attribute-across.md",
+      "title": "winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1bda888389701011e9b9239c1e5f1bf96bcbe8c21c7a467fa332d75f5352d27d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T12:55:42.547Z"
     }
   },
   "ai-builder-brain": {

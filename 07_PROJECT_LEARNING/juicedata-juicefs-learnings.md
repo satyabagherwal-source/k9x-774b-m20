@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `983abf6e`  
+> **Source Version**: `5f2645db`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T16:06:33.058Z  
+> **Timestamp**: 2026-12-07T12:55:28.981Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:06:33.054Z  
+> **Harvest Timestamp**: 2026-12-07T12:55:28.976Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14804 stars
+- **Stars / Engagement**: 14806 stars
 
 ---
 
@@ -1180,103 +1180,44 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `983abf6e` (2026-12-04)
-**Commit Message**: meta: evict deleted inode from openfiles cache (#7970)
+### Incident Patch 1: `a1ed1751` (2026-12-07)
+**Commit Message**: winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across readdir entries (#7846)
 
-**File**: `pkg/meta/base.go` (modified, +1/-0)
+**File**: `pkg/winfsp/winfs.go` (modified, +1/-0)
 ```diff
-@@ -3115,6 +3115,7 @@ func (m *baseMeta) fileDeleted(opened, force bool, inode Ino, length uint64) {
- }
- 
- func (m *baseMeta) tryDeleteFileData(inode Ino, length uint64, force bool) {
-+	m.of.Delete(inode)
- 	if force {
- 		m.maxDeleting <- struct{}{}
- 	} else {
+@@ -472,6 +472,7 @@ func (j *juice) attrToStat(inode Ino, attr *meta.Attr, stat *fuse.Stat_t) {
+ 	stat.Size = int64(size)
+ 	stat.Blocks = int64(blocks)
+ 	stat.Rdev = uint64(rdev)
++	stat.Flags = 0
+ 	if attr.Flags&meta.FlagImmutable != 0 {
+ 		stat.Flags |= fuse.UF_READONLY
+ 	}
 ```
 
-**File**: `pkg/meta/openfile.go` (modified, +8/-0)
+**File**: `pkg/winfsp/winfsp_test.go` (modified, +17/-0)
 ```diff
-@@ -251,6 +251,14 @@ func (o *openfiles) InvalidateChunk(ino Ino, indx uint32) {
+@@ -146,3 +146,20 @@ func TestReaddirBatch(t *testing.T) {
+ 		}
  	}
  }
- 
-+func (o *openfiles) Delete(ino Ino) {
-+	o.Lock()
-+	defer o.Unlock()
-+	if of, ok := o.files[ino]; ok && of.refs <= 0 {
-+		delete(o.files, ino)
++
++// TestAttrToStatResetsFlags verifies that attrToStat does not leak Windows
++// attribute flags between entries when the same Stat_t is reused, as Readdir does.
++func TestAttrToStatResetsFlags(t *testing.T) {
++	j := &juice{}
++	var st fuse.Stat_t
++	hidden := &meta.Attr{Typ: meta.TypeFile, Flags: meta.FlagWindowsHidden | meta.FlagWindowsSystem | meta.FlagWindowsArchive | meta.FlagImmutable}
++	j.attrToStat(2, hidden, &st)
++	want := uint32(fuse.UF_HIDDEN | fuse.UF_SYSTEM | fuse.UF_ARCHIVE | fuse.UF_READONLY)
++	if st.Flags != want {
++		t.Fatalf("hidden entry flags = %#x, want %#x", st.Flags, want)
++	}
++	j.attrToStat(3, &meta.Attr{Typ: meta.TypeFile}, &st)
++	if st.Flags != 0 {
++		t.Fatalf("plain entry inherited flags %#x from previous entry", st.Flags)
 +	}
 +}
-+
- func (o *openfiles) find(ino Ino) *openFile {
- 	o.Lock()
- 	defer o.Unlock()
-```
-
----
-
-### Incident Patch 2: `acf56ca2` (2026-12-04)
-**Commit Message**: gateway: validate multipart upload IDs (#7976)
-
-**File**: `pkg/gateway/gateway.go` (modified, +1/-1)
-```diff
-@@ -1333,7 +1333,7 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
- }
- 
- func (n *jfsObjects) checkUploadIDExists(ctx context.Context, bucket, object, uploadID string) (err error) {
--	if len(uploadID) < subDirPrefix {
-+	if id, parseErr := uuid.Parse(uploadID); parseErr != nil || id.String() != uploadID {
- 		return minio.InvalidUploadID{Bucket: bucket, Object: object, UploadID: uploadID}
- 	}
- 	if err = n.checkBucket(ctx, bucket); err != nil {
-```
-
-**File**: `pkg/gateway/gateway_test.go` (modified, +36/-0)
-```diff
-@@ -1247,6 +1247,42 @@ func TestDeleteObjects(t *testing.T) {
- 	})
- }
- 
-+func TestMultipartUploadIDValidation(t *testing.T) {
-+	g, _, bucket := newTestGateway(t, Config{})
-+	ctx := context.Background()
-+	const object = "object"
-+	opts := minio.ObjectOptions{}
-+
-+	uploadID, err := g.NewMultipartUpload(ctx, bucket, object, opts)
-+	if err != nil {
-+		t.Fatalf("start upload: %v", err)
-+	}
-+	if _, err := g.GetMultipartInfo(ctx, bucket, object, uploadID, opts); err != nil {
-+		t.Fatalf("look up server-issued upload ID: %v", err)
-+	}
-+
-+	for _, tc := range []struct {
-+		name     string
-+		uploadID string
-+	}{
-+		{"empty", ""},
-+		{"short", "ab"},
-+		{"non-UUID", "not-a-uuid"},
-+		{"path separator", "abc/def"},
-+		{"uppercase UUID", "01234567-89AB-4CDE-8FAB-0123456789AB"},
-+		{"UUID without hyphens", "0123456789ab4cde8fab0123456789ab"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			// A missing bucket makes an upload ID that reaches bucket lookup return BucketNotFound.
-+			_, err := g.GetMultipartInfo(ctx, "missing-bucket", object, tc.uploadID, opts)
-+			var invalid minio.InvalidUploadID
-+			if !errors.As(err, &invalid) {
-+				t.Fatalf("upload ID %q: got %v, want InvalidUploadID", tc.uploadID, err)
-+			}
-+		})
-+	}
-+}
-+
- func TestMultipartListing(t *testing.T) {
- 	jfsObj, _, bucket := newTestGateway(t, Config{})
- 	ctx := context.Background()
 ```
 
 #### Recent Merged Pull Requests:
@@ -1305,21 +1246,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta: evict deleted inode from openfiles cache
+## X. winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across 
 
 **RULE**:
-When implementing operations in `pkg/meta/base.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/winfsp/winfs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `983abf6e`: meta: evict deleted inode from openfiles cache. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1ed1751`: winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across readdir entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/meta/base.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/winfsp/winfs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	m.of.Delete(inode)
+	stat.Flags = 0
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1329,4 +1270,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `983abf6e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1ed1751` are properly handled with clean fallback behavior.

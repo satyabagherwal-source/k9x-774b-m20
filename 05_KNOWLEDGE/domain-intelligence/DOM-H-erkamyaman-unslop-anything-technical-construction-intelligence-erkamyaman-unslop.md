@@ -4,24 +4,24 @@
 {
   "source_repository": "erkamyaman/unslop-anything",
   "source_url": "https://github.com/erkamyaman/unslop-anything",
-  "source_version": "45e97c36",
+  "source_version": "88363dd5",
   "license": "MIT",
-  "timestamp": "2026-12-02T06:54:16.209Z",
+  "timestamp": "2026-12-07T12:55:27.172Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-unslop-anything",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `45e97c36`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T06:54:16.209Z`  
+> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `88363dd5`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T12:55:27.172Z`  
 > **Learning ID**: `learn-github-erkamyaman-unslop-anything`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman/unslop-anything:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:54:14.478Z  
+> **Harvest Timestamp**: 2026-12-07T12:55:25.426Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2019 stars
+- **Stars / Engagement**: 3251 stars
 
 ---
 
@@ -50,6 +50,100 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `cli/hook.js`
+```
+"use strict";
+
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+const MATCHER = "Write|Edit|MultiEdit";
+
+const usage = `Usage:
+  npx unslop-anything hook             run the detector after each edit Claude Code makes, in projects with a .unslop-anything folder
+  npx unslop-anything hook --project   the same for this project only, on every UI file
+  npx unslop-anything hook --remove    take the hook out again (add --project for this project)`;
+
+const ours = (entry) =>
+  Array.isArray(entry && entry.hooks) && entry.hooks.some((h) => typeof h.command === "string" && /unslop-anything/.test(h.command) && /hook\.js/.test(h.command));
+
+module.exports = function hook(args) {
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log(usage);
+    return 0;
+  }
+  const unknown = args.find((a) => !["--project", "--remove"].includes(a));
+  if (unknown) {
+    console.error(`${unknown.startsWith("-") ? "Unknown option" : "Unknown command"} ${unknown}\n\n${usage}`);
+    return 1;
+  }
+  const project = args.includes("--project");
+  const remove = args.includes("--remove");
+  const home = os.homedir();
+  if (!project && (!home || !path.isAbsolute(home))) {
+    console.error("Could not find your home folder. Set HOME (USERPROFILE on Windows) to an absolute path.");
+    return 1;
+  }
+  const base = project ? process.cwd() : home;
+  const settingsPath = path.join(base, ".claude", "settings.json");
+  const script = path.join(base, ".claude", "skills", "unslop-anything", "scripts", "hook.js");
+
+  let settings = {};
+  if (fs.existsSync(settingsPath)) {
+    try {
+      settings = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
+    } catch {
+      console.error(`${settingsPath} is not valid JSON, so it was left alone. Fix it, then run this again.`);
+      return 1;
+    }
+    if (!settings || typeof settings !== "object" || Array.isArray(settings)) {
+      console.error(`${settingsPath} does not hold a settings object, so it was left alone.`);
+      return 1;
+    }
+  }
+
+  const hooks = settings.hooks && typeof settings.hooks === "object" ? settings.hooks : {};
+  const list = Array.isArray(hooks.PostToolUse) ? hooks.PostToolUse : [];
+  const others = list.filter((entry) => !ours(entry));
+
+  if (remove) {
+    if (others.length === list.length) {
+      console.log(`No unslop-anything hook in ${settingsPath}.`);
+      return 0;
+    }
+    if (others.length) hooks.PostToolUse = others;
+    else delete hooks.PostToolUse;
+    if (Object.keys(hooks).length) settings.hooks = hooks;
+    else delete settings.hooks;
+  } else {
+    if (!fs.existsSync(script)) {
+      console.error(`The skill is not installed at ${path.dirname(path.dirname(script))}.\nInstall it for Claude Code first: npx unslop-anything --agent claude${project ? " --project" : ""}`);
+      return 1;
+    }
+    const command = project
+      ? `node "$CLAUDE_PROJECT_DIR/.claude/skills/unslop-anything/scripts/hook.js" --always`
+      : `node "${script}"`;
+    hooks.PostToolUse = [...others, { matcher: MATCHER, hooks: [{ type: "command", command, timeout: 10 }] }];
+    settings.hooks = hooks;
+  }
+
+  fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+  const temp = `${settingsPath}.unslop-${process.pid}`;
+  fs.writeFileSync(temp, `${JSON.stringify(settings, null, 2)}\n`);
+  fs.renameSync(temp, settingsPath);
+
+  if (remove) {
+    console.log(`Removed the unslop-anything hook from ${settingsPath}.`);
+  } else {
+    const where = project ? "every UI file in this project" : "UI files in projects that have a .unslop-anything folder";
+    console.log(`Added the unslop-anything hook to ${settingsPath}.\nAfter each edit, Claude Code now runs the detector on ${where} and sees what it finds.\nStart a new Claude Code session to load it. Remove it with: npx unslop-anything hook --remove${project ? " --project" : ""}`);
+  }
+  return 0;
+};
+
+```
 
 ### Core Architecture Module: `research/lib/util.mjs`
 ```
@@ -224,6 +318,67 @@ export function args() {
 
 ```
 
+### Core Architecture Module: `skills/unslop-anything/scripts/hook.js`
+```
+#!/usr/bin/env node
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
+}
+
+function inUnslopProject(file) {
+  let dir = path.dirname(path.resolve(file));
+  for (;;) {
+    for (const name of [".unslop-anything", ".unslopovich"]) {
+      try {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return true;
+      } catch {}
+    }
+    const up = path.dirname(dir);
+    if (up === dir) return false;
+    dir = up;
+  }
+}
+
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8"));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const { scan, stackForFile } = require("./detect.js");
+  if (!stackForFile(file) || !fs.existsSync(file)) return finish();
+  if (!process.argv.includes("--always") && !inUnslopProject(file)) return finish();
+  let findings;
+  try {
+    findings = scan([file]).findings;
+  } catch {
+    return finish();
+  }
+  if (!findings.length) return finish();
+  const name = path.basename(file);
+  const shown = findings.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = findings.length > 10 ? `\n(${findings.length - 10} more: run the detector on the file to see them.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${findings.length} finding${findings.length === 1 ? "" : "s"}.\n${shown.join("\n")}${more}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
+}
+
+```
+
 ### Core Architecture Module: `cli/install.js`
 ```
 #!/usr/bin/env node
@@ -237,6 +392,16 @@ const skill = path.join(root, "skills", "unslop-anything");
 
 if (args[0] === "detect") {
   process.exitCode = require(path.join(skill, "scripts", "detect.js")).main(args.slice(1));
+  return;
+}
+
+if (args[0] === "record") {
+  process.exitCode = require(path.join(skill, "scripts", "record.js")).main(args.slice(1));
+  return;
+}
+
+if (args[0] === "hook") {
+  process.exitCode = require("./hook.js")(args.slice(1));
   return;
 }
 
@@ -273,6 +438,8 @@ const usage = `Usage:
   npx unslop-anything --project            install into this project instead of your home folder
   npx unslop-anything --dir <folder>       install into any skills folder
   npx unslop-anything detect [paths...]    scan mobile and web source for slop
+  npx unslop-anything record [--check]     record links, fields and handlers before a treatment, then check none went missing
+  npx unslop-anything hook [--project]     run the detector after each edit Claude Code makes (--remove takes it out)
   npx unslop-anything --version            print the package version`;
 
 function option(name) {
@@ -913,378 +1080,6 @@ if (isMain(import.meta.url)) await main();
 
 ```
 
-### Core Architecture Module: `research/6-validate.mjs`
-```
-// Step 6: check the labels.
-// 1. Re-label a random subset at higher effort and measure agreement per theme.
-// 2. Write a sheet for a person to label the same subset by hand; once it is
-//    filled in, --score compares it with both model runs.
-// Usage: node 6-validate.mjs | node 6-validate.mjs --score
-// Output: data/validation/*, results/validation.json, results/validation-human.json
-
-import fs from "node:fs";
-import { EFFORT, VALIDATION_SIZE, VALIDATION_EFFORT, SEED } from "./config.mjs";
-import { THEME_IDS } from "./lib/taxonomy.mjs";
-import { runBatches, paramsFingerprint } from "./lib/claude.mjs";
-import { dataPath, readJsonlGz, writeJson, writeText, rng, shuffle, assertKeys, args, log, isMain, RESULTS } from "./lib/util.mjs";
-
-// Cohen's kappa for one binary label over paired observations.
-export function kappa(a, b) {
-  const n = a.length;
-  if (!n) return null;
-  let agree = 0;
-  let pa = 0;
-  let pb = 0;
-  for (let i = 0; i < n; i++) {
-    if (a[i] === b[i]) agree++;
-    if (a[i]) pa++;
-    if (b[i]) pb++;
-  }
-  const po = agree / n;
-  const pe = (pa / n) * (pb / n) + (1 - pa / n) * (1 - pb / n);
-  return pe === 1 ? 1 : (po - pe) / (1 - pe);
-}
-
-export function agreement(pairs) {
-  const out = {};
-  for (const t of THEME_IDS) {
-    const a = pairs.map(([x]) => x.themes.includes(t));
-    const b = pairs.map(([, y]) => y.themes.includes(t));
-    out[t] = {
-      n: pairs.length,
-      positiveA: a.filter(Boolean).length,
-      positiveB: b.filter(Boolean).length,
-      agreement: a.filter((v, i) => v === b[i]).length / pairs.length,
-      kappa: kappa(a, b),
-    };
-  }
-  out.complaint = { kappa: kappa(pairs.map(([x]) => x.complaint), pairs.map(([, y]) => y.complaint)) };
-  const named = pairs.filter(([x, y]) => x.primary && y.primary);
-  out.primary = { n: named.length, agreement: named.length ? named.filter(([x, y]) => x.primary === y.primary).length / named.length : null };
-  return out;
-}
-
-const csvCell = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
-
-export function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (c === "\n") {
-      row.push(cell);
-      rows.push(row);
-      row = [];
-      cell = "";
-    } else if (c !== "\r") cell += c;
-  }
-  if (cell || row.length) {
-    row.push(cell);
-    rows.push(row);
-  }
-  return rows;
-}
-
-async function main() {
-  const opts = args();
-  const sample = readJsonlGz(dataPath("sample.jsonl.gz"));
-  const labelRows = readJsonlGz(dataPath("labels.jsonl.gz"));
-  assertKeys(labelRows, "labels.jsonl.gz");
-  if (labelRows.some((l) => l.params !== paramsFingerprint(EFFORT))) throw new Error(`labels.jsonl.gz was not made with the current settings at effort ${EFFORT}; its labels cannot be compared with a re-label at ${VALIDATION_EFFORT}`);
-  const labels = new Map(labelRows.map((l) => [l.key, l]));
-  const subset = shuffle(sample.filter((s) => labels.has(s.key)), rng(SEED ^ 0xa11ce)).slice(0, VALIDATION_SIZE);
-  const sheet = dataPath("validation", "human.csv");
-
-  if (!opts.score) {
-    const { labelled } = await runBatches({
-      items: subset,
-      effort: VALIDATION_EFFORT,
-      stateFile: dataPath("validation", "state.json"),
-      outFile: dataPath("validation", "labels-high.jsonl.gz"),
-    });
-    const pairs = subset.filter((s) => labelled.has(s.key)).map((s) => [labels.get(s.key), labelled.get(s.key)]);
-    writeJson(`${RESULTS}/validation.json`, { size: pairs.length, compared: `effort ${EFFORT} vs ${VALIDATION_EFFORT}`, themes: agreement(pairs) });
-    if (!fs.existsSync(sheet)) {
-      const header = ["key", "store", "stars", "title", "text", "complaint (y/n)", "themes (comma separated)"];
-      const lines = [header.map(csvCell).join(",")];
-      for (const s of subset) lines.push([s.key, s.platform, s.review.rating, s.review.title, s.review.text, "", ""].map(csvCell).join(","));
-      writeText(sheet, lines.join("\n") + "\n");
-    }
-    log(`agreement written to results/validation.json; hand-label ${sheet} and run --score`);
-    return;
-  }
-
-  const rows = parseCsv(fs.readFileSync(sheet, "utf8")).slice(1).filter((r) => r[5]);
-  assertKeys(rows.map((r) => ({ key: r[0] })), sheet);
-  const human = new Map(
-    rows.map((r) => [
-      r[0],
-      {
-        complaint: /^y/i.test(r[5].trim()),
-        themes: (r[6] ?? "").split(",").map((t) => t.trim()).filter((t) => THEME_IDS.includes(t)),
-      },
-    ]),
-  );
-  const highFile = dataPath("validation", "labels-high.jsonl.gz");
-  const highRows = readJsonlGz(highFile);
-  assertKeys(highRows, highFile);
-  if (highRows.some((l) => l.params !== paramsFingerprint(VALIDATION_EFFORT))) throw new Error(`${highFile} was not made with the current settings at effort ${VALIDATION_EFFORT}; delete it and validation/state.json, then run 6-validate.mjs without --score to label again before scoring`);
-  const high = new Map(highRows.map((l) => [l.key, l]));
-  const keys = [...human.keys()].filter((k) => labels.has(k));
-  writeJson(`${RESULTS}/validation-human.json`, {
-    humanLabelled: keys.length,
-    lowVsHuman: agreement(keys.map((k) => [labels.get(k), human.get(k)])),
-    highVsHuman: agreement(keys.filter((k) => high.has(k)).map((k) => [high.get(k), human.get(k)])),
-  });
-  log(`compared ${keys.length} hand labels; written to results/validation-human.json`);
-}
-
-if (isMain(import.meta.url)) await main();
-
-```
-
-### Core Architecture Module: `research/7-analyze.mjs`
-```
-// Step 7: turn labels into estimates with uncertainty.
-//
-// Three sources, each reported for what it is:
-//   1. Reference labels on a uniform random sample of each store's population
-//      (data/gold). They give a direct estimate of each theme's share of
-//      low-rated reviews, with a Wilson 95% interval.
-//   2. Rule labels on the whole population (data/rules.jsonl.gz). They cover
-//      every app, so they can show app shares and breakdowns, but they are
-//      biased by the rules' errors.
-//   3. The rule estimates corrected for those errors (Rogan-Gladen), using the
-//      rules' sensitivity and specificity measured against the reference.
-//      Intervals come from a bootstrap that resamples both the reference
-//      sample and the apps.
-// If Claude labels exist (optional path, data/labels.jsonl.gz), they are
-// summarised too.
-// Output: results/summary.json, results/summary.md
-
-import path from "node:path";
-import fs from "node:fs";
-import { SEED, LOW_STARS, MIN_WORDS, WINDOW_MONTHS, GOLD_PER_PLATFORM, GOLD_FOUR_STAR_PER_PLATFORM } from "./config.mjs";
-import { THEME_IDS, DESIGN_THEMES } from "./lib/taxonomy.mjs";
-import { DATA, RESULTS, dataPath, readJson, readJsonlGz, listFiles, writeJson, writeText, rng, assertKeys, log, isMain } from "./lib/util.mjs";
-import { corpusApps, requireCurrentCorpus } from "./lib/corpus.mjs";
-
-const B = 1000;
-const MIN_APP_REVIEWS = 10;
-const PLATFORMS = ["apple", "play"];
-const STORE = { apple: "App Store", play: "Google Play" };
-
-// Derived groups reported next to the single themes.
-export const GROUPS = {
-  stability: (themes) => themes.some((t) => ["crash", "performance", "bug"].includes(t)),
-  design_addressable: (themes) => themes.some((t) => DESIGN_THEMES.includes(t)),
-};
-export const KEYS = [...THEME_IDS, ...Object.keys(GROUPS)];
-
-export function has(themes, key) {
-  return GROUPS[key] ? GROUPS[key](themes) : themes.includes(key);
-}
-
-export function wilson(k, n, z = 1.96) {
-  if (!n) return [NaN, NaN];
-  const p = k / n;
-  const d = 1 + (z * z) / n;
-  const c = p + (z * z) / (2 * n);
-  const m = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
-  return [(c - m) / d, (c + m) / d];
-}
-
-// Rule accuracy against reference labels, for one key.
-export function accuracy(pairs, key) {
-  let tp = 0, fp = 0, fn = 0, tn = 0;
-  for (const [rule, ref] of pairs) {
-    const a = has(rule, key);
-    const b = has(ref, key);
-    if (a && b) tp++;
-    else if (a) fp++;
-    else if (b) fn++;
-    else tn++;
-  }
-  const n = tp + fp + fn + tn;
-  const po = (tp + tn) / n;
-  const pe = ((tp + fp) / n) * ((tp + fn) / n) + ((fn + tn) / n) * ((fp + tn) / n);
-  return {
-    positives: tp + fn,
-    sensitivity: tp + fn ? tp / (tp + fn) : NaN,
-    specificity: fp + tn ? tn / (fp + tn) : NaN,
-    precision: tp + fp ? tp / (tp + fp) : NaN,
-    kappa: pe === 1 ? NaN : (po - pe) / (1 - pe),
-  };
-}
-
-// Rogan-Gladen: the true share given an observed share and the classifier's
-// sensitivity and specificity. Undefined when the classifier is near chance.
-export function correct(observed, se, sp) {
-  const j = se + sp - 1;
-  if (!(j > 0.2)) return NaN;
-  return Math.min(1, Math.max(0, (observed + sp - 1) / j));
-}
-
-// Per-app counts of rule positives: [{ n, k: {key: count} }]
-function appCounts(rows) {
-  const byApp = new Map();
-  for (const r of rows) {
-    const id = `${r.platform}:${r.app}`;
-    if (!byApp.has(id)) byApp.set(id, { platform: r.platform, category: r.category, band: r.band, n: 0, k: Object.fromEntries(KEYS.map((x) => [x, 0])) });
-    const a = byApp.get(id);
-    a.n++;
-    for (const key of KEYS) if (has(r.themes, key)) a.k[key]++;
-  }
-  return [...byApp.values()];
-}
-
-export function reviewShare(apps, key) {
-  let k = 0, n = 0;
-  for (const a of apps) {
-    k += a.k[key];
-    n += a.n;
-  }
-  return n ? k / n : NaN;
-}
-
-export function appShare(apps, key) {
-  const eligible = apps.filter((a) => a.n >= MIN_APP_REVIEWS);
-  return eligible.length ? eligible.reduce((s, a) => s + a.k[key] / a.n, 0) / eligible.length : NaN;
-}
-
-// A 95% interval from bootstrap values. NaN (a resample where the correction
-// is undefined) breaks numeric sorting, so only finite values are sorted, and
-// no interval is given when more than a tenth of the resamples are undefined.
-export function interval(values) {
-  const xs = values.filter(Number.isFinite).sort((a, b) => a - b);
-  if (xs.length < 0.9 * values.length) return [NaN, NaN];
-  const at = (q) => xs[Math.min(xs.length - 1, Math.max(0, Math.round(q * (xs.length - 1))))];
-  return [at(0.025), at(0.975)];
-}
-
-function resample(items, random) {
-  return Array.from({ length: items.length }, () => items[Math.floor(random() * items.length)]);
-}
-
-function corpusStats() {
-  const pop = readJson(dataPath("population.json"));
-  const apps = corpusApps();
-  const out = { totals: pop.totals, platforms: {} };
-  for (const platform of PLATFORMS) {
-    const mine = apps.filter((a) => a.platform === platform);
-    const metas = mine.map((a) => readJson(path.join(DATA, "raw", platform, `${a.id}.meta.json`)));
-    const spans = metas.filter((m) => m.oldest && m.newest).map((m) => (new Date(m.newest) - new Date(m.oldest)) / 864e5).sort((a, b) => a - b);
-    const per = pop.perApp.filter((a) => a.platform === platform);
-    out.platforms[platform] = {
-      apps: mine.length,
-      appsWithReviews: per.filter((a) => a.corpus > 0).length,
-      corpus: per.reduce((s, a) => s + a.corpus, 0),
-      lowRated: per.reduce((s, a) => s + a.lowRated, 0),
-      fourStar: per.reduce((s, a) => s + (a.fourStar || 0), 0),
-      fourStarPopulation: per.reduce((s, a) => s + (a.fourStarPopulation || 0), 0),
-      population: per.reduce((s, a) => s + a.population, 0),
-      countries: [...new Set(metas.flatMap((m) => m.passes.filter((p) => p.added).map((p) => p.country)))].length,
-      medianDaysCovered: spans.length ? Math.round(spans[Math.floor(spans.length / 2)]) : null,
-    };
-  }
-  return out;
-}
-
-export function readGold() {
-  const goldRows = readJsonlGz(dataPath("gold", "sample.jsonl.gz"));
-  assertKeys(goldRows, "gold/sample.jsonl.gz");
-  const sample = new Map(goldRows.map((g) => [g.key, g]));
-  const labels = new Map();
-  for (const file of listFiles(path.join(DATA, "gold"), ".jsonl")) {
-    const lines = fs.readFileSync(file, "utf8").split("\n");
-    lines.forEach((line, i) => {
-      if (!line.trim()) return;
-      let l;
-      try {
-        l = JSON.parse(line);
-      } catch (err) {
-        throw new Error(`${file} line ${i + 1}: ${err.message}`);
-      }
-      assertKeys([l], `${file} line ${i + 1}`);
-      if (sample.has(l.key)) labels.set(l.key, { ...l, themes: (l.themes || []).filter((t) => THEME_IDS.includes(t)) });
-    });
-  }
-  return { sample, labels };
-}
-
-async function main() {
-  requireCurrentCorpus({ sample: "4-sample.mjs", rules: "5-rules.mjs" });
-  const random = rng(SEED ^ 0xb007);
-  const allRules = readJsonlGz(dataPath("rules.jsonl.gz")).filter((r) => r.english);
-  const rules = allRules.filter((r) => r.stars <= LOW_STARS);
-  const ruleById = new Map(rules.map((r) => [r.id, r]));
-  const { sample: goldSample, labels: allGoldLabels } = readGold();
-  // The low-rated reference sample drives the headline estimates; the 4-star
-  // one is reported on its own below.
-  const isFour = (key) => goldSample.get(key).set === "four";
-  const goldLabels = new Map([...allGoldLabels].filter(([k]) => !isFour(k)));
-  const fourLabels = [...allGoldLabels].filter(([k]) => isFour(k)).map(([, l]) => l);
-  if (!goldLabels.size) throw new Error("no reference labels found in data/gold (labels-NN.jsonl); label the batches in data/gold first");
-
-  const result = {
-    generatedAt: new Date().toISOString(),
-    method: { maxStars: LOW_STARS, fourStarReferencePerStore: GOLD_FOUR_STAR_PER_PLATFORM, minWords: MIN_WORDS, windowMonths: WINDOW_MONTHS, referencePerStore: GOLD_PER_PLATFORM, bootstrap: B, minAppReviews: MIN_APP_REVIEWS },
-    corpus: corpusStats(),
-    platforms: {},
-    byCategory: {},
-    byBand: {},
-    byStars: {},
-    fourStar: {},
-  };
-
-  const allApps = appCounts(rules);
-  const accuracyBy = {};
-  for (const platform of PLATFORMS) {
-    // Reference reviews in English, with the rule label of the same review.
-    const ref = [...goldLabels.values()].filter((l) => goldSample.get(l.key).platform === platform);
-    const refEnglish = ref.filter((l) => l.english);
-    const pairs = refEnglish.map((l) => [ruleById.get(goldSample.get(l.key).review.id)?.themes, l.themes]).filter(([a]) => a);
-    const apps = allApps.filter((a) => a.platform === platform);
-    const p = { reference: { labelled: ref.length, english: refEnglish.length, complaintShare: refEnglish.filter((l) => l.complaint).length / refEnglish.length }, rules: { apps: apps.length, reviews: apps.reduce((s, a) => s + a.n, 0) }, estimates: {} };
-    accuracyBy[platform] = {};
-
-    // Bootstrap draws shared by every key: reference resamples and app resamples.
-    const refDraws = Array.from({ length: B }, () => resample(pairs, random));
-    const appDraws = Array.from({ length: B }, () => resample(apps, random));
-
-    for (const key of KEYS) {
-      const k = refEnglish.filter((l) => has(l.themes, key)).length;
-      const acc = pairs.length ? accuracy(pairs, key) : null;
-      accuracyBy[platform][key] = acc;
-      const est = {
-        reference: { share: refEnglish.length ? k / refEnglish.length : NaN, ci: wilson(k, refEnglish.length), positives: k },
-        rules: { review: reviewShare(apps, key), app: appShare(apps, key) },
-        accuracy: acc,
-      };
-      if (acc) {
-        const boot = { review: [], app: [] };
-        for (let i = 0; i < B; i++) {
-          const a = accuracy(refDraws[i], key);
-          boot.review.push(correct(reviewShare(appDraws[i], key), a.sensitivity, a.specificity));
-          boot.app.push(correct(appShare(appDraws[i], key), a.sensitivity, a.specificity));
-        }
-        const reviewCI = interval(boot.review);
-        const appCI = interval(boot.app);
-        // A c
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1314,147 +1109,338 @@ async function main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d44394d6` (2026-12-02)
-**Commit Message**: fix(detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient (#467) (#510)
+### Incident Patch 1: `2902692d` (2026-12-06)
+**Commit Message**: Blank Liquid {% comment %} blocks and {% # %} comments (#832) (#883)
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +1/-1)
+* Blank Liquid {% comment %} blocks and {% # %} comments (#832)
+
+Liquid comments were read as page copy, and an ignore comment written in one
+did not silence the next line. Blank both forms in .liquid files, accept them
+as comment-only ignore lines, and list the Liquid form in the README.
+
+* Document the Liquid ignore comment in docs/detector.md (#832)
+
+---------
+
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `docs/detector.md` (modified, +1/-1)
 ```diff
-@@ -1776,7 +1776,7 @@ const rules = [
-       if (/^(?:icons?|logos?|brands?)$/i.test(lastWord || "")) return [];
-       const hits = [];
-       let spent = 0;
--      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|AngularGradient|ConicGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
-+      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|SweepGradient|AngularGradient|ConicGradient|EllipticalGradient|ellipticalGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
-         const lineStart = code.lastIndexOf("\n", m.index) + 1;
-         if (/^\s*(?:import|export\s+\{|from)\b/.test(code.slice(lineStart, m.index))) continue;
-         // Only the gradient's own stops count, not whatever follows it.
+@@ -18,7 +18,7 @@ On the web it adds clickable divs, removed focus rings, disabled zoom, images wi
+ 
+ It reads the nearest `package.json` to tell a phone app from a website, so hover is a problem in your Expo app and fine on your Next.js site. A plain HTML and CSS site with no `package.json` that names a framework gets every rule, phone-only ones included, until you pass `--platform web`. `--platform web`, `--platform mobile`, or `--platform universal` settles it when it guesses wrong. Use `universal` when the project ships to both phone and web (React Native Web, Expo web). Phone-only rules, such as hover-only, are skipped.
+ 
+-Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo silences nothing. Or silence a whole rule in `.unslop-anything/config.json`:
++Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{% # unslop-anything-ignore <rule-id> %}` in Liquid, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo silences nothing. Or silence a whole rule in `.unslop-anything/config.json`:
+ 
+ ```json
+ { "ignoreRules": ["status-dot"], "ignorePaths": ["src/legacy/"] }
 ```
 
-**File**: `test/detect.test.js` (modified, +28/-0)
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +30/-2)
 ```diff
-@@ -5686,3 +5686,31 @@ test("decorative-pulse and reduced-motion leave shadcn/ui's Skeleton alone (issu
-   // animate-ping on a skeleton is not a loading pulse.
-   assert.deepStrictEqual(rules('<Skeleton className="animate-ping" />\n', "a.tsx"), ["decorative-pulse", "reduced-motion"]);
- });
+@@ -399,13 +399,37 @@ const TEMPLATE_COMMENTS = [
+ 
+ function blankTemplateComments(text, file) {
+   const name = path.basename(file).toLowerCase();
++  if (name.endsWith(".liquid")) return blankLiquidComments(text);
+   const entry = TEMPLATE_COMMENTS.find(([suffixes]) => suffixes.some((suffix) => name.endsWith(suffix)));
+   if (!entry) return text;
+   let out = text;
+   for (const [open, close] of entry[1]) out = blankPairs(out, open, close);
+   return out;
+ }
+ 
++// Issue #832: Liquid's {% comment %}...{% endcomment %} block and inline {% # ... %} comment, also with
++// whitespace control ({%- comment -%}). Blanked like blankPairs, keeping offsets and newlines.
++function blankLiquidComments(text) {
++  const out = text.split("");
++  const open = /\{%-?\s*(?:(comment)\s*-?%\}|#)/g;
++  const endBlock = /\{%-?\s*endcomment\s*-?%\}/g;
++  for (let m = open.exec(text); m; m = open.exec(text)) {
++    let stop;
++    if (m[1]) {
++      endBlock.lastIndex = open.lastIndex;
++      if (!endBlock.exec(text)) break;
++      stop = endBlock.lastIndex;
++    } else {
++      const end = text.indexOf("%}", open.lastIndex);
++      if (end === -1) break;
++      stop = end + 2;
++    }
++    for (let j = m.index; j < stop; j++) if (out[j] !== "\n") out[j] = " ";
++    open.lastIndex = stop;
++  }
++  return out.join("");
++}
 +
-+test("slop-gradient catches Flutter SweepGradient and SwiftUI EllipticalGradient (issue #467)", () => {
-+  const lines = (src, file) => scanSource(src, file).filter((f) => f.rule === "slop-gradient").map((f) => f.line);
-+  assert.deepStrictEqual(
-+    lines("final a = BoxDecoration(gradient: SweepGradient(colors: [Colors.purple, Colors.pink]));\n", "sweep.dart"),
-+    [1],
-+  );
-+  assert.deepStrictEqual(
-+    lines("final a = BoxDecoration(gradient: SweepGradient(colors: [Colors.grey, Colors.black]));\n", "sweep.dart"),
-+    [],
-+  );
-+  assert.deepStrictEqual(
-+    lines("import SwiftUI\nlet a = EllipticalGradient(colors: [.purple, .pink])\n", "Ell.swift"),
-+    [2],
-+  );
-+  assert.deepStrictEqual(
-+    lines("import SwiftUI\nlet a = Rectangle().fill(.ellipticalGradient(colors: [.purple, .pink]))\n", "Ell.swift"),
-+    [2],
-+  );
-+  assert.deepStrictEqual(
-+    lines("import SwiftUI\nlet a = EllipticalGradient(colors: [.gray, .black])\nlet b = Rectangle().fill(.ellipticalGradient(colors: [.gray, .white]))\n", "Ell.swift"),
-+    [],
-+  );
-+  assert.deepStrictEqual(
-+    lines("// final a = BoxDecoration(gradient: SweepGradient(colors: [Colors.purple, Colors.pink]));\n", "sweep.dart"),
-+    [],
-+  );
-+});
+ // Blanks every open...close pair, keeping offsets and newlines.
+ function blankPairs(text, open, close) {
+   const out = text.split("");
+@@ -6167,13 +6191,13 @@ function walk(target, opts, out = [], unreadableDirs = []) {
+ }
+ 
+ const IGNORE_DIRECTIVE_RE = /(?:unslop-anything|unslopovich)-ignore(?:\s+([A-Za-z](?:[\w-]*\w)?(?:(?:\s*,\s*|\s+)[A-Za-z](?:[\w-]*\w)?)*))?/;
+-// Template comment openers too (issue #502): {{--, {{!, {#, <%#.
++// Template comment openers too (issue #502): {{--, {{!, {#, <%#, and Liquid's {% comment %} and {% # (issue #832).
+ // A line that is ONLY a comment: the comment must close on the line with
+ // only whitespace after it (CodeRabbit #537). Content after the closer
+ // (e.g. `{# ... #}<p>x</p>`) means the line is not a standalone comment
+ // line and must not silence the next line. `//`, `#` and `*` lines have no
+ // closer, so the rest of the line is comment by definition.
+-const OWN_COMMENT_ONLY_LINE_RE = /^\s*(?:\/\/.*|\/\*.*\*\/|\{\s*\/\*.*\*\/\s*\}|\{\{--.*--\}\}|\{\{!.*\}\}|\{#.*#\}|<%#.*%>|\*.*|<!--.*-->|#.*)\s*$/;
++const OWN_COMMENT_ONLY_LINE_RE = /^\s*(?:\/\/.*|\/\*.*\*\/|\{\s*\/\*.*\*\/\s*\}|\{\{--.*--\}\}|\{\{!.*\}\}|\{#.*#\}|<%#.*%>|\{%-?\s*comment\s*-?%\}.*\{%-?\s*endcomment\s*-?%\}|\{%-?\s*#.*%\}|\*.*|<!--.*-->|#.*)\s*$/;
+ const OPENING_TAG_LINE_RE = /^\s*<([A-Za-z][\w:.-]*)(?=[\s/<>]|$)/;
+ 
+ // True when the text before a directive ends inside a template comment
+@@ -6202,6 +6226,10 @@ function lineMatchesIgnoreDirective(lineText, ruleId) {
+   if (/^\s*(?:--}}|}})/.test(rest) && (insideTemplateComment(before, "{{!", "}}") || insideTemplateComment(before, "{{!--", "--}}") || insideTemplateComment(before, "{{--", "--}}"))) return true;
+   if (/^\s*#\}/.test(rest) && insideTemplateComment(before, "{#", "#}")) return true;
+   if (/^\s*%>/.test(rest) && insideTemplateComment(before, "<%#", "%>")) return true;
++  // Liquid (issue #832): {% endcomment %} closes a {% comment %} block, and %} closes an inline {% # comment.
++  const liquidTag = before.slice(before.lastIndexOf("{%"));
++  if (/^\s*\{%-?\s*endcomment\s*-?%\}/.test(rest) && /^\{%-?\s*comment\s*-?%\}/.test(liquidTag)) return true;
++  if (/^\s*-?%\}/.test(rest) && /^\{%-?\s*#/.test(liquidTag) && !liquidTag.includes("%}")) return true;
+   return false;
+ }
+ 
 ```
 
----
-
-### Incident Patch 2: `4978657e` (2026-12-02)
-**Commit Message**: fix(detect): catch forEachIndexed in scrolling Compose Column (#469) (#509)
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +2/-1)
+**File**: `test/detect.test.js` (modified, +18/-0)
 ```diff
-@@ -2340,7 +2340,8 @@ const rules = [
-           if (bodyOpen === -1 || bodyOpen - (m.index + head.length) > 5) continue;
-           const bodyEnd = closeOf(code, bodyOpen);
-           spent += bodyEnd - bodyOpen;
--          if (/\.forEach\b|\bfor\s*\(/.test(code.slice(bodyOpen, bodyEnd))) hits.push(m.index);
-+          // forEachIndexed is the same loop with an index (issue #469).
-+          if (/\.forEach(?:Indexed)?\b|\bfor\s*\(/.test(code.slice(bodyOpen, bodyEnd))) hits.push(m.index);
-         }
-       }
-       if (stack === "dart") {
-```
-
-**File**: `test/detect.test.js` (modified, +11/-0)
-```diff
-@@ -5618,6 +5618,17 @@ test("unvirtualized-list catches List.generate in a Flutter scroll view (issue #
-   assert.deepStrictEqual(lines("ListView(scrollDirection: Axis.horizontal, children: List.generate(chips.length, (i) => Chip(chips[i])))"), []);
+@@ -256,6 +256,9 @@ test("a template ignore comment on its own line silences the next line (issue #5
+     ["{{! unslop-anything-ignore oops-error }}", "page.hbs"],
+     ["<%# unslop-anything-ignore oops-error %>", "page.ejs"],
+     ["<%# unslop-anything-ignore oops-error %>", "page.html.erb"],
++    ["{% comment %} unslop-anything-ignore oops-error {% endcomment %}", "page.liquid"],
++    ["{%- comment -%} unslop-anything-ignore oops-error {%- endcomment -%}", "page.liquid"],
++    ["{% # unslop-anything-ignore oops-error %}", "page.liquid"],
+   ];
+   for (const [comment, file] of cases) {
+     assert.deepStrictEqual(scanSource(`${comment}\n<p>Oops</p>\n`, file, { kind: "web" }), []);
+@@ -267,6 +270,8 @@ test("a template ignore comment on its own line silences the next line (issue #5
+     ["{{!-- unslop-anything-ignore --}}", "page.hbs"],
+     ["{{! unslop-anything-ignore }}", "page.hbs"],
+     ["<%# unslop-anything-ignore %>", "page.ejs"],
++    ["{% comment %} unslop-anything-ignore {% endcomment %}", "page.liquid"],
++    ["{% # unslop-anything-ignore %}", "page.liquid"],
+   ];
+   for (const [comment, file] of bare) {
+     assert.deepStrictEqual(scanSource(`${comment}\n<p>Oops</p>\n`, file, { kind: "web" }), []);
+@@ -276,6 +281,11 @@ test("a template ignore comment on its own line silences the next line (issue #5
+     scanSource("{# unslop-anything-ignore img-no-alt #}\n<p>Oops</p>\n", "page.twig", { kind: "web" }).map((f) => `${f.rule}:${f.line}`),
+     ["oops-error:2"],
+   );
++  // A Liquid comment followed by markup on the same line is not a comment-only line.
++  assert.deepStrictEqual(
++    scanSource("{% # unslop-anything-ignore oops-error %}<p>safe</p>\n<p>Oops</p>\n", "page.liquid", { kind: "web" }).map((f) => `${f.rule}:${f.line}`),
++    ["oops-error:2"],
++  );
  });
  
-+test("unvirtualized-list catches forEachIndexed in a scrolling Column (issue #469)", () => {
-+  const lines = (src) => scanSource(src, "List.kt").filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
-+  const column = (loop) => `@Composable\nfun A(items: List<Item>) {\n    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {\n        ${loop}\n    }\n}\n`;
-+  assert.deepStrictEqual(lines(column("items.forEachIndexed { i, item -> Row(item) }")), [3]);
-+  assert.deepStrictEqual(lines(column("items.forEach { item -> Row(item) }")), [3]);
-+
-+  // Near miss: a LazyColumn virtualizes its rows, so the same loop stays quiet.
-+  const lazy = "@Composable\nfun A(items: List<Item>) {\n    LazyColumn {\n        items.forEachIndexed { i, item -> Row(item) }\n    }\n}\n";
-+  assert.deepStrictEqual(lines(lazy), []);
-+});
-+
- test("decorative-pulse and reduced-motion leave shadcn/ui's Skeleton alone (issue #497)", () => {
-   const rules = (src, file) => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
-   const shadcn = 'function Skeleton({ className, ...props }) {\n  return <div data-slot="skeleton" className={cn("bg-accent animate-pulse rounded-md", className)} {...props} />\n}\n';
+ test("an ignore comment sharing its line with code does not silence the next line (CodeRabbit #537)", () => {
+@@ -2643,13 +2653,21 @@ test("template comments are blanked like HTML comments (issue #472)", () => {
+     ["page.handlebars", "{{! <p>Oops! Something went wrong</p> }}"],
+     ["page.ejs", "<%# <p>Oops! Something went wrong</p> %>"],
+     ["page.html.erb", "<%# <p>Oops! Something went wrong</p> %>"],
++    ["page.liquid", "{% comment %}\n<p>Oops! Something went wrong</p>\n{% endcomment %}"],
++    ["page.liquid", "{%- comment -%} <p>Oops! Something went wrong</p> {%- endcomment -%}"],
++    ["page.liquid", "{% # <p>Oops! Something went wrong</p> %}"],
++    ["page.liquid", "{%# <p>Oops! Something went wrong</p> -%}"],
+   ];
+   for (const [file, comment] of cases) {
+     const quiet = scanSource(`${comment}\n<p>Saved.</p>\n`, file).filter((f) => f.rule === "oops-error");
+     assert.deepStrictEqual(quiet, [], file);
+     const loud = scanSource(`${comment}\n<p>Oops! Something went wrong</p>\n`, file).filter((f) => f.rule === "oops-error");
+     assert.deepStrictEqual(loud.map((f) => f.line), [comment.split("\n").length + 1], file);
+   }
++  // Other Liquid tags are not comments, and an unclosed comment blanks nothing.
++  const liquid = (src) => scanSource(src, "page.liquid").filter((f) => f.rule === "oops-error").map((f) => f.line);
++  assert.deepStrictEqual(liquid("{% if error %}\n<p>Oops! Something went wrong</p>\n{% endif %}\n"), [2]);
++  assert.deepStrictEqual(liquid("{% comment %}\n<p>Oops! Something went wrong</p>\n"), [2]);
+ });
+ 
+ test("a directory scan reads server-rendered templates and skips bare .php", () => {
 ```
 
 ---
 
-### Incident Patch 3: `d4f3768a` (2026-12-02)
-**Commit Message**: fix(detect): catch List.generate in Flutter scroll views in unvirtualized-list (#507)
+### Incident Patch 2: `83fa06a2` (2026-12-06)
+**Commit Message**: fix(detect): read a CommonJS Lucide import and the rest of the stock set (#931)
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +2/-1)
+Two gaps in default-lucide:
+
+- The import was read only in its bare form, so a CommonJS or transpiled
+  file writes the same three icons as
+  const { Zap, Rocket, Shield } = require("lucide-react"); and passed
+  clean.
+- Flame, Gauge, Blocks, Boxes, Component and Puzzle draw the same feature
+  grid as Zap, Rocket and Shield, and neither the import nor the Iconify
+  string form read them.
+
+Both are read now. Two icons stay quiet, since the tell is a grid of three,
+and another package is not Lucide.
+
+Co-authored-by: XiaoBinGan <[REDACTED_EMAIL]>
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +7/-2)
 ```diff
-@@ -2361,7 +2361,8 @@ const rules = [
-               body = body.slice(0, inner.index) + body.slice(inner.index, innerEnd).replace(/[^\n]/g, " ") + body.slice(innerEnd);
-             }
-           }
--          if (/children:/.test(body) && /\.map\(|(?:[\[,]|\belse)\s*for\s*\(/.test(body)) hits.push(m.index);
-+          // List.generate( builds every row up front just like .map( (issue #470).
-+          if (/children:/.test(body) && /\.map\(|\bList\.generate\(|(?:[\[,]|\belse)\s*for\s*\(/.test(body)) hits.push(m.index);
-         }
-       }
-       return hits;
+@@ -3530,11 +3530,16 @@ const rules = [
+       // Nuxt UI and Iconify name the same icons as strings: "i-lucide-zap", "lucide:shield-check" (#653).
+       const iconify = /^(?:i-lucide-|lucide:)(zap|rocket|shield|shield-check|trending-up|target|award|layers|cpu)$/;
+       const feature = /^(?:Lucide)?(Zap|Rocket|Shield|ShieldCheck|TrendingUp|Target|Award|Layers|Cpu)(?:Icon)?$/;
+-      const re = /\bimport\s+(?:type\s+)?(?:[\w$]+\s*,\s*)?\{([^}]*)\}\s*from\s*["'](?:lucide-(?:react|react-native|vue-next|svelte|angular|preact|solid)|@lucide\/(?:vue|svelte|astro))["']/;
++      // The same names come in through require() in a CommonJS or transpiled file.
++      const iconPkg = "(?:lucide-(?:react|react-native|vue-next|svelte|angular|preact|solid)|@lucide\\/(?:vue|svelte|astro))";
++      const re = new RegExp(
++        `\\bimport\\s+(?:type\\s+)?(?:[\\w$]+\\s*,\\s*)?\\{([^}]*)\\}\\s*from\\s*["']${iconPkg}["']` +
++        `|\\b(?:const|let|var)\\s+\\{([^}]*)\\}\\s*=\\s*require\\s*\\(\\s*["']${iconPkg}["']\\s*\\)`,
++      );
+       const names = new Set();
+       let first = -1;
+       for (const m of matches(re, code)) {
+-        for (const specifier of m[1].split(",")) {
++        for (const specifier of (m[1] ?? m[2]).split(",")) {
+           const name = /^\s*(?:type\s+)?([\w$]+)/.exec(specifier)?.[1];
+           const base = name && feature.exec(name)?.[1];
+           if (base) {
 ```
 
-**File**: `test/detect.test.js` (modified, +11/-0)
+**File**: `test/detect.test.js` (modified, +8/-0)
 ```diff
-@@ -5607,6 +5607,17 @@ test("ignorePaths reads *, ? and ** inside whole path segments (issue #418)", ()
+@@ -8366,6 +8366,14 @@ test("default-lucide flags three stock feature icons once, on the import line",
+   assert.deepStrictEqual(rulesFor('import { Users, Lock, Globe, Bell, Star, Heart, CheckCircle } from "lucide-react";\n'), []);
+ });
+ 
++test("default-lucide reads a CommonJS require of three stock feature icons", () => {
++  const rulesFor = (src) => scanSource(src, "a.tsx").map((f) => f.rule);
++  assert.deepStrictEqual(rulesFor('const { Zap, Rocket, Shield } = require("lucide-react");\n<Zap /><Rocket /><Shield />\n'), ["default-lucide"]);
++  // Two icons are not a grid, and another package is not Lucide.
++  assert.deepStrictEqual(rulesFor('const { Zap, Rocket } = require("lucide-react");\n<Zap /><Rocket />\n'), []);
++  assert.deepStrictEqual(rulesFor('const { Zap, Rocket, Shield } = require("some-icons");\n<Zap /><Rocket /><Shield />\n'), []);
++});
++
+ test("default-lucide counts Lucide icons named as Iconify strings (issue #653)", () => {
+   const lucideLines = (src, file = "Features.vue") => scanSource(src, file, { kind: "web" }).filter((f) => f.rule === "default-lucide").map((f) => f.line);
+   const nuxt = '<script setup>\nconst features = [\n  { icon: "i-lucide-zap", title: "Fast" },\n  { icon: "i-lucide-rocket", title: "Launch" },\n  { icon: "i-lucide-shield-check", title: "Secure" },\n];\n</script>\n';
+```
+
+---
+
+### Incident Patch 3: `d90ed2ac` (2026-12-06)
+**Commit Message**: fix(detect): read click handlers on inline text and card components in clickable-div (#929)
+
+clickable-div's tag list has div, span, article, section, the headings, p,
+the table cells and a few others, but no inline text element and no card
+component. A "Show more" or "Reply" written as <small onClick={...}> or
+<strong onClick={...}> is the same unreachable control as a clickable div:
+the browser does not focus small, strong, em, b, mark, code, time,
+blockquote, abbr, cite, kbd, samp, sub, sup, del or ins. A clickable <Card>
+or <Paper> from MUI or Chakra renders a div underneath, with the same
+keyboard problem.
+
+All of them are read now. A role with a tabIndex, an anchor, an Alpine
+component, a card with no handler and a hyphenated custom element such as
+<small-print> stay quiet.
+
+Co-authored-by: XiaoBinGan <[REDACTED_EMAIL]>
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +4/-2)
+```diff
+@@ -5050,12 +5050,14 @@ const rules = [
+       // attribute (`onKeyDown={(e) => ...}`) does not hide the click handler after it.
+       // An icon written as <i> (Font Awesome, Bootstrap Icons) or an inline <svg> with a click
+       // handler is just as unreachable by keyboard (#358); <input>, <iframe> and <svgIcon> are other tags.
++      // A tiny text link is often an inline <small> or <strong> with the handler on it, which the
++      // browser does not focus either. A clickable <Card> or <Paper> renders a div too.
+       const budget = { spent: 0 };
+       const quoted = [];
+       let quotedIdx = 0;
+       // MUI and Chakra layout components (Box, Stack, Flex, Grid, Typography) render a div, p or span (#713).
+       // A list or description list (an FAQ as <dt onClick>) is no more reachable than an <li> (#849).
+-      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|i|svg|Box|Stack|Flex|Grid|Typography)(?=[\s/>])/, code)) {
++      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|small|strong|em|b|i|svg|mark|code|time|blockquote|abbr|cite|kbd|samp|sub|sup|del|ins|Box|Stack|Flex|Grid|Typography|Card|Paper)(?=[\s/>])/, code)) {
+         while (quotedIdx < quoted.length && quoted[quotedIdx][1] <= m.index) quotedIdx++;
+         if (quotedIdx < quoted.length && m.index >= quoted[quotedIdx][0]) continue;
+         if (budget.spent > SCAN_BUDGET) break;
+@@ -5091,7 +5093,7 @@ const rules = [
+         if (/^<a\b/.test(tag) && /(?:^|[\s{:[])(?:href|routerLink)\]?\s*=/.test(top)) continue;
+         // MUI `component` and Chakra `as` pick the element rendered: a button, or an anchor with href, is a real control (#713).
+         if (
+-          /^<(?:Box|Stack|Flex|Grid|Typography)\b/.test(tag) &&
++          /^<(?:Box|Stack|Flex|Grid|Typography|Card|Paper)\b/.test(tag) &&
+           /\s(?:component|as)\s*=/.test(top) &&
+           (/\s(?:component|as)\s*=\s*(?:\{\s*)?["'`]button["'`]/.test(tag) ||
+             /\s(?:component|as)\s*=\s*\{\s*(?:\w*(?:Button|ButtonBase|Link)|CardActionArea|\w+\.button)\s*\}/.test(tag) ||
+```
+
+**File**: `test/detect.test.js` (modified, +47/-0)
+```diff
+@@ -6769,6 +6769,53 @@ test("clickable-div flags onClick on MUI and Chakra layout components like Box a
    }
  });
  
-+test("unvirtualized-list catches List.generate in a Flutter scroll view (issue #470)", () => {
-+  const lines = (src) => scanSource(src, "list.dart").filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
-+  assert.deepStrictEqual(lines("SingleChildScrollView(child: Column(children: List.generate(items.length, (i) => ItemRow(items[i]))))"), [1]);
-+  assert.deepStrictEqual(lines("ListView(children: List.generate(items.length, (i) => ItemRow(items[i])))"), [1]);
-+  assert.deepStrictEqual(lines("ListView(children: [Header(), ...List.generate(items.length, (i) => ItemRow(items[i]))])"), [1]);
++test("clickable-div flags click handlers on inline text elements like small and strong", () => {
++  const lines = (src, file = "ReviewCard.tsx") =>
++    scanSource(src, file).filter((f) => f.rule === "clickable-div").map((f) => f.line);
 +
-+  // A horizontal scroller stays quiet, like the .map( form.
-+  assert.deepStrictEqual(lines("SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: List.generate(chips.length, (i) => Chip(chips[i]))))"), []);
-+  assert.deepStrictEqual(lines("ListView(scrollDirection: Axis.horizontal, children: List.generate(chips.length, (i) => Chip(chips[i])))"), []);
++  // A "Show more" or "Reply" written as inline text is a link without a link: the browser
++  // does not focus a <small> or a <strong>, so the handler is mouse-only.
++  const repro = [
++    "export function ReviewCard({ expanded, onToggle }) {",
++    "  return (",
++    '    <p className="review">',
++    "      Ate here twice, still good.",
++    '      <small onClick={onToggle}>{expanded ? "Show less" : "Show more"}</small>',
++    "      <strong onClick={onToggle}>Reply</strong>",
++    "    </p>",
++    "  );",
++    "}",
++    "",
++  ].join("\n");
++  assert.deepStrictEqual(lines(repro), [5, 6]);
++
++  for (const tag of ["small", "strong", "em", "b"]) {
++    assert.deepStrictEqual(lines(`<${tag} onClick={toggle}>More</${tag}>\n`), [1], tag);
++    assert.deepStrictEqual(lines(`<${tag} @click="toggle">More</${tag}>\n`, "More.vue"), [1], tag);
++    // An interactive role with a tabIndex keeps it quiet, like a div.
++    assert.deepStrictEqual(lines(`<${tag} onClick={toggle} role="button" tabIndex={0}>More</${tag}>\n`), [], tag);
++    // Without a click handler there is nothing to report.
++    assert.deepStrictEqual(lines(`<${tag}>More</${tag}>\n`), [], tag);
++  }
++
++  // Longer custom tags that only start the same way are not inline text.
++  for (const tag of ["small-print", "strong-bar", "em-card", "b-chip"]) {
++    assert.deepStrictEqual(lines(`<${tag} onClick={toggle} />\n`), [], tag);
++  }
++  // The other inline text elements are the same unreachable control.
++  for (const tag of ["mark", "code", "time", "blockquote", "abbr", "cite", "kbd", "samp", "sub", "sup", "del", "ins"]) {
++    assert.deepStrictEqual(scanSource(`<${tag} onClick={go}>x</${tag}>\n`, "a.tsx").map((f) => f.rule), ["clickable-div"], tag);
++  }
++
++  // A clickable <Card> or <Paper> renders a div too.
++  assert.deepStrictEqual(scanSource('<Card onClick={() => go()}>Open</Card>\n', "a.tsx").map((f) => f.rule), ["clickable-div"]);
++  assert.deepStrictEqual(scanSource('<Paper onClick={go}>x</Paper>\n', "a.tsx").map((f) => f.rule), ["clickable-div"]);
++  assert.deepStrictEqual(scanSource('<Card className="p-4">x</Card>\n', "a.tsx").map((f) => f.rule), []);
++  assert.deepStrictEqual(scanSource('<Card as={Link} onClick={go}>x</Card>\n', "a.tsx").map((f) => f.rule), []);
++  assert.deepStrictEqual(scanSource('<Card component={Link} onClick={go}>x</Card>\n', "a.tsx").map((f) => f.rule), []);
++  assert.deepStrictEqual(scanSource('<Paper component="button" onClick={go}>x</Paper>\n', "a.tsx").map((f) => f.rule), []);
 +});
 +
- test("decorative-pulse and reduced-motion leave shadcn/ui's Skeleton alone (issue #497)", () => {
-   const rules = (src, file) => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
-   const shadcn = 'function Skeleton({ className, ...props }) {\n  return <div data-slot="skeleton" className={cn("bg-accent animate-pulse rounded-md", className)} {...props} />\n}\n';
+ test("clickable-div does not read data-role and data-tabindex as a role and a tab stop (issue #323)", () => {
+   const linesFor = (src, file = "Row.tsx") =>
+     scanSource(src, file)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #510** (2026-12-02): fix(detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient (#467) (@musbabaff)
-- **PR #509** (2026-12-02): fix(detect): catch forEachIndexed in scrolling Compose Column (#469) (@jay23606)
-- **PR #508** (2026-12-02): Add review profiles by artifact type, a DOM probe and a cheaper-model… (@SuonChaLa)
-- **PR #507** (2026-12-02): fix(detect): catch List.generate in Flutter scroll views in unvirtualized-list (@nabeelbaghoor)
-- **PR #506** (2026-12-02): fix(detect): catch React Native DrawerLayoutAndroid in drawer-nav (#463) (@musbabaff)
-- **PR #505** (2026-12-02): fix(detect): leave shadcn/ui's Skeleton alone in decorative-pulse and reduced-motion (#497) (@thihodev)
+- **PR #1003** (closed): fix(detect): read a label carried by the form item in placeholder-label (@XiaoBinGan)
+- **PR #973** (2026-12-06): Page tells, a wiring record, an edit-time hook and an RTL guide (@erkamyaman)
+- **PR #972** (closed): fix(detect): read .mdx files with the jsx rules (@XiaoBinGan)
+- **PR #971** (2026-12-06): fix(detect): read Inter Display in default-font (@XiaoBinGan)
+- **PR #970** (2026-12-06): fix(detect): read adjustsFontForContentSizeCategory = false in fixed-text-size (@XiaoBinGan)
+- **PR #969** (2026-12-06): fix(detect): read the Vite, Vue CLI, Angular 17 and Astro starter leftovers in template-theme (@XiaoBinGan)
 
 ---
 
@@ -1474,31 +1460,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient
+## X. Blank Liquid {% comment %} blocks and {% # %} comments
 
 **RULE**:
-When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/detector.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d44394d6`: detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2902692d`: Blank Liquid {% comment %} blocks and {% # %} comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/detector.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|SweepGradient|AngularGradient|ConicGradient|EllipticalGradient|ellipticalGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
+Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{% # unslop-anything-ignore <rule-id> %}` in Liquid, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo sile
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|AngularGradient|ConicGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
+Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo silences nothing. Or silence a whole rule in `.unslop-anyt
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d44394d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2902692d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

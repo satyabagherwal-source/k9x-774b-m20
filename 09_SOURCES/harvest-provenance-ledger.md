@@ -16898,3 +16898,8 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `6e6e6005` | Multi-dimensional audit evidence | 2026-12-07T12:43:34.658Z |
 | `learn-dom-d-762a77cd` | `project://hf-dealignai-qwen4-35b-a3b-uncensored-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md` | 2026-12-07T12:44:10.334Z |
 | `learn-dom-k-abbca2e5` | `project://argoproj-argo-workflows` | `6e6e6005` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | 2026-12-07T12:44:54.884Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `45a315ad` | Multi-dimensional audit evidence | 2026-12-07T12:55:20.946Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `88363dd5` | Multi-dimensional audit evidence | 2026-12-07T12:55:26.877Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `28aaa3f3` | Multi-dimensional audit evidence | 2026-12-07T12:55:30.387Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `5f2645db` | Multi-dimensional audit evidence | 2026-12-07T12:55:30.483Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e391f140` | Multi-dimensional audit evidence | 2026-12-07T12:55:36.177Z |

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "41f79535",
+    "sourceVersion": "e391f140",
     "license": "NOASSERTION",
-    "contentHash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
-    "lastHarvestedAt": "2026-12-06T15:49:11.445Z",
+    "contentHash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
+    "lastHarvestedAt": "2026-12-07T12:55:36.177Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "5f186a8d",
+    "sourceVersion": "28aaa3f3",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "7d40eb4f7bcef88b00f905f7c31645d3e0401a7cdadd99741c51c899d8ecb1a0",
-    "lastHarvestedAt": "2026-12-05T10:48:37.326Z",
+    "contentHash": "510ed7a2f2805fa09e47277f1bb9e4e8d55d21cbb51a94587cea298171c4741c",
+    "lastHarvestedAt": "2026-12-07T12:55:30.387Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "983abf6e",
+    "sourceVersion": "5f2645db",
     "license": "Apache-2.0",
-    "contentHash": "47a0eb6b0c8ec68057721cfa69d5d60c78fac12366eb37835d8a06f5b556ff9c",
-    "lastHarvestedAt": "2026-12-04T16:06:34.282Z",
+    "contentHash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
+    "lastHarvestedAt": "2026-12-07T12:55:30.483Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "c50cc421",
+    "sourceVersion": "45a315ad",
     "license": "Apache-2.0",
-    "contentHash": "a5abb97c5dfe478c5d89a87aa3d08628a612333232d6158137a051eb6b1a038a",
-    "lastHarvestedAt": "2026-12-06T01:50:43.012Z",
+    "contentHash": "4ea7f2490d37afb485f3408a7a371e81a642c91ba327f0f3de113a752cb0f86c",
+    "lastHarvestedAt": "2026-12-07T12:55:20.946Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -13913,10 +13913,10 @@
     "repository": "erkamyaman/unslop-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/unslop-anything",
-    "sourceVersion": "8d86d9b6",
+    "sourceVersion": "88363dd5",
     "license": "MIT",
-    "contentHash": "37ed6f63c99a007dc6a4c436c39c2f51ceb868be21c59960a43bd1983cd4422b",
-    "lastHarvestedAt": "2026-12-04T18:25:17.385Z",
+    "contentHash": "2a488349121686fdb1d6e4a68847f60f9c1c40949e67bc2056c9c44a9c6d09d4",
+    "lastHarvestedAt": "2026-12-07T12:55:26.877Z",
     "learningId": "learn-github-erkamyaman-unslop-anything"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {

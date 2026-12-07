@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T12:44:57.494Z",
+  "last_updated": "2026-12-07T12:55:42.547Z",
   "directives": [
     {
       "id": "CD-001",
@@ -118360,6 +118360,79 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7126D6--memo-sync-2-3-2-2845-changelog-entries-.md",
       "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-WXG9",
+      "directive_title": "Restore ResizeSizeClasses() on the classic path.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WXG9-restore-resizesizeclasses-on-the-classic-path.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WYAC",
+      "directive_title": "Blank Liquid {% comment %} blocks and {% # %} comments",
+      "source_repo": "erkamyaman-unslop-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WYAC-blank-liquid-comment-blocks-and-comments.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WQ41",
+      "directive_title": "do not use `aarch64_sha2/3` backends on Miri",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "28aaa3f3",
+      "staged_file": "11_INBOX/candidate-directives/CD-WQ41-do-not-use-aarch64_sha2-3-backends-on-miri.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WUG3",
+      "directive_title": "build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294",
+      "source_repo": "dathere/qsv",
+      "source_commit": "e391f140",
+      "staged_file": "11_INBOX/candidate-directives/CD-WUG3-build-deps-bump-anthropics-claude-code-action-from-1-0-291-to-1-0-294.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8F97B6",
+      "directive_title": "Restore ResizeSizeClasses() on the classic path.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8F97B6-restore-resizesizeclasses-on-the-classic.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-C599F0",
+      "directive_title": "Blank Liquid {% comment %} blocks and {% # %} comments",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "erkamyaman-unslop-anything",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C599F0-blank-liquid-comment-blocks-and-comments.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-WZ4I",
+      "directive_title": "winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across",
+      "source_repo": "juicedata-juicefs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WZ4I-winfsp-reset-stat-flags-in-attrtostat-to-avoid-leaking-hidden-attribute-across.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
     }
   ]
 }

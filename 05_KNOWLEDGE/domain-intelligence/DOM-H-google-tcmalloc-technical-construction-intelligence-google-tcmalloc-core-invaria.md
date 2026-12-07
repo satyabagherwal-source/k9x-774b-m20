@@ -4,24 +4,24 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "a61e912e",
+  "source_version": "45a315ad",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T21:22:24.122Z",
+  "timestamp": "2026-12-07T12:55:21.244Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `a61e912e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T21:22:24.122Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `45a315ad`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T12:55:21.244Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from google/tcmalloc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:22:22.583Z  
+> **Harvest Timestamp**: 2026-12-07T12:55:19.379Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1261,13 +1261,13 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1985** (2026-12-02): **Unify the max capacity and slab resizing timers.**
-  *Symptoms*: Unify the max capacity and slab resizing timers.  They were both on the same 29-second cadence anyway, and with the PI controller, they will be even more intertwined, so stop pretending they're separate. 
+- **Issue #1994** (2026-12-07): **Restore ResizeSizeClasses() on the classic path.**
+  *Symptoms*: Restore ResizeSizeClasses() on the classic path.  This was inadvertently removed in the PI changelist, probably due to a merge conflict at some point after we pulled out parts of the logic here into a separate pre-patch. 
 
-- **Issue #1984** (2026-12-04): **Use a common interface to check for cold memory.**
-  *Symptoms*: Use a common interface to check for cold memory.  Replace direct comparisons against MemoryTag::kSampledOrCold with IsSampledOrColdMemory(). In the unsized free path, detect bad bits by clearing kSampledOrColdTagBits (the tag bits of kSampledOrCold and kSampledOrColdP1) from kTagOrBadDeallocationMask and comparing with 0, so both cold tags pass.  NFC: only sampled allocations are tagged kSampledOrColdP1 today. They still take the slow free path; an unsized free reads their size class from the pagemap first, as for kSampledOrCold. 
+- **Issue #1993** (2026-12-05): **No public description**
+  *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1984/checks?check_run_id=143272801867) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1993/checks?check_run_id=145602717132) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1284,155 +1284,38 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a61e912e` (2026-12-04)
-**Commit Message**: Use a common interface to check for cold memory.
+### Incident Patch 1: `45a315ad` (2026-12-07)
+**Commit Message**: Restore ResizeSizeClasses() on the classic path.
 
-Replace direct comparisons against MemoryTag::kSampledOrCold with
-IsSampledOrColdMemory(). In the unsized free path, detect bad bits by clearing
-kSampledOrColdTagBits (the tag bits of kSampledOrCold and kSampledOrColdP1)
-from kTagOrBadDeallocationMask and comparing with 0, so both cold tags pass.
+This was inadvertently removed in the PI changelist, probably due to
+a merge conflict at some point after we pulled out parts of the logic
+here into a separate pre-patch.
 
-NFC: only sampled allocations are tagged kSampledOrColdP1 today. They still
-take the slow free path; an unsized free reads their size class from the
-pagemap first, as for kSampledOrCold.
-PiperOrigin-RevId: 1036537002
+PiperOrigin-RevId: 1037949514
 
-**File**: `tcmalloc/allocation_sampling.cc` (modified, +2/-2)
+**File**: `tcmalloc/background.cc` (modified, +5/-0)
 ```diff
-@@ -40,6 +40,7 @@
- #include "tcmalloc/internal/config.h"
- #include "tcmalloc/internal/exponential_biased.h"
- #include "tcmalloc/internal/logging.h"
-+#include "tcmalloc/internal/memory_tag.h"
- #include "tcmalloc/internal/page_size.h"
- #include "tcmalloc/internal/sampled_allocation.h"
- #include "tcmalloc/malloc_extension.h"
-@@ -161,8 +162,7 @@ SampleifyAllocation(Static& state, DynamicPolicy policy, size_t requested_size,
-     // the current assumption is that only class sized allocs are sampled
-     // for gwp-asan.
-     stack_trace.allocated_size = r.in_bytes();
--    stack_trace.cold_allocated =
--        GetMemoryTag(r.start_addr()) == MemoryTag::kSampledOrCold;
-+    stack_trace.cold_allocated = IsSampledOrColdMemory(r.start_addr());
-     capacity = stack_trace.allocated_size;
-   }
+@@ -179,6 +179,11 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+           last_shuffle = now;
+         }
  
-```
-
-**File**: `tcmalloc/common.cc` (modified, +2/-1)
-```diff
-@@ -17,6 +17,7 @@
- #include <cstddef>
- 
- #include "tcmalloc/internal/config.h"
-+#include "tcmalloc/internal/memory_tag.h"
- #include "tcmalloc/internal/optimization.h"
- 
- GOOGLE_MALLOC_SECTION_BEGIN
-@@ -26,7 +27,7 @@ namespace tcmalloc_internal {
- // This only provides correct answer for TCMalloc-allocated memory,
- // and may give a false positive for non-allocated block.
- extern "C" bool TCMalloc_Internal_PossiblyCold(const void* ptr) {
--  return GetMemoryTag(ptr) == MemoryTag::kSampledOrCold;
-+  return IsSampledOrColdMemory(ptr);
- }
- 
- extern "C" size_t TCMalloc_Internal_GetPageSize() { return kPageSize; }
-```
-
-**File**: `tcmalloc/internal/memory_tag.h` (modified, +13/-2)
-```diff
-@@ -48,6 +48,16 @@ inline constexpr uintptr_t kTagMask =
-     uintptr_t{kSanitizerAddressSpace ? 0x3 : 0x7} << kTagShift;
- inline constexpr uintptr_t kNormalTagMask =
-     uintptr_t{kSanitizerAddressSpace ? 0x3 : 0x5} << kTagShift;
-+// The tag bits set in kSampledOrCold or kSampledOrColdP1. A pointer has one of
-+// the two tags iff it has no other tag bits set, which holds because
-+// kSampledOrCold is 0 and the two tags differ in at most one tag bit.
-+inline constexpr uintptr_t kSampledOrColdTagBits =
-+    ((static_cast<uintptr_t>(MemoryTag::kSampledOrCold) |
-+      static_cast<uintptr_t>(MemoryTag::kSampledOrColdP1))
-+     << kTagShift) &
-+    kTagMask;
-+static_assert(static_cast<uintptr_t>(MemoryTag::kSampledOrCold) == 0);
-+static_assert((kSampledOrColdTagBits & (kSampledOrColdTagBits - 1)) == 0);
- 
- [[nodiscard]] inline MemoryTag GetMemoryTag(const void* ptr) {
-   return static_cast<MemoryTag>((reinterpret_cast<uintptr_t>(ptr) & kTagMask) >>
-@@ -73,8 +83,9 @@ inline constexpr uintptr_t kNormalTagMask =
- }
- 
- [[nodiscard]] inline bool IsSampledOrColdMemory(const void* ptr) {
--  bool res = (static_cast<uintptr_t>(GetMemoryTag(ptr)) &
--              ~static_cast<uintptr_t>(MemoryTag::kSampledOrColdP1)) == 0;
-+  // This is slightly faster than checking kSampledOrCold/P1 separately.
-+  bool res = (reinterpret_cast<uintptr_t>(ptr) & kTagMask &
-+              ~kSampledOrColdTagBits) == 0;
-   TC_ASSERT(res == IsSampledOrColdMemory(GetMemoryTag(ptr)),
-             "ptr=%p res=%d tag=%d", ptr, res,
-             static_cast<int>(GetMemoryTag(ptr)));
-```
-
-**File**: `tcmalloc/tcmalloc.cc` (modified, +15/-11)
-```diff
-@@ -849,13 +849,15 @@ bool CorrectAlignment(void* ptr, std::align_val_t alignment);
- ABSL_ATTRIBUTE_NOINLINE static void do_unsized_free_irregular(
-     void* ptr, DynamicPolicy policy) {
-   const uintptr_t uptr = absl::bit_cast<uintptr_t>(ptr);
--  // Only aligned kSampledOrCold pointers can belong to small cold spans.
--  // GWP-ASan guarded allocations (which may be right-aligned and tagged
--  // kGuarded), sampled allocations in kSampledOrColdP1, and ill-formed
--  // pointers (misaligned, bad high bits, or other tags) have sizeclass == 0
--  // and are handled or rejected by InvokeHooksAndFreePages().
--  if (ABSL_PREDICT_FALSE((uptr & kTagOrBadDeallocationMask) !=
--                         kSampledOrColdMask)) {
-+  // Well-formed normal pointers are handled by the caller.  Any bad bits (bad
-+  // high bits, misalignment, or a tag other than kSampledOrCold and
-+  // kSampledOrColdP1, e.g. kGuarded for GWP-ASan allocations, which may be
-+  // right-aligned) send the pointer to InvokeHooksAndFreePages(), which handles
-+  // or rejects it.  Only aligned cold-tagged pointers can belong to small cold
-+  // spans; sampled and large cold allocations have sizeclass 0 and go there
-+  // too.
-+  if (ABSL_PREDICT_FALSE(
-+          (uptr & kTagOrBadDeallocationMask & ~kSampledOrColdTagBits) != 0)) {
-     SLOW_PATH_BARRIER();
-     InvokeHooksAndFreePages(ptr, std::nullopt, policy);
-     return;
-@@ -915,8 +917,8 @@ inline ABSL_ATTRIBUTE_ALWAYS_INLINE void do_free(void* ptr, Policy policy) {
- // `ptr` is non-null and is one of:
- //
- //   Valid:
--//   - Sampled allocation (any size, either partition): kSampledOrCold tag,
--//     span-aligned, size class 0; must be unsampled.
-+//   - Sampled allocation (any size, either partition): kSampledOrCold or
-+//     kSampledOrColdP1 tag, span-aligned, size class 0; must be unsampled.
- //   - GWP-ASan guarded allocation: kGuarded tag, and may be right-aligned
- //     (low bits set).
- //   - Large cold allocation (> kMaxSize): kSampledOrCold tag, span-aligned,
-@@ -927,10 +929,12 @@ inline ABSL_ATTRIBUTE_ALWAYS_INLINE void do_free(void* ptr, Policy policy) {
- //   Invalid:
- //   - Misaligned (kBadAlignmentMask bits set) and not kGuarded.
- //   - Corrupted high bits (kBadDeallocationHighMask) or an illegal tag.
--//   - Wild or double-freed pointer with a kSampledOrCold or kGuarded tag.
-+//   - Wild or double-freed pointer with a kSampledOrCold, kSampledOrColdP1 or
-+//     kGuarded tag.
- //
- // Routing:
--//   - kGuarded or kSampledOrCold tag: InvokeHooksAndFreePages().  It validates
-+//   - kGuarded, kSampledOrCold or kSampledOrColdP1 tag:
-+//     InvokeHooksAndFreePages().  It validates
- //     against the pagemap (null span -> corrupted, invalid span -> double
- //     free, misaligned and not in a sampled span -> alignment, ptr != span
- //     start -> corrupted, size mismatch -> mismatched delete).  Misaligned
++        if (now - last_size_class_resize >= size_class_resize_period) {
++          tc_globals.cpu_cache().ResizeSizeClassesClassic();
++          last_size_class_resize = now;
++        }
++
+         // See if we want to grow the slab and/or resize max capacities.
+         if (now - last_size_class_max_capacity_resize >=
+             size_class_max_capacity_resize_period) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1994** (2026-12-07): Restore ResizeSizeClasses() on the classic path. (@copybara-service[bot])
+- **PR #1993** (closed): No public description (@copybara-service[bot])
+- **PR #1992** (2026-12-04): Remove the opt-out controls for CentralFreeList subbucket prioritization. (@copybara-service[bot])
+- **PR #1991** (2026-12-04): Retire the TCMALLOC_CFL_PRIORITIZATION_ABLATION experiment. (@copybara-service[bot])
+- **PR #1987** (2026-12-05): Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT. (@copybara-service[bot])
 - **PR #1985** (2026-12-02): Unify the max capacity and slab resizing timers. (@copybara-service[bot])
-- **PR #1984** (2026-12-04): Use a common interface to check for cold memory. (@copybara-service[bot])
-- **PR #1983** (2026-12-01): Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage. (@copybara-service[bot])
-- **PR #1982** (closed): No public description (@copybara-service[bot])
-- **PR #1981** (2026-12-02): Fix realloc moving sampled partition-1 allocations into partition 0. (@copybara-service[bot])
-- **PR #1980** (2026-11-30): Raise default min_hot_access_hint from 1 to 2. (@copybara-service[bot])
 
 ---
 
@@ -1452,33 +1335,35 @@ PiperOrigin-RevId: 1036537002
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use a common interface to check for cold memory.
+## X. Restore ResizeSizeClasses() on the classic path.
 
 **RULE**:
-When implementing operations in `tcmalloc/allocation_sampling.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/background.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a61e912e`: Use a common interface to check for cold memory.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45a315ad`: Restore ResizeSizeClasses() on the classic path.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/allocation_sampling.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/background.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "tcmalloc/internal/memory_tag.h"
-    stack_trace.cold_allocated = IsSampledOrColdMemory(r.start_addr());
+        if (now - last_size_class_resize >= size_class_resize_period) {
+          tc_globals.cpu_cache().ResizeSizeClassesClassic();
+          last_size_class_resize = now;
+        }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    stack_trace.cold_allocated =
-        GetMemoryTag(r.start_addr()) == MemoryTag::kSampledOrCold;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a61e912e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45a315ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

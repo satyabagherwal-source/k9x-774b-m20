@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T12:44:57.796Z",
+  "last_updated": "2026-12-07T12:55:42.788Z",
   "total_records": 3567,
   "domains": {
     "A": {
@@ -11335,8 +11335,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "c8959b57afd946215c49f285e321b2f60902b7afb14eb64e91bf202fa3bf6a0d",
-      "created_at": "2026-12-04T16:06:34.767Z"
+      "content_hash": "a300dac9ccd6a8219632bf4186ae7d7a1673c1ec57b222e017f08c7e77af2f2e",
+      "created_at": "2026-12-07T12:55:31.106Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -13624,8 +13624,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "f87b597eaef1f6b270a39548410e3e464c0b558f23ace6d57f93ddcdecf8a2b7",
-      "created_at": "2026-12-06T15:49:12.200Z"
+      "content_hash": "c780786a19763daed764ba823917ddb5ca09f8824f8369e114f38f6fba2a64c0",
+      "created_at": "2026-12-07T12:55:36.754Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -18746,8 +18746,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "83e89ec743c9c08845ad09ee76036b5981fd079ee7a5cfadfecc29f5b080dad0",
-      "created_at": "2026-12-04T21:22:24.362Z"
+      "content_hash": "4dea04313b35077f62b5027e3ee20718bec4c05f6d6b52b60e7a00ce91425bc1",
+      "created_at": "2026-12-07T12:55:21.512Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -18764,8 +18764,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "c7e9a78546922533db54b669b6255d5dcd7c58ed71f16525bf646ab8c3ab8fba",
-      "created_at": "2026-12-04T21:22:34.321Z"
+      "content_hash": "b4c701d668d24cb0d6cc7894ac17e937f9026c32ca59e530d406770166bcb1e5",
+      "created_at": "2026-12-07T12:55:40.622Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -25302,8 +25302,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "4a893cf792f4ad8476a8c692911bafada5f6677da166db80ab43e8dc041d514c",
-      "created_at": "2026-12-04T16:06:47.611Z"
+      "content_hash": "5d0cad01478112272d952f806b8224b258d5f024a95d1c62de208669c31cba09",
+      "created_at": "2026-12-07T12:55:42.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -33131,8 +33131,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "af06323dc874bd5021025b037a86b2ad5ee47abd7ab725773803903177be038b",
-      "created_at": "2026-12-05T10:48:38.141Z"
+      "content_hash": "b721f0eed16bc101cccc1bb028f6f97863d39ea2adcfe48aa4ec5d05077161b3",
+      "created_at": "2026-12-07T12:55:31.137Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -54435,8 +54435,8 @@
       "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
       "repository": "erkamyaman/unslop-anything",
-      "content_hash": "6e40235cd4c8d2a37e657eeca8d9b518a8ad205cab56fdb7854e1435ff9ba154",
-      "created_at": "2026-12-02T06:54:16.443Z"
+      "content_hash": "3fa52c8e4fad8e50069e133232ca73e63cab952a7a11f788745538c775e50619",
+      "created_at": "2026-12-07T12:55:27.422Z"
     },
     "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in",
@@ -54444,8 +54444,8 @@
       "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-learnings-technical-construction-intelligence-erkamya.md",
       "repository": "erkamyaman-unslop-anything-learnings",
-      "content_hash": "ee4bfdf60119f54b1e69b712e618b07207ca29ba5e9c446c25097a1dc167beb6",
-      "created_at": "2026-12-02T06:54:30.764Z"
+      "content_hash": "aff8e835bb3c032e36a68b4a37124ccc80d77ad2dcd15bd240895da62c57c3c5",
+      "created_at": "2026-12-07T12:55:41.715Z"
     },
     "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T12:43:34.667Z",
+  "last_updated": "2026-12-07T12:55:36.186Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
-      "verified_at": "2026-12-06T15:49:11.456Z",
+      "content_hash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
+      "verified_at": "2026-12-07T12:55:36.186Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T15:49:11.456Z"
+      "last_updated": "2026-12-07T12:55:36.186Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "7d40eb4f7bcef88b00f905f7c31645d3e0401a7cdadd99741c51c899d8ecb1a0",
-      "verified_at": "2026-12-05T10:48:37.335Z",
+      "content_hash": "510ed7a2f2805fa09e47277f1bb9e4e8d55d21cbb51a94587cea298171c4741c",
+      "verified_at": "2026-12-07T12:55:30.476Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:48:37.335Z"
+      "last_updated": "2026-12-07T12:55:30.476Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "47a0eb6b0c8ec68057721cfa69d5d60c78fac12366eb37835d8a06f5b556ff9c",
-      "verified_at": "2026-12-04T16:06:34.290Z",
+      "content_hash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
+      "verified_at": "2026-12-07T12:55:30.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:06:34.290Z"
+      "last_updated": "2026-12-07T12:55:30.492Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "a5abb97c5dfe478c5d89a87aa3d08628a612333232d6158137a051eb6b1a038a",
-      "verified_at": "2026-12-06T01:50:43.020Z",
+      "content_hash": "4ea7f2490d37afb485f3408a7a371e81a642c91ba327f0f3de113a752cb0f86c",
+      "verified_at": "2026-12-07T12:55:20.955Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:50:43.020Z"
+      "last_updated": "2026-12-07T12:55:20.955Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",
@@ -21036,14 +21036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-unslop-anything",
-      "content_hash": "37ed6f63c99a007dc6a4c436c39c2f51ceb868be21c59960a43bd1983cd4422b",
-      "verified_at": "2026-12-04T18:25:17.394Z",
+      "content_hash": "2a488349121686fdb1d6e4a68847f60f9c1c40949e67bc2056c9c44a9c6d09d4",
+      "verified_at": "2026-12-07T12:55:26.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:25:17.394Z"
+      "last_updated": "2026-12-07T12:55:26.886Z"
     },
     "alesha-pro/Looped-Qwen3.8-Flash-Next": {
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",

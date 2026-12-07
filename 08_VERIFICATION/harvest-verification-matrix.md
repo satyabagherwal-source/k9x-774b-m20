@@ -16865,3 +16865,8 @@
 | `CYCLE-20261207-HDH8` | `2026-12-07T12:43:34.652Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12753` | Yes (`bac765c7...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T12:44:10.334Z` | `hf-dealignai-qwen4-35b-a3b-uncensored-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-762A77CD` [Domain D] | Yes (`38d52e86...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T12:44:54.884Z` | `argoproj-argo-workflows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-ABBCA2E5` [Domain K] | Yes (`92143964...`) |
+| `CYCLE-20261207-WIGD` | `2026-12-07T12:55:20.941Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12754` | Yes (`4ea7f249...`) |
+| `CYCLE-20261207-WN13` | `2026-12-07T12:55:26.871Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12755` | Yes (`2a488349...`) |
+| `CYCLE-20261207-WPQL` | `2026-12-07T12:55:30.381Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`510ed7a2...`) |
+| `CYCLE-20261207-WPT9` | `2026-12-07T12:55:30.477Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12756` | Yes (`3c6b30a3...`) |
+| `CYCLE-20261207-WU7F` | `2026-12-07T12:55:36.172Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12757` | Yes (`936864e5...`) |
