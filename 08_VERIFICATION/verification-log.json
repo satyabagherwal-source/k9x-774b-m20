@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-CMQ7",
-    "timestamp": "2026-12-05T12:08:33.295Z",
-    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-    "contentHash": "675dc1c92bf90a40abc7510ab60ca53642180b73ba909bb8a77b28e25d8625db",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-COT3",
-    "timestamp": "2026-12-05T12:08:35.991Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "b17d82e5174d491f983df3f57c64ca2c090d296a11512e7b257aa4ab0596e300",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-CSHS",
-    "timestamp": "2026-12-05T12:08:40.768Z",
-    "repository": "chrisbanes/skills",
-    "learningId": "learn-github-chrisbanes-skills",
-    "contentHash": "9f7598a93f2b552c6182350c75960558fabc40032d5367a6224ab6bff1626ea5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-CZ3U",
     "timestamp": "2026-12-05T12:08:49.338Z",
     "repository": "pixeltable/pixeltable",
@@ -7492,6 +7447,51 @@
     "contentHash": "befe01fff77ba4540212a3fdc8f777924066932de8f36437f1fa1ae7b8028089",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-33FD",
+    "timestamp": "2026-12-07T17:40:24.217Z",
+    "repository": "sharkdp/bat",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "67af025aabddb634d357b72fe9e45cf94c2c57870870bec01d0fea77c76233d4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-36MX",
+    "timestamp": "2026-12-07T17:40:28.377Z",
+    "repository": "momenbasel/PureMac",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "424686c36c627694a06b0e3edf81688c1a56c7fc8608087c630c67a787082aa5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-3BO7",
+    "timestamp": "2026-12-07T17:40:34.903Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "91ef41205aa093fa068da7b52adecd4aee361c2afe990336ae85853d5a368b63",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

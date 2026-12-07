@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:15:34.023Z",
+  "timestamp": "2026-12-07T17:40:42.063Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:15:34.023Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T17:40:42.063Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet-freenet-core-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `7dd21b83`  
+> **Source Version**: `4a48bc5e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:15:25.766Z  
+> **Timestamp**: 2026-12-07T17:40:33.412Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:15:25.758Z  
+> **Harvest Timestamp**: 2026-12-07T17:40:33.406Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1766,11 +1766,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6678** (2026-12-07): **fix(put): send large summary-first reconciles through the full-state driver**
-  *Symptoms*: ## Problem  In #6675 a node published a new 3.00 MiB version of a web container. `fdev publish` reported success in 0.5 s, but no other node ever got the new version.  The PUT took the summary-first path. The probe found an existing holder, so `try_summary_first_put` sent a `ProbeReconcile` and reported success at once. For a web container the contract's "delta" is the whole state, so that message was a 3 MiB transport stream. `ProbeReconcile` is fire-and-forget: nothing waits on the stream or retries it, and the client never hears about a failure. On the reporter's uplink the stream failed, so only the publishing node held the new version.  #6627 fixed this false success for streamed full-state PUTs. The summary-first path returns before that driver runs, so the fix never applied here.  ## Approach  A holder-found PUT now ships its full state through the full-state `PutRetryDriver` when both of these hold (`reconcile_delta_ships_full_state`):  - **The delta is above `streaming_threshold`.** This is the size at which the full-state driver itself streams. - **The delta is at least half the client's state.** The originator then uploads at most about twice the delta's bytes, plus the contract code.  Web containers (delta = state) take this path. They now pay a full upload before success is reported, where before they got an instant success. A new-contract publish already takes this full-state streaming path (the reporter's 1.14 MiB contract published in 81 s).  **Why the ratio c
+- **Issue #6689** (2026-12-07): **build: bump wasmtime to 48.0.11**
+  *Symptoms*: ## Problem  freenet-core pins wasmtime 48.0.10. wasmtime 48.0.11 (released 2026-12-04) fixes these published advisories that affect the wasmtime features freenet-core compiles in (Cranelift, the core runtime):  - GHSA-grwg-pjfq-cww7: Cranelift spillslot offsets wrap for very large function frames (critical). - GHSA-wpp4-fx5c-2pjv: Cranelift jump offsets could overflow at extreme ends of ranges (critical). - GHSA-2w65-gj86-pqc2: `memory.copy` / `memory.fill` lack Spectre guards when explicit bounds checks are in use (high). freenet-core uses explicit bounds checks, because its linear-memory reservation is 256 MiB (#3990). - GHSA-pv4f-cfmc-gph7: Cranelift LICM can separate work from its fuel accounting (high). freenet-core runs with fuel off and `OptLevel::None` by default, so this applies only to builds that enable metering at a higher opt level.  The other advisories published the same day concern WASI, wasi-http, the component model and GC, none of which freenet-core enables (`gc`, `threads` and `component-model` are compiled out in the workspace `Cargo.toml`).  ## Approach  `Cargo.lock` only: wasmtime 48.0.10 -> 48.0.11 and its cranelift / pulley / wasmtime-internal crates in step (cranelift 0.135.10 -> 0.135.11). `wasmparser` is unchanged, so the scan-and-engine parser pin (`scan_and_engine_use_one_wasmparser`) still holds. No manifest, source or API change. `cargo update -p wasmtime` also re-resolved some unrelated `windows-sys` and `itertools` edges, so the lockfiles wer
 
-- **Issue #6676** (2026-12-07): **fix: warn when gateways.toml is an empty list, and never write one (#5552)**
-  *Symptoms*: ## Problem `gateways = []` looks like a request for an isolated node, but without `--skip-load-from-network` the network's gateway list (remote index, or the built-in list) replaces it and the node joins the network (#5552: test contracts reached the live network this way). Separately, the node itself wrote an empty `gateways.toml` in several cases (`freenet local`, including over a network node's list in a shared config dir; a first-boot gateway or public peer with the index unreachable and no fallback), so an empty file could not be told apart from one an operator wrote.  ## Approach The overwrite and the network join are **unchanged by design**. The maintainer chose "warn and explain" over honouring an empty list or refusing to start (recorded on #5552). Which gateways a node uses does not change. - `build()` records an explicitly empty `gateways.toml` (network mode, no `--skip-load-from-network`) in a serde-skipped field, and `Config::log_ignored_empty_gateways_file` replays it as a WARN right after `set_logger` in `run_node`. (`build()` runs before the logger exists, so a warning logged there is lost in production; a source-scrape pin keeps the replay after `set_logger`.) The WARN says the list is ignored and the file will be overwritten, that the node will join the network, and names `--skip-load-from-network` and `freenet local` as the supported ways to isolate. - The node never writes an empty list itself: the `save_to_file` in `build_with_gateway_sources` is skipped 
+- **Issue #6687** (2026-12-07): **fix: share contract-loop time fairly between contracts in a tier**
+  *Symptoms*: ## Problem  All contract validate/update/summarize work runs serially on the `contract_handling` loop. The fair queue rotated between contracts by event count, so a contract whose events each take about a second got as many turns as one whose events take a millisecond, and with that nearly all of the loop's time. Other contracts' events, including interactive client requests, waited behind it.  ## Approach  Within each priority tier, the queue now shares loop **time** fairly between keys. The loop measures how long each popped event held it and charges that to the event's key, and pop serves the key with the least time charged. For equal charges the order is exactly the previous per-event round-robin, and every existing ordering test passes unchanged.  - **Clock:** each tier keeps a virtual time V. A popped charge c with n active keys sets `V = max(V + c/n, smallest scheduled virtual time)`, in fixed point (µs << 16) so the share is exact. A key that becomes active starts at `max(its debt, V)`. So an idle key cannot bank credit, a key cannot shed its debt by draining, a stream of new keys cannot hold back a key that owes time, and a newcomer waits about one fair share of a slow event, not the whole backlog. - **What is charged:** popped events, deferred resumes (in the tier they were admitted at), and delegate work: lane units, notifications and park resumes, charged to the delegate's own key in the tier its requests are admitted at. A source pin checks that every loop path r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1787,490 +1787,1482 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6bbe41ba` (2026-12-07)
-**Commit Message**: fix(put): send large summary-first reconciles through the full-state driver (#6678)
+### Incident Patch 1: `4a48bc5e` (2026-12-07)
+**Commit Message**: fix: honour the auto-update opt-out in the post-exit update (#6664) (#6671)
 
-**File**: `crates/core/src/config.rs` (modified, +24/-0)
+**File**: `.claude/rules/deployment.md` (modified, +15/-0)
 ```diff
-@@ -6940,6 +6940,10 @@ std::thread_local! {
-     // `StateDelta` ships via `ProbeReconcile`).
-     static GLOBAL_PUT_PROBE_EXISTING_MESH_DELTA_COUNT: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-     static GLOBAL_PUT_PROBE_EXISTING_MESH_DELTA_BYTES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-+    // Count + bytes for a holder found whose delta was about as large as the
-+    // state, so the full state shipped through the full-state driver (#6675).
-+    static GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_COUNT: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-+    static GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_BYTES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-     // UPDATE broadcast merges skipped by the per-contract merge-failure backoff
-     // (poison-contract quarantine, #4861).
-     static GLOBAL_MERGES_SUPPRESSED_BY_BACKOFF: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-@@ -7050,6 +7054,8 @@ impl GlobalTestMetrics {
-         GLOBAL_PUT_PROBE_NEW_CONTRACT_BYTES.with(|c| c.set(0));
-         GLOBAL_PUT_PROBE_EXISTING_MESH_DELTA_COUNT.with(|c| c.set(0));
-         GLOBAL_PUT_PROBE_EXISTING_MESH_DELTA_BYTES.with(|c| c.set(0));
-+        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_COUNT.with(|c| c.set(0));
-+        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_BYTES.with(|c| c.set(0));
-         GLOBAL_MERGES_SUPPRESSED_BY_BACKOFF.with(|c| c.set(0));
-         GLOBAL_RESYNC_REQUESTS_SUPPRESSED.with(|c| c.set(0));
-         GLOBAL_RESYNC_RESPONSES_SUPPRESSED_PER_PEER.with(|c| c.set(0));
-@@ -7582,6 +7588,24 @@ impl GlobalTestMetrics {
-         GLOBAL_PUT_PROBE_EXISTING_MESH_DELTA_BYTES.with(|c| c.get())
-     }
+@@ -52,6 +52,21 @@ would detect the newer published release and exit 42 in a loop. For that case,
+ pass `--disable-auto-update` on that deployment's `ExecStart` (default is off,
+ so release nodes are unaffected). See #4690.
  
-+    /// Record a summary-first PUT that found a holder but shipped full state
-+    /// instead of a `ProbeReconcile`, because the delta was about as large
-+    /// as the state (#6675). The dashboard counts it in its new-contract
-+    /// bucket (full state shipped after the probe); these test counters keep
-+    /// it separate.
-+    pub fn record_put_probe_large_delta_full_state(bytes: u64) {
-+        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_COUNT.with(|c| c.set(c.get() + 1));
-+        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_BYTES.with(|c| c.set(c.get() + bytes));
-+    }
++The flag reaches only `freenet network`, so the `freenet update` that every
++supervisor runs after the node exits learns it from a record in the updater
++state directory (`auto_update::AUTO_UPDATE_OPT_OUT_FILE`, #6664). It lists the
++binaries whose node runs with auto-update disabled (the flag or a dirty build).
++A node writes its entry only once it holds its client API port, and any
++flagless node start (`network`, `local`, bare `freenet`) removes it before
++argument parsing. Two starts are not recognised that early, a macOS app launch
++and a flag value that spells a subcommand (`--id update network`); for those
++the running node reconciles the entry once it holds its port, like every node
++does. That ordering matters in both directions: a start that loses to a
++running node (exit 43) must not write, and a start that clap rejects (exit 2)
++must still clear. Only a supervisor-run update without `--force`
++honours the record; an absent, unreadable or corrupt record means not opted
++out. To clear a stale one, delete the file.
 +
-+    pub fn put_probe_large_delta_full_state_sends() -> u64 {
-+        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_COUNT.with(|c| c.get())
-+    }
-+
-+    pub fn put_probe_large_delta_full_state_bytes() -> u64 {
-+        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_BYTES.with(|c| c.get())
-+    }
-+
-     // === Hash-first summary exchange falsifiers (#4965) ===
-     //
-     // The claim under test is "the common case stops shipping summary bytes".
-```
-
-**File**: `crates/core/src/node/network_status.rs` (modified, +8/-6)
-```diff
-@@ -1035,8 +1035,9 @@ pub struct OperationStats {
-     /// These are push-based and don't have success/failure semantics.
-     pub updates_received: u32,
-     /// Summary-first PUT (#4642 step 3-bis): count + bytes shipped for the
--    /// new-contract case (no holder found; full state ships hop-by-hop via
--    /// the existing `PutMsg::Request` path). See [`record_put_bytes`].
-+    /// full-state case: no holder found, or a holder whose delta was about as
-+    /// large as the state (#6675). Full state ships hop-by-hop via the
-+    /// existing `PutMsg::Request` path. See [`record_put_bytes`].
-     pub put_probe_new_contract: (u32, u64),
-     /// Summary-first PUT: count + bytes shipped for the existing-mesh case
-     /// (holder found; only a `StateDelta` ships via `ProbeReconcile`). See
-@@ -1048,9 +1049,9 @@ pub struct OperationStats {
- /// [`record_put_bytes`].
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum PutProbeCase {
--    /// No holder found along the probe route — treated as a genuinely new
--    /// contract; full state ships hop-by-hop via the existing
--    /// `PutMsg::Request` path.
-+    /// Full state ships hop-by-hop via the existing `PutMsg::Request` path:
-+    /// no holder was found along the probe route, or the holder's delta was
-+    /// about as large as the state (#6675).
-     NewContract,
-     /// A holder was found — only a `StateDelta` ships via `ProbeReconcile`.
-     ExistingMeshDelta,
-@@ -1430,7 +1431,8 @@ pub fn record_update_received() {
- ///
- /// Single call site: `operations::put::op_ctx_task::record_put_probe_outcome`,
- /// which also feeds the matching `GlobalTestMetrics` counter from the same
--/// call so the two can never drift relative to each other (see
-+/// call so the two cannot drift. The test counters split `NewContract` into
-+/// no-holder and large-delta (#6675); the dashboard bucket is their sum (see
- /// `.claude/rules/bug-prevention-patterns.md`: manually-mirrored counters).
- pub fn record_put_bytes(case: PutProbeCase, bytes: u64) {
-     if let Some(status) = status_cell() {
-```
-
-**File**: `crates/core/src/operations/put.rs` (modified, +4/-1)
-```diff
-@@ -646,7 +646,10 @@ mod messages {
-         /// mechanism `Update` operations use. Fire-and-forget: there is no
-         /// reply variant, matching the originator's `try_summary_first_put`,
-         /// which completes the PUT once the reconcile is dispatched rather
--        /// than waiting for a merge confirmation.
-+        /// than waiting for a merge confirmation. When the delta is above
-+        /// `streaming_threshold` and at least half the state, the originator
-+        /// ships the full state through the full-state driver instead, which
-+        /// hears when the transport drops the stream (#6675).
-         ProbeReconcile {
-             id: Transaction,
-             /// Key of the contract being reconciled.
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +192/-32)
-```diff
-@@ -470,8 +470,9 @@ async fn drive_client_put_inner(
-     // ── Summary-first PUT (#4642 step 3-bis) ────────────────────────────────
-     //
-     // Best-effort front-end to the full-state retry loop below. On ANY
--    // failure (version gate closed, probe timeout/error, no holder found)
--    // this falls straight through to the unchanged `PutRetryDriver` loop —
-+    // failure (version gate closed, probe timeout/error, no holder found),
-+    // and when the delta is about as large as the state (#6675), this falls
-+    // straight through to the unchanged `PutRetryDriver` loop —
-     // a summary-first failure must never break a PUT (risk-bounded graceful
-     // fallback; the full-state path remains the default and the fallback,
-     // per the hosting redesign's demand-driven invariants).
-@@ -533,8 +534,9 @@ async fn drive_client_put_inner(
-                     ContractResponse::PutResponse { key },
-                 ))));
-             }
--            // FallThrough: no holder found, or the probe failed — continue
--            // to the existing full-state driver below, unchanged.
-+            // FallThrough: no holder found, the probe failed, or the delta was
-+            // about as large as the state (#6675) — continue to the existing
-+            // full-state driver below, unchanged.
-         }
-     }
+ There are THREE ways the gate is controlled, not two. The third is BUILD-TIME
+ and is the easiest to set by accident:
  
-@@ -1232,8 +1234,9 @@ enum SummaryFirstOutcome {
-         target: PeerKeyLocation,
-         hop_count: usize,
-     },
--    /// No holder found (genuinely new contract), or any step of the probe
--    /// failed — the caller falls through to the unchanged full-state
-+    /// No holder found (genuinely new contract), any step of the probe
-+    /// failed, or the delta was about as large as the state (#6675) — the
-+    /// caller falls through to the unchanged full-state
-     /// `PutRetryDriver` loop.
-     FallThrough,
-     /// [`Self::FallThrough`], after the probed peer answered for another
-@@ -1245,7 +1248,8 @@ enum SummaryFirstOutcome {
- /// Summary-first PUT attempt: best-effort front-end to the full-state
- /// retry loop in `drive_client_put_inner`. Probes `target` with just a
- /// state summary; if the mesh already holds the contract, ships only a
--/// delta instead of the full state. On ANY failure (local-store error,
-+/// delta instead of the full state, unless the delta is about as large as
-+/// the state (see [`reconcile_delta_ships_full_state`]). On ANY failure (local-store error,
- /// summary-compute error, probe timeout/error, no holder found) returns
- /// [`SummaryFirstOutcome::FallThrough`] — this function must never be the
- /// reason a PUT fails; the caller always has the full-state driver as a
-@@ -1473,11 +1477,10 @@ async fn try_summary_first_put(
-             "PUT summary-first: no holder found (new contract); falling through \
-              to full-state driver"
-         );
--        let full_state_bytes = value
--            .size()
--            .saturating_add(contract.data().len())
--            .saturating_add(contract.params().size()) as u64;
--        record_put_probe_outcome(true, full_state_bytes);
-+        record_put_probe_outcome(
-+            PutProbeOutcome::NewContract,
-+            full_state_put_bytes(value, contract),
+```
+
+**File**: `.config/nextest.toml` (modified, +12/-0)
+```diff
+@@ -281,3 +281,15 @@ retries = 0
+ [[profile.nightly.overrides]]
+ filter = "test(test_quic_data_ramp_turns_on_every_pair_within_a_day)"
+ slow-timeout = { period = "1200s", terminate-after = 2 }
++
++# #6664 opt-out tests start real nodes that bind a client API port and a UDP
++# network port chosen a moment earlier. Each start verifies the listener it
++# reaches is its own, so a stolen port can only fail a test, never pass one;
++# running the file's tests one at a time keeps them from stealing each
++# other's. Default-profile overrides also apply to every other profile.
++[test-groups]
++opt-out-nodes = { max-threads = 1 }
++
++[[profile.default.overrides]]
++filter = "binary(update_honours_opt_out)"
++test-group = "opt-out-nodes"
+```
+
+**File**: `crates/core/src/bin/commands/auto_update.rs` (modified, +503/-0)
+```diff
+@@ -182,6 +182,239 @@ pub(crate) const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
+ /// The install-failure lockout counter (#3934).
+ pub(crate) const UPDATE_FAILURES_FILE: &str = "update_failures";
+ 
++/// The record of which binaries' nodes were last started with auto-update
++/// disabled (#6664), in [`state_dir`]. `--disable-auto-update` reaches only
++/// `freenet network`; the `freenet update` every supervisor runs after the
++/// node exits never sees it, so this is how that run learns the operator
++/// opted out.
++///
++/// It holds a SET of binaries, so two installations sharing a state directory
++/// keep separate opt-outs. Its lifecycle, from `freenet_main` and
++/// `run_network` in `bin/freenet.rs`:
++///
++/// - **Removed early.** Before argument parsing, any start of a node (`network`,
++///   `local`, or no subcommand) whose arguments do not contain
++///   `--disable-auto-update` removes this binary's entry. A start that then
++///   fails, even one clap rejects, can never leave a stale opt-out behind.
++///   Two starts are not recognised this early (a macOS app launch, which
++///   Finder gives its own arguments, and a flag value that spells a
++///   subcommand); their node reconciles late like every node, so one of them
++///   that fails before holding its port leaves the entry in place.
++/// - **Written late.** Only once a network node has bound its client API port,
++///   so a second start that loses to a running node (exit 43) never writes.
++///   Written when auto-update is disabled for the node
++///   (`auto_update_is_disabled`: the flag or a dirty build), removed otherwise.
++///
++/// Readers honour it only for their own binary. Anything else, including an
++/// absent, unreadable or corrupt record, means NOT opted out: this record can
++/// only ever hold an update back, so every doubt resolves towards updating.
++/// To clear a stale one by hand, delete the file.
++pub(crate) const AUTO_UPDATE_OPT_OUT_FILE: &str = "auto_update_opt_out.json";
++
++#[derive(Default, serde::Serialize, serde::Deserialize)]
++struct AutoUpdateOptOut {
++    /// The binaries opted out, each canonicalised.
++    exes: Vec<PathBuf>,
++}
++
++/// `exe` canonicalised, or as given when that fails (a deleted or moved
++/// binary): the comparison then falls back to the literal path.
++fn canonical_exe(exe: &std::path::Path) -> PathBuf {
++    fs::canonicalize(exe).unwrap_or_else(|_| exe.to_path_buf())
++}
++
++/// The record in `dir`: `None` when there is none, `Some(Err)` when there is
++/// one that cannot be read or parsed.
++fn read_opt_out_at(dir: &std::path::Path) -> Option<Result<AutoUpdateOptOut>> {
++    let raw = match fs::read(dir.join(AUTO_UPDATE_OPT_OUT_FILE)) {
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return None,
++        Err(e) => return Some(Err(e.into())),
++        Ok(raw) => raw,
++    };
++    Some(serde_json::from_slice(&raw).map_err(Into::into))
++}
++
++/// Whether the node running as `exe` last started with auto-update disabled,
++/// per the record in `dir`. False unless a well-formed record lists `exe`.
++pub(crate) fn auto_update_opted_out_at(dir: &std::path::Path, exe: &std::path::Path) -> bool {
++    let Some(Ok(record)) = read_opt_out_at(dir) else {
++        return false;
++    };
++    let exe = canonical_exe(exe);
++    record
++        .exes
++        .iter()
++        .any(|listed| !listed.as_os_str().is_empty() && canonical_exe(listed) == exe)
++}
++
++/// Whether this binary's node last started with auto-update disabled. False
++/// when there is no state directory or the running binary cannot be found.
++pub(crate) fn auto_update_opted_out() -> bool {
++    match (state_dir(), std::env::current_exe()) {
++        (Some(dir), Ok(exe)) => auto_update_opted_out_at(&dir, &exe),
++        _ => false,
++    }
++}
++
++/// Add `exe` to the record in `dir` when `disabled`, otherwise take it out,
++/// leaving other binaries' entries alone. A record that cannot be read or
++/// parsed lists nothing anyone may rely on, so it is replaced (or, when
++/// removing, deleted). Run under the record lock, so two nodes starting at
++/// once cannot lose each other's entries.
++pub(crate) fn record_auto_update_opt_out_at(
++    dir: &std::path::Path,
++    exe: &std::path::Path,
++    disabled: bool,
++) -> Result<()> {
++    // Clearing a record that is not there is the common case (every flagless
++    // start, before argument parsing), so it touches no lock and creates no
++    // directory. Anything at the path, even a dangling link or a directory,
++    // goes through the locked removal below.
++    if !disabled
++        && matches!(
++            fs::symlink_metadata(dir.join(AUTO_UPDATE_OPT_OUT_FILE)),
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound
++        )
++    {
++        return Ok(());
++    }
++    super::rollback::with_record_lock(dir, || {
++        let path = dir.join(AUTO_UPDATE_OPT_OUT_FILE);
++        let exe = canonical_exe(exe);
++        let mut record = match read_opt_out_at(dir) {
++            None
+```
+
+**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +17/-6)
+```diff
+@@ -317,7 +317,8 @@ fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
+ /// [`atomic_write`] for the records in [`RECORD_FILES`]: the update records
+ /// (#5799), which the node, the updater and a tray "Check for Updates" can
+ /// write at once, and the #3934 lockout files (`UPDATE_FAILURES_FILE`,
+-/// `LOCKOUT_RETRY_FILE`) written from `auto_update` (#5763). Each write uses
++/// `LOCKOUT_RETRY_FILE`) written from `auto_update` (#5763), and the
++/// auto-update opt-out record (#6664). Each write uses
+ /// its own temporary name, so one never renames another's half-written bytes
+ /// into place. The crash-loop rollback files keep [`atomic_write`]'s fixed
+ /// name, which their writers never share.
+@@ -408,13 +409,15 @@ fn atomic_write_record_with(
+ 
+ /// Every file [`atomic_write_record`] writes in the state directory. Only
+ /// their temporaries are swept; `record_writes_name_only_swept_files` keeps
+-/// this list complete. The last two are the #3934 lockout files, written from
+-/// `auto_update` (#5763).
+-const RECORD_FILES: [&str; 4] = [
++/// this list complete. Two are the #3934 lockout files, written from
++/// `auto_update` (#5763), and the last is the auto-update opt-out record
++/// written by `freenet network` (#6664).
++const RECORD_FILES: [&str; 5] = [
+     UPDATE_COOLDOWN_FILE,
+     DOWNLOAD_BUDGET_FILE,
+     super::auto_update::UPDATE_FAILURES_FILE,
+     super::auto_update::LOCKOUT_RETRY_FILE,
++    super::auto_update::AUTO_UPDATE_OPT_OUT_FILE,
+ ];
+ /// How old a temporary must be before the sweep removes it: far longer than
+ /// any write takes, so a write in progress in another process is never hit.
+@@ -1344,7 +1347,7 @@ const RECORD_LOCK_WAIT: std::time::Duration = std::time::Duration::from_millis(1
+ /// [`RECORD_LOCK_FILE`]. Unlocked, concurrent writers lose each other's
+ /// increments. Fails open: if the lock cannot be taken within
+ /// [`RECORD_LOCK_WAIT`], or at all, `f` runs anyway.
+-fn with_record_lock<T>(dir: &Path, f: impl FnOnce() -> T) -> T {
++pub(crate) fn with_record_lock<T>(dir: &Path, f: impl FnOnce() -> T) -> T {
+     // Serialises this process's writers, which a record lock cannot, and
+     // keeps at most one descriptor of the lock file open here: closing a
+     // second one would release the lock.
+@@ -4121,14 +4124,22 @@ pub(crate) mod tests {
+             .collect();
+         let mut au_records = files_written_by(&au_production, concat!("atomic_write", "_record"));
+         au_records.sort();
+-        assert_eq!(au_records, ["LOCKOUT_RETRY_FILE", "UPDATE_FAILURES_FILE"]);
++        assert_eq!(
++            au_records,
++            [
++                "AUTO_UPDATE_OPT_OUT_FILE",
++                "LOCKOUT_RETRY_FILE",
++                "UPDATE_FAILURES_FILE"
++            ]
 +        );
-         return SummaryFirstOutcome::FallThrough;
-     }
- 
-@@ -1623,6 +1626,50 @@ async fn try_summary_first_put(
-         }
-     };
- 
-+    // `ProbeReconcile` is fire-and-forget: nothing learns whether it arrived.
-+    // When the delta is about as large as the state (a web container
-+    // replaces its state wholesale, so its "delta" is the whole state,
-+    // #6675), ship the full state through the full-state driver instead. The
-+    // originator uploads about the same bytes, and that driver hears when the
-+    // transport drops the stream and retries or fails (#6627). Like any
-+    // routed PUT, each hop on its route stores and forwards the state.
-+    //
-+    // This does not close every false success: a stream that stalls without
-+    // being dropped still ends as a local success
-+    // (`exhausted_attempt_is_local_success`, #5458).
-+    if let Some(delta) = &delta {
-+        if reconcile_delta_ships_full_state(
-+            op_manager.streaming_threshold,
-+            delta.size(),
-+            value.size(),
-+        ) {
-+            super::path_log::log_summary_first_outcome(
-+                client_tx,
-+                key,
-+                "delta_too_large",
-+                Some(true),
-+                Some(target_addr),
-+                target.location(),
-+                crate::ring::Location::from(&key),
-+                true,
-+            );
-+            tracing::debug!(
-+                tx = %client_tx,
-+                contract = %key,
-+                delta_bytes = delta.size(),
-+                state_bytes = value.size(),
-+                phase = "summary_first_delta_too_large",
-+                "PUT summary-first: delta is about as large as the state; \
-+                 falling through to the full-state driver"
-+    
+         assert_eq!(
+             RECORD_FILES,
+             [
+                 UPDATE_COOLDOWN_FILE,
+                 DOWNLOAD_BUDGET_FILE,
+                 super::super::auto_update::UPDATE_FAILURES_FILE,
+                 super::super::auto_update::LOCKOUT_RETRY_FILE,
++                super::super::auto_update::AUTO_UPDATE_OPT_OUT_FILE,
+             ]
+         );
+         let mut rollback_files = written(concat!("atomic", "_write"));
 ```
 
-**File**: `crates/core/tests/simulation_integration.rs` (modified, +146/-0)
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +105/-0)
 ```diff
-@@ -18332,6 +18332,152 @@ fn test_summary_first_put_holder_found_ships_delta() {
-     freenet::dev_tool::clear_crdt_contracts();
+@@ -356,6 +356,15 @@ fn budget_limits(force: bool, supervised: bool) -> bool {
+     supervised && !force
  }
  
-+/// **Test A2 — a holder-found delta about as large as the state takes the
-+/// full-state path (#6675).**
-+///
-+/// `ProbeReconcile` is fire-and-forget, so a large delta went out as a stream
-+/// nobody waited on: if it failed, the PUT still reported success while only
-+/// the originator held the new state. #6675 hit this with a 3 MiB web
-+/// container, whose "delta" is the whole state. Same scenario as Test A. The
-+/// CRDT delta is 144 bytes (16-byte version header + 128 bytes of data)
-+/// against a 136-byte state, so it is at least half the state and the
-+/// streaming threshold alone decides: at 143 the gateway's PUT must fall
-+/// through to the full-state driver and never ship the delta.
-+///
-+/// The holder ending on v2 is corroboration only: node1 is subscribed, so the
-+/// gateway's local commit could also reach it by update fan-out. The counters
-+/// carry the regression check.
-+#[test_log::test]
-+fn test_summary_first_put_large_delta_falls_through_to_full_state() {
-+    let outcome = run_summary_first_put_threshold_sim("summary-first-put-large-delta", 143);
-+    assert_eq!(
-+        outcome.delta_sends, 0,
-+        "a delta above the streaming threshold and at least half the state \
-+         must not be shipped as an unconfirmed ProbeReconcile (#6675)"
-+    );
-+    assert_eq!(
-+        outcome.large_delta_full_state_sends, 1,
-+        "the gateway's PUT found node1 as holder and must take the \
-+         large-delta full-state path"
-+    );
-+    assert_eq!(
-+        outcome.new_contract_sends, 1,
-+        "only node1's seeding PUT may take the no-holder path"
-+    );
-+    assert_eq!(
-+        outcome.large_delta_full_state_bytes,
-+        136 + 32 + 16,
-+        "the large-delta path ships the full state plus the contract's \
-+         32-byte code and 16-byte params"
-+    );
-+    assert_eq!(outcome.node1_version, 2, "the holder must end on v2");
++/// Whether this run must install nothing because the operator opted out of
++/// auto-update (#6664). Only a run a supervisor started after the node stopped
++/// (it passes the node's stop status, even empty) is refused: an operator's
++/// own `freenet update`, the tray's "Check for Updates" and `--force` always
++/// proceed. `opted_out` is read only for a run that could be refused.
++fn opt_out_refuses(force: bool, supervised: bool, opted_out: impl FnOnce() -> bool) -> bool {
++    supervised && !force && opted_out()
 +}
 +
-+/// Boundary for Test A2: at a streaming threshold EQUAL to the 144-byte delta
-+/// the delta is not streamed, so the PUT keeps the `ProbeReconcile` path.
-+/// Together with Test A2 this pins `>` (not `>=`) at the call site.
-+#[test_log::test]
-+fn test_summary_first_put_delta_at_threshold_keeps_reconcile() {
-+    let outcome = run_summary_first_put_threshold_sim("summary-first-put-delta-at-threshold", 144);
-+    assert_eq!(
-+        outcome.delta_sends, 1,
-+        "a delta at the threshold ships via ProbeReconcile"
-+    );
-+    assert_eq!(outcome.large_delta_full_state_sends, 0);
-+    assert_eq!(outcome.new_contract_sends, 1);
-+    assert_eq!(outcome.node1_version, 2);
-+}
-+
-+struct SummaryFirstThresholdOutcome {
-+    new_contract_sends: u64,
-+    delta_sends: u64,
-+    large_delta_full_state_sends: u64,
-+    large_delta_full_state_bytes: u64,
-+    node1_version: u64,
-+}
-+
-+/// Test A's scenario (node1 seeds and subscribes to v1, then the gateway PUTs
-+/// v2 of the same CRDT contract) with the given streaming threshold.
-+fn run_summary_first_put_threshold_sim(
-+    network_name: &'static str,
-+    streaming_threshold: usize,
-+) -> SummaryFirstThresholdOutcome {
-+    use freenet::dev_tool::{NodeLabel, ScheduledOperation, SimOperation, register_crdt_contract};
-+
-+    const SEED: u64 = 0x6675_5F01_CAFE;
-+
-+    setup_deterministic_state(SEED);
-+    let rt = create_runtime();
-+
-+    let gateway = NodeLabel::gateway(network_name, 0);
-+    let node1 = NodeLabel::node(network_name, 1);
-+
-+    let contract = SimOperation::create_test_contract(0x5E);
-+    let contract_id = *contract.key().id();
-+    let contract_key = contract.key();
-+    register_crdt_contract(contract_id);
-+
-+    let state_v1 = SimOperation::create_crdt_state(1, 0x11);
-+    let state_v2 = SimOperation::create_crdt_state(2, 0x22);
-+    assert_eq!(state_v2.len(), 136, "the thresholds above assume this size");
-+
-+    let mut sim =
-+        rt.block_on(async { SimNetwork::new(network_name, 1, 1, 7, 3, 10, 2, SEED).await });
-+    sim.enable_summary_first_put();
-+    sim.with_streaming_threshold(streaming_threshold);
-+
-+    let operations = vec![
-+        ScheduledOperation::new(
-+            node1.clone(),
-+            SimOperation::Put {
-+                contract: contract.clone(),
-+                state: state_v1,
-+                subscribe: true,
-+            },
-+        ),
-+        ScheduledOperation::new(
-+            gateway,
-+            SimOperation::Put {
-+                contract,
-+                state: state_v2,
-+                subscribe: false,
-+            },
-+        ),
-+    ];
-+
-+    let result = sim.run_controlled_simulation(
-+        SEED,
-+        operations,
-+        Duration::from_secs(120),
-+        Duration::from_secs(30),
-+    );
-+    freenet::dev_tool::clear_crdt_contracts();
-+    assert!(
-+        result.turmoil_result.is_ok(),
-+        "summary-first PUT threshold sim failed: {:?}",
-+        result.turmoil_result.err()
-+    );
-+
-```
-
----
-
-### Incident Patch 2: `b312b9a1` (2026-12-07)
-**Commit Message**: fix: warn when gateways.toml is an empty list, and never write one (#5552) (#6676)
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +3/-0)
-```diff
-@@ -2196,6 +2196,9 @@ fn run_node(config_args: ConfigArgs) -> anyhow::Result<()> {
-         // Same reason: a loopback `network-address` dropped from config.toml
-         // (#5798) is reported only on the boot that moved it.
-         config.log_network_address_migration();
-+        // Same reason: the empty-gateways.toml warning (#5552) is recorded by
-+        // `build()`, which then overwrites the file.
-+        config.log_ignored_empty_gateways_file();
-         // UDP-only tuning keys are accepted-and-ignored once legacy UDP is removed.
-         config.log_udp_only_settings();
-         // The logger is needed before this info which is why it's here instead of above
-```
-
-**File**: `crates/core/src/config.rs` (modified, +379/-1)
-```diff
-@@ -1327,6 +1327,17 @@ impl ConfigArgs {
-             });
-         let gateways_file = config_paths.config_dir.join("gateways.toml");
- 
-+        // #5552: an explicitly empty list reads like a request for isolation,
-+        // but without --skip-load-from-network the network's gateway list
-+        // replaces it and the node joins the network. Recorded, NOT logged:
-+        // `build()` runs before the tracing subscriber is installed, so
-+        // `Config::log_ignored_empty_gateways_file` reports it. Do NOT move
-+        // the message back into `build()`.
-+        let ignored_empty_gateways_file = (mode == OperationMode::Network
-+            && !self.network_api.skip_load_from_network
-+            && gateways_file_is_empty_list(&gateways_file))
-+        .then(|| gateways_file.clone());
-+
-         // In Local mode, skip all gateway loading since we don't connect to external peers
-         let remotely_loaded_gateways = if mode == OperationMode::Local {
-             Gateways::default()
-@@ -1748,6 +1759,7 @@ impl ConfigArgs {
-                     .unwrap_or(false),
-                 skip_load_from_network: self.network_api.skip_load_from_network,
-                 dropped_persisted_loopback: dropped_persisted_network_loopback,
-+                ignored_empty_gateways_file,
-             },
-             ws_api: WebsocketApiConfig {
-                 address: ws_api_address,
-@@ -1911,7 +1923,16 @@ impl ConfigArgs {
-         // Only persist gateways when they were fetched from the remote index.
-         // When skip_load_from_network is set (local test networks), the gateways.toml
-         // is managed externally and should not be overwritten.
--        if !self.network_api.skip_load_from_network {
-+        //
-+        // Never write an empty list (#5552). The node would otherwise create
-+        // one itself on `freenet local`, or on a first-boot gateway or public
-+        // peer with the index unreachable, and (in Local mode) overwrite a
-+        // network node's list sharing the config dir when no `--gateway` is
-+        // given. (Local mode with `--gateway X` still writes `[X]`.) An empty
-+        // file on disk is therefore normally operator-made, though an older
-+        // `freenet local` may have written one. Nothing reads the file
-+        // expecting it to exist: a missing file already loads as an empty list.
-+        if !self.network_api.skip_load_from_network && !gateways.gateways.is_empty() {
-             gateways.save_to_file(&gateways_file)?;
+ /// Hold `version` without counting a failure because the node's download
+ /// budget is spent (#5799), say so even under `--quiet`, and exit as "already
+ /// up to date": the supervisor restarts the current binary, whose triggers
+@@ -647,6 +656,36 @@ impl UpdateCommand {
+             }
          }
  
-@@ -2782,6 +2803,26 @@ impl Config {
-         }
++        // #6664: a node started with `--disable-auto-update` must not be
++        // updated by the run its supervisor starts after it exits. Checked
++        // AFTER the crash-loop rollback above on purpose: restoring the
++        // previous binary is not an update, and it protects the node. Exits
++        // before any network call or state write, as "already up to date",
++        // which every supervisor already treats as nothing to do.
++        if opt_out_refuses(
++            self.force,
++            rollback::post_stop_status_present(),
++            super::auto_update::auto_update_opted_out,
++        ) {
++            // The node records the opt-out for the flag or a dirty build; this
++            // is the same binary, so its own build says which can apply.
++            let why = if env!("GIT_DIRTY").is_empty() {
++                "it was started with --disable-auto-update"
++            } else {
++                "it was started with --disable-auto-update or is a modified build"
++            };
++            stderr_line!(
++                "Freenet {current_version}: auto-update is disabled for this binary ({why}), \
++                 so the update run after the node stopped installs nothing. Run `freenet \
++                 update` yourself to update it (#6664)."
++            );
++            tracing::warn!(
++                version = current_version,
++                "Post-exit update skipped: auto-update is disabled on this node (#6664)"
++            );
++            std::process::exit(EXIT_CODE_ALREADY_UP_TO_DATE);
++        }
++
+         if !self.quiet {
+             println!("Current version: {}", current_version);
+             println!("Checking for updates...");
+@@ -6084,6 +6123,72 @@ done
+         assert!(meter < assets);
      }
  
-+    /// Warn that an empty `gateways.toml` does not isolate the node (#5552).
-+    ///
-+    /// **Call this AFTER [`set_logger`]**, like the other `log_*` replays here:
-+    /// `build()` runs with no subscriber, and the same boot then overwrites the
-+    /// file, so a warning lost here is lost for good.
-+    pub fn log_ignored_empty_gateways_file(&self) {
-+        if let Some(file) = &self.network_api.ignored_empty_gateways_file {
-+            tracing::warn!(
-+                file = %file.display(),
-+                "gateways.toml is an empty list, which does not isolate a node: it is \
-+                 ignored and will be overwritten with the network's gateway list (the \
-+                 remote index, or the built-in list if that is unreachable), and this \
-+                 node will join the network. To isolate a node, run with \
-+                 --skip-load-from-network (the network's gateway list is not fetched and \
-+                 gateways.toml is not rewritten) or use `freenet local` (a single node \
-+                 with no network)"
++    /// #6664: only a run the supervisor started after the node stopped,
++    /// without `--force`, on an opted-out node, installs nothing. The opt-out
++    /// record is not even read for a manual or forced run.
++    #[test]
++    fn only_a_supervised_run_on_an_opted_out_node_is_refused() {
++        assert!(
++            opt_out_refuses(false, true, || true),
++            "supervised, opted out"
++        );
++        assert!(
++            !opt_out_refuses(false, true, || false),
++            "supervised, not opted out"
++        );
++        for (force, supervised, case) in [
++            (false, false, "manual or tray"),
++            (true, true, "--force under a supervisor"),
++            (true, false, "manual --force"),
++        ] {
++            assert!(
++                !opt_out_refuses(force, supervised, || panic!("{case}: record read")),
++                "{case}"
 +            );
 +        }
 +    }
 +
-     /// Warn that UDP-only transport settings will stop having any effect.
-     ///
-     /// **Call this AFTER [`set_logger`]**, like the other `log_*` replays here:
-@@ -2967,6 +3008,12 @@ pub struct NetworkArgs {
- 
-     /// Skip fetching the remote gateway index.
-     ///
-+    /// This is how to run an isolated node on a custom gateway set: an empty
-+    /// gateways.toml does not isolate a node, because without this flag the
-+    /// network's gateway list (remote index, or the built-in list) replaces the
-+    /// local one and the file is overwritten. For a single node with no network
-+    /// at all, use `freenet local`.
-+    ///
-     /// The on-disk gateways.toml cache is also skipped in two cases: when the
-     /// node is a gateway (`--is-gateway`), which always runs isolated under this
-     /// flag, and when an explicit `--gateway` entry is supplied, in which case
-@@ -3618,6 +3665,15 @@ pub struct NetworkApiConfig {
-     /// the re-derived value.
-     #[serde(skip)]
-     pub dropped_persisted_loopback: Option<IpAddr>,
-+
-+    /// The `gateways.toml` that held an explicitly empty list on a
-+    /// network-mode boot without `--skip-load-from-network` (#5552). The node
-+    /// replaces that list, so the file does not isolate it.
-+    ///
-+    /// Recorded, NOT logged: `build()` runs before the 
++    /// #6664: the opt-out check sits after the crash-loop rollback (which is
++    /// not an update and must still run) and before the first GitHub request.
++    #[test]
++    fn the_opt_out_check_follows_rollback_and_precedes_any_request() {
++        let src = include_str!("update.rs").replace("\r\n", "\n");
++        let production = src
++            .split_once(concat!("#[cfg(test)]\n", "mod tests {"))
++            .expect("test module")
++            .0;
++        let at = production
++            .find("\n    async fn run_async(")
++            .expect("run_async");
++        let body = &production[at..];
++        let body = &body[..body.find("\n    }\n").expect("end of run_async")];
++        // Code lines only, so a commented-out call cannot satisfy the pin.
++        let code: String = body
++            .lines()
++            .filter(|l| !l.trim_start().starts_with("//"))
++            .collect::<Vec<_>>()
++            .join("\n");
++        let pos = |needle: &str| {
++            code.find(needle)
++                .unwrap_or_else(|| panic!("run_async no longer contains `{needle}`"))
++        };
++        let rollback = pos("rollback::handle_post_stop(&status, current_version)");
++        let check = pos("if opt_out_refuses(");
++        let probe = pos("probe_latest_tag(self.force");
++        assert!(
++            rollback < check,
++            "the o
 ```
 
-**File**: `scripts/FREENET-GW-SETUP-GUIDE.md` (modified, +2/-0)
+**File**: `crates/core/src/bin/freenet.rs` (modified, +179/-0)
 ```diff
-@@ -76,6 +76,8 @@ Is important to manually setup the gateways file. Use as a [template](http://fre
+@@ -290,6 +290,29 @@ async fn run_network(config: Config) -> anyhow::Result<()> {
+         .await
+         .with_context(|| "failed to start HTTP/WebSocket client API")?;
  
- Then remove as necessary. For the main gateway this file should not exist, for others, they should list other gateways than themselves.
- 
-+An empty list does not isolate a node: without `--skip-load-from-network` the network's gateway list (remote index, or the built-in list) replaces it and the file is overwritten. To isolate a node, pass `--skip-load-from-network` (the network's list is not fetched and the file is not rewritten) or run `freenet local` (a single node, no network).
++    // #6664: record for the `freenet update` a supervisor runs after this node
++    // exits whether auto-update is disabled here (the operator's flag or a
++    // dirty build), now that this node holds its client API port. Written no
++    // earlier: a second start that loses to a running node (exit 43) must not
++    // change the running node's record.
++    let recorded = commands::auto_update::record_auto_update_opt_out(auto_update_is_disabled(
++        build_info::GIT_DIRTY,
++        config.disable_auto_update,
++    ));
++    if recorded {
++        tracing::info!(
++            disable_auto_update = config.disable_auto_update,
++            dirty_build = !build_info::GIT_DIRTY.is_empty(),
++            "Auto-update opt-out record reconciled (#6664)"
++        );
++    } else {
++        tracing::warn!(
++            disable_auto_update = config.disable_auto_update,
++            dirty_build = !build_info::GIT_DIRTY.is_empty(),
++            "Auto-update opt-out record could not be updated; the reason is on stderr (#6664)"
++        );
++    }
 +
- ## **5. Enable and Start the Service**
+     // Register the freenet:// link handler for a managed install whose
+     // registration is missing or stale (#5726). This is how installs that
+     // predate the handler get it: the auto-updater replaces the binary but
+@@ -2284,6 +2307,21 @@ fn freenet_main() -> anyhow::Result<()> {
+     let argv: Vec<_> = std::env::args_os().collect();
+     let app_launch = cfg!(target_os = "macos") && commands::service::is_macos_app_launch(&argv);
+     let parser = <Cli as clap::CommandFactory>::command();
++    // #6664: a node start without `--disable-auto-update` clears this binary's
++    // auto-update opt-out record BEFORE parsing, so a start clap rejects (an
++    // argument only a newer release knows, exit 2) cannot leave the record in
++    // place for the post-exit `freenet update` to honour. The record is
++    // written only later, by a running node (`run_network`).
++    if !app_launch {
++        let subcommands: Vec<String> = parser
++            .get_subcommands()
++            .flat_map(|c| std::iter::once(c.get_name()).chain(c.get_all_aliases()))
++            .map(str::to_string)
++            .collect();
++        if commands::auto_update::is_node_start_without_opt_out(&argv, &subcommands) {
++            commands::auto_update::record_auto_update_opt_out(false);
++        }
++    }
+     let matches = if app_launch {
+         parser.get_matches_from(argv.iter().take(1))
+     } else {
+@@ -3165,6 +3203,147 @@ mod tests {
+         assert!(auto_update_is_disabled("src/main.rs", true));
+     }
  
- ### **1. Reload systemd to recognize the new service:**
++    /// The production half of this file, code lines only, so a commented-out
++    /// call cannot satisfy a pin (#6664).
++    fn production_code() -> String {
++        let src = include_str!("freenet.rs").replace("\r\n", "\n");
++        src.split_once(concat!("#[cfg(test)]\n", "mod tests {"))
++            .expect("test module")
++            .0
++            .lines()
++            .filter(|l| !l.trim_start().starts_with("//"))
++            .collect::<Vec<_>>()
++            .join("\n")
++    }
++
++    /// The body of the top-level `fn` whose signature starts with `sig`.
++    fn top_level_body(code: &str, sig: &str) -> String {
++        let at = code
++            .find(&format!("\n{sig}"))
++            .unwrap_or_else(|| panic!("`{sig}` not found"));
++        let body = &code[at + 1..];
++        body[..body.find("\n}\n").expect("end of fn")].to_string()
++    }
++
++    /// #6664: a running node writes the auto-update opt-out record only after
++    /// it holds its client API port, so a second start that exits 43 never
++    /// changes it; and it bases the record on `auto_update_is_disabled`, so a
++    /// dirty build (which never self-updates) records it too.
++    #[test]
++    fn the_opt_out_record_is_written_by_the_node_once_it_holds_its_port() {
++        let code = production_code();
++        let run = top_level_body(&code, "async fn run_network(config: Config)");
++        let pos = |needle: &str| {
++            run.find(needle)
++                .unwrap_or_else(|| panic!("run_network no longer contains `{needle}`"))
++        };
++        let existing = pos("check_for_existing_process(&config)?;");
++        let bound = pos("serve_client_api(config.ws_api.clone())");
++        let write =
++            pos("commands::auto_update::record_auto_update_opt_out(auto_update_is_disabled(");
++        assert!(
++            existing < bound && bound < write,
++            "the write must follow the port"
++        );
++        assert_eq!(
++            run.matches("record_auto_update_opt_out(").count(),
++            1,
++            "one write site in run_network"
++        );
++        let call = &run[write..write + run[write..].find(';').expect("end of call")];
++        let call: String = call.split_whitespace().collect();
++        assert!(
++
+```
+
+**File**: `crates/core/src/config.rs` (modified, +9/-0)
+```diff
+@@ -304,9 +304,18 @@ pub struct ConfigArgs {
+     /// spots the newer published release, exits with code 42 to request an
+     /// update, and is then either replaced by the stock release or left
+     /// restart-looping. Builds from a dirty working tree already skip the check.
++    ///
++    /// It also stops the `freenet update` that a service supervisor runs after
++    /// the node exits from installing anything. Running `freenet update`
++    /// yourself, or `freenet update --force`, still updates the node.
+     // Internal (#4690): dirty builds are exempt via `build_info::GIT_DIRTY`;
+     // this flag covers the clean-but-unofficial case `GIT_DIRTY` misses.
+     //
++    // A running node records it in the updater state directory
++    // (`auto_update::AUTO_UPDATE_OPT_OUT_FILE`, lifecycle documented there) so
++    // the post-exit `freenet update` can see it (#6664). That record is not
++    // the config file: this stays unpersisted.
++    //
+     // Deliberately a plain boolean flag with no `env` binding: a truthy env
+     // value is easy to leave set by accident, and silently disabling
+     // auto-update fleet-wide is the exact failure this must avoid. The one
+```
+
+**File**: `crates/core/tests/update_honours_opt_out.rs` (added, +764/-0)
+```diff
+@@ -0,0 +1,764 @@
++//! Guards for #6664: the `freenet update` a supervisor runs after the node
++//! exits must honour the operator's `--disable-auto-update`.
++//!
++//! The flag only reaches `freenet network`. Every supervisor (systemd
++//! `ExecStopPost`, the macOS launchd script, the nix wrapper, the in-process
++//! wrapper) then runs `freenet update` with `FREENET_POST_STOP_EXIT_CODE` set,
++//! and that process never saw the flag, so an opted-out node installed a newer
++//! release after any crash or update exit. A running node now records the
++//! opt-out in the updater state directory, and a supervisor-run update reads
++//! it. The record's lifecycle is documented on
++//! `auto_update::AUTO_UPDATE_OPT_OUT_FILE`.
++//!
++//! Everything here runs the real binary against a temporary `HOME`, OFFLINE:
++//! every proxy variable points at a closed local port (`OFFLINE_PROXY`), so a
++//! request that slips past the GitHub cooldown below fails at once instead of
++//! reaching GitHub, and can never download a release over the binary under
++//! test. Nodes run as isolated gateways with `--skip-load-from-network`.
++
++#![cfg(unix)]
++
++use std::net::{TcpListener, TcpStream};
++use std::path::{Path, PathBuf};
++use std::process::{Child, Command, ExitStatus, Output, Stdio};
++use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
++
++/// The binary Cargo built for this test run (see `update_command_is_not_mute.rs`
++/// for why this is not a hand-rolled `target/` lookup).
++const FREENET_BIN: &str = env!("CARGO_BIN_EXE_freenet");
++
++/// The record file, relative to the updater state directory.
++const MARKER: &str = "auto_update_opt_out.json";
++
++/// A proxy nothing listens on (the discard port), so any HTTP(S) request the
++/// binary makes fails locally. reqwest reads these variables by default.
++const OFFLINE_PROXY: &str = "http://127.0.0.1:9";
++
++/// The line a run prints when it gets as far as asking GitHub (the cooldown
++/// is armed, so it stops there). Used in BOTH directions and both matter:
++/// present proves a run went on to update, absent proves a refused run never
++/// got that far. Deleting either use leaves the other blind.
++const REACHED_GITHUB: &str = "Update check deferred";
++
++/// The line a supervised run prints when it refuses because of the opt-out.
++const REFUSED: &str = "auto-update is disabled";
++
++/// `EXIT_CODE_ALREADY_UP_TO_DATE`: what every supervisor already treats as
++/// "nothing to do". The cooldown deferral exits with it too, so the exit code
++/// alone never distinguishes refused from proceeded.
++const ALREADY_UP_TO_DATE: i32 = 2;
++
++/// What a node logs (INFO, to its log dir) right after its late write of the
++/// record. Waiting for it, rather than for the record to reach the expected
++/// state, is what lets a test see a WRONG late write: the record's final
++/// state is fixed by the time this line exists.
++const RECONCILED: &str = "Auto-update opt-out record reconciled";
++
++/// A node start that lost one of its ports to another process: the client
++/// API port taken before the existing-process check (which then exits 43) or
++/// either port taken before the node binds it.
++const ALREADY_RUNNING: i32 = 43;
++const ADDRESS_IN_USE: &str = "Address already in use";
++
++fn state_dir(home: &Path) -> PathBuf {
++    home.join(".local/state/freenet")
++}
++
++fn marker(home: &Path) -> PathBuf {
++    state_dir(home).join(MARKER)
++}
++
++/// Put the installer's GitHub cooldown in the near future so a run that reaches
++/// the tag probe defers without any HTTP.
++fn arm_github_cooldown(home: &Path) {
++    let dir = state_dir(home);
++    std::fs::create_dir_all(&dir).expect("create state dir");
++    let until = SystemTime::now()
++        .duration_since(UNIX_EPOCH)
++        .expect("clock after epoch")
++        .as_secs()
++        + 600;
++    std::fs::write(dir.join("github_ratelimit_cooldown"), until.to_string())
++        .expect("write cooldown");
++}
++
++fn this_binary() -> PathBuf {
++    std::fs::canonicalize(FREENET_BIN).expect("canonicalize the freenet binary")
++}
++
++/// Whether the binary under test is a dirty build, which records the opt-out
++/// even without the flag (it never self-updates either).
++fn binary_is_dirty() -> bool {
++    let out = Command::new(FREENET_BIN)
++        .arg("--version")
++        .output()
++        .expect("freenet --version");
++    let text = String::from_utf8_lossy(&out.stdout);
++    // `Freenet version: X (<commit><GIT_DIRTY>)`, where crates/core/build.rs
++    // sets GIT_DIRTY to exactly "-dirty" or "". The binary exposes no
++    // sturdier signal; if that output changes, this panics rather than
++    // silently picking the clean expectations.
++    assert!(
++        text.contains("Freenet version: ") && text.contains(')'),
++        "unexpected --version output: {text}"
++    );
++    text.contains("-dirty)")
++}
++
++fn write_marker(home: &Path, body: &str) {
++    std::fs::create_dir_all(state_dir(home)).expect("create state dir");
++    std::fs::write(marker(home), body).
+```
+
+---
+
+### Incident Patch 2: `d2b157ce` (2026-12-07)
+**Commit Message**: build: bump wasmtime to 48.0.11 (#6689)
+
+**File**: `Cargo.lock` (modified, +52/-52)
+```diff
+@@ -1032,37 +1032,37 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-assembler-x64"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
++checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+ ]
+ 
+ [[package]]
+ name = "cranelift-assembler-x64-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a8dbd10a21204ce6ae3786f8369860ec4e10a24913e987d5abe4c3cc0c7195d6"
++checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
+ dependencies = [
+  "cranelift-srcgen",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bforest"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4439be9aa2867bcef9effa83a265f550763a37b2cf4ad560c7bc41cbda947a48"
++checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
+ dependencies = [
+  "cranelift-entity",
+  "wasmtime-internal-core",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bitset"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9913a7776903ccf6a3172633f59a0d6da2b428ec631c4b999a4b7401efdca1a7"
++checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
+ dependencies = [
+  "serde",
+  "serde_derive",
+@@ -1071,9 +1071,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ffc88c2b684ca7df2ed79fa42b38a983e4d3632ee9d57bc2a389f69fc7ff9348"
++checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
+ dependencies = [
+  "bumpalo",
+  "cranelift-assembler-x64",
+@@ -1102,9 +1102,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "df667a6e48506af68c087cebee157bfe69e04d78df83e243025ce6473a538fcd"
++checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+  "cranelift-codegen-shared",
+@@ -1115,24 +1115,24 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-shared"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ed3fdd2cd7bcd83a9263a978ea1d66477742a1a92095fa08f8752cb9a79ece11"
++checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
+ 
+ [[package]]
+ name = "cranelift-control"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e1ecc088bd88f5a271f55b1544a8ec60b9d7373f61efe267d54bd2481adf5a3"
++checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
+ dependencies = [
+  "arbitrary",
+ ]
+ 
+ [[package]]
+ name = "cranelift-entity"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2e9e591820d13f0671f879602ff29b241ea8b1dd54a386acbcbf4c3787f41af0"
++checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
+ dependencies = [
+  "cranelift-bitset",
+  "serde",
+@@ -1142,9 +1142,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-frontend"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b00cf9b20096b09b3499d19f82cca658c13c6988ecbc54881caf12a2f01b2f8c"
++checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
+ dependencies = [
+  "cranelift-codegen",
+  "hashbrown 0.17.1",
+@@ -1155,15 +1155,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-isle"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c9fc3f2d35b0b5879107b4c83246e3dfb93bf678e0c68f74f7bd9b7001f7a06"
++checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
+ 
+ [[package]]
+ name = "cranelift-native"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3c41c07ce15db19296c5ee3bed3019ec95bf2d773fbb28e73bdcb7fbc6ef9196"
++checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
+ dependencies = [
+  "cranelift-codegen",
+  "libc",
+@@ -1172,9 +1172,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-srcgen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ed086d4ea76eb20e03b689abcc9a34bacaec54b1fc3e04269004acbed4587f0"
++checksum = "f3bf17ca9970796968718fdfc1285ac5ac21e2973e69a494ffb3ddac92263016"
+ 
+ [[package]]
+ name = "crc"
+@@ -5554,9 +5554,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "pull
+```
+
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +52/-52)
+```diff
+@@ -844,37 +844,37 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-assembler-x64"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
++checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+ ]
+ 
+ [[package]]
+ name = "cranelift-assembler-x64-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a8dbd10a21204ce6ae3786f8369860ec4e10a24913e987d5abe4c3cc0c7195d6"
++checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
+ dependencies = [
+  "cranelift-srcgen",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bforest"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4439be9aa2867bcef9effa83a265f550763a37b2cf4ad560c7bc41cbda947a48"
++checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
+ dependencies = [
+  "cranelift-entity",
+  "wasmtime-internal-core",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bitset"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9913a7776903ccf6a3172633f59a0d6da2b428ec631c4b999a4b7401efdca1a7"
++checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
+ dependencies = [
+  "serde",
+  "serde_derive",
+@@ -883,9 +883,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ffc88c2b684ca7df2ed79fa42b38a983e4d3632ee9d57bc2a389f69fc7ff9348"
++checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
+ dependencies = [
+  "bumpalo",
+  "cranelift-assembler-x64",
+@@ -914,9 +914,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "df667a6e48506af68c087cebee157bfe69e04d78df83e243025ce6473a538fcd"
++checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+  "cranelift-codegen-shared",
+@@ -927,24 +927,24 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-shared"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ed3fdd2cd7bcd83a9263a978ea1d66477742a1a92095fa08f8752cb9a79ece11"
++checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
+ 
+ [[package]]
+ name = "cranelift-control"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e1ecc088bd88f5a271f55b1544a8ec60b9d7373f61efe267d54bd2481adf5a3"
++checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
+ dependencies = [
+  "arbitrary",
+ ]
+ 
+ [[package]]
+ name = "cranelift-entity"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2e9e591820d13f0671f879602ff29b241ea8b1dd54a386acbcbf4c3787f41af0"
++checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
+ dependencies = [
+  "cranelift-bitset",
+  "serde",
+@@ -954,9 +954,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-frontend"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b00cf9b20096b09b3499d19f82cca658c13c6988ecbc54881caf12a2f01b2f8c"
++checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
+ dependencies = [
+  "cranelift-codegen",
+  "hashbrown 0.17.0",
+@@ -967,15 +967,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-isle"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c9fc3f2d35b0b5879107b4c83246e3dfb93bf678e0c68f74f7bd9b7001f7a06"
++checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
+ 
+ [[package]]
+ name = "cranelift-native"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3c41c07ce15db19296c5ee3bed3019ec95bf2d773fbb28e73bdcb7fbc6ef9196"
++checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
+ dependencies = [
+  "cranelift-codegen",
+  "libc",
+@@ -984,9 +984,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-srcgen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ed086d4ea76eb20e03b689abcc9a34bacaec54b1fc3e04269004acbed4587f0"
++checksum = "f3bf17ca9970796968718fdfc1285ac5ac21e2973e69a494ffb3ddac92263016"
+ 
+ [[package]]
+ name = "crc32fast"
+@@ -4437,9 +4437,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "pulley-inter
+```
+
+---
+
+### Incident Patch 3: `d76495a7` (2026-12-07)
+**Commit Message**: fix: remove ring entries that have no transport through the full prune path (#6666) (#6680)
+
+**File**: `.claude/rules/ring.md` (modified, +1/-0)
+```diff
+@@ -633,6 +633,7 @@ CORRECT:
+ 
+ **Audit targets:**
+ - All `prune_connection` / `drop_connection` call sites — verify all related maps are cleaned up
++- `remove_ghost`, `release_failed_dial` and `replace_ring_entry_at` (`p2p_protoc/ghost_sweep.rs`, #6666) — the paths that remove a ring entry with no transport (`replace_ring_entry_at` calls `prune_ghost` directly and skips the `GhostBlocker` checks by design: the arriving connection owns the address): verify they still go through `Ring::prune_connection` plus the caller-side cleanup (orphaned transactions, unready broadcast, peer-state forget), act on the exact address only, and that every `GhostBlocker` still ends on its own
+ - All `retain()` / sweep loops: verify exemption conditions are bounded (TTL, absolute age, or a lifecycle event)
+ - `ConnectionManager` fields — verify each map has a documented cleanup owner
+ 
+```
+
+**File**: `crates/core/src/lib.rs` (modified, +5/-0)
+```diff
+@@ -372,6 +372,11 @@ pub mod dev_tool {
+     #[cfg(any(test, feature = "testing"))]
+     pub use crate::operations::relay_admission::put_underconnected_forward_total_this_thread;
+ 
++    // Test hook: ring entries with no transport removed (#6666), counted on
++    // the calling thread.
++    #[cfg(any(test, feature = "testing"))]
++    pub use crate::node::{GhostRemovalTotals, ghost_ring_entries_removed_this_thread};
++
+     // Test hook: connection identity decisions since process start, by kind
+     // (labels as in the `conn_identity_*` telemetry). Never reset.
+     #[cfg(any(test, feature = "testing"))]
+```
+
+**File**: `crates/core/src/node.rs` (modified, +6/-0)
+```diff
+@@ -115,6 +115,12 @@ pub(crate) use op_state_manager::{
+ };
+ 
+ mod network_bridge;
++// Ghost ring-entry removals (#6666), for the router snapshot and tests.
++#[cfg(any(test, feature = "testing"))]
++pub use network_bridge::p2p_protoc::GhostRemovalTotals;
++pub(crate) use network_bridge::p2p_protoc::ghost_removal_totals;
++#[cfg(any(test, feature = "testing"))]
++pub use network_bridge::p2p_protoc::ghost_ring_entries_removed_this_thread;
+ 
+ /// Where an applied contract update came from (#5062). Re-exported because
+ /// `operations::update` has to name it to declare its provenance, and
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +44/-2)
+```diff
+@@ -55,6 +55,12 @@ mod broadcast_coalescer;
+ mod connection_lifecycle;
+ mod connection_map;
+ mod dispatch;
++mod ghost_sweep;
++#[cfg(any(test, feature = "testing"))]
++pub use ghost_sweep::GhostRemovalTotals;
++pub(crate) use ghost_sweep::ghost_removal_totals;
++#[cfg(any(test, feature = "testing"))]
++pub use ghost_sweep::ghost_ring_entries_removed_this_thread;
+ mod hosting_coalescer;
+ mod identity;
+ #[cfg(all(test, not(feature = "simulation_tests")))]
+@@ -826,6 +832,9 @@ pub(in crate::node) struct P2pConnManager {
+     /// Native connections kept beside a UDP entry until they carry a frame
+     /// from the peer (see [`HeldNative`]). Keyed by the entry's address.
+     held_native: HashMap<SocketAddr, HeldNative>,
++    /// Ring entries with no transport, and the UDP fallbacks owed to them
++    /// (`ghost_sweep`, #6666).
++    ghost_sweep: ghost_sweep::GhostSweep,
+     conn_event_tx: Option<Sender<ConnEvent>>,
+     key_pair: TransportKeypair,
+     listening_ip: IpAddr,
+@@ -1692,6 +1701,7 @@ impl P2pConnManager {
+             connections,
+             addr_by_pub_key: identity::KeyIndex::default(),
+             held_native: HashMap::new(),
++            ghost_sweep: ghost_sweep::GhostSweep::default(),
+             conn_event_tx: None,
+             key_pair,
+             listening_ip: listener_ip,
+@@ -1893,6 +1903,7 @@ impl P2pConnManager {
+             connections,
+             addr_by_pub_key,
+             held_native,
++            ghost_sweep,
+             conn_event_tx: _,
+             key_pair,
+             listening_ip,
+@@ -2000,6 +2011,7 @@ impl P2pConnManager {
+             connections,
+             addr_by_pub_key,
+             held_native,
++            ghost_sweep,
+             conn_event_tx: Some(conn_event_tx.clone()),
+             key_pair,
+             listening_ip,
+@@ -2241,6 +2253,13 @@ impl P2pConnManager {
+                 }
+                 zombie_sweep_state.report(Instant::now());
+ 
++                // Ring entries with no transport (see `ghost_sweep`, #6666).
++                // Inline on this task, which owns the dial state it reads.
++                // Timed at the tick, not after the zombie sweep's awaits, so
++                // two sweeps are a full tick apart.
++                ctx.sweep_ghost_ring_entries(&mut state, last_stats_log)
++                    .await;
++
+                 // Periodic cleanup of pending_op_results: remove entries where the
+                 // receiver has been dropped (closed sender). This is a safety net for
+                 // transactions that complete without emitting TransactionCompleted/TimedOut
+@@ -8684,6 +8703,7 @@ pub(crate) mod tests {
+             include_str!("p2p_protoc/broadcast.rs"),
+             include_str!("p2p_protoc/dispatch.rs"),
+             include_str!("p2p_protoc/connection_lifecycle.rs"),
++            include_str!("p2p_protoc/ghost_sweep.rs"),
+         ]
+         .join("\n")
+     }
+@@ -8899,11 +8919,33 @@ pub(crate) mod tests {
+         let [branch] = ordinary[..] else {
+             panic!("exactly one site fails awaiting callbacks via fail_awaiting_connection()");
+         };
++        // The slot is released through `release_failed_dial`, which prunes the
++        // in-transit connection when the address has no ring entry and, for a
++        // ring entry with no transport (#6666), releases only the reservation
++        // and leaves the entry to the ghost sweep.
+         assert!(
+-            branch.contains("prune_in_transit_connection(peer_addr)"),
+-            "#4145 SITE 6: the connect-command-drop branch must prune the in-transit \
++            branch.contains("self.release_failed_dial(peer_addr,"),
++            "#4145 SITE 6: the connect-command-drop branch must release the in-transit \
+              connection slot so the dropped attempt does not leak a reservation."
+         );
++        const GHOST: &str = include_str!("p2p_protoc/ghost_sweep.rs");
++        let release = GHOST
++            .split_once("pub(super) fn release_failed_dial(")
++            .expect("release_failed_dial")
++            .1;
++        let release = &release[..release
++            .find("\n    }\n")
++            .expect("end of release_failed_dial")];
++        let prune = release
++            .find("cm.prune_in_transit_connection(addr);")
++            .expect("release_failed_dial prunes an address with no ring entry");
++        let reserve = release
++            .find("cm.release_pending_reservation(addr);")
++            .expect("release_failed_dial releases a ghost's reservation");
++        assert!(
++            release[..prune].contains("if !cm.is_in_ring(addr)") && prune < reserve,
++            "the bare in-transit prune is reached only for an address with no ring entry"
++        );
+         // Must NOT record backoff on this local-contention path.
+         assert!(
+             !branch.contains("record_failure"),
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +65/-17)
+```diff
+@@ -702,6 +702,11 @@ impl P2pConnManager {
+             // farther non-lattice link next tick. See
+             // connection_manager.rs::{admits_lattice_edge_over_cap, LATTICE_OVERMAX_SLACK}.
+             let current = connection_manager.connection_count();
++            // Not exempt for an address the ring holds, though its ring entry
++            // can be a ghost that predates this unidentified inbound
++            // transport: the sweep leaves an entry with a transport alone,
++            // and only `handle_successful_connection` replaces it (#6666;
++            // this path does not, see #6686).
+             if connection_manager.refuses_connection_at_cap(loc) {
+                 tracing::warn!(
+                     tx = ?tx,
+@@ -1124,7 +1129,13 @@ impl P2pConnManager {
+             let connection_manager = &self.bridge.op_manager.ring.connection_manager;
+             let current = connection_manager.connection_count();
+             let loc = Location::from_address(&peer_addr);
+-            if connection_manager.refuses_connection_at_cap(loc) {
++            // An address the ring holds is exempt: with no transport here
++            // (the existing-connection branch above returned otherwise), its
++            // entry is a ghost, and a connection here is promoted in that
++            // entry's place, so the dial adds no slot (#6666).
++            let ghost_here = connection_manager.is_in_ring(peer_addr);
++            debug_assert!(!ghost_here || !self.connections.contains_key(&peer_addr));
++            if !ghost_here && connection_manager.refuses_connection_at_cap(loc) {
+                 tracing::info!(
+                     tx = %tx,
+                     remote = %peer_addr,
+@@ -1289,12 +1300,10 @@ impl P2pConnManager {
+             // Prune the phantom in-transit reservation (connection-manager side
+             // effect; needs the live ring). We intentionally do NOT record peer
+             // backoff: this is LOCAL channel contention, not a remote connection
+-            // failure — backoff would wrongly delay a legitimate retry.
+-            self.bridge
+-                .op_manager
+-                .ring
+-                .connection_manager
+-                .prune_in_transit_connection(peer_addr);
++            // failure — backoff would wrongly delay a legitimate retry. A
++            // ghost is left to the ghost sweep (#6666); no dial ran, so no
++            // fallback is owed.
++            self.release_failed_dial(peer_addr, false, tokio::time::Instant::now());
+             // Fail/clear the awaiting-connection state (callbacks + tx maps).
+             state.native_pending.remove(&peer_addr);
+             fail_awaiting_connection(state, peer_addr, tx, transient).await;
+@@ -1796,8 +1805,10 @@ impl P2pConnManager {
+                 //   the last dial, so its requesters take the ordinary failure
+                 //   path below (in-transit release, failed address,
+                 //   diagnostics, backoff).
++                let mut beside_udp_failed = false;
+                 if !native {
+                     if let Some(beside) = state.udp_beside_native.remove(&peer_addr) {
++                        beside_udp_failed = true;
+                         let connected = self.connections.contains_key(&peer_addr);
+                         let native_pending = state.native_pending.contains(&peer_addr);
+                         tracing::info!(
+@@ -1869,6 +1880,8 @@ impl P2pConnManager {
+                 let transport_live = self.connections.contains_key(&peer_addr);
+                 debug_assert!(!(native && transport_live));
+ 
++                let failed_at = tokio::time::Instant::now();
++                let mut ghost = false;
+                 if transport_live {
+                     self.bridge
+                         .op_manager
+@@ -1877,12 +1890,28 @@ impl P2pConnManager {
+                         .release_pending_reservation(peer_addr);
+                 } else if !(native && state.udp_beside_native.contains_key(&peer_addr)) {
+                     // A UDP dial beside this native one still holds the
+-                    // in-transit slot; it releases it when it ends.
+-                    self.bridge
+-                        .op_manager
+-                        .ring
+-                        .connection_manager
+-                        .prune_in_transit_connection(peer_addr);
++                    // in-transit slot; it releases it when it ends. A ring
++                    // entry here with no transport (a ghost) is not dropped
++                    // with the bare in-transit prune, which skips the
++                    // disconnect cleanup: see `release_failed_dial` (#6666).
++                    if !native && !beside_udp_failed {
++                        // A UDP dial that was not the one beside a native
++                        // dial: the owed fallback (if any) has now run.
++                        self.ghost_sweep.fallback_ran(peer_addr);
++                    }
++                    ghost = s
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +1187/-1)
+```diff
+@@ -159,6 +159,26 @@ impl Harness {
+         id: &str,
+         adjust: impl FnOnce(&mut crate::node::NodeConfig),
+         ring_is_gateway: bool,
++    ) -> Self {
++        Self::build_with_register(
++            id,
++            adjust,
++            ring_is_gateway,
++            crate::tracing::DynamicRegister::new(vec![]),
++        )
++        .await
++    }
++
++    /// As [`Self::new`], with the ring's events going to `register`.
++    async fn with_register(id: &str, register: crate::tracing::DynamicRegister) -> Self {
++        Self::build_with_register(id, |_| {}, true, register).await
++    }
++
++    async fn build_with_register(
++        id: &str,
++        adjust: impl FnOnce(&mut crate::node::NodeConfig),
++        ring_is_gateway: bool,
++        register: crate::tracing::DynamicRegister,
+     ) -> Self {
+         let config_args = crate::config::ConfigArgs {
+             id: Some(id.to_string()),
+@@ -186,7 +206,7 @@ impl Harness {
+                 notification_tx,
+                 ops_ch_channel,
+                 &node_config,
+-                crate::tracing::DynamicRegister::new(vec![]),
++                register,
+                 connection_manager,
+                 result_router_tx,
+                 &task_monitor,
+@@ -8513,3 +8533,1169 @@ async fn removing_a_connection_forgets_its_remote_version() {
+         "an address with no entry is untouched"
+     );
+ }
++
++// ---- Ring entries with no transport ("ghosts", #6666) ----
++
++/// The ring's disconnect events, as `(peer address, reason)`.
++#[derive(Clone, Default)]
++struct DisconnectRecorder(Arc<std::sync::Mutex<Vec<(SocketAddr, String)>>>);
++
++impl DisconnectRecorder {
++    fn for_addr(&self, addr: SocketAddr) -> Vec<String> {
++        self.0
++            .lock()
++            .unwrap()
++            .iter()
++            .filter(|(a, _)| *a == addr)
++            .map(|(_, reason)| reason.clone())
++            .collect()
++    }
++}
++
++impl crate::tracing::NetEventRegister for DisconnectRecorder {
++    fn register_events<'a>(
++        &'a self,
++        events: Either<crate::tracing::NetEventLog<'a>, Vec<crate::tracing::NetEventLog<'a>>>,
++    ) -> futures::future::BoxFuture<'a, ()> {
++        let events = match events {
++            Either::Left(event) => vec![event],
++            Either::Right(events) => events,
++        };
++        for event in events {
++            if let crate::tracing::EventKind::Disconnected { from, reason, .. } = &event.kind {
++                self.0
++                    .lock()
++                    .unwrap()
++                    .push((from.socket_addr(), format!("{reason:?}")));
++            }
++        }
++        Box::pin(async {})
++    }
++
++    fn notify_of_time_out(
++        &mut self,
++        _tx: Transaction,
++        _op_type: &str,
++        _target_peer: Option<String>,
++    ) -> futures::future::BoxFuture<'_, ()> {
++        Box::pin(async {})
++    }
++
++    fn trait_clone(&self) -> Box<dyn crate::tracing::NetEventRegister> {
++        Box::new(self.clone())
++    }
++}
++
++/// A harness whose ring reports disconnects to the returned recorder, with
++/// its own address set (a disconnect event names this node).
++async fn ghost_harness(id: &str) -> (Harness, DisconnectRecorder) {
++    let recorder = DisconnectRecorder::default();
++    let h = Harness::with_register(
++        id,
++        crate::tracing::DynamicRegister::new(vec![Box::new(recorder.clone())]),
++    )
++    .await;
++    h.mgr
++        .bridge
++        .op_manager
++        .ring
++        .connection_manager
++        .set_own_addr_local_for_test("100.64.0.1:31337".parse().unwrap());
++    (h, recorder)
++}
++
++/// As [`ghost_harness`], with `adjust` applied to the node config and the
++/// ring a gateway's if `ring_is_gateway`.
++async fn ghost_harness_with(
++    id: &str,
++    adjust: impl FnOnce(&mut crate::node::NodeConfig),
++    ring_is_gateway: bool,
++) -> (Harness, DisconnectRecorder) {
++    let recorder = DisconnectRecorder::default();
++    let h = Harness::build_with_register(
++        id,
++        adjust,
++        ring_is_gateway,
++        crate::tracing::DynamicRegister::new(vec![Box::new(recorder.clone())]),
++    )
++    .await;
++    h.mgr
++        .bridge
++        .op_manager
++        .ring
++        .connection_manager
++        .set_own_addr_local_for_test("100.64.0.1:31337".parse().unwrap());
++    (h, recorder)
++}
++
++/// A ring entry at `addr` with no transport, as an upstream skew leaves one.
++fn add_ghost(h: &Harness, addr: SocketAddr) -> TransportPublicKey {
++    let peer = key();
++    let cm = &h.mgr.bridge.op_manager.ring.connection_manager;
++    assert!(cm.add_connection(Location::from_address(&addr), addr, peer.clone(), false));
++    assert!(cm.is_in_ring(addr), "premise: in the ring");
++    assert!(
++        !h.mgr.connections.contains_key(&addr),
++        "premise: no transport"
++    );
++    peer
++}
++
++fn in_ring(h: &Harness, addr: SocketAddr) -> bool {
++    h.mgr
++        .bridge
++        .op_manager
++        .ring
++        .connection_manager
++        .
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/ghost_sweep.rs` (added, +572/-0)
+```diff
+@@ -0,0 +1,572 @@
++//! Ring entries with no transport ("ghosts") for [`P2pConnManager`] (#6666).
++//!
++//! A ghost is an established ring entry (`connections_by_location`) whose
++//! exact address has no entry in [`P2pConnManager::connections`]. It cannot
++//! carry traffic: a message routed to it goes into a lazy dial
++//! (`RingPeerNoTransport`). Yet it holds a ring slot and counts toward
++//! `max_connections`, and at the cap that lazy dial is refused, so a ghost
++//! can outlive any amount of traffic to it. This is the reverse of the zombie
++//! sweep (`zombie_sweep`), which collects a transport with no ring entry.
++//!
++//! Every ghost is removed by [`P2pConnManager::remove_ghost`], which runs the
++//! same cleanup as a disconnect (`Ring::prune_connection`, orphaned
++//! transactions, the unready broadcast, the peer's state). Two callers:
++//!
++//! - the periodic sweep ([`P2pConnManager::sweep_ghost_ring_entries`]), on
++//!   the event loop's stats tick: it removes an entry seen as a ghost with
++//!   nothing blocking at two sweeps at least [`GHOST_CONFIRM_AFTER`] apart;
++//! - a UDP dial to a ghost that failed (`OutboundFailed`), which removes it
++//!   at once when nothing blocks it.
++//!
++//! A connection about to be promoted at an address the ring already holds
++//! replaces that entry first ([`P2pConnManager::replace_ring_entry_at`], in
++//! `handle_successful_connection`, before the cap check). The arriving
++//! transport is the only one at the address, so the entry there has no
++//! transport of its own. Under another key it is a ghost and goes through the
++//! full prune (cause [`GhostCause::Replaced`]) before the cap check, which
++//! then runs unexempted. Under the arriving key it is the same peer coming
++//! back: the promotion is a net-zero relocation, as `add_connection` treats
++//! it, so the cap check does not count it. The outbound
++//! pre-flight check does not count an address whose ring entry has no
++//! transport: a dial there can only be promoted through that replacement, so
++//! it adds no slot.
++//!
++//! A failed dial no longer removes a ghost with the bare in-transit prune
++//! (`ConnectionManager::prune_in_transit_connection`), which skipped all of
++//! that cleanup: see [`P2pConnManager::release_failed_dial`].
++//!
++//! Both callers run on the event loop task, which owns `connections` and the
++//! dial state and is the only task that adds ring entries. So nothing can
++//! dial or promote between [`P2pConnManager::ghost_blocker`] and the prune.
++//! Pending reservations are shared with other tasks and are re-read right
++//! before each prune.
++
++use super::*;
++use std::collections::BTreeSet;
++
++/// How long an entry must have been seen as an unblocked ghost, at two
++/// sweeps, before the sweep removes it. The sweep runs on the stats tick,
++/// which fires on the first event-loop iteration more than 30 s after the
++/// last one, so 30 s is the minimum gap between two sweeps and the gap
++/// between two sweeps already exceeds this.
++///
++/// It must exceed [`FALLBACK_OWED_FOR`]. Every dial or handshake that starts
++/// between the two sweeps leaves something the second one sees: still in
++/// flight, connected (a transport), failed natively (an owed fallback), or
++/// failed over UDP (the ghost was then removed by that failure).
++pub(super) const GHOST_CONFIRM_AFTER: Duration = Duration::from_secs(30);
++
++/// How long after a failed native dial its UDP fallback is still owed. The
++/// connect op starts that dial at `answered_at + NATIVE_FALLBACK_AFTER`, and
++/// `answered_at` comes before the native dial ended, so its `ConnectPeer` is
++/// issued within [`crate::transport::NATIVE_FALLBACK_AFTER`] of the failure;
++/// the extra hole-punch deadline is slack for it to reach the event loop.
++/// After that it is an in-flight dial, which blocks removal on its own.
++pub(super) const FALLBACK_OWED_FOR: Duration = Duration::from_secs(
++    crate::transport::NATIVE_FALLBACK_AFTER.as_secs()
++        + crate::transport::connection_handler::NAT_TRAVERSAL_DEADLINE.as_secs(),
++);
++
++const _: () = assert!(GHOST_CONFIRM_AFTER.as_secs() >= FALLBACK_OWED_FOR.as_secs());
++
++/// Most ghosts one sweep removes, so a burst cannot hold the event loop.
++/// The rest stay confirmed and are removed by the next sweep.
++pub(super) const MAX_GHOST_REMOVALS_PER_SWEEP: usize = 16;
++
++/// The reason recorded on the `disconnect` event of a removed ghost.
++pub(super) const GHOST_DISCONNECT_REASON: &str = "no_transport";
++
++/// Why a ring entry may not be removed as a ghost now. Every one ends on its
++/// own: a transport with that connection's close, a bound key when its
++/// connection is promoted into the ring or closed (an unpromoted connection is
++/// collected by the zombie sweep or the transient TTL), a dial with its
++/// deadline, a reservation with `PENDING_RESERVATION_TTL`, an owed fallback
++/// after [`FALLBACK_OWED_FOR`]. [`GhostBlocker::Preseeded`] is the exception:
++/// it exists only in simulation r
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/ghost_sweep/tests.rs` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
++use super::*;
++
++fn addr(s: &str) -> SocketAddr {
++    s.parse().unwrap()
++}
++
++#[test]
++fn a_ghost_is_due_only_at_a_second_sweep_after_the_wait() {
++    let t0 = Instant::now();
++    let a = addr("203.0.113.1:1");
++    let clean: BTreeSet<_> = [a].into();
++    let mut sweep = GhostSweep::default();
++    assert!(sweep.observe(&clean, t0).is_empty(), "first sighting");
++    assert!(
++        sweep
++            .observe(&clean, t0 + GHOST_CONFIRM_AFTER - Duration::from_secs(1))
++            .is_empty(),
++        "before the wait"
++    );
++    assert_eq!(sweep.observe(&clean, t0 + GHOST_CONFIRM_AFTER), vec![a]);
++}
++
++#[test]
++fn a_sweep_where_the_entry_is_not_clean_restarts_its_wait() {
++    let t0 = Instant::now();
++    let a = addr("203.0.113.1:2");
++    let clean: BTreeSet<_> = [a].into();
++    let mut sweep = GhostSweep::default();
++    sweep.observe(&clean, t0);
++    // Blocked (or back to normal) at the second sweep.
++    sweep.observe(&BTreeSet::new(), t0 + GHOST_CONFIRM_AFTER);
++    assert!(
++        sweep
++            .observe(&clean, t0 + GHOST_CONFIRM_AFTER * 2)
++            .is_empty(),
++        "the wait starts again"
++    );
++    assert_eq!(sweep.observe(&clean, t0 + GHOST_CONFIRM_AFTER * 3), vec![a]);
++}
++
++#[test]
++fn one_sweep_removes_a_bounded_number() {
++    let t0 = Instant::now();
++    let clean: BTreeSet<_> = (0..(MAX_GHOST_REMOVALS_PER_SWEEP as u16 + 5))
++        .map(|p| SocketAddr::new(IpAddr::V4(Ipv4Addr::new(203, 0, 113, 2)), 1000 + p))
++        .collect();
++    let mut sweep = GhostSweep::default();
++    sweep.observe(&clean, t0);
++    assert_eq!(
++        sweep.observe(&clean, t0 + GHOST_CONFIRM_AFTER).len(),
++        MAX_GHOST_REMOVALS_PER_SWEEP
++    );
++}
++
++#[test]
++fn an_owed_fallback_expires() {
++    let t0 = Instant::now();
++    let a = addr("203.0.113.1:3");
++    let mut sweep = GhostSweep::default();
++    sweep.owe_fallback(a, t0);
++    assert!(sweep.fallback_owed(a, t0 + FALLBACK_OWED_FOR - Duration::from_millis(1)));
++    assert!(!sweep.fallback_owed(a, t0 + FALLBACK_OWED_FOR));
++    sweep.observe(&BTreeSet::new(), t0 + FALLBACK_OWED_FOR);
++    assert!(
++        sweep.fallback_owed_until.is_empty(),
++        "expired entries dropped"
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6689** (2026-12-07): build: bump wasmtime to 48.0.11 (@sanity)
+- **PR #6687** (2026-12-07): fix: share contract-loop time fairly between contracts in a tier (@sanity)
+- **PR #6684** (2026-12-07): test(egress_cap): bound the retransmit-share loop in the deferral test (@sanity)
+- **PR #6680** (2026-12-07): fix: remove ring entries that have no transport through the full prune path (#6666) (@sanity)
 - **PR #6678** (2026-12-07): fix(put): send large summary-first reconciles through the full-state driver (@sanity)
 - **PR #6676** (2026-12-07): fix: warn when gateways.toml is an empty list, and never write one (#5552) (@sanity)
-- **PR #6674** (closed): ci: trial Unit & Integration on a free ubuntu-24.04 runner (@sanity)
-- **PR #6673** (2026-12-07): ci: enforce a dependency license allowlist and crates.io-only sources (@sanity)
-- **PR #6672** (2026-12-07): feat: size the systemd unit MemoryMax per host, up to 4G (@sanity)
-- **PR #6670** (2026-12-07): fix(hosting): reclaim compile cache before state under tight disk and debounce downward drops (@sanity)
 
 ---
 
@@ -2290,38 +3282,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. put): send large summary-first reconciles through the full-state driver
+## X. honour the auto-update opt-out in the post-exit update
 
 **RULE**:
-When implementing operations in `crates/core/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/deployment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6bbe41ba`: put): send large summary-first reconciles through the full-state driver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a48bc5e`: honour the auto-update opt-out in the post-exit update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/config.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/deployment.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Count + bytes for a holder found whose delta was about as large as the
-    // state, so the full state shipped through the full-state driver (#6675).
-    static GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_COUNT: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-    static GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_BYTES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_COUNT.with(|c| c.set(0));
-        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_BYTES.with(|c| c.set(0));
-    /// Record a summary-first PUT that found a holder but shipped full state
-    /// instead of a `ProbeReconcile`, because the delta was about as large
-    /// as the state (#6675). The dashboard counts it in its new-contract
-    /// bucket (full state shipped after the probe); these test counters keep
-    /// it separate.
-    pub fn record_put_probe_large_delta_full_state(bytes: u64) {
-        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_COUNT.with(|c| c.set(c.get() + 1));
-        GLOBAL_PUT_PROBE_LARGE_DELTA_FULL_STATE_BYTES.with(|c| c.set(c.get() + bytes));
-    }
+The flag reaches only `freenet network`, so the `freenet update` that every
+supervisor runs after the node exits learns it from a record in the updater
+state directory (`auto_update::AUTO_UPDATE_OPT_OUT_FILE`, #6664). It lists the
+binaries whose node runs with auto-update disabled (the flag or a dirty build).
+A node writes its entry only once it holds its client API port, and any
+flagless node start (`network`, `local`, bare `freenet`) removes it before
+argument parsing. Two starts are not recognised that early, a macOS app launch
+and a flag value that spells a subcommand (`--id update network`); for those
+the running node reconciles the entry once it holds its port, like every node
+does. That ordering matters in both directions: a start that loses to a
+running node (exit 43) must not write, and a start that clap rejects (exit 2)
+must still clear. Only a supervisor-run update without `--force`
+honours the record; an absent, unreadable or corrupt record means not opted
+out. To clear a stale one, delete the file.
 
-    pub fn put_probe_large_delta_full_state_sends() -> u64 {
-        GLOBAL_PUT_PROBE_LARGE_
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2331,7 +3320,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6bbe41ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a48bc5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T17:29:17.671Z",
+  "last_updated": "2026-12-07T17:40:34.917Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "8395d6008516c78e6988cb9be35c9007ed2b37876f6bccb20e5f7589526752a9",
-      "verified_at": "2026-12-05T02:02:39.131Z",
+      "content_hash": "67af025aabddb634d357b72fe9e45cf94c2c57870870bec01d0fea77c76233d4",
+      "verified_at": "2026-12-07T17:40:24.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:02:39.131Z"
+      "last_updated": "2026-12-07T17:40:24.232Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "65b488310db344cbaa7deab6368a913a2fff96cdae7c07c51f6b98fcf3f4e3bf",
-      "verified_at": "2026-12-07T12:15:27.576Z",
+      "content_hash": "91ef41205aa093fa068da7b52adecd4aee361c2afe990336ae85853d5a368b63",
+      "verified_at": "2026-12-07T17:40:34.916Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:15:27.576Z"
+      "last_updated": "2026-12-07T17:40:34.916Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -12036,14 +12036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-momenbasel-puremac",
-      "content_hash": "562ec4b514a362b539c1deb037255960279a56a22426dbc0c6865ee7807155f3",
-      "verified_at": "2026-12-04T23:54:58.285Z",
+      "content_hash": "424686c36c627694a06b0e3edf81688c1a56c7fc8608087c630c67a787082aa5",
+      "verified_at": "2026-12-07T17:40:28.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:54:58.285Z"
+      "last_updated": "2026-12-07T17:40:28.391Z"
     },
     "nalexn/clean-architecture-swiftui": {
       "repository": "nalexn/clean-architecture-swiftui",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T02:02:54.414Z",
+  "timestamp": "2026-12-07T17:40:39.444Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T02:02:54.414Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T17:40:39.444Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `384e6667`  
+> **Source Version**: `dc4bae36`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T02:02:37.241Z  
+> **Timestamp**: 2026-12-07T17:40:23.185Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:02:37.232Z  
+> **Harvest Timestamp**: 2026-12-07T17:40:22.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61774 stars
+- **Stars / Engagement**: 61872 stars
 
 ---
 
@@ -637,30 +637,399 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3033734c` (2026-08-06)
-**Commit Message**: ci: add Plumber workflow security check
+### Incident Patch 1: `dc4bae36` (2026-12-06)
+**Commit Message**: Merge pull request #4184 from waw666waw666/fix/track-blink-conceal-overline-sgr
 
-Runs the Plumber CLI on pushes to master and on pull requests. It
-statically checks the workflows under .github/workflows for supply
-chain risks (unpinned actions, missing token permission scopes,
-unverified remote scripts) and uploads a SARIF report so findings
-show up in the Security tab. The gate passes at 85 of 100 points, so
-one small finding does not block PRs.
+fix: track blink, conceal, and overline SGR attributes across wrapped lines
 
-The action is pinned to the commit the v0.7.28 release tag points to,
-with the tag as a comment like the other actions in this repository.
-The job gets actions: read, which the action documents: Plumber reads
-the workflow states and one run log to prove what the job token can
-do, and that assessment stays unknown without it. Its own checkout
-does not persist the token.
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@
+ 
+ ## Bugfixes
+ 
++- Track blink (SGR 5 / 25), conceal (SGR 8 / 28), and overline (SGR 53 / 55) in the ANSI style tracker so they are re-emitted like bold, dim, italic, and underline, and are no longer dropped after the first wrapped line when displaying ANSI input, see #4184 (@waw666waw666)
+ - Reject an unknown `--map-syntax` target when the output is not highlighted, instead of silently ignoring it and exiting 0. Closes #4120, see #4166 (@Fleeting-Starfall)
+ - Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
+ - Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
+```
 
-The .plumber.yaml overlay inherits the tool's built-in baseline and
-only records what differs for this repo. The toolchain, release and
-winget actions already in use are trusted on top of the curated
-default source list, and cargo-binstall with them, because
-winget-releaser's own action calls it, not these workflows. The
-mutable-remote-code control is off with a comment: the finding is the
-rustup bootstrap insid
+**File**: `src/vscreen.rs` (modified, +126/-1)
+```diff
+@@ -84,6 +84,18 @@ struct Attributes {
+     /// OFF: ^[27m
+     reverse: String,
+ 
++    /// ON:  ^[5m (also ^[6m, rapid blink, which terminals treat the same way)
++    /// OFF: ^[25m
++    blink: String,
++
++    /// ON:  ^[8m
++    /// OFF: ^[28m
++    conceal: String,
++
++    /// ON:  ^[53m
++    /// OFF: ^[55m
++    overline: String,
++
+     /// The hyperlink sequence.
+     /// FORMAT: \x1B]8;{ID};{URL}\e\\
+     ///
+@@ -108,6 +120,9 @@ impl Attributes {
+             italic: "".to_owned(),
+             strike: "".to_owned(),
+             reverse: "".to_owned(),
++            blink: "".to_owned(),
++            conceal: "".to_owned(),
++            overline: "".to_owned(),
+             hyperlink: "".to_owned(),
+         }
+     }
+@@ -167,6 +182,9 @@ impl Attributes {
+         self.italic.clear();
+         self.strike.clear();
+         self.reverse.clear();
++        self.blink.clear();
++        self.conceal.clear();
++        self.overline.clear();
+     }
+ 
+     fn update_with_sgr(&mut self, parameters: &str) -> bool {
+@@ -184,12 +202,18 @@ impl Attributes {
+                 2 => self.dim = "\x1B[2m".to_owned(),
+                 3 => self.italic = "\x1B[3m".to_owned(),
+                 4 => self.underline = "\x1B[4m".to_owned(),
++                5 | 6 => self.blink = "\x1B[5m".to_owned(),
+                 7 => self.reverse = "\x1B[7m".to_owned(),
++                8 => self.conceal = "\x1B[8m".to_owned(),
+                 9 => self.strike = "\x1B[9m".to_owned(),
+                 23 => self.italic.clear(),
+                 24 => self.underline.clear(),
++                25 => self.blink.clear(),
+                 27 => self.reverse.clear(),
++                28 => self.conceal.clear(),
+                 29 => self.strike.clear(),
++                53 => self.overline = "\x1B[53m".to_owned(),
++                55 => self.overline.clear(),
+                 22 => {
+                     self.bold.clear();
+                     self.dim.clear();
+@@ -271,7 +295,7 @@ impl Display for Attributes {
+     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+         write!(
+             f,
+-            "{}{}{}{}{}{}{}{}{}{}{}",
++            "{}{}{}{}{}{}{}{}{}{}{}{}{}{}",
+             self.foreground,
+             self.background,
+             self.underlined,
+@@ -282,6 +306,9 @@ impl Display for Attributes {
+             self.italic,
+             self.strike,
+             self.reverse,
++            self.blink,
++            self.conceal,
++            self.overline,
+             self.hyperlink,
+         )
+     }
+@@ -1200,6 +1227,104 @@ mod tests {
+         assert_eq!(attrs.reverse, "");
+     }
+ 
++    #[test]
++    fn test_sgr_blink_is_tracked_and_cleared() {
++        let mut attrs = crate::vscreen::Attributes::new();
++
++        // Blink on (SGR 5, and rapid blink SGR 6 which terminals treat
++        // the same way) must be tracked so it can be re-emitted.
++        for code in ["5", "6"] {
++            attrs.update(EscapeSequence::CSI {
++                raw_sequence: "\x1B[5m",
++                parameters: code,
++                intermediates: "",
++                final_byte: "m",
++            });
++            assert_eq!(attrs.blink, "\x1B[5m", "SGR {code} should set blink");
++        }
++
++        // Blink off (SGR 25) must clear it, just like reverse video (27).
++        attrs.update(EscapeSequence::CSI {
++            raw_sequence: "\x1B[25m",
++            parameters: "25",
++            intermediates: "",
++            final_byte: "m",
++        });
++        assert_eq!(attrs.blink, "");
++    }
++
++    #[test]
++    fn test_sgr_conceal_is_tracked_and_cleared() {
++        let mut attrs = crate::vscreen::Attributes::new();
++
++        // Conceal on (SGR 8) must be tracked so it can be re-emitted.
++        attrs.update(EscapeSequence::CSI {
++            raw_sequence: "\x1B[8m",
++            parameters: "8",
++            intermediates: "",
++            final_byte: "m",
++        });
++        assert_eq!(attrs.conceal, "\x1B[8m");
++
++        // Conceal off (SGR 28) must clear it, just like reverse video (27).
++        attrs.update(EscapeSequence::CSI {
++            raw_sequence: "\x1B[28m",
++            parameters: "28",
++            intermediates: "",
++            final_byte: "m",
++        });
++        assert_eq!(attrs.conceal, "");
++    }
++
++    #[test]
++    fn test_sgr_overline_is_tracked_and_cleared() {
++        let mut attrs = crate::vscreen::Attributes::new();
++
++        // Overline on (SGR 53) must be tracked so it can be re-emitted.
++        attrs.update(EscapeSequence::CSI {
++            raw_sequence: "\x1B[53m",
++            parameters: "53",
++            intermediates: "",
++            final_byte: "m",
++        });
++        assert_eq!(attrs.overline, "\x1B[53m");
++
++        // Overline off (SGR 55) must clear it, just like reverse video (27).
++        attrs.update(EscapeSequence::CSI {
++            raw_sequence: "\x1B[55m",
++            parameters: "55",
++            intermediates: "",
++            final_byte: "m",
++        });
++        
+```
+
+**File**: `tests/integration_tests.rs` (modified, +57/-0)
+```diff
+@@ -4610,6 +4610,63 @@ fn ansi_sgr_reverse_joins_attributes_when_wrapped() {
+             .stderr("");
+ }
+ 
++// Ensure that blink (SGR 5) is tracked like the other attributes, so it is
++// re-emitted (and therefore preserved) across a wrap boundary instead of being dropped.
++#[test]
++fn ansi_sgr_blink_joins_attributes_when_wrapped() {
++    bat()
++            .arg("--paging=never")
++            .arg("--color=never")
++            .arg("--terminal-width=20")
++            .arg("--wrap=character")
++            .arg("--decorations=always")
++            .arg("--style=plain")
++            .write_stdin("\x1B[33mColor. \x1B[5mBlink.......Blinked+color.\n")
++            .assert()
++            .success()
++            .stdout("\x1B[33m\x1B[33mColor. \x1B[5m\x1B[33m\x1B[5mBlink.......B\n\x1B[33m\x1B[5mlinked+color.\n")
++            // FIXME:              ~~~~~~~~       ~~~~~~~~~~~~~~~ should not be emitted twice.
++            .stderr("");
++}
++
++// Ensure that conceal (SGR 8) is tracked like the other attributes, so it is
++// re-emitted (and therefore preserved) across a wrap boundary instead of being dropped.
++#[test]
++fn ansi_sgr_conceal_joins_attributes_when_wrapped() {
++    bat()
++            .arg("--paging=never")
++            .arg("--color=never")
++            .arg("--terminal-width=20")
++            .arg("--wrap=character")
++            .arg("--decorations=always")
++            .arg("--style=plain")
++            .write_stdin("\x1B[33mColor. \x1B[8mConceal......Concealed+color.\n")
++            .assert()
++            .success()
++            .stdout("\x1B[33m\x1B[33mColor. \x1B[8m\x1B[33m\x1B[8mConceal......\n\x1B[33m\x1B[8mConcealed+color.\n")
++            // FIXME:              ~~~~~~~~       ~~~~~~~~~~~~~~~ should not be emitted twice.
++            .stderr("");
++}
++
++// Ensure that overline (SGR 53) is tracked like the other attributes, so it is
++// re-emitted (and therefore preserved) across a wrap boundary instead of being dropped.
++#[test]
++fn ansi_sgr_overline_joins_attributes_when_wrapped() {
++    bat()
++            .arg("--paging=never")
++            .arg("--color=never")
++            .arg("--terminal-width=20")
++            .arg("--wrap=character")
++            .arg("--decorations=always")
++            .arg("--style=plain")
++            .write_stdin("\x1B[33mColor. \x1B[53mOverline.....Overlined+color.\n")
++            .assert()
++            .success()
++            .stdout("\x1B[33m\x1B[33mColor. \x1B[53m\x1B[33m\x1B[53mOverline.....\n\x1B[33m\x1B[53mOverlined+color.\n")
++            // FIXME:              ~~~~~~~~       ~~~~~~~~~~~~~~~ should not be emitted twice.
++            .stderr("");
++}
++
+ #[test]
+ fn ignored_suffix_arg() {
+     bat()
+```
+
+---
+
+### Incident Patch 2: `48bb74f2` (2026-12-06)
+**Commit Message**: Merge branch 'master' into fix/track-blink-conceal-overline-sgr
+
+**File**: `.github/workflows/CICD.yml` (modified, +52/-18)
+```diff
+@@ -1,5 +1,8 @@
+ name: CICD
+ 
++permissions:
++  contents: read
++
+ env:
+   CICD_INTERMEDIATES_DIR: "_cicd-intermediates"
+   MSRV_FEATURES: --no-default-features --features minimal-application,bugreport,build-assets
+@@ -13,6 +16,10 @@ on:
+     tags:
+       - '*'
+ 
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
+ jobs:
+   all-jobs:
+     if: always() # Otherwise this job is skipped if the matrix job fails
+@@ -35,7 +42,9 @@ jobs:
+     name: Extract crate metadata
+     runs-on: ubuntu-latest
+     steps:
+-    - uses: actions/checkout@v6
++    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      with:
++        persist-credentials: false
+     - name: Extract crate information
+       id: crate_metadata
+       run: |
+@@ -55,10 +64,13 @@ jobs:
+     name: Ensure code quality
+     runs-on: ubuntu-latest
+     steps:
+-    - uses: dtolnay/rust-toolchain@stable
++    - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
+       with:
++        toolchain: stable
+         components: rustfmt,clippy
+-    - uses: actions/checkout@v6
++    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      with:
++        persist-credentials: false
+     - run: cargo fmt -- --check
+     - run: cargo clippy --locked --all-targets --all-features -- -D warnings
+ 
+@@ -68,9 +80,11 @@ jobs:
+     needs: crate_metadata
+     steps:
+     - name: Checkout source code
+-      uses: actions/checkout@v6
++      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      with:
++        persist-credentials: false
+     - name: Install rust toolchain (v${{ needs.crate_metadata.outputs.msrv }})
+-      uses: dtolnay/rust-toolchain@master
++      uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
+       with:
+         toolchain: ${{ needs.crate_metadata.outputs.msrv }}
+     - name: Run tests
+@@ -80,8 +94,9 @@ jobs:
+     name: License checks
+     runs-on: ubuntu-latest
+     steps:
+-    - uses: actions/checkout@v6
++    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+       with:
++        persist-credentials: false
+         submodules: true # we especially want to perform license checks on submodules
+     - run: tests/scripts/license-checks.sh
+ 
+@@ -90,11 +105,14 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+     - name: Git checkout
+-      uses: actions/checkout@v6
++      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+       with:
++        persist-credentials: false
+         submodules: true # we need all syntax and theme submodules
+     - name: Install Rust toolchain
+-      uses: dtolnay/rust-toolchain@stable
++      uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
++      with:
++        toolchain: stable
+     - name: Build and install bat
+       run: cargo install --locked --path .
+     - name: Rebuild binary assets (syntaxes and themes)
+@@ -119,12 +137,16 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+     - name: Git checkout
+-      uses: actions/checkout@v6
++      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      with:
++        persist-credentials: false
+     - name: Prepare environment variables
+       run: |
+         echo "BAT_SYSTEM_CONFIG_PREFIX=$GITHUB_WORKSPACE/tests/examples/system_config" >> $GITHUB_ENV
+     - name: Install Rust toolchain
+-      uses: dtolnay/rust-toolchain@stable
++      uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
++      with:
++        toolchain: stable
+     - name: Build and install bat
+       run: cargo install --locked --path .
+     - name: Run unit tests
+@@ -135,9 +157,13 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+     - name: Git checkout
+-      uses: actions/checkout@v6
++      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      with:
++        persist-credentials: false
+     - name: Install Rust toolchain
+-      uses: dtolnay/rust-toolchain@stable
++      uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
++      with:
++        toolchain: stable
+     - name: Check documentation
+       env:
+         RUSTDOCFLAGS: -D warnings
+@@ -150,7 +176,9 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - run: cargo install cargo-audit --locked
+-      - uses: actions/checkout@v6
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++        with:
++          persist-credentials: false
+       - run: cargo audit
+ 
+   build:
+@@ -177,9 +205,14 @@ jobs:
+           - { target: x86_64-unknown-linux-musl   , os: ubuntu-latest , dpkg_arch: musl-linux-amd64, use-cross: true }
+     env:
+       BUILD_CMD: cargo
++    permissions:
++      # Publish the release archives and packages on tag builds.
++      contents: write
+     steps:
+     - name: Checkout source code
+-      uses: action
+```
 
 **File**: `.github/workflows/plumber.yml` (added, +39/-0)
 ```diff
@@ -706,6 +1075,31 @@ rustup bootstrap insid
 +          min-points: 85
 ```
 
+**File**: `.github/workflows/require-changelog-for-PRs.yml` (modified, +6/-1)
+```diff
+@@ -3,6 +3,9 @@ name: Changelog
+ on:
+   pull_request:
+ 
++permissions:
++  contents: read
++
+ jobs:
+   check-changelog:
+     name: Check for changelog entry
+@@ -13,7 +16,9 @@ jobs:
+       PR_NUMBER: ${{ github.event.number }}
+       PR_BASE: ${{ github.base_ref }}
+     steps:
+-      - uses: actions/checkout@v6
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++        with:
++          persist-credentials: false
+       - name: Fetch PR base
+         run: git fetch --no-tags --prune --depth=1 origin
+ 
+```
+
 **File**: `.plumber.yaml` (added, +32/-0)
 ```diff
 @@ -0,0 +1,32 @@
@@ -743,16 +1137,49 @@ rustup bootstrap insid
 +      enabled: false
 ```
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -19,6 +19,7 @@
- - Cancel superseded PR runs, see #4191 (@niteshb3495)
- - CI: pin GitHub Actions to commit SHAs and declare workflow permissions, see #3881 (@Totara-thib)
+@@ -9,11 +9,21 @@
+ ## Bugfixes
+ 
+ - Track blink (SGR 5 / 25), conceal (SGR 8 / 28), and overline (SGR 53 / 55) in the ANSI style tracker so they are re-emitted like bold, dim, italic, and underline, and are no longer dropped after the first wrapped line when displaying ANSI input, see #4184 (@waw666waw666)
++- Reject an unknown `--map-syntax` target when the output is not highlighted, instead of silently ignoring it and exiting 0. Closes #4120, see #4166 (@Fleeting-Starfall)
+ - Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
++- Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
++- Only use 24-bit colors in `--help` when `COLORTERM` is `truecolor` or `24bit`, like regular file output, see #4190 (@AresWei)
++- Highlight the right lines for `--highlight-line` ranges that count from the end of the file (`-N:`, `:-N`), see #4199 (@konaito)
++- Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
+ 
+ ## Other
+ 
++- Avoid copying the buffered prefix when identifying input content, see #4214 (@gibkim)
++- Cancel superseded PR runs, see #4191 (@niteshb3495)
++- CI: pin GitHub Actions to commit SHAs and declare workflow permissions, see #3881 (@Totara-thib)
  - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
 +- CI: add Plumber workflow security check, see #3882 (@Totara-thib)
++- CI: pin Linux GNU `cross` images in `Cross.toml` to preserve older glibc compatibility. Closes #4212, see #4213 (@ShianMike)
  
  ## Syntaxes
  
+```
+
+**File**: `Cross.toml` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++# Pin Linux GNU release images to older glibc environments by digest so
++# prebuilt binaries remain compatible with older distributions (see #2106, #4212).
++
++[target.x86_64-unknown-linux-gnu]
++image = "ghcr.io/cross-rs/x86_64-unknown-linux-gnu:main-centos@sha256:1be9b0f725e4fdd4f7fb90c8e29678414cda08e7ddd2489d78555e6b2fe4176b"
++
++[target.aarch64-unknown-linux-gnu]
++image = "ghcr.io/cross-rs/aarch64-unknown-linux-gnu:main-centos@sha256:9ec1b89cec97d627755eda0f4ad56ab6e861b6d12ffece1ecbfdbbb120d8f115"
++
++[target.i686-unknown-linux-gnu]
++image = "ghcr.io/cross-rs/i686-unknown-linux-gnu:0.2.5@sha256:2647400f884dd399a3ce6f6d918fec0776d43e73f471f52e310cbe664ac1671f"
++
++[target.arm-unknown-linux-gnueabihf]
++image = "ghcr.io/cross-rs/arm-unknown-linux-gnueabihf:main@sha256:84188d79978548a79250c3d7c497493fc468d9b89131b74e5b1fe8fe01a7edac"
 ```
 
 **File**: `README.md` (modified, +2/-1)
@@ -769,253 +1196,123 @@ rustup bootstrap insid
  
 ```
 
----
-
-### Incident Patch 2: `7e4ff135` (2026-12-04)
-**Commit Message**: Merge pull request #4199 from konaito/fix/highlight-line-offset-from-end
-
-Honor offsets from the end in --highlight-line
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/bin/bat/app.rs` (modified, +6/-2)
 ```diff
-@@ -12,6 +12,7 @@
- - Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
- - Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
- - Only use 24-bit colors in `--help` when `COLORTERM` is `truecolor` or `24bit`, like regular file output, see #4190 (@AresWei)
-+- Highlight the right lines for `--highlight-line` ranges that count from the end of the file (`-N:`, `:-N`), see #4199 (@konaito)
- - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
+@@ -103,7 +103,11 @@ impl App {
+             let use_color = match matches.get_one::<String>("color").map(|s| s.as_str()) {
+                 Some("always") => true,
+                 Some("never") => false,
+-                _ => interactive_output, // auto: use color if interactive
++                // auto: use color if interactive, unless NO_COLOR is set
++                _ => {
++                    interactive_output
++                        && (!env_no_color() || matches.get_flag("force-colorization"))
++                }
+             };
  
- ## Other
-```
-
-**File**: `src/controller.rs` (modified, +9/-3)
-```diff
-@@ -266,10 +266,16 @@ impl Controller<'_> {
-     ) -> Result<()> {
-         let mut current_line_buffer: Vec<u8> = Vec::new();
-         let mut current_line_number: usize = 1;
--        // Buffer needs to be 1 greater than the offset to have a look-ahead line for EOF
--        let buffer_size: usize = line_ranges.largest_offset_from_end() + 1;
-         // Buffers multiple line data and line number
--        let mut buffered_lines: VecDeque<(Vec<u8>, usize)> = VecDeque::with_capacity(buffer_size);
-+        let mut buffered_lines: VecDeque<(Vec<u8>, usize)> =
-+            VecDeque::with_capacity(line_ranges.largest_offset_from_end() + 1);
-+        // Buffer needs to be 1 greater than the offset to have a look-ahead line for EOF.
-+        // Highlighted line ranges can also be relative to the end of the file, so they
-+        // need the same look-ahead to know where the file ends (#4198).
-+        let buffer_size: usize = line_ranges
-+            .largest_offset_from_end()
-+            .max(self.config.highlighted_lines.0.largest_offset_from_end())
-+            .saturating_add(1);
- 
-         let mut reached_eof: bool = false;
-         let mut first_range: bool = true;
-```
-
-**File**: `tests/integration_tests.rs` (modified, +25/-0)
-```diff
-@@ -597,6 +597,31 @@ fn line_range_up_to_2_from_back_single_line_is_empty() {
-         .stdout("");
- }
- 
-+#[test]
-+fn highlight_line_offset_from_end() {
-+    // `--highlight-line` accepts the same offsets from the end as `--line-range`
-+    // and must highlight the same lines as the equivalent absolute range.
-+    let highlight = |range: &str| {
-+        let output = bat()
-+            .arg("--color=always")
-+            .arg("--style=numbers")
-+            .arg(format!("--highlight-line={range}"))
-+            .write_stdin("line 1\nline 2\nline 3\nline 4\nline 5\n")
-+            .assert()
-+            .success()
-+            .get_output()
-+            .stdout
-+            .clone();
-+        String::from_utf8(output).expect("valid UTF-8")
-+    };
-+
-+    let plain = highlight("0");
-+    assert_ne!(highlight("4:5"), plain);
-+    assert_ne!(highlight("1:4"), plain);
-+    assert_eq!(highlight("-2:"), highlight("4:5"));
-+    assert_eq!(highlight(":-1"), highlight("1:4"));
-+}
-+
- #[test]
- fn line_range_from_back_last_two() {
-     bat()
+             let pager = matches.get_one::<String>("pager").map(|s| s.as_str());
+@@ -169,7 +173,7 @@ impl App {
+             paging_mode,
+             pager,
+             colored_output: use_color,
+-            true_color: use_color,
++            true_color: is_truecolor_terminal(),
+             language: if use_color { Some("help") } else { None },
+             theme: theme(theme_options).to_string(),
+             ..Default::default()
 ```
 
 ---
 
-### Incident Patch 3: `3f6b9737` (2026-12-04)
-**Commit Message**: Merge pull request #4195 from konaito/fix/4194-stderr-prefix-color
+### Incident Patch 3: `a6d6e76b` (2026-12-06)
+**Commit Message**: Merge pull request #4214 from gibkim/perf/reuse-inspection-prefix
 
-Only color [bat error]/[bat warning] prefixes when stderr is a terminal
+Avoid copying the input inspection prefix
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,7 @@
- - Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
- - Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
- - Only use 24-bit colors in `--help` when `COLORTERM` is `truecolor` or `24bit`, like regular file output, see #4190 (@AresWei)
-+- Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
+@@ -17,6 +17,7 @@
  
  ## Other
  
++- Avoid copying the buffered prefix when identifying input content, see #4214 (@gibkim)
+ - Cancel superseded PR runs, see #4191 (@niteshb3495)
+ - CI: pin GitHub Actions to commit SHAs and declare workflow permissions, see #3881 (@Totara-thib)
+ - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
 ```
 
-**File**: `src/error.rs` (modified, +12/-3)
+**File**: `src/input.rs` (modified, +24/-15)
 ```diff
-@@ -53,17 +53,26 @@ impl From<String> for Error {
- 
- pub type Result<T> = std::result::Result<T, Error>;
- 
--/// Paint a `[bat error]`/`[bat warning]` style prefix, unless the user asked
--/// for no colors by setting the `NO_COLOR` environment variable.
-+/// Paint a `[bat error]`/`[bat warning]` style prefix, unless stderr is not a
-+/// terminal or the user asked for no colors by setting the `NO_COLOR`
-+/// environment variable.
- #[doc(hidden)]
- pub fn paint_prefix(color: nu_ansi_term::Color, prefix: &str) -> String {
--    if std::env::var_os("NO_COLOR").is_some_and(|x| !x.is_empty()) {
-+    if std::env::var_os("NO_COLOR").is_some_and(|x| !x.is_empty()) || !stderr_is_interactive() {
-         prefix.to_owned()
-     } else {
-         color.paint(prefix).to_string()
+@@ -265,29 +265,26 @@ impl<'a> InputReader<'a> {
      }
+ 
+     pub(crate) fn try_new<R: BufRead + 'a>(mut reader: R) -> io::Result<InputReader<'a>> {
+-        // content_inspector scans at most 1024 bytes. Capture the already-buffered
+-        // prefix before splitting out the first line so an early newline in binary
+-        // data does not shorten the inspected content. This does not consume input
+-        // or perform an additional read beyond the one read_until needs anyway.
+-        let mut inspection_prefix = {
++        // Inspect the buffered prefix before splitting out the first line so an
++        // early newline in binary data does not shorten the inspected content.
++        let (buffered_prefix_len, content_type) = {
+             let buffered = reader.fill_buf()?;
+-            buffered[..buffered.len().min(CONTENT_INSPECTION_LIMIT)].to_vec()
++            let prefix = &buffered[..buffered.len().min(CONTENT_INSPECTION_LIMIT)];
++            (prefix.len(), inspect_content_type(prefix))
+         };
+ 
+         let mut first_line = vec![];
+-        if !inspection_prefix.is_empty() {
++        if buffered_prefix_len > 0 {
+             reader.read_until(b'\n', &mut first_line)?;
+         }
+ 
+-        // A custom BufRead implementation may expose less than 1024 bytes at a
+-        // time. Keep the old behavior for long first lines in that case.
++        // A small buffer may expose fewer bytes than the first line provides.
+         let first_line_prefix_len = first_line.len().min(CONTENT_INSPECTION_LIMIT);
+-        if first_line_prefix_len > inspection_prefix.len() {
+-            inspection_prefix.clear();
+-            inspection_prefix.extend_from_slice(&first_line[..first_line_prefix_len]);
+-        }
+-
+-        let content_type = inspect_content_type(&inspection_prefix);
++        let content_type = if first_line_prefix_len > buffered_prefix_len {
++            inspect_content_type(&first_line[..first_line_prefix_len])
++        } else {
++            content_type
++        };
+ 
+         if content_type == Some(ContentType::UTF_16LE) {
+             read_utf16_line(&mut reader, &mut first_line, 0x00, 0x0A)?;
+@@ -459,6 +456,18 @@ fn binary_detection_scans_beyond_first_line_and_preserves_input() {
+     assert_eq!(Some(ContentType::UTF_8), reader.content_type);
  }
  
-+/// True if stderr is attached to an interactive terminal. Like the check for
-+/// stdout in the application, this also recognizes mintty/MSYS2 and Cygwin
-+/// pseudo-terminals on Windows.
-+fn stderr_is_interactive() -> bool {
-+    use std::io::IsTerminal;
-+    std::io::stderr().is_terminal() || console::Term::stderr().features().is_msys_tty()
-+}
-+
- pub fn default_error_handler(error: &Error, output: &mut dyn Write) {
-     use nu_ansi_term::Color::Red;
- 
-```
-
-**File**: `tests/integration_tests.rs` (modified, +69/-7)
-```diff
-@@ -1388,6 +1388,72 @@ fn bat_warning_respects_no_color() {
-         );
- }
- 
-+#[cfg(unix)]
 +#[test]
-+fn bat_error_not_colored_when_stderr_is_not_a_terminal() {
-+    bat()
-+        .arg("/tmp")
-+        .assert()
-+        .failure()
-+        .stderr("[bat error]: '/tmp' is a directory.\n");
++fn input_detection_inspects_the_first_line_when_the_buffer_is_small() {
++    let content = b"text\0binary\nnext line";
++    let reader = BufReader::with_capacity(4, &content[..]);
++    let mut reader = InputReader::new(reader);
++
++    assert_eq!(Some(ContentType::BINARY), reader.content_type);
++    let mut replayed = Vec::new();
++    while reader.read_line(&mut replayed).unwrap() {}
++    assert_eq!(content, &replayed[..]);
 +}
 +
-+#[test]
-+fn bat_warning_not_colored_when_stderr_is_not_a_terminal() {
-+    bat()
-+        .arg("--decorations=always")
-+        .arg("--style=grid,rule")
-+        .arg("--terminal-width=80")
-+        .arg("single-line.txt")
-+        .assert()
-+        .success()
-+        .stderr(
-+            "[bat warning]: Style 'rule' is a subset of style 'grid', 'rule' will not be visible.\n",
-+        );
-+}
-+
-+#[cfg(unix)]
-+fn bat_error_on_terminal_stderr(no_color: Option<&str>) -> String {
-+    let OpenptyResult { master, slave } = openpty(None, None).unwrap();
-+    let mut master = File::from(master);
-+    // Keep a slave open until the output is read: macOS discards unread PTY
-+    // output when the last slave closes.
-+    let slave = File::from(slave);
-+    let mut cmd = bat_raw_command();
-+    cmd.arg("/tmp")
-+        .stdin(Stdio::null())
-+        .stdout(Stdio::null())
-+        .stderr(slave.try_clone().unwrap());
-+    if let Some(value) = no_color {
-+        cmd.env("NO_COLOR", value);
-+    }
-+    let mut child = cmd.spawn().unwrap();
-+
-+    if child.wait_timeout(CHILD_WAIT_TIMEOUT).unwrap().is_none() {
-+        child.kill().unwrap();
-+        child.wait().unwrap();
-+        panic!("bat did not exit");
-+    }
-+    assert!(!child.wait().unwrap().success());
-+
-+    String::from_utf8(read_pty_output(&mut master)).unwrap()
-+}
-+
-+#[cfg(unix)]
-+#[test]
-+fn bat_error_colored_when_stderr_is_a_terminal() {
-+    assert!(bat_error_on_terminal_stderr(None)
-+        .starts_with("\x1b[31m[bat error]\x1b[0m: '/tmp' is a directory."));
-+}
-+
-+#[cfg(unix)]
-+#[test]
-+fn bat_error_on_terminal_respects_no_color() {
-+    assert!(
-+        bat_error_on_terminal_stderr(Some("1")).starts_with("[bat error]: '/tmp' is a directory.")
-+    );
-+}
-+
- #[cfg(unix)]
  #[test]
- fn no_args_doesnt_break() {
-@@ -3597,7 +3663,7 @@ Single Line
- ",
-         )
-         .stderr(
--            "\x1b[33m[bat warning]\x1b[0m: Style 'rule' is a subset of style 'grid', 'rule' will not be visible.\n",
-+            "[bat warning]: Style 'rule' is a subset of style 'grid', 'rule' will not be visible.\n",
-         );
- }
- 
-@@ -5180,9 +5246,7 @@ fn lessopen_validity() {
-         .assert()
-         .success()
-         .stdout("hello world\n")
--        .stderr(
--            "\u{1b}[33m[bat warning]\u{1b}[0m: LESSOPEN ignored: must contain exactly one %s\n",
--        );
-+        .stderr("[bat warning]: LESSOPEN ignored: must contain exactly one %s\n");
- 
-     bat()
-         .env("LESSOPEN", "|echo File is %s")
-@@ -5200,9 +5264,7 @@ fn lessopen_validity() {
-         .assert()
-         .success()
-         .stdout("hello world\n")
--        .stderr(
--            "\u{1b}[33m[bat warning]\u{1b}[0m: LESSOPEN ignored: must contain exactly one %s\n",
--        );
-+        .stderr("[bat warning]: LESSOPEN ignored: must contain exactly one %s\n");
- }
- 
- // Regression test for issue #2520 and PR #2650
+ fn input_detection_does_not_read_twice() {
+     struct OneRead(Option<&'static [u8]>);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4214** (2026-12-06): Avoid copying the input inspection prefix (@gibkim)
+- **PR #4213** (2026-12-06): ci: pin Linux GNU cross images for glibc compatibility (@ShianMike)
+- **PR #4206** (closed): fix: #1618 --list-themes + BAT_OPTS can be problematic (@Abyandzk)
 - **PR #4200** (closed): Color --help when --force-colorization is set and output is piped (@MadhurBagdare)
 - **PR #4199** (2026-12-04): Honor offsets from the end in --highlight-line (@konaito)
 - **PR #4195** (2026-12-04): Only color [bat error]/[bat warning] prefixes when stderr is a terminal (@konaito)
-- **PR #4191** (2026-12-04): CICD: cancel superseded PR runs (@niteshb3495)
-- **PR #4190** (2026-12-03): Only use 24-bit colors in --help on truecolor terminals (@AresWei)
-- **PR #4187** (2026-12-03): Serialise the pager tests that mutate the environment (@Fleeting-Starfall)
 
 ---
 
@@ -1035,58 +1332,21 @@ Only color [bat error]/[bat warning] prefixes when stderr is a terminal
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add Plumber workflow security check
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `.github/workflows/plumber.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3033734c`: ci: add Plumber workflow security check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc4bae36`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/plumber.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-name: Plumber
-
-on:
-  push:
-    branches: [master]
-  pull_request:
-
-permissions:
-  contents: read
-
-jobs:
-  plumber:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      # Lets Plumber read the workflow states and one run log to prove
-      # what the job token can really do.
-      actions: read
-      security-events: write
-      # Needed by score-push to publish the score for the README badge.
-      id-token: write
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          persist-credentials: false
-
-      - uses: getplumber/plumber@f4a17c9125bcd3e401eb2400e025e53844c1e80f # v0.7.28
-        with:
-          # Code scanning upload needs security-events write, which PRs
-          # from forks do not get. The report stays available as a
-          # workflow artifact there.
-          upload-sarif: ${{ github.event.pull_request.head.repo.fork != true }}
-          # Publishes the score to score.getplumber.io, which feeds the
-          # badge in the README. A failed push never fails the run.
-          score-push: true
-          # Gate at 85 points instead of the all-or-nothing default,
-      
+- Track blink (SGR 5 / 25), conceal (SGR 8 / 28), and overline (SGR 53 / 55) in the ANSI style tracker so they are re-emitted like bold, dim, italic, and underline, and are no longer dropped after the first wrapped line when displaying ANSI input, see #4184 (@waw666waw666)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1096,7 +1356,7 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3033734c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc4bae36` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

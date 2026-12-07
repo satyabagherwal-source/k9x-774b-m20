@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T04:31:25.925Z",
+  "timestamp": "2026-12-07T17:40:42.063Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T04:31:25.925Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T17:40:42.063Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `0e9a00d4`  
+> **Source Version**: `4a48bc5e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T04:31:17.006Z  
+> **Timestamp**: 2026-12-07T17:40:33.412Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:31:16.999Z  
+> **Harvest Timestamp**: 2026-12-07T17:40:33.406Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3139 stars
+- **Stars / Engagement**: 3140 stars
 
 ---
 
@@ -1764,16 +1764,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6619** (2026-12-05): **build: sync main to 0.2.172 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.172** (freenet 0.2.172, fdev 0.3.334).  release.yml ships the soaked commit plus a version bump on `release/v0.2.172`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.172 after release`). It changes only version numbers and lockfiles: - `crates/core/Cargo.toml`: `freenet` goes from 0.2.171 to 0.2.172. - `crates/fdev/Cargo.toml`: `fdev` goes from 0.3.333 to 0.3.334. The binstall `pkg-url` entries and the `freenet` path-dependency version are bumped to match. - `Cargo.lock`: the `freenet` and `fdev` versions are updated. - `apps/freenet-ping/Cargo.lock`: the `freenet` version is updated. The lockfile also picks up transitive crypto dependencies already on main: `freenet-crypto`, `ml-kem`, `ml-dsa` and related crates.  No rule violations: - The `build:` prefix is a valid conventional-commit type, and the subject is under 72 characters. - The PR has no Rust source changes, so no production code, spawns, retry loops or `select!` blocks are affected. - It is not a 
+- **Issue #6689** (2026-12-07): **build: bump wasmtime to 48.0.11**
+  *Symptoms*: ## Problem  freenet-core pins wasmtime 48.0.10. wasmtime 48.0.11 (released 2026-12-04) fixes these published advisories that affect the wasmtime features freenet-core compiles in (Cranelift, the core runtime):  - GHSA-grwg-pjfq-cww7: Cranelift spillslot offsets wrap for very large function frames (critical). - GHSA-wpp4-fx5c-2pjv: Cranelift jump offsets could overflow at extreme ends of ranges (critical). - GHSA-2w65-gj86-pqc2: `memory.copy` / `memory.fill` lack Spectre guards when explicit bounds checks are in use (high). freenet-core uses explicit bounds checks, because its linear-memory reservation is 256 MiB (#3990). - GHSA-pv4f-cfmc-gph7: Cranelift LICM can separate work from its fuel accounting (high). freenet-core runs with fuel off and `OptLevel::None` by default, so this applies only to builds that enable metering at a higher opt level.  The other advisories published the same day concern WASI, wasi-http, the component model and GC, none of which freenet-core enables (`gc`, `threads` and `component-model` are compiled out in the workspace `Cargo.toml`).  ## Approach  `Cargo.lock` only: wasmtime 48.0.10 -> 48.0.11 and its cranelift / pulley / wasmtime-internal crates in step (cranelift 0.135.10 -> 0.135.11). `wasmparser` is unchanged, so the scan-and-engine parser pin (`scan_and_engine_use_one_wasmparser`) still holds. No manifest, source or API change. `cargo update -p wasmtime` also re-resolved some unrelated `windows-sys` and `itertools` edges, so the lockfiles wer
 
-- **Issue #6616** (2026-12-05): **fix(release): make the extracted freenet executable before running it**
-  *Symptoms*: ## Problem  The v0.2.172 tag run (47444273730) failed at attach-to-release "Verify the draft's signature set with this release's binary" with exit 126:  ``` /tmp/tmp.tzJDDU27Lm/freenet: Permission denied ```  Release archives store `freenet` as mode 0644 (v0.2.171's too). The updater and the install scripts set the mode themselves, so nodes are unaffected. This step, added in #6578, ran the binary straight after `tar -xzf`. It had never run in a tag run before. The previous-release gate's `fetch()` has the same defect. It skips for 0.2.172 and would have failed the 0.2.173 cut the same way.  The step failed before verifying anything, and closed: nothing was published to crates.io and the release stayed a draft. The signatures themselves are fine: the same draft `.sigset` verified with the same shipped binary (made executable) in an offline install test of the draft's assets.  ## Approach  `chmod +x` after each extraction, in both places.  ## Testing  - `release_publish_steps_test.sh` runs the real draft-verify step against a tarball packed the way releases are (a 0644 stand-in `freenet` that records its argv). With the chmod disabled it fails with exit 126, the same failure as the tag run. - A structural check requires an active `chmod +x` within 4 lines of every `freenet` extraction in cross-compile.yml, and pins the site count at 2. This is what covers `fetch()`, which the harness cannot run. Disabling `fetch()`'s chmod fails it. - shellcheck clean.  [AI-assisted - Claude] 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: One INFO finding  **Rules checked:** git-workflow.md **Files reviewed:** 2  #### Warnings None.  #### Info - Commit `d778cd766`: the subject `test(release): require chmod +x after every freenet extraction in cross-compile.yml` is about 83 characters, over the 72-character limit. The other two commit subjects are within it. (rule: git-workflow.md, "WHEN creating a commit message")  **Checked, no findings** - **Title and commit prefixes:** the PR title `fix(release): make the extracted freenet executable before running it` follows conventional commits, and all three commit prefixes (`fix`, `test`, `test`) are valid. - **Scope:** this is a bug fix, so it needs no prior issue. It touches one logical area, the release workflow's exec-bit handling, plus its tests. - **Regression test:** `scripts/release_publish_steps_test.sh` has two kinds of test.   - A stand-in `freenet` binary packed as mode 0644 runs through the real draft-verify step. It chec
-  > Full-tier review (release pipeline), final head 0e06bca46. Lenses: code-first, testing, skeptical (Claude, blind), plus `codex review`. No blocking findings.  Addressed in 0e06bca46: - The structural check accepted a chmod of another path, or one followed by `chmod -x` (testing, mutation-verified), and missed extractions spelled `tar xzf` (code-first, skeptical). It now finds every tar spelling of the musl archive, takes the `-C` directory, and requires `chmod +x <dir>/freenet` as the next command, comments and continuation lines skipped. The canary site is now covered too, so the count is 3. Mutations: each of the three chmods disabled, a wrong path, and a trailing `chmod -x` all fail the suite.  Not changed, with reasons: - Extract `fetch()` into a script so it can run under the harness (testing). Worth doing, but it is a refactor of a release step on the cut path, and the structural check now covers this site's one failure mode. Tracked for after 0.2.172. - A coverage assertion that
+- **Issue #6687** (2026-12-07): **fix: share contract-loop time fairly between contracts in a tier**
+  *Symptoms*: ## Problem  All contract validate/update/summarize work runs serially on the `contract_handling` loop. The fair queue rotated between contracts by event count, so a contract whose events each take about a second got as many turns as one whose events take a millisecond, and with that nearly all of the loop's time. Other contracts' events, including interactive client requests, waited behind it.  ## Approach  Within each priority tier, the queue now shares loop **time** fairly between keys. The loop measures how long each popped event held it and charges that to the event's key, and pop serves the key with the least time charged. For equal charges the order is exactly the previous per-event round-robin, and every existing ordering test passes unchanged.  - **Clock:** each tier keeps a virtual time V. A popped charge c with n active keys sets `V = max(V + c/n, smallest scheduled virtual time)`, in fixed point (µs << 16) so the share is exact. A key that becomes active starts at `max(its debt, V)`. So an idle key cannot bank credit, a key cannot shed its debt by draining, a stream of new keys cannot hold back a key that owes time, and a newcomer waits about one fair share of a slow event, not the whole backlog. - **What is charged:** popped events, deferred resumes (in the tier they were admitted at), and delegate work: lane units, notifications and park resumes, charged to the delegate's own key in the tier its requests are admitted at. A source pin checks that every loop path r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1790,404 +1785,1482 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e9a00d4` (2026-12-05)
-**Commit Message**: build: sync main to 0.2.172 after release (#6619)
+### Incident Patch 1: `4a48bc5e` (2026-12-07)
+**Commit Message**: fix: honour the auto-update opt-out in the post-exit update (#6664) (#6671)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.claude/rules/deployment.md` (modified, +15/-0)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -52,6 +52,21 @@ would detect the newer published release and exit 42 in a loop. For that case,
+ pass `--disable-auto-update` on that deployment's `ExecStart` (default is off,
+ so release nodes are unaffected). See #4690.
  
- [[package]]
- name = "fdev"
--version = "0.3.333"
-+version = "0.3.334"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
++The flag reaches only `freenet network`, so the `freenet update` that every
++supervisor runs after the node exits learns it from a record in the updater
++state directory (`auto_update::AUTO_UPDATE_OPT_OUT_FILE`, #6664). It lists the
++binaries whose node runs with auto-update disabled (the flag or a dirty build).
++A node writes its entry only once it holds its client API port, and any
++flagless node start (`network`, `local`, bare `freenet`) removes it before
++argument parsing. Two starts are not recognised that early, a macOS app launch
++and a flag value that spells a subcommand (`--id update network`); for those
++the running node reconciles the entry once it holds its port, like every node
++does. That ordering matters in both directions: a start that loses to a
++running node (exit 43) must not write, and a start that clap rejects (exit 2)
++must still clear. Only a supervisor-run update without `--force`
++honours the record; an absent, unreadable or corrupt record means not opted
++out. To clear a stale one, delete the file.
++
+ There are THREE ways the gate is controlled, not two. The third is BUILD-TIME
+ and is the easiest to set by accident:
  
- [[package]]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- dependencies = [
-  "aes-gcm",
-  "ahash",
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +132/-4)
+**File**: `.config/nextest.toml` (modified, +12/-0)
 ```diff
-@@ -187,6 +187,9 @@ name = "arrayvec"
- version = "0.7.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50"
-+dependencies = [
-+ "zeroize",
-+]
- 
- [[package]]
- name = "async-trait"
-@@ -375,6 +378,7 @@ dependencies = [
-  "constant_time_eq",
-  "cpufeatures 0.3.0",
-  "digest 0.11.2",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -393,6 +397,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cdd35008169921d80bc60d3d0ab416eecb028c4cd653352907921d95084790be"
- dependencies = [
-  "hybrid-array",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -1056,6 +1061,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "77727bb15fa921304124b128af125e7e3b968275d1b108b379190264f4423710"
- dependencies = [
-  "hybrid-array",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -1103,9 +1109,9 @@ dependencies = [
- 
- [[package]]
- name = "ctutils"
--version = "0.4.2"
-+version = "0.4.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
-+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
- dependencies = [
-  "cmov",
- ]
-@@ -1291,6 +1297,7 @@ dependencies = [
-  "const-oid 0.10.2",
-  "crypto-common 0.2.1",
-  "ctutils",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -1454,7 +1461,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53"
- dependencies = [
-  "pkcs8",
-- "signature",
-+ "signature 2.2.0",
- ]
- 
- [[package]]
-@@ -1697,7 +1704,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-@@ -1728,6 +1735,7 @@ dependencies = [
-  "filetime",
-  "flatbuffers 25.12.19",
-  "flate2",
-+ "freenet-crypto",
-  "freenet-quinn",
-  "freenet-quinn-proto",
-  "freenet-stdlib 0.12.1",
-@@ -1743,6 +1751,7 @@ dependencies = [
-  "libc",
-  "lru",
-  "mimalloc",
-+ "ml-kem",
-  "moka",
-  "muda",
-  "opentelemetry",
-@@ -1801,6 +1810,21 @@ dependencies = [
-  "zstd",
- ]
- 
-+[[package]]
-+name = "freenet-crypto"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9680f59571d5f927664f1b6e9be10a4e51cb93dc0485206815b19f867dbe760d"
-+dependencies = [
-+ "blake3",
-+ "ed25519-dalek",
-+ "ml-dsa",
-+ "ml-kem",
-+ "sha3",
-+ "x25519-dalek 2.0.1",
-+ "zeroize",
-+]
+@@ -281,3 +281,15 @@ retries = 0
+ [[profile.nightly.overrides]]
+ filter = "test(test_quic_data_ramp_turns_on_every_pair_within_a_day)"
+ slow-timeout = { period = "1200s", terminate-after = 2 }
 +
- [[package]]
- name = "freenet-macros"
- version = "0.1.3"
-@@ -2700,7 +2724,9 @@ version = "0.4.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3944cf8cf766b40e2a1a333ee5e9b563f854d5fa49d6a8ca2764e97c6eddb214"
- dependencies = [
-+ "ctutils",
-  "typenum",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -3145,6 +3171,26 @@ dependencies = [
-  "wasm-bindgen",
- ]
- 
-+[[package]]
-+name = "keccak"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures 0.3.0",
-+]
++# #6664 opt-out tests start real nodes that bind a client API port and a UDP
++# network port chosen a moment earlier. Each start verifies the listener it
++# reaches is its own, so a stolen port can only fail a test, never pass one;
++# running the file's tests one at a time keeps them from stealing each
++# other's. Default-profile overrides also apply to every other profile.
++[test-groups]
++opt-out-nodes = { max-threads = 1 }
 +
-+[[package]]
-+name = "kem"
-+version = "0.3.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "01737161ba802849cfd486b5bd209d38ba4943494c249a8126005170c7621edd"
-+dependencies = [
-+ "crypto-common 0.2.1",
-+ "rand_core 0.10.1",
-+]
-+
- [[package]]
- name = "keyboard-types"
- version = "0.7.0"
-@@ -3449,6 +3495,48 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
- 
-+[[package]]
-+name = "ml-dsa"
-+version = "0.1.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c"
-+dependencies = [
-+ "crypto-common 0.2.1",
-+ "ctutils",
-+ "hybrid-array",
-+ "module-lattice",
-+ "shake",
-+ "signature 3.0.0",
-+ "zeroize",
-+]
-+
-+[[package]]
-+name = "ml-kem"
-+version = "0.3.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "84ca78b66f46050d49fa21693ae8adab2081d8101b65d8067316b6b70b64a0d1"
-+dependencies = [
-+ "hybrid-array",
-+ "kem",
-+ "module-lattice",
-+ "rand_core 0.10.1",
-+ "sha3",
-+ "shake",
-+ "zeroize",
-+]
-+
-+[[package]]
-+name = "module-lattice"
-+version = "0.2.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c4a1e412c8ee83a1c678f427806219c49c96b2511b9f07497514f0e43fb26155"
-+dependencies = [
-+ "ctutils",
-+ "hybrid-array",
-+ "num-traits",
-+ "zeroize",
-+]
-+
- [[package]]
- name = "moka"
- version = "0.12.15"
-@@ -5157,6 +5245,28 @@ dependencies = [
-  "digest 0.11.2",
- ]
- 
-+[[package]]
-+name = "sha3"
-+version = "0.12.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759"
-+dependencies = [
-+ "digest 0.11.2",
-+ "keccak",
-+ "sponge-cursor",
-+]
-+
-+[[package]]
-+name = "shake"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
-
++[[profile.default.overrides]]
++filter = "binary(update_honours_opt_out)"
++test-group = "opt-out-nodes"
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+**File**: `crates/core/src/bin/commands/auto_update.rs` (modified, +503/-0)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- edition = "2024"
- rust-version = "1.95"
- publish = true
+@@ -182,6 +182,239 @@ pub(crate) const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
+ /// The install-failure lockout counter (#3934).
+ pub(crate) const UPDATE_FAILURES_FILE: &str = "update_failures";
+ 
++/// The record of which binaries' nodes were last started with auto-update
++/// disabled (#6664), in [`state_dir`]. `--disable-auto-update` reaches only
++/// `freenet network`; the `freenet update` every supervisor runs after the
++/// node exits never sees it, so this is how that run learns the operator
++/// opted out.
++///
++/// It holds a SET of binaries, so two installations sharing a state directory
++/// keep separate opt-outs. Its lifecycle, from `freenet_main` and
++/// `run_network` in `bin/freenet.rs`:
++///
++/// - **Removed early.** Before argument parsing, any start of a node (`network`,
++///   `local`, or no subcommand) whose arguments do not contain
++///   `--disable-auto-update` removes this binary's entry. A start that then
++///   fails, even one clap rejects, can never leave a stale opt-out behind.
++///   Two starts are not recognised this early (a macOS app launch, which
++///   Finder gives its own arguments, and a flag value that spells a
++///   subcommand); their node reconciles late like every node, so one of them
++///   that fails before holding its port leaves the entry in place.
++/// - **Written late.** Only once a network node has bound its client API port,
++///   so a second start that loses to a running node (exit 43) never writes.
++///   Written when auto-update is disabled for the node
++///   (`auto_update_is_disabled`: the flag or a dirty build), removed otherwise.
++///
++/// Readers honour it only for their own binary. Anything else, including an
++/// absent, unreadable or corrupt record, means NOT opted out: this record can
++/// only ever hold an update back, so every doubt resolves towards updating.
++/// To clear a stale one by hand, delete the file.
++pub(crate) const AUTO_UPDATE_OPT_OUT_FILE: &str = "auto_update_opt_out.json";
++
++#[derive(Default, serde::Serialize, serde::Deserialize)]
++struct AutoUpdateOptOut {
++    /// The binaries opted out, each canonicalised.
++    exes: Vec<PathBuf>,
++}
++
++/// `exe` canonicalised, or as given when that fails (a deleted or moved
++/// binary): the comparison then falls back to the literal path.
++fn canonical_exe(exe: &std::path::Path) -> PathBuf {
++    fs::canonicalize(exe).unwrap_or_else(|_| exe.to_path_buf())
++}
++
++/// The record in `dir`: `None` when there is none, `Some(Err)` when there is
++/// one that cannot be read or parsed.
++fn read_opt_out_at(dir: &std::path::Path) -> Option<Result<AutoUpdateOptOut>> {
++    let raw = match fs::read(dir.join(AUTO_UPDATE_OPT_OUT_FILE)) {
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return None,
++        Err(e) => return Some(Err(e.into())),
++        Ok(raw) => raw,
++    };
++    Some(serde_json::from_slice(&raw).map_err(Into::into))
++}
++
++/// Whether the node running as `exe` last started with auto-update disabled,
++/// per the record in `dir`. False unless a well-formed record lists `exe`.
++pub(crate) fn auto_update_opted_out_at(dir: &std::path::Path, exe: &std::path::Path) -> bool {
++    let Some(Ok(record)) = read_opt_out_at(dir) else {
++        return false;
++    };
++    let exe = canonical_exe(exe);
++    record
++        .exes
++        .iter()
++        .any(|listed| !listed.as_os_str().is_empty() && canonical_exe(listed) == exe)
++}
++
++/// Whether this binary's node last started with auto-update disabled. False
++/// when there is no state directory or the running binary cannot be found.
++pub(crate) fn auto_update_opted_out() -> bool {
++    match (state_dir(), std::env::current_exe()) {
++        (Some(dir), Ok(exe)) => auto_update_opted_out_at(&dir, &exe),
++        _ => false,
++    }
++}
++
++/// Add `exe` to the record in `dir` when `disabled`, otherwise take it out,
++/// leaving other binaries' entries alone. A record that cannot be read or
++/// parsed lists nothing anyone may rely on, so it is replaced (or, when
++/// removing, deleted). Run under the record lock, so two nodes starting at
++/// once cannot lose each other's entries.
++pub(crate) fn record_auto_update_opt_out_at(
++    dir: &std::path::Path,
++    exe: &std::path::Path,
++    disabled: bool,
++) -> Result<()> {
++    // Clearing a record that is not there is the common case (every flagless
++    // start, before argument parsing), so it touches no lock and creates no
++    // directory. Anything at the path, even a dangling link or a directory,
++    // goes through the locked removal below.
++    if !disabled
++        && matches!(
++            fs::symlink_metadata(dir.join(AUTO_UPDATE_OPT_OUT_FILE)),
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound
++        )
++    {
++        return Ok(());
++    }
++    super::rollback::with_record_lock(dir, || {
++        let path = dir.join(AUTO_UPDATE_OPT_OUT_FILE);
++        let exe = canonical_exe(exe);
++        let mut record = match read_opt_out_at(dir) {
++            None
 ```
 
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +17/-6)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.333"
-+version = "0.3.334"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.171/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.172/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
+@@ -317,7 +317,8 @@ fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
+ /// [`atomic_write`] for the records in [`RECORD_FILES`]: the update records
+ /// (#5799), which the node, the updater and a tray "Check for Updates" can
+ /// write at once, and the #3934 lockout files (`UPDATE_FAILURES_FILE`,
+-/// `LOCKOUT_RETRY_FILE`) written from `auto_update` (#5763). Each write uses
++/// `LOCKOUT_RETRY_FILE`) written from `auto_update` (#5763), and the
++/// auto-update opt-out record (#6664). Each write uses
+ /// its own temporary name, so one never renames another's half-written bytes
+ /// into place. The crash-loop rollback files keep [`atomic_write`]'s fixed
+ /// name, which their writers never share.
+@@ -408,13 +409,15 @@ fn atomic_write_record_with(
  
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.171/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.172/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
+ /// Every file [`atomic_write_record`] writes in the state directory. Only
+ /// their temporaries are swept; `record_writes_name_only_swept_files` keeps
+-/// this list complete. The last two are the #3934 lockout files, written from
+-/// `auto_update` (#5763).
+-const RECORD_FILES: [&str; 4] = [
++/// this list complete. Two are the #3934 lockout files, written from
++/// `auto_update` (#5763), and the last is the auto-update opt-out record
++/// written by `freenet network` (#6664).
++const RECORD_FILES: [&str; 5] = [
+     UPDATE_COOLDOWN_FILE,
+     DOWNLOAD_BUDGET_FILE,
+     super::auto_update::UPDATE_FAILURES_FILE,
+     super::auto_update::LOCKOUT_RETRY_FILE,
++    super::auto_update::AUTO_UPDATE_OPT_OUT_FILE,
+ ];
+ /// How old a temporary must be before the sweep removes it: far longer than
+ /// any write takes, so a write in progress in another process is never hit.
+@@ -1344,7 +1347,7 @@ const RECORD_LOCK_WAIT: std::time::Duration = std::time::Duration::from_millis(1
+ /// [`RECORD_LOCK_FILE`]. Unlocked, concurrent writers lose each other's
+ /// increments. Fails open: if the lock cannot be taken within
+ /// [`RECORD_LOCK_WAIT`], or at all, `f` runs anyway.
+-fn with_record_lock<T>(dir: &Path, f: impl FnOnce() -> T) -> T {
++pub(crate) fn with_record_lock<T>(dir: &Path, f: impl FnOnce() -> T) -> T {
+     // Serialises this process's writers, which a record lock cannot, and
+     // keeps at most one descriptor of the lock file open here: closing a
+     // second one would release the lock.
+@@ -4121,14 +4124,22 @@ pub(crate) mod tests {
+             .collect();
+         let mut au_records = files_written_by(&au_production, concat!("atomic_write", "_record"));
+         au_records.sort();
+-        assert_eq!(au_records, ["LOCKOUT_RETRY_FILE", "UPDATE_FAILURES_FILE"]);
++        assert_eq!(
++            au_records,
++            [
++                "AUTO_UPDATE_OPT_OUT_FILE",
++                "LOCKOUT_RETRY_FILE",
++                "UPDATE_FAILURES_FILE"
++            ]
++        );
+         assert_eq!(
+             RECORD_FILES,
+             [
+                 UPDATE_COOLDOWN_FILE,
+                 DOWNLOAD_BUDGET_FILE,
+                 super::super::auto_update::UPDATE_FAILURES_FILE,
+                 super::super::auto_update::LOCKOUT_RETRY_FILE,
++                super::super::auto_update::AUTO_UPDATE_OPT_OUT_FILE,
+             ]
+         );
+         let mut rollback_files = written(concat!("atomic", "_write"));
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +105/-0)
+```diff
+@@ -356,6 +356,15 @@ fn budget_limits(force: bool, supervised: bool) -> bool {
+     supervised && !force
+ }
  
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
++/// Whether this run must install nothing because the operator opted out of
++/// auto-update (#6664). Only a run a supervisor started after the node stopped
++/// (it passes the node's stop status, even empty) is refused: an operator's
++/// own `freenet update`, the tray's "Check for Updates" and `--force` always
++/// proceed. `opted_out` is read only for a run that could be refused.
++fn opt_out_refuses(force: bool, supervised: bool, opted_out: impl FnOnce() -> bool) -> bool {
++    supervised && !force && opted_out()
++}
++
+ /// Hold `version` without counting a failure because the node's download
+ /// budget is spent (#5799), say so even under `--quiet`, and exit as "already
+ /// up to date": the supervisor restarts the current binary, whose triggers
+@@ -647,6 +656,36 @@ impl UpdateCommand {
+             }
+         }
  
- # internal
--freenet = { path = "../core", version = "0.2.171", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.172", features = ["testing"] }
- freenet-stdlib = { workspace = true }
++        // #6664: a node started with `--disable-auto-update` must not be
++        // updated by the run its supervisor starts after it exits. Checked
++        // AFTER the crash-loop rollback above on purpose: restoring the
++        // previous binary is not an update, and it protects the node. Exits
++        // before any network call or state write, as "already up to date",
++        // which every supervisor already treats as nothing to do.
++        if opt_out_refuses(
++            self.force,
++            rollback::post_stop_status_present(),
++            super::auto_update::auto_update_opted_out,
++        ) {
++            // The node records the opt-out for the flag or a dirty build; this
++            // is the same binary, so its own build says which can apply.
++            let why = if env!("GIT_DIRTY").is_empty() {
++                "it was started with --disable-auto-update"
++            } else {
++                "it was started with --disable-auto-update or is a modified build"
++            };
++            stderr_line!(
++                "Freenet {current_version}: auto-update is disabled for this binary ({why}), \
++                 so the update run after the node stopped installs nothing. Run `freenet \
++                 update` yourself to update it (#6664)."
++            );
++            tracing::warn!(
++                version = current_version,
++                "Post-exit update skipped: auto-update is disabled on this node (#6664)"
++            );
++            std::process::exit(EXIT_CODE_ALREADY_UP_TO_DATE);
++        }
++
+         if !self.quiet {
+             println!("Current version: {}", current_version);
+             println!("Checking for updates...");
+@@ -6084,6 +6123,72 @@ done
+         assert!(meter < assets);
+     }
  
- [dev-dependencies]
++    /// #6664: only a run the supervisor started after the node stopped,
++    /// without `--force`, on an opted-out node, installs nothing. The opt-out
++    /// record is not even read for a manual or forced run.
++    #[test]
++    fn only_a_supervised_run_on_an_opted_out_node_is_refused() {
++        assert!(
++            opt_out_refuses(false, true, || true),
++            "supervised, opted out"
++        );
++        assert!(
++            !opt_out_refuses(false, true, || false),
++            "supervised, not opted out"
++        );
++        for (force, supervised, case) in [
++            (false, false, "manual or tray"),
++            (true, true, "--force under a supervisor"),
++            (true, false, "manual --force"),
++        ] {
++            assert!(
++                !opt_out_refuses(force, supervised, || panic!("{case}: record read")),
++                "{case}"
++            );
++        }
++    }
++
++    /// #6664: the opt-out check sits after the crash-loop rollback (which is
++    /// not an update and must still run) and before the first GitHub request.
++    #[test]
++    fn the_opt_out_check_follows_rollback_and_precedes_any_request() {
++        let src = include_str!("update.rs").replace("\r\n", "\n");
++        let production = src
++            .split_once(concat!("#[cfg(test)]\n", "mod tests {"))
++            .expect("test module")
++            .0;
++        let at = production
++            .find("\n    async fn run_async(")
++            .expect("run_async");
++        let body = &production[at..];
++        let body = &body[..body.find("\n    }\n").expect("end of run_async")];
++        // Code lines only, so a commented-out call cannot satisfy the pin.
++        let code: String = body
++            .lines()
++            .filter(|l| !l.trim_start().starts_with("//"))
++            .collect::<Vec<_>>()
++            .join("\n");
++        let pos = |needle: &str| {
++            code.find(needle)
++                .unwrap_or_else(|| panic!("run_async no longer contains `{needle}`"))
++        };
++        let rollback = pos("rollback::handle_post_stop(&status, current_version)");
++        let check = pos("if opt_out_refuses(");
++        let probe = pos("probe_latest_tag(self.force");
++        assert!(
++            rollback < check,
++            "the o
+```
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +179/-0)
+```diff
+@@ -290,6 +290,29 @@ async fn run_network(config: Config) -> anyhow::Result<()> {
+         .await
+         .with_context(|| "failed to start HTTP/WebSocket client API")?;
+ 
++    // #6664: record for the `freenet update` a supervisor runs after this node
++    // exits whether auto-update is disabled here (the operator's flag or a
++    // dirty build), now that this node holds its client API port. Written no
++    // earlier: a second start that loses to a running node (exit 43) must not
++    // change the running node's record.
++    let recorded = commands::auto_update::record_auto_update_opt_out(auto_update_is_disabled(
++        build_info::GIT_DIRTY,
++        config.disable_auto_update,
++    ));
++    if recorded {
++        tracing::info!(
++            disable_auto_update = config.disable_auto_update,
++            dirty_build = !build_info::GIT_DIRTY.is_empty(),
++            "Auto-update opt-out record reconciled (#6664)"
++        );
++    } else {
++        tracing::warn!(
++            disable_auto_update = config.disable_auto_update,
++            dirty_build = !build_info::GIT_DIRTY.is_empty(),
++            "Auto-update opt-out record could not be updated; the reason is on stderr (#6664)"
++        );
++    }
++
+     // Register the freenet:// link handler for a managed install whose
+     // registration is missing or stale (#5726). This is how installs that
+     // predate the handler get it: the auto-updater replaces the binary but
+@@ -2284,6 +2307,21 @@ fn freenet_main() -> anyhow::Result<()> {
+     let argv: Vec<_> = std::env::args_os().collect();
+     let app_launch = cfg!(target_os = "macos") && commands::service::is_macos_app_launch(&argv);
+     let parser = <Cli as clap::CommandFactory>::command();
++    // #6664: a node start without `--disable-auto-update` clears this binary's
++    // auto-update opt-out record BEFORE parsing, so a start clap rejects (an
++    // argument only a newer release knows, exit 2) cannot leave the record in
++    // place for the post-exit `freenet update` to honour. The record is
++    // written only later, by a running node (`run_network`).
++    if !app_launch {
++        let subcommands: Vec<String> = parser
++            .get_subcommands()
++            .flat_map(|c| std::iter::once(c.get_name()).chain(c.get_all_aliases()))
++            .map(str::to_string)
++            .collect();
++        if commands::auto_update::is_node_start_without_opt_out(&argv, &subcommands) {
++            commands::auto_update::record_auto_update_opt_out(false);
++        }
++    }
+     let matches = if app_launch {
+         parser.get_matches_from(argv.iter().take(1))
+     } else {
+@@ -3165,6 +3203,147 @@ mod tests {
+         assert!(auto_update_is_disabled("src/main.rs", true));
+     }
+ 
++    /// The production half of this file, code lines only, so a commented-out
++    /// call cannot satisfy a pin (#6664).
++    fn production_code() -> String {
++        let src = include_str!("freenet.rs").replace("\r\n", "\n");
++        src.split_once(concat!("#[cfg(test)]\n", "mod tests {"))
++            .expect("test module")
++            .0
++            .lines()
++            .filter(|l| !l.trim_start().starts_with("//"))
++            .collect::<Vec<_>>()
++            .join("\n")
++    }
++
++    /// The body of the top-level `fn` whose signature starts with `sig`.
++    fn top_level_body(code: &str, sig: &str) -> String {
++        let at = code
++            .find(&format!("\n{sig}"))
++            .unwrap_or_else(|| panic!("`{sig}` not found"));
++        let body = &code[at + 1..];
++        body[..body.find("\n}\n").expect("end of fn")].to_string()
++    }
++
++    /// #6664: a running node writes the auto-update opt-out record only after
++    /// it holds its client API port, so a second start that exits 43 never
++    /// changes it; and it bases the record on `auto_update_is_disabled`, so a
++    /// dirty build (which never self-updates) records it too.
++    #[test]
++    fn the_opt_out_record_is_written_by_the_node_once_it_holds_its_port() {
++        let code = production_code();
++        let run = top_level_body(&code, "async fn run_network(config: Config)");
++        let pos = |needle: &str| {
++            run.find(needle)
++                .unwrap_or_else(|| panic!("run_network no longer contains `{needle}`"))
++        };
++        let existing = pos("check_for_existing_process(&config)?;");
++        let bound = pos("serve_client_api(config.ws_api.clone())");
++        let write =
++            pos("commands::auto_update::record_auto_update_opt_out(auto_update_is_disabled(");
++        assert!(
++            existing < bound && bound < write,
++            "the write must follow the port"
++        );
++        assert_eq!(
++            run.matches("record_auto_update_opt_out(").count(),
++            1,
++            "one write site in run_network"
++        );
++        let call = &run[write..write + run[write..].find(';').expect("end of call")];
++        let call: String = call.split_whitespace().collect();
++        assert!(
++
+```
+
+**File**: `crates/core/src/config.rs` (modified, +9/-0)
+```diff
+@@ -304,9 +304,18 @@ pub struct ConfigArgs {
+     /// spots the newer published release, exits with code 42 to request an
+     /// update, and is then either replaced by the stock release or left
+     /// restart-looping. Builds from a dirty working tree already skip the check.
++    ///
++    /// It also stops the `freenet update` that a service supervisor runs after
++    /// the node exits from installing anything. Running `freenet update`
++    /// yourself, or `freenet update --force`, still updates the node.
+     // Internal (#4690): dirty builds are exempt via `build_info::GIT_DIRTY`;
+     // this flag covers the clean-but-unofficial case `GIT_DIRTY` misses.
+     //
++    // A running node records it in the updater state directory
++    // (`auto_update::AUTO_UPDATE_OPT_OUT_FILE`, lifecycle documented there) so
++    // the post-exit `freenet update` can see it (#6664). That record is not
++    // the config file: this stays unpersisted.
++    //
+     // Deliberately a plain boolean flag with no `env` binding: a truthy env
+     // value is easy to leave set by accident, and silently disabling
+     // auto-update fleet-wide is the exact failure this must avoid. The one
+```
+
+**File**: `crates/core/tests/update_honours_opt_out.rs` (added, +764/-0)
+```diff
+@@ -0,0 +1,764 @@
++//! Guards for #6664: the `freenet update` a supervisor runs after the node
++//! exits must honour the operator's `--disable-auto-update`.
++//!
++//! The flag only reaches `freenet network`. Every supervisor (systemd
++//! `ExecStopPost`, the macOS launchd script, the nix wrapper, the in-process
++//! wrapper) then runs `freenet update` with `FREENET_POST_STOP_EXIT_CODE` set,
++//! and that process never saw the flag, so an opted-out node installed a newer
++//! release after any crash or update exit. A running node now records the
++//! opt-out in the updater state directory, and a supervisor-run update reads
++//! it. The record's lifecycle is documented on
++//! `auto_update::AUTO_UPDATE_OPT_OUT_FILE`.
++//!
++//! Everything here runs the real binary against a temporary `HOME`, OFFLINE:
++//! every proxy variable points at a closed local port (`OFFLINE_PROXY`), so a
++//! request that slips past the GitHub cooldown below fails at once instead of
++//! reaching GitHub, and can never download a release over the binary under
++//! test. Nodes run as isolated gateways with `--skip-load-from-network`.
++
++#![cfg(unix)]
++
++use std::net::{TcpListener, TcpStream};
++use std::path::{Path, PathBuf};
++use std::process::{Child, Command, ExitStatus, Output, Stdio};
++use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
++
++/// The binary Cargo built for this test run (see `update_command_is_not_mute.rs`
++/// for why this is not a hand-rolled `target/` lookup).
++const FREENET_BIN: &str = env!("CARGO_BIN_EXE_freenet");
++
++/// The record file, relative to the updater state directory.
++const MARKER: &str = "auto_update_opt_out.json";
++
++/// A proxy nothing listens on (the discard port), so any HTTP(S) request the
++/// binary makes fails locally. reqwest reads these variables by default.
++const OFFLINE_PROXY: &str = "http://127.0.0.1:9";
++
++/// The line a run prints when it gets as far as asking GitHub (the cooldown
++/// is armed, so it stops there). Used in BOTH directions and both matter:
++/// present proves a run went on to update, absent proves a refused run never
++/// got that far. Deleting either use leaves the other blind.
++const REACHED_GITHUB: &str = "Update check deferred";
++
++/// The line a supervised run prints when it refuses because of the opt-out.
++const REFUSED: &str = "auto-update is disabled";
++
++/// `EXIT_CODE_ALREADY_UP_TO_DATE`: what every supervisor already treats as
++/// "nothing to do". The cooldown deferral exits with it too, so the exit code
++/// alone never distinguishes refused from proceeded.
++const ALREADY_UP_TO_DATE: i32 = 2;
++
++/// What a node logs (INFO, to its log dir) right after its late write of the
++/// record. Waiting for it, rather than for the record to reach the expected
++/// state, is what lets a test see a WRONG late write: the record's final
++/// state is fixed by the time this line exists.
++const RECONCILED: &str = "Auto-update opt-out record reconciled";
++
++/// A node start that lost one of its ports to another process: the client
++/// API port taken before the existing-process check (which then exits 43) or
++/// either port taken before the node binds it.
++const ALREADY_RUNNING: i32 = 43;
++const ADDRESS_IN_USE: &str = "Address already in use";
++
++fn state_dir(home: &Path) -> PathBuf {
++    home.join(".local/state/freenet")
++}
++
++fn marker(home: &Path) -> PathBuf {
++    state_dir(home).join(MARKER)
++}
++
++/// Put the installer's GitHub cooldown in the near future so a run that reaches
++/// the tag probe defers without any HTTP.
++fn arm_github_cooldown(home: &Path) {
++    let dir = state_dir(home);
++    std::fs::create_dir_all(&dir).expect("create state dir");
++    let until = SystemTime::now()
++        .duration_since(UNIX_EPOCH)
++        .expect("clock after epoch")
++        .as_secs()
++        + 600;
++    std::fs::write(dir.join("github_ratelimit_cooldown"), until.to_string())
++        .expect("write cooldown");
++}
++
++fn this_binary() -> PathBuf {
++    std::fs::canonicalize(FREENET_BIN).expect("canonicalize the freenet binary")
++}
++
++/// Whether the binary under test is a dirty build, which records the opt-out
++/// even without the flag (it never self-updates either).
++fn binary_is_dirty() -> bool {
++    let out = Command::new(FREENET_BIN)
++        .arg("--version")
++        .output()
++        .expect("freenet --version");
++    let text = String::from_utf8_lossy(&out.stdout);
++    // `Freenet version: X (<commit><GIT_DIRTY>)`, where crates/core/build.rs
++    // sets GIT_DIRTY to exactly "-dirty" or "". The binary exposes no
++    // sturdier signal; if that output changes, this panics rather than
++    // silently picking the clean expectations.
++    assert!(
++        text.contains("Freenet version: ") && text.contains(')'),
++        "unexpected --version output: {text}"
++    );
++    text.contains("-dirty)")
++}
++
++fn write_marker(home: &Path, body: &str) {
++    std::fs::create_dir_all(state_dir(home)).expect("create state dir");
++    std::fs::write(marker(home), body).
 ```
 
 ---
 
-### Incident Patch 2: `8acd2766` (2026-12-05)
-**Commit Message**: fix(release): make the extracted freenet executable before running it (#6616)
+### Incident Patch 2: `d2b157ce` (2026-12-07)
+**Commit Message**: build: bump wasmtime to 48.0.11 (#6689)
 
-**File**: `.github/workflows/cross-compile.yml` (modified, +5/-0)
+**File**: `Cargo.lock` (modified, +52/-52)
 ```diff
-@@ -1010,6 +1010,10 @@ jobs:
-           ls -l "$DRAFT_DIR"
-           BIN_DIR="$(mktemp -d)"
-           tar -xzf freenet-x86_64-unknown-linux-musl.tar.gz -C "$BIN_DIR" freenet
-+          # The archive stores freenet as mode 0644 (the updater and install
-+          # scripts set the mode themselves), so it must be made executable
-+          # here. The 0.2.172 cut failed at this step with exit 126.
-+          chmod +x "$BIN_DIR/freenet"
-           "$BIN_DIR/freenet" verify-release "$DRAFT_DIR" --expect release
+@@ -1032,37 +1032,37 @@ dependencies = [
  
-       # #6564. The fleet updates FROM the previous release, so ITS verifier
-@@ -1055,6 +1059,7 @@ jobs:
-               || { echo "::error::could not download v$1's freenet-x86_64-unknown-linux-musl.tar.gz" >&2; return 1; }
-             tar -xzf "$d/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$d" freenet \
-               || { echo "::error::could not extract freenet from v$1's tarball" >&2; return 1; }
-+            chmod +x "$d/freenet"   # stored as 0644 in the archive; see the step above
-             echo "$d/freenet"
-           }
-           PREV_BIN=/nonexistent
+ [[package]]
+ name = "cranelift-assembler-x64"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
++checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+ ]
+ 
+ [[package]]
+ name = "cranelift-assembler-x64-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a8dbd10a21204ce6ae3786f8369860ec4e10a24913e987d5abe4c3cc0c7195d6"
++checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
+ dependencies = [
+  "cranelift-srcgen",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bforest"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4439be9aa2867bcef9effa83a265f550763a37b2cf4ad560c7bc41cbda947a48"
++checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
+ dependencies = [
+  "cranelift-entity",
+  "wasmtime-internal-core",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bitset"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9913a7776903ccf6a3172633f59a0d6da2b428ec631c4b999a4b7401efdca1a7"
++checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
+ dependencies = [
+  "serde",
+  "serde_derive",
+@@ -1071,9 +1071,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ffc88c2b684ca7df2ed79fa42b38a983e4d3632ee9d57bc2a389f69fc7ff9348"
++checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
+ dependencies = [
+  "bumpalo",
+  "cranelift-assembler-x64",
+@@ -1102,9 +1102,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "df667a6e48506af68c087cebee157bfe69e04d78df83e243025ce6473a538fcd"
++checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+  "cranelift-codegen-shared",
+@@ -1115,24 +1115,24 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-shared"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ed3fdd2cd7bcd83a9263a978ea1d66477742a1a92095fa08f8752cb9a79ece11"
++checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
+ 
+ [[package]]
+ name = "cranelift-control"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e1ecc088bd88f5a271f55b1544a8ec60b9d7373f61efe267d54bd2481adf5a3"
++checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
+ dependencies = [
+  "arbitrary",
+ ]
+ 
+ [[package]]
+ name = "cranelift-entity"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2e9e591820d13f0671f879602ff29b241ea8b1dd54a386acbcbf4c3787f41af0"
++checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
+ dependencies = [
+  "cranelift-bitset",
+  "serde",
+@@ -1142,9 +1142,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-frontend"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b00cf9b20096b09b3499d19f82cca658c13c6988ecbc54881caf12a2f01b2f8c"
++checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
+ dependencies = [
+  "cranelift-codegen",
+  "hashbrown 0.17.1",
+@@ -1155,15 +1155,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-isle"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c9fc3f2d35b0b5879107b4c83246e3dfb93bf678e0c68f74f7bd9b7001f7a06"
++checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
+ 
+ [[package]]
+ name = "cranelift-native"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3c41c07ce15db19296c5ee3bed3019ec95bf2d773fbb28e73bdcb7fbc6ef9196"
++checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
+ dependencies = [
+  "cranelift-codegen",
+  "libc",
+@@ -1172,9 +1172,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-srcgen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ed086d4ea76eb20e03b689abcc9a34bacaec54b1fc3e04269004acbed4587f0"
++checksum = "f3bf17ca9970796968718fdfc1285ac5ac21e2973e69a494ffb3ddac92263016"
+ 
+ [[package]]
+ name = "crc"
+@@ -5554,9 +5554,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "pull
 ```
 
-**File**: `scripts/release_publish_steps_test.sh` (modified, +56/-0)
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +52/-52)
 ```diff
-@@ -495,6 +495,62 @@ print("latest" in meta, "minor" in meta, names.index("Move the floating tags") >
- ' "$DOCKER_YML")" "False False True"
+@@ -844,37 +844,37 @@ dependencies = [
  
- echo
-+# --- cross-compile.yml: the draft-verify step runs the binary it extracts ------
-+#
-+# Release archives store freenet as mode 0644 (the updater and the install
-+# scripts set the mode themselves). This step extracted it and ran it at once,
-+# so the 0.2.172 cut failed here with exit 126 before verifying anything. The
-+# stand-in binary below is packed exactly that way and records its argv, so the
-+# case fails if the step stops making it executable or stops running it.
-+VERIFY="$TEST_TMP/verify-draft"
-+if load_step "$CROSS_YML" attach-to-release "Verify the draft's signature set with this release's binary" "$VERIFY"; then
-+    mkdir -p "$VERIFY/pack"
-+    printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$*" > "%s"\necho "OK: stand-in verify"\n' \
-+        "$VERIFY/ran" > "$VERIFY/pack/freenet"
-+    chmod 0644 "$VERIFY/pack/freenet"
-+    tar -czf "$VERIFY/work/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$VERIFY/pack" freenet
-+    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env")
-+    check "Verify draft: runs the extracted 0644 binary (exit status)" "$rc" 0
-+    check "Verify draft: the binary was invoked as verify-release --expect release" \
-+        "$(sed -E 's#verify-release [^ ]+ #verify-release DIR #' "$VERIFY/ran" 2>/dev/null)" \
-+        "verify-release DIR --expect release"
-+fi
+ [[package]]
+ name = "cranelift-assembler-x64"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
++checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+ ]
+ 
+ [[package]]
+ name = "cranelift-assembler-x64-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a8dbd10a21204ce6ae3786f8369860ec4e10a24913e987d5abe4c3cc0c7195d6"
++checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
+ dependencies = [
+  "cranelift-srcgen",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bforest"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4439be9aa2867bcef9effa83a265f550763a37b2cf4ad560c7bc41cbda947a48"
++checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
+ dependencies = [
+  "cranelift-entity",
+  "wasmtime-internal-core",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bitset"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9913a7776903ccf6a3172633f59a0d6da2b428ec631c4b999a4b7401efdca1a7"
++checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
+ dependencies = [
+  "serde",
+  "serde_derive",
+@@ -883,9 +883,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ffc88c2b684ca7df2ed79fa42b38a983e4d3632ee9d57bc2a389f69fc7ff9348"
++checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
+ dependencies = [
+  "bumpalo",
+  "cranelift-assembler-x64",
+@@ -914,9 +914,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-meta"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "df667a6e48506af68c087cebee157bfe69e04d78df83e243025ce6473a538fcd"
++checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+  "cranelift-codegen-shared",
+@@ -927,24 +927,24 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-shared"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ed3fdd2cd7bcd83a9263a978ea1d66477742a1a92095fa08f8752cb9a79ece11"
++checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
+ 
+ [[package]]
+ name = "cranelift-control"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e1ecc088bd88f5a271f55b1544a8ec60b9d7373f61efe267d54bd2481adf5a3"
++checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
+ dependencies = [
+  "arbitrary",
+ ]
+ 
+ [[package]]
+ name = "cranelift-entity"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2e9e591820d13f0671f879602ff29b241ea8b1dd54a386acbcbf4c3787f41af0"
++checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
+ dependencies = [
+  "cranelift-bitset",
+  "serde",
+@@ -954,9 +954,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-frontend"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b00cf9b20096b09b3499d19f82cca658c13c6988ecbc54881caf12a2f01b2f8c"
++checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
+ dependencies = [
+  "cranelift-codegen",
+  "hashbrown 0.17.0",
+@@ -967,15 +967,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-isle"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c9fc3f2d35b0b5879107b4c83246e3dfb93bf678e0c68f74f7bd9b7001f7a06"
++checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
+ 
+ [[package]]
+ name = "cranelift-native"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3c41c07ce15db19296c5ee3bed3019ec95bf2d773fbb28e73bdcb7fbc6ef9196"
++checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
+ dependencies = [
+  "cranelift-codegen",
+  "libc",
+@@ -984,9 +984,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-srcgen"
+-version = "0.135.10"
++version = "0.135.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ed086d4ea76eb20e03b689abcc9a34bacaec54b1fc3e04269004acbed4587f0"
++checksum = "f3bf17ca9970796968718fdfc1285ac5ac21e2973e69a494ffb3ddac92263016"
+ 
+ [[package]]
+ name = "crc32fast"
+@@ -4437,9 +4437,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "pulley-inter
+```
+
+---
+
+### Incident Patch 3: `d76495a7` (2026-12-07)
+**Commit Message**: fix: remove ring entries that have no transport through the full prune path (#6666) (#6680)
+
+**File**: `.claude/rules/ring.md` (modified, +1/-0)
+```diff
+@@ -633,6 +633,7 @@ CORRECT:
+ 
+ **Audit targets:**
+ - All `prune_connection` / `drop_connection` call sites — verify all related maps are cleaned up
++- `remove_ghost`, `release_failed_dial` and `replace_ring_entry_at` (`p2p_protoc/ghost_sweep.rs`, #6666) — the paths that remove a ring entry with no transport (`replace_ring_entry_at` calls `prune_ghost` directly and skips the `GhostBlocker` checks by design: the arriving connection owns the address): verify they still go through `Ring::prune_connection` plus the caller-side cleanup (orphaned transactions, unready broadcast, peer-state forget), act on the exact address only, and that every `GhostBlocker` still ends on its own
+ - All `retain()` / sweep loops: verify exemption conditions are bounded (TTL, absolute age, or a lifecycle event)
+ - `ConnectionManager` fields — verify each map has a documented cleanup owner
+ 
+```
+
+**File**: `crates/core/src/lib.rs` (modified, +5/-0)
+```diff
+@@ -372,6 +372,11 @@ pub mod dev_tool {
+     #[cfg(any(test, feature = "testing"))]
+     pub use crate::operations::relay_admission::put_underconnected_forward_total_this_thread;
+ 
++    // Test hook: ring entries with no transport removed (#6666), counted on
++    // the calling thread.
++    #[cfg(any(test, feature = "testing"))]
++    pub use crate::node::{GhostRemovalTotals, ghost_ring_entries_removed_this_thread};
 +
-+# Every place cross-compile.yml extracts freenet from a release archive must, as
-+# its next command (continuation lines and comments skipped), make THAT file executable: `chmod +x "<the -C dir>/freenet"`
-+# alone on its line (a chmod of another path, a commented-out one, or one
-+# followed by `&& chmod -x` does not count). Any `tar` spelling that extracts
-+# the musl archive is a site. The draft-verify step is also run for real above;
-+# this is what covers the previous-release gate's fetch() and the pre-flight
-+# canary, which the harness cannot run.
-+exec_bit_report=$(python3 - "$CROSS_YML" <<'PY'
-+import re, sys
-+lines = open(sys.argv[1]).read().split("\n")
-+tar = re.compile(r'^\s*tar\s+-?[a-z]*x[a-z]*f\s+"?[^"\s]*freenet-x86_64-unknown-linux-musl\.tar\.gz"?\s+-C\s+"?([^"\s]+)"?')
-+sites = bad = 0
-+for i, line in enumerate(lines):
-+    m = tar.match(line)
-+    if not m:
-+        continue
-+    sites += 1
-+    want = re.compile(r'^\s*chmod \+x "?' + re.escape(m.group(1)) + r'/freenet"?\s*(#.*)?$')
-+    j = i + 1
-+    # Skip the extraction's own continuation lines, then comment lines.
-+    while j < len(lines) and lines[j - 1].rstrip().endswith("\\"):
-+        j += 1
-+    while j < len(lines) and lines[j].lstrip().startswith("#"):
-+        j += 1
-+    if not (j < len(lines) and want.match(lines[j])):
-+        bad += 1
-+        print(f"line {i + 1}: no chmod +x {m.group(1)}/freenet as the next command", file=sys.stderr)
-+print(f"{sites} {bad}")
-+PY
-+)
-+check "every freenet extraction in cross-compile.yml is made executable as its next command (sites unchecked)" \
-+    "${exec_bit_report#* }" 0
-+check "cross-compile.yml extracts freenet at 3 sites (draft verify, previous-release gate, canary)" \
-+    "${exec_bit_report% *}" 3
+     // Test hook: connection identity decisions since process start, by kind
+     // (labels as in the `conn_identity_*` telemetry). Never reset.
+     #[cfg(any(test, feature = "testing"))]
+```
+
+**File**: `crates/core/src/node.rs` (modified, +6/-0)
+```diff
+@@ -115,6 +115,12 @@ pub(crate) use op_state_manager::{
+ };
+ 
+ mod network_bridge;
++// Ghost ring-entry removals (#6666), for the router snapshot and tests.
++#[cfg(any(test, feature = "testing"))]
++pub use network_bridge::p2p_protoc::GhostRemovalTotals;
++pub(crate) use network_bridge::p2p_protoc::ghost_removal_totals;
++#[cfg(any(test, feature = "testing"))]
++pub use network_bridge::p2p_protoc::ghost_ring_entries_removed_this_thread;
+ 
+ /// Where an applied contract update came from (#5062). Re-exported because
+ /// `operations::update` has to name it to declare its provenance, and
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +44/-2)
+```diff
+@@ -55,6 +55,12 @@ mod broadcast_coalescer;
+ mod connection_lifecycle;
+ mod connection_map;
+ mod dispatch;
++mod ghost_sweep;
++#[cfg(any(test, feature = "testing"))]
++pub use ghost_sweep::GhostRemovalTotals;
++pub(crate) use ghost_sweep::ghost_removal_totals;
++#[cfg(any(test, feature = "testing"))]
++pub use ghost_sweep::ghost_ring_entries_removed_this_thread;
+ mod hosting_coalescer;
+ mod identity;
+ #[cfg(all(test, not(feature = "simulation_tests")))]
+@@ -826,6 +832,9 @@ pub(in crate::node) struct P2pConnManager {
+     /// Native connections kept beside a UDP entry until they carry a frame
+     /// from the peer (see [`HeldNative`]). Keyed by the entry's address.
+     held_native: HashMap<SocketAddr, HeldNative>,
++    /// Ring entries with no transport, and the UDP fallbacks owed to them
++    /// (`ghost_sweep`, #6666).
++    ghost_sweep: ghost_sweep::GhostSweep,
+     conn_event_tx: Option<Sender<ConnEvent>>,
+     key_pair: TransportKeypair,
+     listening_ip: IpAddr,
+@@ -1692,6 +1701,7 @@ impl P2pConnManager {
+             connections,
+             addr_by_pub_key: identity::KeyIndex::default(),
+             held_native: HashMap::new(),
++            ghost_sweep: ghost_sweep::GhostSweep::default(),
+             conn_event_tx: None,
+             key_pair,
+             listening_ip: listener_ip,
+@@ -1893,6 +1903,7 @@ impl P2pConnManager {
+             connections,
+             addr_by_pub_key,
+             held_native,
++            ghost_sweep,
+             conn_event_tx: _,
+             key_pair,
+             listening_ip,
+@@ -2000,6 +2011,7 @@ impl P2pConnManager {
+             connections,
+             addr_by_pub_key,
+             held_native,
++            ghost_sweep,
+             conn_event_tx: Some(conn_event_tx.clone()),
+             key_pair,
+             listening_ip,
+@@ -2241,6 +2253,13 @@ impl P2pConnManager {
+                 }
+                 zombie_sweep_state.report(Instant::now());
+ 
++                // Ring entries with no transport (see `ghost_sweep`, #6666).
++                // Inline on this task, which owns the dial state it reads.
++                // Timed at the tick, not after the zombie sweep's awaits, so
++                // two sweeps are a full tick apart.
++                ctx.sweep_ghost_ring_entries(&mut state, last_stats_log)
++                    .await;
 +
- if [[ "$FAILURES" -ne 0 ]]; then
-     echo "FAILED: $FAILURES check(s)" >&2
-     exit 1
+                 // Periodic cleanup of pending_op_results: remove entries where the
+                 // receiver has been dropped (closed sender). This is a safety net for
+                 // transactions that complete without emitting TransactionCompleted/TimedOut
+@@ -8684,6 +8703,7 @@ pub(crate) mod tests {
+             include_str!("p2p_protoc/broadcast.rs"),
+             include_str!("p2p_protoc/dispatch.rs"),
+             include_str!("p2p_protoc/connection_lifecycle.rs"),
++            include_str!("p2p_protoc/ghost_sweep.rs"),
+         ]
+         .join("\n")
+     }
+@@ -8899,11 +8919,33 @@ pub(crate) mod tests {
+         let [branch] = ordinary[..] else {
+             panic!("exactly one site fails awaiting callbacks via fail_awaiting_connection()");
+         };
++        // The slot is released through `release_failed_dial`, which prunes the
++        // in-transit connection when the address has no ring entry and, for a
++        // ring entry with no transport (#6666), releases only the reservation
++        // and leaves the entry to the ghost sweep.
+         assert!(
+-            branch.contains("prune_in_transit_connection(peer_addr)"),
+-            "#4145 SITE 6: the connect-command-drop branch must prune the in-transit \
++            branch.contains("self.release_failed_dial(peer_addr,"),
++            "#4145 SITE 6: the connect-command-drop branch must release the in-transit \
+              connection slot so the dropped attempt does not leak a reservation."
+         );
++        const GHOST: &str = include_str!("p2p_protoc/ghost_sweep.rs");
++        let release = GHOST
++            .split_once("pub(super) fn release_failed_dial(")
++            .expect("release_failed_dial")
++            .1;
++        let release = &release[..release
++            .find("\n    }\n")
++            .expect("end of release_failed_dial")];
++        let prune = release
++            .find("cm.prune_in_transit_connection(addr);")
++            .expect("release_failed_dial prunes an address with no ring entry");
++        let reserve = release
++            .find("cm.release_pending_reservation(addr);")
++            .expect("release_failed_dial releases a ghost's reservation");
++        assert!(
++            release[..prune].contains("if !cm.is_in_ring(addr)") && prune < reserve,
++            "the bare in-transit prune is reached only for an address with no ring entry"
++        );
+         // Must NOT record backoff on this local-contention path.
+         assert!(
+             !branch.contains("record_failure"),
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +65/-17)
+```diff
+@@ -702,6 +702,11 @@ impl P2pConnManager {
+             // farther non-lattice link next tick. See
+             // connection_manager.rs::{admits_lattice_edge_over_cap, LATTICE_OVERMAX_SLACK}.
+             let current = connection_manager.connection_count();
++            // Not exempt for an address the ring holds, though its ring entry
++            // can be a ghost that predates this unidentified inbound
++            // transport: the sweep leaves an entry with a transport alone,
++            // and only `handle_successful_connection` replaces it (#6666;
++            // this path does not, see #6686).
+             if connection_manager.refuses_connection_at_cap(loc) {
+                 tracing::warn!(
+                     tx = ?tx,
+@@ -1124,7 +1129,13 @@ impl P2pConnManager {
+             let connection_manager = &self.bridge.op_manager.ring.connection_manager;
+             let current = connection_manager.connection_count();
+             let loc = Location::from_address(&peer_addr);
+-            if connection_manager.refuses_connection_at_cap(loc) {
++            // An address the ring holds is exempt: with no transport here
++            // (the existing-connection branch above returned otherwise), its
++            // entry is a ghost, and a connection here is promoted in that
++            // entry's place, so the dial adds no slot (#6666).
++            let ghost_here = connection_manager.is_in_ring(peer_addr);
++            debug_assert!(!ghost_here || !self.connections.contains_key(&peer_addr));
++            if !ghost_here && connection_manager.refuses_connection_at_cap(loc) {
+                 tracing::info!(
+                     tx = %tx,
+                     remote = %peer_addr,
+@@ -1289,12 +1300,10 @@ impl P2pConnManager {
+             // Prune the phantom in-transit reservation (connection-manager side
+             // effect; needs the live ring). We intentionally do NOT record peer
+             // backoff: this is LOCAL channel contention, not a remote connection
+-            // failure — backoff would wrongly delay a legitimate retry.
+-            self.bridge
+-                .op_manager
+-                .ring
+-                .connection_manager
+-                .prune_in_transit_connection(peer_addr);
++            // failure — backoff would wrongly delay a legitimate retry. A
++            // ghost is left to the ghost sweep (#6666); no dial ran, so no
++            // fallback is owed.
++            self.release_failed_dial(peer_addr, false, tokio::time::Instant::now());
+             // Fail/clear the awaiting-connection state (callbacks + tx maps).
+             state.native_pending.remove(&peer_addr);
+             fail_awaiting_connection(state, peer_addr, tx, transient).await;
+@@ -1796,8 +1805,10 @@ impl P2pConnManager {
+                 //   the last dial, so its requesters take the ordinary failure
+                 //   path below (in-transit release, failed address,
+                 //   diagnostics, backoff).
++                let mut beside_udp_failed = false;
+                 if !native {
+                     if let Some(beside) = state.udp_beside_native.remove(&peer_addr) {
++                        beside_udp_failed = true;
+                         let connected = self.connections.contains_key(&peer_addr);
+                         let native_pending = state.native_pending.contains(&peer_addr);
+                         tracing::info!(
+@@ -1869,6 +1880,8 @@ impl P2pConnManager {
+                 let transport_live = self.connections.contains_key(&peer_addr);
+                 debug_assert!(!(native && transport_live));
+ 
++                let failed_at = tokio::time::Instant::now();
++                let mut ghost = false;
+                 if transport_live {
+                     self.bridge
+                         .op_manager
+@@ -1877,12 +1890,28 @@ impl P2pConnManager {
+                         .release_pending_reservation(peer_addr);
+                 } else if !(native && state.udp_beside_native.contains_key(&peer_addr)) {
+                     // A UDP dial beside this native one still holds the
+-                    // in-transit slot; it releases it when it ends.
+-                    self.bridge
+-                        .op_manager
+-                        .ring
+-                        .connection_manager
+-                        .prune_in_transit_connection(peer_addr);
++                    // in-transit slot; it releases it when it ends. A ring
++                    // entry here with no transport (a ghost) is not dropped
++                    // with the bare in-transit prune, which skips the
++                    // disconnect cleanup: see `release_failed_dial` (#6666).
++                    if !native && !beside_udp_failed {
++                        // A UDP dial that was not the one beside a native
++                        // dial: the owed fallback (if any) has now run.
++                        self.ghost_sweep.fallback_ran(peer_addr);
++                    }
++                    ghost = s
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +1187/-1)
+```diff
+@@ -159,6 +159,26 @@ impl Harness {
+         id: &str,
+         adjust: impl FnOnce(&mut crate::node::NodeConfig),
+         ring_is_gateway: bool,
++    ) -> Self {
++        Self::build_with_register(
++            id,
++            adjust,
++            ring_is_gateway,
++            crate::tracing::DynamicRegister::new(vec![]),
++        )
++        .await
++    }
++
++    /// As [`Self::new`], with the ring's events going to `register`.
++    async fn with_register(id: &str, register: crate::tracing::DynamicRegister) -> Self {
++        Self::build_with_register(id, |_| {}, true, register).await
++    }
++
++    async fn build_with_register(
++        id: &str,
++        adjust: impl FnOnce(&mut crate::node::NodeConfig),
++        ring_is_gateway: bool,
++        register: crate::tracing::DynamicRegister,
+     ) -> Self {
+         let config_args = crate::config::ConfigArgs {
+             id: Some(id.to_string()),
+@@ -186,7 +206,7 @@ impl Harness {
+                 notification_tx,
+                 ops_ch_channel,
+                 &node_config,
+-                crate::tracing::DynamicRegister::new(vec![]),
++                register,
+                 connection_manager,
+                 result_router_tx,
+                 &task_monitor,
+@@ -8513,3 +8533,1169 @@ async fn removing_a_connection_forgets_its_remote_version() {
+         "an address with no entry is untouched"
+     );
+ }
++
++// ---- Ring entries with no transport ("ghosts", #6666) ----
++
++/// The ring's disconnect events, as `(peer address, reason)`.
++#[derive(Clone, Default)]
++struct DisconnectRecorder(Arc<std::sync::Mutex<Vec<(SocketAddr, String)>>>);
++
++impl DisconnectRecorder {
++    fn for_addr(&self, addr: SocketAddr) -> Vec<String> {
++        self.0
++            .lock()
++            .unwrap()
++            .iter()
++            .filter(|(a, _)| *a == addr)
++            .map(|(_, reason)| reason.clone())
++            .collect()
++    }
++}
++
++impl crate::tracing::NetEventRegister for DisconnectRecorder {
++    fn register_events<'a>(
++        &'a self,
++        events: Either<crate::tracing::NetEventLog<'a>, Vec<crate::tracing::NetEventLog<'a>>>,
++    ) -> futures::future::BoxFuture<'a, ()> {
++        let events = match events {
++            Either::Left(event) => vec![event],
++            Either::Right(events) => events,
++        };
++        for event in events {
++            if let crate::tracing::EventKind::Disconnected { from, reason, .. } = &event.kind {
++                self.0
++                    .lock()
++                    .unwrap()
++                    .push((from.socket_addr(), format!("{reason:?}")));
++            }
++        }
++        Box::pin(async {})
++    }
++
++    fn notify_of_time_out(
++        &mut self,
++        _tx: Transaction,
++        _op_type: &str,
++        _target_peer: Option<String>,
++    ) -> futures::future::BoxFuture<'_, ()> {
++        Box::pin(async {})
++    }
++
++    fn trait_clone(&self) -> Box<dyn crate::tracing::NetEventRegister> {
++        Box::new(self.clone())
++    }
++}
++
++/// A harness whose ring reports disconnects to the returned recorder, with
++/// its own address set (a disconnect event names this node).
++async fn ghost_harness(id: &str) -> (Harness, DisconnectRecorder) {
++    let recorder = DisconnectRecorder::default();
++    let h = Harness::with_register(
++        id,
++        crate::tracing::DynamicRegister::new(vec![Box::new(recorder.clone())]),
++    )
++    .await;
++    h.mgr
++        .bridge
++        .op_manager
++        .ring
++        .connection_manager
++        .set_own_addr_local_for_test("100.64.0.1:31337".parse().unwrap());
++    (h, recorder)
++}
++
++/// As [`ghost_harness`], with `adjust` applied to the node config and the
++/// ring a gateway's if `ring_is_gateway`.
++async fn ghost_harness_with(
++    id: &str,
++    adjust: impl FnOnce(&mut crate::node::NodeConfig),
++    ring_is_gateway: bool,
++) -> (Harness, DisconnectRecorder) {
++    let recorder = DisconnectRecorder::default();
++    let h = Harness::build_with_register(
++        id,
++        adjust,
++        ring_is_gateway,
++        crate::tracing::DynamicRegister::new(vec![Box::new(recorder.clone())]),
++    )
++    .await;
++    h.mgr
++        .bridge
++        .op_manager
++        .ring
++        .connection_manager
++        .set_own_addr_local_for_test("100.64.0.1:31337".parse().unwrap());
++    (h, recorder)
++}
++
++/// A ring entry at `addr` with no transport, as an upstream skew leaves one.
++fn add_ghost(h: &Harness, addr: SocketAddr) -> TransportPublicKey {
++    let peer = key();
++    let cm = &h.mgr.bridge.op_manager.ring.connection_manager;
++    assert!(cm.add_connection(Location::from_address(&addr), addr, peer.clone(), false));
++    assert!(cm.is_in_ring(addr), "premise: in the ring");
++    assert!(
++        !h.mgr.connections.contains_key(&addr),
++        "premise: no transport"
++    );
++    peer
++}
++
++fn in_ring(h: &Harness, addr: SocketAddr) -> bool {
++    h.mgr
++        .bridge
++        .op_manager
++        .ring
++        .connection_manager
++        .
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/ghost_sweep.rs` (added, +572/-0)
+```diff
+@@ -0,0 +1,572 @@
++//! Ring entries with no transport ("ghosts") for [`P2pConnManager`] (#6666).
++//!
++//! A ghost is an established ring entry (`connections_by_location`) whose
++//! exact address has no entry in [`P2pConnManager::connections`]. It cannot
++//! carry traffic: a message routed to it goes into a lazy dial
++//! (`RingPeerNoTransport`). Yet it holds a ring slot and counts toward
++//! `max_connections`, and at the cap that lazy dial is refused, so a ghost
++//! can outlive any amount of traffic to it. This is the reverse of the zombie
++//! sweep (`zombie_sweep`), which collects a transport with no ring entry.
++//!
++//! Every ghost is removed by [`P2pConnManager::remove_ghost`], which runs the
++//! same cleanup as a disconnect (`Ring::prune_connection`, orphaned
++//! transactions, the unready broadcast, the peer's state). Two callers:
++//!
++//! - the periodic sweep ([`P2pConnManager::sweep_ghost_ring_entries`]), on
++//!   the event loop's stats tick: it removes an entry seen as a ghost with
++//!   nothing blocking at two sweeps at least [`GHOST_CONFIRM_AFTER`] apart;
++//! - a UDP dial to a ghost that failed (`OutboundFailed`), which removes it
++//!   at once when nothing blocks it.
++//!
++//! A connection about to be promoted at an address the ring already holds
++//! replaces that entry first ([`P2pConnManager::replace_ring_entry_at`], in
++//! `handle_successful_connection`, before the cap check). The arriving
++//! transport is the only one at the address, so the entry there has no
++//! transport of its own. Under another key it is a ghost and goes through the
++//! full prune (cause [`GhostCause::Replaced`]) before the cap check, which
++//! then runs unexempted. Under the arriving key it is the same peer coming
++//! back: the promotion is a net-zero relocation, as `add_connection` treats
++//! it, so the cap check does not count it. The outbound
++//! pre-flight check does not count an address whose ring entry has no
++//! transport: a dial there can only be promoted through that replacement, so
++//! it adds no slot.
++//!
++//! A failed dial no longer removes a ghost with the bare in-transit prune
++//! (`ConnectionManager::prune_in_transit_connection`), which skipped all of
++//! that cleanup: see [`P2pConnManager::release_failed_dial`].
++//!
++//! Both callers run on the event loop task, which owns `connections` and the
++//! dial state and is the only task that adds ring entries. So nothing can
++//! dial or promote between [`P2pConnManager::ghost_blocker`] and the prune.
++//! Pending reservations are shared with other tasks and are re-read right
++//! before each prune.
++
++use super::*;
++use std::collections::BTreeSet;
++
++/// How long an entry must have been seen as an unblocked ghost, at two
++/// sweeps, before the sweep removes it. The sweep runs on the stats tick,
++/// which fires on the first event-loop iteration more than 30 s after the
++/// last one, so 30 s is the minimum gap between two sweeps and the gap
++/// between two sweeps already exceeds this.
++///
++/// It must exceed [`FALLBACK_OWED_FOR`]. Every dial or handshake that starts
++/// between the two sweeps leaves something the second one sees: still in
++/// flight, connected (a transport), failed natively (an owed fallback), or
++/// failed over UDP (the ghost was then removed by that failure).
++pub(super) const GHOST_CONFIRM_AFTER: Duration = Duration::from_secs(30);
++
++/// How long after a failed native dial its UDP fallback is still owed. The
++/// connect op starts that dial at `answered_at + NATIVE_FALLBACK_AFTER`, and
++/// `answered_at` comes before the native dial ended, so its `ConnectPeer` is
++/// issued within [`crate::transport::NATIVE_FALLBACK_AFTER`] of the failure;
++/// the extra hole-punch deadline is slack for it to reach the event loop.
++/// After that it is an in-flight dial, which blocks removal on its own.
++pub(super) const FALLBACK_OWED_FOR: Duration = Duration::from_secs(
++    crate::transport::NATIVE_FALLBACK_AFTER.as_secs()
++        + crate::transport::connection_handler::NAT_TRAVERSAL_DEADLINE.as_secs(),
++);
++
++const _: () = assert!(GHOST_CONFIRM_AFTER.as_secs() >= FALLBACK_OWED_FOR.as_secs());
++
++/// Most ghosts one sweep removes, so a burst cannot hold the event loop.
++/// The rest stay confirmed and are removed by the next sweep.
++pub(super) const MAX_GHOST_REMOVALS_PER_SWEEP: usize = 16;
++
++/// The reason recorded on the `disconnect` event of a removed ghost.
++pub(super) const GHOST_DISCONNECT_REASON: &str = "no_transport";
++
++/// Why a ring entry may not be removed as a ghost now. Every one ends on its
++/// own: a transport with that connection's close, a bound key when its
++/// connection is promoted into the ring or closed (an unpromoted connection is
++/// collected by the zombie sweep or the transient TTL), a dial with its
++/// deadline, a reservation with `PENDING_RESERVATION_TTL`, an owed fallback
++/// after [`FALLBACK_OWED_FOR`]. [`GhostBlocker::Preseeded`] is the exception:
++/// it exists only in simulation r
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/ghost_sweep/tests.rs` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
++use super::*;
++
++fn addr(s: &str) -> SocketAddr {
++    s.parse().unwrap()
++}
++
++#[test]
++fn a_ghost_is_due_only_at_a_second_sweep_after_the_wait() {
++    let t0 = Instant::now();
++    let a = addr("203.0.113.1:1");
++    let clean: BTreeSet<_> = [a].into();
++    let mut sweep = GhostSweep::default();
++    assert!(sweep.observe(&clean, t0).is_empty(), "first sighting");
++    assert!(
++        sweep
++            .observe(&clean, t0 + GHOST_CONFIRM_AFTER - Duration::from_secs(1))
++            .is_empty(),
++        "before the wait"
++    );
++    assert_eq!(sweep.observe(&clean, t0 + GHOST_CONFIRM_AFTER), vec![a]);
++}
++
++#[test]
++fn a_sweep_where_the_entry_is_not_clean_restarts_its_wait() {
++    let t0 = Instant::now();
++    let a = addr("203.0.113.1:2");
++    let clean: BTreeSet<_> = [a].into();
++    let mut sweep = GhostSweep::default();
++    sweep.observe(&clean, t0);
++    // Blocked (or back to normal) at the second sweep.
++    sweep.observe(&BTreeSet::new(), t0 + GHOST_CONFIRM_AFTER);
++    assert!(
++        sweep
++            .observe(&clean, t0 + GHOST_CONFIRM_AFTER * 2)
++            .is_empty(),
++        "the wait starts again"
++    );
++    assert_eq!(sweep.observe(&clean, t0 + GHOST_CONFIRM_AFTER * 3), vec![a]);
++}
++
++#[test]
++fn one_sweep_removes_a_bounded_number() {
++    let t0 = Instant::now();
++    let clean: BTreeSet<_> = (0..(MAX_GHOST_REMOVALS_PER_SWEEP as u16 + 5))
++        .map(|p| SocketAddr::new(IpAddr::V4(Ipv4Addr::new(203, 0, 113, 2)), 1000 + p))
++        .collect();
++    let mut sweep = GhostSweep::default();
++    sweep.observe(&clean, t0);
++    assert_eq!(
++        sweep.observe(&clean, t0 + GHOST_CONFIRM_AFTER).len(),
++        MAX_GHOST_REMOVALS_PER_SWEEP
++    );
++}
++
++#[test]
++fn an_owed_fallback_expires() {
++    let t0 = Instant::now();
++    let a = addr("203.0.113.1:3");
++    let mut sweep = GhostSweep::default();
++    sweep.owe_fallback(a, t0);
++    assert!(sweep.fallback_owed(a, t0 + FALLBACK_OWED_FOR - Duration::from_millis(1)));
++    assert!(!sweep.fallback_owed(a, t0 + FALLBACK_OWED_FOR));
++    sweep.observe(&BTreeSet::new(), t0 + FALLBACK_OWED_FOR);
++    assert!(
++        sweep.fallback_owed_until.is_empty(),
++        "expired entries dropped"
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6619** (2026-12-05): build: sync main to 0.2.172 after release (@sanity)
-- **PR #6616** (2026-12-05): fix(release): make the extracted freenet executable before running it (@sanity)
-- **PR #6613** (2026-12-04): fix(release): find the crate where cargo publish --dry-run writes it (@sanity)
-- **PR #6612** (2026-12-04): fix: end a stream that receives nothing while its QUIC path is throttled (@sanity)
-- **PR #6610** (2026-12-04): fix(release): keep the freenet crate under crates.io's 10 MiB upload limit (@sanity)
-- **PR #6609** (2026-12-04): feat(dashboard): apply the Freenet design language to the local peer dashboard (@sanity)
+- **PR #6689** (2026-12-07): build: bump wasmtime to 48.0.11 (@sanity)
+- **PR #6687** (2026-12-07): fix: share contract-loop time fairly between contracts in a tier (@sanity)
+- **PR #6684** (2026-12-07): test(egress_cap): bound the retransmit-share loop in the deferral test (@sanity)
+- **PR #6680** (2026-12-07): fix: remove ring entries that have no transport through the full prune path (#6666) (@sanity)
+- **PR #6678** (2026-12-07): fix(put): send large summary-first reconciles through the full-state driver (@sanity)
+- **PR #6676** (2026-12-07): fix: warn when gateways.toml is an empty list, and never write one (#5552) (@sanity)
 
 ---
 
@@ -2207,33 +3280,45 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: sync main to 0.2.172 after release
+## X. honour the auto-update opt-out in the post-exit update
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/deployment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e9a00d4`: build: sync main to 0.2.172 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a48bc5e`: honour the auto-update opt-out in the post-exit update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/deployment.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.334"
-version = "0.2.172"
+The flag reaches only `freenet network`, so the `freenet update` that every
+supervisor runs after the node exits learns it from a record in the updater
+state directory (`auto_update::AUTO_UPDATE_OPT_OUT_FILE`, #6664). It lists the
+binaries whose node runs with auto-update disabled (the flag or a dirty build).
+A node writes its entry only once it holds its client API port, and any
+flagless node start (`network`, `local`, bare `freenet`) removes it before
+argument parsing. Two starts are not recognised that early, a macOS app launch
+and a flag value that spells a subcommand (`--id update network`); for those
+the running node reconciles the entry once it holds its port, like every node
+does. That ordering matters in both directions: a start that loses to a
+running node (exit 43) must not write, and a start that clap rejects (exit 2)
+must still clear. Only a supervisor-run update without `--force`
+honours the record; an absent, unreadable or corrupt record means not opted
+out. To clear a stale one, delete the file.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.333"
-version = "0.2.171"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e9a00d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a48bc5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

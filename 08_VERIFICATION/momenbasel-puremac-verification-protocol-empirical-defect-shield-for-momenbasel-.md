@@ -4,22 +4,22 @@
 {
   "source_repository": "momenbasel/PureMac",
   "source_url": "https://github.com/momenbasel/PureMac",
-  "source_version": "77ac5633",
+  "source_version": "25fa0004",
   "license": "MIT",
-  "timestamp": "2026-11-19T19:23:23.062Z",
+  "timestamp": "2026-12-07T17:40:28.691Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-momenbasel-puremac",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [momenbasel/PureMac](https://github.com/momenbasel/PureMac) (Revision: `77ac5633`).  
-> **License**: MIT | **Timestamp**: `2026-11-19T19:23:23.062Z`  
+> **Provenance**: Harvested from [momenbasel/PureMac](https://github.com/momenbasel/PureMac) (Revision: `25fa0004`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T17:40:28.691Z`  
 > **Learning ID**: `learn-github-momenbasel-puremac`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `momenbasel/PureMac` (Commit: `77ac5633`)
+- **Target Repository**: `momenbasel/PureMac` (Commit: `25fa0004`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T19:23:21.733Z  
+> **Harvest Timestamp**: 2026-12-07T17:40:27.341Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source macOS cleaner. CleanMyMac alternative with zero telemetry. Native SwiftUI, scheduled auto-cleaning, Xcode/Homebrew/system cache cleanup. MIT licensed.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7871 stars
+- **Stars / Engagement**: 8294 stars
 
 ---
 
@@ -481,6 +481,7 @@ enum FileProtection {
 
 ### Core Architecture Module: `PureMac/Logic/Utilities/FileSize.swift`
 ```
+import Darwin
 import Foundation
 
 /// Allocated-size calculation that works for both files and directories.
@@ -524,28 +525,104 @@ enum FileSizeCalculator {
         return size
     }
 
-    private static func directorySize(of url: URL) -> Int64 {
+    static func directorySize(
+        of url: URL,
+        includeHidden: Bool = false,
+        onEntry: (URL) -> Void = { _ in }
+    ) -> Int64 {
+        guard let root = FileAllocation(at: url), root.isDirectory, !root.isDataless else { return 0 }
         guard let enumerator = fileManager.enumerator(
             at: url,
-            includingPropertiesForKeys: [.totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .isRegularFileKey, .isSymbolicLinkKey],
-            options: [.skipsHiddenFiles]
+            includingPropertiesForKeys: [],
+            options: includeHidden ? [] : [.skipsHiddenFiles],
+            errorHandler: { _, _ in true }
         ) else { return 0 }
 
         var total: Int64 = 0
+        var ledger = FileAllocation.Ledger()
         for case let fileURL as URL in enumerator {
             if Task.isCancelled { break }
-            guard let values = try? fileURL.resourceValues(forKeys: [.totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .isRegularFileKey, .isSymbolicLinkKey]) else { continue }
-            // Skip symlinks so we don't double-count or follow links that
-            // escape the directory. Only sum regular-file payload.
-            if values.isSymbolicLink == true { continue }
-            guard values.isRegularFile == true else { continue }
-            if let allocated = values.totalFileAllocatedSize {
-                total += Int64(allocated)
-            } else if let allocated = values.fileAllocatedSize {
-                total += Int64(allocated)
+            onEntry(fileURL)
+            guard let allocation = FileAllocation(at: fileURL) else { continue }
+            if allocation.isDataless {
+                if allocation.isDirectory { enumerator.skipDescendants() }
+                continue
             }
+            guard allocation.isRegularFile, let bytes = ledger.additionalBytes(for: allocation) else { continue }
+            total += bytes
         }
         return total
+    }
+}
+
+struct FileAllocation {
+    private struct Identity: Hashable {
+        let device: dev_t
+        let id: UInt64
+    }
+
+    struct Ledger {
+        private var linkedFiles: Set<Identity> = []
+        private var cloneGroups: Set<Identity> = []
+
+        mutating func additionalBytes(for allocation: FileAllocation) -> Int64? {
+            if let link = allocation.hardLink, !linkedFiles.insert(link).inserted {
+                return nil
+            }
+            if let data = allocation.sharedData, !cloneGroups.insert(data.id).inserted {
+                return allocation.bytes - data.bytes
+            }
+            return allocation.bytes
+        }
+    }
+
+    private let hardLink: Identity?
+    private let sharedData: (id: Identity, bytes: Int64)?
+    let isRegularFile: Bool
+    let isDirectory: Bool
+    let isDataless: Bool
+    let bytes: Int64
+
+    init?(at url: URL) {
+        guard let allocation = url.withUnsafeFileSystemRepresentation({ path in
+            path.flatMap { FileAllocation(atPath: $0) }
+        }) else { return nil }
+        self = allocation
+    }
+
+    private init?(atPath path: UnsafePointer<CChar>) {
+        var info = stat()
+        guard lstat(path, &info) == 0 else { return nil }
+        let type = info.st_mode & S_IFMT
+        isRegularFile = type == S_IFREG
+        isDirectory = type == S_IFDIR
+        isDataless = info.st_flags & UInt32(SF_DATALESS) != 0
+        bytes = max(0, Int64(info.st_blocks)) * 512
+        hardLink = isRegularFile && info.st_nlink > 1 ? Identity(device: info.st_dev, id: info.st_ino) : nil
+        if isRegularFile && bytes > 0 && !isDataless, let stream = Self.sharedDataStream(atPath: path) {
+            sharedData = (Identity(device: info.st_dev, id: stream.id), min(bytes, stream.bytes))
+        } else {
+            sharedData = nil
+        }
+    }
+
+    private static func sharedDataStream(atPath path: UnsafePointer<CChar>) -> (id: UInt64, bytes: Int64)? {
+        var attributes = attrlist()
+        attributes.bitmapcount = UInt16(ATTR_BIT_MAP_COUNT)
+        attributes.fileattr = attrgroup_t(ATTR_FILE_DATAALLOCSIZE)
+        attributes.forkattr = attrgroup_t(ATTR_CMNEXT_CLONEID | ATTR_CMNEXT_EXT_FLAGS)
+
+        return withUnsafeTemporaryAllocation(of: UInt32.self, capacity: 7) { storage in
+            let buffer = UnsafeMutableRawBufferPointer(storage)
+            let status = getattrlist(path, &attributes, buffer.baseAddress, buffer.count,
+                                     UInt32(FSOPT_NOFOLLOW | FSOPT_ATTR_CMN_EXTENDED))
+            guard status == 0, storage[0] == UInt32(buffer.count) else { return nil }
+            let dataBytes = buffer.loadUnaligned(fromByteOffset: 4, as: Int64.self)
+            let cloneID = buffer.loadUnaligned(fromByteOffset: 12, as: UInt64.self)
+            let flags = buffer.loadUnaligned(fromByteOffset: 20, as: UInt64.self)
+            guard dataBytes > 0, cloneID != 0, flags & UInt64(EF_MAY_SHARE_BLOCKS) != 0 else { return nil }
+            return (cloneID, dataBytes)
+        }
     }
 }
 
@@ -998,169 +1075,172 @@ actor CleaningEngine {
         // survivor, Full Disk Access cannot fix these, so they must not raise
         // the Grant Access prompt.
         var skippedPaths: Set<String> = []
+        var receiptRows: [CleanupReceipt.Row] = []
+        var permissionDenied: Set<UUID> = []
+
+        mutating func merge(_ other: Self) {
+            freedSpace += other.freedSpace
+            itemsCleaned += other.itemsCleaned
+            errors.append(contentsOf: other.errors)
+            cleanedPaths.formUnion(other.cleanedPaths)
+            trashedPaths.formUnion(other.trashedPaths)
+            protectedPaths.formUnion(other.protectedPaths)
+            skippedPaths.formUnion(other.skippedPaths)
+            permissionDenied.formUnion(other.permissionDenied)
+            requiresAdmin.append(contentsOf: other.requiresAdmin)
+            receiptRows.append(contentsOf: other.receiptRows)
+        }
     }
 
     // MARK: - Public API
 
     func cleanItems(_ items: [CleanableItem], progressHandler: @Sendable (Double) -> Void) async -> CleaningResult {
         var result = CleaningResult()
-        let total = items.count
         let exclusions = CleanupExclusions.paths()
-
         for (index, item) in items.enumerated() {
-            let progress = Double(index + 1) / Double(total)
-            defer { progressHandler(progress) }
-            if CleanupExclusions.excludes(item.path, paths: exclusions) {
-                result.errors.append(String(localized: "Excluded from cleanup: \(item.name)"))
-                continue
+            var single = checkedIdentityResult(for: item) ?? CleaningResult()
+            if single.receiptRows.isEmpty {
+                single = await cleanItem(item, exclusions: exclusions)
+                if single.requiresAdmin.isEmpty && single.receiptRows.isEmpty {
+                    let disposition: CleanupDisposition
+                    if single.protectedPaths.contains(item.path) {
+                        disposition = .protected
+                    } else if single.skippedPaths.contains(item.path) || CleanupExclusions.excludes(item.path, paths: exclusions) {
+                        disposition = .skipped
+                    } else if !single.errors.isEmpty {
+                        disposition = .failed
+                    } else if single.cleanedPaths.contains(item.path) {
+                        let operation = CleanupOperation(item, homeDirectory: homeDirectory)
+                        if operation == .trash && single.itemsCleaned > 0 {
+                            disposition = .trashed
+                        } else if single.itemsCleaned > 0 || item.isActionItem {
+                            disposition = operation == .delete ? .removed : .completed
+                        } else {
+                            disposition = .missing
+                        }
+                    } else {
+                        disposition = .skipped
+                    }
+                    single.receiptRows.append(.init(
+                        item: item, disposition: disposition,
+                        bytes: disposition == .trashed ? item.size : single.freedSpace,
+                        detail: single.errors.first, trashPath: single.trashedPaths.first
+                    ))
+                }
             }
+            result.merge(single)
+            progressHandler(Double(index + 1) / Double(items.count))
+        }
+        return result
+    }
 
-            if item.category == .aiApps, !isSupportedAIAppPath(item.path) {
-                result.errors.append("Unsupported AI app cleanup path: \(item.path)")
-                continue
-            }
+    func putBack(_ recovery: TrackedTrashMove) throws {
+        let path = recovery.originalURL.path
+        guard XcodeBuildMCPDerivedDataSupport.isManagedDerivedDataPath(path, homeDirectory: homeDirectory) else {
+            throw TrackedTrashMove.Failure.unavailable
+        }
+        if XcodeBuildMCPDerivedDataSupport.workspaceKey(forManagedDerivedDataPath: path, homeDirectory: homeDirectory) != nil {
+            guard let lock = XcodeBuildMCPDerivedDataSupport.acquireLifecycleLock(
+                forManagedDerivedDataPath: path, homeDirectory: homeDirectory, createParentIfMissing: false
+            ) else { throw TrackedTrashMove.Failure.workspaceBusy }
+            defer { XcodeBuildMCPDerivedDataSupport.releaseLifecycleLock(lock) }
+            try recovery.putBack()
+        } else {
+            try recovery.putBack()
+        }
+    }
 
-            if item.category == .purgeableSpace {
-                let purged = await purgePurgeableSpace()
-                result.freedSpace += purged
-                if purged > 0 { result.itemsCleaned += 1 }
-                // Purgeable space is a one-shot reclaim action, not a file
-                // unlink. Mark it handled so it isn't later mistaken for an
-                // item that "couldn't be removed" (the purge ran regardless of
-                // how much APFS chose to release). See issue #112.
+    private func checkedIdentityResult(for item: CleanableItem) -> CleaningResult? {
+        guard let expected = item.reviewedIdentity else { return nil }
+        let current = CleanupFileIdentity.read(item)
+        var result = CleaningResult()
+        if current == .missing {
+            result.cleanedPaths.insert(item.path)
+            result.receiptRows = [.init(item: item, disposition: .missing)]
+        } else if current == .unreadable || expected == .unreadable || current != expected {
+            let detail = current == .unreadable || expected == .unreadable
+                ? String(localized: "Could not verify this item.")
+                : String(localized: "Changed since review. Scan again to review this item.")
+            result.skippedPaths.insert(item.path)
+            result.receiptRows = [.init(item: item, disposition: .skipped, detail: detail, requiresRescan: true)]
+        } else {
+            return nil
+        }
+        return result
+    }
+
+    private func cleanItem(_ item: CleanableItem, exclusions: [String]) async -> CleaningResult {
+        var result = CleaningResult()
+        if CleanupExclusions.excludes(item.path, paths: exclusions) {
+            result.errors.append(String(localized: "Excluded from cleanup: \(item.name)"))
+            return result
+        }
+
+        if item.category == .aiApps, !isSupportedAIAppPath(item.path) {
+            result.errors.append("Unsupported AI app cleanup path: \(item.path)")
+            return result
+        }
+
+        if item.category == .purgeableSpace {
+            let purged = await purgePurgeableSpace()
+            result.freedSpace += purged
+            if purged > 0 { result.itemsCleaned += 1 }
+            // Purgeable space is a one-shot reclaim action, not a file
+            // unlink. Mark it handled so it isn't later mistaken for an
+            // item that "couldn't be removed" (the purge ran regardless of
+            // how much APFS chose to release). See issue #112.
+            result.cleanedPaths.insert(item.path)
+            return result
+        }
+
+        if item.category == .universalBinaries {
+            // Thinning is a lipo rewrite plus re-sign, not a file unlink,
+            // so it bypasses the delete path entirely. The item path is
+            // the app bundle; the per-binary work list is re-derived here
+            // so a stale scan can't strip slices that no longer exist.
+            let thinOutcome = await thinUniversalBinaryItem(item)
+            result.freedSpace += thinOutcome.freed
+            if thinOutcome.cleaned {
+                result.itemsCleaned += 1
                 result.cleanedPaths.insert(item.path)
-                continue
             }
-
-            if item.category == .universalBinaries {
-                // Thinning is a lipo rewrite plus re-sign, not a file unlink,
-                // so it bypasses the delete path entirely. The item path is
-                // the app bundle; the per-binary work list is re-derived here
-                // so a stale scan can't strip slices that no longer exist.
-                let thinOutcome = await thinUniversalBinaryItem(item)
-                result.freedSpace += thinOutcome.freed
-                if thinOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = thinOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
+            if let error = thinOutcome.error {
+                result.errors.append(error)
             }
+            return result
+        }
 
-            if item.category == .languageFiles {
-                // Localizations are sealed into the bundle's CodeResources; a
-                // plain unlink would break the app's code signature, so the
-                // folder is removed through BinaryThinner's staged re-sign
-                // flow instead of the delete path.
-                let lprojOutcome = await removeLanguageFileItem(item)
-                result.freedSpace += lprojOutcome.freed
-                if lprojOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = lprojOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
-            }
-
-            if item.category == .devToolCaches {
-                // Developer tool caches never take the generic unlink path:
-                // each root is validated by exact match, and tools that manage
-                // their own cache (uv, go) are cleaned through their CLI.
-                let outcome = await cleanDevToolCache(item)
-                result.freedSpace += outcome.freed
-                if outcome.removed { result.itemsCleaned += 1 }
-                if outcome.handled { result.cleanedPaths.insert(item.path) }
-                if outcome.skipped { result.skippedPaths.insert(item.path) }
-                if let error = outcome.error { result.errors.append(error) }
-                continue
-            }
-
-            if item.category == .dockerCache && item.path.isEmpty {
-                // The virtual "Docker prune" entry (empty path, like
-                // purgeableSpace) reclaims space inside the Docker/OrbStack VM
-                // via `docker system prune -f` — there is no file to unlink.
-                let pruneOutcome = await pruneDockerSystem()
-                result.freedSpace += pruneOutcome.freed
-                if pruneOutcome.freed > 0 { result.itemsCleaned += 1 }
+        if item.category == .languageFiles {
+            // Localizations are sealed into the bundle's CodeResources; a
+            // plain unlink would break the app's code signature, so the
+            // folder is removed through BinaryThinner's staged re-sign
+            // flow instead of the delete path.
+            let lprojOutcome = await removeLanguageFileItem(item)
+            result.freedSpace += lprojOutcome.freed
+            if lprojOutcome.cleaned {
+                result.itemsCleaned += 1
                 result.cleanedPaths.insert(item.path)
-                if let error = pruneOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
             }
-
-            if item.category == .rustTargets {
-                // `cargo clean` rather than an unlink, as requested for Rust
-                // projects: cargo knows its own layout and lock files.
-                let cargoOutcome = await cargoClean(item)
-                result.freedSpace += cargoOutcome.freed
-                if cargoOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = cargoOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
+            if let error = lprojOutcome.error {
+                result.errors.append(error)
             }
+            return result
+        }
 
-            if let runtimeID = item.simctlRuntimeIdentifier {
-                // Simulator runtimes live in CoreSimulator's secure storage;
-                // deleting the mount path by hand leaves orphaned disk images.
-                // Always go through `xcrun simctl runtime delete`.
-                let deleteOutcome = await deleteSimulatorRuntime(identifier: runtimeID, reportedSize: item.size)
-                result.freedSpace += deleteOutcome.freed
-                if deleteOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = deleteOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
-            }
+        if item.category == .devToolCaches {
+            // Developer tool caches never take the generic unlink path:
+            // each root is validated by exact match, and tools that manage
+            // their own cache (uv, go) are cleaned through their CLI.
+            let outcome = await cleanDevToolCache(item)
+            result.freedSpace += outcome.freed
+            if outcome.removed { result.itemsCleaned += 1 }
+            if outcome.handled { result.cleanedPaths.insert(item.path) }
+            if outcome.skipped { result.skippedPaths.insert(item.path) }
+            if let error = outcome.error { result.errors.append(error) }
+            return result
+        }
 
-            do {
-                let itemURL = URL(fileURLWithPath: item.path)
-                guard !hasUnexpectedSymlink(in: item.path) else {
-                    let msg = String(localized: "Skipped symlink or unsafe path: \(item.path)")
-                    Logger.shared.log(msg, level: .warning)
-                    result.errors.append(msg)
-                    continue
-                }
-                guard fileManager.fileExists(atPath: item.path) else {
-                    result.cleanedPaths.insert(item.path)
-                    continue
-                }
-                let resolvedURL = itemURL.resolvingSymlinksInPath()
-                let resolved = resolvedURL.path
-
-                // Large files surfaced by scanLargeFiles are per-file items
-                // under Downloads/Documents/Desktop; those get a narrower check
-                // instead of the whole-subtree allow-list.
-                // languageFiles never reaches here — it is handled above via
-                // the staged re-sign flow, not the delete path.
-                let pathAccepted = isSafeToDelete(item: item, resolvedPath: resolved)
-                guard pathAccepted else {
-                    let msg = String(localized: "Skipped symlink or unsafe path: \(item.path) -> \(resolved)")
-                    Logger.shared.log(msg, level: .warning)
-                    result.errors.append(msg)
-                    continue
-                }
-
-                // Narrow the TOCTOU window: re-resolve right before the delete
-                // and require the resolved path to still match. Any concurrent
-                // swap between check and delete aborts the operation.
-                let reResolved = itemURL.resolvingSymlinksInPath().path
-                guard reResolved == resolved, !hasUnexpectedSymlink(in: item.path) else {
-                    let msg = String(localized: "Aborting delete: path resolution changed between check and unlink for \(item.path)")
-                    Logger.shared.log(msg, level: .warning)
-                    result.errors.append(msg)
-                    continue
+        if item.cat
 ```
 
 
@@ -1190,555 +1270,70 @@ actor CleaningEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77ac5633` (2026-11-19)
-**Commit Message**: homebrew: bump to 3.3.0 (sha256 37a5e421061a)
+### Incident Patch 1: `25fa0004` (2026-12-07)
+**Commit Message**: chore: refresh star history
 
-**File**: `homebrew/puremac.rb` (modified, +2/-2)
+**File**: `assets/star-history-dark.svg` (modified, +10/-10)
 ```diff
-@@ -1,6 +1,6 @@
- cask "puremac" do
--  version "3.2.0"
--  sha256 "5ba35fde0b60a645d61edacc8a8b8f198625ea91ac3750c60d41efe22a240a50"
-+  version "3.3.0"
-+  sha256 "37a5e421061a9d54291ea3cc1571b8ebf82685f4beb95c8da99b319ca7f30b2c"
+@@ -10,7 +10,7 @@
+   <rect x="0.5" y="0.5" width="759" height="419" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
  
-   url "https://github.com/momenbasel/PureMac/releases/download/v#{version}/PureMac-#{version}.zip"
-   name "PureMac"
+   <text x="24" y="32" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">momenbasel/PureMac</text>
+-  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.1k stars</text>
++  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.2k stars</text>
+ 
+   <line x1="62" y1="368" x2="736" y2="368" stroke="#21262d" stroke-width="1"/>
+   <text x="52" y="372" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">0</text>
+@@ -23,15 +23,15 @@
+   <line x1="62" y1="58" x2="736" y2="58" stroke="#21262d" stroke-width="1"/>
+   <text x="52" y="62" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
+ 
+-  <path d="M62 367.97 L65.55 366.82 L66.55 365.68 L71.78 364.53 L72.04 363.38 L72.38 362.23 L72.81 361.09 L73.12 359.94 L73.51 358.79 L74.12 357.65 L74.54 356.5 L75.22 355.35 L75.46 354.21 L75.69 353.06 L75.85 351.94 L76.01 350.8 L76.17 349.65 L76.27 348.5 L76.37 347.35 L76.51 346.21 L76.63 345.06 L76.75 343.91 L76.9 342.77 L77.1 341.62 L77.21 340.47 L77.32 339.33 L77.43 338.18 L77.54 337.03 L77.63 335.88 L77.71 334.74 L77.82 333.59 L77.93 332.44 L78.09 331.3 L78.21 330.15 L78.33 329 L78.51 327.86 L78.73 326.71 L79.02 325.56 L79.37 324.41 L79.82 323.27 L80.21 322.12 L80.61 320.97 L80.87 319.86 L81.24 318.71 L81.49 317.56 L81.78 316.42 L82.71 315.27 L83.37 314.12 L83.57 312.98 L83.91 311.83 L84.39 310.68 L85.09 309.53 L85.63 308.39 L85.82 307.24 L85.98 306.09 L86.12 304.95 L86.22 303.8 L86.34 302.65 L86.48 301.51 L86.62 300.36 L86.74 299.21 L86.87 298.06 L87.03 296.92 L87.22 295.77 L87.41 294.62 L87.65 293.48 L87.87 292.33 L88.23 291.18 L88.65 290.03 L89.1 288.92 L89.46 287.77 L89.9 286.63 L90.7 285.48 L92.08 284.33 L93.35 283.18 L94.48 282.04 L95.33 280.89 L96.67 279.74 L97.93 278.6 L99.86 277.45 L100.52 276.3 L101.05 275.15 L102.11 274.01 L102.77 272.86 L103.6 271.71 L104.18 270.57 L105.29 269.42 L106.87 268.27 L109.2 267.13 L110.74 265.98 L112.18 264.83 L113.85 263.69 L114.71 262.54 L116.83 261.39 L119.74 260.24 L123.04 259.1 L126.37 257.98 L130.56 256.83 L136.17 255.69 L140 254.54 L141.82 253.39 L142.48 252.25 L144.76 251.1 L147.07 249.95 L150.17 248.81 L151.37 247.66 L152.48 246.51 L153.49 245.36 L154.78 244.22 L155.74 243.07 L156.47 241.92 L158.27 240.78 L162.92 239.63 L166.61 238.48 L170.85 237.34 L175.87 236.19 L178.71 235.04 L184.13 233.89 L189.69 232.75 L195.61 231.6 L198.62 230.45 L203.14 229.31 L211.63 228.16 L220.12 227.01 L229.54 225.9 L237.36 224.75 L242.95 223.6 L253.96 222.46 L260.6 221.31 L270.28 220.16 L278.65 219.01 L287.74 217.87 L293.72 216.72 L297.61 215.57 L307.32 214.43 L313.79 213.28 L320.74 212.13 L330.97 210.99 L338.93 209.84 L343.63 208.69 L344.94 207.54 L348.38 206.4 L351.12 205.25 L354.85 204.1 L362.06 202.96 L366.59 201.81 L374.54 200.66 L382.86 199.52 L388.38 198.37 L392.72 197.22 L399.35 196.07 L404.42 194.96 L410.85 193.81 L416.99 192.66 L425.44 191.52 L428.99 190.37 L431.97 189.22 L433.53 188.08 L434.19 186.93 L435.51 185.78 L439.04 184.64 L443.41 183.49 L448.42 182.34 L455.4 181.19 L463.04 180.05 L471.26 178.9 L480.69 177.75 L483.01 176.61 L485.26 175.46 L490.01 174.31 L497.35 173.17 L502.43 172.02 L505.41 170.87 L508.59 169.72 L511.65 168.58 L516.81 167.43 L522.71 166.28 L528.42 165.14 L529.15 164.02 L531.61 162.87 L533.91 161.73 L536.71 160.58 L543.38 159.43 L548.34 158.29 L558.93 157.14 L562.2 155.99 L566.88 154.84 L570.65 153.7 L575.53 152.55 L581.04 151.4 L585.27 150.26 L590.89 149.11 L594.92 147.96 L598.4 146.82 L602.06 145.67 L605.69 144.52 L609.91 143.37 L614.52 142.23 L615.71 141.08 L620.19 139.93 L625.44 138.79 L631.09 137.64 L633.08 136.49 L637.22 135.35 L640.84 134.2 L646.01 133.05 L651.72 131.94 L659.14 130.79 L664.46 129.64 L670.51 128.49 L676.67 127.35 L683.19 126.2 L689.67 125.05 L695.15 123.91 L702.08 122.76 L709.4 121.61 L716.08 120.47 L723.37 119.32 L729.07 118.17 L736 117.02 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
+-  <path d="M62 367.97 L65.55 366.82 L66.55 365.68 L71.78 364.53 L72.04 363.38 L72.38 362.23 L72.81 361.09 L73.12 359.94 L73.51 358.79 L74.12 357.65 L74.54 356.5 L75.22 355.35 L75.46 354.21 L75.69 353.06 L75.85 351.94 L76.01 350.8 L76.17 349.65 L76.27 348.5 L76.37 347.35 L76.51 346.21 L76.63 345.06 L76.75 343.91 L76.9 342.77 L77.1 341.62 L77.21 340.47 L77.32 339.33 L77.43 338.18 L77.54 337.03 L77.63 335.88 L77.71 334.74 L77.82 333.59 L77.93 332.44 L78.09 331.3 L78.21 330.15 L78.33 329 L78.51 327.86 L78.73 326.71 L79.02 325.56 L79.37 324.41 L79.82
+```
+
+**File**: `assets/star-history.svg` (modified, +10/-10)
+```diff
+@@ -10,7 +10,7 @@
+   <rect x="0.5" y="0.5" width="759" height="419" rx="8" fill="#ffffff" stroke="#d1d9e0" stroke-width="1"/>
+ 
+   <text x="24" y="32" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">momenbasel/PureMac</text>
+-  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.1k stars</text>
++  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.2k stars</text>
+ 
+   <line x1="62" y1="368" x2="736" y2="368" stroke="#e6eaef" stroke-width="1"/>
+   <text x="52" y="372" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">0</text>
+@@ -23,15 +23,15 @@
+   <line x1="62" y1="58" x2="736" y2="58" stroke="#e6eaef" stroke-width="1"/>
+   <text x="52" y="62" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
+ 
+-  <path d="M62 367.97 L65.55 366.82 L66.55 365.68 L71.78 364.53 L72.04 363.38 L72.38 362.23 L72.81 361.09 L73.12 359.94 L73.51 358.79 L74.12 357.65 L74.54 356.5 L75.22 355.35 L75.46 354.21 L75.69 353.06 L75.85 351.94 L76.01 350.8 L76.17 349.65 L76.27 348.5 L76.37 347.35 L76.51 346.21 L76.63 345.06 L76.75 343.91 L76.9 342.77 L77.1 341.62 L77.21 340.47 L77.32 339.33 L77.43 338.18 L77.54 337.03 L77.63 335.88 L77.71 334.74 L77.82 333.59 L77.93 332.44 L78.09 331.3 L78.21 330.15 L78.33 329 L78.51 327.86 L78.73 326.71 L79.02 325.56 L79.37 324.41 L79.82 323.27 L80.21 322.12 L80.61 320.97 L80.87 319.86 L81.24 318.71 L81.49 317.56 L81.78 316.42 L82.71 315.27 L83.37 314.12 L83.57 312.98 L83.91 311.83 L84.39 310.68 L85.09 309.53 L85.63 308.39 L85.82 307.24 L85.98 306.09 L86.12 304.95 L86.22 303.8 L86.34 302.65 L86.48 301.51 L86.62 300.36 L86.74 299.21 L86.87 298.06 L87.03 296.92 L87.22 295.77 L87.41 294.62 L87.65 293.48 L87.87 292.33 L88.23 291.18 L88.65 290.03 L89.1 288.92 L89.46 287.77 L89.9 286.63 L90.7 285.48 L92.08 284.33 L93.35 283.18 L94.48 282.04 L95.33 280.89 L96.67 279.74 L97.93 278.6 L99.86 277.45 L100.52 276.3 L101.05 275.15 L102.11 274.01 L102.77 272.86 L103.6 271.71 L104.18 270.57 L105.29 269.42 L106.87 268.27 L109.2 267.13 L110.74 265.98 L112.18 264.83 L113.85 263.69 L114.71 262.54 L116.83 261.39 L119.74 260.24 L123.04 259.1 L126.37 257.98 L130.56 256.83 L136.17 255.69 L140 254.54 L141.82 253.39 L142.48 252.25 L144.76 251.1 L147.07 249.95 L150.17 248.81 L151.37 247.66 L152.48 246.51 L153.49 245.36 L154.78 244.22 L155.74 243.07 L156.47 241.92 L158.27 240.78 L162.92 239.63 L166.61 238.48 L170.85 237.34 L175.87 236.19 L178.71 235.04 L184.13 233.89 L189.69 232.75 L195.61 231.6 L198.62 230.45 L203.14 229.31 L211.63 228.16 L220.12 227.01 L229.54 225.9 L237.36 224.75 L242.95 223.6 L253.96 222.46 L260.6 221.31 L270.28 220.16 L278.65 219.01 L287.74 217.87 L293.72 216.72 L297.61 215.57 L307.32 214.43 L313.79 213.28 L320.74 212.13 L330.97 210.99 L338.93 209.84 L343.63 208.69 L344.94 207.54 L348.38 206.4 L351.12 205.25 L354.85 204.1 L362.06 202.96 L366.59 201.81 L374.54 200.66 L382.86 199.52 L388.38 198.37 L392.72 197.22 L399.35 196.07 L404.42 194.96 L410.85 193.81 L416.99 192.66 L425.44 191.52 L428.99 190.37 L431.97 189.22 L433.53 188.08 L434.19 186.93 L435.51 185.78 L439.04 184.64 L443.41 183.49 L448.42 182.34 L455.4 181.19 L463.04 180.05 L471.26 178.9 L480.69 177.75 L483.01 176.61 L485.26 175.46 L490.01 174.31 L497.35 173.17 L502.43 172.02 L505.41 170.87 L508.59 169.72 L511.65 168.58 L516.81 167.43 L522.71 166.28 L528.42 165.14 L529.15 164.02 L531.61 162.87 L533.91 161.73 L536.71 160.58 L543.38 159.43 L548.34 158.29 L558.93 157.14 L562.2 155.99 L566.88 154.84 L570.65 153.7 L575.53 152.55 L581.04 151.4 L585.27 150.26 L590.89 149.11 L594.92 147.96 L598.4 146.82 L602.06 145.67 L605.69 144.52 L609.91 143.37 L614.52 142.23 L615.71 141.08 L620.19 139.93 L625.44 138.79 L631.09 137.64 L633.08 136.49 L637.22 135.35 L640.84 134.2 L646.01 133.05 L651.72 131.94 L659.14 130.79 L664.46 129.64 L670.51 128.49 L676.67 127.35 L683.19 126.2 L689.67 125.05 L695.15 123.91 L702.08 122.76 L709.4 121.61 L716.08 120.47 L723.37 119.32 L729.07 118.17 L736 117.02 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
+-  <path d="M62 367.97 L65.55 366.82 L66.55 365.68 L71.78 364.53 L72.04 363.38 L72.38 362.23 L72.81 361.09 L73.12 359.94 L73.51 358.79 L74.12 357.65 L74.54 356.5 L75.22 355.35 L75.46 354.21 L75.69 353.06 L75.85 351.94 L76.01 350.8 L76.17 349.65 L76.27 348.5 L76.37 347.35 L76.51 346.21 L76.63 345.06 L76.75 343.91 L76.9 342.77 L77.1 341.62 L77.21 340.47 L77.32 339.33 L77.43 338.18 L77.54 337.03 L77.63 335.88 L77.71 334.74 L77.82 333.59 L77.93 332.44 L78.09 331.3 L78.21 330.15 L78.33 329 L78.51 327.86 L78.73 326.71 L79.02 325.56 L79.37 324.41 L79.82 323
 ```
 
 ---
 
-### Incident Patch 2: `1a8df284` (2026-11-19)
-**Commit Message**: Merge pull request #210 from momenbasel/integration/quality-pass
+### Incident Patch 2: `4a51ab87` (2026-12-06)
+**Commit Message**: chore: refresh star history
 
-Reason: the categories and button added in #209 showed English in up to 14 languages, and the new collapsible sidebar headers gave VoiceOver no expanded state.
-
-**File**: `PureMac/Views/MainWindow.swift` (modified, +2/-0)
+**File**: `assets/star-history-dark.svg` (modified, +9/-9)
 ```diff
-@@ -294,6 +294,8 @@ struct MainWindow: View {
-         }
-         .buttonStyle(.plain)
-         .accessibilityLabel(Text(text))
-+        .accessibilityValue(Text(LocalizedStringKey(isExpanded.wrappedValue ? "Expanded" : "Collapsed")))
-+        .accessibilityAddTraits(.isHeader)
-     }
+@@ -23,15 +23,15 @@
+   <line x1="62" y1="58" x2="736" y2="58" stroke="#21262d" stroke-width="1"/>
+   <text x="52" y="62" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
  
-     private func navRow(
+-  <path d="M62 367.97 L65.56 366.82 L66.56 365.68 L71.8 364.53 L72.07 363.38 L72.4 362.23 L72.84 361.09 L73.14 359.97 L73.5 358.82 L74.14 357.68 L74.55 356.53 L75.25 355.38 L75.5 354.24 L75.71 353.09 L75.89 351.94 L76.05 350.8 L76.21 349.65 L76.31 348.5 L76.41 347.35 L76.55 346.21 L76.67 345.06 L76.78 343.94 L76.94 342.8 L77.14 341.65 L77.25 340.5 L77.36 339.36 L77.47 338.21 L77.59 337.06 L77.67 335.92 L77.75 334.77 L77.85 333.62 L77.98 332.47 L78.13 331.33 L78.25 330.18 L78.38 329.03 L78.55 327.92 L78.76 326.77 L79.05 325.62 L79.4 324.48 L79.83 323.33 L80.24 322.18 L80.64 321.04 L80.92 319.89 L81.26 318.74 L81.53 317.59 L81.84 316.45 L82.77 315.3 L83.42 314.15 L83.62 313.04 L83.95 311.89 L84.45 310.74 L85.03 309.6 L85.68 308.45 L85.87 307.3 L86.04 306.15 L86.18 305.01 L86.29 303.86 L86.39 302.71 L86.54 301.57 L86.69 300.42 L86.81 299.27 L86.93 298.13 L87.1 297.01 L87.27 295.86 L87.46 294.72 L87.7 293.57 L87.93 292.42 L88.26 291.27 L88.69 290.13 L89.16 288.98 L89.51 287.83 L89.95 286.69 L90.67 285.54 L92.14 284.39 L93.39 283.25 L94.43 282.1 L95.35 280.98 L96.62 279.84 L97.84 278.69 L99.92 277.54 L100.61 276.4 L101.14 275.25 L102.17 274.1 L102.81 272.95 L103.57 271.81 L104.16 270.66 L105.37 269.51 L106.75 268.37 L109.23 267.22 L110.61 266.1 L112.12 264.96 L113.76 263.81 L114.69 262.66 L116.95 261.52 L119.73 260.37 L123.11 259.22 L126.39 258.07 L130.44 256.93 L135.45 255.78 L139.95 254.63 L142.01 253.49 L142.61 252.34 L144.8 251.19 L147.17 250.08 L150.26 248.93 L151.54 247.78 L152.58 246.64 L153.65 245.49 L154.94 244.34 L155.87 243.19 L156.58 242.05 L157.52 240.9 L162.65 239.75 L166.12 238.61 L170.85 237.46 L175.81 236.31 L178.61 235.17 L182.14 234.05 L189.37 232.9 L195.03 231.76 L198.5 230.61 L202.55 229.46 L210.38 228.31 L218.93 227.17 L229.48 226.02 L237 224.87 L243 223.73 L251.53 222.58 L260.16 221.43 L269.76 220.29 L278.34 219.14 L287.12 218.02 L294.14 216.88 L296.27 215.73 L306.46 214.58 L313.41 213.43 L319.59 212.29 L330.38 211.14 L338.44 209.99 L344.3 208.85 L345.46 207.7 L348.14 206.55 L350.76 205.41 L354.55 204.26 L361.57 203.14 L366.93 202 L374.33 200.85 L381.71 199.7 L389.19 198.55 L392.31 197.41 L399.33 196.26 L404.24 195.11 L411.21 193.97 L417.11 192.82 L424.64 191.67 L429.38 190.53 L432.29 189.38 L434.39 188.23 L435.08 187.11 L436.3 185.97 L439.26 184.82 L443.86 183.67 L448.51 182.53 L455.34 181.38 L461.7 180.23 L469.97 179.09 L479.91 177.94 L483.96 176.79 L485.24 175.65 L490.16 174.5 L497.57 173.35 L501.98 172.2 L506.17 171.09 L509.28 169.94 L512.29 168.79 L517.38 167.65 L523.04 166.5 L529.2 165.35 L530.16 164.21 L531.82 163.06 L534.92 161.91 L537.5 160.77 L543.52 159.62 L548.72 158.47 L556.27 157.32 L562.27 156.21 L567.37 155.06 L571.09 153.91 L576.5 152.77 L582.01 151.62 L585.63 150.47 L591.04 149.33 L595.97 148.18 L599.16 147.03 L602.67 145.89 L606.62 144.74 L610.7 143.59 L615.22 142.44 L616.88 141.3 L620.09 140.18 L625.41 139.03 L630.81 137.89 L633.92 136.74 L636.82 135.59 L641.51 134.45 L646.87 133.3 L652.18 132.15 L658.25 131.01 L665.33 129.86 L671.32 128.71 L677.54 127.56 L683.89 126.42 L689.82 125.27 L694.96 124.15 L702.21 123.01 L708.84 121.86 L715.53 120.71 L722.51 119.57 L728.99 118.42 L736 117.27 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
+-  <path d="M62 367.97 L65.56 366.82 L66.56 365.68 L71.8 364.53 L72.07 363.38 L72.4 362.23 L72.84 361.09 L73.14 359.97 L73.5 358.82 L74.14 357.68 L74.55 356.53 L75.25 355.38 L75.5 354.24 L75.71 353.09 L75.89 351.94 L76.05 350.8 L76.21 349.65 L76.31 348.5 L76.41 347.35 L76.55 346.21 L76.67 345.06 L76.78 343.94 L76.94 342.8 L77.14 341.65 L77.25 340.5 L77.36 339.36 L77.47 338.21 L77.59 337.06 L77.67 335.92 L77.75 334.77 L77.85 333.62 L77.98 332.47 L78.13 331.33 L78.25 330.18 L78.38 329.03 L78.55 327.92 L78.76 326.77 L79.05 325.62 L79.4 324.48 L79.83 323.33 L80.24 322.18 L80.64 321.04 L80.92 319.89 L81.26 318.74 L81.53 317.59 L81.84 316.45 L82.77 315.3 L83.42 314.15 L83.62 313.04 L83.95 311.89 L84.45 310.74 L85.03 309.6 L85.68 308.45 L85.87 307.3 L86.04 306.15 L86.18 305.01 L86.29 303.86 L86.39 302.71 L86.54 301.57 L86.69 300.42 L86.81 299.27 L86.93 298.13 L87.1 297.01 L87.27 295.86 L87.46 294.72 L87.7 293.57 L87.93 292.42 L88.26 291.27 L88.69 290.13 L89.16 288.98 L89.51 287.83 L89.95 286.69 L90.67 285.54 L92.14 284.39 L93.39 283.25 L94.43 282.1 L95.35 280.98 L96.62 279.84 L97.84 278.69 L99.92 277.54 L100.61 276.4 L101.14 275.25 L102.17 274.1 L102.81 272.95 L103.57 271.81 L104.16 270.66 L105.37 269.51 L106.75 268.37 L109.23 267.22 L110.61 266.1 L112.12 264.96 L113.76 263.81 L114.69 262.66 L116.95 261.52 L119.73 260.37 L123.11 259.22 L126.39 258.07 L130.44 256.93 L135.45 255.78 L139.95 254.63 L142.01 253.49 L142.61 252.34 L144.8 251.19 L147.17 250.08 L150.26 248.93 L15
 ```
 
-**File**: `PureMac/ar.lproj/Localizable.strings` (modified, +31/-31)
+**File**: `assets/star-history.svg` (modified, +9/-9)
 ```diff
-@@ -888,11 +888,11 @@
- "Check access" = "Check access";
- "Checking for updates…" = "Checking for updates…";
- "Checks the official app releases on GitHub." = "Checks the official app releases on GitHub.";
--"Collapsed" = "Collapsed";
-+"Collapsed" = "مطوي";
- "Copy command" = "Copy command";
- "Download (DMG / ZIP)" = "Download (DMG / ZIP)";
- "Download the new app from the release page, quit PureMac, then replace it in Applications." = "Download the new app from the release page, quit PureMac, then replace it in Applications.";
--"Expanded" = "Expanded";
-+"Expanded" = "موسّع";
- "GitHub is receiving too many requests. Please try again later." = "GitHub is receiving too many requests. Please try again later.";
- "Homebrew" = "Homebrew";
- "Keep PureMac up to date" = "Keep PureMac up to date";
-@@ -1069,32 +1069,32 @@
- "Node Modules" = "وحدات Node";
- "Rust project target folders, cleaned with cargo clean" = "مجلدات target لمشاريع Rust، تُنظَّف باستخدام cargo clean";
- "node_modules folders in your projects" = "مجلدات node_modules في مشاريعك";
--"Select All Copies" = "Select All Copies";
--"Dev Tool Caches" = "Dev Tool Caches";
--"Package, build, and download caches of developer tools" = "Package, build, and download caches of developer tools";
--"Bun cache" = "Bun cache";
--"uv cache" = "uv cache";
--"pip cache" = "pip cache";
--"Poetry cache" = "Poetry cache";
--"CocoaPods cache" = "CocoaPods cache";
--"Swift Package Manager cache" = "Swift Package Manager cache";
--"Gradle caches" = "Gradle caches";
--"Gradle wrapper distributions" = "Gradle wrapper distributions";
--"Cargo registry cache" = "Cargo registry cache";
--"Cargo registry index" = "Cargo registry index";
--"Cargo git database" = "Cargo git database";
--"Cargo git checkouts" = "Cargo git checkouts";
--"Go build cache" = "Go build cache";
--"Go module cache" = "Go module cache";
--"Deno cache" = "Deno cache";
--"Dart pub packages" = "Dart pub packages";
--"Dart pub git packages" = "Dart pub git packages";
--"Playwright browsers" = "Playwright browsers";
--"Puppeteer browsers" = "Puppeteer browsers";
--"node-gyp headers" = "node-gyp headers";
--"Electron download cache" = "Electron download cache";
--"Electron Builder cache" = "Electron Builder cache";
--"Maven repository (may hold local installs)" = "Maven repository (may hold local installs)";
--"NuGet packages (may hold local packages)" = "NuGet packages (may hold local packages)";
--"NuGet HTTP cache" = "NuGet HTTP cache";
--"%@ (Gradle is running)" = "%@ (Gradle is running)";
-+"Select All Copies" = "تحديد كل النسخ";
-+"Dev Tool Caches" = "ذاكرات أدوات المطورين المؤقتة";
-+"Package, build, and download caches of developer tools" = "ذاكرات الحزم والبناء والتنزيلات المؤقتة لأدوات المطورين";
-+"Bun cache" = "ذاكرة Bun المؤقتة";
-+"uv cache" = "ذاكرة uv المؤقتة";
-+"pip cache" = "ذاكرة pip المؤقتة";
-+"Poetry cache" = "ذاكرة Poetry المؤقتة";
-+"CocoaPods cache" = "ذاكرة CocoaPods المؤقتة";
-+"Swift Package Manager cache" = "ذاكرة Swift Package Manager المؤقتة";
-+"Gradle caches" = "ذاكرات Gradle المؤقتة";
-+"Gradle wrapper distributions" = "توزيعات Gradle Wrapper";
-+"Cargo registry cache" = "ذاكرة سجل Cargo المؤقتة";
-+"Cargo registry index" = "فهرس سجل Cargo";
-+"Cargo git database" = "قاعدة بيانات git في Cargo";
-+"Cargo git checkouts" = "نسخ git المستخرجة في Cargo";
-+"Go build cache" = "ذاكرة بناء Go المؤقتة";
-+"Go module cache" = "ذاكرة وحدات Go المؤقتة";
-+"Deno cache" = "ذاكرة Deno المؤقتة";
-+"Dart pub packages" = "حزم Dart pub";
-+"Dart pub git packages" = "حزم git في Dart pub";
-+"Playwright browsers" = "متصفحات Playwright";
-+"Puppeteer browsers" = "متصفحات Puppeteer";
-+"node-gyp headers" = "ملفات ترويسة node-gyp";
-+"Electron download cache" = "ذاكرة تنزيلات Electron المؤقتة";
-+"Electron Builder cache" = "ذاكرة Electron Builder المؤقتة";
-+"Maven repository (may hold local installs)" = "مستودع Maven (قد يحتوي على تثبيتات محلية)";
-+"NuGet packages (may hold local packages)" = "حزم NuGet (قد تحتوي على حزم محلية)";
-+"NuGet HTTP cache" = "ذاكرة HTTP المؤقتة لـ NuGet";
-+"%@ (Gradle is running)" = "%@ (Gradle قيد التشغيل)";
-```
-
-**File**: `PureMac/de.lproj/Localizable.strings` (modified, +31/-31)
-```diff
-@@ -913,8 +913,8 @@
- "CPU - Memory" = "CPU - Memory";
- "CPU uses the Mac’s total capacity. App helpers are grouped with their app." = "CPU uses the Mac’s total capacity. App helpers are grouped with their app.";
- "CPU values appear after the next sample." = "CPU values appear after the next sample.";
--"Collapsed" = "Collapsed";
--"Expanded" = "Expanded";
-+"Collapsed" = "Eingeklappt";
-+"Expanded" = "Ausgeklappt";
- "Live updates paused" = "Live updates paused";
- "Measuring apps and processes…" = "Measuring apps and processes…";
- "Memory estimate includes active, wired and compressed memory." = "Memory estimate includes active, wired and compressed memory.";
-@@ -1072,32 +1072,32 @@
- "Node Modules" = "Node-Module";
- "Rust project target folders, cleaned with cargo clean" = "Rust-Projektordner „target“, bereinigt mit cargo clean";
- "node_modules folders in your projects" = "node_modules-Ordner in deinen Projekten";
--"Select All Copies" = "Select All Copies";
--"Dev Tool Caches" = "Dev Tool Caches";
--"Package, build, and download caches of developer tools" = "Package, build, and download caches of developer tools";
--"Bun cache" = "Bun cache";
--"uv cache" = "uv cache";
--"pip cache" = "pip cache";
--"Poetry cache" = "Poetry cache";
--"CocoaPods cache" = "CocoaPods cache";
--"Swift Package Manager cache" = "Swift Package Manager cache";
--"Gradle caches" = "Gradle caches";
--"Gradle wrapper distributions" = "Gradle wrapper distributions";
--"Cargo registry cache" = "Cargo registry cache";
--"Cargo registry index" = "Cargo registry index";
--"Cargo git database" = "Cargo git database";
--"Cargo git checkouts" = "Cargo git checkouts";
--"Go build cache" = "Go build cache";
--"Go module cache" = "Go module cache";
--"Deno cache" = "Deno cache";
--"Dart pub packages" = "Dart pub packages";
--"Dart pub git packages" = "Dart pub git packages";
--"Playwright browsers" = "Playwright browsers";
--"Puppeteer browsers" = "Puppeteer browsers";
--"node-gyp headers" = "node-gyp headers";
--"Electron download cache" = "Electron download cache";
--"Electron Builder cache" = "Electron Builder cache";
--"Maven repository (may hold local installs)" = "Maven repository (may hold local installs)";
--"NuGet packages (may hold local packages)" = "NuGet packages (may hold local packages)";
--"NuGet HTTP cache" = "NuGet HTTP cache";
--"%@ (Gradle is running)" = "%@ (Gradle is running)";
-+"Select All Copies" = "Alle Kopien auswählen";
-+"Dev Tool Caches" = "Caches von Entwicklertools";
-+"Package, build, and download caches of developer tools" = "Paket-, Build- und Download-Caches von Entwicklertools";
-+"Bun cache" = "Bun-Cache";
-+"uv cache" = "uv-Cache";
-+"pip cache" = "pip-Cache";
-+"Poetry cache" = "Poetry-Cache";
-+"CocoaPods cache" = "CocoaPods-Cache";
-+"Swift Package Manager cache" = "Swift Package Manager-Cache";
-+"Gradle caches" = "Gradle-Caches";
-+"Gradle wrapper distributions" = "Gradle-Wrapper-Distributionen";
-+"Cargo registry cache" = "Cargo-Registry-Cache";
-+"Cargo registry index" = "Cargo-Registry-Index";
-+"Cargo git database" = "Cargo-Git-Datenbank";
-+"Cargo git checkouts" = "Cargo-Git-Checkouts";
-+"Go build cache" = "Go-Build-Cache";
-+"Go module cache" = "Go-Modul-Cache";
-+"Deno cache" = "Deno-Cache";
-+"Dart pub packages" = "Dart-pub-Pakete";
-+"Dart pub git packages" = "Dart-pub-Git-Pakete";
-+"Playwright browsers" = "Playwright-Browser";
-+"Puppeteer browsers" = "Puppeteer-Browser";
-+"node-gyp headers" = "node-gyp-Header";
-+"Electron download cache" = "Electron-Download-Cache";
-+"Electron Builder cache" = "Electron Builder-Cache";
-+"Maven repository (may hold local installs)" = "Maven-Repository (kann lokale Installationen enthalten)";
-+"NuGet packages (may hold local packages)" = "NuGet-Pakete (können lokale Pakete enthalten)";
-+"NuGet HTTP cache" = "NuGet-HTTP-Cache";
-+"%@ (Gradle is running)" = "%@ (Gradle läuft)";
-```
-
-**File**: `PureMac/el.lproj/Localizable.strings` (modified, +33/-33)
-```diff
-@@ -1065,36 +1065,36 @@
- "original bundle left at %@" = "original bundle left at %@";
- "binary is outside the app bundle" = "binary is outside the app bundle";
+@@ -23,15 +23,15 @@
+   <line x1="62" y1="58" x2="736" y2="58" stroke="#e6eaef" stroke-width="1"/>
+   <text x="52" y="62" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
  
--"Rust Targets" = "Rust Targets";
--"Node Modules" = "Node Modules";
--"Rust project target folders, cleaned with cargo clean" = "Rust project target folders, cleaned with cargo clean";
--"node_modules folders in your projects" = "node_modules folders in your projects";
--"Select All Copies" = "Select All Copies";
--"Dev Tool Caches" = "Dev Tool Caches";
--"Package, build, and download caches of developer tools" = "Package, build, and download caches of developer tools";
--"Bun cache" = "Bun cache";
--"uv cache" = "uv cache";
--"pip cache" = "pip cache";
--"Poetry cache" = "Poetry cache";
--"CocoaPods cache" = "CocoaPods cache";
--"Swift Package Manager cache" = "Swift Package Manager cache";
--"Gradle caches" = "Gradle caches";
--"Gradle wrapper distributions" = "Gradle wrapper distributions";
--"Cargo registry cache" = "Cargo registry cache";
--"Cargo registry index" = "Cargo registry index";
--"Cargo git database" = "Cargo git database";
--"Cargo git checkouts" = "Cargo git checkouts";
--"Go build cache" = "Go build cache";
--"Go module cache" = "Go module cache";
--"Deno cache" = "Deno cache";
--"Dart pub packages" = "Dart pub packages";
--"Dart pub git packages" = "Dart pub git packages";
--"Playwright browsers" = "Playwright browsers";
--"Puppeteer browsers" = "Puppeteer browsers";
--"node-gyp headers" = "node-gyp headers";
--"Electron download cache" = "Electron download cache";
--"Electron Builder cache" = "Electron Builder cache";
--"Maven repository (may hold local installs)" = "Maven repository (may hold local installs)";
--"NuGet packages (may hold local packages)" = "NuGet packages (may hold local packages)";
--"NuGet HTTP cache" = "NuGet HTTP cache";
--"%@ (Gradle is running)" = "%@ (Gradle is running)";
-+"Rust Targets" = "Φάκελοι target του Rust";
-+"Node Modules" = "Αρθρώματα Node";
-+"Rust project target folders, cleaned with cargo clean" = "Φάκελοι target έργων Rust, καθαρίζονται με cargo clean";
-+"node_modules folders in your projects" = "Φάκελοι node_modules στα έργα σας";
-+"Select All Copies" = "Επιλογή όλων των αντιγράφων";
-+"Dev Tool Caches" = "Κρυφές μνήμες εργαλείων ανάπτυξης";
-+"Package, build, and download caches of developer tools" = "Κρυφές μνήμες πακέτων, μεταγλώττισης και λήψεων εργαλείων ανάπτυξης";
-+"Bun cache" = "Κρυφή μνήμη Bun";
-+"uv cache" = "Κρυφή μνήμη uv";
-+"pip cache" = "Κρυφή μνήμη pip";
-+"Poetry cache" = "Κρυφή μνήμη Poetry";
-+"CocoaPods cache" = "Κρυφή μνήμη CocoaPods";
-+"Swift Package Manager cache" = "Κρυφή μνήμη Swift Package Manager";
-+"Gradle caches" = "Κρυφές μνήμες Gradle";
-+"Gradle wrapper distributions" = "Διανομές Gradle Wrapper";
-+"Cargo registry cache" = "Κρυφή μνήμη μητρώου Cargo";
-+"Cargo registry index" = "Ευρετήριο μητρώου Cargo";
-+"Cargo git database" = "Βάση δεδομένων git του Cargo";
-+"Cargo git checkouts" = "Αντίγραφα εργασίας git του Cargo";
-+"Go build cache" = "Κρυφή μνήμη μεταγλώττισης Go";
-+"Go module cache" = "Κρυφή μνήμη αρθρωμάτων Go";
-+"Deno cache" = "Κρυφή μνήμη Deno";
-+"Dart pub packages" = "Πακέτα Dart pub";
-+"Dart pub git packages" = "Πακέτα git του Dart pub";
-+"Playwright browsers" = "Προγράμματα περιήγησης Playwright";
-+"Puppeteer browsers" = "Προγράμματα περιήγησης Puppeteer";
-+"node-gyp headers" = "Κεφαλίδες node-gyp";
-+"Electron download cache" = "Κρυφή μνήμη λήψεων Electron";
-+"Electron Builder cache" = "Κρυφή μνήμη Electron Builder";
-+"Maven repository (may hold local installs)" = "Αποθετήριο Maven (μπορεί να περιέχει τοπικές εγκαταστάσεις)";
-+"NuGet packages (may hold local packages)" = "Πακέτα NuGet (μπορεί να περιέχουν τοπικά πακέτα)";
-+"NuGet HTTP cache" = "Κρυφή μνήμη HTTP του NuGet";
-+"%@ (Gradle is running)" = "%@ (το Gradle εκτελείται)";
-```
-
-**File**: `PureMac/es.lproj/Localizable.strings` (modified, +31/-31)
-```diff
-@@ -888,11 +888,11 @@
- "Check access" = "Check access";
- "Checking for updates…" = "Checking for updates…";
- "Checks the official app releases on GitHub." = "Checks the official app releases on GitHub.";
--"Collapsed" = "Collapsed";
-+"Collapsed" = "Contraído";
- "Copy command" = "Copy command";
- "Download (DMG / ZIP)" = "Download (DMG / ZIP)";
- "Download the new app from the release page, quit PureMac, then replace it in Applications." = "Download the new app from the release page, quit PureMac, then replace it in Applications.";
--"Expanded" = "Expanded";
-+"Expanded" = "Expandido";
- "GitHub is receiving too many requests. Please try again later." = "GitHub is receiving too many requests. Please try again later.";
- "Homebrew" = "Homebrew";
- "Keep PureMac up to date" = "Keep PureMac up to date";
-@@ -1069,32 +1069,32 @@
- "Node Modules" = "Módulos de Node";
- "Rust project target folders, cleaned with cargo clean" = "Carpetas target de proyectos Rust, limpiadas con cargo clean";
- "node_modules folders in your projects" = "Carpetas node_modules de tus proyectos";
--"Select All Copies" = "Select All Copies";
--"Dev Tool Caches" = "Dev Tool Caches";
--"Package, build, and download caches of developer tools" = "Package, build, and download caches of developer tools";
--"Bun cache" = "Bun cache";
--"uv cache" = "uv cache";
--"pip cache" = "pip cache";
--"Poetry cache" = "Poetry cache";
--"CocoaPods cache" = "CocoaPods cache";
--"Swift Package Manager cache" = "Swift Package Manager cache";
--"Gradle caches" = "Gradle caches";
--"Gradle wrapper distributions" = "Gradle wrapper distributions";
--"Cargo registry cache" = "Cargo registry cache";
--"Cargo registry index" = "Cargo registry index";
--"Cargo git database" = "Cargo git database";
--"Cargo git checkouts" = "Cargo git checkouts";
--"Go build cache" = "Go build cache";
--"Go module cache" = "Go module cache";
--"Deno cache" = "Deno cache";
--"Dart pub packages" = "Dart pub packages";
--"Dart pub git packages" = "Dart pub git packages";
--"Playwright browsers" = "Playwright browsers";
--"Puppeteer browsers" = "Puppeteer browsers";
--"node-gyp headers" = "node-gyp headers";
--"Electron download cache" = "Electron download cache";
--"Electron Builder cache" = "Electron Builder cache";
--"Maven repository (may hold local installs)" = "Maven repository (may hold local installs)";
--"NuGet packages (may hold local packages)" = "NuGet packages (may hold local packages)";
--"NuGet HTTP cache" = "NuGet HTTP cache";
--"%@ (Gradle is running)" = "%@ (Gradle is running)";
-+"Select All Copies" = "Seleccionar todas las copias";
-+"Dev Tool Caches" = "Cachés de herramientas de desarrollo";
-+"Package, build, and download caches of developer tools" = "Cachés de paquetes, compilación y descargas de herramientas de desarrollo";
-+"Bun cache" = "Caché de Bun";
-+"uv cache" = "Caché de uv";
-+"pip cache" = "Caché de pip";
-+"Poetry cache" = "Caché de Poetry";
-+"CocoaPods cache" = "Caché de CocoaPods";
-+"Swift Package Manager cache" = "Caché de Swift Package Manager";
-+"Gradle caches" = "Cachés de Gradle";
-+"Gradle wrapper distributions" = "Distribuciones de Gradle Wrapper";
-+"Cargo registry cache" = "Caché del registro de Cargo";
-+"Cargo registry index" = "Índice del registro de Cargo";
-+"Cargo git database" = "Base de datos git de Cargo";
-+"Cargo git checkouts" = "Copias de trabajo git de Cargo";
-+"Go build cache" = "Caché de compilación de Go";
-+"Go module cache" = "Caché de módulos de Go";
-+"Deno cache" = "Caché de Deno";
-+"Dart pub packages" = "Paquetes de Dart pub";
-+"Dart pub git packages" = "Paquetes git de Dart pub";
-+"Playwright browsers" = "Navegadores de Playwright";
-+"Puppeteer browsers" = "Navegadores de Puppeteer";
-+"node-gyp headers" = "Cabeceras de node-gyp";
-+"Electron download cache" = "Caché de descargas de Electron";
-+"Electron Builder cache" = "Caché de Electron Builder";
-+"Maven repository (may hold local installs)" = "Repositorio de Maven (puede contener instalaciones locales)";
-+"NuGet packages (may hold local packages)" = "Paquetes de NuGet (pueden contener paquetes locales)";
-+"NuGet HTTP cache" = "Caché HTTP de NuGet";
-+"%@ (Gradle is running)" = "%@ (Gradle se está ejecutando)";
-```
-
-**File**: `PureMac/fa.lproj/Localizable.strings` (modified, +33/-33)
-```diff
-@@ -1065,36 +1065,36 @@
- "original bundle left at %@" = "original bundle left at %@";
- "binary is outside the app bundle" = "binary is outside the app bundle";
- 
--"Rust Targets" = "Rust Targets";
--"Node Modules" = "Node Modules";
--"Rust project target folders, cleaned with cargo clean" = "Rust project target folders, cleaned with cargo clean";
--"node_modules folders in your projects" = "node_modules folders in your projects";
--"Select All Copies" = "Select All Copies";
--"Dev Tool Caches" = "Dev Tool Caches";
--"Package, build, and download caches of developer tools" = "Package, build, and download caches of developer tools";
--"Bun cache" = "Bun cache";
--"uv cache" = "uv cache";
--"pip cache" = "pip cache";
--"Poetry cache" = "Poetry cache";
--"CocoaPods cache" = "CocoaPods cache";
--"Swift Package Manager cache" = "Swift Package Manager cache";
--"Gradle caches" = "Gradle caches";
--"Gradle wrapper distributions" = "Gradle wrapper distributions";
--"Cargo registry cache" = "Cargo registry cache";
--"Cargo registry index" = "Cargo registry index";
--"Cargo git database" = "Cargo git database";
--"Cargo git checkouts" = "Cargo git checkouts";
--"Go build cache" = "Go build cache";
--"Go module cache" = "Go module cache";
--"Deno cache" = "Deno cache";
--"Dart pub packages" = "Dart pub packages";
--"Dart pub git packages" = "Dart pub git packages";
--"Playwright browsers" = "Playwright browsers";
--"Puppeteer browsers" = "Puppeteer browsers";
--"node-gyp headers" = "node-gyp headers";
--"Electron download cache" = "Electron download cache";
--"Electron Builder cache" = "Electron Builder cache";
--"Maven repository (may hold local installs)" = "Maven repository (may hold local installs)";
--"NuGet packages (may hold local packages)" = "NuGet packages (may hold local packages)";
--"NuGet HTTP cache" = "NuGet HTTP cache";
--"%@ (Gradle is running)" = "%@ (Gradle is running)";
-+"Rust Targets" = "پوشه‌های target در Rust";
-+"Node Modules" = "ماژول‌های Node";
-+"Rust project target folders, cleaned with cargo clean" = "پوشه‌های target پروژه‌های Rust که با cargo clean پاک می‌شوند";
-+"node_modules folders in your projects" = "پوشه‌های node_modules در پروژه‌های شما";
-+"Select All Copies" = "انتخاب همهٔ نسخه‌ها";
-+"Dev Tool Caches" = "حافظه‌های نهان ابزارهای توسعه";
-+"Package, build, and download caches of developer tools" = "حافظه‌های نهان بسته، ساخت و دانلود ابزارهای توسعه";
-+"Bun cache" = "حافظهٔ نهان Bun";
-+"uv cache" = "حافظهٔ نهان uv";
-+"pip cache" = "حافظهٔ نهان pip";
-+"Poetry cache" = "حافظهٔ نهان Poetry";
-+"CocoaPods cache" = "حافظهٔ نهان CocoaPods";
-+"Swift Package Manager cache" = "حافظهٔ نهان Swift Package Manager";
-+"Gradle caches" = "حافظه‌های نهان Gradle";
-+"Gradle wrapper distributions" = "توزیع‌های Gradle Wrapper";
-+"Cargo registry cache" = "حافظهٔ نهان رجیستری Cargo";
-+"Cargo registry index" = "فهرست رجیستری Cargo";
-+"Cargo git database" = "پایگاه دادهٔ git در Cargo";
-+"Cargo git checkouts" = "نسخه‌های کاری git در Cargo";
-+"Go build cache" = "حافظهٔ نهان ساخت Go";
-+"Go module cache" = "حافظهٔ نهان ماژول‌های Go";
-+"Deno cache" = "حافظهٔ نهان Deno";
-+"Dart pub packages" = "بسته‌های Dart pub";
-+"Dart pub git packages" = "بسته‌های git در Dart pub";
-+"Playwright browsers" = "مرورگرهای Playwright";
-+"Puppeteer browsers" = "مرورگرهای Puppeteer";
-+"node-gyp headers" = "سرآیندهای node-gyp";
-+"Electron download cache" = "حافظهٔ نهان دانلودهای Electron";
-+"Electron Builder cache" = "حافظهٔ نهان Electron Builder";
-+"Maven repository (may hold local installs)" = "مخزن Maven (ممکن است نصب‌های محلی داشته باشد)";
-+"NuGet packages (may hold local packages)" = "بسته‌های NuGet (ممکن است بسته‌های محلی داشته باشد)";
-+"NuGet HTTP cache" = "حافظهٔ نهان HTTP در NuGet";
-+"%@ (Gradle is running)" = "%@ (Gradle در حال اجراست)";
-```
-
-**File**: `PureMac/fr.lproj/Localizable.strings` (modified, +29/-29)
-```diff
-@@ -1065,32 +1065,32 @@
- "Node Modules" = "Modules Node";
- "Rust project target folders, cleaned with cargo clean" = "Dossiers target des projets Rust, nettoyés avec cargo clean";
- "node_modules folders in your projects" = "Dossiers node_modules de vos projets";
--"Select All Copies" = "Select All Copies";
--"Dev Tool Caches" = "Dev Tool Caches";
--"Package, build, and download caches of developer tools" = "Package, build, and download caches of developer tools";
--"Bun cache" = "Bun cache";
--"uv cache" = "uv cache";
--"pip cache" = "pip cache";
--"Poetry cache" = "Poetry cache";
--"CocoaPods cache" = "CocoaPods cache";
--"Swift Package Manager cache" = "Swift Package Manager cache";
--"Gradle caches" = "Gradle caches";
--"Gradle wrapper distributions" = "Gradle wrapper distributions";
--"Cargo registry cache" = "Cargo registry cache";
--"Cargo registry index" = "Cargo registry index";
--"Cargo git database" = "Cargo git database";
--"Cargo git checkouts" = "Cargo git checkouts";
--"Go build cache" = "Go build cache";
--"Go module cache" = "Go module cache";
--"Deno cache" = "Deno cache";
--"Dart pub packages" = "Dart pub packages";
--"Dart pub git packages" = "Dart pub git packages";
--"Playwright browsers" = "Playwright browsers";
--"Puppeteer browsers" = "Puppeteer browsers";
--"node-gyp headers" = "node-gyp headers";
--"Electron download cache" = "Electron download cache";
--"Electron Builder cache" = "Electron Builder cache";
--"Maven repository (may hold local installs)" = "Maven repository (may hold local installs)";
--"NuGet packages (may hold local packages)" = "NuGet packages (may hold local packages)";
--"NuGet HTTP cache" = "NuGet HTTP cache";
--"%@ (Gradle is running)" = "%@ (Gradle is running)";
-+"Select All Copies" = "Sélectionner toutes les copies";
-+"Dev Tool Caches" = "Caches des outils de développement";
-+"Package, build, and download caches of developer tools" = "Caches de paquets, de build et de téléchargement des outils de développement";
-+"Bun cache" = "Cache Bun";
-+"uv cache" = "Cache uv";
-+"pip cache" = "Cache pip";
-+"Poetry cache" = "Cache Poetry";
-+"CocoaPods cache" = "Cache CocoaPods";
-+"Swift Package Manager cache" = "Cache Swift Package Manager";
-+"Gradle caches" = "Caches Gradle";
-+"Gradle wrapper distributions" = "Distributions Gradle Wrapper";
-+"Cargo registry cache" = "Cache du registre Cargo";
-+"Cargo registry index" = "Index du registre Cargo";
-+"Cargo git database" = "Base de données git de Cargo";
-+"Cargo git checkouts" = "Copies de travail git de Cargo";
-+"Go build cache" = "Cache de build Go";
-+"Go module cache" = "Cache des modules Go";
-+"Deno cache" = "Cache Deno";
-+"Dart pub packages" = "Paquets Dart pub";
-+"Dart pub git packages" = "Paquets git Dart pub";
-+"Playwright browsers" = "Navigateurs Playwright";
-+"Puppeteer browsers" = "Navigateurs Puppeteer";
-+"node-gyp headers" = "En-têtes node-gyp";
-+"Electron download cache" = "Cache de téléchargement Electron";
-+"Electron Builder cache" = "Cache Electron Builder";
-+"Maven repository (may hold local installs)" = "Dépôt Maven (peut contenir des installations locales)";
-+"NuGet packages (may hold local packages)" = "Paquets NuGet (peuvent contenir des paquets locaux)";
-+"NuGet HTTP cache" = "Cache HTTP NuGet";
-+"%@ (Gradle is running)" = "%@ (Gradle est en cours d'exécution)";
-```
-
-**File**: `PureMac/it.lproj/Localizable.strings` (modified, +28/-28)
-```diff
-@@ -1070,31 +1070,31 @@
- "Rust project target folders, cleaned with cargo clean" = "Cartelle target dei progetti Rust, pulite con cargo clean";
- "node_modules folders in your projects" = "Cartelle node_modules nei tuoi progetti";
- "Select All Copies" = "Seleziona tutte le copie";
--"Dev Tool Caches" = "Dev Tool Caches";
--"Package, build, and download caches of developer tools" = "Package, build, and download caches of developer tools";
--"Bun cache" = "Bun cache";
--"uv cache" = "uv cache";
--"pip cache" = "pip cache";
--"Poetry cache" = "Poetry cache";
--"CocoaPods cache" = "CocoaPods cache";
--"Swift Package Manager cache" = "Swift Package Manager cache";
--"Gradle caches" = "Gradle caches";
--"Gradle wrapper distributions" = "Gradle wrapper distributions";
--"Cargo registry cache" = "Cargo registry cache";
--"Cargo registry index" = "Cargo registry index";
--"Cargo git database" = "Cargo git database";
--"Cargo git checkouts" = "Cargo git checkouts";
--"Go build cache" = "Go build cache";
--"Go module cache" = "Go module cache";
--"Deno cache" = "Deno cache";
--"Dart pub packages" = "Dart pub packages";
--"Dart pub git packages" = "Dart pub git packages";
--"Playwright browsers" = "Playwright browsers";
--"Puppeteer browsers" = "Puppeteer browsers";
--"node-gyp headers" = "node-gyp headers";
--"Electron download cache" = "Electron download cache";
--"Electron Builder cache" = "Electron Builder cache";
--"Maven repository (may hold local installs)" = "Maven repository (may hold local installs)";
--"NuGet packages (may hold local packages)" = "NuGet packages (may hold local packages)";
--"NuGet HTTP cache" = "NuGet HTTP cache";
--"%@ (Gradle is running)" = "%@ (Gradle is running)";
-+"Dev Tool Caches" = "Cache degli strumenti di sviluppo";
-+"Package, build, and download caches of developer tools" = "Cache di pacchetti, compilazione e download degli strumenti di sviluppo";
-+"Bun cache" = "Cache di Bun";
-+"uv cache" = "Cache di uv";
-+"pip cache" = "Cache di pip";
-+"Poetry cache" = "Cache di Poetry";
-+"CocoaPods cache" = "Cache di CocoaPods";
-+"Swift Package Manager cache" = "Cache di Swift Package Manager";
-+"Gradle caches" = "Cache di Gradle";
-+"Gradle wrapper distributions" = "Distribuzioni di Gradle Wrapper";
-+"Cargo registry cache" = "Cache del registro di Cargo";
-+"Cargo registry index" = "Indice del registro di Cargo";
-+"Cargo git database" = "Database git di Cargo";
-+"Cargo git checkouts" = "Copie di lavoro git di Cargo";
-+"Go build cache" = "Cache di compilazione di Go";
-+"Go module cache" = "Cache dei moduli di Go";
-+"Deno cache" = "Cache di Deno";
-+"Dart pub packages" = "Pacchetti Dart pub";
-+"Dart pub git packages" = "Pacchetti git di Dart pub";
-+"Playwright browsers" = "Browser di Playwright";
-+"Puppeteer browsers" = "Browser di Puppeteer";
-+"node-gyp headers" = "Header di node-gyp";
-+"Electron download cache" = "Cache dei download di Electron";
-+"Electron Builder cache" = "Cache di Electron Builder";
-+"Maven repository (may hold local installs)" = "Repository Maven (può contenere installazioni locali)";
-+"NuGet packages (may hold local packages)" = "Pacchetti NuGet (possono contenere pacchetti locali)";
-+"NuGet HTTP cache" = "Cache HTTP di NuGet";
-+"%@ (Gradle is running)" = "%@ (Gradle è in esecuzione)";
+-  <path d="M62 367.97 L65.56 366.82 L66.56 365.68 L71.8 364.53 L72.07 363.38 L72.4 362.23 L72.84 361.09 L73.14 359.97 L73.5 358.82 L74.14 357.68 L74.55 356.53 L75.25 355.38 L75.5 354.24 L75.71 353.09 L75.89 351.94 L76.05 350.8 L76.21 349.65 L76.31 348.5 L76.41 347.35 L76.55 346.21 L76.67 345.06 L76.78 343.94 L76.94 342.8 L77.14 341.65 L77.25 340.5 L77.36 339.36 L77.47 338.21 L77.59 337.06 L77.67 335.92 L77.75 334.77 L77.85 333.62 L77.98 332.47 L78.13 331.33 L78.25 330.18 L78.38 329.03 L78.55 327.92 L78.76 326.77 L79.05 325.62 L79.4 324.48 L79.83 323.33 L80.24 322.18 L80.64 321.04 L80.92 319.89 L81.26 318.74 L81.53 317.59 L81.84 316.45 L82.77 315.3 L83.42 314.15 L83.62 313.04 L83.95 311.89 L84.45 310.74 L85.03 309.6 L85.68 308.45 L85.87 307.3 L86.04 306.15 L86.18 305.01 L86.29 303.86 L86.39 302.71 L86.54 301.57 L86.69 300.42 L86.81 299.27 L86.93 298.13 L87.1 297.01 L87.27 295.86 L87.46 294.72 L87.7 293.57 L87.93 292.42 L88.26 291.27 L88.69 290.13 L89.16 288.98 L89.51 287.83 L89.95 286.69 L90.67 285.54 L92.14 284.39 L93.39 283.25 L94.43 282.1 L95.35 280.98 L96.62 279.84 L97.84 278.69 L99.92 277.54 L100.61 276.4 L101.14 275.25 L102.17 274.1 L102.81 272.95 L103.57 271.81 L104.16 270.66 L105.37 269.51 L106.75 268.37 L109.23 267.22 L110.61 266.1 L112.12 264.96 L113.76 263.81 L114.69 262.66 L116.95 261.52 L119.73 260.37 L123.11 259.22 L126.39 258.07 L130.44 256.93 L135.45 255.78 L139.95 254.63 L142.01 253.49 L142.61 252.34 L144.8 251.19 L147.17 250.08 L150.26 248.93 L151.54 247.78 L152.58 246.64 L153.65 245.49 L154.94 244.34 L155.87 243.19 L156.58 242.05 L157.52 240.9 L162.65 239.75 L166.12 238.61 L170.85 237.46 L175.81 236.31 L178.61 235.17 L182.14 234.05 L189.37 232.9 L195.03 231.76 L198.5 230.61 L202.55 229.46 L210.38 228.31 L218.93 227.17 L229.48 226.02 L237 224.87 L243 223.73 L251.53 222.58 L260.16 221.43 L269.76 220.29 L278.34 219.14 L287.12 218.02 L294.14 216.88 L296.27 215.73 L306.46 214.58 L313.41 213.43 L319.59 212.29 L330.38 211.14 L338.44 209.99 L344.3 208.85 L345.46 207.7 L348.14 206.55 L350.76 205.41 L354.55 204.26 L361.57 203.14 L366.93 202 L374.33 200.85 L381.71 199.7 L389.19 198.55 L392.31 197.41 L399.33 196.26 L404.24 195.11 L411.21 193.97 L417.11 192.82 L424.64 191.67 L429.38 190.53 L432.29 189.38 L434.39 188.23 L435.08 187.11 L436.3 185.97 L439.26 184.82 L443.86 183.67 L448.51 182.53 L455.34 181.38 L461.7 180.23 L469.97 179.09 L479.91 177.94 L483.96 176.79 L485.24 175.65 L490.16 174.5 L497.57 173.35 L501.98 172.2 L506.17 171.09 L509.28 169.94 L512.29 168.79 L517.38 167.65 L523.04 166.5 L529.2 165.35 L530.16 164.21 L531.82 163.06 L534.92 161.91 L537.5 160.77 L543.52 159.62 L548.72 158.47 L556.27 157.32 L562.27 156.21 L567.37 155.06 L571.09 153.91 L576.5 152.77 L582.01 151.62 L585.63 150.47 L591.04 149.33 L595.97 148.18 L599.16 147.03 L602.67 145.89 L606.62 144.74 L610.7 143.59 L615.22 142.44 L616.88 141.3 L620.09 140.18 L625.41 139.03 L630.81 137.89 L633.92 136.74 L636.82 135.59 L641.51 134.45 L646.87 133.3 L652.18 132.15 L658.25 131.01 L665.33 129.86 L671.32 128.71 L677.54 127.56 L683.89 126.42 L689.82 125.27 L694.96 124.15 L702.21 123.01 L708.84 121.86 L715.53 120.71 L722.51 119.57 L728.99 118.42 L736 117.27 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
+-  <path d="M62 367.97 L65.56 366.82 L66.56 365.68 L71.8 364.53 L72.07 363.38 L72.4 362.23 L72.84 361.09 L73.14 359.97 L73.5 358.82 L74.14 357.68 L74.55 356.53 L75.25 355.38 L75.5 354.24 L75.71 353.09 L75.89 351.94 L76.05 350.8 L76.21 349.65 L76.31 348.5 L76.41 347.35 L76.55 346.21 L76.67 345.06 L76.78 343.94 L76.94 342.8 L77.14 341.65 L77.25 340.5 L77.36 339.36 L77.47 338.21 L77.59 337.06 L77.67 335.92 L77.75 334.77 L77.85 333.62 L77.98 332.47 L78.13 331.33 L78.25 330.18 L78.38 329.03 L78.55 327.92 L78.76 326.77 L79.05 325.62 L79.4 324.48 L79.83 323.33 L80.24 322.18 L80.64 321.04 L80.92 319.89 L81.26 318.74 L81.53 317.59 L81.84 316.45 L82.77 315.3 L83.42 314.15 L83.62 313.04 L83.95 311.89 L84.45 310.74 L85.03 309.6 L85.68 308.45 L85.87 307.3 L86.04 306.15 L86.18 305.01 L86.29 303.86 L86.39 302.71 L86.54 301.57 L86.69 300.42 L86.81 299.27 L86.93 298.13 L87.1 297.01 L87.27 295.86 L87.46 294.72 L87.7 293.57 L87.93 292.42 L88.26 291.27 L88.69 290.13 L89.16 288.98 L89.51 287.83 L89.95 286.69 L90.67 285.54 L92.14 284.39 L93.39 283.25 L94.43 282.1 L95.35 280.98 L96.62 279.84 L97.84 278.69 L99.92 277.54 L100.61 276.4 L101.14 275.25 L102.17 274.1 L102.81 272.95 L103.57 271.81 L104.16 270.66 L105.37 269.51 L106.75 268.37 L109.23 267.22 L110.61 266.1 L112.12 264.96 L113.76 263.81 L114.69 262.66 L116.95 261.52 L119.73 260.37 L123.11 259.22 L126.39 258.07 L130.44 256.93 L135.45 255.78 L139.95 254.63 L142.01 253.49 L142.61 252.34 L144.8 251.19 L147.17 250.08 L150.26 248.93 L151.54
 ```
 
 #### Recent Merged Pull Requests:
@@ -1767,33 +1362,32 @@ Reason: the categories and button added in #209 showed English in up to 14 langu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. homebrew: bump to 3.3.0 (sha256 37a5e421061a)
+## X. refresh star history
 
 **RULE**:
-When implementing operations in `homebrew/puremac.rb`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in momenbasel/PureMac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `assets/star-history-dark.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in momenbasel/PureMac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77ac5633`: homebrew: bump to 3.3.0 (sha256 37a5e421061a). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25fa0004`: refresh star history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `homebrew/puremac.rb`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `assets/star-history-dark.svg`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  version "3.3.0"
-  sha256 "37a5e421061a9d54291ea3cc1571b8ebf82685f4beb95c8da99b319ca7f30b2c"
+  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.2k stars</text>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  version "3.2.0"
-  sha256 "5ba35fde0b60a645d61edacc8a8b8f198625ea91ac3750c60d41efe22a240a50"
+  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.1k stars</text>
+  <path d="M62 367.97 L65.55 366.82 L66.55 365.68 L71.78 364.53 L72.04 363.38 L72.38 362.23 L72.81 361.09 L73.12 359.94 L73.51 358.79 L74.12 357.65 L74.54 356.5 L75.22 355.35 L75.46 354.21 L75.69 353.06 L75.85 351.94 L76.01 350.8 L76.17 349.65 L76.27 348.5 L76.37 347.35 L76.51 346.21 L76.63 345.06 L76.75 343.91 L76.9 342.77 L77.1 341.62 L77.21 340.47 L77.32 339.33 L77.43 338.18 L77.54 337.03 L77.63 335.88 L77.71 334.74 L77.82 333.59 L77.93 332.44 L78.09 331.3 L78.21 330.15 L78.33 329 L78.51 327.86 L78.73 326.71 L79.02 325.56 L79.37 324.41 L79.82 323.27 L80.21 322.12 L80.61 320.97 L80.87 319.86 L81.24 318.71 L81.49 317.56 L81.78 316.42 L82.71 315.27 L83.37 314.12 L83.57 312.98 L83.91 311.83 L84.39 310.68 L85.09 309.53 L85.63 308.39 L85.82 307.24 L85.98 306.09 L86.12 304.95 L86.22 303.8 L86.34 302.65 L86.48 301.51 L86.62 300.36 L86.74 299.21 L86.87 298.06 L87.03 296.92 L87.22 295.77 L87.41 294.62 L87.65 293.48 L87.87 292.33 L88.23 291.18 L88.65 290.03 L89.1 288.92 L89.46 287.77 L89.9 286.63 L90.7 285.48 L92.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77ac5633` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25fa0004` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

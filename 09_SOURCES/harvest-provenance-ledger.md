@@ -16968,3 +16968,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `621155b9` | Multi-dimensional audit evidence | 2026-12-07T17:29:14.324Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ed7278ee` | Multi-dimensional audit evidence | 2026-12-07T17:29:17.661Z |
 | `learn-dom-d-10a69807` | `project://dathere-qsv` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md` | 2026-12-07T17:29:59.362Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `dc4bae36` | Multi-dimensional audit evidence | 2026-12-07T17:40:24.224Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `25fa0004` | Multi-dimensional audit evidence | 2026-12-07T17:40:28.382Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `4a48bc5e` | Multi-dimensional audit evidence | 2026-12-07T17:40:34.908Z |

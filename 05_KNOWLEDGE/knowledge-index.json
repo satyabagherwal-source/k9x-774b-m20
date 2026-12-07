@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T17:30:01.620Z",
+  "last_updated": "2026-12-07T17:40:42.955Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32080,
+  "total_items": 32083,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -58577,13 +58577,13 @@
       "rule_number": 3447,
       "title": "refresh star history",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "9a846639",
+      "source_version": "25fa0004",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-10-21T00:02:10.002Z"
+      "verified_at": "2026-12-07T17:40:28.074Z"
     },
     "rule-3448": {
       "learning_id": "rule-3448",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "7dd21b83",
-      "content_hash": "e56b77839b2e6d4a383044ecb6d5887336192657ba0917e1ddc2f43a3d7bb19e",
+      "source_version": "4a48bc5e",
+      "content_hash": "05af44473ba5d4f2585b6aa6746a6d6d3d818e2da6438ecca00cba2313bbf3da",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:15:28.362Z"
+      "persisted_at": "2026-12-07T17:40:35.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "7dd21b83",
-      "content_hash": "5282304c37d022974e2cd90baf74a50fde6248a224dba9e08f4719b0e5f0c73a",
+      "source_version": "4a48bc5e",
+      "content_hash": "a2c144cb7f29c791854b629a2803dd374a40414d9ce385c5cc4624341ce58d79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:15:28.691Z"
+      "persisted_at": "2026-12-07T17:40:35.928Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c3b71e3bdf848d18d0bcf9885cd3c39c1cce1560c398c90fbb3f5d8448b138c",
+      "content_hash": "23efbe1c50072db2f7330848a17045ee291e66a337b1b69e7b6a405c2708b69c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:15:34.548Z"
+      "persisted_at": "2026-12-07T17:40:42.499Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ca0359582a1851314f0db3a496a50e54b458ff63de27635bc7ec43bc8f0439d",
+      "content_hash": "8bbfc54d18609c71a394b32d9b8efe8052afba7b3bc9fff03e671fe37f3c9066",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:15:34.895Z"
+      "persisted_at": "2026-12-07T17:40:42.955Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222907,13 +222907,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-D14X-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FAO-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "chocoford-excalidrawz-learnings",
+      "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "99bd2b2a7e39ce838ca5611719419fe748bee4b60243c17e8490b1d72517708c",
+      "content_hash": "af922747932f9045eabda18b251b8549a808f244dd961086828fdbe5ecad9115",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T05:24:37.767Z"
+      "persisted_at": "2026-12-07T17:40:39.601Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -223077,8 +223077,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "7dd21b83",
-      "content_hash": "65b488310db344cbaa7deab6368a913a2fff96cdae7c07c51f6b98fcf3f4e3bf",
+      "source_version": "4a48bc5e",
+      "content_hash": "91ef41205aa093fa068da7b52adecd4aee361c2afe990336ae85853d5a368b63",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223486,6 +223486,11 @@
           "number": 12748,
           "title": "send large summary-first reconciles through the full-state driver",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12813,
+          "title": "honour the auto-update opt-out in the post-exit update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223493,7 +223498,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:15:27.178Z",
+      "verified_at": "2026-12-07T17:40:34.601Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247479,14 +247484,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "19242b38",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "dc4bae36",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-05T12:51:12.816Z"
+      "verified_at": "2026-12-07T17:40:23.897Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -257524,11 +257529,16 @@
       "slug": "momenbasel-puremac",
       "platform": "github",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "cbc62b7b",
-      "content_hash": "562ec4b514a362b539c1deb037255960279a56a22426dbc0c6865ee7807155f3",
+      "source_version": "25fa0004",
+      "content_hash": "424686c36c627694a06b0e3edf81688c1a56c7fc8608087c630c67a787082aa5",
       "dossier_path": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "promoted_rules": [
+        {
+          "number": 3447,
+          "title": "refresh star history",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 9432,
           "title": "bump to 3.3.0 (sha256 37a5e421061a)",
@@ -257540,7 +257550,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:54:57.976Z",
+      "verified_at": "2026-12-07T17:40:28.074Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272931,8 +272941,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "384e6667",
-      "content_hash": "8395d6008516c78e6988cb9be35c9007ed2b37876f6bccb20e5f7589526752a9",
+      "source_version": "dc4bae36",
+      "content_hash": "67af025aabddb634d357b72fe9e45cf94c2c57870870bec01d0fea77c76233d4",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -272967,7 +272977,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:02:38.742Z",
+      "verified_at": "2026-12-07T17:40:23.897Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273009,10 +273019,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "384e6667",
-      "content_hash": "69c69076a7456fa8f58eb720f70719f5a28411a37728e06ce833941c6ab48f4a",
+      "source_version": "dc4bae36",
+      "content_hash": "59d46caa027ed4fd4856f5220d732e447e192a4452ee74d4c1f9ab17d90862f2",
       "domain_letter": "F",
-      "persisted_at": "2026-12-05T02:02:39.834Z"
+      "persisted_at": "2026-12-07T17:40:24.805Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -273021,10 +273031,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "384e6667",
-      "content_hash": "0a4e503486263a362cd17a2bf8fd2f72d509fae51bcfd2d2059d304f9af5f3d9",
+      "source_version": "dc4bae36",
+      "content_hash": "bb41b1a888959ecb12db7d4d5e2844dd923ac289091c62ad6a749b628f233673",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:02:40.466Z"
+      "persisted_at": "2026-12-07T17:40:25.287Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -273169,9 +273179,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "20b2e87f25d1c097ae5ae45306b0e2b8d2150d7d7c71d4bf1d4e7cfd4c401e9e",
+      "content_hash": "ad8aa1204e620f8d8571f22256584a97cef1c69e79cb8b0d45bbb3a1b3bbbfd9",
       "domain_letter": "F",
-      "persisted_at": "2026-12-05T02:02:54.916Z"
+      "persisted_at": "2026-12-07T17:40:39.873Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -273181,9 +273191,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "71606870e7773b84c2fa0b0de8c809b47c8c1ebc65756112d35935b93673789c",
+      "content_hash": "7151fca84c5178e94f9ce23e4bd586b44543efd1ba17efe0b2d2911db3a1e185",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:02:55.525Z"
+      "persisted_at": "2026-12-07T17:40:40.339Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -288649,10 +288659,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "42912e7a",
-      "content_hash": "db2442fc1e1bc020ebe699d494eccb25bb9d7157ea7176230122a1f4e2d64013",
+      "source_version": "4a48bc5e",
+      "content_hash": "af2438d9d772f4f8af05a4e9efbe22340539a247727bdecae99965756ef8b190",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T02:45:02.074Z"
+      "persisted_at": "2026-12-07T17:40:35.710Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -288712,9 +288722,9 @@
       "title": "Agent Contract: freenet-freenet-core-learnings Autonomous Specialist Persona",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "e115282bb93e2454a59aa083004e6a006bd1b01cfc619ca9f1f91fdd8fd67b63",
+      "content_hash": "b33e25bf6fda5fa8e12a26efb1a42fb5df598f373c15e40774f94b141871a54d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T04:31:26.732Z"
+      "persisted_at": "2026-12-07T17:40:42.737Z"
     },
     "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -311994,10 +312004,10 @@
       "relative_path": "08_VERIFICATION/momenbasel-puremac-verification-protocol-empirical-defect-shield-for-momenbasel-.md",
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel/PureMac",
       "repository": "momenbasel/PureMac",
-      "source_version": "77ac5633",
-      "content_hash": "0481a1d4eb31b3c4c1b26c3198efeb29fd3a292cf5e430474b6f51e51bcb8e2e",
+      "source_version": "25fa0004",
+      "content_hash": "92efe79febf83c509240c42affefd12a3c9da3aeb9a49e76622bbe77cadf8192",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T19:23:23.385Z"
+      "persisted_at": "2026-12-07T17:40:29.202Z"
     },
     "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns": {
       "item_id": "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns",
@@ -312031,9 +312041,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel-puremac-learnings",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "eec44a8aef1de03e1cbe56418b30080359d727769f8c0cca3cd2d519605b370b",
+      "content_hash": "1e326352e9a26f5485797095503b1f8e0b448c45747a54e4ae63cd94f0838437",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T19:23:28.946Z"
+      "persisted_at": "2026-12-07T17:40:41.528Z"
     },
     "rule-9433": {
       "learning_id": "rule-9433",
@@ -395629,10 +395639,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "repository": "momenbasel/PureMac",
-      "source_version": "cbc62b7b",
-      "content_hash": "1707f0b9b9fa18faa4daa7e6e482dbbf07d46c823a22775cdf5794bf3ecb2f23",
+      "source_version": "25fa0004",
+      "content_hash": "ba72ae21768a5fda41b8c6dc15a8655bec9fa877942e37b0ce8ed851283990b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T23:54:58.570Z"
+      "persisted_at": "2026-12-07T17:40:28.953Z"
     },
     "rule-11489": {
       "learning_id": "rule-11489",
@@ -395668,9 +395678,9 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "78e5e6afde70bb192469e7d2c49f6fd89d0746ff220fc16f03ab33190a00a149",
+      "content_hash": "ad32b30969052cef941e7a0a2004ef22207e2aa5d80ca5b03de1f6164baf182e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T23:55:44.605Z"
+      "persisted_at": "2026-12-07T17:40:41.259Z"
     },
     "rule-11490": {
       "learning_id": "rule-11490",
@@ -417190,10 +417200,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/sharkdp-bat-agent-contract-sharkdp-bat-autonomous-specialist-persona.md",
       "title": "Agent Contract: sharkdp/bat Autonomous Specialist Persona",
       "repository": "sharkdp/bat",
-      "source_version": "384e6667",
-      "content_hash": "2bc26e293a8ff729f1cd62987ec705397fe0c848e47f78e6ad00cd08c2b117a9",
+      "source_version": "dc4bae36",
+      "content_hash": "34bc8fffe6b2343e9d38755a959239db7ba24e7c21e53b6022d10e2ad345e297",
       "domain_letter": "F",
-      "persisted_at": "2026-12-05T02:02:40.151Z"
+      "persisted_at": "2026-12-07T17:40:25.063Z"
     },
     "rule-12063": {
       "learning_id": "rule-12063",
@@ -417229,9 +417239,9 @@
       "title": "Agent Contract: sharkdp-bat-learnings Autonomous Specialist Persona",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "49a89e7842f7947ff713cb5d48758a2c4d26515408dfd517233899cc591ebe56",
+      "content_hash": "e6f3fdb20123fd380638dc38b7a766f454237ba0482cf11ac3399c039205587c",
       "domain_letter": "F",
-      "persisted_at": "2026-12-05T02:02:55.245Z"
+      "persisted_at": "2026-12-07T17:40:40.117Z"
     },
     "candidate_directive-cli-fix-sync-lock-sometimes-still-held-after-sync-command-returns": {
       "item_id": "candidate_directive-cli-fix-sync-lock-sometimes-still-held-after-sync-command-returns",
@@ -445993,6 +446003,44 @@
       "content_hash": "433261d613887ac7ecfc3e0d9cf6717c525f56c9e0666614030da503f45ae0be",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T17:29:23.984Z"
+    },
+    "candidate_directive-refresh-star-history": {
+      "item_id": "candidate_directive-refresh-star-history",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3GDI-refresh-star-history.md",
+      "title": "refresh star history",
+      "repository": "momenbasel-puremac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1035fd8d7368292f72aaec85a08c64c8bea6fd4f0d8de73dde508e42a1dcd4c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:40:41.001Z"
+    },
+    "rule-12813": {
+      "learning_id": "rule-12813",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12813,
+      "title": "honour the auto-update opt-out in the post-exit update",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "4a48bc5e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T17:40:34.601Z"
+    },
+    "candidate_directive-honour-the-auto-update-opt-out-in-the-post-exit-update": {
+      "item_id": "candidate_directive-honour-the-auto-update-opt-out-in-the-post-exit-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3HBK-honour-the-auto-update-opt-out-in-the-post-exit-update.md",
+      "title": "honour the auto-update opt-out in the post-exit update",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d880396f603a28af36db4093abf58abc7a2b52bc41a317eb9cf4e1ad0e97a4e3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:40:42.228Z"
     }
   },
   "ai-builder-brain": {

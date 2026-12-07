@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "384e6667",
+    "sourceVersion": "dc4bae36",
     "license": "Apache-2.0",
-    "contentHash": "8395d6008516c78e6988cb9be35c9007ed2b37876f6bccb20e5f7589526752a9",
-    "lastHarvestedAt": "2026-12-05T02:02:39.120Z",
+    "contentHash": "67af025aabddb634d357b72fe9e45cf94c2c57870870bec01d0fea77c76233d4",
+    "lastHarvestedAt": "2026-12-07T17:40:24.224Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "7dd21b83",
+    "sourceVersion": "4a48bc5e",
     "license": "NOASSERTION",
-    "contentHash": "65b488310db344cbaa7deab6368a913a2fff96cdae7c07c51f6b98fcf3f4e3bf",
-    "lastHarvestedAt": "2026-12-07T12:15:27.565Z",
+    "contentHash": "91ef41205aa093fa068da7b52adecd4aee361c2afe990336ae85853d5a368b63",
+    "lastHarvestedAt": "2026-12-07T17:40:34.908Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "cbc62b7b",
+    "sourceVersion": "25fa0004",
     "license": "MIT",
-    "contentHash": "562ec4b514a362b539c1deb037255960279a56a22426dbc0c6865ee7807155f3",
-    "lastHarvestedAt": "2026-12-04T23:54:58.277Z",
+    "contentHash": "424686c36c627694a06b0e3edf81688c1a56c7fc8608087c630c67a787082aa5",
+    "lastHarvestedAt": "2026-12-07T17:40:28.382Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T17:29:23.984Z",
+  "last_updated": "2026-12-07T17:40:42.228Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-D14X",
+      "id": "CD-3FAO",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "chocoford-excalidrawz-learnings",
+      "source_repo": "sharkdp-bat-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D14X-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3FAO-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-06",
+      "date_staged": "2026-12-07",
       "domain_letter": "D"
     },
     {
@@ -119723,6 +119723,55 @@
       "source_repo": "provablehq-snarkos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6E848A-build-deps-bump-http.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-3GDI",
+      "directive_title": "refresh star history",
+      "source_repo": "momenbasel-puremac-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3GDI-refresh-star-history.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3HBK",
+      "directive_title": "honour the auto-update opt-out in the post-exit update",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3HBK-honour-the-auto-update-opt-out-in-the-post-exit-update.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1F15CD",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-bat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1F15CD-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-8AE576",
+      "directive_title": "refresh star history",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "momenbasel-puremac",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8AE576-refresh-star-history.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-08C67C",
+      "directive_title": "honour the auto-update opt-out in the post-exit update",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "freenet-freenet-core",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-08C67C-honour-the-auto-update-opt-out-in-the-po.md",
       "staged_date": "2026-12-07"
     }
   ]

@@ -16935,3 +16935,6 @@
 | `CYCLE-20261207-OQJ3` | `2026-12-07T17:29:14.319Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12812` | Yes (`ce247327...`) |
 | `CYCLE-20261207-OT3S` | `2026-12-07T17:29:17.656Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`befe01ff...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T17:29:59.362Z` | `dathere-qsv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-10A69807` [Domain D] | Yes (`21b18977...`) |
+| `CYCLE-20261207-33FD` | `2026-12-07T17:40:24.217Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`67af025a...`) |
+| `CYCLE-20261207-36MX` | `2026-12-07T17:40:28.377Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3447` | Yes (`424686c3...`) |
+| `CYCLE-20261207-3BO7` | `2026-12-07T17:40:34.903Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12813` | Yes (`91ef4120...`) |
