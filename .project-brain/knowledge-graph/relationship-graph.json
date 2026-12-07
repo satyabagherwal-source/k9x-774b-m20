@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T02:04:02.175Z",
+  "updated_at": "2026-12-07T07:51:31.455Z",
   "statistics": {
-    "total_nodes": 802,
+    "total_nodes": 803,
     "total_edges": 301,
     "domain_distribution": {
-      "D": 442,
+      "D": 443,
       "M": 1,
       "H": 178,
       "J": 27,
@@ -17891,6 +17891,28 @@
       ],
       "created_at": "2026-12-07T02:04:02.175Z",
       "updated_at": "2026-12-07T02:04:02.175Z"
+    },
+    "DOM-D-3998706F": {
+      "id": "DOM-D-3998706F",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): SC117/Qwen4-35B-A3B-abliterated-Strata",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md`  \n> **Source**: huggingface  -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md`  \n> **Source**: huggingface ",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-sc117-qwen4-35b-a3b-abliterated-strata/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T07:50:55.139Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sc117-qwen4-35b-a3b-abliterated-strata)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-07T07:51:31.455Z",
+      "updated_at": "2026-12-07T07:51:31.455Z"
     }
   },
   "edges": [

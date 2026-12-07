@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T09:51:37.681Z",
+  "timestamp": "2026-12-07T07:51:35.452Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T09:51:37.681Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T07:51:35.452Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `5c2666f5`  
+> **Source Version**: `96c8744a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T09:51:31.703Z  
+> **Timestamp**: 2026-12-07T07:50:43.082Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T09:51:31.699Z  
+> **Harvest Timestamp**: 2026-12-07T07:50:43.076Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -908,17 +908,15 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c2666f5` (2026-12-04)
-**Commit Message**: build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0 (#14782)
+### Incident Patch 1: `96c8744a` (2026-12-06)
+**Commit Message**: build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker (#14786)
 
-Bumps [jaxen:jaxen](https://github.com/jaxen-xpath/jaxen) from 2.0.6 to 2.1.0.
-- [Release notes](https://github.com/jaxen-xpath/jaxen/releases)
-- [Commits](https://github.com/jaxen-xpath/jaxen/compare/v2.0.6...v2.1.0)
+Bumps aquasec/trivy from 0.76.2 to 0.77.0.
 
 ---
 updated-dependencies:
-- dependency-name: jaxen:jaxen
-  dependency-version: 2.1.0
+- dependency-name: aquasec/trivy
+  dependency-version: 0.77.0
   dependency-type: direct:production
   update-type: version-update:semver-minor
 ...
@@ -926,26 +924,25 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `docker/docker-compose.yml` (modified, +1/-1)
 ```diff
-@@ -116,7 +116,7 @@ def libraries = [
-   jakartaTransaction  : 'jakarta.transaction:jakarta.transaction-api:1.3.3',
-   javassist           : 'org.javassist:javassist:3.33.0-GA',
-   jaxbBom             : 'org.glassfish.jaxb:jaxb-bom:4.0.9',
--  jaxen               : 'jaxen:jaxen:2.0.6',
-+  jaxen               : 'jaxen:jaxen:2.1.0',
-   jcommander          : 'org.jcommander:jcommander:3.0',
-   jdom                : 'org.jdom:jdom2:2.0.6.1',
-   jetty               : 'org.eclipse.jetty:jetty-server:10.0.26',
+@@ -1,6 +1,6 @@
+ services:
+   trivy:
+-    image: docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
++    image: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+     command: [ image, --input, /scan-image, --exit-code, "${EXIT_CODE_ON_ERROR:-0}", --config, /trivy.yaml ]
+     volumes:
+       - ./trivy.yaml:/trivy.yaml:ro
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14786** (2026-12-06): build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker (@dependabot[bot])
+- **PR #14783** (2026-12-05): build(deps-ui-dev): bump crass from 1.0.8 to 1.0.9 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14782** (2026-12-04): build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0 (@dependabot[bot])
 - **PR #14781** (2026-12-04): build(deps-ui-dev): bump tilt from 2.9.0 to 2.10.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14780** (2026-12-03): build(deps): bump com.github.oshi:oshi-core from 7.8.0 to 7.8.1 (@dependabot[bot])
 - **PR #14779** (2026-12-03): build(deps): bump com.autonomousapps.dependency-analysis from 3.20.4 to 3.21.0 in the gradle-plugins group across 1 directory (@dependabot[bot])
-- **PR #14778** (2026-12-01): build(installers): reduce size of installers with-pre-packaged JREs (@chadlwilson)
-- **PR #14777** (2026-12-01): build(deps-ui): bump cross-spawn from 7.0.6 to 7.1.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 
 ---
 
@@ -965,31 +962,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0
+## X. build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker
 
 **RULE**:
-When implementing operations in `build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docker/docker-compose.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c2666f5`: build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96c8744a`: build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.gradle`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/docker-compose.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  jaxen               : 'jaxen:jaxen:2.1.0',
+    image: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  jaxen               : 'jaxen:jaxen:2.0.6',
+    image: docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c2666f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96c8744a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

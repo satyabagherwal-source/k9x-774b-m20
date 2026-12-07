@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T07:39:04.854Z",
+  "last_updated": "2026-12-07T07:50:50.712Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "10a01d808203fe8a0b7db39f43f526bfbcef2ee7276170127bd9248e33bc2ea5",
-      "verified_at": "2026-12-06T06:31:22.002Z",
+      "content_hash": "9ee0f631a953b7429699c1221f829a0f4a0e1458df842e5dcf5a08c473592e57",
+      "verified_at": "2026-12-07T07:50:44.900Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:31:22.002Z"
+      "last_updated": "2026-12-07T07:50:44.900Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "be385327177367f85e183aafb09c705e2882229f28b26d3a5fa4ba1dcf907ac6",
-      "verified_at": "2026-12-05T06:09:00.727Z",
+      "content_hash": "eae6c1d9dec653cbd2601fac8798f6cf7a6959ad30779ddea17250dd16faa7db",
+      "verified_at": "2026-12-07T07:50:50.711Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T06:09:00.727Z"
+      "last_updated": "2026-12-07T07:50:50.711Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -14136,14 +14136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fb55-css-select",
-      "content_hash": "efb828636109ccd9f4efaac2831f52dca60295d182978a100ffb2eb28b53688e",
-      "verified_at": "2026-12-03T03:01:43.166Z",
+      "content_hash": "58e04e32343b9e8dea0dfbe68dfb2bcfee365ec6b1775b3de1a0811c2155dd92",
+      "verified_at": "2026-12-07T07:50:39.625Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:01:43.166Z"
+      "last_updated": "2026-12-07T07:50:39.625Z"
     },
     "sindresorhus/KeyboardShortcuts": {
       "repository": "sindresorhus/KeyboardShortcuts",
@@ -21704,6 +21704,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-07T04:01:26.061Z"
+    },
+    "SC117/Qwen4-35B-A3B-abliterated-Strata": {
+      "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+      "content_hash": "edd6763a2353cc92c27520bfc9baaef068dbdd1356e6ea02628040299f6a70ce",
+      "verified_at": "2026-12-07T07:50:32.244Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-07T07:50:32.244Z"
     }
   },
   "repos": {

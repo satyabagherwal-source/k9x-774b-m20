@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T07:39:14.760Z",
-  "total_records": 3556,
+  "last_updated": "2026-12-07T07:51:35.979Z",
+  "total_records": 3559,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1247,
+      "total": 1250,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1348,7 +1348,10 @@
         "DOM-D-EE0D4315",
         "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learn",
         "DOM-D-CA008A09",
-        "DOM-D-5C3C793D"
+        "DOM-D-5C3C793D",
+        "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-strata-core-inva",
+        "DOM-D-3998706F",
+        "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-strata-learni"
       ]
     },
     "E": {
@@ -9950,8 +9953,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "8b6f1b38bc8d7c7b5e245bcb888ccaf31e1b4f69a4de8309f3ea571ca2733645",
-      "created_at": "2026-12-06T06:31:22.553Z"
+      "content_hash": "0db46379bec399bad3c080b28ea642152f934c71bdc6386c5f3519ae71b64df1",
+      "created_at": "2026-12-07T07:50:45.634Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -10028,8 +10031,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "5d9fc808584c6a548baf5348be34e949a28b01d9b20cf528bdd5fa44ca2e9513",
-      "created_at": "2026-12-05T09:51:38.061Z"
+      "content_hash": "dfe534f536937e31de5add04c72fafc16e6b7113d175d35c0dd6e39b80691fcb",
+      "created_at": "2026-12-07T07:51:35.979Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -25994,8 +25997,8 @@
       "title": "Technical Construction Intelligence: fb55/css-select Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-technical-construction-intelligence-fb55-css-select-core-invaria.md",
       "repository": "fb55/css-select",
-      "content_hash": "a02053409d7a03bc06719270c25b22e5633b0544f86ec773ba764e5c28899486",
-      "created_at": "2026-12-03T03:01:43.642Z"
+      "content_hash": "d33d869b7741d85bea5a5974eceb238edab53346d39eb8bfe3389c05209ad27b",
+      "created_at": "2026-12-07T07:50:40.367Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants",
@@ -26003,8 +26006,8 @@
       "title": "Technical Construction Intelligence: fb55-css-select-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-learnings-technical-construction-intelligence-fb55-css-select-le.md",
       "repository": "fb55-css-select-learnings",
-      "content_hash": "c69cb2098520c12882a092235931c519f20d660e59a8e5c2935cf7394691087a",
-      "created_at": "2026-12-03T03:01:52.741Z"
+      "content_hash": "3ea79a0b91b99aa8444359230335cde7173f06efbdcb51d7bd535c401c78b11a",
+      "created_at": "2026-12-07T07:51:33.980Z"
     },
     "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants",
@@ -26126,8 +26129,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "b40fae2592627a4c12aa7b39fde950885a2eb79d5dc807835118f821e948a7a4",
-      "created_at": "2026-12-03T07:27:08.740Z"
+      "content_hash": "40c869dc9ce28064e69a6a2b4ee4c2c3f438303e5be1996acbd6ce72f7a307f6",
+      "created_at": "2026-12-07T07:50:51.447Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -61927,6 +61930,66 @@
       "repository": "mikepenz-aboutlibraries-learnings",
       "content_hash": "45cc0a6be4b4f4af75b470a6331ab7c6eb1f4a286c89a6342c1b266f93e7a5c4",
       "created_at": "2026-12-07T07:27:33.960Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-strata-core-inva": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-strata-core-inva",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: SC117/Qwen4-35B-A3B-abliterated-Strata Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-strata-research-knowledge-intelligence-sc117-.md",
+      "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+      "content_hash": "28403da745a348dbbc0aed37ea4bf0fc29310c96077ef8bb523b3a8801628940",
+      "created_at": "2026-12-07T07:50:32.631Z"
+    },
+    "DOM-D-3998706F": {
+      "record_id": "DOM-D-3998706F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): SC117/Qwen4-35B-A3B-abliterated-Strata",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata))  \n> **Source Version**: `hf-sc1",
+      "content_hash": "8401d9abc76c3b2e51ba0d91d13ec5da07f87f075b5ca66be14f21c28a7339c3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md`  \n> **Source**: huggingface  -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md`  \n> **Source**: huggingface ",
+      "provenance": {
+        "source_uri": "project://hf-sc117-qwen4-35b-a3b-abliterated-strata/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T07:50:55.139Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sc117-qwen4-35b-a3b-abliterated-strata)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sc117-qwen4-35b-a3b-abliterated-strata"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T07:51:31.407Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-strata-learni": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-strata-learni",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings-research-knowledge-intellige.md",
+      "repository": "hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings",
+      "content_hash": "0302efaef3d5a6ec850bff6165d43139cca428fbb0581a9b37a92a54fe9d023a",
+      "created_at": "2026-12-07T07:51:32.046Z"
     }
   }
 }

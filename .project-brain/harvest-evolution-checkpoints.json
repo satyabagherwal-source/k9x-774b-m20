@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T07:39:15.377Z",
+  "last_updated": "2026-12-07T07:51:36.651Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T05:32:52.942Z",
@@ -713,7 +713,7 @@
       "staged_for_review": 1
     },
     "fb55-css-select-learnings.md": {
-      "processed_at": "2026-12-03T03:01:50.842Z",
+      "processed_at": "2026-12-07T07:51:32.448Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1098,7 +1098,7 @@
       "staged_for_review": 1
     },
     "gocd-gocd-learnings.md": {
-      "processed_at": "2026-12-05T09:51:37.022Z",
+      "processed_at": "2026-12-07T07:51:34.702Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4526,9 +4526,14 @@
       "processed_at": "2026-12-07T06:10:22.054Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md": {
+      "processed_at": "2026-12-07T07:51:31.460Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8574,
-  "total_canonical_promoted": 798,
-  "total_staged_for_review": 6435
+  "total_dossiers_evaluated": 8577,
+  "total_canonical_promoted": 799,
+  "total_staged_for_review": 6437
 }

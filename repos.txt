@@ -5752,3 +5752,7 @@ https://github.com/Chainlift/liftkit
 # --- Automatically Discovered by AI Scout Engine [2026-12-07T04:01:18.891Z] ---
 # [AI-AGENTS] BytePioneer-AI/codex-host (2317 score) - Codex-grade GUI for multi-agent coding — seamless cross-harness delegation, mult
 https://github.com/BytePioneer-AI/codex-host
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-07T07:50:25.345Z] ---
+# [HUGGINGFACE-AI-MODELS] SC117/Qwen4-35B-A3B-abliterated-Strata (4280 score) - Verified Hugging Face Model: SC117/Qwen4-35B-A3B-abliterated-Strata (228 likes, 
+https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata

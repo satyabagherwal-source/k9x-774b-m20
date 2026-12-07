@@ -23464,5 +23464,17 @@
     "qualityScore": 2317,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-07T03:57:33.581Z"
+  },
+  {
+    "name": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "fullName": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: SC117/Qwen4-35B-A3B-abliterated-Strata (228 likes, 165048 downloads)",
+    "likes": 228,
+    "downloads": 165048,
+    "qualityScore": 4280,
+    "discoveredAt": "2026-12-07T07:48:17.328Z"
   }
 ]

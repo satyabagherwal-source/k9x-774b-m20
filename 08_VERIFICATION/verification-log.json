@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-EETP",
-    "timestamp": "2026-12-05T03:46:03.277Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "ca9b91399374693fd5be63d5bf4475b4b1dd0d347cf2434534a77f22c5dae1ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-EJ41",
-    "timestamp": "2026-12-05T03:46:08.833Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "89afeb7620740db4c1e9059620ffe67b2376b5473837405d90de041ab5e2d4eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-R2RW",
-    "timestamp": "2026-12-05T03:55:54.188Z",
-    "repository": "ccore/Inkling-2-Mini-3D-Coder",
-    "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-    "contentHash": "afefaffd6174da55a5089ede432820af6c2ffb09dc82d64a146eb2f0eac81db5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-R46C",
-    "timestamp": "2026-12-05T03:55:56.004Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "08901e442fd761fa9c4fe4d19db6b927876fa6b994fd72ff2361e0c044d9cf29",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-RDTR",
     "timestamp": "2026-12-05T03:56:08.511Z",
     "repository": "tursodatabase/turso",
@@ -7490,6 +7430,66 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "23b5b096110714284584d39974b56729f8b23ca21e0adfc0bafea6ce7694514e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-0ISJ",
+    "timestamp": "2026-12-07T07:50:32.227Z",
+    "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+    "contentHash": "edd6763a2353cc92c27520bfc9baaef068dbdd1356e6ea02628040299f6a70ce",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-0OHL",
+    "timestamp": "2026-12-07T07:50:39.609Z",
+    "repository": "fb55/css-select",
+    "learningId": "learn-github-fb55-css-select",
+    "contentHash": "58e04e32343b9e8dea0dfbe68dfb2bcfee365ec6b1775b3de1a0811c2155dd92",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-0SK2",
+    "timestamp": "2026-12-07T07:50:44.882Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "9ee0f631a953b7429699c1221f829a0f4a0e1458df842e5dcf5a08c473592e57",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-0X1J",
+    "timestamp": "2026-12-07T07:50:50.695Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "eae6c1d9dec653cbd2601fac8798f6cf7a6959ad30779ddea17250dd16faa7db",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

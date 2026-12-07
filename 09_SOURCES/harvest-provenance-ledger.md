@@ -16858,3 +16858,8 @@ Every entry in this ledger must capture:
 | `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `8d99412b` | Multi-dimensional audit evidence | 2026-12-07T07:27:23.272Z |
 | `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `d3446e58` | Multi-dimensional audit evidence | 2026-12-07T07:38:57.716Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `bfb1eeb3` | Multi-dimensional audit evidence | 2026-12-07T07:39:04.840Z |
+| `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-07T07:50:32.233Z |
+| `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `166a9ca5` | Multi-dimensional audit evidence | 2026-12-07T07:50:39.614Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `96c8744a` | Multi-dimensional audit evidence | 2026-12-07T07:50:44.889Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `7f0b086d` | Multi-dimensional audit evidence | 2026-12-07T07:50:50.700Z |
+| `learn-dom-d-3998706f` | `project://hf-sc117-qwen4-35b-a3b-abliterated-strata` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md` | 2026-12-07T07:51:31.460Z |

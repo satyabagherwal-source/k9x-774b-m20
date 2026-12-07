@@ -16825,3 +16825,8 @@
 | `CYCLE-20261207-6R2A` | `2026-12-07T07:27:23.266Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12719` | Yes (`7d4a57f2...`) |
 | `CYCLE-20261207-LMWF` | `2026-12-07T07:38:57.711Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12720` | Yes (`44d0e92e...`) |
 | `CYCLE-20261207-LSEB` | `2026-12-07T07:39:04.835Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`23b5b096...`) |
+| `CYCLE-20261207-0ISJ` | `2026-12-07T07:50:32.227Z` | `SC117/Qwen4-35B-A3B-abliterated-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md` | Yes (`edd6763a...`) |
+| `CYCLE-20261207-0OHL` | `2026-12-07T07:50:39.609Z` | `fb55/css-select` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12721` | Yes (`58e04e32...`) |
+| `CYCLE-20261207-0SK2` | `2026-12-07T07:50:44.882Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12722` | Yes (`9ee0f631...`) |
+| `CYCLE-20261207-0X1J` | `2026-12-07T07:50:50.695Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12723` | Yes (`eae6c1d9...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T07:51:31.460Z` | `hf-sc117-qwen4-35b-a3b-abliterated-strata` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3998706F` [Domain D] | Yes (`8401d9ab...`) |
