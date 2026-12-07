@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T06:32:05.487Z",
+  "last_updated": "2026-12-07T06:42:17.058Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
-      "verified_at": "2026-12-07T02:41:04.452Z",
+      "content_hash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
+      "verified_at": "2026-12-07T06:42:17.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T02:41:04.452Z"
+      "last_updated": "2026-12-07T06:42:17.057Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
-      "verified_at": "2026-12-05T05:05:09.949Z",
+      "content_hash": "2a93c16691e274004b73087428832ffc37c24c3463e8596b6dd0b042f4344487",
+      "verified_at": "2026-12-07T06:42:14.390Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:05:09.949Z"
+      "last_updated": "2026-12-07T06:42:14.390Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -13971,14 +13971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-archivebox-archivebox",
-      "content_hash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
-      "verified_at": "2026-12-03T01:57:22.029Z",
+      "content_hash": "0e6368940c56e822385cefde77ee0f19c43fb2c39e8da21a0c2a3f7f1210db5b",
+      "verified_at": "2026-12-07T06:42:04.883Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:57:22.029Z"
+      "last_updated": "2026-12-07T06:42:04.883Z"
     },
     "buriy/python-readability": {
       "repository": "buriy/python-readability",

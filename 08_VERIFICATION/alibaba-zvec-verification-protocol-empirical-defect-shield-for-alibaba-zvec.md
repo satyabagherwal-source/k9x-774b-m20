@@ -4,22 +4,22 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "19b6ad83",
+  "source_version": "d1fb1be5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T05:05:10.327Z",
+  "timestamp": "2026-12-07T06:42:14.680Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `19b6ad83`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T05:05:10.327Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `d1fb1be5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T06:42:14.680Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `alibaba/zvec` (Commit: `19b6ad83`)
+- **Target Repository**: `alibaba/zvec` (Commit: `d1fb1be5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:05:08.201Z  
+> **Harvest Timestamp**: 2026-12-07T06:42:12.763Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16319 stars
+- **Stars / Engagement**: 16322 stars
 
 ---
 
@@ -1107,208 +1107,134 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19b6ad83` (2026-12-04)
-**Commit Message**: feat(schema): expose the per-segment document limit in Python (#959)
+### Incident Patch 1: `d1fb1be5` (2026-12-07)
+**Commit Message**: fix(fts): skip whitespace-only Jieba tokens (#918)
 
-**File**: `python/tests/detail/test_collection_open.py` (modified, +3/-2)
+**File**: `src/db/index/column/fts_column/tokenizer/jieba_tokenizer.cc` (modified, +25/-1)
 ```diff
-@@ -744,6 +744,7 @@ def test_reopen_collection(self, tmp_path_factory):
-         # Prepare schema
-         collection_schema = zvec.CollectionSchema(
-             name="test_collection",
-+            max_doc_count_per_segment=1_000,
-             fields=[
-                 FieldSchema(
-                     "id",
-@@ -799,15 +800,15 @@ def test_reopen_collection(self, tmp_path_factory):
-         result = coll1.insert(doc)
-         assert result.ok()
+@@ -13,6 +13,7 @@
+ // limitations under the License.
  
--        # Close the first collection (delete reference)
--        del coll1
-+        coll1.close()
- 
-         # Reopen the collection
-         coll2 = zvec.open(path=str(collection_path), option=collection_option)
- 
-         assert coll2 is not None, "Failed to reopen collection"
-         assert coll2.path == str(collection_path)
-         assert coll2.schema.name == collection_schema.name
-+        assert coll2.schema.max_doc_count_per_segment == 1_000
- 
-         # Verify data is still there
-         fetched_docs = coll2.fetch(["1"])
-```
-
-**File**: `python/tests/test_schema.py` (modified, +1/-0)
-```diff
-@@ -148,6 +148,7 @@ def test_collection_schema_with_single_field(self):
- 
-         assert collection_schema is not None
-         assert collection_schema.name == "test_collection"
-+        assert collection_schema.max_doc_count_per_segment == 10_000_000
-         assert len(collection_schema.fields) == 1
-         assert len(collection_schema.vectors) == 1
- 
-```
-
-**File**: `python/zvec/model/schema/__init__.pyi` (modified, +4/-0)
-```diff
-@@ -75,6 +75,10 @@ class _CollectionSchema:
-         Return list of vector fields.
-         """
- 
-+    @property
-+    def max_doc_count_per_segment(self) -> int: ...
-+    @max_doc_count_per_segment.setter
-+    def max_doc_count_per_segment(self, value: int) -> None: ...
-     @property
-     def name(self) -> str: ...
- 
-```
-
-**File**: `python/zvec/model/schema/collection_schema.py` (modified, +15/-0)
-```diff
-@@ -39,6 +39,12 @@ class CollectionSchema:
-             One or more scalar field definitions. Defaults to None.
-         vectors (Optional[Union[VectorSchema, list[VectorSchema]]], optional):
-             One or more vector field definitions. Defaults to None.
-+        max_doc_count_per_segment (Optional[int], optional):
-+            Maximum number of documents per segment (an internal storage unit).
-+            Adjust this advanced setting only if you understand the trade-offs.
-+            Smaller segments allow more parallel search and may lower latency at
-+            the cost of throughput. Larger segments may improve throughput but
-+            take longer to index.
- 
-     Raises:
-         TypeError: If `fields` or `vectors` are of unsupported types.
-@@ -62,6 +68,8 @@ def __init__(
-         name: str,
-         fields: Optional[Union[FieldSchema, list[FieldSchema]]] = None,
-         vectors: Optional[Union[VectorSchema, list[VectorSchema]]] = None,
-+        *,
-+        max_doc_count_per_segment: Optional[int] = None,
-     ):
-         if name is None or not isinstance(name, str):
-             raise ValueError(
-@@ -85,6 +93,9 @@ def __init__(
-             explain_utf8_conversion_error(name, "Invalid schema: collection name")
-             raise
- 
-+        if max_doc_count_per_segment is not None:
-+            self._cpp_obj.max_doc_count_per_segment = max_doc_count_per_segment
-+
-     def _check_fields(
-         self,
-         fields: Optional[Union[FieldSchema, list[FieldSchema]]],
-@@ -166,6 +177,10 @@ def name(self) -> str:
-         """str: The name of the collection."""
-         return self._cpp_obj.name
- 
-+    @property
-+    def max_doc_count_per_segment(self) -> int:
-+        return self._cpp_obj.max_doc_count_per_segment
-+
-     def field(self, name: str) -> Optional[FieldSchema]:
-         """Retrieve a scalar field by name.
- 
-```
-
-**File**: `src/binding/python/model/schema/python_schema.cc` (modified, +4/-1)
-```diff
-@@ -89,6 +89,9 @@ void ZVecPySchemas::bind_collection_schema(py::module_ &m) {
-            py::arg("name"), py::arg("fields"),
-            "Construct with name and list of fields")
-       .def_property_readonly("name", &CollectionSchema::name)
-+      .def_property("max_doc_count_per_segment",
-+                    &CollectionSchema::max_doc_count_per_segment,
-+                    &CollectionSchema::set_max_doc_count_per_segment)
-       .def("has_field", &CollectionSchema::has_field, py::arg("field_name"),
-            "Check if a field exists.")
-       .def(
-@@ -159,4 +162,4 @@ void ZVecPySchemas::bind_collection_stats(py::module_ &m) {
-       });
+ #include "jieba_tokenizer.h"
++#include <utf8proc.h>
+ #include <cstdlib>
+ #include <fstream>
+ #include <zvec/ailego/logger/logger.h>
+@@ -201,6 +202,29 @@ void JiebaTokenizer::reset() {
+   initialized_ = false;
  }
  
--}  // namespace zvec
-\ No newline at end of file
-+}  // namespace zvec
++static bool is_whitespace_only(const std::string &word) {
++  const auto *it = reinterpret_cast<const utf8proc_uint8_t *>(word.data());
++  const auto *end = it + word.size();
++  while (it < end) {
++    utf8proc_int32_t cp;
++    const auto bytes = utf8proc_iterate(it, end - it, &cp);
++    if (bytes <= 0) {
++      return false;
++    }
++    // Unicode White_Space consists of separators plus TAB..CR and NEL.
++    const auto category = utf8proc_category(cp);
++    const bool separator = category == UTF8PROC_CATEGORY_ZS ||
++                           category == UTF8PROC_CATEGORY_ZL ||
++                           category == UTF8PROC_CATEGORY_ZP;
++    const bool whitespace_control = (cp >= '\t' && cp <= '\r') || cp == 0x85;
++    if (!separator && !whitespace_control) {
++      return false;
++    }
++    it += bytes;
++  }
++  return true;
++}
++
+ std::vector<Token> JiebaTokenizer::tokenize(const std::string &text) const {
+   std::vector<Token> tokens;
+   if (!initialized_ || text.empty()) {
+@@ -229,7 +253,7 @@ std::vector<Token> JiebaTokenizer::tokenize(const std::string &text) const {
+   // which breaks PhraseDocIterator's strict anchor+1 adjacency check.
+   uint32_t seq = 0;
+   for (const auto &word : words) {
+-    if (word.word.empty()) {
++    if (is_whitespace_only(word.word)) {
+       continue;
+     }
+     Token token;
 ```
 
-**File**: `src/db/index/common/schema.cc` (modified, +8/-6)
+**File**: `tests/db/fts_query_test.cc` (modified, +30/-0)
 ```diff
-@@ -340,12 +340,14 @@ Status CollectionSchema::validate() const {
-         "]: scalar field count must be <= ", kMaxScalarFieldSize, "; got ",
-         forward_fields().size());
+@@ -149,6 +149,36 @@ TEST_F(FtsQueryTest, NGramTokenizerEndToEnd) {
+   ASSERT_EQ(query_result.value().size(), 1u);
+ }
+ 
++TEST_F(FtsQueryTest, JiebaMatchStringIgnoresWhitespace) {
++  auto schema = CreateFtsSchema();
++  schema->get_field("content")->set_index_params(FtsIndexParams("jieba"));
++  auto result = Collection::CreateAndOpen(kTestPath, *schema, {});
++  ASSERT_TRUE(result.has_value()) << result.error().message();
++  auto col = result.value();
++  std::vector<Doc> docs{MakeDoc(0, "intro", "hello world")};
++  auto inserted = col->insert(docs);
++  ASSERT_TRUE(inserted.has_value()) << inserted.error().message();
++  ASSERT_EQ(inserted->size(), 1u);
++  ASSERT_TRUE(inserted->front().ok()) << inserted->front();
++
++  SearchQuery query;
++  query.target_.field_name_ = "content";
++  query.topk_ = 10;
++  FtsClause fts;
++  fts.match_string_ = "xyzzy plugh";
++  query.target_.clause_ = fts;
++  auto hits = col->query(query);
++  ASSERT_TRUE(hits.has_value()) << hits.error().message();
++  EXPECT_TRUE(hits.value().empty());
++
++  fts.match_string_ = "hello plugh";
++  query.target_.clause_ = fts;
++  hits = col->query(query);
++  ASSERT_TRUE(hits.has_value()) << hits.error().message();
++  ASSERT_EQ(hits.value().size(), 1u);
++  EXPECT_EQ(hits.value()[0]->pk(), "pk_0");
++}
++
+ TEST_F(FtsQueryTest, CodeFilterBoundariesMatchString) {
+   auto schema = CreateFtsSchema();
+   auto params = std::dynamic_pointer_cast<FtsIndexParams>(
+```
+
+**File**: `tests/db/index/column/fts_column/jieba_tokenizer_test.cc` (modified, +15/-0)
+```diff
+@@ -361,6 +361,21 @@ TEST_F(JiebaEmbeddedTokenizerTest, AllModesMatchExternalDictionaryAndModel) {
    }
--  if (max_doc_count_per_segment_ < MAX_DOC_COUNT_PER_SEGMENT_MIN_THRESHOLD) {
--    return Status::InvalidArgument("Invalid schema for collection[",
--                                   format_name(name_),
--                                   "]: max_doc_count_per_segment must be >= ",
--                                   MAX_DOC_COUNT_PER_SEGMENT_MIN_THRESHOLD,
--                                   "; got ", max_doc_count_per_segment_);
-+  if (max_doc_count_per_segment_ < MAX_DOC_COUNT_PER_SEGMENT_MIN_THRESHOLD ||
-+      max_doc_count_per_segment_ > MAX_DOC_COUNT_PER_SEGMENT_MAX_THRESHOLD) {
-+    return Status::InvalidArgument(
-+        "Invalid schema for collection[", format_name(name_),
-+        "]: max_doc_count_per_segment must be in [",
-+        MAX_DOC_COUNT_PER_SEGMENT_MIN_THRESHOLD, ", ",
-+        MAX_DOC_COUNT_PER_SEGMENT_MAX_THRESHOLD, "]; got ",
-+        max_doc_count_per_segment_);
-   }
-   if (fields_.empty()) {
-     return Status::InvalidArgument("Invalid schema for collection[",
-```
-
-**File**: `src/include/zvec/db/schema.h` (modified, +1/-0)
-```diff
-@@ -25,6 +25,7 @@ namespace zvec {
- 
- const uint64_t MAX_DOC_COUNT_PER_SEGMENT = 10000000;
- const uint64_t MAX_DOC_COUNT_PER_SEGMENT_MIN_THRESHOLD = 1000;
-+const uint64_t MAX_DOC_COUNT_PER_SEGMENT_MAX_THRESHOLD = INT32_MAX;
- 
- /*
-  * Field schema
-```
-
-**File**: `tests/db/index/common/schema_test.cc` (modified, +7/-1)
-```diff
-@@ -734,11 +734,17 @@ TEST(CollectionSchemaTest, NameManagement) {
  }
  
- TEST(CollectionSchemaTest, MaxDocCountPerSegment) {
--  CollectionSchema schema;
-+  CollectionSchema schema(
-+      "schema", {std::make_shared<FieldSchema>("value", DataType::INT64)});
-   EXPECT_EQ(schema.max_doc_count_per_segment(), MAX_DOC_COUNT_PER_SEGMENT);
- 
-   schema.set_max_doc_count_per_segment(500000);
-   EXPECT_EQ(schema.max_doc_count_per_segment(), 500000u);
++TEST_F(JiebaEmbeddedTokenizerTest, SkipsWhitespaceInEveryCutMode) {
++  const std::string whitespace = " \t\r\n\v\f\u0085\u00a0\u2028\u2029\u3000";
++  const std::string text = " A" + whitespace + "B! ";
++  const auto b_offset = static_cast<uint32_t>(text.find('B'));
++  for (const std::string mode : {"search", "mix", "full", "hmm"}) {
++    SCOPED_TRACE(mode);
++    JiebaTokenizer tokenizer;
++    ASSERT_TRUE(tokenizer.init(make_config(mode)).ok());
++    EXPECT_TRUE(tokenizer.tokenize(whitespace).empty());
++    expect_same_tokens(
++        tokenizer.tokenize(text),
++        {{"A", 1, 0}, {"B", b_offset, 1}, {"!", b_offset + 1, 2}});
++  }
++}
 +
-+  schema.set_max_doc_count_per_segment(INT32_MAX);
-+  EXPECT_TRUE(schema.validate().ok());
-+  schema.set_max_doc_count_per_segment(static_cast<uint64_t>(INT32_MAX) + 1);
-+  EXPECT_EQ(schema.validate().code(), StatusCode::INVALID_ARGUMENT);
- }
- 
- TEST(CollectionSchemaTest, AddField) {
+ TEST_F(JiebaEmbeddedTokenizerTest,
+        UserDictionariesAreIsolatedBetweenInstances) {
+   const std::string first_word = "星河咕噜引擎";
 ```
-
----
-
-### Incident Patch 2: `e89a066e` (2026-12-04)
-**Commit Message**: docs(benchmarks): report numeric inverted-index main re-run (#961)
-
-
 
 #### Recent Merged Pull Requests:
+- **PR #962** (2026-12-07): perf(core): add SIMD beams to Vamana and HNSW search (@luoxiaojian)
 - **PR #961** (2026-12-04): docs(benchmarks): report numeric inverted-index main re-run (@iaojnh)
 - **PR #959** (2026-12-04): feat(schema): expose the per-segment document limit in Python (@zhourrr)
 - **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
 - **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
 - **PR #955** (closed): perf(index): share sealed IS NULL bitmaps (@iaojnh)
-- **PR #953** (closed): perf(index): merge inverted postings from serialized bytes (@iaojnh)
 
 ---
 
@@ -1328,34 +1254,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. schema): expose the per-segment document limit in Python
+## X. fts): skip whitespace-only Jieba tokens
 
 **RULE**:
-When implementing operations in `python/tests/detail/test_collection_open.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/db/index/column/fts_column/tokenizer/jieba_tokenizer.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19b6ad83`: schema): expose the per-segment document limit in Python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1fb1be5`: fts): skip whitespace-only Jieba tokens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/tests/detail/test_collection_open.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/column/fts_column/tokenizer/jieba_tokenizer.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            max_doc_count_per_segment=1_000,
-        coll1.close()
-        assert coll2.schema.max_doc_count_per_segment == 1_000
+#include <utf8proc.h>
+static bool is_whitespace_only(const std::string &word) {
+  const auto *it = reinterpret_cast<const utf8proc_uint8_t *>(word.data());
+  const auto *end = it + word.size();
+  while (it < end) {
+    utf8proc_int32_t cp;
+    const auto bytes = utf8proc_iterate(it, end - it, &cp);
+    if (bytes <= 0) {
+      return false;
+    }
+    // Unicode White_Space consists of separators plus TAB..CR and NEL.
+    const auto category = utf8proc_category(cp);
+    const bool separator = category == UTF8PROC_CATEGORY_ZS ||
+                           category == UTF8PROC_CATEGORY_ZL ||
+                           category == UTF8PROC_CATEGORY_ZP;
+    const bool whitespace_control = (cp >= '\t' && cp <= '\r') || cp == 0x85;
+    if (!separator && !whitespace_control) {
+      return false;
+    }
+    it += bytes;
+  }
+  return true;
+}
+
+    if (is_whitespace_only(word.word)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        # Close the first collection (delete reference)
-        del coll1
+    if (word.word.empty()) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19b6ad83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1fb1be5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

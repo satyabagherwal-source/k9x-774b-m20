@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "d8a30ac5",
+  "source_version": "98dbc9e0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T02:41:04.856Z",
+  "timestamp": "2026-12-07T06:42:17.353Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d8a30ac5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T02:41:04.856Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `98dbc9e0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T06:42:17.353Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T02:41:03.405Z  
+> **Harvest Timestamp**: 2026-12-07T06:42:15.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1748,389 +1748,430 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3241d6d` (2026-12-07)
-**Commit Message**: NUC 195 Indexed Repeat Loops
+### Incident Patch 1: `98dbc9e0` (2026-12-07)
+**Commit Message**: NUC 196 Double-Star Spread Entries
 
 Accepted under the automatic acceptance rule, in a continuous cycle:
 every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted. The cycle picked
-up the stale Draft allocated in 8b60208e on 4-Dec and claimed it in
-bc9a5fca, the pin.
+independent evaluation's overall decision is Accepted. The cycle found
+no stale Draft, drew Language compatibility uniformly from the five
+eligible categories and allocated this NUC in d8a30ac5, the pin.
 
-As a Syntax enhancement in a continuous cycle, the token comparison ran
-and passed: 6 cases use fewer tokens, 1,509 the same and none more. The
-cases take 75, 113, 116, 44, 58 and 89 tokens against counterparts of
-80, 122, 120, 48, 66 and 94. The evaluator tried about 60 alternative
-whole programs at the pin and found three counterparts 1 to 2 tokens
-less compact than fair spellings (78, 46 and 65); every case still uses
-fewer tokens than the best fair spelling found, 495 against 525, so
-counterpart fairness holds.
+As a Language compatibility proposal in a continuous cycle, the token
+comparison was skipped with the reason language_compatibility, as NUC
+1's matrix requires: no per-case counts were measured, and the skip is
+not a passing gate. The extra baselines are the empty array.
 
-repeat COUNT as NAME: is NUC 115's count-controlled loop with a named
-pass number. Before each pass NAME is assigned the pass number, 0 to
-COUNT - 1, exactly as NAME = k would be as the body's first statement;
-after the loop NAME keeps what the last pass left, and a loop that
-makes no pass leaves NAME as it was. The count is evaluated once and
-converted
+**SOURCE is a second spelling of NUC 81's spread entry, the merge that
+Python's dictionary displays and Ruby's hash literals write as
+{**base, "qty": 1}. Wherever ...SOURCE may begin an entry, **SOURCE
+builds the same ObjectEntry::Spread, so evaluation, entry order,
+in-place replacement, liveness, errors and rendering are NUC 81's, and
+renderings write three dots. Only programs that failed to parse at the
+pin change; there a ** that began an entry raised
+SyntaxError("Expected a key but found '**'"). A value that ** continues
+stays a power ({b: 3 *
 
-**File**: `README.md` (modified, +19/-0)
+**File**: `README.md` (modified, +6/-0)
 ```diff
-@@ -3647,6 +3647,25 @@ log.length
-   moves. See the
-   [root contract](nucleoid.spec.md#list-copy-method-aliases).
+@@ -1965,6 +1965,12 @@ assert: [lamp.listing, draft], [{id: "lamp", name: "lamp", price: 60, stock: 3,
+   records. A class-level rule that spreads its own receiver leaves out the
+   property it declares, so `listing` never holds an older listing. See the
+   [root contract](nucleoid.spec.md#object-spread-entries).
++- [NUC 196](docs/nuc-0196.md) adds `**SOURCE`, the spelling of Python's
++  dictionary displays and Ruby's hash literals, for the same spread entry:
++  `{**base, "qty": 1}` is the spread that `{...base, "qty": 1}` writes. A
++  value that `**` continues stays a power, so `{b: 3 **o}` keeps `3 ** o`
++  as the value of `b`. See the
++  [root contract](nucleoid.spec.md#double-star-spread-entries).
  
-+## Indexed repeat loops
-+
-+**An indexed repeat loop pairs every player with each one listed before**
-+
-+```nuc
-+players = ["cy", "ana", "bo"]
-+class Match
-+repeat players.length as i: repeat i as j: Match(home=players[j], away=players[i])
-+Match.map(m -> m.home + "-" + m.away)
-+# return: ["cy-ana","cy-bo","ana-bo"]
-+```
-+
-+- [NUC 195](docs/nuc-0195.md) adds `repeat COUNT as NAME:`, which runs its
-+  body `COUNT` times as `repeat COUNT:` does and first sets NAME to the
-+  number of each pass: `0` on the first pass and `COUNT - 1` on the last.
-+- The inner loop runs `i` times, so the player at position `i` meets every
-+  player listed before it, and each pair plays once. See the
-+  [root contract](nucleoid.spec.md#indexed-repeat-loops).
-+
- ## Counting quantifiers
+ ## Depth-limited reasoning selections
  
- **Counting quantifiers keep every match to two players**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
-```diff
-@@ -932,57 +932,60 @@
- {"id":"spec-0932","description":"Nucleoid copies a list with copy and toList and keeps the copies live","code":"queue = [3, 1, 2]\nspare = queue.copy()\nplan = queue.toList()\nspare.push(9)\nplan.sort((a, b) -> a - b)\nassert: [queue, spare, plan], [[3, 1, 2], [3, 1, 2, 9], [1, 2, 3]]\nqueue.push(4)\n[spare, plan]","return":"[[3,1,2,4],[3,1,2,4]]"}
- {"id":"spec-0933","description":"Nucleoid copies the instances of a class with to_vec and clone and shares them with the class","code":"class Seat\na = Seat(row=2)\nb = Seat(row=1)\nseats = Seat.to_vec()\nspare = Seat.clone()\nassert: [seats, spare], [[a, b], [a, b]]\nseats[0].row = 5\nassert: a.row, 5\nc = Seat(row=3)\nassert: seats, [a, b, c]\nspare.pop()\n[spare.length, Seat.length]","return":"[2,3]"}
- {"id":"spec-0934","description":"Nucleoid copies lists in a class level rule and a function and rolls back points that are not a list","code":"class Track\n$Track.saved = $Track.points.copy()\ndef totaled(scores):\n    board = scores.to_vec()\n    board.push(board.sum())\n    return board\nt = Track(points=[2, 9, 4])\nsummary = totaled(t.points)\nassert: [t.saved, summary, t.points], [[2, 9, 4], [2, 9, 4, 15], [2, 9, 4]]\nt.points.push(7)\nassert: [t.saved, summary], [[2, 9, 4, 7], [2, 9, 4, 7, 22]]\ntry: t.points = 5 catch: assert: t.points, [2, 9, 4, 7]\nsummary","return":"[2,9,4,7,22]"}
--{"id":"spec-0935","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0936","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0937","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0938","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0939","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0940","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0941","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0942","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 box
-```
-
-**File**: `dataset/nucleoid.synth.195.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.196.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-195-0001","description":"repeat COUNT as NAME runs its body COUNT times with NAME numbering the passes from 0","code":"xs = []\nrepeat 4 as i: xs.push(i)\nxs","return":"[0,1,2,3]"}
-+{"id":"synth-195-0002","description":"An indexed repeat loop numbers new instances from its index","code":"class Seat\nrepeat 3 as n: Seat(number=n + 1)\nSeat.map(s -> s.number)","return":"[1,2,3]"}
-+{"id":"synth-195-0003","description":"After an indexed repeat loop its name keeps the number of the last pass","code":"repeat 5 as k: pass\nk","return":"4"}
-+{"id":"synth-195-0004","description":"An indexed repeat loop that makes no pass leaves its name as it was","code":"k = \"unset\"\nrepeat 0 as k: pass\nk","return":"\"unset\""}
-+{"id":"synth-195-0005","description":"Nested indexed repeat loops fill the rows and columns of a grid","code":"grid = []\nrepeat 2 as r:\n    row = []\n    repeat 3 as c: row.push(r * 3 + c)\n    grid.push(row)\ngrid","return":"[[0,1,2],[3,4,5]]"}
-+{"id":"synth-195-0006","description":"An indexed repeat loop accumulates into a local of the function it runs in","code":"def triangle(n):\n    total = 0\n    repeat n as i: total += i + 1\n    return total\n[triangle(3), triangle(5)]","return":"[6,15]"}
-+{"id":"synth-195-0007","description":"An indexed repeat loop converts its count as repeat does, truncating fractions and reading numeric text","code":"xs = []\nrepeat 2.9 as i: xs.push(i)\nrepeat \"2\" as j: xs.push(j * 10)\nxs","return":"[0,1,0,10]"}
-+{"id":"synth-195-0008","description":"A count above the repeat bound raises before the first pass and a try catches it","code":"log = []\ntry: repeat 100001 as i: log.push(i)\ncatch: log.push(error)\nlog","return":"[\"TypeError: Repeat count is too large\"]"}
-+{"id":"synth-195-0009","description":"A pass that throws in a try rolls back the name and every earlier pass of an indexed repeat loop","code":"i = -1\ndone = []\ntry:\n    repeat 4 as i:\n        if i == 2: throw \"stop\"\n        done.push(i)\ncatch: pass\n[i, done]","return":"[-1,[]]"}
-+{"id":"synth-195-0010","description":"A top-level declaration that reads an indexed repeat loop's name follows each pass","code":"i = 0\nlabel = \"pass \" + i\nrepeat 3 as i: pass\nlabel","return":"\"pass 2\""}
-+{"id":"synth-195-0011","description":"Assigning an indexed repeat loop's name in its body changes neither the passes nor the next number","code":"seen = []\nrepeat 3 as i:\n    seen.push(i)\n    i = 100\n[seen, i]","return":"[[0,1,2],100]"}
-+{"id":"synth-195-0012","description":"An indexed repeat loop's count can read a list's length while its body indexes the list","code":"names = [\"ada\", \"bo\", \"cy\"]\nlabels = []\nrepeat names.length as k: labels.push(k + \":\" + names[k])\nlabels","return":"[\"0:ada\",\"1:bo\",\"2:cy\"]"}
++{"id":"synth-196-0001","description":"Python's double-star spread merges string-keyed dictionaries, and a later source wins","code":"defaults = {\"color\": \"red\", \"size\": 1, \"tag\": \"plain\"}\noverrides = {\"size\": 3}\nsettings = {**defaults, **overrides, \"tag\": \"sale\"}\nsettings","return":"{\"color\":\"red\",\"size\":3,\"tag\":\"sale\"}"}
++{"id":"synth-196-0002","description":"Ruby's double-star spread copies a hash and overrides one identifier key","code":"base = {name: \"tea\", qty: 2, size: \"large\"}\norder = {**base, qty: 1}\n[order, base.qty]","return":"[{\"name\":\"tea\",\"qty\":1,\"size\":\"large\"},2]"}
++{"id":"synth-196-0003","description":"A later entry replaces a copied one in its first position, and a copied entry replaces an earlier key","code":"point = {x: 1, y: 2}\nmoved = {**point, x: 5}\nkept = {x: 9, **point}\norder = []\nfor key, value of moved: order.push(key + \"=\" + value)\nlater = []\nfor key, value of kept: later.push(key + \"=\" + value)\n[order, later]","return":"[[\"x=5\",\"y=2\"],[\"x=1\",\"y=2\"]]"}
++{"id":"synth-196-0004","description":"Double-star and three-dot spreads mix with keyed entries in one record","code":"theme = {font: \"serif\", size: 12}\nuser = {size: 14}\nlayout = {width: 80}\nview = {**theme, ...user, **layout, dark: true}\nview","return":"{\"dark\":true,\"font\":\"serif\",\"size\":14,\"width\":80}"}
++{"id":"synth-196-0005","description":"A double-star spread of an instance copies its id first, then its properties","code":"class Sensor(room, level):\n    this.room = room\n    this.level = level\nkitchen = Sensor(\"kitchen\", 3)\nreading = {**kitchen, unit: \"lux\"}\nreading","return":"{\"id\":\"kitchen\",\"level\":3,\"room\":\"kitchen\",\"unit\":\"lux\"}"}
++{"id":"synth-196-0006","description":"The literal null copies nothing, and a source that reads null waits for an object","code":"empty = {**null, seen: true}\nowner = null\ncard = {**owner, seen: true}\nbefore := card\nowner = {name: \"Ada\"}\n[empty, before, card]","return":"[{\"seen\":true},null,{\"name\":\"Ada\",\"seen\":true}]"}
++{"id":"synth-196-0007","description":"A double-star spread stays live as entries of its source change, appear and disappear","code":"stock = {tea: 4, cake: 2}\nlisting = {**stock, open: true}\nstock.tea = 9\nstock.pie = 1\ndelete stock.cake\nlisting","return":"{\"open\":true,\"pie\":1,\"tea\":9}"}
++{"id":"synth-196-0008","description":"Rebinding a spread's source rebuilds the record, while a value assignment copies once","code":"prices = {tea: 3}\nmenu = {**prices, currency: \"EUR\"}\nprinted := {**prices}\nprices = {coffee: 4}\n[menu, printed]","return":"[{\"coffee\":4,\"currency\":\"EUR\"},{\"tea\":3}]"}
++{"id":"synth-196-0009","description":"Double-star spreads nest inside record values and inside other spreads","code":"address = {city: \"Lyon\"}\ncustomer = {name: \"Ana\", **address}\nlabel = {**{**customer, zip: \"69001\"}, copies: 2}\nshipment = {to: {**address, country: \"FR\"}}\n[label, shipment]","return":"[{\"city\":\"Lyon\",\"copies\":2,\"name\":\"Ana\",\"zip\":\"69001\"},{\"to\":{\"city\":\"Lyon\",\"country\":\"FR\"}}]"}
++{"id":"synth-196-0010","description":"Functions and lambdas derive records with double-star spreads","code":"def with_tag(record, tag):\n    return {**record, tag: tag}\nitems = [{id: 1}, {id: 2}]\ntagged = items.map(item -> with_tag(item, \"new\"))\npriced = items.map(item -> ({**item, price: item.id * 10}))\n[tagged, priced]","return":"[[{\"id\":1,\"tag\":\"new\"},{\"id\":2,\"tag\":\"new\"}],[{\"id\":1,\"price\":10},{\"id\":2,\"price\":20}]]"}
++{"id":"synth-196-0011","description":"A class-level rule gives each order a view that follows its properties through a double-star spread","code":"class Order(item, qty):\n    this.item = item\n    this.qty = qty\n$Order.view = {**$Order, total: $Order.qty * 2}\norder = Order(\"tea\", 2)\norder.qty = 5\n[order.view.qty, order.view.total, order.view.item]","return":"[5,10,\"tea\"]"}
++{"id":"synth-196-0012","description":"Template and f-string interpolations read double-star spreads, and a key may follow without a comma","code":"base = {tea: 3, cake: 4}\nline = `tea costs ${ {**base tea: 5}.tea }`\nnote = f\"cake costs { {**base, cake: 6}.cake }\"\n[line, note]","return":"[\"tea costs 5\",\"cake costs 6\"]"}
 ```
 
-**File**: `docs/README.md` (modified, +39/-0)
+**File**: `docs/README.md` (modified, +14/-2)
 ```diff
-@@ -2657,6 +2657,42 @@ today
+@@ -1077,8 +1077,19 @@ settings.size
+   `$Order.view = {...$Order, paid: false}` never nests an older view. Two
+   class-level rules that spread the same receiver read each other and raise
+   `TypeError("Circular Dependency")` when an instance applies both.
++- [NUC 196](nuc-0196.md) adds `**SOURCE`, the spelling of Python's
++  dictionary displays and Ruby's hash literals, as the same spread entry:
++  `{**defaults, **prefs}` is `{...defaults, ...prefs}`, and the spellings
++  mix. It stands where three dots may begin a spread, and renderings show
++  it with three dots. After a value `**` stays the power operator, so
++  `{b: 3 **o}` reads `3 ** o` and `{**a **b}` spreads `a ** b`; call
++  arguments keep the operator section `f(**3)`, and statement-leading
++  braces stay blocks. A mustache group reads only the accepted forms, so a
++  group that merges writes three dots.
+ - The authoritative contract is the
+-  [object spread entries](../nucleoid.spec.md#object-spread-entries) section.
++  [object spread entries](../nucleoid.spec.md#object-spread-entries) and
++  [double-star spread entries](../nucleoid.spec.md#double-star-spread-entries)
++  sections.
  
- Normative detail: [exit-controlled repeat-until loops](../nucleoid.spec.md#exit-controlled-repeat-until-loops).
+ ### Operators
  
-+### repeat as
-+
-+```
-+class Step
-+repeat 3 as k: Step(n=k, prev=Step.at(-1))
-+assert: Step.at(-1).prev.prev.n, 0
-+k
-+```
-+
-+- This is the complete
-+  `Nucleoid builds linked steps with an indexed repeat loop and keeps the last index`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `2`. Each step records the number of its pass and
-+  links to the step made before it, and `k` keeps the last number after the
-+  loop.
-+- `repeat <count> as <name>:` runs its body `count` times, as
-+  `repeat <count>:` does, under [NUC 195](nuc-0195.md), and before each pass
-+  assigns `name` the number of that pass, `0` on the first and `count - 1`
-+  on the last, exactly as the assignment `name = k` at the start of the body
-+  would. The body is an indented block, or statements on the same line
-+  separated by `;`.
-+- The count is read, converted and bounded once, before the first pass, as
-+  for `repeat <count>:`. The numbers come from the loop, not from the name,
-+  so a body that assigns the name changes it only until the next pass
-+  begins. A loop that runs no pass leaves the name as it was.
-+- The body runs as a `while` body does: imperatively, in the enclosing scope,
-+  with no scope frame, so a local of the enclosing function accumulates
-+  across passes. `return` leaves the enclosing function.
-+- `repeat` and `as` are not reserved, and every program that parsed before
-+  keeps its reading. `repeat <count> as NAME: TYPE` and the names `suppose`,
-+  `lambda`, `assert` and `repeat` after `as` keep their accepted readings as
-+  separate statements, and a range literal is still not read at the top level
-+  of the count.
-+
-+Normative detail: [indexed repeat loops](../nucleoid.spec.md#indexed-repeat-loops).
-+
- ---
+@@ -7138,7 +7149,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+-| A spread entry `...source` whose source is neither an object nor `null` or undefined | `<source> is not an object` |
++| A spread entry `...source` or `**source` whose source is neither an object nor `null` or undefined | `<source> is not an object` |
+ | Assigning, adding or deleting a property of an enum's object, through any name that holds it | `Enums are read-only` |
+ | Assigning a `suppose` block whose last statement is not an expression | `suppose has no value` |
+ | Evaluating a `diff` stage while no `suppose` block is running | `Cannot use 'diff' outside suppose` |
+@@ -7394,6 +7405,7 @@ function name(params) { statement }    the same block function, braced spelling
+ record = { amount, label }             object shorthand (candidate NUC 17)
+ record = {amount: amount unit: "C"}    optional explicit-property comma (NUC 44)
+ record = {...base, qty: 1}             copy base's entries in order; later entries win (NUC 81)
++record = {**base, "qty": 1}            the same spread, as Python and Ruby write it (NUC 196)
  
- ## 9. Functions
-@@ -7318,6 +7354,9 @@ repeat:                                run the body, then again until the condit
- until condition
- repeat: statement                      same loop with a same-line body
- until condition
-+repeat count as name:                  counted loop; name is 0 to count - 1 before each pass (NUC 195)
-+    statement
-+repeat count as name: statement        same loop with a same-line body
- 
- value => expression                    anonymous arrow; also (a, b) => expression
- value => { statement }                 anonymous arrow with a statement body
-```
-
-**File**: `docs/examples.md` (modified, +23/-0)
-```diff
-@@ -5111,6 +5111,29 @@ board.map(t -> t.title)
-   joins it. See [NUC 193](nuc-0193.md) and the
-   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
- 
-+## Indexed repeat loops
-+
-+**An indexed repeat loop pairs each closing bracket with its opening one**
-+
-+```nuc
-+def pairs(text):
-+    open = []
-+    out = []
-+    repeat text.length as k: text[k] == "(" ? open.push(k) : out.push([open.pop(), k])
-+    return out
-+assert: pairs("(()())"), [[1, 2], [3, 4], [0, 5]]
-+pairs("()()")
-+# return: [[0,1],[2,3]]
-+```
-+
-+- `repeat text.length as k:` visits every position of the text, with `k`
-+  counting from `0`. An opening bracket pushes its position on `open`, and a
-+  closing one pairs the latest open position with its own.
-+- The body runs in the scope of `pairs` with no frame of its own, so it
-+  reads and changes the locals `open` and `out` directly. See
-+  [NUC 195](nuc-0195.md) and the
-+  [root contract](../nucleoid.spec.md#indexed-repeat-loops).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every room within its beds**
+ throw value                            raise a value
+ try:                                   run the body; a failure rolls it back
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -81,7 +81,7 @@ Created: 31-Jul-2026
- | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
- | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
--| [195](nuc-0195.md) | Indexed Repeat Loops | Draft |
-+| [195](nuc-0195.md) | Indexed Repeat Loops | Accepted |
+@@ -239,7 +239,7 @@ Created: 31-Jul-2026
+ | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Accepted |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
+ | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
+-| [196](nuc-0196.md) | Double-Star Spread Entries | Draft |
++| [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
  
- ### Runtime features
+ ### Documentation
  
-@@ -444,7 +444,7 @@ Created: 31-Jul-2026
- | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
+@@ -446,7 +446,7 @@ Created: 31-Jul-2026
  | [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Accepted |
  | [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Accepted |
--| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Draft |
-+| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Accepted |
+ | [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Accepted |
+-| [196](nuc-0196.md) | Double-Star Spread Entries | Standards Track | Language compatibility | Draft |
++| [196](nuc-0196.md) | Double-Star Spread Entries | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0195.md` (modified, +915/-40)
+**File**: `docs/nuc-0196.md` (modified, +799/-32)
 ```diff
-@@ -4,79 +4,954 @@
- NUC: 195
- Title: Indexed Repeat Loops
+@@ -4,7 +4,7 @@
+ NUC: 196
+ Title: Double-Star Spread Entries
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Syntax enhancement
- Created: 04-Dec-2026
-+Requires: 115
- ```
- 
- ## Abstract
- 
- - Add `repeat COUNT as NAME:`, the count-controlled loop of
--  [NUC 115](nuc-0115.md) with a named iteration index. Before each pass of
--  the body, NAME is assigned that pass's zero-based index, from `0` to
--  `COUNT - 1`, exactly as the statement `NAME = k` would assign it in the
--  loop's place. After the loop NAME holds the last index, and a loop that
--  makes no pass leaves NAME as it was.
--  - The count is evaluated once and converted exactly as for
--    `repeat COUNT:`, with the same bound on passes.
-+  [NUC 115](nuc-0115.md) with a named pass number. Before each pass of the
-+  body, NAME is assigned the number of that pass, from `0` to `COUNT - 1`,
-+  exactly as the assignment `NAME = k` would assign it as the first statement
-+  of the body. After the loop NAME keeps what the last pass left, and a loop
-+  that makes no pass leaves NAME as it was.
-+  - The count is evaluated once, and converted and bounded exactly as for
-+    `repeat COUNT:`.
-   - The body runs in the enclosing scope, as the body of `repeat COUNT:`
-     does, so accumulators keep working in functions, nested loops and
-     constructors.
-   - The body may be a same-line suite, `repeat 3 as i: Seat(i)`, or an
-     indented one.
--- Only spellings with the colon change. At the accepted revision
--  `repeat COUNT as NAME:` is a syntax error,
--  `SyntaxError("Unexpected ':'")` at its colon, while the colon-free lines
--  `repeat COUNT as NAME`, with or without an indented block after them,
--  parse as juxtapositions and fail only when they run; they keep that
--  reading. The exit-controlled `repeat:` loop of
--  [NUC 126](nuc-0126.md) gains no index.
--- As a Syntax enhancement in a continuous cycle, the proposal is compared
--  case by case with behavior-equivalent accepted spellings, and each case
--  must use no more lexer tokens than its counterpart.
-+- Only programs that failed to parse at the accepted revision change. There a
-+  loop such as `repeat 3 as i: Seat(i)` raises `SyntaxError("Unexpected ':'")`,
-+  positioned at the colon before an indented body and at the body's first
-+  token before a same-line one. Every program that parsed keeps its reading:
-+  the colon-free lines `repeat COUNT as NAME`, with or without an indented
-+  block after them, the typed shape `repeat COUNT as NAME: TYPE`, and
-+  `suppose`, `lambda`, `assert` and `repeat` after `as` stay juxtaposed
-+  statements that fail only when they run. The exit-controlled `repeat:` loop
-+  of [NUC 126](nuc-0126.md) gains no index.
-+- As a Syntax enhancement in a continuous cycle, the proposal is compared case
-+  by case with behavior-equivalent accepted spellings, and each case must use
-+  no more lexer tokens than its counterpart. The six cases use 4 to 9 fewer,
-+  495 against 530.
+ Category: Language compatibility
+ Created: 06-Dec-2026
+@@ -18,26 +18,35 @@ Requires: 81
+   entry, first in the braces or after a comma, with the line breaks a key
+   allows before it, `**SOURCE` copies the same entries: `{**base, qty: 1}`
+   is `{...base, qty: 1}`.
+-  - The source, its evaluation, the order of the copied entries, a later
+-    entry replacing an earlier one in place, liveness, the errors and the
+-    rendering are those of NUC 81's spread entries.
+-  - Python's dictionary displays and Ruby's hash literals write a merge this
+-    way, `{**base, "qty": 1}`, and both keep a replaced key in its first
+-    position and let the later entry win, as NUC 81 does.
++  - The parser builds the same syntax tree for both spellings, so the
++    source, its evaluation, the order of the copied entries, a later entry
++    replacing an earlier one in place, liveness, the errors and the
++    rendering are those of NUC 81's spread entries. Renderings write three
++    dots: the `why` rule of `view = {**lab, "unit": "C"}` is
++    `view = {...lab,"unit":"C"}`.
++  - Python's dictionary displays write a merge `{**base, "qty": 1}` and
++    Ruby's hash literals `{**base, qty: 1}`, and both keep a replaced key in
++    its first position and let the later entry win, as NUC 81 does.
+ - Only programs that failed to parse change. At the accepted revision a `**`
+   that begins an entry raises `SyntaxError("Expected a key but found '**'")`.
+-  Every program that parses keeps its reading:
+-  - a value that `**` continues stays a power, as in `{b: 3 **o}`;
++  The parser reads `**` entries only after every accepted reading of an
++  input has failed, and only when the input holds `**`, so every program
++  that parses keeps its reading:
++  - a value that `**` continues stays a power, as in `{b: 3 **o}`, and
++    `{**a **b}` spreads the one source `a ** b`, as `{...a **b}` does;
+   - a brace that begins a statement stays a block;
+   - in call arguments `**` keeps its operator-section reading, so `f(**3)`
+     still passes `x -> x ** 3`;
+   - `**=` stays an error where a key is expected.
+-- As a Language compatibility proposal, it is not compared by lexer tokens.
+-  NUC 81's accepted audit `no_earlier_document_case_writes_a_spread_entry`
+-  keeps spread entries to NUC 81's own eleven document cases, so this
+-  proposal adds no document case. The specification, the language reference
+-  and the grammar describe the spelling, and a synthesized shard and a
+-  focused suite run it.
++- Template, f-string and `$`-template interpolations read `**` entries.
++  Mustache groups never do: `"x {{ {**o}.a }} y"` keeps its text, and a
++  group that merges writes three dots.
++- As a Language compatibility proposal in a continuous cycle, it is not
++  compared by lexer tokens. NUC 81's accepted audit
++  `no_earlier_document_case_writes_a_spread_entry` keeps spread entries to
++  NUC 81's own eleven document cases, so this proposal adds no document case.
++  The specification, the README, the language reference and the grammar
++  describe the spelling, and a synthesized shard and a focused suite run it.
  
  ## Motivation
  
- - World models count with an index: they number seats and slots, lay out
-   time steps, and build rows and grids. At the accepted revision a counted
--  loop that keeps its effects needs a manual counter, around
--  `repeat COUNT:` as in `i = -1` and then `repeat 3: i += 1; Seat(i)`, or
--  in a `while` loop as in `i = 0` and then
--  `while i < 3: Seat(i); i += 1`. Either costs a statement before the loop
--  and an update in every pass, and the bookkeeping is easy to get wrong.
-+  loop that keeps its effects needs a manual counter, around `repeat COUNT:`
-+  as in `i = -1` and then `repeat 3: i += 1; Seat(i)`, 16 tokens, or in a
-+  `while` loop as in `i = 0` and then `while i < 3: Seat(i); i += 1`, 17
-+  tokens, where `repeat 3 as i: Seat(i)` takes 9. Either costs a statement
-+  before the loop and an update in every pass, and the bookkeeping is easy to
-+  get wrong: the `while` loop leaves `i` at `3`, the `repeat` loop at `2`.
- - The spellings that look shorter do not work:
-   - `for i in 0..<3:` raises
-     `SyntaxError("Expected a property but found '.'")`, because a `for`
--    header does not read a range;
--  - `for i in (0..<3):` parses, but a `for` loop over a list loses the
--    assignments its body makes to enclosing names, so `n = 0` followed by
--    `for i in (0..<3): n += i` leaves `n` at `0`;
--  - a `for` loop's own scope frame also loses accumulators inside a
--    function body, which is why NUC 115 gave `repeat` none;
--  - a comprehension over a range builds a list, not a sequence of
--    statements.
--- NUC 115 left the index out on purpose. A scope frame for each pass would
--  bring back the lost accumulators, and a write to an enclosing name would
--  collide with the program's own names. This proposal binds the index the
--  way the manual counter already does, by assignment, under a name that the
--  program itself chooses, so it collides only with what the program named.
-+    header does not read a range literal.
-+  - `for i i
+@@ -47,40 +56,798 @@ Requires: 81
+   `{...base, qty: 1}`, live like the explicit record, and named Python's
+   `{**a, "b": 1}` among the spellings that derive one record from another
+   while adding only the JavaScript form.
+-- Python, which LLMs write as readily as JavaScript, spells the merge
+-  `{**base, "qty": 1}`, and Ruby spells it `{**base, qty: 1}`. At the
+-  accepted revision both raise
+-  `SyntaxError("Expected a key but found '**'")`, so a model that writes
+-  the Python form has to be rewritten into the JavaScript one.
++- Python spells the merge `{**base, "qty": 1}`, and Ruby spells it
++  `{**base, qty: 1}`. At the accepted revision both raise
++  `SyntaxError("Expected a key but found '**'")`, so a program that a model
++  writes in either form has to be rewritten into the JavaScript one.
+ - The two spellings agree on what both languages share: entries are copied
+   in insertion order, and a later entry replaces an earlier one in its first
+-  position. Where Python differs, the spelling follows NUC 81 exactly: a
+-  `null` or undefined source follows NUC 81's rules instead of raising, an
+-  instance's properties are copied, and every other source raises
+-  `TypeError("<source> is not an object")`.
++  position. Where Python differs, the spelling follows NUC 81 exactly:
++  - the literal `null` and an undefined source, such as a property never
++    set, copy nothing, where Python's `{**None}` raises `TypeError`;
++  - a source that reads a `null` binding makes the declaration `null` until
++    the binding holds an object: after `owner = null`,
++    `card = {**owner, seen: true}` is `null`, and it becomes a record when
++    `owner` holds one;
++  - an undefined name raises `
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +63/-5)
+**File**: `docs/nucleoid.ebnf` (modified, +47/-3)
 ```diff
-@@ -142,14 +142,16 @@ block
-    expression statement reads its expression as far as it continues, so
-    'xs [1]' is a subscript, never 'xs' followed by the statement '[1]'.
-    At statement start, '{' is a block or pattern, never an object literal.
--   Destructuring, whileStmt and repeatStmt are tentative; other recognized
--   statement headers commit even if a later token fails to match, as
--   repeatUntilStmt commits at 'REPEAT COLON' outside a typeDeclaration. */
-+   Destructuring, whileStmt, repeatStmt and the header of repeatAsStmt are
-+   tentative; other recognized statement headers commit even if a later
-+   token fails to match, as repeatUntilStmt commits at 'REPEAT COLON'
-+   outside a typeDeclaration. */
- statement
-     ::= destructuring
-       | whileStmt
-       | repeatUntilStmt
-       | repeatStmt
-+      | repeatAsStmt
-       | enumStmt
-       | ifStmt
-       | forStmt
-@@ -436,6 +438,33 @@ whileStmt
- repeatStmt
-     ::= REPEAT clauseExpression suite     /* Stmt::Repeat */
+@@ -1393,8 +1393,23 @@ objectEntries
  
-+/* Read only in the indexed run of the parse-pass contract (NUC 195), so
-+   every input that an earlier run parses keeps its reading, and only where
-+   a statement starts with REPEAT and no whileStmt, repeatUntilStmt or
-+   repeatStmt stands there. REPEAT and AS stay names everywhere else. The
-+   header is tentative: the count is read as a repeatStmt count is, but it
-+   must end exactly at AS, and AS, the loopName and COLON follow it at once.
-+   It is no header where 'loopName COLON name' is a typeDeclaration, before
-+   NEWLINE, ';', DEDENT or EOF, also when an indentedBlock follows, or where
-+   the loopName is 'suppose', 'lambda', 'assert' or 'repeat'; there the
-+   accepted statements stand. A loopName is one Rust Identifier, so a
-+   keyword, a CLASS_REF, a number, a dotted path, a call, a string and two
-+   names never form a header. The header is decided once for each token
-+   position, nesting depth and item count, and the header probe does not
-+   apply to it. Once the header stands the loop commits: a count holding a
-+   rangeOperator at its top level fails as a repeatStmt count does, at the
-+   operator's third token, and an unindented line after the header is
-+   "Expected an indented block but found ..." at that line. Each pass
-+   assigns its number, 0 to COUNT - 1, to the loopName before the body, as
-+   the assignment 'loopName = k' would as the body's first statement. Graph
-+   keys render the loop as 'repeat(COUNT as NAME){BODY}', and declaration
-+   sources as 'repeat COUNT as NAME:' with an indented body. */
-+repeatAsStmt
-+    ::= REPEAT clauseExpression AS loopName suite  /* Stmt::RepeatAs */
+ explicitObjectEntry
+     ::= rest expression                                     /* spread */
++      | doubleStarSpread expression                         /* spread */
+       | valuedObjectProperty
+ 
++/* Read only in the starred run of the parse-pass contract (NUC 196), so
++   every input that an earlier run parses keeps its reading, and never in a
++   mustache group. It begins an entry wherever rest may, and builds the same
++   ObjectEntry::Spread: the expression after it is read as after rest, and
++   what may follow it is what may follow a rest entry, so '{**o c: 3}'
++   spreads 'o' and then keys 'c'. Everywhere else POWER keeps its readings:
++   after a complete value it is the power operator, so '{b: 3 **o}' keys
++   '3 ** o' and '{**a **b}' spreads 'a ** b'; in call arguments it is an
++   operator section; and a statement-leading brace, an anonymous arrow's
++   braced body, a list item, a grouping, a key's value, a parameter and a
++   pattern gain no doubleStarSpread. Renderings write rest. */
++doubleStarSpread
++    ::= POWER
 +
-+loopName
-+    ::= name - (SUPPOSE | LAMBDA | ASSERT | REPEAT)
-+
- /* REPEAT COLON starts a repeatUntilStmt, except where a typeDeclaration
-    'REPEAT COLON name' stands before NEWLINE, ';', DEDENT or EOF, which keeps
-    its reading. UNTIL starts the logical line after the body, at the
-@@ -1921,6 +1950,21 @@ REGEX_ESCAPE
-  * keeps the earlier error. Every input that an earlier run parses keeps
-  * its parse, and so does every expressionInput: parse_expression returns
-  * the name 'none' for 'none x in xs: x', its accepted reading.
-+ * Only when that entire sequence fails, the none run included, and the
-+ * tokens hold REPEAT and also AS directly followed by a name and COLON, or
-+ * a template whose text holds 'repeat', the whole sequence runs once more
-+ * from a fresh parser, with the original tokens and physical-line
-+ * metadata, reading countingQuantifier, pathRepetition, the further axes,
-+ * the listPattern, the noneQuantifier and the repeatAsStmt of NUC 195: the
-+ * indexed run. Every restart, rewind, probe, tentative statement, range
-+ * run, ISOLATED run and interpolation of that run reads all six. Its first
-+ * success is the result. When it fails too, its error replaces the error
-+ * above only when it lies further into the source, by line and column, so
-+ * a tie keeps the earlier error: before NEWLINE, 'repeat 3 as i: )' keeps
-+ * the accepted "Unexpected ':'", since both errors lie at the RPAREN, while
-+ * 'repeat 3 as i: x = )' reports the indexed run's "Unexpected ')'", which
-+ * lies further. Every input that an earlier run parses keeps its parse, and
-+ * so does every expressionInput.
+ /* After a complete value, consume COMMA first. Without it, only an existing
+    key immediately followed by COLON, or NUMBER in the number-led fallback,
+    may start another entry. Shorthand and spread do not gain adjacency. */
+@@ -1965,6 +1980,21 @@ REGEX_ESCAPE
+  * 'repeat 3 as i: x = )' reports the indexed run's "Unexpected ')'", which
+  * lies further. Every input that an earlier run parses keeps its parse, and
+  * so does every expressionInput.
++ * Only when that entire sequence fails, the indexed run included, and the
++ * tokens hold POWER, or a template whose text holds '**', the whole
++ * sequence runs once more from a fresh parser, with the original tokens
++ * and physical-line metadata, reading countingQuantifier, pathRepetition,
++ * the further axes, the listPattern, the noneQuantifier, the repeatAsStmt
++ * and the doubleStarSpread of NUC 196: the starred run. Every restart,
++ * rewind, probe, tentative statement, range run, ISOLATED run and
++ * interpolation of that run reads all seven. Its first success is the
++ * result. When it fails too, its error replaces the error above only when
++ * it lies further into the source, by line and column, so a tie keeps the
++ * earlier error: before NEWLINE, 'x = {**}' keeps the accepted "Expected a
++ * key but found '**'", since both errors lie at the RBRACE, while
++ * 'x = {**,}' reports the starred run's "Unexpected ','", which lies
++ * further. Every input that an earlier run parses keeps its parse, and so
++ * does every expressionInput.
   *
   * Mustache-interpolation contract (NUC 187), for a quotedString and a
   * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -1941,8 +1985,9 @@ REGEX_ESCAPE
+@@ -1985,9 +2015,11 @@ REGEX_ESCAPE
   * in a group reads only when another statement asks for the receivers pass,
   * as an implicitTarget does. A group never reads an implicitTarget itself.
   * A group's own sequence ends with the pattern run and never takes the
-- * none run, even in a program that the none run reads, so a group such as
-- * '{{(none x in xs: x)}}' is text (NUC 189).
-+ * none run or the indexed run, even in a program that those runs read, so
-+ * a group such as '{{(none x in xs: x)}}' is text (NUC 189), and so is
-+ * '{{ ((n) -> { repeat n 
+- * none run or the indexed run, even in a program that those runs read, so
+- * a group such as '{{(none x in xs: x)}}' is text (NUC 189), and so is
+- * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195).
++ * none run, the indexed run or the starred run, even in a program that
++ * those runs read, so a group such as '{{(none x in xs: x)}}' is text
++ * (NUC 189), and so are
++ * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195) and
++ * '{{ {**o}.a }}' (NUC 196), while '{{ {...o}.a }}' interpolates.
+  *
+  * Limits:
+  * MAX_NESTING = 64, shared by statement/expression nesting:
+@@ -2327,4 +2359,16 @@ REGEX_ESCAPE
+  * Stmt::RepeatAs in src\lang\ast\mod.rs, its renderings in
+  * src\lang\ast\generator\statement.rs, and the loop in src\nuc\repeat_as.rs,
+  * with the count conversion and bound it shares with src\nuc\repeat.rs.
++ * Double-star spread entries: the DoubleStars mode, the gate and the
++ * marker test in parser\double_stars.rs, which the object entries of
++ * parser\primary.rs consult before a key; Run in parser\run.rs, which
++ * holds the seven readings of every run above as one value, with the
++ * constants ACCEPTED, COUNTED, PATHED, SUBSCRIPTED, DESTRUCTURED, NEGATED,
++ * INDEXED and STARRED, each the one before with one more reading; the
++ * starred run in parser\source.rs, with the run carried whole through
++ * every restart there, the range run in parser\range.rs and
++ * interpolations in parser\template.rs, and the accepted runs that
++ * mustache groups keep in parser\braces.rs; the unchanged
++ * ObjectEntry::Spread in src\lang\ast\mod.rs, its evaluation and its
++ * rendering.
+  */
+```
+
+**File**: `nucleoid.spec.md` (modified, +52/-0)
+```diff
+@@ -10041,6 +10041,58 @@ t.promote(bob)
+   `Nucleoid rolls back failed spread updates` specify the executable
+   behavior.
+ 
++## Double-star spread entries
++
++- [NUC 196](docs/nuc-0196.md) adds `**SOURCE` as a second spelling of the
++  spread entry of [Object spread entries](#object-spread-entries), the
++  merge that Python's dictionary displays and Ruby's hash literals write:
++  `{**base, "qty": 1}` is `{...base, "qty": 1}`. No keyword, token, error
++  type or syntax-tree variant is added.
++- `**` followed by a source is a spread entry wherever three dots may begin
++  one: first in the braces or after a comma, with the line breaks a key
++  allows before it. The source is read as it is after three dots, and what
++  may follow the entry is what may follow a spread, a keyed entry written
++  without a comma included, as in `{**base qty: 1}`. Both spellings mix in
++  one literal, as in `{**defaults, ...overrides}`.
++- It is the same spread entry. Its source is evaluated once, its entries are
++  copied in order, a later entry replaces an earlier one in its first
++  position, and liveness, `null`, undefined and non-object sources, their
++  errors, `why`, `affects`, the dependency graph, rollback and the
++  `--graph` listing are those of the spread written with three dots. Graph
++  and block keys, conditions and `why` rules render it with three dots:
++  after `lab = {temp: 21}`, `view = {**lab, "unit": "C"}` renders as
++  `view = {...lab,"unit":"C"}`.
++- Every other reading of `**` is unchanged:
++  - After a complete value it is the power operator, so `{b: 3 **o}` reads
++    `3 ** o` as the value of `b`, and `{**a **b}` spreads the one source
++    `a ** b`, as `{...a **b}` does. Two spreads need a comma between them.
++  - In call arguments it keeps its operator section, so `f(**3)` passes
++    `x -> x ** 3`.
++  - A brace that begins a statement and an anonymous arrow body in braces
++    are still blocks, so `{**o}` there keeps
++    `SyntaxError("Unexpected '**'")`, and so do `**` at the start of a list
++    item, of a parenthesized expression and of a key's value.
++  - `**=` where a key is expected keeps
++    `SyntaxError("Expected a key but found '**='")`, and parameters,
++    patterns, lists and calls gain no `**` or `*` form.
++- The parser reads `**` entries only after every accepted reading of an
++  input has failed, and only when the input holds `**`, in template text
++  too. Every input that parsed before keeps its parse. An input that fails
++  in both readings reports the error that lies further into the source, the
++  accepted one on a tie.
++- Template, f-string and `$`-template interpolations read `**` entries, so
++  `` `${ {**o, b: 2}.b }` `` interpolates. A mustache group never reads
++  one: it reads only the accepted forms, so `"x {{ {**o}.a }} y"` stays
++  the text it was, and a group that merges writes three dots, as
++  `"{{ {...o, b: 2}.b }}"` does.
++- Only inputs that failed to parse change, those in which a `**` begins an
++  object entry: the accepted parser rejects them, as it rejects
++  `x = {**base}` with `SyntaxError("Expected a key but found '**'")`. No
++  case of this specification writes `**` entries, because the audit of
++  [NUC 81](docs/nuc-0081.md) keeps spread entries to its own cases; the
++  synthesized records from `synth-196-0001` and
++  `tests/double_star_spread_entries.rs` run the behavior.
++
+ ## While loops
+ 
+ - [NUC 63](docs/nuc-0063.md) adds the condition-controlled loop
+```
+
+**File**: `src/lang/ast/parser.rs` (modified, +5/-18)
+```diff
+@@ -7,6 +7,7 @@ mod control;
+ mod counted;
+ mod cursor;
+ mod destructuring;
++mod double_stars;
+ mod enumeration;
+ mod expression;
+ mod function;
+@@ -24,6 +25,7 @@ mod predicate;
+ mod primary;
+ mod range;
+ mod receiver;
++mod run;
+ mod section;
+ mod self_parameter;
+ mod source;
+@@ -38,19 +40,14 @@ use crate::error::{Error, Position, Result};
+ use crate::lang::ast::{BinaryOp, Expr, ListPattern, LogicalOp, Parameter, ParameterDefault, Stmt};
+ use crate::reasoning::Stage;
+ use at_variable::Rejection;
+-use axes::Axes;
+ use braces::{Memos, Origin};
+-use counted::Counts;
+ use implicit::Targets;
+-use indexed::Indexed;
+ use is_assignment::Items;
+ use list::ListSeparators;
+-use nones::Nones;
+-use paths::Paths;
+-use patterns::Patterns;
+ use primary::ObjectValues;
+ use range::{Ranges, Reservation};
+ use receiver::{Dots, Receiver};
++use run::Run;
+ use section::Sections;
+ use self_parameter::Selves;
+ use tentative::Prefixes;
+@@ -166,12 +163,7 @@ struct Parser {
+     selves: Selves,
+     sections: Sections,
+     ranges: Ranges,
+-    counts: Counts,
+-    paths: Paths,
+-    axes: Axes,
+-    patterns: Patterns,
+-    nones: Nones,
+-    indexed: Indexed,
++    run: Run,
+     reservation: Reservation,
+     operand: Option<Expr>,
+     /// Python-style conditional attempts by `if` token position and nesting
+@@ -276,12 +268,7 @@ impl Parser {
+             selves: Selves::Accepted,
+             sections: Sections::Accepted,
+             ranges: Ranges::Accepted,
+-            counts: Counts::Accepted,
+-            paths: Paths::Accepted,
+-            axes: Axes::Accepted,
+-            patterns: Patterns::Accepted,
+-            nones: Nones::Accepted,
+-            indexed: Indexed::Accepted,
++            run: Run::ACCEPTED,
+             reservation: Reservation::Open,
+             operand: None,
+             python_conditions: HashMap::new(),
 ```
 
 #### Recent Merged Pull Requests:
@@ -2159,13 +2200,13 @@ converted
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 195 Indexed Repeat Loops
+## X. NUC 196 Double-Star Spread Entries
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3241d6d`: NUC 195 Indexed Repeat Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98dbc9e0`: NUC 196 Double-Star Spread Entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -2173,25 +2214,12 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Indexed repeat loops
-
-**An indexed repeat loop pairs every player with each one listed before**
-
-```nuc
-players = ["cy", "ana", "bo"]
-class Match
-repeat players.length as i: repeat i as j: Match(home=players[j], away=players[i])
-Match.map(m -> m.home + "-" + m.away)
-# return: ["cy-ana","cy-bo","ana-bo"]
-```
-
-- [NUC 195](docs/nuc-0195.md) adds `repeat COUNT as NAME:`, which runs its
-  body `COUNT` times as `repeat COUNT:` does and first sets NAME to the
-  number of each pass: `0` on the first pass and `COUNT - 1` on the last.
-- The inner loop runs `i` times, so the player at position `i` meets every
-  player listed before it, and each pair plays once. See the
-  [root contract](nucleoid.spec.md#indexed-repeat-loops).
-
+- [NUC 196](docs/nuc-0196.md) adds `**SOURCE`, the spelling of Python's
+  dictionary displays and Ruby's hash literals, for the same spread entry:
+  `{**base, "qty": 1}` is the spread that `{...base, "qty": 1}` writes. A
+  value that `**` continues stays a power, so `{b: 3 **o}` keeps `3 ** o`
+  as the value of `b`. See the
+  [root contract](nucleoid.spec.md#double-star-spread-entries).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2201,7 +2229,7 @@ Match.map(m -> m.home + "-" + m.away)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3241d6d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98dbc9e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

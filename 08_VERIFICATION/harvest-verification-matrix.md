@@ -16810,3 +16810,6 @@
 | `CYCLE-20261207-UINW` | `2026-12-07T06:21:53.276Z` | `webrecorder/pywb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12704` | Yes (`09cd30bb...`) |
 | `CYCLE-20261207-ULW5` | `2026-12-07T06:21:57.461Z` | `saltstack/salt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12705` | Yes (`ad5b3f35...`) |
 | `CYCLE-20261207-7N1B` | `2026-12-07T06:32:05.471Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12706` | Yes (`a5b82a23...`) |
+| `CYCLE-20261207-KHJ7` | `2026-12-07T06:42:04.867Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12707` | Yes (`0e636894...`) |
+| `CYCLE-20261207-KOVB` | `2026-12-07T06:42:14.375Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12708` | Yes (`2a93c166...`) |
+| `CYCLE-20261207-KQXE` | `2026-12-07T06:42:17.042Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12709` | Yes (`8d127198...`) |

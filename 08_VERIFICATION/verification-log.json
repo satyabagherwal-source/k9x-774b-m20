@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-VLIT",
-    "timestamp": "2026-12-05T02:35:26.261Z",
-    "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-    "contentHash": "f0852dac4b11fdf34ef634520f4a71270f5892a1595595399e5791a22cee4a12",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-VQHS",
-    "timestamp": "2026-12-05T02:35:32.704Z",
-    "repository": "igorescodro/alkaa",
-    "learningId": "learn-github-igorescodro-alkaa",
-    "contentHash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-8GXZ",
-    "timestamp": "2026-12-05T02:45:26.855Z",
-    "repository": "inclusionAI/Ming-Image-0.2-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-    "contentHash": "60c29763d09e499853fb566f0f6117a341e8443ed7b09fca30d14c2656e43761",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-L3XC",
     "timestamp": "2026-12-05T02:55:16.512Z",
     "repository": "ai-sage/GigaChat4-708B-A41B",
@@ -7490,6 +7445,51 @@
     "repository": "kotest/kotest",
     "learningId": "learn-github-kotest-kotest",
     "contentHash": "a5b82a234ed807c0c4dcf16780cec2b02e8debf71c6ab227593486953693433b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-KHJ7",
+    "timestamp": "2026-12-07T06:42:04.867Z",
+    "repository": "ArchiveBox/ArchiveBox",
+    "learningId": "learn-github-archivebox-archivebox",
+    "contentHash": "0e6368940c56e822385cefde77ee0f19c43fb2c39e8da21a0c2a3f7f1210db5b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-KOVB",
+    "timestamp": "2026-12-07T06:42:14.375Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "2a93c16691e274004b73087428832ffc37c24c3463e8596b6dd0b042f4344487",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-KQXE",
+    "timestamp": "2026-12-07T06:42:17.042Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

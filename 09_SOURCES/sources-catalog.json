@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d8a30ac5",
+    "sourceVersion": "98dbc9e0",
     "license": "Apache-2.0",
-    "contentHash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
-    "lastHarvestedAt": "2026-12-07T02:41:04.353Z",
+    "contentHash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
+    "lastHarvestedAt": "2026-12-07T06:42:17.049Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "19b6ad83",
+    "sourceVersion": "d1fb1be5",
     "license": "Apache-2.0",
-    "contentHash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
-    "lastHarvestedAt": "2026-12-05T05:05:09.938Z",
+    "contentHash": "2a93c16691e274004b73087428832ffc37c24c3463e8596b6dd0b042f4344487",
+    "lastHarvestedAt": "2026-12-07T06:42:14.381Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -9283,10 +9283,10 @@
     "repository": "ArchiveBox/ArchiveBox",
     "platform": "github",
     "sourceUrl": "https://github.com/ArchiveBox/ArchiveBox",
-    "sourceVersion": "55f43f37",
+    "sourceVersion": "ae48ca9a",
     "license": "MIT",
-    "contentHash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
-    "lastHarvestedAt": "2026-12-03T01:57:22.021Z",
+    "contentHash": "0e6368940c56e822385cefde77ee0f19c43fb2c39e8da21a0c2a3f7f1210db5b",
+    "lastHarvestedAt": "2026-12-07T06:42:04.873Z",
     "learningId": "learn-github-archivebox-archivebox"
   },
   "buriy-python-readability": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T06:32:10.651Z",
-    "lastVerified": "2026-12-07T06:32:10.651Z",
+    "lastChecked": "2026-12-07T06:42:20.703Z",
+    "lastVerified": "2026-12-07T06:42:20.703Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -321,22 +321,21 @@
     "lastVerified": "2026-12-07T03:03:00.072Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T05:54:39.897Z",
-    "lastVerified": "2026-12-07T05:54:39.897Z",
+    "lastChecked": "2026-12-07T06:42:15.477Z",
+    "lastVerified": "2026-12-07T06:42:15.477Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d8a30ac5"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdrdev/herdr",
@@ -1781,22 +1780,21 @@
     "revisionIdentifier": "27ccb85d"
   },
   "alibaba-zvec": {
-    "name": "zvec",
+    "name": "alibaba/zvec",
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-06T03:47:12.536Z",
-    "lastVerified": "2026-12-06T03:47:12.536Z",
+    "lastChecked": "2026-12-07T06:42:12.763Z",
+    "lastVerified": "2026-12-07T06:42:12.763Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
+    "contentHash": "2a93c16691e274004b73087428832ffc37c24c3463e8596b6dd0b042f4344487",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "19b6ad83"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "falkordb-falkordb": {
     "name": "FalkorDB",
@@ -1964,12 +1962,12 @@
     "revisionIdentifier": "fc4b6bb0"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T01:11:29.218Z",
-    "lastVerified": "2026-12-07T01:11:29.218Z",
+    "lastChecked": "2026-12-07T06:42:06.284Z",
+    "lastVerified": "2026-12-07T06:42:06.284Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -1978,7 +1976,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cbd1ad5a"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -5199,8 +5198,8 @@
     "officialUrl": "https://github.com/infracost/infracost",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T05:24:20.448Z",
-    "lastVerified": "2026-12-06T05:24:20.448Z",
+    "lastChecked": "2026-12-07T06:42:03.489Z",
+    "lastVerified": "2026-12-07T06:42:03.489Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infracost-infracost",
@@ -6865,9 +6864,9 @@
   "futurice-pepperoni-app-kit": {
     "name": "pepperoni-app-kit",
     "officialUrl": "https://github.com/futurice/pepperoni-app-kit",
-    "lastChecked": "2026-12-04T12:45:17.920Z",
+    "lastChecked": "2026-12-07T06:42:00.894Z",
     "revisionIdentifier": "f58c1410",
-    "lastVerified": "2026-12-04T12:45:17.920Z"
+    "lastVerified": "2026-12-07T06:42:00.894Z"
   },
   "kubeshark-kubeshark": {
     "name": "kubeshark",
@@ -7947,9 +7946,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-12-05T22:11:15.855Z",
+    "lastChecked": "2026-12-07T06:41:56.014Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-12-05T22:11:15.855Z"
+    "lastVerified": "2026-12-07T06:41:56.014Z"
   },
   "hf-qwen-qwen3-4b": {
     "name": "Qwen/Qwen3-4B",
@@ -10808,12 +10807,12 @@
     "officialUrl": "https://github.com/ArchiveBox/ArchiveBox",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T01:57:20.576Z",
-    "lastVerified": "2026-12-03T01:57:20.576Z",
+    "lastChecked": "2026-12-07T06:42:03.110Z",
+    "lastVerified": "2026-12-07T06:42:03.110Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-archivebox-archivebox",
-    "contentHash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
+    "contentHash": "0e6368940c56e822385cefde77ee0f19c43fb2c39e8da21a0c2a3f7f1210db5b",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,

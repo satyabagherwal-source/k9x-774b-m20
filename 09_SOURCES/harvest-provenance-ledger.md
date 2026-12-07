@@ -16843,3 +16843,6 @@ Every entry in this ledger must capture:
 | `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `7a7fc3b0` | Multi-dimensional audit evidence | 2026-12-07T06:21:53.282Z |
 | `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `271df719` | Multi-dimensional audit evidence | 2026-12-07T06:21:57.468Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `296a5190` | Multi-dimensional audit evidence | 2026-12-07T06:32:05.477Z |
+| `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `ae48ca9a` | Multi-dimensional audit evidence | 2026-12-07T06:42:04.873Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `d1fb1be5` | Multi-dimensional audit evidence | 2026-12-07T06:42:14.381Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `98dbc9e0` | Multi-dimensional audit evidence | 2026-12-07T06:42:17.049Z |

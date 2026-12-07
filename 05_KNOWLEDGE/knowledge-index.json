@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T06:32:16.015Z",
+  "last_updated": "2026-12-07T06:42:24.897Z",
   "total_verified_learnings": 9245,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31775,
+  "total_items": 31782,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216602,8 +216602,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "19b6ad83",
-      "content_hash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
+      "source_version": "d1fb1be5",
+      "content_hash": "2a93c16691e274004b73087428832ffc37c24c3463e8596b6dd0b042f4344487",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -216666,6 +216666,11 @@
           "number": 12360,
           "title": "expose the per-segment document limit in Python",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12708,
+          "title": "skip whitespace-only Jieba tokens",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216673,7 +216678,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T05:05:09.563Z",
+      "verified_at": "2026-12-07T06:42:14.021Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216727,10 +216732,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "19b6ad83",
-      "content_hash": "c492b8a1b54d9613fc747e6c1297f0af6064d0562c1b78ec01a6a7258e1c0326",
+      "source_version": "d1fb1be5",
+      "content_hash": "d24006b416c7f97247a3eea5dc564787ef74b7b7ee82f028eb498ac659d8d482",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T05:05:10.973Z"
+      "persisted_at": "2026-12-07T06:42:15.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -216800,9 +216805,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "49f7bbf905dcd7bd1e72da413ff59fe910d57cc59f4b0f78f60a09ca1081b0f1",
+      "content_hash": "e8981af0812a164ffd1df8aaedf5f9753b9b821646bc7aab3f15ca6e6c32b5ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T05:05:16.005Z"
+      "persisted_at": "2026-12-07T06:42:23.301Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -234429,8 +234434,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "bc9a5fca",
-      "content_hash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
+      "source_version": "98dbc9e0",
+      "content_hash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -234948,6 +234953,11 @@
           "number": 12430,
           "title": "Continue synthesis when an instance or pair fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12709,
+          "title": "NUC 196 Double-Star Spread Entries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234955,7 +234965,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T20:53:06.769Z",
+      "verified_at": "2026-12-07T06:42:16.667Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234997,10 +235007,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d8a30ac5",
-      "content_hash": "d75b8a658750a96c458a6f71fd2f501e137d5417bad22f5f1b9ab95f3044d6ea",
+      "source_version": "98dbc9e0",
+      "content_hash": "48a367c209596002930a45acd5b6be66f865b8f0dbdb302d63a68cfe90d2872f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T02:41:05.199Z"
+      "persisted_at": "2026-12-07T06:42:17.706Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -235009,10 +235019,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d8a30ac5",
-      "content_hash": "b28271d67c548289d02ca66820b386f3c8909d334d6eac42e59d00eaa742607f",
+      "source_version": "98dbc9e0",
+      "content_hash": "0df7b1f77521816d17429f2ca28cb82b39562c514f07f53667ff5c5ed67849e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:41:05.550Z"
+      "persisted_at": "2026-12-07T06:42:17.949Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -236350,9 +236360,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4374f801fd6859bcd7664f74bc4d594ed4b1f0329b02bc936f74c621c369b94",
+      "content_hash": "a3bb37ed23a15aa0e38d2c6a3082ededb928eae5576503b4831ac23e1754ac23",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T02:41:12.082Z"
+      "persisted_at": "2026-12-07T06:42:24.646Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -236362,9 +236372,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a909759be3ee59a2c8c506ec2d684094cee5bf1326d0f69460afc7d2b437c29",
+      "content_hash": "a42fa5853da9d7d06e668ba270eaf59df9d285f597365a60038c6603dc274a52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:41:12.429Z"
+      "persisted_at": "2026-12-07T06:42:24.897Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -270302,8 +270312,8 @@
       "slug": "archivebox-archivebox",
       "platform": "github",
       "source_url": "https://github.com/ArchiveBox/ArchiveBox",
-      "source_version": "55f43f37",
-      "content_hash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
+      "source_version": "ae48ca9a",
+      "content_hash": "0e6368940c56e822385cefde77ee0f19c43fb2c39e8da21a0c2a3f7f1210db5b",
       "dossier_path": "07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
       "promoted_rules": [
@@ -270331,6 +270341,11 @@
           "number": 11884,
           "title": "Simplify Quickstart link text in README",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12707,
+          "title": "Format the snapshot file-size fixture",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270338,7 +270353,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T01:57:21.754Z",
+      "verified_at": "2026-12-07T06:42:04.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270380,10 +270395,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-archivebox-archivebox-search-distribution-intelligence-archivebox-archivebox-cor.md",
       "title": "Search & Distribution Intelligence: ArchiveBox/ArchiveBox Core Invariants",
       "repository": "ArchiveBox/ArchiveBox",
-      "source_version": "6e6064f9",
-      "content_hash": "835a4c9f6da48c33a2bf4172bbc29a85bff87c0c74c68f75d602a6216cf2e01e",
+      "source_version": "ae48ca9a",
+      "content_hash": "90992c2ff75f5c000df2c84a1530ce30a3b9bbc34e8638326cb4768c2889a209",
       "domain_letter": "J",
-      "persisted_at": "2026-11-24T16:19:51.317Z"
+      "persisted_at": "2026-12-07T06:42:05.447Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox",
@@ -270392,10 +270407,10 @@
       "relative_path": "08_VERIFICATION/archivebox-archivebox-verification-protocol-empirical-defect-shield-for-archiveb.md",
       "title": "Verification Protocol: Empirical Defect Shield for ArchiveBox/ArchiveBox",
       "repository": "ArchiveBox/ArchiveBox",
-      "source_version": "55f43f37",
-      "content_hash": "02be70367f94a499f2079d5fc4778ace62cc909628ce48501d680ed9c750c1dd",
+      "source_version": "ae48ca9a",
+      "content_hash": "ad48c7617fbbc99a2cb1195f5891a1ba3bb9336556c463d810aa0e08f07a5f0e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:57:22.903Z"
+      "persisted_at": "2026-12-07T06:42:05.762Z"
     },
     "rule-8763": {
       "learning_id": "rule-8763",
@@ -270431,9 +270446,9 @@
       "title": "Search & Distribution Intelligence: archivebox-archivebox-learnings Core Invariants",
       "repository": "archivebox-archivebox-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b139ebdd314eca9987de76a886dc3d2ed4e0767c866a35fc1d974035cb69dd0",
+      "content_hash": "be6bd8d6a786d88aa2dc67dde6abf0272e42eb52f2c8f4eaf393da5c78c63e38",
       "domain_letter": "J",
-      "persisted_at": "2026-11-24T16:19:58.978Z"
+      "persisted_at": "2026-12-07T06:42:21.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox-learning",
@@ -270443,9 +270458,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for archivebox-archivebox-learnings",
       "repository": "archivebox-archivebox-learnings",
       "source_version": "HEAD",
-      "content_hash": "aab0cab9c64882dd2839a124e31d5d7258deb729b1d74363270197e7a881e32b",
+      "content_hash": "bbdaeb54726a6704571aed02f16df513f0cd303ad44268cf68f6df0cf311e41b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:57:38.017Z"
+      "persisted_at": "2026-12-07T06:42:22.052Z"
     },
     "candidate_directive-core-require-create-on-the-schema-for-the-new-owner-of-alter-owner-to": {
       "item_id": "candidate_directive-core-require-create-on-the-schema-for-the-new-owner-of-alter-owner-to",
@@ -271764,10 +271779,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "dafc8db7",
-      "content_hash": "effc1d4e91ac96e742c1da3662e6c0c20c4943d9613a0bdb260d8e40ba87d3dc",
+      "source_version": "d1fb1be5",
+      "content_hash": "3899f5d03fc449a7a352032f66fe73f317db0d34e8af596397ee85bbd0b8c862",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:24:34.126Z"
+      "persisted_at": "2026-12-07T06:42:14.947Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -321189,9 +321204,9 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "32df18d4c0120864980e78266fd30acbe3f3df3a9065c67f23d39f00ca8c5132",
+      "content_hash": "a949b035378a3902f4e238e9294459acb3940e4b5b8aa4bff784bc6d5b448679",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:24:41.981Z"
+      "persisted_at": "2026-12-07T06:42:23.051Z"
     },
     "rule-9637": {
       "learning_id": "rule-9637",
@@ -441497,6 +441512,96 @@
       "content_hash": "020194720bf66bc9a4eac8cc98aa4946d66f85aa769fc757b1ee7d1c9388e9e2",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T06:32:12.373Z"
+    },
+    "rule-12707": {
+      "learning_id": "rule-12707",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12707,
+      "title": "Format the snapshot file-size fixture",
+      "source_url": "https://github.com/ArchiveBox/ArchiveBox",
+      "source_version": "ae48ca9a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T06:42:04.480Z"
+    },
+    "candidate_directive-format-the-snapshot-file-size-fixture": {
+      "item_id": "candidate_directive-format-the-snapshot-file-size-fixture",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KUDT-format-the-snapshot-file-size-fixture.md",
+      "title": "Format the snapshot file-size fixture",
+      "repository": "archivebox-archivebox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d0fd89b03dceac22fb593e9db4abeee93b5dab6f5d5f7453c71e3478068ee7ed",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-07T06:42:21.525Z"
+    },
+    "rule-12708": {
+      "learning_id": "rule-12708",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12708,
+      "title": "skip whitespace-only Jieba tokens",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "d1fb1be5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T06:42:14.021Z"
+    },
+    "candidate_directive-skip-whitespace-only-jieba-tokens": {
+      "item_id": "candidate_directive-skip-whitespace-only-jieba-tokens",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KP3S-skip-whitespace-only-jieba-tokens.md",
+      "title": "skip whitespace-only Jieba tokens",
+      "repository": "alibaba/zvec",
+      "source_version": "d1fb1be5",
+      "content_hash": "d93147f45fcc52fa794155d64b8224f7b30119aebbe8b1ebcc0ef4e81830a9de",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-07T06:42:14.681Z"
+    },
+    "rule-12709": {
+      "learning_id": "rule-12709",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12709,
+      "title": "NUC 196 Double-Star Spread Entries",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "98dbc9e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T06:42:16.667Z"
+    },
+    "candidate_directive-nuc-196-double-star-spread-entries": {
+      "item_id": "candidate_directive-nuc-196-double-star-spread-entries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KWKQ-nuc-196-double-star-spread-entries.md",
+      "title": "NUC 196 Double-Star Spread Entries",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "15545ad1ca62d810144c4e5571c67922d470f34ea6f8994b9de039aa11147c27",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T06:42:24.366Z"
+    },
+    "candidate_directive-fts-skip-whitespace-only-jieba-tokens": {
+      "item_id": "candidate_directive-fts-skip-whitespace-only-jieba-tokens",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KVBV-fts-skip-whitespace-only-jieba-tokens.md",
+      "title": "fts): skip whitespace-only Jieba tokens",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c457e54105ef0c892420f81ca34d8175c582b283f70013b9a287bdf30c1834d1",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-07T06:42:22.747Z"
     }
   },
   "ai-builder-brain": {

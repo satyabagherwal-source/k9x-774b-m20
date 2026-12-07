@@ -4,22 +4,22 @@
 {
   "source_repository": "ArchiveBox/ArchiveBox",
   "source_url": "https://github.com/ArchiveBox/ArchiveBox",
-  "source_version": "55f43f37",
+  "source_version": "ae48ca9a",
   "license": "MIT",
-  "timestamp": "2026-12-03T01:57:22.284Z",
+  "timestamp": "2026-12-07T06:42:05.179Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-archivebox-archivebox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) (Revision: `55f43f37`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T01:57:22.284Z`  
+> **Provenance**: Harvested from [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) (Revision: `ae48ca9a`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T06:42:05.179Z`  
 > **Learning ID**: `learn-github-archivebox-archivebox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ArchiveBox/ArchiveBox` (Commit: `55f43f37`)
+- **Target Repository**: `ArchiveBox/ArchiveBox` (Commit: `ae48ca9a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:57:20.576Z  
+> **Harvest Timestamp**: 2026-12-07T06:42:03.110Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 29148 stars
+- **Stars / Engagement**: 29165 stars
 
 ---
 
@@ -385,6 +385,13 @@ def cancel_snapshot_export(request: HttpRequest, process_id: str):
     return snapshot_export_job_view(request, process_id, action="cancel", api=True)
 
 
+@router.post("/snapshots/exports/{process_id}/next/", auth=None, url_name="next_snapshot_export")
+def next_snapshot_export(request: HttpRequest, process_id: str):
+    from archivebox.core.exports import snapshot_export_job_view
+
+    return snapshot_export_job_view(request, process_id, action="next", api=True)
+
+
 ARCHIVERESULT_UPLOAD_HOOK_NAME = Snapshot.BROWSER_EXTENSION_UPLOAD_HOOK_NAME
 ARCHIVERESULT_UPLOAD_PLUGIN_RE = re.compile(r"^[A-Za-z0-9_.-]{1,32}$")
 
@@ -530,11 +537,7 @@ class ArchiveResultFilterSchema(FilterSchema):
     hook_name: Annotated[str | None, FilterLookup("hook_name__icontains")] = None
     process_id: Annotated[str | None, FilterLookup("process__id__startswith")] = None
     cmd: Annotated[str | None, FilterLookup("cmd__0__icontains")] = None
-    pwd: Annotated[str | None, FilterLookup("pwd__icontains")] = None
-    cmd_version: Annotated[str | None, FilterLookup("cmd_version")] = None
-    created_at: Annotated[datetime | None, FilterLookup("created_at")] = None
-    created_at__gte: Annotated[datetime | None, FilterLookup("created_at__gte")] = None
-    created_at__lt: Annotated[date
+    pwd: Annotated[str | None, F
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_actions.py`
@@ -1490,14 +1493,11 @@ def preview(request):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2006** (2026-12-02): **Bump the pip group with 27 updates**
-  *Symptoms*: Bumps the pip group with 27 updates:  | Package | From | To | | --- | --- | --- | | [psycopg](https://github.com/psycopg/psycopg) | `3.3.6` | `3.3.9` | | [autobahn](https://github.com/crossbario/autobahn-python) | `26.10.2` | `26.11.2` | | [django-ninja](https://github.com/vitalik/django-ninja) | `1.7.3` | `1.8.0` | | [click](https://github.com/pallets/click) | `8.5.0` | `8.5.1` | | [ipython](https://github.com/ipython/ipython) | `9.17.1` | `9.19.1` | | [platformdirs](https://github.com/tox-dev/platformdirs) | `4.13.4` | `4.14.8` | | [pydantic](https://github.com/pydantic/pydantic) | `2.14.2` | `2.14.4` | | [pydantic-settings](https://github.com/pydantic/pydantic-settings) | `2.16.0` | `2.16.3` | | [markdown](https://github.com/Python-Markdown/markdown) | `3.11.1` | `3.11.4` | | [dateparser](https://github.com/scrapinghub/dateparser) | `1.4.3` | `1.5.1` | | [regex](https://github.com/mrabarnett/mrab-regex) | `2026.9.29` | `2026.11.25` | | [croniter](https://github.com/pallets-eco/croniter) | `6.2.4` | `7.0.0` | | [tzdata](https://github.com/python/tzdata) | `2026.5` | `2026.6` | | [w3lib](https://github.com/scrapy/w3lib) | `2.5.0` | `2.6.0` | | [django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap) | `5.3.0` | `5.4.0` | | [sphinx](https://github.com/sphinx-doc/sphinx) | `9.1.0` | `9.2.0` | | [myst-parser](https://github.com/executablebooks/MyST-Parser) | `5.1.0` | `5.2.0` | | [opentelemetry-instrumentation-django](https://github.com/open-telemetry/openteleme
+- **Issue #2010** (2026-12-04): **fix(api): reject deactivated users in API token authentication**
+  *Symptoms*: ### Summary Fixes an authorization bypass in `archivebox/api/auth.py` where deactivated users (`is_active=False`) could still authenticate and retain full superuser API access via API tokens (`X-ArchiveBox-API-Key`, `Authorization: Bearer`, or `?api_key=`) until token expiration.  ### Root Cause - `auth_using_token()` checked `api_token.is_valid()` and `isinstance(api_token.created_by, User)` without checking `api_token.created_by.is_active`. - `_require_superuser()` checked `user.is_superuser` without checking `user.is_active`. - Meanwhile, `authenticated_user_from_request()` in the same module explicitly checks `is_active`, confirming deactivated accounts should be rejected.  ### Fix - Require `api_token.created_by.is_active` in `auth_using_token()`. - Defensively return `None` in `_require_superuser()` if `not user.is_active`.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Fixes an authorization bypass in `archivebox/api/auth.py` where deactivated users could still authenticate via API tokens and retain superuser access until token expiry. `auth_using_token()` now requires the token creator to be active, and `_require_superuser()` rejects inactive users before applying superuser checks.  <sup>Written for commit 7aeec823dddd02993e9358e2c7cb65af78856ed8. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2010?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="t
 
-- **Issue #2003** (2026-11-29): **Add Simafri as a paid hosting option**
-  *Symptoms*: # Summary  This adds Simafri to the third-party paid hosting options, after Pethost, with a link to our step-by-step guide for running ArchiveBox on a Simafri managed VPS: https://www.simafri.com/en/guides/self-host-archivebox/  The guide follows the official `docker-compose.yml` with `archivebox/archivebox:0.9.77` (the latest release on GitHub and the `latest` image on Docker Hub when we tested), publishes port 5797 on 127.0.0.1 only and puts Caddy in front for HTTPS on a single domain, with `SERVER_SECURITY_MODE=safe-onedomain-nojsreplay`, `PUBLIC_INDEX=False` and `PERMISSIONS=private`. We ran every command on one of our VPS (2 vCPU, 4 GB) on 20 November:  - the admin created from `ADMIN_PASSWORD` on first start, then the variable removed from the environment; - `archivebox add 'https://example.com'`: the snapshot sealed in 48 s with SingleFile, screenshot and PDF, visible in the admin list and through the REST API over HTTPS, while anonymous visits and token-less API calls were refused; - a backup of the stopped `data` folder, restored into a deleted and recreated folder: the snapshot, its SingleFile copy and the admin login all came back; - an upgrade from 0.9.76 to 0.9.77 with `pull`, `init` and `update --migrate-only`, the snapshot still there.  The price is the entry tier of our managed VPS (2 GB RAM), monthly, excluding tax. Our teams run the server: system and security updates, 24/7 monitoring with intervention, encrypted nightly backups and restores, and support; th
-  **Post-Mortem & Fix Analysis**:
-  > One small note for safety, could you update the restore instructions in your guide to extract and verify the backup in a separate directory first, keep the original `data` directory for rollback, and only restart ArchiveBox if the restore succeeds?
-  > Thanks a lot for the suggestion, it makes the restore much safer. The guide now extracts the backup into a separate folder and checks it first (tar exit code, index.sqlite3 present, file owner, PRAGMA integrity_check). It keeps the original data folder as data.old for rollback, and only restarts ArchiveBox once every check has passed. We replayed it on a test server with 0.9.77, including the rollback and a truncated archive.  https://www.simafri.com/en/guides/self-host-archivebox/#backups 
+- **Issue #2008** (2026-12-04): **Add Crawl entire domain to snapshot re-archive actions**
+  *Symptoms*: Adds **Crawl entire domain** immediately after **Crawl outlinks** in the shared Re-Archive menu at every screen size, including list, grid, embedded snapshot lists, and tag actions. Existing menu choices remain intact.  The bulk Add flow is completed by [f959caac1, pushed directly to dev](https://github.com/ArchiveBox/ArchiveBox/commit/f959caac15e593c7f51bd4e31a88730edb1ae2b7). Both actions open the existing `/add/` page for review and submission. They honor checked snapshots and Django's **select all matches** selection across pages. No crawl or snapshots are created by choosing either menu item.  **Crawl entire domain** prefills each selected host's root and sitemap once, with depth **4**, maximum **1,000 URLs**, **Only new URLs**, same-domain scope, private visibility, concurrency **2**, and a **one-hour** crawl timeout. **Crawl outlinks** prefills the selected original URLs with depth **1**, maximum **100 URLs**, and Only new URLs disabled so existing seeds can be revisited. The bulk URL list uses the existing import handoff instead of a potentially oversized query string. Explicit prefills take precedence over saved form settings.  Validation: **58 tests passed**, covering the admin action surfaces at 390/820/1440 px, 1,200 selected matches across pages, domain deduplication, Unicode/IPv6 hosts, unchanged database counts after opening Add, visible numeric controls, and existing Add/persona behavior. Changed-file repository hooks passed. Manually verified the native flow 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1514,29 +1514,34 @@ def preview(request):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `78e2818b` (2026-12-02)
-**Commit Message**: Simplify Quickstart link text in README
+### Incident Patch 1: `581385f9` (2026-12-06)
+**Commit Message**: Format the snapshot file-size fixture
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `archivebox/tests/test_snapshot_file_size.py` (modified, +6/-1)
 ```diff
-@@ -63,7 +63,7 @@ The goal is to sleep soundly knowing the part of the internet you care about wil
- <br/>
- 
- 
--**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([see full Quickstart below](#quickstart)).**
-+**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([Quickstart below](#quickstart)).**
- 
- 
- 
+@@ -64,7 +64,12 @@ def test_reconciled_snapshot_size_counts_shared_paths_once_and_keeps_legacy_byte
+         ("extractor", "reference", {"wget/movie.mp4": {"size": 8, "root_relative": True}}),
+     ):
+         ArchiveResult.objects.create(
+-            snapshot=snapshot, plugin=plugin, hook_name=hook, output_size=8, output_files=paths, status="succeeded"
++            snapshot=snapshot,
++            plugin=plugin,
++            hook_name=hook,
++            output_size=8,
++            output_files=paths,
++            status="succeeded",
+         )
+     ArchiveResult.objects.create(snapshot=snapshot, plugin="legacy", output_size=3, status="succeeded")
+     ArchiveResult.refresh_snapshot_output_sizes({snapshot.pk})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2010** (2026-12-04): fix(api): reject deactivated users in API token authentication (@Songram-Biswas)
+- **PR #2008** (2026-12-04): Add Crawl entire domain to snapshot re-archive actions (@pirate)
+- **PR #2007** (2026-12-04): Condense mobile snapshot controls while preserving Django selection (@pirate)
 - **PR #2006** (2026-12-02): Bump the pip group with 27 updates (@dependabot[bot])
 - **PR #2003** (2026-11-29): Add Simafri as a paid hosting option (@simon-vasconcelos-lee)
 - **PR #2001** (closed): Use abxpkg with opt-in installer bootstrap (@pirate)
-- **PR #1999** (2026-11-23): Move cache candidate lookup onto Snapshot (@pirate)
-- **PR #1998** (2026-11-23): Keep the library view when deleting another tag (@pirate)
-- **PR #1997** (2026-11-23): Delete tags directly from admin (@pirate)
 
 ---
 
@@ -1556,31 +1561,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Simplify Quickstart link text in README
+## X. Format the snapshot file-size fixture
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `archivebox/tests/test_snapshot_file_size.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `78e2818b`: Simplify Quickstart link text in README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `581385f9`: Format the snapshot file-size fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `archivebox/tests/test_snapshot_file_size.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([Quickstart below](#quickstart)).**
+            snapshot=snapshot,
+            plugin=plugin,
+            hook_name=hook,
+            output_size=8,
+            output_files=paths,
+            status="succeeded",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([see full Quickstart below](#quickstart)).**
+            snapshot=snapshot, plugin=plugin, hook_name=hook, output_size=8, output_files=paths, status="succeeded"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `78e2818b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `581385f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

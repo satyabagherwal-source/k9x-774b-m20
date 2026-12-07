@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T06:32:15.522Z",
+  "last_updated": "2026-12-07T06:42:24.366Z",
   "directives": [
     {
       "id": "CD-001",
@@ -117233,6 +117233,68 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A7B088-bump-version-number.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-KUDT",
+      "directive_title": "Format the snapshot file-size fixture",
+      "source_repo": "archivebox-archivebox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KUDT-format-the-snapshot-file-size-fixture.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-KP3S",
+      "directive_title": "skip whitespace-only Jieba tokens",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "d1fb1be5",
+      "staged_file": "11_INBOX/candidate-directives/CD-KP3S-skip-whitespace-only-jieba-tokens.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-KWKQ",
+      "directive_title": "NUC 196 Double-Star Spread Entries",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KWKQ-nuc-196-double-star-spread-entries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-12458B",
+      "directive_title": "Format the snapshot file-size fixture",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "archivebox-archivebox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-12458B-format-the-snapshot-file-size-fixture.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-KVBV",
+      "directive_title": "fts): skip whitespace-only Jieba tokens",
+      "source_repo": "alibaba-zvec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KVBV-fts-skip-whitespace-only-jieba-tokens.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-641BB8",
+      "directive_title": "NUC 196 Double-Star Spread Entries",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-641BB8-nuc-196-double-star-spread-entries.md",
       "staged_date": "2026-12-07"
     }
   ]
