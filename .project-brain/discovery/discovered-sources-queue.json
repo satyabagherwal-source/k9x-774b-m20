@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T18:35:48.067Z",
+  "updated_at": "2026-12-07T18:53:16.676Z",
   "stats": {
-    "total_discovered": 15448,
-    "approved_pending_harvest": 14682,
+    "total_discovered": 15455,
+    "approved_pending_harvest": 14689,
     "harvested_count": 0,
     "rejected_count": 766,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14685,
+      "COMMUNITY_AND_EXPERT": 14692,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -334524,6 +334524,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
         "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-21A7A8CCDEFA": {
+      "id": "SRC-21A7A8CCDEFA",
+      "url": "https://github.com/bheisler/criterion.rs",
+      "title": "https://github.com/bheisler/criterion.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T18:53:15.536Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-C9E9DAF8DAE6": {
+      "id": "SRC-C9E9DAF8DAE6",
+      "url": "https://github.com/bheisler/criterion.rs/blob/master/CHANGELOG.md",
+      "title": "https://github.com/bheisler/criterion.rs/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T18:53:15.711Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-6DE9B497D6D4": {
+      "id": "SRC-6DE9B497D6D4",
+      "url": "https://github.com/bheisler/criterion.rs/compare/0.3.4...0.4.0",
+      "title": "https://github.com/bheisler/criterion.rs/compare/0.3.4...0.4.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T18:53:15.909Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-8B807557A29A": {
+      "id": "SRC-8B807557A29A",
+      "url": "https://github.com/rust-lang/libc",
+      "title": "https://github.com/rust-lang/libc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T18:53:16.149Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-A034AB690B75": {
+      "id": "SRC-A034AB690B75",
+      "url": "https://github.com/rust-lang/libc/releases",
+      "title": "https://github.com/rust-lang/libc/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T18:53:16.317Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-685F7971FA7F": {
+      "id": "SRC-685F7971FA7F",
+      "url": "https://github.com/rust-lang/libc/blob/0.2.191/CHANGELOG.md",
+      "title": "https://github.com/rust-lang/libc/blob/0.2.191/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T18:53:16.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-4B491F7EF5FB": {
+      "id": "SRC-4B491F7EF5FB",
+      "url": "https://github.com/rust-lang/libc/compare/0.2.190...0.2.191",
+      "title": "https://github.com/rust-lang/libc/compare/0.2.190...0.2.191",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T18:53:16.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
       }
     }
   }

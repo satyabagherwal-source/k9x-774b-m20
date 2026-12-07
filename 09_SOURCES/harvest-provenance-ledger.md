@@ -16982,3 +16982,5 @@ Every entry in this ledger must capture:
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `fe908eb4` | Multi-dimensional audit evidence | 2026-12-07T18:23:56.201Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `09e7a9e4` | Multi-dimensional audit evidence | 2026-12-07T18:23:57.469Z |
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `10658d8a` | Multi-dimensional audit evidence | 2026-12-07T18:35:36.925Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `2cc10b8b` | Multi-dimensional audit evidence | 2026-12-07T18:53:02.065Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `83536af9` | Multi-dimensional audit evidence | 2026-12-07T18:53:08.941Z |

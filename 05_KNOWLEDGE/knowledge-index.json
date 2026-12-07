@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T18:35:52.841Z",
+  "last_updated": "2026-12-07T18:53:20.794Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32100,
+  "total_items": 32104,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8887277fac1ab13a99bf27cefb91f5b9eeb0fc27b1df42b6ba72f7b3bd885c6a",
+      "content_hash": "2b4354fec4055cf6203c231296c8dd66d3966ca0def8680635a1cb1ee979d7a9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:24:04.762Z"
+      "persisted_at": "2026-12-07T18:53:20.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2fd577d59178928d358dc56c9747f46b3f1b490d6f554f2061f470ddaa7dee3",
+      "content_hash": "dd1b49e8e739a2547eb2a79f01c2b10108baee64baf319aaf15e243a4dc9ccbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:24:04.946Z"
+      "persisted_at": "2026-12-07T18:53:20.794Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -258595,8 +258595,8 @@
       "slug": "jacklandrin-onlyswitch",
       "platform": "github",
       "source_url": "https://github.com/jacklandrin/OnlySwitch",
-      "source_version": "066e43e0",
-      "content_hash": "71c9f56f2b3e5a97297ab6a8240b7a62f5c1a45ae4c276f933be5c8f864583cb",
+      "source_version": "2cc10b8b",
+      "content_hash": "c3ca063981e5fbfb2f9b56843af69754b2646ce37f56e9b9f787a9ae68a4da80",
       "dossier_path": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "promoted_rules": [
@@ -258614,6 +258614,11 @@
           "number": 11498,
           "title": "bump build version",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12821,
+          "title": "display brightness issue",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258621,7 +258626,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T00:56:30.615Z",
+      "verified_at": "2026-12-07T18:53:01.548Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258663,10 +258668,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-technical-construction-intelligence-jacklandrin-onlyswitc.md",
       "title": "Technical Construction Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "066e43e0",
-      "content_hash": "c25ff076cbc4073649e265e2ef5493914f70385f217ade43f9380c82eeed46ba",
+      "source_version": "2cc10b8b",
+      "content_hash": "bc12b755f36406ce175608e79c04827dbf3fa723cefc653c91d94a5016c45511",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T00:56:31.594Z"
+      "persisted_at": "2026-12-07T18:53:02.906Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch",
@@ -258675,10 +258680,10 @@
       "relative_path": "08_VERIFICATION/jacklandrin-onlyswitch-verification-protocol-empirical-defect-shield-for-jacklan.md",
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin/OnlySwitch",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "066e43e0",
-      "content_hash": "96a0e4c0dd3039066cc85e8d6666039ddff54506b5661b169e8c4de24648681e",
+      "source_version": "2cc10b8b",
+      "content_hash": "7d6492b920564d1960165aff643a31ba77b73a0f4b930a043b7ca544d93f411a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:56:31.843Z"
+      "persisted_at": "2026-12-07T18:53:03.338Z"
     },
     "rule-8631": {
       "learning_id": "rule-8631",
@@ -258750,9 +258755,9 @@
       "title": "Technical Construction Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8982d585c122fcaa239f1fe234b2a4fe9b98c8f4468262f700e0c0908a2bf18",
+      "content_hash": "7490fa8dfaee57e9e1783623f6b541fa75ee761b0b03ea750dceba6f3f10c738",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T00:56:44.845Z"
+      "persisted_at": "2026-12-07T18:53:14.314Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin",
@@ -258762,9 +258767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin-onlyswitch-learnings",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a2dc6240dc26a3d6bf76153ac1f8a8527cf8b0fe752707ed27ce18c3dbeb0e6",
+      "content_hash": "a737a312e4129d7a36bde75647e67d73705d0b1a227cf73e37c0d16106998627",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:56:45.111Z"
+      "persisted_at": "2026-12-07T18:53:14.722Z"
     },
     "learn-github-actix-actix-web": {
       "learning_id": "learn-github-actix-actix-web",
@@ -262214,8 +262219,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "df5ccf38",
-      "content_hash": "efefd3468f1b5e4fea2a7dc80f812ff669965e62d50f919a37fb7f6ce2c45822",
+      "source_version": "83536af9",
+      "content_hash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -262258,6 +262263,11 @@
           "number": 11545,
           "title": "build(rust): sync root Cargo.lock with mssql-tds 0.5.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12822,
+          "title": "build(rust): bump criterion-macro in /connectorx-python",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262265,7 +262275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T09:43:40.078Z",
+      "verified_at": "2026-12-07T18:53:08.459Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262369,10 +262379,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "df5ccf38",
-      "content_hash": "f05ef8dc8f2e53e533a19169b5cd7af6f95ab03d98088af023bdaea39d02f597",
+      "source_version": "83536af9",
+      "content_hash": "9d59644b1ad18559357ac0a35496ec7e6b9ab5bb1bebea79bc308517ec54e337",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:43:41.356Z"
+      "persisted_at": "2026-12-07T18:53:10.112Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -262418,9 +262428,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db-connector-x-learnings",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "51ad3f9b4d870226de74c4d9548eed8e06ea4ed7e95b3e3ee480ff4347752c8f",
+      "content_hash": "13113aaf0c5cca3663609193dc99e45cf986fc111fb04afe267dd5e8719be1a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:43:48.237Z"
+      "persisted_at": "2026-12-07T18:53:18.132Z"
     },
     "learn-huggingface-webai-official-twil-8b": {
       "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -309528,9 +309538,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bd44434dbbf6995ee373e2a873eff09e2e1075b1377e29f09d292081aceaea8",
+      "content_hash": "e7971b38e7f847d96eb4d9c67447ddf17086be972edff2d6ec401151f4b55c09",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:24:04.547Z"
+      "persisted_at": "2026-12-07T18:53:20.000Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -334231,10 +334241,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "df5ccf38",
-      "content_hash": "24fd5957a0f92d8950fade9c996f8d3390612936e3ffe0383ea4b4897a5f4595",
+      "source_version": "83536af9",
+      "content_hash": "2462804d62e92e6fe05c8de720c4acc98fdb065585623d9fa9e42cc414a6bcd1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T09:43:41.071Z"
+      "persisted_at": "2026-12-07T18:53:09.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -363283,9 +363293,9 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4b846fa1fea3521b7d79a54c1e2515753bb96683a478e48f849bf18d917eca3",
+      "content_hash": "91fd7015a54ab312455778f9fc7332cf6a9da83f264fb2f6fdc13ba042811dd4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T09:43:47.940Z"
+      "persisted_at": "2026-12-07T18:53:17.758Z"
     },
     "rule-10632": {
       "learning_id": "rule-10632",
@@ -441854,13 +441864,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N92I-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OVHR-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0263f6c6a6c559716b459c83083f0dcfc2ccf8c3cfd3e992aed81bd3b5a0c878",
+      "content_hash": "2e286e66325a1b1bba5494120253634fe31da0b589f85f15b61bfbe88faf5f63",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:24:04.267Z"
+      "persisted_at": "2026-12-07T18:53:19.599Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -446287,6 +446297,58 @@
       "content_hash": "242bc84d8ad707f8fab742a5aaee29154cd310207db74514828b3389e252f109",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T18:35:48.560Z"
+    },
+    "rule-12821": {
+      "learning_id": "rule-12821",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12821,
+      "title": "display brightness issue",
+      "source_url": "https://github.com/jacklandrin/OnlySwitch",
+      "source_version": "2cc10b8b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T18:53:01.548Z"
+    },
+    "candidate_directive-display-brightness-issue": {
+      "item_id": "candidate_directive-display-brightness-issue",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OR3N-display-brightness-issue.md",
+      "title": "display brightness issue",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dfde72b2622cf684c4c31eea2cd0b0a786fc92a68e3fd3d0fd4a1bb0c10a6e0a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T18:53:13.908Z"
+    },
+    "rule-12822": {
+      "learning_id": "rule-12822",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12822,
+      "title": "build(rust): bump criterion-macro in /connectorx-python",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "83536af9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T18:53:08.459Z"
+    },
+    "candidate_directive-build-rust-bump-criterion-macro-in-connectorx-python": {
+      "item_id": "candidate_directive-build-rust-bump-criterion-macro-in-connectorx-python",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OTRD-build-rust-bump-criterion-macro-in-connectorx-python.md",
+      "title": "build(rust): bump criterion-macro in /connectorx-python",
+      "repository": "sfu-db-connector-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a15bf72a24ce89668699b7ff509317e9372b871cfa5f385afee5b2b2a2a2ab7a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T18:53:17.353Z"
     }
   },
   "ai-builder-brain": {

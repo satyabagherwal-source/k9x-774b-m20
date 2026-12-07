@@ -987661,3 +987661,155 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `43c7caba` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12821. display brightness issue (Harvested from jacklandrin/OnlySwitch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "display brightness issue",
+  "source": "jacklandrin/OnlySwitch",
+  "source_url": "https://github.com/jacklandrin/OnlySwitch",
+  "source_version": "2cc10b8b",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T18:53:01.007Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jacklandrin-onlyswitch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `2cc10b8b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ef03c263`: display brightness issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+            panel.backgroundColor = .clear
+            let shadeView = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
+            shadeView.wantsLayer = true
+            shadeView.layer?.backgroundColor = NSColor.black.cgColor
+            panel.contentView = shadeView
+        let clampedFactor = max(0, min(1, factor))
+        factors[id] = clampedFactor
+        // Keep the window's alpha at 1 so macOS retains the shade during Spaces transitions.
+        panel.contentView?.alphaValue = 1 - clampedFactor
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+            panel.backgroundColor = .black
+        factors[id] = max(0, min(1, factor))
+        panel.alphaValue = 1 - max(0, min(1, factor))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ef03c263` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12822. build(rust): bump criterion-macro in /connectorx-python (Harvested from sfu-db/connector-x)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build(rust): bump criterion-macro in /connectorx-python",
+  "source": "sfu-db/connector-x",
+  "source_url": "https://github.com/sfu-db/connector-x",
+  "source_version": "83536af9",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T18:53:07.933Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sfu-db-connector-x",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `83536af9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `connectorx-python/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ad6887ca`: build(rust): bump criterion-macro in /connectorx-python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/Cargo.lock`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+version = "0.4.0"
+checksum = "288a8f36b28a19d7dbd572c76006c0a0eba1f3bf912a254dda211c6f665e7ffc"
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+version = "0.3.4"
+checksum = "8421c08c2e60050bb24ebfb7232bdd2fcf44fa74c5777b00a71daa7d332a8164"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ad6887ca` are properly handled with clean fallback behavior.

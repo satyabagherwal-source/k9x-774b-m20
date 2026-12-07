@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-VHW6",
-    "timestamp": "2026-12-05T12:51:13.110Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "7b04246303105ae24ad8a381b181f037235b7386b2eb03137f1857e10048c0cb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-VPAY",
-    "timestamp": "2026-12-05T12:51:22.714Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "7434553dec58c0cff42d595a1082522fc3cd1023c02c5c6629ca151f79f55d08",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-VSTS",
     "timestamp": "2026-12-05T12:51:27.280Z",
     "repository": "MaterializeInc/materialize",
@@ -7490,6 +7460,36 @@
     "repository": "cachix/devenv",
     "learningId": "learn-github-cachix-devenv",
     "contentHash": "bfffc86c34773c404b00aa85f1342a3205b7bd4866a5d1c18af4f8d04001966d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-OHYI",
+    "timestamp": "2026-12-07T18:53:02.058Z",
+    "repository": "jacklandrin/OnlySwitch",
+    "learningId": "learn-github-jacklandrin-onlyswitch",
+    "contentHash": "c3ca063981e5fbfb2f9b56843af69754b2646ce37f56e9b9f787a9ae68a4da80",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-ON9J",
+    "timestamp": "2026-12-07T18:53:08.935Z",
+    "repository": "sfu-db/connector-x",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

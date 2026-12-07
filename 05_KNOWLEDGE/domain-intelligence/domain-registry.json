@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T18:35:52.491Z",
+  "last_updated": "2026-12-07T18:53:20.000Z",
   "total_records": 3589,
   "domains": {
     "A": {
@@ -23081,8 +23081,8 @@
       "title": "Technical Construction Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-technical-construction-intelligence-jacklandrin-onlyswitc.md",
       "repository": "jacklandrin/OnlySwitch",
-      "content_hash": "c25ff076cbc4073649e265e2ef5493914f70385f217ade43f9380c82eeed46ba",
-      "created_at": "2026-12-05T00:56:31.594Z"
+      "content_hash": "bc12b755f36406ce175608e79c04827dbf3fa723cefc653c91d94a5016c45511",
+      "created_at": "2026-12-07T18:53:02.906Z"
     },
     "DOM-D-A223FE37": {
       "record_id": "DOM-D-A223FE37",
@@ -23150,8 +23150,8 @@
       "title": "Technical Construction Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-learnings-technical-construction-intelligence-jacklandrin.md",
       "repository": "jacklandrin-onlyswitch-learnings",
-      "content_hash": "b8982d585c122fcaa239f1fe234b2a4fe9b98c8f4468262f700e0c0908a2bf18",
-      "created_at": "2026-12-05T00:56:44.845Z"
+      "content_hash": "7490fa8dfaee57e9e1783623f6b541fa75ee761b0b03ea750dceba6f3f10c738",
+      "created_at": "2026-12-07T18:53:14.314Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-core-invariants",
@@ -34719,8 +34719,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8bd44434dbbf6995ee373e2a873eff09e2e1075b1377e29f09d292081aceaea8",
-      "created_at": "2026-12-07T18:24:04.547Z"
+      "content_hash": "e7971b38e7f847d96eb4d9c67447ddf17086be972edff2d6ec401151f4b55c09",
+      "created_at": "2026-12-07T18:53:20.000Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -40816,8 +40816,8 @@
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "24fd5957a0f92d8950fade9c996f8d3390612936e3ffe0383ea4b4897a5f4595",
-      "created_at": "2026-12-01T09:43:41.071Z"
+      "content_hash": "2462804d62e92e6fe05c8de720c4acc98fdb065585623d9fa9e42cc414a6bcd1",
+      "created_at": "2026-12-07T18:53:09.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -46876,8 +46876,8 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-learnings-architecture-intelligence-sfu-db-connector-x-learni.md",
       "repository": "sfu-db-connector-x-learnings",
-      "content_hash": "d4b846fa1fea3521b7d79a54c1e2515753bb96683a478e48f849bf18d917eca3",
-      "created_at": "2026-12-01T09:43:47.940Z"
+      "content_hash": "91fd7015a54ab312455778f9fc7332cf6a9da83f264fb2f6fdc13ba042811dd4",
+      "created_at": "2026-12-07T18:53:17.758Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants",

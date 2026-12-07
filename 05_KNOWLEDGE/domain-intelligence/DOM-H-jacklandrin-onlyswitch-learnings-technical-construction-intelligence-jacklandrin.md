@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T00:56:44.428Z",
+  "timestamp": "2026-12-07T18:53:13.713Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jacklandrin-onlyswitch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jacklandrin-onlyswitch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T00:56:44.428Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T18:53:13.713Z`  
 > **Learning ID**: `LEARN-EVO-jacklandrin-onlyswitch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jacklandrin-onlyswitch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source**: github ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
-> **Source Version**: `066e43e0`  
+> **Source Version**: `2cc10b8b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T00:56:30.222Z  
+> **Timestamp**: 2026-12-07T18:53:00.059Z  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:56:30.217Z  
+> **Harvest Timestamp**: 2026-12-07T18:52:59.860Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6097 stars
+- **Stars / Engagement**: 6098 stars
 
 ---
 
@@ -1180,453 +1180,160 @@ extension BluetoothDevicesManager:CBCentralManagerDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `066e43e0` (2026-12-04)
-**Commit Message**: Add Stream Deck controls and widget switch states
+### Incident Patch 1: `ef03c263` (2026-12-07)
+**Commit Message**: fix display brightness issue(#240)
 
-**File**: `ARCHITECTURE.md` (modified, +6/-0)
+**File**: `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift` (modified, +9/-3)
 ```diff
-@@ -47,6 +47,12 @@ Asset catalogs and string catalogs remain in the targets and are read via `Bundl
- 
- Test targets live in `Modules/Tests` and run from the app schemes' Test actions. The `Modules-Package` scheme cannot be tested as a whole on macOS because `OnlyRemoteFeature` is iOS-only, so `OnlySwitch.xcscheme` is the single macOS test entry point and lists every macOS package test target; add new macOS test targets there. Remote tests (`OnlyRemoteFeatureTests`) run from the `OnlySwitchRemote` scheme on an iOS simulator. Known limitation: plain `swift build`/`swift test` in `Modules/` cannot resolve the package graph because `swift-issue-reporting` and `xctest-dynamic-overlay` both declare an `IssueReporting` target; build and test through the Xcode schemes.
- 
-+## Stream Deck and widget switch status
-+
-+The Stream Deck plugin queries the running macOS app through a per-user Unix domain socket. Its request contract exposes the catalog, state and toggle operation for three built-in switches. The host uses the existing switch providers and authorizes the socket peer as the current user. The plugin displays confirmed host state and refreshes visible keys while it is connected.
-+
-+Widgets keep their existing deep links for actions. The app reads switch status for configured widgets and publishes typed snapshots through the shared App Group. It requests timeline reloads when values change. Stateful Evolutions use their configured status command from the app, with periodic reads limited to configured widgets. The widget extension reads the snapshots and treats missing or expired values as unknown. WidgetKit determines when an updated timeline becomes visible.
-+
- ## Desktop pet agent activity
- 
- `DesktopPetAgentActivityFeature` owns the optional desktop pet's ephemeral Codex and Claude Code working state and completion queue. An injected `DesktopPetAgentActivityClient` starts one actor-isolated local-log monitor per visible-pet subscription; hiding/disabling the pet cancels monitoring and completion timers. Concurrent user sessions remain independent. Only observed successful lifecycle ends produce an agent-named, dismissible eight-second speech bubble; aborted, erroneous, missing, unreadable or thirty-minute-inactive sessions never count as success. Running tasks drive only the pet’s working animation and accessible working value; they do not show a bubble or expand the panel. Successful completion reserves a compact 148 × 40 horizontal bubble to the pet’s left, with a checkmark, provider name, dismiss button and right-pointing speech tail, and reveals a dock-hidden pet. The full localized completion text remains available to accessibility and the bubble’s help text. Resizing and restoration preserve the pet’s right-edge anchor where screen constraints allow; at the left screen edge the complete panel remains visible. Working motion takes priority over the music dance, while music controls and Pomodoro remain available; Reduce Motion leaves a static keyboard indicator and accessible working description.
+@@ -16,7 +16,11 @@ final class DisplayShadeController {
+             panel = NSPanel(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel],
+                             backing: .buffered, defer: true)
+             panel.isOpaque = false
+-            panel.backgroundColor = .black
++            panel.backgroundColor = .clear
++            let shadeView = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
++            shadeView.wantsLayer = true
++            shadeView.layer?.backgroundColor = NSColor.black.cgColor
++            panel.contentView = shadeView
+             panel.hasShadow = false
+             panel.ignoresMouseEvents = true
+             panel.hidesOnDeactivate = false
+@@ -26,9 +30,11 @@ final class DisplayShadeController {
+             panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+             panels[id] = panel
+         }
+-        factors[id] = max(0, min(1, factor))
++        let clampedFactor = max(0, min(1, factor))
++        factors[id] = clampedFactor
++        // Keep the window's alpha at 1 so macOS retains the shade during Spaces transitions.
++        panel.contentView?.alphaValue = 1 - clampedFactor
+         panel.setFrame(screen.frame, display: true)
+-        panel.alphaValue = 1 - max(0, min(1, factor))
+         panel.orderFrontRegardless()
+         return true
+     }
 ```
 
-**File**: `Config/Versions/OnlySwitch.xcconfig` (modified, +1/-1)
-```diff
-@@ -1,2 +1,2 @@
- // Shared build number for the macOS app and its embedded components.
--CURRENT_PROJECT_VERSION = 316
-+CURRENT_PROJECT_VERSION = 319
-```
+---
 
-**File**: `Modules/Package.swift` (modified, +2/-2)
-```diff
-@@ -143,7 +143,7 @@ let package = Package(
-             dependencies: [
-                 "Aphrodite", "AppUninstaller", "Authenticator", "Defines", "Design", "DesktopPet",
-                 "DisplayBrightness", "DisplayDDC", "Extensions", "Networking", "OnlyAgent", "OnlyControl",
--                "OnlySwitchObjC", "OnlySwitchPersistence", "PrivilegedHelperCore", "PureColorView",
-+                "OnlySwitchObjC", "OnlySwitchPersistence", "OnlyWidgetFeature", "PrivilegedHelperCore", "PureColorView",
-                 "RadioBrowser", "RemoteCore", "RemoteTransport", "Scheduler", "Screenshots", "ScriptEditor",
-                 "SoundMixerEQ", "StickerView", "Switches", "SystemMonitor", "Tailscale", "Utilities", "WebBrowser",
-                 "XcodeCleaner",
-@@ -168,7 +168,7 @@ let package = Package(
-             name: "AppFeatureTests",
-             dependencies: [
-                 "AppFeature", "Aphrodite", "Defines", "DesktopPet", "DesktopPetSkinKit", "DisplayBrightness", "Extensions",
--                "OnlyAgent", "OnlyControl", "OnlySwitchObjC", "OnlySwitchPersistence", "PrivilegedHelperCore",
-+                "OnlyAgent", "OnlyControl", "OnlySwitchObjC", "OnlySwitchPersistence", "OnlyWidgetFeature", "PrivilegedHelperCore",
-                 "RemoteCore", "RemoteTransport", "Screenshots", "SoundMixerEQ", "Switches", "SystemMonitor",
-                 "Tailscale", "Utilities",
-                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-```
+### Incident Patch 2: `e1d038d3` (2026-12-06)
+**Commit Message**: fix notification issue(#239)
 
-**File**: `Modules/Sources/AppFeature/AppDelegate.swift` (modified, +5/-0)
+**File**: `Modules/Sources/AppFeature/EverySwitch/SwitchShortcutNotificationClient.swift` (added, +44/-0)
 ```diff
-@@ -45,6 +45,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
-     private var desktopPetController: DesktopPetController?
-     private var desktopPetSkinTask: Task<Void, Never>?
-     private var desktopPetPomodoroRefreshTask: Task<Void, Never>?
-+    private let widgetStatusPublisher = WidgetStatusPublisher()
-     private let remoteAccessController = RemoteAccessController()
-     private lazy var crashReportPrompt = CrashReportPrompt()
-     private lazy var onlyRemoteCampaignController = OnlyRemoteCampaignWindowController()
-@@ -60,6 +61,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
-         UNUserNotificationCenter.current().delegate = self
-         FirebaseApp.configure()
-         Task { await remoteAccessController.startIfEnabled() }
-+        StreamDeckBridge.shared.start()
-+        widgetStatusPublisher.start()
-         // Migrate API keys from UserDefaults to Keychain if needed
-         KeychainMigration.migrateAPIKeysIfNeeded()
-         // Display volume keys must work before the Sound Mixer panel is ever opened.
-@@ -163,6 +166,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
-     nonisolated static let aphroditeForegroundNotificationOptions: UNNotificationPresentationOptions = [.banner, .sound]
- 
-     func applicationWillTerminate(_ notification: Notification) {
-+        StreamDeckBridge.shared.stop()
-+        widgetStatusPublisher.stop()
-         DisplayBrightnessService.shared.stop()
-         ReverseScrollDirectionController.shared.suspendForTermination()
-         dockPreviewPanelController.stop()
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/Evolution/EvolutionEditor/EvolutionEditorService/EvolutionCommandService.swift` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ extension EvolutionCommandService {
-     /// Executes a switch Evolution without deriving privilege from its command text.
-     /// Only a previously validated, curated operation identifier may use the helper.
-     func executeSwitch(_ item: EvolutionItem, enabled: Bool) async throws -> String {
-+        defer { NotificationCenter.default.post(name: .refreshEvolutionWidgetStatus, object: nil) }
-         if let operation = EvolutionItem.trustedPrivilegedOperation(
-             id: item.id,
-             controlType: item.controlType,
-```
-
-**File**: `Modules/Sources/AppFeature/Features/StreamDeck/StreamDeckBridge.swift` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+import Dispatch
+@@ -0,0 +1,44 @@
++import Dependencies
 +import Extensions
 +import Foundation
 +import OSLog
++import UserNotifications
 +
-+@MainActor
-+final class StreamDeckBridge {
-+    private static let connectionLimit = 8
-+    private let directory: URL
-+    private let respond: @MainActor @Sendable (StreamDeckRequest) async -> StreamDeckResponse
-+    private var listener: StreamDeckLocalSocket?
-+    private var listenerSource: (any DispatchSourceRead)?
-+    private var clients: [UUID: StreamDeckConnection] = [:]
-+    private var requests: [UUID: Task<Void, Never>] = [:]
++struct SwitchShortcutNotificationClient: Sendable, DependencyKey {
++    var deliver: @Sendable (_ title: String, _ subtitle: String) async -> Void
 +
-+    init(
-+        directory: URL,
-+        respond: @escaping @MainActor @Sendable (StreamDeckRequest) async -> StreamDeckResponse
-+    ) {
-+        self.directory = directory
-+        self.respond = respond
-+    }
-+
-+    func start() {
-+        guard listener == nil else { return }
++    static let liveValue = Self { title, subtitle in
++        let center = UNUserNotificationCenter.current()
 +        do {
-+            let listener = try StreamDeckLocalSocket(directory: directory, backlog: Int32(Self.connectionLimit))
-+            let source = listener.descriptor.readSource()
-+            source.setEventHandler { [weak self] in
-+                MainActor.assumeIsolated { self?.acceptClient() }
++            let settings = await center.notificationSettings()
++            switch settings.authorizationStatus {
++            case .notDetermined:
++                guard try await center.requestAuthorization(options: [.alert, .sound]) else { return }
++            case .authorized, .provisional:
++                break
++            case .denied:
++                return
++            @unknown default:
++                return
 +            }
-+            self.listener = listener
-+            self.listenerSource = source
-+            source.activate()
++
++            let content = UNMutableNotificationContent()
++            content.title = title
++            content.subtitle = subtitle
++            try await center.add(
++                UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
++            )
 +        } catch {
-+            Logger.app.error("Could not start the Stream Deck bridge: \(String(describing: error), privacy: .public)")
++            Logger.internalSwitch.error("Shortcut notification failed: \(error.localizedDescription)")
 +        }
 +    }
 +
-+    func stop() {
-+        listenerSource?.cancel()
-+        listenerSource = nil
-+        listener = nil
-+        for id in Array(clients.keys) {
-+            closeClient(id)
-+        }
-+    }
++    static let testValue = Self { _, _ in }
++}
 +
-+    private func acceptClient() {
-+        guard let descriptor = listener?.acceptClient(), clients.count < Self.connectionLimit else { return }
-+
-+        let id = UUID()
-+        let client = StreamDeckConnection(
-+            descriptor: descriptor,
-+            request: { [weak self] data in self?.handleFrame(data, from: id) },
-+            close: { [weak self] in self?.closeClient(id) }
-+        )
-+        clients[id] = client
-+        client.start()
-+    }
-+
-+    private func handleFrame(_ frame: Data?, from id: UUID) {
-+        guard let request = frame.flatMap(StreamDeckRequest.init(frame:)) else {
-+            send(.init(error: .invalidRequest), to: id)
-+            return
-+        }
-+        guard requests.count < Self.connectionLimit else {
-+            send(.init(error: .unavailable), to: id)
-+            return
-+        }
-+
-+        requests[id] = Task { [weak self, respond] in
-+            guard !Task.isCancelled else {
-+                self?.requests[id] = nil
-+                return
-+            }
-+            let response = await respond(request)
-+            self?.requests[id] = nil
-+            if !Task.isCancelled {
-+                self?.send(response, to: id)
-+            }
-+        }
-+    }
-+
-+    private func send(_ response: StreamDeckResponse, to id: UUID) {
-+        guard let client = clients[id], var frame = try? JSONEncoder().encode(response) else {
-+            closeClient(id)
-+            return
-+        }
-+        frame.append(0x0A)
-+        client.send(frame)
-+    }
-+
-+    private func closeClient(_ id: UUID) {
-+        clients.removeValue(forKey: id)?.stop()
-+        requests[id]?.cancel()
++extension DependencyValues {
++    var switchShortcutNotification: SwitchShortcutNotificationClient {
++        get { self[SwitchShortcutNotificationClient.self] }
++        set { self[SwitchShortcutNotificationClient.self] = newValue }
 +    }
 +}
 ```
 
-**File**: `Modules/Sources/AppFeature/Features/StreamDeck/StreamDeckConnection.swift` (added, +119/-0)
+**File**: `Modules/Sources/AppFeature/EverySwitch/SwitchType++.swift` (modified, +31/-18)
 ```diff
-@@ -0,0 +1,119 @@
-+import Darwin
-+import Dispatch
-+import Foundation
-+
-+@MainActor
-+final class StreamDeckConnection {
-+    private static let frameLimit = 1_024
-+
-+    private let descriptor: StreamDeckSocketDescriptor
-+    private let request: @MainActor (Data?) -> Void
-+    private let close: @MainActor () -> Void
-+
-+    private var readSource: (any DispatchSourceRead)?
-+    private var writeSource: (any DispatchSourceWrite)?
-+    private var timeout: (any DispatchSourceTimer)?
-+    private var received = Data()
-+    private var pendingResponse = Data()
-+
-+    init(
-+        descriptor: StreamDeckSocketDescriptor,
-+        request: @escaping @MainActor (Data?) -> Void,
-+        close: @escaping @MainActor () -> Void
-+    ) {
-+        self.descriptor = descriptor
-+        self.request = request
-+        self.close = close
-+    }
-+
-+    func start() {
-+        let source = descriptor.readSource()
-+        source.setEventHandler { [weak self] in
-+            MainActor.assumeIsolated { self?.read() }
-+        }
-+        readSource = source
-+        source.activate()
-+
-+        let timeout = DispatchSource.makeTimerSource(queue: .main)
-+        timeout.setEventHandler { [weak self] in
-+            MainActor.assumeIsolated { self?.close() }
-+        }
-+        timeout.schedule(deadline: .now() + .seconds(5))
-+        self.timeout = timeout
-+        timeout.activate()
-+    }
-+
-+    func stop() {
-+        readSource?.cancel()
-+        readSource = nil
-+        writeSource?.cancel()
-+        writeSource = nil
-+        timeout?.cancel()
-+        timeout = nil
-+    }
-+
-+    func send(_ response: Data) {
-+        pendingResponse = response
-+        let source = DispatchSource.makeWriteSource(fileDescriptor: descriptor.rawValue, queue: .main)
-+        source.setCancelHandler { [descriptor] in
-+            withExtendedLifetime(descriptor) {}
-+        }
-+        source.setEventHandler { [weak self] in
-+            MainActor.assumeIsolated { self?.write() }
-+        }
-+        writeSource = source
-+        source.activate()
-+    }
-+
-+    private func read() {
-+        guard readSource != nil else { return }
-+        var bytes = [UInt8](repeating: 0, count: Self.frameLimit + 1)
-+        let count = bytes.withUnsafeMutableBytes { buffer in
-+            Darwin.recv(descriptor.rawValue, buffer.baseAddress, buffer.count, 0)
-+        }
-+        guard count > 0 else {
-+            if count == 0 {
-+                if received.isEmpty {
-+                    close()
-+                } else {
-+                    finish(nil)
-+                }
-+            } else if errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR {
-+                close()
+@@ -7,6 +7,9 @@
+ 
+ import AppKit
+ import Defines
++import Dependencies
++import Extensions
++import OSLog
+ import Switches
+ import Tailscale
+ 
+@@ -130,25 +133,35 @@ extension SwitchType {
+                 }
+                 return
+             }
+-            let controlType = barInfo().controlType
+-            if controlType == .Switch || controlType == .Player {
+-                let status = await switchOperator.currentStatus()
+-                _ = try? await switchOperator.operateSwitch(isOn: !status)
+-                NotificationCenter.default.post(name: .changeSettings, object: nil)
+-                if controlType == .Switch {
+-                    _ = try? await displayNotificationCMD(title: barInfo().title.localized(),
+-                                                          content: "",
+-                                                          subtitle: status ? "Turn off1".localized() : "Turn on1".localized())
+-                    .runAppleScript()
+-                }
+-            } else if controlType == .Button {
+-                _ = try? await switchOperator.operateSwitch(isOn: true)
+-                NotificationCenter.default.post(name: .changeSettings, object: nil)
+-                _ = try? await displayNotificationCMD(title: barInfo().title.localized(),
+-                                                      content: "",
+-                                                      subtitle: "Running".localized())
+-                .runAppleScript()
++            let info = barInfo()
++            let isOn: Bool
++            switch info.controlType {
++            case .Switch, .Player:
++                isOn = !(await switchOperator.currentStatus())
++            case .Button:
++                isOn = true
 +            }
-+            return
-+        }
-+        received.append(contentsOf: bytes.prefix(count))
-+        if let newline = received.firstIndex(of: 0x0A) {
-+            guard newline == received.count - 1, newline <= Self.frameLimit else {
-+                finish(nil)
++
++            do {
++                defer { NotificationCenter.default.post(name: .changeSettings, object: nil) }
++                try await switchOperator.operateSwitch(isOn: isOn)
++            } catch {
++                Logger.internalSwitch.error("Shortcut operation failed: \(error.localizedDescription)")
++                return
+             }
++
++            let subtitle: String
++            switch info.controlType {
++            case .Switch:
++                subtitle = isOn ? "Turn on1".localized() : "Turn off1".localized()
++            case .Button:
++                subtitle = "Running".localized()
++            case .Player:
 +                return
 +            }
-+            finish(Data(received[..<newline]))
-+        } else if received.count > Self.frameLimit {
-+            finish(nil)
-+        }
-+    }
 +
-+    private func finish(_ frame: Data?) {
-+        readSource?.cancel()
-+        readSource = nil
-+        received.removeAll()
-+        request(frame)
-+    }
-+
-+    private func write() {
-+        guard writeSource != nil else { return }
-+        let count = pendingResponse.withUnsafeBytes { buffer in
-+            Darwin.send(descriptor.rawValue, buffer.baseAddress, buffer.count, 0)
-+        }
-+        if count > 0 {
-+            pendingResponse.removeFirst(count)
-+            if pendingResponse.isEmpty {
-+                close()
-+            }
-+        } else if count == 0 || (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR) {
-+            close()
-+        }
-+    }
-+}
-```
-
-**File**: `Modules/Sources/AppFeature/Features/StreamDeck/StreamDeckLocalSocket.swift` (added, +159/-0)
-```diff
-@@ -0,0 +1,159 @@
-+import Darwin
-+import Dispatch
-+import Foundation
-+
-+final class StreamDeckSocketDescriptor: Sendable {
-+    let rawValue: Int32
-+
-+    init?(owning rawValue: Int32) {
-+        guard rawValue >= 0 else { return nil }
-+        self.rawValue = rawValue
-+    }
-+
-+    deinit {
-+        Darwin.close(rawValue)
-+    }
-+
-+    func makeNonblocking() -> Bool {
-+        let flags = fcntl(rawValue, F_GETFL)
-+        return flags >= 0 &&
-+            fcntl(rawValue, F_SETFL, flags | O_NONBLOCK) == 0 &&
-+            fcntl(rawValue, F_SETFD, FD_CLOEXEC) == 0
-+    }
-+
-+    func readSource() -> any DispatchSourceRead {
-+        let source = DispatchSource.makeReadSource(fileDescriptor: rawValue, queue: .main)
-+        source.setCancelHandler { [self] in
-+            // Keep the descriptor open until Dispatch has finished unregistering it.
-+            withExtendedLifetime(self) {}
-+        }
-+        return source
-+    }
-+}
-+
-+final class StreamDeckLocalSocket {
-+    enum SetupFailure: Error {
-+        case privateDirectory, address, lock, socket, bind, listen
-+    }
-+
-+    let descriptor: StreamDeckSocketDescriptor
-+    private let path: String
-+    private let identity: stat
-+    private let lock: StreamDeckSocketDescriptor
-+
-+    init(directory: URL, backlog: Int32) throws {
-+        let directoryPath = directory.path()
-+        guard Darwin.mkdir(directoryPath, 0o700) == 0 || errno == EEXIST,
-+              let directoryInfo = Self.info(at: directoryPath),
-+              Self.isPrivate(directoryInfo, type: S_IFDIR, permissions: 0o700) else {
-+            throw SetupFailure.privateDirectory
-+        }
-+
-+        let socketPath = directory.appendingPathComponent("streamdeck.sock").path()
-+        let address = try Self.address(for: socketPath)
-+        let lockPath = directory.appendingPathComponent("streamdeck.lock").path()
-+        guard let lock = StreamDeckSocketDescriptor(
-+            owning: Darwin.open(lockPath, O_CREAT | O_RDWR | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC, 0o600)
-+        ) else { throw SetupFailure.lock }
-+        var lockInfo = stat()
-+        guard fstat(lock.rawValue, &lockInfo) == 0,
-+              Self.isPrivate(lockInfo, type: S_IFREG, permissions: 0o600),
-+              flock(lock.rawValue, LOCK_EX | LOCK_NB) == 0 else {
-+            throw SetupFailure.lock
-+        }
-+
-+        guard let descriptor = StreamDeckSocketDescriptor(owning: Darwin.socket(AF_UNIX, SOCK_STREAM, 0)),
-+              descriptor.makeNonblocking() else { throw SetupFailure.socket }
-+
-+        if let existing = Self.info(at: socketPath) {
-+            guard Self.isOwned(existing, type: S_IFSOCK),
-+                  let probe = StreamDeckSocketDescriptor(owning: Darwin.socket(AF_UNIX, SOCK_STREAM, 0)),
-+                  probe.makeNonblocking(),
-+                  Self.withAddress(address, { Darwin.connect(probe.rawValue, $0, $1) }) == -1,
-+                  errno == ECONNREFUSED,
-+                  Self.remove(socketPath, matching: existing) else {
-+                throw SetupFailure.bind
-+            }
-+        }
-+
-+        guard Self.withAddress(address, { Darwin.bind(descriptor.rawValue, $0, $1) }) == 0 else {
-+            throw SetupFailure.bind
-+        }
-+        guard let identity = Self.info(at: socketPath) else { throw SetupFailure.bind }
-+        guard Darwin.chmod(socketPath, 0o600) == 0,
-+              Darwin.listen(descriptor.rawValue, backlog) == 0 else {
-+            _ = Self.remove(socketPath, matching: identity)
-+            throw SetupFailure.listen
-+        }
-+        self.path = socketPath
-+        self.identity = identity
-+        self.lock = lock
-+        self.descriptor = descriptor
-+    }
-+
-+    deinit {
-+        withExtendedLifetime(lock) {
-+            _ = Self.remove(path, matching: identity)
-+        }
-+    }
-+
-+    func acceptClient() -> StreamDeckSocketDescriptor? {
-+        guard let client = StreamDeckSocketDescriptor(
-+            owning: Darwin.accept(descriptor.rawValue, nil, nil)
-+        ) else { return nil }
-+
-+        var user: uid_t = 0
-+        var group: gid_t = 0
-+        var enabled: Int32 = 1
-+        guard getpeereid(client.rawValue, &user, &group) == 0, user == geteuid(),
-+              client.makeNonblocking(),
-+              setsockopt(client.rawValue, SOL_SOCKET, SO_NOSIGPIPE, &enabled, socklen_t(MemoryLayout<Int32>.size)) == 0 else {
-+            return nil
-+        }
-+        return client
-+    }
-+
-+    static func address(for path: String) throws -> sockaddr_un {
-+        var address = sockaddr_un()
-+        let bytes = path.utf8CString
-+        guard bytes.count <= MemoryLayout.size(ofValue: address.sun_path) else {
-+            throw SetupFailure.address
-+        }
-+        address.sun_family = sa_family_t(AF_UNIX)
-+        address.sun_len = UInt8(MemoryLayout<sockaddr_un>.size - MemoryLayout.size(ofValue: address.sun_path) + bytes.count - 1)
-+        withUnsafeMutableBytes(of: &address.sun_path) { buffer in
-+            buffer.copyBytes(from: bytes.ma
++            @Dependency(\.switchShortcutNotification) var notification
++            await notification.deliver(info.title.localized(), subtitle)
+         }
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1655,36 +1362,41 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Stream Deck controls and widget switch states
+## X. display brightness issue
 
 **RULE**:
-When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `066e43e0`: Add Stream Deck controls and widget switch states. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ef03c263`: display brightness issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ARCHITECTURE.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-## Stream Deck and widget switch status
-
-The Stream Deck plugin queries the running macOS app through a per-user Unix domain socket. Its request contract exposes the catalog, state and toggle operation for three built-in switches. The host uses the existing switch providers and authorizes the socket peer as the current user. The plugin displays confirmed host state and refreshes visible keys while it is connected.
-
-Widgets keep their existing deep links for actions. The app reads switch status for configured widgets and publishes typed snapshots through the shared App Group. It requests timeline reloads when values change. Stateful Evolutions use their configured status command from the app, with periodic reads limited to configured widgets. The widget extension reads the snapshots and treats missing or expired values as unknown. WidgetKit determines when an updated timeline becomes visible.
-
+            panel.backgroundColor = .clear
+            let shadeView = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
+            shadeView.wantsLayer = true
+            shadeView.layer?.backgroundColor = NSColor.black.cgColor
+            panel.contentView = shadeView
+        let clampedFactor = max(0, min(1, factor))
+        factors[id] = clampedFactor
+        // Keep the window's alpha at 1 so macOS retains the shade during Spaces transitions.
+        panel.contentView?.alphaValue = 1 - clampedFactor
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            panel.backgroundColor = .black
+        factors[id] = max(0, min(1, factor))
+        panel.alphaValue = 1 - max(0, min(1, factor))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `066e43e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ef03c263` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

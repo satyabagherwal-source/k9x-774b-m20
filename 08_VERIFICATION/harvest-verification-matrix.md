@@ -16949,3 +16949,5 @@
 | `CYCLE-20261207-N2UD` | `2026-12-07T18:23:56.197Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12818` | Yes (`50d03911...`) |
 | `CYCLE-20261207-N3TM` | `2026-12-07T18:23:57.466Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12819` | Yes (`3429b70b...`) |
 | `CYCLE-20261207-23IW` | `2026-12-07T18:35:36.920Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12820` | Yes (`bfffc86c...`) |
+| `CYCLE-20261207-OHYI` | `2026-12-07T18:53:02.058Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12821` | Yes (`c3ca0639...`) |
+| `CYCLE-20261207-ON9J` | `2026-12-07T18:53:08.935Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12822` | Yes (`3e242099...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:35:36.933Z",
-  "total_cycles_completed": 16014,
-  "total_learnings_persisted": 16014,
-  "total_rules_promoted": 13879,
+  "last_updated": "2026-12-07T18:53:08.949Z",
+  "total_cycles_completed": 16016,
+  "total_learnings_persisted": 16016,
+  "total_rules_promoted": 13881,
   "history": [
-    {
-      "timestamp": "2026-12-06T17:42:54.277Z",
-      "repository": "kube-rs/kube",
-      "learningId": "learn-github-kube-rs-kube",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T18:08:46.983Z",
-      "repository": "software-mansion/react-native-reanimated",
-      "learningId": "learn-github-software-mansion-react-native-reanimated",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T18:08:54.285Z",
       "repository": "sqlpage/SQLPage",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T18:35:36.933Z",
       "repository": "cachix/devenv",
       "learningId": "learn-github-cachix-devenv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:53:02.073Z",
+      "repository": "jacklandrin/OnlySwitch",
+      "learningId": "learn-github-jacklandrin-onlyswitch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:53:08.949Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

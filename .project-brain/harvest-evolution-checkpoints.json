@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:35:53.135Z",
+  "last_updated": "2026-12-07T18:53:21.123Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-07T18:24:03.654Z",
+      "processed_at": "2026-12-07T18:53:18.520Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -803,7 +803,7 @@
       "staged_for_review": 1
     },
     "jacklandrin-onlyswitch-learnings.md": {
-      "processed_at": "2026-12-05T00:56:44.150Z",
+      "processed_at": "2026-12-07T18:53:13.308Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3088,7 +3088,7 @@
       "staged_for_review": 0
     },
     "sfu-db-connector-x-learnings.md": {
-      "processed_at": "2026-12-01T09:43:46.322Z",
+      "processed_at": "2026-12-07T18:53:15.154Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4558,7 +4558,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8715,
+  "total_dossiers_evaluated": 8718,
   "total_canonical_promoted": 809,
-  "total_staged_for_review": 6565
+  "total_staged_for_review": 6568
 }

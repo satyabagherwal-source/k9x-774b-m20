@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source**: github ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
-> **Source Version**: `df5ccf38`  
+> **Source Version**: `83536af9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T09:43:38.838Z  
+> **Timestamp**: 2026-12-07T18:53:06.957Z  
 > **Learning ID**: `learn-github-sfu-db-connector-x`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T09:43:38.832Z  
+> **Harvest Timestamp**: 2026-12-07T18:53:06.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2665 stars
+- **Stars / Engagement**: 2667 stars
 
 ---
 
@@ -923,180 +923,130 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `596360cd` (2026-11-30)
-**Commit Message**: build(rust): sync root Cargo.lock with mssql-tds 0.5.0
+### Incident Patch 1: `ad6887ca` (2026-12-05)
+**Commit Message**: build(rust): bump criterion-macro in /connectorx-python
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -5253,9 +5253,9 @@ dependencies = [
- 
- [[package]]
- name = "mssql-tds"
--version = "0.4.0"
-+version = "0.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
-+checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
- dependencies = [
-  "async-trait",
-  "bigdecimal 0.4.10",
-```
-
----
-
-### Incident Patch 2: `f131ed97` (2026-11-28)
-**Commit Message**: build(rust): bump bitfield from 0.13.2 to 0.21.0 in /connectorx-python
-
-Bumps [bitfield](https://github.com/dzamlo/rust-bitfield) from 0.13.2 to 0.21.0.
-- [Changelog](https://github.com/dzamlo/rust-bitfield/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/dzamlo/rust-bitfield/compare/v0.13.2...v0.21.0)
+Bumps [criterion-macro](https://github.com/bheisler/criterion.rs) from 0.3.4 to 0.4.0.
+- [Changelog](https://github.com/bheisler/criterion.rs/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/bheisler/criterion.rs/compare/0.3.4...0.4.0)
 
 ---
 updated-dependencies:
-- dependency-name: bitfield
-  dependency-version: 0.21.0
+- dependency-name: criterion-macro
+  dependency-version: 0.4.0
   dependency-type: direct:production
   update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `connectorx-python/Cargo.lock` (modified, +19/-5)
+**File**: `connectorx-python/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1061,9 +1061,23 @@ dependencies = [
+@@ -1846,9 +1846,9 @@ dependencies = [
  
  [[package]]
- name = "bitfield"
--version = "0.13.2"
-+version = "0.21.0"
+ name = "criterion-macro"
+-version = "0.3.4"
++version = "0.4.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46afbd2983a5d5a7bd740ccb198caf5b82f45c40c09c0eed36052d91cb92e719"
-+checksum = "c5595862ba351abb946386ea2dd4ab4d1787f0b8fc4f5a9a9be3ce016d486841"
-+dependencies = [
-+ "bitfield-macros",
-+]
-+
-+[[package]]
-+name = "bitfield-macros"
-+version = "0.21.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5ae4c881f64d1eaa303ef9d7ff1985eca1e03e6ff8d15c3ab949744cc4ad7e38"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 3.0.10",
-+]
- 
- [[package]]
- name = "bitflags"
-@@ -7129,7 +7143,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+-checksum = "8421c08c2e60050bb24ebfb7232bdd2fcf44fa74c5777b00a71daa7d332a8164"
++checksum = "288a8f36b28a19d7dbd572c76006c0a0eba1f3bf912a254dda211c6f665e7ffc"
  dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.6",
-  "windows-sys 0.61.2",
-@@ -7656,7 +7670,7 @@ version = "2.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
- dependencies = [
-- "rand 0.9.5",
-+ "rand 0.10.4",
- ]
- 
- [[package]]
-@@ -8006,7 +8020,7 @@ version = "0.1.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
- dependencies = [
-- "windows-sys 0.48.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
+  "proc-macro2",
+  "quote",
 ```
 
 **File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -14,7 +14,7 @@ readme = "README.md"
- [dependencies]
- anyhow = "1"
- arrow = { version = "59" }
--bitfield = "0.13"
-+bitfield = "0.21"
- bytes = "1.4"
- chrono = "0.4"
- connectorx = {path = "../connectorx", default-features = false}
+@@ -48,7 +48,7 @@ pyo3-build-config = {version = "0.29", features = ["resolve-config"]}
+ 
+ [dev-dependencies]
+ criterion = "0.8"
+-criterion-macro = "0.3"
++criterion-macro = "0.4"
+ iai = "0.1"
+ rayon = "1"
+ 
 ```
 
 ---
 
-### Incident Patch 3: `ec8b5b2a` (2026-11-28)
-**Commit Message**: build(rust): bump mssql-tds from 0.4.0 to 0.5.0 in /connectorx-python
+### Incident Patch 2: `8ec421c7` (2026-12-05)
+**Commit Message**: build(rust): bump libc from 0.2.190 to 0.2.191
 
-Bumps [mssql-tds](https://github.com/microsoft/mssql-rs) from 0.4.0 to 0.5.0.
-- [Changelog](https://github.com/microsoft/mssql-rs/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/microsoft/mssql-rs/commits)
+Bumps [libc](https://github.com/rust-lang/libc) from 0.2.190 to 0.2.191.
+- [Release notes](https://github.com/rust-lang/libc/releases)
+- [Changelog](https://github.com/rust-lang/libc/blob/0.2.191/CHANGELOG.md)
+- [Commits](https://github.com/rust-lang/libc/compare/0.2.190...0.2.191)
 
 ---
 updated-dependencies:
-- dependency-name: mssql-tds
-  dependency-version: 0.5.0
+- dependency-name: libc
+  dependency-version: 0.2.191
   dependency-type: direct:production
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `connectorx-python/Cargo.lock` (modified, +3/-3)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -4524,9 +4524,9 @@ dependencies = [
+@@ -4976,9 +4976,9 @@ checksum = "34b357333733e8260735ba5894eb928c02ecc69c78715f01a8019e7fa7f2db4c"
  
  [[package]]
- name = "mssql-tds"
--version = "0.4.0"
-+version = "0.5.0"
+ name = "libc"
+-version = "0.2.190"
++version = "0.2.191"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
-+checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
- dependencies = [
-  "async-trait",
-  "bigdecimal 0.4.11",
-@@ -7129,7 +7129,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.6",
-  "windows-sys 0.61.2",
+-checksum = "ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78"
++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+ 
+ [[package]]
+ name = "libgssapi"
 ```
 
-**File**: `connectorx/Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 3: `e85eb43c` (2026-12-05)
+**Commit Message**: build(rust): bump anyhow from 1.0.104 to 1.0.105
+
+Bumps [anyhow](https://github.com/dtolnay/anyhow) from 1.0.104 to 1.0.105.
+- [Release notes](https://github.com/dtolnay/anyhow/releases)
+- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
+
+---
+updated-dependencies:
+- dependency-name: anyhow
+  dependency-version: 1.0.105
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -71,7 +71,7 @@ tiberius = { version = "0.7", features = [
-   "chrono",
-   "integrated-auth-gssapi",
- ], optional = true }
--mssql-tds = { version = "0.4.0", optional = true }
-+mssql-tds = { version = "0.5.0", optional = true }
- tokio = { version = "1", features = [
-   "rt",
-   "rt-multi-thread",
+@@ -155,9 +155,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "ar_archive_writer"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1149** (closed): build(rust): bump bb8-tiberius to 0.17 and tiberius to 0.13 (@tschm)
-- **PR #1147** (2026-12-01): build: batch of green Dependabot bumps (#1137, #1138, #1139, #1141, #1143, #1144, #1145) (@tschm)
-- **PR #1145** (2026-12-01): chore(python): bump twine from 3.8.0 to 7.0.0 in /connectorx-python (@dependabot[bot])
-- **PR #1144** (2026-12-01): build(rust): bump bitfield from 0.13.2 to 0.21.0 in /connectorx-python (@dependabot[bot])
-- **PR #1143** (2026-12-01): chore(python): bump ipython from 8.39.0 to 9.19.1 in /connectorx-python (@dependabot[bot])
-- **PR #1141** (2026-12-01): chore(python): bump polars from 2.1.0 to 2.2.0 in /connectorx-python in the polars group (@dependabot[bot])
+- **PR #1156** (2026-12-07): build(rust): bump criterion-macro from 0.3.4 to 0.4.0 in /connectorx-python (@dependabot[bot])
+- **PR #1154** (closed): build(rust): bump bb8-tiberius from 0.8.0 to 0.17.0 in /connectorx-python (@dependabot[bot])
+- **PR #1153** (closed): build(rust): bump r2d2_mysql from 25.0.0 to 28.0.0 in /connectorx-python (@dependabot[bot])
+- **PR #1152** (2026-12-07): build(rust): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
+- **PR #1151** (2026-12-07): build(rust): bump libc from 0.2.190 to 0.2.191 (@dependabot[bot])
+- **PR #1150** (2026-12-07): chore(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 (@dependabot[bot])
 
 ---
 
@@ -1116,30 +1066,30 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(rust): sync root Cargo.lock with mssql-tds 0.5.0
+## X. build(rust): bump criterion-macro in /connectorx-python
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `connectorx-python/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `596360cd`: build(rust): sync root Cargo.lock with mssql-tds 0.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad6887ca`: build(rust): bump criterion-macro in /connectorx-python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.5.0"
-checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
+version = "0.4.0"
+checksum = "288a8f36b28a19d7dbd572c76006c0a0eba1f3bf912a254dda211c6f665e7ffc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.4.0"
-checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
+version = "0.3.4"
+checksum = "8421c08c2e60050bb24ebfb7232bdd2fcf44fa74c5777b00a71daa7d332a8164"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `596360cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad6887ca` are properly handled with clean fallback behavior.

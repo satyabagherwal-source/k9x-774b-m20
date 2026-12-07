@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "df5ccf38",
+    "sourceVersion": "83536af9",
     "license": "MIT",
-    "contentHash": "efefd3468f1b5e4fea2a7dc80f812ff669965e62d50f919a37fb7f6ce2c45822",
-    "lastHarvestedAt": "2026-12-01T09:43:40.416Z",
+    "contentHash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
+    "lastHarvestedAt": "2026-12-07T18:53:08.941Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "066e43e0",
+    "sourceVersion": "2cc10b8b",
     "license": "MIT",
-    "contentHash": "71c9f56f2b3e5a97297ab6a8240b7a62f5c1a45ae4c276f933be5c8f864583cb",
-    "lastHarvestedAt": "2026-12-05T00:56:30.963Z",
+    "contentHash": "c3ca063981e5fbfb2f9b56843af69754b2646ce37f56e9b9f787a9ae68a4da80",
+    "lastHarvestedAt": "2026-12-07T18:53:02.065Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {
