@@ -16929,3 +16929,5 @@
 | `CYCLE-20261207-X1XK` | `2026-12-07T17:07:42.728Z` | `QwikDev/qwik` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12806` | Yes (`aa0131ed...`) |
 | `CYCLE-20261207-X5Y5` | `2026-12-07T17:07:47.933Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12807` | Yes (`cab43b51...`) |
 | `CYCLE-20261207-X86N` | `2026-12-07T17:07:50.831Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12808` | Yes (`d29fd0fc...`) |
+| `CYCLE-20261207-ATSF` | `2026-12-07T17:18:25.359Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12809` | Yes (`a7fb8f76...`) |
+| `CYCLE-20261207-AWA8` | `2026-12-07T17:18:28.592Z` | `vitest-dev/vitest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12810` | Yes (`354d75d6...`) |

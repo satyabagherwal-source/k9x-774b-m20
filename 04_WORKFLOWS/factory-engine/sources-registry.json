@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T16:32:22.225Z",
+    "lastChecked": "2026-12-07T17:18:34.428Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T16:32:22.225Z"
+    "lastVerified": "2026-12-07T17:18:34.428Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T17:07:54.442Z",
-    "lastVerified": "2026-12-07T17:07:54.442Z",
+    "lastChecked": "2026-12-07T17:18:34.439Z",
+    "lastVerified": "2026-12-07T17:18:34.439Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -912,9 +912,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-06T18:08:43.481Z",
+    "lastChecked": "2026-12-07T17:18:27.245Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-06T18:08:43.481Z"
+    "lastVerified": "2026-12-07T17:18:27.245Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -946,14 +946,14 @@
     "officialUrl": "https://github.com/ducaale/xh",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T05:47:19.400Z",
-    "lastVerified": "2026-12-06T05:47:19.400Z",
+    "lastChecked": "2026-12-07T17:18:23.599Z",
+    "lastVerified": "2026-12-07T17:18:23.599Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ducaale-xh",
-    "contentHash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
+    "contentHash": "a7fb8f760bf2e721772a827af5aaa446e8263c17edb8afea7d74cb81f954d135",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1074,9 +1074,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-07T11:43:38.790Z",
+    "lastChecked": "2026-12-07T17:18:29.753Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-07T11:43:38.790Z"
+    "lastVerified": "2026-12-07T17:18:29.753Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4783,9 +4783,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-06T15:49:03.248Z",
+    "lastChecked": "2026-12-07T17:18:32.053Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-06T15:49:03.248Z"
+    "lastVerified": "2026-12-07T17:18:32.053Z"
   },
   "transact-rs-sqlx": {
     "name": "sqlx",
@@ -9066,9 +9066,9 @@
   "dimillian-icecubesapp": {
     "name": "IceCubesApp",
     "officialUrl": "https://github.com/Dimillian/IceCubesApp",
-    "lastChecked": "2026-12-04T23:34:38.781Z",
+    "lastChecked": "2026-12-07T17:18:24.478Z",
     "revisionIdentifier": "98098b9c",
-    "lastVerified": "2026-12-04T23:34:38.781Z"
+    "lastVerified": "2026-12-07T17:18:24.478Z"
   },
   "yyjeqhc-webcodex": {
     "name": "yyjeqhc/webcodex",
@@ -11922,14 +11922,14 @@
     "officialUrl": "https://github.com/vitest-dev/vitest",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T10:19:40.566Z",
-    "lastVerified": "2026-12-03T10:19:40.566Z",
+    "lastChecked": "2026-12-07T17:18:27.011Z",
+    "lastVerified": "2026-12-07T17:18:27.011Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vitest-dev-vitest",
-    "contentHash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
+    "contentHash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

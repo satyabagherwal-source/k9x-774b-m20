@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T17:08:00.003Z",
+  "last_updated": "2026-12-07T17:18:41.077Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32068,
+  "total_items": 32076,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "369cb8924a11ea956278e4c6e657745d45b4aebe84caf41f24221270dc48b6cd",
+      "content_hash": "dc9ceb81dbed1ac69c6cdb0b68fdd453e5cdb2427856fe470144f909bde3851c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T16:57:34.626Z"
+      "persisted_at": "2026-12-07T17:18:40.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e9f5a93090774b01594170e6012b9ac7bf4dd5c9056f85bdee40d10e4856a9a",
+      "content_hash": "518dd7eae581c8e02e573c89c38224e762d314fa6b3e2384ac8017bc51e2894a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:57:34.981Z"
+      "persisted_at": "2026-12-07T17:18:41.077Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -281127,8 +281127,8 @@
       "slug": "vitest-dev-vitest",
       "platform": "github",
       "source_url": "https://github.com/vitest-dev/vitest",
-      "source_version": "fe3a7b27",
-      "content_hash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
+      "source_version": "a176097d",
+      "content_hash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
       "dossier_path": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "promoted_rules": [
@@ -281166,6 +281166,11 @@
           "number": 11968,
           "title": "`renderAriaTree` typo",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12810,
+          "title": "fix trace timeline with fake timer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281173,7 +281178,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T10:19:43.134Z",
+      "verified_at": "2026-12-07T17:18:28.208Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281291,10 +281296,10 @@
       "relative_path": "08_VERIFICATION/vitest-dev-vitest-verification-protocol-empirical-defect-shield-for-vitest-dev-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev/vitest",
       "repository": "vitest-dev/vitest",
-      "source_version": "fe3a7b27",
-      "content_hash": "721b66af064e2cbcf9c58fba750718af035a7e94a2323b8c214aa593d16bb310",
+      "source_version": "a176097d",
+      "content_hash": "c9d7edbbf56638136a96a56e99fe933209831683ad80e6539ca623ac77c65be1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:19:44.553Z"
+      "persisted_at": "2026-12-07T17:18:29.571Z"
     },
     "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -281328,9 +281333,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev-vitest-learnings",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea3c047bbc67f761deecab64aa3fe5a1667a93e6ecd7ff109130395fe33a2fad",
+      "content_hash": "a2c0b3cf313200518ef1bc2d00e6d6bb324466d39fd5f645ff1d554531b1cd4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:19:59.149Z"
+      "persisted_at": "2026-12-07T17:18:39.658Z"
     },
     "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona",
@@ -370332,13 +370337,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K0G5-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B5FC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cdbcebd8200df31dfb86375ef27f52d6488ef9a738d5b523b5c7a3db567a231",
+      "content_hash": "8d115934e8f7ce38d8046f31148d21ba3472d6568ecf003efc3279b3a399b193",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T16:57:34.284Z"
+      "persisted_at": "2026-12-07T17:18:40.446Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -435297,14 +435302,19 @@
       "slug": "ducaale-xh",
       "platform": "github",
       "source_url": "https://github.com/ducaale/xh",
-      "source_version": "bea6e356",
-      "content_hash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
+      "source_version": "086015df",
+      "content_hash": "a7fb8f760bf2e721772a827af5aaa446e8263c17edb8afea7d74cb81f954d135",
       "dossier_path": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "promoted_rules": [
         {
           "number": 12547,
           "title": "downgrade http crate to v1.5.0",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12809,
+          "title": "build with chardetng v1",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -435313,7 +435323,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:47:20.622Z",
+      "verified_at": "2026-12-07T17:18:24.991Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -435355,10 +435365,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "repository": "ducaale/xh",
-      "source_version": "bea6e356",
-      "content_hash": "fd6dfb095e05b3842ace6e80ef37aa93e42bf736c7534a01bd24dde4812839a3",
+      "source_version": "086015df",
+      "content_hash": "cc865d43a662376228ae242df8694aa62453af5d065570d0a54c463cff0448c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:47:21.494Z"
+      "persisted_at": "2026-12-07T17:18:26.014Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh",
@@ -435367,10 +435377,10 @@
       "relative_path": "08_VERIFICATION/ducaale-xh-verification-protocol-empirical-defect-shield-for-ducaale-xh.md",
       "title": "Verification Protocol: Empirical Defect Shield for ducaale/xh",
       "repository": "ducaale/xh",
-      "source_version": "bea6e356",
-      "content_hash": "6f61067767ec6e309606a693b8ae2d97f54b95dfad4e2bff0e48bde65790981b",
+      "source_version": "086015df",
+      "content_hash": "5d584fb0da75f74dfb266721462bbc7acbba2c052882104c14aaba7671477f73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:47:21.745Z"
+      "persisted_at": "2026-12-07T17:18:26.342Z"
     },
     "rule-12548": {
       "learning_id": "rule-12548",
@@ -435406,9 +435416,9 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "98469520ce943932fe5b4777bd9ae6e08450b3682cb42cb0447cf0aa3a0638ce",
+      "content_hash": "3f45a8b9999c2b6632b96b3e2a7d3844f4f72f0bf43c4923fa978c677961a4f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:47:33.832Z"
+      "persisted_at": "2026-12-07T17:18:36.862Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings",
@@ -435418,9 +435428,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ducaale-xh-learnings",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc52365257e023c2d239ac52d8861bf26aec64fd8e323834ad706cdef5d2bc11",
+      "content_hash": "82d37b693eca37ea99c6b2120079c713a0790bf0bde89393309f3e5882fe69cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:47:34.082Z"
+      "persisted_at": "2026-12-07T17:18:37.142Z"
     },
     "rule-12549": {
       "learning_id": "rule-12549",
@@ -445821,6 +445831,106 @@
       "content_hash": "6e24388c7978b64d3eb26ddad7d2f3ffa02154b7698988d9dfc165c8b1bb2514",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T17:07:57.430Z"
+    },
+    "rule-12809": {
+      "learning_id": "rule-12809",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12809,
+      "title": "build with chardetng v1",
+      "source_url": "https://github.com/ducaale/xh",
+      "source_version": "086015df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T17:18:24.991Z"
+    },
+    "candidate_directive-build-with-chardetng-v1": {
+      "item_id": "candidate_directive-build-with-chardetng-v1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AU2G-build-with-chardetng-v1.md",
+      "title": "build with chardetng v1",
+      "repository": "ducaale/xh",
+      "source_version": "086015df",
+      "content_hash": "56290f6128974167eeb718f384237028f71a58af3fc963eb7ab2fecec9a8cf07",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:18:25.727Z"
+    },
+    "rule-12810": {
+      "learning_id": "rule-12810",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12810,
+      "title": "fix trace timeline with fake timer",
+      "source_url": "https://github.com/vitest-dev/vitest",
+      "source_version": "a176097d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T17:18:28.208Z"
+    },
+    "candidate_directive-fix-trace-timeline-with-fake-timer": {
+      "item_id": "candidate_directive-fix-trace-timeline-with-fake-timer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AWKO-fix-trace-timeline-with-fake-timer.md",
+      "title": "fix trace timeline with fake timer",
+      "repository": "vitest-dev/vitest",
+      "source_version": "a176097d",
+      "content_hash": "9928c9b3bf2b9520415acb9b0bff275cced1486aaa294bf3458d4b47bba5c0d5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:18:28.969Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vitest-dev-vitest-technical-construction-intelligence-vitest-dev-vitest-core-inv.md",
+      "title": "Technical Construction Intelligence: vitest-dev/vitest Core Invariants",
+      "repository": "vitest-dev/vitest",
+      "source_version": "a176097d",
+      "content_hash": "6c81827a3cae4f3dcf5fa5a73b8795446ba4988c641273ecba5047ec12e1d506",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:18:29.267Z"
+    },
+    "candidate_directive-compat-build-with-chardetng-v1": {
+      "item_id": "candidate_directive-compat-build-with-chardetng-v1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B2FG-compat-build-with-chardetng-v1.md",
+      "title": "compat: build with chardetng v1",
+      "repository": "ducaale-xh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "182fc273ab89263e7568b386333cc0ffcba3dea944de63cf7576d193acecadba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:18:36.563Z"
+    },
+    "candidate_directive-experimental-fix-trace-timeline-with-fake-timer": {
+      "item_id": "candidate_directive-experimental-fix-trace-timeline-with-fake-timer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B4B7-experimental-fix-trace-timeline-with-fake-timer.md",
+      "title": "experimental): fix trace timeline with fake timer",
+      "repository": "vitest-dev-vitest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "804e33fa1f725be816b2cad0914127f2e9b42a89c880db22dab8b7f5bbf345fa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:18:38.996Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vitest-dev-vitest-learnings-technical-construction-intelligence-vitest-dev-vites.md",
+      "title": "Technical Construction Intelligence: vitest-dev-vitest-learnings Core Invariants",
+      "repository": "vitest-dev-vitest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8a4e2a3a6feb0744936a8b7f2da380411110b735d0c4c65f06f0dcf074cfff04",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T17:18:39.331Z"
     }
   },
   "ai-builder-brain": {

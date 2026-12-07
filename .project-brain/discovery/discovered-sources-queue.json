@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T17:07:58.778Z",
+  "updated_at": "2026-12-07T17:18:38.600Z",
   "stats": {
-    "total_discovered": 15415,
-    "approved_pending_harvest": 14654,
+    "total_discovered": 15422,
+    "approved_pending_harvest": 14660,
     "harvested_count": 0,
-    "rejected_count": 761,
+    "rejected_count": 762,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14652,
+      "COMMUNITY_AND_EXPERT": 14659,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -333833,6 +333833,153 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
         "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-435485294214": {
+      "id": "SRC-435485294214",
+      "url": "https://pypi.org/project/charset-normalizer",
+      "title": "https://pypi.org/project/charset-normalizer",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:18:35.767Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-EF93710C1642": {
+      "id": "SRC-EF93710C1642",
+      "url": "https://hsivonen.fi/utf-8-detection",
+      "title": "https://hsivonen.fi/utf-8-detection",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:18:35.929Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-FC13252FCF80": {
+      "id": "SRC-FC13252FCF80",
+      "url": "https://pi.dev/",
+      "title": "https://pi.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:18:37.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-551DF304492D": {
+      "id": "SRC-551DF304492D",
+      "url": "https://pi.dev/install.ps1",
+      "title": "https://pi.dev/install.ps1",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T17:18:37.988Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-CC7D265B86EB": {
+      "id": "SRC-CC7D265B86EB",
+      "url": "https://github.com/vitest-dev/vitest/pull/11753",
+      "title": "https://github.com/vitest-dev/vitest/pull/11753",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:18:38.334Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-03070DDD05BC": {
+      "id": "SRC-03070DDD05BC",
+      "url": "https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-before.png",
+      "title": "https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-before.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:18:38.478Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-FBA85F650B55": {
+      "id": "SRC-FBA85F650B55",
+      "url": "https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-after.png",
+      "title": "https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-after.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:18:38.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
       }
     }
   }

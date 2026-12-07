@@ -16962,3 +16962,5 @@ Every entry in this ledger must capture:
 | `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `ac0b8652` | Multi-dimensional audit evidence | 2026-12-07T17:07:42.733Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3bb9a8c9` | Multi-dimensional audit evidence | 2026-12-07T17:07:47.939Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `f3572eba` | Multi-dimensional audit evidence | 2026-12-07T17:07:50.837Z |
+| `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `086015df` | Multi-dimensional audit evidence | 2026-12-07T17:18:25.363Z |
+| `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `a176097d` | Multi-dimensional audit evidence | 2026-12-07T17:18:28.597Z |

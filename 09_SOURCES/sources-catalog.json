@@ -2383,10 +2383,10 @@
     "repository": "ducaale/xh",
     "platform": "github",
     "sourceUrl": "https://github.com/ducaale/xh",
-    "sourceVersion": "bea6e356",
+    "sourceVersion": "086015df",
     "license": "MIT",
-    "contentHash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
-    "lastHarvestedAt": "2026-12-06T05:47:20.938Z",
+    "contentHash": "a7fb8f760bf2e721772a827af5aaa446e8263c17edb8afea7d74cb81f954d135",
+    "lastHarvestedAt": "2026-12-07T17:18:25.363Z",
     "learningId": "learn-github-ducaale-xh"
   },
   "nervjs-taro": {
@@ -10113,10 +10113,10 @@
     "repository": "vitest-dev/vitest",
     "platform": "github",
     "sourceUrl": "https://github.com/vitest-dev/vitest",
-    "sourceVersion": "fe3a7b27",
+    "sourceVersion": "a176097d",
     "license": "MIT",
-    "contentHash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
-    "lastHarvestedAt": "2026-12-03T10:19:43.502Z",
+    "contentHash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
+    "lastHarvestedAt": "2026-12-07T17:18:28.597Z",
     "learningId": "learn-github-vitest-dev-vitest"
   },
   "mijick-popups": {

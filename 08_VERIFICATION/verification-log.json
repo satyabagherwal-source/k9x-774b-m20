@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-42QL",
-    "timestamp": "2026-12-05T11:33:54.525Z",
-    "repository": "Checkmarx/kics",
-    "learningId": "learn-github-checkmarx-kics",
-    "contentHash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-LTOF",
-    "timestamp": "2026-12-05T11:47:42.591Z",
-    "repository": "inclusionAI/Ming-Image-0.1-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
-    "contentHash": "77fea10175ca41347e9a4f4becca2458ebdb6a3cbcc7c9c165c87ed1be8af1b2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-LU6M",
     "timestamp": "2026-12-05T11:47:43.246Z",
     "repository": "mtkennerly/ludusavi",
@@ -7490,6 +7460,36 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-ATSF",
+    "timestamp": "2026-12-07T17:18:25.359Z",
+    "repository": "ducaale/xh",
+    "learningId": "learn-github-ducaale-xh",
+    "contentHash": "a7fb8f760bf2e721772a827af5aaa446e8263c17edb8afea7d74cb81f954d135",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-AWA8",
+    "timestamp": "2026-12-07T17:18:28.592Z",
+    "repository": "vitest-dev/vitest",
+    "learningId": "learn-github-vitest-dev-vitest",
+    "contentHash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T17:07:50.846Z",
+  "last_updated": "2026-12-07T17:18:28.607Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3711,14 +3711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ducaale-xh",
-      "content_hash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
-      "verified_at": "2026-12-06T05:47:20.947Z",
+      "content_hash": "a7fb8f760bf2e721772a827af5aaa446e8263c17edb8afea7d74cb81f954d135",
+      "verified_at": "2026-12-07T17:18:25.373Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:47:20.947Z"
+      "last_updated": "2026-12-07T17:18:25.373Z"
     },
     "NervJS/taro": {
       "repository": "NervJS/taro",
@@ -15216,14 +15216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vitest-dev-vitest",
-      "content_hash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
-      "verified_at": "2026-12-03T10:19:43.513Z",
+      "content_hash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
+      "verified_at": "2026-12-07T17:18:28.606Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T10:19:43.513Z"
+      "last_updated": "2026-12-07T17:18:28.606Z"
     },
     "Mijick/Popups": {
       "repository": "Mijick/Popups",

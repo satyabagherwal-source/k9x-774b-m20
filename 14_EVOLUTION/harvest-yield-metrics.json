@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T17:07:50.843Z",
-  "total_cycles_completed": 15997,
-  "total_learnings_persisted": 15997,
-  "total_rules_promoted": 13864,
+  "last_updated": "2026-12-07T17:18:28.603Z",
+  "total_cycles_completed": 15999,
+  "total_learnings_persisted": 15999,
+  "total_rules_promoted": 13866,
   "history": [
-    {
-      "timestamp": "2026-12-06T13:40:27.594Z",
-      "repository": "anymorph-ai/morph-code",
-      "learningId": "learn-github-anymorph-ai-morph-code",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T13:40:31.231Z",
-      "repository": "feathersjs/feathers",
-      "learningId": "learn-github-feathersjs-feathers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T13:40:34.424Z",
       "repository": "envoyproxy/envoy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T17:07:50.843Z",
       "repository": "rustls/rustls",
       "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T17:18:25.370Z",
+      "repository": "ducaale/xh",
+      "learningId": "learn-github-ducaale-xh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T17:18:28.603Z",
+      "repository": "vitest-dev/vitest",
+      "learningId": "learn-github-vitest-dev-vitest",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

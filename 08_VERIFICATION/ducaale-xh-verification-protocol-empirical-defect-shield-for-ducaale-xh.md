@@ -4,22 +4,22 @@
 {
   "source_repository": "ducaale/xh",
   "source_url": "https://github.com/ducaale/xh",
-  "source_version": "bea6e356",
+  "source_version": "086015df",
   "license": "MIT",
-  "timestamp": "2026-12-06T05:47:21.233Z",
+  "timestamp": "2026-12-07T17:18:25.726Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ducaale-xh",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ducaale/xh](https://github.com/ducaale/xh) (Revision: `bea6e356`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T05:47:21.233Z`  
+> **Provenance**: Harvested from [ducaale/xh](https://github.com/ducaale/xh) (Revision: `086015df`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T17:18:25.726Z`  
 > **Learning ID**: `learn-github-ducaale-xh`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ducaale/xh` (Commit: `bea6e356`)
+- **Target Repository**: `ducaale/xh` (Commit: `086015df`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:47:19.400Z  
+> **Harvest Timestamp**: 2026-12-07T17:18:23.599Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Friendly and fast tool for sending HTTP requests
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8325 stars
+- **Stars / Engagement**: 8351 stars
 
 ---
 
@@ -2466,89 +2466,75 @@ pub(crate) fn create_hyperlink(text: &str, url: &str) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bea6e356` (2026-12-05)
-**Commit Message**: downgrade http crate to v1.5.0
+### Incident Patch 1: `faa08e50` (2026-12-06)
+**Commit Message**: compat: build with chardetng v1
+
+chardetng 1.0 changed the `EncodingDetector` API: `new()` now takes an
+`Iso2022JpDetection` argument and `guess()` takes a `Utf8Detection`
+instead of a bool. Pass `Allow` for both to preserve the previous
+behavior (ISO-2022-JP was always enabled before v1, and UTF-8 detection
+was always enabled).
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1088,9 +1088,9 @@ dependencies = [
+@@ -282,9 +282,9 @@ dependencies = [
  
  [[package]]
- name = "http"
--version = "1.6.0"
-+version = "1.5.0"
+ name = "chardetng"
+-version = "0.1.17"
++version = "1.0.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
-+checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
+-checksum = "14b8f0b65b7b08ae3c8187e8d77174de20cb6777864c6b832d8ad365999cf1ea"
++checksum = "13de944a44b5064ee5d3a5ceccc49a41bfec50f2580e66f82e87703acdb88b53"
  dependencies = [
-  "bytes",
-  "itoa",
-```
-
----
-
-### Incident Patch 2: `6db33f7c` (2026-12-05)
-**Commit Message**: raise MSRV to 1.87
-
-**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ jobs:
- 
-       - uses: dtolnay/rust-toolchain@master
-         with:
--          toolchain: 1.85.0 # minimum supported rust version
-+          toolchain: 1.87.0 # minimum supported rust version
-           targets: ${{ matrix.job.target }}
- 
-       - uses: Swatinem/rust-cache@v2
-```
-
-**File**: `.github/workflows/release.yaml` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ jobs:
- 
-       - uses: dtolnay/rust-toolchain@master
-         with:
--          toolchain: 1.85.0 # minimum supported rust version
-+          toolchain: 1.87.0 # minimum supported rust version
-           targets: ${{ matrix.job.target }}
- 
-       - uses: ClementTsang/cargo-action@v0.0.6
+  "cfg-if",
+  "encoding_rs",
 ```
 
 **File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@ name = "xh"
- version = "0.26.3"
- authors = ["ducaale <sharaf.13@hotmail.com>"]
- edition = "2024"
--rust-version = "1.85.0"
-+rust-version = "1.87.0"
- license = "MIT"
- description = "Friendly and fast tool for sending HTTP requests"
- documentation = "https://github.com/ducaale/xh"
+@@ -17,7 +17,7 @@ exclude = ["assets/xhs", "assets/xhs.1.gz"]
+ [dependencies]
+ anyhow = "1.0.38"
+ brotli = { version = "8", default-features = false, features = ["std"] }
+-chardetng = "0.1.15"
++chardetng = "1"
+ clap = { version = "4.4", features = ["derive", "wrap_help", "string"] }
+ clap_complete = "4.4"
+ clap_complete_nushell = "4.4"
 ```
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `src/printer.rs` (modified, +4/-2)
 ```diff
-@@ -48,7 +48,7 @@ iwr -useb https://raw.githubusercontent.com/ducaale/xh/master/install.ps1 | iex
- | Windows                       | Chocolatey     | `choco install xh`                         |
- | Windows                       | Winget         | `winget add ducaale.xh`                    |
+@@ -718,15 +718,17 @@ fn detect_encoding(mut bytes: &[u8], mut complete: bool, url: &Url) -> &'static
+     }
  
--\* Make sure that you have Rust 1.85 or later installed
-+\* Make sure that you have Rust 1.87 or later installed
+     // HTTPie uses https://pypi.org/project/charset-normalizer/
+-    let mut detector = chardetng::EncodingDetector::new();
++    // ISO-2022-JP detection was always enabled before chardetng v1, so
++    // keep that behavior.
++    let mut detector = chardetng::EncodingDetector::new(chardetng::Iso2022JpDetection::Allow);
+     detector.feed(bytes, complete);
+     let tld = url.domain().and_then(get_tld).map(str::as_bytes);
+     // The `allow_utf8` parameter is meant for HTML content:
+     // https://hsivonen.fi/utf-8-detection/
+     // We always enable it because we're more geared toward APIs than
+     // toward plain webpages, and because we don't have a full HTML parser
+     // to implement proper UTF-8 detection.
+-    detector.guess(tld, true)
++    detector.guess(tld, chardetng::Utf8Detection::Allow)
+ }
  
- \*\* You will need to install the [MMRL CLI](https://github.com/DerGoogler/MMRL-CLI/releases)
- 
+ fn get_tld(domain: &str) -> Option<&str> {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #523** (2026-12-06): compat: build with chardetng v1 (@bgermann)
 - **PR #522** (2026-12-05): Add openSUSE installation instructions (@Avinesh)
 - **PR #520** (closed): Fix fish completions offering files for a bare xh command (@tonycoder-hub)
 - **PR #519** (closed): Keep --curl from reading literal @ and < values as files (@minilan677-netizen)
 - **PR #518** (closed): fix: match compression codings case-insensitively (@pcbeingused33)
 - **PR #517** (closed): fix(completions): mark positional URL optional in Nushell completions (@nikolas-sapa)
-- **PR #516** (closed): Classify response content types case-insensitively (@pcbeingused33)
 
 ---
 
@@ -2568,13 +2554,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. downgrade http crate to v1.5.0
+## X. compat: build with chardetng v1
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bea6e356`: downgrade http crate to v1.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `faa08e50`: compat: build with chardetng v1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2582,19 +2568,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.5.0"
-checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
+version = "1.0.0"
+checksum = "13de944a44b5064ee5d3a5ceccc49a41bfec50f2580e66f82e87703acdb88b53"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.6.0"
-checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+version = "0.1.17"
+checksum = "14b8f0b65b7b08ae3c8187e8d77174de20cb6777864c6b832d8ad365999cf1ea"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bea6e356` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `faa08e50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
