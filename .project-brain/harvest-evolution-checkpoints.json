@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T08:44:12.700Z",
+  "last_updated": "2026-12-07T09:12:21.001Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T05:32:52.942Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-07T08:44:11.542Z",
+      "processed_at": "2026-12-07T09:12:19.432Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2228,7 +2228,7 @@
       "staged_for_review": 0
     },
     "infiniflow-infinity-learnings.md": {
-      "processed_at": "2026-12-05T06:41:00.561Z",
+      "processed_at": "2026-12-07T09:12:17.800Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4531,9 +4531,14 @@
       "processed_at": "2026-12-07T07:51:31.460Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "rehypejs-rehype-learnings.md": {
+      "processed_at": "2026-12-07T09:12:14.677Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8583,
+  "total_dossiers_evaluated": 8586,
   "total_canonical_promoted": 799,
-  "total_staged_for_review": 6443
+  "total_staged_for_review": 6446
 }

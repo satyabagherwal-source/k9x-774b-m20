@@ -16867,3 +16867,5 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `49160838` | Multi-dimensional audit evidence | 2026-12-07T08:17:41.112Z |
 | `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `cd4bf48f` | Multi-dimensional audit evidence | 2026-12-07T08:43:53.392Z |
 | `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `d148d34c` | Multi-dimensional audit evidence | 2026-12-07T08:44:04.588Z |
+| `learn-github-rehypejs-rehype` | `https://github.com/rehypejs/rehype` | `f144d7f7` | Multi-dimensional audit evidence | 2026-12-07T09:09:49.947Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `e3c907b1` | Multi-dimensional audit evidence | 2026-12-07T09:12:10.440Z |

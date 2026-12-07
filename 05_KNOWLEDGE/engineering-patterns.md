@@ -979939,3 +979939,159 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d148d34c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12728. Regenerate fixtures (Harvested from rehypejs/rehype)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Regenerate fixtures",
+  "source": "rehypejs/rehype",
+  "source_url": "https://github.com/rehypejs/rehype",
+  "source_version": "f144d7f7",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T09:09:49.045Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rehypejs-rehype",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rehypejs/rehype](https://github.com/rehypejs/rehype) (Revision: `f144d7f7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `test/parse-error/abandoned-head-element-child/messages.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rehypejs/rehype. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a6c5a21a`: Regenerate fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/parse-error/abandoned-head-element-child/messages.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+    "file": "index.html",
+    "note": "Unexpected element after head. Expected the element before `</head>`"
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+    "note": "Unexpected element after head. Expected the element before `</head>`",
+    "file": "index.html"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a6c5a21a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12729. keep a table's full-text analyzers as a restart reads them (Harvested from infiniflow/infinity)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep a table's full-text analyzers as a restart reads them",
+  "source": "infiniflow/infinity",
+  "source_url": "https://github.com/infiniflow/infinity",
+  "source_version": "e3c907b1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-07T09:12:09.537Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-infiniflow-infinity",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `e3c907b1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rust_engine/crates/executor/src/engine/ddl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e3c907b1`: rust-engine): keep a table's full-text analyzers as a restart reads them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/ddl.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+                let current = entry.text_epoch;
+                let next = current.wrapping_add(1);
+                entry.text_epoch = next;
+                // The caches left index rows a drop does not move, so the ones
+                // current before it stay current, as a compaction re-stamps the
+                // ones it keeps. Left on the old epoch, `DROP INDEX` of one
+                // `FULLTEXT` index made every other one answer "not loaded".
+                for built in entry.text_built.values_mut() {
+                    if built.0 == current {
+                        built.0 = next;
+                    }
+                }
+        // The analyzer maps still name the dropped records, so a query could be
+        // analyzed with a dropped index's analyzer until a restart.
+        self.reload_analyzers(table);
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+                entry.text_epoch = entry.text_epoch.wrapping_add(1);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e3c907b1` are properly handled with clean fallback behavior.

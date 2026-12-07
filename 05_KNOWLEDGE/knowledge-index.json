@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T08:44:12.482Z",
-  "total_verified_learnings": 9246,
+  "last_updated": "2026-12-07T09:12:20.708Z",
+  "total_verified_learnings": 9247,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31832,
+  "total_items": 31842,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b67dc265f79b9596b65f54dd7d74476109c8183e8f228b8c32264ac235801a4c",
+      "content_hash": "0cd693902f905c3fc0862d1b066b757cd900e230e527a4e1ae5ba4d165054c3a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T08:44:12.238Z"
+      "persisted_at": "2026-12-07T09:12:20.383Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa9e374fd971bc943db26409dcb61634b07b76d17a861ced0f14d2d6065caa6b",
+      "content_hash": "c04b819dcc03f5de74677ad32e73919b5e58a31d91644f7a153b6c5578416624",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T08:44:12.482Z"
+      "persisted_at": "2026-12-07T09:12:20.708Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220476,8 +220476,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "7599b9cd",
-      "content_hash": "fe0fd20347b18f315c6eb3159c252a4806f84d43bd61edbb6f6e0da7adb6e7df",
+      "source_version": "e3c907b1",
+      "content_hash": "4c1144c6a81963aa9c5544bc5f62a39d728d09b18c17469c9c6e75d065053d7a",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -220580,6 +220580,11 @@
           "number": 12543,
           "title": "load every FULLTEXT index of a column at open",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12729,
+          "title": "keep a table's full-text analyzers as a restart reads them",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220587,7 +220592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:24:31.120Z",
+      "verified_at": "2026-12-07T09:12:10.041Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220641,10 +220646,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "7599b9cd",
-      "content_hash": "4cab81d3524801677b879c8c957f0882907289406385a2bd6115cd329556c238",
+      "source_version": "e3c907b1",
+      "content_hash": "b3c1a4783595d61349c78f0f40bf80babcfcf4ce9b6ac8e9ae6425e2dd9f09e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:24:32.106Z"
+      "persisted_at": "2026-12-07T09:12:11.580Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -220824,9 +220829,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "02244a22934f64a0dd5ab4936594c58d3fcd310b3f6ca40afd8e78ee72a52f77",
+      "content_hash": "33722e11835dde1725b24a6fdc9a4ddc97ded550077f6b1204591dfc8f677462",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T06:41:01.558Z"
+      "persisted_at": "2026-12-07T09:12:19.085Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -311378,10 +311383,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "7599b9cd",
-      "content_hash": "ba0d6f82b48c009defe1f38911eee6654089d27ca28318f8210b6d0413f7440c",
+      "source_version": "e3c907b1",
+      "content_hash": "67d2144ab763f35c62d71eb4b8de3c7f310d65b4830b0f37f7a49e05347e672c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:24:31.910Z"
+      "persisted_at": "2026-12-07T09:12:11.252Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -331662,9 +331667,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8bd3bf7a8ab8d5f65770ca8eea8258b8058baa7ecd64d06afba9c8de370b8c2",
+      "content_hash": "eeedbb36c1020ec7ded0320f8b166ec0a224e539f2291d60c8925b7d0c478ba8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T06:41:01.323Z"
+      "persisted_at": "2026-12-07T09:12:18.718Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -369967,13 +369972,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XJ5M-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XPO0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e11faea3e4fd1570d1275d845b5edb3aad2b83c974e6a724c56030f09f0fbd70",
+      "content_hash": "d77766bc7775d9f81dfdced88e47ec74ccd8fca6095cc9ce79a5343868b28c01",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T08:44:11.966Z"
+      "persisted_at": "2026-12-07T09:12:20.023Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -442336,6 +442341,151 @@
       "content_hash": "9c1a2c61faeafc8b2615cf8ed09b82283e96b695726c847889cd6cc80ce95834",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T08:44:08.910Z"
+    },
+    "learn-github-rehypejs-rehype": {
+      "learning_id": "learn-github-rehypejs-rehype",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "rehypejs/rehype",
+      "repository": "rehypejs/rehype",
+      "slug": "rehypejs-rehype",
+      "platform": "github",
+      "source_url": "https://github.com/rehypejs/rehype",
+      "source_version": "f144d7f7",
+      "content_hash": "2e04d32d6e29828c25b5044411cc6213d371a4b15cc49d34bc78dfe4929df2ed",
+      "dossier_path": "07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12728,
+          "title": "Regenerate fixtures",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T09:09:49.558Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12728": {
+      "learning_id": "rule-12728",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12728,
+      "title": "Regenerate fixtures",
+      "source_url": "https://github.com/rehypejs/rehype",
+      "source_version": "f144d7f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T09:09:49.558Z"
+    },
+    "candidate_directive-regenerate-fixtures": {
+      "item_id": "candidate_directive-regenerate-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XN6F-regenerate-fixtures.md",
+      "title": "Regenerate fixtures",
+      "repository": "rehypejs-rehype-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6060876e27a665206ae23b649ef6212bf0c1afaf161738d8a7f51f299290f52e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T09:12:16.792Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rehypejs-rehype-technical-construction-intelligence-rehypejs-rehype-core-invaria.md",
+      "title": "Technical Construction Intelligence: rehypejs/rehype Core Invariants",
+      "repository": "rehypejs/rehype",
+      "source_version": "f144d7f7",
+      "content_hash": "f7f4da60d9817304a48ec4ea0047a3a5104e540124d0534b846646c4d0e608e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T09:09:50.741Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rehypejs-rehype": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rehypejs-rehype",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rehypejs-rehype-verification-protocol-empirical-defect-shield-for-rehypejs-rehyp.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rehypejs/rehype",
+      "repository": "rehypejs/rehype",
+      "source_version": "f144d7f7",
+      "content_hash": "0ff67e6de96b005a4e46413aaf1bd4e3f22ee1bdaa7dd4ec14e179b7a5f4bbd6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T09:09:51.068Z"
+    },
+    "rule-12729": {
+      "learning_id": "rule-12729",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12729,
+      "title": "keep a table's full-text analyzers as a restart reads them",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "e3c907b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T09:12:10.041Z"
+    },
+    "candidate_directive-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them": {
+      "item_id": "candidate_directive-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XILT-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them.md",
+      "title": "keep a table's full-text analyzers as a restart reads them",
+      "repository": "infiniflow/infinity",
+      "source_version": "e3c907b1",
+      "content_hash": "5dbff81aa263aea883e493bbbd477d743641619f0b112130ed7f355d78f514ac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T09:12:10.872Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rehypejs-rehype-learnings-technical-construction-intelligence-rehypejs-rehype-le.md",
+      "title": "Technical Construction Intelligence: rehypejs-rehype-learnings Core Invariants",
+      "repository": "rehypejs-rehype-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04cb11b4877d9a3a1c514ef063b57a4413ae6d6a18ac456ff1362087601f225b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T09:12:17.128Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rehypejs-rehype-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rehypejs-rehype-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rehypejs-rehype-learnings-verification-protocol-empirical-defect-shield-for-rehy.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rehypejs-rehype-learnings",
+      "repository": "rehypejs-rehype-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2cb51faa2c979c14fc6905a267e7cd885038f5916e744ea9f6d602489f04a1c2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T09:12:17.452Z"
+    },
+    "candidate_directive-rust-engine-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them": {
+      "item_id": "candidate_directive-rust-engine-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XOEH-rust-engine-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them.md",
+      "title": "rust-engine): keep a table's full-text analyzers as a restart reads them",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a29380bd7bbb810a8728cc61845001dea335c5b44be30a7f4666741b2d2e4c65",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T09:12:18.383Z"
     }
   },
   "ai-builder-brain": {

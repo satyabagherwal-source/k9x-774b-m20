@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T08:44:04.594Z",
-  "total_cycles_completed": 15909,
-  "total_learnings_persisted": 15909,
-  "total_rules_promoted": 13779,
+  "last_updated": "2026-12-07T09:12:10.447Z",
+  "total_cycles_completed": 15911,
+  "total_learnings_persisted": 15911,
+  "total_rules_promoted": 13781,
   "history": [
-    {
-      "timestamp": "2026-12-06T04:51:12.678Z",
-      "repository": "sceneview/sceneview",
-      "learningId": "learn-github-sceneview-sceneview",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T04:51:14.807Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T05:01:20.624Z",
       "repository": "lingyired/status-trio",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T08:44:04.594Z",
       "repository": "necolas/react-native-web",
       "learningId": "learn-github-necolas-react-native-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T09:09:49.954Z",
+      "repository": "rehypejs/rehype",
+      "learningId": "learn-github-rehypejs-rehype",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T09:12:10.447Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T08:44:10.347Z",
+  "updated_at": "2026-12-07T09:12:16.224Z",
   "stats": {
-    "total_discovered": 15242,
-    "approved_pending_harvest": 14488,
+    "total_discovered": 15252,
+    "approved_pending_harvest": 14498,
     "harvested_count": 0,
     "rejected_count": 754,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14485,
+      "COMMUNITY_AND_EXPERT": 14495,
       "OFFICIAL_DOCUMENTATION": 434,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -330076,6 +330076,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
         "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-F41EA7139A51": {
+      "id": "SRC-F41EA7139A51",
+      "url": "https://github.com/rehypejs/rehype",
+      "title": "https://github.com/rehypejs/rehype",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:14.759Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-9883FA9BFF25": {
+      "id": "SRC-9883FA9BFF25",
+      "url": "https://github.com/rehypejs/.github/blob/main/support.md",
+      "title": "https://github.com/rehypejs/.github/blob/main/support.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:14.926Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-7539E8678F49": {
+      "id": "SRC-7539E8678F49",
+      "url": "https://github.com/rehypejs/.github/blob/main/contributing.md",
+      "title": "https://github.com/rehypejs/.github/blob/main/contributing.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:15.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-DF0F7C88C39D": {
+      "id": "SRC-DF0F7C88C39D",
+      "url": "https://github.com/rehypejs/.github/blob/main/code-of-conduct.md",
+      "title": "https://github.com/rehypejs/.github/blob/main/code-of-conduct.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:15.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-F274646EADA4": {
+      "id": "SRC-F274646EADA4",
+      "url": "https://github.com/search?q=user%3Arehypejs&type=issues",
+      "title": "https://github.com/search?q=user%3Arehypejs&type=issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:15.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-3E98B3E94A65": {
+      "id": "SRC-3E98B3E94A65",
+      "url": "https://github.com/orgs/rehypejs/discussions",
+      "title": "https://github.com/orgs/rehypejs/discussions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:15.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-91385EAEF70F": {
+      "id": "SRC-91385EAEF70F",
+      "url": "https://github.com/edstuurman/rehype-mermaid-a11y",
+      "title": "https://github.com/edstuurman/rehype-mermaid-a11y",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:15.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-3F471D9DE0C9": {
+      "id": "SRC-3F471D9DE0C9",
+      "url": "https://www.npmjs.com/package/rehype-mermaid-a11y",
+      "title": "https://www.npmjs.com/package/rehype-mermaid-a11y",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:15.900Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-D23C5AB6462A": {
+      "id": "SRC-D23C5AB6462A",
+      "url": "https://github.com/edstuurman/rehype-tech-tooltips",
+      "title": "https://github.com/edstuurman/rehype-tech-tooltips",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:16.060Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-69AC0E50A9D0": {
+      "id": "SRC-69AC0E50A9D0",
+      "url": "https://www.npmjs.com/package/rehype-tech-tooltips",
+      "title": "https://www.npmjs.com/package/rehype-tech-tooltips",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T09:12:16.224Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
       }
     }
   }

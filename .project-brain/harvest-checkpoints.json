@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T08:44:04.597Z",
+  "last_updated": "2026-12-07T09:12:10.452Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "fe0fd20347b18f315c6eb3159c252a4806f84d43bd61edbb6f6e0da7adb6e7df",
-      "verified_at": "2026-12-06T05:24:31.411Z",
+      "content_hash": "4c1144c6a81963aa9c5544bc5f62a39d728d09b18c17469c9c6e75d065053d7a",
+      "verified_at": "2026-12-07T09:12:10.451Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:24:31.411Z"
+      "last_updated": "2026-12-07T09:12:10.451Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -14241,14 +14241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rehypejs-rehype",
-      "content_hash": "8dd436933451ea5a18af95467e1bd25c7a370b3dd5f9d499864d3f115df71fa8",
-      "verified_at": "2026-10-19T23:22:08.021Z",
+      "content_hash": "2e04d32d6e29828c25b5044411cc6213d371a4b15cc49d34bc78dfe4929df2ed",
+      "verified_at": "2026-12-07T09:09:49.957Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T23:22:08.021Z"
+      "last_updated": "2026-12-07T09:09:49.957Z"
     },
     "syntax-tree/hast-util-from-html": {
       "repository": "syntax-tree/hast-util-from-html",

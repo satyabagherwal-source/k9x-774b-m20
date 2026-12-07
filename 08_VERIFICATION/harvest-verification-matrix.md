@@ -16834,3 +16834,5 @@
 | `CYCLE-20261207-ZFN8` | `2026-12-07T08:17:41.108Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12725` | Yes (`1863c17a...`) |
 | `CYCLE-20261207-X4TM` | `2026-12-07T08:43:53.386Z` | `goss-org/goss` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12726` | Yes (`9a503d4e...`) |
 | `CYCLE-20261207-XDGM` | `2026-12-07T08:44:04.582Z` | `necolas/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12727` | Yes (`73c66d10...`) |
+| `CYCLE-20261207-UHV9` | `2026-12-07T09:09:49.941Z` | `rehypejs/rehype` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12728` | Yes (`2e04d32d...`) |
+| `CYCLE-20261207-XI9V` | `2026-12-07T09:12:10.435Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12729` | Yes (`4c1144c6...`) |
