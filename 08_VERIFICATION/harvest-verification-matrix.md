@@ -16790,3 +16790,5 @@
 | `CYCLE-20261207-M5J8` | `2026-12-07T02:03:26.468Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12688` | Yes (`aa4e3caa...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T02:04:02.179Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-80056673` [Domain F] | Yes (`38c1d074...`) |
 | `CYCLE-20261207-JIV6` | `2026-12-07T02:29:23.394Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12689` | Yes (`49556bf1...`) |
+| `CYCLE-20261207-YIQN` | `2026-12-07T02:41:03.071Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12690` | Yes (`bddecebb...`) |
+| `CYCLE-20261207-YJQ4` | `2026-12-07T02:41:04.348Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`c56db624...`) |

@@ -976954,3 +976954,104 @@ import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d4c6b79c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12690. dedupe backfilled sources by chunk text, not document id (Harvested from Mintplex-Labs/anything-llm)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "dedupe backfilled sources by chunk text, not document id",
+  "source": "Mintplex-Labs/anything-llm",
+  "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+  "source_version": "e41240c4",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T02:41:02.189Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mintplex-labs-anything-llm",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `e41240c4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/__tests__/utils/helpers/chat/index.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d9ef565c`: dedupe backfilled sources by chunk text, not document id. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/helpers/chat/index.test.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+    // PGVector, Pinecone, Milvus, Astra and Chroma return the document metadata as
+    // each source, so every chunk of a document carries that document's `id`.
+    it("backfills other chunks of a document whose sources share the document id", () => {
+      const chunk = (n) => makeSource("doc-1", { text: `doc-1 chunk ${n}` });
+      const { contextTexts } = fillSourceWindow({
+        nDocs: 4,
+        searchResults: [chunk(1)],
+        history: [
+          chatWithSources([chunk(4)]),
+          chatWithSources([chunk(1), chunk(2), chunk(3)]),
+        ],
+      });
+      expect(contextTexts).toEqual([
+        "doc-1 chunk 1",
+        "doc-1 chunk 2",
+        "doc-1 chunk 3",
+        "doc-1 chunk 4",
+      ]);
+    });
+
+    it("backfills chunks whose sources have no id", () => {
+      const chunk = (n) => ({ score: 0.5, text: `chunk ${n}` });
+      const { contextTexts } = fillSourceWindow({
+        nDocs: 3,
+        searchResults: [chunk(1)],
+        history: [chatWithSources([chunk(3)]), chatWithSources([chunk(2)])],
+      });
+      expect(contextTexts).toEqual(["chunk 1", "chunk 2", "chunk 3"]);
+    });
+
+    it("adds a chunk repeated within one chat only once", () => {
+      cons
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d9ef565c` are properly handled with clean fallback behavior.

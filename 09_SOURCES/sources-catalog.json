@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "bc9a5fca",
+    "sourceVersion": "d8a30ac5",
     "license": "Apache-2.0",
-    "contentHash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
-    "lastHarvestedAt": "2026-12-06T20:53:07.046Z",
+    "contentHash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
+    "lastHarvestedAt": "2026-12-07T02:41:04.353Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "70a572f7",
+    "sourceVersion": "e41240c4",
     "license": "MIT",
-    "contentHash": "de9022b4798994bf6422f4a6a772058efbda5deb9bbf82005b844f969f0aba99",
-    "lastHarvestedAt": "2026-12-06T00:14:20.028Z",
+    "contentHash": "bddecebbdefc38b53bb495dd2c9140e2f80d10a404c83c572401abb4bd10e567",
+    "lastHarvestedAt": "2026-12-07T02:41:03.076Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {

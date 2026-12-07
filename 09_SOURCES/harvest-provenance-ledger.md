@@ -16823,3 +16823,5 @@ Every entry in this ledger must capture:
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `e7870c95` | Multi-dimensional audit evidence | 2026-12-07T02:03:26.473Z |
 | `learn-dom-f-80056673` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-07T02:04:02.179Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d4c6b79c` | Multi-dimensional audit evidence | 2026-12-07T02:29:23.399Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `e41240c4` | Multi-dimensional audit evidence | 2026-12-07T02:41:03.076Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d8a30ac5` | Multi-dimensional audit evidence | 2026-12-07T02:41:04.353Z |

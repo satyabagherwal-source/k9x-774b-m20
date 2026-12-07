@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T02:29:30.723Z",
+  "last_updated": "2026-12-07T02:41:14.031Z",
   "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31716,
+  "total_items": 31719,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113654,10 +113654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "70a572f7",
-      "content_hash": "d2d06285d0d34c12b9528de9c8962be2435be0d72e8cc95a6d4bbdeebc370d62",
+      "source_version": "e41240c4",
+      "content_hash": "3e2ffc53af183b95604ebea29d40dfe806911ee3ae17031e060899783dd06799",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:14:20.640Z"
+      "persisted_at": "2026-12-07T02:41:03.855Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "70a572f7",
-      "content_hash": "1343f25438ea325fd863581d6f4bce1db04d58da89d16d4b194490d8bcc223fa",
+      "source_version": "e41240c4",
+      "content_hash": "f506764253e72bd230ead30937c2c51034e9d74fc211d3663ec77b33427a7025",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:14:20.956Z"
+      "persisted_at": "2026-12-07T02:41:04.203Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -113691,9 +113691,9 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7078dc930c66464164fde6ef04fb8baf6a5b1cb99ff8252454c8eef1b55dcc4",
+      "content_hash": "599f37d94c79d945054f8bb061c7fd61274bba8c02a24bbf942b1d470c4c9134",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T18:52:10.231Z"
+      "persisted_at": "2026-12-07T02:41:09.912Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea",
@@ -113703,9 +113703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mintplex-labs-anything-llm-learnings",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a93b5b3155e94820d75f655bdd0b91b21ee89f6948938a1473e618595c2cb19",
+      "content_hash": "33a32add4a200ff66c0cf8b9f006776966c2149a9d04e957209f716359bdab0c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T18:52:10.419Z"
+      "persisted_at": "2026-12-07T02:41:10.262Z"
     },
     "candidate_directive-editor-add-scoped-ios-account-deletion": {
       "item_id": "candidate_directive-editor-add-scoped-ios-account-deletion",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "775968c4ea7b6c37fa243c02fb797df1619ae105f55aa5b94a6f99912a9063d4",
+      "content_hash": "1e6b8fa30196322ddfeed39152e3f6f4ed4517d29c34950e37b9864de7b065f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T02:29:29.251Z"
+      "persisted_at": "2026-12-07T02:41:13.710Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7532d6729da83d2cb0dc0b9747407f7bfd08410875007acfe56fb107032f6c85",
+      "content_hash": "5e4b287a09b81d65e50056dbe1b294113303ad327c010750afb7f826facb33a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:29:29.493Z"
+      "persisted_at": "2026-12-07T02:41:14.031Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -234972,10 +234972,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "951cd575",
-      "content_hash": "a68cc24b867bfff0f6ebded1885e7044af0ea062cdb2ff314a6e3a977a32dea1",
+      "source_version": "d8a30ac5",
+      "content_hash": "d75b8a658750a96c458a6f71fd2f501e137d5417bad22f5f1b9ab95f3044d6ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T11:18:52.893Z"
+      "persisted_at": "2026-12-07T02:41:05.199Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -234984,10 +234984,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "951cd575",
-      "content_hash": "a07ec314ef148ce66b821fbc868e164e0fe34b02b746ee6a81f665f54653fc73",
+      "source_version": "d8a30ac5",
+      "content_hash": "b28271d67c548289d02ca66820b386f3c8909d334d6eac42e59d00eaa742607f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T11:18:53.214Z"
+      "persisted_at": "2026-12-07T02:41:05.550Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -236325,9 +236325,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "83b1c0d70e6a7dd1fdf77a07218cc4936d84bf60845f3c7c7248a168890b4582",
+      "content_hash": "e4374f801fd6859bcd7664f74bc4d594ed4b1f0329b02bc936f74c621c369b94",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T20:53:46.426Z"
+      "persisted_at": "2026-12-07T02:41:12.082Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -236337,9 +236337,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "60002201fda8a8da53f9f5072f313e74f6de154a2eb2c63bf1cd3e4560859bfb",
+      "content_hash": "9a909759be3ee59a2c8c506ec2d684094cee5bf1326d0f69460afc7d2b437c29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T11:18:59.006Z"
+      "persisted_at": "2026-12-07T02:41:12.429Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -249034,8 +249034,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "70a572f7",
-      "content_hash": "de9022b4798994bf6422f4a6a772058efbda5deb9bbf82005b844f969f0aba99",
+      "source_version": "e41240c4",
+      "content_hash": "bddecebbdefc38b53bb495dd2c9140e2f80d10a404c83c572401abb4bd10e567",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -249093,6 +249093,11 @@
           "number": 12498,
           "title": "never delete referenced files when a cleanup job's database read fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12690,
+          "title": "dedupe backfilled sources by chunk text, not document id",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249100,7 +249105,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:14:19.665Z",
+      "verified_at": "2026-12-07T02:41:02.688Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -369797,13 +369802,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JN6E-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YQNW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "04428bd1ba6d2044f96adc3b61f703512ed2b46e0a024f7ef3ce3fff649320fb",
+      "content_hash": "1843ec954385d5eee3ec37833326988bdbdc9abbee483bdcb6b0a0b70d25f054",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T02:29:28.986Z"
+      "persisted_at": "2026-12-07T02:41:13.347Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -440617,6 +440622,44 @@
       "content_hash": "8abb11a41c95ac802cf4248fdb5a36f7cb49395c4cb5175dc8a8f842a7c73faa",
       "domain_letter": "D",
       "persisted_at": "2026-12-07T02:29:27.768Z"
+    },
+    "rule-12690": {
+      "learning_id": "rule-12690",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12690,
+      "title": "dedupe backfilled sources by chunk text, not document id",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "e41240c4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T02:41:02.688Z"
+    },
+    "candidate_directive-dedupe-backfilled-sources-by-chunk-text-not-document-id": {
+      "item_id": "candidate_directive-dedupe-backfilled-sources-by-chunk-text-not-document-id",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YNR7-dedupe-backfilled-sources-by-chunk-text-not-document-id.md",
+      "title": "dedupe backfilled sources by chunk text, not document id",
+      "repository": "mintplex-labs-anything-llm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "833ca8473f92c59382e584678090797050ae1a83af4723cf332abd1655f82d51",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T02:41:09.572Z"
+    },
+    "candidate_directive-nuc-195-indexed-repeat-loops": {
+      "item_id": "candidate_directive-nuc-195-indexed-repeat-loops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YPFG-nuc-195-indexed-repeat-loops.md",
+      "title": "NUC 195 Indexed Repeat Loops",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ebe3c36c77beb6596bf934a4462a53d8bd1c7b4c869cb104e4f4ea37f386cafb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T02:41:11.747Z"
     }
   },
   "ai-builder-brain": {

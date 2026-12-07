@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T11:18:58.125Z",
+  "timestamp": "2026-12-07T02:41:11.561Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T11:18:58.125Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T02:41:11.561Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `951cd575`  
+> **Source Version**: `d8a30ac5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T11:18:50.363Z  
+> **Timestamp**: 2026-12-07T02:41:03.415Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T11:18:50.356Z  
+> **Harvest Timestamp**: 2026-12-07T02:41:03.405Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -125,6 +125,7 @@ pub fn generate(statement: &Stmt) -> String {
         Stmt::While { condition, body } => loop_key("while", condition, body),
         Stmt::Repeat { count, body } => loop_key("repeat", count, body),
         Stmt::RepeatUntil { body, condition } => until_key(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_key(count, name, body),
         Stmt::Try { .. } | Stmt::TryFinally { .. } => "try".to_string(),
         Stmt::Declaration { name, type_name } => format!("{name}:{type_name}"),
         Stmt::Pass => "pass".to_string(),
@@ -172,6 +173,14 @@ fn until_key(body: &[Stmt], condition: &Expr) -> String {
 
 fn until_suite(body: &[Stmt], condition: &Expr) -> String {
     format!("repeat:\n{}\nuntil {condition}", indent(&source_all(body)))
+}
+
+fn indexed_key(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat({count} as {name}){{{}}}", generate_all(body))
+}
+
+fn indexed_suite(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat {count} as {name}:\n{}", indent(&source_all(body)))
 }
 
 fn try_suite(body: &[Stmt], parameter: &str, catch: &[Stmt]) -> String {
@@ -287,6 +296,7 @@ fn source(statement: &Stmt) -> String {
         Stmt::While { condition, body } => loop_suite("while", condition, body),
         Stmt::Repeat { count, body } => loop_suite("repeat", count, body),
         Stmt::RepeatUntil { body, condition } => until_suite(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_suite(count, name, body),
         Stmt::Try {
             body,
             parameter,
@@ -495,6 +505,10 @@ impl Parser {
             return Ok(Stmt::Repeat { count, body });
         }
 
+        if let Some(statement) = self.indexed_statement()? {
+            return Ok(statement);
+        }
+
         if let Some(name) = self.enum_header() {
             return self.enum_declaration(name);
         }
@@ -617,9 +631,7 @@ impl Parser {
         Ok(Stmt::ValueAssign { target, value })
     }
 
-    fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
-        if !heads_suppose(expression) {
-            return
+    fn suppose_statement(&mut sel
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1747,334 +1759,389 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `951cd575` (2026-12-05)
-**Commit Message**: Continue synthesis when an instance or pair fails
+### Incident Patch 1: `a3241d6d` (2026-12-07)
+**Commit Message**: NUC 195 Indexed Repeat Loops
 
-Synthesis no longer stops the run when a rule or model call throws. A failing instance is dropped with a `Synthesis of <instance> failed` alert and a box of its input and output state, and its pair continues. Any other failure in a synthesized pair (the model call, the Nucleoid run, the merge) shows a `Synthesis from Train <n> failed` alert, and synthesis moves on to the next pair. Nothing is retried. Adds the `synthesized_instance_failed` and `synthesis_failed` milestones, called from `flow.ts`.\n\nSynchronized the ARC README, the arc-dataset agent wording, the 28bf18c6 canvas note and every `ARC-NUC-*` record that said synthesis stops the run on a thrown error.
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted. The cycle picked
+up the stale Draft allocated in 8b60208e on 4-Dec and claimed it in
+bc9a5fca, the pin.
 
-**File**: `.claude/agents/arc-dataset.agent.md` (modified, +1/-1)
+As a Syntax enhancement in a continuous cycle, the token comparison ran
+and passed: 6 cases use fewer tokens, 1,509 the same and none more. The
+cases take 75, 113, 116, 44, 58 and 89 tokens against counterparts of
+80, 122, 120, 48, 66 and 94. The evaluator tried about 60 alternative
+whole programs at the pin and found three counterparts 1 to 2 tokens
+less compact than fair spellings (78, 46 and 65); every case still uses
+fewer tokens than the best fair spelling found, 495 against 525, so
+counterpart fairness holds.
+
+repeat COUNT as NAME: is NUC 115's count-controlled loop with a named
+pass number. Before each pass NAME is assigned the pass number, 0 to
+COUNT - 1, exactly as NAME = k would be as the body's first statement;
+after the loop NAME keeps what the last pass left, and a loop that
+makes no pass leaves NAME as it was. The count is evaluated once and
+converted
+
+**File**: `README.md` (modified, +19/-0)
 ```diff
-@@ -206,7 +206,7 @@ formatting exactly:
-   cell, or the box that the rules move, that every object of every pair meets
-   and that still holds when an object is moved one cell right and down and
-   turned a quarter turn: the solver's synthesis runs the rules on such copies
--  and does not catch an error.
-+  and, without a retry, drops the synthesized pair of a copy that breaks one.
- - A kind is `l` followed by four digits and names a geometry. It acts as a
-   child class that the implementation assigns once and the rules only read.
-   Each rule transforms only the kinds it is written for, in an `if` that opens
-```
-
-**File**: `arc/README.md` (modified, +16/-6)
-```diff
-@@ -238,9 +238,18 @@ shows instead, such as
- `1.20.1 Rejected <instance> · Output state ≠ Placed output · volume 5 ≠ 4`
- when the first pair's second instance is rejected, naming each disagreeing
- property with the state's value first, followed by one box titled with the
--instance that holds the same three panels. As soon as a synthesized pair's
--last instance has been validated or rejected, a pair with
--at least one validated instance shows one box titled `Synthesized <n>`: the
-+instance that holds the same three panels. Synthesis never retries what
-+fails. When rendering or validating an instance throws, a yellow
-+`⚠ Synthesis of <instance> failed · <error> · continuing` alert follows its
-+step, then one box titled with the instance that holds its `Input` and
-+`Output state`, and its pair continues without it. When anything else in a
-+synthesized pair throws, such as a model call that encodes a moved and turned
-+copy, a rule that throws for one of them in the pair's Nucleoid run, or the
-+merge, a yellow `⚠ Synthesis from Train <n> failed · <error> · continuing`
-+alert shows instead of that pair, naming its training pair as the `Train <n>`
-+box does, and synthesis continues with the next one. As soon as a synthesized
-+pair's last instance has been validated, rejected or dropped, a pair with at
-+least one validated instance shows one box titled `Synthesized <n>`: the
- pair's full `Input` and `Output` side by side, merged from its validated
- instances, such as `1.20.1 Input` and `1.21.1 Output` for the first pair when
- none of its instances is rejected. `Matrix.canvas` then frames only that
-@@ -606,9 +615,10 @@ as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
- Every object of every dataset passes its validation rule, so the rules throw
- for none of them, and every snapshot is unchanged. Each rule also holds for the
- copies that synthesis makes, each object moved one cell right and down and
--turned a quarter turn, as long as a copy is encoded consistently, because the
--solver runs the induced rules on those copies without catching an error, so a
--rule that a consistent copy breaks would stop the run. Each dataset's own
-+turned a quarter turn, as long as a copy is encoded consistently. The solver
-+runs the induced rules on those copies too, and a rule that a copy breaks
-+drops that synthesized pair, without a retry, while synthesis continues with
-+the next one. Each dataset's own
- paragraph below names its rule. Every dataset has had one since 2-Dec-2026, at
- the user's request; the first, the one-color check of `dataset.9af7a82c.json`,
- dates from 29-Nov-2026 and was rewritten on 2-Dec-2026 in the same declarative
-```
-
-**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +5/-5)
-```diff
-@@ -649,8 +649,8 @@ zero.
-     message shows the grid.
-   - Every run's few-shot context now shows a validation rule in every
-     dataset, and the model may write its own. The solver catches a thrown
--    error in learning and prediction, where the attempt fails and retries, but
--    not in synthesis: `augmentation.synthesize` runs the induced rules on the
--    moved and turned copies without a `try`, so a rule that a copy breaks,
--    for example because the model encodes the copy inconsistently, stops the
--    run. This dataset's own rule holds for every consistently encoded copy.
-+    error in learning and prediction, where the attempt fails and retries, and
-+    in synthesis, where it does not retry: a rule that a moved and turned copy
-+    breaks, for example because the model encodes the copy inconsistently,
-+    drops that synthesized pair, and synthesis continues with the next one.
-+    This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +5/-5)
-```diff
-@@ -741,8 +741,8 @@ zero.
-     message shows the grid.
-   - Every run's few-shot context now shows a validation rule in every
-     dataset, and the model may write its own. The solver catches a thrown
--    error in learning and prediction, where the attempt fails and retries, but
--    not in synthesis: `augmentation.synthesize` runs the induced rules on the
--    moved and turned copies without a `try`, so a rule that a copy breaks,
--    for example because the model encodes the copy inconsistently, stops the
--    run. This dataset's own rule holds for every consistently encoded copy.
-+    error in learning and prediction, where the attempt fails and retries, and
-+    in synthesis, where it does not retry: a rule that a moved and turned copy
-+    breaks, for example because the model encodes the copy inconsistently,
-+    drops that synthesized pair, and synthesis continues with the next one.
-+    This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +5/-5)
-```diff
-@@ -604,8 +604,8 @@ zero.
-     message shows the grid.
-   - Every run's few-shot context now shows a validation rule in every
-     dataset, and the model may write its own. The solver catches a thrown
--    error in learning and prediction, where the attempt fails and retries, but
--    not in synthesis: `augmentation.synthesize` runs the induced rules on the
--    moved and turned copies without a `try`, so a rule that a copy breaks,
--    for example because the model encodes the copy inconsistently, stops the
--    run. This dataset's own rule holds for every consistently encoded copy.
-+    error in learning and prediction, where the attempt fails and retries, and
-+    in synthesis, where it does not retry: a rule that a moved and turned copy
-+    breaks, for example because the model encodes the copy inconsistently,
-+    drops that synthesized pair, and synthesis continues with the next one.
-+    This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +5/-5)
-```diff
-@@ -586,8 +586,8 @@ zero.
-     message shows the grid.
-   - Every run's few-shot context now shows a validation rule in every
-     dataset, and the model may write its own. The solver catches a thrown
--    error in learning and prediction, where the attempt fails and retries, but
--    not in synthesis: `augmentation.synthesize` runs the induced rules on the
--    moved and turned copies without a `try`, so a rule that a copy breaks,
--    for example because the model encodes the copy inconsistently, stops the
--    run. This dataset's own rule holds for every consistently encoded copy.
-+    error in learning and prediction, where the attempt fails and retries, and
-+    in synthesis, where it does not retry: a rule that a moved and turned copy
-+    breaks, for example because the model encodes the copy inconsistently,
-+    drops that synthesized pair, and synthesis continues with the next one.
-+    This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +5/-5)
-```diff
-@@ -501,8 +501,8 @@ zero.
-     message shows the grid.
-   - Every run's few-shot context now shows a validation rule in every
-     dataset, and the model may write its own. The solver catches a thrown
--    error in learning and prediction, where the attempt fails and retries, but
--    not in synthesis: `augmentation.synthesize` runs the induced rules on the
--    moved and turned copies without a `try`, so a rule that a copy breaks,
--    for example because the model encodes the copy inconsistently, stops the
--    run. This dataset's own rule holds for every consistently encoded copy.
-+    error in learning and prediction, where the attempt fails and retries, and
-+    in synthesis, where it does not retry: a rule that a moved and turned copy
-+    breaks, for example because the model encodes the copy inconsistently,
-+    drops that synthesized pair, and synthesis continues with the next one.
-+    This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-27a28665.md` (modified, +5/-5)
-```diff
-@@ -822,8 +822,8 @@ zero.
-     message shows the grid.
-   - Every run's few-shot context now shows a validation rule in every
-     dataset, and the model may write its own. The solver catches a thrown
--    error in learning and prediction, where the attempt fails and retries, but
--    not in synthesis: `augmentation.synthesize` runs the induced rules on the
--    moved and turned copies without a `try`, so a rule that a copy breaks,
--    for example because the model encodes the copy inconsistently, stops the
--    run. This dataset's own rule holds for every consistently encoded copy.
-+    error in learning and prediction, where the attempt fails and retries, and
-+    in synthesis, where it does not retry: a rule that a moved and turned copy
-+    breaks, for example because the model encodes the copy inconsistently,
-+    drops that synthesized pair, and synthesis continues with the next one.
-+    This dataset's own rule holds for every consistently encoded copy.
-```
-
----
-
-### Incident Patch 2: `6414bd3d` (2026-12-05)
-**Commit Message**: Unify synthesized pair canvases
-
-Use a shared canvas for synthesized inputs and Nucleoid runs, and frame merged outputs with the induced canvas mode.
-
-**File**: `arc/README.md` (modified, +11/-3)
-```diff
-@@ -219,8 +219,13 @@ returned, copied before encoding adds to them. The run log lists the records in
- `attempts`, and every later segmentation prompt, the test input's included,
- receives them as `rejected_attempts`. After
- the last `Learning · State` table, a
--`Synthesizing training pairs` step precedes the synthesis call. Each
--synthesized instance's output is then rendered as a test object's is, under
-+`Synthesizing training pairs` step precedes the synthesis call. A synthesized
-+pair keeps one canvas: it starts at its training pair's input size and grows
-+only when an object, moved one cell right and down and turned a quarter turn,
-+needs more room, and every synthesized `Input`, like the `canvas_width` and
-+`canvas_height` of the pair's Nucleoid runs, has its size. Each synthesized
-+instance's output is then rendered as a test object's is, starting at that
-+canvas and growing when the object reaches past it, under
- its `Rendering the output object · <instance>` step, and the instance shows
- as soon as it is generated, before the next one is rendered. An instance that
- passes validation shows one box titled `Synthesized <n> · <instance>`, where
-@@ -238,7 +243,10 @@ last instance has been validated or rejected, a pair with
- at least one validated instance shows one box titled `Synthesized <n>`: the
- pair's full `Input` and `Output` side by side, merged from its validated
- instances, such as `1.20.1 Input` and `1.21.1 Output` for the first pair when
--none of its instances is rejected. After the last pair, a
-+none of its instances is rejected. `Matrix.canvas` then frames only that
-+merged `Output` with the induced `output_canvas`, as it frames the predicted
-+test output: `EXACT` leaves it unchanged, and `FIT` crops it to its objects.
-+After the last pair, a
- `<count> training pairs synthesized` step (`pair` for one) closes the
- synthesis. Model token usage remains attached to its active
- milestone. Instance-specific steps, and the headers of instance panels shown
-```
-
-**File**: `arc/docs/ARC-NUC-28bf18c6.md` (modified, +4/-3)
-```diff
-@@ -217,9 +217,10 @@ genesis datasets are `EXACT`.
-   beyond the placed objects. Such puzzles need another mode, for example
-   dimensions computed by the world model.
- - `FIT` returns `[]` for an all-zero result.
--- The value is checked only when `Matrix.canvas` runs, after every model call
--  in the run, so an unknown value fails at the end rather than when the
--  analyzer receives it.
-+- The value is checked only when `Matrix.canvas` runs: when synthesis composes
-+  its first synthesized pair, whose output it frames the same way, or
-+  otherwise after every model call in the run. An unknown value therefore
-+  fails then rather than when the analyzer receives it.
+@@ -3647,6 +3647,25 @@ log.length
+   moves. See the
+   [root contract](nucleoid.spec.md#list-copy-method-aliases).
  
- ### Is assignments
- 
-```
-
-**File**: `arc/src/augmentation.ts` (modified, +34/-20)
-```diff
-@@ -6,12 +6,34 @@ const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
- 
- async function synthesize({ train, dataset, index, routine }) {
-   const { x, y, rotation } = routine;
--  const potential_instances = [];
- 
--  for (const instance of dataset.instances) {
--    const input_instance_matrix = Matrix.rotate_instance(
-+  const copies = dataset.instances.map((instance) => ({
-+    instance,
-+    matrix: Matrix.rotate_instance(
-       Matrix.move_instance(instance.input_instance_matrix, x, y),
-       rotation
-+    ),
-+  }));
++## Indexed repeat loops
 +
-+  const matrices = [
-+    dataset.input_matrix,
-+    ...copies.map(({ matrix }) => matrix),
-+  ];
-+  const canvas_width: number = Math.max(
-+    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
-+  );
-+  const canvas_height: number = Math.max(
-+    ...matrices.map((matrix) => matrix.length)
-+  );
-+  const potential_instances = [];
++**An indexed repeat loop pairs every player with each one listed before**
 +
-+  for (const { instance, matrix } of copies) {
-+    const input_instance_matrix = Matrix.pad(
-+      matrix,
-+      canvas_height,
-+      canvas_width,
-+      0,
-+      0
-     );
++```nuc
++players = ["cy", "ana", "bo"]
++class Match
++repeat players.length as i: repeat i as j: Match(home=players[j], away=players[i])
++Match.map(m -> m.home + "-" + m.away)
++# return: ["cy-ana","cy-bo","ana-bo"]
++```
++
++- [NUC 195](docs/nuc-0195.md) adds `repeat COUNT as NAME:`, which runs its
++  body `COUNT` times as `repeat COUNT:` does and first sets NAME to the
++  number of each pass: `0` on the first pass and `COUNT - 1` on the last.
++- The inner loop runs `i` times, so the player at position `i` meets every
++  player listed before it, and each pair plays once. See the
++  [root contract](nucleoid.spec.md#indexed-repeat-loops).
++
+ ## Counting quantifiers
  
-     const synthesized_instance_name = instance.instance_name + "s" + index;
-@@ -49,15 +71,11 @@ async function synthesize({ train, dataset, index, routine }) {
-       volume: input_volume,
-     });
- 
--    const canvas_width: number = input_instance_matrix[0].length;
--    const canvas_height: number = input_instance_matrix.length;
--    const class_declaration = train.class_declaration;
--
-     synthesized_instance.input_value = await nucleoid.run(
-       [
-         `canvas_width = ${canvas_width}`,
-         `canvas_height = ${canvas_height}`,
--        class_declaration,
-+        train.class_declaration,
-         synthesized_instance.implementation,
-         `${synthesized_instance_name}`,
-       ].join("\n\n")
-@@ -70,11 +88,6 @@ async function synthesize({ train, dataset, index, routine }) {
-     ({ implementation }) => implementation
-   );
- 
--  const canvas_width: number =
--    potential_instances[0].input_instance_matrix[0].length;
--  const canvas_height: number =
--    potential_instances[0].input_instance_matrix.length;
--
-   const potential_objects = await nucleoid.run(
-     [
-       `canvas_width = ${canvas_width}`,
-@@ -124,15 +137,16 @@ function validate({ instance }) {
-   };
- }
- 
--function compose({ instances }) {
-+function compose({ instances, output_canvas }) {
-   return {
--    input_matrix: instances.reduce(
--      (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
--      [[0]]
-+    input_matrix: Matrix.merge(
-+      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
-     ),
--    output_matrix: instances.reduce(
--      (acc, instance) => Matrix.merge(acc, instance.output_instance_matrix),
--      [[0]]
-+    output_matrix: Matrix.canvas(
-+      Matrix.merge(
-+        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
-+      ),
-+      output_canvas
-     ),
-     instances,
-   };
+ **Counting quantifiers keep every match to two players**
 ```
 
-**File**: `arc/src/flow.ts` (modified, +1/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
 ```diff
-@@ -198,6 +198,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
-       if (validated_instances.length > 0) {
-         const synthesized_dataset = augmentation.compose({
-           instances: validated_instances,
-+          output_canvas,
-         });
+@@ -932,57 +932,60 @@
+ {"id":"spec-0932","description":"Nucleoid copies a list with copy and toList and keeps the copies live","code":"queue = [3, 1, 2]\nspare = queue.copy()\nplan = queue.toList()\nspare.push(9)\nplan.sort((a, b) -> a - b)\nassert: [queue, spare, plan], [[3, 1, 2], [3, 1, 2, 9], [1, 2, 3]]\nqueue.push(4)\n[spare, plan]","return":"[[3,1,2,4],[3,1,2,4]]"}
+ {"id":"spec-0933","description":"Nucleoid copies the instances of a class with to_vec and clone and shares them with the class","code":"class Seat\na = Seat(row=2)\nb = Seat(row=1)\nseats = Seat.to_vec()\nspare = Seat.clone()\nassert: [seats, spare], [[a, b], [a, b]]\nseats[0].row = 5\nassert: a.row, 5\nc = Seat(row=3)\nassert: seats, [a, b, c]\nspare.pop()\n[spare.length, Seat.length]","return":"[2,3]"}
+ {"id":"spec-0934","description":"Nucleoid copies lists in a class level rule and a function and rolls back points that are not a list","code":"class Track\n$Track.saved = $Track.points.copy()\ndef totaled(scores):\n    board = scores.to_vec()\n    board.push(board.sum())\n    return board\nt = Track(points=[2, 9, 4])\nsummary = totaled(t.points)\nassert: [t.saved, summary, t.points], [[2, 9, 4], [2, 9, 4, 15], [2, 9, 4]]\nt.points.push(7)\nassert: [t.saved, summary], [[2, 9, 4, 7], [2, 9, 4, 7, 22]]\ntry: t.points = 5 catch: assert: t.points, [2, 9, 4, 7]\nsummary","return":"[2,9,4,7,22]"}
+-{"id":"spec-0935","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0936","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0937","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0938","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0939","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0940","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0941","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0942","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 box
+```
+
+**File**: `dataset/nucleoid.synth.195.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-195-0001","description":"repeat COUNT as NAME runs its body COUNT times with NAME numbering the passes from 0","code":"xs = []\nrepeat 4 as i: xs.push(i)\nxs","return":"[0,1,2,3]"}
++{"id":"synth-195-0002","description":"An indexed repeat loop numbers new instances from its index","code":"class Seat\nrepeat 3 as n: Seat(number=n + 1)\nSeat.map(s -> s.number)","return":"[1,2,3]"}
++{"id":"synth-195-0003","description":"After an indexed repeat loop its name keeps the number of the last pass","code":"repeat 5 as k: pass\nk","return":"4"}
++{"id":"synth-195-0004","description":"An indexed repeat loop that makes no pass leaves its name as it was","code":"k = \"unset\"\nrepeat 0 as k: pass\nk","return":"\"unset\""}
++{"id":"synth-195-0005","description":"Nested indexed repeat loops fill the rows and columns of a grid","code":"grid = []\nrepeat 2 as r:\n    row = []\n    repeat 3 as c: row.push(r * 3 + c)\n    grid.push(row)\ngrid","return":"[[0,1,2],[3,4,5]]"}
++{"id":"synth-195-0006","description":"An indexed repeat loop accumulates into a local of the function it runs in","code":"def triangle(n):\n    total = 0\n    repeat n as i: total += i + 1\n    return total\n[triangle(3), triangle(5)]","return":"[6,15]"}
++{"id":"synth-195-0007","description":"An indexed repeat loop converts its count as repeat does, truncating fractions and reading numeric text","code":"xs = []\nrepeat 2.9 as i: xs.push(i)\nrepeat \"2\" as j: xs.push(j * 10)\nxs","return":"[0,1,0,10]"}
++{"id":"synth-195-0008","description":"A count above the repeat bound raises before the first pass and a try catches it","code":"log = []\ntry: repeat 100001 as i: log.push(i)\ncatch: log.push(error)\nlog","return":"[\"TypeError: Repeat count is too large\"]"}
++{"id":"synth-195-0009","description":"A pass that throws in a try rolls back the name and every earlier pass of an indexed repeat loop","code":"i = -1\ndone = []\ntry:\n    repeat 4 as i:\n        if i == 2: throw \"stop\"\n        done.push(i)\ncatch: pass\n[i, done]","return":"[-1,[]]"}
++{"id":"synth-195-0010","description":"A top-level declaration that reads an indexed repeat loop's name follows each pass","code":"i = 0\nlabel = \"pass \" + i\nrepeat 3 as i: pass\nlabel","return":"\"pass 2\""}
++{"id":"synth-195-0011","description":"Assigning an indexed repeat loop's name in its body changes neither the passes nor the next number","code":"seen = []\nrepeat 3 as i:\n    seen.push(i)\n    i = 100\n[seen, i]","return":"[[0,1,2],100]"}
++{"id":"synth-195-0012","description":"An indexed repeat loop's count can read a list's length while its body indexes the list","code":"names = [\"ada\", \"bo\", \"cy\"]\nlabels = []\nrepeat names.length as k: labels.push(k + \":\" + names[k])\nlabels","return":"[\"0:ada\",\"1:bo\",\"2:cy\"]"}
+```
+
+**File**: `docs/README.md` (modified, +39/-0)
+```diff
+@@ -2657,6 +2657,42 @@ today
  
-         validated_dataset.push(synthesized_dataset);
+ Normative detail: [exit-controlled repeat-until loops](../nucleoid.spec.md#exit-controlled-repeat-until-loops).
+ 
++### repeat as
++
++```
++class Step
++repeat 3 as k: Step(n=k, prev=Step.at(-1))
++assert: Step.at(-1).prev.prev.n, 0
++k
++```
++
++- This is the complete
++  `Nucleoid builds linked steps with an indexed repeat loop and keeps the last index`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `2`. Each step records the number of its pass and
++  links to the step made before it, and `k` keeps the last number after the
++  loop.
++- `repeat <count> as <name>:` runs its body `count` times, as
++  `repeat <count>:` does, under [NUC 195](nuc-0195.md), and before each pass
++  assigns `name` the number of that pass, `0` on the first and `count - 1`
++  on the last, exactly as the assignment `name = k` at the start of the body
++  would. The body is an indented block, or statements on the same line
++  separated by `;`.
++- The count is read, converted and bounded once, before the first pass, as
++  for `repeat <count>:`. The numbers come from the loop, not from the name,
++  so a body that assigns the name changes it only until the next pass
++  begins. A loop that runs no pass leaves the name as it was.
++- The body runs as a `while` body does: imperatively, in the enclosing scope,
++  with no scope frame, so a local of the enclosing function accumulates
++  across passes. `return` leaves the enclosing function.
++- `repeat` and `as` are not reserved, and every program that parsed before
++  keeps its reading. `repeat <count> as NAME: TYPE` and the names `suppose`,
++  `lambda`, `assert` and `repeat` after `as` keep their accepted readings as
++  separate statements, and a range literal is still not read at the top level
++  of the count.
++
++Normative detail: [indexed repeat loops](../nucleoid.spec.md#indexed-repeat-loops).
++
+ ---
+ 
+ ## 9. Functions
+@@ -7318,6 +7354,9 @@ repeat:                                run the body, then again until the condit
+ until condition
+ repeat: statement                      same loop with a same-line body
+ until condition
++repeat count as name:                  counted loop; name is 0 to count - 1 before each pass (NUC 195)
++    statement
++repeat count as name: statement        same loop with a same-line body
+ 
+ value => expression                    anonymous arrow; also (a, b) => expression
+ value => { statement }                 anonymous arrow with a statement body
+```
+
+**File**: `docs/examples.md` (modified, +23/-0)
+```diff
+@@ -5111,6 +5111,29 @@ board.map(t -> t.title)
+   joins it. See [NUC 193](nuc-0193.md) and the
+   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
+ 
++## Indexed repeat loops
++
++**An indexed repeat loop pairs each closing bracket with its opening one**
++
++```nuc
++def pairs(text):
++    open = []
++    out = []
++    repeat text.length as k: text[k] == "(" ? open.push(k) : out.push([open.pop(), k])
++    return out
++assert: pairs("(()())"), [[1, 2], [3, 4], [0, 5]]
++pairs("()()")
++# return: [[0,1],[2,3]]
++```
++
++- `repeat text.length as k:` visits every position of the text, with `k`
++  counting from `0`. An opening bracket pushes its position on `open`, and a
++  closing one pairs the latest open position with its own.
++- The body runs in the scope of `pairs` with no frame of its own, so it
++  reads and changes the locals `open` and `out` directly. See
++  [NUC 195](nuc-0195.md) and the
++  [root contract](../nucleoid.spec.md#indexed-repeat-loops).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every room within its beds**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -81,7 +81,7 @@ Created: 31-Jul-2026
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
+ | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
+-| [195](nuc-0195.md) | Indexed Repeat Loops | Draft |
++| [195](nuc-0195.md) | Indexed Repeat Loops | Accepted |
+ 
+ ### Runtime features
+ 
+@@ -444,7 +444,7 @@ Created: 31-Jul-2026
+ | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
+ | [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Accepted |
+-| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Draft |
++| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0195.md` (modified, +915/-40)
+```diff
+@@ -4,79 +4,954 @@
+ NUC: 195
+ Title: Indexed Repeat Loops
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 04-Dec-2026
++Requires: 115
+ ```
+ 
+ ## Abstract
+ 
+ - Add `repeat COUNT as NAME:`, the count-controlled loop of
+-  [NUC 115](nuc-0115.md) with a named iteration index. Before each pass of
+-  the body, NAME is assigned that pass's zero-based index, from `0` to
+-  `COUNT - 1`, exactly as the statement `NAME = k` would assign it in the
+-  loop's place. After the loop NAME holds the last index, and a loop that
+-  makes no pass leaves NAME as it was.
+-  - The count is evaluated once and converted exactly as for
+-    `repeat COUNT:`, with the same bound on passes.
++  [NUC 115](nuc-0115.md) with a named pass number. Before each pass of the
++  body, NAME is assigned the number of that pass, from `0` to `COUNT - 1`,
++  exactly as the assignment `NAME = k` would assign it as the first statement
++  of the body. After the loop NAME keeps what the last pass left, and a loop
++  that makes no pass leaves NAME as it was.
++  - The count is evaluated once, and converted and bounded exactly as for
++    `repeat COUNT:`.
+   - The body runs in the enclosing scope, as the body of `repeat COUNT:`
+     does, so accumulators keep working in functions, nested loops and
+     constructors.
+   - The body may be a same-line suite, `repeat 3 as i: Seat(i)`, or an
+     indented one.
+-- Only spellings with the colon change. At the accepted revision
+-  `repeat COUNT as NAME:` is a syntax error,
+-  `SyntaxError("Unexpected ':'")` at its colon, while the colon-free lines
+-  `repeat COUNT as NAME`, with or without an indented block after them,
+-  parse as juxtapositions and fail only when they run; they keep that
+-  reading. The exit-controlled `repeat:` loop of
+-  [NUC 126](nuc-0126.md) gains no index.
+-- As a Syntax enhancement in a continuous cycle, the proposal is compared
+-  case by case with behavior-equivalent accepted spellings, and each case
+-  must use no more lexer tokens than its counterpart.
++- Only programs that failed to parse at the accepted revision change. There a
++  loop such as `repeat 3 as i: Seat(i)` raises `SyntaxError("Unexpected ':'")`,
++  positioned at the colon before an indented body and at the body's first
++  token before a same-line one. Every program that parsed keeps its reading:
++  the colon-free lines `repeat COUNT as NAME`, with or without an indented
++  block after them, the typed shape `repeat COUNT as NAME: TYPE`, and
++  `suppose`, `lambda`, `assert` and `repeat` after `as` stay juxtaposed
++  statements that fail only when they run. The exit-controlled `repeat:` loop
++  of [NUC 126](nuc-0126.md) gains no index.
++- As a Syntax enhancement in a continuous cycle, the proposal is compared case
++  by case with behavior-equivalent accepted spellings, and each case must use
++  no more lexer tokens than its counterpart. The six cases use 4 to 9 fewer,
++  495 against 530.
+ 
+ ## Motivation
+ 
+ - World models count with an index: they number seats and slots, lay out
+   time steps, and build rows and grids. At the accepted revision a counted
+-  loop that keeps its effects needs a manual counter, around
+-  `repeat COUNT:` as in `i = -1` and then `repeat 3: i += 1; Seat(i)`, or
+-  in a `while` loop as in `i = 0` and then
+-  `while i < 3: Seat(i); i += 1`. Either costs a statement before the loop
+-  and an update in every pass, and the bookkeeping is easy to get wrong.
++  loop that keeps its effects needs a manual counter, around `repeat COUNT:`
++  as in `i = -1` and then `repeat 3: i += 1; Seat(i)`, 16 tokens, or in a
++  `while` loop as in `i = 0` and then `while i < 3: Seat(i); i += 1`, 17
++  tokens, where `repeat 3 as i: Seat(i)` takes 9. Either costs a statement
++  before the loop and an update in every pass, and the bookkeeping is easy to
++  get wrong: the `while` loop leaves `i` at `3`, the `repeat` loop at `2`.
+ - The spellings that look shorter do not work:
+   - `for i in 0..<3:` raises
+     `SyntaxError("Expected a property but found '.'")`, because a `for`
+-    header does not read a range;
+-  - `for i in (0..<3):` parses, but a `for` loop over a list loses the
+-    assignments its body makes to enclosing names, so `n = 0` followed by
+-    `for i in (0..<3): n += i` leaves `n` at `0`;
+-  - a `for` loop's own scope frame also loses accumulators inside a
+-    function body, which is why NUC 115 gave `repeat` none;
+-  - a comprehension over a range builds a list, not a sequence of
+-    statements.
+-- NUC 115 left the index out on purpose. A scope frame for each pass would
+-  bring back the lost accumulators, and a write to an enclosing name would
+-  collide with the program's own names. This proposal binds the index the
+-  way the manual counter already does, by assignment, under a name that the
+-  program itself chooses, so it collides only with what the program named.
++    header does not read a range literal.
++  - `for i i
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +63/-5)
+```diff
+@@ -142,14 +142,16 @@ block
+    expression statement reads its expression as far as it continues, so
+    'xs [1]' is a subscript, never 'xs' followed by the statement '[1]'.
+    At statement start, '{' is a block or pattern, never an object literal.
+-   Destructuring, whileStmt and repeatStmt are tentative; other recognized
+-   statement headers commit even if a later token fails to match, as
+-   repeatUntilStmt commits at 'REPEAT COLON' outside a typeDeclaration. */
++   Destructuring, whileStmt, repeatStmt and the header of repeatAsStmt are
++   tentative; other recognized statement headers commit even if a later
++   token fails to match, as repeatUntilStmt commits at 'REPEAT COLON'
++   outside a typeDeclaration. */
+ statement
+     ::= destructuring
+       | whileStmt
+       | repeatUntilStmt
+       | repeatStmt
++      | repeatAsStmt
+       | enumStmt
+       | ifStmt
+       | forStmt
+@@ -436,6 +438,33 @@ whileStmt
+ repeatStmt
+     ::= REPEAT clauseExpression suite     /* Stmt::Repeat */
+ 
++/* Read only in the indexed run of the parse-pass contract (NUC 195), so
++   every input that an earlier run parses keeps its reading, and only where
++   a statement starts with REPEAT and no whileStmt, repeatUntilStmt or
++   repeatStmt stands there. REPEAT and AS stay names everywhere else. The
++   header is tentative: the count is read as a repeatStmt count is, but it
++   must end exactly at AS, and AS, the loopName and COLON follow it at once.
++   It is no header where 'loopName COLON name' is a typeDeclaration, before
++   NEWLINE, ';', DEDENT or EOF, also when an indentedBlock follows, or where
++   the loopName is 'suppose', 'lambda', 'assert' or 'repeat'; there the
++   accepted statements stand. A loopName is one Rust Identifier, so a
++   keyword, a CLASS_REF, a number, a dotted path, a call, a string and two
++   names never form a header. The header is decided once for each token
++   position, nesting depth and item count, and the header probe does not
++   apply to it. Once the header stands the loop commits: a count holding a
++   rangeOperator at its top level fails as a repeatStmt count does, at the
++   operator's third token, and an unindented line after the header is
++   "Expected an indented block but found ..." at that line. Each pass
++   assigns its number, 0 to COUNT - 1, to the loopName before the body, as
++   the assignment 'loopName = k' would as the body's first statement. Graph
++   keys render the loop as 'repeat(COUNT as NAME){BODY}', and declaration
++   sources as 'repeat COUNT as NAME:' with an indented body. */
++repeatAsStmt
++    ::= REPEAT clauseExpression AS loopName suite  /* Stmt::RepeatAs */
++
++loopName
++    ::= name - (SUPPOSE | LAMBDA | ASSERT | REPEAT)
++
+ /* REPEAT COLON starts a repeatUntilStmt, except where a typeDeclaration
+    'REPEAT COLON name' stands before NEWLINE, ';', DEDENT or EOF, which keeps
+    its reading. UNTIL starts the logical line after the body, at the
+@@ -1921,6 +1950,21 @@ REGEX_ESCAPE
+  * keeps the earlier error. Every input that an earlier run parses keeps
+  * its parse, and so does every expressionInput: parse_expression returns
+  * the name 'none' for 'none x in xs: x', its accepted reading.
++ * Only when that entire sequence fails, the none run included, and the
++ * tokens hold REPEAT and also AS directly followed by a name and COLON, or
++ * a template whose text holds 'repeat', the whole sequence runs once more
++ * from a fresh parser, with the original tokens and physical-line
++ * metadata, reading countingQuantifier, pathRepetition, the further axes,
++ * the listPattern, the noneQuantifier and the repeatAsStmt of NUC 195: the
++ * indexed run. Every restart, rewind, probe, tentative statement, range
++ * run, ISOLATED run and interpolation of that run reads all six. Its first
++ * success is the result. When it fails too, its error replaces the error
++ * above only when it lies further into the source, by line and column, so
++ * a tie keeps the earlier error: before NEWLINE, 'repeat 3 as i: )' keeps
++ * the accepted "Unexpected ':'", since both errors lie at the RPAREN, while
++ * 'repeat 3 as i: x = )' reports the indexed run's "Unexpected ')'", which
++ * lies further. Every input that an earlier run parses keeps its parse, and
++ * so does every expressionInput.
+  *
+  * Mustache-interpolation contract (NUC 187), for a quotedString and a
+  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
+@@ -1941,8 +1985,9 @@ REGEX_ESCAPE
+  * in a group reads only when another statement asks for the receivers pass,
+  * as an implicitTarget does. A group never reads an implicitTarget itself.
+  * A group's own sequence ends with the pattern run and never takes the
+- * none run, even in a program that the none run reads, so a group such as
+- * '{{(none x in xs: x)}}' is text (NUC 189).
++ * none run or the indexed run, even in a program that those runs read, so
++ * a group such as '{{(none x in xs: x)}}' is text (NUC 189), and so is
++ * '{{ ((n) -> { repeat n 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2103,31 +2170,49 @@ Use a shared canvas for synthesized inputs and Nucleoid runs, and frame merged o
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Continue synthesis when an instance or pair fails
+## X. NUC 195 Indexed Repeat Loops
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-dataset.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `951cd575`: Continue synthesis when an instance or pair fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a3241d6d`: NUC 195 Indexed Repeat Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-dataset.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  and, without a retry, drops the synthesized pair of a copy that breaks one.
+## Indexed repeat loops
+
+**An indexed repeat loop pairs every player with each one listed before**
+
+```nuc
+players = ["cy", "ana", "bo"]
+class Match
+repeat players.length as i: repeat i as j: Match(home=players[j], away=players[i])
+Match.map(m -> m.home + "-" + m.away)
+# return: ["cy-ana","cy-bo","ana-bo"]
+```
+
+- [NUC 195](docs/nuc-0195.md) adds `repeat COUNT as NAME:`, which runs its
+  body `COUNT` times as `repeat COUNT:` does and first sets NAME to the
+  number of each pass: `0` on the first pass and `COUNT - 1` on the last.
+- The inner loop runs `i` times, so the player at position `i` meets every
+  player listed before it, and each pair plays once. See the
+  [root contract](nucleoid.spec.md#indexed-repeat-loops).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  and does not catch an error.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `951cd575` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a3241d6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

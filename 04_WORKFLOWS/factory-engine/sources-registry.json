@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T02:29:26.999Z",
-    "lastVerified": "2026-12-07T02:29:26.999Z",
+    "lastChecked": "2026-12-07T02:41:08.378Z",
+    "lastVerified": "2026-12-07T02:41:08.378Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -127,14 +127,14 @@
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-06T00:14:18.393Z",
-    "lastVerified": "2026-12-06T00:14:18.393Z",
+    "lastChecked": "2026-12-07T02:41:01.123Z",
+    "lastVerified": "2026-12-07T02:41:01.123Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "de9022b4798994bf6422f4a6a772058efbda5deb9bbf82005b844f969f0aba99",
+    "contentHash": "bddecebbdefc38b53bb495dd2c9140e2f80d10a404c83c572401abb4bd10e567",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -300,8 +300,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-06T20:52:56.778Z",
-    "lastVerified": "2026-12-06T20:52:56.778Z",
+    "lastChecked": "2026-12-07T02:40:54.732Z",
+    "lastVerified": "2026-12-07T02:40:54.732Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -321,22 +321,21 @@
     "lastVerified": "2026-12-06T00:36:21.291Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T01:53:06.000Z",
-    "lastVerified": "2026-12-07T01:53:06.000Z",
+    "lastChecked": "2026-12-07T02:41:03.405Z",
+    "lastVerified": "2026-12-07T02:41:03.405Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
+    "contentHash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
     "promotedRulesCount": 0,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "bc9a5fca"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdrdev/herdr",
@@ -3940,8 +3939,8 @@
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T01:50:44.653Z",
-    "lastVerified": "2026-12-06T01:50:44.653Z",
+    "lastChecked": "2026-12-07T02:40:52.229Z",
+    "lastVerified": "2026-12-07T02:40:52.229Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-liftbridge-io-liftbridge",
@@ -5567,9 +5566,9 @@
   "itinance-react-native-fs": {
     "name": "react-native-fs",
     "officialUrl": "https://github.com/itinance/react-native-fs",
-    "lastChecked": "2026-12-04T06:35:31.438Z",
+    "lastChecked": "2026-12-07T02:40:49.694Z",
     "revisionIdentifier": "64aa755c",
-    "lastVerified": "2026-12-04T06:35:31.438Z"
+    "lastVerified": "2026-12-07T02:40:49.694Z"
   },
   "gocd-gocd": {
     "name": "gocd/gocd",
@@ -6754,9 +6753,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-05T18:29:35.028Z",
+    "lastChecked": "2026-12-07T02:40:44.691Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-05T18:29:35.028Z"
+    "lastVerified": "2026-12-07T02:40:44.691Z"
   },
   "hf-google-gemma-4-31b-it": {
     "name": "google/gemma-4-31B-it",
@@ -10366,9 +10365,9 @@
   "nometria-sitemap-generator": {
     "name": "sitemap-generator",
     "officialUrl": "https://github.com/nometria/sitemap-generator",
-    "lastChecked": "2026-12-02T22:26:13.476Z",
+    "lastChecked": "2026-12-07T02:40:47.188Z",
     "revisionIdentifier": "6d8cae81",
-    "lastVerified": "2026-12-02T22:26:13.476Z"
+    "lastVerified": "2026-12-07T02:40:47.188Z"
   },
   "realm-realm-kotlin": {
     "name": "realm-kotlin",

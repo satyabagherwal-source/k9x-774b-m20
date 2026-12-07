@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-RJJO",
-    "timestamp": "2026-12-05T01:08:18.228Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "23587211558ce7b7b54518d600af8f35d4ed4cdb974e3b18885f46672a1c1113",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-3GCX",
-    "timestamp": "2026-12-05T01:17:33.969Z",
-    "repository": "inclusionAI/LingSante-3.1-air-VL",
-    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-    "contentHash": "5db4f2e7f73fc292d158316ee51ca4f42e7511f7a849260a2954eddf46c67d99",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-3IKT",
     "timestamp": "2026-12-05T01:17:36.845Z",
     "repository": "Automattic/harper",
@@ -7492,6 +7462,36 @@
     "contentHash": "49556bf18d6b3b9b6c11cca6e39b630c4edfadc9e6721bb9e91b0b6ab43a0083",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-YIQN",
+    "timestamp": "2026-12-07T02:41:03.071Z",
+    "repository": "Mintplex-Labs/anything-llm",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "bddecebbdefc38b53bb495dd2c9140e2f80d10a404c83c572401abb4bd10e567",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-YJQ4",
+    "timestamp": "2026-12-07T02:41:04.348Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

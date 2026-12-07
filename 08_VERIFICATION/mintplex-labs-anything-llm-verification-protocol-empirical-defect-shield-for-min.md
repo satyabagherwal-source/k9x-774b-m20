@@ -4,22 +4,22 @@
 {
   "source_repository": "Mintplex-Labs/anything-llm",
   "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-  "source_version": "70a572f7",
+  "source_version": "e41240c4",
   "license": "MIT",
-  "timestamp": "2026-12-06T00:14:20.369Z",
+  "timestamp": "2026-12-07T02:41:03.503Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mintplex-labs-anything-llm",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `70a572f7`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T00:14:20.369Z`  
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `e41240c4`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T02:41:03.503Z`  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `70a572f7`)
+- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `e41240c4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:14:18.393Z  
+> **Harvest Timestamp**: 2026-12-07T02:41:01.123Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 68941 stars
+- **Stars / Engagement**: 68971 stars
 
 ---
 
@@ -1332,631 +1332,247 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d53c518` (2026-12-06)
-**Commit Message**: fix: never delete referenced files when a cleanup job's database read fails (#7406)
+### Incident Patch 1: `d9ef565c` (2026-12-06)
+**Commit Message**: fix: dedupe backfilled sources by chunk text, not document id (#7355)
 
-* fix: never delete generated files when the reference scan fails
+fillSourceWindow skipped history sources whose id was already seen.
+PGVector, Pinecone, Milvus, Astra and Chroma return the document
+metadata as each source, so every chunk of a document carries the
+parent document's id (or no id when the vectors came from the cache).
+One chunk of a document in the search results, or in a more recent
+chat, then blocked every other chunk of that document from the
+backfill. Dedupe on the chunk text instead, which is what goes into
+the context window.
 
-cleanup-generated-files and cleanup-generated-images delete every file
-on disk that no active chat or completed scheduled job run references.
-They collected those references through WorkspaceChats.where and
-ScheduledJobRun.where, which catch database errors and return []. A
-failed batch (e.g. "database is locked" during a large write) ended the
-scan early with a partial set, and the job then deleted generated
-files that chats still link to.
-
-- Add jobs/helpers/referenced-storage-files.js, used by both jobs. It
-  queries Prisma directly and lets errors propagate, so the job aborts
-  without deleting anything when the references can't be read in full.
-- Page with `id > last id` instead of OFFSET, select only the JSON
-  column, and skip rows that cannot hold a reference. On 200k chats the
-  old scan took 119 s and grows quadratically, past the 5 min job
-  timeout on large instances; the new one takes under 1 s.
-- validApiKey: a database error while looking up the key now answers
-  503 "try again" instead of 403 "No valid api key found"
-
-**File**: `server/__tests__/endpoints/api/mcpServers.test.js` (modified, +1/-1)
+**File**: `server/__tests__/utils/helpers/chat/index.test.js` (modified, +41/-0)
 ```diff
-@@ -26,7 +26,7 @@ jest.mock("../../../models/systemSettings", () => ({
- }));
- jest.mock("../../../models/apiKeys", () => ({
-   ApiKey: {
--    get: jest.fn(async ({ secret }) =>
-+    getBySecret: jest.fn(async (secret) =>
-       secret === "valid-key" ? { id: 1, secret } : null
-     ),
-   },
-```
-
-**File**: `server/jobs/cleanup-generated-files.js` (modified, +4/-104)
-```diff
-@@ -1,8 +1,8 @@
- const { log, conclude } = require("./helpers/index.js");
--const { WorkspaceChats } = require("../models/workspaceChats.js");
--const { ScheduledJobRun } = require("../models/scheduledJobRun.js");
-+const {
-+  referencedStorageFilenames,
-+} = require("./helpers/referenced-storage-files.js");
- const createFilesLib = require("../utils/agents/aibitat/plugins/create-files/lib.js");
--const { safeJsonParse } = require("../utils/http/index.js");
- 
- // Ignore files younger than this so a freshly generated file isn't deleted in
- // the window between writing it to disk and persisting its chat reference.
-@@ -19,7 +19,7 @@ const MIN_AGE_MS = 60 * 60 * 1000;
-     if (files.length === 0) return;
- 
-     const now = Date.now();
--    const activeFileRefs = await getActiveStorageFilenames();
-+    const activeFileRefs = await referencedStorageFilenames();
-     const filesToDelete = [];
-     for (const filename of files) {
-       const fullPath = path.join(storageDirectory, filename);
-@@ -63,103 +63,3 @@ const MIN_AGE_MS = 60 * 60 * 1000;
-     conclude();
-   }
- })();
--
--/**
-- * Retrieves all storage filenames referenced in active (include: true) workspace chats.
-- * Searches through the outputs array in chat responses.
-- * Uses pagination to avoid loading all chats into memory at once.
-- * @param {number} batchSize - Number of chats to process per batch (default: 50)
-- * @returns {Promise<Set<string>>}
-- */
--async function getActiveStorageFilenames(batchSize = 50) {
--  const [workspaceChats, scheduledJobRuns] = await Promise.all([
--    workspaceChatGeneratedFilenames(batchSize),
--    scheduledJobRunGeneratedFilenames(batchSize),
--  ]);
--
--  return new Set([...workspaceChats, ...scheduledJobRuns]);
--}
--
--async function workspaceChatGeneratedFilenames(batchSize = 50) {
--  const storageFilenames = new Set();
--  try {
--    let offset = 0;
--    let hasMore = true;
--
--    while (hasMore) {
--      const chats = await WorkspaceChats.where(
--        { include: true },
--        batchSize,
--        { id: "asc" },
--        offset
--      );
--
--      if (chats.length === 0) {
--        hasMore = false;
--        break;
--      }
--
--      for (const chat of chats) {
--        try {
--          const response = safeJsonParse(chat.response, { outputs: [] });
--          for (const output of response.outputs) {
--            if (!output || !output.payload || !output.payload.storageFilename)
--              continue;
--            storageFilenames.add(output.payload.storageFilename);
--          }
--        } catch {
--          continue;
--        }
--      }
--
--      offset += chats.length;
--      hasMore = chats.length === batchSize;
--    }
--  } catch (error) {
--    console.error("[workspaceChatGeneratedFilenames] Error:", error.message);
--  }
--
--  return storageFilenames;
--}
--
--async function scheduledJobRunGeneratedFilenames(batchSize = 50) {
--  const storageFilenames = new Set();
--  try {
--    let offset = 0;
--    let hasMore = true;
--
--    while (hasMore) {
--      const runs = await ScheduledJobRun.where(
--        { status: "completed" },
--        batchSize,
--        { id: "asc" },
--        {},
--        offset
--      );
--
--      if (runs.length === 0) {
--        hasMore = false;
--        break;
--      }
--
--      for (const run of runs) {
--        try {
--          const response = safeJsonParse(run.result, { outputs: [] });
--          for (const output of response.outputs) {
--            if (!output?.payload?.storageFilename) continue;
--            storageFilenames.add(output.payload.storageFilename);
--          }
--        } catch {
--          continue;
--        }
--      }
--
--      offset += runs.length;
--      hasMore = runs.length === batchSize;
--    }
--  } catch (error) {
--    console.error("[scheduledJobRunGeneratedFilenames] Error:", error.message);
--  }
--
--  return storageFilenames;
--}
-```
-
-**File**: `server/jobs/cleanup-generated-images.js` (modified, +8/-77)
-```diff
-@@ -1,13 +1,13 @@
- const fs = require("fs");
- const path = require("path");
- const { log, conclude } = require("./helpers/index.js");
--const { WorkspaceChats } = require("../models/workspaceChats.js");
--const { ScheduledJobRun } = require("../models/scheduledJobRun.js");
-+const {
-+  referencedStorageFilenames,
-+} = require("./helpers/referenced-storage-files.js");
- const {
-   generatedImagesPath,
-   GENERATED_IMAGE_FILENAME_PATTERN,
- } = require("../utils/files/index.js");
--const { safeJsonParse } = require("../utils/http/index.js");
- 
- // Ignore images younger than this so a freshly generated file isn't deleted in
- // the window between writing it to disk and persisting its chat reference.
-@@ -28,7 +28,11 @@ const MIN_AGE_MS = 60 * 60 * 1000;
-       );
-     if (candidates.length === 0) return;
- 
--    const referenced = await referencedImageFilenames();
-+    // Only rows containing `img-` can reference a generated image.
-+    const referenced = await referencedStorageFilenames({
-+      contains: "img-",
-+      accept: (name) => GENERATED_IMAGE_FILENAME_PATTERN.test(name),
-+    });
-     const orphans = candidates.filter((name) => !referenced.has(name));
-     if (orphans.length === 0) return;
- 
-@@ -50,76 +54,3 @@ const MIN_AGE_MS = 60 * 60 * 1000;
-     conclude();
-   }
- })();
--
--/**
-- * Collects every generated-image filename referenced by an active chat or
-- * completed scheduled job run.
-- * @returns {Promise<Set<string>>}
-- */
--async function referencedImageFilenames() {
--  const filenames = new Set();
--
--  for await (const chat of activeImageChats()) {
--    extractImageFilenames(chat.response, filenames);
--  }
--
--  for await (const run of completedImageRuns()) {
--    extractImageFilenames(run.result, filenames);
--  }
--
--  return filenames;
--}
--
--function extractImageFilenames(jsonString, into) {
--  const { outputs } = safeJsonParse(jsonString, { outputs: [] });
--  for (const output of outputs || []) {
--    const storageFilename = output?.payload?.storageFilename;
--    if (GENERATED_IMAGE_FILENAME_PATTERN.test(storageFilename))
--      into.add(storageFilename);
--  }
--}
--
--/**
-- * Yields active chats that reference a generated image, one batch at a time, so
-- * the full chat table is never held in memory. The `img-` filter narrows the
-- * scan to chats that can actually hold an image reference.
-- * @param {number} batchSize - chats fetched per query
-- * @returns {AsyncGenerator<object>}
-- */
--async function* activeImageChats(batchSize = 50) {
--  let offset = 0;
--  while (true) {
--    const chats = await WorkspaceChats.where(
--      { include: true, response: { contains: "img-" } },
--      batchSize,
--      { id: "asc" },
--      offset
--    );
--    if (chats.length === 0) return;
--    yield* chats;
--    if (chats.length < batchSize) return;
--    offset += chats.length;
--  }
--}
--
--/**
-- * Yields completed scheduled job runs that reference a generated image.
-- * @param {number} batchSize
-- * @returns {AsyncGenerator<object>}
-- */
--async function* completedImageRuns(batchSize = 50) {
--  let offset = 0;
--  while (true) {
--    const runs = await ScheduledJobRun.where(
--      { status: "completed", result: { contains: "img-" } },
--      batchSize,
--      { id: "asc" },
--      {},
--      offset
--    );
--    if (runs.length === 0) return;
--    yield* runs;
--    if (runs.length < batchSize) return;
--    offset += runs.length;
--  }
--}
-```
-
-**File**: `server/jobs/cleanup-orphan-documents.js` (modified, +14/-19)
-```diff
-@@ -2,7 +2,8 @@ const fs = require("fs");
- const path = require("path");
- const { default: slugify } = require("slugify");
- const { log, conclude } = require("./helpers/index.js");
--const { WorkspaceParsedFiles } = require("../models/workspaceParsedFiles.js");
-+const { scanById } = require("./helpers/referenced-storage-files.js");
-+const prisma = require("../utils/prisma");
- const { directUploadsPath } = require("../utils/files");
- const { safeJsonParse } = require("../utils/http/index.js");
- 
-@@ -47,24 +48,18 @@ async function batchDeleteFiles(filesToDelete, batchSize = 500) {
- (async () => {
-   try {
-     const filesToDelete = [];
--    const knownFiles = await WorkspaceParsedFiles.where({}, null, null, {
--      filename: true,
--      metadata: true,
--    }).then(
--      (files) =>
--        new Set(
--          files.map((file) => {
--            // Keep the file getContextFiles reads, since collector output names
--            // (e.g. MBOX "-msg-N" files) can differ from the record filename.
--            const metadata = safeJsonParse(file.metadata, {});
--            if (typeof metadata?.location === "string" && metadata.location)
--              return path.basename(metadata.location);
--
--            // Records without a location match the slugified direct-uploads name.
--            return slugify(file.filename);
--          })
--        )
--    );
-+    const knownFiles = new Set();
-+    for await (const file of scanById(prisma.workspace_parsed_files, {
-+      select: { filename: true, metadata: true },
-+    })) {
-+      // Keep the file getContextFiles reads, since collector output names
-+      // (e.g. MBOX "-msg-N" files) can differ from the record filename.
-+      const metadata = safeJsonParse(file.metadata, {});
-+      if (typeof metadata?.location === "string" && metadata.location)
-+        knownFiles.add(path.basename(metadata.location));
-+      // Records without a location match the slugified direct-uploads name.
-+      else knownFiles.add(slugify(file.filename));
-+    }
- 
-     if (!fs.existsSync(directUploadsPath))
-       return log("No direct uploads path found - exiting.");
-```
-
-**File**: `server/jobs/helpers/referenced-storage-files.js` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+const prisma = require("../../utils/prisma");
-+const { safeJsonParse } = require("../../utils/http");
-+
-+/**
-+ * Yields every row matching `where` in id order, one batch at a time, paging by
-+ * `id > last id`. Database errors are thrown, not swallowed: the cleanup jobs
-+ * delete every file they did not see referenced.
-+ * @param {object} delegate - a Prisma model delegate, e.g. prisma.workspace_chats
-+ * @param {{where: object, select: object, batchSize?: number}} options
-+ * @returns {AsyncGenerator<object>}
-+ */
-+async function* scanById(delegate, { where = {}, select, batchSize = 200 }) {
-+  let lastId = 0;
-+  while (true) {
-+    const rows = await delegate.findMany({
-+      where: { ...where, id: { gt: lastId } },
-+      select: { ...select, id: true },
-+      orderBy: { id: "asc" },
-+      take: batchSize,
-+    });
-+    yield* rows;
-+    if (rows.length < batchSize) return;
-+    lastId = rows[rows.length - 1].id;
-+  }
-+}
-+
-+/**
-+ * Collects the `outputs[].payload.storageFilename` values referenced by active
-+ * workspace chats and completed scheduled job runs. Throws if the database
-+ * cannot be read completely.
-+ * @param {object} [options]
-+ * @param {string} [options.contains] - only rows whose JSON contains this text are read. Must be text every matching reference contains.
-+ * @param {(filename: string) => boolean} [options.accept] - keep only filenames this returns true for
-+ * @param {number} [options.batchSize]
-+ * @returns {Promise<Set<string>>}
-+ */
-+async function referencedStorageFilenames({
-+  contains = "storageFilename",
-+  accept = () => true,
-+  batchSize,
-+} = {}) {
-+  const filenames = new Set();
-+  const collect = (json) => {
-+    const { outputs } = safeJsonParse(json, { outputs: [] }) || {};
-+    if (!Array.isArray(outputs)) return;
-+    for (const output of outputs) {
-+      const filename = output?.payload?.storageFilename;
-+      if (typeof filename === "string" && filename && accept(filename))
-+        filenames.add(filename);
-+    }
-+  };
-+
-+  for await (const chat of scanById(prisma.workspace_chats, {
-+    where: { include: true, response: { contains } },
-+    select: { response: true },
-+    batchSize,
-+  }))
-+    collect(chat.response);
-+
-+  for await (const run of scanById(prisma.scheduled_job_runs, {
-+    where: { status: "completed", result: { contains } },
-+    select: { result: true },
-+    batchSize,
-+  }))
-+    collect(run.result);
-+
-+  return filenames;
-+}
-+
-+module.exports = { scanById, referencedStorageFilenames };
-```
-
-**File**: `server/models/apiKeys.js` (modified, +11/-0)
-```diff
-@@ -38,6 +38,17 @@ const ApiKey = {
-     }
-   },
- 
-+  /**
-+   * Looks up an API key by its secret. Database errors are thrown so callers
-+   * can tell a missing key from a failed lookup.
-+   * @param {string} secret
-+   * @returns {Promise<object|null>} the api_keys row, or null if no key has this secret.
-+   */
-+  getBySecret: async function (secret) {
-+    if (typeof secret !== "string" || !secret) return null;
-+    return await prisma.api_keys.findFirst({ where: { secret } });
-+  },
-+
-   count: async function (clause = {}) {
-     try {
-       const count = await prisma.api_keys.count({ where: clause });
-```
-
-**File**: `server/utils/middleware/validApiKey.js` (modified, +12/-1)
-```diff
-@@ -14,7 +14,18 @@ async function validApiKey(request, response, next) {
-     return;
-   }
- 
--  if (!(await ApiKey.get({ secret: bearerKey }))) {
-+  let apiKey;
-+  try {
-+    apiKey = await ApiKey.getBySecret(bearerKey);
-+  } catch (error) {
-+    console.error("Could not validate API key:", error.message);
-+    response.set("Retry-After", "5").status(503).json({
-+      error: "Could not validate the API key right now. Please try again.",
-+    });
-+    return;
-+  }
-+
-+  if (!apiKey) {
-     response.status(403).json({
-       error: "No valid api key found.",
+@@ -176,6 +176,47 @@ describe("fillSourceWindow", () => {
+       expect(sources.map((s) => s.id)).toEqual(["repeat", "recent", "deep"]);
      });
+ 
++    // PGVector, Pinecone, Milvus, Astra and Chroma return the document metadata as
++    // each source, so every chunk of a document carries that document's `id`.
++    it("backfills other chunks of a document whose sources share the document id", () => {
++      const chunk = (n) => makeSource("doc-1", { text: `doc-1 chunk ${n}` });
++      const { contextTexts } = fillSourceWindow({
++        nDocs: 4,
++        searchResults: [chunk(1)],
++        history: [
++          chatWithSources([chunk(4)]),
++          chatWithSources([chunk(1), chunk(2), chunk(3)]),
++        ],
++      });
++      expect(contextTexts).toEqual([
++        "doc-1 chunk 1",
++        "doc-1 chunk 2",
++        "doc-1 chunk 3",
++        "doc-1 chunk 4",
++      ]);
++    });
++
++    it("backfills chunks whose sources have no id", () => {
++      const chunk = (n) => ({ score: 0.5, text: `chunk ${n}` });
++      const { contextTexts } = fillSourceWindow({
++        nDocs: 3,
++        searchResults: [chunk(1)],
++        history: [chatWithSources([chunk(3)]), chatWithSources([chunk(2)])],
++      });
++      expect(contextTexts).toEqual(["chunk 1", "chunk 2", "chunk 3"]);
++    });
++
++    it("adds a chunk repeated within one chat only once", () => {
++      const { sources } = fillSourceWindow({
++        nDocs: 3,
++        searchResults: [],
++        history: [
++          chatWithSources([makeSource("a"), makeSource("a"), makeSource("b")]),
++        ],
++      });
++      expect(sources.map((s) => s.id)).toEqual(["a", "b"]);
++    });
++
+     it("excludes sources from currently pinned documents (filterIdentifiers)", () => {
+       const pinned = makeSource("pinned", {
+         title: "pinned.txt",
 ```
 
----
-
-### Incident Patch 2: `d0986b40` (2026-12-05)
-**Commit Message**: fix: run local Whisper transcription in a short-lived child process (#7417)
-
-* fix: run local Whisper transcription in a short-lived child process
-
-Local Whisper is the default transcription provider. Transcribing in the
-collector process left the collector holding about 2.5 GB after a single
-short clip (whisper-small: roughly 0.9-1.2 GB to load the model, the rest
-from inference), for as long as the collector ran. onnxruntime-node 1.14
-does not free a loaded model (the server's native embedder keeps one
-pipeline per model for that reason), and processFile() loaded a fresh
-pipeline for every file.
-
-processFile() now forks localWhisperWorker.js, which converts and
-transcribes the file with the existing code (now LocalWhisper.transcribe)
-and exits, so the OS gets all of that memory back. Also:
-
-- If the transcription runs out of memory, only the child is killed;
-  the collector reports an error for that file and keeps running.
-- Transcriptions run one at a time, since each one loads the whole
-  model and parallel runs multiply the peak.
-
-Measured on Windows with the same ~12 s speech clip transcribed three
-times in a row (ffmpeg conversion replaced by the prepared 16 kHz WAV,
-as ffmp
-
-**File**: `collector/utils/WhisperProviders/localWhisper.js` (modified, +71/-1)
+**File**: `server/utils/helpers/chat/index.js` (modified, +7/-4)
 ```diff
-@@ -1,12 +1,22 @@
- const fs = require("fs");
- const path = require("path");
-+const { fork } = require("child_process");
- const { v4 } = require("uuid");
- const defaultWhisper = "Xenova/whisper-small"; // Model Card: https://huggingface.co/Xenova/whisper-small
- const fileSize = {
-   "Xenova/whisper-small": "250mb",
-   "Xenova/whisper-large": "1.56GB",
- };
+@@ -462,7 +462,10 @@ function fillSourceWindow({
+   log(
+     `Need to backfill ${nDocs - searchResults.length} chunks to fill in the source window for RAG!`
+   );
+-  const seenChunks = new Set(searchResults.map((source) => source.id));
++  // Dedupe on the chunk text rather than `id`: several vector DB providers spread the
++  // document metadata into each source, so their `id` is the parent document's id
++  // (or missing) and would mark every other chunk of that document as already seen.
++  const seenChunks = new Set(searchResults.map((source) => source.text));
  
-+const WORKER_PATH = path.resolve(__dirname, "localWhisperWorker.js");
-+
-+/**
-+ * Transcriptions run one at a time: each one loads the whole model, so running
-+ * several at once multiplies the peak memory.
-+ * @type {Promise<unknown>}
-+ */
-+let transcriptionQueue = Promise.resolve();
-+
- class LocalWhisper {
-   constructor({ options }) {
-     this.model = options?.WhisperModelPref ?? defaultWhisper;
-@@ -159,7 +169,67 @@ class LocalWhisper {
+   // We need to reverse again because we need to iterate from bottom of array (most recent chats)
+   // Looking at this function by itself you may think that this loop could be extreme for long history chats,
+@@ -484,15 +487,15 @@ function fillSourceWindow({
+       return (
+         filterIdentifiers.includes(sourceIdentifier(source)) == false && // source cannot be in current pins
+         source.hasOwnProperty("score") && // source cannot have come from a pinned document that was previously pinned
+-        source.hasOwnProperty("text") && // source has a valid text property we can use
+-        seenChunks.has(source.id) == false // is unique
++        source.hasOwnProperty("text") // source has a valid text property we can use
+       );
+     });
+ 
+     for (const validSource of validSources) {
+       if (sources.length >= nDocs) break;
++      if (seenChunks.has(validSource.text)) continue; // is unique
+       sources.push(validSource);
+-      seenChunks.add(validSource.id);
++      seenChunks.add(validSource.text);
      }
    }
  
--  async processFile(fullFilePath, filename) {
-+  /**
-+   * Transcribes the file in a short-lived child process. onnxruntime-node does
-+   * not free a loaded model, so the child's exit is what returns the model's
-+   * memory to the OS, and running out of memory only kills the child.
-+   * @param {string} fullFilePath
-+   * @param {string} filename
-+   * @returns {Promise<{content: string|null, error: string|null}>}
-+   */
-+  processFile(fullFilePath, filename) {
-+    const run = () => this.#transcribeInChildProcess(fullFilePath, filename);
-+    const result = transcriptionQueue.then(run, run);
-+    transcriptionQueue = result.catch(() => {});
-+    return result;
-+  }
-+
-+  #transcribeInChildProcess(fullFilePath, filename) {
-+    return new Promise((resolve) => {
-+      let result = null;
-+      let settled = false;
-+      const settle = (value) => {
-+        if (settled) return;
-+        settled = true;
-+        resolve(value);
-+      };
-+
-+      const child = fork(WORKER_PATH);
-+      child.on("message", (message) => (result = message));
-+      child.on("error", (error) => {
-+        this.#log(`Transcription process failed: ${error.message}`);
-+        settle({ content: null, error: error.message });
-+      });
-+      child.on("exit", (code, signal) => {
-+        if (result) return settle(result);
-+        const reason = signal ? `signal ${signal}` : `code ${code}`;
-+        this.#log(`Transcription process exited without a result (${reason}).`);
-+        settle({
-+          content: null,
-+          error: `The local Whisper transcription process exited unexpectedly (${reason}). It may have run out of memory.`,
-+        });
-+      });
-+      try {
-+        child.send({
-+          fullFilePath,
-+          filename,
-+          options: { WhisperModelPref: this.model },
-+        });
-+      } catch (error) {
-+        child.kill();
-+        settle({ content: null, error: error.message });
-+      }
-+    });
-+  }
-+
-+  /**
-+   * Transcribes the file in the current process. Called by
-+   * localWhisperWorker.js; use processFile() everywhere else.
-+   * @param {string} fullFilePath
-+   * @param {string} filename
-+   * @returns {Promise<{content: string|null, error: string|null}>}
-+   */
-+  async transcribe(fullFilePath, filename) {
-     try {
-       const audioDataPromise = new Promise((resolve) =>
-         this.#convertToWavAudioData(fullFilePath).then((audioData) =>
-```
-
-**File**: `collector/utils/WhisperProviders/localWhisperWorker.js` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+// Child process for LocalWhisper.processFile(): runs one transcription and exits.
-+require("../logger")();
-+
-+process.once("message", async ({ fullFilePath, filename, options }) => {
-+  let result;
-+  try {
-+    const { LocalWhisper } = require("./localWhisper");
-+    result = await new LocalWhisper({ options }).transcribe(
-+      fullFilePath,
-+      filename
-+    );
-+  } catch (error) {
-+    result = { content: null, error: error.message };
-+  }
-+  process.send(result, () => process.exit(0));
-+});
 ```
 
 ---
 
-### Incident Patch 3: `02a59301` (2026-12-05)
-**Commit Message**: fix: keep the original send time on chats copied by a thread fork (#7441)
+### Incident Patch 2: `82f6eab2` (2026-12-06)
+**Commit Message**: fix: resolve active Telegram thread and guard null workspace in /telegram/config (#7382)
 
-* fix: keep the original send time on chats copied by a thread fork
+* fix: resolve active Telegram thread and guard null workspace in /telegram/config
 
-* remove comment and narrow test
+* trim tests
+
+* trim comment
 
 ---------
 
+Co-authored-by: shatfield4 <[REDACTED_EMAIL]>
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `server/endpoints/workspaces.js` (modified, +1/-0)
+**File**: `server/endpoints/telegram.js` (modified, +11/-8)
 ```diff
-@@ -786,6 +786,7 @@ function workspaceEndpoints(app) {
-             response: JSON.stringify(chatResponse),
-             user_id: user?.id,
-             thread_id: newThread.id,
-+            createdAt: chat.createdAt,
-           };
-         });
-         await WorkspaceChats.bulkCreate(chatsData);
+@@ -36,19 +36,22 @@ function telegramEndpoints(app) {
+           null;
+         const threadSlug = activeUser?.active_thread || null;
+ 
+-        let thread = null;
+-        let workspace = await Workspace.get({ slug: workspaceSlug });
++        let workspace = workspaceSlug
++          ? await Workspace.get({ slug: workspaceSlug })
++          : null;
+         if (!workspace) {
+           const available = await Workspace.where({}, 1);
+           if (available.length) workspace = available[0];
+         }
+ 
+-        if (!threadSlug) {
+-          const availableThreads = await WorkspaceThread.where({
+-            workspace_id: workspace.id,
+-          });
+-          if (availableThreads.length) thread = availableThreads[0];
+-        }
++        // A null active_thread is the workspace's Default thread.
++        const thread =
++          threadSlug && workspace
++            ? await WorkspaceThread.get({
++                slug: threadSlug,
++                workspace_id: workspace.id,
++              })
++            : null;
+ 
+         return response.status(200).json({
+           config: {
+```
+
+---
+
+### Incident Patch 3: `8def8b00` (2026-12-06)
+**Commit Message**: fix: reset vector stores when the embedder output dimensions change (#7374)
+
+* fix: reset vector stores when the embedder output dimensions change
+
+Changing the Gemini or LocalAI output dimensions left every workspace and
+the vector cache at the old size, so chats failed with "No vector column
+found to match with the query vector dimension" and re-embedded documents
+kept the old dimensions from the cache. Treat a change of the effective
+dimensions like a change of embedder model, and show the reset warning
+before saving.
+
+* trim tests
+
+---------
+
+Co-authored-by: shatfield4 <[REDACTED_EMAIL]>
+
+**File**: `frontend/src/pages/GeneralSettings/EmbeddingPreference/index.jsx` (modified, +13/-1)
+```diff
+@@ -174,11 +174,23 @@ export default function GeneralEmbeddingPreference() {
+     return false;
+   }
+ 
++  // Blank, zero or invalid dimensions all mean the model default.
++  function embedderDimensionsChanged(formEl) {
++    const newDimensions = new FormData(formEl).get("EmbeddingOutputDimensions");
++    if (newDimensions === null) return false;
++    const dimensions = (value) => (Number(value) > 0 ? parseInt(value) : null);
++    return (
++      dimensions(settings?.EmbeddingOutputDimensions) !==
++      dimensions(newDimensions)
++    );
++  }
++
+   const handleSubmit = async (e) => {
+     e.preventDefault();
+     if (
+       (selectedEmbedder !== settings?.EmbeddingEngine ||
+-        embedderModelChanged(e.target)) &&
++        embedderModelChanged(e.target) ||
++        embedderDimensionsChanged(e.target)) &&
+       hasChanges &&
+       (hasEmbeddings || hasCachedEmbeddings)
+     ) {
+```
+
+**File**: `server/utils/helpers/updateENV.js` (modified, +17/-0)
+```diff
+@@ -279,6 +279,7 @@ const KEY_MAPPING = {
+   EmbeddingOutputDimensions: {
+     envKey: "EMBEDDING_OUTPUT_DIMENSIONS",
+     checks: [],
++    postUpdate: [handleEmbeddingDimensionsReset],
+   },
+   OllamaEmbeddingBatchSize: {
+     envKey: "OLLAMA_EMBEDDING_BATCH_SIZE",
+@@ -1446,6 +1447,22 @@ async function handleVectorStoreReset(key, prevValue, nextValue) {
+   return false;
+ }
+ 
++/**
++ * Resets the vector stores when the embedder output dimensions change, since
++ * existing vectors and the vector cache keep the old dimensions.
++ * Blank, zero or invalid values all mean the model default (see the Gemini and
++ * LocalAI embedders), so switching between them is not a change.
++ */
++async function handleEmbeddingDimensionsReset(key, prevValue, nextValue) {
++  const dimensions = (value) =>
++    !!value && !isNaN(value) && value > 0 ? parseInt(value) : null;
++  if (dimensions(prevValue) === dimensions(nextValue)) return false;
++  console.log(
++    `${key} changed from ${prevValue} to ${nextValue} - resetting ${process.env.VECTOR_DB} namespaces`
++  );
++  return await resetAllVectorStores({ vectorDbKey: process.env.VECTOR_DB });
++}
++
+ /**
+  * Downloads the embedding model in background if the user has selected a different model
+  * - Only supported for the native embedder
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7450** (closed): feat: add UncensoredLabs LLM provider (@xenxenxen00)
+- **PR #7449** (2026-12-06): fix: restrict embed chat export to admins in multi-user mode (@2422725977)
 - **PR #7448** (2026-12-05): fix: keep leading-zero codes as text and reject impossible dates in created Excel files (@timothycarambat)
 - **PR #7446** (2026-12-05): fix: lower default request body limit below V8 max string length (@timothycarambat)
 - **PR #7443** (2026-12-05): fix: highlight a flow variable path such as ${data.user.name} as valid (@Fahmid-Arman)
 - **PR #7441** (2026-12-05): fix: keep the original send time on chats copied by a thread fork (@Fahmid-Arman)
-- **PR #7439** (2026-12-05): fix: pass a custom skill's input.default to the skill until a value is saved (@Fahmid-Arman)
-- **PR #7437** (2026-12-05): fix: return base64 embeddings when the OpenAI-compatible endpoint is asked for them (@Fahmid-Arman)
 
 ---
 
@@ -1976,31 +1592,62 @@ Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. never delete referenced files when a cleanup job's database read fails
+## X. dedupe backfilled sources by chunk text, not document id
 
 **RULE**:
-When implementing operations in `server/__tests__/endpoints/api/mcpServers.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/__tests__/utils/helpers/chat/index.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d53c518`: never delete referenced files when a cleanup job's database read fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9ef565c`: dedupe backfilled sources by chunk text, not document id. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/endpoints/api/mcpServers.test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/helpers/chat/index.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    getBySecret: jest.fn(async (secret) =>
+    // PGVector, Pinecone, Milvus, Astra and Chroma return the document metadata as
+    // each source, so every chunk of a document carries that document's `id`.
+    it("backfills other chunks of a document whose sources share the document id", () => {
+      const chunk = (n) => makeSource("doc-1", { text: `doc-1 chunk ${n}` });
+      const { contextTexts } = fillSourceWindow({
+        nDocs: 4,
+        searchResults: [chunk(1)],
+        history: [
+          chatWithSources([chunk(4)]),
+          chatWithSources([chunk(1), chunk(2), chunk(3)]),
+        ],
+      });
+      expect(contextTexts).toEqual([
+        "doc-1 chunk 1",
+        "doc-1 chunk 2",
+        "doc-1 chunk 3",
+        "doc-1 chunk 4",
+      ]);
+    });
+
+    it("backfills chunks whose sources have no id", () => {
+      const chunk = (n) => ({ score: 0.5, text: `chunk ${n}` });
+      const { contextTexts } = fillSourceWindow({
+        nDocs: 3,
+        searchResults: [chunk(1)],
+        history: [chatWithSources([chunk(3)]), chatWithSources([chunk(2)])],
+      });
+      expect(contextTexts).toEqual(["chunk 1", "chunk 2", "chunk 3"]);
+    });
+
+    it("adds a chunk repeated within one chat only once", () => {
+      cons
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    get: jest.fn(async ({ secret }) =>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d53c518` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9ef565c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

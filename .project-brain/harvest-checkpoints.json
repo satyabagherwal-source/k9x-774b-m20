@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T02:29:23.408Z",
+  "last_updated": "2026-12-07T02:41:04.453Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
-      "verified_at": "2026-12-06T20:53:07.055Z",
+      "content_hash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
+      "verified_at": "2026-12-07T02:41:04.452Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T20:53:07.055Z"
+      "last_updated": "2026-12-07T02:41:04.452Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "de9022b4798994bf6422f4a6a772058efbda5deb9bbf82005b844f969f0aba99",
-      "verified_at": "2026-12-06T00:14:20.037Z",
+      "content_hash": "bddecebbdefc38b53bb495dd2c9140e2f80d10a404c83c572401abb4bd10e567",
+      "verified_at": "2026-12-07T02:41:03.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:14:20.037Z"
+      "last_updated": "2026-12-07T02:41:03.087Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T02:29:30.232Z",
+  "last_updated": "2026-12-07T02:41:13.347Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-JN6E",
+      "id": "CD-YQNW",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JN6E-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YQNW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -116488,6 +116488,55 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DB032E-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-YNR7",
+      "directive_title": "dedupe backfilled sources by chunk text, not document id",
+      "source_repo": "mintplex-labs-anything-llm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YNR7-dedupe-backfilled-sources-by-chunk-text-not-document-id.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YPFG",
+      "directive_title": "NUC 195 Indexed Repeat Loops",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YPFG-nuc-195-indexed-repeat-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A9EB9B",
+      "directive_title": "dedupe backfilled sources by chunk text, not document id",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mintplex-labs-anything-llm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A9EB9B-dedupe-backfilled-sources-by-chunk-text-.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-255098",
+      "directive_title": "NUC 195 Indexed Repeat Loops",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-255098-nuc-195-indexed-repeat-loops.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-B0D9C4",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B0D9C4-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-07"
     }
   ]

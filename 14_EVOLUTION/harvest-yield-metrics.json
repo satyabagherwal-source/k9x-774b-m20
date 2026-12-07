@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T02:29:23.405Z",
-  "total_cycles_completed": 15866,
-  "total_learnings_persisted": 15866,
-  "total_rules_promoted": 13738,
+  "last_updated": "2026-12-07T02:41:04.445Z",
+  "total_cycles_completed": 15868,
+  "total_learnings_persisted": 15868,
+  "total_rules_promoted": 13739,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:00:47.000Z",
-      "repository": "BAAI/bge-large-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T02:00:55.562Z",
-      "repository": "electron/electron",
-      "learningId": "learn-github-electron-electron",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T02:11:17.850Z",
       "repository": "zai-org/GLM-5.3",
@@ -1403,6 +1389,20 @@
       "repository": "apache/shardingsphere",
       "learningId": "learn-github-apache-shardingsphere",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T02:41:03.084Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T02:41:04.445Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

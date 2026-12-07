@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T18:52:09.919Z",
+  "timestamp": "2026-12-07T02:41:09.392Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mintplex-labs-anything-llm-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mintplex-labs-anything-llm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T18:52:09.919Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T02:41:09.392Z`  
 > **Learning ID**: `LEARN-EVO-mintplex-labs-anything-llm-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mintplex-labs-anything-llm-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `b0144700`  
+> **Source Version**: `e41240c4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T18:52:02.440Z  
+> **Timestamp**: 2026-12-07T02:41:01.285Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T18:52:02.435Z  
+> **Harvest Timestamp**: 2026-12-07T02:41:01.123Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 68603 stars
+- **Stars / Engagement**: 68971 stars
 
 ---
 
@@ -875,12 +875,22 @@ module.exports = { FFMPEGWrapper };
 ```
 const fs = require("fs");
 const path = require("path");
+const { fork } = require("child_process");
 const { v4 } = require("uuid");
 const defaultWhisper = "Xenova/whisper-small"; // Model Card: https://huggingface.co/Xenova/whisper-small
 const fileSize = {
   "Xenova/whisper-small": "250mb",
   "Xenova/whisper-large": "1.56GB",
 };
+
+const WORKER_PATH = path.resolve(__dirname, "localWhisperWorker.js");
+
+/**
+ * Transcriptions run one at a time: each one loads the whole model, so running
+ * several at once multiplies the peak memory.
+ * @type {Promise<unknown>}
+ */
+let transcriptionQueue = Promise.resolve();
 
 class LocalWhisper {
   constructor({ options }) {
@@ -1034,7 +1044,67 @@ class LocalWhisper {
     }
   }
 
-  async processFile(fullFilePath, filename) {
+  /**
+   * Transcribes the file in a short-lived child process. onnxruntime-node does
+   * not free a loaded model, so the child's exit is what returns the model's
+   * memory to the OS, and running out of memory only kills the child.
+   * @param {string} fullFilePath
+   * @param {string} filename
+   * @returns {Promise<{content: string|null, error: string|null}>}
+   */
+  processFile(fullFilePath, filename) {
+    const run = () => this.#transcribeInChildProcess(fullFilePath, filename);
+    const result = transcriptionQueue.then(run, run);
+    transcriptionQueue = result.catch(() => {});
+    return result;
+  }
+
+  #transcribeInChildProcess(fullFilePath, filename) {
+    return new Promise((resolve) => {
+      let result = null;
+      let settled = false;
+      const settle = (value) => {
+        if (settled) return;
+        settled = true;
+        resolve(value);
+      };
+
+      const child = fork(WORKER_PATH);
+      child.on("message", (message) => (result = message));
+      child.on("error", (error) => {
+        this.#log(`Transcription process failed: ${error.message}`);
+        settle({ content: null, error: error.message });
+      });
+      child.on("exit", (code, signal) => {
+        if (result) return settle(result);
+        const reason = signal ? `signal ${signal}` : `code ${code}`;
+        this.#log(`Transcription process exited without a result (${reason}).`);
+        settle({
+          content: null,
+          error: `The local Whisper transcription process exited unexpectedly (${reason}). It may have run out of memory.`,
+        });
+      });
+      try {
+        child.send({
+          fullFilePath,
+          filename,
+          options: { WhisperModelPref: this.model },
+        });
+      } catch (error) {
+        child.kill();
+        settle({ content: null, error: error.message });
+      }
+    });
+  }
+
+  /**
+   * Transcribes the file in the current process. Called by
+   * localWhisperWorker.js; use processFile() everywhere else.
+   * @param {string} fullFilePath
+   * @param {string} filename
+   * @returns {Promise<{content: string|null, error: string|null}>}
+   */
+  async transcribe(fullFilePath, filename) {
     try {
       const audioDataPromise = new Promise((resolve) =>
         this.#convertToWavAudioData(fullFilePath).then((audioData) =>
@@ -1070,6 +1140,27 @@ class LocalWhisper {
 module.exports = {
   LocalWhisper,
 };
+
+```
+
+### Core Architecture Module: `collector/utils/WhisperProviders/localWhisperWorker.js`
+```
+// Child process for LocalWhisper.processFile(): runs one transcription and exits.
+require("../logger")();
+
+process.once("message", async ({ fullFilePath, filename, options }) => {
+  let result;
+  try {
+    const { LocalWhisper } = require("./localWhisper");
+    result = await new LocalWhisper({ options }).transcribe(
+      fullFilePath,
+      filename
+    );
+  } catch (error) {
+    result = { content: null, error: error.message };
+  }
+  process.send(result, () => process.exit(0));
+});
 
 ```
 
@@ -1231,101 +1322,6 @@ module.exports = {
 
 ```
 
-### Core Architecture Module: `collector/utils/downloadURIToFile/index.js`
-```
-const { WATCH_DIRECTORY, ACCEPTED_MIMES } = require("../constants");
-const fs = require("fs");
-const path = require("path");
-const { pipeline } = require("stream/promises");
-const { validURL } = require("../url");
-const { default: slugify } = require("slugify");
-
-// Add a custom slugify extension for slashing to handle URLs with paths.
-slugify.extend({ "/": "-" });
-
-/**
- * Maps a MIME type to the preferred file extension using ACCEPTED_MIMES.
- * Returns null if the MIME type is not recognized or if there are no possible extensions.
- * @param {string} mimeType - The MIME type to resolve (e.g., "application/pdf")
- * @returns {string|null} - The file extension (e.g., ".pdf") or null
- */
-function mimeToExtension(mimeType) {
-  if (!mimeType || !ACCEPTED_MIMES.hasOwnProperty(mimeType)) return null;
-  const possibleExtensions = ACCEPTED_MIMES[mimeType] ?? [];
-  if (possibleExtensions.length === 0) return null;
-  return possibleExtensions[0];
-}
-
-/**
- * Download a file to the hotdir
- * @param {string} url - The URL of the file to download
- * @param {number} maxTimeout - The maximum timeout in milliseconds
- * @returns {Promise<{success: boolean, fileLocation: string|null, reason: string|null}>} - The path to the downloaded file
- */
-async function downloadURIToFile(url, maxTimeout = 10_000) {
-  if (!url || typeof url !== "string" || !validURL(url))
-    return { success: false, reason: "Not a valid URL.", fileLocation: null };
-
-  try {
-    const abortController = new AbortController();
-    const timeout = setTimeout(() => {
-      abortController.abort();
-      console.error(
-        `Timeout ${maxTimeout}ms reached while downloading file for URL:`,
-        url.toString()
-      );
-    }, maxTimeout);
-
-    const res = await fetch(url, { signal: abortController.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-        return res;
-      })
-      .finally(() => clearTimeout(timeout));
-
-    const urlObj = new URL(url);
-    const sluggedPath = slugify(urlObj.pathname, { lower: true });
-    let filename = `${urlObj.hostname}-${sluggedPath}`;
-
-    const existingExt = path.extname(filename).toLowerCase();
-    const { SUPPORTED_FILETYPE_CONVERTERS } = require("../constants");
-
-    // If the filename does not already have a supported file extension,
-    // try to infer one from the response Content-Type header.
-    // This handles URLs like https://arxiv.org/pdf/2307.10265 where the
-    // path has no explicit extension but the server responds with
-    // Content-Type: application/pdf.
-    if (!SUPPORTED_FILETYPE_CONVERTERS.hasOwnProperty(existingExt)) {
-      const { parseContentType } = require("../../processLink/helpers");
-      const contentType = parseContentType(res.headers.get("Content-Type"));
-      const inferredExt = mimeToExtension(contentType);
-      if (inferredExt) {
-        console.log(
-          `[Collector] URL path has no recognized extension. Inferred ${inferredExt} from Content-Type: ${contentType}`
-        );
-        filename += inferredExt;
-      }
-    }
-
-    const localFilePath = path.join(WATCH_DIRECTORY, filename);
-    const writeStream = fs.createWriteStream(localFilePath);
-    await pipeline(res.body, writeStream);
-
-    console.log(`[SUCCESS]: File ${localFilePath} downloaded to hotdir.`);
-    return { success: true, fileLocation: localFilePath, reason: null };
-  } catch (error) {
-    console.error(`Error writing to hotdir: ${error} for URL: ${url}`);
-    return { success: false, reason: error.message, fileLocation: null };
-  }
-}
-
-module.exports = {
-  downloadURIToFile,
-  mimeToExtension,
-};
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1353,174 +1349,247 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0144700` (2026-11-24)
-**Commit Message**: fix: preserve quoted paragraphs in Word exports (#7337)
+### Incident Patch 1: `d9ef565c` (2026-12-06)
+**Commit Message**: fix: dedupe backfilled sources by chunk text, not document id (#7355)
 
-* fix: preserve quoted paragraphs in Word exports
+fillSourceWindow skipped history sources whose id was already seen.
+PGVector, Pinecone, Milvus, Astra and Chroma return the document
+metadata as each source, so every chunk of a document carries the
+parent document's id (or no id when the vectors came from the cache).
+One chunk of a document in the search results, or in a more recent
+chat, then blocked every other chunk of that document from the
+backfill. Dedupe on the chunk text instead, which is what goes into
+the context window.
 
-* chore: drop narrow docx test, document quoteParagraphs
-
----------
-
-Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/utils/agents/aibitat/plugins/create-files/docx/utils.js` (modified, +50/-16)
+**File**: `server/__tests__/utils/helpers/chat/index.test.js` (modified, +41/-0)
 ```diff
-@@ -549,22 +549,29 @@ async function htmlToDocxElements(html, libs, log, theme = null) {
-         elements.push(await processTable(child, docx, log, colors));
-         elements.push(new Paragraph({ children: [] }));
-       } else if (tagName === "blockquote") {
--        const inlineChildren = await processInlineElements(
--          child,
--          docx,
--          { italics: true, color: "666666" },
--          log
--        );
--        elements.push(
--          new Paragraph({
--            children: inlineChildren,
--            indent: { left: 720 },
--            border: {
--              left: { style: "single", size: 24, color: colors.accent },
--            },
--            spacing: { before: 200, after: 200 },
--          })
--        );
-+        for (const block of quoteParagraphs(child)) {
-+          const inlineChildren = await processInlineElements(
-+            block,
-+            docx,
-+            { italics: true, color: "666666" },
-+            log
-+          );
-+          if (
-+            block.nodeType === block.DOCUMENT_FRAGMENT_NODE &&
-+            !inlineChildren.length
-+          )
-+            continue;
-+          elements.push(
-+            new Paragraph({
-+              children: inlineChildren,
-+              indent: { left: 720 },
-+              border: {
-+                left: { style: "single", size: 24, color: colors.accent },
-+              },
-+              spacing: { before: 200, after: 200 },
-+            })
-+          );
-+        }
-       } else if (tagName === "pre") {
-         const codeElement = child.querySelector("code");
-         const codeText = codeElement
-@@ -642,6 +649,33 @@ async function htmlToDocxElements(html, libs, log, theme = null) {
-   return elements;
- }
+@@ -176,6 +176,47 @@ describe("fillSourceWindow", () => {
+       expect(sources.map((s) => s.id)).toEqual(["repeat", "recent", "deep"]);
+     });
  
-+/**
-+ * Splits a blockquote into the nodes that should each become one quoted Word paragraph:
-+ * every direct <p>, plus a fragment for any loose content between them.
-+ * A blockquote with no direct <p> is yielded whole.
-+ * @param {Element} quote - The blockquote DOM element
-+ * @returns {Generator<Element|DocumentFragment>}
-+ */
-+function* quoteParagraphs(quote) {
-+  if (!Array.from(quote.children).some((node) => node.tagName === "P")) {
-+    yield quote;
-+    return;
-+  }
-+  let inline = quote.ownerDocument.createDocumentFragment();
-+  const hasContent = () =>
-+    inline.textContent.trim() || inline.querySelector("br, img");
-+  for (const node of Array.from(quote.childNodes)) {
-+    if (node.nodeName === "P") {
-+      if (hasContent()) yield inline;
-+      yield node;
-+      inline = quote.ownerDocument.createDocumentFragment();
-+    } else {
-+      inline.append(node);
-+    }
-+  }
-+  if (hasContent()) yield inline;
-+}
++    // PGVector, Pinecone, Milvus, Astra and Chroma return the document metadata as
++    // each source, so every chunk of a document carries that document's `id`.
++    it("backfills other chunks of a document whose sources share the document id", () => {
++      const chunk = (n) => makeSource("doc-1", { text: `doc-1 chunk ${n}` });
++      const { contextTexts } = fillSourceWindow({
++        nDocs: 4,
++        searchResults: [chunk(1)],
++        history: [
++          chatWithSources([chunk(4)]),
++          chatWithSources([chunk(1), chunk(2), chunk(3)]),
++        ],
++      });
++      expect(contextTexts).toEqual([
++        "doc-1 chunk 1",
++        "doc-1 chunk 2",
++        "doc-1 chunk 3",
++        "doc-1 chunk 4",
++      ]);
++    });
 +
- /**
-  * Creates a cover/title page section with colored background and centered title block.
-  * @param {Object} docx - The docx library
++    it("backfills chunks whose sources have no id", () => {
++      const chunk = (n) => ({ score: 0.5, text: `chunk ${n}` });
++      const { contextTexts } = fillSourceWindow({
++        nDocs: 3,
++        searchResults: [chunk(1)],
++        history: [chatWithSources([chunk(3)]), chatWithSources([chunk(2)])],
++      });
++      expect(contextTexts).toEqual(["chunk 1", "chunk 2", "chunk 3"]);
++    });
++
++    it("adds a chunk repeated within one chat only once", () => {
++      const { sources } = fillSourceWindow({
++        nDocs: 3,
++        searchResults: [],
++        history: [
++          chatWithSources([makeSource("a"), makeSource("a"), makeSource("b")]),
++        ],
++      });
++      expect(sources.map((s) => s.id)).toEqual(["a", "b"]);
++    });
++
+     it("excludes sources from currently pinned documents (filterIdentifiers)", () => {
+       const pinned = makeSource("pinned", {
+         title: "pinned.txt",
+```
+
+**File**: `server/utils/helpers/chat/index.js` (modified, +7/-4)
+```diff
+@@ -462,7 +462,10 @@ function fillSourceWindow({
+   log(
+     `Need to backfill ${nDocs - searchResults.length} chunks to fill in the source window for RAG!`
+   );
+-  const seenChunks = new Set(searchResults.map((source) => source.id));
++  // Dedupe on the chunk text rather than `id`: several vector DB providers spread the
++  // document metadata into each source, so their `id` is the parent document's id
++  // (or missing) and would mark every other chunk of that document as already seen.
++  const seenChunks = new Set(searchResults.map((source) => source.text));
+ 
+   // We need to reverse again because we need to iterate from bottom of array (most recent chats)
+   // Looking at this function by itself you may think that this loop could be extreme for long history chats,
+@@ -484,15 +487,15 @@ function fillSourceWindow({
+       return (
+         filterIdentifiers.includes(sourceIdentifier(source)) == false && // source cannot be in current pins
+         source.hasOwnProperty("score") && // source cannot have come from a pinned document that was previously pinned
+-        source.hasOwnProperty("text") && // source has a valid text property we can use
+-        seenChunks.has(source.id) == false // is unique
++        source.hasOwnProperty("text") // source has a valid text property we can use
+       );
+     });
+ 
+     for (const validSource of validSources) {
+       if (sources.length >= nDocs) break;
++      if (seenChunks.has(validSource.text)) continue; // is unique
+       sources.push(validSource);
+-      seenChunks.add(validSource.id);
++      seenChunks.add(validSource.text);
+     }
+   }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `593c0943` (2026-11-23)
-**Commit Message**: fix: expand system prompt variables written inside other braces (#7331)
+### Incident Patch 2: `82f6eab2` (2026-12-06)
+**Commit Message**: fix: resolve active Telegram thread and guard null workspace in /telegram/config (#7382)
 
-The placeholder pattern {([^}]+)} let a match start at any earlier
-opening brace, so in a prompt like {"user": "{user.name}"} the match ran
-from the outer brace and {user.name} was never expanded. Placeholders now
-cannot contain a brace, so the innermost {key} is matched.
+* fix: resolve active Telegram thread and guard null workspace in /telegram/config
 
-**File**: `server/__tests__/models/systemPromptVariables.test.js` (modified, +20/-0)
+* trim tests
+
+* trim comment
+
+---------
+
+Co-authored-by: shatfield4 <[REDACTED_EMAIL]>
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `server/endpoints/telegram.js` (modified, +11/-8)
 ```diff
-@@ -190,4 +190,24 @@ describe("SystemPromptVariables.expandSystemPromptVariables", () => {
-     );
-     expect(out).toBe("{unknownvariable} {unknownvariable}");
-   });
-+
-+  it("expands placeholders written inside other braces", async () => {
-+    const out = await SystemPromptVariables.expandSystemPromptVariables(
-+      'Reply as JSON: {"user": "{user.name}", "workspace": "{workspace.name}"}',
-+      mockUser.id,
-+      mockWorkspace.id
-+    );
-+    expect(out).toBe(
-+      `Reply as JSON: {"user": "${mockUser.username}", "workspace": "${mockWorkspace.name}"}`
-+    );
-+  });
-+
-+  it("expands a placeholder that follows an unclosed brace", async () => {
-+    const out = await SystemPromptVariables.expandSystemPromptVariables(
-+      "Never output a lone { character. You run in {mystaticvariable}"
-+    );
-+    expect(out).toBe(
-+      `Never output a lone { character. You run in ${mockSystemPromptVariables[0].value}`
-+    );
-+  });
- });
+@@ -36,19 +36,22 @@ function telegramEndpoints(app) {
+           null;
+         const threadSlug = activeUser?.active_thread || null;
+ 
+-        let thread = null;
+-        let workspace = await Workspace.get({ slug: workspaceSlug });
++        let workspace = workspaceSlug
++          ? await Workspace.get({ slug: workspaceSlug })
++          : null;
+         if (!workspace) {
+           const available = await Workspace.where({}, 1);
+           if (available.length) workspace = available[0];
+         }
+ 
+-        if (!threadSlug) {
+-          const availableThreads = await WorkspaceThread.where({
+-            workspace_id: workspace.id,
+-          });
+-          if (availableThreads.length) thread = availableThreads[0];
+-        }
++        // A null active_thread is the workspace's Default thread.
++        const thread =
++          threadSlug && workspace
++            ? await WorkspaceThread.get({
++                slug: threadSlug,
++                workspace_id: workspace.id,
++              })
++            : null;
+ 
+         return response.status(200).json({
+           config: {
 ```
 
-**File**: `server/models/systemPromptVariables.js` (modified, +5/-3)
+---
+
+### Incident Patch 3: `8def8b00` (2026-12-06)
+**Commit Message**: fix: reset vector stores when the embedder output dimensions change (#7374)
+
+* fix: reset vector stores when the embedder output dimensions change
+
+Changing the Gemini or LocalAI output dimensions left every workspace and
+the vector cache at the old size, so chats failed with "No vector column
+found to match with the query vector dimension" and re-embedded documents
+kept the old dimensions from the cache. Treat a change of the effective
+dimensions like a change of embedder model, and show the reset warning
+before saving.
+
+* trim tests
+
+---------
+
+Co-authored-by: shatfield4 <[REDACTED_EMAIL]>
+
+**File**: `frontend/src/pages/GeneralSettings/EmbeddingPreference/index.jsx` (modified, +13/-1)
 ```diff
-@@ -248,8 +248,10 @@ const SystemPromptVariables = {
-       const allVariables = await this.getAll(userId);
-       const resolved = new Map();
+@@ -174,11 +174,23 @@ export default function GeneralEmbeddingPreference() {
+     return false;
+   }
  
--      // Find all variable patterns in the string
--      const matches = str.match(/\{([^}]+)\}/g) || [];
-+      // Find all variable patterns in the string. A placeholder holds no
-+      // brace, so one written inside other braces ({"name": "{user.name}"})
-+      // is matched on its own instead of from the outer opening brace.
-+      const matches = str.match(/\{([^{}]+)\}/g) || [];
++  // Blank, zero or invalid dimensions all mean the model default.
++  function embedderDimensionsChanged(formEl) {
++    const newDimensions = new FormData(formEl).get("EmbeddingOutputDimensions");
++    if (newDimensions === null) return false;
++    const dimensions = (value) => (Number(value) > 0 ? parseInt(value) : null);
++    return (
++      dimensions(settings?.EmbeddingOutputDimensions) !==
++      dimensions(newDimensions)
++    );
++  }
++
+   const handleSubmit = async (e) => {
+     e.preventDefault();
+     if (
+       (selectedEmbedder !== settings?.EmbeddingEngine ||
+-        embedderModelChanged(e.target)) &&
++        embedderModelChanged(e.target) ||
++        embedderDimensionsChanged(e.target)) &&
+       hasChanges &&
+       (hasEmbeddings || hasCachedEmbeddings)
+     ) {
+```
+
+**File**: `server/utils/helpers/updateENV.js` (modified, +17/-0)
+```diff
+@@ -279,6 +279,7 @@ const KEY_MAPPING = {
+   EmbeddingOutputDimensions: {
+     envKey: "EMBEDDING_OUTPUT_DIMENSIONS",
+     checks: [],
++    postUpdate: [handleEmbeddingDimensionsReset],
+   },
+   OllamaEmbeddingBatchSize: {
+     envKey: "OLLAMA_EMBEDDING_BATCH_SIZE",
+@@ -1446,6 +1447,22 @@ async function handleVectorStoreReset(key, prevValue, nextValue) {
+   return false;
+ }
  
-       // Process each match
-       for (const match of new Set(matches)) {
-@@ -341,7 +343,7 @@ const SystemPromptVariables = {
-         }
-       }
-       return str.replace(
--        /\{([^}]+)\}/g,
-+        /\{([^{}]+)\}/g,
-         (match) => resolved.get(match) ?? match
-       );
-     } catch (error) {
++/**
++ * Resets the vector stores when the embedder output dimensions change, since
++ * existing vectors and the vector cache keep the old dimensions.
++ * Blank, zero or invalid values all mean the model default (see the Gemini and
++ * LocalAI embedders), so switching between them is not a change.
++ */
++async function handleEmbeddingDimensionsReset(key, prevValue, nextValue) {
++  const dimensions = (value) =>
++    !!value && !isNaN(value) && value > 0 ? parseInt(value) : null;
++  if (dimensions(prevValue) === dimensions(nextValue)) return false;
++  console.log(
++    `${key} changed from ${prevValue} to ${nextValue} - resetting ${process.env.VECTOR_DB} namespaces`
++  );
++  return await resetAllVectorStores({ vectorDbKey: process.env.VECTOR_DB });
++}
++
+ /**
+  * Downloads the embedding model in background if the user has selected a different model
+  * - Only supported for the native embedder
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7339** (closed): fix: strip only the leading protocol from chunkSource URLs (@Bensonbenyi)
-- **PR #7337** (2026-11-24): fix: preserve quoted paragraphs in Word exports (@Israel-Kli)
-- **PR #7333** (closed): fix: keep reasoning when a stream ends right after reasoning (@rtmalikian)
-- **PR #7331** (2026-11-23): fix: expand system prompt variables written inside other braces (@MohammadHijjawi97)
-- **PR #7329** (2026-11-23): chore: update Gemini fallback model to gemini-3.1-flash-lite (@timothycarambat)
-- **PR #7328** (2026-11-23): fix: Ensure LanceDB rerank fetches at least topN candidates before re… (@Bensonbenyi)
+- **PR #7450** (closed): feat: add UncensoredLabs LLM provider (@xenxenxen00)
+- **PR #7449** (2026-12-06): fix: restrict embed chat export to admins in multi-user mode (@2422725977)
+- **PR #7448** (2026-12-05): fix: keep leading-zero codes as text and reject impossible dates in created Excel files (@timothycarambat)
+- **PR #7446** (2026-12-05): fix: lower default request body limit below V8 max string length (@timothycarambat)
+- **PR #7443** (2026-12-05): fix: highlight a flow variable path such as ${data.user.name} as valid (@Fahmid-Arman)
+- **PR #7441** (2026-12-05): fix: keep the original send time on chats copied by a thread fork (@Fahmid-Arman)
 
 ---
 
@@ -1540,81 +1609,62 @@ cannot contain a brace, so the innermost {key} is matched.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve quoted paragraphs in Word exports
+## X. dedupe backfilled sources by chunk text, not document id
 
 **RULE**:
-When implementing operations in `server/utils/agents/aibitat/plugins/create-files/docx/utils.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/__tests__/utils/helpers/chat/index.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0144700`: preserve quoted paragraphs in Word exports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9ef565c`: dedupe backfilled sources by chunk text, not document id. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/utils/agents/aibitat/plugins/create-files/docx/utils.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/helpers/chat/index.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        for (const block of quoteParagraphs(child)) {
-          const inlineChildren = await processInlineElements(
-            block,
-            docx,
-            { italics: true, color: "666666" },
-            log
-          );
-          if (
-            block.nodeType === block.DOCUMENT_FRAGMENT_NODE &&
-            !inlineChildren.length
-          )
-            continue;
-          elements.push(
-            new Paragraph({
-              children: inlineChildren,
-              indent: { left: 720 },
-              border: {
-                left: { style: "single", size: 24, color: colors.accent },
-              },
-              spacing: { before: 200, after: 200 },
-            })
-          );
-        }
-/**
- * Splits a blockquote into the nodes that should each become one quoted Word paragraph:
- * every direct <p>, plus a fragment for any loose content between them.
- * A blockquote with no direct <p> is yielded whole.
- * @param {Element} quote - The blockquote DOM element
- * @returns {Generator<Element|DocumentFragment>}
- */
-function* quoteParagraphs(quote) {
-  if (!Array.from(quote.children).some((node) => node.tagName === "P")) {
-    yield quote;
-    return;
-  }
-  let inline = qu
+    // PGVector, Pinecone, Milvus, Astra and Chroma return the document metadata as
+    // each source, so every chunk of a document carries that document's `id`.
+    it("backfills other chunks of a document whose sources share the document id", () => {
+      const chunk = (n) => makeSource("doc-1", { text: `doc-1 chunk ${n}` });
+      const { contextTexts } = fillSourceWindow({
+        nDocs: 4,
+        searchResults: [chunk(1)],
+        history: [
+          chatWithSources([chunk(4)]),
+          chatWithSources([chunk(1), chunk(2), chunk(3)]),
+        ],
+      });
+      expect(contextTexts).toEqual([
+        "doc-1 chunk 1",
+        "doc-1 chunk 2",
+        "doc-1 chunk 3",
+        "doc-1 chunk 4",
+      ]);
+    });
+
+    it("backfills chunks whose sources have no id", () => {
+      const chunk = (n) => ({ score: 0.5, text: `chunk ${n}` });
+      const { contextTexts } = fillSourceWindow({
+        nDocs: 3,
+        searchResults: [chunk(1)],
+        history: [chatWithSources([chunk(3)]), chatWithSources([chunk(2)])],
+      });
+      expect(contextTexts).toEqual(["chunk 1", "chunk 2", "chunk 3"]);
+    });
+
+    it("adds a chunk repeated within one chat only once", () => {
+      cons
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        const inlineChildren = await processInlineElements(
-          child,
-          docx,
-          { italics: true, color: "666666" },
-          log
-        );
-        elements.push(
-          new Paragraph({
-            children: inlineChildren,
-            indent: { left: 720 },
-            border: {
-              left: { style: "single", size: 24, color: colors.accent },
-            },
-            spacing: { before: 200, after: 200 },
-          })
-        );
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0144700` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9ef565c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T02:29:30.483Z",
+  "last_updated": "2026-12-07T02:41:13.710Z",
   "total_records": 3548,
   "domains": {
     "A": {
@@ -10212,8 +10212,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "d2d06285d0d34c12b9528de9c8962be2435be0d72e8cc95a6d4bbdeebc370d62",
-      "created_at": "2026-12-06T00:14:20.640Z"
+      "content_hash": "3e2ffc53af183b95604ebea29d40dfe806911ee3ae17031e060899783dd06799",
+      "created_at": "2026-12-07T02:41:03.855Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -10272,8 +10272,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "c7078dc930c66464164fde6ef04fb8baf6a5b1cb99ff8252454c8eef1b55dcc4",
-      "created_at": "2026-11-24T18:52:10.231Z"
+      "content_hash": "599f37d94c79d945054f8bb061c7fd61274bba8c02a24bbf942b1d470c4c9134",
+      "created_at": "2026-12-07T02:41:09.912Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -10281,8 +10281,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "775968c4ea7b6c37fa243c02fb797df1619ae105f55aa5b94a6f99912a9063d4",
-      "created_at": "2026-12-07T02:29:29.251Z"
+      "content_hash": "1e6b8fa30196322ddfeed39152e3f6f4ed4517d29c34950e37b9864de7b065f6",
+      "created_at": "2026-12-07T02:41:13.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16627,8 +16627,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2481015e0c9c5e222fbcbcd7c555b94206b948842387766a573e6732f0b25d38",
-      "created_at": "2026-12-06T20:53:07.355Z"
+      "content_hash": "d75b8a658750a96c458a6f71fd2f501e137d5417bad22f5f1b9ab95f3044d6ea",
+      "created_at": "2026-12-07T02:41:05.199Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17077,8 +17077,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "83b1c0d70e6a7dd1fdf77a07218cc4936d84bf60845f3c7c7248a168890b4582",
-      "created_at": "2026-12-06T20:53:46.426Z"
+      "content_hash": "e4374f801fd6859bcd7664f74bc4d594ed4b1f0329b02bc936f74c621c369b94",
+      "created_at": "2026-12-07T02:41:12.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
