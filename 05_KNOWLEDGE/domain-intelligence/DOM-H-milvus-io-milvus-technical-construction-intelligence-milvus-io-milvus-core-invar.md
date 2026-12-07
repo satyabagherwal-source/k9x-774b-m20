@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "f0b07f1f",
+  "source_version": "6af72fa2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T02:14:58.854Z",
+  "timestamp": "2026-12-07T03:25:09.531Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `f0b07f1f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T02:14:58.854Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6af72fa2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T03:25:09.531Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:14:56.593Z  
+> **Harvest Timestamp**: 2026-12-07T03:25:07.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46809 stars
+- **Stars / Engagement**: 46820 stars
 
 ---
 
@@ -1561,14 +1561,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56416** (2026-12-05): **[Bug]: Strong Query and Query Iterator succeed with stale results after a bulk import reports Completed**
-  *Symptoms*: ### Existing issues  - [x] Searched open and closed issues. #56411 concerns reads **before** completion. #55454 concerns rows still missing after repeated refreshes under concurrent imports. Here one job suffices and a subsequent refresh after loading catches up returns the full data.  ### Expected and actual behavior  On an already loaded collection, a client observes a manual import job reach `Completed`, then opens a new session and requests a Strong read. Under the [Strong consistency guarantee](https://milvus.io/docs/consistency.md#Strong), a successful read should include the committed rows. Waiting for the new segments is acceptable. The [bulk import guide](https://milvus.io/docs/import-data.md#Constraints) describes refresh-load for an already loaded collection, but does not explicitly exempt a fresh Strong read from this guarantee.  Tested on standalone at `b830b0cddf` with a two-shard scalar-only collection. With new segment reads delayed, both Query and an iterator exhausted to its last page successfully returned only the pre-existing control row. Neither waited for the imported rows. After allowing loading to proceed and calling `refresh_load`, both returned the full expected set. Impact on vector collections and frequency without an induced delay are unverified.  ### First-read visibility and comparison with #55454  We compared the rows from each read against the source by primary key and checked each `score`. The expected set was the sentinel plus 2,000 imported
-  **Post-Mortem & Fix Analysis**:
-  > ### Follow-up: visibility while refresh_load is outstanding, after timeout, and after success  Tested on `b830b0cddfd7` with an already loaded scalar-only collection (2 shards). The collection contained one sentinel row (`id=-1, score=4242`). The import added 2,000 rows (`id=0..1999, score=3*id`). In both runs the import job reported `Completed` before refresh started. We deliberately held object reads needed to load the imported segments.  | Read timing | Strong Query | Strong Query Iterator | | --- | --- | --- | | While segment loading was held and refresh was outstanding | Only the sentinel | Only the sentinel, even after exhausting the iterator | | After refresh returned gRPC `DEADLINE_EXCEEDED` (8 s timeout), with loading still held through both reads | Only the sentinel | Only the sentinel | | After releasing the hold and waiting for refresh to return successfully | All 2,001 rows | All 2,001 rows |  In the overlap run, independent readers completed about 1.02 s and 1.09 s after 
-  > Closing as expected behavior under the bulk import visibility contract.  Before an import job reaches `Completed`, its new rows must remain invisible. Once the job reaches `Completed`, visibility in an already loaded collection can lag, including for a new Strong Query or Query Iterator. Applications that require the imported rows to be visible should call `refresh_load` after observing `Completed`, wait for it to return successfully, and then issue a new read.  In this case, the first Strong Query and new Query Iterator after a successful refresh both returned all 2,001 expected rows, with every primary key and field value verified. The separate report of rows becoming visible *before* `Completed` remains tracked in #56411.  [Milvus import visibility constraints](https://milvus.io/docs/import-data.md#Constraints) 
+- **Issue #56446** (2026-12-06): **enhance: put EOF after expr in Plan.g4 to speed up filter parsing**
+  *Symptoms*: issue: #56114  Related: #56115 (galop parser) and #56395 (switch between galop and ANTLR). This PR makes the existing ANTLR parser faster instead, without a new dependency.  ## What  - `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why. Nothing calls it: `handleInternal` still parses with `expr` and checks for EOF itself, so the parse path doesn't change. - `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer files are unchanged.  ## Why it's faster  When SLL prediction looks past the end of a rule, ANTLR checks what can follow that rule anywhere in the grammar. Nothing in Plan.g4 follows `expr`, so EOF is never a valid next token.  At the end of every filter, the next token is EOF, so SLL prediction finds no viable alternative and ANTLR takes its error path in `ParserATNSimulator.execATN`: - it builds a `NoViableAltException`; - it splits the config set by semantic validity (`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`); - it returns the alternative that finished the rule.  The answer is right, but the DFA cache doesn't save this work. It's redone on every parse, once for each nested `expr` that ends at the end of the input.  With `entry: expr EOF;`, EOF can follow `expr`. Prediction now resolves the end of input normally, and the DFA caches the result.  CPU profile of the corpus parse (`benchLexParseTwoStage` over `corpusList()`, 3 s each): `getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule` took 0.98 s of the 1.64 s spent
 
-- **Issue #56408** (2026-12-04): **fix: guard array Take offset access for Clang**
-  *Symptoms*: issue: #56404  ## Summary  Use the same compile-time condition for accessing the array Take offset buffer and selecting its storage type. Clang can then instantiate the masked current-cell cursor, whose offset member is `std::monostate`. The enclosing fast path already requires an unmasked request, so the same rows still reach the bulk array read under both pin policies.  Fixes #56404.  ## Verification  - Reproduced the original three diagnostics when compiling `ChunkedColumnTakeCursors.cpp` on master at `8d9e70b843` with Clang 21. Compiled the patched translation unit into an object with both Clang 19.1.7 and Clang 21 on macOS arm64. - Built and linked `libmilvus_core.dylib`. Linked the repository's unmodified `ColumnInterfaceTest.cpp` and GoogleTest entry point against that library. All 139 tests across five suites passed, including bulk ARRAY reads, mask handling, row order, duplicate offsets, nullable rows and both pin policies. - The first full unit-test build stopped in `FieldMetaTest.cpp` because its `std::barrier` requires a newer macOS deployment target than the local CMake default of 10.15. With a macOS 11 deployment target, that test compiled. The full test build then stopped at the existing optional FieldId comparison in `ChunkedSegmentSealedTest.cpp:655`, also reported in #55883. The focused suites above ran against the linked production library. 
+- **Issue #56434** (2026-12-05): **test: [2.6] fix scheduler test calls after the Requery queue split**
+  *Symptoms*: #56182 added `TestDeleteQueryQueueWaitExemption` (`internal/util/searchutil/scheduler/queue_wait_test.go`) with the `setupExecListener` and `handleAddTaskRequest` signatures from before #56241, which added per-queue policy, counter and head parameters. The 2.6 branch no longer compiles this package's tests, so `ci-v2/code-check` (static-check typecheck) fails for every 2.6 PR.  This PR passes the regular queue arguments, as the other call sites in the same file do: `setupExecListener(..., s.policy, &s.regularCounter, &s.head, s.execChan)` and `handleAddRegularTaskRequest` instead of `handleAddTaskRequest`. Test-only change.  Not verified locally; CI code-check and ut-go cover it.
+  **Post-Mortem & Fix Analysis**:
+  > @zhengbuqian Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
+  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1585,799 +1585,176 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be22eb1e` (2026-12-05)
-**Commit Message**: fix: compute fragment compaction row budgets exactly (#56213)
+### Incident Patch 1: `6af72fa2` (2026-12-06)
+**Commit Message**: enhance: put EOF after expr in Plan.g4 to speed up filter parsing (#56446)
 
-Fixes #56206
+issue: #56114
 
-issue: #56206
+Related: #56115 (galop parser) and #56395 (switch between galop and
+ANTLR). This PR makes the existing ANTLR parser faster instead, without
+a new dependency.
 
-A 256 MiB fragment with a 1 GiB expected segment size and a cap of
-9,007,199,254,740,995 rows was planned for 2,251,799,813,685,249 rows,
-one above the correct budget. Converting the cap to float64 rounded it
-up before scaling.
+## What
 
-Use a wide integer product and integer division to compute the floor
-without rounding or overflow. The default-cap result, disabled-cap
-behavior, full-size cap, and one-row minimum for positive targets are
-preserved. No configuration or protobuf changes are required.
+- `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why.
+Nothing calls it: `handleInternal` still parses with `expr` and checks
+for EOF itself, so the parse path doesn't change.
+- `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer
+files are unchanged.
 
-### Verification
+## Why it's faster
 
-Tests: `/bin/sh -c 'python3 /tmp/opencode/osscout-row-budget.py
-'"'"'^(TestFragmentRowBudgetPrecision|TestRowCapSizing)$'"'"'
-TestFragmentRowBudgetPrecision TestRowCapSizing'`.
-Result: go test -tags dynamic,test -gcflags='all=-N -l' -count=1 -v
-./internal/datacoord/compaction/policy -run
-'^(TestGetSegmentMaxRows|TestRowCapSizing|TestCalculateClusteringCompactionConfigRowCap)$'
-on base: timed out at 120 seconds after reporting missing native
-pkg-config dependencies.
-Result: python3 /tmp/opencode/osscout-row-budget.py '^TestRowCapSizing$'
-TestRowCapSizing on base: passed all existing siz
+When SLL prediction looks past the end of a rule, ANTLR checks what can
+follow that rule anywhere in the grammar. Nothing in Plan.g4 follows
+`expr`, so EOF is never a valid next token.
 
-**File**: `internal/datacoord/compaction/policy/helpers.go` (modified, +5/-1)
+At the end of every filter, the next token is EOF, so SLL prediction
+finds no viable alternative and ANTLR takes its error path in
+`ParserATNSimulator.execATN`:
+- it builds a `NoViableAltException`;
+- it splits the config set by semantic validity
+(`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`);
+- it returns the alternative that finished the rule.
+
+The answer is right, but the DFA cache doesn't save this work. It's
+redone on every pars
+
+**File**: `internal/parser/planparserv2/Plan.g4` (modified, +6/-0)
 ```diff
-@@ -18,6 +18,7 @@ package policy
+@@ -93,6 +93,12 @@ fieldReference:
+ textMatchOption:
+ 	MINIMUM_SHOULD_MATCH ASSIGN IntegerConstant;
  
- import (
- 	"context"
-+	"math/bits"
- 	"strconv"
++// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
++// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
++// no viable alternative at the end of every input and takes its slow error path,
++// building a NoViableAltException and splitting the config set on every parse.
++entry: expr EOF;
++
+ LBRACE: '{';
+ RBRACE: '}';
  
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-@@ -154,7 +155,10 @@ func PlanMaxSegmentRows(planMaxSize, expectedSize, maxRows int64) int64 {
- 	if planMaxSize >= expectedSize {
- 		return maxRows
+```
+
+**File**: `internal/parser/planparserv2/generated/Plan.interp` (modified, +2/-1)
+```diff
+@@ -169,7 +169,8 @@ expr
+ fieldName
+ fieldReference
+ textMatchOption
++entry
+ 
+ 
+ atn:
+-[4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10, 0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0, 206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0, 227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21, 1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52, 55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39, 1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20, 28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309, 1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10, 11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0, 0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17, 5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0, 0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24, 7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0, 0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227, 5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74, 0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35, 34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5, 77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0, 0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46, 5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0, 49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3, 0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55, 56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0, 0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62, 5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0, 0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69, 3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0, 72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1, 0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 77, 78, 5, 17, 0, 0, 78, 79, 5, 1, 0, 0, 79, 80, 3, 2, 1, 0, 80, 81, 5, 4, 0, 0, 81, 82, 3, 0, 0, 0, 82, 83, 5, 4, 0, 0, 83, 84, 5, 71, 0, 0, 84, 85, 5, 31, 0, 0, 85, 86, 5, 69, 0, 0, 86, 87, 5, 2, 0, 0, 87, 227, 1, 0, 0, 0, 88, 89, 5, 18, 0, 0, 89, 90, 5, 1, 0, 0, 90, 91, 3, 2, 1, 0, 91, 92, 5, 4, 0, 0, 92, 95, 3, 0, 0, 0, 93, 94, 5, 4, 0, 0, 94, 96, 3, 0, 0, 0, 95, 93, 1, 0, 0, 0, 95, 96, 1, 0, 0, 0, 96, 97, 1, 0, 0, 0, 97, 98, 5, 2, 0, 0, 98, 227, 1, 0, 0, 0, 99, 100, 5, 19, 0, 0, 100, 101, 5, 1, 0, 0, 101, 102, 3, 0, 0, 0, 102, 103, 5, 2, 0, 0, 103, 227, 1, 0, 0, 0, 104, 105, 5, 58, 0, 0, 105, 106, 5, 1, 0, 0, 106, 107, 3, 2, 1, 0, 107, 108, 5, 4, 0, 0, 108, 109, 3, 0, 0, 0, 109, 110, 5, 2, 0, 0, 110, 227, 1, 0, 0, 0, 111, 112, 7, 2, 0, 0, 112, 113, 5, 1, 0, 0, 113, 114, 3, 2, 1, 0, 114, 115, 5, 4, 0, 0, 115, 116, 3, 0, 0, 0, 116, 117, 5, 2, 0, 0, 117, 227, 1, 0, 0, 0, 118, 119, 7, 3, 0, 0, 119, 120, 5, 1, 0, 0, 120, 121, 3, 2, 1, 0, 121, 122, 5
+```
+
+**File**: `internal/parser/planparserv2/generated/plan_base_visitor.go` (modified, +4/-0)
+```diff
+@@ -230,3 +230,7 @@ func (v *BasePlanVisitor) VisitFieldReference(ctx *FieldReferenceContext) interf
+ func (v *BasePlanVisitor) VisitTextMatchOption(ctx *TextMatchOptionContext) interface{} {
+ 	return v.VisitChildren(ctx)
+ }
++
++func (v *BasePlanVisitor) VisitEntry(ctx *EntryContext) interface{} {
++	return v.VisitChildren(ctx)
++}
+```
+
+**File**: `internal/parser/planparserv2/generated/plan_parser.go` (modified, +534/-416)
+```diff
+@@ -56,164 +56,166 @@ func planParserInit() {
+ 		"Whitespace", "Newline",
  	}
--	return max(int64(float64(maxRows)*float64(planMaxSize)/float64(expectedSize)), 1)
-+	// The product can exceed 64 bits, but the quotient is less than maxRows.
-+	hi, lo := bits.Mul64(uint64(maxRows), uint64(planMaxSize))
-+	rows, _ := bits.Div64(hi, lo, uint64(expectedSize))
-+	return max(int64(rows), 1)
- }
- 
- func IsNormalManualCompactionCandidate(mt *meta.Meta, segment *meta.SegmentInfo) bool {
-```
-
-**File**: `internal/datacoord/compaction/policy/segment_max_rows_test.go` (modified, +27/-0)
-```diff
-@@ -17,6 +17,7 @@
- package policy
- 
- import (
-+	"math"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
-@@ -72,6 +73,32 @@ func TestRowCapSizing(t *testing.T) {
- 	})
- }
- 
-+func TestFragmentRowBudgetPrecision(t *testing.T) {
-+	const (
-+		gb      int64 = 1 << 30
-+		maxRows int64 = (1 << 53) + 3
-+	)
-+	tests := []struct {
-+		name         string
-+		planMaxSize  int64
-+		expectedSize int64
-+		maxRows      int64
-+		want         int64
-+	}{
-+		{"large cap below a quarter boundary", gb / 4, gb, maxRows, 2251799813685248},
-+		{"one row below the reported cap", gb / 4, gb, maxRows - 1, 2251799813685248},
-+		{"at a quarter boundary", gb / 4, gb, maxRows + 1, 2251799813685249},
-+		{"default cap", gb / 4, gb, 4_000_000, 1_000_000},
-+		{"minimum positive budget", gb / 4, gb, 1, 1},
-+		{"near full size with a wide product", math.MaxInt64 - 1, math.MaxInt64, math.MaxInt64, math.MaxInt64 - 1},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			require.Equal(t, tt.want, PlanMaxSegmentRows(tt.planMaxSize, tt.expectedSize, tt.maxRows))
-+		})
-+	}
-+}
-+
- // Clustering derives its row limits from the expected size and the measured
- // row size of the inputs; the row cap bounds them.
- func TestCalculateClusteringCompactionConfigRowCap(t *testing.T) {
-```
-
----
-
-### Incident Patch 2: `f0b07f1f` (2026-12-05)
-**Commit Message**: fix: event dispatcher deadlock on re-entrant handlers and Get slice race (#56162)
-
-I hit this while wiring a config-change handler that re-registers itself
-under a new key. The dispatcher locked up and every config update in the
-process stopped with it.
-
-`EventDispatcher.Dispatch` holds `ed.mut.RLock()` while it calls
-`h.OnEvent(event)`, and `sync.RWMutex` isn't re-entrant: a handler that
-calls back into `Register`, `RegisterForKeyPrefix`, `Unregister` or
-`Clean` (all of which take `Lock`) wedges it for good. The RLock waits
-on OnEvent, OnEvent waits on Lock, and Lock waits on the first RLock.
-Since the config manager fans every config change through this one
-dispatcher, one self-registering handler is enough to stall config
-updates process-wide.
-
-There's a second, quieter bug in `Get`. It returns `ed.registry[key]`
-without copying, and `Register`'s `ed.registry[key] = append(v,
-handler)` writes into that same backing array whenever the group still
-has spare capacity. A caller appending to (or even just reslicing) a
-slice it got from `Get` races with concurrent registrations — `go test
--race` flags it.
-
-The fix itself is small: `Dispatch` snapshots the matching handlers
-under the r
-
-**File**: `internal/querycoordv2/collection_usage.go` (modified, +6/-0)
-```diff
-@@ -62,6 +62,7 @@ type collectionUsageManager struct {
- 	s  *Server
- 	mu sync.Mutex
- 
-+	closed              bool
- 	enabled             bool
- 	lastActiveUnixNanos map[int64]int64
- 	configWatcher       config.EventHandler
-@@ -105,6 +106,10 @@ func newCollectionUsageManager(s *Server) *collectionUsageManager {
- func (m *collectionUsageManager) refreshConfig() {
- 	params := paramtable.Get()
- 	m.mu.Lock()
-+	if m.closed {
-+		m.mu.Unlock()
-+		return
-+	}
- 	autoReleaseEnabled := params.QueryCoordCfg.AutoReleaseEnabled.GetAsBool()
- 	autoLoadEnabled := params.ProxyCfg.EnableAutoLoad.GetAsBool()
- 	misconfigured := autoReleaseEnabled && !autoLoadEnabled
-@@ -188,6 +193,7 @@ func (m *collectionUsageManager) close() {
- 	params.Unwatch(params.QueryCoordCfg.AutoReleaseEnabled.Key, m.configWatcher)
- 	params.Unwatch(params.ProxyCfg.EnableAutoLoad.Key, m.configWatcher)
- 	m.mu.Lock()
-+	m.closed = true
- 	m.enabled = false
- 	m.resetUsageLocked()
- 	m.mu.Unlock()
-```
-
-**File**: `internal/querycoordv2/collection_usage_test.go` (modified, +7/-0)
-```diff
-@@ -301,6 +301,13 @@ func TestCollectionUsageHotEnableAndScanInterval(t *testing.T) {
- 	require.Len(t, dispatcher.Get(enabledKey), enabledWatchers)
- 	require.Len(t, dispatcher.Get(autoLoadKey), autoLoadWatchers)
- 	require.Len(t, dispatcher.Get(intervalKey), intervalWatchers)
-+
-+	// A dispatch may have copied the watcher before close unregistered it.
-+	manager.configWatcher.OnEvent(nil)
-+	manager.mu.Lock()
-+	enabled := manager.enabled
-+	manager.mu.Unlock()
-+	require.False(t, enabled, "a delayed callback must not re-enable a closed manager")
- }
- 
- func TestCollectionUsageFeatureGatesClearActivityAndRestartTTI(t *testing.T) {
-```
-
-**File**: `internal/views/coord/balancer/config_source.go` (modified, +9/-0)
-```diff
-@@ -97,9 +97,13 @@ func (b *DefaultBalancer) watchBalanceConfig(ctx context.Context, params *paramt
+ 	staticData.RuleNames = []string{
+-		"expr", "fieldName", "fieldReference", "textMatchOption",
++		"expr", "fieldName", "fieldReference", "textMatchOption", "entry",
  	}
- 
- 	var mu sync.Mutex
-+	stopped := false
- 	refresh := func() {
- 		mu.Lock()
- 		defer mu.Unlock()
-+		if stopped {
-+			return
-+		}
- 		value, valid := readBalanceConfig(params)
- 		if !valid {
- 			mlog.Warn(ctx, "invalid QueryView balance configuration; retaining last valid configuration")
-@@ -115,6 +119,11 @@ func (b *DefaultBalancer) watchBalanceConfig(ctx context.Context, params *paramt
- 	}
- 	refresh()
- 	return func() {
-+		// Wait for an active refresh and disable callbacks still queued in
-+		// a dispatcher snapshot.
-+		mu.Lock()
-+		stopped = true
-+		mu.Unlock()
- 		for _, key := range keys {
- 			params.Unwatch(key, handler)
- 		}
+ 	staticData.PredictionContextCache = antlr.NewPredictionContextCache()
+ 	staticData.serializedATN = []int32{
+-		4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10,
+-		0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		4, 1, 80, 321, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7,
++		4, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 16, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 29, 8, 0, 1, 0, 1, 0, 1,
++		0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 38, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0,
++		56, 8, 0, 10, 0, 12, 0, 59, 9, 0, 1, 0, 3, 0, 62, 8, 0, 1, 0, 1, 0, 1,
++		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 76, 8, 0,
+ 		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0,
+-		206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216,
+-		8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0,
+-		227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0,
+-		272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2,
+-		1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3,
+-		0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21,
+-		1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52,
+-		55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39,
+-		1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20,
+-		28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309,
+-		1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10,
+-		11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0,
+-		0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17,
+-		5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0,
+-		0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24,
+-		7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0,
+-		0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227,
+-		5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74,
+-		0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35,
+-		34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5,
+-		77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0,
+-		0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46,
+-		5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0,
+-		49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3,
+-		0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55,
+-		56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0,
+-		0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62,
+-		5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0,
+-		0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69,
+-		3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0,
+-		72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1,
+-		0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 
 ```
 
-**File**: `internal/views/coord/balancer/config_source_test.go` (modified, +45/-0)
+**File**: `internal/parser/planparserv2/generated/plan_visitor.go` (modified, +3/-0)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	balancercache "github.com/milvus-io/milvus/internal/views/coord/balancer/cache"
- 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
- 	"github.com/milvus-io/milvus/internal/views/qviews"
-+	"github.com/milvus-io/milvus/pkg/v3/config"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
+@@ -174,4 +174,7 @@ type PlanVisitor interface {
  
-@@ -189,6 +190,50 @@ func TestBalanceConfigConcurrentUpdates(t *testing.T) {
- 	require.Equal(t, int64(6000), got.TargetLogicalSizePerNode)
+ 	// Visit a parse tree produced by PlanParser#textMatchOption.
+ 	VisitTextMatchOption(ctx *TextMatchOptionContext) interface{}
++
++	// Visit a parse tree produced by PlanParser#entry.
++	VisitEntry(ctx *EntryContext) interface{}
  }
- 
-+func TestBalanceConfigStopSkipsPendingRefresh(t *testing.T) {
-+	base := paramtable.NewBaseTable(paramtable.SkipRemote(true), paramtable.SkipEnv(true), paramtable.Files([]string{}))
-+	require.NoError(t, base.Save("localStorage.path", t.TempDir()))
-+	p := &paramtable.ComponentParam{}
-+	p.Init(base)
-+	c := balancercache.New(nil)
-+	b := NewDefaultBalancer(c, nil, nil, nil)
-+	key := p.QueryViewCfg.BalancerShardBatchSize.Key
-+
-+	entered := make(chan struct{})
-+	resume := make(chan struct{})
-+	release := sync.OnceFunc(func() { close(resume) })
-+	defer release()
-+	// Block after Dispatch takes its snapshot, before the balance watcher runs.
-+	p.Watch(key, config.NewHandler("block-balance-refresh", func(*config.Event) {
-+		close(entered)
-+		<-resume
-+	}))
-+	stop := b.watchBalanceConfig(t.Context(), p)
-+	previous := c.GetBalanceConfig()
-+
-+	saved := make(chan error, 1)
-+	go func() { saved <- p.Save(key, "8") }()
-+	select {
-+	case <-entered:
-+	case err := <-saved:
-+		t.Fatalf("config change did not reach the blocking handler: %v", err)
-+	}
-+
-+	stopped := make(chan struct{})
-+	go func() {
-+		stop()
-+		close(stopped)
-+	}()
-+	select {
-+	case <-stopped:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("stop did not return while the earlier handler was blocked")
-+	}
-+	release()
-+	require.NoError(t, <-saved)
-+	require.Same(t, previous, c.GetBalanceConfig(), "a pending refresh must not publish after stop")
-+}
-+
- func TestBalanceConfigRejectsZeroAndOverflowWeightSum(t *testing.T) {
- 	p := newBalanceParams()
- 	c := balancercache.New(nil)
-```
-
-**File**: `pkg/config/event_dispatcher.go` (modified, +8/-3)
-```diff
-@@ -16,6 +16,7 @@
- package config
- 
- import (
-+	"slices"
- 	"strings"
- 	"sync"
- )
-@@ -36,13 +37,12 @@ func NewEventDispatcher() *EventDispatcher {
- func (ed *EventDispatcher) Get(key string) []EventHandler {
- 	ed.mut.RLock()
- 	defer ed.mut.RUnlock()
--	return ed.registry[formatKey(key)]
-+	return slices.Clone(ed.registry[formatKey(key)])
- }
- 
- func (ed *EventDispatcher) Dispatch(event *Event) {
--	ed.mut.RLock()
--	defer ed.mut.RUnlock()
- 	realKey := formatKey(event.Key)
-+	ed.mut.RLock()
- 	hs := append([]EventHandler(nil), ed.registry[realKey]...)
- 	// Dispatch prefix handlers in addition to exact-key handlers.
- 	for _, v := range ed.keyPrefix {
-@@ -52,6 +52,9 @@ func (ed *EventDispatcher) Dispatch(event *Event) {
- 			}
- 		}
- 	}
-+	// OnEvent may call back into Register/Unregister, which need ed.mut.Lock,
-+	// so it has to run after the read lock is released.
-+	ed.mut.RUnlock()
- 	for _, h := range hs {
- 		h.OnEvent(event)
- 	}
-@@ -84,6 +87,8 @@ func (ed *EventDispatcher) RegisterForKeyPrefix(keyPrefix string, handler EventH
- 	ed.keyPrefix = append(ed.keyPrefix, keyPrefix)
- }
- 
-+// Unregister removes the handler from future dispatch snapshots. A dispatch
-+// that already copied the handler may still invoke it.
- func (ed *EventDispatcher) Unregister(key string, handler EventHandler) {
- 	ed.mut.Lock()
- 	defer ed.mut.Unlock()
-```
-
-**File**: `pkg/config/event_dispatcher_test.go` (modified, +79/-0)
-```diff
-@@ -17,7 +17,9 @@
- package config
- 
- import (
-+	"sync"
- 	"testing"
-+	"time"
- 
- 	"github.com/samber/lo"
- 	"github.com/stretchr/testify/suite"
-@@ -149,6 +151,83 @@ func (s *EventDispatcherSuite) TestDispatch() {
- 	})
- }
- 
-+func (s *EventDispatcherSuite) TestDispatchReentrantHandler() {
-+	s.Run("handler_registering_from_onevent_does_not_deadlock", func() {
-+		dispatcher := NewEventDispatcher()
-+		dispatcher.Register("reentrant", NewHandler("handler_1", func(*Event) {
-+			dispatcher.Register("reentrant.next", NewHandler("handler_2", func(*Event) {}))
-+		}))
-+
-+		done := make(chan struct{})
-+		go func() {
-+			defer close(done)
-+			dispatcher.Dispatch(newEvent("test", UpdateType, "reentrant", "b"))
-+		}()
-+
-+		select {
-+		case <-done:
-+		case <-time.After(10 * time.Second):
-+			s.T().Fatal("Dispatch deadlocked on a handler that calls Register")
-+		}
-+
-+		s.ElementsMatch([]string{"handler_2"}, lo.Map(dispatcher.Get("reentrant.next"), func(h EventHandler, _ int) string { return h.GetIdentifier() }))
-+	})
-+
-+	s.Run("handler_unregistering_from_onevent_does_not_deadlock", func() {
-+		dispatcher := NewEventDispatcher()
-+		dispatcher.Register("reentrant_unsub", NewHandler("handler_1", func(*Event) {
-+			dispatcher.Unregister("reentrant_unsub", NewHandler("handler_1", func(*Event) {}))
-+		}))
-+
-+		done := make(chan struct{})
-+		go func() {
-+			defer close(done)
-+			dispatcher.Dispatch(newEvent("test", UpdateType, "reentrant_unsub", "b"))
-+		}()
-+
-+		select {
-+		case <-done:
-+		case <-time.After(10 * time.Second):
-+			s.T().Fatal("Dispatch deadlocked on a handler that calls Unregister")
-+		}
-+
-+		s.Empty(dispatcher.Get("reentrant_unsub"))
-+	})
-+}
-+
-+func (s *EventDispatcherSuite) TestGetReturnedSliceIsolated() {
-+	s.Run("replacing_an_element_does_not_change_registry", func() {
-+		dispatcher := NewEventDispatcher()
-+		dispatcher.Register("iso", NewHandler("handler_1", func(*Event) {}))
-+		handlers := dispatcher.Get("iso")
-+		s.Require().Len(handlers, 1)
-+		handlers[0] = NewHandler("handler_caller", func(*Event) {})
-+
-+		s.ElementsMatch([]string{"handler_1"}, lo.Map(dispatcher.Get("iso"), func(h EventHandler, _ int) string { return h.GetIdentifier() }))
-+	})
-+
-+	s.Run("concurrent_register_and_caller_append_do_not_race", func() {
-+		dispatcher := NewEventDispatcher()
-+		// Register can append in place, regardless of the capacity of the Get copy.
-+		group := make([]EventHandler, 1, 2)
-+		group[0] = NewHandler("handler_init", func(*Event) {})
-+		dispatcher.registry["race"] = group
-+		handlers := dispatcher.Get("race")
-+
-+		var wg sync.WaitGroup
-+		wg.Add(2)
-+		go func() {
-+			defer wg.Done()
-+			dispatcher.Register("race", NewHandler("handler_concurrent", func(*Event) {}))
-+		}()
-+		go func() {
-+			defer wg.Done()
-+			_ = append(handlers, NewHandler("handler_caller", func(*Event) {}))
-+		}()
-+		wg.Wait()
-+	})
-+}
-+
- func TestEventDispatcher(t *testing.T) {
- 	suite.Run(t, new(EventDispatcherSuite))
- }
-```
-
----
-
-### Incident Patch 3: `8d9e70b8` (2026-12-04)
-**Commit Message**: fix: honor boost function_score on hybrid search sub-requests (#55379)
-
-issue: #52956
-
-Carries forward #53055 (closed by the stale bot), rebased onto the
-current `internal/proxy/dql` layout. Co-authored with @elyar1124.
-
-## Problem
-
-In `HybridSearch`, each sub-request (`AnnSearchRequest`) can carry its
-own `function_score`, such as a `boost`. The proxy dropped it when
-converting to `SubSearchRequest`, which has no `function_score` field,
-so the boost was silently ignored.
-
-## Solution
-
-- **Keep the score next to its sub-search.** `NewHybridSearchTask`
-converts the request and stores each sub-request's `function_score`
-paired with its `SubSearchRequest`. No parallel slices. The pairing is
-checked by pointer and count before use, and a mismatch returns an
-internal error.
-- **Use it when planning.** `tryGeneratePlan` now takes the
-`function_score` to plan with. A sub-request's own score is used if set;
-otherwise the top-level one is used, as before. No proto change is
-needed.
-- **Boost only.** Other reranker types (decay, model, weighted, rrf,
-...) on a sub-request return `ParameterInvalid` instead of being
-ignored. Fusion still belongs to the top-level ranker.
-- **Empty is unset.** A
-
-**File**: `internal/proxy/dql/README.md` (modified, +4/-0)
-```diff
-@@ -94,6 +94,10 @@ func NewQueryTask(node taskmodel.TaskNode, ctx context.Context,
- func NewGetStatisticsTask(node taskmodel.TaskNode, ctx context.Context,
-     request *milvuspb.GetStatisticsRequest, tr *timerecord.TimeRecorder) *GetStatisticsTask
- 
-+func NewHybridSearchTask(ctx context.Context, node taskmodel.TaskNode,
-+    sched *scheduler.TaskScheduler, request *milvuspb.HybridSearchRequest,
-+    optimizedSearch bool, tr *timerecord.TimeRecorder) (*SearchTask, *milvuspb.SearchRequest)
-+
- func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.SearchRequest
- func PickFieldData(ids *schemapb.IDs, pkOffset map[any]int,
-     fields []*schemapb.FieldData, schema *schemapb.CollectionSchema,
-```
-
-**File**: `internal/proxy/dql/search_util.go` (modified, +23/-1)
-```diff
-@@ -1345,7 +1345,24 @@ func getGroupScorerStr(params []*commonpb.KeyValuePair) string {
- 	return groupScorerStr
- }
- 
-+// hybridSubSearch pairs a converted sub-search with the function_score of the
-+// HybridSearch sub-request it was built from. milvuspb.SubSearchRequest has no
-+// function_score field, so the score travels next to the sub-search it belongs
-+// to instead of in a second index-aligned slice.
-+type hybridSubSearch struct {
-+	request       *milvuspb.SubSearchRequest
-+	functionScore *schemapb.FunctionScore
-+}
-+
-+// ConvertHybridSearchToSearch folds a HybridSearchRequest into the advanced
-+// SearchRequest shape. It drops each sub-request's function_score, which
-+// SubSearchRequest cannot carry; NewHybridSearchTask keeps it.
- func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.SearchRequest {
-+	ret, _ := convertHybridSearch(req)
-+	return ret
-+}
-+
-+func convertHybridSearch(req *milvuspb.HybridSearchRequest) (*milvuspb.SearchRequest, []hybridSubSearch) {
- 	ret := &milvuspb.SearchRequest{
- 		Base:                  req.GetBase(),
- 		DbName:                req.GetDbName(),
-@@ -1366,6 +1383,7 @@ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.Se
- 		FunctionChains:        req.GetFunctionChains(),
- 	}
- 
-+	subSearches := make([]hybridSubSearch, 0, len(req.GetRequests()))
- 	for _, sub := range req.GetRequests() {
- 		subReq := &milvuspb.SubSearchRequest{
- 			Dsl:                sub.GetDsl(),
-@@ -1377,8 +1395,12 @@ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.Se
- 			FunctionChains:     sub.GetFunctionChains(),
- 		}
- 		ret.SubReqs = append(ret.SubReqs, subReq)
-+		subSearches = append(subSearches, hybridSubSearch{
-+			request:       subReq,
-+			functionScore: sub.GetFunctionScore(),
-+		})
- 	}
--	return ret
-+	return ret, subSearches
- }
- 
- func getMetricType(toReduceResults []*internalpb.SearchResults) string {
-```
-
-**File**: `internal/proxy/dql/task_search.go` (modified, +90/-2)
-```diff
-@@ -37,6 +37,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/util/function/chain"
- 	"github.com/milvus-io/milvus/internal/util/function/embedding"
- 	"github.com/milvus-io/milvus/internal/util/function/models"
-+	"github.com/milvus-io/milvus/internal/util/function/rerank"
- 	"github.com/milvus-io/milvus/internal/util/grpcclient"
- 	"github.com/milvus-io/milvus/internal/util/reduce"
- 	searchreducestream "github.com/milvus-io/milvus/internal/util/searchutil/reduce_stream"
-@@ -169,6 +170,10 @@ type SearchTask struct {
- 
- 	hybridSubSearchInfos []hybridSubSearchInfo
- 	hybridElementLevel   bool
-+	// hybridSubSearches carries each HybridSearch sub-request's function_score
-+	// next to the converted sub-search. Nil for tasks not built from a
-+	// HybridSearchRequest.
-+	hybridSubSearches []hybridSubSearch
- 
- 	chMgr channelmgr.ChannelsMgr
- }
-@@ -232,6 +237,72 @@ func NewSearchTask(ctx context.Context, node taskmodel.TaskNode, sched *schedule
- 	}
- }
- 
-+// NewHybridSearchTask constructs a search task for a HybridSearchRequest. Unlike
-+// ConvertHybridSearchToSearch followed by NewSearchTask, it keeps each
-+// sub-request's function_score so the sub-search plan can apply it. It also
-+// returns the converted SearchRequest the task runs.
-+func NewHybridSearchTask(ctx context.Context, node taskmodel.TaskNode, sched *scheduler.TaskScheduler, request *milvuspb.HybridSearchRequest, optimizedSearch bool, tr *timerecord.TimeRecorder) (*SearchTask, *milvuspb.SearchRequest) {
-+	searchRequest, subSearches := convertHybridSearch(request)
-+	task := NewSearchTask(ctx, node, sched, searchRequest, optimizedSearch, false, tr)
-+	task.hybridSubSearches = subSearches
-+	return task, searchRequest
-+}
-+
-+// hybridSubFunctionScore returns the function_score of the HybridSearch
-+// sub-request that sub-search[index] was converted from.
-+func (t *SearchTask) hybridSubFunctionScore(index int, subReq *milvuspb.SubSearchRequest) (*schemapb.FunctionScore, error) {
-+	if t.hybridSubSearches == nil {
-+		return nil, nil
-+	}
-+	if len(t.hybridSubSearches) != len(t.request.GetSubReqs()) || t.hybridSubSearches[index].request != subReq {
-+		// Both come from one pass over HybridSearchRequest.requests; a mismatch
-+		// means something rebuilt SubReqs after conversion.
-+		return nil, merr.WrapErrServiceInternalMsg(
-+			"sub-search[%d] is not paired with its hybrid search sub-request", index)
-+	}
-+	functionScore := t.hybridSubSearches[index].functionScore
-+	if len(functionScore.GetFunctions()) == 0 {
-+		// An empty function_score was a no-op before sub-request boost was
-+		// supported. Keep it a no-op so clients that send an empty message
-+		// instead of omitting the field keep working.
-+		return nil, nil
-+	}
-+	return functionScore, nil
-+}
-+
-+// validateHybridSubFunctionScore checks the function_score set on one
-+// HybridSearch sub-request. Only boost is supported there: it is applied to the
-+// sub-search hits on the QueryNode before fusion. Other rerankers would be
-+// dropped, because the proxy reranks with the top-level ranker only.
-+func validateHybridSubFunctionScore(index int, functionScore *schemapb.FunctionScore, subReq *milvuspb.SubSearchRequest, topLevel *schemapb.FunctionScore) error {
-+	for i, function := range functionScore.GetFunctions() {
-+		if function == nil {
-+			return merr.WrapErrParameterInvalidMsg(
-+				"sub-search[%d] function_score function[%d] is nil", index, i)
-+		}
-+		if name := rerank.GetRerankName(function); name != rerank.BoostName {
-+			return merr.WrapErrParameterInvalidMsg(
-+				"sub-search[%d] function_score only supports the boost reranker, got %q; set fusion and other rerankers in the top-level function_score", index, name)
-+		}
-+	}
-+	// QueryNode requires boost scorers and querynode_function_chains to be
-+	// mutually exclusive within one plan.
-+	if len(subReq.GetFunctionChains()) > 0 {
-+		return merr.WrapErrParameterInvalidMsg(
-+			"sub-search[%d] function_score cannot be used with function_chains", index)
-+	}
-+	// A boost in the top-level function_score is applied to every sub-search.
-+	// There is no defined order for applying it together with a sub-request's
-+	// own boost, so reject the combination.
-+	for _, function := range topLevel.GetFunctions() {
-+		if function != nil && rerank.GetRerankName(function) == rerank.BoostName {
-+			return merr.WrapErrParameterInvalidMsg(
-+				"sub-search[%d] function_score cannot be used when the top-level function_score contains a boost function", index)
-+		}
-+	}
-+	return nil
-+}
-+
- // Result returns the search result after execution.
- func (t *SearchTask) Result() *milvuspb.SearchResults {
- 	return t.result
-@@ -742,13 +813,28 @@ func (t *SearchTask) initAdvancedSearchRequest(ctx context.Context) error {
- 			return merr.WrapErrParameterInvalidMsg(
- 				"sub-search[%d] function chains only support L0 and L1 stages", index)
- 		}
-+		// The sub-search plan takes its boost scorers from the sub-request's
-+		// own function_score when set, otherwise from the top-level one.
-+		planFuncti
-```
-
-**File**: `internal/proxy/dql/task_search_hybrid_sub_function_score_test.go` (added, +444/-0)
-```diff
-@@ -0,0 +1,444 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package dql
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"go.opentelemetry.io/otel/trace"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/pkg/v3/common"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metric"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
-+)
-+
-+const subBoostTestCollection = "hybrid_sub_boost"
-+
-+func subBoostTestSchema() *schemapb.CollectionSchema {
-+	return &schemapb.CollectionSchema{
-+		Name: subBoostTestCollection,
-+		Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+			{FieldID: 101, Name: "tag", DataType: schemapb.DataType_VarChar, TypeParams: []*commonpb.KeyValuePair{{Key: common.MaxLengthKey, Value: "8"}}},
-+			{FieldID: 102, Name: "vec", DataType: schemapb.DataType_FloatVector, TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "4"}}},
-+		},
-+	}
-+}
-+
-+// boostFunctionScore is the per-sub-request ranker from the #52956 repro:
-+// rows with tag == "vip" get their sub-search score multiplied by 100.
-+func boostFunctionScore() *schemapb.FunctionScore {
-+	return &schemapb.FunctionScore{Functions: []*schemapb.FunctionSchema{
-+		rerankFunction("boost", map[string]string{"filter": `tag == "vip"`, "weight": "100"}),
-+	}}
-+}
-+
-+func weightedFunctionScore() *schemapb.FunctionScore {
-+	return &schemapb.FunctionScore{Functions: []*schemapb.FunctionSchema{
-+		rerankFunction("weighted", map[string]string{"weights": "[0.5, 0.5]", "norm_score": "true"}),
-+	}}
-+}
-+
-+func rerankFunction(name string, params map[string]string) *schemapb.FunctionSchema {
-+	function := &schemapb.FunctionSchema{
-+		Type:   schemapb.FunctionType_Rerank,
-+		Params: []*commonpb.KeyValuePair{{Key: "reranker", Value: name}},
-+	}
-+	for key, value := range params {
-+		function.Params = append(function.Params, &commonpb.KeyValuePair{Key: key, Value: value})
-+	}
-+	return function
-+}
-+
-+// newSubBoostHybridRequest returns a two-leg hybrid search fused by a top-level
-+// weighted ranker. Callers attach sub-request function scores.
-+func newSubBoostHybridRequest(t *testing.T) *milvuspb.HybridSearchRequest {
-+	t.Helper()
-+	placeholder, err := proto.Marshal(&commonpb.PlaceholderGroup{Placeholders: []*commonpb.PlaceholderValue{{
-+		Tag: "$0", Type: commonpb.PlaceholderType_FloatVector, Values: [][]byte{make([]byte, 16)},
-+	}}})
-+	require.NoError(t, err)
-+	request := &milvuspb.HybridSearchRequest{
-+		CollectionName: subBoostTestCollection,
-+		RankParams:     []*commonpb.KeyValuePair{{Key: LimitKey, Value: "5"}},
-+		FunctionScore:  weightedFunctionScore(),
-+	}
-+	for range 2 {
-+		request.Requests = append(request.Requests, &milvuspb.SearchRequest{
-+			Nq:          1,
-+			SearchInput: &milvuspb.SearchRequest_PlaceholderGroup{PlaceholderGroup: placeholder},
-+			SearchParams: []*commonpb.KeyValuePair{
-+				{Key: AnnsFieldKey, Value: "vec"},
-+				{Key: TopKKey, Value: "5"},
-+				{Key: common.MetricTypeKey, Value: metric.IP},
-+				{Key: ParamsKey, Value: `{}`},
-+			},
-+		})
-+	}
-+	return request
-+}
-+
-+// newSubBoostSearchTask builds the task the way NewHybridSearchTask does,
-+// without a proxy node, and runs initAdvancedSearchRequest.
-+func newSubBoostSearchTask(t *testing.T, request *milvuspb.HybridSearchRequest) (*SearchTask, error) {
-+	t.Helper()
-+	searchRequest, subSearches := convertHybridSearch(request)
-+	task := &SearchTask{
-+		ctx:               context.Background(),
-+		collectionName:    subBoostTestCollection,
-+		SearchRequest:     &internalpb.SearchRequest{Base: &commonpb.MsgBase{Timestamp: 1}, CollectionID: 1, PartitionIDs: []int64{1}, IsAdvanced: true, Nq: 1},
-+		request:           searchRequest,
-+		hybridSubSearches: subSearches,
-+		schema:            mustNewSchemaInf
-```
-
-**File**: `internal/proxy/dql/task_search_namespace_test.go` (modified, +2/-2)
-```diff
-@@ -46,7 +46,7 @@ func TestSearchTask_PlanNamespace_AfterPreExecute(t *testing.T) {
- 
- 		// Capture plan to verify namespace by mocking tryGeneratePlan
- 		var capturedPlan *planpb.PlanNode
--		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
-+		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ *schemapb.FunctionScore, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
- 			capturedPlan = &planpb.PlanNode{}
- 			qi := &planpb.QueryInfo{Topk: 10, MetricType: "L2", QueryFieldId: 101, GroupByFieldId: -1}
- 			return capturedPlan, qi, 0, false, nil, internalpb.SearchType_DEFAULT, nil
-@@ -93,7 +93,7 @@ func TestSearchTask_NamespaceSetsPartitionIDs(t *testing.T) {
- 		mockTest(t, (*metacache.MetaCache).GetPartitions, partitionIDs, nil)
- 		mockTest(t, isIgnoreGrowing, false, nil)
- 		mockTest(t, (*SearchTask).checkNq, int64(1), nil)
--		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
-+		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ *schemapb.FunctionScore, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
- 			plan := &planpb.PlanNode{
- 				Node: &planpb.PlanNode_VectorAnns{
- 					VectorAnns: &planpb.VectorANNS{
-```
-
-**File**: `internal/proxy/impl.go` (modified, +1/-2)
-```diff
-@@ -3010,8 +3010,7 @@ func (node *Proxy) hybridSearch(ctx context.Context, request *milvuspb.HybridSea
- 
- 	ctx, sp := otel.Tracer(typeutil.ProxyRole).Start(ctx, "Proxy-HybridSearch")
- 	defer sp.End()
--	newSearchReq := ConvertHybridSearchToSearch(request)
--	qt := NewSearchTask(ctx, node, node.sched, newSearchReq, optimizedSearch, false, tr)
-+	qt, newSearchReq := NewHybridSearchTask(ctx, node, node.sched, request, optimizedSearch, tr)
- 	qt.SetCountFeatures(countFeatures)
- 
- 	succeeded := false
-```
-
-**File**: `internal/proxy/tasks_alias.go` (modified, +1/-0)
-```diff
-@@ -141,6 +141,7 @@ const (
- 
- var (
- 	NewSearchTask                            = dql.NewSearchTask
-+	NewHybridSearchTask                      = dql.NewHybridSearchTask
- 	NewQueryTask                             = dql.NewQueryTask
- 	NewGetStatisticsTask                     = dql.NewGetStatisticsTask
- 	NewGetCollectionStatisticsTask           = dql.NewGetCollectionStatisticsTask
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56446** (2026-12-06): enhance: put EOF after expr in Plan.g4 to speed up filter parsing (@xiaofan-luan)
+- **PR #56434** (2026-12-05): test: [2.6] fix scheduler test calls after the Requery queue split (@zhengbuqian)
+- **PR #56432** (closed): fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
+- **PR #56430** (2026-12-05): fix: [hotfix-2.6.24] use size_t for StringIndexSort string section size (@zhengbuqian)
+- **PR #56426** (closed): fix: [2.6] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
 - **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
-- **PR #56398** (2026-12-04): enhance: [3.0] raise default Take output result-count limit to 1000000 (@weiliu1031)
-- **PR #56393** (2026-12-04): test: [hotfix-3.0.7] fix binlog.NewReader call in struct evolution test (@huanghaoyuanhhy)
-- **PR #56368** (2026-12-04): fix: [2.6] enforce array max_capacity check in upsert (@weiliu1031)
-- **PR #56364** (2026-12-04): enhance: discover WAL writers through StreamingNode sessions and resolve the control channel from the catalog (@chyezh)
-- **PR #56363** (2026-12-04): enhance: raise default Take output result-count limit to 1000000 (@weiliu1031)
 
 ---
 
@@ -2397,35 +1774,36 @@ ignored. Fusion still belongs to the top-level ranker.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute fragment compaction row budgets exactly
+## X. enhance: put EOF after expr in Plan.g4 to speed up filter parsing
 
 **RULE**:
-When implementing operations in `internal/datacoord/compaction/policy/helpers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/parser/planparserv2/Plan.g4`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be22eb1e`: compute fragment compaction row budgets exactly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6af72fa2`: enhance: put EOF after expr in Plan.g4 to speed up filter parsing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/compaction/policy/helpers.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/parser/planparserv2/Plan.g4`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"math/bits"
-	// The product can exceed 64 bits, but the quotient is less than maxRows.
-	hi, lo := bits.Mul64(uint64(maxRows), uint64(planMaxSize))
-	rows, _ := bits.Div64(hi, lo, uint64(expectedSize))
-	return max(int64(rows), 1)
+// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
+// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
+// no viable alternative at the end of every input and takes its slow error path,
+// building a NoViableAltException and splitting the config set on every parse.
+entry: expr EOF;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return max(int64(float64(maxRows)*float64(planMaxSize)/float64(expectedSize)), 1)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be22eb1e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6af72fa2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

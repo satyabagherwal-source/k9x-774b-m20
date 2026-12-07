@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T03:14:51.550Z",
+  "last_updated": "2026-12-07T03:25:18.428Z",
   "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31719,
+  "total_items": 31722,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb5b08a044be09eb990ee0e6279e37fdc42e43437ae56b9a347fe903520b36a3",
+      "content_hash": "5c5cfa9c8a558ded5fa0c03ee5d907f26567fd577fe4d4ba8b3fbad268ec1e3b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T03:14:48.393Z"
+      "persisted_at": "2026-12-07T03:25:18.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "92f61a4d3553ace1ac765fb303d184ccb0d7452e8b570c37c72666ebb103a580",
+      "content_hash": "cadb4460162e338a065a5a7fa6c89f071803d8f7b1592d9ab51856844429824a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:14:48.756Z"
+      "persisted_at": "2026-12-07T03:25:18.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c35a04a0e9cfc17d1aee4becc5e211da671c5f3522368b13710387f4f74bdda7",
+      "content_hash": "870db47ab4374396830915c23d0f941b4e57ac652fd662886941088aa24034ef",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T03:14:45.059Z"
+      "persisted_at": "2026-12-07T03:25:15.591Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc4feb0085d60261de988166d6611a2bd87d5767cc40ec42f3e9d044ec792bd0",
+      "content_hash": "9e82ad863ed28acf775aba072c05eb35fa5a87dd436ac4a9c9df1843bd0c3aac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:14:45.457Z"
+      "persisted_at": "2026-12-07T03:25:15.922Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114182,10 +114182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "f0b07f1f",
-      "content_hash": "ba05bad75a31f4b748b22cc8429da7fa581c6b058a076ce0c93e72be94ac6852",
+      "source_version": "6af72fa2",
+      "content_hash": "c61011de340b0254c137cd8f363d8a565328a34a099a483b1a7e40577f38c647",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T02:14:59.196Z"
+      "persisted_at": "2026-12-07T03:25:09.930Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "4c0f2dc7",
-      "content_hash": "da80433379081ec07f40caaf22a15ce93e2486256b0c7c64fbe42017906d1a12",
+      "source_version": "6af72fa2",
+      "content_hash": "3676a0ec684a83cd698abd58175bc6c6a8bd4aef353ddb34030365e37b4c4d57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:57:34.996Z"
+      "persisted_at": "2026-12-07T03:25:10.204Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114219,9 +114219,9 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c37bb7defe55955335759725e4fc805269ff45fed2b07d8817824cc7509a7ed",
+      "content_hash": "d3b1dd257e21abb700cb92f0135f5732ba3d0d780ee1f1b0f9ade4c1d4f796bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:44:23.139Z"
+      "persisted_at": "2026-12-07T03:25:14.053Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings",
@@ -114231,9 +114231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b7f71810ed9185d965fdd0271a1e71a12084bf1f54dc127be0fd8223e505111",
+      "content_hash": "e9ed32f0e262bc9bed7c9f68e775c2fb31c7c1998d5e8d7d094efbe7e15271e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:57:41.094Z"
+      "persisted_at": "2026-12-07T03:25:14.396Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -250143,8 +250143,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "4c0f2dc7",
-      "content_hash": "ddc6bc175f826c1d78aa0c69b44558a58bf9fae0ebf41300ef6cf549446094fb",
+      "source_version": "6af72fa2",
+      "content_hash": "695a90d3e4666ed5128e6ffde810fe450b15c37a773910edfedd1d5e909dc46d",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -250262,6 +250262,11 @@
           "number": 12502,
           "title": "Preserve sealed segment ownership across worker failures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12691,
+          "title": "put EOF after expr in Plan.g4 to speed up filter parsing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250269,7 +250274,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:57:33.922Z",
+      "verified_at": "2026-12-07T03:25:08.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264663,9 +264668,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf89706fcaf41183be054af35d161ca36020f0adfb040215eb84a87a2a88848d",
+      "content_hash": "3e07fe3e03e18cffc16ec17e458513d9c6943c56104f691a3303207d29bda7c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T03:14:47.996Z"
+      "persisted_at": "2026-12-07T03:25:17.838Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -423002,13 +423007,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5WSU-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JEWK-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "32fba1a219e50a8cbeef1cf2adbe0cfddcd0c700542a6d9fe044db65b6a3ee07",
+      "content_hash": "01cfcac859d4d5e07f1ed45122b4db35ffb85a6b8c15f0b5a98322f2b3ca8b8d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T03:14:47.510Z"
+      "persisted_at": "2026-12-07T03:25:17.498Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",
@@ -437286,13 +437291,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5UJP-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JD6A-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "00ddf5bd435af886cf9e2264631c5ef7aac955eeb89de75d9783f87bb99bbf16",
+      "content_hash": "d5714e9512b38922823b8eaa089d1aae0e2dd101c6d3c7ab0592d2f7b07041c0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T03:14:44.582Z"
+      "persisted_at": "2026-12-07T03:25:15.251Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -440660,6 +440665,44 @@
       "content_hash": "ebe3c36c77beb6596bf934a4462a53d8bd1c7b4c869cb104e4f4ea37f386cafb",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T02:41:11.747Z"
+    },
+    "rule-12691": {
+      "learning_id": "rule-12691",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12691,
+      "title": "put EOF after expr in Plan.g4 to speed up filter parsing",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "6af72fa2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T03:25:08.810Z"
+    },
+    "candidate_directive-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing": {
+      "item_id": "candidate_directive-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J8RF-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing.md",
+      "title": "put EOF after expr in Plan.g4 to speed up filter parsing",
+      "repository": "milvus-io/milvus",
+      "source_version": "6af72fa2",
+      "content_hash": "8db55ef8cac42c1765fdaf4edbf4b70f090bfed38cacd0fe79ee5edd8059c0ec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T03:25:09.537Z"
+    },
+    "candidate_directive-enhance-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing": {
+      "item_id": "candidate_directive-enhance-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JBZ4-enhance-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing.md",
+      "title": "enhance: put EOF after expr in Plan.g4 to speed up filter parsing",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e557fd6339a5badae820976ef8d650e5f65d037a83742c559b411a5b2bddf248",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T03:25:13.702Z"
     }
   },
   "ai-builder-brain": {

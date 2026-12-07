@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T02:41:04.445Z",
-  "total_cycles_completed": 15868,
-  "total_learnings_persisted": 15868,
-  "total_rules_promoted": 13739,
+  "last_updated": "2026-12-07T03:25:09.189Z",
+  "total_cycles_completed": 15869,
+  "total_learnings_persisted": 15869,
+  "total_rules_promoted": 13740,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:11:17.850Z",
-      "repository": "zai-org/GLM-5.3",
-      "learningId": "learn-huggingface-zai-org-glm-5-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T02:22:27.927Z",
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -1403,6 +1396,13 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T03:25:09.189Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

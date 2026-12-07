@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T03:44:22.643Z",
+  "timestamp": "2026-12-07T03:25:13.543Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T03:44:22.643Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T03:25:13.543Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `d936ee9f`  
+> **Source Version**: `6af72fa2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:44:14.372Z  
+> **Timestamp**: 2026-12-07T03:25:07.656Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:44:14.365Z  
+> **Harvest Timestamp**: 2026-12-07T03:25:07.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46792 stars
+- **Stars / Engagement**: 46820 stars
 
 ---
 
@@ -1575,11 +1575,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56338** (2026-12-03): **fix: [3.0] make the segment mutex writer-preferring so index attach is not starved**
-  *Symptoms*: ## What this fixes  On the 3.0 branch, `SegmentInternalInterface::mutex_` is a `std::shared_mutex`. On glibc that implementation prefers readers: `Search`/`Retrieve` hold `std::shared_lock` for their whole call, and a writer such as `ChunkedSegmentSealedImpl::LoadScalarIndex` (attaching a scalar index to a serving sealed segment) can wait minutes behind continuously arriving searches. The QueryCoord `Reopen` task then fails with `DeadlineExceeded`, and by the time the lock arrives the segcore future has been canceled, so the index is not attached and the segment keeps serving searches without it. issue: #56336  ## Change  - `SegmentInterface.h`: `mutable std::shared_mutex mutex_;` → `mutable folly::SharedMutex mutex_;` - folly is already a required dependency (`find_package(folly REQUIRED)`), and `folly::SharedMutex` (whose default alias is write-prioritizing, see `folly/SharedMutex.h`) is a drop-in here:   - every lock on `mutex_` in the segcore/search paths goes through `std::shared_lock`/`std::unique_lock` with class-template argument deduction (verified by grepping all lock sites on the segment mutex across `SegmentInterface.*` and `ChunkedSegmentSealedImpl.cpp`);   - nothing waits on this mutex via a condition variable, and `native_handle()` is not used;   - other classes that declare their own `mutex_` (`ConcurrentVector`, `DeletedRecord`, `InsertRecord`, ...) are untouched — their explicitly-typed locks target their own members. - With a waiting writer, new readers que
+- **Issue #56446** (2026-12-06): **enhance: put EOF after expr in Plan.g4 to speed up filter parsing**
+  *Symptoms*: issue: #56114  Related: #56115 (galop parser) and #56395 (switch between galop and ANTLR). This PR makes the existing ANTLR parser faster instead, without a new dependency.  ## What  - `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why. Nothing calls it: `handleInternal` still parses with `expr` and checks for EOF itself, so the parse path doesn't change. - `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer files are unchanged.  ## Why it's faster  When SLL prediction looks past the end of a rule, ANTLR checks what can follow that rule anywhere in the grammar. Nothing in Plan.g4 follows `expr`, so EOF is never a valid next token.  At the end of every filter, the next token is EOF, so SLL prediction finds no viable alternative and ANTLR takes its error path in `ParserATNSimulator.execATN`: - it builds a `NoViableAltException`; - it splits the config set by semantic validity (`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`); - it returns the alternative that finished the rule.  The answer is right, but the DFA cache doesn't save this work. It's redone on every parse, once for each nested `expr` that ends at the end of the input.  With `entry: expr EOF;`, EOF can follow `expr`. Prediction now resolves the end of input normally, and the DFA caches the result.  CPU profile of the corpus parse (`benchLexParseTwoStage` over `corpusList()`, 3 s each): `getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule` took 0.98 s of the 1.64 s spent
 
-- **Issue #56331** (2026-12-03): **fix: [cp3.0] reject import commit after the collection is dropped**
-  *Symptoms*: issue: #56327 pr: #56328  The master fix (#56328) is not merged yet. This is a separate implementation for 3.0, not a cherry-pick: 3.0 has no commit fence (`CommitBroadcastStarted`), no `prepareImportPublication`, and DataCoord meta does not carry the collection state.  ### Problem  A 2PC import job waits in `Uncommitted`. If its collection is dropped and the job is then committed (by the `CommitImport` RPC, or by the import checker for `auto_commit` jobs), DataCoord broadcasts the commit and the job ends `Completed`, although no collection can expose the data. The import checker fails jobs of dropped collections only in its low-frequency pass (`CheckCollection`, `dataCoord.import.checkIntervalLow`, 120 s by default). On 3.0 the commit path looks the collection up with `DescribeCollectionInternal`, which also returns a collection that is being dropped.  ### Fix  After `broadcastCommitImportMessage` takes the collection lock, it calls `Broker.HasCollection`, the same check the import checker's `CheckCollection` uses (v2 and v3 checkers). A DropCollection issued on this cluster takes the same collection-name lock and releases it only after its ack callback has marked the collection Dropping in RootCoord meta (`MarkAckCallbackDone` releases the resource-key guards; recovered local broadcast tasks re-acquire them), so a drop that finished before the commit took the lock is visible here.  If the collection is gone, the commit goes on only if the job is already `Committing` or `Com
+- **Issue #56434** (2026-12-05): **test: [2.6] fix scheduler test calls after the Requery queue split**
+  *Symptoms*: #56182 added `TestDeleteQueryQueueWaitExemption` (`internal/util/searchutil/scheduler/queue_wait_test.go`) with the `setupExecListener` and `handleAddTaskRequest` signatures from before #56241, which added per-queue policy, counter and head parameters. The 2.6 branch no longer compiles this package's tests, so `ci-v2/code-check` (static-check typecheck) fails for every 2.6 PR.  This PR passes the regular queue arguments, as the other call sites in the same file do: `setupExecListener(..., s.policy, &s.regularCounter, &s.head, s.execChan)` and `handleAddRegularTaskRequest` instead of `handleAddTaskRequest`. Test-only change.  Not verified locally; CI code-check and ut-go cover it.
+  **Post-Mortem & Fix Analysis**:
+  > @zhengbuqian Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
+  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1596,851 +1599,176 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbf00014` (2026-12-03)
-**Commit Message**: fix: reject import commit after the collection is dropped (#56328)
+### Incident Patch 1: `6af72fa2` (2026-12-06)
+**Commit Message**: enhance: put EOF after expr in Plan.g4 to speed up filter parsing (#56446)
 
-issue: #56327
+issue: #56114
 
-### Problem
+Related: #56115 (galop parser) and #56395 (switch between galop and
+ANTLR). This PR makes the existing ANTLR parser faster instead, without
+a new dependency.
 
-A 2PC import job waits in `Uncommitted`. If its collection is dropped
-and the job is then committed (by the `CommitImport` RPC, or by the
-import checker for `auto_commit` jobs), DataCoord broadcasts the commit
-and the job ends `Completed`, although no collection can expose the
-data. The import checker fails jobs of dropped collections only in its
-low-frequency pass (`dataCoord.import.checkIntervalLow`, 120 s by
-default). The commit path checks that the collection exists, but not
-that it is being dropped.
+## What
 
-### Fix
+- `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why.
+Nothing calls it: `handleInternal` still parses with `expr` and checks
+for EOF itself, so the parse path doesn't change.
+- `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer
+files are unchanged.
 
-`broadcastCommitImportMessage` re-reads the collection after it takes
-the collection lock. A DropCollection issued on this cluster holds the
-same collection-name lock until its ack callback marks the collection
-Dropping, so a drop that finished before the lock was taken is visible
-here. `CreateSnapshot` uses the same check.
+## Why it's faster
 
-If the collection is no longer Created, the commit goes on only if it
-may already be durable: the job carries the commit fence
-(`CommitBroadcastStarted`), or it is in `UnfailableJobStates`
-(`Committing`, `Completed`), the same rule that keeps such jobs from
+When SLL prediction looks past the end of a rule, ANTLR checks what can
+follow that rule anywhere in the grammar. Nothing in Plan.g4 follows
+`expr`, so EOF is never a valid next token.
 
-**File**: `internal/datacoord/ddl_callbacks_import_test.go` (modified, +137/-1)
+At the end of every filter, the next token is EOF, so SLL prediction
+finds no viable alternative and ANTLR takes its error path in
+`ParserATNSimulator.execATN`:
+- it builds a `NoViableAltException`;
+- it splits the config set by semantic validity
+(`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`);
+- it returns the alternative that finished the rule.
+
+The answer is right, but the DFA cache doesn't save this work. It's
+redone on every pars
+
+**File**: `internal/parser/planparserv2/Plan.g4` (modified, +6/-0)
 ```diff
-@@ -54,12 +54,14 @@ import (
- 	"github.com/milvus-io/milvus/internal/util/importutilv2"
- 	"github.com/milvus-io/milvus/pkg/v3/common"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/messagespb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
- 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/lock"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- 	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
-@@ -1477,7 +1479,7 @@ func TestBroadcastCommitImportMarksStartedAfterPreparation(t *testing.T) {
- 		return nil
- 	}).Build()
- 	defer prepare.UnPatch()
--	server := &Server{importMeta: imports}
-+	server := &Server{meta: meta.NewMetaWithCollections(&meta.CollectionInfo{ID: 100}), importMeta: imports}
- 	server.ddl = newDDLCallbacks(server)
- 	require.ErrorIs(t, server.broadcastCommitImportMessage(ctx, job), merr.ErrServiceUnavailable)
- 	require.False(t, imports.GetJob(ctx, 7).GetCommitBroadcastStarted())
-@@ -1516,6 +1518,140 @@ func TestBroadcastCommitImportClearsOnlyProvenUnsentFence(t *testing.T) {
- 	}
- }
+@@ -93,6 +93,12 @@ fieldReference:
+ textMatchOption:
+ 	MINIMUM_SHOULD_MATCH ASSIGN IntegerConstant;
  
-+func droppingCollection(id int64) *meta.CollectionInfo {
-+	return &meta.CollectionInfo{ID: id, Schema: readinessVectorSchema(), State: etcdpb.CollectionState_CollectionDropping}
-+}
++// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
++// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
++// no viable alternative at the end of every input and takes its slow error path,
++// building a NoViableAltException and splitting the config set on every parse.
++entry: expr EOF;
 +
-+// DropCollection releases the collection lock only after marking the
-+// collection Dropping. A commit that acquires the lock afterwards goes on only
-+// if it may already be durable (commit fence, Committing, Completed); any
-+// other job is rejected without broadcasting.
-+func TestBroadcastCommitImportRejectsDroppedCollection(t *testing.T) {
-+	previous := streaming.WAL()
-+	streaming.SetupNoopWALForTest()
-+	defer streaming.SetWALForTest(previous)
-+	for _, enabled := range []string{"false", "true"} {
-+		for _, tc := range []struct {
-+			name         string
-+			droppedFirst bool // the collection is Dropping before the commit starts
-+			dropOnLock   bool // DropCollection finishes while the commit waits for the lock
-+			fence        bool
-+			// stateOnLock, if set, is the job state another actor writes
-+			// while the commit waits for the lock.
-+			stateOnLock internalpb.ImportJobState
-+			wantErr     bool
-+		}{
-+			{name: "created"},
-+			{name: "dropping", droppedFirst: true, wantErr: true},
-+			{name: "dropped_while_waiting_for_lock", dropOnLock: true, wantErr: true},
-+			{name: "failed_while_waiting_for_lock", dropOnLock: true, stateOnLock: internalpb.ImportJobState_Failed, wantErr: true},
-+			{name: "completed_while_waiting_for_lock", dropOnLock: true, stateOnLock: internalpb.ImportJobState_Completed},
-+			{name: "fenced_job_keeps_retrying", droppedFirst: true, fence: true},
-+		} {
-+			t.Run("segment_change_"+enabled+"/"+tc.name, func(t *testing.T) {
-+				setSegmentChangeTestParam(t, &Params.DataCoordCfg.SegmentChangeEnabled, enabled)
-+				job := &bulkimport.Job{ImportJob: &datapb.ImportJob{
-+					JobID: 7, CollectionID: 7, Vchannels: []string{"v1"},
-+					State: internalpb.ImportJobState_Uncommitted, CommitBroadcastStarted: tc.fence,
-+				}}
-+				server := newBroadcastImportTestServer(t, job)
-+				if tc.droppedFirst {
-+					server.meta.AddCollection(droppingCollection(7))
-+				}
-+				capture := &captureBroadcastAPI{}
-+				patch := mockey.Mock(broadcast.StartBroadcastWithResourceKeys).To(
-+					func(ctx context.Context, _ ...message.ResourceKey) (broadcaster.BroadcastAPI, error) {
-+						if tc.dropOnLock {
-+							server.meta.AddCollection(droppingCollection(7))
-+						}
-+						if tc.stateOnLock != internalpb.ImportJobState_None {
-+							require.NoError(t, server.importMeta.UpdateJob(ctx, 7, bulkimport.UpdateJobState(tc.stateOnLock)))
-+						}
-+						return capture, nil
-+					}).Build()
-+				defer patch.UnPatch()
-+
-+				err := server.broadcastCommitImportMessage(t.Context(), job)
-+				if !tc.wantErr {
-+					require.NoError(t, err)
-+					if tc.stateOnLock == internalpb.ImportJobState_None {
-+						require.NotNil(t, capture.captured)
-+					}
-+					return
-+				}
-+				require.ErrorIs(t, err, merr.ErrCollectionNotFound)
-+				require.Nil(t, capture.captured)
-+				current := server.importMeta.GetJob(t.Context(), 7)
-+				wantState := internalpb.ImportJobState_Uncommitted
-+				if tc.stateOnLock != internalpb.ImportJobState_None {
-+					wantState = tc.stateOnLock
-+				}
-+				require.Equal(t, wantState, current.GetState())
-+				require.False(t, current.GetCommitBroadcastStarted())
-+			})
-+		}
-+	}
-+}
-+
-+// A 2PC job waits in Uncommitted, the user drops its collection, and then the
-+// platform (manual) or the import checker (auto) commits it. The commit must
-+// fail instead of reporting Completed for data no collection exposes, and the
-+// checker then fails the
+ LBRACE: '{';
+ RBRACE: '}';
+ 
 ```
 
-**File**: `internal/datacoord/services.go` (modified, +14/-0)
+**File**: `internal/parser/planparserv2/generated/Plan.interp` (modified, +2/-1)
 ```diff
-@@ -3285,6 +3285,20 @@ func (s *Server) broadcastCommitImportMessage(ctx context.Context, job bulkimpor
- 		return err
- 	}
- 	defer broadcaster.Close()
-+	// DropCollection holds the collection-name lock until its ack callback
-+	// marks the collection Dropping, so a drop that finished before this lock
-+	// was taken is visible here. Once the collection is gone, only a commit
-+	// that may already be durable goes on: a job with the commit fence, or one
-+	// already Committing or Completed. Any other job is rejected, and the
-+	// import checker fails it.
-+	if !s.meta.GetCollection(job.GetCollectionID()).IsCreated() {
-+		current := s.importMeta.GetJob(ctx, job.GetJobID())
-+		mayBeDurable := current != nil &&
-+			(current.GetCommitBroadcastStarted() || bulkimport.UnfailableJobStates.Contain(current.GetState()))
-+		if !mayBeDurable {
-+			return merr.WrapErrCollectionNotFound(job.GetCollectionID(), "collection dropped before import commit")
-+		}
-+	}
- 	if err := s.prepareImportPublication(ctx, job); err != nil {
- 		return err
- 	}
+@@ -169,7 +169,8 @@ expr
+ fieldName
+ fieldReference
+ textMatchOption
++entry
+ 
+ 
+ atn:
+-[4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10, 0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0, 206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0, 227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21, 1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52, 55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39, 1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20, 28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309, 1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10, 11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0, 0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17, 5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0, 0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24, 7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0, 0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227, 5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74, 0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35, 34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5, 77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0, 0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46, 5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0, 49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3, 0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55, 56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0, 0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62, 5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0, 0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69, 3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0, 72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1, 0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 77, 78, 5, 17, 0, 0, 78, 79, 5, 1, 0, 0, 79, 80, 3, 2, 1, 0, 80, 81, 5, 4, 0, 0, 81, 82, 3, 0, 0, 0, 82, 83, 5, 4, 0, 0, 83, 84, 5, 71, 0, 0, 84, 85, 5, 31, 0, 0, 85, 86, 5, 69, 0, 0, 86, 87, 5, 2, 0, 0, 87, 227, 1, 0, 0, 0, 88, 89, 5, 18, 0, 0, 89, 90, 5, 1, 0, 0, 90, 91, 3, 2, 1, 0, 91, 92, 5, 4, 0, 0, 92, 95, 3, 0, 0, 0, 93, 94, 5, 4, 0, 0, 94, 96, 3, 0, 0, 0, 95, 93, 1, 0, 0, 0, 95, 96, 1, 0, 0, 0, 96, 97, 1, 0, 0, 0, 97, 98, 5, 2, 0, 0, 98, 227, 1, 0, 0, 0, 99, 100, 5, 19, 0, 0, 100, 101, 5, 1, 0, 0, 101, 102, 3, 0, 0, 0, 102, 103, 5, 2, 0, 0, 103, 227, 1, 0, 0, 0, 104, 105, 5, 58, 0, 0, 105, 106, 5, 1, 0, 0, 106, 107, 3, 2, 1, 0, 107, 108, 5, 4, 0, 0, 108, 109, 3, 0, 0, 0, 109, 110, 5, 2, 0, 0, 110, 227, 1, 0, 0, 0, 111, 112, 7, 2, 0, 0, 112, 113, 5, 1, 0, 0, 113, 114, 3, 2, 1, 0, 114, 115, 5, 4, 0, 0, 115, 116, 3, 0, 0, 0, 116, 117, 5, 2, 0, 0, 117, 227, 1, 0, 0, 0, 118, 119, 7, 3, 0, 0, 119, 120, 5, 1, 0, 0, 120, 121, 3, 2, 1, 0, 121, 122, 5
 ```
 
----
-
-### Incident Patch 2: `4b7392ba` (2026-12-02)
-**Commit Message**: fix: retry timed-out etcd snapshot reads during service discovery (#56055)
-
-Issue: #55757
-
-### What changed
-
-A single etcd Range request can reach its deadline while the component
-that needs the snapshot is still running. In that case RootCoord can
-abort proxy discovery, the membership watcher can close its event
-channel during recovery, and the CDC controller can panic while listing
-replication channels.
-
-Retry these reads using each component’s existing backoff and
-cancellation path. RootCoord retries both the initial snapshot and a
-refresh after watch compaction. Membership recovery retries a timed-out
-read before invoking the callback and opening the replacement watch. CDC
-retries the replication-channel list before it publishes any recovered
-state. Permission errors and unexpected closure of a critical watch
-still follow their existing failure paths.
-
-#54150 also changes the proxy and membership watch loops. This patch can
-be reviewed independently and covers CDC as well. #55988 covers
-component startup and MixCoord promotion.
-
-### Verification
-
-- Injected deadlines at the Range RPC for RootCoord and CDC, and at the
-membership snapshot read. Each regression failed on its origi
-
-**File**: `internal/cdc/controller/controller.go` (modified, +5/-3)
+**File**: `internal/parser/planparserv2/generated/plan_base_visitor.go` (modified, +4/-0)
 ```diff
-@@ -128,15 +128,17 @@ func (c *controller) startWatchLoop() {
- }
- 
- // listReplicatePChannels lists the replicate pchannels, retrying transient etcd
--// errors (e.g. leader changed while etcd restarts). Any other error, including
--// a request timeout, is returned.
-+// errors and per-request timeouts until the controller stops.
- func (c *controller) listReplicatePChannels() (*meta.ReplicateChannels, error) {
- 	for {
- 		m, err := meta.ListReplicatePChannels(c.ctx, resource.Resource().ETCD(), c.prefix)
- 		if err == nil {
- 			return m, nil
- 		}
--		if c.ctx.Err() != nil || !etcd.IsRetriableEtcdErr(err) {
-+		if c.ctx.Err() != nil {
-+			return nil, c.ctx.Err()
-+		}
-+		if !etcd.IsRequestTimeout(err) && !etcd.IsRetriableEtcdErr(err) {
- 			return nil, err
- 		}
- 		mlog.Warn(c.ctx, "failed to list replicate pchannels, retry", mlog.Err(err))
-```
-
-**File**: `internal/cdc/controller/controller_test.go` (modified, +41/-10)
-```diff
-@@ -30,6 +30,8 @@ import (
- 	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
- 	clientv3 "go.etcd.io/etcd/client/v3"
- 	"google.golang.org/grpc"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
- 	"google.golang.org/grpc/test/bufconn"
- 	"google.golang.org/protobuf/proto"
- 
-@@ -152,16 +154,25 @@ func newBufconnEtcdClient(t *testing.T, kv etcdserverpb.KVServer) *clientv3.Clie
- }
- 
- func TestController_ListRetriesTransientEtcdError(t *testing.T) {
--	// The leader change outlasts clientv3's own retry and reaches the controller.
--	kv := &failingRangeServer{failures: 3, err: rpctypes.ErrGRPCLeaderChanged}
--	resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
--
--	ctrl := NewController()
--	defer ctrl.cancel()
--	m, err := ctrl.listReplicatePChannels()
--	require.NoError(t, err)
--	require.EqualValues(t, 10, m.Revision)
--	require.EqualValues(t, 4, kv.calls.Load())
-+	for _, tc := range []struct {
-+		name string
-+		err  error
-+	}{
-+		{"leader change", rpctypes.ErrGRPCLeaderChanged},
-+		{"request deadline", status.Error(codes.DeadlineExceeded, "range timed out")},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			kv := &failingRangeServer{failures: 3, err: tc.err}
-+			resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
-+
-+			ctrl := NewController()
-+			defer ctrl.cancel()
-+			m, err := ctrl.listReplicatePChannels()
-+			require.NoError(t, err)
-+			require.EqualValues(t, 10, m.Revision)
-+			require.EqualValues(t, 4, kv.calls.Load())
-+		})
-+	}
- }
- 
- func TestController_ListAbortsOnNonTransientError(t *testing.T) {
-@@ -175,6 +186,26 @@ func TestController_ListAbortsOnNonTransientError(t *testing.T) {
- 	require.EqualValues(t, 1, kv.calls.Load())
- }
- 
-+func TestController_CancelWhileRetryingSnapshotTimeout(t *testing.T) {
-+	kv := &failingRangeServer{failures: 10, err: status.Error(codes.DeadlineExceeded, "range timed out")}
-+	resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
-+	ctrl := NewController()
-+	defer ctrl.cancel()
-+	done := make(chan error, 1)
-+	go func() {
-+		_, err := ctrl.listReplicatePChannels()
-+		done <- err
-+	}()
-+	require.Eventually(t, func() bool { return kv.calls.Load() >= 2 }, 5*time.Second, 10*time.Millisecond)
-+	ctrl.cancel()
-+	select {
-+	case err := <-done:
-+		require.ErrorIs(t, err, context.Canceled)
-+	case <-time.After(time.Second):
-+		t.Fatal("cancellation did not stop snapshot retries")
-+	}
-+}
-+
- func TestController_ListWithCanceledContext(t *testing.T) {
- 	kv := &failingRangeServer{}
- 	manager := replication.NewMockReplicateManagerClient(t)
-```
-
-**File**: `internal/util/proxyutil/proxy_watcher.go` (modified, +6/-6)
-```diff
-@@ -22,11 +22,8 @@ import (
- 	"sync"
- 	"time"
- 
--	"github.com/cockroachdb/errors"
- 	"go.etcd.io/etcd/api/v3/mvccpb"
- 	clientv3 "go.etcd.io/etcd/client/v3"
--	"google.golang.org/grpc/codes"
--	"google.golang.org/grpc/status"
- 
- 	"github.com/milvus-io/milvus/internal/json"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
-@@ -120,11 +117,15 @@ func (p *ProxyWatcher) WatchProxy(ctx context.Context) error {
- 
- func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, error) {
- 	interval := 200 * time.Millisecond
-+	timeout := paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond)
-+	if timeout <= 0 {
-+		timeout = 10 * time.Second
-+	}
- 	for {
- 		if err := ctx.Err(); err != nil {
- 			return nil, err
- 		}
--		requestCtx, cancel := context.WithTimeout(ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
-+		requestCtx, cancel := context.WithTimeout(ctx, timeout)
- 		sessions, rev, err := p.getSessionsOnEtcd(requestCtx)
- 		cancel()
- 		if err == nil {
-@@ -146,8 +147,7 @@ func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, er
- 			return nil, ctx.Err()
- 		}
- 		// A snapshot request deadline does not end the watcher's lifetime.
--		// clientv3 may return a context error or a gRPC deadline status.
--		if !errors.Is(err, context.DeadlineExceeded) && status.Code(err) != codes.DeadlineExceeded && !etcd.IsRetriableWatchErr(err) {
-+		if !etcd.IsRequestTimeout(err) && !etcd.IsRetriableWatchErr(err) {
- 			return nil, err
- 		}
- 		mlog.Warn(ctx, "failed to list proxy sessions, retry", mlog.Err(err))
-```
-
-**File**: `internal/util/sessionutil/session_util.go` (modified, +6/-6)
-```diff
-@@ -1062,7 +1062,7 @@ func (w *sessionWatcher) handleWatchErr(err error) error {
- 	// watcher is stopped: deciding that etcd has been unavailable for too long
- 	// belongs to the session keepalive, which exits the process once the lease
- 	// really expires. A non-transient failure aborts immediately.
--	if reErr := retry.Do(w.ctx, w.handleReWatch, retry.Attempts(0), retry.RetryErr(etcd.IsRetriableWatchErr)); reErr != nil {
-+	if reErr := retry.Handle(w.ctx, w.handleReWatch, retry.Attempts(0)); reErr != nil {
- 		if w.ctx.Err() != nil {
- 			return w.ctx.Err()
- 		}
-@@ -1077,21 +1077,21 @@ func (w *sessionWatcher) handleWatchErr(err error) error {
- // sessions (a unary request that also refreshes the etcd auth token), replays
- // them through the rewatch hook, then opens a fresh watch stream from the new
- // revision.
--func (w *sessionWatcher) handleReWatch() error {
-+func (w *sessionWatcher) handleReWatch() (bool, error) {
- 	sessions, revision, err := w.s.GetSessions(w.ctx, w.prefix)
- 	if err != nil {
--		return err
-+		return etcd.IsRequestTimeout(err) || etcd.IsRetriableWatchErr(err), err
- 	}
- 	if w.rewatch == nil {
- 		mlog.Warn(w.ctx, "re-watch session service but no rewatch logic provided", mlog.String("prefix", w.prefix))
- 	} else if err = w.rewatch(sessions); err != nil {
--		return err
-+		return retry.IsRecoverable(err) && etcd.IsRetriableWatchErr(err), err
- 	}
- 	if w.ctx.Err() != nil {
--		return w.ctx.Err()
-+		return false, w.ctx.Err()
- 	}
- 	w.rch = w.s.etcdCli.Watch(w.ctx, path.Join(w.s.metaRoot, DefaultServiceRoot, w.prefix), clientv3.WithPrefix(), clientv3.WithPrevKV(), clientv3.WithRev(revision))
--	return nil
-+	return false, nil
- }
- 
- func (w *sessionWatcher) EventChannel() <-chan *SessionEvent {
-```
-
-**File**: `internal/util/sessionutil/session_watcher_recovery_test.go` (modified, +36/-8)
-```diff
-@@ -19,26 +19,30 @@ package sessionutil
- import (
- 	"context"
- 	"testing"
-+	"time"
- 
- 	"github.com/stretchr/testify/require"
- 	"go.etcd.io/etcd/api/v3/etcdserverpb"
- 	"go.etcd.io/etcd/api/v3/mvccpb"
- 	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
- 	clientv3 "go.etcd.io/etcd/client/v3"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
- )
- 
- type recoveringSessionEtcd struct {
- 	clientv3.KV
- 	clientv3.Watcher
--	getCalls int
--	revision int64
--	events   chan clientv3.WatchResponse
-+	getErrors []error
-+	getCalls  int
-+	revision  int64
-+	events    chan clientv3.WatchResponse
- }
- 
- func (c *recoveringSessionEtcd) Get(context.Context, string, ...clientv3.OpOption) (*clientv3.GetResponse, error) {
- 	c.getCalls++
--	if c.getCalls == 1 {
--		return nil, rpctypes.ErrLeaderChanged
-+	if c.getCalls <= len(c.getErrors) {
-+		return nil, c.getErrors[c.getCalls-1]
- 	}
- 	return &clientv3.GetResponse{
- 		Header: &etcdserverpb.ResponseHeader{Revision: 20},
-@@ -56,7 +60,10 @@ func (c *recoveringSessionEtcd) Close() error { return nil }
- func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
- 	ctx, cancel := context.WithCancel(context.Background())
- 	defer cancel()
--	stub := &recoveringSessionEtcd{events: make(chan clientv3.WatchResponse)}
-+	stub := &recoveringSessionEtcd{
-+		getErrors: []error{rpctypes.ErrLeaderChanged, status.Error(codes.DeadlineExceeded, "snapshot timed out")},
-+		events:    make(chan clientv3.WatchResponse),
-+	}
- 	cli := clientv3.NewCtxClient(ctx)
- 	cli.KV, cli.Watcher = stub, stub
- 	defer cli.Close()
-@@ -74,7 +81,7 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
- 		},
- 	}
- 	require.NoError(t, w.handleWatchErr(rpctypes.ErrLeaderChanged))
--	require.Equal(t, 2, stub.getCalls)
-+	require.Equal(t, 3, stub.getCalls)
- 	require.True(t, rewatched)
- 	require.EqualValues(t, 20, stub.revision)
- 	require.Equal(t, clientv3.WatchChan(stub.events), w.rch)
-@@ -85,7 +92,28 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
- 	}
- 
- 	require.ErrorIs(t, w.handleWatchErr(rpctypes.ErrPermissionDenied), rpctypes.ErrPermissionDenied)
--	require.Equal(t, 2, stub.getCalls, "permission denied must not retry")
-+	require.Equal(t, 3, stub.getCalls, "permission denied must not retry")
- 	_, open := <-w.eventCh
- 	require.False(t, open)
+@@ -230,3 +230,7 @@ func (v *BasePlanVisitor) VisitFieldReference(ctx *FieldReferenceContext) interf
+ func (v *BasePlanVisitor) VisitTextMatchOption(ctx *TextMatchOptionContext) interface{} {
+ 	return v.VisitChildren(ctx)
  }
 +
-+func TestSessionWatcher_DoesNotRetryRewatchCallbackDeadline(t *testing.T) {
-+	ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
-+	defer cancel()
-+	stub := &recoveringSessionEtcd{}
-+	cli := clientv3.NewCtxClient(ctx)
-+	cli.KV = stub
-+	defer cli.Close()
-+	calls := 0
-+	w := &sessionWatcher{
-+		s: &Session{ctx: ctx, etcdCli: cli}, ctx: ctx,
-+		eventCh: make(chan *SessionEvent),
-+		rewatch: func(map[string]*Session) error {
-+			calls++
-+			return context.DeadlineExceeded
-+		},
-+	}
-+	require.ErrorIs(t, w.handleWatchErr(rpctypes.ErrCompacted), context.DeadlineExceeded)
-+	require.NoError(t, ctx.Err())
-+	require.Equal(t, 1, calls)
++func (v *BasePlanVisitor) VisitEntry(ctx *EntryContext) interface{} {
++	return v.VisitChildren(ctx)
 +}
 ```
 
-**File**: `pkg/util/etcd/etcd_util.go` (modified, +6/-0)
+**File**: `internal/parser/planparserv2/generated/plan_parser.go` (modified, +534/-416)
 ```diff
-@@ -41,6 +41,12 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
- 
-+// IsRequestTimeout reports whether a single etcd request exceeded its deadline.
-+// A caller retrying a background read must also honor its own context.
-+func IsRequestTimeout(err error) bool {
-+	return errors.Is(err, context.DeadlineExceeded) || status.Code(err) == codes.DeadlineExceeded
-+}
-+
- // IsRetriableWatchErr reports whether an etcd watch error can be recovered by
- // re-establishing the watch.
- //
-```
-
----
-
-### Incident Patch 3: `eba8250d` (2026-12-03)
-**Commit Message**: fix: drain QueryViews when the last QueryNode stops (#56296)
-
-issue: #56268
-
-- QueryNode shutdown: after the migration window, withdraw remaining
-QueryViews when a successful session lookup finds no other non-stopping
-QueryNode. This permits the last QueryNode to stop before a replacement
-registers. An active peer or a failed lookup keeps migration pending.
-- Resource cleanup: monitor local migration while a peer lookup is in
-flight. Once both legacy resources and QueryViews have drained, cancel
-and join the lookup. Wait for in-flight queries and segment releases
-before closing segcore.
-
----------
-
-Signed-off-by: chyezh <[REDACTED_EMAIL]>
-
-**File**: `docs/design-docs/design_docs/qviews/query_view_handler.md` (modified, +7/-4)
-```diff
-@@ -139,10 +139,13 @@ Views locally and starts final drain; a context error is not proof of completed
- cleanup. Later Close calls join the same shutdown. On normal migration,
- ViewSync stays open through the last Dropped report; final drain closes its
- streams and joins SegmentManager callbacks and shared workers. Only successful
--Close permits the node to destroy segcore. QueryNode's legacy migration loop
--does not wait on or count QueryViews; an empty legacy manager cannot cut short
--the handler's deadline. A QV-only node waits for Coord withdrawal or that deadline,
--without using the legacy no-active-peer shortcut.
-+Close permits the node to destroy segcore. After `queryNode.migrateDataTimeout`,
-+a node still waiting for QueryViews or legacy resources checks QueryNode sessions.
-+A successful lookup with no other non-stopping QueryNode ends migration and
-+triggers local withdrawal. With an active peer or a failed lookup, the node
-+continues waiting for coordinated migration up to the graceful-stop deadline.
-+Once the legacy resources and the QueryView handler have both drained, Stop
-+cancels and joins any outstanding session lookup before tearing down the node.
- 
- ### 4.2 SN: ResourceManager + Catalog Interaction
- 
-```
-
-**File**: `internal/querynodev2/qv_shutdown_test.go` (modified, +187/-12)
-```diff
-@@ -2,25 +2,33 @@ package querynodev2
- 
- import (
- 	"context"
-+	"fmt"
- 	"sync"
- 	"sync/atomic"
- 	"testing"
- 	"time"
- 
- 	"github.com/bytedance/mockey"
- 	"github.com/stretchr/testify/require"
-+	clientv3 "go.etcd.io/etcd/client/v3"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus/internal/querynodev2/pipeline"
- 	"github.com/milvus-io/milvus/internal/querynodev2/qnview"
-+	"github.com/milvus-io/milvus/internal/querynodev2/segments"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/util"
-+	"github.com/milvus-io/milvus/internal/views/qviews"
-+	"github.com/milvus-io/milvus/internal/views/worknode/handler"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
- 
- func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
--	for _, mode := range []string{"migrated", "timeout", "no_peers", "legacy_cluster_stopping", "rocksmq"} {
-+	for _, mode := range []string{"migrated", "timeout", "lookup_failure", "stalled_lookup", "no_peers", "legacy_cluster_stopping", "rocksmq"} {
- 		t.Run(mode, func(t *testing.T) {
- 			mockey.PatchConvey("the node delegates lifecycle to Close and joins cleanup after cancellation", t, func() {
- 				paramtable.Init()
-@@ -40,7 +48,24 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
- 					wal = message.WALNameRocksmq
- 				}
- 				mockey.Mock(util.MustSelectWALName).Return(wal).Build()
--				peers := mockey.Mock((*QueryNode).hasOtherActiveQueryNode).Return(mode != "no_peers" && mode != "legacy_cluster_stopping", nil).Build()
-+				lookupStarted := make(chan struct{})
-+				lookupResult := make(chan error, 1)
-+				peers := mockey.Mock((*sessionutil.Session).GetSessions).To(func(_ *sessionutil.Session, ctx context.Context, _ string) (map[string]*sessionutil.Session, int64, error) {
-+					switch mode {
-+					case "migrated", "stalled_lookup":
-+						close(lookupStarted)
-+						<-ctx.Done()
-+						lookupResult <- ctx.Err()
-+						return nil, 0, ctx.Err()
-+					case "timeout":
-+						peer := &sessionutil.Session{SessionRaw: sessionutil.SessionRaw{ServerID: node.GetNodeID() + 1}}
-+						return map[string]*sessionutil.Session{"peer": peer}, 0, nil
-+					case "lookup_failure":
-+						return nil, 0, context.DeadlineExceeded
-+					default:
-+						return nil, 0, nil
-+					}
-+				}).Build()
- 				if mode == "legacy_cluster_stopping" {
- 					node.pipelineManager = pipeline.NewManager(nil, nil, nil)
- 					mockey.Mock(mockey.GetMethod(node.pipelineManager, "Num")).Return(1).Build()
-@@ -74,12 +99,11 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
- 					t.Fatal("Close was not called")
- 				}
- 				if mode == "migrated" {
--					// An empty legacy manager must neither cancel QueryView
--					// migration nor reject queries before the handler finishes.
-+					// Coord can finish migration even while the session read is blocked.
- 					select {
--					case err := <-closeError:
--						t.Fatalf("migration ended before Coord withdrawal: %v", err)
--					case <-time.After(20 * time.Millisecond):
-+					case <-lookupStarted:
-+					case <-time.After(5 * time.Second):
-+						t.Fatal("session lookup did not start")
- 					}
- 					require.Equal(t, commonpb.StateCode_Healthy, node.lifetime.GetState())
- 					close(migrated)
-@@ -93,16 +117,15 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
- 				switch mode {
- 				case "migrated":
- 					require.NoError(t, <-closeError)
--				case "rocksmq", "legacy_cluster_stopping":
-+				case "rocksmq", "no_peers", "legacy_cluster_stopping":
- 					require.ErrorIs(t, <-closeError, context.Canceled)
- 				default:
- 					require.ErrorIs(t, <-closeError, context.DeadlineExceeded)
- 				}
--				if mode == "legacy_cluster_stopping" {
--					require.Positive(t, peers.Times())
--				} else {
--					// QV-only shutdown uses Close's deadline, not the legacy peer heuristic.
-+				if mode == "rocksmq" {
- 					require.Zero(t, peers.Times())
-+				} else {
-+					require.Positive(t, peers.Times())
- 				}
- 				close(finish)
- 				select {
-@@ -111,8 +134,160 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
- 					t.Fatal("Stop did not complete")
- 				}
- 				require.True(t, nativeClosed.Load())
-+				if mode == "migrated" {
-+					require.ErrorIs(t, <-lookupResult, context.Canceled)
-+				}
- 				require.NoError(t, node.Stop())
- 			})
- 		})
+@@ -56,164 +56,166 @@ func planParserInit() {
+ 		"Whitespace", "Newline",
  	}
- }
-+
-+func (suite *QueryNodeSuite) TestStopCancelsLookupAfterMixedMigration() {
-+	for _, order := range []string{"segment_first", "views_first"} {
-+		suite.Run(order, func() {
-+			t := suite.T()
-+			metaRoot := fmt.Sprintf("milvus-ut/mixed-migration/%d", time.Now().UnixNano())
-+			defer suite.etcd.Delete(context.Background(), metaRoot, clientv3.WithPrefix())
-+			suite.node = NewQuery
-```
-
-**File**: `internal/querynodev2/server.go` (modified, +57/-26)
-```diff
-@@ -505,8 +505,8 @@ func (node *QueryNode) Start() error {
- // non-stopping query node, including one embedded in a streaming node. While one
- // exists the cluster is still serving, and the data can be migrated to it or to
- // a replacement node. An error means the answer is unknown.
--func (node *QueryNode) hasOtherActiveQueryNode() (bool, error) {
--	ctx, cancel := context.WithTimeout(node.ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
-+func (node *QueryNode) hasOtherActiveQueryNode(ctx context.Context) (bool, error) {
-+	ctx, cancel := context.WithTimeout(ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
- 	defer cancel()
- 	sessions, _, err := node.session.GetSessions(ctx, typeutil.QueryNodeRole)
- 	if err != nil {
-@@ -521,6 +521,25 @@ func (node *QueryNode) hasOtherActiveQueryNode() (bool, error) {
- 	return false, nil
- }
- 
-+// waitForNoActiveQueryNode returns when a successful lookup finds no peer or
-+// when local migration no longer needs the result.
-+func (node *QueryNode) waitForNoActiveQueryNode(ctx context.Context) {
-+	for {
-+		hasOther, err := node.hasOtherActiveQueryNode(ctx)
-+		if ctx.Err() != nil || (err == nil && !hasOther) {
-+			return
-+		}
-+		if err != nil {
-+			mlog.Warn(ctx, "failed to check other active query node, keep migrating data", mlog.Err(err))
-+		}
-+		select {
-+		case <-ctx.Done():
-+			return
-+		case <-time.After(time.Second):
-+		}
-+	}
-+}
-+
- // Stop mainly stop QueryNode's query service, historical loop and streaming loop.
- func (node *QueryNode) Stop() error {
- 	node.stopOnce.Do(func() {
-@@ -534,21 +553,22 @@ func (node *QueryNode) Stop() error {
- 			cancelMigration()
- 		}
- 		handler := node.queryViewHandler.Load()
--		queryViewClosed := make(chan struct{})
-+		viewMigrationCtx, finishViews := context.WithCancel(migrationCtx)
-+		var queryViews sync.WaitGroup
- 		if handler == nil {
--			close(queryViewClosed)
-+			finishViews()
- 		} else {
- 			// Share the migration deadline with the legacy path. The handler owns
- 			// preparation rejection, migration waiting, and physical resource drain.
--			go func() {
--				defer close(queryViewClosed)
-+			queryViews.Go(func() {
-+				defer finishViews()
- 				if err := handler.Close(migrationCtx); err != nil {
- 					mlog.Info(node.ctx, "query view graceful close interrupted, waiting for local cleanup", mlog.Err(err))
- 					// Cancellation ends migration, not native ownership. Join the
- 					// same cleanup before allowing segcore to be destroyed.
- 					_ = handler.Close(context.WithoutCancel(node.ctx))
- 				}
--			}()
-+			})
- 		}
- 		if err != nil {
- 			mlog.Warn(node.ctx, "session fail to go stopping state", mlog.Err(err))
-@@ -558,10 +578,10 @@ func (node *QueryNode) Stop() error {
- 			// Integration test is still using it, Remove it in future.
- 			migrateTimeout := paramtable.Get().QueryNodeCfg.MigrateDataTimeout.GetAsDurationByParse()
- 			migrateDeadline := time.Now().Add(migrateTimeout)
-+			var peerCheckDone chan struct{}
- 
- 		outer:
--			for (node.manager != nil && !node.manager.Segment.Empty()) ||
--				(node.pipelineManager != nil && node.pipelineManager.Num() != 0) {
-+			for {
- 				var (
- 					sealedSegments  = []segments.Segment{}
- 					growingSegments = []segments.Segment{}
-@@ -574,19 +594,27 @@ func (node *QueryNode) Stop() error {
- 				if node.pipelineManager != nil {
- 					channelNum = node.pipelineManager.Num()
- 				}
-+				waitCtx := migrationCtx
- 				if len(sealedSegments) == 0 && len(growingSegments) == 0 && channelNum == 0 {
-+					// Only QueryViews remain. Wake as soon as the handler finishes.
-+					waitCtx = viewMigrationCtx
-+				}
-+				if waitCtx.Err() != nil {
- 					break outer
- 				}
- 
--				// After the migrate timeout, stop waiting once every other query node is
--				// stopping too, e.g. the whole cluster is stopping, since no node is left
--				// to take the data. A failed lookup keeps waiting, so a transient etcd
--				// error never skips migration.
--				if time.Now().After(migrateDeadline) {
--					hasOther, err := node.hasOtherActiveQueryNode()
--					if err != nil {
--						mlog.Warn(node.ctx, "failed to check other active query node, keep migrating data", mlog.Err(err))
--					} else if !hasOther {
-+				// Keep observing local migration even if the session read stalls.
-+				if peerCheckDone == nil && time.Now().After(migrateDeadline) {
-+					peerCheckDone = make(chan struct{})
-+					go func() {
-+						defer close(peerCheckDone)
-+						node.waitForNoActiveQueryNode(migrationCtx)
-+					}()
-+				}
-+
-+				select {
-+				case <-peerCheckDone:
-+					if migrationCtx.Err() == nil {
- 						mlog.Warn(node.ctx, "migrate data stopped due to no active query node available to accept data",
- 							mlog.FieldNodeID(node.GetNodeID()),
- 							mlog.Duration("migrateTimeout", migrateTimeout),
-@@ -598,13 +626,12 @@ func (node *QueryNode) Stop() error {
- 							})),
- 							mlog.Int("channelNum", channelNum),
- 						)
--						cancelMigration()
-+					}
-+					break outer
-+				case <-waitCtx.Done(
-```
-
-**File**: `internal/querynodev2/server_test.go` (modified, +6/-8)
-```diff
-@@ -271,46 +271,44 @@ func (suite *QueryNodeSuite) TestHasOtherActiveQueryNode() {
+ 	staticData.RuleNames = []string{
+-		"expr", "fieldName", "fieldReference", "textMatchOption",
++		"expr", "fieldName", "fieldReference", "textMatchOption", "entry",
  	}
+ 	staticData.PredictionContextCache = antlr.NewPredictionContextCache()
+ 	staticData.serializedATN = []int32{
+-		4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10,
+-		0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		4, 1, 80, 321, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7,
++		4, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 16, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 29, 8, 0, 1, 0, 1, 0, 1,
++		0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 38, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0,
++		56, 8, 0, 10, 0, 12, 0, 59, 9, 0, 1, 0, 3, 0, 62, 8, 0, 1, 0, 1, 0, 1,
++		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 76, 8, 0,
+ 		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0,
+-		206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216,
+-		8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0,
+-		227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0,
+-		272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2,
+-		1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3,
+-		0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21,
+-		1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52,
+-		55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39,
+-		1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20,
+-		28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309,
+-		1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10,
+-		11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0,
+-		0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17,
+-		5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0,
+-		0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24,
+-		7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0,
+-		0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227,
+-		5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74,
+-		0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35,
+-		34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5,
+-		77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0,
+-		0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46,
+-		5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0,
+-		49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3,
+-		0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55,
+-		56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0,
+-		0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62,
+-		5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0,
+-		0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69,
+-		3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0,
+-		72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1,
+-		0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 
+```
+
+**File**: `internal/parser/planparserv2/generated/plan_visitor.go` (modified, +3/-0)
+```diff
+@@ -174,4 +174,7 @@ type PlanVisitor interface {
  
- 	// No other node registered — should return false.
--	hasOther, err := node.hasOtherActiveQueryNode()
-+	hasOther, err := node.hasOtherActiveQueryNode(node.ctx)
- 	suite.NoError(err)
- 	suite.False(hasOther)
- 
- 	// Another active node exists — should return true.
- 	suite.putQueryNodeSession(metaRoot, 99999, false, nil)
--	hasOther, err = node.hasOtherActiveQueryNode()
-+	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
- 	suite.NoError(err)
- 	suite.True(hasOther)
- 
- 	// Only stopping node exists — should return false.
- 	suite.putQueryNodeSession(metaRoot, 99999, true, nil)
--	hasOther, err = node.hasOtherActiveQueryNode()
-+	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
- 	suite.NoError(err)
- 	suite.False(hasOther)
- 
- 	// An active query node embedded in a streaming node means the cluster is still serving.
- 	suite.putQueryNodeSession(metaRoot, 99998, false, map[string]string{sessionutil.LabelStreamingNodeEmbeddedQueryNode: "1"})
--	hasOther, err = node.hasOtherActiveQueryNode()
-+	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
- 	suite.NoError(err)
- 	suite.True(hasOther)
- 
- 	// Context cancellation is an unknown answer, not "no active node".
- 	canceledCtx, cancel := context.WithCancel(node.ctx)
- 	cancel()
--	node.ctx = canceledCtx
--	hasOther, err = node.hasOtherActiveQueryNode()
-+	hasOther, err = node.hasOtherActiveQueryNode(canceledCtx)
- 	suite.Error(err)
- 	suite.False(hasOther)
- 
- 	// A lookup error is returned at once; the migrate loop retries on its next tick.
--	node.ctx = context.Background()
- 	attempts := 0
- 	patch := mockey.Mock((*sessionutil.Session).GetSessions).To(func(_ *sessionutil.Session, _ context.Context, _ string) (map[string]*sessionutil.Session, int64, error) {
- 		attempts++
- 		return nil, 0, errors.New("transient session lookup failure")
- 	}).Build()
- 	defer patch.UnPatch()
- 
--	hasOther, err = node.hasOtherActiveQueryNode()
-+	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
- 	suite.Error(err)
- 	suite.False(hasOther)
- 	suite.Equal(1, attempts)
+ 	// Visit a parse tree produced by PlanParser#textMatchOption.
+ 	VisitTextMatchOption(ctx *TextMatchOptionContext) interface{}
++
++	// Visit a parse tree produced by PlanParser#entry.
++	VisitEntry(ctx *EntryContext) interface{}
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56338** (closed): fix: [3.0] make the segment mutex writer-preferring so index attach is not starved (@zlg-codes)
-- **PR #56331** (2026-12-03): fix: [cp3.0] reject import commit after the collection is dropped (@liliu-z)
-- **PR #56328** (2026-12-03): fix: reject import commit after the collection is dropped (@liliu-z)
-- **PR #56324** (2026-12-03): fix: [GoSDK] Preserve dial options when setting authority (@congqixia)
-- **PR #56301** (2026-12-02): enhance: [3.0] remove duplicate validateLoadFieldsList (#56261) (@congqixia)
-- **PR #56296** (2026-12-03): fix: drain QueryViews when the last QueryNode stops (@chyezh)
+- **PR #56446** (2026-12-06): enhance: put EOF after expr in Plan.g4 to speed up filter parsing (@xiaofan-luan)
+- **PR #56434** (2026-12-05): test: [2.6] fix scheduler test calls after the Requery queue split (@zhengbuqian)
+- **PR #56432** (closed): fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
+- **PR #56430** (2026-12-05): fix: [hotfix-2.6.24] use size_t for StringIndexSort string section size (@zhengbuqian)
+- **PR #56426** (closed): fix: [2.6] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
+- **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
 
 ---
 
@@ -2460,53 +1788,36 @@ Signed-off-by: chyezh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reject import commit after the collection is dropped
+## X. enhance: put EOF after expr in Plan.g4 to speed up filter parsing
 
 **RULE**:
-When implementing operations in `internal/datacoord/ddl_callbacks_import_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/parser/planparserv2/Plan.g4`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbf00014`: reject import commit after the collection is dropped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6af72fa2`: enhance: put EOF after expr in Plan.g4 to speed up filter parsing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/ddl_callbacks_import_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/parser/planparserv2/Plan.g4`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
-	"github.com/milvus-io/milvus/pkg/v3/util/lock"
-	server := &Server{meta: meta.NewMetaWithCollections(&meta.CollectionInfo{ID: 100}), importMeta: imports}
-func droppingCollection(id int64) *meta.CollectionInfo {
-	return &meta.CollectionInfo{ID: id, Schema: readinessVectorSchema(), State: etcdpb.CollectionState_CollectionDropping}
-}
+// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
+// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
+// no viable alternative at the end of every input and takes its slow error path,
+// building a NoViableAltException and splitting the config set on every parse.
+entry: expr EOF;
 
-// DropCollection releases the collection lock only after marking the
-// collection Dropping. A commit that acquires the lock afterwards goes on only
-// if it may already be durable (commit fence, Committing, Completed); any
-// other job is rejected without broadcasting.
-func TestBroadcastCommitImportRejectsDroppedCollection(t *testing.T) {
-	previous := streaming.WAL()
-	streaming.SetupNoopWALForTest()
-	defer streaming.SetWALForTest(previous)
-	for _, enabled := range []string{"false", "true"} {
-		for _, tc := range []struct {
-			name         string
-			droppedFirst bool // the collection is Dropping before the commit starts
-			dropOnLock   bool // DropCollection finishes while the commit waits for the lock
-			fence        bool
-			// stateOnLock, if set, is the job state another actor writes
-			// while the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	server := &Server{importMeta: imports}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbf00014` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6af72fa2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

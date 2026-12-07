@@ -16825,3 +16825,4 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d4c6b79c` | Multi-dimensional audit evidence | 2026-12-07T02:29:23.399Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `e41240c4` | Multi-dimensional audit evidence | 2026-12-07T02:41:03.076Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d8a30ac5` | Multi-dimensional audit evidence | 2026-12-07T02:41:04.353Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6af72fa2` | Multi-dimensional audit evidence | 2026-12-07T03:25:09.182Z |

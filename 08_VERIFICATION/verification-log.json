@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-3IKT",
-    "timestamp": "2026-12-05T01:17:36.845Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "74951660fb1b9b482f6b9f4f43f86ea25bc5720c0333934178f2304fd3f65da5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-3SLD",
     "timestamp": "2026-12-05T01:17:49.825Z",
     "repository": "apache/shardingsphere",
@@ -7492,6 +7477,21 @@
     "contentHash": "c56db624f28fd2a18daed114ce837e9b95b36771e42d376b1903bf2d9694bbf4",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-J8HL",
+    "timestamp": "2026-12-07T03:25:09.177Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "695a90d3e4666ed5128e6ffde810fe450b15c37a773910edfedd1d5e909dc46d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

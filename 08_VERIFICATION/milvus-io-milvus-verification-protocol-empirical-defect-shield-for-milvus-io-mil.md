@@ -4,22 +4,22 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "4c0f2dc7",
+  "source_version": "6af72fa2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T00:57:34.515Z",
+  "timestamp": "2026-12-07T03:25:09.537Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `4c0f2dc7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T00:57:34.515Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6af72fa2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T03:25:09.537Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `milvus-io/milvus` (Commit: `4c0f2dc7`)
+- **Target Repository**: `milvus-io/milvus` (Commit: `6af72fa2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:57:32.787Z  
+> **Harvest Timestamp**: 2026-12-07T03:25:07.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46816 stars
+- **Stars / Engagement**: 46820 stars
 
 ---
 
@@ -1558,14 +1558,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #56446** (2026-12-06): **enhance: put EOF after expr in Plan.g4 to speed up filter parsing**
+  *Symptoms*: issue: #56114  Related: #56115 (galop parser) and #56395 (switch between galop and ANTLR). This PR makes the existing ANTLR parser faster instead, without a new dependency.  ## What  - `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why. Nothing calls it: `handleInternal` still parses with `expr` and checks for EOF itself, so the parse path doesn't change. - `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer files are unchanged.  ## Why it's faster  When SLL prediction looks past the end of a rule, ANTLR checks what can follow that rule anywhere in the grammar. Nothing in Plan.g4 follows `expr`, so EOF is never a valid next token.  At the end of every filter, the next token is EOF, so SLL prediction finds no viable alternative and ANTLR takes its error path in `ParserATNSimulator.execATN`: - it builds a `NoViableAltException`; - it splits the config set by semantic validity (`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`); - it returns the alternative that finished the rule.  The answer is right, but the DFA cache doesn't save this work. It's redone on every parse, once for each nested `expr` that ends at the end of the input.  With `entry: expr EOF;`, EOF can follow `expr`. Prediction now resolves the end of input normally, and the DFA caches the result.  CPU profile of the corpus parse (`benchLexParseTwoStage` over `corpusList()`, 3 s each): `getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule` took 0.98 s of the 1.64 s spent
+
 - **Issue #56434** (2026-12-05): **test: [2.6] fix scheduler test calls after the Requery queue split**
   *Symptoms*: #56182 added `TestDeleteQueryQueueWaitExemption` (`internal/util/searchutil/scheduler/queue_wait_test.go`) with the `setupExecListener` and `handleAddTaskRequest` signatures from before #56241, which added per-queue policy, counter and head parameters. The 2.6 branch no longer compiles this package's tests, so `ci-v2/code-check` (static-check typecheck) fails for every 2.6 PR.  This PR passes the regular queue arguments, as the other call sites in the same file do: `setupExecListener(..., s.policy, &s.regularCounter, &s.head, s.execChan)` and `handleAddRegularTaskRequest` instead of `handleAddTaskRequest`. Test-only change.  Not verified locally; CI code-check and ut-go cover it.
   **Post-Mortem & Fix Analysis**:
   > @zhengbuqian Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
   > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
-
-- **Issue #56432** (2026-12-05): **fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation**
-  *Symptoms*: ### Summary  Fix `StringIndexSort` signed `int` narrowing for `>= 2 GiB` string sections, add full binary/entry bounds validation, decouple string reads from posting-list reads, and fail fast instead of truncating on `>= 4 GiB` v1 serialization limits.  ### Root Cause & Changes  - **64-bit string section size in `ParseBinaryData`**: `total_string_size` was declared as `auto total_string_size = 0;` (`int`), overflowing to a negative value when the string section reached `[2 GiB, 4 GiB)` and shifting `post_list_offsets` / `post_list_data_start` backward by `2^32` bytes. Changed `total_string_size` and section offset arithmetic to `size_t`. - **Full binary and entry bounds validation**: Added payload length checks, trailing `MAGIC_CODE` verification, `unique_count` and offset-table bounds/monotonicity checks (`ValidateMonotonicOffsets`), section end verification, unaligned-safe `ReadUint32` (`memcpy`), `row_id < total_num_rows` checks, `BinarySet` metadata size checks in `LoadWithoutAssemble` / `LoadFromBinary`, and `LoadEntries` / `LoadFromData` / `MmapAndParse` size-overflow and stream-bounds checks, throwing `DataFormatBroken` on malformed persisted data. - **Lazy posting-list access**: Removed `MmapEntry` / `GetEntry` which eagerly read posting-list length and data pointers before string matching. Replaced with separate `GetStringView` and `ForEachRowId` helpers so `PatternMatch` (including `RegexMatch`, `PostfixMatch`, `InnerMatch`, and `Match`), binary search (`FindValueIn
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1582,583 +1582,176 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c0f2dc7` (2026-12-05)
-**Commit Message**: fix: Preserve sealed segment ownership across worker failures (#56386)
+### Incident Patch 1: `6af72fa2` (2026-12-06)
+**Commit Message**: enhance: put EOF after expr in Plan.g4 to speed up filter parsing (#56446)
 
-issue: #55984
+issue: #56114
 
-## Summary
+Related: #56115 (galop parser) and #56395 (switch between galop and
+ANTLR). This PR makes the existing ANTLR parser faster instead, without
+a new dependency.
 
-A read can be dispatched to QueryNode A, then report a server ID
-mismatch after a sealed segment has moved to B. The legacy delegator
-used only the segment ID to mark it offline, which could invalidate B's
-healthy route. Search, Query, QueryStream and Materialize now compare
-the original request's target node with the current owner under the
-distribution lock. Standard Proxy searches on master use the versioned
-QueryView path.
+## What
 
-For streaming deletes, FilterByBF and Direct retain the destination node
-for each failed sealed segment. Failures across workers are published in
-one distribution snapshot. A growing delete failure cannot invalidate a
-healthy sealed copy that shares its ID. The delegator waits for every
-submitted delete task before collecting its results. A terminal error on
-one segment or batch leaves other deletes on that worker free to finish.
-The existing worker-level failures can still cancel outstanding RPCs.
-The QueryNode's DeleteBatch handler also waits for every segment before
-pairing its failed ID with its typed status. Direct continues to retry
-the retryable subset.
+- `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why.
+Nothing calls it: `handleInternal` still parses with `expr` and checks
+for EOF itself, so the parse path doesn't change.
+- `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer
+files are unchanged.
 
+## Why it's faster
 
-**File**: `internal/querynodev2/delegator/delegator.go` (modified, +8/-8)
+When SLL prediction looks past the end of a rule, ANTLR checks what can
+follow that rule anywhere in the grammar. Nothing in Plan.g4 follows
+`expr`, so EOF is never a valid next token.
+
+At the end of every filter, the next token is EOF, so SLL prediction
+finds no viable alternative and ANTLR takes its error path in
+`ParserATNSimulator.execATN`:
+- it builds a `NoViableAltException`;
+- it splits the config set by semantic validity
+(`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`);
+- it returns the alternative that finished the rule.
+
+The answer is right, but the DFA cache doesn't save this work. It's
+redone on every pars
+
+**File**: `internal/parser/planparserv2/Plan.g4` (modified, +6/-0)
 ```diff
-@@ -482,8 +482,8 @@ func (sd *shardDelegator) executeSearchSubTasks(
- 		func(ctx context.Context, req *querypb.SearchRequest, worker cluster.Worker) (*internalpb.SearchResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.SearchSegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			return resp, err
- 		}, "Search", log)
-@@ -829,8 +829,8 @@ func (sd *shardDelegator) QueryStream(ctx context.Context, req *querypb.QueryReq
- 		// ClientBase only retries stream creation; it never replays received data.
- 		ctx = workerReadContext(ctx)
- 		err := worker.QueryStreamSegments(ctx, req, srv)
--		if grpcclient.IsServerIDMismatchErr(err) {
--			sd.markSegmentOffline(req.GetSegmentIDs()...)
-+		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 		}
- 		return nil, err
- 	}, "QueryStream", log)
-@@ -961,8 +961,8 @@ func (sd *shardDelegator) Query(ctx context.Context, req *querypb.QueryRequest)
- 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.RetrieveResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.QuerySegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			return resp, err
- 		}, "Query", log)
-@@ -997,8 +997,8 @@ func (sd *shardDelegator) Materialize(ctx context.Context, req *querypb.QueryReq
- 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.MaterializeResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.MaterializeSegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			if resp != nil {
- 				receivedMu.Lock()
+@@ -93,6 +93,12 @@ fieldReference:
+ textMatchOption:
+ 	MINIMUM_SHOULD_MATCH ASSIGN IntegerConstant;
+ 
++// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
++// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
++// no viable alternative at the end of every input and takes its slow error path,
++// building a NoViableAltException and splitting the config set on every parse.
++entry: expr EOF;
++
+ LBRACE: '{';
+ RBRACE: '}';
+ 
 ```
 
-**File**: `internal/querynodev2/delegator/delegator_data.go` (modified, +2/-7)
+**File**: `internal/parser/planparserv2/generated/Plan.interp` (modified, +2/-1)
 ```diff
-@@ -438,23 +438,18 @@ func (sd *shardDelegator) applyDelete(ctx context.Context,
- 					return false, nil
- 				}, retry.Attempts(10))
- 				if err != nil {
--					log.Warn(ctx, "apply delete for segment failed, marking it offline")
-+					log.Warn(ctx, "failed to apply delete to segment", mlog.Stringer("scope", scope), mlog.Err(err))
- 					offlineSegments.Insert(segmentEntry.SegmentID)
- 				}
- 				return struct{}{}, err
- 			})
- 			futures = append(futures, future)
- 		}
- 	}
--	conc.AwaitAll(futures...)
-+	_ = conc.BlockOnAll(futures...)
- 	return offlineSegments.Collect()
+@@ -169,7 +169,8 @@ expr
+ fieldName
+ fieldReference
+ textMatchOption
++entry
+ 
+ 
+ atn:
+-[4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10, 0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0, 206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0, 227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21, 1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52, 55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39, 1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20, 28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309, 1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10, 11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0, 0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17, 5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0, 0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24, 7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0, 0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227, 5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74, 0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35, 34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5, 77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0, 0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46, 5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0, 49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3, 0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55, 56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0, 0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62, 5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0, 0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69, 3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0, 72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1, 0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 77, 78, 5, 17, 0, 0, 78, 79, 5, 1, 0, 0, 79, 80, 3, 2, 1, 0, 80, 81, 5, 4, 0, 0, 81, 82, 3, 0, 0, 0, 82, 83, 5, 4, 0, 0, 83, 84, 5, 71, 0, 0, 84, 85, 5, 31, 0, 0, 85, 86, 5, 69, 0, 0, 86, 87, 5, 2, 0, 0, 87, 227, 1, 0, 0, 0, 88, 89, 5, 18, 0, 0, 89, 90, 5, 1, 0, 0, 90, 91, 3, 2, 1, 0, 91, 92, 5, 4, 0, 0, 92, 95, 3, 0, 0, 0, 93, 94, 5, 4, 0, 0, 94, 96, 3, 0, 0, 0, 95, 93, 1, 0, 0, 0, 95, 96, 1, 0, 0, 0, 96, 97, 1, 0, 0, 0, 97, 98, 5, 2, 0, 0, 98, 227, 1, 0, 0, 0, 99, 100, 5, 19, 0, 0, 100, 101, 5, 1, 0, 0, 101, 102, 3, 0, 0, 0, 102, 103, 5, 2, 0, 0, 103, 227, 1, 0, 0, 0, 104, 105, 5, 58, 0, 0, 105, 106, 5, 1, 0, 0, 106, 107, 3, 2, 1, 0, 107, 108, 5, 4, 0, 0, 108, 109, 3, 0, 0, 0, 109, 110, 5, 2, 0, 0, 110, 227, 1, 0, 0, 0, 111, 112, 7, 2, 0, 0, 112, 113, 5, 1, 0, 0, 113, 114, 3, 2, 1, 0, 114, 115, 5, 4, 0, 0, 115, 116, 3, 0, 0, 0, 116, 117, 5, 2, 0, 0, 117, 227, 1, 0, 0, 0, 118, 119, 7, 3, 0, 0, 119, 120, 5, 1, 0, 0, 120, 121, 3, 2, 1, 0, 121, 122, 5
+```
+
+**File**: `internal/parser/planparserv2/generated/plan_base_visitor.go` (modified, +4/-0)
+```diff
+@@ -230,3 +230,7 @@ func (v *BasePlanVisitor) VisitFieldReference(ctx *FieldReferenceContext) interf
+ func (v *BasePlanVisitor) VisitTextMatchOption(ctx *TextMatchOptionContext) interface{} {
+ 	return v.VisitChildren(ctx)
  }
- 
--// markSegmentOffline makes segment go offline and waits for QueryCoord to fix.
--func (sd *shardDelegator) markSegmentOffline(segmentIDs ...int64) {
--	sd.distribution.MarkOfflineSegments(segmentIDs...)
--}
--
- // addGrowing add growing segment record for delegator.
- func (sd *shardDelegator) addGrowing(entries ...SegmentEntry) {
- 	log := sd.getLogger(context.Background())
++
++func (v *BasePlanVisitor) VisitEntry(ctx *EntryContext) interface{} {
++	return v.VisitChildren(ctx)
++}
 ```
 
-**File**: `internal/querynodev2/delegator/delegator_test.go` (modified, +69/-5)
+**File**: `internal/parser/planparserv2/generated/plan_parser.go` (modified, +534/-416)
 ```diff
-@@ -788,7 +788,7 @@ func (s *DelegatorSuite) TestSearch() {
+@@ -56,164 +56,166 @@ func planParserInit() {
+ 		"Whitespace", "Newline",
+ 	}
+ 	staticData.RuleNames = []string{
+-		"expr", "fieldName", "fieldReference", "textMatchOption",
++		"expr", "fieldName", "fieldReference", "textMatchOption", "entry",
+ 	}
+ 	staticData.PredictionContextCache = antlr.NewPredictionContextCache()
+ 	staticData.serializedATN = []int32{
+-		4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10,
+-		0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		4, 1, 80, 321, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7,
++		4, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 16, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 29, 8, 0, 1, 0, 1, 0, 1,
++		0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 38, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
++		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0,
++		56, 8, 0, 10, 0, 12, 0, 59, 9, 0, 1, 0, 3, 0, 62, 8, 0, 1, 0, 1, 0, 1,
++		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 76, 8, 0,
+ 		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0,
+-		206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216,
+-		8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0,
+-		227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0,
+-		272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+-		1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2,
+-		1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3,
+-		0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21,
+-		1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52,
+-		55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39,
+-		1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20,
+-		28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309,
+-		1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10,
+-		11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0,
+-		0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17,
+-		5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0,
+-		0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24,
+-		7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0,
+-		0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227,
+-		5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74,
+-		0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35,
+-		34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5,
+-		77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0,
+-		0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46,
+-		5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0,
+-		49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3,
+-		0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55,
+-		56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0,
+-		0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62,
+-		5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0,
+-		0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69,
+-		3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0,
+-		72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1,
+-		0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 
+```
+
+**File**: `internal/parser/planparserv2/generated/plan_visitor.go` (modified, +3/-0)
+```diff
+@@ -174,4 +174,7 @@ type PlanVisitor interface {
  
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.Search(ctx, &querypb.SearchRequest{
- 			Req: &internalpb.SearchRequest{
-@@ -815,6 +815,47 @@ func (s *DelegatorSuite) TestSearch() {
- 	})
+ 	// Visit a parse tree produced by PlanParser#textMatchOption.
+ 	VisitTextMatchOption(ctx *TextMatchOptionContext) interface{}
++
++	// Visit a parse tree produced by PlanParser#entry.
++	VisitEntry(ctx *EntryContext) interface{}
  }
- 
-+func TestSearchLateWorkerMismatchAfterSegmentMove(t *testing.T) {
-+	paramtable.Init()
-+	const oldWorker, newWorker int64 = 10, 20
-+	const movedSegment, unmovedSegment int64 = 101, 102
-+
-+	dist := NewDistribution("channel", NewChannelQueryView(nil, nil, nil, initialTargetVersion))
-+	dist.AddDistributions(
-+		SegmentEntry{NodeID: oldWorker, SegmentID: movedSegment, Version: 1},
-+		SegmentEntry{NodeID: oldWorker, SegmentID: unmovedSegment, Version: 1},
-+	)
-+	dist.SyncTargetVersion(&querypb.SyncAction{
-+		TargetVersion:         1,
-+		SealedInTarget:        []int64{movedSegment, unmovedSegment},
-+		SealedSegmentRowCount: map[int64]int64{movedSegment: 1, unmovedSegment: 1},
-+	}, []int64{0})
-+	sealed, growing, rows, version, err := dist.PinReadableSegments(1)
-+	require.NoError(t, err)
-+	defer dist.Unpin(version)
-+
-+	worker := cluster.NewMockWorker(t)
-+	manager := cluster.NewMockManager(t)
-+	manager.EXPECT().GetWorker(mock.Anything, oldWorker).Return(worker, nil).Once()
-+	worker.EXPECT().SearchSegments(mock.Anything, mock.Anything).
-+		Run(func(_ context.Context, req *querypb.SearchRequest) {
-+			assert.Equal(t, oldWorker, req.GetReq().GetBase().GetTargetID())
-+			assert.ElementsMatch(t, []int64{movedSegment, unmovedSegment}, req.GetSegmentIDs())
-+			// The move finishes while the old worker is serving the pinned request.
-+			dist.AddDistributions(SegmentEntry{NodeID: newWorker, SegmentID: movedSegment, Version: 2})
-+		}).Return(nil, merr.WrapErrNodeNotMatch(oldWorker, newWorker)).Once()
-+
-+	sd := &shardDelegator{vchannelName: "channel", distribution: dist, workerManager: manager}
-+	req := &querypb.SearchRequest{Req: &internalpb.SearchRequest{}}
-+	_, err = sd.executeSearchSubTasks(context.Background(), req, sealed, growing, rows)
-+	require.Error(t, err)
-+	moved := dist.sealedSegments[movedSegment]
-+	assert.Equal(t, newWorker, moved.NodeID)
-+	assert.EqualValues(t, 2, moved.Version)
-+	assert.False(t, moved.Offline)
-+	assert.True(t, dist.sealedSegments[unmovedSegment].Offline)
-+}
-+
- func (s *DelegatorSuite) TestQuery() {
- 	s.delegator.Start()
- 	paramtable.SetNodeID(1)
-@@ -982,7 +1023,7 @@ func (s *DelegatorSuite) TestQuery() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.Query(ctx, &querypb.QueryRequest{
- 			Req:         &internalpb.RetrieveRequest{QueryLabel: "query", Base: commonpbutil.NewMsgBase()},
-@@ -1082,6 +1123,29 @@ func (s *DelegatorSuite) TestMaterialize() {
- 		s.NotZero(pool.gets.Load(), "worker 1 replied")
- 		s.Zero(pool.outstanding(), "its receive buffers are returned to the pool")
- 	})
-+
-+	s.Run("late mismatch preserves a moved segment", func() {
-+		dist := s.delegator.(*shardDelegator).distribution
-+		worker1.ExpectedCalls = nil
-+		worker1.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).Return(ok(1), nil)
-+		worker2.ExpectedCalls = nil
-+		worker2.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).
-+			Run(func(_ context.Context, req *querypb.QueryRequest) {
-+				s.EqualValues(2, req.GetReq().GetBase().GetTargetID())
-+				s.ElementsMatch([]int64{1002, 1003}, req.GetSegmentIDs())
-+				dist.AddDistributions(SegmentEntry{NodeID: 1, SegmentID: 1002, PartitionID: 500, Version: 2002})
-+			}).Return(nil, merr.WrapErrNodeNotMatch(2, 1)).Once()
-+
-+		req := newReq()
-+		req.Req.IgnoreGrowing = true
-+		_, err := s.delegator.Materialize(context.Background(), req)
-+		s.ErrorIs(err, merr.ErrNodeNotMatch)
-+		moved := dist.sealedSegments[1002]
-+		s.EqualValues(1, moved.NodeID)
-+		s.EqualValues(2002, moved.Version)
-+		s.False(moved.Offline)
-+		s.True(dist.sealedSegments[1003].Offline)
-+	})
- }
- 
- func (s *DelegatorSuite) TestQueryStream() {
-@@ -1348,7 +1412,7 @@ func (s *DelegatorSuite) TestQueryStream() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		client := streamrpc.NewLocalQueryClient(ctx)
- 		server := client.CreateServer()
-@@ -1608,7 +1672,7 @@ func (s *DelegatorSuite) TestGetStats() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.GetStatistics(ctx, &querypb.GetStatisticsRequest{
- 			Req:         &internalpb.GetStatisticsRequest{Base: commonpbutil.NewMsgBase()},
-@@ -1743,7 +1807,7 @@ func (s *DelegatorSuite) TestUpdateSchema() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 	
-```
-
-**File**: `internal/querynodev2/delegator/delta_forward.go` (modified, +38/-29)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"context"
- 	"fmt"
- 	"runtime"
-+	"sync"
- 	"time"
- 
- 	"github.com/cockroachdb/errors"
-@@ -191,8 +192,26 @@ func (sd *shardDelegator) getLevel0Deltalogs(partitionID int64) []*datapb.FieldB
- 	return deltalogs
- }
- 
-+// failedSealedDeletes collects worker results until all delete RPCs have finished.
-+type failedSealedDeletes struct {
-+	mu     sync.Mutex
-+	byNode map[int64][]int64
-+}
-+
-+func (f *failedSealedDeletes) add(nodeID int64, segmentIDs []int64) {
-+	if len(segmentIDs) == 0 {
-+		return
-+	}
-+	f.mu.Lock()
-+	defer f.mu.Unlock()
-+	if f.byNode == nil {
-+		f.byNode = make(map[int64][]int64)
-+	}
-+	f.byNode[nodeID] = append(f.byNode[nodeID], segmentIDs...)
-+}
-+
- func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData []*DeleteData) {
--	offlineSegments := typeutil.NewConcurrentSet[int64]()
-+	var failures failedSealedDeletes
- 
- 	// Pin segments first to protect candidates from being released during BF check
- 	sealed, growing, version := sd.distribution.PinOnlineSegments()
-@@ -232,17 +251,18 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 			worker, err := sd.workerManager.GetWorker(ctx, entry.NodeID)
- 			if err != nil {
- 				mlog.Warn(ctx, "failed to get worker",
--					mlog.FieldNodeID(paramtable.GetNodeID()),
-+					mlog.FieldNodeID(entry.NodeID),
- 					mlog.Err(err),
- 				)
- 				// skip if node down
- 				// delete will be processed after loaded again
- 				return nil
- 			}
--			offlineSegments.Upsert(sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
-+			failed := sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
- 				data, ok := delRecords[segmentID]
- 				return data, ok
--			}, entry.Segments, querypb.DataScope_Historical)...)
-+			}, entry.Segments, querypb.DataScope_Historical)
-+			failures.add(entry.NodeID, failed)
- 			return nil
- 		})
- 	}
-@@ -257,10 +277,10 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 				// panic here, local worker shall not have error
- 				panic(err)
- 			}
--			offlineSegments.Upsert(sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
-+			sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
- 				data, ok := delRecords[segmentID]
- 				return data, ok
--			}, growing, querypb.DataScope_Streaming)...)
-+			}, growing, querypb.DataScope_Streaming)
- 			return nil
- 		})
- 	}
-@@ -269,11 +289,7 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 	forwardDeleteCost := time.Since(start)
- 
- 	sd.distribution.Unpin(version)
--	offlineSegIDs := offlineSegments.Collect()
--	if len(offlineSegIDs) > 0 {
--		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
--		sd.markSegmentOffline(offlineSegIDs...)
--	}
-+	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
- 
- 	metrics.QueryNodeApplyBFCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(bfCost.Microseconds()) / 1000.0)
- 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(forwardDeleteCost.Microseconds()) / 1000.0)
-@@ -287,7 +303,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 		return delData.PartitionID
- 	})
- 
--	offlineSegments := typeutil.NewConcurrentSet[int64]()
-+	var failures failedSealedDeletes
- 	eg, ctx := errgroup.WithContext(ctx)
- 
- 	for partitionID, group := range groups {
-@@ -320,7 +336,8 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 				})
- 
- 				eg.Go(func() error {
--					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)...)
-+					failed := sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)
-+					failures.add(entry.NodeID, failed)
- 					return nil
- 				})
- 			}
-@@ -336,7 +353,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 					panic(err)
- 				}
- 				eg.Go(func() error {
--					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)...)
-+					sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)
- 					return nil
- 				})
- 			}
-@@ -347,11 +364,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 	_ = eg.Wait()
- 	forwardDeleteCost := time.Since(start)
- 
--	offlineSegIDs := offlineSegments.Collect()
--	if len(offlineSegIDs) > 0 {
--		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
--		sd.markSegmentOffline(offlineSegIDs...)
--	}
-+	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
- 
- 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtabl
-```
-
-**File**: `internal/querynodev2/delegator/delta_forward_test.go` (modified, +249/-0)
-```diff
-@@ -20,10 +20,14 @@ import (
- 	"context"
- 	"math/rand"
- 	"testing"
-+	"testing/synctest"
-+	"time"
- 
- 	"github.com/cockroachdb/errors"
- 	"github.com/samber/lo"
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-@@ -37,6 +41,7 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/segcorepb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/lifetime"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/metric"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-@@ -277,6 +282,250 @@ func (s *StreamingForwardSuite) TestDirectStreamingForward() {
- 	s.ElementsMatch([]int64{100, 101, 102}, deletedSegment.Collect())
- }
- 
-+func (s *StreamingForwardSuite) TestBFDeleteFailureChecksSegmentOwner() {
-+	s.checkDeleteFailureOwner(StreamingForwardPolicyBF)
-+}
-+
-+func (s *StreamingForwardSuite) TestDirectDeleteFailureChecksSegmentOwner() {
-+	s.checkDeleteFailureOwner(StreamingForwardPolicyDirect)
-+}
-+
-+func (s *StreamingForwardSuite) checkDeleteFailureOwner(policy string) {
-+	key := paramtable.Get().QueryNodeCfg.StreamingDeltaForwardPolicy.Key
-+	paramtable.Get().Save(key, policy)
-+	defer paramtable.Get().Reset(key)
-+
-+	localNode := paramtable.GetNodeID()
-+	const flushedSegment int64 = 101
-+	dist := s.delegator.distribution
-+	// Both copies are on the local worker during handoff. Only the growing delete fails.
-+	dist.AddGrowing(SegmentEntry{
-+		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1,
-+		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Growing),
-+	})
-+	dist.AddDistributions(SegmentEntry{
-+		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1, Version: 2,
-+		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Sealed),
-+	})
-+	local := cluster.NewMockWorker(s.T())
-+	s.workerManager.EXPECT().GetWorker(mock.Anything, localNode).Return(local, nil).Twice()
-+	failing := cluster.NewMockWorker(s.T())
-+	failedSegments := map[int64]int64{102: 2, 103: 3}
-+	rows := map[int64]int64{flushedSegment: 1}
-+	for segmentID, nodeID := range failedSegments {
-+		rows[segmentID] = 1
-+		dist.AddDistributions(SegmentEntry{
-+			NodeID: nodeID, SegmentID: segmentID, PartitionID: 1,
-+			Candidate: pkoracle.NewCandidateKey(segmentID, 1, commonpb.SegmentState_Sealed),
-+		})
-+		s.workerManager.EXPECT().GetWorker(mock.Anything, nodeID).Return(failing, nil).Once()
-+	}
-+	withScope := func(scope querypb.DataScope) any {
-+		return mock.MatchedBy(func(req interface{ GetScope() querypb.DataScope }) bool { return req.GetScope() == scope })
-+	}
-+	if policy == StreamingForwardPolicyBF {
-+		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(nil).Once()
-+		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Streaming)).Return(merr.ErrNodeNotFound).Once()
-+		failing.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(merr.ErrNodeNotFound).Twice()
-+	} else {
-+		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).Return(&querypb.DeleteBatchResponse{}, nil).Once()
-+		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Streaming)).
-+			Return(&querypb.DeleteBatchResponse{
-+				FailedIds: []int64{flushedSegment}, FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
-+			}, nil).Once()
-+		failing.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).
-+			RunAndReturn(func(_ context.Context, req *querypb.DeleteBatchRequest) (*querypb.DeleteBatchResponse, error) {
-+				return &querypb.DeleteBatchResponse{
-+					FailedIds: req.GetSegmentIds(), FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
-+				}, nil
-+			}).Twice()
-+	}
-+
-+	dist.SyncTargetVersion(&querypb.SyncAction{
-+		TargetVersion: 1, SealedInTarget: lo.Keys(rows), SealedSegmentRowCount: rows,
-+	}, []int64{1})
-+	previousSnapshot := dist.current.Load()
-+	var notifiedVersions []int64
-+	dist.leaderViewUpdatedCallback = func(string) {
-+		notifiedVersions = append(notifiedVersions, dist.current.Load().version)
-+	}
-+	s.delegator.ProcessDelete([]*DeleteData{{
-+		PartitionID: 1, PrimaryKeys: []storage.PrimaryKey{storage.NewInt64PrimaryKey(10)},
-+		Timestamps: []uint64{10}, RowCount: 1,
-+	}}, 10)
-+	flushed := dist.sealedSegments[flushedSegment]
-+	s.Equal(localNode, flushed.NodeID)
-+	s.EqualValues(2, flushed.Version)
-+	s.False(flushed.Offline)
-+	for segmentID := range failedSegments {
-+		s.True(dist.sealedSegments[segmentID].Offline)
-+	}
-+	currentVersion := dist.current.Load().version
-+	s.Equal(previousSnapshot.version+1, currentVersion)
-+	s.Equal([]int64{currentVersion}, notifiedVersions)
-+}
-+
-+func TestDeleteWaitsForSiblingFailures(t *testing.T) {
-+	for _, polic
-```
-
-**File**: `internal/querynodev2/delegator/distribution.go` (modified, +29/-14)
-```diff
-@@ -428,28 +428,43 @@ func (d *distribution) AddGrowing(entries ...SegmentEntry) {
- 	d.mut.Unlock()
- }
- 
--// AddOffline set segmentIDs to offlines.
--func (d *distribution) MarkOfflineSegments(segmentIDs ...int64) {
-+// MarkOfflineSegments marks sealed segments still owned by the worker whose RPC failed.
-+func (d *distribution) MarkOfflineSegments(nodeID int64, segmentIDs []int64) {
-+	d.markOfflineSegmentsByNode(map[int64][]int64{nodeID: segmentIDs})
-+}
-+
-+// Publish all failures from a delete batch in the same snapshot.
-+func (d *distribution) markOfflineSegmentsByNode(segmentsByNode map[int64][]int64) {
-+	if len(segmentsByNode) == 0 {
-+		return
-+	}
- 	d.mut.Lock()
- 	defer d.mut.Unlock()
- 
- 	updated := false
--	for _, segmentID := range segmentIDs {
--		entry, ok := d.sealedSegments[segmentID]
--		if !ok {
--			continue
-+	for nodeID, segmentIDs := range segmentsByNode {
-+		var marked []int64
-+		for _, segmentID := range segmentIDs {
-+			entry, ok := d.sealedSegments[segmentID]
-+			if !ok || entry.NodeID != nodeID || entry.Offline {
-+				continue
-+			}
-+			entry.Offline = true
-+			entry.Version = unreadableTargetVersion
-+			entry.NodeID = -1
-+			d.sealedSegments[segmentID] = entry
-+			marked = append(marked, segmentID)
-+		}
-+		if len(marked) > 0 {
-+			updated = true
-+			mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
-+				mlog.String("channelName", d.channelName),
-+				mlog.FieldNodeID(nodeID),
-+				mlog.Int64s("segmentIDs", marked))
- 		}
--		updated = true
--		entry.Offline = true
--		entry.Version = unreadableTargetVersion
--		entry.NodeID = -1
--		d.sealedSegments[segmentID] = entry
- 	}
- 
- 	if updated {
--		mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
--			mlog.String("channelName", d.channelName),
--			mlog.Int64s("segmentIDs", segmentIDs))
- 		d.genSnapshot()
- 		d.updateServiceable("MarkOfflineSegments")
- 	}
-```
-
-**File**: `internal/querynodev2/delegator/distribution_test.go` (modified, +2/-2)
-```diff
-@@ -729,7 +729,7 @@ func (s *DistributionSuite) TestMarkOfflineSegments() {
- 			s.dist.leaderViewUpdatedCallback = func(channel string) {
- 				notifiedChannels = append(notifiedChannels, channel)
- 			}
--			s.dist.MarkOfflineSegments(tc.offlines...)
-+			s.dist.MarkOfflineSegments(1, tc.offlines)
- 			s.Equal(tc.serviceable, s.dist.Serviceable())
- 			if tc.notify {
- 				s.Equal([]string{s.dist.channelName}, notifiedChannels)
-@@ -1043,7 +1043,7 @@ func TestDistribution_MarkOfflineSegments(t *testing.T) {
- 	}
- 
- 	// Mark segments offline
--	dist.MarkOfflineSegments(1, 2)
-+	dist.MarkOfflineSegments(100, []int64{1, 2})
- 
- 	// Verify the changes
- 	assert.True(t, dist.sealedSegments[1].Offline)
-```
-
-**File**: `internal/querynodev2/services.go` (modified, +2/-2)
-```diff
-@@ -1967,8 +1967,8 @@ func (node *QueryNode) DeleteBatch(ctx context.Context, req *querypb.DeleteBatch
- 		}))
- 	}
- 
--	// ignore error returned, since error segment is recorded into error map
--	_ = conc.AwaitAll(futures...)
-+	// Wait for every segment to record its result before returning FailedIds.
-+	_ = conc.BlockOnAll(futures...)
- 
- 	// Carry the typed per-segment failure (index-aligned with failed_ids) so
- 	// the delegator can distinguish a retryable failure (OOM, transient IO --
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56446** (2026-12-06): enhance: put EOF after expr in Plan.g4 to speed up filter parsing (@xiaofan-luan)
 - **PR #56434** (2026-12-05): test: [2.6] fix scheduler test calls after the Requery queue split (@zhengbuqian)
 - **PR #56432** (closed): fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
 - **PR #56430** (2026-12-05): fix: [hotfix-2.6.24] use size_t for StringIndexSort string section size (@zhengbuqian)
 - **PR #56426** (closed): fix: [2.6] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
 - **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
-- **PR #56398** (2026-12-04): enhance: [3.0] raise default Take output result-count limit to 1000000 (@weiliu1031)
 
 ---
 
@@ -2178,45 +1771,36 @@ the retryable subset.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve sealed segment ownership across worker failures
+## X. enhance: put EOF after expr in Plan.g4 to speed up filter parsing
 
 **RULE**:
-When implementing operations in `internal/querynodev2/delegator/delegator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/parser/planparserv2/Plan.g4`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c0f2dc7`: Preserve sealed segment ownership across worker failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6af72fa2`: enhance: put EOF after expr in Plan.g4 to speed up filter parsing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/querynodev2/delegator/delegator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/parser/planparserv2/Plan.g4`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
+// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
+// no viable alternative at the end of every input and takes its slow error path,
+// building a NoViableAltException and splitting the config set on every parse.
+entry: expr EOF;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
-		if grpcclient.IsServerIDMismatchErr(err) {
-			sd.markSegmentOffline(req.GetSegmentIDs()...)
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c0f2dc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6af72fa2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

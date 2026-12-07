@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T03:14:51.550Z",
+  "last_updated": "2026-12-07T03:25:17.838Z",
   "total_records": 3548,
   "domains": {
     "A": {
@@ -9363,8 +9363,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c35a04a0e9cfc17d1aee4becc5e211da671c5f3522368b13710387f4f74bdda7",
-      "created_at": "2026-12-07T03:14:45.059Z"
+      "content_hash": "870db47ab4374396830915c23d0f941b4e57ac652fd662886941088aa24034ef",
+      "created_at": "2026-12-07T03:25:15.591Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10575,8 +10575,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "ba05bad75a31f4b748b22cc8429da7fa581c6b058a076ce0c93e72be94ac6852",
-      "created_at": "2026-12-05T02:14:59.196Z"
+      "content_hash": "c61011de340b0254c137cd8f363d8a565328a34a099a483b1a7e40577f38c647",
+      "created_at": "2026-12-07T03:25:09.930Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -10635,8 +10635,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "5c37bb7defe55955335759725e4fc805269ff45fed2b07d8817824cc7509a7ed",
-      "created_at": "2026-12-03T03:44:23.139Z"
+      "content_hash": "d3b1dd257e21abb700cb92f0135f5732ba3d0d780ee1f1b0f9ade4c1d4f796bb",
+      "created_at": "2026-12-07T03:25:14.053Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -24719,8 +24719,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "cf89706fcaf41183be054af35d161ca36020f0adfb040215eb84a87a2a88848d",
-      "created_at": "2026-12-07T03:14:47.996Z"
+      "content_hash": "3e07fe3e03e18cffc16ec17e458513d9c6943c56104f691a3303207d29bda7c4",
+      "created_at": "2026-12-07T03:25:17.838Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

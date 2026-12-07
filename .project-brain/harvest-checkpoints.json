@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T02:41:04.453Z",
+  "last_updated": "2026-12-07T03:25:09.193Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "ddc6bc175f826c1d78aa0c69b44558a58bf9fae0ebf41300ef6cf549446094fb",
-      "verified_at": "2026-12-06T00:57:34.230Z",
+      "content_hash": "695a90d3e4666ed5128e6ffde810fe450b15c37a773910edfedd1d5e909dc46d",
+      "verified_at": "2026-12-07T03:25:09.193Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:57:34.230Z"
+      "last_updated": "2026-12-07T03:25:09.193Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",

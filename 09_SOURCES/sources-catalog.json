@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "4c0f2dc7",
+    "sourceVersion": "6af72fa2",
     "license": "Apache-2.0",
-    "contentHash": "ddc6bc175f826c1d78aa0c69b44558a58bf9fae0ebf41300ef6cf549446094fb",
-    "lastHarvestedAt": "2026-12-06T00:57:34.222Z",
+    "contentHash": "695a90d3e4666ed5128e6ffde810fe450b15c37a773910edfedd1d5e909dc46d",
+    "lastHarvestedAt": "2026-12-07T03:25:09.182Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {

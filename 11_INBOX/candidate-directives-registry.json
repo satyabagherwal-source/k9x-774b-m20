@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T03:14:49.140Z",
+  "last_updated": "2026-12-07T03:25:17.498Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105879,11 +105879,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-5WSU",
+      "id": "CD-JEWK",
       "directive_title": "bench): drive embedding load with independent clients",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5WSU-bench-drive-embedding-load-with-independent-clients.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JEWK-bench-drive-embedding-load-with-independent-clients.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -114105,11 +114105,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-5UJP",
+      "id": "CD-JD6A",
       "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5UJP-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JD6A-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -116618,6 +116618,46 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6750AE-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-J8RF",
+      "directive_title": "put EOF after expr in Plan.g4 to speed up filter parsing",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "6af72fa2",
+      "staged_file": "11_INBOX/candidate-directives/CD-J8RF-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JBZ4",
+      "directive_title": "enhance: put EOF after expr in Plan.g4 to speed up filter parsing",
+      "source_repo": "milvus-io-milvus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JBZ4-enhance-put-eof-after-expr-in-plan-g4-to-speed-up-filter-parsing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5696F3",
+      "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5696F3-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-2CE3FD",
+      "directive_title": "bench): drive embedding load with independent clients",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2CE3FD-bench-drive-embedding-load-with-independ.md",
       "staged_date": "2026-12-07"
     }
   ]
