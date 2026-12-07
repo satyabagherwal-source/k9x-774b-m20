@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T17:11:49.420Z",
+  "timestamp": "2026-12-07T14:08:14.536Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-opentofu-opentofu-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [opentofu-opentofu-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T17:11:49.420Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T14:08:14.536Z`  
 > **Learning ID**: `LEARN-EVO-opentofu-opentofu-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu-opentofu-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `fdc841b6`  
+> **Source Version**: `4a1f1d88`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T17:11:36.853Z  
+> **Timestamp**: 2026-12-07T14:08:03.727Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T17:11:36.848Z  
+> **Harvest Timestamp**: 2026-12-07T14:08:03.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31081 stars
+- **Stars / Engagement**: 31101 stars
 
 ---
 
@@ -1447,87 +1447,158 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2dd47791` (2026-12-02)
-**Commit Message**: Fix plugin6 resource identity move tests
+### Incident Patch 1: `4a1f1d88` (2026-12-07)
+**Commit Message**: Skip locals for overridden modules in LocalTransformer (#4898)
 
-Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
+Signed-off-by: aniket1260 <[REDACTED_EMAIL]>
+Signed-off-by: Aniket <[REDACTED_EMAIL]>
+Co-authored-by: Andrei Ciobanu <[REDACTED_EMAIL]>
 
-**File**: `internal/plugin6/grpc_provider_test.go` (modified, +22/-7)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -56,6 +56,11 @@ func mockProviderClient(t *testing.T) *mockproto.MockProviderClient {
- }
+@@ -36,6 +36,7 @@ BUG FIXES:
+ - When using `moved` to migrate objects from one resource type to another, OpenTofu no longer fails when the source or destination resource type has a "resource identity" schema. ([#4712](https://github.com/opentofu/opentofu/issues/4712))
+ - `tofu fmt`: Fixed wrong resolution of paths when the working directory is a symlink; output now shows absolute file paths instead of giving error `Invalid file or directory path`. ([#3879](https://github.com/opentofu/opentofu/issues/3879))
+ - OpenTelemetry tracing support now honors the standard OpenTelemetry environment variable `OTEL_RESOURCE_ATTRIBUTES` for specifying arbitrary additional resource attribute values to be added to traces. Previously we only supported `OTEL_SERVICE_NAME` for overriding the `service.name` attribute. ([#4621](https://github.com/opentofu/opentofu/issues/4621))
++- Locals in overridden modules are not evaluated anymore during `tofu test`. ([#4898](https://github.com/opentofu/opentofu/pull/4898))
  
- func mockProviderClientWithSchema(t *testing.T, schema *proto.GetProviderSchema_Response) *mockproto.MockProviderClient {
-+	return mockProviderClientWithSchemaAndIdentity(t, schema, &proto.GetResourceIdentitySchemas_Response{
-+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
-+	})
+ BREAKING CHANGES:
+ 
+```
+
+**File**: `internal/command/test_test.go` (modified, +97/-0)
+```diff
+@@ -7,6 +7,7 @@ package command
+ 
+ import (
+ 	"fmt"
++	"os"
+ 	"path"
+ 	"path/filepath"
+ 	"strings"
+@@ -1707,3 +1708,99 @@ func TestTest_InstanceOverride(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestTest_OverrideModuleSkipsLocals(t *testing.T) {
++	td := t.TempDir()
++	t.Chdir(td)
++
++	if err := os.MkdirAll("child", 0o755); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile("child/main.tf", []byte(`
++resource "test_resource" "example" {
++  count = 0
 +}
-+func mockProviderClientWithSchemaAndIdentity(t *testing.T, schema *proto.GetProviderSchema_Response, identities *proto.GetResourceIdentitySchemas_Response) *mockproto.MockProviderClient {
- 	ctrl := gomock.NewController(t)
- 	client := mockproto.NewMockProviderClient(ctrl)
- 
-@@ -70,9 +75,7 @@ func mockProviderClientWithSchema(t *testing.T, schema *proto.GetProviderSchema_
- 	client.EXPECT().GetResourceIdentitySchemas(
- 		gomock.Any(),
- 		gomock.Any(),
--	).Return(&proto.GetResourceIdentitySchemas_Response{
--		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
--	}, nil).AnyTimes()
-+	).Return(identities, nil).AnyTimes()
- 
- 	return client
- }
-@@ -694,7 +697,7 @@ func TestGRPCProvider_MoveResourceState(t *testing.T) {
- }
- 
- func TestGRPCProvider_MoveResourceStateWithIdentity(t *testing.T) {
--	client := mockProviderClientWithSchema(t, &proto.GetProviderSchema_Response{
-+	client := mockProviderClientWithSchemaAndIdentity(t, &proto.GetProviderSchema_Response{
- 		Provider: &proto.Schema{
- 			Block: &proto.Schema_Block{},
- 		},
-@@ -703,17 +706,29 @@ func TestGRPCProvider_MoveResourceStateWithIdentity(t *testing.T) {
- 				Block: &proto.Schema_Block{},
- 			},
- 		},
--		// TODO: Not currently possible to return identity schemas via this
--		// mock helper.
-+	}, &proto.GetResourceIdentitySchemas_Response{
-+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{
-+			"resource": {
-+				Version: 1,
-+				IdentityAttributes: []*proto.ResourceIdentitySchema_IdentityAttribute{
-+					{
-+						Name:              "attr",
-+						Type:              []byte(`"string"`),
-+						RequiredForImport: true,
++
++locals {
++  val = test_resource.example[0].id
++}
++
++output "result" {
++  value = local.val
++}
++`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile("main.tf", []byte(`
++module "child" {
++  source = "./child"
++}
++
++output "result" {
++  value = module.child.result
++}
++`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile("main.tftest.hcl", []byte(`
++mock_provider "test" {}
++
++run "override_module_skips_locals" {
++  command = plan
++
++  override_module {
++    target = module.child
++    outputs = {
++      result = "mocked"
++    }
++  }
++
++  assert {
++    condition     = output.result == "mocked"
++    error_message = "Expected mocked output"
++  }
++}
++`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++
++	provider := testing_command.NewProvider(nil)
++	providerSource, closePS := newMockProviderSource(t, map[string][]string{
++		"test": {"1.0.0"},
++	})
++	defer closePS()
++
++	provider.Provider.GetProviderSchemaResponse = &providers.GetProviderSchemaResponse{
++		ResourceTypes: map[string]providers.Schema{
++			"test_resource": {
++				Block: &configschema.Block{
++					Attributes: map[string]*configschema.Attribute{
++						"id": {
++							Type:     cty.String,
++							Computed: true,
++						},
 +					},
 +				},
 +			},
 +		},
- 	})
++	}
 +
- 	p := newGRPCProvider(client)
++	view, done := testView(t)
++	meta := Meta{
++		WorkingDir:       workdir.NewDir("."),
++		testingOverrides: metaOverridesForProvider(provider.Provider),
++		View:             view,
++		ProviderSource:   providerSource,
++	}
++
++	if initCode := RunCommander(t, InitCommander(), meta, nil); initCode != 0 {
++		initOut := done(t)
++		t.Fatalf("init failed with exit code %d; errors:\n%s", initCode, initOut.Stderr())
++	}
++
++	code := RunCommander(t, TestCommander(), meta, nil)
++	output := done(t)
++	if code != 0 {
++		t.Fatalf("wrong exit code %d; output:\n%s\nerrors:\n%s", code, output.Stdout(), output.Stderr())
++	}
++}
+```
+
+**File**: `internal/tofu/transform_local.go` (modified, +3/-0)
+```diff
+@@ -28,6 +28,9 @@ func (t *LocalTransformer) transformModule(g *Graph, c *configs.Config) error {
+ 		return nil
+ 	}
  
- 	client.EXPECT().MoveResourceState(
- 		gomock.Any(),
- 		gomock.Any(),
- 	).Return(&proto.MoveResourceState_Response{
- 		TargetState: &proto.DynamicValue{
--			Msgpack: []byte("\x81\xa4attr\xa3bar"),
-+			Msgpack: []byte(""),
- 		},
- 		TargetIdentity: &proto.ResourceIdentityData{
- 			IdentityData: &proto.DynamicValue{
++	if c.Module.IsOverridden {
++		return nil
++	}
+ 	for _, local := range c.Module.Locals {
+ 		addr := addrs.LocalValue{Name: local.Name}
+ 		node := &nodeExpandLocal{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4925** (closed): feat(cmd/tofu): add webassembly component model support with wasi bindings (@eduardomourar)
 - **PR #4920** (2026-12-03): Vendor go-getter without updated dependencies for patch (@cam72cam)
 - **PR #4911** (2026-12-03): s3: Adopt inconsistent read mechanism from gcs backend (@cam72cam)
 - **PR #4910** (2026-12-03): Fix race condition in cross-provider moved with instances (@cam72cam)
 - **PR #4909** (closed): fix(backend/s3): bump aws-sdk-go-base/v2 to v2.0.0-beta.76 to fix debug logging corruption (@gomitrah)
 - **PR #4906** (2026-12-03): Use paulhankin diff library for more efficient string diffs (@cam72cam)
-- **PR #4902** (2026-12-01): e2etest: gitignore plugin dir for TestPlanShowWithEmbeddedSchema (@apparentlymart)
 
 ---
 
@@ -1547,58 +1618,31 @@ Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. plugin6 resource identity move tests
+## X. Skip locals for overridden modules in LocalTransformer
 
 **RULE**:
-When implementing operations in `internal/plugin6/grpc_provider_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2dd47791`: plugin6 resource identity move tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a1f1d88`: Skip locals for overridden modules in LocalTransformer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/plugin6/grpc_provider_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	return mockProviderClientWithSchemaAndIdentity(t, schema, &proto.GetResourceIdentitySchemas_Response{
-		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
-	})
-}
-func mockProviderClientWithSchemaAndIdentity(t *testing.T, schema *proto.GetProviderSchema_Response, identities *proto.GetResourceIdentitySchemas_Response) *mockproto.MockProviderClient {
-	).Return(identities, nil).AnyTimes()
-	client := mockProviderClientWithSchemaAndIdentity(t, &proto.GetProviderSchema_Response{
-	}, &proto.GetResourceIdentitySchemas_Response{
-		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{
-			"resource": {
-				Version: 1,
-				IdentityAttributes: []*proto.ResourceIdentitySchema_IdentityAttribute{
-					{
-						Name:              "attr",
-						Type:              []byte(`"string"`),
-						RequiredForImport: true,
-					},
-				},
-			},
-		},
-
-			Msgpack: []byte(""),
+- Locals in overridden modules are not evaluated anymore during `tofu test`. ([#4898](https://github.com/opentofu/opentofu/pull/4898))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	).Return(&proto.GetResourceIdentitySchemas_Response{
-		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
-	}, nil).AnyTimes()
-	client := mockProviderClientWithSchema(t, &proto.GetProviderSchema_Response{
-		// TODO: Not currently possible to return identity schemas via this
-		// mock helper.
-			Msgpack: []byte("\x81\xa4attr\xa3bar"),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2dd47791` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a1f1d88` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

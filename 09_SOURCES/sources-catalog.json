@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "cbd1ad5a",
+    "sourceVersion": "1ceef9dd",
     "license": "Apache-2.0",
-    "contentHash": "0ce3d2df212f8b06b148fa780b6ea464e10fb098a57603a5f4c4759d0007a86b",
-    "lastHarvestedAt": "2026-12-07T01:11:30.723Z",
+    "contentHash": "d8e07554378c53f6d4614019ab9a35d7671acdb5479c9396d238d9d11f441533",
+    "lastHarvestedAt": "2026-12-07T14:08:09.875Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "fdc841b6",
+    "sourceVersion": "4a1f1d88",
     "license": "MPL-2.0",
-    "contentHash": "0b9c7cda446eab15bb21310223d5173efc939bd95e60511f32b6868e7c1c74af",
-    "lastHarvestedAt": "2026-12-04T17:11:38.172Z",
+    "contentHash": "de33cde945103e90b336867f21131d5f39781a873ee494cd86f02409ccf75cab",
+    "lastHarvestedAt": "2026-12-07T14:08:05.258Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {

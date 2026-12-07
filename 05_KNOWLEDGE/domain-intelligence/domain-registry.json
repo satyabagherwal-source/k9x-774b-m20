@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T13:57:40.577Z",
+  "last_updated": "2026-12-07T14:08:17.755Z",
   "total_records": 3569,
   "domains": {
     "A": {
@@ -9312,8 +9312,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "4a8d295e9f6072c5fb7f7afc783de72033976121c6373cabd982e5ef210fb7d5",
-      "created_at": "2026-12-07T01:11:31.282Z"
+      "content_hash": "8bd017908c8346ccf4100bfda2e764aad94ad3c6cd34f34980c17385b836a085",
+      "created_at": "2026-12-07T14:08:10.481Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9330,8 +9330,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "f253f15dbbe494d95a1079360ac4daf68097daa85ffa49889d52902d421a2d7e",
-      "created_at": "2026-12-07T01:11:37.581Z"
+      "content_hash": "5a34644cc108b254dc14013adf38f7b5774ef40d90c8572a42e9519ade79206b",
+      "created_at": "2026-12-07T14:08:16.498Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10302,8 +10302,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f04c21d56377c7c6ad34d965dd610fd6b8a607fc262666905ecf484a0cb5582b",
-      "created_at": "2026-12-07T13:57:39.327Z"
+      "content_hash": "22d780e7fc6eb9204d7745a1aeb9309cfb225bfee281a3602421545e327748b5",
+      "created_at": "2026-12-07T14:08:17.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11880,8 +11880,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "7e4ea0889a00d55819ad8231716bc3830e14552cc99e87ffc23067748d3f9278",
-      "created_at": "2026-12-04T17:11:38.696Z"
+      "content_hash": "2d4930fad6fc8085fabd9a7e6db7a96b3719d1f82e5c5d6cbb9e290750965918",
+      "created_at": "2026-12-07T14:08:05.858Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -29486,8 +29486,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "3011fa8ff68d9ebf579d938732146e39a07d94e9e9f3a3419e7cae9a6c54b543",
-      "created_at": "2026-12-04T17:11:49.775Z"
+      "content_hash": "1f960cad94c981b492a97204dea3def14df0d0bbe96c36bcc4ff271d0bddf9bb",
+      "created_at": "2026-12-07T14:08:14.994Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",

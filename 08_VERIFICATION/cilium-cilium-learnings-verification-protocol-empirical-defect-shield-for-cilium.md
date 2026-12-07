@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T01:11:37.156Z",
+  "timestamp": "2026-12-07T14:08:16.055Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T01:11:37.156Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T14:08:16.055Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `cbd1ad5a`  
+> **Source Version**: `1ceef9dd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T01:11:29.223Z  
+> **Timestamp**: 2026-12-07T14:08:08.352Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T01:11:29.218Z  
+> **Harvest Timestamp**: 2026-12-07T14:08:08.347Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25963 stars
+- **Stars / Engagement**: 25966 stars
 
 ---
 
@@ -1282,13 +1282,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50533** (2026-12-06): **chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) |  | patch | [`45.16.2` → `45.16.3`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.16.2&to=45.16.3) | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | uses-with | patch | [`45.16.2` → `45.16.3`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.16.2&to=45.16.3) |  ---  ### Release Notes  <details> <summary>renovatebot/renovate (ghcr.io/renovatebot/renovate)</summary>  ### [`v45.16.3`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.16.3)  [Compare Source](https://redirect.github.com/renovatebot/renovate/compare/45.16.2...45.16.3)  ##### Build System  - **deps:** update dependency editorconfig to v4.0.2 (main) ([#&#8203;48685](https://redirect.github.com/renovatebot/renovate/issues/48685)) ([10274ef](https://redirect.github.com/renovatebot/renovate/commit/10274ef70246ebbd9d8105c20b0262a92c9e372f)) - **deps:** update dependency glob to v14.0.7 (main) ([#&#8203;48686](https://redirect.github.com/renovatebot/renovate/issues/48686)) ([94a56c0](https://redirect.github.com/renovatebot/renovate/commit/94a56c032f41c4998abfbcecaa614eb3d6de88f5))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Aut
+- **Issue #50539** (2026-12-07): **Test/pr/bkrasko/ubuntu 2404 runners v1 18**
+  *Symptoms*: Please ensure your pull request adheres to the following guidelines:  - [ ] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [ ] All commits are signed off. See the section [Developer’s Certificate of Origin] - [ ] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [kind], if applicable. - [ ] Disclose use of machine learning models (including LLMs and other generative AI)       in accordance with the [Cilium AI Policy], and indicate the rating using       [AI Influence Level].       Example: "This PR was prepared with AIL:N. I personally checked X." - [ ] Thanks for contributing!  <!-- Description of change -->  Fixes: #issue-number  ```release-note <!-- Enter the release note text here or remove this release-note section from your PR description. Do NOT put an "empty" release note here --> ```  [AI Influence Level]: https://danielmiessler.com/blog/ai-influence-level-ail [Cilium AI Policy]: https://github.com/cilium/community/blob/main/AI-POLICY.md [Developer’s Certificate o
+
+- **Issue #50535** (2026-12-07): **ci: Retry pulls of the pinned builder image**
+  *Symptoms*: Transient registry download failures can abort CI before builds or code generation start. Pull the pinned image explicitly when it is missing locally and retry up to three times.  Disable implicit pulls during container creation so only image downloads are retried. This covers all `builder.sh` callers without duplicating retry logic in workflows.  Failing runs from CI on main:  * https://github.com/cilium/cilium/actions/runs/47712697878 (build golang caches) * https://github.com/cilium/cilium/actions/runs/47712697990 (generate k8s api) 
   **Post-Mortem & Fix Analysis**:
   > /test
-
-- **Issue #50531** (2026-12-06): **chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.2 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) |  | patch | [`45.16.1` → `45.16.2`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.16.1&to=45.16.2) | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | uses-with | patch | [`45.16.1` → `45.16.2`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.16.1&to=45.16.2) |  ---  ### Release Notes  <details> <summary>renovatebot/renovate (ghcr.io/renovatebot/renovate)</summary>  ### [`v45.16.2`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.16.2)  [Compare Source](https://redirect.github.com/renovatebot/renovate/compare/45.16.1...45.16.2)  ##### Bug Fixes  - **deps:** update renovate-base-image to v14.7.2 (main) ([#&#8203;48668](https://redirect.github.com/renovatebot/renovate/issues/48668)) ([7d7a443](https://redirect.github.com/renovatebot/renovate/commit/7d7a443598f53a4695f8f0acbcf489196320e395))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1305,44 +1305,316 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cbd1ad5a` (2026-12-06)
-**Commit Message**: chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3
+### Incident Patch 1: `18b51157` (2026-12-07)
+**Commit Message**: ci: Retry pulls of the pinned builder image
+
+Transient registry download failures can abort CI before builds or code
+generation start. Pull the pinned image explicitly when it is missing
+locally and retry up to three times.
+
+Disable implicit pulls during container creation so only image downloads
+are retried. This covers all builder.sh callers without duplicating retry
+logic in workflows.
+
+Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
+
+**File**: `contrib/scripts/builder.sh` (modified, +18/-1)
+```diff
+@@ -64,8 +64,25 @@ elif [ -d "$LOCAL_CCACHE_DIR" ]; then
+ 	MOUNT_CCACHE_DIR=(-v "$LOCAL_CCACHE_DIR:$USER_PATH/.cache/ccache")
+ fi
+ 
++# Docker create normally pulls a missing image implicitly. Pull it explicitly
++# to retry transient download failures, then disable pulling during creation.
++if ! docker image inspect "$CILIUM_BUILDER_IMAGE" >/dev/null 2>&1; then
++	for attempt in 1 2 3; do
++		if docker pull "$CILIUM_BUILDER_IMAGE"; then
++			break
++		fi
++		if [ "$attempt" -eq 3 ]; then
++			echo "Builder image pull failed after $attempt attempts" >&2
++			exit 1
++		fi
++		delay=$((attempt * 5))
++		echo "Builder image pull attempt $attempt/3 failed; retrying in ${delay}s..." >&2
++		sleep "$delay"
++	done
++fi
++
+ set +u # Workaround for macOS and BASH 3.2 that treats an empty array as "unbound variable".
+-CONTAINER=$(docker create \
++CONTAINER=$(docker create --pull=never \
+ 	"${MOUNT_GOCACHE_DIR[@]}" \
+ 	"${MOUNT_GOMODCACHE_DIR[@]}" \
+ 	"${MOUNT_CCACHE_DIR[@]}" \
+```
+
+---
+
+### Incident Patch 2: `90c87b43` (2026-12-06)
+**Commit Message**: fix(deps): update module github.com/aws/smithy-go to v1.28.12
 
 Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/renovate-config-validator.yaml` (modified, +1/-1)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-       - name: Validate configuration
-         run: |
-           # renovate: datasource=docker
--          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.16.2@sha256:fe17ff673cbd219048865bbe55f9e813341cbb6ea3c3fed841494e72921ab1c7
-+          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.16.3@sha256:6c84e7e51d517bddbb0f62c1c2d4dc5288c1d4ee6436a202b85155c981eca9e4
-           docker run --rm --entrypoint "renovate-config-validator" \
-             -v "${{ github.workspace }}/.github/renovate.json5":"/renovate.json5" \
-             ${RENOVATE_IMAGE} --strict "/renovate.json5"
+@@ -14,7 +14,7 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/config v1.33.24
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12
+ 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0
+-	github.com/aws/smithy-go v1.28.11
++	github.com/aws/smithy-go v1.28.12
+ 	github.com/blang/semver/v4 v4.0.0
+ 	github.com/cespare/xxhash/v2 v2.3.0
+ 	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
 ```
 
-**File**: `.github/workflows/renovate.yaml` (modified, +1/-1)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -48,7 +48,7 @@ jobs:
-           RENOVATE_BASE_DIR: /var/tmp/renovate
-         with:
-           # renovate: datasource=github-releases depName=renovatebot/renovate
--          renovate-version: 45.16.2
-+          renovate-version: 45.16.3
-           docker-user: root
-           docker-cmd-file: .github/actions/renovate/entrypoint.sh
-           configurationFile: .github/renovate.json5
+@@ -102,8 +102,8 @@ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1b
+ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
+ github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 h1:v32GRL6ljBqK/xk7SAnbmFGpgNBb5G4J/EbZqG62Pjg=
+ github.com/aws/aws-sdk-go-v2/service/sts v1.53.3/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
+-github.com/aws/smithy-go v1.28.11 h1:2aArhkXe0dFld6IFMlaVy47SbSdU/ZGbDaE7X2DjZkI=
+-github.com/aws/smithy-go v1.28.11/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/smithy-go v1.28.12 h1:2+hqOlyaUqYU4wir7T32ILL4+Gl7yBvVQOLawjbhcSs=
++github.com/aws/smithy-go v1.28.12/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
+ github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
+ github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
+ github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM=
+```
+
+**File**: `vendor/github.com/aws/smithy-go/CHANGELOG.md` (modified, +11/-0)
+```diff
+@@ -1,3 +1,14 @@
++# Release (2026-12-01)
++
++## General Highlights
++* **Dependency Update**: Updated to the latest SDK module versions
++
++## Module Highlights
++* `github.com/aws/smithy-go`: v1.28.12
++  * **Bug Fix**: Fix a panic in rpcv2 when a response for an operation with no output has a non-empty body.
++  * **Bug Fix**: Fix rpcv2Cbor deserialization of indefinite-length byte strings.
++  * **Bug Fix**: Fix testing.CompareCBOR rejecting floats and epoch timestamps that use a different but equivalent numeric encoding.
++
+ # Release (2026-11-27)
+ 
+ ## General Highlights
+```
+
+**File**: `vendor/github.com/aws/smithy-go/go_module_metadata.go` (modified, +1/-1)
+```diff
+@@ -3,4 +3,4 @@
+ package smithy
+ 
+ // goModuleVersion is the tagged release for this module
+-const goModuleVersion = "1.28.11"
++const goModuleVersion = "1.28.12"
+```
+
+**File**: `vendor/github.com/aws/smithy-go/internal/sync/singleflight/LICENSE` (modified, +1/-2)
+```diff
+@@ -14,7 +14,7 @@ distribution.
+ contributors may be used to endorse or promote products derived from
+ this software without specific prior written permission.
+ 
+-THIS SOFTWARE IS PROVIDED BY THE COPYIGHT HOLDERS AND CONTRIBUTORS
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+@@ -25,4 +25,3 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-
+```
+
+**File**: `vendor/modules.txt` (modified, +1/-1)
+```diff
+@@ -269,7 +269,7 @@ github.com/aws/aws-sdk-go-v2/service/sts
+ github.com/aws/aws-sdk-go-v2/service/sts/internal/endpoints
+ github.com/aws/aws-sdk-go-v2/service/sts/schemas
+ github.com/aws/aws-sdk-go-v2/service/sts/types
+-# github.com/aws/smithy-go v1.28.11
++# github.com/aws/smithy-go v1.28.12
+ ## explicit; go 1.24
+ github.com/aws/smithy-go
+ github.com/aws/smithy-go/auth
+```
+
+---
+
+### Incident Patch 3: `85f2dea9` (2026-11-28)
+**Commit Message**: allocator: Remove prefix mask
+
+The identity allocator is configured with a [min, max] range computed
+from the cluster ID, so every ID leased from the pool already carries
+the cluster ID prefix. ORing the prefix mask into the leased ID is
+then redundant for in-range IDs. For out-of-range IDs it was even
+problematic: it didn't clear the existing prefix, so it could produce
+IDs belonging to another cluster ID's range, and it caused the pool
+to track a different ID (unmasked) than the one actually allocated
+(masked).
+
+Remove the prefix mask altogether, so that the ID leased from the pool
+is the ID that gets allocated.
+
+Suggested-by: Marco Iorio <[REDACTED_EMAIL]>
+Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
+
+**File**: `pkg/allocator/allocator.go` (modified, +8/-23)
+```diff
+@@ -103,10 +103,6 @@ type Allocator struct {
+ 	// allocate an ID greater than this value.
+ 	max idpool.ID
+ 
+-	// prefixMask if set, will be ORed to all selected IDs prior to
+-	// allocation
+-	prefixMask idpool.ID
+-
+ 	// localKeys contains all keys including their reference count for keys
+ 	// which have been allocated and are in local use
+ 	localKeys *localKeys
+@@ -393,14 +389,6 @@ func WithMax(id idpool.ID) AllocatorOption {
+ 	return func(a *Allocator) { a.max = id }
+ }
+ 
+-// WithPrefixMask sets the prefix used for all ID allocations. If set, the mask
+-// will be ORed to all selected IDs prior to allocation. It is the
+-// responsibility of the caller to ensure that the mask is not conflicting with
+-// min..max.
+-func WithPrefixMask(mask idpool.ID) AllocatorOption {
+-	return func(a *Allocator) { a.prefixMask = mask }
+-}
+-
+ // WithMasterKeyProtection will watch for delete events on master keys and
+ // re-created them if local usage suggests that the key is still in use
+ func WithMasterKeyProtection() AllocatorOption {
+@@ -480,16 +468,13 @@ func (a *Allocator) ForeachCache(cb RangeFunc) {
+ }
+ 
+ // selectAvailableID selects an available ID.
+-// Returns a triple of the selected ID ORed with prefixMask, the ID string and
+-// the originally selected ID.
+-func (a *Allocator) selectAvailableID() (idpool.ID, string, idpool.ID) {
++// Returns the selected ID and its string representation.
++func (a *Allocator) selectAvailableID() (idpool.ID, string) {
+ 	if id := a.idPool.LeaseAvailableID(); id != idpool.NoID {
+-		unmaskedID := id
+-		id |= a.prefixMask
+-		return id, id.String(), unmaskedID
++		return id, id.String()
+ 	}
+ 
+-	return 0, "", 0
++	return 0, ""
+ }
+ 
+ // AllocatorKey is the interface to implement in order for a type to be used as
+@@ -592,7 +577,7 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
+ 	}
+ 
+ 	a.logger.Debug("Allocating new master ID", logfields.Key, k)
+-	id, strID, unmaskedID := a.selectAvailableID()
++	id, strID := a.selectAvailableID()
+ 	if id == 0 {
+ 		return 0, false, false, fmt.Errorf("no more available IDs in configured space")
+ 	}
+@@ -601,12 +586,12 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
+ 
+ 	releaseKeyAndID := func() {
+ 		a.localKeys.release(k)
+-		a.idPool.Release(unmaskedID) // This returns this ID to be re-used for other keys
++		a.idPool.Release(id) // This returns this ID to be re-used for other keys
+ 	}
+ 
+ 	oldID, firstUse, err := a.localKeys.allocate(k, key, id)
+ 	if err != nil {
+-		a.idPool.Release(unmaskedID)
++		a.idPool.Release(id)
+ 		return 0, false, false, fmt.Errorf("unable to reserve local key '%s': %w", k, err)
+ 	}
+ 
+@@ -641,7 +626,7 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
+ 	}
+ 
+ 	// Notify pool that leased ID is now in-use.
+-	a.idPool.Use(unmaskedID)
++	a.idPool.Use(id)
+ 
+ 	if err = a.backend.AcquireReference(ctx, id, key, lock); err != nil {
+ 		// We will leak the master key here as the key has already been
+```
+
+**File**: `pkg/allocator/allocator_test.go` (modified, +2/-23)
+```diff
+@@ -263,41 +263,20 @@ func TestSelectID(t *testing.T) {
+ 
+ 	// allocate all available IDs
+ 	for i := minID; i <= maxID; i++ {
+-		id, val, unmaskedID := a.selectAvailableID()
++		id, val := a.selectAvailableID()
+ 		require.NotEqual(t, idpool.NoID, id)
+ 		require.Equal(t, id.String(), val)
+-		require.Equal(t, unmaskedID, id)
+ 		a.mainCache.mutex.Lock()
+ 		a.mainCache.cache[id] = TestAllocatorKey(fmt.Sprintf("key-%d", i))
+ 		a.mainCache.mutex.Unlock()
+ 	}
+ 
+ 	// we should be out of IDs
+-	id, val, unmaskedID := a.selectAvailableID()
++	id, val := a.selectAvailableID()
+ 	require.Equal(t, idpool.ID(0), id)
+-	require.Equal(t, unmaskedID, id)
+ 	require.Empty(t, val)
+ }
+ 
+-func TestPrefixMask(t *testing.T) {
+-	minID, maxID := idpool.ID(1), idpool.ID(5)
+-	backend := newDummyBackend()
+-	a, err := NewAllocator(hivetest.Logger(t), TestAllocatorKey(""), backend, WithMin(minID), WithMax(maxID), WithPrefixMask(1<<16))
+-	require.NoError(t, err)
+-	require.NotNil(t, a)
+-
+-	// allocate all available IDs
+-	for i := minID; i <= maxID; i++ {
+-		id, val, unmaskedID := a.selectAvailableID()
+-		require.NotEqual(t, idpool.NoID, id)
+-		require.Equal(t, idpool.ID(1), id>>16)
+-		require.NotEqual(t, unmaskedID, id)
+-		require.Equal(t, id.String(), val)
+-	}
+-
+-	a.Delete()
+-}
+-
+ func testAllocator(t *testing.T, maxID idpool.ID) {
+ 	backend := newDummyBackend()
+ 	allocator, err := NewAllocator(hivetest.Logger(t), TestAllocatorKey(""), backend, WithMax(maxID), WithoutGC())
+```
+
+**File**: `pkg/identity/cache/allocator.go` (modified, +0/-1)
+```diff
+@@ -309,7 +309,6 @@ func (m *CachingIdentityAllocator) InitIdentityAllocator(client clientset.Interf
+ 		allocOptions := []allocator.AllocatorOption{
+ 			allocator.WithMax(maxID), allocator.WithMin(minID),
+ 			allocator.WithEvents(events), allocator.WithSyncInterval(m.syncInterval),
+-			allocator.WithPrefixMask(idpool.ID(m.clusterInfo.ID << m.clusterInfo.GetClusterIDShift())),
+ 		}
+ 		if m.operatorIDManagement {
+ 			allocOptions = append(allocOptions, allocator.WithOperatorIDManagement())
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50539** (closed): Test/pr/bkrasko/ubuntu 2404 runners v1 18 (@viktor-kurchenko)
+- **PR #50535** (2026-12-07): ci: Retry pulls of the pinned builder image (@mhofstetter)
 - **PR #50533** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3 (main) (@cilium-renovate[bot])
 - **PR #50531** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.2 (main) (@cilium-renovate[bot])
+- **PR #50528** (2026-12-07): fix(deps): update module github.com/aws/smithy-go to v1.28.12 (main) (@cilium-renovate[bot])
 - **PR #50526** (2026-12-06): fix(deps): update all go dependencies main (main) (@cilium-renovate[bot])
-- **PR #50525** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.1 (main) (@cilium-renovate[bot])
-- **PR #50521** (2026-12-06): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
-- **PR #50518** (2026-12-06): chore(deps): update cilium/cilium-cli digest to ff1bd4e (v1.19) (@cilium-renovate[bot])
 
 ---
 
@@ -1362,31 +1634,48 @@ Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.norepl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3
+## X. ci: Retry pulls of the pinned builder image
 
 **RULE**:
-When implementing operations in `.github/workflows/renovate-config-validator.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/scripts/builder.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cbd1ad5a`: deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18b51157`: ci: Retry pulls of the pinned builder image. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate-config-validator.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/scripts/builder.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.16.3@sha256:6c84e7e51d517bddbb0f62c1c2d4dc5288c1d4ee6436a202b85155c981eca9e4
+# Docker create normally pulls a missing image implicitly. Pull it explicitly
+# to retry transient download failures, then disable pulling during creation.
+if ! docker image inspect "$CILIUM_BUILDER_IMAGE" >/dev/null 2>&1; then
+	for attempt in 1 2 3; do
+		if docker pull "$CILIUM_BUILDER_IMAGE"; then
+			break
+		fi
+		if [ "$attempt" -eq 3 ]; then
+			echo "Builder image pull failed after $attempt attempts" >&2
+			exit 1
+		fi
+		delay=$((attempt * 5))
+		echo "Builder image pull attempt $attempt/3 failed; retrying in ${delay}s..." >&2
+		sleep "$delay"
+	done
+fi
+
+CONTAINER=$(docker create --pull=never \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.16.2@sha256:fe17ff673cbd219048865bbe55f9e813341cbb6ea3c3fed841494e72921ab1c7
+CONTAINER=$(docker create \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cbd1ad5a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18b51157` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

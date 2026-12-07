@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T13:57:40.834Z",
+  "last_updated": "2026-12-07T14:08:18.026Z",
   "total_verified_learnings": 9250,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31939,
+  "total_items": 31944,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "cbd1ad5a",
-      "content_hash": "4a8d295e9f6072c5fb7f7afc783de72033976121c6373cabd982e5ef210fb7d5",
+      "source_version": "1ceef9dd",
+      "content_hash": "8bd017908c8346ccf4100bfda2e764aad94ad3c6cd34f34980c17385b836a085",
       "domain_letter": "B",
-      "persisted_at": "2026-12-07T01:11:31.282Z"
+      "persisted_at": "2026-12-07T14:08:10.481Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "cbd1ad5a",
-      "content_hash": "edd08f2fb130501bb45c36601bdd0c883fea76a938c4620de98352d7860c4979",
+      "source_version": "1ceef9dd",
+      "content_hash": "81834916c5a79bdee63b5bd44cb0fcb9a8bfecdc502dfa971c92e6d272ca37f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:11:31.530Z"
+      "persisted_at": "2026-12-07T14:08:10.736Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "f253f15dbbe494d95a1079360ac4daf68097daa85ffa49889d52902d421a2d7e",
+      "content_hash": "5a34644cc108b254dc14013adf38f7b5774ef40d90c8572a42e9519ade79206b",
       "domain_letter": "B",
-      "persisted_at": "2026-12-07T01:11:37.581Z"
+      "persisted_at": "2026-12-07T14:08:16.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec1bf645c4f2e4e846c37ae1640aac3dba007548f6c877f0e5f1277c51915715",
+      "content_hash": "bbd23f4f99a3d4690eec8527e94e93ecc46ffad374a882638b565b9cfc1eb4a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:11:37.831Z"
+      "persisted_at": "2026-12-07T14:08:16.754Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f04c21d56377c7c6ad34d965dd610fd6b8a607fc262666905ecf484a0cb5582b",
+      "content_hash": "22d780e7fc6eb9204d7745a1aeb9309cfb225bfee281a3602421545e327748b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:57:39.327Z"
+      "persisted_at": "2026-12-07T14:08:17.755Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ac662865ffcdc964f53ede7fe56a184f59f9778e007c30ea19515cceb4a1ee0",
+      "content_hash": "a2ae11e98e12c65c28b99fcb5e0f13831ad8b491e6a0b75b143c0bc0ba7d231e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:57:39.590Z"
+      "persisted_at": "2026-12-07T14:08:18.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214903,8 +214903,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "cbd1ad5a",
-      "content_hash": "0ce3d2df212f8b06b148fa780b6ea464e10fb098a57603a5f4c4759d0007a86b",
+      "source_version": "1ceef9dd",
+      "content_hash": "d8e07554378c53f6d4614019ab9a35d7671acdb5479c9396d238d9d11f441533",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215167,6 +215167,11 @@
           "number": 12682,
           "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12766,
+          "title": "Retry pulls of the pinned builder image",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215174,7 +215179,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T01:11:30.398Z",
+      "verified_at": "2026-12-07T14:08:09.548Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216207,8 +216212,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "fdc841b6",
-      "content_hash": "0b9c7cda446eab15bb21310223d5173efc939bd95e60511f32b6868e7c1c74af",
+      "source_version": "4a1f1d88",
+      "content_hash": "de33cde945103e90b336867f21131d5f39781a873ee494cd86f02409ccf75cab",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -216276,6 +216281,11 @@
           "number": 12252,
           "title": "plugin6 resource identity move tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12765,
+          "title": "Skip locals for overridden modules in LocalTransformer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216283,7 +216293,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T17:11:37.904Z",
+      "verified_at": "2026-12-07T14:08:04.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216325,10 +216335,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "fdc841b6",
-      "content_hash": "7e4ea0889a00d55819ad8231716bc3830e14552cc99e87ffc23067748d3f9278",
+      "source_version": "4a1f1d88",
+      "content_hash": "2d4930fad6fc8085fabd9a7e6db7a96b3719d1f82e5c5d6cbb9e290750965918",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T17:11:38.696Z"
+      "persisted_at": "2026-12-07T14:08:05.858Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -216337,10 +216347,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "fdc841b6",
-      "content_hash": "292776d00cf5ddf47a59da3f0d4ec32242922f4e82e22805b1214f02d06bca87",
+      "source_version": "4a1f1d88",
+      "content_hash": "d6d284423eb0d16e9054d71b529ab9ecfd43ebaae39b571a500f642757446150",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:11:38.916Z"
+      "persisted_at": "2026-12-07T14:08:06.127Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -288760,9 +288770,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "3011fa8ff68d9ebf579d938732146e39a07d94e9e9f3a3419e7cae9a6c54b543",
+      "content_hash": "1f960cad94c981b492a97204dea3def14df0d0bbe96c36bcc4ff271d0bddf9bb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T17:11:49.775Z"
+      "persisted_at": "2026-12-07T14:08:14.994Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -288772,9 +288782,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc4a5c27a3a00e6ba26806f6033bd0e4ad006ba0a6914205b39781f855c4a622",
+      "content_hash": "372c03701d62cf93ae862efdd9357b755728465ef679c19d73ee1328a47ec023",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:11:49.997Z"
+      "persisted_at": "2026-12-07T14:08:15.251Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -370127,13 +370137,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4MTC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IBF1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b0ae00683c81610117410fca19fe49b4d88e3f1eed7bd55fcfd2c1a69a87f8d",
+      "content_hash": "a9126e54739ef619e99a04da0059f72f3329d5d4c611ceeedda1473939522a51",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:57:39.075Z"
+      "persisted_at": "2026-12-07T14:08:17.489Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -443940,6 +443950,70 @@
       "content_hash": "abe5fba22aa52b978c5530a7cfa54b6885911463971448ec770af3c51c986e6b",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T13:57:37.633Z"
+    },
+    "rule-12765": {
+      "learning_id": "rule-12765",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12765,
+      "title": "Skip locals for overridden modules in LocalTransformer",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "4a1f1d88",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T14:08:04.922Z"
+    },
+    "candidate_directive-skip-locals-for-overridden-modules-in-localtransformer": {
+      "item_id": "candidate_directive-skip-locals-for-overridden-modules-in-localtransformer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I99S-skip-locals-for-overridden-modules-in-localtransformer.md",
+      "title": "Skip locals for overridden modules in LocalTransformer",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c31a5f771e5bd077404a5049073eb646b56767909057aab7f1aad17f4165a8e5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T14:08:14.705Z"
+    },
+    "rule-12766": {
+      "learning_id": "rule-12766",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12766,
+      "title": "Retry pulls of the pinned builder image",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "1ceef9dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T14:08:09.548Z"
+    },
+    "candidate_directive-retry-pulls-of-the-pinned-builder-image": {
+      "item_id": "candidate_directive-retry-pulls-of-the-pinned-builder-image",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I5SC-retry-pulls-of-the-pinned-builder-image.md",
+      "title": "Retry pulls of the pinned builder image",
+      "repository": "cilium/cilium",
+      "source_version": "1ceef9dd",
+      "content_hash": "4c184f3f3258225939da14a9efa8563a098bf07d4b702d93a5594d630878e14b",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-07T14:08:10.189Z"
+    },
+    "candidate_directive-ci-retry-pulls-of-the-pinned-builder-image": {
+      "item_id": "candidate_directive-ci-retry-pulls-of-the-pinned-builder-image",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IAFP-ci-retry-pulls-of-the-pinned-builder-image.md",
+      "title": "ci: Retry pulls of the pinned builder image",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e3106b89289c0a60f8bf0f5a49300b586c35df5b0531a4b8dd16b5675b63e49",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-07T14:08:16.213Z"
     }
   },
   "ai-builder-brain": {

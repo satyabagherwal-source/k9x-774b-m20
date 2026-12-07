@@ -16910,3 +16910,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-eventmesh` | `https://github.com/apache/eventmesh` | `1c228b05` | Multi-dimensional audit evidence | 2026-12-07T13:41:41.996Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `868924a3` | Multi-dimensional audit evidence | 2026-12-07T13:41:57.150Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `820c7f00` | Multi-dimensional audit evidence | 2026-12-07T13:57:33.200Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `4a1f1d88` | Multi-dimensional audit evidence | 2026-12-07T14:08:05.258Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1ceef9dd` | Multi-dimensional audit evidence | 2026-12-07T14:08:09.875Z |

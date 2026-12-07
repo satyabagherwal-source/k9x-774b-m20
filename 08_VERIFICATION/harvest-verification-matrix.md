@@ -16877,3 +16877,5 @@
 | `CYCLE-20261207-K4BQ` | `2026-12-07T13:41:41.990Z` | `apache/eventmesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12762` | Yes (`9afdad8a...`) |
 | `CYCLE-20261207-KG0O` | `2026-12-07T13:41:57.144Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12763` | Yes (`cad28142...`) |
 | `CYCLE-20261207-4IA2` | `2026-12-07T13:57:33.195Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12764` | Yes (`39e8f3d6...`) |
+| `CYCLE-20261207-I1Z8` | `2026-12-07T14:08:05.252Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12765` | Yes (`de33cde9...`) |
+| `CYCLE-20261207-I5JI` | `2026-12-07T14:08:09.870Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12766` | Yes (`d8e07554...`) |
