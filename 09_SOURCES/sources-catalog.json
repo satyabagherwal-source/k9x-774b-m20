@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "86e76534",
+    "sourceVersion": "c1491a97",
     "license": "MIT",
-    "contentHash": "4b7f56aacd2750f1f42c69c47cbd8631bf58bc399b2ec15bfa5d7b4ce584b8f9",
-    "lastHarvestedAt": "2026-12-05T22:22:18.505Z",
+    "contentHash": "7afbaad6c6071574d1d3b866baa194e16afcc08aba15a2d892d811c673a35798",
+    "lastHarvestedAt": "2026-12-07T00:45:46.449Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {

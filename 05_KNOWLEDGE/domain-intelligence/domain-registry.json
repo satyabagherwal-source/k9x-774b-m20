@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T00:32:11.726Z",
-  "total_records": 3545,
+  "last_updated": "2026-12-07T00:45:56.771Z",
+  "total_records": 3547,
   "domains": {
     "A": {
       "total": 34,
@@ -2098,7 +2098,7 @@
       ]
     },
     "H": {
-      "total": 892,
+      "total": 894,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2991,7 +2991,9 @@
         "DOM-H-6926910D",
         "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-core-inva",
         "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings",
-        "DOM-H-B110D5F7"
+        "DOM-H-B110D5F7",
+        "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-learnings-co"
       ]
     },
     "I": {
@@ -16336,8 +16338,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "27dc254ee9609cdf875278925382772d39d1203840a86e8ca5bf050c22ee5d00",
-      "created_at": "2026-12-06T22:07:29.639Z"
+      "content_hash": "6352ada33e55e6b6504d73f66e8cc15dab5bc1ab2e2c327489a7da2013098198",
+      "created_at": "2026-12-07T00:45:56.771Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19195,8 +19197,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "1427de8243805a49cb850dcb678f1866fd2dfe0437bb3651dd57e0a6f017338a",
-      "created_at": "2026-12-06T23:44:15.859Z"
+      "content_hash": "07954ae1c3144aad76eaf8b8d84c652031eb54b7f6c6472adb4a6348b4d4d7de",
+      "created_at": "2026-12-07T00:45:55.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -61792,6 +61794,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-07T00:32:08.333Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-source-legal-opencontracts-technical-construction-intelligence-open-source-.md",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "content_hash": "db64cde2e13dbdf1e296876c0c0d71de9b53b4c1b5120cb20e6208c03534db0d",
+      "created_at": "2026-12-07T00:45:47.175Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-learnings-co": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-learnings-co",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-source-legal-opencontracts-learnings-technical-construction-intelligence-op.md",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "content_hash": "d37eac2d99879ec23f6a0a9fbd0beb31f6a3a52820a6e862bf7118901328c765",
+      "created_at": "2026-12-07T00:45:52.083Z"
     }
   }
 }

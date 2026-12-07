@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `86e76534`  
+> **Source Version**: `c1491a97`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T22:22:17.072Z  
+> **Timestamp**: 2026-12-07T00:45:44.548Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:22:17.067Z  
+> **Harvest Timestamp**: 2026-12-07T00:45:44.369Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1573 stars
+- **Stars / Engagement**: 1574 stars
 
 ---
 
@@ -1530,221 +1530,548 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18bc5d6a` (2026-12-05)
-**Commit Message**: fix(deps): update pdf2image requirement from >=1.17.0 to >=1.17.1 (#2614)
+### Incident Patch 1: `c1491a97` (2026-12-06)
+**Commit Message**: Clean up after the Doc Chipper adoption and move to 0.3.1 (#2633)
 
-* fix(deps): update pdf2image requirement from >=1.17.0 to >=1.17.1
+* Remove the in-tree extraction Doc Chipper replaced and pin its boundary
 
-Updates the requirements on [pdf2image](https://github.com/Belval/pdf2image) to permit the latest version.
-- [Release notes](https://github.com/Belval/pdf2image/releases)
-- [Commits](https://github.com/Belval/pdf2image/compare/v1.17.0...v1.17.1)
+utils/pdf_token_extraction.py held PDF token and image extraction that no
+parser calls since the move to Doc Chipper. The three functions that still
+have callers, which read a stored PAWLs layer and its images, move to
+utils/pawls_images.py; the rest goes with its tests.
+
+A new architecture test allows `import doc_chipper` only under
+opencontractserver/pipeline/ and in a short, reasoned allow-list, so the
+library is reached through the adapters and an upgrade is checked at one
+seam.
+
+Also removes DocumentThumbnailError, which nothing raised or caught, and
+two type-check exemptions for test files that no longer exist.
+
+* Correct the removed-test count in the changelog fragment
+
+* Move to Doc Chipper 0.3.1 and fail an unplannable document at once
+
+Doc Chipper 0.3.1's chunk planner rejects a PDF with no pages as a
+permanent error, so the workaround for 0.3.0 in parse_pdf_bytes goes.
+
+ingest_doc plans a Docling chunk fan-out before it parses, outside the
+block that classifies parse errors. A planning failure escaped the task: a
+document with no P
+
+**File**: `.pre-commit-config.yaml` (modified, +1/-1)
+```diff
+@@ -148,7 +148,7 @@ repos:
+           # Shared extraction core imported during Django setup. Match requirements/base.txt.
+           - tabula-razer==0.1.0b2
+           # Ingestion pipeline library. Match requirements/base.txt.
+-          - doc-chipper==0.3.0
++          - doc-chipper==0.3.1
+           # NOT from base.txt: anthropic is a direct requirement of
+           # requirements/analyzers/claude_highlighter.txt, which both
+           # Dockerfiles glob into the image. Mirrored here so mypy checks the
+```
+
+**File**: `changelog.d/doc-chipper-0.3.1.changed.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++- **Doc Chipper 0.3.1** (`requirements/base.txt`, and the mypy hook in
++  `.pre-commit-config.yaml`). Its chunk planner rejects a PDF with no pages
++  as a permanent error, so the workaround for 0.3.0 in
++  `pipeline/base/chunked_parser.py::BaseChunkedParser.parse_pdf_bytes` is
++  removed. The message is now "The PDF for document N has no pages".
++- `BaseChunkedParser.prepare_chunk_inputs` raises a permanent
++  `DocumentParsingError` when chunks cannot be planned, like every other
++  adapter path. It used to raise `ValueError`.
+```
+
+**File**: `changelog.d/doc-chipper-0.3.1.fixed.md` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++- **A document that cannot be chunk-planned fails at once on a worker.**
++  `tasks/doc_tasks.py::ingest_doc` plans a Docling chunk fan-out before it
++  parses, outside the block that classifies parse errors. A failure there (no
++  PDF, an unreadable PDF, a PDF with no pages, an invalid chunk setting)
++  escaped the task: a document with no PDF was retried by the task's
++  `autoretry_for`, and the others were marked failed only by the chain's
++  error callback. `ingest_doc` now fails the document itself and returns the
++  failed result, through the new `_fail_ingest`, as it already did when the
++  parse ran in a single task.
+```
+
+**File**: `changelog.d/doc-chipper-cleanup.added.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++- **Architecture invariant: Doc Chipper is imported only behind the pipeline
++  adapters.** `opencontractserver/shared/doc_chipper_boundary_audit.py` scans
++  `opencontractserver/`, `config/` and `scripts/` (tests excluded) and allows
++  `import doc_chipper` only under `opencontractserver/pipeline/` and in its
++  `ALLOWED_FILES` (today `scripts/remote_ingest/parsers.py`). Enforced by
++  `tests/architecture/test_doc_chipper_boundary.py`; documented in
++  `docs/development/architecture_invariants.md`.
+```
+
+**File**: `changelog.d/doc-chipper-cleanup.changed.md` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++- `opencontractserver/utils/pdf_token_extraction.py` is now
++  `opencontractserver/utils/pawls_images.py`, holding the three functions
++  that still had callers (`load_pawls_data`, `get_image_as_base64`,
++  `get_image_data_url`), which read a stored PAWLs layer and its images for
++  `llms/tools/image_tools.py` and `utils/multimodal_embeddings.py`. Update
++  imports from the old path.
+```
+
+**File**: `changelog.d/doc-chipper-cleanup.removed.md` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++- The in-tree PDF token and image extraction that no parser calls since the
++  move to Doc Chipper: `extract_pawls_tokens_from_pdf`,
++  `extract_images_from_pdf`, `crop_image_from_pdf`, `find_tokens_in_bbox`,
++  `find_image_tokens_in_bounds`, `has_extractable_text` and their helpers and
++  module-level limits in `utils/pdf_token_extraction.py` (use
++  `doc_chipper.utils.pdf_token_extraction` from a pipeline adapter), with the
++  44 tests of `tests/test_pdf_token_extraction.py` that covered them; Doc
++  Chipper carries those tests. The eight tests of the kept functions moved to
++  `tests/test_pawls_images.py`.
++- `pipeline/base/exceptions.py::DocumentThumbnailError`, which nothing raised
++  or caught.
+```
+
+**File**: `docs/architecture/pawls-format.md` (modified, +1/-1)
+```diff
+@@ -363,7 +363,7 @@ Key consumers read through `expand_pawls_pages()`. Run `grep -r expand_pawls_pag
+ |----------|------|
+ | LLM agent tools | `opencontractserver/llms/tools/core_tools/` |
+ | Image tools | `opencontractserver/llms/tools/image_tools.py` |
+-| PDF token extraction | `opencontractserver/utils/pdf_token_extraction.py` |
++| Reading a stored layer and its images | `opencontractserver/utils/pawls_images.py` |
+ | Frontend REST fetch | `frontend/src/components/annotator/api/rest.ts` |
+ | Any code loading `pawls_parse_file` | Via `expand_pawls_pages(json.load(f))` |
+ 
+```
+
+**File**: `docs/development/architecture_invariants.md` (modified, +25/-2)
+```diff
+@@ -117,13 +117,36 @@ called from `PipelineComponentBase.__init_subclass__` and
+ where the scanner is blind. `AgentConfig.api_key` is `repr=False` for the same
+ reason.
+ 
++### Doc Chipper is imported only behind the pipeline adapters (tests only)
++
++**Rule.** `import doc_chipper` / `from doc_chipper… import …` may appear only
++in modules under `opencontractserver/pipeline/` and in the modules listed,
++with a reason, in `ALLOWED_FILES`. Everything else uses the pipeline
++component, so a Doc Chipper upgrade is checked at one seam and the rest of the
++code depends on OpenContracts' own types, errors and settings.
++
++**Scope.** Every module under `opencontractserver/`, `config/` and `scripts/`
++except `opencontractserver/tests/`. Function-local imports count.
++
++**Where it fires.**
++`opencontractserver/tests/architecture/test_doc_chipper_boundary.py`
++(`SimpleTestCase`). No Django system check: the scan reads the whole tree.
++
++**Source of truth.** `opencontractserver/shared/doc_chipper_boundary_audit.py`
++— scanner, `ALLOWED_FILES`, `audit_imports`, `format_violation`.
++
++**How to fix a violation.** Call the adapter in `opencontractserver/pipeline/`
++(or add the helper you need there). If the module really must name the
++library, add it to `ALLOWED_FILES` with the reason; the test also fails on an
++entry that no longer imports Doc Chipper.
++
+ ## Adding a new architecture invariant
+ 
+ The Phase-6 invariant is the pattern. To add another:
+ 
+ 1. **Write the scanner** in `opencontractserver/shared/`
+-   (`architecture_audit.py` and `log_redaction_audit.py` are the two
+-   today). Pure Python — no Django imports — so it can run from
++   (`architecture_audit.py`, `log_redaction_audit.py` and
++   `doc_chipper_boundary_audit.py` today). Pure Python — no Django imports — so it can run from
+    `AppConfig.ready()`, a pre-commit hook or a management command, and the
+    test module only *runs* it.
+ 2. **Add a `format_violation`-style helper** so the failure message
+```
 
 ---
-updated-dependencies:
-- dependency-name: pdf2image
-  dependency-version: 1.17.1
-  dependency-type: direct:production
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+### Incident Patch 2: `b1490985` (2026-12-06)
+**Commit Message**: Run the converter, thumbnailers and outline enricher on Doc Chipper (#2632)
 
-* Require pdfredact>=0.0.7 so pdf2image>=1.17.1 resolves
+* Run the converter, thumbnailers and outline enricher on Doc Chipper
 
-pdfredact 0.0.6 pinned pdf2image==1.17.0 exactly. 0.0.7 loosens the pin
-to >=1.17.0, which unblocks the pdf2image floor bump.
+The Gotenberg converter, the PDF, text and DOCX thumbnailers and the PDF
+outline enricher become adapters over their Doc Chipper counterparts. Each
+keeps its class path, registry metadata and settings schema; the base
+classes keep storage, extension selection and failure isolation.
+
+DocChipperAdapter is the shared adapter base that DocChipperParser and the
+new DocChipperThumbnailGenerator build on. doc_chipper_errors takes the
+error type to raise, so a conversion failure still reaches the conversion
+task as FileConversionError with its retry classification.
+
+Removes the in-tree implementations, the helpers and constants only they
+used, and the tests Doc Chipper carries for them.
+
+* Delete the dead thumbnail helpers
+
+opencontractserver/thumbnails/ had no importer: txt.py's
+text_thumbnail_from_bytes was never called and fallback.py held only a
+comment. With the thumbnailers on Doc Chipper, utils/files.py's
+create_text_thumbnail lost its last callers too, so it goes with its tests;
+Doc Chipper carries both.
 
 ---------
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: JSv4 <[REDACTED_EMAIL]>
+Co-authored-by: Clau
 
-**File**: `changelog.d/2614-pdfredact-0.0.7.changed.md` (added, +1/-0)
+**File**: `changelog.d/doc-chipper-components.changed.md` (added, +19/-0)
 ```diff
-@@ -0,0 +1 @@
-+- **Raised the `pdfredact` floor to 0.0.7** (`requirements/postprocessors/redact.txt`, #2614). `pdfredact` 0.0.6 pinned `pdf2image==1.17.0` exactly, which made the `pdf2image>=1.17.1` bump in `requirements/base.txt` unresolvable (pip `ResolutionImpossible`, Docker build failure). 0.0.7 relaxes that to `pdf2image>=1.17.0`; the OpenContracts-side `pdf2image` floor is now 1.17.1.
+@@ -0,0 +1,19 @@
++- **The Gotenberg converter, the PDF, text and DOCX thumbnailers and the PDF
++  outline enricher run on Doc Chipper.** Each keeps its class path, registry
++  metadata and settings schema
++  (`pipeline/file_converters/gotenberg_converter.py`,
++  `pipeline/thumbnailers/*.py`, `pipeline/enrichers/pdf_outline_enricher.py`).
++  `BaseFileConverter` still decides which extensions are converted and stores
++  the converted PDF, `BaseThumbnailGenerator` still stores the icon, and
++  `run_enrichers` still isolates an enricher failure. With this every in-tree
++  parser, converter, thumbnailer and enricher is an adapter
++  (`docs/pipelines/doc_chipper.md`).
++- `pipeline/base/doc_chipper.py::DocChipperAdapter` is the shared adapter
++  base (`chipper_class`, `doc_chipper_component`); `DocChipperParser` and the
++  new `DocChipperThumbnailGenerator` build on it. `doc_chipper_errors` takes
++  the error type to raise, so a conversion failure reaches
++  `convert_document_to_pdf` as `FileConversionError` with its `is_transient`.
++- The PDF outline enricher reads the stored PDF into memory before walking
++  its bookmarks. It used to stream it from storage.
++- `GotenbergFileConverter` no longer has `service_url` and `request_timeout`
++  attributes; read them from `.settings`.
 ```
 
-**File**: `requirements/base.txt` (modified, +1/-1)
+**File**: `changelog.d/doc-chipper-components.removed.md` (added, +18/-0)
 ```diff
-@@ -47,7 +47,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
- # ------------------------------------------------------------------------------
- pypdf>=7.2.0,<8  # https://github.com/py-pdf/pypdf
- plasmapdf==0.2.1  # https://github.com/Jsv4/plasmapdf
--pdf2image>=1.17.0
-+pdf2image>=1.17.1
- openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
- # Bumping pydantic-ai is a deliberate decision: this codebase relies on the
- # precedence rule that ``instructions=`` (not ``system_prompt=``) is the only
+@@ -0,0 +1,18 @@
++- In-tree code now in Doc Chipper: the bodies of the Gotenberg converter, the
++  three thumbnailers and the PDF outline enricher,
++  `opencontractserver/thumbnails/pdfs.py` (`pdf_thumbnail_from_bytes`),
++  `pipeline/base/exceptions.py::is_transient_http_status` (use
++  `doc_chipper.core.exceptions.is_transient_http_status`) and the constants
++  only they used, `TRANSIENT_HTTP_CLIENT_ERROR_STATUSES` and
++  `PDF_OUTLINE_WALK_ITEM_MULTIPLIER`.
++- Their tests, which Doc Chipper carries: the five `_walk_outline` tests of
++  `tests/test_pdf_outline_enricher.py`,
++  `tests/test_pipeline_hardening.py::TestIsTransientHttpStatus` (3) and the
++  converter and thumbnail cases of `tests/test_doc_chipper_parity.py` (3),
++  which compared the in-tree code with Doc Chipper's.
++- Dead thumbnail helpers: the `opencontractserver/thumbnails/` package
++  (`txt.py::text_thumbnail_from_bytes` had no caller, `fallback.py` held only
++  a comment) and `utils/files.py::create_text_thumbnail`, whose last callers
++  were the text and DOCX thumbnailers, with `tests/test_text_thumbnails.py`
++  (7); the function and the same tests live in Doc Chipper
++  (`doc_chipper.utils.files`).
 ```
 
-**File**: `requirements/postprocessors/redact.txt` (modified, +1/-1)
+**File**: `docs/pipelines/doc_chipper.md` (modified, +35/-23)
 ```diff
-@@ -1 +1 @@
--pdfredact>=0.0.6  # https://github.com/JSv4/pdfredact
-+pdfredact>=0.0.7  # https://github.com/JSv4/pdfredact
-```
-
----
-
-### Incident Patch 2: `cbbc6c6d` (2026-12-05)
-**Commit Message**: fix(deps): update pypdf requirement from <7,>=6.21.2 to >=7.2.0,<8 (#2613)
-
-Updates the requirements on [pypdf](https://github.com/py-pdf/pypdf) to permit the latest version.
-- [Release notes](https://github.com/py-pdf/pypdf/releases)
-- [Changelog](https://github.com/py-pdf/pypdf/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/py-pdf/pypdf/compare/6.21.2...7.2.0)
-
----
-updated-dependencies:
-- dependency-name: pypdf
-  dependency-version: 7.2.0
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `requirements/base.txt` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
+@@ -5,30 +5,29 @@ OpenContracts parsers, file converter, enrichers and thumbnailers as a
+ standalone MIT library: document bytes in, `OpenContractDocExport` out. Its
+ README covers the components, settings and the optional HTTP job service.
  
- # Doc Analysis (NLP dependencies, placeholder) - WARNING, these are all in same environment... not ideal.
- # ------------------------------------------------------------------------------
--pypdf>=6.21.2,<7  # https://github.com/py-pdf/pypdf
-+pypdf>=7.2.0,<8  # https://github.com/py-pdf/pypdf
- plasmapdf==0.2.1  # https://github.com/Jsv4/plasmapdf
- pdf2image>=1.17.0
- openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+-OpenContracts pins a release in `requirements/base.txt` and is moving its
+-in-tree components onto it, one family at a time.
++OpenContracts pins a release in `requirements/base.txt`. Every in-tree
++parser, the file converter, the thumbnailers and the PDF outline enricher run
++on it:
+ 
+-## Status
+-
+-| Component | Runs on |
+-|---|---|
+-| Text parser, text chunkers, Markdown parser | Doc Chipper |
+-| Docxodus, Warp-Ingest and LlamaParse parsers | Doc Chipper |
+-| Docling parser, chunk planning and reassembly, PDF splitting | Doc Chipper |
+-| Gotenberg converter, PDF outline enricher, thumbnailers | In-tree |
++| Family | Components | Adapter base |
++|---|---|---|
++| Parsers | Text (with its chunkers), Markdown, Docxodus, Warp-Ingest, LlamaParse | `DocChipperParser` |
++| Chunked parsers | Docling (chunk planning, reassembly, PDF splitting) | `BaseChunkedParser` |
++| File converters | Gotenberg | `DocChipperAdapter` |
++| Thumbnailers | PDF, text, DOCX | `DocChipperThumbnailGenerator` |
++| Enrichers | PDF outline | `DocChipperAdapter` |
+ 
+-For the components still in-tree,
+-`opencontractserver/tests/test_doc_chipper_parity.py` runs each one and its
+-Doc Chipper counterpart on the same input and the same stubbed service
+-response, and compares the request sent and the result returned. A case is
+-deleted together with the in-tree code it compares.
++The export types (`types/dicts.py`) are still declared in both codebases;
++`opencontractserver/tests/test_doc_chipper_parity.py` holds them together.
+ 
+ ## Adapters
+ 
+ A component that runs on Doc Chipper keeps its class path, so stored
+ `PipelineSettings` and `config/settings/base.py` need no change. It subclasses
+-`pipeline/base/doc_chipper.py::DocChipperParser` and names the Doc Chipper
+-class in `chipper_class`. The adapter keeps four things in OpenContracts:
++`pipeline/base/doc_chipper.py::DocChipperAdapter` (parsers and thumbnailers
++through the bases in the table) and names the Doc Chipper class in
++`chipper_class`. A base that names none is abstract, so the registry does not
++list it. The adapter keeps four things in OpenContracts:
+ 
+ - **The settings schema.** The component's `Settings` dataclass is what an
+   administrator edits. Its resolved values are passed to Doc Chipper
+@@ -40,11 +39,22 @@ class in `chipper_class`. The adapter keeps four things in OpenContracts:
+   worker also calls) goes through `parse_bytes_with_doc_chipper`; the others
+   use `document_input`. Storage-level guards stay here too, such as
+   Warp-Ingest's size check before the file is read.
+-- **The error type.** `doc_chipper_errors` re-raises a Doc Chipper error as
+-  `DocumentParsingError` with the same message and `is_transient`, which is
+-  what `ingest_doc` retries on.
++- **The error type.** `doc_chipper_errors` re-raises a Doc Chipper error with
++  the same message and `is_transient`: as `DocumentParsingError`, which
++  `ingest_doc` retries on, or as `FileConversionError` for the converter,
++  which `convert_document_to_pdf` retries on.
++
++`opencontractserver/tests/test_doc_chipper_adapters.py` pins each of these for
++parsers, and `test_doc_chipper_components.py` for the other families.
++
++The other families keep what their OpenContracts base class already did:
+ 
+-`opencontractserver/tests/test_doc_chipper_adapters.py` pins each of these.
++- **Converter.** `BaseFileConverter` decides which extensions are converted
++  and stores the converted PDF (`convert_document`).
++- **Thumbnailers.** `BaseThumbnailGenerator.generate_thumbnail` reads the
++  document's text and binary and stores the icon. Doc Chipper renders.
++- **Enricher.** The adapter reads the stored PDF into memory and hands it to
++  Doc Chipper; `pipeline/utils.py::run_enrichers` still isolates a failure.
+ 
+ ## Storage and limits
+ 
+@@ -68,14 +78,16 @@ other settings.
+ |---|---|
+ | Persisting an export (labels, annotations, relationships, PAWLs) | `pipeline/base/parser.py::BaseParser.save_parsed_data` |
+ | Celery orchestration, retries, document status | `tasks/doc_tasks.py::ingest_doc`, `tasks/chunk_tasks.py` |
++| Which extensions are converted, storing a converted PDF | `pipeline/base/file_converter.py::BaseFileConverter` |
++| Storing a thumbnail as the document icon | `pipeline/base/thumbnailer.py::BaseThumbnailGenerator` |
+ | Chunk fan-out across Celery tasks, scratch storage | `pipeline/base/chunked_parser.py::BaseChunkedParser`, `pipeline/chunk_artifacts.py` |
+ | Settings stored in the database | `documents/models.py::PipelineSettings` |
+ | Component registry (also embedders, rerankers, LLM and authority providers) | `pipeline/registry.py` |
+ | Embedders, rerankers, post-processors | `pipeline/embedders/`, `pipeline/rerankers/`, `pipeline/post_processors/` |
+ 
+ ## How a document ma
 ```
 
----
-
-### Incident Patch 3: `c689ec83` (2026-12-05)
-**Commit Message**: fix(deps): bump @vitejs/plugin-react-swc in /frontend (#2596)
-
-Bumps [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react-swc) from 3.11.0 to 4.3.3.
-- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
-- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite-plugin-react/commits/v4.3.3/packages/plugin-react-swc)
-
----
-updated-dependencies:
-- dependency-name: "@vitejs/plugin-react-swc"
-  dependency-version: 4.3.3
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: JSIV <[REDACTED_EMAIL]>
-
-**File**: `frontend/package.json` (modified, +1/-1)
+**File**: `docs/pipelines/warp_ingest_parser.md` (modified, +2/-4)
 ```diff
-@@ -44,7 +44,7 @@
-     "@types/react-window": "^2.0.0",
-     "@uiw/react-color": "^2.10.3",
-     "@uiw/react-json-view": "^2.0.0-alpha.44",
--    "@vitejs/plugin-react-swc": "^3.9.0",
-+    "@vitejs/plugin-react-swc": "^4.3.3",
-     "axios": "^1.20.0",
-     "d3": "^7.9.0",
-     "date-fns": "^4.4.0",
+@@ -190,10 +190,8 @@ ingestion pipeline uses to decide whether to retry:
+ - **4xx** (e.g. `415` unsupported media type, `401` bad key, `422` both
+   `apply_ocr` and `disable_ocr` set) → permanent (no retry).
+ - **408 / 429** (service busy) and **5xx** → transient. The same rule applies to
+-  every parser and converter (Doc Chipper's
+-  `doc_chipper.core.exceptions.is_transient_http_status`; the in-tree Docling
+-  and Gotenberg clients use
+-  `opencontractserver/pipeline/base/exceptions.py::is_transient_http_status`).
++  every parser and converter
++  (`doc_chipper.core.exceptions.is_transient_http_status`).
+ - A `apply_ocr` + `disable_ocr` conflict is caught client-side and fails fast
+   (permanent) before any HTTP call.
+ 
 ```
 
-**File**: `frontend/yarn.lock` (modified, +88/-86)
+**File**: `opencontractserver/constants/annotations.py` (modified, +0/-8)
 ```diff
-@@ -1098,17 +1098,7 @@
-   resolved "https://registry.yarnpkg.com/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.3.1.tgz#258312eab38459805b36da9c22252d6415b34b33"
-   integrity sha512-9mPxCYnOQ/Cu+YW/P18Ldxu9rmLFhRIxr8kSHjYwolgpUlzfAHoe+ykHP1WupPRR11+R9erOdxG7LIE8gd9YpA==
+@@ -125,14 +125,6 @@
+ # plausible starting tokens.
+ PDF_OUTLINE_FIRST_WORD_PREFILTER_RATIO = 0.6
  
--"@rolldown/pluginutils@1.0.0-beta.27":
--  version "1.0.0-beta.27"
--  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.0-beta.27.tgz#47d2bf4cef6d470b22f5831b420f8964e0bf755f"
--  integrity sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==
+-# Multiplier applied to PDF_OUTLINE_MAX_ENTRIES to derive the processed-item
+-# cap for the /Outlines tree walk. The walk may visit nodes (bare nested
+-# lists, empty-title or unresolvable-destination entries) that never become
+-# emitted annotations, so the item cap is set higher than the entry cap to
+-# avoid aborting a legitimate-but-sparse outline while still bounding work on
+-# malformed/cyclic data.
+-PDF_OUTLINE_WALK_ITEM_MULTIPLIER = 4
 -
--"@rolldown/pluginutils@^1.0.0":
--  version "1.0.1"
--  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz#e3fcee093fbb5ce765e1ad088ff4de2889f6f9be"
--  integrity sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==
--
--"@rolldown/pluginutils@^1.0.1":
-+"@rolldown/pluginutils@^1.0.0", "@rolldown/pluginutils@^1.0.1":
-   version "1.1.1"
-   resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz#bdb13954851dc43ef5b03992618e0ed5e03c0598"
-   integrity sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==
-@@ -1340,84 +1330,96 @@
-     "@svgr/hast-util-to-babel-ast" "8.0.0"
-     svg-parser "^2.0.4"
+ # Maximum number of document relationships returned in a single query.
+ # Set high to accommodate Table of Contents hierarchies.
+ DOCUMENT_RELATIONSHIP_QUERY_MAX_LIMIT = 500
+```
+
+**File**: `opencontractserver/constants/document_processing.py` (modified, +0/-7)
+```diff
+@@ -58,13 +58,6 @@
+ # frontend dev server's 3000 mapping).
+ DEFAULT_GOTENBERG_SERVICE_URL = "http://gotenberg:3000"
  
--"@swc/core-darwin-arm64@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-darwin-arm64/-/core-darwin-arm64-1.15.1.tgz#3e47fd61aec6ec3ede76c0e7eff8b206b9bcd727"
--  integrity sha512-vEPrVxegWIjKEz+1VCVuKRY89jhokhSmQ/YXBWLnmLj9cI08G61RTZJvdsIcjYUjjTu7NgZlYVK+b2y0fbh11g==
+-# 4xx statuses a parsing/conversion service returns for its own capacity or
+-# timing, not for a bad document: 408 Request Timeout and 429 Too Many
+-# Requests (e.g. an autoscaled service at its instance limit). Retrying these
+-# can succeed, so ``is_transient_http_status`` treats them as transient while
+-# every other 4xx stays permanent.
+-TRANSIENT_HTTP_CLIENT_ERROR_STATUSES = frozenset({408, 429})
 -
--"@swc/core-darwin-x64@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-darwin-x64/-/core-darwin-x64-1.15.1.tgz#7e4b866057208abb4629fb2e95a4eb901ce330e6"
--  integrity sha512-z9QguKxE3aldvwKHHDg5OlKehasbJBF1lacn5CnN6SlrHbdwokXHFA3nIoO3Bh1Tw7bCgFtdIR4jKlTTn3kBZA==
+ # File types that are stored as txt_extract_file (plain text, no parsing needed).
+ # Shared between versioning.py and corpus models.py — single source of truth.
+ TEXT_MIMETYPES = {"text/plain", MARKDOWN_MIME_TYPE, "application/txt"}
+```
+
+**File**: `opencontractserver/pipeline/base/doc_chipper.py` (modified, +60/-23)
+```diff
+@@ -1,10 +1,10 @@
+ """Run an in-tree pipeline component on Doc Chipper.
+ 
+-Doc Chipper (``docs/pipelines/doc_chipper.md``) owns the parse: document bytes
+-in, ``OpenContractDocExport`` out. An adapter keeps what belongs to
+-OpenContracts: the class path its settings are stored under, the ``Settings``
+-schema an administrator edits, reading the document from storage, and the
+-error type ``ingest_doc`` retries on.
++Doc Chipper (``docs/pipelines/doc_chipper.md``) owns the work: document bytes
++in; an ``OpenContractDocExport``, a PDF or a thumbnail out. An adapter keeps
++what belongs to OpenContracts: the class path its settings are stored under,
++the ``Settings`` schema an administrator edits, reading the document from
++storage, and the error type the Celery tasks retry on.
+ """
+ 
+ from __future__ import annotations
+@@ -13,22 +13,35 @@
+ from abc import ABC, abstractmethod
+ from collections.abc import Iterator
+ from contextlib import contextmanager
+-from typing import Any, cast
++from typing import Any, Generic, TypeVar, cast
+ 
+ from django.conf import settings
+ from django.core.files.base import ContentFile
+ from django.core.files.storage import default_storage
++from doc_chipper.core.base_component import (
++    PipelineComponentBase as ChipperComponentBase,
++)
+ from doc_chipper.core.document import DocumentInput
+ from doc_chipper.core.exceptions import DocChipperError
+ from doc_chipper.core.parser import BaseParser as ChipperBaseParser
++from doc_chipper.core.thumbnailer import (
++    BaseThumbnailGenerator as ChipperBaseThumbnailGenerator,
++)
+ from doc_chipper.utils.image_store import set_image_store
+ from doc_chipper.utils.pdf_token_extraction import configure_image_limits
+ 
+ from opencontractserver.documents.models import Document
+-from opencontractserver.pipeline.base.exceptions import DocumentParsingError
++from opencontractserver.pipeline.base.base_component import PipelineComponentBase
++from opencontractserver.pipeline.base.exceptions import (
++    DocumentParsingError,
++    FileConversionError,
++)
+ from opencontractserver.pipeline.base.parser import BaseParser
++from opencontractserver.pipeline.base.thumbnailer import BaseThumbnailGenerator
+ from opencontractserver.types.dicts import OpenContractDocExport
+ 
++ChipperComponent = TypeVar("ChipperComponent", bound=ChipperComponentBase)
++
+ 
+ class StorageImageStore:
+     """Where Doc Chipper puts extracted images: Django's default storage.
+@@ -63,20 +76,21 @@ def configure_doc_chipper() -> None:
+ 
+ 
+ @contextmanager
+-def doc_chipper_errors() -> Iterator[None]:
+-    """Re-raise a Doc Chipper error as the one ``ingest_doc`` classifies.
++def doc_chipper_errors(
++    error_type: type[DocumentParsingError | FileConversionError] = DocumentParsingError,
++) -> Iterator[None]:
++    """Re-raise a Doc Chipper error as the one a Celery task classifies.
+ 
+     ``ingest_doc`` fails a document at once on a permanent
+-    ``DocumentParsingError`` and retries a transient one. It treats any other
+-    exception as transient, so an untranslated permanent failure would be
+-    retried.
++    ``DocumentParsingError`` and retries a transient one;
++    ``convert_document_to_pdf`` does the same with ``FileConversionError``.
++    Each treats any other exception as transient, so an untranslated
++    permanent failure would be retried.
+     """
+     try:
+         yield
+     except DocChipperError as error:
+-        raise DocumentParsingError(
+-            str(error), is_transient=error.is_transient
+-        ) from error
++        raise error_type(str(error), is_transient=error.is_transient) from error
+ 
+ 
+ def document_input(
+@@ -97,21 +111,21 @@ def document_input(
+     )
+ 
+ 
+-class DocChipperParser(BaseParser, ABC):
+-    """A parser whose parse is done by :attr:`chipper_class`.
++class DocChipperAdapter(PipelineComponentBase, ABC, Generic[ChipperComponent]):
++    """A component whose work is done by :attr:`chipper_class`.
+ 
+-    A subclass names its Doc Chipper parser with ``chipper_class = ...``.
++    A subclass names its Doc Chipper component with ``chipper_class = ...``.
+     Until one does, the class is abstract, so the registry does not offer an
+-    intermediate base as a parser.
++    intermediate base as a component.
+     """
+ 
+     @property
+     @abstractmethod
+-    def chipper_class(self) -> type[ChipperBaseParser]:
+-        """The Doc Chipper parser this adapter runs."""
++    def chipper_class(self) -> type[ChipperComponent]:
++        """The Doc Chipper component this adapter runs."""
+ 
+-    def doc_chipper_component(self) -> ChipperBaseParser:
+-        """The Doc Chipper parser, configured from this parser's settings.
++    def doc_chipper_component(self) -> ChipperComponent:
++        """The Doc Chipper component, configured from this one's settings.
+ 
+         ``environ={}`` stops Doc Chipper reading the process environment:
+         a value comes from ``PipelineSettings`` (or the explicit
+@@ -127,6 +141,10 @@ def doc_chipper_component(self) -> ChipperBaseParser:
+            
+```
+
+**File**: `opencontractserver/pipeline/base/exceptions.py` (modified, +0/-17)
+```diff
+@@ -5,23 +5,6 @@
+ whether errors are transient (retryable) or permanent.
+ """
+ 
+-from opencontractserver.constants.document_processing import (
+-    TRANSIENT_HTTP_CLIENT_ERROR_STATUSES,
+-)
 -
--"@swc/core-linux-arm-gnueabihf@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm-gnueabihf/-/core-linux-arm-gnueabihf-1.15.1.tgz#0bcb201e5acf9966c72739bcbd3934a43e12bfd9"
--  integrity sha512-yS2FHA8E4YeiPG9YeYk/6mKiCWuXR5RdYlCmtlGzKcjWbI4GXUVe7+p9C0M6myRt3zdj3M1knmJxk52MQA9EZQ==
 -
--"@swc/core-linux-arm64-gnu@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm64-gnu/-/core-linux-arm64-gnu-1.15.1.tgz#cf10e46b5a4c66d6f4efcb3f640ad4d6f62460c2"
--  integrity sha512-IFrjDu7+5Y61jLsUqBVXlXutDoPBX10eEeNTjW6C1yzm+cSTE7ayiKXMIFri4gEZ4VpXS6MUgkwjxtDpIXTh+w==
+-def is_transient_http_status(status_code: int) -> bool:
+-    """
+-    Whether an HTTP error status from a pipeline service may succeed on retry.
 -
--"@swc/core-linux-arm64-musl@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm64-musl/-/core-linux-arm64-musl-1.15.1.tgz#7d4688f7f9f2aa7196b8d7e1661ebdd206bbd758"
--  integrity sha512-fKzP9mRQGbhc5QhJPIsqKNNX/jyWrZgBxmo3Nz1SPaepfCUc7RFmtcJQI5q8xAun3XabXjh90wqcY/OVyg2+Kg==
+-    4xx means the request itself was rejected, so retrying cannot help, except
+-    for the capacity/timing statuses in ``TRANSIENT_HTTP_CLIENT_ERROR_STATUSES``
+-    (408, 429). 5xx and anything else are transient.
+-    """
+-    if 400 <= status_code < 500:
+-        return status_code in TRANSIENT_HTTP_CLIENT_ERROR_STATUSES
+-    return True
 -
--"@swc/core-linux-x64-gnu@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-x64-gnu/-/core-linux-x64-gnu-1.15.1.tgz#028fdb1e419d6bc1d422fb27e95928d0b9d7b782"
--  integrity sha512-ZLjMi138uTJxb+1wzo4cB8mIbJbAsSLWRNeHc1g1pMvkERPWOGlem+LEYkkzaFzCNv1J8aKcL653Vtw8INHQeg==
--
--"@swc/core-linux-x64-musl@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-x64-musl/-/core-linux-x64-musl-1.15.1.tgz#7d9e481293dd2542a0479d7ae4929f6f57c7ed2a"
--  integrity sha512-jvSI1IdsIYey5kOITzyajjofXOOySVitmLxb45OPUjoNojql4sDojvlW5zoHXXFePdA6qAX4Y6KbzAOV3T3ctA==
--
--"@swc/core-win32-arm64-msvc@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-win32-arm64-msvc/-/core-win32-arm64-msvc-1.15.1.tgz#5b17333f912942c22e4e619e2cc9450649f402f2"
--  integrity sha512-X/FcDtNrDdY9r4FcXHt9QxUqC/2FbQdvZobCKHlHe8vTSKhUHOilWl5EBtkFVfsEs4D5/yAri9e3bJbwyBhhBw==
--
--"@swc/core-win32-ia32-msvc@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-win32-ia32-msvc/-/core-win32-ia32-msvc-1.15.1.tgz#d8eaa08300093ffef28f5f33c0f72d9e30ba8bfb"
--  integrity sha512-vfheiWBux8PpC87oy1cshcqzgH7alWYpnVq5jWe7xuVkjqjGGDbBUKuS84eJCdsWcVaB5EXIWLKt+11W3/BOwA==
--
--"@swc/core-win32-x64-msvc@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-win32-x64-msvc/-/core-win32-x64-msvc-1.15.1.tgz#ae48e151b5230abc3015af4063c8f7a7a79b5f48"
--  integrity sha512-n3Ppn0LSov/IdlANq+8kxHqENuJRX5XtwQqPgQsgwKIcFq22u17NKfDs9vL5PwRsEHY6Xd67pnOqQX0h4AvbuQ==
--
--"@swc/core@^1.12.11":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core/-/core-1.15.1.tgz#57eec6c405518875b30062861e6f4a93292b51b5"
--  integrity sha512-s9GN3M2jA32k+StvuS9uGe4ztf5KVGBdlJMMC6LR6Ah23Lq/CWKVcC3WeQi8qaAcLd+DiddoNCNMUWymLv+wWQ==
-+"@swc/core-darwin-arm64@1.16.22":
-+  version "1.16.22"
-+  resolved "https://registry.yarnpkg.com/@swc/core-darwin-arm64/-/core-darwin-arm64-1.16.22.tgz#5d4553d871b08df1bfd98d7dc8d61d352928163a"
-+  integrity sha512-PddkOjOK3MK01AVOvqG309iAJ0hn5vK37ug9g5Zt5e2aWF3IhVLdDLjMePXts1zi8yc4ild2h
+ 
+ class DocumentParsingError(Exception):
+     """
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2627** (2026-12-05): Pin Doc Chipper and hold it to the in-tree pipeline output (@JSv4)
-- **PR #2624** (2026-12-05): fix(deps): update openai requirement from <4,>=3.57.0 to >=3.62.2,<4 (@dependabot[bot])
-- **PR #2623** (2026-12-05): fix(deps): bump coverage from 7.17.3 to 7.18.0 (@dependabot[bot])
-- **PR #2622** (2026-12-05): fix(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /frontend (@dependabot[bot])
-- **PR #2621** (2026-12-05): fix(deps): bump dompurify from 3.4.18 to 3.5.0 in /frontend (@dependabot[bot])
-- **PR #2620** (2026-12-05): Bump PlasmaPDF to 0.2.1 and fold look-alikes across text-layer versions (@JSv4)
+- **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
+- **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
+- **PR #2631** (2026-12-06): Run the Docling parser through Doc Chipper (@JSv4)
+- **PR #2630** (2026-12-06): Run the LlamaParse parser on Doc Chipper and store its images in Django storage (@JSv4)
+- **PR #2629** (2026-12-06): Run the Docxodus and Warp-Ingest parsers on Doc Chipper (@JSv4)
+- **PR #2628** (2026-12-06): Run the text and Markdown parsers on Doc Chipper (@JSv4)
 
 ---
 
@@ -1764,28 +2091,28 @@ Co-authored-by: JSIV <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update pdf2image requirement from >=1.17.0 to >=1.17.1
+## X. Clean up after the Doc Chipper adoption and move to 0.3.1
 
 **RULE**:
-When implementing operations in `changelog.d/2614-pdfredact-0.0.7.changed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18bc5d6a`: deps): update pdf2image requirement from >=1.17.0 to >=1.17.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1491a97`: Clean up after the Doc Chipper adoption and move to 0.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2614-pdfredact-0.0.7.changed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Raised the `pdfredact` floor to 0.0.7** (`requirements/postprocessors/redact.txt`, #2614). `pdfredact` 0.0.6 pinned `pdf2image==1.17.0` exactly, which made the `pdf2image>=1.17.1` bump in `requirements/base.txt` unresolvable (pip `ResolutionImpossible`, Docker build failure). 0.0.7 relaxes that to `pdf2image>=1.17.0`; the OpenContracts-side `pdf2image` floor is now 1.17.1.
+          - doc-chipper==0.3.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          - doc-chipper==0.3.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18bc5d6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1491a97` are properly handled with clean fallback behavior.

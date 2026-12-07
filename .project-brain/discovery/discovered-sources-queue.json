@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T00:32:09.726Z",
+  "updated_at": "2026-12-07T00:45:51.236Z",
   "stats": {
-    "total_discovered": 15138,
+    "total_discovered": 15139,
     "approved_pending_harvest": 14390,
     "harvested_count": 0,
-    "rejected_count": 748,
+    "rejected_count": 749,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14383,
+      "COMMUNITY_AND_EXPERT": 14384,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -327830,6 +327830,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
         "fileName": "tursodatabase-limbo-learnings.md"
+      }
+    },
+    "SRC-8D420F0E97A6": {
+      "id": "SRC-8D420F0E97A6",
+      "url": "http://gotenberg:3000/",
+      "title": "http://gotenberg:3000/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T00:45:51.236Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
       }
     }
   }

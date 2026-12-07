@@ -16810,3 +16810,4 @@ Every entry in this ledger must capture:
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `3f4ab4a1` | Multi-dimensional audit evidence | 2026-12-07T00:31:30.125Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `84e77999` | Multi-dimensional audit evidence | 2026-12-07T00:31:40.346Z |
 | `learn-dom-h-b110d5f7` | `project://tursodatabase-limbo` | `84e77999` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | 2026-12-07T00:32:08.380Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `c1491a97` | Multi-dimensional audit evidence | 2026-12-07T00:45:46.449Z |

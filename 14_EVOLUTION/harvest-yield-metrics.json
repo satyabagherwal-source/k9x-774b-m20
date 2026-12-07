@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T00:31:40.356Z",
-  "total_cycles_completed": 15854,
-  "total_learnings_persisted": 15854,
-  "total_rules_promoted": 13726,
+  "last_updated": "2026-12-07T00:45:46.456Z",
+  "total_cycles_completed": 15855,
+  "total_learnings_persisted": 15855,
+  "total_rules_promoted": 13727,
   "history": [
-    {
-      "timestamp": "2026-12-06T01:07:36.581Z",
-      "repository": "astral-sh/uv",
-      "learningId": "learn-github-astral-sh-uv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T01:07:42.204Z",
       "repository": "sweetpad-dev/sweetpad",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T00:31:40.356Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T00:45:46.456Z",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "learningId": "learn-github-open-source-legal-opencontracts",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
