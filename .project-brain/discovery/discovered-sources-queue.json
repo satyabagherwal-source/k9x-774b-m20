@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T03:35:28.540Z",
+  "updated_at": "2026-12-07T04:01:39.969Z",
   "stats": {
-    "total_discovered": 15161,
-    "approved_pending_harvest": 14411,
+    "total_discovered": 15164,
+    "approved_pending_harvest": 14414,
     "harvested_count": 0,
     "rejected_count": 750,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14406,
+      "COMMUNITY_AND_EXPERT": 14409,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -328322,6 +328322,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
         "fileName": "vectifyai-pageindex-learnings.md"
+      }
+    },
+    "SRC-A4612C1AFD97": {
+      "id": "SRC-A4612C1AFD97",
+      "url": "https://github.com/BytePioneer-AI/codex-host",
+      "title": "https://github.com/BytePioneer-AI/codex-host",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:01:39.744Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bytepioneer-ai-codex-host-learnings.md",
+        "fileName": "bytepioneer-ai-codex-host-learnings.md"
+      }
+    },
+    "SRC-DF922839414A": {
+      "id": "SRC-DF922839414A",
+      "url": "https://github.com/user-attachments/assets/43b1b20b-85ef-4b45-bd3d-0093212d12b0",
+      "title": "https://github.com/user-attachments/assets/43b1b20b-85ef-4b45-bd3d-0093212d12b0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:01:39.857Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bytepioneer-ai-codex-host-learnings.md",
+        "fileName": "bytepioneer-ai-codex-host-learnings.md"
+      }
+    },
+    "SRC-AA8E4DFD8D7C": {
+      "id": "SRC-AA8E4DFD8D7C",
+      "url": "https://github.com/user-attachments/files/35954831/codexhost-diagnostics-2026-12-06T16-53-10-001Z.json",
+      "title": "https://github.com/user-attachments/files/35954831/codexhost-diagnostics-2026-12-06T16-53-10-001Z.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:01:39.969Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bytepioneer-ai-codex-host-learnings.md",
+        "fileName": "bytepioneer-ai-codex-host-learnings.md"
       }
     }
   }

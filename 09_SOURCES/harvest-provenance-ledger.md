@@ -16828,3 +16828,4 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6af72fa2` | Multi-dimensional audit evidence | 2026-12-07T03:25:09.182Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `202d1350` | Multi-dimensional audit evidence | 2026-12-07T03:35:15.838Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `ea518ef3` | Multi-dimensional audit evidence | 2026-12-07T03:35:23.541Z |
+| `learn-github-bytepioneer-ai-codex-host` | `https://github.com/BytePioneer-AI/codex-host` | `84bc0489` | Multi-dimensional audit evidence | 2026-12-07T04:01:26.052Z |

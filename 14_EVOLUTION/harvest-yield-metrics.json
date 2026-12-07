@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T03:35:23.547Z",
-  "total_cycles_completed": 15871,
-  "total_learnings_persisted": 15871,
-  "total_rules_promoted": 13742,
+  "last_updated": "2026-12-07T04:01:26.058Z",
+  "total_cycles_completed": 15872,
+  "total_learnings_persisted": 15872,
+  "total_rules_promoted": 13743,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:32:26.903Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T02:32:38.967Z",
       "repository": "clockworklabs/SpacetimeDB",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T03:35:23.547Z",
       "repository": "VectifyAI/PageIndex",
       "learningId": "learn-github-vectifyai-pageindex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T04:01:26.058Z",
+      "repository": "BytePioneer-AI/codex-host",
+      "learningId": "learn-github-bytepioneer-ai-codex-host",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T03:45:54.520Z",
-  "total_verified_learnings": 9242,
+  "last_updated": "2026-12-07T04:01:44.027Z",
+  "total_verified_learnings": 9243,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31728,
+  "total_items": 31737,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233198,9 +233198,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "dabbce74814fce81c08e525bc76bb3d44b56d7b7f3ec7650780e960a2eb59c09",
+      "content_hash": "24547991db85f9d804b1b2acfeb771c3a21c728c3bcf2359d5b0d5b06db5232a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T02:14:18.839Z"
+      "persisted_at": "2026-12-07T04:01:43.799Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233210,9 +233210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "207e26bb62cf321f5b134dceadfdd4a55378bcc69047dd32d5efc8ed5f509bf7",
+      "content_hash": "598b6dc9f9b93332f370a4254981af282b65589cd97b1b84e54833dced0b79a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:14:19.077Z"
+      "persisted_at": "2026-12-07T04:01:44.027Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -244259,9 +244259,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e1d5247ff881144dc66bfb3c6924e8dbc3e442750ae08b809df07695cc80c08",
+      "content_hash": "8988974d00c46bc5c086441f7fa0d7c4fbb9cd947feb6dac8122e2ba6546523b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T03:14:51.550Z"
+      "persisted_at": "2026-12-07T04:01:42.669Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -358824,13 +358824,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C49F-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U9NY-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0f8b1eedef6d3187fdfe866ff8655ef9696691f277fc1aaffe5ac7d62dfd2d0",
+      "content_hash": "fbf88799a9213b028acb05c6cea1a5d02092946847f95895dd530e84adf49444",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T02:51:37.492Z"
+      "persisted_at": "2026-12-07T04:01:43.534Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -440789,6 +440789,137 @@
       "content_hash": "4a6b211c8384e28aef2e9cfd1a4f62ce526c786a3c229f0b73cd146e4daf6dc6",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T03:35:28.859Z"
+    },
+    "learn-github-bytepioneer-ai-codex-host": {
+      "learning_id": "learn-github-bytepioneer-ai-codex-host",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "BytePioneer-AI/codex-host",
+      "repository": "BytePioneer-AI/codex-host",
+      "slug": "bytepioneer-ai-codex-host",
+      "platform": "github",
+      "source_url": "https://github.com/BytePioneer-AI/codex-host",
+      "source_version": "84bc0489",
+      "content_hash": "4c81cfe2bd4291cfbec799acc9d01cedfef496716bfa64d5d7d6a9f04d20e78b",
+      "dossier_path": "07_PROJECT_LEARNING/bytepioneer-ai-codex-host-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/bytepioneer-ai-codex-host-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12694,
+          "title": "test(ci): stabilize Windows CRLF/SQLite and Linux subreaper tests",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T04:01:25.722Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12694": {
+      "learning_id": "rule-12694",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12694,
+      "title": "test(ci): stabilize Windows CRLF/SQLite and Linux subreaper tests",
+      "source_url": "https://github.com/BytePioneer-AI/codex-host",
+      "source_version": "84bc0489",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T04:01:25.722Z"
+    },
+    "candidate_directive-test-ci-stabilize-windows-crlf-sqlite-and-linux-subreaper-tests": {
+      "item_id": "candidate_directive-test-ci-stabilize-windows-crlf-sqlite-and-linux-subreaper-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U76P-test-ci-stabilize-windows-crlf-sqlite-and-linux-subreaper-tests.md",
+      "title": "test(ci): stabilize Windows CRLF/SQLite and Linux subreaper tests",
+      "repository": "bytepioneer-ai-codex-host-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5118b4bc1324247e3dd3971c43d2edc0c1ce408454142101171427e7b1527245",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T04:01:40.322Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bytepioneer-ai-codex-host-technical-construction-intelligence-bytepioneer-ai-cod.md",
+      "title": "Technical Construction Intelligence: BytePioneer-AI/codex-host Core Invariants",
+      "repository": "BytePioneer-AI/codex-host",
+      "source_version": "84bc0489",
+      "content_hash": "0ceff8cf3fd85851549166fb44f7390ed4155d4533f8939818ae4c5ad45e46d5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T04:01:26.670Z"
+    },
+    "agent_contract-agent-contract-bytepioneer-ai-codex-host-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-bytepioneer-ai-codex-host-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/bytepioneer-ai-codex-host-agent-contract-bytepioneer-ai-codex-host-autonomous-sp.md",
+      "title": "Agent Contract: BytePioneer-AI/codex-host Autonomous Specialist Persona",
+      "repository": "BytePioneer-AI/codex-host",
+      "source_version": "84bc0489",
+      "content_hash": "185dae13416b5bcdda57a13dfb637c3d7985e7b610a5194f7dc73f34e75f9e91",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T04:01:26.924Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bytepioneer-ai-codex-host": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bytepioneer-ai-codex-host",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bytepioneer-ai-codex-host-verification-protocol-empirical-defect-shield-for-byte.md",
+      "title": "Verification Protocol: Empirical Defect Shield for BytePioneer-AI/codex-host",
+      "repository": "BytePioneer-AI/codex-host",
+      "source_version": "84bc0489",
+      "content_hash": "9a6f89b0bca871b5f8f99729005b82742c94f2301fb6fc413e249139fee5d2fd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T04:01:27.125Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-learnings-core-inv": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bytepioneer-ai-codex-host-learnings-technical-construction-intelligence-bytepion.md",
+      "title": "Technical Construction Intelligence: bytepioneer-ai-codex-host-learnings Core Invariants",
+      "repository": "bytepioneer-ai-codex-host-learnings",
+      "source_version": "HEAD",
+      "content_hash": "85ec290ba68a62374bb7db3735c99bb28a0fc5e8852e1808f4f64bf4f5ada928",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T04:01:40.556Z"
+    },
+    "agent_contract-agent-contract-bytepioneer-ai-codex-host-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-bytepioneer-ai-codex-host-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/bytepioneer-ai-codex-host-learnings-agent-contract-bytepioneer-ai-codex-host-lea.md",
+      "title": "Agent Contract: bytepioneer-ai-codex-host-learnings Autonomous Specialist Persona",
+      "repository": "bytepioneer-ai-codex-host-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2f686285af0aedfd7b368e0fcd3b97668ca2db37d9ddf5ba0acdd6d2cb930e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T04:01:40.783Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bytepioneer-ai-codex-host-lear": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bytepioneer-ai-codex-host-lear",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bytepioneer-ai-codex-host-learnings-verification-protocol-empirical-defect-shiel.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bytepioneer-ai-codex-host-learnings",
+      "repository": "bytepioneer-ai-codex-host-learnings",
+      "source_version": "HEAD",
+      "content_hash": "34c50314606aaa586386605f189dab8c0deed4447c103209e554a888fd68a301",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T04:01:41.048Z"
     }
   },
   "ai-builder-brain": {

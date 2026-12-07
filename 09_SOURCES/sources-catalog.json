@@ -14328,5 +14328,15 @@
     "contentHash": "a8b68d9ce803128d5e94356df17ef91be3af4a1ecf68a93cc1261fb55132db22",
     "lastHarvestedAt": "2026-12-06T20:15:50.614Z",
     "learningId": "learn-github-chainlift-liftkit"
+  },
+  "bytepioneer-ai-codex-host": {
+    "repository": "BytePioneer-AI/codex-host",
+    "platform": "github",
+    "sourceUrl": "https://github.com/BytePioneer-AI/codex-host",
+    "sourceVersion": "84bc0489",
+    "license": "LGPL-3.0",
+    "contentHash": "4c81cfe2bd4291cfbec799acc9d01cedfef496716bfa64d5d7d6a9f04d20e78b",
+    "lastHarvestedAt": "2026-12-07T04:01:26.052Z",
+    "learningId": "learn-github-bytepioneer-ai-codex-host"
   }
 }

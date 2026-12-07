@@ -23449,5 +23449,20 @@
     "qualityScore": 1835,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-06T20:12:21.653Z"
+  },
+  {
+    "name": "codex-host",
+    "fullName": "BytePioneer-AI/codex-host",
+    "url": "https://github.com/BytePioneer-AI/codex-host",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Codex-grade GUI for multi-agent coding — seamless cross-harness delegation, multi-agent group chats, and cross-machine agent collaboration. Codex 级简洁体验：跨 Harness 委派 · 多 Agent 群聊 · 跨机器协作。",
+    "stars": 3786,
+    "forks": 374,
+    "openIssues": 81,
+    "language": "TypeScript",
+    "qualityScore": 2317,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-07T03:57:33.581Z"
   }
 ]

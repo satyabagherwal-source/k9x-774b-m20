@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-JGBF",
-    "timestamp": "2026-12-05T01:30:00.411Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "67826c9eb58b9b50f15f9a2d43b3d32f98caaa7813fc8d4c3a0651bf2ef8f0a5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-JPPZ",
     "timestamp": "2026-12-05T01:30:12.599Z",
     "repository": "karmada-io/karmada",
@@ -7490,6 +7475,21 @@
     "repository": "VectifyAI/PageIndex",
     "learningId": "learn-github-vectifyai-pageindex",
     "contentHash": "9858fafffce2a1b88565556a2b7cb415ea073a77fb51f3c7a2fb0918c7486ce1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-TW69",
+    "timestamp": "2026-12-07T04:01:26.049Z",
+    "repository": "BytePioneer-AI/codex-host",
+    "learningId": "learn-github-bytepioneer-ai-codex-host",
+    "contentHash": "4c81cfe2bd4291cfbec799acc9d01cedfef496716bfa64d5d7d6a9f04d20e78b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
