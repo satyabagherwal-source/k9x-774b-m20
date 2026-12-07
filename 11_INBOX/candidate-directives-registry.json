@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T10:14:22.020Z",
+  "last_updated": "2026-12-07T10:34:39.889Z",
   "directives": [
     {
       "id": "CD-001",
@@ -117091,11 +117091,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-5HKZ",
+      "id": "CD-VLAP",
       "directive_title": "models): support EmbeddingGemma 2",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5HKZ-models-support-embeddinggemma-2.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VLAP-models-support-embeddinggemma-2.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -117922,6 +117922,59 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-75742F-models-support-embeddinggemma-2.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-V71I",
+      "directive_title": "Fix fragment IDs growing with every backward edit",
+      "source_repo": "zed-industries/zed",
+      "source_commit": "7b60a6b3",
+      "staged_file": "11_INBOX/candidate-directives/CD-V71I-fix-fragment-ids-growing-with-every-backward-edit.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-VG0I",
+      "directive_title": "never send a lone UTF-16 surrogate to Qdrant",
+      "source_repo": "giancarloerra/SocratiCode",
+      "source_commit": "09797716",
+      "staged_file": "11_INBOX/candidate-directives/CD-VG0I-never-send-a-lone-utf-16-surrogate-to-qdrant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VJ7K",
+      "directive_title": "text: Fix fragment IDs growing with every backward edit",
+      "source_repo": "zed-industries-zed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VJ7K-text-fix-fragment-ids-growing-with-every-backward-edit.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-VK3D",
+      "directive_title": "qdrant): never send a lone UTF-16 surrogate to Qdrant",
+      "source_repo": "giancarloerra-socraticode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VK3D-qdrant-never-send-a-lone-utf-16-surrogate-to-qdrant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A81D98",
+      "directive_title": "models): support EmbeddingGemma 2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A81D98-models-support-embeddinggemma-2.md",
       "staged_date": "2026-12-07"
     }
   ]

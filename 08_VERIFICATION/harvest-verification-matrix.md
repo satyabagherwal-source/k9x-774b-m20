@@ -16842,3 +16842,5 @@
 | `CYCLE-20261207-BJGT` | `2026-12-07T09:51:04.781Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12733` | Yes (`de5c61cd...`) |
 | `CYCLE-20261207-5369` | `2026-12-07T10:14:03.345Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12734` | Yes (`763972f6...`) |
 | `CYCLE-20261207-5BS2` | `2026-12-07T10:14:14.498Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12735` | Yes (`5db17d09...`) |
+| `CYCLE-20261207-V6T2` | `2026-12-07T10:34:21.110Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12736` | Yes (`11485732...`) |
+| `CYCLE-20261207-VFRV` | `2026-12-07T10:34:32.731Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12737` | Yes (`7a3ffbe9...`) |

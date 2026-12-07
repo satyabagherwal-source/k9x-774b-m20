@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T00:25:08.484Z",
+  "timestamp": "2026-12-07T10:34:37.022Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zed-industries-zed-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zed-industries-zed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T00:25:08.484Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T10:34:37.022Z`  
 > **Learning ID**: `LEARN-EVO-zed-industries-zed-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zed-industries-zed-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source**: github ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
-> **Source Version**: `7c643f45`  
+> **Source Version**: `7b60a6b3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T00:24:56.350Z  
+> **Timestamp**: 2026-12-07T10:34:19.636Z  
 > **Learning ID**: `learn-github-zed-industries-zed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:24:56.346Z  
+> **Harvest Timestamp**: 2026-12-07T10:34:19.523Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96438 stars
+- **Stars / Engagement**: 96494 stars
 
 ---
 
@@ -2362,778 +2362,654 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a851b9f` (2026-12-04)
-**Commit Message**: acp_thread: Fix memory leak from images in agent threads (#67824)
+### Incident Patch 1: `a89384d8` (2026-12-06)
+**Commit Message**: text: Fix fragment IDs growing with every backward edit (#67907)
 
 ## Summary
 
-GPUI keeps every decoded image in its asset cache until something calls
-`remove_asset`. Agent threads never did, so each image shown in a
-thread, such as a screenshot from a tool or one pasted into a message,
-stayed decoded for the rest of the session, even after the thread was
-closed.
+`Locator::between` places a new fragment ID at `lhs + ((rhs - lhs) >>
+48)` and appends another `u64` when that step is zero. The shift keeps
+an ID close to its left neighbor, which leaves room for text typed after
+it but at most 2^16 slots before it. An edit that splits a fragment
+gives the text before the edit a new ID in that small gap, so the next
+split of that text appends a digit, and so does every split after it. A
+run of N edits that moves backwards through a fragment allocates IDs up
+to N words long, so memory and time grow with N². Join Lines edits one
+row at a time from the bottom up; holding Backspace and Move Line Up
+move backwards too. The long IDs stay in the buffer afterwards.
 
-Each thread now claims the images that enter it, and releases the claims
-when the thread is released or its entries are truncated (editing an
-earlier message, or a refusal). An image that a later update replaces or
-clears keeps its claim until then. Claims are counted per image ID, so
-an image stays cached while another thread or image viewer still claims
-it. The count moves from `image_viewer` into GPUI as
-`Image::claim_asset` and `Image::release_asset`, so both share it.
+`between` now takes the slot just below `rhs` when the step is zero, and
+appends a digit only when no slot is left. A backward run gets another
+digit every 65,534 edits instead of every edit. Fragment IDs are only
+used inside the `text` crate, so nothing else changes.
 
-Other views draw the same bytes without a claim: draft image previews,
-Markdown `data:` images and REPL outputs. Removing an asset that is
-still loading now notifies the views waiting for it, so they request it
-again instead of staying blank. A view that shows an already loaded copy
-decodes it again on its next paint, and that copy stays cached as it
-d
+Median ms for Join Lines over a whole buffer, before → after:
 
-**File**: `crates/acp_thread/src/acp_thread.rs` (modified, +125/-3)
+| Lines | 9800X3D | M4 | M1 | `ubuntu-latest` | `ubuntu-24.04-arm` |
+`windows-latest` |
+
+**File**: `crates/text/src/locator.rs` (modified, +28/-3)
 ```diff
-@@ -1069,6 +1069,29 @@ impl AgentThreadEntry {
+@@ -54,8 +54,15 @@ impl Locator {
+         let rhs = rhs.0.iter().copied().chain(iter::repeat(u64::MAX));
+         let mut location = SmallVec::new();
+         for (lhs, rhs) in lhs.zip(rhs) {
++            let gap = rhs.saturating_sub(lhs);
+             // This shift is essential! It optimizes for the common case of sequential typing.
+-            let mid = lhs + ((rhs.saturating_sub(lhs)) >> 48);
++            let mid = match gap >> 48 {
++                // Take the slot just below `rhs` before resorting to another digit. Otherwise
++                // every edit in a run that moves backwards, like holding backspace, would get
++                // a locator one digit longer than the last.
++                0 if gap > 1 => rhs - 1,
++                step => lhs + step,
++            };
+             location.push(mid);
+             if mid > lhs {
+                 break;
+@@ -158,13 +165,13 @@ mod tests {
+     }
+ 
+     // Simulates the most common real editing pattern: a fragment is split
+-    // (producing a depth-2 prefix), then 10,000 new fragments are inserted
++    // (producing a depth-1 prefix), then 10,000 new fragments are inserted
+     // sequentially forward within that split region.
+     #[test]
+     fn test_typing_at_cursor_stays_at_depth_2() {
+         let initial = Locator::between(&Locator::min(), &Locator::max());
+         let prefix = Locator::between(&Locator::min(), &initial);
+-        assert_eq!(prefix.len(), 2);
++        assert_eq!(prefix.len(), 1);
+ 
+         let suffix_id = initial;
+         let mut prev = prefix;
+@@ -174,4 +181,22 @@ mod tests {
+             prev = loc;
          }
      }
- 
-+    fn images(&self) -> Vec<&Arc<gpui::Image>> {
-+        match self {
-+            Self::UserMessage(message) => message.content.images().collect(),
-+            Self::AssistantMessage(message) => message
-+                .chunks
-+                .iter()
-+                .flat_map(|chunk| {
-+                    let (AssistantMessageChunk::Message { block, .. }
-+                    | AssistantMessageChunk::Thought { block, .. }) = chunk;
-+                    block.images()
-+                })
-+                .collect(),
-+            Self::SessionMessage(message) => message.content.images().collect(),
-+            Self::ToolCall(call) => call
-+                .content()
-+                .iter()
-+                .filter_map(|content| Some(content.image()?.0))
-+                .collect(),
-+            Self::ContextCompaction(compaction) => compaction.summary.images().collect(),
-+            Self::Elicitation(_) => Vec::new(),
++
++    // Simulates edits that move backwards through a fragment, like holding
++    // backspace or joining lines from the bottom up. Each edit splits the
++    // fragment's remaining prefix: the prefix gets a locator between the
++    // preceding fragment and its previous locator, and the deleted text gets
++    // one between the prefix's new and previous locators.
++    #[test]
++    fn test_sequential_backward_edits_stay_at_depth_2() {
++        let preceding = Locator::min();
++        let mut prefix = Locator::between(&preceding, &Locator::max());
++        for _ in 0..10_000 {
++            let new_prefix = Locator::between(&preceding, &prefix);
++            assert_eq!(new_prefix.len(), 1, "backward split grew past depth 1");
++            let deleted = Locator::between(&new_prefix, &prefix);
++            assert_eq!(deleted.len(), 2, "backward deletion grew past depth 2");
++            prefix = new_prefix;
 +        }
 +    }
-+
-     pub fn to_markdown(&self, cx: &App) -> String {
-         match self {
-             Self::UserMessage(message) => message.to_markdown(cx),
-@@ -2282,6 +2305,10 @@ impl MessageContent {
-         self.blocks().filter_map(|block| block.markdown())
-     }
- 
-+    fn images(&self) -> impl Iterator<Item = &Arc<gpui::Image>> {
-+        self.blocks().filter_map(|block| Some(block.image()?.0))
-+    }
-+
-     pub fn visible_content(&self, cx: &App) -> bool {
-         self.blocks().any(|block| block.visible_content(cx))
-     }
-@@ -3895,6 +3922,11 @@ pub struct AcpThread {
-     /// reveal text gradually without changing the authoritative message.
-     streaming_text_buffer: Option<StreamingTextBuffer>,
-     idle_sleep_prevention: IdleSleepPrevention,
-+    /// One GPUI asset claim per image ID that has entered `entries`. Replaced images keep
-+    /// their claim until truncation or release.
-+    image_claims: HashMap<u64, Arc<gpui::Image>>,
-+    /// Number of leading entries whose images `NewEntry` has claimed.
-+    claimed_entry_count: usize,
  }
- 
- enum IdleSleepPrevention {
-@@ -4162,14 +4194,20 @@ impl AcpThread {
-                     }
-                     this.update_idle_sleep_prevention(cx);
-                 }
-+                AcpThreadEvent::NewEntry => {
-+                    // One update can push several entries before this handler runs.
-+                    for ix in this.claimed_entry_count..this.entries.len() {
-+                        this.claim_images(ix, cx);
-+                    }
-+                    this.claimed_entry_count = this.entries.len();
-+                }
-+                AcpThreadEvent::EntryUpdated(ix) => this.claim_images(*ix, cx),
-                 AcpThreadEvent::PromptUpdated
-                 | AcpThreadEvent::ActivityConfirmedIdle
-                 | AcpThreadEvent::SubmissionUpdated(_)
--                | AcpThreadEvent::NewEntry
-                 | AcpThreadEvent::TitleUpdated
-                 | AcpThreadEvent::NoticesUpdated
-                 | AcpThreadEvent::TokenUsageUpdated(_)
--                | AcpThreadEvent::EntryUpdated(_)
-                 | AcpThreadEvent::Retry(_)
-                 | AcpThreadEvent::SubagentSpawned(_)
-                 | AcpThreadEvent::SubagentAssociationUpdated
-@@ -4184,6 +4222,12 @@ impl AcpThread {
-                 | AcpThreadEvent::ConfigOptionsUpdated(_)
-                 | AcpThreadEvent::WorkingDirectoriesUpdated => {}
-             });
-+        cx.on_release(|this, cx| {
-+            for (_, image) in this.image_claims.drain() {
-+                image.release_asset(cx);
-+            }
-+        })
-+        .detach();
- 
-         let receipt_submissions = connection.receipt_submissions(&session_id, cx);
-         Self {
-@@ -4242,6 +4286,8 @@ impl AcpThread {
-             ui_scroll_position: None,
-             streaming_text_buffer: None,
-             idle_sleep_prevention: IdleSleepPrevention::Inactive,
-+            image_claims: HashMap::default(),
-+            claimed_entry_count: 0,
-         }
-     }
- 
-@@ -6150,6 +6196,18 @@ impl AcpThread {
-         })
-     }
- 
-+    fn claim_images(&mut self, ix: usize, cx: &mut App) {
-+        let Some(entry) = self.entries.get(ix) else {
-+            return;
-+        };
-+        for image in entry.images() {
-+            self.image_claims.entry(image.id()).or_insert_with(|| {
-+                image.claim_asset(cx);
-+                image.clone()
-+            });
-+        }
-+    }
-+
-     fn push_entry(&mut self, entry: AgentThreadEntry, cx: &mut Context<Self>) {
-         self.flush_streaming_text(cx);
-         self.entries.push(entry);
-@@ -6167,6 +6225,16 @@ impl AcpThread {
-             })
-             .collect::<Vec<_>>();
-         self.entries.truncate(index);
-+        self.claimed_entry_count = self.claimed_entry_count.min(index);
-+        let images = self
-+            .entries
-+            .iter()
-+            .flat_map(AgentThreadEntry::images)
-+            .map(|image| image.id())
-+            .collect::<Has
-```
-
-**File**: `crates/gpui/src/app.rs` (modified, +17/-1)
-```diff
-@@ -3383,9 +3383,25 @@ impl App {
-     }
- 
-     /// Remove an asset from GPUI's cache
-+    ///
-+    /// Views waiting for a pending load are notified, so they request the asset again.
-     pub fn remove_asset<A: Asset>(&mut self, source: &A::Source) {
-         let asset_id = (TypeId::of::<A>(), hash(source));
--        self.loading_assets.remove(&asset_id);
-+        let Some(entry) = self.loading_assets.remove(&asset_id) else {
-+            return;
-+        };
-+        let views = entry
-+            .downcast_ref::<CachedLoad<A::Output>>()
-+            .map(CachedLoad::take_waiting_views)
-+            .unwrap_or_default();
-+        if !views.is_empty() {
-+            // Deferred, because a notification during a draw does not schedule a frame.
-+            self.defer(move |cx| {
-+                for view in views {
-+                    cx.notify(view);
-+                }
-+            });
-+        }
-     }
- 
-     /// Check whether an asset is present in GPUI's cache (loading or loaded),
-```
-
-**File**: `crates/gpui/src/asset_cache.rs` (modified, +29/-0)
-```diff
-@@ -55,6 +55,14 @@ impl<T: Clone + Send + 'static> CachedLoad<T> {
-         }
-     }
- 
-+    /// Takes the views waiting for this load, for a caller that is about to drop it.
-+    pub(crate) fn take_waiting_views(&self) -> FxHashSet<EntityId> {
-+        match &mut *self.state.borrow_mut() {
-+            CachedLoadState::Loading(views) => mem::take(views),
-+            CachedLoadState::Loaded(_) => FxHashSet::default(),
-+        }
-+    }
-+
-     pub(crate) fn use_by(&self, view: EntityId) -> Option<T> {
-         match &mut *self.state.borrow_mut() {
-             CachedLoadState::Loading(views) => {
-@@ -296,6 +304,27 @@ mod tests {
-         assert_eq!(source.load_count(), 2);
-     }
- 
-+    #[gpui::test]
-+    fn removing_pending_asset_notifies_waiting_views(cx: &mut TestAppContext) {
-+        let (_sender, receiver) = oneshot::channel();
-+        let source = TestAssetSource::new(4, [receiver]);
-+        let notification_count = Rc::new(Cell::new(0));
-+        let _view = cx.update(|cx| {
-+            let view = cx.new(|_| ());
-+            cx.observe(&view, {
-+                let notification_count = notification_count.clone();
-+                move |_, _| notification_count.set(notification_count.get() + 1)
-+            })
-+            .detach();
-+            let load = cx.asset_entry::<TestAsset>(&source);
-+            assert_eq!(load.use_by(view.entity_id()), None);
-+            view
-+        });
-+
-+        cx.update(|cx| cx.remove_asset::<TestAsset>(&source));
-+        assert_eq!(notification_count.get(), 1);
-+    }
-+
-     struct TestAsset;
- 
-     #[derive(Clone)]
-```
-
-**File**: `crates/gpui/src/platform.rs` (modified, +29/-2)
-```diff
-@@ -39,8 +39,8 @@ pub(crate) type PlatformScreenCaptureFrame =
- use crate::{
-     Action, AnyWindowHandle, App, AsyncWindowContext, BackgroundExecutor, Bounds, Corners,
-     DEFAULT_WINDOW_SIZE, DevicePixels, DispatchEventResult, Edges, ExternalDragPayload, Font,
--    FontId, FontMetrics, FontRun, ForegroundExecutor, GlyphId, GpuSpecs, Hsla, ImageSource, Keymap,
--    LineLayout, MissingGlyphSink, Pixels, PlatformGestures, PlatformInput, Point, Priority,
-+    FontId, FontMetrics, FontRun, ForegroundExecutor, Global, GlyphId, GpuSpecs, Hsla, ImageSource,
-+    Keymap, LineLayout, MissingGlyphSink, Pixels, PlatformGestures, PlatformInput, Point, Priority,
-     RenderGlyphParams, RenderImage, RenderImageParams, RenderSvgParams, Scene, ShapedGlyph,
-     ShapedRun, SharedString, Size, SvgRenderer, SystemWindowTab, Task, Window, WindowControlArea,
-     hash, point, px, size,
-@@ -3582,6 +3582,11 @@ pub(crate) fn decode_webp_image(bytes: &[u8]) -> Result<SmallVec<[Frame; 1]>> {
-     }
- }
- 
-+#[derive(Default)]
-+struct ImageAssetClaims(FxHashMap<u64, usize>);
-+
-+impl Global for ImageAssetClaims {}
-+
- impl Hash for Image {
-     fn hash<H: Hasher>(&self, state: &mut H) {
-         state.write_u64(self.id);
-@@ -3635,6 +3640,28 @@ impl Image {
-         ImageSource::Image(self).remove_asset(cx);
-     }
- 
-+    /// Records a user of this image's decoded asset, so that [`Self::release_asset`] keeps
-+    /// the asset cached until every claim is released.
-+    pub fn claim_asset(&self, cx: &mut App) {
-+        *cx.default_global::<ImageAssetClaims>()
-+            .0
-+            .entry(self.id)
-+            .or_default() += 1;
-+    }
-+
-+    /// Releases a claim from [`Self::claim_asset`], and removes the decoded asset once no
-+    /// claims remain.
-+    pub fn release_asset(self: Arc<Self>, cx: &mut App) {
-+        let claims = &mut cx.default_global::<ImageAssetClaims>().0;
-+        match claims.get_mut(&self.id) {
-+            Some(count) if *count > 1 => *count -= 1,
-+            _ => {
-+                claims.remove(&self.id);
-+                self.remove_asset(cx);
-+            }
-+        }
-+    }
-+
-     /// Check whether this image is present in GPUI's asset cache (loading or
-     /// loaded), without fetching it.
-     #[cfg(any(test, feature = "test-support"))]
-```
-
-**File**: `crates/image_viewer/src/image_viewer.rs` (modified, +14/-46)
-```diff
-@@ -1,7 +1,7 @@
- mod image_info;
- mod image_viewer_settings;
- 
--use std::{collections::HashMap, path::Path, sync::Arc};
-+use std::{path::Path, sync::Arc};
- 
- use anyhow::Context as _;
- use editor::{
-@@ -11,7 +11,7 @@ use editor::{
- use file_icons::FileIcons;
- use gpui::{
-     AnyElement, App, Bounds, Context, DispatchPhase, Element, ElementId, Entity, EventEmitter,
--    FocusHandle, Focusable, Font, Global, GlobalElementId, ImageSource, InspectorElementId,
-+    FocusHandle, Focusable, Font, GlobalElementId, ImageSource, InspectorElementId,
-     InteractiveElement, IntoElement, LayoutId, MouseButton, MouseDownEvent, MouseMoveEvent,
-     MouseUpEvent, ParentElement, PinchEvent, Pixels, Point, Render, RenderImage, ScrollDelta,
-     ScrollEvent, Style, Styled, Subscription, Task, WeakEntity, Window, actions, checkerboard, div,
-@@ -75,38 +75,6 @@ pub struct ImageView {
-     displayed_image: Option<DisplayedImage>,
- }
- 
--#[derive(Default)]
--struct ImageViewerAssetClaims(HashMap<u64, usize>);
--
--impl Global for ImageViewerAssetClaims {}
--
--impl ImageViewerAssetClaims {
--    fn claim(source: &Arc<gpui::Image>, cx: &mut App) {
--        let claims = cx.default_global::<Self>();
--        *claims.0.entry(source.id()).or_insert(0) += 1;
--    }
--
--    fn release(source: Arc<gpui::Image>, cx: &mut App) {
--        let should_remove = {
--            let claims = cx.default_global::<Self>();
--            match claims.0.get_mut(&source.id()) {
--                Some(count) if *count > 1 => {
--                    *count -= 1;
--                    false
--                }
--                Some(_) => {
--                    claims.0.remove(&source.id());
--                    true
--                }
--                None => true,
--            }
--        };
--        if should_remove {
--            source.remove_asset(cx);
--        }
--    }
--}
--
- #[derive(Clone)]
- struct DisplayedImage {
-     source_image: Arc<gpui::Image>,
-@@ -128,7 +96,7 @@ impl ImageView {
-         let mut stale_pending = None;
-         if let Some(pending_image) = self.pending_image.take() {
-             if pending_image.id() != image.id() {
--                ImageViewerAssetClaims::release(pending_image, cx);
-+                pending_image.release_asset(cx);
-             } else if render_image.is_none() {
-                 self.pending_image = Some(pending_image);
-             } else {
-@@ -138,7 +106,7 @@ impl ImageView {
- 
-         let Some(render_image) = render_image else {
-             if self.pending_image.is_none() {
--                ImageViewerAssetClaims::claim(image, cx);
-+                image.claim_asset(cx);
-                 self.pending_image = Some(image.clone());
-             }
-             return;
-@@ -150,19 +118,19 @@ impl ImageView {
-             .is_some_and(|displayed_image| displayed_image.render_image.id == render_image.id)
-         {
-             if let Some(pending_image) = stale_pending {
--                ImageViewerAssetClaims::release(pending_image, cx);
-+                pending_image.release_asset(cx);
-             }
-             return;
-         }
- 
--        ImageViewerAssetClaims::claim(image, cx);
-+        image.claim_asset(cx);
-         if let Some(pending_image) = stale_pending {
--            ImageViewerAssetClaims::release(pending_image, cx);
-+            pending_image.release_asset(cx);
-         }
- 
-         if let Some(previous) = self.displayed_image.take() {
-             window.drop_image(previous.render_image).log_err();
--            ImageViewerAssetClaims::release(previous.source_image, cx);
-+            previous.source_image.release_asset(cx);
-         }
- 
-         self.displayed_image = Some(DisplayedImage {
-@@ -186,10 +154,10 @@ impl ImageView {
-         .detach();
-         cx.on_release(|image_view, cx| {
-             if let Some(displayed_image) = image_view.displayed_image.take() {
--                ImageViewerAssetClaims::release(displayed_image.source_image, cx);
-+                displayed_image.source_image.release_asset(cx);
-             }
-             if let Some(pending_image) = image_view.pending_image.take() {
--                ImageViewerAssetClaims::release(pending_image, cx);
-+                pending_image.release_asset(cx);
-             }
-         })
-         .detach();
-@@ -204,7 +172,7 @@ impl ImageView {
-         // Start loading the image to render in the background to prevent the view
-         // from flickering in most cases.
-         let pending_image = image_item.read(cx).image.clone();
--        ImageViewerAssetClaims::claim(&pending_image, cx);
-+        pending_image.claim_asset(cx);
-         let _render_image = pending_image.clone().get_render_image(window, cx);
- 
-         Self::register_callbacks(&image_item, &project, cx);
-@@ -502,7 +470,7 @@ impl Element for ImageContentElement {
-             {
-                 let render_image = displayed_image.render_image.clone();
-                 if let Some(pending_image) = image_view.pending_image.take() {
--                    ImageViewerAssetClaims::release
 ```
 
 ---
 
-### Incident Patch 2: `7c643f45` (2026-12-05)
-**Commit Message**: terminal: Build the selection text on demand (#67896)
+### Incident Patch 2: `7b60a6b3` (2026-12-07)
+**Commit Message**: agent_ui: Skip hidden link destinations in thread search (#67354)
 
 ## Summary
 
-`make_content` copied the selected text into `Content::selection_text`
-on every `Terminal::sync`, and the terminal element calls `sync` for
-each frame it paints, with the terminal lock held. The selection isn't
-clipped to the viewport, so after Select All on a long scrollback, every
-frame (each scroll step, each chunk of output) walked every selected
-cell and allocated the whole text. The readers want it only now and
-then: the context menu, search query seeds, agent context, and Open
-Selection in Editor.
+Thread search ran the query over the raw Markdown source, so a link like
+`[docs/architecture.md](file:///.../docs/architecture.md)` matched
+twice: once in the label and once in the hidden destination. The extra
+match inflated the count and Next/Previous stopped on text that isn't on
+screen.
 
-This builds the text on the first read after a `sync`, from the terminal
-as it is at that moment, and reuses it until the next `sync`. `main`
-returned the text as of the last painted frame, so a read is never older
-than before; for a terminal that isn't being painted, such as a
-background tab, the first read now includes output that arrived since.
-The text is reused because the search bar reads it twice as it opens,
-with a search that holds the terminal lock started in between, and the
-agent's `@` menu reads it on each keystroke.
+Markdown matches are now filtered against the non-rendered source
+ranges, the same way the Markdown preview search already does. Thread
+messages parse lazily, so `Markdown::non_rendered_source_ranges` is
+empty for off-screen messages; I added a
+`markdown::parse_non_rendered_source_ranges(source, options)` helper
+that parses the source itself, and it only runs on the background search
+task for messages that have raw matches. `filter_non_rendered_matches`
+and its tests moved from `markdown_preview` into `markdown` so both
+searches share it.
 
-Median µs per `sync` with everything selected, before → after:
+Closes #67348
 
-| Scrollback lines | 
+## Testing
 
-**File**: `crates/agent_ui/src/completion_provider.rs` (modified, +2/-3)
+- Added `test_thread_search_skips_link_destinations`, which fails
+without the fix (`[14..19, 45..50]` instead of `[14..19]`).
+- `cargo test -p agent_ui -p markdown -p markdown_preview --lib` and
+clippy on those crates pass on macOS.
+
+## Self-review
+
+- [x]
+
+**File**: `crates/agent_ui/src/conversation_view.rs` (modified, +69/-0)
 ```diff
-@@ -2632,10 +2632,9 @@ fn terminal_view_selection(terminal_view: &Entity<TerminalView>, cx: &App) -> Op
-         .read(cx)
-         .terminal()
-         .read(cx)
--        .last_content
--        .selection_text
--        .clone()
-+        .selection_text()
-         .filter(|text| !text.is_empty())
-+        .map(str::to_owned)
- }
- 
- fn editor_selection_ranges(
-```
-
-**File**: `crates/terminal/src/alacritty.rs` (modified, +1/-7)
-```diff
-@@ -946,12 +946,6 @@ pub(super) fn make_content(term: &Term<ZedListener>, last_content: &Content) ->
-         cell: terminal_cell_from_alacritty(ic.cell),
-     }));
- 
--    let selection_text = if content.selection.is_some() {
--        term.selection_to_string()
--    } else {
--        None
--    };
--
-     let grid = term.grid();
-     let (last_hovered_word, grid_lines_change) = adjusted_last_hovered_word(grid, last_content);
- 
-@@ -970,7 +964,7 @@ pub(super) fn make_content(term: &Term<ZedListener>, last_content: &Content) ->
-         display_offset: grid.display_offset(),
-         columns: grid.columns(),
-         screen_lines: grid.screen_lines(),
--        selection_text,
-+        selection_text: Default::default(),
-         selection: content
-             .selection
-             .map(terminal_selection_range_from_alacritty),
-```
-
-**File**: `crates/terminal/src/terminal.rs` (modified, +31/-3)
-```diff
-@@ -36,6 +36,7 @@ use util::{ResultExt as _, paths::PathStyle, truncate_and_trailoff};
- use std::os::unix::process::ExitStatusExt;
- use std::{
-     borrow::Cow,
-+    cell::OnceCell,
-     cmp::{self, min},
-     fmt::{self, Display, Formatter},
-     ops::{BitOr, BitOrAssign, Deref, Range as StdRange},
-@@ -494,7 +495,7 @@ pub struct Content {
-     pub display_offset: usize,
-     pub columns: usize,
-     pub screen_lines: usize,
--    pub selection_text: Option<String>,
-+    selection_text: OnceCell<Option<String>>,
-     pub selection: Option<SelectionRange>,
-     pub cursor: Cursor,
-     pub cursor_char: char,
-@@ -1973,6 +1974,15 @@ impl Terminal {
-         &self.last_content
-     }
- 
-+    /// The selected text as of the first call after the latest sync, which locks the terminal.
-+    /// Sync doesn't build it, since copying a large selection on every frame is slow.
-+    pub fn selection_text(&self) -> Option<&str> {
-+        self.last_content
-+            .selection_text
-+            .get_or_init(|| selection_text(&self.term.lock_unfair()))
-+            .as_deref()
-+    }
-+
-     pub fn set_cursor_shape(&mut self, cursor_shape: SettingsCursorShape) {
-         set_default_cursor_style(&mut self.term_config, cursor_shape);
-         apply_config(&self.term, &self.term_config);
-@@ -5024,7 +5034,7 @@ mod tests {
-                 );
-                 terminal.last_content = make_content(&term, &terminal.last_content);
-             }
--            assert_eq!(terminal.last_content.selection_text.as_deref(), Some("old"));
-+            assert_eq!(terminal.selection_text(), Some("old"));
-             terminal.events.push_back(InternalEvent::Copy(None));
-             terminal
-                 .events
-@@ -5042,7 +5052,7 @@ mod tests {
-             assert_eq!(terminal.last_content.terminal_bounds, bounds);
-             assert_eq!(terminal.viewport_lines(), bounds.num_lines());
-             assert!(terminal.matches.is_empty());
--            assert!(terminal.last_content.selection_text.is_none());
-+            assert!(terminal.selection_text().is_none());
-             assert!(terminal.events.is_empty());
-             assert!(
-                 !terminal
-@@ -5055,6 +5065,24 @@ mod tests {
-         assert_eq!(terminal.entity_id(), entity_id);
+@@ -13093,6 +13093,75 @@ pub(crate) mod tests {
+         assert_eq!(active_text_apple.as_deref(), Some("0/0"));
      }
  
 +    #[gpui::test]
-+    async fn test_selection_text_is_built_on_demand(cx: &mut TestAppContext) {
-+        let (terminal, cx) = init_terminal_test_with_window(cx, b"one two");
-+        terminal.update_in(cx, |terminal, window, cx| {
-+            assert_eq!(terminal.selection_text(), None);
-+            let range = Range::new(Point::new(0, 0), Point::new(0, 2));
-+            terminal.set_selection(Some(Selection::simple_range(range)));
-+            terminal.sync(MouseInputMode::ReportToTerminal, window, cx);
-+            assert!(terminal.last_content.selection_text.get().is_none());
-+            terminal.write_output(b"\rten", cx);
-+            assert_eq!(terminal.selection_text(), Some("ten"));
-+            terminal.write_output(b"\rsix", cx);
-+            assert_eq!(terminal.selection_text(), Some("ten"));
-+            terminal.sync(MouseInputMode::ReportToTerminal, window, cx);
-+            assert_eq!(terminal.selection_text(), Some("six"));
++    async fn test_thread_search_skips_link_destinations(cx: &mut TestAppContext) {
++        init_test(cx);
++
++        let connection = StubAgentConnection::new();
++        connection.set_next_prompt_updates(vec![acp_v1::SessionUpdate::AgentMessageChunk(
++            acp_v1::ContentChunk::new(
++                "Updated [docs/guava.md](file:///project/docs/guava.md) as asked.".into(),
++            ),
++        )]);
++
++        let (conversation_view, cx) =
++            setup_conversation_view(StubAgentServer::new(connection.clone()), cx).await;
++
++        let thread =
++            active_thread(&conversation_view, cx).read_with(cx, |view, _| view.thread.clone());
++        thread
++            .update(cx, |thread, cx| thread.send_raw("Update the docs", cx))
++            .await
++            .unwrap();
++        cx.run_until_parked();
++
++        let thread_view = active_thread(&conversation_view, cx);
++        thread_view.update_in(cx, |view, window, cx| {
++            view.toggle_search(&crate::ToggleSearch, window, cx);
++        });
++        cx.run_until_parked();
++
++        let bar = thread_view
++            .read_with(cx, |view, _| view.thread_search_bar.clone())
++            .expect("thread_search_bar should be set after toggle_search");
++        bar.update_in(cx, |bar, window, cx| {
++            bar.query_editor.update(cx, |editor, cx| {
++                editor.set_text("guava", window, cx);
++            });
++            bar.update_matches(window, cx);
++        });
++        cx.run_until_parked();
++        assert_eq!(
++            bar.read_with(cx, |bar, _| bar.match_source_ranges()),
++            vec![14..19],
++            "only the link label renders, so the destination must not match",
++        );
++
++        thread.read_with(cx, |thread, cx| {
++            let markdown = thread
++                .entries()
++                .iter()
++                .find_map(|entry| match entry {
++                    AgentThreadEntry::AssistantMessage(message) => {
++                        message.chunks.iter().find_map(|chunk| match chunk {
++                            AssistantMessageChunk::Message { block, .. } => {
++                                block.markdowns().next()
++                            }
++                            AssistantMessageChunk::Thought { .. } => None,
++                        })
++                    }
++                    _ => None,
++                })
++                .expect("assistant message should have markdown");
++
++            assert_eq!(
++                markdown.read(cx).search_highlights(),
++                &[14..19],
++                "should only highlight the link label"
++            );
 +        });
 +    }
 +
      #[gpui::test]
-     async fn test_replace_display_output_discards_superseded_resizes(cx: &mut TestAppContext) {
-         let (terminal, cx) = init_terminal_test_with_window(cx, b"");
+     async fn test_thread_search_includes_expanded_thinking_blocks(cx: &mut TestAppContext) {
+         init_test(cx);
 ```
 
-**File**: `crates/terminal_view/src/terminal_panel.rs` (modified, +2/-3)
+**File**: `crates/agent_ui/src/conversation_view/thread_search_bar.rs` (modified, +31/-2)
 ```diff
-@@ -1238,10 +1238,9 @@ impl TerminalPanel {
-                         .read(cx)
-                         .terminal()
-                         .read(cx)
--                        .last_content
--                        .selection_text
--                        .clone()
-+                        .selection_text()
-                         .filter(|text| !text.is_empty())
-+                        .map(str::to_owned)
-                 })
-             })
-             .collect()
+@@ -14,7 +14,10 @@ use gpui::{
+     Action, Entity, EntityId, EventEmitter, FocusHandle, Focusable, KeyContext, Subscription, Task,
+     TextStyle, WeakEntity, actions, prelude::*,
+ };
+-use markdown::Markdown;
++use markdown::{
++    Markdown, MarkdownOptions, ParsedMarkdown, filter_non_rendered_matches,
++    parse_non_rendered_source_ranges,
++};
+ use multi_buffer::{Anchor, Event as MultiBufferEvent, MultiBufferOffset, MultiBufferSnapshot};
+ use project::search::SearchQuery;
+ use search::{SearchOption, SearchOptions, SearchSource};
+@@ -112,6 +115,8 @@ enum SearchTarget {
+         entry_ix: usize,
+         markdown: Entity<Markdown>,
+         source: SharedString,
++        options: MarkdownOptions,
++        parsed: Arc<ParsedMarkdown>,
+     },
+ }
+ 
+@@ -367,11 +372,16 @@ impl ThreadSearchBar {
+                     if acp_subagent_card(thread, entry_ix, message, cx).is_some() => {}
+                 _ => {
+                     for markdown in collect_markdowns(entry_ix, entry, &entry_view_state, cx) {
+-                        let source = markdown.read(cx).source().clone();
++                        let document = markdown.read(cx);
++                        let source = document.source().clone();
++                        let options = document.options();
++                        let parsed = document.parsed_markdown_snapshot();
+                         targets.push(SearchTarget::Markdown {
+                             entry_ix,
+                             markdown,
+                             source,
++                            options,
++                            parsed,
+                         });
+                     }
+                     if let AgentThreadEntry::ToolCall(tool_call) = entry
+@@ -463,11 +473,30 @@ impl ThreadSearchBar {
+                                 entry_ix,
+                                 markdown,
+                                 source,
++                                options,
++                                parsed,
+                             } => {
+                                 let ranges = query.search_str(&source);
+                                 if ranges.is_empty() {
+                                     return None;
+                                 }
++
++                                // If the parsed markdown used the same source,
++                                // default to using it in order to filter out
++                                // non-rendered ranges, otherwise we need to
++                                // parse the source again.
++                                let non_rendered_source_ranges = if parsed.source() == &source {
++                                    parsed.non_rendered_source_ranges()
++                                } else {
++                                    parse_non_rendered_source_ranges(&source, options)
++                                };
++                                let ranges = filter_non_rendered_matches(
++                                    ranges,
++                                    &non_rendered_source_ranges,
++                                );
++                                if ranges.is_empty() {
++                                    return None;
++                                }
+                                 Some(ScannedTarget::Markdown {
+                                     entry_ix,
+                                     markdown,
 ```
 
-**File**: `crates/terminal_view/src/terminal_view.rs` (modified, +8/-13)
+**File**: `crates/markdown/src/markdown.rs` (modified, +99/-6)
 ```diff
-@@ -929,7 +929,7 @@ impl TerminalView {
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) {
--        let Some(content) = self.terminal.read(cx).last_content.selection_text.clone() else {
-+        let Some(content) = self.terminal.read(cx).selection_text().map(str::to_owned) else {
-             return;
-         };
-         self.open_text_in_editor(content, window, cx);
-@@ -1572,9 +1572,7 @@ impl Render for TerminalView {
-                             || this
-                                 .terminal
-                                 .read(cx)
--                                .last_content
--                                .selection_text
--                                .as_ref()
-+                                .selection_text()
-                                 .is_some_and(|text| !text.is_empty());
-                         this.deploy_context_menu(event.position, has_selection, window, cx);
-                         cx.notify();
-@@ -2202,10 +2200,9 @@ impl SearchableItem for TerminalView {
-     ) -> String {
-         self.terminal()
-             .read(cx)
--            .last_content
--            .selection_text
--            .clone()
-+            .selection_text()
-             .unwrap_or_default()
-+            .to_owned()
+@@ -507,7 +507,7 @@ pub struct Markdown {
+     pending_heading_scroll: Option<SharedString>,
+     pending_autoscroll: Option<usize>,
+     active_root_block: Option<usize>,
+-    parsed_markdown: ParsedMarkdown,
++    parsed_markdown: Arc<ParsedMarkdown>,
+     images_by_source_offset: HashMap<usize, Arc<Image>>,
+     should_reparse: bool,
+     pending_parse: Option<Task<()>>,
+@@ -730,7 +730,7 @@ impl Markdown {
+             active_root_block: None,
+             should_reparse: false,
+             images_by_source_offset: Default::default(),
+-            parsed_markdown: ParsedMarkdown::default(),
++            parsed_markdown: Arc::default(),
+             pending_parse: None,
+             focus_handle,
+             language_registry,
+@@ -1006,6 +1006,10 @@ impl Markdown {
+         &self.source
      }
  
-     /// Focus match at given index into the Vec of matches
-@@ -2521,9 +2518,8 @@ mod tests {
-                 terminal.select_all();
-                 terminal.sync(MouseInputMode::ReportToTerminal, window, cx);
-                 terminal
--                    .last_content
--                    .selection_text
--                    .clone()
-+                    .selection_text()
-+                    .map(str::to_owned)
-                     .expect("select all should produce a selection")
-             })
-         });
-@@ -2751,9 +2747,8 @@ mod tests {
-         assert!(
-             terminal
-                 .read_with(&cx, |terminal, _| terminal
--                    .last_content
--                    .selection_text
--                    .clone())
-+                    .selection_text()
-+                    .map(str::to_owned))
-                 .is_some_and(|text| !text.is_empty()),
-         );
-         cx.simulate_keystrokes("y");
-```
-
----
-
-### Incident Patch 3: `58980fdf` (2026-12-05)
-**Commit Message**: rust: Fix doc test runnables matching unrelated items (#67882)
-
-## Summary
-
-The doc test pattern in the Rust `runnables.scm` didn't anchor
-`(attribute_item)*` to the comments before it, or the macro branch's
-optional attribute to its `macro_definition`. A doc comment with a code
-block therefore also matched later items in the same parent: later
-attributed items at first, and later items with or without attributes
-since tree-sitter a6bc7247 (an anchor after a quantifier that matched
-nothing no longer applies; in Zed since #62784). Two effects:
-
-- Wrong run indicators: the editor keeps one runnable per row, so the
-last match wins, and a doc test's indicator runs `cargo test --doc` with
-a later item's name. Doc comments on items the pattern doesn't list,
-such as `//!` module docs, got an indicator the same way.
-- Slow queries: each candidate stays in progress until its parent node
-ends, and the query cursor checks every node against all of them. A
-singleton editor runs this query over the whole buffer after each edit.
-
-This PR matches what follows the code block as one anchored sequence of
-line comments, block comments and attributes, then the item. Comments
-between the attributes sti
-
-**File**: `crates/grammars/src/rust/runnables.scm` (modified, +7/-5)
-```diff
-@@ -45,8 +45,11 @@
-     doc: (_) @_end_comment_content) @_end_code_block
-   (#match? @_end_comment_content "```")
-   .
--  (line_comment)*
--  (attribute_item)*
-+  [
-+    (line_comment)
-+    (block_comment)
-+    (attribute_item)
-+  ]*
-   .
-   [
-     (function_item
-@@ -59,9 +62,8 @@
-     (enum_item
-       name: (_) @_doc_test_name
-       body: _)
--    ((attribute_item)?
--      (macro_definition
--        name: (_) @_doc_test_name))
-+    (macro_definition
-+      name: (_) @_doc_test_name)
-     (mod_item
-       name: (_) @_doc_test_name)
-   ] @_end)
-```
-
-**File**: `crates/languages/src/rust.rs` (modified, +45/-0)
-```diff
-@@ -2214,6 +2214,51 @@ mod tests {
++    pub fn options(&self) -> MarkdownOptions {
++        self.options
++    }
++
+     pub fn non_rendered_source_ranges(&self) -> Vec<Range<usize>> {
+         if self.source != self.parsed_markdown.source {
+             return Vec::new();
+@@ -1014,6 +1018,11 @@ impl Markdown {
+         self.parsed_markdown.non_rendered_source_ranges()
+     }
+ 
++    /// The last completed parse, which may not match the current source.
++    pub fn parsed_markdown_snapshot(&self) -> Arc<ParsedMarkdown> {
++        self.parsed_markdown.clone()
++    }
++
+     pub fn first_code_block_language(&self) -> Option<Arc<Language>> {
+         self.parsed_markdown.events.iter().find_map(|(_, event)| {
+             let MarkdownEvent::Start(MarkdownTag::CodeBlock { kind, .. }) = event else {
+@@ -1261,10 +1270,10 @@ impl Markdown {
+             self.pending_parse.take();
+             self.pending_heading_scroll = None;
+             self.pending_autoscroll = None;
+-            self.parsed_markdown = ParsedMarkdown {
++            self.parsed_markdown = Arc::new(ParsedMarkdown {
+                 source: self.source.clone(),
+                 ..Default::default()
+-            };
++            });
+             self.active_root_block = None;
+             self.images_by_source_offset.clear();
+             self.mermaid_state.clear(cx);
+@@ -1413,7 +1422,7 @@ impl Markdown {
+             let (parsed, images_by_source_offset) = parsed.await;
+ 
+             this.update(cx, |this, cx| {
+-                this.parsed_markdown = parsed;
++                this.parsed_markdown = Arc::new(parsed);
+                 this.images_by_source_offset = images_by_source_offset;
+                 if this.active_root_block.is_some_and(|block_index| {
+                     block_index >= this.parsed_markdown.root_block_starts.len()
+@@ -1607,7 +1616,7 @@ impl ParsedMarkdown {
+         0
+     }
+ 
+-    fn non_rendered_source_ranges(&self) -> Vec<Range<usize>> {
++    pub fn non_rendered_source_ranges(&self) -> Vec<Range<usize>> {
+         let mut ranges = Vec::new();
+         let mut active_link = None;
+         let mut active_image: Option<Range<usize>> = None;
+@@ -1714,6 +1723,52 @@ impl ParsedMarkdown {
+     }
+ }
+ 
++/// Like [`Markdown::non_rendered_source_ranges`], but parses `source` itself, so it also
++/// works for markdown that hasn't been parsed yet (see [`MarkdownOptions::defer_parsing`]).
++pub fn parse_non_rendered_source_ranges(
++    source: &str,
++    options: MarkdownOptions,
++) -> Vec<Range<usize>> {
++    let parsed = if options.parse_links_only {
++        ParsedMarkdown {
++            events: Arc::from(parse_links_only(source)),
++            ..Default::default()
++        }
++    } else {
++        let parsed = parse_markdown_with_options(
++            source,
++            options.parse_html,
++            options.parse_heading_slugs,
++            options.render_metadata_blocks,
++        );
++        ParsedMarkdown {
++            events: Arc::from(parsed.events),
++            link_definition_spans: Arc::from(parsed.link_definition_spans),
++            ..Default::default()
++        }
++    };
++    parsed.non_rendered_source_ranges()
++}
++
++/// `non_rendered_ranges` must be sorted by start and disjoint, as returned by
++/// [`Markdown::non_rendered_source_ranges`]. Matches may arrive in any order.
++pub fn filter_non_rendered_matches(
++    matches: Vec<Range<usize>>,
++    non_rendered_ranges: &[Range<usize>],
++) -> Vec<Range<usize>> {
++    matches
++        .into_iter()
++        .filter(|match_range| {
++            let candidate =
++                non_rendered_ranges.partition_point(|range| range.end <= match_range.start);
++
++            !non_rendered_ranges
++                .get(candidate)
++                .is_some_and(|range| range.start < match_range.end)
++        })
++        .collect()
++}
++
+ struct PendingCodeBlock<'a> {
+     language: Arc<Language>,
+     texts: Vec<(MarkdownEventIndex, &'a str)>,
+@@ -5944,6 +5999,44 @@ mod tests {
          });
      }
  
 +    #[gpui::test]
-+    fn test_rust_doc_test_runnables(cx: &mut TestAppContext) {
-+        let source = indoc::indoc! {r#"
-+            /// ```
-+            /// one();
-+            /// ```
-+            pub fn one() {}
++    fn test_parse_non_rendered_source_ranges_for_deferred_markdown(cx: &mut TestAppContext) {
++        let markdown = cx.new(|cx| Markdown::new_deferred("[a](https://example.com)", None, cx));
++        cx.run_unti
+```
+
+**File**: `crates/markdown/src/mermaid.rs` (modified, +4/-2)
+```diff
+@@ -1393,7 +1393,8 @@ mod tests {
+         let contents = mermaid_contents("graph A");
+         let source_offset = 0;
+         markdown.update(cx, |markdown, _| {
+-            markdown.parsed_markdown.mermaid_diagrams.insert(
++            let parsed = Arc::make_mut(&mut markdown.parsed_markdown);
++            parsed.mermaid_diagrams.insert(
+                 source_offset,
+                 ParsedMarkdownMermaidDiagram {
+                     content_range: 0..contents.contents.len(),
+@@ -1538,7 +1539,8 @@ mod tests {
+         let contents = mermaid_contents("graph A");
+         let source_offset = 0;
+         markdown.update(cx, |markdown, _| {
+-            markdown.parsed_markdown.mermaid_diagrams.insert(
++            let parsed = Arc::make_mut(&mut markdown.parsed_markdown);
++            parsed.mermaid_diagrams.insert(
+                 source_offset,
+                 ParsedMarkdownMermaidDiagram {
+                     content_range: 0..contents.contents.len(),
+```
+
+**File**: `crates/markdown_preview/src/markdown_preview_view.rs` (modified, +2/-45)
+```diff
+@@ -23,7 +23,7 @@ use gpui::{
+ use language::{Buffer, LanguageRegistry};
+ use markdown::{
+     CodeBlockRenderer, CopyButtonVisibility, Markdown, MarkdownElement, MarkdownFont,
+-    MarkdownOptions, MarkdownStyle,
++    MarkdownOptions, MarkdownStyle, filter_non_rendered_matches,
+ };
+ use project::search::SearchQuery;
+ use project::{Project, ProjectPath, image_store};
+@@ -2184,25 +2184,6 @@ impl SearchableItem for MarkdownPreviewView {
+     }
+ }
+ 
+-/// `non_rendered_ranges` must be sorted by start and disjoint, as returned by
+-/// [`Markdown::non_rendered_source_ranges`]. Matches may arrive in any order.
+-fn filter_non_rendered_matches(
+-    matches: Vec<Range<usize>>,
+-    non_rendered_ranges: &[Range<usize>],
+-) -> Vec<Range<usize>> {
+-    matches
+-        .into_iter()
+-        .filter(|match_range| {
+-            let candidate =
+-                non_rendered_ranges.partition_point(|range| range.end <= match_range.start);
+-
+-            !non_rendered_ranges
+-                .get(candidate)
+-                .is_some_and(|range| range.start < match_range.end)
+-        })
+-        .collect()
+-}
+-
+ impl SerializableItem for MarkdownPreviewView {
+     fn serialized_item_kind() -> &'static str {
+         "MarkdownPreviewView"
+@@ -2381,31 +2362,7 @@ mod tests {
+         WorkspaceId, open_paths,
+     };
+ 
+-    use super::{
+-        MarkdownPreviewView, filter_non_rendered_matches, open_preview_url,
+-        reset_persisted_font_size,
+-    };
+-
+-    #[test]
+-    fn filters_matches_in_non_rendered_link_source() {
+-        let matches = vec![1..9, 30..37, 58..65];
+-        let non_rendered_ranges = vec![0..1, 9..38];
+-
+-        assert_eq!(
+-            filter_non_rendered_matches(matches, &non_rendered_ranges),
+-            vec![1..9, 58..65]
+-        );
+-    }
+-
+-    #[test]
+-    fn filters_matches_regardless_of_match_order() {
+-        let non_rendered_ranges = vec![0..1, 9..38];
+-
+-        assert_eq!(
+-            filter_non_rendered_matches(vec![58..65, 1..9, 30..37], &non_rendered_ranges),
+-            vec![58..65, 1..9]
+-        );
+-    }
++    use super::{MarkdownPreviewView, open_preview_url, reset_persisted_font_size};
+ 
+     #[gpui::test]
+     async fn preview_tab_tooltip_matches_source_file_path(cx: &mut TestAppContext) {
+```
+
+---
+
+### Incident Patch 3: `dd6fe73c` (2026-12-07)
+**Commit Message**: language: Fix block auto-indent when the pasted block starts with a blank line (#61894)
+
+# Objective
+
+Fixes #55881
+
+Vim linewise `p` prepends a newline, so pasting a block whose first line
+is blank inserts two newlines in a row. Block auto-indent skipped only
+the first one and then used the blank line as the block indentation
+basis. Its original indent measured zero while the destination suggested
+the enclosing block indent, so every following line shifted right and
+the blank line gained whitespace.
+
+## Solution
+
+Skip leading blank lines so both indents are measured on the first line
+with content and the blank lines stay outside the auto-indented range. A
+line containing only whitespace is blank too, since its whitespace is
+not the block indent. This applies only to block mode.
+`AutoindentMode::EachLine` keeps indenting blank lines created by
+pressing Enter.
+
+## Testing
+
+- `cargo test -p language
+test_autoindent_block_mode_with_blank_first_line` (passed)
+- `cargo fmt --all -- --check` (passed)
+- `./script/clippy -p language` (passed)
+- `test_paste_auto_indent_blank_first_line` covers the Vim repro. Local
+execution is blocked by the existing `webrtc-sys` arm64 Linux C++ build
+failur
+
+**File**: `crates/language/src/buffer.rs` (modified, +9/-0)
+```diff
+@@ -2975,6 +2975,15 @@ impl Buffer {
+                     } = &mode
+                     {
+                         original_indent_column = Some(if new_text.starts_with('\n') {
++                            // Keep the last blank line so the range stays within the edit.
++                            while let Some((line, rest)) =
++                                new_text[range_of_insertion_to_indent.clone()].split_once('\n')
++                                && !rest.is_empty()
++                                && line.chars().all(char::is_whitespace)
++                            {
++                                range_of_insertion_to_indent.start += line.len() + 1;
++                            }
 +
-+            struct Unrelated;
+                             indent_size_for_text(
+                                 new_text[range_of_insertion_to_indent.clone()].chars(),
+                             )
+```
+
+**File**: `crates/language/src/buffer_tests.rs` (modified, +27/-0)
+```diff
+@@ -2695,6 +2695,33 @@ fn test_autoindent_block_mode_with_newline(cx: &mut App) {
+     });
+ }
+ 
++#[gpui::test]
++fn test_autoindent_block_mode_with_blank_first_line(cx: &mut App) {
++    init_settings(cx, |_| {});
 +
-+            /// ```
-+            /// two();
-+            /// ```
-+            /* block comment */
-+            #[inline]
-+            // line comment
-+            #[must_use]
-+            pub fn two() {}
-+
-+            /// ```
-+            /// three!();
-+            /// ```
-+            // line comment
-+            macro_rules! three { () => {}; }
-+        "#};
-+        let language = language("rust", tree_sitter_rust::LANGUAGE.into());
-+        let buffer = cx.new(|cx| Buffer::local(source, cx).with_language(language, cx));
-+        cx.executor().run_until_parked();
-+
-+        let doc_tests = buffer.read_with(cx, |buffer, _| {
-+            let snapshot = buffer.snapshot();
-+            let ranges = snapshot.runnable_ranges(0..source.len());
-+            ranges
-+                .filter_map(|range| {
-+                    let row = snapshot.offset_to_point(range.run_range.start).row;
-+                    Some((row, range.extra_captures.get("_doc_test_name")?.clone()))
-+                })
-+                .collect::<Vec<_>>()
++    for (inserted, expected) in [
++        ("\n\n    c();", "fn a() {\n    b();\n\n    c();\n}\n"),
++        (
++            "\n    \n        c();",
++            "fn a() {\n    b();\n    \n    c();\n}\n",
++        ),
++    ] {
++        cx.new(|cx| {
++            let mut buffer =
++                Buffer::local("fn a() {\n    b();\n}\n", cx).with_language(rust_lang(), cx);
++            buffer.edit(
++                [(Point::new(1, 8)..Point::new(1, 8), inserted)],
++                Some(AutoindentMode::Block {
++                    original_indent_columns: vec![Some(0)],
++                }),
++                cx,
++            );
++            assert_eq!(buffer.text(), expected);
++            buffer
 +        });
-+        assert_eq!(
-+            doc_tests,
-+            [(0, "one"), (7, "two"), (16, "three")].map(|(row, name)| (row, name.to_string()))
++    }
++}
++
+ #[gpui::test]
+ fn test_autoindent_block_mode_without_original_indent_columns(cx: &mut App) {
+     init_settings(cx, |_| {});
+```
+
+**File**: `crates/vim/src/normal/paste.rs` (modified, +28/-0)
+```diff
+@@ -806,6 +806,34 @@ mod test {
+         );
+     }
+ 
++    #[gpui::test]
++    async fn test_paste_auto_indent_blank_first_line(cx: &mut gpui::TestAppContext) {
++        let mut cx = VimTestContext::new(cx, true).await;
++
++        cx.set_state(
++            indoc! {"
++                fn main() {
++                ˇ
++                    a();
++                }
++                "},
++            Mode::Normal,
++        );
++        // See https://github.com/zed-industries/zed/issues/55881
++        cx.simulate_keystrokes("shift-v j y p");
++        cx.assert_state(
++            indoc! {"
++                fn main() {
++
++                ˇ
++                    a();
++                    a();
++                }
++                "},
++            Mode::Normal,
 +        );
 +    }
 +
-     #[test]
-     fn test_package_name_from_pkgid() {
-         for (input, expected) in [
+     #[gpui::test]
+     async fn test_paste_count(cx: &mut gpui::TestAppContext) {
+         let mut cx = NeovimBackedTestContext::new(cx).await;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #67896** (2026-12-05): terminal: Build the selection text on demand (@ptweezy)
-- **PR #67887** (closed): Fix windows mouse exited (@LuckyBulgur)
-- **PR #67885** (2026-12-05): gpui_d3d11: Extract the GPUI D3D11 renderer into its own crate (@Veykril)
-- **PR #67882** (2026-12-05): rust: Fix doc test runnables matching unrelated items (@ptweezy)
-- **PR #67878** (2026-12-05): gpui_macos: Rebuild the view's display link when a window becomes visible (@Anthony-Eid)
-- **PR #67877** (2026-12-05): editor: List tasks once per buffer and language when refreshing runnables (@ptweezy)
+- **PR #67943** (closed): editor: Fix deleting empty quote pairs with always_treat_brackets_as_autoclosed (@iamjaeholee)
+- **PR #67938** (closed): worktree: Watch the targets of symlinked files outside the worktree (@PrabalParihar)
+- **PR #67935** (closed): Pass all proxy environment variables to ACP agents (@buvidk1234)
+- **PR #67926** (2026-12-06): gpui_d3d11: Always compile shaders at build time (@reflectronic)
+- **PR #67922** (2026-12-06): sandbox: Use Git Bash as the agent's shell when possible (@reflectronic)
+- **PR #67919** (2026-12-06): context_server: Send notifications/cancelled when request times out (@zaidrain06)
 
 ---
 
@@ -3153,60 +3029,55 @@ between the attributes sti
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. acp_thread: Fix memory leak from images in agent threads
+## X. text: Fix fragment IDs growing with every backward edit
 
 **RULE**:
-When implementing operations in `crates/acp_thread/src/acp_thread.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/text/src/locator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a851b9f`: acp_thread: Fix memory leak from images in agent threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a89384d8`: text: Fix fragment IDs growing with every backward edit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/acp_thread/src/acp_thread.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/text/src/locator.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    fn images(&self) -> Vec<&Arc<gpui::Image>> {
-        match self {
-            Self::UserMessage(message) => message.content.images().collect(),
-            Self::AssistantMessage(message) => message
-                .chunks
-                .iter()
-                .flat_map(|chunk| {
-                    let (AssistantMessageChunk::Message { block, .. }
-                    | AssistantMessageChunk::Thought { block, .. }) = chunk;
-                    block.images()
-                })
-                .collect(),
-            Self::SessionMessage(message) => message.content.images().collect(),
-            Self::ToolCall(call) => call
-                .content()
-                .iter()
-                .filter_map(|content| Some(content.image()?.0))
-                .collect(),
-            Self::ContextCompaction(compaction) => compaction.summary.images().collect(),
-            Self::Elicitation(_) => Vec::new(),
-        }
-    }
+            let gap = rhs.saturating_sub(lhs);
+            let mid = match gap >> 48 {
+                // Take the slot just below `rhs` before resorting to another digit. Otherwise
+                // every edit in a run that moves backwards, like holding backspace, would get
+                // a locator one digit longer than the last.
+                0 if gap > 1 => rhs - 1,
+                step => lhs + step,
+            };
+    // (producing a depth-1 prefix), then 10,000 new fragments are inserted
+        assert_eq!(prefix.len(), 1);
 
-    fn images(&self) -> impl Iterator<Item = &Arc<gpui::Image>> {
-        self.blocks().filter_map(|block| Some(block.image()?.0))
-    }
-
-    /// One GPUI asset claim per image ID that has entered `entries`. Replaced images keep
-    /// their claim until truncatio
+    // Simulates edits that move backwards through a fragment, like holding
+    // backspace or joining lines from the bottom up. Each edit splits the
+    // fragment's remaining prefix: the prefix gets a locator between the
+    // preceding fragment and its previous locator, and the deleted text gets
+    // one between the prefix's new and previous locators.
+    #[test]
+    fn test_sequential_backward_edits_stay_at_depth_2() {
+        let preceding = Locator::min();
+        let mut prefix = Locator::between(&preceding, &Locator::max());
+        for _ in 0..10_000 {
+            let new_prefix = Locator::between(&preceding, &prefix);
+            ass
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                | AcpThreadEvent::NewEntry
-                | AcpThreadEvent::EntryUpdated(_)
+            let mid = lhs + ((rhs.saturating_sub(lhs)) >> 48);
+    // (producing a depth-2 prefix), then 10,000 new fragments are inserted
+        assert_eq!(prefix.len(), 2);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a851b9f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a89384d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

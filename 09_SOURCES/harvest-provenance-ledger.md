@@ -16875,3 +16875,5 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `2782fe17` | Multi-dimensional audit evidence | 2026-12-07T09:51:04.787Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `99ec1465` | Multi-dimensional audit evidence | 2026-12-07T10:14:03.351Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `e42c2153` | Multi-dimensional audit evidence | 2026-12-07T10:14:14.503Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `7b60a6b3` | Multi-dimensional audit evidence | 2026-12-07T10:34:21.115Z |
+| `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `09797716` | Multi-dimensional audit evidence | 2026-12-07T10:34:32.736Z |

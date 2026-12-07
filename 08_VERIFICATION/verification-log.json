@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-TLQ2",
-    "timestamp": "2026-12-05T04:53:51.290Z",
-    "repository": "baidu/Unlimited-SVG",
-    "learningId": "learn-huggingface-baidu-unlimited-svg",
-    "contentHash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-7UQP",
-    "timestamp": "2026-12-05T05:04:56.161Z",
-    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-    "contentHash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-85D9",
     "timestamp": "2026-12-05T05:05:09.933Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7460,36 @@
     "repository": "Ontos-AI/knowhere",
     "learningId": "learn-github-ontos-ai-knowhere",
     "contentHash": "5db17d09063946ffe79ff04cbe7278e3d1b91cfa5ebe718b6511834f74c08653",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-V6T2",
+    "timestamp": "2026-12-07T10:34:21.110Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "114857328dcb587f93de56d5ae3be28579cefe3d9f002319766392047d571754",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-VFRV",
+    "timestamp": "2026-12-07T10:34:32.731Z",
+    "repository": "giancarloerra/SocratiCode",
+    "learningId": "learn-github-giancarloerra-socraticode",
+    "contentHash": "7a3ffbe9deae78f311f04a99d500d7fec0bdd8a2cc102c7ac8393c90a211f17b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

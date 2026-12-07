@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T10:14:14.509Z",
-  "total_cycles_completed": 15917,
-  "total_learnings_persisted": 15917,
-  "total_rules_promoted": 13787,
+  "last_updated": "2026-12-07T10:34:32.742Z",
+  "total_cycles_completed": 15919,
+  "total_learnings_persisted": 15919,
+  "total_rules_promoted": 13789,
   "history": [
-    {
-      "timestamp": "2026-12-06T05:24:16.194Z",
-      "repository": "microsoft/FrogNano-4B-2609",
-      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T05:24:18.485Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T05:24:23.496Z",
       "repository": "chocoford/ExcalidrawZ",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T10:14:14.509Z",
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T10:34:21.121Z",
+      "repository": "zed-industries/zed",
+      "learningId": "learn-github-zed-industries-zed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T10:34:32.742Z",
+      "repository": "giancarloerra/SocratiCode",
+      "learningId": "learn-github-giancarloerra-socraticode",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

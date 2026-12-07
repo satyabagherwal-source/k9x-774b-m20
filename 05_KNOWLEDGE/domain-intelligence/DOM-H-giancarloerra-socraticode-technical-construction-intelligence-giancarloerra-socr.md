@@ -4,24 +4,24 @@
 {
   "source_repository": "giancarloerra/SocratiCode",
   "source_url": "https://github.com/giancarloerra/SocratiCode",
-  "source_version": "9809e8de",
+  "source_version": "09797716",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-04T05:45:19.387Z",
+  "timestamp": "2026-12-07T10:34:33.042Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-giancarloerra-socraticode",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `9809e8de`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-04T05:45:19.387Z`  
+> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `09797716`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-07T10:34:33.042Z`  
 > **Learning ID**: `learn-github-giancarloerra-socraticode`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from giancarloerra/SocratiCode:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:45:17.677Z  
+> **Harvest Timestamp**: 2026-12-07T10:34:31.231Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Enterprise-grade (40m+ LOC) codebase intelligence, zero-setup, local & private Plugin/Skill/Extension or MCP: hybrid semantic search, polyglot dependency graphs, symbol-level impact analysis & call-flow, interactive HTML viewer, cross-project & branch-aware search, DB/API/infra knowledge. 61% less tokens, 84% fewer calls, 37x faster. Cloud in beta.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3389 stars
+- **Stars / Engagement**: 3396 stars
 
 ---
 
@@ -983,44 +983,788 @@ main().catch((err) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3229abf` (2026-12-03)
-**Commit Message**: Refresh the built-in code search comparison
+### Incident Patch 1: `ec6de9a7` (2026-12-06)
+**Commit Message**: fix(qdrant): never send a lone UTF-16 surrogate to Qdrant
 
-**File**: `README.md` (modified, +4/-4)
+Qdrant parses request bodies as strict JSON and rejects an escaped lone
+surrogate with "Format error in JSON body: unexpected end of hex escape".
+The legacy (format 0/1) truncation cut chunks at a UTF-16 index, so a
+file whose 2000-char cap fell inside an emoji produced a chunk ending in
+half of a surrogate pair. Its upsert failed on every run, batch and
+per-point alike, and the whole update reported "Qdrant upsert incomplete"
+without ever recording the project as indexed.
+
+- truncateToCharCap: the legacy file and artifact truncation, and the
+  BM25 text cap, drop a dangling high surrogate instead of keeping it.
+  No other boundary moves, so ids and offsets are unchanged.
+- toWellFormedText: both upsert paths replace any remaining lone
+  surrogate in the BM25 text and payload content with U+FFFD. This only
+  changes strings Qdrant would reject, and it also covers the minified
+  chunker, whose offset-derived boundaries cannot move.
+
+**File**: `src/services/chunk-split.ts` (modified, +44/-0)
 ```diff
-@@ -533,9 +533,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
- | Feature | Claude Code | Cursor | VS Code Copilot | + SocratiCode |
- |:--------|:-----------:|:------:|:---------------:|:-------------:|
- | Text / grep search | ✅ | ✅ | ✅ | ✅ |
--| Semantic search | — | ✅ | ✅¹ | ✅ |
-+| Indexed semantic code search | — | No³ | ✅¹ | ✅ |
- | Hybrid search (fused) | — | — | — | ✅ |
--| Code dependency graph | — | — | ✅² | ✅ |
-+| Code dependency graph | — | — | Usages² | ✅ |
- | Symbol-level impact / blast radius | — | — | — | ✅ |
- | Call-flow tracing (entry point → callees) | — | — | — | ✅ |
- | Interactive visual graph explorer | — | — | — | ✅ |
-@@ -549,9 +549,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
- | Resumable indexing | — | — | — | ✅ |
- | Live file watching | — | ✅ | — | ✅ |
+@@ -25,6 +25,50 @@ import { createHash } from "node:crypto";
+  */
+ export const SPLITTING_INDEX_FORMAT_VERSION = 2;
  
--<sub>¹ VS Code Copilot: remote index via GitHub / Azure DevOps; local "External Ingest" gradually rolling out. ² LSP-based Find References / Go to Definition (Usages tool), not a full dependency graph. ³ Cursor: embeddings processed on Cursor servers (encrypted in transit and at rest). ⁴ VS Code Copilot: remote index hosted on GitHub / Azure DevOps. Sources: [Cursor docs](https://docs.cursor.com/context/codebase-indexing), [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview), [VS Code Copilot docs](https://code.visualstudio.com/docs/copilot/chat/codebase-context).</sub>
-+<sub>¹ VS Code Copilot can use supported GitHub and Azure DevOps repository indexes. ² Usages finds references, implementations, and definitions. ³ Recent Cursor releases use local Instant Grep for code search, and AI requests go through Cursor's backend. ⁴ Copilot external ingest uploads indexable workspace files to GitHub when enabled and permitted by policy. See [Cursor code search](https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5), [Cursor data use](https://cursor.com/data-use), [Claude Code docs](https://code.claude.com/docs/en/overview), and [VS Code Copilot workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context).</sub>
++/**
++ * Cut `text` to at most `maxChars` UTF-16 units without keeping half of a
++ * surrogate pair.
++ *
++ * A plain `substring` at a UTF-16 index can end on the high half of an astral
++ * character (most emoji). That half is a lone surrogate: JSON.stringify escapes
++ * it, and Qdrant's strict JSON parser rejects the whole request body, so the
++ * chunk can never be stored. Dropping the dangling half keeps the cut inside the
++ * cap and moves no other boundary, so ids and offsets stay as they were.
++ */
++export function truncateToCharCap(text: string, maxChars: number): string {
++  if (text.length <= maxChars) return text;
++  const last = text.charCodeAt(maxChars - 1);
++  const end = last >= 0xd800 && last <= 0xdbff ? maxChars - 1 : maxChars;
++  return text.substring(0, end);
++}
++
++/**
++ * Replace every lone UTF-16 surrogate in `text` with U+FFFD.
++ *
++ * Same result as `String.prototype.toWellFormed`, which the ES2022 lib this
++ * project compiles against does not declare. Applied at the Qdrant write
++ * boundary, it only changes strings Qdrant would reject anyway.
++ */
++export function toWellFormedText(text: string): string {
++  let out: string | null = null;
++  let from = 0;
++  for (let i = 0; i < text.length; i++) {
++    const code = text.charCodeAt(i);
++    if (code >= 0xd800 && code <= 0xdbff) {
++      const next = text.charCodeAt(i + 1);
++      if (next >= 0xdc00 && next <= 0xdfff) {
++        i++;
++        continue;
++      }
++    } else if (code < 0xdc00 || code > 0xdfff) {
++      continue;
++    }
++    out = `${out ?? ""}${text.slice(from, i)}\uFFFD`;
++    from = i + 1;
++  }
++  return out === null ? text : out + text.slice(from);
++}
++
+ /** Format a sha256 digest as a valid UUID (required by Qdrant): 8-4-4-4-12 */
+ export function uuidFromSeed(seed: string): string {
+   const hash = createHash("sha256").update(seed).digest("hex").slice(0, 32);
+```
+
+**File**: `src/services/context-artifacts.ts` (modified, +2/-1)
+```diff
+@@ -27,6 +27,7 @@ import {
+   continuationId,
+   SPLITTING_INDEX_FORMAT_VERSION,
+   splitTextToCharCap,
++  truncateToCharCap,
+ } from "./chunk-split.js";
+ import { generateEmbeddings, prepareDocumentText } from "./embeddings.js";
+ import { createIgnoreFilter, shouldIgnore } from "./ignore.js";
+@@ -414,7 +415,7 @@ export function chunkArtifactContent(
+         id,
+         content:
+           chunkContent.length > maxChunkChars
+-            ? chunkContent.substring(0, maxChunkChars)
++            ? truncateToCharCap(chunkContent, maxChunkChars)
+             : chunkContent,
+         startLine: start + 1, // 1-based
+         endLine: end,
+```
+
+**File**: `src/services/indexer.ts` (modified, +2/-1)
+```diff
+@@ -30,6 +30,7 @@ import {
+   continuationId,
+   SPLITTING_INDEX_FORMAT_VERSION,
+   splitTextToCharCap,
++  truncateToCharCap,
+   uuidFromSeed,
+ } from "./chunk-split.js";
+ import { ensureDynamicLanguages, gdscriptParserAvailable, getAstGrepLang, rebuildGraph, removeGraph, shouldRebuildGraph } from "./code-graph.js";
+@@ -640,7 +641,7 @@ function splitToCharCap(
+     return chunks
+       .map((c) =>
+         c.content.length > maxChunkChars
+-          ? { ...c, content: c.content.substring(0, maxChunkChars) }
++          ? { ...c, content: truncateToCharCap(c.content, maxChunkChars) }
+           : c,
+       )
+       .filter((c) => c.content.trim().length > 0);
+```
+
+**File**: `src/services/qdrant.ts` (modified, +10/-6)
+```diff
+@@ -6,6 +6,7 @@ import path from "node:path";
+ import { QdrantClient } from "@qdrant/js-client-rest";
+ import { PENDING_CHUNK_REPAIR, QDRANT_API_KEY, QDRANT_COLLECTION_PREFIX, QDRANT_HOST, QDRANT_PORT, QDRANT_URL, resolveQdrantPort, SOCRATICODE_VERSION, STORED_ONLY_CHUNK_REPAIR } from "../constants.js";
+ import type { ArtifactIndexState, CodeGraph, FileChunk, SearchResult } from "../types.js";
++import { toWellFormedText, truncateToCharCap } from "./chunk-split.js";
+ import { getEmbeddingConfig } from "./embedding-config.js";
+ import { generateEmbeddings, generateQueryEmbedding, prepareDocumentText } from "./embeddings.js";
+ import type { GraphInputRecord } from "./graph-inputs.js";
+@@ -801,14 +802,14 @@ export async function upsertChunks(
+     vector: {
+       dense: embeddings[i],
+       bm25: {
+-        text: texts[i],
++        text: toWellFormedText(texts[i]),
+         model: "qdrant/bm25",
+       },
+     },
+     payload: {
+       filePath: chunk.filePath,
+       relativePath: chunk.relativePath,
+-      content: chunk.content,
++      content: toWellFormedText(chunk.content),
+       startLine: chunk.startLine,
+       endLine: chunk.endLine,
+       language: chunk.language,
+@@ -865,13 +866,16 @@ export async function upsertPreEmbeddedChunks(
+     vector: {
+       dense: p.vector,
+       bm25: {
+-        text: p.bm25Text.length > MAX_BM25_TEXT_CHARS
+-          ? p.bm25Text.slice(0, MAX_BM25_TEXT_CHARS)
+-          : p.bm25Text,
++        // Qdrant rejects a body holding a lone surrogate, which a UTF-16 cut
++        // anywhere upstream can leave behind; see toWellFormedText.
++        text: toWellFormedText(truncateToCharCap(p.bm25Text, MAX_BM25_TEXT_CHARS)),
+         model: "qdrant/bm25",
+       },
+     },
+-    payload: p.payload,
++    payload:
++      typeof p.payload.content === "string"
++        ? { ...p.payload, content: toWellFormedText(p.payload.content) }
++        : p.payload,
+   }));
  
--> **🔌 The context lives with your codebase, not with the assistant.** Built-in indexes (Cursor's, Copilot's) are tied to that one tool — switch assistants and you start from scratch. SocratiCode is independent: index once, then plug it into Claude Code, Cursor, Copilot, Windsurf, your own private model, or all of them at once. They share the same understanding of your code.
-+> **🔌 Share one index across compatible assistants.** With a [team-shared SocratiCode index](docs/guides/team.md), teammates can query the same indexed code and configured context artifacts, such as API specs and database schemas, from their own MCP hosts.
+   let totalSkipped = 0;
+```
+
+**File**: `tests/unit/well-formed-qdrant-text.test.ts` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++// SPDX-License-Identifier: AGPL-3.0-only
++// Copyright (C) 2026 Giancarlo Erra - Altaire Limited
++
++/**
++ * Qdrant parses request bodies as strict JSON and rejects an escaped lone
++ * surrogate ("unexpected end of hex escape"), so a chunk whose text ends in half
++ * of an emoji fails its upsert on every run, batch and per-point alike.
++ *
++ * The legacy (format 0/1) truncation cuts at a UTF-16 index, so a file whose
++ * cap falls inside an astral character produced exactly that chunk. These pin
++ * both the truncation and the write boundary.
++ */
++
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++
++/** True when `text` holds a surrogate half without its partner. */
++function hasLoneSurrogate(text: string): boolean {
++  for (let i = 0; i < text.length; i++) {
++    const code = text.charCodeAt(i);
++    if (code >= 0xd800 && code <= 0xdbff) {
++      const next = text.charCodeAt(i + 1);
++      if (next >= 0xdc00 && next <= 0xdfff) {
++        i++;
++        continue;
++      }
++      return true;
++    }
++    if (code >= 0xdc00 && code <= 0xdfff) return true;
++  }
++  return false;
++}
++
++/** Every string anywhere inside `value`. */
++function strings(value: unknown): string[] {
++  if (typeof value === "string") return [value];
++  if (Array.isArray(value)) return value.flatMap(strings);
++  if (value && typeof value === "object") return Object.values(value).flatMap(strings);
++  return [];
++}
++
++const sentBodies: unknown[] = [];
++
++vi.mock("../../src/services/logger.js", () => ({
++  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
++}));
++
++vi.mock("../../src/services/qdrant-client-compat.js", () => ({
++  ensureQdrantClientCompatibility: vi.fn(),
++}));
++
++vi.mock("@qdrant/js-client-rest", () => ({
++  QdrantClient: class {
++    async upsert(_collection: string, body: unknown) {
++      // Behave like Qdrant: a lone surrogate anywhere in the body is a 400.
++      if (strings(body).some(hasLoneSurrogate)) {
++        throw new Error("Bad Request");
++      }
++      sentBodies.push(body);
++    }
++  },
++}));
++
++beforeEach(() => {
++  sentBodies.length = 0;
++  vi.resetModules();
++});
++
++afterEach(() => {
++  vi.clearAllMocks();
++});
++
++// Ordinary prose lines (the line chunker, not the minified-file path) whose
++// 2000-unit cap lands on index 1999: "🔴" is two UTF-16 units, so a plain cut
++// keeps only its high half. The minified path cannot move its offset-derived
++// boundaries; the write-boundary guard covers it instead.
++const PROSE_LINE = `${"a".repeat(49)}\n`;
++const BEFORE_EMOJI = `${PROSE_LINE.repeat(39)}${"a".repeat(49)}`;
++const SPLIT_AT_CAP = `${BEFORE_EMOJI}🔴 tail\n${PROSE_LINE.repeat(5)}`;
++
++describe("upsertPreEmbeddedChunks", () => {
++  it("sends well-formed text when a chunk ends in half of an astral character", async () => {
++    const { upsertPreEmbeddedChunks } = await import("../../src/services/qdrant.js");
++    const broken = SPLIT_AT_CAP.substring(0, 2000);
++    expect(hasLoneSurrogate(broken)).toBe(true);
++
++    await upsertPreEmbeddedChunks("col", [
++      {
++        id: "00000000-0000-0000-0000-000000000001",
++        vector: [0.1, 0.2],
++        bm25Text: `search_document: notes.md\n${broken}`,
++        payload: { relativePath: "notes.md", content: broken },
++      },
++    ]);
++
++    expect(sentBodies).toHaveLength(1);
++    expect(strings(sentBodies[0]).some(hasLoneSurrogate)).toBe(false);
++  });
++});
++
++describe("legacy truncation", () => {
++  it("does not leave a surrogate half at the end of a truncated file chunk", async () => {
++    const { chunkFileContent } = await import("../../src/services/indexer.js");
++    const chunks = chunkFileContent("/p/notes.md", "notes.md", SPLIT_AT_CAP, {
++      maxChunkChars: 2000,
++      indexFormatVersion: 1,
++    });
++    expect(chunks.length).toBeGreaterThan(0);
++    for (const c of chunks) expect(hasLoneSurrogate(c.content)).toBe(false);
++    expect(chunks[0].content).toBe(BEFORE_EMOJI);
++  });
++
++  it("does not leave a surrogate half at the end of a truncated artifact chunk", async () => {
++    const { chunkArtifactContent } = await import("../../src/services/context-artifacts.js");
++    const chunks = chunkArtifactContent(SPLIT_AT_CAP, "notes", "notes.md", 2000, 1);
++    expect(chunks.length).toBeGreaterThan(0);
++    for (const c of chunks) expect(hasLoneSurrogate(c.content)).toBe(false);
++  });
++});
+```
+
+---
+
+### Incident Patch 2: `fdb991ae` (2026-12-05)
+**Commit Message**: fix: report signaled watchers when lock release is unconfirmed
+
+**File**: `DEVELOPER.md` (modified, +1/-1)
+```diff
+@@ -1176,7 +1176,7 @@ Behaviour:
+   2. Requests cancellation of in-process indexing and waits up to five minutes for it to drain.
+   3. Waits for an in-flight graph build, then takes exclusive ownership of all four writer locks.
+      A busy lock or a drain timeout leaves the index in place and reports the reason.
+-     If removal already stopped a watcher, the response explains how to restart it.
++     If removal stopped a local watcher or signaled a remote one, the response explains how to restore watching.
+      Lock checks, owner lookup and release polling use the identity captured at the start.
+   4. Removes the code, graph, context and metadata for that identity and releases the locks.
+      Delayed automatic watcher starts check that the index still exists before subscribing.
+```
+
+**File**: `src/tools/index-tools.ts` (modified, +8/-8)
+```diff
+@@ -405,14 +405,14 @@ export async function handleIndexTool(
+       const projectId = projectIdFromPath(resolved);
+       let refusal: string | undefined;
+       const stoppedWatchers = new Set<string>();
+-      let remoteWatcherStopped = false;
++      let remoteWatcherSignaled = false;
+       function explainRefusal(reason: string): string {
+-        if (!stoppedWatchers.size && !remoteWatcherStopped) return reason;
++        if (!stoppedWatchers.size && !remoteWatcherSignaled) return reason;
+         const lines = [reason, "", "To restore file watching after the refused removal:"];
+         for (const watched of stoppedWatchers) {
+           lines.push(`  codebase_watch ${JSON.stringify({ action: "start", projectPath: watched })}`);
+         }
+-        if (remoteWatcherStopped) lines.push("  In the other watcher's original checkout, run codebase_watch with action=start.");
++        if (remoteWatcherSignaled) lines.push("  The other watcher was sent a stop signal. If it stopped, run codebase_watch with action=start from its original checkout.");
+         return lines.join("\n");
+       }
+       const barrier = await acquireReclamationBarrier(projectId, async () => {
+@@ -430,17 +430,16 @@ export async function handleIndexTool(
+          * Used after sending SIGTERM so we wait for the other process to exit
+          * and release the lock before proceeding with the destructive delete.
+          */
+-        async function waitForLockRelease(operation: string): Promise<boolean> {
++        async function waitForLockRelease(operation: string): Promise<void> {
+           const start = Date.now();
+           while (Date.now() - start < LOCK_RELEASE_TIMEOUT_MS) {
+-            if (!(await isProjectIdentityLocked(projectId, operation))) return true;
++            if (!(await isProjectIdentityLocked(projectId, operation))) return;
+             await new Promise((r) => setTimeout(r, 200));
+           }
+           logger.warn("Lock was not released within timeout after SIGTERM, checking exclusive locks before removal", {
+             projectPath: resolved,
+             operation,
+           });
+-          return false;
+         }
  
- On VS Code's 2.45M‑line codebase, SocratiCode answers architectural questions with **61% less data**, **84% fewer steps**, and **37× faster** response than a grep‑based AI agent. [Full benchmark →](#real-world-benchmark-vs-code-245m-lines-of-code-with-claude-opus-46)
+         // A native subscription may still be attaching under the watch lock.
+@@ -466,7 +465,8 @@ export async function handleIndexTool(
+           const { terminated, pid } = await terminateLockHolder(resolved, "watch", projectId);
+           if (terminated) {
+             logger.info("Sent SIGTERM to cross-process watcher before remove", { pid, projectPath: resolved });
+-            remoteWatcherStopped = await waitForLockRelease("watch");
++            remoteWatcherSignaled = true;
++            await waitForLockRelease("watch");
+           }
+         }
+ 
+@@ -519,7 +519,7 @@ export async function handleIndexTool(
+         }
+         return true;
+       }).catch((error: unknown) => {
+-        if (!stoppedWatchers.size && !remoteWatcherStopped) throw error;
++        if (!stoppedWatchers.size && !remoteWatcherSignaled) throw error;
+         throw new Error(explainRefusal(error instanceof Error ? error.message : String(error)), { cause: error });
+       });
+       if (!barrier) {
+```
+
+**File**: `tests/unit/remove-tools.test.ts` (modified, +28/-0)
+```diff
+@@ -407,6 +407,34 @@ describe("codebase_remove — stops all in-flight operations before deleting", (
+     expect(mockRemoveProjectIndex).not.toHaveBeenCalled();
+   });
+ 
++  it.each(["timeout", "inspection error"])("gives conditional restart guidance after signaling when release is unconfirmed: %s", async outcome => {
++    vi.useFakeTimers();
++    try {
++      let checks = 0;
++      mockIsProjectIdentityLocked.mockImplementation(async (_identity, operation) => {
++        if (operation !== "watch") return false;
++        if (++checks > 1 && outcome === "inspection error") throw new Error("lock inspection unavailable");
++        return true;
++      });
++      mockTerminateLockHolder.mockResolvedValueOnce({ terminated: true, pid: 9999 });
++      mockAcquireReclamationBarrier.mockImplementationOnce(async (_identity, drain) => {
++        await drain?.();
++        return null;
++      });
++      const response = handleIndexTool("codebase_remove", { projectPath: TEST_PATH }).then(
++        message => message, (error: Error) => error.message,
++      );
++      await vi.advanceTimersByTimeAsync(11_000);
++      const message = await response;
++      expect(message).toContain(outcome === "timeout" ? "Cannot remove index" : "lock inspection unavailable");
++      expect(message).toContain("If it stopped");
++      expect(message).toContain("original checkout");
++      expect(mockRemoveProjectIndex).not.toHaveBeenCalled();
++    } finally {
++      vi.useRealTimers();
++    }
++  });
++
+   it("stops the watcher before removing", async () => {
+     mockIsWatching.mockReturnValueOnce(true);
  
 ```
 
+---
+
+### Incident Patch 3: `09797716` (2026-12-06)
+**Commit Message**: Merge pull request #223 from pcherkashin/fix/well-formed-qdrant-text
+
+fix(qdrant): never send a lone UTF-16 surrogate to Qdrant
+
+**File**: `src/services/chunk-split.ts` (modified, +44/-0)
+```diff
+@@ -25,6 +25,50 @@ import { createHash } from "node:crypto";
+  */
+ export const SPLITTING_INDEX_FORMAT_VERSION = 2;
+ 
++/**
++ * Cut `text` to at most `maxChars` UTF-16 units without keeping half of a
++ * surrogate pair.
++ *
++ * A plain `substring` at a UTF-16 index can end on the high half of an astral
++ * character (most emoji). That half is a lone surrogate: JSON.stringify escapes
++ * it, and Qdrant's strict JSON parser rejects the whole request body, so the
++ * chunk can never be stored. Dropping the dangling half keeps the cut inside the
++ * cap and moves no other boundary, so ids and offsets stay as they were.
++ */
++export function truncateToCharCap(text: string, maxChars: number): string {
++  if (text.length <= maxChars) return text;
++  const last = text.charCodeAt(maxChars - 1);
++  const end = last >= 0xd800 && last <= 0xdbff ? maxChars - 1 : maxChars;
++  return text.substring(0, end);
++}
++
++/**
++ * Replace every lone UTF-16 surrogate in `text` with U+FFFD.
++ *
++ * Same result as `String.prototype.toWellFormed`, which the ES2022 lib this
++ * project compiles against does not declare. Applied at the Qdrant write
++ * boundary, it only changes strings Qdrant would reject anyway.
++ */
++export function toWellFormedText(text: string): string {
++  let out: string | null = null;
++  let from = 0;
++  for (let i = 0; i < text.length; i++) {
++    const code = text.charCodeAt(i);
++    if (code >= 0xd800 && code <= 0xdbff) {
++      const next = text.charCodeAt(i + 1);
++      if (next >= 0xdc00 && next <= 0xdfff) {
++        i++;
++        continue;
++      }
++    } else if (code < 0xdc00 || code > 0xdfff) {
++      continue;
++    }
++    out = `${out ?? ""}${text.slice(from, i)}\uFFFD`;
++    from = i + 1;
++  }
++  return out === null ? text : out + text.slice(from);
++}
++
+ /** Format a sha256 digest as a valid UUID (required by Qdrant): 8-4-4-4-12 */
+ export function uuidFromSeed(seed: string): string {
+   const hash = createHash("sha256").update(seed).digest("hex").slice(0, 32);
+```
+
+**File**: `src/services/context-artifacts.ts` (modified, +2/-1)
+```diff
+@@ -27,6 +27,7 @@ import {
+   continuationId,
+   SPLITTING_INDEX_FORMAT_VERSION,
+   splitTextToCharCap,
++  truncateToCharCap,
+ } from "./chunk-split.js";
+ import { generateEmbeddings, prepareDocumentText } from "./embeddings.js";
+ import { createIgnoreFilter, shouldIgnore } from "./ignore.js";
+@@ -414,7 +415,7 @@ export function chunkArtifactContent(
+         id,
+         content:
+           chunkContent.length > maxChunkChars
+-            ? chunkContent.substring(0, maxChunkChars)
++            ? truncateToCharCap(chunkContent, maxChunkChars)
+             : chunkContent,
+         startLine: start + 1, // 1-based
+         endLine: end,
+```
+
+**File**: `src/services/indexer.ts` (modified, +10/-2)
+```diff
+@@ -30,6 +30,8 @@ import {
+   continuationId,
+   SPLITTING_INDEX_FORMAT_VERSION,
+   splitTextToCharCap,
++  toWellFormedText,
++  truncateToCharCap,
+   uuidFromSeed,
+ } from "./chunk-split.js";
+ import { ensureDynamicLanguages, gdscriptParserAvailable, getAstGrepLang, rebuildGraph, removeGraph, shouldRebuildGraph } from "./code-graph.js";
+@@ -640,7 +642,7 @@ function splitToCharCap(
+     return chunks
+       .map((c) =>
+         c.content.length > maxChunkChars
+-          ? { ...c, content: c.content.substring(0, maxChunkChars) }
++          ? { ...c, content: truncateToCharCap(c.content, maxChunkChars) }
+           : c,
+       )
+       .filter((c) => c.content.trim().length > 0);
+@@ -763,6 +765,12 @@ function chunkByCharacters(
+  * is seeded from that byte offset. Reproducing the bytes is therefore not
+  * enough: anything but this exact loop gives such a collection different ids
+  * and different line ranges on the next incremental update.
++ *
++ * One output differs from the released loop: a boundary chosen by offset can
++ * split a surrogate pair, and the emitted content replaces each lone half with
++ * U+FFFD, as the Qdrant write does. Repair compares stored text with this
++ * content, so both must agree. Offsets, ids and line ranges still come from the
++ * raw slice; the replacement is one UTF-16 unit for one, so no length moves.
+  */
+ function chunkByCharactersLegacy(
+   filePath: string,
+@@ -799,7 +807,7 @@ function chunkByCharactersLegacy(
+       id: chunkId(relativePath, offset), // byte offset → unique ID even for 1-line files
+       filePath,
+       relativePath,
+-      content: chunkContent,
++      content: toWellFormedText(chunkContent),
+       startLine,
+       endLine,
+       language,
+```
+
+**File**: `src/services/qdrant.ts` (modified, +10/-6)
+```diff
+@@ -6,6 +6,7 @@ import path from "node:path";
+ import { QdrantClient } from "@qdrant/js-client-rest";
+ import { PENDING_CHUNK_REPAIR, QDRANT_API_KEY, QDRANT_COLLECTION_PREFIX, QDRANT_HOST, QDRANT_PORT, QDRANT_URL, resolveQdrantPort, SOCRATICODE_VERSION, STORED_ONLY_CHUNK_REPAIR } from "../constants.js";
+ import type { ArtifactIndexState, CodeGraph, FileChunk, SearchResult } from "../types.js";
++import { toWellFormedText, truncateToCharCap } from "./chunk-split.js";
+ import { getEmbeddingConfig } from "./embedding-config.js";
+ import { generateEmbeddings, generateQueryEmbedding, prepareDocumentText } from "./embeddings.js";
+ import type { GraphInputRecord } from "./graph-inputs.js";
+@@ -801,14 +802,14 @@ export async function upsertChunks(
+     vector: {
+       dense: embeddings[i],
+       bm25: {
+-        text: texts[i],
++        text: toWellFormedText(texts[i]),
+         model: "qdrant/bm25",
+       },
+     },
+     payload: {
+       filePath: chunk.filePath,
+       relativePath: chunk.relativePath,
+-      content: chunk.content,
++      content: toWellFormedText(chunk.content),
+       startLine: chunk.startLine,
+       endLine: chunk.endLine,
+       language: chunk.language,
+@@ -865,13 +866,16 @@ export async function upsertPreEmbeddedChunks(
+     vector: {
+       dense: p.vector,
+       bm25: {
+-        text: p.bm25Text.length > MAX_BM25_TEXT_CHARS
+-          ? p.bm25Text.slice(0, MAX_BM25_TEXT_CHARS)
+-          : p.bm25Text,
++        // Qdrant rejects a body holding a lone surrogate, which a UTF-16 cut
++        // anywhere upstream can leave behind; see toWellFormedText.
++        text: toWellFormedText(truncateToCharCap(p.bm25Text, MAX_BM25_TEXT_CHARS)),
+         model: "qdrant/bm25",
+       },
+     },
+-    payload: p.payload,
++    payload:
++      typeof p.payload.content === "string"
++        ? { ...p.payload, content: toWellFormedText(p.payload.content) }
++        : p.payload,
+   }));
+ 
+   let totalSkipped = 0;
+```
+
+**File**: `tests/integration/interrupted-resume-recovery.test.ts` (modified, +48/-0)
+```diff
+@@ -1343,6 +1343,54 @@ describe.skipIf(!shouldRun)("recovery from an interrupted update", () => {
+     }
+   });
+ 
++  it("prunes an obsolete format-1 chunk when a minified boundary splits a surrogate pair", async () => {
++    const project = path.join(root, "legacy-surrogate-boundary");
++    const file = "bundle.js";
++    // One long line with no boundary character: the legacy chunker cuts at the
++    // 600-char cap, between the halves of the emoji, and Qdrant stores U+FFFD.
++    const current = `${"a".repeat(599)}😀${"b".repeat(1000)}`;
++    const older = `${current}${"c".repeat(1200)}`;
++    const collection = collectionName(projectIdFromPath(project));
++    const client = getClient();
++    const points = async () => (await client.scroll(collection, {
++      filter: { must: [{ key: "relativePath", match: { value: file } }] },
++      with_payload: true, with_vector: true, limit: 100,
++    })).points;
++    try {
++      await writeFiles(project, { "keep.txt": "keep" });
++      await indexProject(project);
++      const profile = await loadProjectEffectiveProfile(collection);
++      const hashes = await loadProjectHashes(collection);
++      if (!profile || !hashes) throw new Error("Missing fixture metadata");
++      await saveProjectMetadata(collection, project, 1, 1, hashes, "completed", {
++        ...profile, indexFormatVersion: 1, maxChunkChars: 600,
++      });
++      await writeFiles(project, { [file]: older });
++      await updateProjectIndex(project);
++      const old = await points();
++      await writeFiles(project, { [file]: current });
++      await updateProjectIndex(project);
++      const stored = await points();
++      expect(stored.length).toBeGreaterThan(1);
++      const texts = stored.map(point => String(point.payload?.content));
++      expect(texts.some(text => text.endsWith("�"))).toBe(true);
++      expect(texts.some(text => text.startsWith("�"))).toBe(true);
++      const obsolete = old.find(point => !stored.some(({ id }) => id === point.id));
++      if (!obsolete?.vector) throw new Error("Expected an obsolete tail chunk");
++
++      // The obsolete revision returns beside the current points and manifest.
++      await client.upsert(collection, { wait: true, points: [{ id: obsolete.id, vector: obsolete.vector, payload: obsolete.payload }] });
++      expect(await points()).toHaveLength(stored.length + 1);
++      expect((await loadProjectHashes(collection))?.get(file)).toBe(hashContent(current));
++
++      await updateProjectIndex(project);
++      expect(await points()).toEqual(stored);
++      expect(await loadIndexingStatus(collection)).toBe("completed");
++    } finally {
++      await cleanupTestCollections(project);
++    }
++  });
++
+   it("leaves a healthy HEEx file alone when template regions share a stored point ID", async () => {
+     const project = path.join(root, "same-line-regions");
+     const file = "view.heex";
+```
+
+**File**: `tests/unit/well-formed-qdrant-text.test.ts` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++// SPDX-License-Identifier: AGPL-3.0-only
++// Copyright (C) 2026 Giancarlo Erra - Altaire Limited
++
++/**
++ * Qdrant parses request bodies as strict JSON and rejects an escaped lone
++ * surrogate ("unexpected end of hex escape"), so a chunk whose text ends in half
++ * of an emoji fails its upsert on every run, batch and per-point alike.
++ *
++ * The legacy (format 0/1) truncation cuts at a UTF-16 index, so a file whose
++ * cap falls inside an astral character produced exactly that chunk. These pin
++ * both the truncation and the write boundary.
++ */
++
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++
++/** True when `text` holds a surrogate half without its partner. */
++function hasLoneSurrogate(text: string): boolean {
++  for (let i = 0; i < text.length; i++) {
++    const code = text.charCodeAt(i);
++    if (code >= 0xd800 && code <= 0xdbff) {
++      const next = text.charCodeAt(i + 1);
++      if (next >= 0xdc00 && next <= 0xdfff) {
++        i++;
++        continue;
++      }
++      return true;
++    }
++    if (code >= 0xdc00 && code <= 0xdfff) return true;
++  }
++  return false;
++}
++
++/** Every string anywhere inside `value`. */
++function strings(value: unknown): string[] {
++  if (typeof value === "string") return [value];
++  if (Array.isArray(value)) return value.flatMap(strings);
++  if (value && typeof value === "object") return Object.values(value).flatMap(strings);
++  return [];
++}
++
++const sentBodies: unknown[] = [];
++
++vi.mock("../../src/services/logger.js", () => ({
++  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
++}));
++
++vi.mock("../../src/services/qdrant-client-compat.js", () => ({
++  ensureQdrantClientCompatibility: vi.fn(),
++}));
++
++vi.mock("@qdrant/js-client-rest", () => ({
++  QdrantClient: class {
++    async upsert(_collection: string, body: unknown) {
++      // Behave like Qdrant: a lone surrogate anywhere in the body is a 400.
++      if (strings(body).some(hasLoneSurrogate)) {
++        throw new Error("Bad Request");
++      }
++      sentBodies.push(body);
++    }
++  },
++}));
++
++beforeEach(() => {
++  sentBodies.length = 0;
++  vi.resetModules();
++});
++
++afterEach(() => {
++  vi.clearAllMocks();
++});
++
++// Ordinary prose lines (the line chunker, not the minified-file path) whose
++// 2000-unit cap lands on index 1999: "🔴" is two UTF-16 units, so a plain cut
++// keeps only its high half. The minified path cannot move its offset-derived
++// boundaries; the write-boundary guard covers it instead.
++const PROSE_LINE = `${"a".repeat(49)}\n`;
++const BEFORE_EMOJI = `${PROSE_LINE.repeat(39)}${"a".repeat(49)}`;
++const SPLIT_AT_CAP = `${BEFORE_EMOJI}🔴 tail\n${PROSE_LINE.repeat(5)}`;
++
++describe("upsertPreEmbeddedChunks", () => {
++  it("sends well-formed text when a chunk ends in half of an astral character", async () => {
++    const { upsertPreEmbeddedChunks } = await import("../../src/services/qdrant.js");
++    const broken = SPLIT_AT_CAP.substring(0, 2000);
++    expect(hasLoneSurrogate(broken)).toBe(true);
++
++    await upsertPreEmbeddedChunks("col", [
++      {
++        id: "00000000-0000-0000-0000-000000000001",
++        vector: [0.1, 0.2],
++        bm25Text: `search_document: notes.md\n${broken}`,
++        payload: { relativePath: "notes.md", content: broken },
++      },
++    ]);
++
++    expect(sentBodies).toHaveLength(1);
++    expect(strings(sentBodies[0]).some(hasLoneSurrogate)).toBe(false);
++  });
++});
++
++describe("legacy truncation", () => {
++  it("does not leave a surrogate half at the end of a truncated file chunk", async () => {
++    const { chunkFileContent } = await import("../../src/services/indexer.js");
++    const chunks = chunkFileContent("/p/notes.md", "notes.md", SPLIT_AT_CAP, {
++      maxChunkChars: 2000,
++      indexFormatVersion: 1,
++    });
++    expect(chunks.length).toBeGreaterThan(0);
++    for (const c of chunks) expect(hasLoneSurrogate(c.content)).toBe(false);
++    expect(chunks[0].content).toBe(BEFORE_EMOJI);
++  });
++
++  it("emits the stored text when a legacy minified boundary splits a surrogate pair", async () => {
++    const { chunkFileContent } = await import("../../src/services/indexer.js");
++    // One long line with no boundary character: the legacy scan splits at the cap,
++    // between the two halves of the emoji.
++    const split = `${"a".repeat(599)}😀${"b".repeat(1000)}`;
++    const ascii = `${"a".repeat(599)}xy${"b".repeat(1000)}`;
++    const options = { maxChunkChars: 600, indexFormatVersion: 1 };
++    const chunks = chunkFileContent("/p/bundle.js", "bundle.js", split, options);
++    const layout = chunkFileContent("/p/bundle.js", "bundle.js", ascii, options);
++
++    expect(chunks.length).toBeGreaterThan(1);
++    expect(chunks[0].content.endsWith("�")).toBe(true);
++    expect(chunks[1].content.startsWith("�")).toBe(true);
++    for (const c of chunks) expect(hasLoneSurrogate(c.content)).toBe(false);
++    // Same boundaries, ids and line ranges as a layout without the pair.
++    expect(chunks.map(({ i
+```
+
 #### Recent Merged Pull Requests:
+- **PR #223** (2026-12-06): fix(qdrant): never send a lone UTF-16 surrogate to Qdrant (@pcherkashin)
+- **PR #222** (2026-12-06): Fix stale chunks after incremental indexing (@giancarloerra)
 - **PR #220** (2026-11-27): fix(symbol-graph): retry Qdrant requests on EPIPE and ECONNRESET (@giancarloerra)
 - **PR #218** (2026-11-21): fix: restore CI for cargo 1.100 and for the Node 18.17 consumer install (@mgd43b)
 - **PR #217** (2026-11-22): perf(graph): publish a fresh symbol-graph generation's shards in bulk (@mgd43b)
 - **PR #215** (2026-11-04): Fix Ollama credential handling and MCP test teardown (@giancarloerra)
-- **PR #214** (2026-11-04): chore: update packages and fix Ollama proxy authentication (@giancarloerra)
-- **PR #212** (2026-11-02): fix: resolve TS/JS monorepo imports per importer and workspace exports (@giancarloerra)
 
 ---
 
@@ -1040,37 +1784,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Refresh the built-in code search comparison
+## X. qdrant): never send a lone UTF-16 surrogate to Qdrant
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/chunk-split.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3229abf`: Refresh the built-in code search comparison. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec6de9a7`: qdrant): never send a lone UTF-16 surrogate to Qdrant. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/chunk-split.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| Indexed semantic code search | — | No³ | ✅¹ | ✅ |
-| Code dependency graph | — | — | Usages² | ✅ |
-<sub>¹ VS Code Copilot can use supported GitHub and Azure DevOps repository indexes. ² Usages finds references, implementations, and definitions. ³ Recent Cursor releases use local Instant Grep for code search, and AI requests go through Cursor's backend. ⁴ Copilot external ingest uploads indexable workspace files to GitHub when enabled and permitted by policy. See [Cursor code search](https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5), [Cursor data use](https://cursor.com/data-use), [Claude Code docs](https://code.claude.com/docs/en/overview), and [VS Code Copilot workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context).</sub>
-> **🔌 Share one index across compatible assistants.** With a [team-shared SocratiCode index](docs/guides/team.md), teammates can query the same indexed code and configured context artifacts, such as API specs and database schemas, from their own MCP hosts.
+/**
+ * Cut `text` to at most `maxChars` UTF-16 units without keeping half of a
+ * surrogate pair.
+ *
+ * A plain `substring` at a UTF-16 index can end on the high half of an astral
+ * character (most emoji). That half is a lone surrogate: JSON.stringify escapes
+ * it, and Qdrant's strict JSON parser rejects the whole request body, so the
+ * chunk can never be stored. Dropping the dangling half keeps the cut inside the
+ * cap and moves no other boundary, so ids and offsets stay as they were.
+ */
+export function truncateToCharCap(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text;
+  const last = text.charCodeAt(maxChars - 1);
+  const end = last >= 0xd800 && last <= 0xdbff ? maxChars - 1 : maxChars;
+  return text.substring(0, end);
+}
+
+/**
+ * Replace every lone UTF-16 surrogate in `text` with U+FFFD.
+ *
+ * Same result as `String.prototype.toWellFormed`, which the ES2022 lib this
+ * project compiles against does not declare. Applied at the Qdrant write
+ * boundary, it only changes strings Qdrant would reject anyway.
+ */
+export function toWellFormedText(text: string): string {
+  let out: string | null = null;
+  let from = 0;
+  for (let i = 0; i < text.len
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-| Semantic search | — | ✅ | ✅¹ | ✅ |
-| Code dependency graph | — | — | ✅² | ✅ |
-<sub>¹ VS Code Copilot: remote index via GitHub / Azure DevOps; local "External Ingest" gradually rolling out. ² LSP-based Find References / Go to Definition (Usages tool), not a full dependency graph. ³ Cursor: embeddings processed on Cursor servers (encrypted in transit and at rest). ⁴ VS Code Copilot: remote index hosted on GitHub / Azure DevOps. Sources: [Cursor docs](https://docs.cursor.com/context/codebase-indexing), [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview), [VS Code Copilot docs](https://code.visualstudio.com/docs/copilot/chat/codebase-context).</sub>
-> **🔌 The context lives with your codebase, not with the assistant.** Built-in indexes (Cursor's, Copilot's) are tied to that one tool — switch assistants and you start from scratch. SocratiCode is independent: index once, then plug it into Claude Code, Cursor, Copilot, Windsurf, your own private model, or all of them at once. They share the same understanding of your code.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3229abf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec6de9a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

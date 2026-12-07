@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T10:14:14.512Z",
+  "last_updated": "2026-12-07T10:34:32.746Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3756,14 +3756,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-giancarloerra-socraticode",
-      "content_hash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
-      "verified_at": "2026-12-04T05:45:19.108Z",
+      "content_hash": "7a3ffbe9deae78f311f04a99d500d7fec0bdd8a2cc102c7ac8393c90a211f17b",
+      "verified_at": "2026-12-07T10:34:32.745Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:45:19.108Z"
+      "last_updated": "2026-12-07T10:34:32.745Z"
     },
     "jaredpalmer/formik": {
       "repository": "jaredpalmer/formik",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "4fa33f38522d88e3db27704d65791e7d631ed4f181a74fcb1dd8a8cfd38226e4",
-      "verified_at": "2026-12-06T00:24:57.627Z",
+      "content_hash": "114857328dcb587f93de56d5ae3be28579cefe3d9f002319766392047d571754",
+      "verified_at": "2026-12-07T10:34:21.124Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:24:57.627Z"
+      "last_updated": "2026-12-07T10:34:21.124Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",

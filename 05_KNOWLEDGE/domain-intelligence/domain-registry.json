@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T10:14:22.276Z",
+  "last_updated": "2026-12-07T10:34:40.152Z",
   "total_records": 3561,
   "domains": {
     "A": {
@@ -17906,8 +17906,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "abd69951ed2b91736a73f7da7e1a8c0cdc25adbbc0e3030bb2484b6562215a4d",
-      "created_at": "2026-12-06T00:24:58.147Z"
+      "content_hash": "9d3eaa7c56a6e06c5f8992ed01d328e94189f684bbf4c3a8be1956380a34cdea",
+      "created_at": "2026-12-07T10:34:21.680Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -17915,8 +17915,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "ef7ee238c2f785540ab09737c29564ec81a77000428faedf08392a86279449d6",
-      "created_at": "2026-12-06T00:25:08.890Z"
+      "content_hash": "e0b144ab488c8aaab3df5041f4926b9da718cde4b8dcf437b50a4d4613b4e559",
+      "created_at": "2026-12-07T10:34:37.470Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -34691,8 +34691,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "11673538f7922ed3c31a0d20c1faaf0ffdfedd5fc3eb9e05076b0d41bd5e1def",
-      "created_at": "2026-12-07T10:14:22.276Z"
+      "content_hash": "d2ef17ec04aee51fbe85ced7bc1c0496ada298cc5b3fbd1f094cfb1ed95825bb",
+      "created_at": "2026-12-07T10:34:40.152Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -40344,8 +40344,8 @@
       "title": "Technical Construction Intelligence: giancarloerra/SocratiCode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-technical-construction-intelligence-giancarloerra-socr.md",
       "repository": "giancarloerra/SocratiCode",
-      "content_hash": "9cb4f8587c33948aa061e73dbdc8b02fb42317df5221873e0af2262f985864c6",
-      "created_at": "2026-12-04T05:45:19.639Z"
+      "content_hash": "aa7f3087923d617d5d62652de0b46e13ab32048dd7cdf56cfa3c04e28aac11f5",
+      "created_at": "2026-12-07T10:34:33.304Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv",
@@ -40353,8 +40353,8 @@
       "title": "Technical Construction Intelligence: giancarloerra-socraticode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-learnings-technical-construction-intelligence-giancarl.md",
       "repository": "giancarloerra-socraticode-learnings",
-      "content_hash": "5bfed1f5d14c23f76f4691ab6fc69f984ba9ef615885becff1d24e73986d418e",
-      "created_at": "2026-12-04T05:45:25.308Z"
+      "content_hash": "5520f69b5d42298e0ce2c4cf32bd1dd917cf18e6321d52e4c398ae6872baa29b",
+      "created_at": "2026-12-07T10:34:38.609Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants",

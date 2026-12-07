@@ -2413,10 +2413,10 @@
     "repository": "giancarloerra/SocratiCode",
     "platform": "github",
     "sourceUrl": "https://github.com/giancarloerra/SocratiCode",
-    "sourceVersion": "9809e8de",
+    "sourceVersion": "09797716",
     "license": "AGPL-3.0",
-    "contentHash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
-    "lastHarvestedAt": "2026-12-04T05:45:19.100Z",
+    "contentHash": "7a3ffbe9deae78f311f04a99d500d7fec0bdd8a2cc102c7ac8393c90a211f17b",
+    "lastHarvestedAt": "2026-12-07T10:34:32.736Z",
     "learningId": "learn-github-giancarloerra-socraticode"
   },
   "jaredpalmer-formik": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "7c643f45",
+    "sourceVersion": "7b60a6b3",
     "license": "NOASSERTION",
-    "contentHash": "4fa33f38522d88e3db27704d65791e7d631ed4f181a74fcb1dd8a8cfd38226e4",
-    "lastHarvestedAt": "2026-12-06T00:24:57.620Z",
+    "contentHash": "114857328dcb587f93de56d5ae3be28579cefe3d9f002319766392047d571754",
+    "lastHarvestedAt": "2026-12-07T10:34:21.115Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

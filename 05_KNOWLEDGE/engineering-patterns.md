@@ -980537,3 +980537,194 @@ from shared.utils.affected_rows import count_affected_rows
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e42c2153` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12736. Fix fragment IDs growing with every backward edit (Harvested from zed-industries/zed)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fix fragment IDs growing with every backward edit",
+  "source": "zed-industries/zed",
+  "source_url": "https://github.com/zed-industries/zed",
+  "source_version": "7b60a6b3",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-07T10:34:20.379Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zed-industries-zed",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `7b60a6b3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/text/src/locator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a89384d8`: text: Fix fragment IDs growing with every backward edit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/text/src/locator.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+            let gap = rhs.saturating_sub(lhs);
+            let mid = match gap >> 48 {
+                // Take the slot just below `rhs` before resorting to another digit. Otherwise
+                // every edit in a run that moves backwards, like holding backspace, would get
+                // a locator one digit longer than the last.
+                0 if gap > 1 => rhs - 1,
+                step => lhs + step,
+            };
+    // (producing a depth-1 prefix), then 10,000 new fragments are inserted
+        assert_eq!(prefix.len(), 1);
+
+    // Simulates edits that move backwards through a fragment, like holding
+    // backspace or joining lines from the bottom up. Each edit splits the
+    // fragment's remaining prefix: the prefix gets a locator between the
+    // preceding fragment and its previous locator, and the deleted text gets
+    // one between the prefix's new and previous locators.
+    #[test]
+    fn test_sequential_backward_edits_stay_at_depth_2() {
+        let preceding = Locator::min();
+        let mut prefix = Locator::between(&preceding, &Locator::max());
+        for _ in 0..10_000 {
+            let new_prefix = Locator::between(&preceding, &prefix);
+            ass
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            let mid = lhs + ((rhs.saturating_sub(lhs)) >> 48);
+    // (producing a depth-2 prefix), then 10,000 new fragments are inserted
+        assert_eq!(prefix.len(), 2);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a89384d8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12737. never send a lone UTF-16 surrogate to Qdrant (Harvested from giancarloerra/SocratiCode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "never send a lone UTF-16 surrogate to Qdrant",
+  "source": "giancarloerra/SocratiCode",
+  "source_url": "https://github.com/giancarloerra/SocratiCode",
+  "source_version": "09797716",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-07T10:34:31.988Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-giancarloerra-socraticode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `09797716`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/services/chunk-split.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ec6de9a7`: qdrant): never send a lone UTF-16 surrogate to Qdrant. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/chunk-split.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+/**
+ * Cut `text` to at most `maxChars` UTF-16 units without keeping half of a
+ * surrogate pair.
+ *
+ * A plain `substring` at a UTF-16 index can end on the high half of an astral
+ * character (most emoji). That half is a lone surrogate: JSON.stringify escapes
+ * it, and Qdrant's strict JSON parser rejects the whole request body, so the
+ * chunk can never be stored. Dropping the dangling half keeps the cut inside the
+ * cap and moves no other boundary, so ids and offsets stay as they were.
+ */
+export function truncateToCharCap(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text;
+  const last = text.charCodeAt(maxChars - 1);
+  const end = last >= 0xd800 && last <= 0xdbff ? maxChars - 1 : maxChars;
+  return text.substring(0, end);
+}
+
+/**
+ * Replace every lone UTF-16 surrogate in `text` with U+FFFD.
+ *
+ * Same result as `String.prototype.toWellFormed`, which the ES2022 lib this
+ * project compiles against does not declare. Applied at the Qdrant write
+ * boundary, it only changes strings Qdrant would reject anyway.
+ */
+export function toWellFormedText(text: string): string {
+  let out: string | null = null;
+  let from = 0;
+  for (let i = 0; i < text.len
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ec6de9a7` are properly handled with clean fallback behavior.

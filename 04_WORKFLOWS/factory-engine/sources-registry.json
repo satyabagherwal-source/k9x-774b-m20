@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T09:09:43.210Z",
+    "lastChecked": "2026-12-07T10:34:30.138Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T09:09:43.210Z"
+    "lastVerified": "2026-12-07T10:34:30.138Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T10:14:18.063Z",
-    "lastVerified": "2026-12-07T10:14:18.063Z",
+    "lastChecked": "2026-12-07T10:34:36.316Z",
+    "lastVerified": "2026-12-07T10:34:36.316Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -757,8 +757,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T03:35:14.751Z",
-    "lastVerified": "2026-12-07T03:35:14.751Z",
+    "lastChecked": "2026-12-07T10:34:25.127Z",
+    "lastVerified": "2026-12-07T10:34:25.127Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2803,22 +2803,21 @@
     "revisionIdentifier": "2e556991"
   },
   "giancarloerra-socraticode": {
-    "name": "SocratiCode",
+    "name": "giancarloerra/SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-06T06:10:35.495Z",
-    "lastVerified": "2026-12-06T06:10:35.495Z",
+    "lastChecked": "2026-12-07T10:34:31.231Z",
+    "lastVerified": "2026-12-07T10:34:31.231Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-giancarloerra-socraticode",
-    "contentHash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
+    "contentHash": "7a3ffbe9deae78f311f04a99d500d7fec0bdd8a2cc102c7ac8393c90a211f17b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "9809e8de"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -6063,8 +6062,8 @@
     "officialUrl": "https://github.com/Checkmarx/kics",
     "sourceType": "github",
     "technology": "Open Policy Agent",
-    "lastChecked": "2026-12-06T07:49:02.976Z",
-    "lastVerified": "2026-12-06T07:49:02.976Z",
+    "lastChecked": "2026-12-07T10:34:22.834Z",
+    "lastVerified": "2026-12-07T10:34:22.834Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-checkmarx-kics",
@@ -7750,9 +7749,9 @@
   "kosi-libs-kodein": {
     "name": "Kodein",
     "officialUrl": "https://github.com/kosi-libs/Kodein",
-    "lastChecked": "2026-12-04T16:28:31.260Z",
+    "lastChecked": "2026-12-07T10:34:20.124Z",
     "revisionIdentifier": "8ef0da27",
-    "lastVerified": "2026-12-04T16:28:31.260Z"
+    "lastVerified": "2026-12-07T10:34:20.124Z"
   },
   "vcaesar-riot": {
     "name": "riot",
@@ -8490,14 +8489,14 @@
     "officialUrl": "https://github.com/zed-industries/zed",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T00:24:56.346Z",
-    "lastVerified": "2026-12-06T00:24:56.346Z",
+    "lastChecked": "2026-12-07T10:34:19.523Z",
+    "lastVerified": "2026-12-07T10:34:19.523Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "4fa33f38522d88e3db27704d65791e7d631ed4f181a74fcb1dd8a8cfd38226e4",
+    "contentHash": "114857328dcb587f93de56d5ae3be28579cefe3d9f002319766392047d571754",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11126,9 +11125,9 @@
   "wooorm-parse-entities": {
     "name": "parse-entities",
     "officialUrl": "https://github.com/wooorm/parse-entities",
-    "lastChecked": "2026-12-03T04:15:23.687Z",
+    "lastChecked": "2026-12-07T10:34:17.625Z",
     "revisionIdentifier": "07f0abed",
-    "lastVerified": "2026-12-03T04:15:23.687Z"
+    "lastVerified": "2026-12-07T10:34:17.625Z"
   },
   "nalexn-viewinspector": {
     "name": "ViewInspector",
