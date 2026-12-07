@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T02:41:13.347Z",
+  "last_updated": "2026-12-07T02:51:40.404Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-05MX",
+      "id": "CD-C49F",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-05MX-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C49F-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-YQNW",
+      "id": "CD-C5AM",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YQNW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C5AM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -114105,11 +114105,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-JO53",
+      "id": "CD-C6IB",
       "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JO53-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C6IB-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -116537,6 +116537,33 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B0D9C4-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-B43316",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B43316-bump-version-number.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-FD5B3A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FD5B3A-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-2E7489",
+      "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2E7489-tooltips-fix-exception-when-a-hovered-ch.md",
       "staged_date": "2026-12-07"
     }
   ]
