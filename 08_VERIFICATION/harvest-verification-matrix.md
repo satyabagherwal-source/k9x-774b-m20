@@ -16884,3 +16884,5 @@
 | `CYCLE-20261207-96OD` | `2026-12-07T14:29:11.053Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12769` | Yes (`7c9e96dd...`) |
 | `CYCLE-20261207-9C0H` | `2026-12-07T14:29:17.969Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12770` | Yes (`4e4c5af8...`) |
 | `CYCLE-20261207-9D4X` | `2026-12-07T14:29:19.425Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12771` | Yes (`77dcf5fe...`) |
+| `CYCLE-20261207-MU9B` | `2026-12-07T14:39:48.143Z` | `miso-belica/jusText` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12772` | Yes (`e7206fb3...`) |
+| `CYCLE-20261207-N0DF` | `2026-12-07T14:39:56.067Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12773` | Yes (`3bbb16b5...`) |

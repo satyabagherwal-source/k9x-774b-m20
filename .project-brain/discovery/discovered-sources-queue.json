@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T14:29:29.480Z",
+  "updated_at": "2026-12-07T14:40:02.118Z",
   "stats": {
-    "total_discovered": 15374,
-    "approved_pending_harvest": 14614,
+    "total_discovered": 15383,
+    "approved_pending_harvest": 14623,
     "harvested_count": 0,
     "rejected_count": 760,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14611,
+      "COMMUNITY_AND_EXPERT": 14620,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -332938,6 +332938,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
         "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-A8B856C68DE9": {
+      "id": "SRC-A8B856C68DE9",
+      "url": "https://github.com/miso-belica/jusText/pull/84",
+      "title": "https://github.com/miso-belica/jusText/pull/84",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:00.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-334BD3943014": {
+      "id": "SRC-334BD3943014",
+      "url": "https://github.com/miso-belica/jusText/pull/87",
+      "title": "https://github.com/miso-belica/jusText/pull/87",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:00.152Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-A6A54E7F8894": {
+      "id": "SRC-A6A54E7F8894",
+      "url": "https://github.com/gokrazy/breakglass/compare/dde5ec3a2b06...6cf2a08c8727",
+      "title": "https://github.com/gokrazy/breakglass/compare/dde5ec3a2b06...6cf2a08c8727",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:01.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-7BE1159F0558": {
+      "id": "SRC-7BE1159F0558",
+      "url": "https://github.com/gokrazy/firmware/compare/fe094a467208...3eaf0652d10a",
+      "title": "https://github.com/gokrazy/firmware/compare/fe094a467208...3eaf0652d10a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:01.547Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-3B9EE8AEE606": {
+      "id": "SRC-3B9EE8AEE606",
+      "url": "https://github.com/gokrazy/gokrazy/compare/a7049fa5ff69...ba7da99298fe",
+      "title": "https://github.com/gokrazy/gokrazy/compare/a7049fa5ff69...ba7da99298fe",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:01.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-045527A10F0F": {
+      "id": "SRC-045527A10F0F",
+      "url": "https://github.com/gokrazy/kernel.amd64/compare/b070e9db2522...1f895a66a2af",
+      "title": "https://github.com/gokrazy/kernel.amd64/compare/b070e9db2522...1f895a66a2af",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:01.767Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-7EDC7D3AD94C": {
+      "id": "SRC-7EDC7D3AD94C",
+      "url": "https://github.com/gokrazy/kernel.arm64/compare/b85bb6b92057...8916e5793656",
+      "title": "https://github.com/gokrazy/kernel.arm64/compare/b85bb6b92057...8916e5793656",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:01.894Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-CE34F0B17FD3": {
+      "id": "SRC-CE34F0B17FD3",
+      "url": "https://github.com/gokrazy/kernel.rpi/compare/306cb2ad08ed...9a48c0a724ab",
+      "title": "https://github.com/gokrazy/kernel.rpi/compare/306cb2ad08ed...9a48c0a724ab",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:02.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-FC20B89367CD": {
+      "id": "SRC-FC20B89367CD",
+      "url": "https://github.com/gokrazy/rpi-eeprom/compare/fb3324aa4fc1...2ad72c875d66",
+      "title": "https://github.com/gokrazy/rpi-eeprom/compare/fb3324aa4fc1...2ad72c875d66",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:40:02.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

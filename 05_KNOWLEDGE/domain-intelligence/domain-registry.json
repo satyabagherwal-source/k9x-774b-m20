@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T14:29:30.084Z",
+  "last_updated": "2026-12-07T14:40:04.801Z",
   "total_records": 3571,
   "domains": {
     "A": {
@@ -19221,8 +19221,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e049f0f22e0f640ab0927986165c3647b730cd71a1764ad3d17edb658752ba56",
-      "created_at": "2026-12-07T13:08:52.583Z"
+      "content_hash": "4d9f83f59914b106c8a395948d518cad96c8cc9453a84550592e77a01b6c8439",
+      "created_at": "2026-12-07T14:40:04.801Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -33213,8 +33213,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "49b24383e82eeea2fb194776d2b348b5f0010c8d34bba5121a2a8e62b68384f3",
-      "created_at": "2026-12-07T07:15:25.680Z"
+      "content_hash": "d64ffcca075d56885e5dd09167e83430622bb39f704db8a5b8cb16024f59e89e",
+      "created_at": "2026-12-07T14:39:56.621Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33264,8 +33264,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "526b23b781534018626f0ca4eb90bf95e850fd3091257e1b17f5024a84700a5c",
-      "created_at": "2026-12-07T07:15:34.189Z"
+      "content_hash": "3e3994fc4639ad8e89ebbfd839007f6b41b841b9b9a87c3616111dffec741859",
+      "created_at": "2026-12-07T14:40:02.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",
@@ -44359,8 +44359,8 @@
       "title": "Technical Construction Intelligence: miso-belica/jusText Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-technical-construction-intelligence-miso-belica-justext-core.md",
       "repository": "miso-belica/jusText",
-      "content_hash": "128b3a66a6a71866c86f66cf77cc172ce27bf3cbc075ac2785e99cedb5ed7844",
-      "created_at": "2026-12-03T07:16:07.184Z"
+      "content_hash": "2edb0b69db1ff04b51b477c5bf526661190538cff359bf322e5d631c21d758d7",
+      "created_at": "2026-12-07T14:39:48.709Z"
     },
     "domain_intelligence-technical-construction-intelligence-miso-belica-justext-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-miso-belica-justext-learnings-core-invariant",
@@ -44368,8 +44368,8 @@
       "title": "Technical Construction Intelligence: miso-belica-justext-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-learnings-technical-construction-intelligence-miso-belica-ju.md",
       "repository": "miso-belica-justext-learnings",
-      "content_hash": "03c8b3d4bc2da454415291d21854f83b67960516f75f3b57fc660fbd9216fd43",
-      "created_at": "2026-12-03T07:16:21.576Z"
+      "content_hash": "00ce287399041b058fc14b21b655076d062516eaeac980dc0f72e1eea1ff8156",
+      "created_at": "2026-12-07T14:40:00.788Z"
     },
     "domain_intelligence-architecture-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-medialab-xan-core-invariants",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T14:29:30.309Z",
+  "last_updated": "2026-12-07T14:40:04.801Z",
   "total_verified_learnings": 9251,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31963,
+  "total_items": 31967,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "dcbe4b84",
-      "content_hash": "752fa10fbd066cfa811dea5a88cbeb3107c94d4a225e92ca5f1f393bdc1158a1",
+      "source_version": "55a858e2",
+      "content_hash": "f01a43f5f27b8b7c0dedfb07b4ce26d7cc893b35b3323c7ab95d92886a237904",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:15:26.013Z"
+      "persisted_at": "2026-12-07T14:39:56.863Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226891,8 +226891,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "80ca8a71",
-      "content_hash": "173912faadbc3b4dae0ff3d49191e9c883cfcf37544528eac6f3248a47da5956",
+      "source_version": "55a858e2",
+      "content_hash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227200,6 +227200,11 @@
           "number": 12685,
           "title": "go.mod: bump github.com/safchain/ethtool",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12773,
+          "title": "go.mod: bump 7 modules",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227207,7 +227212,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T01:41:22.504Z",
+      "verified_at": "2026-12-07T14:39:55.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227310,9 +227315,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "e39c03452c1bb7216ccf870f3bb93828c44e206fc32670181c385c7c397d9c6e",
+      "content_hash": "824790935d268b0937cfc0efc2f8db30e24d812d10e04c4765eaf37416c525ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:15:34.503Z"
+      "persisted_at": "2026-12-07T14:40:02.959Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -244449,9 +244454,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e049f0f22e0f640ab0927986165c3647b730cd71a1764ad3d17edb658752ba56",
+      "content_hash": "4d9f83f59914b106c8a395948d518cad96c8cc9453a84550592e77a01b6c8439",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:08:52.583Z"
+      "persisted_at": "2026-12-07T14:40:04.801Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -304657,10 +304662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "dcbe4b84",
-      "content_hash": "49b24383e82eeea2fb194776d2b348b5f0010c8d34bba5121a2a8e62b68384f3",
+      "source_version": "55a858e2",
+      "content_hash": "d64ffcca075d56885e5dd09167e83430622bb39f704db8a5b8cb16024f59e89e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:15:25.680Z"
+      "persisted_at": "2026-12-07T14:39:56.621Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -304696,9 +304701,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "526b23b781534018626f0ca4eb90bf95e850fd3091257e1b17f5024a84700a5c",
+      "content_hash": "3e3994fc4639ad8e89ebbfd839007f6b41b841b9b9a87c3616111dffec741859",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:15:34.189Z"
+      "persisted_at": "2026-12-07T14:40:02.704Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -352237,8 +352242,8 @@
       "slug": "miso-belica-justext",
       "platform": "github",
       "source_url": "https://github.com/miso-belica/justext",
-      "source_version": "b0444fbc",
-      "content_hash": "4aabbb1fb994f75ca15d6335f8082bd55e7e981a8934ae99a27932959c9e727b",
+      "source_version": "541ce3b4",
+      "content_hash": "e7206fb3de05717a2d9edd1bacaf1e73890d170b864c03807f51d6054e30977f",
       "dossier_path": "07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
       "promoted_rules": [
@@ -352251,6 +352256,11 @@
           "number": 11934,
           "title": "Build, test, lint and release with uv and ruff",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12772,
+          "title": "Lint with ruff's defaults + extra security and robustness rules",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -352258,7 +352268,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:16:06.211Z",
+      "verified_at": "2026-12-07T14:39:47.836Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352286,10 +352296,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-technical-construction-intelligence-miso-belica-justext-core.md",
       "title": "Technical Construction Intelligence: miso-belica/jusText Core Invariants",
       "repository": "miso-belica/jusText",
-      "source_version": "b0444fbc",
-      "content_hash": "128b3a66a6a71866c86f66cf77cc172ce27bf3cbc075ac2785e99cedb5ed7844",
+      "source_version": "541ce3b4",
+      "content_hash": "2edb0b69db1ff04b51b477c5bf526661190538cff359bf322e5d631c21d758d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:16:07.184Z"
+      "persisted_at": "2026-12-07T14:39:48.709Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext",
@@ -352298,10 +352308,10 @@
       "relative_path": "08_VERIFICATION/miso-belica-justext-verification-protocol-empirical-defect-shield-for-miso-belic.md",
       "title": "Verification Protocol: Empirical Defect Shield for miso-belica/jusText",
       "repository": "miso-belica/jusText",
-      "source_version": "b0444fbc",
-      "content_hash": "66ff80d0d009d19279aa51d5c042f8919084822b05cd252817a4f19294461873",
+      "source_version": "541ce3b4",
+      "content_hash": "28a0a7d12d9650b0a0c63ed9a669a4ceb39b621cff0eccc7285985483e9f9571",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:16:07.445Z"
+      "persisted_at": "2026-12-07T14:39:48.949Z"
     },
     "rule-10369": {
       "learning_id": "rule-10369",
@@ -352349,9 +352359,9 @@
       "title": "Technical Construction Intelligence: miso-belica-justext-learnings Core Invariants",
       "repository": "miso-belica-justext-learnings",
       "source_version": "HEAD",
-      "content_hash": "03c8b3d4bc2da454415291d21854f83b67960516f75f3b57fc660fbd9216fd43",
+      "content_hash": "00ce287399041b058fc14b21b655076d062516eaeac980dc0f72e1eea1ff8156",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:16:21.576Z"
+      "persisted_at": "2026-12-07T14:40:00.788Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext-learnings",
@@ -352361,9 +352371,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for miso-belica-justext-learnings",
       "repository": "miso-belica-justext-learnings",
       "source_version": "HEAD",
-      "content_hash": "52e9aff8e4f874e077881f4896b6af345e3ae7d95be5d4acfda84ffb3f967574",
+      "content_hash": "3e7f482ce6f5a66b6de9f4be05d402a048fd39fcef486579df6828f8471ac2de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:16:21.831Z"
+      "persisted_at": "2026-12-07T14:40:01.026Z"
     },
     "candidate_directive-build-sync-main-to-0-2-165-after-release": {
       "item_id": "candidate_directive-build-sync-main-to-0-2-165-after-release",
@@ -444293,6 +444303,58 @@
       "content_hash": "d469de0416d44a8f199eaa685efedc7992429af5732dee361c32ecb6e403f745",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T14:29:27.303Z"
+    },
+    "rule-12772": {
+      "learning_id": "rule-12772",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12772,
+      "title": "Lint with ruff's defaults + extra security and robustness rules",
+      "source_url": "https://github.com/miso-belica/justext",
+      "source_version": "541ce3b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T14:39:47.836Z"
+    },
+    "candidate_directive-lint-with-ruff-s-defaults-extra-security-and-robustness-rules": {
+      "item_id": "candidate_directive-lint-with-ruff-s-defaults-extra-security-and-robustness-rules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N3T1-lint-with-ruff-s-defaults-extra-security-and-robustness-rules.md",
+      "title": "Lint with ruff's defaults + extra security and robustness rules",
+      "repository": "miso-belica-justext-learnings",
+      "source_version": "HEAD",
+      "content_hash": "280cc87915f229c5efe8b62a0bb411c5bdbcb962c58763194b13796e34017bf8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T14:40:00.518Z"
+    },
+    "rule-12773": {
+      "learning_id": "rule-12773",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12773,
+      "title": "go.mod: bump 7 modules",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "55a858e2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T14:39:55.763Z"
+    },
+    "candidate_directive-go-mod-bump-7-modules": {
+      "item_id": "candidate_directive-go-mod-bump-7-modules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N5AP-go-mod-bump-7-modules.md",
+      "title": "go.mod: bump 7 modules",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cec5eec63403ce42a9a92e78763acb165f95d02a50b5331dd59506d871f8010e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T14:40:02.450Z"
     }
   },
   "ai-builder-brain": {

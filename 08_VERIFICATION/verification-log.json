@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-BQF6",
-    "timestamp": "2026-12-05T07:55:54.882Z",
-    "repository": "nvidia/Nemotron-3-Diarization",
-    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-    "contentHash": "5ee51e9bf19c620e99b37923f800d1f37398f706e824cc3f1b5ea62fce164ac9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-C1DB",
-    "timestamp": "2026-12-05T07:56:09.071Z",
-    "repository": "pingcap/autoflow",
-    "learningId": "learn-github-pingcap-autoflow",
-    "contentHash": "0b659a56d402ace2f6bb1a054a69baa5a18f476c6cb63bf981c46bc43fd516e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-V2NJ",
     "timestamp": "2026-12-05T08:10:57.199Z",
     "repository": "Lightricks/LTX-2.5",
@@ -7490,6 +7460,36 @@
     "repository": "trufflesecurity/trufflehog",
     "learningId": "learn-github-trufflesecurity-trufflehog",
     "contentHash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-MU9B",
+    "timestamp": "2026-12-07T14:39:48.143Z",
+    "repository": "miso-belica/jusText",
+    "learningId": "learn-github-miso-belica-justext",
+    "contentHash": "e7206fb3de05717a2d9edd1bacaf1e73890d170b864c03807f51d6054e30977f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-N0DF",
+    "timestamp": "2026-12-07T14:39:56.067Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T14:29:19.438Z",
+  "last_updated": "2026-12-07T14:39:56.081Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "532f15a3ef3db33122cfdb9ab0ab18837f82d822c29350a462a90ac8caf0d8f2",
-      "verified_at": "2026-12-07T07:15:25.031Z",
+      "content_hash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
+      "verified_at": "2026-12-07T14:39:56.080Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:15:25.031Z"
+      "last_updated": "2026-12-07T14:39:56.080Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -14886,14 +14886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-miso-belica-justext",
-      "content_hash": "4aabbb1fb994f75ca15d6335f8082bd55e7e981a8934ae99a27932959c9e727b",
-      "verified_at": "2026-12-03T07:16:06.604Z",
+      "content_hash": "e7206fb3de05717a2d9edd1bacaf1e73890d170b864c03807f51d6054e30977f",
+      "verified_at": "2026-12-07T14:39:48.157Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:16:06.604Z"
+      "last_updated": "2026-12-07T14:39:48.157Z"
     },
     "heckj/swiftui-notes": {
       "repository": "heckj/swiftui-notes",

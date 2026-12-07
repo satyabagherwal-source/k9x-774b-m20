@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T14:29:19.435Z",
-  "total_cycles_completed": 15957,
-  "total_learnings_persisted": 15957,
-  "total_rules_promoted": 13825,
+  "last_updated": "2026-12-07T14:39:56.078Z",
+  "total_cycles_completed": 15959,
+  "total_learnings_persisted": 15959,
+  "total_rules_promoted": 13827,
   "history": [
-    {
-      "timestamp": "2026-12-06T08:10:47.545Z",
-      "repository": "laurent22/joplin",
-      "learningId": "learn-github-laurent22-joplin",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T08:10:59.984Z",
-      "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T08:23:53.329Z",
       "repository": "expo/expo",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T14:29:19.435Z",
       "repository": "trufflesecurity/trufflehog",
       "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:39:48.154Z",
+      "repository": "miso-belica/jusText",
+      "learningId": "learn-github-miso-belica-justext",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:39:56.078Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

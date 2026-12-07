@@ -16917,3 +16917,5 @@ Every entry in this ledger must capture:
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `b5ba364b` | Multi-dimensional audit evidence | 2026-12-07T14:29:11.058Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `de68359f` | Multi-dimensional audit evidence | 2026-12-07T14:29:17.976Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `bc2dac4e` | Multi-dimensional audit evidence | 2026-12-07T14:29:19.429Z |
+| `learn-github-miso-belica-justext` | `https://github.com/miso-belica/justext` | `541ce3b4` | Multi-dimensional audit evidence | 2026-12-07T14:39:48.148Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `55a858e2` | Multi-dimensional audit evidence | 2026-12-07T14:39:56.072Z |

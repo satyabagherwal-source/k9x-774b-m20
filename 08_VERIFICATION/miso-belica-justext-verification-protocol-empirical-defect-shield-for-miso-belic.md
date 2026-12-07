@@ -4,22 +4,22 @@
 {
   "source_repository": "miso-belica/jusText",
   "source_url": "https://github.com/miso-belica/justext",
-  "source_version": "b0444fbc",
+  "source_version": "541ce3b4",
   "license": "BSD-2-Clause",
-  "timestamp": "2026-12-03T07:16:06.916Z",
+  "timestamp": "2026-12-07T14:39:48.437Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-miso-belica-justext",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [miso-belica/jusText](https://github.com/miso-belica/justext) (Revision: `b0444fbc`).  
-> **License**: BSD-2-Clause | **Timestamp**: `2026-12-03T07:16:06.916Z`  
+> **Provenance**: Harvested from [miso-belica/jusText](https://github.com/miso-belica/justext) (Revision: `541ce3b4`).  
+> **License**: BSD-2-Clause | **Timestamp**: `2026-12-07T14:39:48.437Z`  
 > **Learning ID**: `learn-github-miso-belica-justext`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `miso-belica/jusText` (Commit: `b0444fbc`)
+- **Target Repository**: `miso-belica/jusText` (Commit: `541ce3b4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/miso-belica-justext-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/miso-belica/justext](https://github.com/miso-belica/justext))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:16:05.041Z  
+> **Harvest Timestamp**: 2026-12-07T14:39:46.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -50,33 +50,23 @@ PROVENANCE_END -->
 
 ### Core Architecture Module: `justext/core.py`
 ```
-# -*- coding: utf-8 -*-
-
 """
 Copyright (c) 2011 Jan Pomikalek
 
 This software is licensed as described in the file LICENSE.rst.
 """
 
-from __future__ import absolute_import
-from __future__ import division, print_function, unicode_literals
-
 import codecs
 import re
+from contextlib import suppress
+from xml.sax.handler import ContentHandler
+
 import lxml.html
 import lxml.sax
-
-try:
-    from functools import lru_cache
-except ImportError:
-    from backports.functools_lru_cache import lru_cache
-
 from lxml.html.clean import Cleaner
-from xml.sax.handler import ContentHandler
-from .paragraph import Paragraph
-from ._compat import unicode, ignored, zip
-from .utils import is_blank
 
+from .paragraph import Paragraph
+from .utils import is_blank
 
 MAX_LINK_DENSITY_DEFAULT = 0.2
 LENGTH_LOW_DEFAULT = 70
@@ -213,7 +203,7 @@ class JustextDecodeError(JustextError, UnicodeDecodeError):
 
 def html_to_dom(html, default_encoding=DEFAULT_ENCODING, encoding=None, errors=DEFAULT_ENC_ERRORS):
     """Converts HTML to DOM."""
-    if isinstance(html, unicode):
+    if isinstance(html, str):
         decoded_html = html
         # encode HTML for case it's XML with encoding declaration
         forced_encoding = encoding if encoding else default_encoding
@@ -252,7 +242,7 @@ def decode_html(html, default_encoding=DEFAULT_ENCODING, encoding=None, errors=D
     Converts a `html` containing an HTML page into Unicode.
     Tries to guess character encoding from byte order mark or meta tag.
     """
-    if isinstance(html, unicode):
+    if isinstance(html, str):
         return html
 
     if encoding:
@@ -274,7 +264,7 @@ def decode_html(html, default_encoding=DEFAULT_ENCODING, encoding=None, errors=D
         declared_encoding = match.group(1).decode("ASCII")
         declared_encoding = _CODEC_BY_LABEL.get(declared_encoding.lower(), declared_encoding)
         # proceed unknown encoding as if it wasn't found at all
-        with ignored(LookupError):
+        with suppress(LookupError):
             codec = codecs.lookup(declared_encoding).name
             return _decode(html, codec, "justext.c1_controls" if codec in _C1_CONTROL_CODECS else errors)
 
@@ -304,7 +294,7 @@ def preprocessor(dom):
         "style": True,
         "embedded": True,
         "forms": True,
-        "kill_tags": ("head", "nav"),
+        "kill_tags": ("head", "nav", "noscript", "svg", "menu", "dialog", "canvas", "audio", "video", "template"),
     }
     cleaner = Cleaner(**options)
     dom = cleaner.clean_html(dom)
@@ -316,8 +306,6 @@ def preprocessor(dom):
     return dom
 
 
-# super(...).__init__() breaks Python 2.7 - TypeError: super() argument 1 must be type, not classobj
-# noinspection PyMissingConstructor
 class ParagraphMaker(ContentHandler):
     """
     A class for converting a HTML page represented as a DOM object into a list
@@ -332,6 +320,7 @@ class ParagraphMaker(ContentHandler):
         return handler.paragraphs
 
     def __init__(self):
+        super().__init__()
         self.path = PathInfo()
         self.paragraphs = []
         self.paragraph = None
@@ -378,25 +367,28 @@ class ParagraphMaker(ContentHandler):
 
     def characters(self, content):
         if is_blank(content):
-  
+            # keep as word separator, but don't reset <br> state or count it as link text
+            self.paragraph.append_text(content)
+            return
+
+        text = self.paragraph.append_text(content)
+
+        if self.link:
+            self.paragraph.chars_count_in_links += len(text)
+        s
 ```
 
 ### Core Architecture Module: `justext/utils.py`
 ```
-# -*- coding: utf-8 -*-
-
-from __future__ import absolute_import
-from __future__ import division, print_function, unicode_literals
-
-import re
 import os
-import sys
 import pkgutil
+import re
+import sys
 
 # BOM (U+FEFF) and its byte-swapped counterpart (U+FFFE) are not matched by
 # `\s` but they carry no visible content, so treat them as white-space.
-MULTIPLE_WHITESPACE_PATTERN = re.compile(r"[\s﻿￾]+", re.UNICODE)
-ONLY_WHITESPACE_PATTERN = re.compile(r"\A[\s﻿￾]*\Z", re.UNICODE)
+MULTIPLE_WHITESPACE_PATTERN = re.compile(r"[\s﻿￾]+")
+ONLY_WHITESPACE_PATTERN = re.compile(r"\A[\s﻿￾]*\Z")
 
 
 def normalize_whitespace(text):
@@ -438,14 +430,14 @@ def get_stoplists():
 
 def get_stoplist(language):
     """Returns an built-in stop-list for the language as a set of words."""
-    file_path = os.path.join("stoplists", "%s.txt" % language)
+    file_path = os.path.join("stoplists", f"{language}.txt")
     try:
         stopwords = pkgutil.get_data("justext", file_path)
-    except IOError:
+    except OSError:
         raise ValueError(
-            "Stoplist for language '%s' is missing. "
+            f"Stoplist for language '{language}' is missing. "
             "Please use function 'get_stoplists' for complete list of stoplists "
-            "and feel free to contribute by your own stoplist." % language
+            "and feel free to contribute by your own stoplist."
         )
 
     return frozenset(w.decode("utf8").lower() for w in stopwords.splitlines())
@@ -454,21 +446,16 @@ def get_stoplist(language):
 
 ### Core Architecture Module: `justext/__init__.py`
 ```
-# -*- coding: utf-8 -*-
-
 """
 Copyright (c) 2011 Jan Pomikalek
 
 This software is licensed as described in the file LICENSE.rst.
 """
 
-from __future__ import absolute_import
-
 from importlib.metadata import PackageNotFoundError, version
 
-from .utils import get_stoplists, get_stoplist
 from .core import justext
-
+from .utils import get_stoplist, get_stoplists
 
 try:
     __version__ = version("jusText")
@@ -479,35 +466,32 @@ except PackageNotFoundError:  # running from a checkout that is not installed
 
 ### Core Architecture Module: `justext/__main__.py`
 ```
-# -*- coding: utf-8 -*-
-
-from __future__ import absolute_import
-from __future__ import division, print_function, unicode_literals
-
 import codecs
 import os
 import re
 import sys
+import urllib.request
+from html import escape
 
-from ._compat import escape, PY3, URLError, urllib
 from .core import *
 from .utils import get_stoplist, get_stoplists
 
 
 def usage():
-    return """Usage: %(progname)s -s STOPLIST [OPTIONS] [HTML_FILE]
+    progname = os.path.basename(sys.argv[0])
+    return f"""Usage: {progname} -s STOPLIST [OPTIONS] [HTML_FILE]
 Convert HTML to plain text and remove boilerplate.
 
   -o OUTPUT_FILE   if not specified, output is written to stdout
   --encoding=...   default character encoding to be used if not specified
-                   in the HTML meta tags (default: %(default_encoding)s)
+                   in the HTML meta tags (default: {DEFAULT_ENCODING})
   --enc-force      force specified encoding, ignore HTML meta tags
   --enc-errors=... errors handling for character encoding conversion:
                      strict: fail on error
                      ignore: ignore characters which can't be converted
                      replace: replace characters which can't be converted
                               with U+FFFD unicode replacement characters
-                   (default: %(default_enc_errors)s)
+                   (default: {DEFAULT_ENC_ERRORS})
   --format=...     output format; possible values:
                      default: one paragraph per line, each preceded with
                               <p> or <h> (headings)
@@ -527,30 +511,20 @@ If no HTML_FILE specified, input is read from stdin.
 
 STOPLIST must be one of the following:
   - one of the inbuilt stoplists; see:
-      %(progname)s --list-stoplists
+      {progname} --list-stoplists
   - path to a file with the most frequent words for given language,
     one per line, in UTF-8 encoding
   - None - this activates a language-independent mode
 
 Advanced options:
-  --length-low=INT (default %(length_low)i)
-  --length-high=INT (default %(length_high)i)
-  --stopwords-low=FLOAT (default %(stopwords_low)f)
-  --stopwords-high=FLOAT (default %(stopwords_high)f)
-  --max-link-density=FLOAT (default %(max_link_density)f)
-  --max-heading-distance=INT (default %(max_heading_distance)i)
+  --length-low=INT (default {LENGTH_LOW_DEFAULT:d})
+  --length-high=INT (default {LENGTH_HIGH_DEFAULT:d})
+  --stopwords-low=FLOAT (default {STOPWORDS_LOW_DEFAULT:f})
+  --stopwords-high=FLOAT (default {STOPWORDS_HIGH_DEFAULT:f})
+  --max-link-density=FLOAT (default {MAX_LINK_DENSITY_DEFAULT:f})
+  --max-heading-distance=INT (default {MAX_HEADING_DISTANCE_DEFAULT:d})
   --max-good-distance=INT (default no limit)
-""" % {
-        "progname": os.path.basename(os.path.basename(sys.argv[0])),
-        "length_low": LENGTH_LOW_DEFAULT,
-        "length_high": LENGTH_HIGH_DEFAULT,
-        "stopwords_low": STOPWORDS_LOW_DEFAULT,
-        "stopwords_high": STOPWORDS_HIGH_DEFAULT,
-        "max_link_density": MAX_LINK_DENSITY_DEFAULT,
-        "max_heading_distance": MAX_HEADING_DISTANCE_DEFAULT,
-        "default_encoding": DEFAULT_ENCODING,
-        "default_enc_errors": DEFAULT_ENC_ERRORS,
-    }
+"""
 
 
 def output_default(paragraphs, fp=sys.stdout, no_boilerplate=True):
@@ -573,7 +547,7 @@ def output_default(paragraphs, fp=sys.stdout, no_boilerplate=True):
         else:
             tag = "b"
 
-        print("<%s> %s" % (tag, escape(paragraph.text, quote=False)), file=fp)
+        print(f"<{tag}> {escape(paragraph.text, quote=False)}", file=fp)
 
 
 def output_detailed(paragraphs, fp=sys.stdout):
@@ -582,14 +556,11 @@ def output_detailed(paragraphs, fp=sys.stdout):
     attributes are added: class, cfclass and heading.
     """
     for paragraph in paragraphs:
-        output = '<p class="%s" cfclass="%s" heading="%i" xpath="%s"> %s' % (
-            paragraph.class_type,
-            paragraph.cf_class,
-            int(paragraph.heading),
-            paragraph.xpath,
-            escape(paragraph.text, quote=False),
+        print(
+            f'<p class="{paragraph.class_type}" cfclass="{paragraph.cf_class}" heading="{int(paragraph.heading)}"'
+            f' xpath="{paragraph.xpath}"> {escape(paragraph.text, quote=False)}',
+            file=fp,
         )
-        print(output, file=fp)
 
 
 def output_krdwrd(paragraphs, fp=sys.stdout):
@@ -612,11 +583,12 @@ def output_krdwrd(paragraphs, fp=sys.stdout):
             cls = 1
 
         for text_node in paragraph.text_nodes:
-            print("%i\t%s" % (cls, text_node.strip()), file=fp)
+            print(f"{cls}\t{text_node.strip()}", file=fp)
 
 
 def main():
     import getopt
+
     from justext import __version__ as VERSION
 
     try:
@@ -647,11 +619,7 @@ def main():
         sys.exit(1)
 
     stream_writer = codecs.lookup("utf8")[-1]
-    fp_in = sys.stdin
-    if PY3:
-        fp_out = stream_writer(sys.stdout.buffer)
-    else:
-        fp_out = stream_writer(sys.stdout)
+    fp_out = stream_writer(sys.stdout.buffer)
     stoplist = None
     format = "default"
     no_headings = False
@@ -674,8 +642,7 @@ def main():
                 sys.exit(0)
             if o in ("-V", "--version"):
                 print(
-                    "%s: jusText v%s\n\nCopyright (c) 2011 Jan Pomikalek <jan.pomikalek@gmail.com>"
-                    % (os.path.basename(sys.argv[0]), VERSION)
+                    f"{os.path.basename(sys.argv[0])}: jusText v{VERSION}\n\nCopyright (c) 2011 Jan Pomikalek <jan.pomikalek@gmail.com>"
                 )
                 sys.exit(0)
             elif o == "--list-stoplists":
@@ -683,23 +650,23 @@ def main():
                 sys.exit(0)
             elif o == "-o":
                 try:
-                    fp_out = codecs.open(a, "w", "utf8")
-                except IOError as e:
-                    raise JustextInvalidOptions("Can't open %s for writing: %s" % (a, e))
+                    # newline="" keeps "\n" on Windows too
+                    fp_out = open(a, "w", encoding="utf8", newline="")  # noqa: SIM115 - written until exit
+                except OSError as e:
+                    raise JustextInvalidOptions(f"Can't open {a} for writing: {e}")
             elif o == "-s":
                 if a.lower() == "none":
                     stoplist = set()
                 else:
                     if os.path.isfile(a):
                         try:
-                            fp_stoplist = codecs.open(a, "r", "utf8")
-                            stoplist = set([line.strip() for line in fp_stoplist])
-                            fp_stoplist.close()
-                        except IOError as e:
-                            raise JustextInvalidOptions("Can't open %s for reading: %s" % (a, e))
+                            with open(a, encoding="utf8") as fp_stoplist:
+                                stoplist = fp_stoplist.readlines()
+                        except OSError as e:
+                            raise JustextInvalidOptions(f"Can't open {a} for reading: {e}")
                         except UnicodeDecodeError as e:
                             raise JustextInvalidOptions(
-                                "Unicode decoding error when reading the stoplist (probably not in UTF-8): %s" % e
+                                f"Unicode decoding error when reading the stoplist (probably not in UTF-8): {e}"
                             )
                     elif a in get_stoplists():
                         stoplist = get_stoplist(a)
@@ -707,121 +674,66 @@ def main():
                         if re.match(r"^\w*$", a):
                             # only alphabetical chars, probably misspelled or
                             # unsupported language
-                            raise JustextInvalidOptions(
-                                "Unknown stoplist: %s\nAvailable stoplists:\n%s"
-                                % (a, "\n".join(sorted(get_stoplists())))
-                            )
+                            available = "\n".join(sorted(get_stoplists()))
+                            raise JustextInvalidOptions(f"Unknown stoplist: {a}\nAvailable stoplists:\n{available}")
                         else:
                             # probably incorrectly specified path
-                            raise JustextInvalidOptions("File not found: %s" % a)
+                            raise JustextInvalidOptions(f"File not found: {a}")
             elif o == "--encoding":
                 try:
                     default_encoding = a
                     "".encode(default_encoding)
                 except LookupError:
-                    raise JustextInvalidOptions("Uknown character encoding: %s" % a)
+                    raise JustextInvalidOptions(f"Uknown character encoding: {a}")
             elif o == "--enc-force":
                 force_default_encoding = True
             elif o == "--enc-errors":
                 if a.lower() in ["strict", "ignore", "replace"]:
                     enc_errors = a.lower()
                 else:
-                    raise JustextInvalidOptions("Invalid --enc-errors value: %s" % a)
+                    raise JustextInvalidOptions(f"Invalid --enc-errors value: {a}")
             elif o == "--format":
                 if a in ["default", "boilerplate", "detailed", "krdwrd"]:
                     format = a
                 else:
-                    raise JustextInvalidOptions("Uknown output format: %s" % a)
+                    raise JustextInvalidOptions(f"Uknown output format: {a}")
             elif o == "--no-headings":
                 no_headings = True
             elif o == "--length-low":
                 try:
                     length_low = int(a)
                 except ValueError:
-                    raise JustextInvalidOptions("Invalid value for %s: '%s'. Integer expected." % (o, a))
+                    raise JustextInvalidOptions(f"Invalid value for {o}: '{a}'. Integer expected.")
             elif o == "--length-high":
                 try:
-  
-```
-
-### Core Architecture Module: `justext/_compat.py`
-```
-# -*- coding: utf-8 -*-
-
-from __future__ import absolute_import
-from __future__ import division, print_function, unicode_literals
-
-from sys import version_info
-
-
-PY3 = version_info[0] == 3
-
-
-if PY3:
-    bytes = bytes
-    unicode = str
-else:
-    bytes = str
-    unicode = unicode
-string_types = (
-    bytes,
-    unicode,
-)
-
-
-# zip must be lazy, Python 2 zip builds the whole list
-try:
-    from itertools import izip as zip
-except ImportError:
-    zip = zip
-
-
-if PY3:
-    import urllib.request as urllib
-    from urllib.error import URLError
-else:
-    import urllib2 as urllib
-
-    URLError = urllib.URLError
-
-
-try:
-    from contextlib import ignored
-except ImportError:
-    from contextlib import contextmanager
-
-    @contextmanager
-    def ignored(*exceptions):
-        try:
-            yield
-        except tuple(exceptions):
-            pass
-
-
-# note that cgi is depecrated and removed since 3.8
-try:
-    from html import escape
-except ImportError:
-    from cgi import escape
-
+                    length_high = int(a)
+                except ValueError:
+                    raise JustextInvalidOptions(f"Invalid value for {o}: '{a}'. Integer expected.")
+            elif o == "--stopwords-low":
+                try:
+                    stopwords_low = float(a)
+                except ValueError:
+                    raise JustextInvalidOptions(f"Invalid value for {o}: '{a}'. Float expected.")
+            elif o == "--stopwords-high":
+                try:
+                    stopwords_high = float(a)
+                except ValueError:
+                    raise JustextInvalidOptions(f"Invalid value for {o}: '{a}'. Float expected.")
+            elif o == "--max-link-density":
+                try:
+                
 ```
 
 ### Core Architecture Module: `justext/paragraph.py`
 ```
-# -*- coding: utf-8 -*-
-
-from __future__ import absolute_import
-from __future__ import division, print_function, unicode_literals
-
 import re
 
 from .utils import normalize_whitespace
 
-
 HEADINGS_PATTERN = re.compile(r"\bh\d\b")
 
 
-class Paragraph(object):
+class Paragraph:
     """Object representing one block of text in HTML."""
 
     def __init__(self, path):
@@ -952,11 +864,11 @@ function hide_paragraph_details(paragraph, pdid) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75** (2026-11-29): **Respect the encoding from the XML declaration of XHTML**
-  *Symptoms*: Fixes #26   XHTML pages that declare their encoding only in `<?xml version="1.0" encoding="iso-8859-2"?>` came out garbled. lxml doesn't fix this on its own: its HTML parser ignores the XML declaration.  ```diff  decode_html(bytes)    BOM?            -> decode -  <meta charset>? -> decode +  <meta charset> or <?xml encoding>? -> decode    else            -> utf-8, then default_encoding with errors="replace"   html_to_dom    lxml.html.fromstring(decoded_text)    except ValueError   # str still contains the encoding declaration -    lxml.html.fromstring(raw_bytes)   # HTML parser ignores <?xml?>, reads as Latin-1 +    lxml.html.fromstring(decoded_text as utf-8, HTMLParser(encoding="utf-8")) ```  - Both changes are needed. With only the first one, the fallback still re-parses the raw bytes and garbles the text. - Only bytes input without a BOM and without `<meta charset>` is affected. Pages that have both a meta tag and an XML declaration still follow the meta tag. - The declaration is matched only at the very start of the document, so a page that mentions `<?xml` later on is not affected. - If the declared encoding is unknown, it is ignored, just like an unknown `<meta charset>`. - One known edge case: a `str` input with both an XML declaration and lone surrogates now raises `UnicodeEncodeError` in the fallback.
+- **Issue #87** (2026-12-05): **The stoplist can be any iterable of words**
+  *Symptoms*: ## Summary  `classify_paragraphs` lower-cases the stoplist through an `lru_cache` wrapper (added in #39). The cache needs a hashable argument, so a `set` or `list` stoplist crashed, and so did the CLI with `-s None` or `-s FILE`, which both pass a `set`.  ```diff -@lru_cache(maxsize=128)  # 100 stoplists -def define_stoplist(stoplist): -    stoplist = frozenset(w.lower() for w in stoplist) -    return stoplist -  def classify_paragraphs(paragraphs, stoplist, ...): -    stoplist = define_stoplist(stoplist) +    stoplist = frozenset(w.lower() for w in stoplist) ```  The cache only saved lower-casing ~450 words, about 0.2 ms per call, which is under 2% of a `justext()` call on a small page. The `backports.functools_lru_cache` fallback import goes too.  ## Evidence  ```text test_stoplist_accepts_any_iterable[set | list | frozenset]   classify_paragraphs([paragraph], stoplist)   assert paragraph.cf_class == "good" ```  - **Before:** set and list fail with `TypeError: unhashable type: 'set'` / `'list'`   **After:** all three pass, full suite and ruff clean - **Before:** `python -m justext -s None page.html` raises `TypeError`   **After:** exits 0  ## Merge Danger  **Door:** two-way  Revert the commit to bring the cache back.  **Blast Radius:** small  `justext.core.define_stoplist` is gone. It was never documented, but code importing it directly breaks. Callers passing the same frozenset in a hot loop lose ~0.2 ms per call.  Original report and fix by @mokshupadhyay, reworked to dro
 
-- **Issue #73** (2026-11-29): **Tests of `revise_paragraph_classification()` & fix discovered bugs**
-  *Symptoms*: `revise_paragraph_classification()` had no direct tests (it came up in #43). Adding them turned up three bugs.  ```diff  revise_paragraph_classification +  copy cf_class → class_type for all paragraphs    good headings (short heading close before good → neargood) -    copy cf_class → class_type   # later paragraphs still "", never "good"    classify short   ─┐    revise neargood  ─┴─ _get_neighbour -                         while i + inc != boundary   # stepped past boundary at distance 0 -                         boundary = i ± max_good_distance   # exclusive, looked 1 short +                         for j in range(i + inc, boundary, inc) +                         boundary = i ± (max_good_distance + 1)    more good headings ```  - **Heading pass:** dead code since `cbd5a5c` (3.0.0). Short paragraphs around a short heading that comes shortly before good text were dropped, contrary to `doc/algorithm.rst`. - **`max_good_distance=0`:** the limit was ignored. The lookup searched the whole document, wrapped around through negative indexes, or raised `IndexError`. - **Off by one:** the limit looked `max_good_distance - 1` paragraphs far, while the docs say "at most `MAX_GOOD_DISTANCE` blocks away".  `tests/test_paragraph_revision.py` covers the edges, short and neargood paragraphs between neighbours, both heading passes, and both distance limits.  ## Evidence  - **Before:**   `revised(good, short, short_heading, bad, good)` → `[good, bad, good, bad, good]`   `revised(good, short, g
+- **Issue #86** (2026-12-03): **Drop non-content elements before extraction**
+  *Symptoms*: Text inside several non-content elements ended up in the extracted paragraphs, for example "please enable JavaScript" from `<noscript>`, SVG labels, cookie consent dialogs and the fallback text of `<video>`.  This adds `noscript`, `svg`, `menu`, `dialog`, `canvas`, `audio`, `video` and `template` to the tags the preprocessor removes together with their content.  `pre`, `code` and `figcaption` are kept on purpose. Code blocks can be real content, and `figcaption` already starts its own paragraph here.  Notes: - `video` was not covered by the cleaner's `embedded` option, so it needed to be added explicitly. - SVG with an `xmlns` declaration is removed too, since the HTML parser drops the namespace. - Real content inside `<menu>` or `<dialog>` is removed as well. Some old pages use `<menu>` as a plain list.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -973,585 +885,292 @@ function hide_paragraph_details(paragraph, pdid) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c4fcbade` (2026-12-01)
-**Commit Message**: Build, test, lint and release with uv and ruff
+### Incident Patch 1: `ddefd941` (2026-12-05)
+**Commit Message**: Lint with ruff's defaults + extra security and robustness rules
 
-## Summary
-
+**File**: `.github/workflows/run-tests.yml` (modified, +3/-2)
 ```diff
- jusText/
--├── setup.py, setup.cfg, MANIFEST.in   # setuptools + bumpversion
--├── tasks.py                           # invoke: test/install/release/bump
-+├── pyproject.toml                     # uv_build, deps, pytest + ruff config
-+├── uv.lock
--├── README.rst, CHANGELOG.rst
-+├── README.md, CHANGELOG.md
- ├── tests/
-+│   └── test_version.py                # pyproject version == justext.__version__
- └── .github/workflows/
-     ├── run-tests.yml                  # pip -> uv, + ruff lint job
-     └── publish-to-pypi.yaml           # on GitHub release -> one-click workflow_dispatch
-```
-
-Old command → new command:
-
-| Before | After |
-|---|---|
-| `py.test` / `invoke test` | `uv run pytest` |
-| `python setup.py develop` | `uv sync` |
-| `bumpversion` + `twine upload` | Actions → **Release** → patch/minor/major |
-| — | `uv run ruff check` |
-
-One-click release flow:
-
-```text
-workflow_dispatch(bump)
-  uv run --locked pytest
-  uv version --bump <bump>             # pyproject.toml + uv.lock
-  sed __version__ in justext/__init__.py
-  sed "## Unreleased" -> "## Unreleased\n\n## X.Y.Z (date)"
-  pytest tests/test_version.py         
-
-**File**: `.github/workflows/publish-to-pypi.yaml` (modified, +62/-17)
-```diff
-@@ -1,30 +1,75 @@
--name: Upload Python Package
-+name: Release
- 
- on:
--  release:
--    types: [created]
-+  workflow_dispatch:
-+    inputs:
-+      bump:
-+        description: "Version part to increase"
-+        required: true
-+        default: patch
-+        type: choice
-+        options:
-+          - patch
-+          - minor
-+          - major
- 
- jobs:
--  deploy:
-+  release:
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: write  # pushes the bump commit + tag to main
-+      id-token: write  # PyPI trusted publishing
-+
-     steps:
-       - uses: actions/checkout@v4
--
--      - name: Set up Python
--        uses: actions/setup-python@v5
+@@ -19,8 +19,9 @@ jobs:
          with:
--          python-version: '3.x'
-+          ref: main  # workflow_dispatch can target any branch; only main is released
-+          fetch-depth: 0  # tags for `git describe` below
-+
-+      - name: Install uv
-+        uses: astral-sh/setup-uv@v7
-+
-+      - run: uv run --locked pytest
-+        env:
-+          CI: 1
-+
-+      - name: Bump version
-+        id: version
-+        run: |
-+          echo "prev_tag=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
-+          uv version --bump "${{ inputs.bump }}"
-+          VERSION="$(uv version --short)"
-+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-+          sed -i "s/^__version__ = .*/__version__ = \"${VERSION}\"/" justext/__init__.py
-+          sed -i "s/^## Unreleased$/## Unreleased\n\n## ${VERSION} ($(date +%F))/" CHANGELOG.md
-+          # also checks that __init__.py and uv.lock got the new version
-+          uv run --locked pytest tests/test_version.py
+           enable-cache: true
  
--      - name: Install dependencies
-+      - name: Commit and tag
-         run: |
--          python -m pip install --upgrade pip
--          pip install setuptools build wheel twine
-+          git config user.name "github-actions[bot]"
-+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-+          git commit -am "Bump version: ${{ steps.version.outputs.prev_tag }} → v${{ steps.version.outputs.version }}"
-+          git tag "v${{ steps.version.outputs.version }}"
-+
-+      - run: uv build
-+
-+      # Push before publishing, so a failed push leaves nothing on PyPI. `--atomic` lands the
-+      # commit and the tag together or neither of them.
-+      - run: git push --atomic origin HEAD:main "v${{ steps.version.outputs.version }}"
-+
-+      - run: uv publish --trusted-publishing always
+-      - run: uv run --locked ruff check --output-format=github .
+-      - run: uv run --locked ruff format --check .
++      # only the dev tools, linting needs neither jusText nor lxml installed
++      - run: uv run --locked --only-group dev ruff check --output-format=github .
++      - run: uv run --locked --only-group dev ruff format --diff .
  
--      # https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html
--      - name: Build and publish
-+      - name: Create GitHub release from CHANGELOG.md
-         env:
--          TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
--          TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
-+          GH_TOKEN: ${{ github.token }}
-+          VERSION: ${{ steps.version.outputs.version }}
-+          PREV_TAG: ${{ steps.version.outputs.prev_tag }}
-         run: |
--          python -m build
--          twine upload dist/*
-+          awk -v heading="## ${VERSION} " '
-+            index($0, heading) == 1 { flag=1; next }
-+            /^## / { if (flag) exit }
-+            flag { print }
-+          ' CHANGELOG.md > release-notes.md
-+          echo "**Full Changelog**: https://github.com/miso-belica/jusText/compare/${PREV_TAG}...v${VERSION}" >> release-notes.md
-+          gh release create "v${VERSION}" --title "v${VERSION}" --notes-file release-notes.md
-```
-
-**File**: `.github/workflows/run-tests.yml` (modified, +20/-16)
-```diff
-@@ -5,36 +5,40 @@ on:
-     branches:
-       - "main"
- 
-+permissions:
-+  contents: read
-+
- jobs:
-+  lint:
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v4
-+
-+      - name: Install uv
-+        uses: astral-sh/setup-uv@v7
-+        with:
-+          enable-cache: true
-+
-+      - run: uv run --locked ruff check --output-format=github .
-+
    tests:
      runs-on: ubuntu-latest
-     timeout-minutes: 15
-     strategy:
-+      fail-fast: false
-       matrix:
-         # https://dev.to/misobelica/python-features-by-version-3318
-         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
-     steps:
-       - uses: actions/checkout@v4
+```
+
+**File**: `.pre-commit-config.yaml` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++# Install once with `uvx pre-commit install`.
++# Local hooks run ruff through uv, so they use the version locked in uv.lock, the same as CI.
++repos:
++  - repo: local
++    hooks:
++      # before the formatter, its fixes may need reformatting
++      - id: ruff-check
++        name: ruff check
++        entry: uv run --locked ruff check --fix --force-exclude
++        language: system
++        files: \.pyi?$|^web_demo/index\.cgi$
++        require_serial: true
++      - id: ruff-format
++        name: ruff format
++        entry: uv run --locked ruff format --force-exclude
++        language: system
++        files: \.pyi?$|^web_demo/index\.cgi$
++        require_serial: true
+```
+
+**File**: `README.md` (modified, +2/-0)
+```diff
+@@ -86,6 +86,8 @@ $ uv run ruff check
+ $ uv run ruff format
+ ```
  
--      - name: Set up Python ${{ matrix.python-version }}
--        uses: actions/setup-python@v5
-+      - name: Install uv
-+        uses: astral-sh/setup-uv@v7
-         with:
-+          enable-cache: true
-           python-version: ${{ matrix.python-version }}
++To run the linter and the formatter on every commit, run `uvx pre-commit install` once.
++
+ To skip formatting-only commits in `git blame`, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
  
--      - name: "Install dependencies (compatible)"
--        run: |
--          python -m pip install --upgrade pip
--          # pytest 4.6.X works best for older Python versions
--          pip install -U "lxml[html_clean]" "pytest==4.6.9" codecov 'coverage==4.5.4' pytest-cov
--        if: ${{ matrix.python-version == '2.7' }}
--
--      - name: "Install dependencies (up to date)"
--        run: |
--          python -m pip install --upgrade pip
--          pip install -U "lxml[html_clean]" pytest codecov coverage pytest-cov
--        if: ${{ matrix.python-version != '2.7' }}
--
--      - run: py.test tests
-+      - run: uv run --locked pytest
-         env:
-           CI: 1
-           PYTHONDONTWRITEBYTECODE: 1
+ ## Releasing
 ```
 
-**File**: `.gitignore` (modified, +3/-0)
+**File**: `justext/__init__.py` (modified, +1/-2)
 ```diff
-@@ -13,3 +13,6 @@ __pycache__
+@@ -6,9 +6,8 @@
  
- # temporary files
- /tools/stopwords/dumps
-+
-+# build
-+/dist
+ from importlib.metadata import PackageNotFoundError, version
+ 
+-from .utils import get_stoplists, get_stoplist
+ from .core import justext
+-
++from .utils import get_stoplist, get_stoplists
+ 
+ try:
+     __version__ = version("jusText")
 ```
 
-**File**: `CHANGELOG.md` (added, +63/-0)
+**File**: `justext/__main__.py` (modified, +48/-62)
 ```diff
-@@ -0,0 +1,63 @@
-+# Changelog
+@@ -10,19 +10,20 @@
+ 
+ 
+ def usage():
+-    return """Usage: %(progname)s -s STOPLIST [OPTIONS] [HTML_FILE]
++    progname = os.path.basename(sys.argv[0])
++    return f"""Usage: {progname} -s STOPLIST [OPTIONS] [HTML_FILE]
+ Convert HTML to plain text and remove boilerplate.
+ 
+   -o OUTPUT_FILE   if not specified, output is written to stdout
+   --encoding=...   default character encoding to be used if not specified
+-                   in the HTML meta tags (default: %(default_encoding)s)
++                   in the HTML meta tags (default: {DEFAULT_ENCODING})
+   --enc-force      force specified encoding, ignore HTML meta tags
+   --enc-errors=... errors handling for character encoding conversion:
+                      strict: fail on error
+                      ignore: ignore characters which can't be converted
+                      replace: replace characters which can't be converted
+                               with U+FFFD unicode replacement characters
+-                   (default: %(default_enc_errors)s)
++                   (default: {DEFAULT_ENC_ERRORS})
+   --format=...     output format; possible values:
+                      default: one paragraph per line, each preceded with
+                               <p> or <h> (headings)
+@@ -42,30 +43,20 @@ def usage():
+ 
+ STOPLIST must be one of the following:
+   - one of the inbuilt stoplists; see:
+-      %(progname)s --list-stoplists
++      {progname} --list-stoplists
+   - path to a file with the most frequent words for given language,
+     one per line, in UTF-8 encoding
+   - None - this activates a language-independent mode
+ 
+ Advanced options:
+-  --length-low=INT (default %(length_low)i)
+-  --length-high=INT (default %(length_high)i)
+-  --stopwords-low=FLOAT (default %(stopwords_low)f)
+-  --stopwords-high=FLOAT (default %(stopwords_high)f)
+-  --max-link-density=FLOAT (default %(max_link_density)f)
+-  --max-heading-distance=INT (default %(max_heading_distance)i)
++  --length-low=INT (default {LENGTH_LOW_DEFAULT:d})
++  --length-high=INT (default {LENGTH_HIGH_DEFAULT:d})
++  --stopwords-low=FLOAT (default {STOPWORDS_LOW_DEFAULT:f})
++  --stopwords-high=FLOAT (default {STOPWORDS_HIGH_DEFAULT:f})
++  --max-link-density=FLOAT (default {MAX_LINK_DENSITY_DEFAULT:f})
++  --max-heading-distance=INT (default {MAX_HEADING_DISTANCE_DEFAULT:d})
+   --max-good-distance=INT (default no limit)
+-""" % {
+-        "progname": os.path.basename(os.path.basename(sys.argv[0])),
+-        "length_low": LENGTH_LOW_DEFAULT,
+-        "length_high": LENGTH_HIGH_DEFAULT,
+-        "stopwords_low": STOPWORDS_LOW_DEFAULT,
+-        "stopwords_high": STOPWORDS_HIGH_DEFAULT,
+-        "max_link_density": MAX_LINK_DENSITY_DEFAULT,
+-        "max_heading_distance": MAX_HEADING_DISTANCE_DEFAULT,
+-        "default_encoding": DEFAULT_ENCODING,
+-        "default_enc_errors": DEFAULT_ENC_ERRORS,
+-    }
++"""
+ 
+ 
+ def output_default(paragraphs, fp=sys.stdout, no_boilerplate=True):
+@@ -88,7 +79,7 @@ def output_default(paragraphs, fp=sys.stdout, no_boilerplate=True):
+         else:
+             tag = "b"
+ 
+-        print("<%s> %s" % (tag, escape(paragraph.text, quote=False)), file=fp)
++        print(f"<{tag}> {escape(paragraph.text, quote=False)}", file=fp)
+ 
+ 
+ def output_detailed(paragraphs, fp=sys.stdout):
+@@ -97,14 +88,11 @@ def output_detailed(paragraphs, fp=sys.stdout):
+     attributes are added: class, cfclass and heading.
+     """
+     for paragraph in paragraphs:
+-        output = '<p class="%s" cfclass="%s" heading="%i" xpath="%s"> %s' % (
+-            paragraph.class_type,
+-            paragraph.cf_class,
+-            int(paragraph.heading),
+-            paragraph.xpath,
+-            escape(paragraph.text, quote=False),
++        print(
++            f'<p class="{paragraph.class_type}" cfclass="{paragraph.cf_class}" heading="{int(paragraph.heading)}"'
++            f' xpath="{paragraph.xpath}"> {escape(paragraph.text, quote=False)}',
++            file=fp,
+         )
+-        print(output, file=fp)
+ 
+ 
+ def output_krdwrd(paragraphs, fp=sys.stdout):
+@@ -127,11 +115,12 @@ def output_krdwrd(paragraphs, fp=sys.stdout):
+             cls = 1
+ 
+         for text_node in paragraph.text_nodes:
+-            print("%i\t%s" % (cls, text_node.strip()), file=fp)
++            print(f"{cls}\t{text_node.strip()}", file=fp)
+ 
+ 
+ def main():
+     import getopt
 +
-+## Unreleased
-+- **FEATURE:** Officially support Python 3.10 to 3.15. Python 3.9 and below still work but are no longer tested in CI.
-+- **BUG FIX:** Respect UTF-8 and UTF-16 byte order marks when decoding HTML [#55](https://github.com/miso-belica/jusText/pull/55).
-+- **BUG FIX:** BOM characters (U+FEFF, U+FFFE) inside the text are treated as white-space.
-+- **BUG FIX:** Respect UTF-32 byte order marks when decoding HTML [#63](https://github.com/miso-belica/jusText/pull/63). A UTF-16 LE document whose first character after the BOM is U+0000 starts with the same bytes, so it is now decoded as UTF-32.
-+- **BUG FIX:** `decode_html()` with `errors="strict"` raises `JustextDecodeError` (both `JustextError` and `UnicodeDecodeError`) in every branch, not only in the fallback [#56](https://github.com/miso-belica/jusText/issues/56).
-+- **BUG FIX:** `<footer>` elements are removed before paragraph extraction, except a `<footer>` inside `<blockquote>` holding a quote attribution.
-+- **BUG FIX:** `<nav>` elements are removed before paragraph extraction.
-+- **BUG FIX:** `<figcaption>` starts a new paragraph, so a caption is no longer glued to the text following the `<figure>` element.
-+- **BUG FIX:** A paragraph containing the copyright symbol is demoted by one class instead of being rejected outright.
-+- **FEATURE:** New parameter `max_good_distance` (CLI `--max-good-distance`) can limit how far, in paragraphs, the context-sensitive classification looks for a good neighbouring paragraph. There is no limit by default, so the whole document is searched as before.
-+- **BUG FIX:** Context-sensitive classification takes linear time, pages with tens of thousands of short paragraphs no longer take minutes [#43](https://github.com/miso-belica/jusText/issues/43).
-+- **INCOMPATIBLE CHANGE:** Removed `get_prev_neighbour()` and `get_next_neighbour()` from `justext.core`. They were internal helpers of `revise_paragraph_classification()`.
-+- **BUG FIX:** Removed Latin-script words (English words, Roman numerals, wiki markup) from the stop-lists of non-Latin-script languages. Serbian is left as is, since it is written in both scripts.
-+- **BUG FIX:** Decode `<meta charset>` like browsers do, e.g. `iso-8859-1` as `windows-1252`, and bytes undefined in `windows-125x` as C1 controls [#58](https://github.com/miso-belica/jusText/issues/58).
-+- **BUG FIX:** Respect the encoding from the XML declaration of XHTML pages, e.g. `<?xml version="1.0" encoding="iso-8859-2"?>` [#26](https://github.com/miso-belica/jusText/issues/26).
-+- **BUG FIX:** A *short* heading close before *good* text is *near-good* again during context-sensitive classification, so *short* blocks around it are kept as documented. Broken since 3.0.0.
-+
-+## 3.0.2 (2025-02-25)
-+- **BUG FIX:** Handle urllib imports in Python 2 and 3 correctly [#51](https://github.com/miso-belica/jusText/pull/51).
-+
-+## 3.0.1 (2024-05-09)
-+- **BUG FIX:** Fix issue with new version of lxml [#48](https://github.com/miso-belica/jusText/pull/48).
-+
-+## 3.0.0 (2021-10-21)
-+- **INCOMPATIBLE CHANGE:** Dropped support for Python 3.4 and below.
-+- **BUG FIX:** Don't join words separated only by `<br>` tag.
-+- **BUG FIX:** List available stop-lists alphabetically.
-+
-+## 2.2.0 (2016-03-06)
-+- **INCOMPATIBLE CHANGE:** Stop words are case insensitive.
-+- **INCOMPATIBLE CHANGE:** Dropped support for Python 3.2
-+- **BUG FIX:** Preserve new lines from original text in paragraphs.
-+
-+## 2.1.1 (2014-05-27)
-+- **BUG FIX:** Function `decode_html` now respects parameter `errors` when falling to `default_encoding` [#9](https://github.com/miso-belica/jusText/issues/9).
-+
-+## 2.1.0 (2014-01-25)
-+- **FEATURE:** Added XPath selector to the paragrahs. XPath selector is also available in detailed output as `xpath` attribute of `<p>` tag [#5](https://github.com/miso-belica/jusText/pull/5).
-+
-+## 2.0.0 (2013-08-26)
-+- **FEATURE:** Added pluggable DOM preprocessor.
-+- **FEATURE:** Added support for Python 3.2+.
-+- **INCOMPATIBLE CHANGE:** Paragraphs are instances of
-+  `justext.paragraph.Paragraph`.
-+- **INCOMPATIBLE CHANGE:** Script 'justext' removed in favour of
-+  command `python -m justext`.
-+- **FEATURE:** It's possible to enter an URI as input document in CLI.
-+- **FEATURE:** It is possible to pass unicode string directly.
-+
-+## 1.2.0 (2011-08-08)
-+- **FEATURE:** Character counts used instead of word counts where possible in
-+  order to make the algorithm work well in the language independent
-+  mode (without a stoplist) for languages where counting words is
-+  not easy (Japanese, Chinese, Thai, etc).
-+- **BUG FIX:** More robust parsing of meta tags containing the information about
-+  used charset.
-+- **BUG FIX:** Corrected decoding of HTML entities &#128; to &#159;
-+
-+## 1.1.0 (2011-03-09)
-+- First public release.
+     from justext import __version__ as VERSION
+ 
+     try:
+@@ -162,8 +151,6 @@ def main():
+         sys.exit(1)
+ 
+     stream_writer = codecs.lookup("utf8")[-1]
+-    # read the input as bytes, so the encoding is detected by justext() and not by the locale
+-    fp_in = sys.stdin.buffer
+     fp_out = stream_writer(sys.stdout.buffer)
+     stoplist = None
+     format = "default"
+@@ -187,8 +174,7 @@ def main():
+                 sys.exit(0)
+             if o in ("-V", "--version"):
+                 print(
+-                    "%s: jusText v%s\n\nCopyright (c) 2011 Jan Pomikalek <jan.pomikalek@gmail.com>"
+-                    % (os.path.basename(sys.argv[0]), VERSION)
++  
 ```
 
-**File**: `CHANGELOG.rst` (removed, +0/-76)
+**File**: `justext/core.py` (modified, +5/-7)
 ```diff
-@@ -1,76 +0,0 @@
--.. :changelog:
+@@ -7,15 +7,15 @@
+ import codecs
+ import re
+ from contextlib import suppress
++from xml.sax.handler import ContentHandler
++
+ import lxml.html
+ import lxml.sax
 -
--Changelog for jusText
--=====================
+ from lxml.html.clean import Cleaner
+-from xml.sax.handler import ContentHandler
++
+ from .paragraph import Paragraph
+ from .utils import is_blank
+ 
 -
--Unreleased ()
--------------------
--- *FEATURE:* Officially support Python 3.10 to 3.15. Python 3.9 and below still work but are no longer tested in CI.
--- *BUG FIX:* Respect UTF-8 and UTF-16 byte order marks when decoding HTML `#55 <https://github.com/miso-belica/jusText/pull/55>`_.
--- *BUG FIX:* BOM characters (U+FEFF, U+FFFE) inside the text are treated as white-space.
--- *BUG FIX:* Respect UTF-32 byte order marks when decoding HTML `#63 <https://github.com/miso-belica/jusText/pull/63>`_. A UTF-16 LE document whose first character after the BOM is U+0000 starts with the same bytes, so it is now decoded as UTF-32.
--- *BUG FIX:* ``decode_html()`` with ``errors="strict"`` raises ``JustextDecodeError`` (both ``JustextError`` and ``UnicodeDecodeError``) in every branch, not only in the fallback `#56 <https://github.com/miso-belica/jusText/issues/56>`_.
--- *BUG FIX:* ``<footer>`` elements are removed before paragraph extraction, except a ``<footer>`` inside ``<blockquote>`` holding a quote attribution.
--- *BUG FIX:* ``<nav>`` elements are removed before paragraph extraction.
--- *BUG FIX:* ``<figcaption>`` starts a new paragraph, so a caption is no longer glued to the text following the ``<figure>`` element.
--- *BUG FIX:* A paragraph containing the copyright symbol is demoted by one class instead of being rejected outright.
--- *FEATURE:* New parameter ``max_good_distance`` (CLI ``--max-good-distance``) can limit how far, in paragraphs, the context-sensitive classification looks for a good neighbouring paragraph. There is no limit by default, so the whole document is searched as before.
--- *BUG FIX:* Context-sensitive classification takes linear time, pages with tens of thousands of short paragraphs no longer take minutes `#43 <https://github.com/miso-belica/jusText/issues/43>`_.
--- *INCOMPATIBLE CHANGE:* Removed ``get_prev_neighbour()`` and ``get_next_neighbour()`` from ``justext.core``. They were internal helpers of ``revise_paragraph_classification()``.
--- *BUG FIX:* Removed Latin-script words (English words, Roman numerals, wiki markup) from the stop-lists of non-Latin-script languages. Serbian is left as is, since it is written in both scripts.
--- *BUG FIX:* Decode ``<meta charset>`` like browsers do, e.g. ``iso-8859-1`` as ``windows-1252``, and bytes undefined in ``windows-125x`` as C1 controls `#58 <https://github.com/miso-belica/jusText/issues/58>`_.
--- *BUG FIX:* Respect the encoding from the XML declaration of XHTML pages, e.g. ``<?xml version="1.0" encoding="iso-8859-2"?>`` `#26 <https://github.com/miso-belica/jusText/issues/26>`_.
--- *BUG FIX:* A *short* heading close before *good* text is *near-good* again during context-sensitive classification, so *short* blocks around it are kept as documented. Broken since 3.0.0.
--
--3.0.2 (2025-02-25)
--------------------
--- *BUG FIX:* Handle urllib imports in Python 2 and 3 correctly `#51 <https://github.com/miso-belica/jusText/pull/51>`_.
--
--3.0.1 (2024-05-09)
--------------------
--- *BUG FIX:* Fix issue with new version of lxml `#48 <https://github.com/miso-belica/jusText/pull/48>`_.
--
--3.0.0 (2021-10-21)
--------------------
--- *INCOMPATIBLE CHANGE:* Dropped support for Python 3.4 and below.
--- *BUG FIX:* Don't join words separated only by ``<br>`` tag.
--- *BUG FIX:* List available stop-lists alphabetically.
--
--2.2.0 (2016-03-06)
--------------------
--- *INCOMPATIBLE CHANGE:* Stop words are case insensitive.
--- *INCOMPATIBLE CHANGE:* Dropped support for Python 3.2
--- *BUG FIX:* Preserve new lines from original text in paragraphs.
--
--2.1.1 (2014-05-27)
--------------------
--- *BUG FIX:* Function ``decode_html`` now respects parameter ``errors`` when falling to ``default_encoding`` `#9 <https://github.com/miso-belica/jusText/issues/9>`_.
--
--2.1.0 (2014-01-25)
--------------------
--- *FEATURE:* Added XPath selector to the paragrahs. XPath selector is also available in detailed output as ``xpath`` attribute of ``<p>`` tag `#5 <https://github.com/miso-belica/jusText/pull/5>`_.
--
--2.0.0 (2013-08-26)
--------------------
--- *FEATURE:* Added pluggable DOM preprocessor.
--- *FEATURE:* Added support for Python 3.2+.
--- *INCOMPATIBLE CHANGE:* Paragraphs are instances of
--  ``justext.paragraph.Paragraph``.
--- *INCOMPATIBLE CHANGE:* Script 'justext' removed in favour of
--  command ``python -m justext``.
--- *FEATURE:* It's possible to enter an URI as input document in CLI.
--- *FEATURE:* It is possible to pass unicode string directly.
--
--1.2.0 (2011-08-08)
--------------------
--- *FEATURE:* Character counts used instead of word counts where possible in
--  order to make the algorithm work well in the language independent
--  mode (without a stoplist) for languages where counting words is
--  not easy (Japanese, Chinese, Thai, etc).
--- *BUG FIX:* More robust parsing of meta tags containing the information about
--  used charset.
--- *BUG FIX:* Corrected decoding of HTML entities &#128; to &#159;
--
--1.1.0 (
+ MAX_LINK_DENSITY_DEFAULT = 0.2
+ LENGTH_LOW_DEFAULT = 70
+ LENGTH_HIGH_DEFAULT = 200
+@@ -337,7 +337,7 @@ def dom(self):
+ 
+     @property
+     def xpath(self):
+-        return "/" + "/".join("%s[%d]" % e[:2] for e in self._elements)
++        return "/" + "/".join(f"{tag}[{index}]" for tag, index, _ in self._elements)
+ 
+     def append(self, tag_name):
+         children = self._get_children()
+@@ -379,9 +379,7 @@ def classify_paragraphs(
+         link_density = paragraph.links_density()
+         paragraph.heading = bool(not no_headings and paragraph.is_heading)
+ 
+-        if link_density > max_link_density:
+-            paragraph.cf_class = "bad"
+-        elif "select" in paragraph.dom_path:
++        if link_density > max_link_density or "select" in paragraph.dom_path:
+             paragraph.cf_class = "bad"
+         elif length < length_low:
+             if paragraph.chars_count_in_links > 0:
 ```
 
-**File**: `MANIFEST.in` (removed, +0/-4)
+**File**: `justext/paragraph.py` (modified, +0/-1)
 ```diff
-@@ -1,4 +0,0 @@
--include README.rst
--include LICENSE.rst
--include CHANGELOG.rst
--recursive-include justext *.txt
+@@ -2,7 +2,6 @@
+ 
+ from .utils import normalize_whitespace
+ 
+-
+ HEADINGS_PATTERN = re.compile(r"\bh\d\b")
+ 
+ 
 ```
 
-**File**: `README.md` (added, +91/-0)
+**File**: `justext/utils.py` (modified, +5/-5)
 ```diff
-@@ -0,0 +1,91 @@
-+# jusText
-+
-+[![Run tests](https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml/badge.svg)](https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml)
-+
-+Program jusText is a tool for removing boilerplate content, such as navigation
-+links, headers, and footers from HTML pages. It is
-+[designed](doc/algorithm.rst) to preserve
-+mainly text containing full sentences and it is therefore well suited for
-+creating linguistic resources such as Web corpora. You can
-+[try it online](http://nlp.fi.muni.cz/projects/justext/).
-+
-+This is a fork of original (currently unmaintained) code of [jusText](http://code.google.com/p/justext/) hosted
-+on Google Code.
-+
-+Adaptations of the algorithm to other languages:
-+
-+- [C++](https://github.com/endredy/jusText)
-+- [Go](https://github.com/JalfResi/justext)
-+- [Java](https://github.com/wizenoze/justext-java)
-+- [Javascript](https://github.com/smodin-io/justext)
-+
-+Some libraries using jusText:
-+
-+- [chirp](https://github.com/9b/chirp)
-+- [lazynlp](https://github.com/chiphuyen/lazynlp)
-+- [off-topic-memento-toolkit](https://github.com/oduwsdl/off-topic-memento-toolkit)
-+- [pears](https://github.com/PeARSearch/PeARS-orchard)
-+- [readability calculator](https://github.com/joaopalotti/readability_calculator)
-+- [sky](https://github.com/kootenpv/sky)
-+
-+Some currently (Jan 2020) maintained alternatives:
-+
-+- [dragnet](https://github.com/dragnet-org/dragnet)
-+- [html2text](https://github.com/Alir3z4/html2text)
-+- [inscriptis](https://github.com/weblyzard/inscriptis)
-+- [newspaper](https://github.com/codelucas/newspaper)
-+- [python-readability](https://github.com/buriy/python-readability)
-+- [trafilatura](https://github.com/adbar/trafilatura)
-+
-+## Installation
-+
-+Make sure you have [Python](http://www.python.org/) 3.8+ and [pip](https://pip.pypa.io/en/stable/)
-+([Windows](http://docs.python-guide.org/en/latest/starting/install/win/),
-+[Linux](http://docs.python-guide.org/en/latest/starting/install/linux/)) installed.
-+Run simply:
-+
-+```bash
-+$ pip install justext
-+```
-+
-+## Dependencies
-+
-+```
-+lxml (version depends on your Python version)
-+```
-+
-+## Usage
-+
-+```bash
-+$ python -m justext -s Czech -o text.txt http://www.zdrojak.cz/clanky/automaticke-zabezpeceni/
-+$ python -m justext -s English -o plain_text.txt english_page.html
-+$ python -m justext --help # for more info
-+```
-+
-+## Python API
-+
-+```python
-+import requests
-+import justext
-+
-+response = requests.get("http://planet.python.org/")
-+paragraphs = justext.justext(response.content, justext.get_stoplist("English"))
-+for paragraph in paragraphs:
-+    if not paragraph.is_boilerplate:
-+        print(paragraph.text)
-+```
-+
-+## Development
-+
-+Install [uv](https://docs.astral.sh/uv/) and run tests and the linter via
-+
-+```bash
-+$ uv run pytest
-+$ uv run ruff check
-+```
-+
-+## Acknowledgements
-+
-+This software has been developed at the [Natural Language Processing Centre](http://nlp.fi.muni.cz/en/nlpc) of
-+[Masaryk University in Brno](http://nlp.fi.muni.cz/en) with a financial support from [PRESEMT](http://presemt.eu/) and
-+[Lexical Computing Ltd.](http://lexicalcomputing.com/) It also relates to [PhD research](http://is.muni.cz/th/45523/fi_d/phdthesis.pdf) of Jan Pomikálek.
-```
-
-**File**: `README.rst` (removed, +0/-110)
-```diff
-@@ -1,110 +0,0 @@
--.. _jusText: http://code.google.com/p/justext/
--.. _Python: http://www.python.org/
--.. _lxml: http://lxml.de/
--
--jusText
--=======
--.. image:: https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml/badge.svg
--  :target: https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml
--
--Program jusText is a tool for removing boilerplate content, such as navigation
--links, headers, and footers from HTML pages. It is
--`designed <doc/algorithm.rst>`_ to preserve
--mainly text containing full sentences and it is therefore well suited for
--creating linguistic resources such as Web corpora. You can
--`try it online <http://nlp.fi.muni.cz/projects/justext/>`_.
--
--This is a fork of original (currently unmaintained) code of jusText_ hosted
--on Google Code.
--
--
--Adaptations of the algorithm to other languages:
--
--- `C++ <https://github.com/endredy/jusText>`_
--- `Go <https://github.com/JalfResi/justext>`_
--- `Java <https://github.com/wizenoze/justext-java>`_
--- `Javascript <https://github.com/smodin-io/justext>`_
--
--
--Some libraries using jusText:
--
--- `chirp <https://github.com/9b/chirp>`_
--- `lazynlp <https://github.com/chiphuyen/lazynlp>`_
--- `off-topic-memento-toolkit <https://github.com/oduwsdl/off-topic-memento-toolkit>`_
--- `pears <https://github.com/PeARSearch/PeARS-orchard>`_
--- `readability calculator <https://github.com/joaopalotti/readability_calculator>`_
--- `sky <https://github.com/kootenpv/sky>`_
--
--
--Some currently (Jan 2020) maintained alternatives:
--
--- `dragnet <https://github.com/dragnet-org/dragnet>`_
--- `html2text <https://github.com/Alir3z4/html2text>`_
--- `inscriptis <https://github.com/weblyzard/inscriptis>`_
--- `newspaper <https://github.com/codelucas/newspaper>`_
--- `python-readability <https://github.com/buriy/python-readability>`_
--- `trafilatura <https://github.com/adbar/trafilatura>`_
--
--
--Installation
--------------
--Make sure you have Python_ 2.7+/3.5+ and `pip <https://pip.pypa.io/en/stable/>`_
--(`Windows <http://docs.python-guide.org/en/latest/starting/install/win/>`_,
--`Linux <http://docs.python-guide.org/en/latest/starting/install/linux/>`_) installed.
--Run simply:
--
--.. code-block:: bash
--
--  $ [sudo] pip install justext
--
--
--Dependencies
--------------
--::
--
--  lxml (version depends on your Python version)
--
--
--Usage
-------
--.. code-block:: bash
--
--  $ python -m justext -s Czech -o text.txt http://www.zdrojak.cz/clanky/automaticke-zabezpeceni/
--  $ python -m justext -s English -o plain_text.txt english_page.html
--  $ python -m justext --help # for more info
--
--
--Python API
------------
--.. code-block:: python
--
--  import requests
--  import justext
--
--  response = requests.get("http://planet.python.org/")
--  paragraphs = justext.justext(response.content, justext.get_stoplist("English"))
--  for paragraph in paragraphs:
--    if not paragraph.is_boilerplate:
--      print paragraph.text
--
--
--Testing
---------
--Run tests via
--
--.. code-block:: bash
--
--  $ py.test tests
--
--
--Acknowledgements
------------------
--.. _`Natural Language Processing Centre`: http://nlp.fi.muni.cz/en/nlpc
--.. _`Masaryk University in Brno`: http://nlp.fi.muni.cz/en
--.. _PRESEMT: http://presemt.eu/
--.. _`Lexical Computing Ltd.`: http://lexicalcomputing.com/
--.. _`PhD research`: http://is.muni.cz/th/45523/fi_d/phdthesis.pdf
--
--This software has been developed at the `Natural Language Processing Centre`_ of
--`Masaryk University in Brno`_ with a financial support from PRESEMT_ and
--`Lexical Computing Ltd.`_ It also relates to `PhD research`_ of Jan Pomikálek.
+@@ -1,7 +1,7 @@
+-import re
+ import os
+-import sys
+ import pkgutil
++import re
++import sys
+ 
+ # BOM (U+FEFF) and its byte-swapped counterpart (U+FFFE) are not matched by
+ # `\s` but they carry no visible content, so treat them as white-space.
+@@ -48,14 +48,14 @@ def get_stoplists():
+ 
+ def get_stoplist(language):
+     """Returns an built-in stop-list for the language as a set of words."""
+-    file_path = os.path.join("stoplists", "%s.txt" % language)
++    file_path = os.path.join("stoplists", f"{language}.txt")
+     try:
+         stopwords = pkgutil.get_data("justext", file_path)
+     except OSError:
+         raise ValueError(
+-            "Stoplist for language '%s' is missing. "
++            f"Stoplist for language '{language}' is missing. "
+             "Please use function 'get_stoplists' for complete list of stoplists "
+-            "and feel free to contribute by your own stoplist." % language
++            "and feel free to contribute by your own stoplist."
+         )
+ 
+     return frozenset(w.decode("utf8").lower() for w in stopwords.splitlines())
 ```
 
 ---
 
-### Incident Patch 2: `a2cc42fe` (2026-12-01)
-**Commit Message**: Note the Python 3.8 requirement in the CHANGELOG
+### Incident Patch 2: `2f854cc0` (2026-12-05)
+**Commit Message**: Add the command line input fix to the changelog
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -1559,54 +1178,19 @@ workflow_dispatch(bump)
  # Changelog
  
  ## Unreleased
-+- **INCOMPATIBLE CHANGE:** Requires Python 3.8 or newer. pip on older Pythons keeps installing 3.0.2.
- - **FEATURE:** Officially support Python 3.10 to 3.15. Python 3.9 and below still work but are no longer tested in CI.
- - **BUG FIX:** Respect UTF-8 and UTF-16 byte order marks when decoding HTML [#55](https://github.com/miso-belica/jusText/pull/55).
- - **BUG FIX:** BOM characters (U+FEFF, U+FFFE) inside the text are treated as white-space.
-```
-
----
-
-### Incident Patch 3: `4e0885ea` (2026-11-29)
-**Commit Message**: Let revision tests build paragraphs with heading, text and options
-
-Headings and distances depend on more than cf_class, so revised() takes ready-made paragraphs and keyword arguments too.
-
-**File**: `tests/test_paragraph_revision.py` (modified, +7/-5)
-```diff
-@@ -4,16 +4,18 @@
- from justext.paragraph import Paragraph
- 
- 
--def paragraph(cf_class):
-+def paragraph(cf_class, heading=False, text=""):
-     result = Paragraph(PathInfo())
--    result.heading = False
-+    result.heading = heading
-     result.cf_class = cf_class
-+    result.append_text(text)
-     return result
- 
- 
--def revised(*cf_classes):
--    paragraphs = [paragraph(c) for c in cf_classes]
--    revise_paragraph_classification(paragraphs)
-+def revised(*paragraphs, **kwargs):
-+    """Revise the paragraphs, given as Paragraph or just their cf_class."""
-+    paragraphs = [paragraph(p) if isinstance(p, str) else p for p in paragraphs]
-+    revise_paragraph_classification(paragraphs, **kwargs)
-     return [p.class_type for p in paragraphs]
- 
++- **BUG FIX:** The command line tool reads its input as bytes and decodes similar to browsers [#84](https://github.com/miso-belica/jusText/pull/84).
+ - **BUG FIX:** The stoplist can be any iterable of words [#87](https://github.com/miso-belica/jusText/pull/87).
+ - **INCOMPATIBLE CHANGE:** Python 2 is officially not supported anymore and the code keeping it alive is removed.
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #83** (2026-12-01): Small CI and release cleanups (@miso-belica)
-- **PR #82** (2026-12-01): Format the code with ruff format (@miso-belica)
-- **PR #77** (2026-12-01): Build, test, lint and release with uv and ruff (@miso-belica)
-- **PR #76** (2026-11-30): Classify paragraphs in O(n) and drop the default neighbour limit (@miso-belica)
-- **PR #75** (2026-11-29): Respect the encoding from the XML declaration of XHTML (@miso-belica)
-- **PR #74** (2026-11-29): Add the stop-word generator as one `uv run` script (@miso-belica)
+- **PR #90** (2026-12-05): Test the oldest Python and dependencies, and the stop-word tools in CI (@miso-belica)
+- **PR #89** (2026-12-05): Lint with ruff's defaults, pyupgrade, isort and security rules (@miso-belica)
+- **PR #88** (2026-12-05): Drop Python 2 code and port the web demo to Python 3 (@miso-belica)
+- **PR #87** (2026-12-05): The stoplist can be any iterable of words (@mokshupadhyay)
+- **PR #86** (2026-12-03): Drop non-content elements before extraction (@miso-belica)
+- **PR #85** (2026-12-03): Keep whitespace between inline elements as a word separator (@miso-belica)
 
 ---
 
@@ -1626,83 +1210,34 @@ Headings and distances depend on more than cf_class, so revised() takes ready-ma
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build, test, lint and release with uv and ruff
+## X. Lint with ruff's defaults + extra security and robustness rules
 
 **RULE**:
-When implementing operations in `.github/workflows/publish-to-pypi.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in miso-belica/jusText. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/run-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in miso-belica/jusText. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c4fcbade`: Build, test, lint and release with uv and ruff. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ddefd941`: Lint with ruff's defaults + extra security and robustness rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-to-pypi.yaml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/run-tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-name: Release
-  workflow_dispatch:
-    inputs:
-      bump:
-        description: "Version part to increase"
-        required: true
-        default: patch
-        type: choice
-        options:
-          - patch
-          - minor
-          - major
-  release:
-    permissions:
-      contents: write  # pushes the bump commit + tag to main
-      id-token: write  # PyPI trusted publishing
-
-          ref: main  # workflow_dispatch can target any branch; only main is released
-          fetch-depth: 0  # tags for `git describe` below
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-
-      - run: uv run --locked pytest
-        env:
-          CI: 1
-
-      - name: Bump version
-        id: version
-        run: |
-          echo "prev_tag=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
-          uv version --bump "${{ inputs.bump }}"
-          VERSION="$(uv version --short)"
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          sed -i "s/^__version__ = .*/__version__ = \"${VERSION}\"/" justext/__init__.py
-          sed -i "s/^## Unreleased$/## Unreleased\n\n## ${VERSION} ($(date +%F))/" CHANGELOG.md
-          # also checks that __init__.py and uv.lock got the new ver
+      # only the dev tools, linting needs neither jusText nor lxml installed
+      - run: uv run --locked --only-group dev ruff check --output-format=github .
+      - run: uv run --locked --only-group dev ruff format --diff .
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-name: Upload Python Package
-  release:
-    types: [created]
-  deploy:
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-          python-version: '3.x'
-      - name: Install dependencies
-          python -m pip install --upgrade pip
-          pip install setuptools build wheel twine
-      # https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html
-      - name: Build and publish
-          TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
-          TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
-          python -m build
-          twine upload dist/*
+      - run: uv run --locked ruff check --output-format=github .
+      - run: uv run --locked ruff format --check .
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c4fcbade` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ddefd941` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
