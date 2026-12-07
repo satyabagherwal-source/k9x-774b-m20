@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "2fe99248",
+    "sourceVersion": "bd21f6e2",
     "license": "Apache-2.0",
-    "contentHash": "d119bce32e531b324a2e7c8a65da44e2e081561ba7910915c9c9c501d14b8a91",
-    "lastHarvestedAt": "2026-12-05T20:10:32.930Z",
+    "contentHash": "66ffad56392b97498d6941c9f3f080c43b3c06d579379e3f12f079c495997dd6",
+    "lastHarvestedAt": "2026-12-07T04:21:48.642Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {

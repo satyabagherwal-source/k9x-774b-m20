@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T04:01:26.058Z",
-  "total_cycles_completed": 15872,
-  "total_learnings_persisted": 15872,
-  "total_rules_promoted": 13743,
+  "last_updated": "2026-12-07T04:21:48.648Z",
+  "total_cycles_completed": 15873,
+  "total_learnings_persisted": 15873,
+  "total_rules_promoted": 13744,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:32:38.967Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T02:44:47.792Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T04:01:26.058Z",
       "repository": "BytePioneer-AI/codex-host",
       "learningId": "learn-github-bytepioneer-ai-codex-host",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T04:21:48.648Z",
+      "repository": "domcyrus/rustnet",
+      "learningId": "learn-github-domcyrus-rustnet",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

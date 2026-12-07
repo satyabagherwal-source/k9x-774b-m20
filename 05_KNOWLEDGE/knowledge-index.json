@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T04:11:48.949Z",
+  "last_updated": "2026-12-07T04:22:02.322Z",
   "total_verified_learnings": 9243,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31737,
+  "total_items": 31740,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221023,9 +221023,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e196ade221f86042d4f4099201b30e61214ecfd7b59741dc1cb5c3cb4667ee75",
+      "content_hash": "cca1fa91cd0be67c77cc6e2653507af1a8e95ba74ae455afc3e2f8732288844c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:11:46.279Z"
+      "persisted_at": "2026-12-07T04:22:02.081Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221035,9 +221035,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "37b204148b2d7ece0400217d88819539f314b960b358fbfcdd53581f1b0e9148",
+      "content_hash": "954e90691ffc2f111c428686aa86827752f14a9b8e9fe52bf1131e103b4a212a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:11:46.520Z"
+      "persisted_at": "2026-12-07T04:22:02.322Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -228036,8 +228036,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "2fe99248",
-      "content_hash": "d119bce32e531b324a2e7c8a65da44e2e081561ba7910915c9c9c501d14b8a91",
+      "source_version": "bd21f6e2",
+      "content_hash": "66ffad56392b97498d6941c9f3f080c43b3c06d579379e3f12f079c495997dd6",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -228100,6 +228100,11 @@
           "number": 11697,
           "title": "apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12695,
+          "title": "check Linux CapEff CAP_NET_RAW even for UID 0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228107,7 +228112,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T20:10:32.618Z",
+      "verified_at": "2026-12-07T04:21:48.324Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228149,10 +228154,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "2fe99248",
-      "content_hash": "a54e83cf86397c885d607e2d3709badc9f078a7dd8afb6bbf55741904a4b30ef",
+      "source_version": "bd21f6e2",
+      "content_hash": "8d6fb9fb61a731fc8bde78db6a584f1ae4a7116cb8e4a819aeca9cd64436db77",
       "domain_letter": "B",
-      "persisted_at": "2026-12-05T20:10:33.568Z"
+      "persisted_at": "2026-12-07T04:21:49.227Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -228161,10 +228166,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "2fe99248",
-      "content_hash": "520f80a9db11f64751cb3994802fd33d1e82d5286303463e31a597180af0e608",
+      "source_version": "bd21f6e2",
+      "content_hash": "143e22c38cc1b23e855fd198f7bdf7f6a616e1dd905a9df75aa8b7253d247d4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:10:33.837Z"
+      "persisted_at": "2026-12-07T04:21:49.470Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -228277,9 +228282,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d181c78e77e160b802878f045c1e652bc23c54138323fb3218be93dfb49fed2",
+      "content_hash": "9fee0b90b9718dcbb931d7794e04863d282abec7ecf6bbca532108755d52a154",
       "domain_letter": "B",
-      "persisted_at": "2026-12-05T20:10:45.175Z"
+      "persisted_at": "2026-12-07T04:21:59.518Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -228289,9 +228294,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a5a3dca03807133ac7c2aaec049591ea15e64d0616929734f52c9c339a39431",
+      "content_hash": "5a26606121563b001708fca88b2fc1b7a8c65d2d742ab69edb7ac04035319fb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:10:45.442Z"
+      "persisted_at": "2026-12-07T04:21:59.768Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -233198,9 +233203,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "24547991db85f9d804b1b2acfeb771c3a21c728c3bcf2359d5b0d5b06db5232a",
+      "content_hash": "95b253a0e74549d8946454b3609b514541193a47294ef934a54eac83abee7b9d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:01:43.799Z"
+      "persisted_at": "2026-12-07T04:22:00.848Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233210,9 +233215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "598b6dc9f9b93332f370a4254981af282b65589cd97b1b84e54833dced0b79a9",
+      "content_hash": "0ded1beb4dcba6eaa9b609e78885a81439c896f20243f48df954436999e37369",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:01:44.027Z"
+      "persisted_at": "2026-12-07T04:22:01.099Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -358824,13 +358829,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-76JD-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KDPK-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b621f46f66fe2284db4d0d583644aa502699019a328bb7f6c745097f02837af9",
+      "content_hash": "df5c6c55d723ddd3ab6bd96c3b19ba28352498cf3ebff9a8f2434f885fe8e40d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:11:46.010Z"
+      "persisted_at": "2026-12-07T04:22:01.832Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -440920,6 +440925,44 @@
       "content_hash": "34c50314606aaa586386605f189dab8c0deed4447c103209e554a888fd68a301",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T04:01:41.048Z"
+    },
+    "rule-12695": {
+      "learning_id": "rule-12695",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12695,
+      "title": "check Linux CapEff CAP_NET_RAW even for UID 0",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "bd21f6e2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T04:21:48.324Z"
+    },
+    "candidate_directive-check-linux-capeff-cap_net_raw-even-for-uid-0": {
+      "item_id": "candidate_directive-check-linux-capeff-cap_net_raw-even-for-uid-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K3RI-check-linux-capeff-cap_net_raw-even-for-uid-0.md",
+      "title": "check Linux CapEff CAP_NET_RAW even for UID 0",
+      "repository": "domcyrus/rustnet",
+      "source_version": "bd21f6e2",
+      "content_hash": "3271a5cd3fe4f2c90832b1378b3d8c195fb7a643f1bfd3ebf1577e2243f917b5",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-07T04:21:48.946Z"
+    },
+    "candidate_directive-privileges-check-linux-capeff-cap_net_raw-even-for-uid-0": {
+      "item_id": "candidate_directive-privileges-check-linux-capeff-cap_net_raw-even-for-uid-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KBQ3-privileges-check-linux-capeff-cap_net_raw-even-for-uid-0.md",
+      "title": "privileges): check Linux CapEff CAP_NET_RAW even for UID 0",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aefb82af0a5e82edaa259a5ea18c67117b0eb00f0c7074a7127d97aa3a7d3a86",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-07T04:21:59.263Z"
     }
   },
   "ai-builder-brain": {

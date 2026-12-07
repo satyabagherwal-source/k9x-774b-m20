@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-JPPZ",
-    "timestamp": "2026-12-05T01:30:12.599Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "3190941715457a5d5f210e62e47bb06b1339f121642492eb7604edd122d8b15d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-Y7I7",
     "timestamp": "2026-12-05T01:41:28.831Z",
     "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
@@ -7490,6 +7475,21 @@
     "repository": "BytePioneer-AI/codex-host",
     "learningId": "learn-github-bytepioneer-ai-codex-host",
     "contentHash": "4c81cfe2bd4291cfbec799acc9d01cedfef496716bfa64d5d7d6a9f04d20e78b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-K3J1",
+    "timestamp": "2026-12-07T04:21:48.637Z",
+    "repository": "domcyrus/rustnet",
+    "learningId": "learn-github-domcyrus-rustnet",
+    "contentHash": "66ffad56392b97498d6941c9f3f080c43b3c06d579379e3f12f079c495997dd6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
