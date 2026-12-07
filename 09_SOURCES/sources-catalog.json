@@ -6513,10 +6513,10 @@
     "repository": "stakater/Reloader",
     "platform": "github",
     "sourceUrl": "https://github.com/stakater/Reloader",
-    "sourceVersion": "772c4337",
+    "sourceVersion": "627abc28",
     "license": "Apache-2.0",
-    "contentHash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
-    "lastHarvestedAt": "2026-12-05T16:35:02.083Z",
+    "contentHash": "43ab20bd0d77153d23fc3fb013518a1a37ffec659072175b0d1ae62cdfd86a07",
+    "lastHarvestedAt": "2026-12-07T15:38:19.453Z",
     "learningId": "learn-github-stakater-reloader"
   },
   "pathwaycom-llm-app": {
@@ -9993,10 +9993,10 @@
     "repository": "vitejs/vite",
     "platform": "github",
     "sourceUrl": "https://github.com/vitejs/vite",
-    "sourceVersion": "c126c33a",
+    "sourceVersion": "1bec96ef",
     "license": "MIT",
-    "contentHash": "b437c23f8228f8a87bcffe113ad6c1862fdf0e4efc8e4ffdb4e35adcdc416f49",
-    "lastHarvestedAt": "2026-12-03T08:06:34.191Z",
+    "contentHash": "f008942688c9ea8fcf1f7e64b20a769b61722e19b55f67cb261b35d057083d10",
+    "lastHarvestedAt": "2026-12-07T15:38:15.449Z",
     "learningId": "learn-github-vitejs-vite"
   },
   "keyboardkit-keyboardkit": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "5b501c89",
+    "sourceVersion": "d43fac0b",
     "license": "Apache-2.0",
-    "contentHash": "4e16dd691bcc20df006e46804eb0b15821fae1922a871887f20ba6eee7e341e4",
-    "lastHarvestedAt": "2026-12-06T04:07:14.592Z",
+    "contentHash": "61750f994df85dd4facbdac20747ab64fd012561d6e543d9775773631e1041c0",
+    "lastHarvestedAt": "2026-12-07T15:38:13.786Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T15:24:30.055Z",
+  "last_updated": "2026-12-07T15:38:19.465Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9861,14 +9861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stakater-reloader",
-      "content_hash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
-      "verified_at": "2026-12-05T16:35:02.091Z",
+      "content_hash": "43ab20bd0d77153d23fc3fb013518a1a37ffec659072175b0d1ae62cdfd86a07",
+      "verified_at": "2026-12-07T15:38:19.464Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T16:35:02.091Z"
+      "last_updated": "2026-12-07T15:38:19.464Z"
     },
     "amir1376/ab-download-manager": {
       "repository": "amir1376/ab-download-manager",
@@ -15036,14 +15036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vitejs-vite",
-      "content_hash": "b437c23f8228f8a87bcffe113ad6c1862fdf0e4efc8e4ffdb4e35adcdc416f49",
-      "verified_at": "2026-12-03T08:06:34.202Z",
+      "content_hash": "f008942688c9ea8fcf1f7e64b20a769b61722e19b55f67cb261b35d057083d10",
+      "verified_at": "2026-12-07T15:38:15.461Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T08:06:34.202Z"
+      "last_updated": "2026-12-07T15:38:15.461Z"
     },
     "KeyboardKit/KeyboardKit": {
       "repository": "KeyboardKit/KeyboardKit",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "4e16dd691bcc20df006e46804eb0b15821fae1922a871887f20ba6eee7e341e4",
-      "verified_at": "2026-12-06T04:07:14.601Z",
+      "content_hash": "61750f994df85dd4facbdac20747ab64fd012561d6e543d9775773631e1041c0",
+      "verified_at": "2026-12-07T15:38:13.797Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:07:14.601Z"
+      "last_updated": "2026-12-07T15:38:13.797Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

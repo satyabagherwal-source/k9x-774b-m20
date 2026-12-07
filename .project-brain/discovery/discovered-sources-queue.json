@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T15:13:43.427Z",
+  "updated_at": "2026-12-07T15:39:06.761Z",
   "stats": {
-    "total_discovered": 15392,
-    "approved_pending_harvest": 14632,
+    "total_discovered": 15395,
+    "approved_pending_harvest": 14635,
     "harvested_count": 0,
     "rejected_count": 760,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14629,
+      "COMMUNITY_AND_EXPERT": 14632,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -333334,6 +333334,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
         "fileName": "thaw-app-thaw-learnings.md"
+      }
+    },
+    "SRC-8CE784AE8B67": {
+      "id": "SRC-8CE784AE8B67",
+      "url": "https://ix.dev/blaze",
+      "title": "https://ix.dev/blaze",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T15:38:23.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
+        "fileName": "indexable-inc-blaze-learnings.md"
+      }
+    },
+    "SRC-F8E23F8FF1BE": {
+      "id": "SRC-F8E23F8FF1BE",
+      "url": "https://agentscan.tools/user/skyboymi",
+      "title": "https://agentscan.tools/user/skyboymi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T15:39:04.868Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitejs-vite-learnings.md",
+        "fileName": "vitejs-vite-learnings.md"
+      }
+    },
+    "SRC-D645DAE59D84": {
+      "id": "SRC-D645DAE59D84",
+      "url": "https://github.com/stakater/actions/blob/main/docs/pipelines.md",
+      "title": "https://github.com/stakater/actions/blob/main/docs/pipelines.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T15:39:06.761Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stakater-reloader-learnings.md",
+        "fileName": "stakater-reloader-learnings.md"
       }
     }
   }

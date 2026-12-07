@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T15:25:05.998Z",
+  "last_updated": "2026-12-07T15:39:07.412Z",
   "directives": [
     {
       "id": "CD-001",
@@ -119150,6 +119150,72 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E08A1F-eval-public-suite-2028-9-accepts-a-row-c.md",
       "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-PZM5",
+      "directive_title": "fix hashed piano.js 404, share AudioContext across bundles, and guard /_/",
+      "source_repo": "indexable-inc/blaze",
+      "source_commit": "d43fac0b",
+      "staged_file": "11_INBOX/candidate-directives/CD-PZM5-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Q0U1",
+      "directive_title": "use for-loop consistently over `test.for` and `test.each`",
+      "source_repo": "vitejs/vite",
+      "source_commit": "1bec96ef",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q0U1-use-for-loop-consistently-over-test-for-and-test-each.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Q3WW",
+      "directive_title": "security checks on every PR (govulncheck, gosec, trivy images and chart)",
+      "source_repo": "stakater/Reloader",
+      "source_commit": "627abc28",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q3WW-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Q7CO",
+      "directive_title": "site: fix hashed piano.js 404, share AudioContext across bundles, and guard /_/",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q7CO-site-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-R338",
+      "directive_title": "test: use for-loop consistently over `test.for` and `test.each`",
+      "source_repo": "vitejs-vite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R338-test-use-for-loop-consistently-over-test-for-and-test-each.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-R4LV",
+      "directive_title": "ci: security checks on every PR (govulncheck, gosec, trivy images and chart)",
+      "source_repo": "stakater-reloader-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R4LV-ci-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
     }
   ]
 }

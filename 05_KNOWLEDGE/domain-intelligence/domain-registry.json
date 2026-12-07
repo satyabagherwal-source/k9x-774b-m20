@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T15:25:06.277Z",
-  "total_records": 3577,
+  "last_updated": "2026-12-07T15:39:07.772Z",
+  "total_records": 3582,
   "domains": {
     "A": {
       "total": 34,
@@ -3316,7 +3316,7 @@
       ]
     },
     "K": {
-      "total": 265,
+      "total": 270,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3582,7 +3582,12 @@
         "DOM-K-BCACC86A",
         "DOM-K-ABBCA2E5",
         "DOM-K-25AA92E0",
-        "DOM-K-2930AC41"
+        "DOM-K-2930AC41",
+        "domain_intelligence-quality-verification-intelligence-vitejs-vite-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-stakater-reloader-core-invariants",
+        "DOM-K-569F4710",
+        "domain_intelligence-quality-verification-intelligence-vitejs-vite-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants"
       ]
     },
     "L": {
@@ -43794,8 +43799,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "3b6fbb3507378d7c74ee058d313f3c8d51bd84cd3d7753517f15870cc4caaaa4",
-      "created_at": "2026-12-06T04:07:15.291Z"
+      "content_hash": "cc6b0b473ab9cd8111628440958dba672996446b44610b767be0c6c4017411ff",
+      "created_at": "2026-12-07T15:38:14.744Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -43803,8 +43808,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "d6b5849d29d8b0930be8b1285e607cd55629c0f866db75d76b16cb2b5c33f011",
-      "created_at": "2026-12-06T04:07:23.943Z"
+      "content_hash": "0b63821d4aa3e22835c56ada50bc8d9b7f2510b24bc4dad9b72a65021ab6f498",
+      "created_at": "2026-12-07T15:38:24.687Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",
@@ -62360,6 +62365,84 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-07T15:25:04.214Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-vitejs-vite-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-vitejs-vite-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: vitejs/vite Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vitejs-vite-quality-verification-intelligence-vitejs-vite-core-invariants.md",
+      "repository": "vitejs/vite",
+      "content_hash": "9b5fe3fb323627f774427a5e6b67ce29f0a9ed38f6703b4d2f223a202a3fa5d1",
+      "created_at": "2026-12-07T15:38:16.207Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-stakater-reloader-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-stakater-reloader-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: stakater/Reloader Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-stakater-reloader-quality-verification-intelligence-stakater-reloader-core-invar.md",
+      "repository": "stakater/Reloader",
+      "content_hash": "fe9c5b1f46eae7b71ca62988a884d96eeb1178daf470ed065b4f72abb6c9bbc5",
+      "created_at": "2026-12-07T15:38:20.190Z"
+    },
+    "DOM-K-569F4710": {
+      "record_id": "DOM-K-569F4710",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test: use for-loop consistently over `test.for` and `test.each`",
+      "content": "When implementing operations in `oxlint.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitejs/vite. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "ee53ef77d07980f81d74c8dd87c5c9684a54dcf2ac79b86741822d87e2853118",
+      "summary": "Prevents defects observed in production commit `2b88f0c5`: test: use for-loop consistently over `test.for` and `test.each`. Unvalidated exec -> When implementing operations in `oxlint.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "provenance": {
+        "source_uri": "project://vitejs-vite/vitejs-vite-learnings.md",
+        "source_version": "1bec96ef",
+        "observed_at": "2026-12-07T15:38:13.359Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vitejs-vite)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of vitejs-vite"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.79,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T15:39:04.395Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-vitejs-vite-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-vitejs-vite-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: vitejs-vite-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vitejs-vite-learnings-quality-verification-intelligence-vitejs-vite-learnings-co.md",
+      "repository": "vitejs-vite-learnings",
+      "content_hash": "e4604e3f3ba805c72bfa7c5a15b437d60955f325652b9b09413c083a345abc8e",
+      "created_at": "2026-12-07T15:39:05.807Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: stakater-reloader-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-stakater-reloader-learnings-quality-verification-intelligence-stakater-reloader-.md",
+      "repository": "stakater-reloader-learnings",
+      "content_hash": "fb3b0a7edc9e0e673607dca4142378de102840800c920efee1947687788cfe79",
+      "created_at": "2026-12-07T15:39:07.772Z"
     }
   }
 }

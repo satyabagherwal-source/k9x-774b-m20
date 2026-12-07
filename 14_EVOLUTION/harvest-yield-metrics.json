@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T15:24:30.051Z",
-  "total_cycles_completed": 15976,
-  "total_learnings_persisted": 15976,
-  "total_rules_promoted": 13843,
+  "last_updated": "2026-12-07T15:38:19.460Z",
+  "total_cycles_completed": 15979,
+  "total_learnings_persisted": 15979,
+  "total_rules_promoted": 13846,
   "history": [
-    {
-      "timestamp": "2026-12-06T11:03:43.996Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T11:03:45.539Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T11:03:50.991Z",
-      "repository": "karakeep-app/karakeep",
-      "learningId": "learn-github-karakeep-app-karakeep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T11:25:29.096Z",
       "repository": "maotoumao/MusicFree",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-07T15:24:30.051Z",
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T15:38:13.793Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T15:38:15.456Z",
+      "repository": "vitejs/vite",
+      "learningId": "learn-github-vitejs-vite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T15:38:19.460Z",
+      "repository": "stakater/Reloader",
+      "learningId": "learn-github-stakater-reloader",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

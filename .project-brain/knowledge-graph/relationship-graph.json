@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T15:25:04.257Z",
+  "updated_at": "2026-12-07T15:39:04.446Z",
   "statistics": {
-    "total_nodes": 809,
-    "total_edges": 303,
+    "total_nodes": 810,
+    "total_edges": 304,
     "domain_distribution": {
       "D": 444,
       "M": 1,
       "H": 180,
       "J": 27,
-      "K": 64,
+      "K": 65,
       "L": 14,
       "G": 1,
       "F": 47,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 295,
+      "CONSTRAINED_BY_ARCHITECTURE": 296,
       "VERIFIED_BY_TEST": 4,
       "STYLED_BY_DESIGN": 4
     }
@@ -18047,6 +18047,29 @@
       ],
       "created_at": "2026-12-07T15:25:04.257Z",
       "updated_at": "2026-12-07T15:25:04.257Z"
+    },
+    "DOM-K-569F4710": {
+      "id": "DOM-K-569F4710",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test: use for-loop consistently over `test.for` and `test.each`",
+      "summary": "Prevents defects observed in production commit `2b88f0c5`: test: use for-loop consistently over `test.for` and `test.each`. Unvalidated exec -> When implementing operations in `oxlint.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "confidence": 0.79,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://vitejs-vite/vitejs-vite-learnings.md",
+        "source_version": "1bec96ef",
+        "observed_at": "2026-12-07T15:38:13.359Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vitejs-vite)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-07T15:39:04.446Z",
+      "updated_at": "2026-12-07T15:39:04.446Z"
     }
   },
   "edges": [
@@ -21079,6 +21102,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-5047D6B0 [H] with Domain G",
       "created_at": "2026-12-07T15:13:09.789Z"
+    },
+    {
+      "id": "EDGE-1A3D99D730FD",
+      "sourceId": "DOM-K-569F4710",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-569F4710 [K] with Domain G",
+      "created_at": "2026-12-07T15:39:04.446Z"
     }
   ]
 }

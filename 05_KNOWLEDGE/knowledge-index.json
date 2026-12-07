@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T15:25:06.556Z",
+  "last_updated": "2026-12-07T15:39:08.111Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32009,
+  "total_items": 32023,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -270108,8 +270108,8 @@
       "slug": "stakater-reloader",
       "platform": "github",
       "source_url": "https://github.com/stakater/Reloader",
-      "source_version": "772c4337",
-      "content_hash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
+      "source_version": "627abc28",
+      "content_hash": "43ab20bd0d77153d23fc3fb013518a1a37ffec659072175b0d1ae62cdfd86a07",
       "dossier_path": "07_PROJECT_LEARNING/stakater-reloader-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/stakater-reloader-learnings.md",
       "promoted_rules": [
@@ -270142,6 +270142,11 @@
           "number": 12261,
           "title": "add Oreon IT to ADOPTERS.md",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12790,
+          "title": "security checks on every PR (govulncheck, gosec, trivy images and chart)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270149,7 +270154,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T16:35:01.799Z",
+      "verified_at": "2026-12-07T15:38:18.989Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270203,10 +270208,10 @@
       "relative_path": "08_VERIFICATION/stakater-reloader-verification-protocol-empirical-defect-shield-for-stakater-rel.md",
       "title": "Verification Protocol: Empirical Defect Shield for stakater/Reloader",
       "repository": "stakater/Reloader",
-      "source_version": "772c4337",
-      "content_hash": "d0891b2ce6aa6fa283a6368c94deb5e9d6aa450ed47867289302c43d381a939e",
+      "source_version": "627abc28",
+      "content_hash": "b8c0a6f064442a96f387cd3c3cce957f9461212e42a9e4800c22eb7784f03bc6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:35:02.829Z"
+      "persisted_at": "2026-12-07T15:38:20.502Z"
     },
     "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {
       "learning_id": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
@@ -270279,9 +270284,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for stakater-reloader-learnings",
       "repository": "stakater-reloader-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7da9b3989e0f5ff32dd980972046f65bd23417fe15ddef3363bf0a757417d45",
+      "content_hash": "d6302f94cf3adf4db42d48d133b43a249eab72c13b2c5dd52e040f266c431fea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:35:11.752Z"
+      "persisted_at": "2026-12-07T15:39:08.111Z"
     },
     "learn-huggingface-liquidai-lfm3-audio-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-audio-2b",
@@ -279187,10 +279192,10 @@
       "relative_path": "08_VERIFICATION/vitejs-vite-verification-protocol-empirical-defect-shield-for-vitejs-vite.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitejs/vite",
       "repository": "vitejs/vite",
-      "source_version": "c126c33a",
-      "content_hash": "cb5ec8ec268b05430cff4f90fda4188623ad242387084c786033df55ec09aa8b",
+      "source_version": "1bec96ef",
+      "content_hash": "54049b33dfc557e7d4c43750e6fb8e32bb51dff91b923c660a686378f137c314",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:06:35.221Z"
+      "persisted_at": "2026-12-07T15:38:16.524Z"
     },
     "learn-github-tauri-apps-tauri": {
       "learning_id": "learn-github-tauri-apps-tauri",
@@ -279375,9 +279380,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitejs-vite-learnings",
       "repository": "vitejs-vite-learnings",
       "source_version": "HEAD",
-      "content_hash": "932a5bd2f86f5a986ade9fffe983be5bede23557e3b04ef933ba11100233d9d0",
+      "content_hash": "4281460de314b40edda9211cd6ef1d9e2f40d0424f517fef6531c5912f60e964",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:06:39.735Z"
+      "persisted_at": "2026-12-07T15:39:06.149Z"
     },
     "candidate_directive-cli-accept-an-inherited-package-version-in-the-cargo-manifest": {
       "item_id": "candidate_directive-cli-accept-an-inherited-package-version-in-the-cargo-manifest",
@@ -349820,8 +349825,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "5b501c89",
-      "content_hash": "4e16dd691bcc20df006e46804eb0b15821fae1922a871887f20ba6eee7e341e4",
+      "source_version": "d43fac0b",
+      "content_hash": "61750f994df85dd4facbdac20747ab64fd012561d6e543d9775773631e1041c0",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -349874,6 +349879,11 @@
           "number": 12525,
           "title": "ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12788,
+          "title": "fix hashed piano.js 404, share AudioContext across bundles, and guard /_/",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -349881,7 +349891,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:07:14.270Z",
+      "verified_at": "2026-12-07T15:38:13.377Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349923,10 +349933,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "5b501c89",
-      "content_hash": "3b6fbb3507378d7c74ee058d313f3c8d51bd84cd3d7753517f15870cc4caaaa4",
+      "source_version": "d43fac0b",
+      "content_hash": "cc6b0b473ab9cd8111628440958dba672996446b44610b767be0c6c4017411ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:07:15.291Z"
+      "persisted_at": "2026-12-07T15:38:14.744Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze",
@@ -349935,10 +349945,10 @@
       "relative_path": "12_DECISIONS/ADR-indexable-inc-blaze-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-b.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "5b501c89",
-      "content_hash": "48dbd66b783b259b29b0a121b897517b1d0d6365cab0b6e36dd6fe48c4a1275f",
+      "source_version": "d43fac0b",
+      "content_hash": "8936d58446ee94d47d16641d26c8889c5b2db6a06cb2f2d231a339d8abcba351",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:07:15.596Z"
+      "persisted_at": "2026-12-07T15:38:15.070Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze",
@@ -349986,9 +349996,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6b5849d29d8b0930be8b1285e607cd55629c0f866db75d76b16cb2b5c33f011",
+      "content_hash": "0b63821d4aa3e22835c56ada50bc8d9b7f2510b24bc4dad9b72a65021ab6f498",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:07:23.943Z"
+      "persisted_at": "2026-12-07T15:38:24.687Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -349998,9 +350008,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "86aca07d314e903780bb1e40ce2d24ffb0e7a6e23c29a9862850a6ddd8374312",
+      "content_hash": "59134adef3cab5688347a17fce41ff82416da9bb13af26ff05340289a8314412",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:07:24.209Z"
+      "persisted_at": "2026-12-07T15:38:25.007Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings",
@@ -350010,9 +350020,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ea8ecc192d2cee41e06c0a714bc76afe176320514e28f3e5bfbbeb69a752878",
+      "content_hash": "89f004c7761db868914a74993d9a7ede2dfee7739705660a5fc6b3607d98e18d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:07:24.447Z"
+      "persisted_at": "2026-12-07T15:38:25.590Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -444973,6 +444983,178 @@
       "content_hash": "7def3a041890761bd321da31cfad872a43420f52ee7cc05c574012d3f2db47a2",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T15:25:04.701Z"
+    },
+    "rule-12788": {
+      "learning_id": "rule-12788",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12788,
+      "title": "fix hashed piano.js 404, share AudioContext across bundles, and guard /_/",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "d43fac0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:38:13.377Z"
+    },
+    "candidate_directive-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_": {
+      "item_id": "candidate_directive-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PZM5-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_.md",
+      "title": "fix hashed piano.js 404, share AudioContext across bundles, and guard /_/",
+      "repository": "indexable-inc/blaze",
+      "source_version": "d43fac0b",
+      "content_hash": "99d62285cbecdf44c27f30bb69d2527af22e89229f7363ebdc00deb5f741f916",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:14.299Z"
+    },
+    "agent_contract-agent-contract-indexable-inc-blaze-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-indexable-inc-blaze-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/indexable-inc-blaze-agent-contract-indexable-inc-blaze-autonomous-specialist-per.md",
+      "title": "Agent Contract: indexable-inc/blaze Autonomous Specialist Persona",
+      "repository": "indexable-inc/blaze",
+      "source_version": "d43fac0b",
+      "content_hash": "48c6e08670f94b819f8316317a5132755eee49441286756fb89a464b3951e8cc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:15.356Z"
+    },
+    "candidate_directive-use-for-loop-consistently-over-test-for-and-test-each": {
+      "item_id": "candidate_directive-use-for-loop-consistently-over-test-for-and-test-each",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0U1-use-for-loop-consistently-over-test-for-and-test-each.md",
+      "title": "use for-loop consistently over `test.for` and `test.each`",
+      "repository": "vitejs/vite",
+      "source_version": "1bec96ef",
+      "content_hash": "648537e5f2bc51b2118a196e65be0f9f673e8c86d89413f1c26030b17483e1e4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:15.866Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-vitejs-vite-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-vitejs-vite-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vitejs-vite-quality-verification-intelligence-vitejs-vite-core-invariants.md",
+      "title": "Quality & Verification Intelligence: vitejs/vite Core Invariants",
+      "repository": "vitejs/vite",
+      "source_version": "1bec96ef",
+      "content_hash": "9b5fe3fb323627f774427a5e6b67ce29f0a9ed38f6703b4d2f223a202a3fa5d1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:16.207Z"
+    },
+    "rule-12790": {
+      "learning_id": "rule-12790",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12790,
+      "title": "security checks on every PR (govulncheck, gosec, trivy images and chart)",
+      "source_url": "https://github.com/stakater/Reloader",
+      "source_version": "627abc28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:38:18.989Z"
+    },
+    "candidate_directive-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart": {
+      "item_id": "candidate_directive-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q3WW-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart.md",
+      "title": "security checks on every PR (govulncheck, gosec, trivy images and chart)",
+      "repository": "stakater/Reloader",
+      "source_version": "627abc28",
+      "content_hash": "f39e23a18e0439a4f5b30da0a4a5fe8344b391d5088e141f73f425f8eea53421",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:19.857Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-stakater-reloader-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-stakater-reloader-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-stakater-reloader-quality-verification-intelligence-stakater-reloader-core-invar.md",
+      "title": "Quality & Verification Intelligence: stakater/Reloader Core Invariants",
+      "repository": "stakater/Reloader",
+      "source_version": "627abc28",
+      "content_hash": "fe9c5b1f46eae7b71ca62988a884d96eeb1178daf470ed065b4f72abb6c9bbc5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:20.190Z"
+    },
+    "candidate_directive-site-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_": {
+      "item_id": "candidate_directive-site-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q7CO-site-fix-hashed-piano-js-404-share-audiocontext-across-bundles-and-guard-_.md",
+      "title": "site: fix hashed piano.js 404, share AudioContext across bundles, and guard /_/",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5969131a8ea04a87fbdc06e711fa3b0aceeb80040e633eb69261235a69c02ba9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:24.319Z"
+    },
+    "agent_contract-agent-contract-indexable-inc-blaze-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-indexable-inc-blaze-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/indexable-inc-blaze-learnings-agent-contract-indexable-inc-blaze-learnings-auton.md",
+      "title": "Agent Contract: indexable-inc-blaze-learnings Autonomous Specialist Persona",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d47f408c63ee0cdf60a0b6f658ba0e11d77b604fc1b19f7f0bb0273b7d61d5f8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:38:25.285Z"
+    },
+    "candidate_directive-test-use-for-loop-consistently-over-test-for-and-test-each": {
+      "item_id": "candidate_directive-test-use-for-loop-consistently-over-test-for-and-test-each",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R338-test-use-for-loop-consistently-over-test-for-and-test-each.md",
+      "title": "test: use for-loop consistently over `test.for` and `test.each`",
+      "repository": "vitejs-vite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d611a3542da125de2d3742274c15059ae755687d3fcca4320d9ecd4c6d015f1c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:39:05.444Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-vitejs-vite-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-vitejs-vite-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vitejs-vite-learnings-quality-verification-intelligence-vitejs-vite-learnings-co.md",
+      "title": "Quality & Verification Intelligence: vitejs-vite-learnings Core Invariants",
+      "repository": "vitejs-vite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e4604e3f3ba805c72bfa7c5a15b437d60955f325652b9b09413c083a345abc8e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:39:05.807Z"
+    },
+    "candidate_directive-ci-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart": {
+      "item_id": "candidate_directive-ci-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R4LV-ci-security-checks-on-every-pr-govulncheck-gosec-trivy-images-and-chart.md",
+      "title": "ci: security checks on every PR (govulncheck, gosec, trivy images and chart)",
+      "repository": "stakater-reloader-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7c3b43fe96e78a01a78b7456f6e818b19ca7d3d35a9ea8dfbb948912642fb0c2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:39:07.412Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-stakater-reloader-learnings-quality-verification-intelligence-stakater-reloader-.md",
+      "title": "Quality & Verification Intelligence: stakater-reloader-learnings Core Invariants",
+      "repository": "stakater-reloader-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb3b0a7edc9e0e673607dca4142378de102840800c920efee1947687788cfe79",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:39:07.772Z"
     }
   },
   "ai-builder-brain": {

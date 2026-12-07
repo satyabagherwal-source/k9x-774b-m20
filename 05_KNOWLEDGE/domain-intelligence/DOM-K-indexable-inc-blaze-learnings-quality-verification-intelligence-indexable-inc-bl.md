@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T04:07:23.473Z",
+  "timestamp": "2026-12-07T15:38:24.087Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-indexable-inc-blaze-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [indexable-inc-blaze-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T04:07:23.473Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T15:38:24.087Z`  
 > **Learning ID**: `LEARN-EVO-indexable-inc-blaze-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from indexable-inc-blaze-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source**: github ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
-> **Source Version**: `5b501c89`  
+> **Source Version**: `d43fac0b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T04:07:13.090Z  
+> **Timestamp**: 2026-12-07T15:38:11.818Z  
 > **Learning ID**: `learn-github-indexable-inc-blaze`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:07:13.084Z  
+> **Harvest Timestamp**: 2026-12-07T15:38:11.649Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3151 stars
+- **Stars / Engagement**: 3178 stars
 
 ---
 
@@ -567,6 +567,9 @@ type ReusedVec<A> = Vec<(u64, ContentId), A>;
 type EntryVec<'a, A> = Vec<Entry, &'a A>;
 type SegDoneVec<A> = Vec<ReadySegment, A>;
 type RootEditVec<A> = Vec<RootEdit, A>;
+type SegmentVec<A> = Vec<Segment, A>;
+type MappedPresentVec<'a, A> = Vec<(u64, usize), &'a A>;
+type RootName = String;
 use blaze_hash::{BuildKeyHasher, Map, MapOpts, hash_map::Entry as HashEntry};
 use blaze_ids::{ContentId, crc32c};
 use blaze_int::Int;
@@ -709,10 +712,7 @@ pub const ROOT_LIFE_NS: u64 = 14 * DAY_NS;
 /// life less this is left: a checkout built a hundred times a day touches its root once.
 pub const TOUCH_NS: u64 = DAY_NS;
 
-const DAY_NS: u64 = 24 * 60 * 60 * 1_000_000_000;
-
-/// Default maximum byte budget for a developer's global store (12 GiB).
-pub const DEFAULT_MAX_STOR
+const DAY_NS: u64 = 24 * 60 * 6
 ```
 
 ### Core Architecture Module: `crates/blaze-cas/src/plain/core/probe.rs`
@@ -878,6 +878,11 @@ impl<A: Allocator + Clone> Plain<A> {
     pub(super) fn order_view(&mut self) {
         let segs = &self.manifest.segments;
         let dropped = &self.dropped;
+        for segment in segs {
+            if let Some(&at) = self.by_id.get(&segment.id) {
+                self.maps[at].update_seal(segment);
+            }
+        }
         self.view.clear();
         self.view.extend((0..segs.len()).filter(|&row| segs[row].local && !dropped.contains(&segs[row].id)));
         self.view.sort_unstable_by(|&a, &b| segs[b].count.cmp(&segs[a].count).then(b.cmp(&a)));
@@ -924,10 +929,7 @@ impl<A: Allocator + Clone> Plain<A> {
             // with the most recently hit segment for intra-commit locality (root -> pointer -> lines).
             let mut tried_last: Option<usize> = None;
             if let Some(last_row) = self.last_hit
-                && let Some(seg) = self.manifest.segments.get(last_row).copied()
-                && seg.local
-                && (every || seg.namespace == *space)
-                && 
+                
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/code_pool/worker.rs`
@@ -957,7 +959,7 @@ impl<A: Allocator + Clone> Plain<A> {
 use core::alloc::Allocator;
 use core::cell::Cell;
 use core::fmt::{self, Write as _};
-use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use core::time::Duration;
 
 use blaze_code::record::Symbol as CodeSymbol;
@@ -973,7 +975,7 @@ use blaze_ladder::front2::program::lazy::{
 };
 use blaze_ladder::front2::source::Records;
 use blaze_ladder::run::closure::{EpochReset, SharedTyping, WorkerEpochBudget};
-use blaze_ladder::run::make_one::export_lto::{ExportLtoMachine, built_lir_cache_key};
+use blaze_ladder::run::make_one::export_lto::{ExportLtoMachine, LtoProducerId, built_lir_cache_key};
 use blaze_ladder::run::make_one::{
     BuiltLir, EmitMode, InstanceShown, LoweringCounts, MakeSizes, MakeWatch, Maker, NamesRecords,
     RecordsProgram, Typing,
@@ -989,6 +991,7 @@ use bstd::cx::Cx;
 use bstd::fs::{Dir, ReadWrite};
 use bstd::mem::Frame;
 use bstd::procs::WakePipe;
+use bstd::sync::{CachePadded, PublishOnce};
 use bstd::sync::chan::OwnedChan;
 
 use crate::body_types::TreesSeen;
@@ -1195,9 +1198,7 @@ where
     pub(crate) fn build_lir_with_reach_in<'r, A: Allocator + Copy>(
         &mut self,
         grant: &G,
-        tabled: ItemKey,
-        name: &[u8],
-        declared: Option<&mut Dec
+       
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/engine_answer.rs`
@@ -1463,7 +1464,10 @@ pub(crate) fn summary(facts: &Facts) -> [u8; SUMMARY_BYTES] {
     let mut out = [0u8; SUMMARY_BYTES];
     out[0..4].copy_from_slice(&facts.files.to_le_bytes());
     let printed = facts.printed;
-    out[4] = u8::from(printed.names) | u8::from(printed.bodies_whole) << 1 | u8::from(printed.replayable) << 2;
+    out[4] = u8::from(printed.names)
+        | u8::from(printed.bodies_whole) << 1
+        | u8::from(printed.replayable) << 2
+        | u8::from(printed.lints_skipped) << 3;
     out[5..9].copy_from_slice(&facts.findings.to_le_bytes());
     out[9..13].copy_from_slice(&facts.owed.to_le_bytes());
     out
@@ -1475,10 +1479,15 @@ fn word(bytes: &[u8], at: usize) -> u32 {
 
 /// The facts a summary holds; `None`: not a summary of this form.
 fn facts_of(bytes: &[u8]) -> Option<Facts> {
-    if bytes.len() != SUMMARY_BYTES || bytes[4] > 7 {
+    if bytes.len() != SUMMARY_BYTES || bytes[4] > 15 {
         return None;
     }
-    let printed = Printed { names: bytes[4] & 1 != 0, bodies_whole: bytes[4] & 2 != 0, replayable: bytes[4] & 4 != 0 };
+    let printed = Printed {
+        names: bytes[4] & 1 != 0,
+        bodies_whole: bytes[4] & 2 != 0,
+        replayable: bytes[4] & 4 != 0,
+        lints_skipped: bytes[4] & 8 != 0,
+    };
     Some(Facts { files: word(bytes, 0), printed, findings: word(bytes, 5), owed: word(bytes, 9) })
 }
 
@@ -1552,13 +1561,7 @@ impl fmt::Display for RowsUnreadable {
 
 /// The root the checkout's name names, as stored.
 pub(crate) struct RowsRoot<'m> {
-    pub(crate) key: Key,
-    directory: RootView<'m>,
-    facts: Facts,
-}
-
-impl<'m> RowsRoot<'m> {
-    pub(crate) fn open(key: Key, bytes: &'m [u8]
+    pub(crat
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/engine_bodies.rs`
@@ -1640,7 +1643,7 @@ use std::alloc::Global;
 
 use crate::CliError;
 use crate::body_types::Kept;
-use crate::engine_body_plan::{BodyClaim, BodyIs, FileClaim, FileIs, Reach, TaskRow};
+use crate::engine_body_plan::{BodyClaim, BodyIs, Decision, FileClaim, FileIs, NO_CLAIM, NO_UNIT, Reach, TaskRow};
 use blaze_drive::view::{Production, ViewKey, ViewPlan, at_view};
 use crate::engine_check::EngineCheckError;
 use crate::engine_head_notes::{Cause, RootKind, Step, leak, root_cause};
@@ -1658,6 +1661,8 @@ use crate::work;
 /// Why engine_bodies.rs drops an error on purpose ([`bstd::error::ignored`]): one variant per reason.
 #[derive(Clone, Copy)]
 enum Ignore {
+    /// A failed standing probe leaves the scope to the path that reports its refusal.
+    ScopeStandingProbe,
     /// The error's words are written into the refusal said or returned for it.
     SaidInRefusal,
     /// The snapshot's error whose words a member group's shared front state holds.
@@ -1670,6 +1675,7 @@ enum Ignore {
 impl bstd::error::Why for Ignore {
     fn id(self) -> &'static str {
         match self {
+            Ignore::ScopeStandingProbe => "scope-standing-probe: a failed scope probe prevents standing; scope construction reports the refusal",
             Ignore::SaidInRefusal => "said-in-refusal: the scope's cause is written into the member's refusal, a notes record of words by design (`refuse_all`: each body's stored refusal text); the member is refused, never checked as if it had read",
             Ignore::GroupFrontWords => "group-front-words: a member group's front state is made once and shared by each of its bodies, which surface it (`GroupFrontState::Error`, words by design); the snapshot's refusal is in them and no body is checked without the front",
             Ignore::D189Snapshot => "d189-snapshot: optional D189 held-bodies snapshot open failed; returning None falls through to standard per-body parsing",
@@ -1731,12 +1737,7 @@ fn text_bytes(
     len.max(MIN_BODY_BYTES)
 }
 
-/// Bodies `from..to` of an entry predicted, summed ([`text_bytes`]); a body with no cost listed
-/// (none should be: `groups` makes one a key) is predicted at the least.
-fn predicted(costs: &[u32], from: usize, to: usize) -> u64 {
-    (from..to).map(|at| u64::from(costs.get(at).copied().unwrap_or(MIN_BODY_BYTES))).sum()
-}
-
+/// Bodies `from..to` of an entry predi
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/engine_body_facts.rs`
@@ -2151,1244 +2152,885 @@ pub(crate) enum Decision {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89966b8b` (2026-12-05)
-**Commit Message**: fix(ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs.md errors (#3078)
+### Incident Patch 1: `19140785` (2026-12-07)
+**Commit Message**: site: fix hashed piano.js 404, share AudioContext across bundles, and guard /_/ JS imports (#3302)
 
-* fix(ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs.md errors
+Fixes silent ambient felt piano on https://ix.dev/blaze/:
 
-Root-cause fixes for every error exposed by v0.20261203.1 full-workspace Linux ARM64 CI
-(run 47499343471, job 145609611498 + lean job 145609641247):
+1. Pass content-hashed piano.js via data-piano (opening("/js/piano.js")) in gen/home.ts and read it in client/home.ts instead of new URL("./piano.js", import.meta.url), which resolved to /blaze/_/piano.js (404) under hashed /_/<hash>.js assets; also clear cached pianoPromise on failure.
+2. Store SharedAudioWorld singleton on globalThis[Symbol.for("blaze.sharedAudioWorld")] in audio-world.ts so separate Bun bundles (hero.js and piano.js) share one AudioContext and dark wooden hall, letting an early hero unlock play the piano at 10s without autoplay blocking.
+3. Bump ambient piano MASTER_LEVEL from 0.42 to 0.62 for clear laptop-speaker audibility alongside hero SFX.
+4. Prevent-by-construction: fail bun run build loudly if any immutable /_/<hash>.js asset contains import.meta.url or relative imports, and add a headless Chrome browser:home check in preview-check.ts verifying 0 404s, 0 pageerrors, and working lazy hashed piano.js loading.
 
-1. library/core/src/result.rs + library/UPSTREAM (Rule 54 + Rule 55 root fix):
-   - Mark both T and E #[blaze::linear] on Result::{expect, unwrap, expect_err, unwrap_err}
-     and T #[blaze::linear] on unwrap_failed (all diverge on the opposite variant via panic,
-     so they never silently drop a linear or #[blaze::must_handle] value on a normal path).
-     Eliminates ~1,870 false-positive linear.md rule-4 errors across blaze-cas/blaze-cli/
-     blaze-core once the next toolchain/release (v0.20261205.0) cuts with this library/core.
-
-2. All 6 error[types] on Linux ARM64:
-   - crates/blaze-boot/src/main.rs:96: use safe blaze_sys::posix::signal::exit_now
-   - crates/blaze-core/src/interrupt.rs:1240-1241: blaze_sys::linux::process::Cloned
-   - crates/blaze-proc-macro/src/probe_clang.rs:2332: supply shelf_mode: ShelfMode::Offline
-   - crate
-
-**File**: `.github/workflows/release.yaml` (modified, +8/-2)
+**File**: `site/client/home.ts` (modified, +39/-29)
 ```diff
-@@ -208,8 +208,14 @@ jobs:
-           # release version (blaze does not expose ambient host env vars to `option_env!`).
-           printf '%s\n' "$BLAZE_RELEASE" > crates/blaze-cli/RELEASE
-           run_bounded 12000 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-cli --bin blaze -o target/release/blaze
--          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
--          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
-+          # Stage the freshly cut toolchain shelf and build `blaze-launcher` & `blaze-fact-shim`
-+          # with the newly built `target/release/blaze` so `blaze-launcher` immediately inherits
-+          # this release's own `blaze-export` ABI (e.g. 2-slot Linux `PT_TLS` for hosted JIT runs)
-+          # on the first release cut without requiring a second bootstrap release.
-+          mkdir -p "$HOME/.blaze/toolchain"
-+          cp -R "$RUNNER_TEMP/toolchain-shelf/." "$HOME/.blaze/toolchain/"
-+          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
-+          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
-       - name: Archive and checksum
-         run: |
-           set -euo pipefail
-```
-
-**File**: `Cargo.lock` (modified, +0/-1)
-```diff
-@@ -818,7 +818,6 @@ name = "blaze-drive"
- version = "0.0.0"
- dependencies = [
-  "blaze-fetch",
-- "blaze-format",
-  "blaze-git-fetch",
-  "blaze-hash",
-  "blaze-hex",
-```
-
-**File**: `crates/blaze-cas/src/plain.rs` (modified, +1/-1)
-```diff
-@@ -276,7 +276,7 @@ impl bstd::error::Why for TestIgnore {
- /// long-term fix that deletes this.
- #[cfg(test)]
- #[track_caller]
--pub(crate) fn oracle_text<E: ::core::fmt::Display>(doing: &str, error: E) -> String {
-+pub(crate) fn oracle_text<#[blaze::linear] E: ::core::fmt::Display>(doing: &str, #[blaze::consumes] error: E) -> String {
-     let text = format!("{doing}: {error}");
-     bstd::error::ignored(error, TestIgnore::OracleText);
-     text
-```
-
-**File**: `crates/blaze-cas/src/plain/bottom_tests.rs` (modified, +1/-1)
-```diff
-@@ -67,7 +67,7 @@ impl fmt::Display for Bottomed {
-     }
- }
- 
--fn broke(what: &'static str, why: impl fmt::Display) -> Broken<Bottomed> {
-+fn broke<E: fmt::Display>(what: &'static str, #[blaze::consumes] why: E) -> Broken<Bottomed> {
-     Broken::Oracle(Bottomed::Broke { what, why: why.to_string() })
- }
- 
-```
-
-**File**: `crates/blaze-cas/src/plain/lent_tests.rs` (modified, +4/-4)
-```diff
-@@ -593,20 +593,20 @@ mod batch_crc_and_presorted_tests {
- 
-         // Reject non-multiple-of-32 bytes and unsorted/duplicate bytes cleanly.
-         let bad_beside = beside_key(make_key("bad owner", 1));
--        assert!(fast_lent.index_beside_presorted(bad_beside, &[1u8; 31], record_crc(&bad_beside.0, index_tag, &[1u8; 31])).is_err());
-+        bstd::test::assert_err(fast_lent.index_beside_presorted(bad_beside, &[1u8; 31], record_crc(&bad_beside.0, index_tag, &[1u8; 31])));
-         let dup_key = make_key("dup", 1);
-         let mut dup_bytes: OwnVec<u8, _> = OwnVec::with_capacity_in(64, &frame);
-         dup_bytes.extend_from_slice(&dup_key.0.0);
-         dup_bytes.extend_from_slice(&dup_key.0.0);
--        assert!(fast_lent.index_beside_presorted(bad_beside, &dup_bytes, record_crc(&bad_beside.0, index_tag, &dup_bytes)).is_err());
-+        bstd::test::assert_err(fast_lent.index_beside_presorted(bad_beside, &dup_bytes, record_crc(&bad_beside.0, index_tag, &dup_bytes)));
- 
-         // `TwoValues` conflict against already-committed beside index is refused cleanly.
-         let clash_beside = expected_beside[2];
-         let alt_key = make_key("alt child", 999);
-         let alt_bytes = &alt_key.0.0[..];
-         let alt_crc = record_crc(&clash_beside.0, index_tag, alt_bytes);
--        assert!(fast_lent.index_beside_presorted(clash_beside, alt_bytes, alt_crc).is_err());
--        assert!(fast_lent.index_beside_presorted_batch_par(&[(clash_beside, alt_bytes, alt_crc)], &shuffled).is_err());
-+        bstd::test::assert_err(fast_lent.index_beside_presorted(clash_beside, alt_bytes, alt_crc));
-+        bstd::test::assert_err(fast_lent.index_beside_presorted_batch_par(&[(clash_beside, alt_bytes, alt_crc)], &shuffled));
-     }
- 
-     #[test]
-```
-
-**File**: `crates/blaze-cli/src/boot_image.rs` (modified, +4/-1)
-```diff
-@@ -2622,7 +2622,10 @@ mod tests {
-         let mut corrupt = Vec::from_slice_in(&img_a, alloc);
-         let last = corrupt.len() - 1;
-         corrupt[last] ^= 0xff;
--        assert!(matches!(ImageView::verify(&corrupt), Err(BootImageError::DigestMismatch)));
-+        match bstd::test::expect_err(ImageView::verify(&corrupt)) {
-+            BootImageError::DigestMismatch => {}
-+            other => panic!("expected DigestMismatch, got {other:?}"),
-+        }
-     }
- 
-     #[test]
-```
-
-**File**: `crates/blaze-cli/src/build/tests.rs` (modified, +49/-55)
-```diff
-@@ -40,14 +40,14 @@ fn select_build_mode_defaults_to_jit_accepts_aot_experimental_and_refuses_confli
-     assert_eq!(select_build_mode(host, true, false, false).expect("--jit"), BuildMode::JitOnCall);
-     assert_eq!(select_build_mode(host, false, true, false).expect("--aot-experimental"), BuildMode::StandaloneAot);
-     assert_eq!(select_build_mode(host, false, true, true).expect("--aot-experimental --release"), BuildMode::StandaloneAot);
--    assert!(matches!(
--        select_build_mode(host, true, true, false),
--        Err(CliError::Usage(msg)) if msg.contains("not both")
--    ));
--    assert!(matches!(
--        select_build_mode(host, false, false, true),
--        Err(CliError::Usage(msg)) if msg.contains("--release") && msg.contains("--aot-experimental")
--    ));
-+    match bstd::test::expect_err(select_build_mode(host, true, true, false)) {
-+        CliError::Usage(msg) => assert!(msg.contains("not both"), "got {msg:?}"),
-+        other => panic!("expected Usage error, got {other:?}"),
-+    }
-+    match bstd::test::expect_err(select_build_mode(host, false, false, true)) {
-+        CliError::Usage(msg) => assert!(msg.contains("--release") && msg.contains("--aot-experimental"), "got {msg:?}"),
-+        other => panic!("expected Usage error, got {other:?}"),
-+    }
- 
-     // Cross-target builds default to StandaloneAot and loudly refuse `--jit`.
-     let cross = if host == TargetTriple::Aarch64AppleDarwin {
-@@ -58,10 +58,10 @@ fn select_build_mode_defaults_to_jit_accepts_aot_experimental_and_refuses_confli
-     assert!(!cross.is_host());
-     assert_eq!(select_build_mode(cross, false, false, false).expect("cross default"), BuildMode::StandaloneAot);
-     assert_eq!(select_build_mode(cross, false, true, false).expect("cross --aot-experimental"), BuildMode::StandaloneAot);
--    assert!(matches!(
--        select_build_mode(cross, true, false, false),
--        Err(CliError::Usage(msg)) if msg.contains("--jit") && msg.contains("cross-compile")
--    ));
-+    match bstd::test::expect_err(select_build_mode(cross, true, false, false)) {
-+        CliError::Usage(msg) => assert!(msg.contains("--jit") && msg.contains("cross-compile"), "got {msg:?}"),
-+        other => panic!("expected Usage error, got {other:?}"),
-+    }
- }
- 
- #[test]
-@@ -105,22 +105,22 @@ fn parse_build_target_and_shape_separate_all_five_targets() {
- #[test]
- fn check_export_flags_rejects_opt_all_without_aot_experimental_and_accepts_with_it() {
-     let default_opt_all = crate::Flags { opt_all: true, ..crate::Flags::empty() };
--    assert!(matches!(
--        check_export_flags(&default_opt_all),
--        Err(CliError::Usage("--opt-all requires --aot-experimental"))
--    ));
-+    match bstd::test::expect_err(check_export_flags(&default_opt_all)) {
-+        CliError::Usage(msg) => assert_eq!(msg, "--opt-all requires --aot-experimental"),
-+        other => panic!("expected Usage error, got {other:?}"),
-+    }
-     let jit_opt_all = crate::Flags { jit: true, opt_all: true, ..crate::Flags::empty() };
--    assert!(matches!(
--        check_export_flags(&jit_opt_all),
--        Err(CliError::Usage("--opt-all requires --aot-experimental"))
--    ));
-+    match bstd::test::expect_err(check_export_flags(&jit_opt_all)) {
-+        CliError::Usage(msg) => assert_eq!(msg, "--opt-all requires --aot-experimental"),
-+        other => panic!("expected Usage error, got {other:?}"),
-+    }
-     let compile_all_opt_all = crate::Flags { compile_all: true, opt_all: true, ..crate::Flags::empty() };
--    assert!(matches!(
--        check_export_flags(&compile_all_opt_all),
--        Err(CliError::Usage("--opt-all requires --aot-experimental"))
--    ));
-+    match bstd::test::expect_err(check_export_flags(&compile_all_opt_all)) {
-+        CliError::Usage(msg) => assert_eq!(msg, "--opt-all requires --aot-experimental"),
-+        other => panic!("expected Usage error, got {other:?}"),
-+    }
-     let aot_opt_all = crate::Flags { aot_experimental: true, opt_all: true, ..crate::Flags::empty() };
--    assert!(check_export_flags(&aot_opt_all).is_ok());
-+    bstd::test::expect_ok(check_export_flags(&aot_opt_all));
- }
- 
- #[test]
-@@ -147,14 +147,14 @@ fn select_export_tier_policy_optimizes_all_when_no_pgo_and_gates_when_pgo_presen
- #[test]
- fn check_export_flags_accepts_compile_all_for_jit_and_rejects_with_aot_experimental() {
-     let default_compile_all = crate::Flags { compile_all: true, ..crate::Flags::empty() };
--    assert!(check_export_flags(&default_compile_all).is_ok());
-+    bstd::test::expect_ok(check_export_flags(&default_compile_all));
-     let jit_compile_all = crate::Flags { jit: true, compile_all: true, ..crate::Flags::empty() };
--    assert!(check_export_flags(&jit_compile_all).is_ok());
-+    bstd::test::expect_ok(check_export_flags(&jit_compile_all));
-     let aot_compile_all = crate::Flags { aot_experimental: true, compile_all: true, ..crate::Flags::empty() };
--    assert!(matches!(
--        check_export_flags(&aot_compile_all),
--        Err(CliError::Usage(msg)) if m
-```
-
-**File**: `crates/blaze-cli/src/check_command.rs` (modified, +6/-5)
-```diff
-@@ -117,11 +117,12 @@ mod tests {
-     #[test]
-     fn refuse_not_taken_refuses_compile_all_pointing_to_blaze_build() {
-         let flags = crate::Flags { compile_all: true, ..crate::Flags::empty() };
--        assert!(matches!(
--            refuse_not_taken(&flags),
--            Err(CliError::Usage(
-+        match bstd::test::expect_err(refuse_not_taken(&flags)) {
-+            CliError::Usage(msg) => assert_eq!(
-+                msg,
-                 "--compile-all is `blaze build`'s (eagerly compiles all reachable functions in parallel without AOT linking)"
--            ))
--        ));
-+            ),
-+            other => panic!("expected Usage error, got {other:?}"),
-+        }
-     }
- }
-```
-
----
-
-### Incident Patch 2: `ab0683b1` (2026-12-05)
-**Commit Message**: fix(cas,cli): prevent dangling answer roots under ENOSPC and concurrent/cross-version GC (#3074) (#3087)
-
-Root causes fixed:
-1. Concurrent/cross-version GC + stale renew_root / fresh set_root shortcuts:
-   - Plain::renew_root (Renewed::Fresh / renew_only: true) and Plain::set_root /
-     root_through_union (fresh shortcut) relied on open-time self.manifest.roots
-     without riding along or restoring evicted roots at flip time. When concurrent
-     blaze gc --background evicted a fate group (e.g. engine.<X> + .reach.*) and
-     swept its segments before the writer flipped, the writer published engine.<X>,
-     .answer, and .reach.delta while silently dropping unchanged .reach.00.. shards.
-   - Fix: track fresh-shortcut relied roots via RootEdit::EnsureFresh (without
-     triggering spurious commits via needs_commit()), capture root_map_now_ns, and
-     in Plain::build / recheck_roots_against_manifest detect any missing/evicted
-     relied or renew_only root, trigger map_all_retry if lazy, carry swept records
-     from self.maps (or cleanly refuse with RootGone/IndexGone/SweptUnder if
-     already unlinked past GRACE_NS), and restore all relied roots atomically.
-
-2. Cross-version fo
-
-**File**: `crates/blaze-cas/src/plain.rs` (modified, +2/-0)
-```diff
-@@ -206,6 +206,8 @@ mod cleanup_tests;
- #[cfg(test)]
- mod concurrent_compact_tests;
- #[cfg(test)]
-+mod enospc_gc_tests;
-+#[cfg(test)]
- mod index_tests;
- #[cfg(test)]
- mod beside_tests;
-```
-
-**File**: `crates/blaze-cas/src/plain/core.rs` (modified, +310/-46)
-```diff
-@@ -1369,6 +1369,18 @@ pub(crate) enum Plant {
-     /// on `temp` before `RenameUnsynced` onto canonical `seg-<id>`, letting a power cut corrupt a
-     /// segment still named by a prior durable manifest (`segment_resurrect_tests` DST control).
-     UnsyncedRenameSkipsBarrier,
-+    /// Planted bug: `renew_root` (`Renewed::Fresh` / `renew_only: true`) and `set_root` (`fresh`)
-+    /// silently drop relied roots when concurrent GC evicted them from the on-disk manifest while
-+    /// still committing sibling roots in the same flip (`enospc_gc_tests` DST control).
-+    RenewDropsEvictedRoot,
-+    /// Planted bug: compaction ignores live manifest roots whose record carries an unknown/foreign
-+    /// tag (treating them as `TagReach::Opaque` reaching nothing and pruning their segments)
-+    /// (`enospc_gc_tests` DST control).
-+    GcIgnoresForeignRoot,
-+    /// Planted bug: `holed_roots()` drops only the directly holed root instead of its entire fate
-+    /// group, leaving sibling heads pointing to missing reach shards after power-cut recovery
-+    /// (`enospc_gc_tests` DST control).
-+    HoledRootsSplitFate,
- }
- 
- /// What one slice of the background pass did ([`Plain::scrub_next`]).
-@@ -1584,10 +1596,17 @@ enum SliceMode {
- enum RootEdit {
-     /// `name` names `key`, for `life_ns` from the flip ([`NEVER`]: until unset). When
-     /// `renew_only` is true, extends an already-live root still naming `key` at the flip without
--    /// rewriting its record or scanning its held keys. When `union` is `Some`, a concurrent flip
--    /// that updated `name` triggers a bounded refresh + union-merge before flipping so no index is
--    /// silently dropped.
-+    /// rewriting its record or scanning its held keys (and restores+carries it atomically if
-+    /// concurrent GC evicted it while this commit publishes dependent roots). When `union` is
-+    /// `Some`, a concurrent flip that updated `name` triggers a bounded refresh + union-merge
-+    /// before flipping so no index is silently dropped.
-     Set { name: String, key: Key, life_ns: u64, renew_only: bool, union: Option<PendingUnion> },
-+    /// A root that `renew_root` (`Renewed::Fresh`) or `set_root`/`root_through_union` (`fresh`)
-+    /// observed as already live and fresh in this process's open-time manifest: does NOT trigger a
-+    /// commit on its own, but rides along on any commit flip so if concurrent GC evicted it (or it
-+    /// expired) before the flip lock, the commit restores+carries it instead of publishing a
-+    /// half-rooted fate group.
-+    EnsureFresh { name: String, key: Key, life_ns: u64 },
-     Unset(String),
-     /// This process's lease set or renewed: segments of generation `since` on are kept whole
-     /// until [`LEASE_NS`] from the flip.
-@@ -1868,6 +1887,10 @@ struct ReachCache {
-     /// Maps every reachable key to its first claiming index in `order` (OR'd with [`SIZED_BIT`]
-     /// once sized). Shared zero-copy via `Arc` with [`Keep`] during streamed compaction copies.
-     owner: ReachOwner,
-+    /// Whether any unexpired manifest root names a record with a tag outside `{RootKeys, Indexes}`
-+    /// (e.g. a future/foreign blaze version's root format): disables pruning/sweeping so GC never
-+    /// deletes records reachable from a root whose format this binary cannot decode.
-+    has_foreign_roots: bool,
- }
- 
- /// What a slice's copy keeps. Owned (it borrows nothing of the store), so a streamed copy
-@@ -2497,6 +2520,13 @@ pub struct Plain<A: Allocator + Clone> {
-     /// The segments the commit in flight wrote, for its [`Committed`].
-     committing: Vec<u64, A>,
-     roots_pending: Vec<RootEdit, A>,
-+    /// Fresh-shortcut roots (`RootEdit::EnsureFresh`) relied on by this process: do not trigger a
-+    /// commit on their own (`needs_commit`), but ride along on any commit flip so concurrent GC
-+    /// eviction cannot leave a half-rooted fate group.
-+    roots_relied: Vec<RootEdit, A>,
-+    /// Wall clock captured when `map_for_commit_roots_par` ran on a lazy store, so any root
-+    /// expiring between root mapping and `commit_records_par` triggers `roots_changed_under`.
-+    root_map_now_ns: Option<u64>,
-     /// Found at the open, written at the next flip: segments of another boot checked whole,
-     /// segments lost, files named by no generation.
-     checked: BTreeSet<u64>,
-@@ -2975,6 +3005,8 @@ impl<A: Allocator + Clone> Plain<A> {
-             opened_ns: 0,
-             probes: Probes::default(),
-             roots_pending: Vec::new_in(a()),
-+            roots_relied: Vec::new_in(a()),
-+            root_map_now_ns: None,
-             checked: BTreeSet::new(),
-             dropped: BTreeSet::new(),
-             orphans: Vec::new_in(a()),
-@@ -3466,6 +3498,16 @@ impl<A: Allocator + Clone> Plain<A> {
-         self.holds_uncommitted() || !self.roots_pending.is_empty() || self.pending_stamps() || self.folding.is_some() || !self.clearable.is_empty()
-     }
- 
-+    /// Whether any root edits (`Set` / `Unset`) or fresh-shortcut re
-```
-
-**File**: `crates/blaze-cas/src/plain/driven.rs` (modified, +6/-0)
-```diff
-@@ -943,6 +943,12 @@ impl<D: Driver, A: Allocator + Clone> Driven<D, A> {
-         self.core.renew_root(name, life_ns, now)
-     }
- 
-+    /// Whether any root edits or fresh-shortcut relied roots are currently staged for the next
-+    /// commit transaction ([`Plain::has_pending_roots`]).
-+    pub fn has_pending_roots(&self) -> bool {
-+        self.core.has_pending_roots()
-+    }
-+
-     /// O(segments + roots + retired) check of whether compaction or GC housekeeping is due at
-     /// `now_ns` ([`Plain::needs_housekeeping`]).
-     pub fn needs_housekeeping(&self, now_ns: u64) -> bool {
-```
-
-**File**: `crates/blaze-cas/src/plain/enospc_gc_tests.rs` (added, +992/-0)
-```diff
-@@ -0,0 +1,992 @@
-+//! Issue #3074 DST: ENOSPC mid-commit atomicity + concurrent & cross-version GC safety (Rule 43).
-+//!
-+//! Proves the two durability invariants behind Issue #3074 (`store: a cached answer can name a
-+//! record the store does not hold`) under `blaze_sim::check` + `blaze_core::sim::Sim`:
-+//!
-+//! 1. **ENOSPC mid-commit & power-cut crash atomicity:** injecting `Sim::fill` (ENOSPC) and
-+//!    `Sim::crash` across every step of commit (small coalesced segments, large multi-piece staged
-+//!    segments, manifest log append, head slot flip) NEVER leaves an answer root or fate group
-+//!    naming a record the store does not hold, and reboot recovery (`Driven::unroot_holed_par`)
-+//!    drops any holed fate group atomically whole.
-+//! 2. **Concurrent & cross-version `blaze gc --background` safety:**
-+//!    - A lazy or eager writer renewing unchanged answer shards via `renew_root` (`Renewed::Fresh`
-+//!      or `Renewed::Extended` / `renew_only: true`) or `set_root` (`fresh`) while concurrent
-+//!      over-budget GC evicts the fate group and sweeps its segments NEVER publishes a half-rooted
-+//!      answer missing its renewed shards or their swept records.
-+//!    - When another blaze version sharing one home writes a live manifest root whose record carries
-+//!      an unknown/foreign tag outside `{TagReach::RootKeys, TagReach::Indexes}`, GC protects that
-+//!      root and disables pruning/sweeping so ZERO records reachable from the foreign version's root
-+//!      are ever deleted.
-+//!
-+//! Planted-bug controls (Rule 23, Rule 43, Rule 53):
-+//! - [`the_oracle_catches_enospc_writing_root_before_segment`] (`EnospcPlant::RootBeforeSegment`)
-+//! - [`the_oracle_catches_renew_dropping_evicted_root`] (`Plant::RenewDropsEvictedRoot`)
-+//! - [`the_oracle_catches_gc_ignoring_foreign_root`] (`Plant::GcIgnoresForeignRoot`)
-+//! - [`the_oracle_catches_holed_roots_splitting_fate_group`] (`Plant::HoledRootsSplitFate`)
-+
-+use core::fmt;
-+use core::time::Duration;
-+use std::alloc::Global;
-+use std::collections::{BTreeMap, BTreeSet};
-+
-+use blaze_core::sim::{Faults, Sim};
-+use blaze_core::wait::Deadline;
-+use blaze_core::{Driver, Effect, FileName};
-+use blaze_ids::ContentId;
-+use blaze_keyed::kind::{Namespace, Tag, TagReach, reach_of};
-+use blaze_keyed::store::StoreError;
-+use blaze_mem::Frame;
-+use blaze_sim::{Broken, Config as SimConfig, Tape};
-+
-+use super::core::{
-+    CommitRootMap, GRACE_NS, LEASE_NS, Liveness, LockStep, Plain, PlainConfig, Plant, ROOT_LIFE_NS,
-+    Renewed, TAGS, TOUCH_NS,
+@@ -259,42 +259,52 @@ window.addEventListener(
+ // `home.js` stays lean on slow mobile networks without changing the ~10 s delayed start or click behavior.
+ const pianoButtons = [...document.querySelectorAll<HTMLButtonElement>('button.piano-toggle')];
+ const pianoTipTpl = document.querySelector<HTMLTemplateElement>('template[data-tip-key="piano"]');
+-const pianoUrl = new URL('./piano.js', import.meta.url).href;
++const pianoAttr = document.querySelector<HTMLElement>('[data-piano]')?.dataset.piano;
++const pianoUrl = pianoAttr ? new URL(pianoAttr, location.href).href : null;
+ let pianoInst: AmbientPiano | null = null;
+ let pianoPaused = false;
+-let pianoPromise: Promise<AmbientPiano> | null = null;
+-const loadPiano = (): Promise<AmbientPiano> =>
+-	(pianoPromise ??= (import(pianoUrl) as Promise<{ mountAmbientPiano(opts: MountOptions): AmbientPiano }>).then(({ mountAmbientPiano }) => {
+-		const inst = mountAmbientPiano({
+-			buttons: pianoButtons,
+-			delayMs: Math.max(0, 10_000 - performance.now()),
+-			onState: (state) => {
+-				const label =
+-					state === 'playing'
+-						? 'Ambient felt piano · Click to mute'
+-						: state === 'muted'
+-							? 'Ambient felt piano (muted) · Click to play'
+-							: 'Ambient felt piano · Click to play';
+-				for (const b of pianoButtons) b.setAttribute('aria-label', label);
+-				if (pianoTipTpl) {
+-					const div = pianoTipTpl.content.firstElementChild;
+-					if (div) div.textContent = label;
+-				}
+-				if (activeTip && pianoButtons.includes(activeTip as HTMLButtonElement) && pop && !pop.hidden) {
+-					showTip(activeTip);
+-				}
+-			},
+-		});
+-		pianoInst = inst;
+-		if (pianoPaused) inst.setExternalPause(true);
+-		return inst;
+-	}));
++let pianoPromise: Promise<AmbientPiano | null> | null = null;
+ let pianoClicked = false;
++const loadPiano = (): Promise<AmbientPiano | null> => {
++	if (!pianoUrl) return Promise.resolve(null);
++	return (pianoPromise ??= (import(pianoUrl) as Promise<{ mountAmbientPiano(opts: MountOptions): AmbientPiano }>)
++		.then(({ mountAmbientPiano }) => {
++			const inst = mountAmbientPiano({
++				buttons: pianoButtons,
++				delayMs: Math.max(0, 10_000 - performance.now()),
++				onState: (state) => {
++					const label =
++						state === 'playing'
++							? 'Ambient felt piano · Click to mute'
++							: state === 'muted'
++								? 'Ambient felt piano (muted) · Click to play'
++								: 'Ambient felt piano · Click to play';
++					for (const b of pianoButtons) b.setAttribute('aria-label', label);
++					if (pianoTipTpl) {
++						const div = pianoTipTpl.content.firstElementChild;
++						if (div) div.textContent = label;
++					}
++					if (activeTip && pianoButtons.includes(activeTip as HTMLButtonElement) && pop && !pop.hidden) {
++						showTip(activeTip);
++					}
++				},
++			});
++			pianoInst = inst;
++			if (pianoPaused) inst.setExternalPause(true);
++			return inst;
++		})
++		.catch((e: unknown) => {
++			pianoPromise = null;
++			pianoClicked = false;
++			console.warn('blaze: ambient piano failed to load:', e);
++			return null;
++		}));
 +};
-+use super::settings::Settings;
-+use super::test_root;
-+use crate::Key;
-+
-+const PAYLOAD_TAG: Tag = Tag(1);
-+/// A future/foreign blaze version's reserved root tag outside `ReservedTag::ALL` (`reach_of` == `Opaque`).
-+const FOREIGN_ROOT_TAG: Tag = Tag(u16::MAX - 20);
-+const DIR_NAME: &str = "enospc_gc";
-+const MINUTE: Duration = Duration::from_secs(60);
-+const HOUR: Duration = Duration::from_secs(3600);
-+
-+/// Why `enospc_gc_tests` intentionally ignores expected ENOSPC / power-cut errors.
-+#[derive(Clone, Copy)]
-+enum Ignore {
-+    /// Expected ENOSPC or power-cut failure during the fault-injected commit step; the recovery
-+    /// oracle verifies disk integrity right after.
-+    FaultedCommit,
-+    /// Expected commit refusal (e.g. `SweptUnder`) when concurrent GC swept a record that cannot
-+    /// be carried; refusing a commit is sound and the oracle verifies disk integrity right after.
-+    RefusedCommit,
-+}
-+
-+impl bstd::error::Why for Ignore {
-+    fn id(self) -> &'static str {
-+        match self {
-+            Ignore::FaultedCommit => "faulted-commit: ENOSPC or simulated power cut expected during fault-injected commit; oracle checks recovery next",
-+            Ignore::RefusedCommit => "refused-commit: safe commit refusal under concurrent GC; oracle verifies zero dangling roots next",
-+        }
-+    }
-+}
-+
-+#[derive(Debug)]
-+enum IssueBroken {
-+    Store { doing: &'static str, why: StoreError },
-+    Stalled { doing: &'static str, phase: &'static str },
-+    DanglingRoot { step: &'static str, root: String, key: ContentId },
-+    DanglingIndex { step: &'static str, root: String, index: ContentId },
-+    BadIndexTag { step: &'static str, root: String, index: ContentId, tag: Tag },
-+    DanglingRecord { step: &'static str, root: String, key: ContentId },
-+    CorruptPayload { step: &'static str, root: String, id: u32 },
-+    SplitFateGroup { step: &'static str, head: String, missing_member: String },
-+    ForeignRootEvicted { step: &'static str, root: String },
-+    ForeignRecordDeleted { step: &'static str, root: String, key: ContentId },
-+}
-+
-+impl fmt::Display for IssueBroken {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        match self {
-+            IssueBroken::Store { doing, why } => write!(f, "{doing}: {why}"),
-+            IssueBroken::Stalled { doing, phase } => write!(f, "{doing}: stalled in phase {phase}"),
-+            IssueBroken::DanglingRoot { step, root, key 
-```
-
-**File**: `crates/blaze-cas/src/plain/lent.rs` (modified, +6/-0)
-```diff
-@@ -1112,6 +1112,12 @@ impl<D: Driver, A: Allocator + Clone> Lent<D, A> {
-         self.inner.borrow().store.core().root_target(name).is_some()
-     }
- 
-+    /// Whether any root edits or fresh-shortcut relied roots are currently staged for the next
-+    /// commit transaction ([`Plain::has_pending_roots`]).
-+    pub fn has_pending_roots(&self) -> bool {
-+        self.inner.borrow().store.has_pending_roots()
-+    }
-+
-     /// What is not yet committed, one segment per namespace, one flip (a whole store: the
-     /// commit maps what is left first). From then on every put so far is read from its segment,
-     /// in place; every arena chunk no get lent from is freed, and what a get lent stays lent
-```
-
-**File**: `crates/blaze-cli/src/run_ids.rs` (modified, +4/-1)
-```diff
-@@ -2498,7 +2498,10 @@ impl fmt::Display for RunIdsError<'_> {
-             ),
-             RunIdsError::TableStore { cert, why } => write!(f, "the store, at the body id table of certificate {:?}: {why} {rule}", cert.0),
-             RunIdsError::AnswerStore { name, why } => write!(f, "the store, reading the answer's record of {name}: {why} (blaze-cli run_ids.rs `workspace_of`)"),
--            RunIdsError::AnswerGone { name } => write!(f, "the answer has a row for {name} whose record the store does not hold (blaze-cli run_ids.rs `workspace_of`)"),
-+            RunIdsError::AnswerGone { name } => write!(
-+                f,
-+                "the answer has a row for {name} whose record the store does not hold (blaze-cli run_ids.rs `workspace_of`); run `blaze clean` to discard and rebuild this checkout's cached answer"
-+            ),
-             RunIdsError::AnswerRecord { name, why } => write!(f, "the answer's record of {name}: {why} (blaze-cli run_ids.rs `workspace_of`)"),
-             RunIdsError::AnswerShape { name } => write!(f, "the answer's row of {name} stands at a shape, not a record (blaze-cli run_ids.rs `workspace_of`)"),
-             RunIdsError::NotWalked { name } => write!(
-```
-
-**File**: `crates/blaze-cli/src/store/plain_place.rs` (modified, +6/-5)
-```diff
-@@ -377,7 +377,7 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
-             self.commit()?;
-             return Ok(true);
-         }
--        if uncommitted == 0 {
-+        if uncommitted == 0 || self.lent.has_pending_roots() {
-             return Ok(false);
-         }
-         let now = self.lent.wall_ns();
-@@ -497,9 +497,10 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
-         self.put_parts_par(key, all_names_public, parts, &Serial)
-     }
- 
--    /// Parallel twin of [`PlainPlace::put_parts`]: commits past [`COMMIT_BYTES`] through `par`.
-+    /// Parallel twin of [`PlainPlace::put_parts`]: commits past [`COMMIT_BYTES`] through `par`,
-+    /// never splitting a root-staging transaction once root edits are pending.
-     pub fn put_parts_par<P: Par>(&mut self, key: Key, all_names_public: bool, parts: &[&[u8]], par: &P) -> Result<(), PlaceError> {
--        if self.lent.uncommitted_bytes() > COMMIT_BYTES {
-+        if self.lent.uncommitted_bytes() > COMMIT_BYTES && !self.lent.has_pending_roots() {
-             self.commit_par(par)?;
-         }
-         self.lent.put_parts(&CasKey(key.0), self.namespace(all_names_public), ReservedTag::Drive.tag(), parts)?;
-@@ -559,7 +560,7 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
-         if items.is_empty() {
-             return Ok(0);
-         }
--        if lent.uncommitted_bytes() > ANSWER_BATCH_COMMIT_BYTES {
-+        if lent.uncommitted_bytes() > ANSWER_BATCH_COMMIT_BYTES && !lent.has_pending_roots() {
-             lent.commit_par(par).map_err(|err| (0, PlaceError::from(err)))?;
-         }
-         lent.put_batch_with_crc(Namespace::LOCAL, items, par)
-@@ -585,7 +586,7 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
-         if self.lent.holds(&CasKey(key.0), bytes)? {
-             return Ok(blaze_keyed::store::Put::Same);
-         }
--        if self.lent.uncommitted_bytes() > COMMIT_BYTES {
-+        if self.lent.uncommitted_bytes() > COMMIT_BYTES && !self.lent.has_pending_roots() {
-             self.commit_par(par)?;
-         }
-         Ok(self.lent.put_parts(&CasKey(key.0), self.namespace(all_names_public), tag, &[bytes])?)
-```
-
-**File**: `crates/blaze-cli/src/store/plain_place_tests.rs` (modified, +51/-0)
-```diff
-@@ -260,3 +260,54 @@ fn a_pin_keeps_a_programs_records_through_compaction_past_the_cap() {
-     assert!(!missing.is_empty(), "the planted pin that does nothing went unseen");
-     println!("plain place, planted ForgetsPin: caught ({} pinned records lost)", missing.len());
+ for (const b of pianoButtons) {
+ 	b.addEventListener('click', () => {
+ 		if (!pianoInst && !pianoClicked) {
+ 			pianoClicked = true;
+-			void loadPiano().then((p) => p.toggle());
++			void loadPiano().then((p) => p?.toggle());
+ 		}
+ 	});
  }
+```
+
+**File**: `site/client/lib/ambient-piano.ts` (modified, +2/-2)
+```diff
+@@ -44,8 +44,8 @@ export type MountOptions = {
+ 
+ const STORAGE_KEY = 'bz.piano.mute';
+ const DEFAULT_DELAY_MS = 10_000;
+-/** Tasteful background reading level (~6 dB gentler than a foreground instrument). */
+-const MASTER_LEVEL = 0.42;
++/** Warm background reading level clearly audible on laptop speakers alongside hero SFX. */
++const MASTER_LEVEL = 0.62;
+ /** Lush hall distance and warm wool-felt damping (matching Nuance's sweet spot). */
+ const DISTANCE = 0.74;
+ const FELT = 0.7;
+```
+
+**File**: `site/client/lib/audio-world.ts` (modified, +10/-4)
+```diff
+@@ -257,10 +257,15 @@ export function playHarmonicTone(
+ 	);
+ }
+ 
+-let singleton: SharedAudioWorld | null = null;
++const SHARED_AUDIO_WORLD_KEY = Symbol.for('blaze.sharedAudioWorld');
 +
-+/// Issue #3074: once root edits are staged (`has_pending_roots`), `PlainPlace::put` MUST NOT
-+/// trigger an intermediate auto-flush past `COMMIT_BYTES` that would split an answer fate group
-+/// (`engine.ws.reach` overwritten without `engine.ws`) if ENOSPC kills the closing commit.
-+#[test]
-+fn pending_roots_suppress_mid_transaction_auto_flush_under_enospc() {
-+    let lent = process(Sim::new(3074, Faults::default()), 1, u64::MAX);
-+    let mut place = PlainPlace::new(&lent, false);
-+    // Seed V1 answer fate group (`engine.ws` + `engine.ws.reach`).
-+    let ptr_v1 = key(1);
-+    let rec_v1 = key(2);
-+    place.put(ptr_v1, false, &value(1)).expect("put ptr v1");
-+    place.put(rec_v1, false, &value(2)).expect("put rec v1");
-+    place.pin("engine.ws.reach", &[rec_v1]).expect("pin reach v1");
-+    place.pin("engine.ws", &[ptr_v1]).expect("pin head v1");
-+    drop(place);
-+    after_answer(&test_cx(), &lent, 0).expect("commit v1");
-+
-+    // V2: stage `engine.ws.reach` first, then push > COMMIT_BYTES (32 MiB) of additional puts
-+    // (as `keep_toolchain_base` / `keep_base` / `script_sweep` can do), then hit ENOSPC before
-+    // `after_answer` commits. V1's `engine.ws.reach` MUST NOT be overwritten prematurely!
-+    let mut sim = back(lent);
-+    sim.fill(FileName::new("store").expect("dir"), 4096);
-+    let lent = process(sim, 2, u64::MAX);
-+    let mut place = PlainPlace::new(&lent, false);
-+    let rec_v2 = key(3);
-+    place.put(rec_v2, false, &value(3)).expect("put rec v2");
-+    place.pin("engine.ws.reach", &[rec_v2]).expect("stage reach v2");
-+    assert!(lent.has_pending_roots(), "staged root must set has_pending_roots");
-+    let big = vec![0xabu8; 1 << 20];
-+    for i in 0..34u32 {
-+        place.put(key(100 + i), false, &big).expect("staged put past COMMIT_BYTES");
-+    }
-+    assert_eq!(place.commits(), 0, "auto-flush must not split pending root transaction");
-+    let ptr_v2 = key(4);
-+    place.put(ptr_v2, false, &value(4)).expect("put ptr v2");
-+    place.pin("engine.ws", &[ptr_v2]).expect("stage head v2");
-+    drop(place);
-+    assert!(after_answer(&test_cx(), &lent, 0).is_err(), "closing commit must fail on ENOSPC");
-+
-+    // Free space and reopen: V1's head AND V1's reach root must BOTH still match V1 atomically!
-+    let mut sim = back(lent);
-+    sim.fill(FileName::new("store").expect("dir"), u64::MAX);
-+    let reopened = process(sim, 3, u64::MAX);
-+    let place = PlainPlace::new(&reopened, false);
-+    let head_root = place.root("engine.ws").expect("read head").expect("v1 head intact");
-+    let reach_root = place.root("engine.ws.reach").expect("read reach").expect("v1 reach intact");
-+    assert_eq!(head_root.bytes, ptr_v1.0.0.as_slice(), "head must stay at V1");
-+    assert_eq!(reach_root.bytes, rec_v1.0.0.as_slice(), "reach must stay at V1 (never split to V2)");
-+    assert_eq!(read(&place, 2), Some(value(2)), "V1 record intact");
++type GlobalWithAudioWorld = typeof globalThis & {
++	[SHARED_AUDIO_WORLD_KEY]?: SharedAudioWorld;
++};
+ 
+ export function getSharedAudioWorld(): SharedAudioWorld {
+-	if (singleton) return singleton;
++	const g = globalThis as GlobalWithAudioWorld;
++	if (g[SHARED_AUDIO_WORLD_KEY]) return g[SHARED_AUDIO_WORLD_KEY];
+ 
+ 	let ctx: AudioContext | null = null;
+ 	let graph: SharedAudioGraph | null = null;
+@@ -372,7 +377,7 @@ export function getSharedAudioWorld(): SharedAudioWorld {
+ 		return graph;
+ 	};
+ 
+-	singleton = {
++	const world: SharedAudioWorld = {
+ 		get ctx() {
+ 			return ctx;
+ 		},
+@@ -384,5 +389,6 @@ export function getSharedAudioWorld(): SharedAudioWorld {
+ 			return () => listeners.delete(fn);
+ 		},
+ 	};
+-	return singleton;
++	g[SHARED_AUDIO_WORLD_KEY] = world;
++	return world;
+ }
+```
+
+**File**: `site/gen/build.ts` (modified, +11/-0)
+```diff
+@@ -136,6 +136,17 @@ const xmlEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
+ function immutable(p: string): string {
+ 	const built = path.join(dist, p);
+ 	const bytes = readFileSync(existsSync(built) ? built : path.join(root, 'static', p));
++	if (path.extname(p) === '.js') {
++		const text = bytes.toString('utf8');
++		const badRelative = /\bimport\.meta\.url\b/.test(text)
++			? 'import.meta.url'
++			: /\bimport\(\s*["']\.\.?\//.exec(text)?.[0] ?? /\bfrom\s*["']\.\.?\//.exec(text)?.[0];
++		if (badRelative) {
++			throw new Error(
++				`${p}: hashed immutable JS assets are served under /_/<hash>.js, so relative reference \`${badRelative}\` will 404 in production; pass sibling asset URLs via data-* attributes using opening(...) instead.`,
++			);
++		}
++	}
+ 	const named = `/_/${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}${path.extname(p)}`;
+ 	write(path.join(dist, named), bytes);
+ 	return named;
+```
+
+**File**: `site/gen/home.ts` (modified, +1/-1)
+```diff
+@@ -884,7 +884,7 @@ ${headAssets(href, true)}
+ </head>
+ <body class="home">
+ ${renderDefs()}
+-<main class="page-home" data-events="${esc(href('/e'))}">
++<main class="page-home" data-events="${esc(href('/e'))}" data-piano="${esc(opening('/js/piano.js'))}">
+   <nav class="rail-toc" aria-label="On this page">${rail}</nav>
+ 
+   <section class="hero machine" id="top">
+```
+
+**File**: `site/scripts/preview-check.ts` (modified, +47/-0)
+```diff
+@@ -27,6 +27,7 @@ import { createHash } from 'node:crypto';
+ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import path from 'node:path';
++import { chromium } from 'playwright-core';
+ 
+ const SITE = path.join(import.meta.dir, '..');
+ const DIST = path.join(SITE, 'dist');
+@@ -205,6 +206,51 @@ async function checks(base: string): Promise<Result[]> {
+ 	return out;
+ }
+ 
++/**
++ * Loads the served production-hashed home page in headless Chrome against `wrangler dev`, clicks `.piano-toggle`
++ * to exercise the lazy-loaded hashed `piano.js` bundle, and fails on any HTTP >= 400 or uncaught pageerror.
++ */
++async function checkBrowserHome(base: string): Promise<Result> {
++	const browser = await chromium.launch({
++		executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
++		headless: true,
++	});
++	try {
++		const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
++		const failures: string[] = [];
++		const pianoHits: string[] = [];
++		page.on('pageerror', (e) => failures.push(`pageerror: ${e.message}`));
++		page.on('response', (r) => {
++			if (r.url().startsWith(base) && r.status() >= 400) failures.push(`HTTP ${r.status()} ${r.url()}`);
++		});
++		await page.goto(`${base}/`, { waitUntil: 'domcontentloaded', timeout: 20_000 });
++		const pianoUrl = await page.$eval('[data-piano]', (el) => el.getAttribute('data-piano')).catch(() => null);
++		if (!pianoUrl || !pianoUrl.includes('/_/')) {
++			failures.push(`missing hashed [data-piano] attribute (got ${JSON.stringify(pianoUrl)})`);
++		} else {
++			page.on('response', (r) => {
++				if (r.url().endsWith(pianoUrl) && r.status() === 200) pianoHits.push(pianoUrl);
++			});
++		}
++		await page.click('button.piano-toggle', { force: true });
++		const playing = await page
++			.waitForSelector('button.piano-toggle[data-piano-state="playing"][aria-pressed="true"]', { timeout: 6_000 })
++			.then(
++				() => true,
++				() => false,
++			);
++		if (!playing) failures.push('button.piano-toggle never transitioned to data-piano-state="playing" after click');
++		if (pianoUrl && pianoHits.length === 0) failures.push(`hashed piano module ${pianoUrl} was never fetched with HTTP 200`);
++		return {
++			name: 'browser:home',
++			ok: failures.length === 0,
++			detail: failures.length ? failures.join('; ') : `0 404s, 0 pageerrors, lazy ${pianoUrl} loaded and playing`,
++		};
++	} finally {
++		await browser.close();
++	}
 +}
++
+ const failures: string[] = [];
+ const report: Record<string, unknown> = { mp4: { bytes: mp4.length, v } };
+ try {
+@@ -214,6 +260,7 @@ try {
+ 		let results: Result[];
+ 		try {
+ 			results = await checks(site.base);
++			if (!control) results.push(await checkBrowserHome(site.base));
+ 		} finally {
+ 			await site.stop();
+ 		}
 ```
 
 ---
 
-### Incident Patch 3: `9b7d20c1` (2026-12-05)
-**Commit Message**: Merge-Train Wave 2A: CI green (x86_64-linux & windows-experimental), Linux clang shelf, Scripts ProducerId, and Stage-0 test harnesses (#1389, #3075, #2919) (#3097)
+### Incident Patch 2: `ed7c6a4c` (2026-12-07)
+**Commit Message**: fix(cli): fix run_own block-local use and unsaid fleet PGO error handling (#3282)
 
-* fix(test,sys,text,fetch,ladder): restore Stage-0 cargo test harnesses for blaze-cli and front_equal
-
-* fix(windows,ci): unblock windows-experimental CI and harden install.ps1 (#1389)
-
-* fix(proc-macro,cli): extract Linux libclang.so symlink targets and key native build-script modules on ProducerId<Scripts>
-
-* fix(blaze-emit): gate aarch64-only record_tests::holds and a_loop_sums on target_arch
-
-* fix(blaze-consteval): resolve unsafe/extern/abi/variadic fn pointer types in test fixture
-
-* chore(toolchain): refresh crates/blaze-toolchain/PINNED for Wave 2A bstd/sys fixes
-
-* fix(sys,hash,toolchain): fix fork_atomic_swap nopanic, add Windows ProcessPrng in SipKey::random, and refresh PINNED
-
-* fix(world): treat Windows PermissionDenied on directory in Checkout::source as Found::Absent
-
-**File**: `.github/workflows/windows-experimental.yaml` (modified, +94/-8)
+**File**: `crates/blaze-cli/src/own_process.rs` (modified, +5/-3)
 ```diff
-@@ -9,7 +9,13 @@ on:
-     paths:
-       - 'crates/blaze-sys/**'
-       - 'crates/blaze-paths/**'
--      - 'crates/blaze-world/src/toolchain.rs'
-+      - 'crates/blaze-world/**'
-+      - 'crates/blaze-core/**'
-+      - 'crates/blaze-cas/**'
-+      - 'crates/blaze-std/**'
-+      - 'crates/blaze-scope/**'
-+      - 'crates/blaze-sim/**'
-+      - 'crates/blaze-export/**'
-       - 'crates/blaze-launcher/**'
-       - 'crates/blaze-cli/src/launcher_stub.rs'
-       - 'crates/blaze-cli/src/graph.rs'
-@@ -38,11 +44,13 @@ jobs:
-     name: check windows crates & install.ps1 (x86_64-pc-windows-msvc)
-     runs-on: windows-latest
-     timeout-minutes: 30
-+    env:
-+      RUSTFLAGS: "--cfg blaze_stage0_rustc"
-     steps:
-       - uses: actions/checkout@v7
-         with:
-           fetch-depth: 1
--      - name: Validate site/install.ps1 PowerShell syntax
-+      - name: Validate site/install.ps1 PowerShell syntax & archive smoke
-         shell: pwsh
-         timeout-minutes: 2
-         run: |
-@@ -60,6 +68,56 @@ jobs:
-             exit 1
-           }
-           Write-Host "site/install.ps1 parsed cleanly with zero syntax errors."
-+
-+          # End-to-end smoke of site/install.ps1 against a synthetic .zip archive + toolchain shelf.
-+          $smokeRoot = Join-Path $env:RUNNER_TEMP ("install-ps1-smoke-" + [System.Guid]::NewGuid().ToString('N'))
-+          $stageDir = Join-Path $smokeRoot 'blaze-v0.2-x86_64-pc-windows-msvc'
-+          $stageTc = Join-Path $stageDir 'toolchain'
-+          $blazeHome = Join-Path $smokeRoot 'home'
-+          New-Item -ItemType Directory -Path $stageTc -Force | Out-Null
-+          $pinned = (Get-Content -Raw 'crates/blaze-toolchain/PINNED').Trim()
-+          Set-Content -Path (Join-Path $stageDir 'blaze.exe') -Value 'mock-blaze-v1' -Encoding ascii
-+          Set-Content -Path (Join-Path $stageDir 'blaze-launcher.exe') -Value 'mock-launcher-v1' -Encoding ascii
-+          Set-Content -Path (Join-Path $stageTc $pinned) -Value 'mock-toolchain-manifest' -Encoding ascii
-+          $zipPath = Join-Path $smokeRoot 'blaze-v0.2-x86_64-pc-windows-msvc.zip'
-+          Compress-Archive -Path $stageDir -DestinationPath $zipPath -Force
-+
-+          $env:BLAZE_ARCHIVE = $zipPath
-+          $env:BLAZE_HOME = $blazeHome
-+          try {
-+            & pwsh -NoProfile -File ./site/install.ps1 -Channel canary -NoToolchain -NoPathUpdate -NoCompletions
-+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-+            # Re-install over existing binaries to verify atomic replace path.
-+            & pwsh -NoProfile -File ./site/install.ps1 -Channel canary -NoToolchain -NoPathUpdate -NoCompletions
-+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-+          } finally {
-+            Remove-Item Env:BLAZE_ARCHIVE -ErrorAction SilentlyContinue
-+            Remove-Item Env:BLAZE_HOME -ErrorAction SilentlyContinue
-+          }
-+
-+          foreach ($expected in @(
-+            (Join-Path $blazeHome 'bin\blaze.exe'),
-+            (Join-Path $blazeHome 'bin\blaze-launcher.exe'),
-+            (Join-Path $blazeHome "toolchain\$pinned"),
-+            (Join-Path $blazeHome 'config.toml')
-+          )) {
-+            if (-not (Test-Path -LiteralPath $expected -PathType Leaf)) {
-+              Write-Error "install.ps1 smoke missing expected file: $expected"
-+              exit 1
-+            }
-+          }
-+          $cfgBytes = [System.IO.File]::ReadAllBytes((Join-Path $blazeHome 'config.toml'))
-+          if ($cfgBytes.Length -ge 3 -and $cfgBytes[0] -eq 0xEF -and $cfgBytes[1] -eq 0xBB -and $cfgBytes[2] -eq 0xBF) {
-+            Write-Error "config.toml must not contain a UTF-8 BOM"
-+            exit 1
-+          }
-+          $cfgText = [System.IO.File]::ReadAllText((Join-Path $blazeHome 'config.toml'))
-+          if ($cfgText -notmatch 'channel\s*=\s*"canary"') {
-+            Write-Error "config.toml missing canary channel: $cfgText"
-+            exit 1
-+          }
-+          Remove-Item -LiteralPath $smokeRoot -Recurse -Force -ErrorAction SilentlyContinue
-+          Write-Host "site/install.ps1 E2E archive + toolchain shelf + BOM-free config.toml smoke passed."
-       - name: Install pinned nightly toolchain (Stage 0 bootstrap)
-         shell: pwsh
-         timeout-minutes: 10
-@@ -68,12 +126,12 @@ jobs:
-           Write-Host "Installing pinned nightly toolchain: $tc"
-           rustup toolchain install $tc --profile minimal
-           "PINNED_TC=$tc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
--      - name: Compile-check Windows OS, paths, world, and launcher crates
-+      - name: Compile-check Windows OS, paths, world, core, export, and launcher crates
-         shell: pwsh
-         timeout-minutes: 15
-         run: |
--          cargo "+$env:PINNED_TC" check -p blaze-sys -p blaze-paths -p blaze-world -p blaze-launcher
--          cargo "+$env:PINNED_TC" test -p blaze-sys -p blaze-paths -p blaze-world --lib
-+          cargo "+$env:PINNED_TC" check --locked -p blaze-sys -p blaze-paths -p blaze-world -
-```
-
-**File**: `crates/blaze-cas/src/plain/driven.rs` (modified, +27/-4)
-```diff
-@@ -51,6 +51,31 @@ pub struct LocalDir {
-     dir: PathBuf,
- }
- 
-+#[cfg(unix)]
-+fn file_read_exact_at(file: &std::fs::File, out: &mut [u8], at: u64) -> std::io::Result<()> {
-+    use std::os::unix::fs::FileExt as _;
-+    file.read_exact_at(out, at)
-+}
-+
-+#[cfg(windows)]
-+fn file_read_exact_at(file: &std::fs::File, mut out: &mut [u8], mut at: u64) -> std::io::Result<()> {
-+    use std::os::windows::fs::FileExt as _;
-+    while !out.is_empty() {
-+        let n = file.seek_read(out, at)?;
-+        if n == 0 {
-+            return Err(std::io::Error::new(
-+                std::io::ErrorKind::UnexpectedEof,
-+                "failed to fill whole buffer on positioned read",
-+            ));
-+        }
-+        out = &mut out[n..];
-+        at = at.checked_add(n as u64).ok_or_else(|| {
-+            std::io::Error::new(std::io::ErrorKind::InvalidInput, "positioned read offset overflow")
-+        })?;
-+    }
-+    Ok(())
-+}
-+
- impl LocalDir {
-     pub fn new(dir: impl Into<PathBuf>) -> LocalDir {
-         LocalDir { dir: dir.into() }
-@@ -72,9 +97,8 @@ impl LocalDir {
- 
-     /// `out.len()` bytes at `at` of the segment `digest`: one `pread`.
-     fn read_at(&self, digest: &ContentId, at: u64, out: &mut [u8]) -> Result<(), StoreError> {
--        use std::os::unix::fs::FileExt;
-         let file = std::fs::File::open(self.path(digest, "seg")).map_err(|e| os("open", "a local source's segment", &e))?;
--        file.read_exact_at(out, at).map_err(|e| os("pread", "a local source's segment", &e))
-+        file_read_exact_at(&file, out, at).map_err(|e| os("pread", "a local source's segment", &e))
-     }
- }
- 
-@@ -256,7 +280,6 @@ impl<A: Allocator + Clone> Driven<Native, A> {
-     /// The record under `key` read into `out` by one `pread` of its proved segment (no mapping
-     /// is touched, nothing is checked); its tag, or `None` when no namespace read holds it.
-     pub fn get_into(&mut self, key: &Key, out: &mut Vec<u8>) -> Result<Option<Tag>, StoreError> {
--        use std::os::unix::fs::FileExt;
-         let Some(found) = self.get(key)? else { return Ok(None) };
-         let Some(placed) = self.core.placed(found) else {
-             // Put and not yet committed: in memory.
-@@ -269,7 +292,7 @@ impl<A: Allocator + Clone> Driven<Native, A> {
-         self.open_files()?;
-         let file = self.files.get(&placed.file).ok_or(StoreError::Other { what: "a segment mapped and not opened for pread" })?;
-         out.resize(placed.len as usize, 0);
--        file.read_exact_at(out, placed.at).map_err(|e| os("pread", "a plain store's segment", &e))?;
-+        file_read_exact_at(file, out, placed.at).map_err(|e| os("pread", "a plain store's segment", &e))?;
-         Ok(Some(placed.tag))
-     }
- 
-```
-
-**File**: `crates/blaze-cli/build.rs` (modified, +33/-7)
-```diff
-@@ -97,14 +97,19 @@ const SCRIPTS_ROOTS: [&str; 8] = [
-     "blaze-emit",
-     "blaze-export",
- ];
--const SCRIPTS_CLI_FILES: [&str; 8] = [
-+const SCRIPTS_CLI_FILES: [&str; 13] = [
-+    "crates/blaze-cli/src/engine_native.rs",
-     "crates/blaze-cli/src/engine_scripts.rs",
-     "crates/blaze-cli/src/engine_script_reads.rs",
-     "crates/blaze-cli/src/macros.rs",
-+    "crates/blaze-cli/src/native_image.rs",
-+    "crates/blaze-cli/src/native_module_compile.rs",
-+    "crates/blaze-cli/src/native_sysroot.rs",
-+    "crates/blaze-cli/src/proc_env.rs",
-+    "crates/blaze-cli/src/proc_runner.rs",
-     "crates/blaze-cli/src/script_modules.rs",
-     "crates/blaze-cli/src/scripts.rs",
-     "crates/blaze-cli/src/sdk.rs",
--    "crates/blaze-cli/src/native_module_compile.rs",
-     "crates/blaze-cli/src/unbuilt_stub.rs",
- ];
- const LINT_ROOTS: [&str; 3] = ["blaze-lint", "blaze-effects", "blaze-drive"];
-@@ -283,8 +288,11 @@ fn emit_producers(os: &str, alloc: blaze_own::Alloc<'_>) -> Result<(), String> {
-         cargo_directive(format_args!("rerun-if-changed={}", workspace_root.join(rel.as_str()).display()));
-     }
-     let mut stage_generated = blaze_own::String::new_in(alloc);
-+    let mut expander_mixed = [0u8; 32];
-+    let mut lowering_mixed = [0u8; 32];
-     let mut body_checker_mixed = [0u8; 32];
-     let mut names_mixed = [0u8; 32];
-+    let mut code_builder_mixed = [0u8; 32];
-     for (row, digest) in digests.rows {
-         let row_digest = match digest {
-             Digest::Source(bytes) => bytes,
-@@ -298,10 +306,13 @@ fn emit_producers(os: &str, alloc: blaze_own::Alloc<'_>) -> Result<(), String> {
-             .part(env_name.as_bytes())
-             .part(&[u8::from(debug_assertions)]);
-         let mixed = hasher.finish().0;
--        if row == Row::BodyChecker {
--            body_checker_mixed = mixed;
--        } else if row == Row::Names {
--            names_mixed = mixed;
-+        match row {
-+            Row::Expander => expander_mixed = mixed,
-+            Row::Lowering => lowering_mixed = mixed,
-+            Row::BodyChecker => body_checker_mixed = mixed,
-+            Row::Names => names_mixed = mixed,
-+            Row::CodeBuilder => code_builder_mixed = mixed,
-+            _ => {}
-         }
-         let doc = format!(
-             "/// Compile-time `ProducerId` digest for `{}` from `blaze-producers` + build cfg (Rule 21).\n",
-@@ -382,7 +393,22 @@ fn emit_producers(os: &str, alloc: blaze_own::Alloc<'_>) -> Result<(), String> {
-         &units_digest,
-     );
- 
--    let scripts_digest = compute_crates_closure("scripts", SCRIPTS_CFG_DOMAIN, &SCRIPTS_ROOTS, &SCRIPTS_CLI_FILES)?;
-+    // Fold all 5 compiler-stage digests (`Expander`, `Lowering`, `BodyChecker`, `Names`,
-+    // `CodeBuilder`) alongside the `SCRIPTS_ROOTS` closure (`blaze-export`, `blaze-emit`,
-+    // `blaze-ladder`, `blaze-proc-macro`, `blaze-build-script`, etc.) and `SCRIPTS_CLI_FILES`
-+    // (including `unbuilt_stub.rs`, `native_module_compile.rs`, `native_sysroot.rs`,
-+    // `proc_runner.rs`) so ANY compiler pipeline change invalidates `ProducerId<Scripts>`
-+    // for both proc-macro and build-script native modules (Issue #3075, Rule 21).
-+    let scripts_closure_digest = compute_crates_closure("scripts", SCRIPTS_CFG_DOMAIN, &SCRIPTS_ROOTS, &SCRIPTS_CLI_FILES)?;
-+    let mut scripts_hasher = Hasher::new(SCRIPTS_CFG_DOMAIN);
-+    scripts_hasher
-+        .part(&scripts_closure_digest)
-+        .part(&expander_mixed)
-+        .part(&lowering_mixed)
-+        .part(&body_checker_mixed)
-+        .part(&names_mixed)
-+        .part(&code_builder_mixed);
-+    let scripts_digest = scripts_hasher.finish().0;
-     append_const(
-         &mut stage_generated,
-         "/// Compile-time `ProducerId` digest for `scripts` (`MacroModule`/`Script`; Rule 21).\n",
-```
-
-**File**: `crates/blaze-cli/src/engine_scripts.rs` (modified, +7/-4)
-```diff
-@@ -119,6 +119,7 @@ enum ModuleJob<'a> {
-     Build {
-         wanted: crate::script_modules::Wanted<'a>,
-         home: Option<&'a str>,
-+        scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
-         compile: Option<crate::native_module_compile::CompileInputs<'a>>,
-     },
-     Proc {
-@@ -202,8 +203,8 @@ impl ModuleJob<'_> {
-         let name = task.planned.name;
-         let drive = |inputs| drive_task(name, task.key, task.planned.source, inputs, Vec::new_in(alloc), alloc);
-         let did = match self {
--            Self::Build { wanted, home, compile } => {
--                crate::script_modules::run(cx, home, wanted, compile, slot, &drive(Vec::new_in(alloc)), frame)?
-+            Self::Build { wanted, home, scripts_producer, compile } => {
-+                crate::script_modules::run(cx, home, wanted, scripts_producer, compile, slot, &drive(Vec::new_in(alloc)), frame)?
-             }
-             #[cfg(test)]
-             Self::Fixture => return Ok(WorkerOutput::Module(ModuleAnswer::Found(name.subject))),
-@@ -1522,10 +1523,11 @@ impl<'f> ScriptsStage<'f> {
-         // The `Script` kind's tool keys the library-features records the shared setup reads
-         // (scripts.rs `CommandFeatures`); the plan handed the tools with the unit graph.
-         let tool = self.tools.ok_or(EngineCheckError::Unseen { task: name, read: Name::unit_graph() })?.of(name);
-+        let scripts_producer = handles.producers.get::<blaze_ids::producer::Scripts>();
-         let made = work::unwinding(|| {
-             crate::scripts::job(
-                 cx, handles.root, store, &mut self.scripts, &mut names.names, handles.env, handles.probes,
--                self.planned_script_probes.as_slice(), tool,
-+                self.planned_script_probes.as_slice(), tool, scripts_producer,
-                 handles.workers.get(), handles.lock, handles.members, &drive, frame, jobs,
-             )
-         });
-@@ -2051,7 +2053,8 @@ impl<'f> ScriptsStage<'f> {
-                 graph_key,
-                 handles,
-             )?;
--            return Ok(Dispatch::Run(ScriptWork::Module(ModuleJob::Build { wanted, home: handles.env.home, compile }), drive));
-+            let scripts_producer = handles.producers.get::<blaze_ids::producer::Scripts>();
-+            return Ok(Dispatch::Run(ScriptWork::Module(ModuleJob::Build { wanted, home: handles.env.home, scripts_producer, compile }), drive));
-         }
-         #[cfg(test)]
-         if self.runner.is_some() && runner_clock().is_some_and(|clock| clock.simulate_macro_modules()) {
-```
-
-**File**: `crates/blaze-cli/src/native_module_compile.rs` (modified, +140/-2)
-```diff
-@@ -2368,16 +2368,18 @@ fn member_script_files_digest<'a>(
-     Ok(Some(blaze_own::String::from_str_in(hex.as_str(), alloc)))
- }
- 
-+#[expect(clippy::too_many_arguments, reason = "build-script module cache lookup takes store, crate coords, host, files digest, producer id, and alloc")]
- fn lookup_cached_build_script_module<'a>(
-     store: &Path,
-     name: &str,
-     version: &str,
-     feats: &[&str],
-     host: &str,
-     files_digest: Option<&str>,
-+    producer_id: &str,
-     alloc: Alloc<'a>,
- ) -> Result<Option<blaze_own::String<Alloc<'a>>>, SelfCompileError> {
--    match script_unit::module_of_native_files(store, name, version, feats, host, files_digest) {
-+    match script_unit::module_of_native_files(store, name, version, feats, host, files_digest, Some(producer_id)) {
-         Ok(Some(record_dir)) => {
-             let digest = std::fs::read_to_string(record_dir.join("bin-sha256")).map_err(|e| {
-                 let mut msg = blaze_own::String::new_in(alloc);
-@@ -2491,13 +2493,18 @@ fn ensure_build_script_unit(
-         return Err(SelfCompileError::Failed(msg.as_str().into()));
-     }
- 
-+    let producer_id = crate::producers::proc_macro_compiler_id(
-+        producers.get::<blaze_ids::producer::Scripts>(),
-+    );
-+
-     if let Some(cached) = lookup_cached_build_script_module(
-         store,
-         unit.name.as_str(),
-         unit.version.as_str(),
-         &feats,
-         host,
-         files_digest,
-+        producer_id.as_str(),
-         heap.alloc(),
-     )? {
-         return Ok(std::string::String::from(cached.as_str()));
-@@ -2540,7 +2547,8 @@ fn ensure_build_script_unit(
-         let _ = writeln!(id_text, "build-deps {hex}");
-     }
-     let _ = writeln!(id_text, "toolchain {}", blaze_toolchain::PINNED);
--    let _ = writeln!(id_text, "builder blaze-native");
-+    let _ = writeln!(id_text, "{}{}", script_unit::PRODUCER_LINE_PREFIX, producer_id.as_str());
-+    let _ = writeln!(id_text, "{}", script_unit::NATIVE_SELF_BUILDER_LINE);
- 
-     let key = sha256_hex(id_text.as_bytes());
-     let bin_sha256 = sha256_hex(&built.bytes);
-@@ -3144,6 +3152,9 @@ fn run_dep_build_script(
-         }
-         None => (None, None, SpawnSetting::off(), None),
-     };
-+    let producer_id = crate::producers::proc_macro_compiler_id(
-+        producers.get::<blaze_ids::producer::Scripts>(),
-+    );
-     let setting = Setting {
-         store,
-         target: host,
-@@ -3157,6 +3168,7 @@ fn run_dep_build_script(
-         spawn_setting: Arc::new(spawn_setting),
-         files_digest: files_digest.as_deref(),
-         deps_digest: deps_digest.as_deref(),
-+        producer: Some(producer_id.as_str()),
-     };
-     let mut side_cfg: AVec<'_, CfgAtom<'_>> = OwnVec::with_capacity_in(tc_cfg.len(), alloc);
-     for (k, v) in tc_cfg {
-@@ -6837,6 +6849,7 @@ mod tests {
-             spawn_setting: std::sync::Arc::new(SpawnSetting::off()),
-             files_digest: None,
-             deps_digest: None,
-+            producer: None,
-         };
-         let err = script_unit::outputs_given(
-             &rt,
-@@ -6856,4 +6869,129 @@ mod tests {
-             "expected NoNativeSetting for ring 0.17.14, got: {err}"
-         );
-     }
-+
-+    /// Causal regression for Issue #3075 (Rule 21, Rule 23):
-+    /// Two distinct `ProducerId<Scripts>` (`old` vs `new`) publish to distinct content-addressed
-+    /// keys under `<store>/build-script/modules/` and `lookup_cached_build_script_module` never
-+    /// collides or reuses another producer's `builder blaze-native` build-script binary.
-+    #[test]
-+    fn build_script_module_cache_isolates_distinct_scripts_producers() {
-+        use super::{PublishedSafety, lookup_cached_build_script_module, publish_build_script_module};
-+        use blaze_proc_macro::module::sha256_hex;
-+        use blaze_proc_macro::script_unit;
-+
-+        let heap = blaze_own::testing::heap();
-+        let alloc = heap.alloc();
-+        let store = std::env::temp_dir().join(std::format!(
-+            "blaze-issue-3075-bs-producer-{}",
-+            std::process::id()
-+        ));
-+        let _ = std::fs::remove_dir_all(&store);
-+        let host = crate::graph::TRIPLE;
-+
-+        let prod_old = crate::producers::proc_macro_compiler_id(
-+            blaze_ids::producer::Producers::for_tests(b"blaze-old-v1")
-+                .get::<blaze_ids::producer::Scripts>(),
-+        );
-+        let prod_new = crate::producers::proc_macro_compiler_id(
-+            blaze_ids::producer::Producers::for_tests(b"blaze-new-v2")
-+                .get::<blaze_ids::producer::Scripts>(),
-+        );
-+        assert_ne!(prod_old, prod_new, "distinct Scripts producers must have distinct hex IDs");
-+
-+        let make_id_text = |producer: &str| {
-+            std::format!(
-+                "{}\nname serde\nversion 1.0.219\nfeatures default\ntarget {host}\ntoolchain {}\n{}{producer}\n{}\n",
-+                script_unit::NATIVE_BOOTSTRAP_HEADER,
-+                blaze_toolchain::PINNED,
-+                script_unit::PRODUCER_LINE_PREFIX,
-+ 
-```
-
-**File**: `crates/blaze-cli/src/run_loop.rs` (modified, +2/-3)
-```diff
-@@ -954,9 +954,8 @@ mod tests {
- 
-         // Ensure SIGINT and SIGTERM start as SIG_DFL (e.g. if an older test runner spawned us
-         // with SIG_IGN inherited across execve).
--        // SAFETY: SIG_DFL is always valid for SIGINT and SIGTERM.
--        let _ = unsafe { sig::set_action(sig::SIGINT, &sig::sigaction::DEFAULT) };
--        let _ = unsafe { sig::set_action(sig::SIGTERM, &sig::sigaction::DEFAULT) };
-+        let _ = sig::reset_default(sig::SIGINT);
-+        let _ = sig::reset_default(sig::SIGTERM);
- 
-         let Ok(cmd) = CommandInterrupt::install_with(CommandInterruptOpts { tty_restore: Some(false) }) else {
-             panic!("install CommandInterrupt");
-```
-
-**File**: `crates/blaze-cli/src/script_modules.rs` (modified, +154/-8)
-```diff
-@@ -168,11 +168,12 @@ pub(crate) struct Wanted<'w> {
- /// `<home>/.blaze/build-script/modules/<key>` matching `wanted`, and on a cache miss
- /// self-compiles the build script directly to a signed native host executable (`script.bin`)
- /// via `blaze-ladder -> blaze-emit -> blaze-export` (zero `rustc`).
--#[expect(clippy::too_many_arguments, reason = "build-script module lookup takes cx, home, wanted, compile inputs, live slot handle, task, and frame")]
-+#[expect(clippy::too_many_arguments, reason = "build-script module lookup takes cx, home, wanted, scripts_producer, compile inputs, live slot handle, task, and frame")]
- pub(crate) fn run<'b>(
-     cx: &Cx,
-     home: Option<&str>,
-     wanted: Wanted<'_>,
-+    scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
-     compile: Option<crate::native_module_compile::CompileInputs<'_>>,
-     slot: crate::engine_status::SlotHandle<'_>,
-     task: &Task<'_>,
-@@ -187,7 +188,16 @@ pub(crate) fn run<'b>(
-     let store = std::path::Path::new(home).join(blaze_paths::home::ROOT);
-     let Wanted { script_unit, ran_as, package, version, features, files, deps, expected_probes } = wanted;
-     let host = crate::graph::TRIPLE;
--    let found = blaze_proc_macro::script_unit::module_of_native_files(&store, package, version, features, host, files);
-+    let producer_id = crate::producers::proc_macro_compiler_id(scripts_producer);
-+    let found = blaze_proc_macro::script_unit::module_of_native_files(
-+        &store,
-+        package,
-+        version,
-+        features,
-+        host,
-+        files,
-+        Some(producer_id.as_str()),
-+    );
-     let digest_file = "bin-sha256";
-     let unread = |error: &blaze_proc_macro::script_unit::ModuleLookupError| {
-         let words = bstd::mem::format_in!(held, "the build script of {package} {version}: {error}");
-@@ -229,7 +239,7 @@ pub(crate) fn run<'b>(
+@@ -1154,8 +1154,10 @@ pub(crate) fn run_own<'h, F: Front<Maker = crate::run_parent::VerifiedRunMaker<'
+                     digest.id(&context.type_arg_shape_digest);
                  }
-             }
-         }
--        let asked = asked_lines(ran_as, package, version, features, host, files, deps);
-+        let asked = asked_lines(ran_as, package, version, features, host, files, deps, Some(producer_id.as_str()));
-         let nearest = match blaze_proc_macro::script_unit::records_named(&store, package, version) {
-             Ok(nearest) => nearest,
-             Err(error) => return Ok(unread(&error)),
-@@ -275,8 +285,9 @@ pub(crate) fn run<'b>(
- }
- 
- /// The identity lines a lookup asks a record for (what `script_unit::module_where` matches):
--/// name, version, the sorted features, optional `files` and `deps` digests, and for a native run
--/// `NATIVE_MODULE_HEADER` + `target <host>`.
-+/// name, version, the sorted features, optional `files`, `deps`, and `producer` digests, and for a
-+/// native run `NATIVE_MODULE_HEADER` + `target <host>`.
-+#[expect(clippy::too_many_arguments, reason = "formats the exact identity lines checked by module_where")]
- pub(crate) fn asked_lines(
-     ran_as: RanAs,
-     package: &str,
-@@ -285,6 +296,7 @@ pub(crate) fn asked_lines(
-     host: &str,
-     files: Option<&str>,
-     deps: Option<&str>,
-+    producer: Option<&str>,
- ) -> std::vec::Vec<std::string::String> {
-     let mut sorted = features.to_vec();
-     sorted.sort_unstable();
-@@ -295,6 +307,9 @@ pub(crate) fn asked_lines(
-     if let Some(hex) = deps {
-         lines.push(std::format!("deps {hex}"));
+                 let digest = digest.finish();
+-                use blaze_ids::producer::{Producers, Row};
+-                builder.producer = Producers::of_code(&[], &[(Row::CodeBuilder, digest.0)]).get();
++                builder.producer = blaze_ids::producer::Producers::of_code(
++                    &[],
++                    &[(blaze_ids::producer::Row::CodeBuilder, digest.0)],
++                ).get();
+                 let mut start = blaze_ids::Hasher::new("blaze witness specialization start list 1");
+                 start.id(&today.name.id());
+                 start.id(&digest);
+@@ -2608,7 +2610,7 @@ pub(crate) fn run_own<'h, F: Front<Maker = crate::run_parent::VerifiedRunMaker<'
      }
-+    if let Some(hex) = producer {
-+        lines.push(std::format!("{}{hex}", blaze_proc_macro::script_unit::PRODUCER_LINE_PREFIX));
-+    }
-     match ran_as {
-         RanAs::Native => {
-             lines.push(blaze_proc_macro::script_unit::NATIVE_MODULE_HEADER.to_owned());
-@@ -329,20 +344,28 @@ mod tests {
-         let native_header = blaze_proc_macro::script_unit::NATIVE_MODULE_HEADER;
-         let libproc = std::format!("{native_header}\nname libproc\nversion 0.14.11\nfeatures \ntoolchain nightly-2026-10-27\ntarget aarch64-apple-darwin\nbuilder bootstrap\n");
-         let host = "aarch64-apple-darwin";
--        let native = asked_lines(RanAs::Native, "libproc", "0.14.11", &[], host, None, None);
-+        let native = asked_lines(RanAs::Native, "libproc", "0.14.11", &[], host, None, None, None);
-         assert_eq!(differing(&native, RanAs::Native, &libproc).count(), 0);
-         let stale_native_v2 = "blaze build-script module 2\nname libproc\nversion 0.14.11\nfeatures \ntoolchain nightly-2026-10-27\ntarget aarch64-apple-darwin\nbuilder bootstrap\n";
-         let said_native_v2: std::vec::Vec<_> = differing(&native, RanAs::Native, stale_native_v2).collect();
-         assert_eq!(said_native_v2, [std::format!("blaze build-script module 2 (asked: {native_header})")]);
-         let nix = std::format!("{native_header}\nname nix\nversion 0.31.3\nfeatures default,ioctl,memoffset,socket\ntarget {host}\nbuilder bootstrap\n");
--        let asked = asked_lines(RanAs::Native, "nix", "0.31.3", &["time", "default", "ioctl", "memoffset", "socket"], host, None, None);
-+        let asked = asked_lines(RanAs::Native, "nix", "0.31.3"
+     if fleet_stats.pgo_hits != 0 {
+         fleet_stats.count_used(&fleet_warmed, &pre_opt_cas_keys, &opt_cas_keys);
+-        err.line(cx, format_args!("blaze run fleet PGO: {fleet_stats}")).map_err(OwnError::Out)?;
++        keep_unsaid(&mut unsaid, err.line(cx, format_args!("blaze run fleet PGO: {fleet_stats}")));
+     }
+     for &key in blzlir_cas_keys.iter() {
+         walked.push(key);
 ```
 
-**File**: `crates/blaze-cli/src/scripts.rs` (modified, +34/-5)
+---
+
+### Incident Patch 3: `d43fac0b` (2026-12-07)
+**Commit Message**: fix(cas,cli): eliminate PtrHash 100k eviction-cycle hang, cap Verified::find index build, and add coordinator stall diagnostics (#3306)
+
+**File**: `crates/blaze-cas/src/frontier_tests.rs` (modified, +37/-0)
 ```diff
-@@ -326,6 +326,9 @@ pub(crate) struct Shared<'f> {
-     /// Resolved Linux host sysroot inputs and digest retained for pre-commit revalidation after
-     /// native build-script execution and before coordinator publication (Rule 21, Rule 25).
-     linux_sysroot: Option<crate::sdk::ResolvedLinuxHost<'f>>,
-+    /// Canonical 64-hex `ProducerId<Scripts>` digest scoping self-compiled native build-script
-+    /// modules (`builder blaze-native`, Issue #3075, Rule 21).
-+    producer_id: &'f str,
-     /// The graph record's bytes, decoded again on each worker (its `Alloc` is a task's).
-     graph_record: &'f [u8],
- }
-@@ -612,13 +615,24 @@ impl<'f> Scripts<'f> {
-     /// scripts' children share (the jobserver). `Err`: the setup's words, kept, so every later job
-     /// fails with them and none opens it again.
-     #[expect(clippy::too_many_arguments, reason = "a task's edge: each argument one handle or fact of it")]
--    fn shared(&mut self, cx: &Cx, env: &FetchEnv<'_>, probes: CommandProbes<'_>, store: &mut dyn Store<'_>, tool: blaze_drive::Tool, workers: u32, world: &blaze_world::World<'_>, frame: &'f Frame) -> Result<&'f Shared<'f>, &'f str> {
-+    fn shared(
-+        &mut self,
-+        cx: &Cx,
-+        env: &FetchEnv<'_>,
-+        probes: CommandProbes<'_>,
-+        store: &mut dyn Store<'_>,
-+        tool: blaze_drive::Tool,
-+        scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
-+        workers: u32,
-+        world: &blaze_world::World<'_>,
-+        frame: &'f Frame,
-+    ) -> Result<&'f Shared<'f>, &'f str> {
-         if let Some(opened) = self.shared {
-             return opened;
-         }
-         let _cx = cx.span("scripts: the shared setup opened (the runtime, each side's probe answers, the native runner)");
-         self.setups_opened = self.setups_opened.saturating_add(1);
--        let opened = Scripts::open_shared(cx, env, probes, store, tool, workers, world, self.graph_record, frame).map_err(|error| said(frame, format_args!("{error}")));
-+        let opened = Scripts::open_shared(cx, env, probes, store, tool, scripts_producer, workers, world, self.graph_record, frame).map_err(|error| said(frame, format_args!("{error}")));
-         self.shared = Some(opened);
-         opened
+@@ -80,6 +80,43 @@ fn ribbon_size_and_false_positive_rate() {
      }
-@@ -627,7 +641,18 @@ impl<'f> Scripts<'f> {
-     /// `records` (the command's store) by its key, or walked once and put there ([`CommandFeatures`]); `tool` is the
-     /// `Script` kind's tool, so a change of the walk's code moves the key (rule 52).
-     #[expect(clippy::too_many_arguments, reason = "a task's edge: each argument one handle or fact of it")]
--    fn open_shared(cx: &Cx, env: &FetchEnv<'_>, probes: CommandProbes<'_>, records: &mut dyn Store<'_>, tool: blaze_drive::Tool, workers: u32, world: &blaze_world::World<'_>, graph_record: &'f [u8], frame: &'f Frame) -> Result<&'f Shared<'f>, SetupError<'f>> {
-+    fn open_shared(
-+        cx: &Cx,
-+        env: &FetchEnv<'_>,
-+        probes: CommandProbes<'_>,
-+        records: &mut dyn Store<'_>,
-+        tool: blaze_drive::Tool,
-+        scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
-+        workers: u32,
-+        world: &blaze_world::World<'_>,
-+        graph_record: &'f [u8],
-+        frame: &'f Frame,
-+    ) -> Result<&'f Shared<'f>, SetupError<'f>> {
-         let home = env.home.ok_or(SetupError::NoHome)?;
-         // The heap, for the setting: it lives to the command's end ([`Scripts::open`]).
-         let alloc: Alloc<'f> = env.heap.alloc();
-@@ -678,7 +703,9 @@ impl<'f> Scripts<'f> {
-             Ok(p) => p,
-             Err(error) => return Err(SetupError::Setting(said(frame, format_args!("{error}")))),
-         };
--        let shared: &'f Shared<'f> = blaze_own::Box::into_bump_ref(blaze_own::Box::new_in(Shared { result_alloc: env.heap.shared(), runtime, store, checkout, table, spawn, c_probes, probes: rustc_probes, native, no_sdk, linux_sysroot, graph_record }, frame));
-+        let producer_hex = crate::producers::proc_macro_compiler_id(scripts_producer);
-+        let producer_id = crate::work::held_str(producer_hex.as_str(), frame);
-+        let shared: &'f Shared<'f> = blaze_own::Box::into_bump_ref(blaze_own::Box::new_in(Shared { result_alloc: env.heap.shared(), runtime, store, checkout, table, spawn, c_probes, probes: rustc_probes, native, no_sdk, linux_sysroot, producer_id, graph_record }, frame));
-         Ok(shared)
+ }
+ 
++#[test]
++fn ptrhash_builds_100k_bounded() {
++    let alloc = crate::plain::test_root();
++    let keys: Vec<_> = (0..100_000).map(key).collect();
++    let start = std::time::Instant::now();
++    let hash = PtrHash::build(&keys, &alloc).expect("build PtrHash at 100k");
++    let elapsed = start.elapsed();
++    let view = PtrHashRef::from_bytes(hash.as_bytes()).expect("valid PtrHash");
++    let mut occupied = vec![false; keys.len()];
++    for key in &keys {
++        let at = view.index(key);
++        assert!(!occupied[at]);
++        occupied[at] = true;
++    }
++    assert!(occupied.iter().all(|&used| used));
++    let bits = (hash.as_bytes().len() * 8) as f64 / keys.len() as f64;
++    println!("PtrHash n=100000 build={elapsed:?} bits/key={bits:.4}");
++    assert!(bits <= 3.0);
++}
++
++#[test]
++fn ptrhash_remap_decodes_across_u16_boundary() {
++    for (count, width) in [(65_536u32, 2), (65_537, 3)] {
++        let buckets = (count as usize * 4).div_ceil(13);
++        let remap = 8 + buckets;
++        let mut bytes = vec![0; remap + count as usize / 50 * width];
++        bytes[..4].copy_from_slice(&count.to_le_bytes());
++        bytes[remap..remap + width].copy_from_slice(&(count - 1).to_le_bytes()[..width]);
++        assert!(PtrHashRef::from_bytes(&bytes).is_some());
++        assert!(PtrHashRef::from_bytes(&bytes[..bytes.len() - 1]).is_none());
++        if width == 3 {
++            bytes[remap..remap + width].copy_from_slice(&count.to_le_bytes()[..width]);
++            assert!(PtrHashRef::from_bytes(&bytes).is_none());
++        }
++    }
++}
++
+ #[test]
+ fn ptrhash_round_trip_is_bijective() {
+     let alloc = crate::plain::test_root();
+```
+
+**File**: `crates/blaze-cas/src/plain/frontier_tests.rs` (modified, +24/-0)
+```diff
+@@ -51,6 +51,30 @@ fn re_pgm_serves_sealed_sorted_segment_lookups() {
+     assert_eq!(reader.core().sealed_index_probes().re_pgm_hits, 128);
+ }
+ 
++#[test]
++fn large_sealed_segment_skips_ptrhash() {
++    let alloc = Kept(MemTag::Store);
++    let mut store = Driven::with(Sim::new(37, Faults::default()), Path::new("/sim"), config(0, 1, alloc), alloc).expect("open writer");
++    let count = 16_500u32;
++    for n in 0..count {
++        store.put(key(n), Namespace::LOCAL, Tag(1), &n.to_le_bytes()).expect("put record");
++    }
++    let committed = store.commit_with(&[]).expect("commit records");
++    assert_eq!(committed.segments.len(), 1);
++    assert!(store.seal_foreground().expect("seal segment"));
++    let mut reader = Driven::with(store.into_driver(), Path::new("/sim"), config(1, 2, alloc), alloc).expect("reopen sealed segment");
++    for n in [0, count / 2, count - 1] {
++        let found = reader.get(&key(n)).expect("read committed key").expect("present");
++        assert_eq!(reader.got(found).bytes, &n.to_le_bytes());
++        let mut absent = key(n);
++        absent.0.0[31] ^= 1;
++        assert!(reader.get(&absent).expect("probe matching prefix").is_none());
++    }
++    let probes = reader.core().sealed_index_probes();
++    assert_eq!(probes.ptrhash_hits, 0);
++    assert_eq!(probes.re_pgm_hits, 3);
++}
++
+ #[test]
+ fn lthash_ribbon_ptrhash_track_and_probe_a_sealed_segment() {
+     let alloc = Kept(MemTag::Store);
+```
+
+**File**: `crates/blaze-cas/src/plain/verified.rs` (modified, +8/-4)
+```diff
+@@ -146,6 +146,7 @@ impl SealedIndex {
+     // Interpolation search is cheap for short runs, and building a hash for
+     // every short-lived compaction run costs much more than probing it.
+     const MIN_ENTRIES: usize = 256;
++    const MAX_ENTRIES: usize = 16_384;
+ 
+     fn build(run: &[u8]) -> Option<Self> {
+         let count = run.len() / ENTRY;
+@@ -166,6 +167,8 @@ impl SealedIndex {
+     }
+ }
+ 
++const RE_PGM_MAX_ENTRIES: usize = 65_536;
++
+ /// How many full checks one process made: one per segment of an earlier boot at most.
+ #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+ pub struct Checks {
+@@ -292,7 +295,8 @@ impl Verified {
+     pub(crate) fn find(&self, key: &Key) -> IndexProbe {
+         let run = self.run();
+         let count = run.len() / ENTRY;
+-        if self.seg.sealed && count >= SealedIndex::MIN_ENTRIES
++        // Keep first-read construction bounded. Large sealed runs use the sorted index.
++        if self.seg.sealed && (SealedIndex::MIN_ENTRIES..=SealedIndex::MAX_ENTRIES).contains(&count)
+             && let Some(index) = self.index.get_or_init(|| SealedIndex::build(run))
+         {
+             if !index.filter.as_ref().may_contain(&key.0.0) {
+@@ -301,9 +305,9 @@ impl Verified {
+             let row = index.rows[index.hash.as_ref().index(&key.0.0)] as usize;
+             return IndexProbe::Perfect((format::key_at(run, row) == key.0).then_some(row));
+         }
+-        // A short sealed run can use the learned directory without paying to
+-        // build a hash table. Equal prefixes stay on the digest-sorted path.
+-        if self.seg.sealed && count >= 64
++        // A bounded sealed run can use the learned directory without a hash table.
++        // Larger runs and runs with equal prefixes stay on the digest-sorted path.
++        if self.seg.sealed && (64..=RE_PGM_MAX_ENTRIES).contains(&count)
+             && let Some(index) = self.learned.get_or_init(|| {
+                 RePgm::build_by(count, |i| digest_prefix(&format::key_at(run, i).0), 8, BLOOM_ALLOC).ok()
+             })
+```
+
+**File**: `crates/blaze-cas/src/ptrhash.rs` (modified, +23/-5)
+```diff
+@@ -8,6 +8,8 @@ use core::alloc::Allocator;
+ 
+ const HEADER: usize = 8;
+ const EMPTY: usize = usize::MAX;
++const SEEDS: u32 = 8;
++const MAX_BUCKET_MEMBERS: usize = 64;
+ 
+ pub struct PtrHash<A: Allocator> {
+     bytes: Vec<u8, A>,
+@@ -24,12 +26,12 @@ pub struct PtrHashRef<'a> {
+ 
+ fn sizes(n: u32) -> Option<(usize, usize, usize)> {
+     let buckets = (u64::from(n) * 4).div_ceil(13) as usize;
+-    let slots = (n as usize).checked_add(n as usize / 99)?;
++    let slots = (n as usize).checked_add((n as usize / 50).max(usize::from(n > 0)))?;
+     Some((buckets, slots, remap_width(n as usize)))
+ }
+ 
+ fn remap_width(n: usize) -> usize {
+-    if n <= 65536 { 2 } else { 4 }
++    if n <= 1 << 16 { 2 } else if n <= 1 << 24 { 3 } else { 4 }
+ }
+ 
+ fn reduce(hash: u64, size: usize) -> usize {
+@@ -91,7 +93,7 @@ impl<A: Allocator + Clone> PtrHash<A> {
+         // A displaced bucket is either queued or placed, never both.
+         let mut pending = Vec::try_with_capacity_in(buckets, alloc).ok()?;
+         let salts: [u64; 256] = core::array::from_fn(|i| mix(i as u64));
+-        for seed in 0u32..32 {
++        for seed in 0..SEEDS {
+             let pilots = &mut bytes[HEADER..HEADER + buckets];
+             pilots.fill(0);
+             owner.fill(EMPTY);
+@@ -110,11 +112,18 @@ impl<A: Allocator + Clone> PtrHash<A> {
+             }
+             let members_of = |b: usize| &members[offsets[b]..offsets[b + 1]];
+             order.sort_unstable_by_key(|&b| members_of(b).len());
++            // Bound the work per pilot and per eviction, even for skewed inputs.
++            if order.last().is_some_and(|&b| members_of(b).len() > MAX_BUCKET_MEMBERS) {
++                continue;
++            }
+             pending.extend(order.iter().copied().filter(|&b| !members_of(b).is_empty()));
+             let mut steps = 0usize;
++            // Protect recently placed and evicted buckets from short eviction cycles.
++            let mut recent: [usize; 16] = [EMPTY; 16];
++            let mut recent_at = 0usize;
+             while let Some(b) = pending.pop() {
+                 steps += 1;
+-                if steps > buckets * 16 {
++                if steps > (buckets * 4).max(256) {
+                     break;
+                 }
+                 let group = members_of(b);
+@@ -134,6 +143,10 @@ impl<A: Allocator + Clone> PtrHash<A> {
+                         }
+                         let displaced = owner[at];
+                         if displaced != EMPTY {
++                            if recent.contains(&displaced) {
++                                cost = usize::MAX;
++                                break;
++                            }
+                             let size = members_of(displaced).len();
+                             cost = cost.saturating_add(size.saturating_mul(size));
+                             if cost >= cost_most {
+@@ -162,11 +175,15 @@ impl<A: Allocator + Clone> PtrHash<A> {
+                             owner[slot(old, old_salt, slots)] = EMPTY;
+                         }
+                         pending.push(displaced);
++                        recent[recent_at] = displaced;
++                        recent_at = (recent_at + 1) % recent.len();
+                     }
+                 }
+                 for &(_, h) in group {
+                     owner[slot(h, salt, slots)] = b;
+                 }
++                recent[recent_at] = b;
++                recent_at = (recent_at + 1) % recent.len();
+                 pilots[b] = pilot;
+             }
+             if owner.iter().filter(|&&b| b != EMPTY).count() != keys.len() {
+@@ -198,13 +215,14 @@ impl<'a> PtrHashRef<'a> {
+         let seed = u32::from_le_bytes(bytes.get(4..8)?.try_into().ok()?);
+         let (buckets, slots, width) = sizes(count)?;
+         let n = count as usize;
+-        if seed >= 32 || bytes.len() != HEADER + buckets + (slots - n) * width {
++        if seed >= SEEDS || bytes.len() != HEADER + buckets + (slots - n) * width {
+             return None;
+         }
+         let (pilots, remap) = bytes[HEADER..].split_at(buckets);
+         Some(Self { n, slots, seed, pilots, remap })
      }
  
-@@ -1751,6 +1778,7 @@ pub(crate) fn job<'f: 'j, 'j>(
-     probes: CommandProbes<'_>,
-     planned_script_probes: &[(ContentId, crate::engine_scripts::PlannedProbe)],
-     tool: blaze_drive::Tool,
-+    scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
-     workers: u32,
-     lock: Option<&'f Lock<'static>>,
-     members: Option<&[crate::graph::CheckoutDir]>,
-@@ -1932,7 +1960,7 @@ pub(crate) fn job<'f: 'j, 'j>(
-     };
-     // The first job made ready opens what the pool shares; a job that only asked for inputs
-     // (above) ope
++    /// Validates the layout and remap bounds. Bijectivity depends on the original keys.
+     pub fn from_bytes(bytes: &'a [u8]) -> Option<Self> {
+         let view = Self::view(bytes)?;
+         let width = remap_width(view.n);
+```
+
+**File**: `crates/blaze-cli/src/engine_check.rs` (modified, +114/-90)
+```diff
+@@ -26,9 +26,13 @@ use core::fmt::{self, Write as _};
+ use core::num::NonZeroU32;
+ 
+ use blaze_drive::{Kind, Locate, Name, Why};
++use blaze_engine::pages::FilePlace;
+ use blaze_engine::{Answer, Buffer, CellId, Done, Edit, Engine, EngineError, Everything, Phase, Planned, Pool, SMap, SSet, SVec, Stage, StoredPages, Task};
+ use blaze_own::{SharedAlloc, Vec};
+-use blaze_world::crate_list::CrateGraph as _;
++use blaze_manifest::layout::{Entry, ExtraKind, Layout, Need, Pass};
++use blaze_report::query::{Counts, Outcome, outcome};
++use blaze_unit_graph::record::ScannedKind;
++use blaze_world::crate_list::CrateGraph;
+ use bstd::entry::Status;
+ use bstd::fs::{Dir, ReadWrite};
+ use bstd::Cx;
+@@ -38,15 +42,19 @@ use bstd::path::Path;
+ use bstd::task::Class;
+ 
+ use crate::engine_names::{Handles, NamesStage, keep_first};
+-use crate::engine_ready_edit::ReadyRefused;
+-use crate::engine_scripts::ScriptsStage;
+ use crate::engine_pool::{Workers, WorkersOpts};
++use crate::engine_ready_edit::{READY_KINDS, ReadyRefused};
++use crate::engine_scripts::ScriptsStage;
++use crate::engine_status::CoordinatorOp;
+ use crate::engine_store::Put;
+ use crate::engine_tasks::{Outlined, Tasks, WHOLE};
++use crate::engine_times::{Coordinator, ns};
+ use crate::fetch::FetchEnv;
+ use crate::journal_sweep::ChangedSince as _;
+ use crate::phases::Phases;
+-use crate::sweep::{self, FromMeta, Rows};
++use crate::run_package::FastTestSelection;
++use crate::store::Store as _;
++use crate::sweep::{self, FromMeta, Rows, Stamps as _};
+ use crate::work::{self, Job, Unread};
+ use crate::{CliError, print};
+ 
+@@ -184,9 +192,8 @@ pub enum EngineCheckError {
+     Unoutlined(crate::engine_body_plan::Unoutlined),
+     /// Writing or reading `.blaze/causal.parquet` failed (`blaze-causal`).
+     Causal(blaze_causal::CausalParquetError),
+-    /// A stage stopped making forward progress with zero workers running while tasks remain queued
+-    /// (rule 18 bounded-progress watchdog, engine_scripts.rs `Pipeline::collect`).
+-    Stalled { stage: Stage, done: u64, known: u64, why: &'static str },
++    /// Admission or dispatch left a stage with work but no producer that could make progress.
++    Stalled { stage: Stage, pending: usize, first: Option<Name> },
+ }
+ 
+ /// The request's tables a stage looks an entry up in, each named where it lives
+@@ -367,8 +374,12 @@ impl fmt::Display for EngineCheckError {
+             EngineCheckError::Lines(why) => write!(f, "{why} (engine_check.rs `lines_of`, `ready_setup`)"),
+             EngineCheckError::Unoutlined(why) => write!(f, "{why}"),
+             EngineCheckError::Causal(why) => write!(f, "causal provenance ({CAUSAL}): {why}"),
+-            EngineCheckError::Stalled { stage, done, known, why } => {
+-                write!(f, "stage {stage:?} stalled at {done}/{known} tasks: {why}")
++            EngineCheckError::Stalled { stage, pending, first } => {
++                write!(f, "stage {stage:?} stalled with {pending} pending task(s) and no runnable producer")?;
++                if let Some(first) = first {
++                    write!(f, ". First stuck task {first:?}")?;
++                }
++                Ok(())
+             }
+         }
+     }
+@@ -1145,7 +1156,6 @@ impl<'f> LazySdk<'f> {
+                 Ok(blaze_build_script::facts::sdk_id_digest(""))
+             }
+             Err(refused) => {
+-                use core::fmt::Write as _;
+                 let mut msg = blaze_own::String::new_in(self.heap.shared());
+                 let _ = write!(
+                     msg,
+@@ -1835,7 +1845,6 @@ pub(crate) struct ScopedUnits {
+ 
+ impl ScopedUnits {
+     pub(crate) fn of(scope: CheckScope<'_>, list: &blaze_world::crate_list::CrateList<'_>, alloc: blaze_own::Alloc<'static>) -> Option<ScopedUnits> {
+-        use blaze_world::crate_list::CrateGraph as _;
+         if scope.is_whole() {
+             return None;
+         }
+@@ -1931,7 +1940,6 @@ impl ScopedUnits {
+         scoped: Option<&ScopedUnits>,
+         alloc: blaze_own::Alloc<'static>,
+     ) -> Option<ScopedUnits> {
+-        use blaze_world::crate_list::CrateGraph as _;
+         let package = match scope {
+             CheckScope::Bin { package, .. } => package,
+             CheckScope::Export { .. } => return Some(Self { allowed: blaze_own::Vec::new_in(alloc) }),
+@@ -2080,38 +2088,36 @@ fn filter_whole_lines_for_scope<'a, 'm, D: blaze_core::Driver, S: crate::store::
+     alloc: SharedAlloc<'a>,
+     heap_alloc: blaze_own::Alloc<'static>,
+ ) -> Result<ScopedWholeLines<'a>, CliError> {
+-    use blaze_world::crate_list::CrateGraph as _;
+-    use ScopedWholeLines::{Filtered, Skipped};
+     if !pointer.facts.printed.names {
+-        return Ok(Skipped("whole-lines cert skipped: names not printed"));
++        return Ok(ScopedWholeLines::Skipped("whole-lines cert skipped: names not printed"));
+     }
+     let Ok(whole_dir) = crate::engine_answer::open_root(cx, store, pointer.root, alloc)? else {
+-        return Ok(Skipped("whole-lines cert skipped: root unreadable"));
++        return Ok(S
+```
+
+**File**: `crates/blaze-cli/src/engine_scripts.rs` (modified, +57/-106)
+```diff
+@@ -20,17 +20,23 @@
+ //!   names/scope.rs `prepare` by its key (the store holds it after the phase's put).
+ 
+ use blaze_drive::{Input, Key, Kind, Locate, Name, TaskFailure, Why};
+-use blaze_engine::{Buffer, CellId, Done, Phase, Planned, SVec, Stage, Task as EngineTask, Tools};
++use blaze_engine::{Buffer, CellId, Done, Phase, Planned, SVec, Stage, StoredPages as _, Task as EngineTask, Tools};
+ use blaze_ids::ContentId;
+ use blaze_own::{Arena, BTreeMap, FrameSoa, SharedAlloc, Vec};
++use blaze_text::PutDisplay as _;
+ use blaze_unit_graph::UnitId;
+ use blaze_world::Side;
++use blaze_world::crate_list::CrateGraph as _;
+ use bstd::cx::Cx;
+ use bstd::mem::Frame;
++use core::fmt::Write as _;
++use core::num::NonZeroUsize;
+ 
+ use crate::CliError;
+ use crate::engine_check::{EngineCheckError, Table};
+ use crate::engine_names::{Handles, NamesStage};
++use crate::engine_script_reads::ReadKind;
++use crate::engine_status::CoordinatorOp;
+ use crate::engine_tasks::WHOLE;
+ use crate::engine_units::{Discovered, Failure, Published, drive_task, published};
+ use crate::fetch::FetchEnv;
+@@ -265,17 +271,24 @@ pub(crate) fn wait_finished(
+     let cancel_slice = core::time::Duration::from_millis(25);
+     while !ready() {
+         crate::check_cancelled()?;
++        if running == 0 {
++            return Err(CliError::Text { what: "worker completion wait has no running producer (engine_scripts.rs `wait_finished`)" });
++        }
+         let now = blaze_core::wait::Clock::now(&wait_clock);
+         let overall = cx.deadline().finite();
+         let slice_end = blaze_core::wait::Deadline::after(now, cancel_slice);
+         let bounded = match overall {
+             Some(limit) if limit < slice_end => Some(limit),
+             _ => Some(slice_end),
+         };
++        // Parker retains an unpark token if completion arrives before park.
+         let why = match waiter.park(task, bounded, &wait_clock) {
+             Ok(blaze_core::wait::Waited::Ready(())) => continue,
+             Ok(blaze_core::wait::Waited::Deadline) => {
+                 crate::check_cancelled()?;
++                if ready() {
++                    return Ok(());
++                }
+                 if overall.is_none_or(|limit| !limit.passed(blaze_core::wait::Clock::now(&wait_clock))) {
+                     continue;
+                 }
+@@ -746,7 +759,6 @@ fn scoped_module_sets<'f>(
+     scoped: &crate::engine_check::ScopedUnits,
+     frame: &'f Frame,
+ ) -> ScopedModuleSets<'f> {
+-    use blaze_world::crate_list::CrateGraph as _;
+     let list = world.list();
+     let mut allowed_scripts: Vec<Name, &'f Frame> = Vec::new_in(frame);
+     let mut stack: Vec<Name, &'f Frame> = Vec::new_in(frame);
+@@ -907,7 +919,6 @@ pub(crate) fn plan_dep_probe_tags_at<'f>(
+     let has_proc_macros = match &scoped_sets {
+         Some(sets) => !sets.macro_modules.is_empty(),
+         None => {
+-            use blaze_world::crate_list::CrateGraph as _;
+             let list = world.list();
+             (0..list.len()).any(|at| list.proc_macro(at))
+         }
+@@ -1047,7 +1058,6 @@ pub(crate) fn ready_dep_probe_mismatch(
+     graph_source: ContentId,
+     planned: &PlannedDepProbes<'_>,
+ ) -> Result<Option<Name>, CliError> {
+-    use blaze_engine::StoredPages as _;
+     for (subject, _) in planned.script_modules.iter() {
+         let name = crate::script_modules::name(*subject);
+         let closure_source = match script_source(*subject) {
+@@ -1181,8 +1191,6 @@ impl<'f> ScriptsStage<'f> {
+     /// The profile's line of the scripts' reads of the checkout: the cells this request planned
+     /// or made, by kind; the runs kept; the holes, and the first one's words.
+     pub(crate) fn profile(&self, text: &mut blaze_own::String<&Frame>) {
+-        use core::fmt::Write as _;
+-        use crate::engine_script_reads::ReadKind;
+         let mut cells = blaze_own::BTreeMap::new_in(*text.allocator());
+         for (name, _, kind) in self.given.iter() {
+             cells.insert(*name, *kind);
+@@ -1325,7 +1333,6 @@ impl<'f> ScriptsStage<'f> {
+             reads
+         };
+         let scoped_sets = scoped.map(|scoped| {
+-            use blaze_world::crate_list::CrateGraph as _;
+             let list = names.list();
+             let mut allowed_scripts: blaze_engine::SSet<'h, Name> = blaze_engine::SSet::new_in(alloc);
+             let mut stack: Vec<Name, &'f Frame> = Vec::new_in(frame);
+@@ -1584,7 +1591,6 @@ impl<'f> ScriptsStage<'f> {
+ 
+     /// Human-readable task label and [`blaze_screen::WorkKind`] for the live inline status UI.
+     fn status_info(&self, name: Name, job: Option<&ScriptWork<'_>>) -> (blaze_screen::WorkKind, crate::engine_status::Label) {
+-        use core::fmt::Write as _;
+         match name.kind {
+             Kind::Given => (blaze_screen::WorkKind::BuildScript, crate::engine_status::Label::of("script inputs")),
+             Kind::Script => {
+@@ -1810,10 +1816,7 @@ impl<'f> ScriptsStage<'f> {
+                 && let Some(Ok(scripts)) = &self.scripts
+                 && let Err(why
+```
+
+**File**: `crates/blaze-cli/src/engine_status.rs` (modified, +162/-48)
+```diff
+@@ -260,20 +260,56 @@ pub(crate) enum Claim {
+     Watcher = 2,
+ }
+ 
++/// Work on the coordinator thread, including gaps between worker phases.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[repr(u8)]
++pub(crate) enum CoordinatorOp {
++    Idle = 0,
++    Planning,
++    AdmitPipeline,
++    Dispatch,
++    CollectWait,
++    Merge,
++    PutPhase,
++    FlushStore,
++    ServeFound,
++    NextPhase,
++    PhaseArena,
++}
++
++impl CoordinatorOp {
++    /// Four low bits hold the operation; the remaining bits hold exact nanoseconds for
++    /// commands lasting up to ~36 years. Saturate rather than wrap beyond that range.
++    fn pack(self, now_ns: u64) -> u64 {
++        (now_ns.min(u64::MAX >> 4) << 4) | u64::from(self as u8)
++    }
++
++    fn unpack(packed: u64) -> (Self, u64) {
++        let op = match packed & 15 {
++            0 => Self::Idle,
++            1 => Self::Planning,
++            2 => Self::AdmitPipeline,
++            3 => Self::Dispatch,
++            4 => Self::CollectWait,
++            5 => Self::Merge,
++            6 => Self::PutPhase,
++            7 => Self::FlushStore,
++            8 => Self::ServeFound,
++            9 => Self::NextPhase,
++            10 => Self::PhaseArena,
++            _ => Self::Idle,
++        };
++        (op, packed >> 4)
++    }
++}
++
+ /// Stage-end memory and phase-arena recordings kept under one lock on [`Board`].
+ #[derive(Clone, Copy)]
+ struct StageStats {
+     at_end: [AtEnd; STAGES],
+     phase_mem: [crate::engine_phase_mem::StageMem; STAGES],
+ }
+ 
+-/// Snapshot of a stage's `done` and `known` task counts on [`Board`].
+-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+-pub(crate) struct StageProgress {
+-    pub(crate) done: u64,
+-    pub(crate) known: u64,
+-}
+-
+ /// Cold-path sliding-window worker-slot duty cycle state held on [`Board`].
+ #[derive(Clone, Copy)]
+ struct WorkerDutyState {
+@@ -327,6 +363,8 @@ pub(crate) struct Board<'r> {
+     unslotted: CachePadded<AtomicU64>,
+     /// The stage whose phase began last, plus 1 (0: none yet).
+     stage: AtomicU8,
++    /// Coordinator start time and operation in one atomic word (see `CoordinatorOp::pack`).
++    coordinator: AtomicU64,
+     claimed: AtomicU8,
+     /// The work is over: the watcher ends.
+     over: AtomicBool,
+@@ -400,6 +438,20 @@ pub(crate) struct ActivityGuard<'b> {
+     ticket: usize,
+ }
+ 
++/// A lexically nested operation on the single coordinator thread. Restores both the outer
++/// operation and its original start time, so inner work does not reset its elapsed time.
++#[must_use = "keep the guard alive while the coordinator operation runs"]
++pub(crate) struct CoordinatorGuard<'b> {
++    state: &'b AtomicU64,
++    previous: u64,
++}
++
++impl Drop for CoordinatorGuard<'_> {
++    fn drop(&mut self) {
++        self.state.store(self.previous, Ordering::Release);
++    }
++}
++
+ impl<'b> ActivityGuard<'b> {
+     /// Handle for updating this live sub-activity's label in place while it runs.
+     #[inline]
+@@ -462,6 +514,7 @@ impl<'r> Board<'r> {
+             cursor: CachePadded::new(AtomicUsize::new(0)),
+             unslotted: CachePadded::new(AtomicU64::new(0)),
+             stage: AtomicU8::new(0),
++            coordinator: AtomicU64::new(0),
+             claimed: AtomicU8::new(0),
+             over: AtomicBool::new(false),
+         }
+@@ -477,6 +530,18 @@ impl<'r> Board<'r> {
+         self.workers.load(Ordering::Relaxed)
+     }
+ 
++    /// Enters an operation on the single coordinator thread; drop guards in nesting order.
++    pub(crate) fn enter_coordinator(&self, op: CoordinatorOp, now_ns: u64) -> CoordinatorGuard<'_> {
++        let previous = self.coordinator.swap(op.pack(now_ns), Ordering::AcqRel);
++        CoordinatorGuard { state: &self.coordinator, previous }
++    }
++
++    /// One bounded atomic load: a watcher cannot see a mixed operation and timestamp or
++    /// spin waiting for a stalled coordinator to finish publishing its status.
++    fn coordinator(&self) -> (CoordinatorOp, u64) {
++        CoordinatorOp::unpack(self.coordinator.load(Ordering::Acquire))
++    }
++
+     /// Records `count` completed items satisfied from cache/store for `stage`.
+     #[cfg_attr(not(test), expect(dead_code, reason = "wired by engine stages in follow-up lane; read by fill_dashboard_snapshot"))]
+     pub(crate) fn record_cached(&self, stage: Stage, count: u64) {
+@@ -527,15 +592,6 @@ impl<'r> Board<'r> {
+         Stage::ALL.get(usize::from(self.stage.load(Ordering::Acquire)).checked_sub(1)?).copied()
+     }
+ 
+-    /// Snapshot of `done` and `known` task counts for `stage` (rule 18 watchdog reporting).
+-    pub(crate) fn stage_progress(&self, stage: Stage) -> StageProgress {
+-        self.counts.get(stage.index()).map_or(StageProgress { done: 0, known: 0 }, |c| {
+-            let done = c.done.load(Ordering::Acquire);
+-            let known = c.known.load(Ordering::Acquire).max(done);
+-            StageProgress { done, known }
+-        })
+-    }
+-
+     /// `who` writes the stopped status, unless the other claimed it first.
+     pub(crate
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3118** (2026-12-06): perf(emit,lir): fast tiny/loop-free tiering, gate redundant IR verify, skip unchanged LTO simplify rounds (@andrewgazelka)
-- **PR #3116** (2026-12-06): Merge-Train Wave 4B: 52/52 (100%) tools/gate.txt GREEN, PortablePgoPlant test fix, and PINNED refresh (@mteacher360)
-- **PR #3115** (2026-12-06): fix(emit): forbid misel Pass B2 from folding already-fused SelPattern children (UndefinedVReg) (@andrewgazelka)
-- **PR #3114** (2026-12-06): feat(own,hash,codemod): complete canonical using-alloc cap containers and migrate-using-alloc codemod (@andrewgazelka)
-- **PR #3113** (2026-12-06): Merge-Train Wave 4A: R2 checksum & release smoke, fetch/published & flow-lower tests, Windows launch-rt & ladder (#1389) (@mteacher360)
-- **PR #3112** (2026-12-06): chore(cleanup): absorb fmts, dups, casts, clones, stops, recursion, magic & rustcsites into blaze-lint & lint_ratchet (-8,566 LOC) (@andrewgazelka)
+- **PR #3306** (2026-12-07): fix(cas,cli): eliminate PtrHash 100k eviction-cycle hang, cap Verified::find index build, and add coordinator stall diagnostics (@andrewgazelka)
+- **PR #3304** (2026-12-07): feat(two-ir): Rung 2 systems coverage, zero-alloc AirToSink, and real-corpus DST (@andrewgazelka)
+- **PR #3303** (2026-12-07): docs(paper): update Blaze monograph for v0.20261206.0 SOTA systems and verified metrics (@andrewgazelka)
+- **PR #3302** (2026-12-07): site: fix hashed piano.js 404, share AudioContext across bundles, and guard /_/ JS imports (@andrewgazelka)
+- **PR #3301** (2026-12-07): feat(lint): Wave 2 O(1) single-pass Clippy/rustc lints (+156 lints, 100% Rust-source correctness) (@andrewgazelka)
+- **PR #3300** (2026-12-07): site(hero): ambient felt piano, unified audio world, Cup Spinner, Squirrel Baffle, Thorn & collision/perf wins (@andrewgazelka)
 
 ---
 
@@ -3408,39 +3050,86 @@ Root causes fixed:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs
+## X. site: fix hashed piano.js 404, share AudioContext across bundles, and guard /_/ 
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/client/home.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89966b8b`: ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs.md errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19140785`: site: fix hashed piano.js 404, share AudioContext across bundles, and guard /_/ JS imports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/client/home.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # Stage the freshly cut toolchain shelf and build `blaze-launcher` & `blaze-fact-shim`
-          # with the newly built `target/release/blaze` so `blaze-launcher` immediately inherits
-          # this release's own `blaze-export` ABI (e.g. 2-slot Linux `PT_TLS` for hosted JIT runs)
-          # on the first release cut without requiring a second bootstrap release.
-          mkdir -p "$HOME/.blaze/toolchain"
-          cp -R "$RUNNER_TEMP/toolchain-shelf/." "$HOME/.blaze/toolchain/"
-          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
-          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
+const pianoAttr = document.querySelector<HTMLElement>('[data-piano]')?.dataset.piano;
+const pianoUrl = pianoAttr ? new URL(pianoAttr, location.href).href : null;
+let pianoPromise: Promise<AmbientPiano | null> | null = null;
+const loadPiano = (): Promise<AmbientPiano | null> => {
+	if (!pianoUrl) return Promise.resolve(null);
+	return (pianoPromise ??= (import(pianoUrl) as Promise<{ mountAmbientPiano(opts: MountOptions): AmbientPiano }>)
+		.then(({ mountAmbientPiano }) => {
+			const inst = mountAmbientPiano({
+				buttons: pianoButtons,
+				delayMs: Math.max(0, 10_000 - performance.now()),
+				onState: (state) => {
+					const label =
+						state === 'playing'
+							? 'Ambient felt piano · Click to mute'
+							: state === 'muted'
+								? 'Ambient felt piano (muted) · Click to play'
+								: 'Ambient felt piano · Click to play';
+					for (const b of pianoButtons) b.setAttribute('aria-label', label);
+					if (pianoTipTpl) {
+						const div = pianoTipTpl.content.firstElementChild;
+						if (div) div.textContent = label;
+					}
+					if (activeTip && pianoButtons.includes(activeTip as HTMLButtonElement) && pop && !pop.hidden) {
+						showTip(activeTip);
+					}
+				},
+			});
+			pianoInst
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
-          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
+const pianoUrl = new URL('./piano.js', import.meta.url).href;
+let pianoPromise: Promise<AmbientPiano> | null = null;
+const loadPiano = (): Promise<AmbientPiano> =>
+	(pianoPromise ??= (import(pianoUrl) as Promise<{ mountAmbientPiano(opts: MountOptions): AmbientPiano }>).then(({ mountAmbientPiano }) => {
+		const inst = mountAmbientPiano({
+			buttons: pianoButtons,
+			delayMs: Math.max(0, 10_000 - performance.now()),
+			onState: (state) => {
+				const label =
+					state === 'playing'
+						? 'Ambient felt piano · Click to mute'
+						: state === 'muted'
+							? 'Ambient felt piano (muted) · Click to play'
+							: 'Ambient felt piano · Click to play';
+				for (const b of pianoButtons) b.setAttribute('aria-label', label);
+				if (pianoTipTpl) {
+					const div = pianoTipTpl.content.firstElementChild;
+					if (div) div.textContent = label;
+				}
+				if (activeTip && pianoButtons.includes(activeTip as HTMLButtonElement) && pop && !pop.hidden) {
+					showTip(activeTip);
+				}
+			},
+		});
+		pianoInst = inst;
+		if (pianoPaused) inst.setExternalPause(true);
+		return inst;
+	}));
+			void loadPiano().then((p) => p.toggle());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89966b8b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19140785` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
