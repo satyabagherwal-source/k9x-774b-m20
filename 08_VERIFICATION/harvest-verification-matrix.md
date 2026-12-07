@@ -16874,3 +16874,5 @@
 | `CYCLE-20261207-4Q40` | `2026-12-07T13:29:43.728Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12759` | Yes (`77d3cb7b...`) |
 | `CYCLE-20261207-4RV0` | `2026-12-07T13:29:45.996Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12760` | Yes (`6ba788ce...`) |
 | `CYCLE-20261207-4WUR` | `2026-12-07T13:29:52.467Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12761` | Yes (`1919e0b5...`) |
+| `CYCLE-20261207-K4BQ` | `2026-12-07T13:41:41.990Z` | `apache/eventmesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12762` | Yes (`9afdad8a...`) |
+| `CYCLE-20261207-KG0O` | `2026-12-07T13:41:57.144Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12763` | Yes (`cad28142...`) |

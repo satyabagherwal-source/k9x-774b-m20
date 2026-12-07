@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T13:30:02.055Z",
-  "total_verified_learnings": 9249,
+  "last_updated": "2026-12-07T13:42:07.288Z",
+  "total_verified_learnings": 9250,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31926,
+  "total_items": 31936,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "30b6df2627f4529f6bf8351df89534360c3c6ae4bc26982d7deebf66f460593e",
+      "content_hash": "b600da5ea26b9b126195cf4e389a6489d42e06d4922e9bc4e61ea24a19b2f0d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:20:30.227Z"
+      "persisted_at": "2026-12-07T13:42:06.983Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a7c10d37b0c8c4db6a73f304ca94b53d8a49a3a67e7ebc3fc41d04bca9c3f34",
+      "content_hash": "ca60f5e952c17e63375ff217c9d05bd865ad99d134c808eab4415bd01f104700",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:20:30.524Z"
+      "persisted_at": "2026-12-07T13:42:07.288Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -213861,8 +213861,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "27ccb85d",
-      "content_hash": "303ce8c3495c81cdf4d8e3b78e719863bb5d27eec31a86b64fdd00fa405687fe",
+      "source_version": "868924a3",
+      "content_hash": "cad281428a1b4f813f21cad89508c7785fb9a0fa1efffcb705154bdbd923c414",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214035,6 +214035,11 @@
           "number": 12331,
           "title": "squash and compress the one time pad mask",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12763,
+          "title": "update pin-project-lite to 0.2.19",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214042,7 +214047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T00:46:09.255Z",
+      "verified_at": "2026-12-07T13:41:56.738Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214084,10 +214089,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "27ccb85d",
-      "content_hash": "351c6141825233653e153b83b9501c628122b9eb0bc89afd78a5f9894bad523c",
+      "source_version": "868924a3",
+      "content_hash": "ec1ed2e33cad2f3868c63ef4eae5c9d83c662b3a2fedd99193656f797875d98c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T00:46:10.070Z"
+      "persisted_at": "2026-12-07T13:41:57.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214096,10 +214101,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "27ccb85d",
-      "content_hash": "ca7473180ad14ae3631971034b092d51c07f3bf2e165d26eaf8735aafb41aa42",
+      "source_version": "868924a3",
+      "content_hash": "c2d37b008948e0e454e3a6d1dfae6de96f534eea4ac0c2cb99df088a3f050403",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:46:10.297Z"
+      "persisted_at": "2026-12-07T13:41:58.304Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -285554,9 +285559,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a344b65756e554b507fc9add8a8c791366cebc2a476ad0a2cfee9761e5c7384",
+      "content_hash": "d121ab71c725531ac6689c33d10da055ee5caace0d03fd50e54716af5765ce4f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T00:46:42.396Z"
+      "persisted_at": "2026-12-07T13:42:04.432Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -285566,9 +285571,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0a95a3000f5c102903ac85673ac941450de219fc0a251b3e816b4b33129eff0",
+      "content_hash": "e0ad80cd00d9b065dc55d6ea17b787ae28303d3cfa5aa487a73e4e42b8440e09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:46:42.656Z"
+      "persisted_at": "2026-12-07T13:42:04.801Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -309293,9 +309298,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "352545af49eaa85f5f86f6f598c3736e1b431c4b7ef974ce46fb8a8b0d372c9c",
+      "content_hash": "6c1f1e4716cb276b4ff6a4e72273418a7067d755a1bd026080feec785402bda0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:20:29.877Z"
+      "persisted_at": "2026-12-07T13:42:06.620Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -441579,13 +441584,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SUHO-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KN1W-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e12ef8ae437498ca27a5479b4c3ab0e5fa03b671843602a736b8316ce00b410c",
+      "content_hash": "550c4e0fb6cffa76cf5ebe53e322bdae9426c4361294504281007e83f65e2e77",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:20:29.533Z"
+      "persisted_at": "2026-12-07T13:42:06.261Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -443747,6 +443752,151 @@
       "content_hash": "a1b4f3f25072fc3f969a79808e782db9a2263d8e8ed56d408051f5c1287e1780",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T13:30:01.584Z"
+    },
+    "learn-github-apache-eventmesh": {
+      "learning_id": "learn-github-apache-eventmesh",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "apache/eventmesh",
+      "repository": "apache/eventmesh",
+      "slug": "apache-eventmesh",
+      "platform": "github",
+      "source_url": "https://github.com/apache/eventmesh",
+      "source_version": "1c228b05",
+      "content_hash": "9afdad8a87b4895bf550ad7876fee10408e65a42ccbb72081f7ede9802df616f",
+      "dossier_path": "07_PROJECT_LEARNING/apache-eventmesh-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/apache-eventmesh-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12762,
+          "title": "[] Fix TenantQuotaManager accounting and QuotaHandle idempotency",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T13:41:41.585Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12762": {
+      "learning_id": "rule-12762",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12762,
+      "title": "[] Fix TenantQuotaManager accounting and QuotaHandle idempotency",
+      "source_url": "https://github.com/apache/eventmesh",
+      "source_version": "1c228b05",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T13:41:41.585Z"
+    },
+    "candidate_directive-fix-tenantquotamanager-accounting-and-quotahandle-idempotency": {
+      "item_id": "candidate_directive-fix-tenantquotamanager-accounting-and-quotahandle-idempotency",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJYG-fix-tenantquotamanager-accounting-and-quotahandle-idempotency.md",
+      "title": "[] Fix TenantQuotaManager accounting and QuotaHandle idempotency",
+      "repository": "apache-eventmesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a44b2f0bc886d421ef6033b441de42fe4478b7ff11541bbe51d2400d73bd546",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:42:02.257Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-apache-eventmesh-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-apache-eventmesh-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-eventmesh-technical-construction-intelligence-apache-eventmesh-core-invar.md",
+      "title": "Technical Construction Intelligence: apache/eventmesh Core Invariants",
+      "repository": "apache/eventmesh",
+      "source_version": "1c228b05",
+      "content_hash": "49dfb87c35c1cb710965302ed0ce2ef2dc6b4baeb08d99ae6ec5946dfe7cb71a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:41:42.828Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-apache-eventmesh": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-eventmesh",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/apache-eventmesh-verification-protocol-empirical-defect-shield-for-apache-eventm.md",
+      "title": "Verification Protocol: Empirical Defect Shield for apache/eventmesh",
+      "repository": "apache/eventmesh",
+      "source_version": "1c228b05",
+      "content_hash": "22909986ae1d07494e6110c4d1824b7d20c4c140624a6d356cdc289887f5b57e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T13:41:43.191Z"
+    },
+    "rule-12763": {
+      "learning_id": "rule-12763",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12763,
+      "title": "update pin-project-lite to 0.2.19",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "868924a3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T13:41:56.738Z"
+    },
+    "candidate_directive-update-pin-project-lite-to-0-2-19": {
+      "item_id": "candidate_directive-update-pin-project-lite-to-0-2-19",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KGDA-update-pin-project-lite-to-0-2-19.md",
+      "title": "update pin-project-lite to 0.2.19",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "868924a3",
+      "content_hash": "3c65755873c6b4abf054d0a736b97a971aa528dc2d6dfd7c995589d5a2029a97",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:41:57.606Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-apache-eventmesh-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-apache-eventmesh-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-eventmesh-learnings-technical-construction-intelligence-apache-eventmesh-.md",
+      "title": "Technical Construction Intelligence: apache-eventmesh-learnings Core Invariants",
+      "repository": "apache-eventmesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23a7565dfd6b136bfc49d004ce9ff7d15461e4e52468a5ff2f74611daa7d7e83",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:42:02.632Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-apache-eventmesh-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-eventmesh-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/apache-eventmesh-learnings-verification-protocol-empirical-defect-shield-for-apa.md",
+      "title": "Verification Protocol: Empirical Defect Shield for apache-eventmesh-learnings",
+      "repository": "apache-eventmesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3dabfa8e374eea75c3688ced4c9d22d02b86c2e6f4c10783ba88986186b099f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T13:42:02.975Z"
+    },
+    "candidate_directive-deps-update-pin-project-lite-to-0-2-19": {
+      "item_id": "candidate_directive-deps-update-pin-project-lite-to-0-2-19",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KLCX-deps-update-pin-project-lite-to-0-2-19.md",
+      "title": "deps): update pin-project-lite to 0.2.19",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3f92cf77a7895b9412d2230489491096a8a5378c859217a56e5f50b28b3ee4f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:42:04.073Z"
     }
   },
   "ai-builder-brain": {

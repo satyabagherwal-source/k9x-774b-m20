@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T13:29:52.476Z",
-  "total_cycles_completed": 15947,
-  "total_learnings_persisted": 15947,
-  "total_rules_promoted": 13815,
+  "last_updated": "2026-12-07T13:41:57.158Z",
+  "total_cycles_completed": 15949,
+  "total_learnings_persisted": 15949,
+  "total_rules_promoted": 13817,
   "history": [
-    {
-      "timestamp": "2026-12-06T07:28:21.783Z",
-      "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T07:28:31.842Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T07:38:35.825Z",
       "repository": "fishaudio/drama-3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T13:29:52.476Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T13:41:42.005Z",
+      "repository": "apache/eventmesh",
+      "learningId": "learn-github-apache-eventmesh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T13:41:57.158Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

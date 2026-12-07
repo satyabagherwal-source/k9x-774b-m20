@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "27ccb85d",
+    "sourceVersion": "868924a3",
     "license": "NOASSERTION",
-    "contentHash": "303ce8c3495c81cdf4d8e3b78e719863bb5d27eec31a86b64fdd00fa405687fe",
-    "lastHarvestedAt": "2026-12-05T00:46:09.545Z",
+    "contentHash": "cad281428a1b4f813f21cad89508c7785fb9a0fa1efffcb705154bdbd923c414",
+    "lastHarvestedAt": "2026-12-07T13:41:57.150Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -14358,5 +14358,15 @@
     "contentHash": "c223c1fee196e8f3e6a5486c04bcc44b27e7d8b79e94a561e7d8a47f436e512f",
     "lastHarvestedAt": "2026-12-07T12:43:21.935Z",
     "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf"
+  },
+  "apache-eventmesh": {
+    "repository": "apache/eventmesh",
+    "platform": "github",
+    "sourceUrl": "https://github.com/apache/eventmesh",
+    "sourceVersion": "1c228b05",
+    "license": "Apache-2.0",
+    "contentHash": "9afdad8a87b4895bf550ad7876fee10408e65a42ccbb72081f7ede9802df616f",
+    "lastHarvestedAt": "2026-12-07T13:41:41.996Z",
+    "learningId": "learn-github-apache-eventmesh"
   }
 }

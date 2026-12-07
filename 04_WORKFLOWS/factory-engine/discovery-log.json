@@ -23488,5 +23488,20 @@
     "downloads": 167622,
     "qualityScore": 3980,
     "discoveredAt": "2026-12-07T12:41:07.346Z"
+  },
+  {
+    "name": "eventmesh",
+    "fullName": "apache/eventmesh",
+    "url": "https://github.com/apache/eventmesh",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "EventMesh is a new generation serverless event middleware for building distributed event-driven applications.",
+    "stars": 1764,
+    "forks": 663,
+    "openIssues": 245,
+    "language": "Java",
+    "qualityScore": 2531,
+    "verifiedOrg": true,
+    "discoveredAt": "2026-12-07T13:38:02.824Z"
   }
 ]

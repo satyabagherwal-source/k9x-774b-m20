@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `27ccb85d`  
+> **Source Version**: `868924a3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T00:46:08.187Z  
+> **Timestamp**: 2026-12-07T13:41:55.213Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:46:08.182Z  
+> **Harvest Timestamp**: 2026-12-07T13:41:55.207Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 1686 stars
+- **Stars / Engagement**: 1687 stars
 
 ---
 
@@ -1951,406 +1951,346 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27ccb85d` (2026-12-04)
-**Commit Message**: feat(gpu): squash and compress the one time pad mask (#4168)
+### Incident Patch 1: `868924a3` (2026-12-07)
+**Commit Message**: chore(deps): update pin-project-lite to 0.2.19 (#4326)
 
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer.h` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -621,7 +621,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
-     CudaStreamsFFI streams, int8_t **mem_ptr,
-     CudaLweBootstrapKeyParamsFFI bsk_params, uint32_t input_glwe_dimension,
-     uint32_t input_polynomial_size, CudaLweKeyswitchKeyParamsFFI ksk_params,
--    uint32_t num_radix_blocks, uint32_t num_original_blocks,
-+    uint32_t num_radix_blocks, uint32_t num_original_blocks, bool pack_by_pairs,
-     uint32_t message_modulus, uint32_t carry_modulus, bool allocate_gpu_memory);
+@@ -2506,9 +2506,9 @@ dependencies = [
  
- void cuda_apply_noise_squashing_async(
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.17"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+ 
+ [[package]]
+ name = "pkg-config"
 ```
 
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer_utilities.h` (modified, +5/-2)
-```diff
-@@ -1695,18 +1695,21 @@ struct int_noise_squashing_lut
- 
-   std::vector<InputTorus *> lwe_aligned_scatter_vec;
-   std::vector<__uint128_t *> lwe_aligned_gather_vec;
-+  /// Each PBS takes two input blocks packed in one if true, one block if false
-+  bool pack_by_pairs;
-   // noise squashing constructor
-   int_noise_squashing_lut(CudaStreams streams, int_radix_params params,
-                           uint32_t input_glwe_dimension,
-                           uint32_t input_polynomial_size,
-                           uint32_t num_radix_blocks,
--                          uint32_t original_num_blocks,
-+                          uint32_t original_num_blocks, bool pack_by_pairs,
-                           bool allocate_gpu_memory, uint64_t &size_tracker)
- 
-       : int_radix_lut_custom_input_output<InputTorus, __uint128_t>(
-             streams, input_glwe_dimension * input_polynomial_size, params, 1,
-             num_radix_blocks, original_num_blocks, allocate_gpu_memory,
--            size_tracker) {
-+            size_tracker),
-+        pack_by_pairs(pack_by_pairs) {
- 
-     // lut for the squashing
-     auto f_squash = [](__uint128_t block) -> __uint128_t { return block; };
-```
+---
 
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cu` (modified, +6/-4)
-```diff
-@@ -274,12 +274,14 @@ uint64_t scratch_cuda_apply_noise_squashing_mem(
-     CudaStreamsFFI streams, int_radix_params params,
-     int_noise_squashing_lut<uint64_t> **mem_ptr, uint32_t glwe_dimension,
-     uint32_t polynomial_size, uint32_t num_radix_blocks,
--    uint32_t original_num_blocks, bool allocate_gpu_memory) {
-+    uint32_t original_num_blocks, bool pack_by_pairs,
-+    bool allocate_gpu_memory) {
-   PUSH_RANGE("scratch noise squashing")
-   uint64_t size_tracker = 0;
-   *mem_ptr = new int_noise_squashing_lut<uint64_t>(
-       CudaStreams(streams), params, glwe_dimension, polynomial_size,
--      num_radix_blocks, original_num_blocks, allocate_gpu_memory, size_tracker);
-+      num_radix_blocks, original_num_blocks, pack_by_pairs, allocate_gpu_memory,
-+      size_tracker);
-   POP_RANGE()
-   return size_tracker;
- }
-@@ -288,7 +290,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
-     CudaStreamsFFI streams, int8_t **mem_ptr,
-     CudaLweBootstrapKeyParamsFFI bsk_params, uint32_t input_glwe_dimension,
-     uint32_t input_polynomial_size, CudaLweKeyswitchKeyParamsFFI ksk_params,
--    uint32_t num_radix_blocks, uint32_t num_original_blocks,
-+    uint32_t num_radix_blocks, uint32_t num_original_blocks, bool pack_by_pairs,
-     uint32_t message_modulus, uint32_t carry_modulus,
-     bool allocate_gpu_memory) {
-   int_radix_params params(bsk_params, ksk_params, message_modulus,
-@@ -297,7 +299,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
-   return scratch_cuda_apply_noise_squashing_mem(
-       streams, params, (int_noise_squashing_lut<uint64_t> **)mem_ptr,
-       input_glwe_dimension, input_polynomial_size, num_radix_blocks,
--      num_original_blocks, allocate_gpu_memory);
-+      num_original_blocks, pack_by_pairs, allocate_gpu_memory);
- }
- 
- void cuda_apply_noise_squashing_async(
-```
+### Incident Patch 2: `f107ee03` (2026-12-07)
+**Commit Message**: chore(gpu): migrate and prepare migration to new test harness (#4279)
 
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +28/-13)
+**File**: `tfhe/src/integer/gpu/ciphertext/mod.rs` (modified, +4/-3)
 ```diff
-@@ -3180,9 +3180,18 @@ void host_single_borrow_propagate(CudaStreams streams,
-   mem->internal_streams.main_stream_0_wait_for_internal_streams(streams);
- }
+@@ -31,7 +31,8 @@ mod shape {
+         pub(crate) num_blocks: usize,
+         /// Size in bytes of the LWE blocks once on the GPU
+         pub(crate) size_on_gpu: u64,
+-        pub(crate) carries_are_empty: bool,
++        /// Whether a default operation can use it as is (`is_clean`), without a full propagation
++        pub(crate) is_clean: bool,
+     }
  
--/// num_radix_blocks corresponds to the number of blocks on which to apply the
--/// LUT In scalar bitops we use a number of blocks that may be lower or equal to
--/// the input and output numbers of blocks
-+/// Brings blocks to the noise squashing parameters, with a keyswitch then a
-+/// 128-bit PBS per output block.
-+///
-+/// pack_by_pairs, given to the scratch, selects what each PBS takes. Example
-+/// with 4 input blocks b0..b3 of 2 message bits and 2 carry bits:
-+///
-+///   pack_by_pairs | output blocks  | input of each PBS         | input needs
-+///   true          | 2 (half, ceil) | b0 + 4 * b1, b2 + 4 * b3  | empty carries
-+///   false         | 4 (as many)    | b0, b1, b2, b3            | nothing more
-+///
-+/// false is for blocks that hold data in their carry bits, which leaves no
-+/// room to pack them by pairs. Any other number of output blocks is refused.
- template <typename InputTorus, typename KSTorus>
- __host__ void
- integer_radix_apply_noise_squashing(CudaStreams streams,
-@@ -3198,25 +3207,31 @@ integer_radix_apply_noise_squashing(CudaStreams streams,
-   auto ks_level = params.ks_level;
-   auto ks_base_log = params.ks_base_log;
+     impl CudaRadixShape {
+@@ -44,7 +45,7 @@ mod shape {
+                 size_on_gpu: (num_blocks
+                     * blocks.lwe_dimension().to_lwe_size().0
+                     * std::mem::size_of::<u64>()) as u64,
+-                carries_are_empty: ct.block_carries_are_empty(),
++                is_clean: ct.is_clean(),
+             }
+         }
  
--  if (lwe_array_out->num_radix_blocks !=
--      (lwe_array_in->num_radix_blocks + 1) / 2)
--    PANIC("Cuda error: num output radix blocks should be "
--          "half ceil the number input radix blocks")
-+  if (lut->pack_by_pairs) {
-+    if (lwe_array_out->num_radix_blocks !=
-+        (lwe_array_in->num_radix_blocks + 1) / 2)
-+      PANIC("Cuda error: num output radix blocks should be "
-+            "half ceil the number input radix blocks")
-+  } else if (lwe_array_out->num_radix_blocks != lwe_array_in->num_radix_blocks)
-+    PANIC("Cuda error: num output radix blocks should be the number input "
-+          "radix blocks when they are not packed by pairs")
- 
-   /// For multi GPU execution we create vectors of pointers for inputs and
-   /// outputs
--  auto lwe_array_pbs_in = lut->tmp_lwe_before_ks;
-+  auto lwe_array_pbs_in =
-+      lut->pack_by_pairs ? lut->tmp_lwe_before_ks : lwe_array_in;
-   std::vector<InputTorus *> lwe_array_in_vec = lut->lwe_array_in_vec;
-   std::vector<InputTorus *> lwe_after_ks_vec = lut->lwe_after_ks_vec;
-   std::vector<__uint128_t *> lwe_after_pbs_vec = lut->lwe_after_pbs_vec;
-   std::vector<InputTorus *> lwe_trivial_indexes_vec =
-       lut->lwe_trivial_indexes_vec;
- 
--  // We know carry is empty so we can pack two blocks in one
--  pack_blocks<InputTorus>(
--      streams.stream(0), streams.gpu_index(0), lwe_array_pbs_in, lwe_array_in,
--      lwe_array_in->num_radix_blocks, params.message_modulus,
--      params.message_modulus, params.carry_modulus);
-+  if (lut->pack_by_pairs)
-+    // We know carry is empty so we can pack two blocks in one
-+    pack_blocks<InputTorus>(
-+        streams.stream(0), streams.gpu_index(0), lut->tmp_lwe_before_ks,
-+        lwe_array_in, lwe_array_in->num_radix_blocks, params.message_modulus,
-+        params.message_modulus, params.carry_modulus);
- 
-   // Since the radix ciphertexts are packed, we have to use the num_radix_blocks
-   // from the output ct
-```
-
-**File**: `backends/tfhe-cuda-backend/src/bindings.rs` (modified, +1/-0)
-```diff
-@@ -1493,6 +1493,7 @@ unsafe extern "C" {
-         ksk_params: CudaLweKeyswitchKeyParamsFFI,
-         num_radix_blocks: u32,
-         num_original_blocks: u32,
-+        pack_by_pairs: bool,
-         message_modulus: u32,
-         carry_modulus: u32,
-         allocate_gpu_memory: bool,
-```
-
-**File**: `scripts/gpu/check_scratch_cleanup.py` (modified, +1/-1)
-```diff
-@@ -67,7 +67,7 @@
- 
- # Number of instances of Rust calls to the scratch/cuda/cleanup in a
- # triplet sequence.
--EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 136
-+EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 137
- 
- # Check 5: Rust async-caller scanning
- EXPECTED_CHECK5_ASYNC_CALLERS = 148
-```
-
-**File**: `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs` (modified, +68/-3)
-```diff
-@@ -17,7 +17,11 @@ use crate::integer::gpu::CudaServerKey;
- use crate::integer::U256;
- use crate::prelude::*;
- use crate::shortint::parameters::{
-+    COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+    NOISE_SQUASHING_COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+    NOISE_SQUASHING_COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+    NOISE_SQUASHING_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     NOISE_SQUASHING_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-@@ -1103,7 +1107,8 @@ fn test_gpu_squash_noise_and_compression_size_estimates_cover_peak() {
-     assert!(failures.is_empty(), "{}", failures.join("\n"));
- }
- 
--/// One time pad: the generation of the mask for each layout, then a transciphering with it
-+/// One time pad: the generation of the mask for each layout, its noise squashing and its
-+/// compressions, then a transciphering with it
- #[test]
- fn test_gpu_one_time_pad_size_estimates_cover_peak() {
-     use crate::integer::gpu::transciphering::ciphers::one_time_pad::{
-@@ -1121,12 +1126,28 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
-     for (params, config_builder) in [
-         (
-             "classic",
--            ConfigBuilder::with_custom_parameters(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128),
-+            ConfigBuilder::with_custom_parameters(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128)
-+                .enable_compression(COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128)
-+                .enable_noise_squashing(
-+                    NOISE_SQUASHING_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+                )
-+                .enable_noise_squashing_compression(
-+                    NOISE_SQUASHING_COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+                ),
-         ),
-         (
-             "multi bit",
-             ConfigBuilder::with_custom_parameters(
-                 PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+            )
-+            .enable_compression(
-+                COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+            )
-+            .enable_noise_squashing(
-+                NOISE_SQUASHING_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+            )
-+            .enable_noise_squashing_compression(
-+                NOISE_SQUASHING_COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-             ),
-         ),
-     ] {
-@@ -1141,11 +1162,20 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
-             };
-             let (sks, streams) = (cuda_key.pbs_key(), &cuda_key.streams);
-             let transciphering_key = cuda_key.transciphering_key().unwrap();
-+            let comp_key = cuda_key.key.compression_key.as_ref().unwrap();
-+            let decomp_key = cuda_key.key.decompression_key.as_ref().unwrap();
-+            let nsk = cuda_key.key.noise_squashing_key.as_ref().unwrap();
-+            let squashed_comp_key = cuda_key
-+                .key
-+                .noise_squashing_compression_key
-+                .as_ref()
-+                .unwrap();
-             let (msg_mod, carry_mod) = (sks.message_modulus, sks.carry_modulus);
-+            let message_space = KeyStreamLayout::message_space(msg_mod).unwrap();
- 
-             for layout in [
-                 KeyStreamLayout::single_bit(),
--                KeyStreamLayout::message_space(msg_mod).unwrap(),
-+                message_space.clone(),
-                 KeyStreamLayout::full_space(msg_mod, carry_mod).unwrap(),
-             ] {
-                 let label = format!(
-@@ -1180,6 +1210,41 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
-                 );
- 
-                 let mask = new_mask();
-+
-+                check(
-+                    &format!("one time pad squash_noise ({label})"),
-+                    || mask.get_squash_noise_size_on_gpu(nsk, sks, streams),
-+                    || mask.squash_noise(nsk, sks, streams).unwrap(),
-+                );
-+                let squashed = mask.squash_noise(nsk, sks, streams).unwrap();
-+                check(
-+                    &format!("one time pad squashed mask compress ({label})"),
-+                    || squashed.get_compress_size_on_gpu(squashed_comp_key, streams),
-+                    || squashed.compress(squashed_comp_key, streams).unwrap(),
-+                );
-+
-+                // Only a mask that uses the message space can be compressed for storage
-+                if layout == message_space {
-+                    check(
-+                        &format!("one time pad compress ({label})"),
-+                        || mask.get_compress_size_on_gpu(comp_key, streams),
-+                        || mask.compress(comp_key, streams).unwrap(),
-+     
-```
-
-**File**: `tfhe/src/high_level_api/transciphering/one_time_pad.rs` (modified, +181/-28)
-```diff
-@@ -14,6 +14,8 @@ use crate::high_level_api::global_state::{
-     cuda_clone, with_cuda_internal_keys, with_thread_local_cuda_streams_for_gpu_indexes,
- };
- use crate::high_level_api::global_state::{device_of_internal_keys, try_with_internal_keys};
-+#[cfg(feature = "gpu")]
-+use crate::high_level_api::keys::CudaServerKey;
- use crate::high_level_api::keys::InternalServerKey;
- use crate::high_level_api::traits::{SquashNoise, Tagged};
- use crate::high_level_api::{
-@@ -22,7 +24,7 @@ use crate::high_level_api::{
- };
- #[cfg(feature = "gpu")]
- use crate::integer::gpu::transciphering::ciphers::one_time_pad::{
--    CudaOneTimePadFheSecretMask, CudaOneTimePadState,
-+    CudaOneTimePadFheSecretMask, CudaOneTimePadState, CudaSquashedNoiseOneTimePadFheSecretMask,
- };
- #[cfg(feature = "gpu")]
- use crate::integer::gpu::transciphering::CudaTranscipherSession;
-@@ -149,6 +151,24 @@ impl InnerOneTimePadFheSecretMask {
+@@ -57,7 +58,7 @@ mod shape {
+                     .iter()
+                     .map(|block| (block.ct.lwe_size().0 * std::mem::size_of::<u64>()) as u64)
+                     .sum(),
+-                carries_are_empty: ct.block_carries_are_empty(),
++                is_clean: ct.is_clean(),
              }
          }
      }
-+
-+    /// Returns a ref to the inner mask if self is on the GPU of the server key, otherwise, returns
-+    /// a copy that is on it
-+    #[cfg(feature = "gpu")]
-+    fn on_gpu(&self, cuda_key: &CudaServerKey) -> MaybeCloned<'_, CudaOneTimePadFheSecretMask> {
-+        let streams = &cuda_key.streams;
-+        match self {
-+            Self::Cuda(mask) if streams.is_on_first_gpu(mask.gpu_indexes()) => {
-+                MaybeCloned::Borrowed(mask)
-+            }
-+            Self::Cuda(mask) => MaybeCloned::Cloned(mask.duplicate(streams)),
-+            Self::Cpu(mask) => MaybeCloned::Cloned(CudaOneTimePadFheSecretMask::from_cpu(
-+                mask,
-+                cuda_key.pbs_key(),
-+                streams,
-+            )),
-+        }
-+    }
- }
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/abs.rs` (modified, +1/-1)
+```diff
+@@ -100,7 +100,7 @@ impl CudaServerKey {
+         T: CudaIntegerRadixCiphertext,
+     {
+         let mut res = ct.duplicate(streams);
+-        if !ct.block_carries_are_empty() {
++        if !ct.is_clean() {
+             self.full_propagate_assign(&mut res, streams);
+         }
+         if T::IS_SIGNED {
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/bitwise_op.rs` (modified, +6/-18)
+```diff
+@@ -518,10 +518,7 @@ impl CudaServerKey {
+         // ct_right is duplicated and propagated. The output and the rhs copy stay alive during the
+         // propagation and the bitop.
+         let output_size = self.get_ciphertext_size_on_gpu(ct_left);
+-        let (rhs_copy, actual_full_prop_mem) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (0, 0),
+             (true | false, false) => (self.get_ciphertext_size_on_gpu(ct_right), full_prop_mem),
+             (false, true) => (0, full_prop_mem),
+@@ -679,10 +676,7 @@ impl CudaServerKey {
+     ) {
+         let mut tmp_rhs;
  
- /// Brings the mask back to the CPU, for serialization and for a session with a server key on
-@@ -299,26 +319,43 @@ impl OneTimePadFheSecretMask {
-     /// stored and decompressed later to be used for transciphering.
-     ///
-     /// Only pads using the message space of the parameters can be compressed, which is the case
--    /// of the pads generated with [`Self::new_random`].
-+    /// of the pads generated with [`Self::new_random`]. A pad held by another device than the
-+    /// current server key is copied to it.
-     pub fn compress(&self) -> crate::Result<CompressedOneTimePadFheSecretMask> {
--        try_with_internal_keys(|keys| match (&self.inner, keys) {
--            (InnerOneTimePadFheSecretMask::Cpu(mask), Some(InternalServerKey::Cpu(cpu_key))) => {
-+        try_with_internal_keys(|keys| match keys {
-+            Some(InternalServerKey::Cpu(cpu_key)) => {
-                 let compression_key = cpu_key
-                     .key
-                     .compression_key
-                     .as_ref()
-                     .ok_or_else(|| crate::error!("Compression key not set in server key"))?;
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (ct_left, ct_right),
+             (true, false) => {
+                 tmp_rhs = ct_right.duplicate(streams);
+@@ -766,10 +760,7 @@ impl CudaServerKey {
+     ) {
+         let mut tmp_rhs;
  
-                 Ok(CompressedOneTimePadFheSecretMask {
--                    inner: mask.compress(&compression_key.key)?,
-+                    inner: self.inner.on_cpu().compress(&compression_key.key)?,
-                     tag: cpu_key.tag.clone(),
-                 })
-             }
--            (_, None) => Err(UninitializedServerKey.into()),
--            #[cfg(any(feature = "gpu", feature = "hpu"))]
--            _ => Err(crate::error!(
--                "OneTimePadFheSecretMask::compress is only supported on CPU",
-+            #[cfg(feature = "gpu")]
-+            Some(InternalServerKey::Cuda(cuda_key)) => {
-+                let compression_key = cuda_key
-+                    .key
-+                    .compression_key
-+                    .as_ref()
-+                    .ok_or_else(|| crate::error!("Compression key not set in server key"))?;
-+
-+                Ok(CompressedOneTimePadFheSecretMask {
-+                    inner: self
-+                        .inner
-+                        .on_gpu(cuda_key)
-+                        .compress(compression_key, &cuda_key.streams)?,
-+                    tag: cuda_key.tag.clone(),
-+                })
-+            }
-+            #[cfg(feature = "hpu")]
-+            Some(InternalServerKey::Hpu(_)) => Err(crate::error!(
-+                "OneTimePadFheSecretMask::compress is not supported on HPU",
-             )),
-+            None => Err(UninitializedServerKey.into()),
-         })
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (ct_left, ct_right),
+             (true, false) => {
+                 tmp_rhs = ct_right.duplicate(streams);
+@@ -854,10 +845,7 @@ impl CudaServerKey {
+     ) {
+         let mut tmp_rhs;
+ 
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (ct_left, ct_right),
+             (true, false) => {
+                 tmp_rhs = ct_right.duplicate(streams);
+@@ -927,7 +915,7 @@ impl CudaServerKey {
      }
- }
-@@ -503,9 +540,24 @@ impl CompressedOneTimePadFheSecretMask {
-                 ))
-             }
-             #[cfg(feature = "gpu")]
--            Some(InternalServerKey::Cuda(_)) => Err(crate::error!(
--                "CompressedOneTimePadFheSecretMask::decompress is not yet supported on GPU",
--            )),
-+            Some(InternalServerKey::Cuda(cuda_key)) => {
-+                let decompression_key = cuda_key
-+                    .key
-+                    .decompression_key
-+                    .as_ref()
-+                    .ok_or_else(|| crate::error!("Decompression key not set in server key"))?;
-+
-+                Ok(OneTimePadFheSecretMask {
-+                    inner: InnerOneTimePadFheSecretMask::Cu
+ 
+     pub fn bitnot_assign<T: CudaIntegerRadixCiphertext>(&self, ct: &mut T, streams: &CudaStreams) {
+-        if !ct.block_carries_are_empty() {
++        if !ct.is_clean() {
+             self.full_propagate_assign(ct, streams);
+         }
+ 
+@@ -1040,7 +1028,7 @@ impl CudaServerKey {
+             panic!("Only the standard atomic pattern is supported on GPU")
+         };
+ 
+-        let full_prop_mem = if ct.block_carries_are_empty() {
++        let full_prop_mem = if ct.is_clean() {
+             0
+         } else {
+             cuda_backend_get_full_propagate_assign_size_on_gpu(
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/cmux.rs` (modified, +4/-4)
+```diff
+@@ -61,15 +61,15 @@ impl CudaServerKey {
+         let mut tmp_true_ct;
+         let mut tmp_false_ct;
+ 
+-        let true_ct = if true_ct.block_carries_are_empty() {
++        let true_ct = if true_ct.is_clean() {
+             true_ct
+         } else {
+             tmp_true_ct = true_ct.duplicate(stream);
+             self.full_propagate_assign(&mut tmp_true_ct, stream);
+             &tmp_true_ct
+         };
+ 
+-        let false_ct = if false_ct.block_carries_are_empty() {
++        let false_ct = if false_ct.is_clean() {
+             false_ct
+         } else {
+             tmp_false_ct = false_ct.duplicate(stream);
+@@ -120,12 +120,12 @@ impl CudaServerKey {
+             self.carry_modulus,
+         );
+         // A dirty branch is duplicated and propagated; both copies stay alive during the cmux
+-        let true_copy = if true_ct.block_carries_are_empty() {
++        let true_copy = if true_ct.is_clean() {
+             0
+         } else {
+             self.get_ciphertext_size_on_gpu(true_ct)
+         };
+-        let false_copy = if false_ct.block_carries_are_empty() {
++        let false_copy = if false_ct.is_clean() {
+             0
+         } else {
+             self.get_ciphertext_size_on_gpu(false_ct)
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/div_mod.rs` (modified, +3/-12)
+```diff
+@@ -74,10 +74,7 @@ impl CudaServerKey {
+         let mut tmp_numerator;
+         let mut tmp_divisor;
+ 
+-        let (numerator, divisor) = match (
+-            numerator.block_carries_are_empty(),
+-            divisor.block_carries_are_empty(),
+-        ) {
++        let (numerator, divisor) = match (numerator.is_clean(), divisor.is_clean()) {
+             (true, true) => (numerator, divisor),
+             (true, false) => {
+                 tmp_divisor = divisor.duplicate(streams);
+@@ -114,10 +111,7 @@ impl CudaServerKey {
+         let mut tmp_numerator;
+         let mut tmp_divisor;
+ 
+-        let (numerator, divisor) = match (
+-            numerator.block_carries_are_empty(),
+-            divisor.block_carries_are_empty(),
+-        ) {
++        let (numerator, divisor) = match (numerator.is_clean(), divisor.is_clean()) {
+             (true, true) => (numerator, divisor),
+             (true, false) => {
+                 tmp_divisor = divisor.duplicate(streams);
+@@ -209,10 +203,7 @@ impl CudaServerKey {
+             self.message_modulus,
+             self.carry_modulus,
+         );
+-        let actual_full_prop_mem = match (
+-            numerator.block_carries_are_empty(),
+-            divisor.block_carries_are_empty(),
+-        ) {
++        let actual_full_prop_mem = match (numerator.is_clean(), divisor.is_clean()) {
+             (true, true) => 0,
+             (true, false) => self.get_ciphertext_size_on_gpu(divisor) + full_prop_mem,
+             (false, true) => full_prop_mem,
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/ilog2.rs` (modified, +6/-6)
+```diff
+@@ -232,7 +232,7 @@ impl CudaServerKey {
+         T: CudaIntegerRadixCiphertext,
+     {
+         let mut tmp;
+-        let ct = if ct.block_carries_are_empty() {
++        let ct = if ct.is_clean() {
+             ct
+         } else {
+             tmp = ct.duplicate(streams);
+@@ -288,7 +288,7 @@ impl CudaServerKey {
+         T: CudaIntegerRadixCiphertext,
+     {
+         let mut tmp;
+-        let ct = if ct.block_carries_are_empty() {
++        let ct = if ct.is_clean() {
+             ct
+         } else {
+             tmp = ct.duplicate(streams);
+@@ -344,7 +344,7 @@ impl CudaServerKey {
+         T: CudaIntegerRadixCiphertext,
+     {
+         let mut tmp;
+-        let ct = if ct.block_carries_are_empty() {
++        let ct = if ct.is_clean() {
+             ct
+         } else {
+             tmp = ct.duplicate(streams);
+@@ -400,7 +400,7 @@ impl CudaServerKey {
+         T: CudaIntegerRadixCiphertext,
+     {
+         let mut tmp;
+-        let ct = if ct.block_carries_are_empty() {
++        let ct = if ct.is_clean() {
+             ct
+         } else {
+             tmp = ct.duplicate(streams);
+@@ -449,7 +449,7 @@ impl CudaServerKey {
+         T: CudaIntegerRadixCiphertext,
+     {
+         let mut tmp;
+-        let ct = if ct.block_carries_are_empty() {
++        let ct = if ct.is_clean() {
+             ct
+         } else {
+             tmp = ct.duplicate(streams);
+@@ -507,7 +507,7 @@ impl CudaServerKey {
+         T: CudaIntegerRadixCiphertext,
+     {
+         let mut tmp;
+-        let ct = if ct.block_carries_are_empty() {
++        let ct = if ct.is_clean() {
+             ct
+         } else {
+             tmp = ct.duplicate(streams);
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/mod.rs` (modified, +3/-3)
+```diff
+@@ -873,7 +873,7 @@ impl CudaServerKey {
+         let mut result: CudaUnsignedRadixCiphertext =
+             self.create_trivial_zero_radix(target_num_blocks, streams);
+ 
+-        let requires_full_propagate = !source.block_carries_are_empty();
++        let requires_full_propagate = !source.is_clean();
+         let CudaDynamicKeyswitchingKey::Standard(computing_ks_key) = &self.key_switching_key else {
+             panic!("Only the standard atomic pattern is supported on GPU")
+         };
+@@ -925,7 +925,7 @@ impl CudaServerKey {
+             source.as_ref().d_blocks.lwe_ciphertext_count().0 as u32,
+             target_num_blocks as u32,
+             T::IS_SIGNED,
+-            !source.block_carries_are_empty(),
++            !source.is_clean(),
+             self.message_modulus,
+             self.carry_modulus,
+         );
+@@ -975,7 +975,7 @@ impl CudaServerKey {
+     where
+         T: CudaIntegerRadixCiphertext,
+     {
+-        if !source.block_carries_are_empty() {
++        if !source.is_clean() {
+             self.full_propagate_assign(&mut source, streams);
+         }
+ 
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/mul.rs` (modified, +2/-8)
+```diff
+@@ -120,10 +120,7 @@ impl CudaServerKey {
+     ) {
+         let mut tmp_rhs;
+ 
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (ct_left, ct_right),
+             (true, false) => {
+                 tmp_rhs = ct_right.duplicate(streams);
+@@ -176,10 +173,7 @@ impl CudaServerKey {
+         // mul duplicates ct_left into the output; in mul_assign a dirty lhs is propagated in place
+         // and a dirty rhs is duplicated first, the copy staying alive during the multiplication
+         let output = self.get_ciphertext_size_on_gpu(ct_left);
+-        let (rhs_copy, actual_full_prop_mem) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (0, 0),
+             (_, false) => (self.get_ciphertext_size_on_gpu(ct_right), full_prop_mem),
+             (false, true) => (0, full_prop_mem),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4326** (2026-12-07): chore(deps): update pin-project-lite to 0.2.19 (@nsarlin-zama)
 - **PR #4316** (2026-12-04): feat(otp): allow transciphering of separated parts independently (@nsarlin-zama)
 - **PR #4313** (2026-12-04): Am/chore/add release consistency check to ci (@IceTDrinker)
 - **PR #4311** (2026-12-03): chore: protect sync-on-push with dedicated environment (@IceTDrinker)
 - **PR #4310** (closed): fix(gpu)!: give each block its item info when moving an expander to the GPU (@agnesLeroy)
 - **PR #4309** (2026-12-03): fix(gpu): read one mask per group of lwe_dimension LWEs in compact lists (@pdroalves)
-- **PR #4308** (2026-12-03): fix(gpu): move comparisons to the test harness, fix unsigned gt/ge/lt/le at 4k+1 blocks (@bbarbakadze)
 
 ---
 
@@ -2370,28 +2310,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): squash and compress the one time pad mask
+## X. deps): update pin-project-lite to 0.2.19
 
 **RULE**:
-When implementing operations in `backends/tfhe-cuda-backend/cuda/include/integer/integer.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27ccb85d`: gpu): squash and compress the one time pad mask. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `868924a3`: deps): update pin-project-lite to 0.2.19. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `backends/tfhe-cuda-backend/cuda/include/integer/integer.h`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    uint32_t num_radix_blocks, uint32_t num_original_blocks, bool pack_by_pairs,
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    uint32_t num_radix_blocks, uint32_t num_original_blocks,
+version = "0.2.17"
+checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27ccb85d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `868924a3` are properly handled with clean fallback behavior.

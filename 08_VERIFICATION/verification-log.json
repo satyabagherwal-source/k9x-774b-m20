@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-F4MI",
-    "timestamp": "2026-12-05T07:02:34.026Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "f2bfc31c9f00dbc7018a79286e0e7fa15834f5f6dc14fd0812f9f2b349eaefb8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-F6M9",
-    "timestamp": "2026-12-05T07:02:36.609Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "c2e631d075548d733c5db03a49f65a893d7866cb485cca2d17feb50b1959b047",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-TXWT",
     "timestamp": "2026-12-05T07:14:05.165Z",
     "repository": "XingChen-AGI/TeleOCR",
@@ -7490,6 +7460,36 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "1919e0b5cc6837f3e739d2ad302603a76373d9c6284a76c0c0c3ee1a2d804069",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-K4BQ",
+    "timestamp": "2026-12-07T13:41:41.990Z",
+    "repository": "apache/eventmesh",
+    "learningId": "learn-github-apache-eventmesh",
+    "contentHash": "9afdad8a87b4895bf550ad7876fee10408e65a42ccbb72081f7ede9802df616f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-KG0O",
+    "timestamp": "2026-12-07T13:41:57.144Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "cad281428a1b4f813f21cad89508c7785fb9a0fa1efffcb705154bdbd923c414",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
