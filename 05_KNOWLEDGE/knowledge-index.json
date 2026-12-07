@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T06:51:48.159Z",
+  "last_updated": "2026-12-07T07:01:58.395Z",
   "total_verified_learnings": 9245,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31788,
+  "total_items": 31793,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "906476275a0180cd7a9bc698e2a18445f6b3361d1d718d0e7f9e4c25a766cc4f",
+      "content_hash": "26ad5fde1e469a7c274e9f66ef9fe1f3396ef6694aefed60c8ddf1d2b1a1749b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:43:03.278Z"
+      "persisted_at": "2026-12-07T07:01:58.157Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eec8a93ecea97ac4ee5287bef13f3da695cab0e3766ad4df21f9c954e4061c97",
+      "content_hash": "a697078c5849a37b482d76860a6a8e2bf0669fd936650e347260376178ba9ddf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:43:03.559Z"
+      "persisted_at": "2026-12-07T07:01:58.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -246607,8 +246607,8 @@
       "slug": "onejs-one",
       "platform": "github",
       "source_url": "https://github.com/onejs/one",
-      "source_version": "5fdd2055",
-      "content_hash": "e4f8a1d1cd507af39351f742e6b6a3d3590125d5342edcda7b3f0938af0410da",
+      "source_version": "d4b2dceb",
+      "content_hash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
       "dossier_path": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "promoted_rules": [
@@ -246636,6 +246636,11 @@
           "number": 11267,
           "title": "select precompiled iOS framework after Copy XCFrameworks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12713,
+          "title": "lay out presented sheet content at its size before the first frame",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246643,7 +246648,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T18:55:36.008Z",
+      "verified_at": "2026-12-07T07:01:49.432Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246685,10 +246690,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-onejs-one-architecture-intelligence-onejs-one-core-invariants.md",
       "title": "Architecture Intelligence: onejs/one Core Invariants",
       "repository": "onejs/one",
-      "source_version": "5fdd2055",
-      "content_hash": "0b6926b5e9b06619b9255461d7e4feff64cb0c87befcdf5e2387de3eaa8aa58d",
+      "source_version": "d4b2dceb",
+      "content_hash": "84d3b940c6c5c9b5a8c0e1fda60ea995d5ec3efa675f5b8ea57871ac2c8a2ae8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T18:55:36.685Z"
+      "persisted_at": "2026-12-07T07:01:50.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-onejs-one": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-onejs-one",
@@ -246697,10 +246702,10 @@
       "relative_path": "08_VERIFICATION/onejs-one-verification-protocol-empirical-defect-shield-for-onejs-one.md",
       "title": "Verification Protocol: Empirical Defect Shield for onejs/one",
       "repository": "onejs/one",
-      "source_version": "5fdd2055",
-      "content_hash": "deb1fc2f89441b2615baad8f62bac2f0b2347ced96d54eee4b06042eed5cc410",
+      "source_version": "d4b2dceb",
+      "content_hash": "e033b0b239e9829beaceec62cf84664de261fac7066d21f9c139130bbc3ac4ad",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:55:36.865Z"
+      "persisted_at": "2026-12-07T07:01:50.498Z"
     },
     "learn-github-duckdb-duckdb": {
       "learning_id": "learn-github-duckdb-duckdb",
@@ -246883,9 +246888,9 @@
       "title": "Architecture Intelligence: onejs-one-learnings Core Invariants",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "d14a61773be9b5acdef9347e516784157bba987a010595a9496e1abba072820e",
+      "content_hash": "732ff64407246fb5ef20a1d474906aba22f5807bcaa8ad0330ffd7870a30ca81",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T18:55:41.534Z"
+      "persisted_at": "2026-12-07T07:01:57.034Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-onejs-one-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-onejs-one-learnings",
@@ -246895,9 +246900,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for onejs-one-learnings",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0c17ab40fc80e6e14b1a275c79dbc455ee10a4a4b91147521d136b9d33f5ed6",
+      "content_hash": "a367a6f7f7ec6cfb06bc36c5611cff295d19ce80c5ea119de474665a192e5fd8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:55:41.723Z"
+      "persisted_at": "2026-12-07T07:01:57.260Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -271054,8 +271059,8 @@
       "slug": "lxml-lxml",
       "platform": "github",
       "source_url": "https://github.com/lxml/lxml",
-      "source_version": "b0e0b563",
-      "content_hash": "887d953976c4ac9300ab015390aaaa0bfcc8ba25c821ff533a7485ad280124ef",
+      "source_version": "eb0210e0",
+      "content_hash": "ac9024a0a564d1a2392b3e7ae340b0cc42ac759763c03211d08c47dfb49d1228",
       "dossier_path": "07_PROJECT_LEARNING/lxml-lxml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lxml-lxml-learnings.md",
       "promoted_rules": [
@@ -271078,6 +271083,11 @@
           "number": 11888,
           "title": "the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12712,
+          "title": "Avoid quadratic text building in the ElementMaker factories (GH-584)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271085,7 +271095,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:18:37.746Z",
+      "verified_at": "2026-12-07T07:01:46.061Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271127,10 +271137,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lxml-lxml-quality-verification-intelligence-lxml-lxml-core-invariants.md",
       "title": "Quality & Verification Intelligence: lxml/lxml Core Invariants",
       "repository": "lxml/lxml",
-      "source_version": "b0e0b563",
-      "content_hash": "fc7871769a8786d5cdf8ed99a97eea9a7af5d976e882390ac0c1436bfbe0f4a8",
+      "source_version": "eb0210e0",
+      "content_hash": "ae25f7c589841d2379ce11fd290b50440fd67730481467951fd4cadef2ce0494",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:18:38.531Z"
+      "persisted_at": "2026-12-07T07:01:46.904Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lxml-lxml": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lxml-lxml",
@@ -271139,10 +271149,10 @@
       "relative_path": "08_VERIFICATION/lxml-lxml-verification-protocol-empirical-defect-shield-for-lxml-lxml.md",
       "title": "Verification Protocol: Empirical Defect Shield for lxml/lxml",
       "repository": "lxml/lxml",
-      "source_version": "b0e0b563",
-      "content_hash": "a1cf0e928279b76a1338e331f17eeb305b60147731875b34271317568cb9c83a",
+      "source_version": "eb0210e0",
+      "content_hash": "341af9bfb8aca5e6d76f73eade7ff77cdc768e273358fc00e1274d58921d2d9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:18:38.764Z"
+      "persisted_at": "2026-12-07T07:01:47.163Z"
     },
     "candidate_directive-pre-release-fixes-v1-8-0": {
       "item_id": "candidate_directive-pre-release-fixes-v1-8-0",
@@ -271200,9 +271210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lxml-lxml-learnings",
       "repository": "lxml-lxml-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6b8079e4c5b8d5872bbe2c27812119ab0a87b2533683d7bca8a07fa8d36fdac",
+      "content_hash": "de155cd7d5ee38dc6d53e54fc98f28269c907407570ee1a8f5bf94f944bd5336",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:18:46.075Z"
+      "persisted_at": "2026-12-07T07:01:56.170Z"
     },
     "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants",
@@ -369897,13 +369907,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GKMF-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A23G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "73673ac46fdb6a7057944f0a93a8ed64d880594a118b2ee6db4dbbd0da8d4968",
+      "content_hash": "eac4479c22ed564487988c4a96ce1482498b11cc3c377b2fb03bf2c17a8dd2c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:43:03.018Z"
+      "persisted_at": "2026-12-07T07:01:57.919Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -377354,9 +377364,9 @@
       "title": "Quality & Verification Intelligence: lxml-lxml-learnings Core Invariants",
       "repository": "lxml-lxml-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6b26170a2df7403bb7967d30aef34740792a11dd3f94abf810a1d4e38d0d7e2",
+      "content_hash": "417d3d19905a5ad84a10e224f76ef02cc7a2f87022b642d7a52fe596bd9bb31b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:18:45.851Z"
+      "persisted_at": "2026-12-07T07:01:55.926Z"
     },
     "rule-11005": {
       "learning_id": "rule-11005",
@@ -441688,6 +441698,70 @@
       "content_hash": "bba909546142a229b536b2c2721b3490f13c5ee7b9fa8a8998e0be4bc8d916d5",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T06:51:46.282Z"
+    },
+    "rule-12712": {
+      "learning_id": "rule-12712",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12712,
+      "title": "Avoid quadratic text building in the ElementMaker factories (GH-584)",
+      "source_url": "https://github.com/lxml/lxml",
+      "source_version": "eb0210e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T07:01:46.061Z"
+    },
+    "candidate_directive-avoid-quadratic-text-building-in-the-elementmaker-factories-gh-584": {
+      "item_id": "candidate_directive-avoid-quadratic-text-building-in-the-elementmaker-factories-gh-584",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A0DF-avoid-quadratic-text-building-in-the-elementmaker-factories-gh-584.md",
+      "title": "Avoid quadratic text building in the ElementMaker factories (GH-584)",
+      "repository": "lxml-lxml-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e579348104ef7e8012e05812a1daa3e960e926f1d76fdd3a9f0447bbde1e419",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T07:01:55.686Z"
+    },
+    "rule-12713": {
+      "learning_id": "rule-12713",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12713,
+      "title": "lay out presented sheet content at its size before the first frame",
+      "source_url": "https://github.com/onejs/one",
+      "source_version": "d4b2dceb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T07:01:49.432Z"
+    },
+    "candidate_directive-lay-out-presented-sheet-content-at-its-size-before-the-first-frame": {
+      "item_id": "candidate_directive-lay-out-presented-sheet-content-at-its-size-before-the-first-frame",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9W0M-lay-out-presented-sheet-content-at-its-size-before-the-first-frame.md",
+      "title": "lay out presented sheet content at its size before the first frame",
+      "repository": "onejs/one",
+      "source_version": "d4b2dceb",
+      "content_hash": "267ae6ad86ad9083ff5a6528770fb09c05fc98d7830fb3c90da2787990639083",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T07:01:50.041Z"
+    },
+    "candidate_directive-one-ios-lay-out-presented-sheet-content-at-its-size-before-the-first-frame": {
+      "item_id": "candidate_directive-one-ios-lay-out-presented-sheet-content-at-its-size-before-the-first-frame",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A17Q-one-ios-lay-out-presented-sheet-content-at-its-size-before-the-first-frame.md",
+      "title": "one-ios): lay out presented sheet content at its size before the first frame",
+      "repository": "onejs-one-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dde1bbfb96af1fefccc3a513b8f8ced3d262dceaf699a2288b06aae1c882e1ff",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T07:01:56.777Z"
     }
   },
   "ai-builder-brain": {

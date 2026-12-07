@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T06:51:39.723Z",
+  "last_updated": "2026-12-07T07:01:49.740Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "e4f8a1d1cd507af39351f742e6b6a3d3590125d5342edcda7b3f0938af0410da",
-      "verified_at": "2026-11-29T18:55:36.230Z",
+      "content_hash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
+      "verified_at": "2026-12-07T07:01:49.739Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T18:55:36.230Z"
+      "last_updated": "2026-12-07T07:01:49.739Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",
@@ -14016,14 +14016,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lxml-lxml",
-      "content_hash": "887d953976c4ac9300ab015390aaaa0bfcc8ba25c821ff533a7485ad280124ef",
-      "verified_at": "2026-12-03T02:18:38.037Z",
+      "content_hash": "ac9024a0a564d1a2392b3e7ae340b0cc42ac759763c03211d08c47dfb49d1228",
+      "verified_at": "2026-12-07T07:01:46.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:18:38.037Z"
+      "last_updated": "2026-12-07T07:01:46.361Z"
     },
     "mazzzystar/Queryable": {
       "repository": "mazzzystar/Queryable",

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T06:51:43.317Z",
-    "lastVerified": "2026-12-07T06:51:43.317Z",
+    "lastChecked": "2026-12-07T07:01:53.237Z",
+    "lastVerified": "2026-12-07T07:01:53.237Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T06:21:59.723Z",
-    "lastVerified": "2026-12-07T06:21:59.723Z",
+    "lastChecked": "2026-12-07T07:01:52.482Z",
+    "lastVerified": "2026-12-07T07:01:52.482Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1982,9 +1982,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-06T04:07:20.661Z",
+    "lastChecked": "2026-12-07T07:01:50.127Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-06T04:07:20.661Z"
+    "lastVerified": "2026-12-07T07:01:50.127Z"
   },
   "metalbear-co-mirrord": {
     "name": "metalbear-co/mirrord",
@@ -2132,8 +2132,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T01:30:55.260Z",
-    "lastVerified": "2026-12-07T01:30:55.260Z",
+    "lastChecked": "2026-12-07T07:01:47.797Z",
+    "lastVerified": "2026-12-07T07:01:47.797Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -5320,8 +5320,8 @@
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T05:47:22.973Z",
-    "lastVerified": "2026-12-06T05:47:22.973Z",
+    "lastChecked": "2026-12-07T07:01:44.805Z",
+    "lastVerified": "2026-12-07T07:01:44.805Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
@@ -6974,11 +6974,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "onejs-one": {
-    "name": "one",
+    "name": "onejs/one",
     "officialUrl": "https://github.com/onejs/one",
-    "lastChecked": "2026-12-04T13:21:31.248Z",
-    "revisionIdentifier": "5fdd2055",
-    "lastVerified": "2026-12-04T13:21:31.248Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-07T07:01:48.351Z",
+    "lastVerified": "2026-12-07T07:01:48.351Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-onejs-one",
+    "contentHash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "opentofu-opentofu": {
     "name": "opentofu",
@@ -8028,9 +8038,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-05T22:32:07.752Z",
+    "lastChecked": "2026-12-07T07:01:37.270Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-05T22:32:07.752Z"
+    "lastVerified": "2026-12-07T07:01:37.270Z"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
     "name": "Qwen/Qwen-Image-2.1-Turbo",
@@ -10855,14 +10865,14 @@
     "officialUrl": "https://github.com/lxml/lxml",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T02:18:36.539Z",
-    "lastVerified": "2026-12-03T02:18:36.539Z",
+    "lastChecked": "2026-12-07T07:01:44.762Z",
+    "lastVerified": "2026-12-07T07:01:44.762Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lxml-lxml",
-    "contentHash": "887d953976c4ac9300ab015390aaaa0bfcc8ba25c821ff533a7485ad280124ef",
+    "contentHash": "ac9024a0a564d1a2392b3e7ae340b0cc42ac759763c03211d08c47dfb49d1228",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

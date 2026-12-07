@@ -16848,3 +16848,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `98dbc9e0` | Multi-dimensional audit evidence | 2026-12-07T06:42:17.049Z |
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `e98f2923` | Multi-dimensional audit evidence | 2026-12-07T06:51:30.134Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `077c6693` | Multi-dimensional audit evidence | 2026-12-07T06:51:39.709Z |
+| `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `eb0210e0` | Multi-dimensional audit evidence | 2026-12-07T07:01:46.352Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `d4b2dceb` | Multi-dimensional audit evidence | 2026-12-07T07:01:49.731Z |

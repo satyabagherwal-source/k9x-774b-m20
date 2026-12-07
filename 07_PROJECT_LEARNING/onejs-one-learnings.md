@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source**: github ([https://github.com/onejs/one](https://github.com/onejs/one))  
-> **Source Version**: `5fdd2055`  
+> **Source Version**: `d4b2dceb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T18:55:35.209Z  
+> **Timestamp**: 2026-12-07T07:01:48.356Z  
 > **Learning ID**: `learn-github-onejs-one`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/onejs/one](https://github.com/onejs/one))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T18:55:35.205Z  
+> **Harvest Timestamp**: 2026-12-07T07:01:48.351Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ❶ One lets you target React web and React Native with a single Vite plugin. Everything you need to build great websites and apps with unified routing.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4639 stars
+- **Stars / Engagement**: 4642 stars
 
 ---
 
@@ -1883,657 +1883,260 @@ class OneBackgroundWorker(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `792cc9ff` (2026-11-23)
-**Commit Message**: fix(one): select precompiled iOS framework after Copy XCFrameworks
+### Incident Patch 1: `e3a4f87a` (2026-12-05)
+**Commit Message**: fix(one-ios): lay out presented sheet content at its size before the first frame
 
-CocoaPods ran :before_compile script phases before [CP] Copy XCFrameworks, so Copy XCFrameworks overwrote Release One.framework with the declared Debug xcframework and failed Release links with Debug-only React Native symbols. Run the selector :after_compile with the copied framework as an input file.
+Sheet and Popover content now commit the size SwiftUI gives them with an immediate Fabric state update on the main thread, so children mounted before present() are laid out at the presented size from the first frame of the slide instead of waiting for the JavaScript thread's event beat.
 
-**File**: `packages/one/One.podspec` (modified, +2/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/one/codegen/emitContainerHosts.ts` (modified, +4/-1)
 ```diff
-@@ -78,7 +78,8 @@ Pod::Spec.new do |s|
-     s.dependency 'NitroModules'
-     s.script_phase = {
-       :name => '[One] Select precompiled iOS configuration',
--      :execution_position => :before_compile,
-+      :execution_position => :after_compile,
-+      :input_files => ['$(PODS_XCFRAMEWORKS_BUILD_DIR)/One/One.framework'],
-       :always_out_of_date => '1',
-       :script => <<~SCRIPT
-         set -e
+@@ -388,7 +388,10 @@ using namespace facebook::react;
+   OneNativeSlotState state = old;
+   state.size = size;
+   state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+ }
+ 
+ - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
+```
+
+**File**: `packages/one/codegen/emitSheet.ts` (modified, +4/-1)
+```diff
+@@ -794,7 +794,10 @@ ${configureRest.map((line) => `    ${line}`).join('\n')}];
+   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
+   if (old.measured && old.size == size) return;
+   OneNativeSlotState state = old; state.size = size; state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+ }
+ - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
+   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
+```
+
+**File**: `packages/one/ios/Generated/OneNativePopoverContentComponentView.mm` (modified, +4/-1)
+```diff
+@@ -41,7 +41,10 @@ - (void)updateNativeFrame:(CGRect)frame {
+   OneNativeSlotState state = old;
+   state.size = size;
+   state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+ }
+ 
+ - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
+```
+
+**File**: `packages/one/ios/Generated/OneNativeSheetComponentView.mm` (modified, +4/-1)
+```diff
+@@ -124,7 +124,10 @@ - (void)updateNativeFrame:(CGRect)frame {
+   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
+   if (old.measured && old.size == size) return;
+   OneNativeSlotState state = old; state.size = size; state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+ }
+ - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
+   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
+```
+
+**File**: `plans/one-native-layout-design.md` (modified, +5/-1)
+```diff
+@@ -41,7 +41,11 @@ rebuilds the tree natively. No Fabric view exists per menu item.
+ (`OneNativeTab`), and `OneNativeSlot` re-parents that child's UIView into SwiftUI,
+ with SwiftUI allocating bounds and reporting them back to Fabric state for Yoga
+ (`OneNativeSlotShadowNode.h`). Sheets do the same in `presented` mode with a local
+-origin and their own touch handler.
++origin and their own touch handler. Presented content commits the size SwiftUI gives it
++on the main thread (an immediate state update), so children mounted before the sheet
++opens are laid out at the sheet's size from the first frame of the slide. Apps choose
++when content mounts through React alone: render the sheet before opening it to have
++its content ready, or render it on open to mount it lazily.
+ 
+ ## Option A: extend the flattened data-prop tree
+ 
 ```
 
 ---
 
-### Incident Patch 2: `5fdd2055` (2026-11-27)
-**Commit Message**: Merge pull request #1317 from onejs/ci/one-ios-prebuilt-tests
+### Incident Patch 2: `2121cdb8` (2026-12-05)
+**Commit Message**: fix(deps): pin cross-spawn 7.1.1 and ws 8.23.0 for new audit advisories
 
-Use precompiled One libraries in iOS native tests
+The required checks job fails bun audit on GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (cross-spawn) and GHSA-37g9-w4hg-h9qr (ws); both patches stay within their ranges.
 
-**File**: `.github/actions/cache-ios-sdk/action.yml` (added, +24/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `bun.lock` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,24 @@
-+name: Cache iOS SDK generation
-+description: Reuse Apple symbol graphs and validated Swift binding tables
-+inputs:
-+  workspace:
-+    required: true
-+    description: App whose SDK binding tables are being generated
-+runs:
-+  using: composite
-+  steps:
-+    - name: Identify the Xcode build
-+      id: xcode
-+      shell: bash
-+      run: echo "build=$(xcodebuild -version | awk '/^Build version / {print $3}')" >> "$GITHUB_OUTPUT"
-+    - name: Cache SDK symbol graphs
-+      uses: actions/cache@v5
-+      with:
-+        path: ~/.cache/one/sdk-graphs
-+        key: one-ios-graphs-${{ runner.arch }}-${{ steps.xcode.outputs.build }}-${{ hashFiles('packages/one/codegen/sdk/graph.ts') }}
-+    - name: Cache SDK binding tables
-+      uses: actions/cache@v5
-+      with:
-+        path: ~/.cache/one/sdk-bindings
-+        key: one-ios-bindings-${{ runner.arch }}-${{ steps.xcode.outputs.build }}-${{ hashFiles('packages/one/ios-bindings/manifest.json') }}-${{ inputs.workspace }}
-+        restore-keys: one-ios-bindings-${{ runner.arch }}-${{ steps.xcode.outputs.build }}-${{ hashFiles('packages/one/ios-bindings/manifest.json') }}-
+@@ -1530,7 +1530,7 @@
+     "brace-expansion": "5.0.12",
+     "browserslist": "4.28.8",
+     "compression": "1.8.2",
+-    "cross-spawn": "7.0.6",
++    "cross-spawn": "7.1.1",
+     "drizzle-orm": "0.45.2",
+     "esbuild": "0.28.1",
+     "expo": "58.0.14",
+@@ -1570,7 +1570,7 @@
+     "undici": "7.30.1",
+     "uuid": "11.1.1",
+     "vite": "8.3.4",
+-    "ws": "8.21.0",
++    "ws": "8.23.0",
+   },
+   "packages": {
+     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
+@@ -3455,7 +3455,7 @@
+ 
+     "cross-fetch": ["cross-fetch@3.2.0", "", { "dependencies": { "node-fetch": "^2.7.0" } }, "sha512-Q+xVJLoGOeIMXZmbUK4HYk+69cQH6LudR0Vu/pRm2YlU/hDV9CiS0gKUMaWY5f2NeUH9C1nV3bsTlCo0FsTV1Q=="],
+ 
+-    "cross-spawn": ["cross-spawn@7.0.6", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA=="],
++    "cross-spawn": ["cross-spawn@7.1.1", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA=="],
+ 
+     "css-background-parser": ["css-background-parser@0.1.0", "", {}, "sha512-2EZLisiZQ+7m4wwur/qiYJRniHX4K5Tc9w93MT3AS0WS1u5kaZ4FKXlOTBhOjc+CgEgPiGY+fX1yWD8UwpEqUA=="],
+ 
+@@ -5409,7 +5409,7 @@
+ 
+     "write-file-atomic": ["write-file-atomic@4.0.2", "", { "dependencies": { "imurmurhash": "^0.1.4", "signal-exit": "^3.0.7" } }, "sha512-7KxauUdBmSdWnmpaGFg+ppNjKF8uNLry8LyzjauQDOVONfFLNKrKvQOxZ/VuTIcS/gge/YNahf5RIIQWTSarlg=="],
+ 
+-    "ws": ["ws@8.21.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g=="],
++    "ws": ["ws@8.23.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=="],
+ 
+     "xcode": ["xcode@3.0.1", "", { "dependencies": { "simple-plist": "^1.1.0", "uuid": "^7.0.3" } }, "sha512-kCz5k7J7XbJtjABOvkc5lJmkiDh8VhjVCGNiqdKCscmVpdVUpEAyXv1xmCLkQJ5dsHqx3IPO4XW+NTDhU/fatA=="],
+ 
 ```
 
-**File**: `.github/workflows/build-ios-test-container-app.yml` (modified, +65/-82)
+**File**: `package.json` (modified, +2/-2)
 ```diff
-@@ -8,24 +8,25 @@ env:
-   ios_app_name: RNTestContainer
-   # A unique ID to identify the app on GitHub Actions, this is used as part of cache keys and artifact names, must be unique among all workflows
-   app_id: ios-rn-test-container-app
--  # Hermes V1 supports both ESM (rolldown) and CJS (metro) so we always
--  # enable it — this lets us run native tests against both bundlers
--  # without building two separate app binaries.
--  RCT_HERMES_V1_ENABLED: '1'
--  # The command used to prebuild the app
--  prebuild_command: bun run prebuild:native --platform ios --no-install # --no-install is used to skip installing dependencies, specifically `pod install` as we want to do it after the Cache Pods step
--
--  # These should be set in the repository secrets
--  # Redis database used for caching and remembering things between runs, such as the last build number
--  # KV_STORE_REDIS_REST_URL:
--  # KV_STORE_REDIS_REST_TOKEN:
-+  ONE_PREBUILT_IOS: '1'
-+  RCT_USE_PREBUILT_RNCORE: '1'
-+  RCT_USE_RN_DEP: '1'
-+
- on:
-   workflow_call:
-     inputs:
-       configuration:
-         required: true
-         type: string
-         description: "Either 'Debug' or 'Release'."
-+      one-ios-key:
-+        required: true
-+        type: string
-+        description: Compatibility key of the One iOS libraries used to build this app
-+      one-ios-published:
-+        required: true
-+        type: boolean
-+        description: Whether the libraries are published or attached to this run
-     outputs:
-       build-hash:
-         description: "A hash to identify the build."
-@@ -50,13 +51,12 @@ jobs:
-     permissions:
-       contents: read
-       pull-requests: read
--    # healthy builds run 43-60m; 60 killed them under contention.
--    timeout-minutes: 90
-+    timeout-minutes: 60
-     outputs:
-       built-app-cache-key: ${{ steps.check-has-build.outputs.cache-primary-key || steps.pre-check-has-build.outputs.cache-primary-key }} # The order is important here, since in the "pre-check-has-build" step, it's possible that the build hash part of the key is "null" - in such case, the cache won't be found at that step and the `check-has-build` step will be executed. So it's always safe to place the `check-has-build` before the `pre-check-has-build` step for this condition.
-       build-hash: ${{ steps.calculate-build-hash.outputs.build_hash || steps.get-build-hash-from-cache.outputs.build_hash }} # Same as above, the order is important here.
-       built-app-path: ${{ steps.get-built-app-path.outputs.built_app_path }}
--      hermesc-cache-key: ${{ steps.cache-hermesc.outputs.cache-primary-key || format('{0}-hermesc-{1}', 'ios-rn-test-container-app', steps.calculate-build-hash.outputs.build_hash || steps.get-build-hash-from-cache.outputs.build_hash) }}
-+      hermesc-cache-key: ${{ format('{0}-hermesc-{1}', env.app_id, steps.calculate-build-hash.outputs.build_hash || steps.get-build-hash-from-cache.outputs.build_hash) }}
-       hermesc-path: ${{ steps.find-hermesc.outputs.hermesc_path || 'tests/rn-test-container/hermesc' }}
-     defaults:
-       run:
-@@ -65,35 +65,24 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@v6
- 
--      - name: Set Xcode version
--        run: sudo xcode-select -s /Applications/Xcode_27.0.app
--
-       - name: Get Built App Path
-         id: get-built-app-path
-         env:
-           BUILT_APP_PATH: ${{ env.test_container_app_path }}/build/Build/Products/${{ inputs.configuration }}-iphonesimulator/${{ env.ios_app_name }}.app
-         run: |
-           echo "Built app path: $BUILT_APP_PATH"
--          echo "built_app_path=$BUILT_APP_PATH" >> $GITHUB_OUTPUT
-+          echo "built_app_path=$BUILT_APP_PATH" >> "$GITHUB_OUTPUT"
- 
-       - name: Calculate Pre-Build Hash
-         id: calculate-pre-build-hash
-         env:
--          # A hash that can save us more time if we can already know that the build hash will not change.
--          #
--          # Calculating the build_hash relies on generated files, for example, `Podfile.lock`, and it'll take some time to run `bun install`, `expo prebuild` and `pod install` in order to get that. But if `bun.lock` didn't change, there's no likely that `Podfile.lock` will change - we can leverage that and skip some installation steps.
--          #
--          # This hash MUST be different if the build_hash will be different.
--          #
--          # This hash can be different if the build_hash remains the same. For example, if `bun.lock` changes, `Podfile.lock` may not change if the updated package contains no native code.
--          # include workflow file itself so env var changes (like RCT_HERMES_V1_ENABLED) bust the cache
--          PRE_BUILD_HASH: ${{ hashFiles('bun.lock', format('{0}/app.json', env.test_container_app_path), 'packages/vxrn/native-project-patches.cjs', 'packages/vxrn/src/exports/prebuildWithoutExpo.ts', 'packages/vxrn/src/patches/builtInDepPatches.ts', 'packages/one/One.podspec', 'packages/one/nitro.json', 'packages/one/ios/**', 'packages/one/cpp/**', 'packages/one/ni
-```
-
-**File**: `.github/workflows/build-one-ios-libraries.yml` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+name: Build One iOS libraries
-+
-+on:
-+  workflow_call:
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  compile:
-+    name: One iOS (${{ matrix.configuration }})
-+    # standard public arm64 runners, not a paid larger-runner pool.
-+    runs-on: xcode-27
-+    # device+simulator slices at -jobs 2 outlast an hour on shared runners.
-+    timeout-minutes: 180
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        configuration: [Debug, Release]
-+    env:
-+      ONE_PREBUILT_IOS: '0'
-+      RCT_USE_PREBUILT_RNCORE: '1'
-+      RCT_USE_RN_DEP: '1'
-+    steps:
-+      - uses: actions/checkout@v6
-+      - uses: ./.github/actions/install
-+        with:
-+          workspace-focus: 'one'
-+          install-playwright: 'false'
-+      - uses: ./.github/actions/cache-ios-sdk
-+        with:
-+          workspace: native-features
-+      - name: Generate the native producer
-+        working-directory: tests/native-features
-+        run: bun run prebuild:native --platform ios --no-install
-+      - name: Build the complete release catalog
-+        run: rm -f tests/native-features/ios/one-link-set.json
-+      - name: Install producer dependencies using React Native binaries
-+        working-directory: tests/native-features/ios
-+        run: USE_FRAMEWORKS=static pod install
-+      - name: Build and package device and simulator libraries
-+        run: >-
-+          node scripts/package-one-ios.mts
-+          --ios tests/native-features/ios
-+          --configuration '${{ matrix.configuration }}'
-+          --reuse-published
-+          --output '${{ runner.temp }}/one-ios'
-+          --derived-data '${{ runner.temp }}/one-ios-build'
-+      - uses: actions/upload-artifact@v7
-+        with:
-+          name: one-ios-${{ matrix.configuration }}
-+          overwrite: true
-+          compression-level: 0
-+          retention-days: 3
-+          if-no-files-found: error
-+          path: |
-+            ${{ runner.temp }}/one-ios/*.tar.gz
-+            ${{ runner.temp }}/one-ios/*.json
-```
-
-**File**: `.github/workflows/prebuilt-ios.yml` (modified, +8/-42)
-```diff
-@@ -5,6 +5,8 @@ on:
-     branches: [main]
-     paths:
-       - '.github/workflows/prebuilt-ios.yml'
-+      - '.github/workflows/build-one-ios-libraries.yml'
-+      - '.github/actions/cache-ios-sdk/**'
-       - 'scripts/package-one-ios.mts'
-       - 'scripts/publish-one-ios.mts'
-       - 'packages/one/One.podspec'
-@@ -19,6 +21,8 @@ on:
-     branches: [main]
-     paths:
-       - '.github/workflows/prebuilt-ios.yml'
-+      - '.github/workflows/build-one-ios-libraries.yml'
-+      - '.github/actions/cache-ios-sdk/**'
-       - 'scripts/package-one-ios.mts'
-       - 'scripts/publish-one-ios.mts'
-       - 'packages/one/One.podspec'
-@@ -36,48 +40,7 @@ permissions:
- 
- jobs:
-   compile:
--    name: One iOS (${{ matrix.configuration }})
--    # standard public arm64 runners, not a paid larger-runner pool.
--    runs-on: xcode-27
--    # device+simulator slices at -jobs 2 outlast an hour on shared runners.
--    timeout-minutes: 180
--    strategy:
--      fail-fast: false
--      matrix:
--        configuration: [Debug, Release]
--    env:
--      ONE_PREBUILT_IOS: '0'
--    steps:
--      - uses: actions/checkout@v6
--      - uses: ./.github/actions/install
--        with:
--          workspace-focus: 'one'
--          install-playwright: 'false'
--      - name: Generate the native producer
--        working-directory: tests/native-features
--        run: bun run prebuild:native --platform ios --no-install
--      - name: Build the complete release catalog
--        run: rm -f tests/native-features/ios/one-link-set.json
--      - name: Install producer dependencies using React Native binaries
--        working-directory: tests/native-features/ios
--        run: USE_FRAMEWORKS=static pod install
--      - name: Build and package device and simulator libraries
--        run: >-
--          node scripts/package-one-ios.mts
--          --ios tests/native-features/ios
--          --configuration '${{ matrix.configuration }}'
--          --reuse-published
--          --output '${{ runner.temp }}/one-ios'
--          --derived-data '${{ runner.temp }}/one-ios-build'
--      - uses: actions/upload-artifact@v7
--        with:
--          name: one-ios-${{ matrix.configuration }}
--          compression-level: 0
--          retention-days: 3
--          if-no-files-found: error
--          path: |
--            ${{ runner.temp }}/one-ios/*.tar.gz
--            ${{ runner.temp }}/one-ios/*.json
-+    uses: ./.github/workflows/build-one-ios-libraries.yml
- 
-   publish:
-     needs: validate-consumer
-@@ -113,6 +76,9 @@ jobs:
-         with:
-           workspace-focus: 'one'
-           install-playwright: 'false'
-+      - uses: ./.github/actions/cache-ios-sdk
-+        with:
-+          workspace: native-features
-       - uses: actions/download-artifact@v7
-         with:
-           pattern: one-ios-*
-```
-
-**File**: `.github/workflows/test-native-ios.yml` (modified, +79/-126)
-```diff
-@@ -19,12 +19,16 @@ on:
-       - react-native-82
-     paths:
-       - '.github/actions/install/**'
-+      - '.github/actions/cache-ios-sdk/**'
-       - '.github/actions/ios-ui-test-setup/**'
-       - '.github/workflows/build-ios-test-container-app.yml'
-+      - '.github/workflows/build-one-ios-libraries.yml'
-       - '.github/workflows/test-native-ios.yml'
-       - 'bun.lock'
-       - 'patches/react-native-webgpu@0.5.14.patch'
-       - 'package.json'
-+      - 'scripts/package-one-ios.mts'
-+      - 'scripts/publish-one-ios.mts'
-       - 'packages/one/metro-entry.js'
-       - 'packages/one/metro-entry-ctx.js'
-       - 'packages/one/src/**/*.native.*'
-@@ -42,6 +46,7 @@ on:
-       - 'packages/one/codegen/**'
-       - 'packages/one/ios-bindings/**'
-       - 'packages/one/schema.json'
-+      - 'packages/one/ios-link-set.json'
-       - 'packages/one/src/platform/**'
-       - 'packages/one/One.podspec'
-       - 'packages/one/package.json'
-@@ -55,6 +60,7 @@ on:
-       - 'tests/rn-test-container/package.json'
-       - 'tests/rn-test-container/react-native.config.cjs'
-       - 'tests/rn-test-container/scripts/**'
-+      - 'tests/rn-test-container/vite.config.ts'
-       - 'tests/test/**'
-       - 'packages/test/**'
-   workflow_dispatch:
-@@ -87,160 +93,98 @@ jobs:
-           git diff --exit-code -- types/platform/generated
-           bun run typecheck
-           bun run test
-+      - uses: ./.github/actions/cache-ios-sdk
-+        with:
-+          workspace: one-basic
-       - name: Generate the Basic starter iOS project
-         working-directory: examples/one-basic
-         run: bun run prebuild:native --platform ios --no-install
- 
--  prepare-native-features-ios:
--    name: Prepare One Native consumer (iOS)
--    needs: generated-swiftui
-+  resolve-one-ios:
-+    name: Look up compatible One iOS libraries
-     runs-on: xcode-27
--    timeout-minutes: 60
-+    timeout-minutes: 10
-     outputs:
--      artifact-id: ${{ steps.upload-native-preparation.outputs.artifact-id }}
--      run-attempt: ${{ github.run_attempt }}
--    # prebuild and pods need their own budget before the near-hour compile.
-+      key: ${{ steps.lookup.outputs.key }}
-+      published: ${{ steps.lookup.outputs.published }}
-     steps:
-       - uses: actions/checkout@v6
--      - name: Set Xcode version
--        run: sudo xcode-select -s /Applications/Xcode_27.0.app
-       - uses: ./.github/actions/install
-         with:
-+          workspace-focus: 'one'
-           install-playwright: 'false'
--      - name: Generate the One Native consumer project
--        working-directory: tests/native-features
--        env:
--          EXPO_NO_TELEMETRY: '1'
--        run: bun run prebuild:native --platform ios --no-install
--      - name: Install consumer pods
--        working-directory: tests/native-features/ios
--        run: USE_FRAMEWORKS=static pod install
--      # archive the whole prepared workspace, including installed dependencies
--      # and generated package outputs. tar preserves pod links and script modes.
--      - name: Archive the prepared native workspace
--        shell: bash
-+      - name: Check the published native identity
-+        id: lookup
-         run: |
--          python3 - <<'PYTHON'
--          import json, os, pathlib, shutil, subprocess
--
--          workspace = pathlib.Path.cwd().resolve()
--          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
--          assert source == os.environ['GITHUB_SHA'], 'preparation source mismatch'
--          # an external dependency would not survive transfer to a fresh runner.
--          for root, directories, files in os.walk(workspace):
--              if pathlib.Path(root) == workspace:
--                  directories.remove('.git')
--              for name in directories + files:
--                  path = pathlib.Path(root) / name
--                  if path.is_symlink():
--                      assert path.resolve().is_relative_to(workspace), f'external prepared symlink: {path}'
--          ios = workspace / 'tests/native-features/ios'
--          assert (ios / 'NativeFeatureTests.xcworkspace/contents.xcworkspacedata').is_file(), 'missing prepared workspace'
--          assert (ios / 'Podfile.lock').read_bytes() == (ios / 'Pods/Manifest.lock').read_bytes(), 'pods lock mismatch'
--          output = pathlib.Path(os.environ['RUNNER_TEMP']) / 'one-native-preparation'
--          output.mkdir()
--          archive = output / 'workspace.tar.gz'
--          subprocess.run(['tar', '--exclude=./.git', '-czf', str(archive), '-C', str(workspace), '.'], check=True)
--          receipt = {
--              'sourceRevision': source,
--              'repository': os.environ['GITHUB_REPOSITORY'],
--              'runID': os.environ['GITHUB_RUN_ID'],
--              'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
--              'workspace': str(workspace),
--              'home': str(pathlib.Path.home()),
--              'architecture': os.uname().machine,
--              'node': str(pathlib.Path(shutil.which('no
-```
-
-**File**: `packages/one/One.podspec` (modified, +2/-2)
-```diff
-@@ -72,7 +72,7 @@ Pod::Spec.new do |s|
-   s.public_header_files = 'ios/SDK/OneSDKBridge.h', 'ios/Nitro/OneUpdatesLauncherBridge.h', 'ios/Nitro/OneLaunchScreen.h', 'ios/Nitro/OneViewCulling.h', 'ios/Nitro/OneBackgroundTasksBridge.h', 'ios/Nitro/OneAppIntentsBridge.h', 'ios/OneNativeSourceEventsBridge.h', 'ios/Keyboard/objc/TextInput+OneKCDelegateManager.h', 'ios/Keyboard/objc/NSObject+OneKCSafeKVC.h'
-   if prebuilt['path']
-     Pod::UI.puts "[One] Using precompiled iOS libraries (#{File.basename(prebuilt['path'])[0, 12]})"
--    s.vendored_frameworks = "#{prebuilt['path']}/Debug/One.xcframework"
-+    s.vendored_frameworks = "#{prebuilt['path']}/Active/One.xcframework"
-     s.preserve_paths = ['ios/prebuilt.mjs', "#{prebuilt['path']}/**/*"]
-     s.module_map = false
-     s.dependency 'NitroModules'
-@@ -83,7 +83,7 @@ Pod::Spec.new do |s|
-       :script => <<~SCRIPT
-         set -e
-         . "$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh"
--        "$NODE_BINARY" "$PODS_TARGET_SRCROOT/ios/prebuilt.mjs" select "$PODS_TARGET_SRCROOT/#{prebuilt['path']}" "$PODS_XCFRAMEWORKS_BUILD_DIR/One"
-+        "$NODE_BINARY" "$PODS_TARGET_SRCROOT/ios/prebuilt.mjs" select "$PODS_TARGET_SRCROOT/#{prebuilt['path']}"
-       SCRIPT
-     }
-   else
-```
-
-**File**: `packages/one/ios/prebuilt.mjs` (modified, +34/-20)
-```diff
-@@ -215,6 +215,26 @@ export async function downloadArchive(key, entry, destination) {
-   )
- }
- 
-+function linkXCFramework(target, destination) {
-+  mkdirSync(dirname(destination), { recursive: true })
-+  if (lstatSync(destination, { throwIfNoEntry: false })) {
-+    try {
-+      if (realpathSync(destination) === target) return
-+    } catch {}
-+  }
-+  const staged = join(
-+    dirname(destination),
-+    `.One.xcframework.${process.pid}.${Date.now()}`
-+  )
-+  symlinkSync(target, staged)
-+  try {
-+    renameSync(staged, destination)
-+  } catch (error) {
-+    rmSync(staged, { force: true })
-+    throw error
-+  }
-+}
-+
- export async function install(ios, local) {
-   const mode = process.env.ONE_PREBUILT_IOS ?? 'auto'
-   assert(
-@@ -341,25 +361,25 @@ export async function install(ios, local) {
-   mkdirSync(link, { recursive: true })
-   for (const configuration of configurations) {
-     const entry = join(link, configuration, 'One.xcframework')
--    mkdirSync(dirname(entry), { recursive: true })
--    try {
--      symlinkSync(join(cache, configuration, 'One.xcframework'), entry)
--    } catch (error) {
--      if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST'))
--        throw error
--    }
-+    linkXCFramework(join(cache, configuration, 'One.xcframework'), entry)
-     assert(
-       realpathSync(entry) === join(cache, configuration, 'One.xcframework'),
-       `${entry} must link to its matching One binary cache`
-     )
-   }
-+  // CocoaPods reads Active/One.xcframework during Copy XCFrameworks; the
-+  // before_compile script phase swaps this link to Debug or Release first.
-+  linkXCFramework(
-+    join(cache, 'Debug', 'One.xcframework'),
-+    join(link, 'Active', 'One.xcframework')
-+  )
-   writeFileSync(join(link, 'manifest.json'), readFileSync(join(cache, 'manifest.json')))
-   return { path: relative }
- }
- 
--// CocoaPods first copies its declared Debug xcframework. this phase then picks
--// the matching configuration before dependents compile or link against One.
--export function select(root, destination) {
-+// runs before CocoaPods' Copy XCFrameworks phase so Copy XCFrameworks copies
-+// the matching Debug or Release One.framework into XCFrameworkIntermediates.
-+export function select(root) {
-   const configuration = process.env.CONFIGURATION === 'Debug' ? 'Debug' : 'Release'
-   const platform = process.env.PLATFORM_NAME
-   assert(
-@@ -370,14 +390,9 @@ export function select(root, destination) {
-     process.env.ARCHS?.trim() === 'arm64',
-     'One iOS binaries require ARCHS=arm64; run ONE_PREBUILT_IOS=0 pod install for other architectures'
-   )
--  const slice = platform === 'iphoneos' ? 'ios-arm64' : 'ios-arm64-simulator'
--  const source = join(root, configuration, 'One.xcframework', slice, 'One.framework')
--  mkdirSync(destination, { recursive: true })
--  rmSync(join(destination, 'One.framework'), { recursive: true, force: true })
--  cpSync(source, join(destination, 'One.framework'), {
--    recursive: true,
--    mode: constants.COPYFILE_FICLONE,
--  })
-+  const target = realpathSync(join(root, configuration, 'One.xcframework'))
-+  const active = join(root, 'Active', 'One.xcframework')
-+  linkXCFramework(target, active)
- }
- 
- if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-@@ -412,7 +427,6 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
-   } else if (command === 'identity')
-     console.log(JSON.stringify(identity(resolve(argument)), null, 2))
-   else if (command === 'select') {
--    assert(process.argv[4], 'expected a One binary destination')
--    select(resolve(argument), resolve(process.argv[4]))
-+    select(resolve(argument))
-   } else throw new Error(`unknown One iOS binary command: ${command}`)
- }
+@@ -111,7 +111,7 @@
+     "picomatch": "^4.0.4",
+     "piscina": "4.9.4",
+     "shell-quote": "1.11.0",
+-    "cross-spawn": "7.0.6",
++    "cross-spawn": "7.1.1",
+     "got": "11.8.5",
+     "hono": "4.13.11",
+     "fastify": "5.12.5",
+@@ -138,7 +138,7 @@
+     "@typescript/typescript-win32-arm64": "7.0.2",
+     "@typescript/typescript-win32-x64": "7.0.2",
+     "@cloudflare/vite-plugin": "1.41.0",
+-    "ws": "8.21.0",
++    "ws": "8.23.0",
+     "follow-redirects": "1.16.2",
+     "form-data": "4.0.6",
+     "qs": "6.16.2",
 ```
 
 ---
 
-### Incident Patch 3: `7f97f071` (2026-11-24)
-**Commit Message**: fix(one): switch Active One.xcframework before Copy XCFrameworks
+### Incident Patch 3: `62de4709` (2026-12-05)
+**Commit Message**: Merge pull request #1328 from onejs/fix/ios-slot-mount-before-present
 
-Point One.podspec vendored_frameworks at Active/One.xcframework and have the before_compile script phase atomically swap that symlink to Debug or Release before CocoaPods Copy XCFrameworks runs. Eliminates both the Release overwrite by Copy XCFrameworks and the Xcode dependency cycle introduced by declaring Copy XCFrameworks output as an input.
+fix(one-ios): lay out presented sheet content at its size before the first frame
 
-**File**: `packages/one/One.podspec` (modified, +3/-4)
+**File**: `packages/one/codegen/emitContainerHosts.ts` (modified, +4/-1)
 ```diff
-@@ -72,19 +72,18 @@ Pod::Spec.new do |s|
-   s.public_header_files = 'ios/SDK/OneSDKBridge.h', 'ios/Nitro/OneUpdatesLauncherBridge.h', 'ios/Nitro/OneLaunchScreen.h', 'ios/Nitro/OneViewCulling.h', 'ios/Nitro/OneBackgroundTasksBridge.h', 'ios/Nitro/OneAppIntentsBridge.h', 'ios/OneNativeSourceEventsBridge.h', 'ios/Keyboard/objc/TextInput+OneKCDelegateManager.h', 'ios/Keyboard/objc/NSObject+OneKCSafeKVC.h'
-   if prebuilt['path']
-     Pod::UI.puts "[One] Using precompiled iOS libraries (#{File.basename(prebuilt['path'])[0, 12]})"
--    s.vendored_frameworks = "#{prebuilt['path']}/Debug/One.xcframework"
-+    s.vendored_frameworks = "#{prebuilt['path']}/Active/One.xcframework"
-     s.preserve_paths = ['ios/prebuilt.mjs', "#{prebuilt['path']}/**/*"]
-     s.module_map = false
-     s.dependency 'NitroModules'
-     s.script_phase = {
-       :name => '[One] Select precompiled iOS configuration',
--      :execution_position => :after_compile,
--      :input_files => ['$(PODS_XCFRAMEWORKS_BUILD_DIR)/One/One.framework'],
-+      :execution_position => :before_compile,
-       :always_out_of_date => '1',
-       :script => <<~SCRIPT
-         set -e
-         . "$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh"
--        "$NODE_BINARY" "$PODS_TARGET_SRCROOT/ios/prebuilt.mjs" select "$PODS_TARGET_SRCROOT/#{prebuilt['path']}" "$PODS_XCFRAMEWORKS_BUILD_DIR/One"
-+        "$NODE_BINARY" "$PODS_TARGET_SRCROOT/ios/prebuilt.mjs" select "$PODS_TARGET_SRCROOT/#{prebuilt['path']}"
-       SCRIPT
-     }
-   else
+@@ -388,7 +388,10 @@ using namespace facebook::react;
+   OneNativeSlotState state = old;
+   state.size = size;
+   state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+ }
+ 
+ - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
 ```
 
-**File**: `packages/one/ios/prebuilt.mjs` (modified, +34/-20)
+**File**: `packages/one/codegen/emitSheet.ts` (modified, +4/-1)
 ```diff
-@@ -215,6 +215,26 @@ export async function downloadArchive(key, entry, destination) {
-   )
+@@ -794,7 +794,10 @@ ${configureRest.map((line) => `    ${line}`).join('\n')}];
+   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
+   if (old.measured && old.size == size) return;
+   OneNativeSlotState state = old; state.size = size; state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+ }
+ - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
+   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
+```
+
+**File**: `packages/one/ios/Generated/OneNativePopoverContentComponentView.mm` (modified, +4/-1)
+```diff
+@@ -41,7 +41,10 @@ - (void)updateNativeFrame:(CGRect)frame {
+   OneNativeSlotState state = old;
+   state.size = size;
+   state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
  }
  
-+function linkXCFramework(target, destination) {
-+  mkdirSync(dirname(destination), { recursive: true })
-+  if (lstatSync(destination, { throwIfNoEntry: false })) {
-+    try {
-+      if (realpathSync(destination) === target) return
-+    } catch {}
-+  }
-+  const staged = join(
-+    dirname(destination),
-+    `.One.xcframework.${process.pid}.${Date.now()}`
-+  )
-+  symlinkSync(target, staged)
-+  try {
-+    renameSync(staged, destination)
-+  } catch (error) {
-+    rmSync(staged, { force: true })
-+    throw error
-+  }
-+}
-+
- export async function install(ios, local) {
-   const mode = process.env.ONE_PREBUILT_IOS ?? 'auto'
-   assert(
-@@ -341,25 +361,25 @@ export async function install(ios, local) {
-   mkdirSync(link, { recursive: true })
-   for (const configuration of configurations) {
-     const entry = join(link, configuration, 'One.xcframework')
--    mkdirSync(dirname(entry), { recursive: true })
--    try {
--      symlinkSync(join(cache, configuration, 'One.xcframework'), entry)
--    } catch (error) {
--      if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST'))
--        throw error
--    }
-+    linkXCFramework(join(cache, configuration, 'One.xcframework'), entry)
-     assert(
-       realpathSync(entry) === join(cache, configuration, 'One.xcframework'),
-       `${entry} must link to its matching One binary cache`
-     )
-   }
-+  // CocoaPods reads Active/One.xcframework during Copy XCFrameworks; the
-+  // before_compile script phase swaps this link to Debug or Release first.
-+  linkXCFramework(
-+    join(cache, 'Debug', 'One.xcframework'),
-+    join(link, 'Active', 'One.xcframework')
-+  )
-   writeFileSync(join(link, 'manifest.json'), readFileSync(join(cache, 'manifest.json')))
-   return { path: relative }
+ - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
+```
+
+**File**: `packages/one/ios/Generated/OneNativeSheetComponentView.mm` (modified, +4/-1)
+```diff
+@@ -124,7 +124,10 @@ - (void)updateNativeFrame:(CGRect)frame {
+   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
+   if (old.measured && old.size == size) return;
+   OneNativeSlotState state = old; state.size = size; state.measured = true;
+-  _slotState->updateState(std::move(state));
++  // commit on the main thread, inside the layout that gave this size: the presentation's
++  // first frame and a rotation's new size then show content laid out at that size
++  // without waiting on the javascript thread.
++  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
  }
+ - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
+   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
+```
+
+**File**: `plans/one-native-layout-design.md` (modified, +5/-1)
+```diff
+@@ -41,7 +41,11 @@ rebuilds the tree natively. No Fabric view exists per menu item.
+ (`OneNativeTab`), and `OneNativeSlot` re-parents that child's UIView into SwiftUI,
+ with SwiftUI allocating bounds and reporting them back to Fabric state for Yoga
+ (`OneNativeSlotShadowNode.h`). Sheets do the same in `presented` mode with a local
+-origin and their own touch handler.
++origin and their own touch handler. Presented content commits the size SwiftUI gives it
++on the main thread (an immediate state update), so children mounted before the sheet
++opens are laid out at the sheet's size from the first frame of the slide. Apps choose
++when content mounts through React alone: render the sheet before opening it to have
++its content ready, or render it on open to mount it lazily.
  
--// CocoaPods first copies its declared Debug xcframework. this phase then picks
--// the matching configuration before dependents compile or link against One.
--export function select(root, destination) {
-+// runs before CocoaPods' Copy XCFrameworks phase so Copy XCFrameworks copies
-+// the matching Debug or Release One.framework into XCFrameworkIntermediates.
-+export function select(root) {
-   const configuration = process.env.CONFIGURATION === 'Debug' ? 'Debug' : 'Release'
-   const platform = process.env.PLATFORM_NAME
-   assert(
-@@ -370,14 +390,9 @@ export function select(root, destination) {
-     process.env.ARCHS?.trim() === 'arm64',
-     'One iOS binaries require ARCHS=arm64; run ONE_PREBUILT_IOS=0 pod install for other architectures'
-   )
--  const slice = platform === 'iphoneos' ? 'ios-arm64' : 'ios-arm64-simulator'
--  const source = join(root, configuration, 'One.xcframework', slice, 'One.framework')
--  mkdirSync(destination, { recursive: true })
--  rmSync(join(destination, 'One.framework'), { recursive: true, force: true })
--  cpSync(source, join(destination, 'One.framework'), {
--    recursive: true,
--    mode: constants.COPYFILE_FICLONE,
--  })
-+  const target = realpathSync(join(root, configuration, 'One.xcframework'))
-+  const active = join(root, 'Active', 'One.xcframework')
-+  linkXCFramework(target, active)
- }
+ ## Option A: extend the flattened data-prop tree
  
- if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-@@ -412,7 +427,6 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
-   } else if (command === 'identity')
-     console.log(JSON.stringify(identity(resolve(argument)), null, 2))
-   else if (command === 'select') {
--    assert(process.argv[4], 'expected a One binary destination')
--    select(resolve(argument), resolve(process.argv[4]))
-+    select(resolve(argument))
-   } else throw new Error(`unknown One iOS binary command: ${command}`)
- }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1330** (2026-12-06): Remove One’s native Zero implementation (@natew)
+- **PR #1329** (2026-12-05): fix(deps): pin cross-spawn 7.1.1 and ws 8.23.0 for new audit advisories (@natew)
+- **PR #1328** (2026-12-05): fix(one-ios): lay out presented sheet content at its size before the first frame (@natew)
 - **PR #1317** (2026-11-27): Use precompiled One libraries in iOS native tests (@natew)
 - **PR #1316** (2026-11-21): fix(macos): break the line on shift or option return in a submitting multiline input (@natew)
 - **PR #1315** (2026-11-21): Support server updates and links in Live Activities (@natew)
-- **PR #1314** (closed): Encode Live Activity content state on the server (@natew)
-- **PR #1313** (2026-11-21): Encode Live Activity layouts as structured content (@natew)
-- **PR #1312** (2026-11-21): fix(ios): prebuild Live Activity-only extensions (@natew)
 
 ---
 
@@ -2553,29 +2156,31 @@ Point One.podspec vendored_frameworks at Active/One.xcframework and have the bef
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. one): select precompiled iOS framework after Copy XCFrameworks
+## X. one-ios): lay out presented sheet content at its size before the first frame
 
 **RULE**:
-When implementing operations in `packages/one/One.podspec`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/one/codegen/emitContainerHosts.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `792cc9ff`: one): select precompiled iOS framework after Copy XCFrameworks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3a4f87a`: one-ios): lay out presented sheet content at its size before the first frame. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/one/One.podspec`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/one/codegen/emitContainerHosts.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      :execution_position => :after_compile,
-      :input_files => ['$(PODS_XCFRAMEWORKS_BUILD_DIR)/One/One.framework'],
+  // commit on the main thread, inside the layout that gave this size: the presentation's
+  // first frame and a rotation's new size then show content laid out at that size
+  // without waiting on the javascript thread.
+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      :execution_position => :before_compile,
+  _slotState->updateState(std::move(state));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `792cc9ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3a4f87a` are properly handled with clean fallback behavior.

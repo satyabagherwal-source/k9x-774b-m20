@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T06:51:39.720Z",
-  "total_cycles_completed": 15891,
-  "total_learnings_persisted": 15891,
-  "total_rules_promoted": 13762,
+  "last_updated": "2026-12-07T07:01:49.737Z",
+  "total_cycles_completed": 15893,
+  "total_learnings_persisted": 15893,
+  "total_rules_promoted": 13764,
   "history": [
-    {
-      "timestamp": "2026-12-06T03:47:06.558Z",
-      "repository": "apache/maka",
-      "learningId": "learn-github-apache-maka",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T03:47:12.123Z",
-      "repository": "kirillzyusko/react-native-keyboard-controller",
-      "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T03:57:03.615Z",
       "repository": "Cactus-Compute/whistle",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T06:51:39.720Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T07:01:46.358Z",
+      "repository": "lxml/lxml",
+      "learningId": "learn-github-lxml-lxml",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T07:01:49.737Z",
+      "repository": "onejs/one",
+      "learningId": "learn-github-onejs-one",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

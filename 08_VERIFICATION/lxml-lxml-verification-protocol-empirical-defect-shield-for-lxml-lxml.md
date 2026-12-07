@@ -4,22 +4,22 @@
 {
   "source_repository": "lxml/lxml",
   "source_url": "https://github.com/lxml/lxml",
-  "source_version": "b0e0b563",
+  "source_version": "eb0210e0",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-03T02:18:38.302Z",
+  "timestamp": "2026-12-07T07:01:46.654Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lxml-lxml",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lxml/lxml](https://github.com/lxml/lxml) (Revision: `b0e0b563`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T02:18:38.302Z`  
+> **Provenance**: Harvested from [lxml/lxml](https://github.com/lxml/lxml) (Revision: `eb0210e0`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-07T07:01:46.654Z`  
 > **Learning ID**: `learn-github-lxml-lxml`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lxml/lxml` (Commit: `b0e0b563`)
+- **Target Repository**: `lxml/lxml` (Commit: `eb0210e0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:18:36.539Z  
+> **Harvest Timestamp**: 2026-12-07T07:01:44.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The lxml XML toolkit for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 3083 stars
+- **Stars / Engagement**: 3085 stars
 
 ---
 
@@ -2123,11 +2123,13 @@ def publish(dirname, lxml_path, release):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #625** (2026-12-02): **Tests: Fix the two PyPy test failures and stop writing test.xml into the current directory**
-  *Symptoms*: Three independent test-only commits. lxml-6.2 has the same code, and each commit also applies to it cleanly.  1. `test_external_document_adoption` fails on PyPy. Since GH-554 (https://github.com/lxml/lxml/pull/554), `setUp()` imports only `ctypes`, not `ctypes.pythonapi`, so the test is no longer skipped on PyPy, whose `ctypes` has no `pythonapi`, and its subprocess fails with `ImportError: cannot import name 'pythonapi' from 'ctypes'` (also asked in https://github.com/lxml/lxml/pull/554#discussion_r4732013556). `setUp()` now skips the test if `ctypes` has no `pythonapi`. An audit hook in the main test process sees only the `ctypes.dlopen(None)` of `import ctypes`, before and after the change. No conflict with https://github.com/lxml/lxml/pull/593: with both, PyPy skips the test in `setUp()` and CPython runs it as before. 2. The `element_classes.txt` doctest fails with PyPy 3.11, whose `AttributeError` message reads `'_Element' object has no attribute 'honking'` (PyPy 3.12 and CPython: `'lxml.etree._Element' object ...`). The check now uses the `..._Element...` pattern of the other check in that file (https://github.com/lxml/lxml/commit/864f93b77bae5d36f739ba50ce41b525cabead29). 3. `test_python3_problem_filebased_iterparse()` and `test_python3_problem_filebased_parse()` wrote `test.xml` into the current directory and left it there, so test runs sharing a directory could truncate the file while another run parsed it. They now use `tmpfile()`, like the other file tests in `test
+- **Issue #635** (2026-12-05): **Build: Pass vcpkg an absolute downloads directory**
+  *Symptoms*: `build_libxml2xslt_via_vcpkg()` runs `vcpkg install --downloads-root=libs`. vcpkg resolves `libs` in the current directory and then changes into its root directory (https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg.cpp#L140-L144), but it passes the downloads directory on, as given, to the vcpkg processes that its build scripts start (https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/vcpkgcmdarguments.cpp#L712-L714), and these resolve `libs` in the vcpkg root. One of them is the `vcpkg fetch ninja` of vcpkg's compiler detection (https://github.com/microsoft/vcpkg/blob/ba33ef1a2fb3c6519e819cd767bb8fd1677f1323/scripts/cmake/vcpkg_find_acquire_program%28NINJA%29.cmake), so on the windows-2022 runners ninja-win.zip ends up in `C:\vcpkg\libs`, not in `libs`. The `cache_libs` job therefore never caches it, and every windows-2022 job downloads it again from GitHub: that is the download that #624 retries when it fails with HTTP 618. The vcpkg documentation says of `VCPKG_DOWNLOADS`, the environment variable for this directory: "It should always be set to an absolute path." (https://learn.microsoft.com/en-us/vcpkg/users/config-environment#vcpkg_downloads)  Checked on Linux with the vcpkg of the current windows-2022 image (win22/20261129.381: vcpkg ba33ef1a2f, vcpkg-tool 2026-10-29), by calling `build_libxml2xslt_via_vcpkg('libs', [], [], download_only=True)` in the source tree, as `buildlibxml.py --download-only` does in `cache_libs`. On Linux the instal
 
-- **Issue #624** (2026-12-02): **Build: Retry the vcpkg install of the Windows libraries when it fails**
-  *Symptoms*: Since the evening of 2026-11-30, about half of the CI runs have a windows-2022 job that fails in `vcpkg install`, for example https://github.com/lxml/lxml/actions/runs/46417483468/job/141843779707:  ``` A suitable version of ninja was not found (required v1.13.2). Downloading https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip -> ninja-win-1.13.2.zip error: curl operation failed with response code 618. error: Not a transient network error, won't retry download from https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip ```  618 is not a curl error but the HTTP status of the response. github.com redirects a release download to a signed link on release-assets.githubusercontent.com, valid for 300 seconds for this file (1800 for the cmake archive), and that host answers `618 jwt:expired` to an expired link: requesting a link 330 seconds after github.com issued it gives exactly that response. github.com serves these redirects from a cache: repeated requests got the same link, with the same `date` header and token times, for two minutes and in one case for 257 seconds, so a client can get a link that has already expired. vcpkg retries only timeouts and the statuses 408, 429, 500, 502, 503 and 504, and gives up at the first 618: https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/base/downloads.cpp#L567-L581 and https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/base/downloads.cpp#L614-L635. vcpkg does not s
+- **Issue #634** (2026-12-04): **Fix the dead webbrowser, Mercurial and hg-git links in the docs**
+  *Symptoms*: Three links in the docs do not work. `doc/lxmlhtml.txt` links the `webbrowser` module at `http://python.org/doc/current/lib/module-webbrowser.html`, which answers 404. `doc/build.txt` links Mercurial at `http://mercurial.selenic.com/`, which answers 404, and the `hg-git` plugin at `http://hg-git.github.com/`, which does not resolve.  This points them to `https://docs.python.org/3/library/webbrowser.html`, `https://www.mercurial-scm.org/` and `https://hg-git.github.io/`, the current pages of the same module and projects.  I opened the old and new addresses in a headless browser: the old ones do not load or show a 404 page, and the new ones load. Archived copies of the old Mercurial and hg-git addresses from 2019 and 2020 redirect to the new sites. I built the docs with `make html` before and after. Files changed: `doc/build.txt`, `doc/lxmlhtml.txt`. 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2144,260 +2146,276 @@ def publish(dirname, lxml_path, release):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f2d5e3de` (2026-11-28)
-**Commit Message**: Fix the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)
+### Incident Patch 1: `eb0210e0` (2026-12-05)
+**Commit Message**: Avoid quadratic text building in the ElementMaker factories (GH-584)
 
-The fix for GHSA-59qx-3jjv-x996 in lxml 6.2.0 changed _handleSaxTargetPI() and
-_handleSaxTargetComment() to call context._pushEvent(), which does not exist: the method is
-pushEvent().  Collecting 'comment' or 'pi' events with a parser target therefore failed on the
-first comment or PI with an AttributeError, which the TreeBuilder target turned into an
-XMLSyntaxAssertionError("missing end tags").
+The `ElementMaker` of `lxml.builder` and `lxml.objectify` added each
+string child to the text or tail of the element under construction by
+reading the existing text, concatenating and setting it again, so
+`E.p(*chunks)` took O(N²) time for N strings
+(https://bugs.launchpad.net/lxml/+bug/2175648, part 1). Consecutive
+strings are now joined first and added in one go. Strings that are
+handled differently (string subclasses, custom typemap entries, bytes in
+objectify) are still added one by one, after the pending strings.
 
-Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
+Tests: `test_many_strings`, `test_strings_and_other_children` and
+`test_cdata_after_strings` in `test_builder.py`,
+`test_efactory_value_concatenation_text` and
+`test_efactory_many_strings` in `test_objectify.py` (pass on master
+too). Full suite as `tools/ci-run.sh` runs it: 2156 tests OK on GitHub's
+CPython 3.14.10, 2156 on 3.14.10t. No new Cython or gcc warnings, and no
+new cython-lint, pyflakes or ruff findings in the changed files
+(compared with master; the repository has no lint configuration of its
+own). ASan+UBSan (gcc 15, CPython 3.14.7) with all branches of this
+series merged on top of eee8
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGES.txt` (modified, +14/-0)
+**File**: `src/lxml/builder.pxd` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,20 @@
- lxml changelog
- ==============
- 
-+6.2.1 (2026-11-29)
-+==================
-+
-+Bugs fixed
-+----------
-+
-+* Pull parsers with a parser target failed on comments and processing instructions
-+  when collecting ``comment`` or ``pi`` events since lxml 6.2.0.
-+  Patch by Pierre-Yves Le Borgne.
-+
-+Other changes
-+-------------
-+
-+
- 6.2.0 (2026-11-27)
- ==================
- 
+@@ -9,3 +9,4 @@ cdef class ElementMaker:
+     cdef readonly dict _typemap
+     cdef readonly object _namespace
+     cdef readonly object _makeelement
++    cdef object _add_text
 ```
 
-**File**: `src/lxml/saxparser.pxi` (modified, +2/-2)
+**File**: `src/lxml/builder.py` (modified, +19/-0)
 ```diff
-@@ -790,7 +790,7 @@ cdef void _handleSaxTargetPI(void* ctxt, const_xmlChar* c_target,
-             funicodeOrNone(c_target),
-             funicodeOrEmpty(c_data))
-         if context._event_filter & PARSE_EVENT_FILTER_PI:
--            context._pushEvent('pi', pi)
-+            context.pushEvent('pi', pi)
-     except:
-         context._handleSaxException(c_ctxt)
-     finally:
-@@ -825,7 +825,7 @@ cdef void _handleSaxTargetComment(void* ctxt, const_xmlChar* c_data) noexcept wi
-     try:
-         comment = context._target._handleSaxComment(funicodeOrEmpty(c_data))
-         if context._event_filter & PARSE_EVENT_FILTER_COMMENT:
--            context._pushEvent('comment', comment)
-+            context.pushEvent('comment', comment)
-     except:
-         context._handleSaxException(c_ctxt)
-     finally:
+@@ -195,6 +195,7 @@ def add_dict(elem, item):
+             typemap[dict] = add_dict
+ 
+         self._typemap = typemap
++        self._add_text = add_text
+ 
+     def __call__(self, tag, *children, **attrib):
+         typemap = self._typemap
+@@ -209,10 +210,26 @@ def __call__(self, tag, *children, **attrib):
+         if attrib:
+             typemap[dict](elem, attrib)
+ 
++        add_text = self._add_text
++        # Pending string children: None, a string or a list of strings.
++        # Consecutive strings are joined before adding them, adding them one by one
++        # would copy the whole text or tail each time.
++        text = None
+         for item in children:
+             if callable(item):
+                 item = item()
+             t = typemap.get(type(item))
++            if t is add_text:
++                if text is None:
++                    text = item
++                elif type(text) is list:
++                    text.append(item)
++                else:
++                    text = [text, item]
++                continue
++            if text is not None:
++                add_text(elem, text if type(text) is not list else ''.join(text))
++                text = None
+             if t is None:
+                 if ET.iselement(item):
+                     elem.append(item)
+@@ -229,6 +246,8 @@ def __call__(self, tag, *children, **attrib):
+             if v:
+                 typemap.get(type(v))(elem, v)
+ 
++        if text is not None:
++            add_text(elem, text if type(text) is not list else ''.join(text))
+         return elem
+ 
+     def __getattr__(self, tag):
 ```
 
-**File**: `src/lxml/tests/test_etree.py` (modified, +9/-0)
+**File**: `src/lxml/objectify.pyx` (modified, +20/-0)
 ```diff
-@@ -5902,6 +5902,15 @@ def test_pull_from_tree_builder(self):
-         root = parser.close()
-         self.assertEqual('root', root.tag)
+@@ -1425,8 +1425,25 @@ cdef class _ObjectifyElementMakerCaller:
+         pytype_name = None
+         has_children = False
+         has_string_value = False
++        # Pending string children: None, a string or a list of strings.
++        # Consecutive strings are joined before adding them, adding them one by one
++        # would copy the whole text or tail each time.
++        text = None
  
-+    def test_pull_from_tree_builder_comments_pis(self):
-+        parser = self.etree.XMLPullParser(
-+            ['comment', 'pi'], target=etree.TreeBuilder(insert_comments=True, insert_pis=True))
-+        events = parser.read_events()
+         for child in children:
++            if type(child) is str:
++                if text is None:
++                    text = child
++                elif type(text) is list:
++                    (<list> text).append(child)
++                else:
++                    text = [text, child]
++                has_string_value = True
++                continue
++            if text is not None:
++                _add_text(element, text if type(text) is not list else ''.join(text))
++                text = None
 +
-+        parser.feed('<root><!--c--><?p d?></root>')
-+        root = parser.close()
-+        self.assertEqual([('comment', root[0]), ('pi', root[1])], list(events))
+             if child is None:
+                 if len(children) == 1:
+                     cetree.setAttributeValue(
+@@ -1480,6 +1497,9 @@ cdef class _ObjectifyElementMakerCaller:
+                     child = str(child)
+                     _add_text(element, child)
+ 
++        if text is not None:
++            _add_text(element, text if type(text) is not list else ''.join(text))
 +
-     def test_pull_from_tree_builder_subclass(self):
-         class Target(etree.TreeBuilder):
-             def end(self, tag):
+         if self._annotate and not has_children:
+             if has_string_value:
+                 cetree.setAttributeValue(element, PYTYPE_ATTRIBUTE, "str")
+```
+
+**File**: `src/lxml/tests/test_builder.py` (modified, +13/-0)
+```diff
+@@ -32,6 +32,19 @@ def test_cdata(self):
+     def test_cdata_solo(self):
+         self.assertRaises(ValueError, E.b, 'Hello', etree.CDATA('World'))
+ 
++    def test_many_strings(self):
++        p = E.p(*['w%d ' % i for i in range(100)])
++        self.assertEqual(''.join('w%d ' % i for i in range(100)), p.text)
++
++    def test_strings_and_other_children(self):
++        class StringSubclass(str): pass
++        p = E.p('a', 'b', E.i('x'), 'c', StringSubclass('d'), lambda: 'e', 'f',
++                E.b(), 'g', 'h')
++        self.assertEqual(b'<p>ab<i>x</i>cdef<b/>gh</p>', etree.tostring(p))
++
++    def test_cdata_after_strings(self):
++        self.assertRaises(ValueError, E.b, 'Hello', 'World', etree.CDATA('!'))
++
+     def test_html_builder(self):
+         html = HE.html(
+             HE.head(HE.title("H-T-M-L!")),
+```
+
+**File**: `src/lxml/tests/test_objectify.py` (modified, +15/-0)
+```diff
+@@ -2604,6 +2604,21 @@ def test_efactory_value_concatenation(self):
+         root = E.root(E.val(1, "foo", 2.0, "bar ", True, None))
+         self.assertTrue(isinstance(root.val, objectify.StringElement))
+ 
++    def test_efactory_value_concatenation_text(self):
++        E = objectify.E
++        root = E.root(E.val(1, "foo", "bar", 2.0, "baz", True, "end"),
++                      "a", "b", E.x(), "c", "d")
++        self.assertEqual("1foobar2.0baztrueend", root.val.text)
++        self.assertEqual("str", root.val.get(objectify.PYTYPE_ATTRIBUTE))
++        self.assertEqual("ab", root.val.tail)
++        self.assertEqual("cd", root.x.tail)
++
++    def test_efactory_many_strings(self):
++        E = objectify.E
++        root = E.root(E.val(*['w%d ' % i for i in range(100)]))
++        self.assertEqual(''.join('w%d ' % i for i in range(100)), root.val.text)
++        self.assertEqual("str", root.val.get(objectify.PYTYPE_ATTRIBUTE))
++
+     def test_efactory_attrib(self):
+         E = objectify.E
+         root = E.root(foo="bar")
 ```
 
 ---
 
-### Incident Patch 2: `127caf92` (2026-11-28)
-**Commit Message**: Fix the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)
+### Incident Patch 2: `2c29828b` (2026-12-05)
+**Commit Message**: Build: Pass vcpkg an absolute downloads directory (GH-635)
 
-The fix for GHSA-59qx-3jjv-x996 in lxml 6.2.0 changed _handleSaxTargetPI() and
-_handleSaxTargetComment() to call context._pushEvent(), which does not exist: the method is
-pushEvent().  Collecting 'comment' or 'pi' events with a parser target therefore failed on the
-first comment or PI with an AttributeError, which the TreeBuilder target turned into an
-XMLSyntaxAssertionError("missing end tags").
+`build_libxml2xslt_via_vcpkg()` runs `vcpkg install
+--downloads-root=libs`. vcpkg resolves `libs` in the current directory
+and then changes into its root directory
+(https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg.cpp#L140-L144),
+but it passes the downloads directory on, as given, to the vcpkg
+processes that its build scripts start
+(https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/vcpkgcmdarguments.cpp#L712-L714),
+and these resolve `libs` in the vcpkg root. One of them is the `vcpkg
+fetch ninja` of vcpkg's compiler detection
+(https://github.com/microsoft/vcpkg/blob/ba33ef1a2fb3c6519e819cd767bb8fd1677f1323/scripts/cmake/vcpkg_find_acquire_program%28NINJA%29.cmake),
+so on the windows-2022 runners ninja-win.zip ends up in `C:\vcpkg\libs`,
+not in `libs`. The `cache_libs` job therefore never caches it, and every
+windows-2022 job downloads it again from GitHub: that is the download
+that #624 retries when it fails with HTTP 618. The vcpkg documentation
+says of `VCPKG_DOWNLOADS`, the environment variable for this directory:
+"It should always be set to an absolute path."
+(https://learn.microsoft.co
 
-
-Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGES.txt` (modified, +4/-0)
+**File**: `buildlibxml.py` (modified, +4/-1)
 ```diff
-@@ -53,6 +53,10 @@ Bugs fixed
+@@ -52,7 +52,10 @@ def build_libxml2xslt_via_vcpkg(download_dir, static_include_dirs, static_librar
  
- * LP#2165904: Content of PIs and comments set through their ``.text`` property was not validated.
- 
-+* Pull parsers with a parser target failed on comments and processing instructions
-+  when collecting ``comment`` or ``pi`` events since lxml 6.2.0.
-+  Patch by Pierre-Yves Le Borgne.
-+
- * A few out-of-memory cases now raise ``MemoryError`` with libxml2 2.13+.
- 
- * GH#535: ``element.classes.toggle()`` in ``lxml.html`` did not remove all occurrences
-```
-
-**File**: `src/lxml/saxparser.pxi` (modified, +2/-2)
-```diff
-@@ -789,7 +789,7 @@ cdef void _handleSaxTargetPI(void* ctxt, const_xmlChar* c_target,
-             funicodeOrNone(c_target),
-             funicodeOrEmpty(c_data))
-         if context._event_filter & PARSE_EVENT_FILTER_PI:
--            context._pushEvent('pi', pi)
-+            context.pushEvent('pi', pi)
-     except:
-         context._handleSaxException(c_ctxt)
-     finally:
-@@ -824,7 +824,7 @@ cdef void _handleSaxTargetComment(void* ctxt, const_xmlChar* c_data) noexcept wi
-     try:
-         comment = context._target._handleSaxComment(funicodeOrEmpty(c_data))
-         if context._event_filter & PARSE_EVENT_FILTER_COMMENT:
--            context._pushEvent('comment', comment)
-+            context.pushEvent('comment', comment)
-     except:
-         context._handleSaxException(c_ctxt)
-     finally:
-```
-
-**File**: `src/lxml/tests/test_etree.py` (modified, +9/-0)
-```diff
-@@ -6038,6 +6038,15 @@ def test_pull_from_tree_builder(self):
-         root = parser.close()
-         self.assertEqual('root', root.tag)
- 
-+    def test_pull_from_tree_builder_comments_pis(self):
-+        parser = self.etree.XMLPullParser(
-+            ['comment', 'pi'], target=etree.TreeBuilder(insert_comments=True, insert_pis=True))
-+        events = parser.read_events()
-+
-+        parser.feed('<root><!--c--><?p d?></root>')
-+        root = parser.close()
-+        self.assertEqual([('comment', root[0]), ('pi', root[1])], list(events))
-+
-     def test_pull_from_tree_builder_subclass(self):
-         class Target(etree.TreeBuilder):
-             def end(self, tag):
-```
-
----
-
-### Incident Patch 3: `8ace12e4` (2026-12-02)
-**Commit Message**: Build: Retry the vcpkg install of the Windows libraries when it fails (GH-624)
-
-vcpkg downloads cmake and ninja from GitHub releases in each Windows build.
-github.com redirects such a download to a signed link on
-release-assets.githubusercontent.com, which answers with the non-standard
-HTTP status 618 ("jwt:expired") when it gets a link that has already expired.
-vcpkg does not consider that status transient and gives up at once, which
-fails Windows CI jobs now and then. A new attempt gets a fresh link.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
-
-**File**: `buildlibxml.py` (modified, +13/-2)
-```diff
-@@ -56,8 +56,19 @@ def build_libxml2xslt_via_vcpkg(download_dir, static_include_dirs, static_librar
+     triplet = f'{vcpkg_arch}-windows-static-md'
+     install_root = Path('build/vcpkg_installed')
+-    command = ['vcpkg', 'install', f'--downloads-root={download_dir}', f'--triplet={triplet}', f'--x-install-root={install_root}']
++    # vcpkg hands the downloads directory on, as given, to the vcpkg processes that its build
++    # scripts start (e.g. to fetch ninja), and these run in the vcpkg root directory.
++    downloads_root = Path(download_dir).absolute()
++    command = ['vcpkg', 'install', f'--downloads-root={downloads_root}', f'--triplet={triplet}', f'--x-install-root={install_root}']
      if download_only:
          command += ["--only-downloads"]
  
--    import subprocess
--    subprocess.run(command, check=True)
-+    # vcpkg downloads its tools (cmake, ninja) from GitHub releases. GitHub sometimes answers
-+    # with the non-standard HTTP status 618 (expired temporary download link), which vcpkg does not
-+    # retry. A new attempt gets a fresh redirect link.
-+    for retry_after_seconds in (10, 30, 60, None):
-+        try:
-+            subprocess.run(command, check=True)
-+        except subprocess.CalledProcessError as exc:
-+            if retry_after_seconds is None:
-+                raise
-+            print(f"vcpkg failed with exit status {exc.returncode}, retrying in {retry_after_seconds} seconds…")
-+            time.sleep(retry_after_seconds)
-+        else:
-+            break
- 
-     installed_path = Path('build/vcpkg_installed') / triplet
-     include = installed_path / 'include'
 ```
 
-**File**: `tools/test_library_downloads.py` (modified, +36/-0)
+**File**: `tools/test_library_downloads.py` (modified, +5/-0)
 ```diff
-@@ -4,6 +4,7 @@
- """
- import hashlib
- import io
-+import subprocess
- import tempfile
- import unittest
- from email.message import Message
-@@ -78,5 +79,40 @@ def test_downloads_archive_again_if_its_checksum_does_not_match(self):
-         self.assertEqual(archive.read_bytes(), b'downloaded archive')
+@@ -113,6 +113,11 @@ def test_does_not_wait_when_the_install_works(self):
+         self.assertEqual(run.call_count, 1)
+         self.assertEqual(self.sleeps, [])
  
++    def test_passes_an_absolute_downloads_directory(self):
++        # Nested vcpkg processes would resolve a relative path in the vcpkg root directory.
++        command = self.install(None).call_args.args[0]
++        self.assertIn(f'--downloads-root={Path("libs").absolute()}', command)
++
  
-+class VcpkgInstallTest(unittest.TestCase):
-+    def setUp(self):
-+        self.addCleanup(patch.stopall)
-+        patch('shutil.which', return_value='vcpkg').start()
-+        self.sleeps = []
-+        patch('buildlibxml.time.sleep', side_effect=self.sleeps.append).start()
-+
-+    def install(self, *outcomes):
-+        """Run the vcpkg install with the given outcomes (None or a failing exit status) in order."""
-+        results = [
-+            None if outcome is None else subprocess.CalledProcessError(outcome, 'vcpkg')
-+            for outcome in outcomes
-+        ]
-+        run = patch('buildlibxml.subprocess.run', side_effect=results).start()
-+        buildlibxml.build_libxml2xslt_via_vcpkg('libs', [], [], arch='win64')
-+        return run
-+
-+    def test_retries_an_install_that_failed_to_download_a_tool(self):
-+        run = self.install(1, 1, None)
-+        self.assertEqual(run.call_count, 3)
-+        self.assertEqual(len(self.sleeps), 2)
-+
-+    def test_raises_the_error_when_all_attempts_failed(self):
-+        results = [subprocess.CalledProcessError(1, 'vcpkg')] * 4
-+        run = patch('buildlibxml.subprocess.run', side_effect=results).start()
-+        with self.assertRaises(subprocess.CalledProcessError):
-+            buildlibxml.build_libxml2xslt_via_vcpkg('libs', [], [], arch='win64')
-+        self.assertEqual(run.call_count, 4)
-+
-+    def test_does_not_wait_when_the_install_works(self):
-+        run = self.install(None)
-+        self.assertEqual(run.call_count, 1)
-+        self.assertEqual(self.sleeps, [])
-+
-+
  if __name__ == '__main__':
      unittest.main()
 ```
 
+---
+
+### Incident Patch 3: `7f25557e` (2026-12-03)
+**Commit Message**: Build: bump softprops/action-gh-release (GH-632)
+
+Bumps the github-actions group with 1 update: [softprops/action-gh-release](https://github.com/softprops/action-gh-release).
+
+
+Updates `softprops/action-gh-release` from 3.0.4 to 3.0.5
+- [Release notes](https://github.com/softprops/action-gh-release/releases)
+- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
+
+---
+updated-dependencies:
+- dependency-name: softprops/action-gh-release
+  dependency-version: 3.0.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: github-actions
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/wheels.yml` (modified, +1/-1)
+```diff
+@@ -327,7 +327,7 @@ jobs:
+           exit ${RESULT_CODE}
+ 
+       - name: Release
+-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+         if: github.ref_type == 'tag'
+         with:
+           files: |
+```
+
 #### Recent Merged Pull Requests:
+- **PR #635** (2026-12-05): Build: Pass vcpkg an absolute downloads directory (@pylaterreur)
+- **PR #634** (2026-12-04): Fix the dead webbrowser, Mercurial and hg-git links in the docs (@JuanFKurucz)
+- **PR #632** (2026-12-03): Build: bump softprops/action-gh-release from 3.0.4 to 3.0.5 in the github-actions group (@dependabot[bot])
+- **PR #627** (2026-12-05): Build: Use local Windows library archives without looking up the latest release first (@pylaterreur)
+- **PR #626** (2026-12-05): Tests: Remove the Windows library download tests again (@pylaterreur)
 - **PR #625** (2026-12-02): Tests: Fix the two PyPy test failures and stop writing test.xml into the current directory (@pylaterreur)
-- **PR #624** (2026-12-02): Build: Retry the vcpkg install of the Windows libraries when it fails (@pylaterreur)
-- **PR #621** (closed): Bug in 6.2.1: missing wheels in pip (@hlohaus)
-- **PR #620** (2026-11-28): Fix the 'comment' and 'pi' events of pull parsers with a parser target (@pylaterreur)
-- **PR #619** (2026-11-29): GHSA-59qx-3jjv-x996: Also postpone parse events with libxml2 < 2.13, with resolve_entities=False and after parse errors (@pylaterreur)
-- **PR #618** (2026-11-28): Fix the Cython tutorial link in the FAQ (@JuanFKurucz)
 
 ---
 
@@ -2417,34 +2435,21 @@ Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)
+## X. Avoid quadratic text building in the ElementMaker factories (GH-584)
 
 **RULE**:
-When implementing operations in `CHANGES.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/lxml/builder.pxd`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f2d5e3de`: the 'comment' and 'pi' events of pull parsers with a parser target (GH-620). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb0210e0`: Avoid quadratic text building in the ElementMaker factories (GH-584). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.txt`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lxml/builder.pxd`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-6.2.1 (2026-11-29)
-==================
-
-Bugs fixed
-----------
-
-* Pull parsers with a parser target failed on comments and processing instructions
-  when collecting ``comment`` or ``pi`` events since lxml 6.2.0.
-  Patch by Pierre-Yves Le Borgne.
-
-Other changes
--------------
-
-
+    cdef object _add_text
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2454,7 +2459,7 @@ Other changes
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f2d5e3de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb0210e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

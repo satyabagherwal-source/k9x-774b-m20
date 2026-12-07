@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "5fdd2055",
+    "sourceVersion": "d4b2dceb",
     "license": "NOASSERTION",
-    "contentHash": "e4f8a1d1cd507af39351f742e6b6a3d3590125d5342edcda7b3f0938af0410da",
-    "lastHarvestedAt": "2026-11-29T18:55:36.224Z",
+    "contentHash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
+    "lastHarvestedAt": "2026-12-07T07:01:49.731Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {
@@ -9313,10 +9313,10 @@
     "repository": "lxml/lxml",
     "platform": "github",
     "sourceUrl": "https://github.com/lxml/lxml",
-    "sourceVersion": "b0e0b563",
+    "sourceVersion": "eb0210e0",
     "license": "BSD-3-Clause",
-    "contentHash": "887d953976c4ac9300ab015390aaaa0bfcc8ba25c821ff533a7485ad280124ef",
-    "lastHarvestedAt": "2026-12-03T02:18:38.029Z",
+    "contentHash": "ac9024a0a564d1a2392b3e7ae340b0cc42ac759763c03211d08c47dfb49d1228",
+    "lastHarvestedAt": "2026-12-07T07:01:46.352Z",
     "learningId": "learn-github-lxml-lxml"
   },
   "mazzzystar-queryable": {
