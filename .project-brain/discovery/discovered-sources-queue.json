@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T00:45:51.236Z",
+  "updated_at": "2026-12-07T01:01:18.275Z",
   "stats": {
-    "total_discovered": 15139,
-    "approved_pending_harvest": 14390,
+    "total_discovered": 15141,
+    "approved_pending_harvest": 14391,
     "harvested_count": 0,
-    "rejected_count": 749,
+    "rejected_count": 750,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14384,
+      "COMMUNITY_AND_EXPERT": 14386,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -327845,6 +327845,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
         "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-3F827B380293": {
+      "id": "SRC-3F827B380293",
+      "url": "https://github.com/nezhahq/nezha/blob/v2.6.0/docs/security-upgrade.md",
+      "title": "https://github.com/nezhahq/nezha/blob/v2.6.0/docs/security-upgrade.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T01:01:18.116Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-62032A9C5BCC": {
+      "id": "SRC-62032A9C5BCC",
+      "url": "http://198.51.100.7/stub-path?token=",
+      "title": "http://198.51.100.7/stub-path?token=",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T01:01:18.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
       }
     }
   }

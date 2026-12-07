@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T16:49:08.958Z",
+  "timestamp": "2026-12-07T01:01:18.515Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nezhahq-nezha-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nezhahq-nezha-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T16:49:08.958Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T01:01:18.515Z`  
 > **Learning ID**: `LEARN-EVO-nezhahq-nezha-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source**: github ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
-> **Source Version**: `d76ebf0c`  
+> **Source Version**: `7f68973a`  
 > **License**: WTFPL  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T16:48:56.543Z  
+> **Timestamp**: 2026-12-07T01:01:09.132Z  
 > **Learning ID**: `learn-github-nezhahq-nezha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T16:48:56.536Z  
+> **Harvest Timestamp**: 2026-12-07T01:01:08.954Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10452 stars
+- **Stars / Engagement**: 10453 stars
 
 ---
 
@@ -628,6 +628,138 @@ func matchMCPReceiptPairs(events []MCPReceiptEvent, cursor MCPReceiptCursor, exp
 
 ```
 
+### Core Architecture Module: `model/agent_task_queue_config.go`
+```
+package model
+
+import (
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+)
+
+// Per-connection capacities of the agent task queues. A whole dispatch wave of
+// monitoring probes that cover one agent is queued at once, so the probe queue
+// must hold every probe that fires in the same second.
+const (
+	DefaultAgentProbeQueueCapacity = 256
+	MinAgentProbeQueueCapacity     = 16
+	MaxAgentProbeQueueCapacity     = 4096
+
+	DefaultAgentCommandQueueCapacity = 32
+	MinAgentCommandQueueCapacity     = 4
+	MaxAgentCommandQueueCapacity     = 1024
+)
+
+const (
+	agentProbeQueueCapacityKey   = "agent_task_queue.probe_capacity"
+	agentProbeQueueCapacityEnv   = "NZ_AGENTTASKQUEUE_PROBECAPACITY"
+	agentCommandQueueCapacityKey = "agent_task_queue.command_capacity"
+	agentCommandQueueCapacityEnv = "NZ_AGENTTASKQUEUE_COMMANDCAPACITY"
+)
+
+// AgentTaskQueueConf sizes the bounded queues that hold tasks waiting to be
+// sent to each connected agent. 0 (or unset) selects the default; any other
+// value outside the allowed range makes the dashboard refuse to start.
+// Changes take effect after a restart.
+type AgentTaskQueueConf struct {
+	ProbeCapacity   int `koanf:"probe_capacity" json:"probe_capacity,omitempty"`
+	CommandCapacity int `koanf:"command_capacity" json:"command_capacity,omitempty"`
+}
+
+// Validate rejects capacities outside their ranges, naming the setting, its
+// environment variable and the allowed range.
+func (c AgentTaskQueueConf) Validate() error {
+	if err := validateAgentTaskQueueCapacity(c.ProbeCapacity, agentProbeQueueCapacityKey, agentProbeQueueCapacityEnv,
+		MinAgentProbeQueueCapacity, MaxAgentProbeQueueCapacity, DefaultAgentProbeQueueCapacity); err != nil {
+		return err
+	}
+	return validateAgentTaskQueueCapacity(c.CommandCapacity, agentCommandQueueCapacityKey, agentCommandQueueCapacityEnv,
+		MinAgentCommandQueueCapacity, MaxAgentCommandQueueCapacity, DefaultAgentCommandQueueCapacity)
+}
+
+// Capacities returns the effective probe and command queue capacities.
+func (c AgentTaskQueueConf) Capacities() (probe, command int) {
+	probe, command = c.ProbeCapacity, c.CommandCapacity
+	if probe == 0 {
+		probe = DefaultAgentProbeQueueCapacity
+	}
+	if command == 0 {
+		command = DefaultAgentCommandQueueCapacity
+	}
+	return probe, command
+}
+
+func validateAgentTaskQueueCapacity(value int, key, env string, minValue, maxValue, defaultValue int) error {
+	if value == 0 || (value >= minValue && value <= maxValue) {
+		return nil
+	}
+	return fmt.Errorf("invalid %s (env %s): %d is out of range; allowed values are %d-%d, or 0/unset for the default %d",
+		key, env, value, minValue, maxValue, defaultValue)
+}
+
+type agentTaskQueueCapacitySetting struct {
+	name, key, env               string
+	minValue, maxValue, defValue int
+}
+
+var agentTaskQueueCapacitySettings = []agentTaskQueueCapacitySetting{
+	{"probecapacity", agentProbeQueueCapacityKey, agentProbeQueueCapacityEnv, MinAgentProbeQueueCapacity, MaxAgentProbeQueueCapacity, DefaultAgentProbeQueueCapacity},
+	{"commandcapacity", agentCommandQueueCapacityKey, agentCommandQueueCapacityEnv, MinAgentCommandQueueCapacity, MaxAgentCommandQueueCapacity, DefaultAgentCommandQueueCapacity},
+}
+
+// configKeyName folds the spellings Config.Read accepts for one key: YAML
+// uses snake_case, environment variables drop the underscores.
+func configKeyName(key string) string {
+	return strings.ToLower(strings.ReplaceAll(key, "_", ""))
+}
+
+// validateAgentTaskQueueRaw checks the capacities as loaded from config.yaml
+// and the environment, before the weakly typed decoding into int would
+// silently truncate a fraction (4096.5 to 4096, 0.5 to the default).
+func validateAgentTaskQueueRaw(raw map[string]any) error {
+	for key, section := range raw {
+		if configKeyName(key) != "agenttaskqueue" || section == nil {
+			continue
+		}
+		fields, ok := section.(map[string]any)
+		if !ok {
+			return fmt.Errorf("invalid agent_task_queue: expected a mapping with probe_capacity and command_capacity, got %v", section)
+		}
+		for field, value := range fields {
+			for _, setting := range agentTaskQueueCapacitySettings {
+				if configKeyName(field) != setting.name || value == nil {
+					continue
+				}
+				if !isWholeNumber(value) {
+					return fmt.Errorf("invalid %s (env %s): %v is not an integer; allowed values are %d-%d, or 0/unset for the default %d",
+						setting.key, setting.env, value, setting.minValue, setting.maxValue, setting.defValue)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func isWholeNumber(value any) bool {
+	switch v := value.(type) {
+	case int, int8, int16, int32, int64, uint, uint8, uint16, uint32, uint64:
+		return true
+	case float64:
+		return v == math.Trunc(v) && math.Abs(v) <= math.MaxInt32
+	case float32:
+		return float64(v) == math.Trunc(float64(v)) && math.Abs(float64(v)) <= math.MaxInt32
+	case string:
+		_, err := strconv.Atoi(strings.TrimSpace(v))
+		return err == nil
+	default:
+		return false
+	}
+}
+
+```
+
 ### Core Architecture Module: `pkg/ddns/webhook/webhook.go`
 ```
 package webhook
@@ -672,6 +804,10 @@ var requestTypes = map[uint8]string{
 
 var errInvalidURL = errors.New("invalid webhook URL")
 
+// newRestrictedHTTPClient is swapped out by tests only, to reach a local test
+// server that the restricted client refuses on purpose.
+var newRestrictedHTTPClient = utils.NewRestrictedHTTPClient
+
 // Internal use
 type Provider struct {
 	ipAddr     string
@@ -706,6 +842,13 @@ func (provider *Provider) SetRecords(ctx context.Context, zone string,
 			}
 			_, _ = io.Copy(io.Discard, resp.Body)
 			resp.Body.Close()
+			// A response alone does not mean the record was updated: report
+			// anything but 2xx as a failure so that it is retried and logged.
+			// Redirects are not followed, so 3xx fails as well. Only the code
+			// is reported; the status text and body are written by the peer.
+			if resp.StatusCode < 200 || resp.StatusCode > 299 {
+				return nil, fmt.Errorf("failed to update a domain: %s. Cause by: unexpected HTTP status code %d", provider.domain, resp.StatusCode)
+			}
 		default:
 			return nil, fmt.Errorf("unsupported record type: %T", rec)
 		}
@@ -738,7 +881,7 @@ func (provider *Provider) prepareRequest(ctx context.Context) (*http.Request, *h
 	}
 	// Single SSRF check + dial pin; the returned client must be used by callers
 	// so the dialer's pinned IP and the validated URL stay in sync.
-	client, err := utils.NewRestrictedHTTPClient(u.String(), false)
+	client, err := newRestrictedHTTPClient(u.String(), false)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -952,42 +1095,14 @@ func RestrictFileToOwner(path string) error {
 
 ```
 
-### Core Architecture Module: `pkg/utils/gin_writer_wrapper.go`
-```
-package utils
-
-import "github.com/gin-gonic/gin"
-
-type GinCustomWriter struct {
-	gin.ResponseWriter
-
-	customCode int
-}
-
-func NewGinCustomWriter(c *gin.Context, code int) *GinCustomWriter {
-	return &GinCustomWriter{
-		ResponseWriter: c.Writer,
-		customCode:     code,
-	}
-}
-
-func (w *GinCustomWriter) WriteHeader(code int) {
-	w.ResponseWriter.WriteHeader(w.customCode)
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1259** (2026-12-05): **feat(database): automatic SQLite service history cleanup, chart indexes and downsampling, incremental vacuum / SQLite 服务监控历史自动清理、图表索引与降采样、按需增量回收空间**
-  *Symptoms*: 关联 PR：管理后台 nezhahq/admin-frontend#231，文档 nezhahq/nezhahq.github.io#181。  本 PR 基于最新的 `master`（#1257 合并之后），共 20 个提交，见下文“提交与阅读顺序”。  ## 改动内容  本 PR 改进 SQLite 模式（未启用 TSDB）下服务监控历史的存储与维护，包含五部分：  ### 1. 按需增量回收空间，不再每周整库 VACUUM - 整库 `VACUUM` 在整个执行期间持有 SQLite 排他锁，大库上会让请求卡住数秒、会话看起来像被登出、Agent 上报丢失。每周定期维护与 `POST /maintenance` 改为同一套策略：空闲页很少（低于 10% 且低于 64 MiB）时不处理；增量 `auto_vacuum` 模式的库用 `PRAGMA incremental_vacuum` 分小批归还空闲页，批次之间其他请求照常执行；其他库只在预计 3 秒内完成、且磁盘空间足够时才在线整库 `VACUUM`，否则跳过并记录日志，由 `GET /database/usage` 返回 `vacuum_recommended` 建议管理员在重启时压缩。 - 这套策略取代了 #1257 合并时加入的每周 `VACUUM` 保护：磁盘空间检查保留；“预计锁库过久时跳过”从只对每周维护生效，改为对每周维护和 `POST /maintenance` 都生效。手动维护不再执行超过 3 秒的整库 `VACUUM`，较长的压缩改由数据库页的“重启时压缩”完成。 - 新建的数据库默认使用增量模式；历史清理与新接口的压缩会把已有数据库转为增量模式，因此每个库最多还需要一次整库 `VACUUM`。 - 新增 `POST /database/compact`：只压缩（现场或重启时），不删除任何记录，与历史清理共用维护互斥锁；`GET /database/usage` 返回 `compact_available: true` 供客户端判断。选择重启时压缩时，已知磁盘空间不足会直接报错，不会白白重启一次。 - 会话的 `last_used_at` 至多每分钟写一次，减少每个请求对写锁的争用；吊销、过期与 `token_version` 仍在每次请求时检查。  ### 2. 图表查询索引 - 新增 `(service_id, created_at)`、`(server_id, created_at)` 索引，7 天/30 天服务图表按索引范围查找（`SEARCH ... USING INDEX`），只读取该服务或服务器在时段内的行，不再扫描整张表。按时间桶分组时，SQLite 仍要用一个临时 B-tree（`USE TEMP B-TREE FOR GROUP BY`），因为分桶键是计算出来的，索引给不出它的顺序。删除原四列复合索引 `idx_server_id_created_at_service_id_avg_delay`。 - 单列 `created_at` 索引保留，用于清理和估算时按时间范围查询（#1257 因为四列索引以 `created_at` 开头而删掉了它；本 PR 改为删掉四列索引，保留单列索引）。  ### 3. 图表在 SQL 端降采样 - 未启用 TSDB 时，服务图表在 SQL 中按 TSDB 对应时段的粒度（`QueryPeriod.DownsampleInterval`）分桶，每个桶、每台服务器（或每个服务）返回一个平均点，不再把时段内所有行读入内存
-
-- **Issue #1258** (2026-12-05): **test(agentcompat): settle transient terminal FD spikes in stress resource sampling / 压测资源采样确认末样本瞬时 FD 抖动，避免误报资源漂移**
-  *Symptoms*: ## 问题 `TestStressPRFullEightAgentExactlyOnce` 偶发报 `stress process resource count drifted`：面板在基线窗口和结束窗口的前 4 个样本 FD 数一致，只有结束窗口最后一个样本多出 1 个 FD，重跑即通过。  ## 根因 压测期间面板有周期性的后台 SQLite 写入（在线 agent 上报触发的 `online_sessions.last_active_at` 更新，以及每 30 秒一次的 `SweepOnlineSessions`）。SQLite 回滚日志模式下，每个写事务都会短暂打开 `-journal` 文件，带来瞬时 +1 FD。`EvaluateStressResource` 用每个窗口的最后一个样本比较 FD 等计数，这个瞬时句柄恰好落在结束窗口最后一个样本上时就会误报漂移。采样前排空 journal 无法避免采样窗口中途发生的后台写入。  ## 改动 - `stress_resource.go`：新增确认采样。先按原约定采集 5 个样本；只有最后一个样本的非标准 FD 数高于窗口内前面样本的最小值时，才按原采样间隔向后滑动复采，最多 4 次，窗口始终是 5 个连续的原始样本。瞬时句柄关闭后计数回落，复采即停止；持续增长、后出现的持久泄漏和稳态泄漏在复采期间不会回落，仍报 `ErrStressResourceDrift`。 - 复采时在窗口级字段 `PeakRSSBytes` 记录所有已观测样本的 RSS 峰值，并纳入 RSS 预算判断，不会因移出早期样本而漏报 `ErrStressRSSLimit`；单条样本的 `rss_bytes` 保持原始观测值。 - `EvaluateStressResource` 的判定规则没有放宽。 - `stress_real_e2e_test.go`：面板和 agent 的资源采样改用确认采样。 - `stress_resource_test.go`：新增单元测试，覆盖最后一个样本瞬时 +1 FD 回落不误报、连续瞬时抖动回落不误报、持续增长仍报错、后出现的持久泄漏仍报错、稳态泄漏不触发复采，以及复采后基线窗口和结束窗口的 RSS 峰值保留、样本原值不变。  ## 已知限制 如果某次非泄漏的瞬时 FD 持续超过 4 个采样间隔仍未回落，仍会报漂移。这是有意保守的取舍，避免掩盖真实的 FD 泄漏。  ## 阅读顺序 1. `integration/agentcompat/internal/process/sampler.go` 2. `integration/agentcompat/internal/scenario/stress_resource.go` 3. `integration/agentcompat/internal/scenario/stress_real_e2e_test.go` 4. `integration/agentcompat/internal/scenario/stress_resource_test.go`  只修改 `integration/agentcompat` 下的测试代码，不影响面板代码和构建产物。  ---  ## Problem `TestStressPRFullEightAgentExactlyOnce` occasionally fails with `stress process resource count drifted`: the dashboard's FD c
+- **Issue #1250** (2026-12-06): **Dashboard v2.6.1：71 项 TCP Ping 每 30 秒派发时反复出现 agent task queue is full（v2.7.0 源码仍保留该路径）**
+  *Symptoms*: ### 运行环境  Debian GNU/Linux 12，Linux 6.16.4-x64v2-xanmod1，amd64，2 vCPU，约 6 GiB RAM，Docker CE 28.5.0，使用官方 GHCR amd64 镜像。  ### Nezha 版本  Dashboard v2.6.1 实测触发，由 v2.2.10 升级。已回滚到 v2.2.10。v2.7.0 核查官方源码仍存在问题。  ### 描述问题  <details>  从 v2.2.10 升级到 v2.6.1 后，Dashboard 能正常登录，实时节点数据和历史页面也能打开，但正常的 TCP Ping 任务反复在入队阶段被拒绝>。  2026 年 11 月 1 日 01:59:28 至 02:03:28（UTC+8），Dashboard 日志记录了 **6,518 次** `agent task queue is full`，涉及 **18 个不 同节点 ID**。报错每隔 30 秒集中出现一波，共 9 波，每波 486 至 805 条。该计数指派发时的入队拒绝次数。  ```text 2026/11/01 01:59:28 NEZHA>> DispatchTask send error (server=<id>): agent task queue is full 2026/11/01 02:03:28 NEZHA>> DispatchTask send error (server=<id>): agent task queue is full ```  预期是在线且处于监控覆盖范围内的 Agent 能持续收到配置的周期性检查。单个 Agent 连接阻塞时，其他节点应继续运行。实际情况是，多条 连接在正常监控周期内反复报队列满。我们回滚到 v2.2.10 后，抽查的 3 项 TCP Ping 曲线恢复了新采样点。  </details>   ### 复现步骤  <details>  以下是生产上观察到问题的步骤，尚未缩减成最小复现。  1. 在 Dashboard v2.2.10 上配置 71 项 TCP Ping，全部设为 30 秒。让约 18 台 Agent 在线，按照下方配置覆盖节点。 2. 使用相同的监控配置和 Agent，将 Dashboard 切换到官方 v2.6.1 镜像。 3. 等节点恢复实时上报，观察 Dashboard 日志至少 4 分钟。检查 `DispatchTask send error` 是否每 30 秒成批出现，同时核对 TCP Ping 曲线是否持续出点。单看首页和实时数据可能看不出问题。  </details>   ### 配置信息  <details>  | 项目 | 问题发生时的配置 | | --- | --- | | 登记节点 | 33 台，18 在线、15 离线 | | 服务监控 | 71 项，全部为 TCP Ping，间隔均为 30 秒 | | 覆盖范围 | 69 项采用全量覆盖加排除规则，2 项只覆盖指定节点 | | 通知 | 服务监控未绑定通知组，这是原有配置 | | 升级期间的变更 | 只切换 Dashboard 镜像，保留原监控配置、Agent 和反代 |  </details>   ### 附加信息  <details>  官方 v2.6.0 的[安全升级说明](https://github.com/nezhahq/nezha/blob/v2.6.0/docs/security-upgrade.md#L24-L30
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1004,204 +1119,897 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3198ed54` (2026-12-05)
-**Commit Message**: security: resource ID routes told members which foreign IDs exist
+### Incident Patch 1: `166a1701` (2026-12-06)
+**Commit Message**: security: server-limited tokens' cover-all tasks reached servers added later
 
-Update routes for crons (including the manual run), services,
-notifications, alert rules, server groups, notification groups, DDNS and
-NAT profiles, and the notification group named on a new cron or service,
-looked the ID up before checking ownership, so an unknown ID answered
-"does not exist" and another user's "permission denied". Unknown trigger
-tasks on a service or alert rule were dropped and saved while another
-user's were refused. MCP tools taking a server_id answered "agent
-offline" for an unknown server. Members now get "permission denied" for
-unknown and foreign IDs alike; administrators keep the precise errors.
-Trigger tasks a record already stored stay accepted, since deleting a cron
-leaves its ID behind.
+A server-limited API token could store a cover-all cron, service monitor
+or alert rule whose deny-list excluded every out-of-whitelist server that
+existed at write time. The scheduler has no token context, so a server
+enrolled later also ran the command. Such writes are now stored as an
+explicit list of the servers the token reaches at write time. Dashboard
+sessions and unscoped tokens keep dynamic cover-all.
 
-Reported by @adityasunny06help-coder (GHSA-xv92-r6x5-v8w5,
-GHSA-r3hh-m973-rcrj).
+Reported by @draarivpatel-ui (GHSA-53gj-x4j5-53vc).
 
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/alertrule.go` (modified, +13/-1)
+**File**: `cmd/dashboard/controller/alertrule.go` (modified, +2/-0)
 ```diff
-@@ -65,6 +65,11 @@ func createAlertRule(c *gin.Context) (uint64, error) {
- 	r.TriggerMode = arf.TriggerMode
- 	r.Enable = &enable
- 
-+	// Before normalization, which drops unknown task IDs and so let them
-+	// through while another user's were refused.
-+	if err := checkTriggerTaskReferences(c, nil, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-+		return 0, err
-+	}
- 	if err := validateRule(c, &r); err != nil {
- 		return 0, err
+@@ -244,6 +244,8 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
+ 	} else {
+ 		return singleton.Localizer.ErrorT("need to configure at least a single rule")
  	}
-@@ -103,12 +108,14 @@ func updateAlertRule(c *gin.Context) (any, error) {
++	// 受限 PAT 的 CoverAll 必须固化为写入时可达的服务器（GHSA-53gj-x4j5-53vc）。
++	pinAlertRuleCoverAllForLimitedPAT(c, r)
  
- 	var r model.AlertRule
- 	if err := singleton.DB.First(&r, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("alert id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("alert id %d does not exist", id))
- 	}
- 
- 	if !r.HasPermission(c) {
- 		return nil, singleton.Localizer.ErrorT("permission denied")
- 	}
-+	// Trigger tasks deleted since they were stored stay accepted.
-+	storedTriggerTasks := slices.Concat(r.FailTriggerTasks, r.RecoverTriggerTasks)
- 
- 	r.Name = arf.Name
- 	r.Rules = arf.Rules
-@@ -119,6 +126,11 @@ func updateAlertRule(c *gin.Context) (any, error) {
- 	r.TriggerMode = arf.TriggerMode
- 	r.Enable = &enable
- 
-+	// Before normalization, which drops unknown task IDs and so let them
-+	// through while another user's were refused.
-+	if err := checkTriggerTaskReferences(c, storedTriggerTasks, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-+		return 0, err
-+	}
- 	if err := validateRule(c, &r); err != nil {
- 		return 0, err
- 	}
+ 	if !singleton.CronShared.CheckPermission(c, slices.Values(r.FailTriggerTasks)) {
+ 		return singleton.Localizer.ErrorT("permission denied")
 ```
 
-**File**: `cmd/dashboard/controller/cron.go` (modified, +2/-2)
+**File**: `cmd/dashboard/controller/cover_all_limited_pat_pinning_test.go` (added, +193/-0)
 ```diff
-@@ -158,7 +158,7 @@ func updateCron(c *gin.Context) (any, error) {
- 
- 	var cr model.Cron
- 	if err := singleton.DB.First(&cr, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("task id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("task id %d does not exist", id))
- 	}
- 
- 	if !cr.HasPermission(c) {
-@@ -236,7 +236,7 @@ func manualTriggerCron(c *gin.Context) (any, error) {
- 
- 	cr, ok := singleton.CronShared.Get(id)
- 	if !ok {
--		return nil, singleton.Localizer.ErrorT("task id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("task id %d does not exist", id))
- 	}
- 
- 	if !cr.HasPermission(c) {
-```
-
-**File**: `cmd/dashboard/controller/ddns.go` (modified, +1/-1)
-```diff
-@@ -137,7 +137,7 @@ func updateDDNS(c *gin.Context) (any, error) {
- 
- 	var p model.DDNSProfile
- 	if err = singleton.DB.First(&p, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("profile id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("profile id %d does not exist", id))
- 	}
- 
- 	if !p.HasPermission(c) {
-```
-
-**File**: `cmd/dashboard/controller/mcp.go` (modified, +6/-0)
-```diff
-@@ -597,6 +597,12 @@ func requireServerAccess(c *gin.Context, serverID uint64) (*model.Server, error)
- 	}
- 	server, _ := singleton.ServerShared.Get(serverID)
- 	if server == nil {
-+		// Members get the answer they get for another user's server: "agent
-+		// offline" for an unknown ID told them which server IDs exist
-+		// (GHSA-r3hh-m973-rcrj). Administrators see every server.
-+		if !callerIsAdmin(c) {
-+			return nil, errMCPPermDenied
-+		}
- 		return nil, errMCPServerOffline
- 	}
- 	if !server.HasPermission(c) || (!callerIsAdmin(c) && singleton.ServerControlTransitioning(serverID)) {
-```
-
-**File**: `cmd/dashboard/controller/mcp_server_id_oracle_test.go` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,193 @@
 +package controller
 +
 +import (
-+	"errors"
-+	"path/filepath"
++	"bytes"
++	"context"
++	"encoding/json"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/nezhahq/nezha/model"
++	pb "github.com/nezhahq/nezha/proto"
++	"github.com/nezhahq/nezha/service/singleton"
++)
++
++// GHSA-53gj-x4j5-53vc: a server-limited PAT could store a *CoverAll resource
++// whose deny-list covered every out-of-whitelist server that existed at write
++// time. The runtime has no PAT context, so servers added later were covered
++// too. These tests pin that such writes are frozen to the servers the PAT can
++// reach at write time.
++
++type cronTaskCaptureStream struct {
++	pb.NezhaService_RequestTaskServer
++	sent chan *pb.Task
++}
++
++func (s *cronTaskCaptureStream) Context() context.Context { return context.Background() }
++func (s *cronTaskCaptureStream) Send(task *pb.Task) error {
++	select {
++	case s.sent <- task:
++	default:
++	}
++	return nil
++}
++
++func newLimitedCronPAT(id uint64) *model.APIToken {
++	tok := &model.APIToken{ID: id, UserID: 100}
++	tok.SetScopes([]string{model.ScopeCronWrite, model.ScopeCronExec})
++	tok.SetServerIDs([]uint64{1})
++	return tok
++}
++
++func postJSONExpectSuccess(t *testing.T, r http.Handler, method, path string, form any) {
++	t.Helper()
++	body, err := json.Marshal(form)
++	require.NoError(t, err)
++	w := httptest.NewRecorder()
++	req := httptest.NewRequest(method, path, bytes.NewReader(body))
++	req.Header.Set("Content-Type", "application/json")
++	r.ServeHTTP(w, req)
++	success, errMsg := decodeCommonResponseError(t, w.Body.Bytes())
++	require.True(t, success, "request must be accepted: %s", errMsg)
++}
++
++func attachCaptureStream(t *testing.T, id uint64) *cronTaskCaptureStream {
++	t.Helper()
++	s, ok := singleton.ServerShared.Get(id)
++	require.True(t, ok)
++	stream := &cronTaskCaptureStream{sent: make(chan *pb.Task, 1)}
++	s.SetTaskStream(stream)
++	return stream
++}
++
++func enrolOwnerServerAfterWrite(id uint64) *cronTaskCaptureStream {
++	later := &model.Server{}
++	later.ID = id
++	later.SetUserID(100)
++	stream := &cronTaskCaptureStream{sent: make(chan *pb.Task, 1)}
++	later.SetTaskStream(stream)
++	singleton.ServerShared.InsertForTest(later)
++	return stream
++}
++
++func assertCronFanout(t *testing.T, stored *model.Cron, wantOnWhitelisted bool, outside *cronTaskCaptureStream, inside *cronTaskCaptureStream) {
++	t.Helper()
++	singleton.CronTrigger(stored)()
++	select {
++	case task := <-inside.sent:
++		assert.Equal(t, stored.Command, task.GetData())
++	case <-time.After(time.Second):
++		if wantOnWhitelisted {
++			t.Fatal("whitelisted server 1 must still receive the task")
++		}
++	}
++	select {
++	case task := <-outside.sent:
++		t.Fatalf("server 3 enrolled after the write, outside the PAT whitelist, received type=%d data=%q", task.GetType(), task.GetData())
++	case <-time.After(300 * time.Millisecond):
++	}
++}
++
++func TestCreateCron_LimitedPATCoverAllDoesNotReachPostWriteServers(t *testing.T) {
++	setupCoverPATFixture(t)
++	r := coverPATRouter(t, newLimitedCronPAT(410), commonHandler(createCron))
++
++	postJSONExpectSuccess(t, r, http.MethodPost, "/api/v1/cron", model.CronForm{
++		TaskType: model.CronTypeCronTask, Name: "limited", Scheduler: "@every 1m",
++		Command: "echo must-stay-on-server-1", Servers: []uint64{2}, Cover: model.CronCoverAll,
++	})
++
++	var stored model.Cron
++	require.NoError(t, singleton.DB.First(&stored).Error)
++	assert.Equal(t, uint8(model.CronCoverIgnoreAll), stored.Cover)
++	assert.Equal(t, []uint64{1}, stored.Servers)
++
++	inside := attachCaptureStream(t, 1)
++	outside := enrolOwnerServerAfterWrite(3)
++	assertCronFanout(t, &stored, true, outside, inside)
++}
++
++func TestUpdateCron_LimitedPATCoverAllDoesNotReachPostWriteServers(t *testing.T) {
++	setupCoverPATFixture(t)
++	existing := model.Cron{
++		Common: model.Common{UserID: 100}, TaskType: model.CronTypeCronTask, Name: "existing",
++		Scheduler: "@every 1m", Command: "echo old", Cover: model.CronCoverIgnoreAll, Servers: []uint64{1},
++	}
++	require.NoError(t, singleton.DB.Create(&existing).Error)
++
++	r := coverPATRouter(t, newLimitedCronPAT(411), commonHandler(updateCron))
++	r.PATCH("/api/v1/cron/:id", commonHandler(updateCron))
++	postJSONExpectSuccess(t, r, http.MethodPatch, fmt.Sprintf("/api/v1/cron/%d", existing.ID), model.CronForm{
++		TaskType: model.CronTypeCronTask, Name: "existing", Scheduler: "@every 1m",
++		Command: "echo must-stay-on-server-1", Servers: []uint64{2}, Cover: model.CronCoverAll,
++	})
++
++	var stored model.Cron
++	require.NoError(t, singleton.DB.First(&stored, existing.ID).Error)
++	assert.Equal(t, uint8(model.CronCoverIgnoreAll), stored.Cover)
++	assert.Equal(t, []uint64{1}, stored.Servers)
++
++	inside := attachCaptureStream(t, 1)
++	outside := enrolOwnerServerAfterWrite(3)
++	assertCronFanout(t, &stored, true, outside, inside)
++}
++
++// Dashboard sessions keep the dynamic CoverAll semantics: only PAT writes
++// are pinned.
++func TestCreateCron_SessionCoverAllStaysDynam
+```
+
+**File**: `cmd/dashboard/controller/cron.go` (modified, +4/-0)
+```diff
+@@ -73,6 +73,8 @@ func createCron(c *gin.Context) (uint64, error) {
+ 	if err := rejectImplicitCoverForLimitedPAT(c, cf.Cover, cf.Servers); err != nil {
+ 		return 0, err
+ 	}
++	// 受限 PAT 的 CoverAll 必须固化为写入时可达的服务器（GHSA-53gj-x4j5-53vc）。
++	cf.Cover, cf.Servers = pinCronCoverAllForLimitedPAT(c, cf.Cover, cf.Servers, getUid(c))
+ 
+ 	if err := assertOwnsNotificationGroup(c, cf.NotificationGroupID); err != nil {
+ 		return 0, err
+@@ -172,6 +174,8 @@ func updateCron(c *gin.Context) (any, error) {
+ 	if err := rejectImplicitCoverForLimitedPATWithOwner(c, cf.Cover, cf.Servers, cr.GetUserID()); err != nil {
+ 		return nil, err
+ 	}
++	// 受限 PAT 的 CoverAll 必须固化为写入时可达的服务器（GHSA-53gj-x4j5-53vc）。
++	cf.Cover, cf.Servers = pinCronCoverAllForLimitedPAT(c, cf.Cover, cf.Servers, cr.GetUserID())
+ 
+ 	if err := assertOwnsNotificationGroup(c, cf.NotificationGroupID); err != nil {
+ 		return nil, err
+```
+
+**File**: `cmd/dashboard/controller/permissions.go` (modified, +63/-0)
+```diff
+@@ -201,6 +201,69 @@ func denyListCoversAllOwnerServersOutsidePATWhitelist(c *gin.Context, ownerUID u
+ 	return model.DenyListSafeForLimitedPAT(tok, ownerUID, denyIDs)
+ }
+ 
++// limitedPATCoverAllTargets freezes a *CoverAll write by a server-limited PAT
++// into the explicit list of servers it reaches at write time. Call it only
++// after the deny-list passed assertPATCoverFanoutWithinWhitelist. ok is false
++// for dashboard sessions and unscoped PATs, which keep dynamic CoverAll.
++//
++// GHSA-53gj-x4j5-53vc: the write-time deny-list check cannot see servers added
++// later, and the runtime has no PAT context. Storing CoverAll for a limited PAT
++// let a later server outside its whitelist run the cron command.
++func limitedPATCoverAllTargets(c *gin.Context, ownerUID uint64, denyServers []uint64) (targets []uint64, ok bool) {
++	if !patHasServerWhitelist(c) {
++		return nil, false
++	}
++	return model.CoverAllTargetsForLimitedPAT(patAccessorFromContext(c), ownerUID, denyServers)
++}
++
++// pinCronCoverAllForLimitedPAT stores a limited PAT's CronCoverAll as
++// CronCoverIgnoreAll with an explicit allow-list (GHSA-53gj-x4j5-53vc).
++func pinCronCoverAllForLimitedPAT(c *gin.Context, cover uint8, servers []uint64, ownerUID uint64) (uint8, []uint64) {
++	if cover != model.CronCoverAll {
++		return cover, servers
++	}
++	targets, ok := limitedPATCoverAllTargets(c, ownerUID, servers)
++	if !ok {
++		return cover, servers
++	}
++	return model.CronCoverIgnoreAll, targets
++}
++
++// pinServiceCoverAllForLimitedPAT is the service-monitor analogue.
++func pinServiceCoverAllForLimitedPAT(c *gin.Context, ss *model.Service) {
++	if ss.Cover != model.ServiceCoverAll {
++		return
++	}
++	targets, ok := limitedPATCoverAllTargets(c, ss.GetUserID(), skipServersToDenyList(ss.SkipServers))
++	if !ok {
++		return
++	}
++	ss.Cover = model.ServiceCoverIgnoreAll
++	ss.SkipServers = make(map[uint64]bool, len(targets))
++	for _, id := range targets {
++		ss.SkipServers[id] = true
++	}
++}
++
++// pinAlertRuleCoverAllForLimitedPAT is the alert-rule analogue. A pinned
++// rule matters because alert-trigger crons run on the server that fired it.
++func pinAlertRuleCoverAllForLimitedPAT(c *gin.Context, r *model.AlertRule) {
++	for _, rule := range r.Rules {
++		if rule == nil || rule.Cover != model.RuleCoverAll {
++			continue
++		}
++		targets, ok := limitedPATCoverAllTargets(c, r.GetUserID(), skipServersToDenyList(rule.Ignore))
++		if !ok {
++			return
++		}
++		rule.Cover = model.RuleCoverIgnoreAll
++		rule.Ignore = make(map[uint64]bool, len(targets))
++		for _, id := range targets {
++			rule.Ignore[id] = true
++		}
++	}
++}
++
+ // coverMode 抽象「cover 字段在 dispatch 时如何解读 servers 字段」。
+ //
+ // 写侧 rejectImplicit* 与运行时 manual/batch-delete 入口共用同一条 PAT 收口
+```
+
+**File**: `cmd/dashboard/controller/service.go` (modified, +2/-0)
+```diff
+@@ -809,6 +809,8 @@ func validateServers(c *gin.Context, ss *model.Service) error {
+ 	if err := rejectImplicitServiceCoverForLimitedPAT(c, ss.Cover, ss.SkipServers, ss.GetUserID()); err != nil {
+ 		return err
+ 	}
++	// 受限 PAT 的 CoverAll 必须固化为写入时可达的服务器（GHSA-53gj-x4j5-53vc）。
++	pinServiceCoverAllForLimitedPAT(c, ss)
+ 
+ 	if !singleton.CronShared.CheckPermission(c, slices.Values(ss.FailTriggerTasks)) {
+ 		return singleton.Localizer.ErrorT("permission denied")
+```
+
+**File**: `model/server.go` (modified, +33/-0)
+```diff
+@@ -904,6 +904,39 @@ func DenyListSafeForLimitedPAT(tok APITokenAccessor, ownerUID uint64, denyServer
+ 	return true
+ }
+ 
++// CoverAllTargetsForLimitedPAT returns the servers a *CoverAll resource
++// written by a server-limited PAT reaches now: the owner's fan-out set minus
++// denyServers, kept only where the PAT can access the server. ok is false
++// when the caller is not a server-limited PAT, so the resource keeps its
++// dynamic CoverAll semantics.
++//
++// GHSA-53gj-x4j5-53vc: DenyListSafeForLimitedPAT only proves containment for
++// the servers that exist at write time. The runtime (CronTrigger,
++// DispatchTask, alert evaluation) has no PAT context and covers every server
++// added later. A limited PAT write must therefore be stored as this explicit
++// allow-list, never as CoverAll.
++func CoverAllTargetsForLimitedPAT(tok APITokenAccessor, ownerUID uint64, denyServers []uint64) (targets []uint64, ok bool) {
++	if tok == nil {
++		return nil, false
++	}
++	if wl, isView := tok.(APITokenWhitelistView); isView && len(wl.ServerIDs()) == 0 {
++		return nil, false
++	}
++	denySet := make(map[uint64]struct{}, len(denyServers))
++	for _, id := range denyServers {
++		denySet[id] = struct{}{}
++	}
++	targets = make([]uint64, 0)
++	for _, id := range ownerEffectiveFanoutServerIDs(ownerUID) {
++		if _, denied := denySet[id]; denied || !tok.CanAccessServer(id) {
++			continue
++		}
++		targets = append(targets, id)
++	}
++	slices.Sort(targets)
++	return slices.Compact(targets), true
++}
++
+ // ownerEffectiveFanoutServerIDs returns the server set the runtime dispatch
+ // will actually fan out to for a resource owned by ownerUID. Admin owners
+ // short-circuit cronCanSendToServer / canSendServiceTask via userIsAdmin,
+```
+
+---
+
+### Incident Patch 2: `e9e09ec1` (2026-12-06)
+**Commit Message**: fix(ddns): fail webhook updates on non-2xx responses, fix the DDNS error log, and validate providers on save / DDNS Webhook 按 HTTP 状态码判定成败、修正错误日志参数顺序、保存时校验供应商 (#1261)
+
+Co-authored-by: AkkiaS7 <[REDACTED_EMAIL]>
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `cmd/dashboard/controller/ddns.go` (modified, +19/-0)
+```diff
+@@ -71,6 +71,10 @@ func createDDNS(c *gin.Context) (uint64, error) {
+ 		return 0, singleton.Localizer.ErrorT("the retry count must be an integer between 1 and 10")
+ 	}
+ 
++	if err := validateDDNSProvider(df.Provider); err != nil {
++		return 0, err
++	}
++
+ 	p.UserID = getUid(c)
+ 	p.Name = df.Name
+ 	enableIPv4 := df.EnableIPv4
+@@ -132,6 +136,10 @@ func updateDDNS(c *gin.Context) (any, error) {
+ 		return nil, singleton.Localizer.ErrorT("the retry count must be an integer between 1 and 10")
+ 	}
+ 
++	if err := validateDDNSProvider(df.Provider); err != nil {
++		return nil, err
++	}
++
+ 	ddnsWriteMu.Lock()
+ 	defer ddnsWriteMu.Unlock()
+ 
+@@ -225,6 +233,17 @@ func batchDeleteDDNS(c *gin.Context) (any, error) {
+ 	return nil, nil
+ }
+ 
++// validateDDNSProvider rejects a provider the dashboard cannot run, which
++// would otherwise only surface as a failed DDNS update later on. Profiles
++// stored before this check keep loading as they are; they only have to name a
++// supported provider when they are saved again.
++func validateDDNSProvider(provider string) error {
++	if !slices.Contains(model.ProviderList[:], provider) {
++		return singleton.Localizer.ErrorT("unsupported DDNS provider")
++	}
++	return nil
++}
++
+ // List DDNS Providers
+ // @Summary List DDNS providers
+ // @Schemes
+```
+
+**File**: `cmd/dashboard/controller/ddns_provider_validation_test.go` (added, +124/-0)
+```diff
+@@ -0,0 +1,124 @@
++package controller
++
++import (
++	"io/fs"
 +	"testing"
 +
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/pkg/i18n"
++	"github.com/nezhahq/nezha/service/singleton"
 +)
 +
-+// Every MCP tool that takes a server_id resolves it through
-+// requireServerAccess. A member must get the same error for another user's
-+// server and for an unknown ID: an unknown ID answered "agent offline",
-+// which told members which server IDs exist (GHSA-r3hh-m973-rcrj).
-+func TestRequireServerAccessDoesNotRevealForeignServers(t *testing.T) {
-+	cleanup, owner := setupMCPTestWithDatabase(t, filepath.Join(t.TempDir(), "sqlite.db"))
-+	defer cleanup()
-+	require.Equal(t, uint64(100), owner) // owns server 7
++func ddnsFormWithProvider(provider string) model.DDNSForm {
++	return model.DDNSForm{Name: "home", Provider: provider, MaxRetries: 1, Domains: []string{"home.example.com"}}
++}
 +
-+	member := ctxAs(300, model.RoleMember)
-+	_, foreign := requireServerAccess(member, 7)
-+	_, unknown := requireServerAccess(member, 9999)
-+	require.ErrorIs(t, foreign, errMCPPermDenied)
-+	require.ErrorIs(t, unknown, errMCPPermDenied, "an unknown server answers differently from another user's")
++// setupDDNSProviderTest is setupTenancyTest on a single connection: every
++// further connection would be another empty :memory: database.
++func setupDDNSProviderTest(t *testing.T) {
++	t.Helper()
++	t.Cleanup(setupTenancyTest(t))
++	sqlDB, err := singleton.DB.DB()
++	require.NoError(t, err)
++	sqlDB.SetMaxOpenConns(1)
++}
 +
-+	// Administrators see every server and keep the distinct answer.
-+	_, adminUnknown := requireServerAccess(ctxAs(1, model.RoleAdmin), 9999)
-+	require.True(t, errors.Is(adminUnknown, errMCPServerOffline), "got %v", adminUnknown)
++func countDDNSProfiles(t *testing.T) int64 {
++	t.Helper()
++	var rows int64
++	require.NoError(t, singleton.DB.Model(&model.DDNSProfile{}).Count(&rows).Error)
++	return rows
++}
++
++func TestCreateDDNSRejectsUnsupportedProvider(t *testing.T) {
++	setupDDNSProviderTest(t)
++
++	for _, provider := range []string{"", "bogus", "Webhook", " webhook", "cloudflare "} {
++		_, err := createDDNS(ctxAsMemberWithBody(10, ddnsFormWithProvider(provider)))
++		require.ErrorContains(t, err, "unsupported DDNS provider", "provider %q", provider)
++	}
++	require.Zero(t, countDDNSProfiles(t), "a rejected profile must not be stored")
++	require.Empty(t, singleton.DDNSShared.GetSortedList(), "a rejected profile must not be registered")
++}
++
++func TestCreateDDNSAcceptsEverySupportedProvider(t *testing.T) {
++	setupDDNSProviderTest(t)
++
++	for _, provider := range model.ProviderList {
++		id, err := createDDNS(ctxAsMemberWithBody(10, ddnsFormWithProvider(provider)))
++		require.NoError(t, err, "provider %q", provider)
++		stored, ok := singleton.DDNSShared.Get(id)
++		require.True(t, ok)
++		require.Equal(t, provider, stored.Provider)
++	}
++	require.EqualValues(t, len(model.ProviderList), countDDNSProfiles(t))
++}
++
++func TestUpdateDDNSRejectsUnsupportedProvider(t *testing.T) {
++	profile := setupDDNSUpdateDeleteTest(t)
++
++	_, err := updateDDNS(updateDDNSContext(profile.ID, ddnsFormWithProvider("bogus")))
++	require.ErrorContains(t, err, "unsupported DDNS provider")
++
++	var stored model.DDNSProfile
++	require.NoError(t, singleton.DB.First(&stored, profile.ID).Error)
++	require.Equal(t, model.ProviderWebHook, stored.Provider, "a rejected update must not be stored")
++	registered, ok := singleton.DDNSShared.Get(profile.ID)
++	require.True(t, ok)
++	require.Equal(t, model.ProviderWebHook, registered.Provider, "a rejected update must not be registered")
++
++	_, err = updateDDNS(updateDDNSContext(profile.ID, ddnsFormWithProvider(model.ProviderCloudflare)))
++	require.NoError(t, err)
++	require.NoError(t, singleton.DB.First(&stored, profile.ID).Error)
++	require.Equal(t, model.ProviderCloudflare, stored.Provider)
++}
++
++// A profile stored before the check, with a provider the dashboard does not
++// know, is still listed as it is and can be fixed by saving a supported one.
++func TestStoredProfileWithUnsupportedProviderStaysUsable(t *testing.T) {
++	setupDDNSProviderTest(t)
++
++	legacy := &model.DDNSProfile{Common: model.Common{UserID: 10}, Name: "legacy", Provider: "bogus",
++		MaxRetries: 1, Domains: []string{"home.example.com"}}
++	require.NoError(t, singleton.DB.Create(legacy).Error)
++	singleton.DDNSShared.Update(legacy)
++
++	listed, err := listDDNS(ctxAs(10, model.RoleMember))
++	require.NoError(t, err)
++	require.Len(t, listed, 1)
++	require.Equal(t, "bogus", listed[0].Provider)
++
++	_, err = updateDDNS(updateDDNSContext(legacy.ID, ddnsFormWithProvider(model.ProviderDummy)))
++	require.NoError(t, err)
++	var stored model.DDNSProfile
++	require.NoError(t, singleton.DB.First(&stored, legacy.ID).Error)
++	require.Equal(t, model.ProviderDummy, stored.Provider)
++}
++
++func TestUnsupportedDDNSProviderErrorIsTranslated(t *testing.T) {
++	old := singleton.Localizer
++	t.Cleanup(func() { singleton.Localizer = old })
++
++	for lang, want := range map[string]string{
++		"en_US": "unsupported DDNS provider",
++		"zh_CN": "不支持的 DDNS 供应商",
++		"zh_TW": "不支援的 DDNS 供應商",
++	} {
++		singleton.Localizer = i18n.NewLocalizer(lang, "nezha", "translations", i18n.Translations)
++		require.EqualError(t, validateDDNSProvider("bogus"), want, lang)
++	}
++
++	// Every catalogue shipped with the dashboard translates the message.
++	entries, err := fs.ReadDir(i18n.Translations, "translations")
++	require.NoError(t, err)
++	require.NotEmpty(t, entries)
++	for _, entry := range entries {
++		if !entry.IsDir() || entry.Name() == "en_US" {
++			continue
++		}
++		singleton.Localizer = i18n.NewLocalizer(entry.Name(), "nezha", "translations", i18n.Translations)
++		require.NotEqual(t, "unsupported DDNS provider", validateDDNSProvider("bogus").Error(), entry.Name())
++	}
 +}
 ```
 
-**File**: `cmd/dashboard/controller/nat.go` (modified, +1/-1)
+**File**: `pkg/ddns/webhook/webhook.go` (modified, +12/-1)
 ```diff
-@@ -150,7 +150,7 @@ func updateNAT(c *gin.Context) (any, error) {
+@@ -40,6 +40,10 @@ var requestTypes = map[uint8]string{
  
- 	var n model.NAT
- 	if err = singleton.DB.First(&n, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("profile id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("profile id %d does not exist", id))
+ var errInvalidURL = errors.New("invalid webhook URL")
+ 
++// newRestrictedHTTPClient is swapped out by tests only, to reach a local test
++// server that the restricted client refuses on purpose.
++var newRestrictedHTTPClient = utils.NewRestrictedHTTPClient
++
+ // Internal use
+ type Provider struct {
+ 	ipAddr     string
+@@ -74,6 +78,13 @@ func (provider *Provider) SetRecords(ctx context.Context, zone string,
+ 			}
+ 			_, _ = io.Copy(io.Discard, resp.Body)
+ 			resp.Body.Close()
++			// A response alone does not mean the record was updated: report
++			// anything but 2xx as a failure so that it is retried and logged.
++			// Redirects are not followed, so 3xx fails as well. Only the code
++			// is reported; the status text and body are written by the peer.
++			if resp.StatusCode < 200 || resp.StatusCode > 299 {
++				return nil, fmt.Errorf("failed to update a domain: %s. Cause by: unexpected HTTP status code %d", provider.domain, resp.StatusCode)
++			}
+ 		default:
+ 			return nil, fmt.Errorf("unsupported record type: %T", rec)
+ 		}
+@@ -106,7 +117,7 @@ func (provider *Provider) prepareRequest(ctx context.Context) (*http.Request, *h
  	}
- 
- 	if !n.HasPermission(c) {
+ 	// Single SSRF check + dial pin; the returned client must be used by callers
+ 	// so the dialer's pinned IP and the validated URL stay in sync.
+-	client, err := utils.NewRestrictedHTTPClient(u.String(), false)
++	client, err := newRestrictedHTTPClient(u.String(), false)
+ 	if err != nil {
+ 		return nil, nil, err
+ 	}
 ```
 
-**File**: `cmd/dashboard/controller/notification.go` (modified, +1/-1)
+**File**: `pkg/ddns/webhook/webhook_status_test.go` (added, +221/-0)
 ```diff
-@@ -118,7 +118,7 @@ func updateNotification(c *gin.Context) (any, error) {
- 
- 	var n model.Notification
- 	if err := singleton.DB.First(&n, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("notification id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("notification id %d does not exist", id))
- 	}
- 
- 	if !n.HasPermission(c) {
+@@ -0,0 +1,221 @@
++package webhook
++
++import (
++	"bytes"
++	"context"
++	"log"
++	"net"
++	"net/http"
++	"net/http/httptest"
++	"net/netip"
++	"strconv"
++	"strings"
++	"sync"
++	"testing"
++
++	"github.com/libdns/libdns"
++	"github.com/miekg/dns"
++
++	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/pkg/ddns"
++)
++
++// webhookStub answers each webhook request with the next status code of
++// codes, repeating the last one once they run out.
++type webhookStub struct {
++	mu       sync.Mutex
++	codes    []int
++	requests int
++}
++
++func (s *webhookStub) ServeHTTP(w http.ResponseWriter, r *http.Request) {
++	s.mu.Lock()
++	code := s.codes[min(s.requests, len(s.codes)-1)]
++	s.requests++
++	s.mu.Unlock()
++	w.WriteHeader(code)
++	_, _ = w.Write([]byte("stub response"))
++}
++
++func (s *webhookStub) count() int {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return s.requests
++}
++
++// useWebhookStub sends every webhook request to a local stub. The restricted
++// client refuses loopback targets on purpose, so the test swaps it for one
++// that dials the stub whatever the URL says.
++func useWebhookStub(t *testing.T, codes ...int) *webhookStub {
++	t.Helper()
++	stub := &webhookStub{codes: codes}
++	server := httptest.NewServer(stub)
++	t.Cleanup(server.Close)
++
++	original := newRestrictedHTTPClient
++	t.Cleanup(func() { newRestrictedHTTPClient = original })
++	newRestrictedHTTPClient = func(string, bool) (*http.Client, error) {
++		dialer := &net.Dialer{}
++		return &http.Client{
++			Transport: &http.Transport{
++				DialContext: func(ctx context.Context, network, _ string) (net.Conn, error) {
++					return dialer.DialContext(ctx, network, server.Listener.Addr().String())
++				},
++			},
++			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
++		}, nil
++	}
++	return stub
++}
++
++func stubProfile() *model.DDNSProfile {
++	return &model.DDNSProfile{
++		AccessID:      "stored-id",
++		AccessSecret:  "stored-secret",
++		WebhookURL:    "http://198.51.100.7/stub-path?token=#access_secret#&ip=#ip#",
++		WebhookMethod: methodGET,
++	}
++}
++
++func TestSetRecordsFailsOnNon2xxStatus(t *testing.T) {
++	recs := []libdns.Record{libdns.Address{Name: "home", IP: netip.MustParseAddr("192.0.2.1")}}
++
++	cases := []struct {
++		code    int
++		success bool
++	}{
++		{http.StatusOK, true},
++		{http.StatusCreated, true},
++		{http.StatusNoContent, true},
++		{http.StatusFound, false}, // redirects are not followed, so nothing was updated
++		{http.StatusBadRequest, false},
++		{http.StatusUnauthorized, false},
++		{http.StatusNotFound, false},
++		{http.StatusTooManyRequests, false},
++		{http.StatusInternalServerError, false},
++		{http.StatusBadGateway, false},
++	}
++
++	for _, c := range cases {
++		t.Run(http.StatusText(c.code), func(t *testing.T) {
++			stub := useWebhookStub(t, c.code)
++			provider := &Provider{DDNSProfile: stubProfile()}
++
++			_, err := provider.SetRecords(context.Background(), "example.com.", recs)
++			if stub.count() != 1 {
++				t.Fatalf("expected one request, got %d", stub.count())
++			}
++			if c.success {
++				if err != nil {
++					t.Fatalf("expected %d to succeed, got %v", c.code, err)
++				}
++				return
++			}
++			if err == nil {
++				t.Fatalf("expected %d to fail", c.code)
++			}
++			expect := "failed to update a domain: home.example.com. Cause by: unexpected HTTP status code " + strconv.Itoa(c.code)
++			if err.Error() != expect {
++				t.Fatalf("expected %q, got %q", expect, err)
++			}
++			// Neither the stored secret, the URL nor the peer's response text
++			// may reach the log.
++			for _, leak := range []string{"stored-secret", "198.51.100.7", "stub-path", "stub response", http.StatusText(c.code)} {
++				if strings.Contains(err.Error(), leak) {
++					t.Fatalf("error discloses %q: %v", leak, err)
++				}
++			}
++		})
++	}
++}
++
++// startSOAServer answers every SOA query with the queried name, so that
++// UpdateDomain splits the domain without real DNS.
++func startSOAServer(t *testing.T) string {
++	t.Helper()
++	handler := dns.NewServeMux()
++	handler.HandleFunc(".", func(w dns.ResponseWriter, r *dns.Msg) {
++		m := new(dns.Msg)
++		m.SetReply(r)
++		m.Authoritative = true
++		if len(r.Question) > 0 {
++			m.Answer = append(m.Answer, &dns.SOA{
++				Hdr:    dns.RR_Header{Name: r.Question[0].Name, Rrtype: dns.TypeSOA, Class: dns.ClassINET, Ttl: 300},
++				Ns:     "ns.example.com.",
++				Mbox:   "admin.example.com.",
++				Serial: 1,
++			})
++		}
++		_ = w.WriteMsg(m)
++	})
++
++	pc, err := net.ListenPacket("udp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatalf("failed to listen: %v", err)
++	}
++	server := &dns.Server{PacketConn: pc, Net: "udp", Handler: handler}
++	go func() { _ = server.ActivateAndServe() }()
++	t.Cleanup(func() {
++		_ = server.Shutdown()
++		pc.Close()
++	})
++	return pc.LocalAddr().String()
++}
++
++// A non-2xx answer goes through the retries and the failure log of UpdateDomain
++// like any other failed request; a 2xx answer ends the retries.
++func TestUpdateDomainRetriesOnNon2xxStatus(t *testing.T) {
++	dnsServer := startSOAServer(t
 ```
 
-**File**: `cmd/dashboard/controller/notification_group.go` (modified, +1/-1)
+**File**: `pkg/i18n/template.pot` (modified, +4/-0)
 ```diff
-@@ -153,7 +153,7 @@ func updateNotificationGroup(c *gin.Context) (any, error) {
- 
- 	var ngDB model.NotificationGroup
- 	if err := singleton.DB.First(&ngDB, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("group id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("group id %d does not exist", id))
+@@ -696,3 +696,7 @@ msgid ""
+ "not enough free disk space to compact the database while restarting; nothing"
+ " was deleted"
+ msgstr ""
++
++#: cmd/dashboard/controller/ddns.go:242
++msgid "unsupported DDNS provider"
++msgstr ""
+```
+
+**File**: `pkg/i18n/translations/de_DE/LC_MESSAGES/nezha.po` (modified, +4/-0)
+```diff
+@@ -338,3 +338,7 @@ msgstr "Aufbewahrungstage für die automatische Bereinigung müssen 0 oder zwisc
+ #: cmd/dashboard/controller/database.go:129
+ msgid "not enough free disk space to compact the database while restarting; nothing was deleted"
+ msgstr "nicht genügend freier Speicherplatz, um die Datenbank beim Neustart zu komprimieren; es wurde nichts gelöscht"
++
++#: cmd/dashboard/controller/ddns.go:242
++msgid "unsupported DDNS provider"
++msgstr "nicht unterstützter DDNS-Anbieter"
+```
+
+**File**: `pkg/i18n/translations/en_US/LC_MESSAGES/nezha.po` (modified, +4/-0)
+```diff
+@@ -343,3 +343,7 @@ msgstr "auto cleanup retention days must be 0 or between %d and %d"
+ #: cmd/dashboard/controller/database.go:129
+ msgid "not enough free disk space to compact the database while restarting; nothing was deleted"
+ msgstr "not enough free disk space to compact the database while restarting; nothing was deleted"
++
++#: cmd/dashboard/controller/ddns.go:242
++msgid "unsupported DDNS provider"
++msgstr "unsupported DDNS provider"
+```
+
+**File**: `pkg/i18n/translations/es_ES/LC_MESSAGES/nezha.po` (modified, +4/-0)
+```diff
+@@ -341,3 +341,7 @@ msgstr "los días de retención de la limpieza automática deben ser 0 o entre %
+ #: cmd/dashboard/controller/database.go:129
+ msgid "not enough free disk space to compact the database while restarting; nothing was deleted"
+ msgstr "no hay suficiente espacio libre en disco para compactar la base de datos al reiniciar; no se ha eliminado nada"
++
++#: cmd/dashboard/controller/ddns.go:242
++msgid "unsupported DDNS provider"
++msgstr "proveedor de DDNS no compatible"
+```
+
+---
+
+### Incident Patch 3: `7246fa13` (2026-12-06)
+**Commit Message**: test: fix flaky backup snapshot test and two tests that fail under -count>1 / 测试：修复备份快照测试偶发失败及两个测试在 -count>1 下的失败 (#1260)
+
+Co-authored-by: AkkiaS7 <[REDACTED_EMAIL]>
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `cmd/dashboard/dashboard_credential_wiring_test.go` (modified, +5/-1)
+```diff
+@@ -13,8 +13,12 @@ import (
+ // That the wired functions really classify per channel is pinned end to end
+ // by the controller package's real-classifier NAT flow test.
+ func TestWireNATDashboardCredentialGate(t *testing.T) {
++	// The gate is process-wide and this test leaves it wired, so start from
++	// the unwired state explicitly; otherwise a repeated run (-count>1) would
++	// find the previous run's wiring.
++	rpc.SetNATDashboardCredentialGate(nil)
+ 	if rpc.NATDashboardCredentialGateWired() {
+-		t.Fatal("NAT dashboard credential gate already wired before the test")
++		t.Fatal("NAT dashboard credential gate still wired after reset")
  	}
  
- 	if !ngDB.HasPermission(c) {
+ 	wireNATDashboardCredentialGate()
+```
+
+**File**: `model/alert_evaluation_test.go` (modified, +8/-0)
+```diff
+@@ -38,6 +38,14 @@ func newCycleTestDB(t *testing.T, migrate bool) *gorm.DB {
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
++	// A shared-cache in-memory database lives until its last connection
++	// closes; close it so a repeated run (-count>1) starts empty instead of
++	// inheriting this run's rows under the same name.
++	sqlDB, err := db.DB()
++	if err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = sqlDB.Close() })
+ 	if migrate {
+ 		if err := db.AutoMigrate(&Transfer{}); err != nil {
+ 			t.Fatal(err)
+```
+
+**File**: `pkg/backup/backup_test.go` (modified, +30/-17)
+```diff
+@@ -14,7 +14,6 @@ import (
+ 	"reflect"
+ 	"regexp"
+ 	"strings"
+-	"sync"
+ 	"testing"
+ 	"time"
+ 
+@@ -264,28 +263,42 @@ func TestListIgnoresForeignObjectsAndDeleteValidatesNames(t *testing.T) {
+ 	require.ErrorIs(t, err, ErrInvalidName)
+ }
+ 
+-// Writes go on while VACUUM INTO runs; the snapshot is still consistent.
++// A write transaction left open while VACUUM INTO runs neither blocks the
++// snapshot nor leaks into it, and the writer commits once the snapshot is
++// done. The steps are ordered explicitly instead of racing a free-running
++// writer loop: in SQLite's default rollback-journal mode every commit holds
++// the lock through its fsyncs (tens of milliseconds on a real disk), so a
++// writer committing back to back keeps the snapshot from ever taking its
++// read lock and the backup fails with "database is locked" after
++// busy_timeout, depending on disk speed and machine load.
+ func TestSnapshotUnderConcurrentWrites(t *testing.T) {
+ 	e := newTestEnv(t)
+ 	e.configure()
+-	ctx, cancel := context.WithCancel(context.Background())
+-	var wg sync.WaitGroup
+-	wg.Add(1)
+-	go func() {
+-		defer wg.Done()
+-		// Steady writes, like a dashboard under load; a writer that never
+-		// pauses would starve any reader past the busy timeout.
+-		for i := 0; ctx.Err() == nil; i++ {
+-			_, _ = e.db.Exec("INSERT INTO servers (name) VALUES (?)", strings.Repeat("x", i%100))
+-			time.Sleep(time.Millisecond)
+-		}
+-	}()
+-	for range 3 {
++	ctx := context.Background()
++	for i := range 3 {
++		conn, err := e.db.Conn(ctx)
++		require.NoError(t, err)
++		// Registered before any assertion so a failing require still frees
++		// the writer: cleanups run last-in first-out, so the transaction is
++		// rolled back before its connection closes and before the database
++		// and its temp directory are removed. After the success path has
++		// committed and closed, both calls are harmless no-ops.
++		t.Cleanup(func() { _ = conn.Close() })
++		tx, err := conn.BeginTx(ctx, nil)
++		require.NoError(t, err)
++		t.Cleanup(func() { _ = tx.Rollback() })
++		_, err = tx.ExecContext(ctx, "INSERT INTO servers (name) VALUES (?)", strings.Repeat("x", i+1))
++		require.NoError(t, err)
++
+ 		b := e.backup(TriggerManual)
+ 		require.Equal(t, StatusSuccess, b.Status, b.Error)
++		require.NoError(t, tx.Commit(), "the writer proceeds once the snapshot is done")
++		require.NoError(t, conn.Close())
++
++		res, err := e.prepare(b, testPassword)
++		require.NoError(t, err)
++		assert.Equal(t, int64(2+i), res.Manifest.Tables["servers"], "the snapshot holds the rows committed before it, not the open transaction")
+ 	}
+-	cancel()
+-	wg.Wait()
+ }
+ 
+ // ---- restore ----
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1259** (2026-12-05): feat(database): automatic SQLite service history cleanup, chart indexes and downsampling, incremental vacuum / SQLite 服务监控历史自动清理、图表索引与降采样、按需增量回收空间 (@AkkiaS7)
-- **PR #1258** (2026-12-05): test(agentcompat): settle transient terminal FD spikes in stress resource sampling / 压测资源采样确认末样本瞬时 FD 抖动，避免误报资源漂移 (@AkkiaS7)
-- **PR #1257** (2026-12-05): feat(database,backup): manual service history cleanup, configurable backup size limit, and Chinese translations / 手动清理服务监控历史、备份大小上限可配置并补齐中文译文 (@AkkiaS7)
-- **PR #1255** (2026-11-29): fix(auth): explain logins refused by the same-origin check / 登录被同源检查拒绝时给出明确提示 (@AkkiaS7)
-- **PR #1254** (2026-11-28): fix: omit blank probe errors from service notifications (@lanqing431)
-- **PR #1252** (2026-11-27): feat(backup): encrypted dashboard backups to S3-compatible storage, with restore / 面板加密备份到 S3 兼容存储，并支持恢复 (@AkkiaS7)
+- **PR #1265** (2026-12-06): fix(rpc): split agent task queues by kind and make their capacities configurable / 按任务类型拆分 Agent 任务队列并支持配置容量 (@AkkiaS7)
+- **PR #1264** (2026-12-06): test(rpc): wait for the stalled relay to park instead of a single snapshot / 测试(rpc)：等待卡住的 relay 进入阻塞，不再只取样一次 (@AkkiaS7)
+- **PR #1263** (2026-12-06): chore(docker): add OCI source labels so Renovate can link releases (@yanhao98)
+- **PR #1262** (2026-12-06): fix(server): keep the last active time and host details after a disconnect or a dashboard restart / 探针断线或面板重启后保留最后上报时间与主机信息 (@AkkiaS7)
+- **PR #1261** (2026-12-06): fix(ddns): fail webhook updates on non-2xx responses, fix the DDNS error log, and validate providers on save / DDNS Webhook 按 HTTP 状态码判定成败、修正错误日志参数顺序、保存时校验供应商 (@AkkiaS7)
+- **PR #1260** (2026-12-06): test: fix flaky backup snapshot test and two tests that fail under -count>1 / 测试：修复备份快照测试偶发失败及两个测试在 -count>1 下的失败 (@AkkiaS7)
 
 ---
 
@@ -1221,13 +2029,13 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security: resource ID routes told members which foreign IDs exist
+## X. security: server-limited tokens' cover-all tasks reached servers added later
 
 **RULE**:
 When implementing operations in `cmd/dashboard/controller/alertrule.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3198ed54`: security: resource ID routes told members which foreign IDs exist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `166a1701`: security: server-limited tokens' cover-all tasks reached servers added later. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alertrule.go`.
@@ -1235,29 +2043,18 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Before normalization, which drops unknown task IDs and so let them
-	// through while another user's were refused.
-	if err := checkTriggerTaskReferences(c, nil, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-		return 0, err
-	}
-		return nil, missingResourceError(c, singleton.Localizer.ErrorT("alert id %d does not exist", id))
-	// Trigger tasks deleted since they were stored stay accepted.
-	storedTriggerTasks := slices.Concat(r.FailTriggerTasks, r.RecoverTriggerTasks)
-	// Before normalization, which drops unknown task IDs and so let them
-	// through while another user's were refused.
-	if err := checkTriggerTaskReferences(c, storedTriggerTasks, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-		return 0, err
-	}
+	// 受限 PAT 的 CoverAll 必须固化为写入时可达的服务器（GHSA-53gj-x4j5-53vc）。
+	pinAlertRuleCoverAllForLimitedPAT(c, r)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		return nil, singleton.Localizer.ErrorT("alert id %d does not exist", id)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3198ed54` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `166a1701` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

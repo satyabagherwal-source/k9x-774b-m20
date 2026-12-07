@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-MATH",
-    "timestamp": "2026-12-05T00:36:14.021Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "de3ca69df4f33dac87112ac1a90b57b06199cfded494a9cbe8380c16dad607c8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-MCWK",
     "timestamp": "2026-12-05T00:36:16.724Z",
     "repository": "authzed/spicedb",
@@ -7490,6 +7475,21 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "learningId": "learn-github-open-source-legal-opencontracts",
     "contentHash": "7afbaad6c6071574d1d3b866baa194e16afcc08aba15a2d892d811c673a35798",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-E3AD",
+    "timestamp": "2026-12-07T01:01:11.077Z",
+    "repository": "nezhahq/nezha",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "04a3fe10c5b5b563963567dd1d866b56534d2ac6c1005ac05eafcf60113290e8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

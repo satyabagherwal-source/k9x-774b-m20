@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T00:45:50.591Z",
-    "lastVerified": "2026-12-07T00:45:50.591Z",
+    "lastChecked": "2026-12-07T01:01:17.612Z",
+    "lastVerified": "2026-12-07T01:01:17.612Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T00:06:51.697Z",
+    "lastChecked": "2026-12-07T01:01:17.602Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T00:06:51.697Z"
+    "lastVerified": "2026-12-07T01:01:17.602Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1861,12 +1861,12 @@
     "revisionIdentifier": "a9a472f9"
   },
   "sigstore-cosign": {
-    "name": "sigstore/cosign",
+    "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T18:57:49.334Z",
-    "lastVerified": "2026-12-06T18:57:49.334Z",
+    "lastChecked": "2026-12-07T01:01:13.390Z",
+    "lastVerified": "2026-12-07T01:01:13.390Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -1875,7 +1875,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a6a11ac7"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -3358,8 +3359,8 @@
     "officialUrl": "https://github.com/kumahq/kuma",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T00:14:09.121Z",
-    "lastVerified": "2026-12-06T00:14:09.121Z",
+    "lastChecked": "2026-12-07T01:01:10.458Z",
+    "lastVerified": "2026-12-07T01:01:10.458Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kumahq-kuma",
@@ -4976,9 +4977,9 @@
   "crazycodeboy-react-native-splash-screen": {
     "name": "react-native-splash-screen",
     "officialUrl": "https://github.com/crazycodeboy/react-native-splash-screen",
-    "lastChecked": "2026-12-04T05:05:20.304Z",
+    "lastChecked": "2026-12-07T01:01:07.634Z",
     "revisionIdentifier": "b4719762",
-    "lastVerified": "2026-12-04T05:05:20.304Z"
+    "lastVerified": "2026-12-07T01:01:07.634Z"
   },
   "pulumi-pulumi": {
     "name": "pulumi/pulumi",
@@ -6192,15 +6193,15 @@
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T16:48:56.536Z",
-    "lastVerified": "2026-12-05T16:48:56.536Z",
+    "lastChecked": "2026-12-07T01:01:08.954Z",
+    "lastVerified": "2026-12-07T01:01:08.954Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "09d5e2a02cef98117925c21365c0ff3613e363f325d3f761e339d2d814c7b7dc",
+    "contentHash": "04a3fe10c5b5b563963567dd1d866b56534d2ac6c1005ac05eafcf60113290e8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
-    "closedIssuesCount": 2,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   },
@@ -7499,12 +7500,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tickernelz-opencode-mem": {
-    "name": "tickernelz/opencode-mem",
+    "name": "opencode-mem",
     "officialUrl": "https://github.com/tickernelz/opencode-mem",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-05T22:32:23.175Z",
-    "lastVerified": "2026-12-05T22:32:23.175Z",
+    "lastChecked": "2026-12-07T01:01:15.132Z",
+    "lastVerified": "2026-12-07T01:01:15.132Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tickernelz-opencode-mem",
@@ -7513,7 +7514,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c608fff7"
   },
   "restatedev-restate": {
     "name": "restatedev/restate",
@@ -10165,9 +10167,9 @@
   "samvelik-sitemap-checker": {
     "name": "sitemap-checker",
     "officialUrl": "https://github.com/samvelik/sitemap-checker",
-    "lastChecked": "2026-12-02T20:48:05.755Z",
+    "lastChecked": "2026-12-07T01:01:04.954Z",
     "revisionIdentifier": "unknown",
-    "lastVerified": "2026-12-02T20:48:05.755Z"
+    "lastVerified": "2026-12-07T01:01:04.954Z"
   },
   "shifthackz-stable-diffusion-kmp": {
     "name": "ShiftHackZ/SDAI-KMP",
