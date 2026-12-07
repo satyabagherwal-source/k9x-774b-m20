@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T23:33:52.723Z",
-  "total_records": 3594,
+  "last_updated": "2026-12-07T23:43:46.307Z",
+  "total_records": 3597,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1258,
+      "total": 1261,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1359,7 +1359,10 @@
         "DOM-D-F005DFDE",
         "domain_intelligence-research-knowledge-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants",
         "DOM-D-AE625806",
-        "domain_intelligence-research-knowledge-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-"
+        "domain_intelligence-research-knowledge-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-",
+        "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-core-invariants",
+        "DOM-D-0E94562D",
+        "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-learnings-co"
       ]
     },
     "E": {
@@ -14439,8 +14442,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "13e7a74e2c96546d7707b410419012cd0e5caace9d7e74a681a39ab3dd2575d6",
-      "created_at": "2026-12-03T23:39:55.516Z"
+      "content_hash": "971da4b23d645a7928166365fe42c52c25a1a5fde754bd155715881220f10585",
+      "created_at": "2026-12-07T23:43:06.982Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -14499,8 +14502,8 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-learnings-architecture-intelligence-moby-buildkit-learnings-core-i.md",
       "repository": "moby-buildkit-learnings",
-      "content_hash": "9e810d214218c4ca94772f5ea7bc06f4dbf91bb91e64577bc8a0490badb2c5ec",
-      "created_at": "2026-12-03T23:39:59.750Z"
+      "content_hash": "5b1a574a1e99def3e05428d4b697d66cabb73d370fc53bff0a4f66767d4f341b",
+      "created_at": "2026-12-07T23:43:46.307Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -16943,8 +16946,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "a8e31af75fbca8fa4cd8e52a3fa1f1474bd7037077737d715b2795457fb45a83",
-      "created_at": "2026-12-07T06:51:40.242Z"
+      "content_hash": "1ae6775f852f7306a8d55940f8cf471a74bf1a4fa0b69bb004877905771d2df3",
+      "created_at": "2026-12-07T23:43:09.070Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -17471,8 +17474,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "2692aa5409d40f6931b072c19afd9e2ecdad0a5966f301b6756c2a2966e50239",
-      "created_at": "2026-12-06T18:43:38.940Z"
+      "content_hash": "2471434bca5c13848e021dbf34c34d34c6a5108e45d828058ef06d95741461a0",
+      "created_at": "2026-12-07T23:43:11.211Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -44922,8 +44925,8 @@
       "title": "Architecture Intelligence: rmax/scrapy-redis Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rmax-scrapy-redis-architecture-intelligence-rmax-scrapy-redis-core-invariants.md",
       "repository": "rmax/scrapy-redis",
-      "content_hash": "281ca4078c1b61ca0731b2389047615e3f2d7cbce85756f29632a2d019565db2",
-      "created_at": "2026-11-28T14:56:26.993Z"
+      "content_hash": "4c6900215ccdb4b5b5d61c7915d2d6701002e2481a76bb70ab654afbf7f6046a",
+      "created_at": "2026-12-07T23:43:01.105Z"
     },
     "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-learnings-core-invariants",
@@ -44931,8 +44934,8 @@
       "title": "Architecture Intelligence: rmax-scrapy-redis-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rmax-scrapy-redis-learnings-architecture-intelligence-rmax-scrapy-redis-learning.md",
       "repository": "rmax-scrapy-redis-learnings",
-      "content_hash": "37aafd086c1b4f1e67ab981e957b935287adecab8ca403697d69f23d6c48c441",
-      "created_at": "2026-11-28T14:57:08.003Z"
+      "content_hash": "217e946d6c237e49db9b8e2934442d22b9db799bada1151e0f23c7a889501540",
+      "created_at": "2026-12-07T23:43:44.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-memtensor-memt-1-0-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-memtensor-memt-1-0-pro-core-invariants",
@@ -62695,6 +62698,66 @@
       "repository": "mhss1-mybrain-learnings",
       "content_hash": "6c125cc942c67cbd98be2cfc738dd2505af33d56f0c2fa12d93846e21b9b00da",
       "created_at": "2026-12-07T23:33:49.391Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: CohereLabs/cohere-transcribe-2.0 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-research-knowledge-intelligence-coherelabs-c.md",
+      "repository": "CohereLabs/cohere-transcribe-2.0",
+      "content_hash": "41b201dc1c481fbf98d7ceb0812786345b9e3538e2c049efe0bf2aec57fd4181",
+      "created_at": "2026-12-07T23:42:52.998Z"
+    },
+    "DOM-D-0E94562D": {
+      "record_id": "DOM-D-0E94562D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): CohereLabs/cohere-transcribe-2.0",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0))  \n> **Source Version**: `hf-coherelab`  \n> **Lice",
+      "content_hash": "c4aedd65e782cfc541ffc7a46821336b60f28f4e09ca152e2f2f4ec4c9b2cc6b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md`  \n> **Source**: huggingface ([http -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md`  \n> **Source**: huggingface ([http",
+      "provenance": {
+        "source_uri": "project://hf-coherelabs-cohere-transcribe-2.0/hf-coherelabs-cohere-transcribe-2.0-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T23:43:14.328Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-coherelabs-cohere-transcribe-2.0)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-coherelabs-cohere-transcribe-2.0"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T23:43:41.942Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-learnings-co": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-learnings-co",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-coherelabs-cohere-transcribe-2.0-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-learnings-research-knowledge-intelligence-hf.md",
+      "repository": "hf-coherelabs-cohere-transcribe-2.0-learnings",
+      "content_hash": "de44989c19a0ef0dbb613ff6cdb71caeb8ac094b66f1a2649ab1e1f3b8766b0d",
+      "created_at": "2026-12-07T23:43:42.453Z"
     }
   }
 }

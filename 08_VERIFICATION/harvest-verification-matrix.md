@@ -16964,3 +16964,9 @@
 | `CYCLE-20261207-PCFW` | `2026-12-07T23:33:37.724Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12830` | Yes (`907e55c0...`) |
 | `CYCLE-20261207-PF47` | `2026-12-07T23:33:41.191Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12831` | Yes (`8b273334...`) |
 | `CYCLE-20261207-PHP4` | `2026-12-07T23:33:44.536Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12832` | Yes (`fff835b8...`) |
+| `CYCLE-20261207-18OK` | `2026-12-07T23:42:52.724Z` | `CohereLabs/cohere-transcribe-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md` | Yes (`16d47222...`) |
+| `CYCLE-20261207-1EQ0` | `2026-12-07T23:43:00.552Z` | `rmax/scrapy-redis` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12833` | Yes (`54c3e2a6...`) |
+| `CYCLE-20261207-1J87` | `2026-12-07T23:43:06.391Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12834` | Yes (`ccb4729d...`) |
+| `CYCLE-20261207-1KWA` | `2026-12-07T23:43:08.554Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12835` | Yes (`66472755...`) |
+| `CYCLE-20261207-1MJE` | `2026-12-07T23:43:10.682Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9302` | Yes (`95769382...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T23:43:41.979Z` | `hf-coherelabs-cohere-transcribe-2.0` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0E94562D` [Domain D] | Yes (`c4aedd65...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T23:33:53.190Z",
+  "last_updated": "2026-12-07T23:43:46.838Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -493,7 +493,7 @@
       "staged_for_review": 0
     },
     "moby-buildkit-learnings.md": {
-      "processed_at": "2026-12-03T23:39:58.661Z",
+      "processed_at": "2026-12-07T23:43:44.571Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3888,9 +3888,9 @@
       "staged_for_review": 1
     },
     "rmax-scrapy-redis-learnings.md": {
-      "processed_at": "2026-11-28T14:57:07.184Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-07T23:43:42.756Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-memtensor-memt-1.0-pro-learnings.md": {
       "processed_at": "2026-12-05T01:08:26.106Z",
@@ -4566,9 +4566,14 @@
       "processed_at": "2026-12-07T23:33:48.324Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-coherelabs-cohere-transcribe-2.0-learnings.md": {
+      "processed_at": "2026-12-07T23:43:41.979Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8727,
-  "total_canonical_promoted": 810,
-  "total_staged_for_review": 6576
+  "total_dossiers_evaluated": 8730,
+  "total_canonical_promoted": 811,
+  "total_staged_for_review": 6578
 }

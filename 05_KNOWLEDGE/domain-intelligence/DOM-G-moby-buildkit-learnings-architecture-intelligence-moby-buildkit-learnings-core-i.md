@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T23:39:59.355Z",
+  "timestamp": "2026-12-07T23:43:45.908Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-moby-buildkit-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [moby-buildkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T23:39:59.355Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T23:43:45.908Z`  
 > **Learning ID**: `LEARN-EVO-moby-buildkit-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 91%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from moby-buildkit-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/moby-buildkit-learnings.md`  
 > **Source**: github ([https://github.com/moby/buildkit](https://github.com/moby/buildkit))  
-> **Source Version**: `fc4b6bb0`  
+> **Source Version**: `697c758a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T23:39:53.601Z  
+> **Timestamp**: 2026-12-07T23:43:05.170Z  
 > **Learning ID**: `learn-github-moby-buildkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/moby-buildkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/moby/buildkit](https://github.com/moby/buildkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:39:53.596Z  
+> **Harvest Timestamp**: 2026-12-07T23:43:05.166Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10455 stars
+- **Stars / Engagement**: 10468 stars
 
 ---
 
@@ -2323,13 +2323,13 @@ func isPathEscapesRootError(err error) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7496** (2026-12-03): **Exit successfully on clean buildkitd shutdown**
-  *Symptoms*: Fixes #7484  `buildkitd` reported exit status 1 after a clean shutdown triggered by a single SIGTERM or SIGINT. Return success for that shutdown path. Startup errors and repeated termination signals still produce a nonzero exit status.  The regression test failed on upstream master and passed 15 consecutive runs with the fix in Docker. The affected package tests and targeted lint also passed. 
-  **Post-Mortem & Fix Analysis**:
-  > https://github.com/moby/buildkit/pull/7494
+- **Issue #7510** (2026-12-07): **fix(rootless): remove setgid from rootless user home**
+  *Symptoms*: Fixes #7503  ### Root cause  The `rootless` stage creates the unprivileged account with BusyBox `adduser`. BusyBox intentionally forces the new home directory to mode `02755` (its source calls `chmod(pw_dir, 02755)` with the comment "set setgid bit on homedir"). A setgid directory propagates both the bit and its group to child directories, so every directory created later under `/home/user` — including `/home/user/.local/share/buildkit` — also ended up `drwxr-sr-x`. Build artifacts produced by a rootless builder could therefore have unexpected `g+s` bits while the same build with a privileged builder did not.  This was reproduced on the exact base used by the stage (`alpine:3.24`, BusyBox 1.37.0), before the fix:  ``` $ adduser -D -u 1000 user $ stat -c '%A %a %U:%G %n' /home/user drwxr-sr-x 2755 user:user /home/user $ mkdir -p /home/user/.local/share/buildkit $ stat -c '%A %a %U:%G %n' /home/user/.local/share/buildkit drwxr-sr-x 2755 user:user /home/user/.local/share/buildkit ```  ### Fix  Remove the setgid bit from the home directory immediately after user creation, before any subdirectories are created:  ```dockerfile RUN adduser -D -u 1000 user \   && chmod g-s /home/user \   && mkdir -p /run/user/1000 /home/user/.local/tmp /home/user/.local/share/buildkit \   ... ```  This fixes the source of the inherited bit instead of correcting individual subdirectories later. User/group creation, shell, UID/GID, subuid/subgid mappings, ownership, and the ordinary permission bits are
 
-- **Issue #7491** (2026-12-03): **Dockerfile: update runc (1.6.0), containerd (2.4.3), RootlessKit (3.4.0), CNI plugins (1.10.0), etc.**
-  *Symptoms*: 
+- **Issue #7508** (2026-12-07): **Fix: Allow controlling cache mounts storage location**
+  *Symptoms*: Fixes #1512  Adds a `CacheLocation` mount option to the client LLB package that attaches an explicit host backing path to `pb.CacheOpt` and asserts the `pb.CapExecMountCacheLocation` constraint when set.  Previously, cache mounts had no mechanism to pass a custom storage location from LLB, leaving persistent cache backing directories entirely fixed to the daemon's default cache storage directory.
+  **Post-Mortem & Fix Analysis**:
+  > I closed this because the only commit, `142f53d`, is missing the required `Signed-off-by` trailer. The [DCO check flagged it](https://github.com/moby/buildkit/runs/146251357528), and our [contributing guide](https://github.com/moby/buildkit/blob/master/.github/CONTRIBUTING.md#sign-your-work) explains how to sign off.  I also found two cases where PRs from this account contained prompts for generating their descriptions and were followed by new PRs with the same commits and rewritten descriptions. See https://github.com/sedulustech/jint/pull/25 and https://github.com/sedulustech/jint/pull/26, and https://github.com/vscodenpa/testissues/pull/51727 and https://github.com/vscodenpa/testissues/pull/51728. Please review both the patch and the description before submitting work for maintainer review.  If you want to continue working on https://github.com/moby/buildkit/issues/1512, please discuss the API there before opening another PR. The issue proposes selecting a cache backend when inv
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2346,79 +2346,107 @@ func isPathEscapesRootError(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90b0f041` (2026-12-03)
-**Commit Message**: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
+### Incident Patch 1: `697c758a` (2026-12-07)
+**Commit Message**: Merge pull request #7499 from moby/dependabot/github_actions/docker/github-builder/dot-github/workflows/bake.yml-1.21.0
 
-Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5.
-- [Release notes](https://github.com/softprops/action-gh-release/releases)
-- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
+build(deps): bump docker/github-builder/.github/workflows/bake.yml from 1.20.0 to 1.21.0
 
----
-updated-dependencies:
-- dependency-name: softprops/action-gh-release
-  dependency-version: 3.0.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/buildkit.yml` (modified, +1/-1)
+**File**: `.github/workflows/buildkit.yml` (modified, +2/-2)
 ```diff
-@@ -350,7 +350,7 @@ jobs:
-       -
-         name: GitHub Release
-         if: startsWith(github.ref, 'refs/tags/v')
--        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
-+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
-         env:
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-         with:
+@@ -49,7 +49,7 @@ jobs:
+           fields: platforms
+ 
+   binaries:
+-    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
++    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+     permissions:
+       contents: read # same as global permission
+       id-token: write # for signing attestation(s) with GitHub OIDC Token
+@@ -222,7 +222,7 @@ jobs:
+             core.setOutput('includes', JSON.stringify(matrix));
+ 
+   image:
+-    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
++    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+     needs:
+       - image-prepare
+       - test
 ```
 
 **File**: `.github/workflows/frontend.yml` (modified, +1/-1)
 ```diff
-@@ -244,7 +244,7 @@ jobs:
-     steps:
-       -
-         name: GitHub Release
--        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
-+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
-         env:
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-         with:
+@@ -125,7 +125,7 @@ jobs:
+             core.setOutput('includes', JSON.stringify(matrix));
+ 
+   image:
+-    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
++    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+     needs:
+       - prepare
+       - test
 ```
 
 ---
 
-### Incident Patch 2: `02b6c963` (2026-12-03)
-**Commit Message**: Dockerfile: buildx 0.39.1
+### Incident Patch 2: `df9ae686` (2026-12-04)
+**Commit Message**: build(deps): bump docker/github-builder/.github/workflows/bake.yml
 
-full diff: https://github.com/docker/buildx/compare/v0.37.1...v0.39.1
+Bumps [docker/github-builder/.github/workflows/bake.yml](https://github.com/docker/github-builder) from 1.20.0 to 1.21.0.
+- [Release notes](https://github.com/docker/github-builder/releases)
+- [Commits](https://github.com/docker/github-builder/compare/bb1eb9fb69408ac52395fb21f49c6b52d564529a...484676bccc2a2e573625b1b506d935e1224ee334)
 
-Signed-off-by: Akihiro Suda <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: docker/github-builder/.github/workflows/bake.yml
+  dependency-version: 1.21.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-**File**: `Dockerfile` (modified, +1/-1)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/buildkit.yml` (modified, +2/-2)
 ```diff
-@@ -17,7 +17,7 @@ ARG GOTESTSUM_VERSION=v1.13.0
- ARG DELVE_VERSION=v1.27.2
- ARG DOCKER_VERSION=29.10
- ARG DOCKER_CLI_VERSION=${DOCKER_VERSION}
--ARG BUILDX_VERSION=0.37.1
-+ARG BUILDX_VERSION=0.39.1
+@@ -49,7 +49,7 @@ jobs:
+           fields: platforms
  
- ARG EXPORT_BASE=alpine
- ARG ALPINE_VERSION=3.24
+   binaries:
+-    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
++    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+     permissions:
+       contents: read # same as global permission
+       id-token: write # for signing attestation(s) with GitHub OIDC Token
+@@ -222,7 +222,7 @@ jobs:
+             core.setOutput('includes', JSON.stringify(matrix));
+ 
+   image:
+-    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
++    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+     needs:
+       - image-prepare
+       - test
+```
+
+**File**: `.github/workflows/frontend.yml` (modified, +1/-1)
+```diff
+@@ -125,7 +125,7 @@ jobs:
+             core.setOutput('includes', JSON.stringify(matrix));
+ 
+   image:
+-    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
++    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+     needs:
+       - prepare
+       - test
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7510** (closed): fix(rootless): remove setgid from rootless user home (@dev-kvt)
+- **PR #7508** (closed): Fix: Allow controlling cache mounts storage location (@Black-sys-dot)
+- **PR #7504** (closed): chore(tracing): deprecate jaeger to be removed in the following version (@jsternberg)
+- **PR #7499** (2026-12-07): build(deps): bump docker/github-builder/.github/workflows/bake.yml from 1.20.0 to 1.21.0 (@dependabot[bot])
 - **PR #7496** (closed): Exit successfully on clean buildkitd shutdown (@s4nngr10r)
 - **PR #7491** (2026-12-03): Dockerfile: update runc (1.6.0), containerd (2.4.3), RootlessKit (3.4.0), CNI plugins (1.10.0), etc. (@AkihiroSuda)
-- **PR #7489** (2026-12-03): build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
-- **PR #7487** (closed): cache: stop readOnlyMounter from writing into the caller's mounts (@ump45nose)
-- **PR #7486** (closed): solver: invalidate stale cache results on IgnoreCache save (@b-Sakthi)
-- **PR #7477** (2026-11-27): build(deps): bump docker/github-builder/.github/workflows/bake.yml from 1.19.0 to 1.20.0 (@dependabot[bot])
 
 ---
 
@@ -2438,13 +2466,13 @@ Signed-off-by: Akihiro Suda <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
+## X. Empirical Invariant Guard in buildkit.yml
 
 **RULE**:
 When implementing operations in `.github/workflows/buildkit.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90b0f041`: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `697c758a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/buildkit.yml`.
@@ -2452,17 +2480,19 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
+    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90b0f041` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `697c758a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

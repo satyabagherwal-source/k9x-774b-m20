@@ -1913,10 +1913,10 @@
     "repository": "rmax/scrapy-redis",
     "platform": "github",
     "sourceUrl": "https://github.com/rmax/scrapy-redis",
-    "sourceVersion": "affd8d54",
+    "sourceVersion": "c1d00a83",
     "license": "MIT",
-    "contentHash": "31bbb8659ab2091e3b92e61c913a36dc9bbd4dc51fa28a7ec7b90ec41e83a556",
-    "lastHarvestedAt": "2026-11-28T14:56:26.735Z",
+    "contentHash": "54c3e2a6f79148b25ce38171055afdd596d13c8d95968db99d1d72f69887bdbd",
+    "lastHarvestedAt": "2026-12-07T23:43:00.556Z",
     "learningId": "learn-github-rmax-scrapy-redis"
   },
   "cypress-io-cypress": {
@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "fc4b6bb0",
+    "sourceVersion": "697c758a",
     "license": "Apache-2.0",
-    "contentHash": "956c3488b3bfbdfb2aea719e91007d276ecebd006624b544ea70faf50b2274c1",
-    "lastHarvestedAt": "2026-12-03T23:39:54.964Z",
+    "contentHash": "ccb4729de7c96f40bad80443295d33cf91c1125897f30f7aad58760004d9277c",
+    "lastHarvestedAt": "2026-12-07T23:43:06.395Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "077c6693",
+    "sourceVersion": "d108ccaf",
     "license": "MIT",
-    "contentHash": "203fececc984a24cc9a1ce73082937a36e10f0a00b1519159ab99c31f25d8b87",
-    "lastHarvestedAt": "2026-12-07T06:51:39.709Z",
+    "contentHash": "664727559648ae67142b37f9f1d6402ae233c1fad2e0ab2c878d794aecc078c8",
+    "lastHarvestedAt": "2026-12-07T23:43:08.557Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "09ffffe9",
+    "sourceVersion": "070160c7",
     "license": "MIT",
-    "contentHash": "6e487ce6b16a70668f2f4aceab15e9aaf6cf401e82b786984debda1fe774bdfb",
-    "lastHarvestedAt": "2026-12-06T18:43:38.441Z",
+    "contentHash": "957693829c5d6ec59f8b31771a8522aba657f2c19998af17130b5b7893220717",
+    "lastHarvestedAt": "2026-12-07T23:43:10.686Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -14388,5 +14388,15 @@
     "contentHash": "f900b056eaf21e32fb58b2eadd4d8d9a9b43c9259a190a4bd52703b71f26ff85",
     "lastHarvestedAt": "2026-12-07T23:33:29.964Z",
     "learningId": "learn-github-mhss1-mybrain"
+  },
+  "hf-coherelabs-cohere-transcribe-2.0": {
+    "repository": "CohereLabs/cohere-transcribe-2.0",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "sourceVersion": "hf-coherelabs-cohere-transcribe-2.0",
+    "license": "Open-Source",
+    "contentHash": "16d472223c57ddceb89e24c439cb26e36290753772e9da3c18124605413c0229",
+    "lastHarvestedAt": "2026-12-07T23:42:52.728Z",
+    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0"
   }
 }

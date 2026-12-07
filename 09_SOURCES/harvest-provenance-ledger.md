@@ -16997,3 +16997,9 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `68713c49` | Multi-dimensional audit evidence | 2026-12-07T23:33:37.730Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f4ab5c84` | Multi-dimensional audit evidence | 2026-12-07T23:33:41.197Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f848e127` | Multi-dimensional audit evidence | 2026-12-07T23:33:44.542Z |
+| `learn-huggingface-coherelabs-cohere-transcribe-2-0` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0` | `hf-coherel` | Multi-dimensional audit evidence | 2026-12-07T23:42:52.728Z |
+| `learn-github-rmax-scrapy-redis` | `https://github.com/rmax/scrapy-redis` | `c1d00a83` | Multi-dimensional audit evidence | 2026-12-07T23:43:00.556Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `697c758a` | Multi-dimensional audit evidence | 2026-12-07T23:43:06.395Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `d108ccaf` | Multi-dimensional audit evidence | 2026-12-07T23:43:08.557Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `070160c7` | Multi-dimensional audit evidence | 2026-12-07T23:43:10.686Z |
+| `learn-dom-d-0e94562d` | `project://hf-coherelabs-cohere-transcribe-2.0` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md` | 2026-12-07T23:43:41.979Z |

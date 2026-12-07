@@ -23530,5 +23530,17 @@
     "qualityScore": 1605,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-07T23:31:19.038Z"
+  },
+  {
+    "name": "CohereLabs/cohere-transcribe-2.0",
+    "fullName": "CohereLabs/cohere-transcribe-2.0",
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: CohereLabs/cohere-transcribe-2.0 (186 likes, 10 downloads)",
+    "likes": 186,
+    "downloads": 10,
+    "qualityScore": 1870,
+    "discoveredAt": "2026-12-07T23:40:37.647Z"
   }
 ]
