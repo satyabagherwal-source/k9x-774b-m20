@@ -4763,10 +4763,10 @@
     "repository": "saltstack/salt",
     "platform": "github",
     "sourceUrl": "https://github.com/saltstack/salt",
-    "sourceVersion": "9db6de18",
+    "sourceVersion": "271df719",
     "license": "Apache-2.0",
-    "contentHash": "55d160ba7df1e13ddf4033cde401edc3341d55bcb412b4f64fda0e4720f0fd83",
-    "lastHarvestedAt": "2026-12-06T05:01:22.442Z",
+    "contentHash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
+    "lastHarvestedAt": "2026-12-07T06:21:57.468Z",
     "learningId": "learn-github-saltstack-salt"
   },
   "etcd-io-etcd": {
@@ -9233,10 +9233,10 @@
     "repository": "webrecorder/pywb",
     "platform": "github",
     "sourceUrl": "https://github.com/webrecorder/pywb",
-    "sourceVersion": "d9fc1f62",
+    "sourceVersion": "7a7fc3b0",
     "license": "GPL-3.0",
-    "contentHash": "c8f8bd57d94fbf2f2c98140f3d0b297313115871e553f1922a5bba025cfd8d2a",
-    "lastHarvestedAt": "2026-12-03T01:38:05.187Z",
+    "contentHash": "09cd30bb4eabe47da36b8f513825b1de30c07d59c7be0d9fa1e74a40f1c64667",
+    "lastHarvestedAt": "2026-12-07T06:21:53.282Z",
     "learningId": "learn-github-webrecorder-pywb"
   },
   "kruszoneq-macusb": {

@@ -16840,3 +16840,5 @@ Every entry in this ledger must capture:
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `202101f2` | Multi-dimensional audit evidence | 2026-12-07T05:54:31.066Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `b8239997` | Multi-dimensional audit evidence | 2026-12-07T05:54:44.460Z |
 | `learn-github-valeriansaliou-sonic` | `https://github.com/valeriansaliou/sonic` | `45c3cffb` | Multi-dimensional audit evidence | 2026-12-07T06:10:17.766Z |
+| `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `7a7fc3b0` | Multi-dimensional audit evidence | 2026-12-07T06:21:53.282Z |
+| `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `271df719` | Multi-dimensional audit evidence | 2026-12-07T06:21:57.468Z |

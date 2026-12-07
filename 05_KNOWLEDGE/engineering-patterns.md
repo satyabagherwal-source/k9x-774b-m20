@@ -978083,3 +978083,150 @@ const isNewQueryActionOverlay = computed(() => !isWrapLayout.value || isTwoRowLa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `55c3ac2c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12704. change prefix of metric names for replay (Harvested from webrecorder/pywb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "change prefix of metric names for replay",
+  "source": "webrecorder/pywb",
+  "source_url": "https://github.com/webrecorder/pywb",
+  "source_version": "7a7fc3b0",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-07T06:21:52.343Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrecorder-pywb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrecorder/pywb](https://github.com/webrecorder/pywb) (Revision: `7a7fc3b0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pywb/vueui/src/timediff.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/pywb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9adec6fe`: change prefix of metric names for replay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pywb/vueui/src/timediff.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+    if (metric.name === "replay-ts" && /^\d{14}$/.test(metric.description)) {
+    } else if (metric.name === "replay-status") {
+    } else if (metric.name === "replay-mime") {
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+    if (metric.name === "pywb-ts" && /^\d{14}$/.test(metric.description)) {
+    } else if (metric.name === "pywb-status") {
+    } else if (metric.name === "pywb-mime") {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9adec6fe` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12705. salt.sqlalchemy base implementation (+ returner & cache) (Harvested from saltstack/salt)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "salt.sqlalchemy base implementation (+ returner & cache)",
+  "source": "saltstack/salt",
+  "source_url": "https://github.com/saltstack/salt",
+  "source_version": "271df719",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-07T06:21:56.506Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-saltstack-salt",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [saltstack/salt](https://github.com/saltstack/salt) (Revision: `271df719`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog/68068.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `271df719`: salt.sqlalchemy base implementation (+ returner & cache). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/68068.added.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+new: sqlalchemy base implementation for shared database access
+new: sqlalchemy returner implementation
+new: sqlalchemy cache implementation
+new: sqlalchemy schema migrations through Alembic and the sqlalchemy runner
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `271df719` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T06:10:28.361Z",
+  "last_updated": "2026-12-07T06:22:07.962Z",
   "total_verified_learnings": 9245,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31769,
+  "total_items": 31773,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221033,9 +221033,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f874f792e7130c26d54e34448957caaf6baa1a55d4fe5204bc636a9b12c95661",
+      "content_hash": "664e1f6e636555d642e19d7022bae39f392a092a9b3bf5398542cde62184fe9b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:43:02.058Z"
+      "persisted_at": "2026-12-07T06:22:07.622Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221045,9 +221045,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b780c00e973c64f8963622d47ad4cbe4cfccb3501c3bb40596aa7b13c01e2a6",
+      "content_hash": "fcf983931d19028b72b1d9eac6fa546f86989b12c75a4059890091e7f35014fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:43:02.317Z"
+      "persisted_at": "2026-12-07T06:22:07.962Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -264459,8 +264459,8 @@
       "slug": "saltstack-salt",
       "platform": "github",
       "source_url": "https://github.com/saltstack/salt",
-      "source_version": "9db6de18",
-      "content_hash": "55d160ba7df1e13ddf4033cde401edc3341d55bcb412b4f64fda0e4720f0fd83",
+      "source_version": "271df719",
+      "content_hash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
       "dossier_path": "07_PROJECT_LEARNING/saltstack-salt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/saltstack-salt-learnings.md",
       "promoted_rules": [
@@ -264493,6 +264493,11 @@
           "number": 12536,
           "title": "Split cffi, more-itertools, pycparser by python_version",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12705,
+          "title": "salt.sqlalchemy base implementation (+ returner & cache)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264500,7 +264505,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:01:22.132Z",
+      "verified_at": "2026-12-07T06:21:57.049Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264516,10 +264521,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-architecture-intelligence-saltstack-salt-core-invariants.md",
       "title": "Architecture Intelligence: saltstack/salt Core Invariants",
       "repository": "saltstack/salt",
-      "source_version": "9db6de18",
-      "content_hash": "fb367df530a08132e61cc78f518c5d8113cc56e50f97d5137bae370c5f7ead17",
+      "source_version": "271df719",
+      "content_hash": "23fa0b7877c2b9a116fef8bdad301fb274527667323a58de707521daf7367ed5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:01:23.000Z"
+      "persisted_at": "2026-12-07T06:21:58.273Z"
     },
     "rule-8693": {
       "learning_id": "rule-8693",
@@ -264615,9 +264620,9 @@
       "title": "Architecture Intelligence: saltstack-salt-learnings Core Invariants",
       "repository": "saltstack-salt-learnings",
       "source_version": "HEAD",
-      "content_hash": "39bd93f8dfccb2e920ffa392c2e92be5110720e00ec4e06ecfb9416f6c5a275c",
+      "content_hash": "186b7ae0a06bbce54f52e77a1a233d796b23ad3d3fbb0ef149c97c28e385672a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:03:55.775Z"
+      "persisted_at": "2026-12-07T06:22:05.866Z"
     },
     "candidate_directive-document-extended-dates-and-decimal-precision-for-hibernate-and-liquibase": {
       "item_id": "candidate_directive-document-extended-dates-and-decimal-precision-for-hibernate-and-liquibase",
@@ -269177,8 +269182,8 @@
       "slug": "webrecorder-pywb",
       "platform": "github",
       "source_url": "https://github.com/webrecorder/pywb",
-      "source_version": "d9fc1f62",
-      "content_hash": "c8f8bd57d94fbf2f2c98140f3d0b297313115871e553f1922a5bba025cfd8d2a",
+      "source_version": "7a7fc3b0",
+      "content_hash": "09cd30bb4eabe47da36b8f513825b1de30c07d59c7be0d9fa1e74a40f1c64667",
       "dossier_path": "07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
       "promoted_rules": [
@@ -269201,6 +269206,11 @@
           "number": 11879,
           "title": "Bump cross-spawn from 7.0.6 to 7.1.2 in /pywb/vueui",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12704,
+          "title": "change prefix of metric names for replay",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269208,7 +269218,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T01:38:04.908Z",
+      "verified_at": "2026-12-07T06:21:52.871Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269250,10 +269260,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-technical-construction-intelligence-webrecorder-pywb-core-invar.md",
       "title": "Technical Construction Intelligence: webrecorder/pywb Core Invariants",
       "repository": "webrecorder/pywb",
-      "source_version": "d9fc1f62",
-      "content_hash": "596d7df697c1350d6d31a1c2a5703fe6fc1634bc25c55e0b0a1b4a987e2104b7",
+      "source_version": "7a7fc3b0",
+      "content_hash": "2acdcba4b219c5b6558c8945b2dcf78653a17f47d3a55b22049297604f852e24",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:38:05.804Z"
+      "persisted_at": "2026-12-07T06:21:54.073Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb",
@@ -269262,10 +269272,10 @@
       "relative_path": "08_VERIFICATION/webrecorder-pywb-verification-protocol-empirical-defect-shield-for-webrecorder-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder/pywb",
       "repository": "webrecorder/pywb",
-      "source_version": "aff76541",
-      "content_hash": "535da0ae13672297eed78f2973a2d0180049963ff7435b8481bbeec37141c670",
+      "source_version": "7a7fc3b0",
+      "content_hash": "2e37937358678ddd0e3c8cf44da970313833aa718fbd938ccf7f99e2771f6d91",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:19:21.707Z"
+      "persisted_at": "2026-12-07T06:21:54.445Z"
     },
     "learn-github-0xcub3-wblock": {
       "learning_id": "learn-github-0xcub3-wblock",
@@ -269524,9 +269534,9 @@
       "title": "Technical Construction Intelligence: webrecorder-pywb-learnings Core Invariants",
       "repository": "webrecorder-pywb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fefaad4811379d53bfd8fd453ae16ab5f41c56a6fac408b01acb76f62806338",
+      "content_hash": "3ee955ce1fdd5d7024af397ed108fbdfcf4fc027334a7b9ce5fbcc3d49e9ce48",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:38:17.919Z"
+      "persisted_at": "2026-12-07T06:22:04.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb-learnings",
@@ -269536,9 +269546,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder-pywb-learnings",
       "repository": "webrecorder-pywb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5211a081fccf83c411c1446364895ef820cceda054ecd84985feffcdff1c20c",
+      "content_hash": "6995d85e75fb3f1cd4fcf538d1d46b96a11ec3e2ef35d7c23c30987ac0b40584",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:38:18.151Z"
+      "persisted_at": "2026-12-07T06:22:04.577Z"
     },
     "candidate_directive-engine-respect-spotify-music-exceptions-across-blockers": {
       "item_id": "candidate_directive-engine-respect-spotify-music-exceptions-across-blockers",
@@ -314428,10 +314438,10 @@
       "relative_path": "08_VERIFICATION/saltstack-salt-verification-protocol-empirical-defect-shield-for-saltstack-salt.md",
       "title": "Verification Protocol: Empirical Defect Shield for saltstack/salt",
       "repository": "saltstack/salt",
-      "source_version": "9db6de18",
-      "content_hash": "1291ec03d8639f58e5f21ae242e88208e1a4de21e6dc59eded473142ce0adc34",
+      "source_version": "271df719",
+      "content_hash": "329e84f47ffb600f762d0a6a833bf2956731ba286eebb1b630a09a3284560b8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:01:23.245Z"
+      "persisted_at": "2026-12-07T06:21:58.622Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-saltstack-salt-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-saltstack-salt-learnings",
@@ -314441,9 +314451,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for saltstack-salt-learnings",
       "repository": "saltstack-salt-learnings",
       "source_version": "HEAD",
-      "content_hash": "83fbdd22ea3a833996dd739e6a90022925e7120664afd53c72bac932e1565aed",
+      "content_hash": "e0f9350ff5ec628f4d32bee780426d985ba1967384b7a5b88b9fef4a04940781",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:03:56.076Z"
+      "persisted_at": "2026-12-07T06:22:06.208Z"
     },
     "rule-9499": {
       "learning_id": "rule-9499",
@@ -358864,13 +358874,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FTNK-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UTGA-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d545a5f15ec3e97b997d671233a0e411c8bb5db4b9c84e8e38236f74ef1a713",
+      "content_hash": "e815c1b56e24c3586740eeed5b1ae256b81912bb9d78111d72d81b63fd9367fb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:10:27.681Z"
+      "persisted_at": "2026-12-07T06:22:07.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -441404,6 +441414,58 @@
       "content_hash": "4e497dcbbef33bb1937b43569a459aa5f53010e5f29e012d99912b25470716fb",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T06:10:24.046Z"
+    },
+    "rule-12704": {
+      "learning_id": "rule-12704",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12704,
+      "title": "change prefix of metric names for replay",
+      "source_url": "https://github.com/webrecorder/pywb",
+      "source_version": "7a7fc3b0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T06:21:52.871Z"
+    },
+    "candidate_directive-change-prefix-of-metric-names-for-replay": {
+      "item_id": "candidate_directive-change-prefix-of-metric-names-for-replay",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UQT0-change-prefix-of-metric-names-for-replay.md",
+      "title": "change prefix of metric names for replay",
+      "repository": "webrecorder-pywb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "15395c554559a1ce0ba0dc85f4b066bc2c29028e22eb1c689f562fe32fbcb75c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T06:22:03.837Z"
+    },
+    "rule-12705": {
+      "learning_id": "rule-12705",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12705,
+      "title": "salt.sqlalchemy base implementation (+ returner & cache)",
+      "source_url": "https://github.com/saltstack/salt",
+      "source_version": "271df719",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T06:21:57.049Z"
+    },
+    "candidate_directive-salt-sqlalchemy-base-implementation-returner-cache": {
+      "item_id": "candidate_directive-salt-sqlalchemy-base-implementation-returner-cache",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-US2V-salt-sqlalchemy-base-implementation-returner-cache.md",
+      "title": "salt.sqlalchemy base implementation (+ returner & cache)",
+      "repository": "saltstack-salt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b75c8afbb0153cf938796a755afda0d656d7cf7a9b4207f048a82b264d4b6b57",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T06:22:05.486Z"
     }
   },
   "ai-builder-brain": {

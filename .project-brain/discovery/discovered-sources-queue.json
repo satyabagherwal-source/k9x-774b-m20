@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T06:10:22.825Z",
+  "updated_at": "2026-12-07T06:22:03.312Z",
   "stats": {
-    "total_discovered": 15195,
-    "approved_pending_harvest": 14444,
+    "total_discovered": 15199,
+    "approved_pending_harvest": 14448,
     "harvested_count": 0,
     "rejected_count": 751,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14439,
+      "COMMUNITY_AND_EXPERT": 14443,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -329063,6 +329063,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
         "fileName": "valeriansaliou-sonic-learnings.md"
+      }
+    },
+    "SRC-B5C2A64EE5F0": {
+      "id": "SRC-B5C2A64EE5F0",
+      "url": "https://github.com/webrecorder/pywb/pull/1096",
+      "title": "https://github.com/webrecorder/pywb/pull/1096",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:22:02.777Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-52BF095E68C0": {
+      "id": "SRC-52BF095E68C0",
+      "url": "https://example.com/in-m%C3%BCnchen?radius=0&q=B%C3%A4cker",
+      "title": "https://example.com/in-m%C3%BCnchen?radius=0&q=B%C3%A4cker",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:22:02.964Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-D9F4832109F4": {
+      "id": "SRC-D9F4832109F4",
+      "url": "https://example.com/in-m%C3%BCnchen?radius=0&q=B%C3%A4cker+Konditor",
+      "title": "https://example.com/in-m%C3%BCnchen?radius=0&q=B%C3%A4cker+Konditor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:22:03.141Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-577DB797B77C": {
+      "id": "SRC-577DB797B77C",
+      "url": "https://example.com/%C3%BC%60%7B",
+      "title": "https://example.com/%C3%BC%60%7B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:22:03.312Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
       }
     }
   }

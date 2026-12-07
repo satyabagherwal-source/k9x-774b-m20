@@ -16807,3 +16807,5 @@
 | `CYCLE-20261207-VBIS` | `2026-12-07T05:54:31.060Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12702` | Yes (`3bf2452d...`) |
 | `CYCLE-20261207-VLUV` | `2026-12-07T05:54:44.455Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12703` | Yes (`818ed67b...`) |
 | `CYCLE-20261207-FM00` | `2026-12-07T06:10:17.760Z` | `valeriansaliou/sonic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`3fab10e2...`) |
+| `CYCLE-20261207-UINW` | `2026-12-07T06:21:53.276Z` | `webrecorder/pywb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12704` | Yes (`09cd30bb...`) |
+| `CYCLE-20261207-ULW5` | `2026-12-07T06:21:57.461Z` | `saltstack/salt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12705` | Yes (`ad5b3f35...`) |

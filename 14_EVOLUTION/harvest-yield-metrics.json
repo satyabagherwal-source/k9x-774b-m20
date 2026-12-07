@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T06:10:17.774Z",
-  "total_cycles_completed": 15883,
-  "total_learnings_persisted": 15883,
-  "total_rules_promoted": 13754,
+  "last_updated": "2026-12-07T06:21:57.476Z",
+  "total_cycles_completed": 15885,
+  "total_learnings_persisted": 15885,
+  "total_rules_promoted": 13756,
   "history": [
-    {
-      "timestamp": "2026-12-06T03:15:26.431Z",
-      "repository": "canberkkkkkk/ema-lightning",
-      "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T03:15:28.026Z",
-      "repository": "Folkbench/folkbench",
-      "learningId": "learn-github-folkbench-folkbench",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T03:15:34.180Z",
       "repository": "makecindy/cindy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T06:10:17.774Z",
       "repository": "valeriansaliou/sonic",
       "learningId": "learn-github-valeriansaliou-sonic",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T06:21:53.291Z",
+      "repository": "webrecorder/pywb",
+      "learningId": "learn-github-webrecorder-pywb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T06:21:57.476Z",
+      "repository": "saltstack/salt",
+      "learningId": "learn-github-saltstack-salt",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

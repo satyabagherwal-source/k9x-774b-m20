@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-5A4E",
-    "timestamp": "2026-12-05T02:14:58.430Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "6fa143b77e3996cbf606acffc05cd2d96a63e67eee813843bed9c1be47f09950",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-HQXB",
-    "timestamp": "2026-12-05T02:24:40.079Z",
-    "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-    "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
-    "contentHash": "cc466e74d7168d2c1807f170d21ca33cf2b6bcd3511ab7e788a09ef1cb11c8ca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-HT5E",
     "timestamp": "2026-12-05T02:24:42.962Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7460,36 @@
     "repository": "valeriansaliou/sonic",
     "learningId": "learn-github-valeriansaliou-sonic",
     "contentHash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-UINW",
+    "timestamp": "2026-12-07T06:21:53.276Z",
+    "repository": "webrecorder/pywb",
+    "learningId": "learn-github-webrecorder-pywb",
+    "contentHash": "09cd30bb4eabe47da36b8f513825b1de30c07d59c7be0d9fa1e74a40f1c64667",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-ULW5",
+    "timestamp": "2026-12-07T06:21:57.461Z",
+    "repository": "saltstack/salt",
+    "learningId": "learn-github-saltstack-salt",
+    "contentHash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

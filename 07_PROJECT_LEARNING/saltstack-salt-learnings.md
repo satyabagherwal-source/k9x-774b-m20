@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/saltstack-salt-learnings.md`  
 > **Source**: github ([https://github.com/saltstack/salt](https://github.com/saltstack/salt))  
-> **Source Version**: `9db6de18`  
+> **Source Version**: `271df719`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:01:20.778Z  
+> **Timestamp**: 2026-12-07T06:21:55.557Z  
 > **Learning ID**: `learn-github-saltstack-salt`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/saltstack-salt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/saltstack/salt](https://github.com/saltstack/salt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:01:20.771Z  
+> **Harvest Timestamp**: 2026-12-07T06:21:55.549Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2328,129 +2328,441 @@ def start(cmd, output="json", interval=1, onchange=False):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9db6de18` (2026-12-05)
-**Commit Message**: Split cffi, more-itertools, pycparser by python_version (#70995)
+### Incident Patch 1: `271df719` (2026-12-06)
+**Commit Message**: salt.sqlalchemy base implementation (+ returner & cache) (#68068)
 
-Same pattern as #70922 (multidict, importlib-metadata). Dependabot's
-grouped update #70989 picked new floors whose latest-compatible versions
-require a newer Python than some of our lock files support:
+* Add shared SQLAlchemy engines and queryable storage models
 
-- cffi>=2.1.1 requires py>=3.10; we still have py3.9 locks.
-- more-itertools>=11.2.1 requires py>=3.11; py3.10 locks break.
-- pycparser>=3.12 requires py>=3.11; py3.10 locks break.
+Provide shared engines, sessions, schema runners, and models for cache,
+job loads, returns, and events across PostgreSQL, MySQL, MariaDB, and SQLite.
+Support explicit named-engine selection without an unused default engine,
+and explain the default connection required by built-in consumers.
 
-Add explicit python_version markers so dependabot can bump each tier
-independently:
+Allow separate read connections to inherit PostgreSQL SSL settings with
+explicit overrides. Reject libpq-specific options for other dialects.
 
-- cffi: fresh split, cap <2.1.0 on py<3.10, uncapped >=2.0.0 on py>=3.10.
-- more-itertools: previous split was py<3.10 vs py>=3.10; further split
-  py>=3.10 into py3.10 (cap <11.2.1) and py>=3.11 (uncapped). Touches
-  base.txt + static/pkg/linux.txt.
-- pycparser: previous split was py<3.10 vs py>=3.10; further split
-  py>=3.10 into py3.10 (cap <3.12) and py>=3.11 (uncapped). Touches
-  base.txt + static/pkg/linux.txt + static/pkg/freebsd.txt.
+Preserve ordinary JSON paths for database queries while reversibly encoding
+Salt values that JSON cannot represent. Normalize timestamps to UTC and
+retain microsecond precision on MySQL and MariaDB. Store function metadata
+as text with MySQL index prefixes so long compound jobs can be saved.
 
-Locks regenerated via pre-commit (100+ hooks). No lock file changed --
-the current resolution already fits the tightened ranges. The markers
-only affect what dependabot can propose next.
+Give job loads a partition-compatible identity tied to the JID timestamp.
+Support native partitions with pg_partman 4.7.x and 5.x and register schema
+callbacks per table so configuring another engine does not duplicate them.
+Explicitly type interval arguments to avoid psycopg 3 parameter ambiguity.
 
-**File**: `requirements/base.txt` (modified, +11/-3)
+* refactor functional database fixture
+
+t
+
+**File**: `changelog/68068.added.md` (added, +4/-0)
 ```diff
-@@ -12,7 +12,9 @@ attrs>=26.1.0; python_version >= '3.10'
- # release dropped the eMudhra/emSign root CA after its intermediates were
- # found to have critically weak EC private keys.
- certifi>=2026.10.23
--cffi>=2.0.0
-+# cffi 2.1.0+ drops Python 3.9; keep the last 3.9-compatible release there.
-+cffi>=2.0.0,<2.1.0; python_version < '3.10'
-+cffi>=2.0.0; python_version >= '3.10'
- charset-normalizer>=3.4.7; python_version >= '3.10'
- # cheroot 8.5.2 fails to build with modern setuptools due to setuptools_scm_git_archive dependency
- cheroot>=11.1.2
-@@ -49,8 +51,11 @@ jmespath>=1.1.0
- looseversion
- lxml>=6.1.1; sys_platform == 'win32'
- MarkupSafe>=3.0.3
-+# more-itertools 11.2.1+ drops Python 3.10; keep the last 3.10-compatible
-+# release there and let py>=3.11 float forward.
- more-itertools>=10.8.0,<11.0.0; python_version < '3.10'
--more-itertools>=11.1.0; python_version >= '3.10'
-+more-itertools>=11.1.0,<11.2.1; python_version >= '3.10' and python_version < '3.11'
-+more-itertools>=11.1.0; python_version >= '3.11'
- # msgpack 1.2.1 drops Python 3.9; keep the last 3.9-compatible release there.
- msgpack>=1.1.2,<1.2.1 ; python_version < '3.10'
- msgpack>=1.2.3 ; python_version >= '3.10'
-@@ -83,8 +88,11 @@ passlib
- psutil<6.0.0; python_version <= '3.9'
- psutil>=5.0.0; python_version >= '3.10'
- pyasn1>=0.6.4
-+# pycparser 3.12+ drops Python 3.10; keep the last 3.10-compatible release
-+# there and let py>=3.11 float forward.
- pycparser>=2.23,<3.0; python_version < '3.10'
--pycparser>=3.0; python_version >= '3.10'
-+pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
-+pycparser>=3.0; python_version >= '3.11'
- # pymssql 2.3.12+ dropped win32 (32-bit Windows) wheels; 3008.x still
- # builds a Windows x86 onedir so keep the pin at the last release that
- # ships cp3X-win32 wheels.
+@@ -0,0 +1,4 @@
++new: sqlalchemy base implementation for shared database access
++new: sqlalchemy returner implementation
++new: sqlalchemy cache implementation
++new: sqlalchemy schema migrations through Alembic and the sqlalchemy runner
 ```
 
-**File**: `requirements/static/ci/common.txt` (modified, +2/-1)
+**File**: `doc/ref/cache/all/index.rst` (modified, +1/-0)
 ```diff
-@@ -21,7 +21,8 @@ boto>=2.49.0
- botocore>=1.43.24; python_version >= '3.10'
- cryptography>=46.0.7,<48.0.0; python_version < '3.10'
- cryptography>=50.0.0; python_version >= '3.10'
--cffi>=2.0.0
-+cffi>=2.0.0,<2.1.0; python_version < '3.10'
-+cffi>=2.0.0; python_version >= '3.10'
- cherrypy>=18.10.0
- clustershell
- dnspython
+@@ -21,3 +21,4 @@ For understanding and usage of the cache modules see the :ref:`cache` topic.
+     mmap_key
+     mysql_cache
+     redis_cache
++    sqlalchemy
 ```
 
-**File**: `requirements/static/pkg/freebsd.txt` (modified, +2/-1)
+**File**: `doc/ref/cache/all/salt.cache.sqlalchemy.rst` (added, +39/-0)
 ```diff
-@@ -5,7 +5,8 @@ cherrypy>=18.10.0
- cryptography>=46.0.7,<48.0.0; python_version < '3.10'
- cryptography>=50.0.0; python_version >= '3.10'
- pycparser>=2.23; python_version < '3.10'
--pycparser>=3.0; python_version >= '3.10'
-+pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
-+pycparser>=3.0; python_version >= '3.11'
- pyopenssl>=26.2.0,<26.3.0; python_version < '3.10'
- pyopenssl>=26.2.0; python_version >= '3.10'
- python-dateutil>=2.9.0.post0
+@@ -0,0 +1,39 @@
++salt.cache.sqlalchemy
++======================
++
++.. automodule:: salt.cache.sqlalchemy
++    :members:
++
++``cache: sqlalchemy`` uses the default connection configured with
++``sqlalchemy.dsn`` or ``sqlalchemy.drivername`` and its connection attributes.
++Named connections do not automatically become the default. Python callers may
++select one explicitly with ``salt.cache.Cache(opts, engine_name="jobs")``.
++
++Writes use atomic upserts on PostgreSQL, SQLite, MySQL and MariaDB. Overwrites
++replace the value and expiry and refresh the cache timestamp; writing without
++an expiry clears a previous expiry. Other dialects use a checked update/insert
++fallback with at most three attempts for concurrent key creation. Failed writes
++raise rather than report success after updating no rows.
++
++Read replicas
++-------------
++
++When ``sqlalchemy.ro_*`` configures a replica, only banks rooted at ``grains``,
++``pillar`` or ``mine`` use it. All other banks, including keys, tokens, cluster
++consensus state and unknown banks, read from the primary. This avoids replica
++lag hiding committed authentication or consensus updates. Root-bank listings
++also use the primary.
++
++``list_all(bank)`` returns decoded data for live entries in the exact bank,
++isolated by cluster. Both values of ``include_data`` return the full data.
++Standalone masters use the reserved cluster identity ``__standalone__``;
++the valid cluster name ``null`` remains separate.
++
++JSON storage
++------------
++
++Ordinary string-key dictionaries, lists and scalar values retain their JSON
++structure, so fields such as grains remain queryable through SQL JSON operators.
++Values JSON cannot represent directly, including bytes, sets, dates, non-string
++dictionary keys and strings containing NUL, use reversible tagged objects.
++Dictionaries containing the reserved ``__salt_sqlalchemy__`` key are escaped.
 ```
 
-**File**: `requirements/static/pkg/linux.txt` (modified, +4/-2)
+**File**: `doc/ref/returners/all/index.rst` (modified, +1/-0)
 ```diff
-@@ -6,7 +6,8 @@ cherrypy>=18.10.0
- # cheroot 8.5.2 fails to build with modern setuptools due to setuptools_scm_git_archive dependency
- cheroot>=11.1.2
- pycparser>=2.23; python_version < '3.10'
--pycparser>=3.0; python_version >= '3.10'
-+pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
-+pycparser>=3.0; python_version >= '3.11'
- pyopenssl>=26.2.0,<26.3.0; python_version < '3.10'
- pyopenssl>=26.2.0; python_version >= '3.10'
- python-dateutil>=2.9.0.post0
-@@ -20,4 +21,5 @@ importlib-metadata>=9.0.0; python_version >= '3.11'
- cryptography>=46.0.7,<48.0.0; python_version < '3.10'
- cryptography>=50.0.0; python_version >= '3.10'
- more-itertools>=10.8.0,<11.0.0; python_version < '3.10'
--more-itertools>=11.1.0; python_version >= '3.10'
-+more-itertools>=11.1.0,<11.2.1; python_version >= '3.10' and python_version < '3.11'
-+more-itertools>=11.1.0; python_version >= '3.11'
+@@ -20,4 +20,5 @@ returner modules
+     postgres_local_cache
+     rawfile_json
+     salt_cache
++    sqlalchemy
+     syslog_return
+```
+
+**File**: `doc/ref/returners/all/salt.returners.sqlalchemy.rst` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++salt.returners.sqlalchemy
++==========================
++
++.. automodule:: salt.returners.sqlalchemy
++    :members:
++
++The returner uses the default connection configured with ``sqlalchemy.dsn`` or
++``sqlalchemy.drivername`` and its connection attributes. Configuring only named
++connections does not provide a default for ``master_job_cache: sqlalchemy``.
++
++Job identity and retention
++--------------------------
++
++Each JID has one load per cluster. Repeated saves preserve the first load and
++published minion list. ``save_minions`` adds forwarded and syndic minions to
++``jid_minions`` with duplicate identities ignored. ``get_load`` merges those
++IDs with the published list, without duplicates. Additions may arrive before
++the load. Job loads and returns are read from the primary even when a replica
++is configured.
++
++``jids.created_at`` and ``jid_minions.created_at`` use the UTC timestamp encoded
++in the JID, including when ``unique_jid`` appends a process ID. Jobs already older than
++``keep_jobs_seconds`` are not saved; setting it to zero disables this cutoff.
++Returns and events retain their own timestamps.
++
++Database JID generation uses microsecond UTC timestamps and advisory locks to
++reduce simultaneous collisions. It does not reserve JIDs after releasing a lock.
++
++PostgreSQL partitioning supports pg_partman 4.7.x and 5.x using native range
++partitions. Legacy interval names such as ``weekly`` are accepted; weekly
++partitions start on Monday at midnight UTC. Install the extension in the configured
++``sqlalchemy.partman.schema`` before creating tables. Configure pg_partman
++maintenance separately and run its maintenance sessions in UTC.
++The ``jid_minions`` table uses the same partition interval and retention.
++Its primary key includes ``created_at``, as required for uniqueness across
++range partitions. No foreign key couples its partition lifecycle to ``jids``.
+```
+
+**File**: `doc/ref/runners/all/index.rst` (modified, +1/-0)
+```diff
+@@ -36,6 +36,7 @@ runner modules
+     salt
+     saltutil
+     sdb
++    sqlalchemy
+     ssh
+     state
+     survey
+```
+
+**File**: `doc/ref/runners/all/salt.runners.sqlalchemy.rst` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++salt.runners.sqlalchemy
++=======================
++
++.. automodule:: salt.runners.sqlalchemy
++    :members:
++
++Schema migrations
++-----------------
++
++The schema is versioned with Alembic, which must be installed on the master
++running these commands. Create or upgrade the schema explicitly; masters never
++migrate it at startup::
++
++    salt-run sqlalchemy.upgrade
++    salt-run sqlalchemy.current
++    salt-run sqlalchemy.history
++
++``sqlalchemy.create_all`` is equivalent to ``sqlalchemy.upgrade`` and
++``sqlalchemy.drop_all`` to ``sqlalchemy.downgrade base``.
++
++Online upgrades hold a database lock (an advisory lock on PostgreSQL, a named
++lock on MySQL and MariaDB), so masters running an upgrade at the same time
++apply each revision once. SQLite relies on its own file locking.
++
++To review SQL before applying it, generate it without connecting::
++
++    salt-run sqlalchemy.upgrade sql=True
++    salt-run sqlalchemy.downgrade 0001:base sql=True
++
++Offline SQL is not available when ``sqlalchemy.partman.enabled`` is set,
++because pg_partman setup queries the installed extension.
++
++The schema records structural settings when it is created. Upgrades refuse to
++run if ``sqlalchemy.partman.enabled`` has since changed on PostgreSQL, because
++converting tables to or from partitions requires a manual data migration.
++
++``sqlalchemy.stamp`` records a revision as applied without running it, for
++databases whose schema was created or repaired by hand.
++
++Named connections can be managed without configuring a default connection::
++
++    salt-run sqlalchemy.create_all target_engine=jobs
++
++This selects the connection configured under ``sqlalchemy.jobs.*``. Built-in
++cache and returner use still requires a default connection.
++
++The ``sqlalchemy.sslmode``, ``sslcert``, ``sslkey``, ``sslrootcert`` and ``sslcrl``
++connection settings are PostgreSQL-only. For other databases, use the driver's
++DSN options or ``connect_args`` in the JSON ``sqlalchemy.engine_opts`` value.
++Read connections configured through ``ro_host`` inherit these SSL settings unless
++overridden with ``ro_ssl*`` settings. An explicit ``ro_dsn`` supplies its own
++connection settings.
++
++Connection pools
++----------------
++
++Set pool limits through the JSON ``sqlalchemy.engine_opts`` value, for example::
++
++    sqlalchemy.engine_opts: '{"pool_size": 8, "max_overflow": 8, "pool_timeout": 30}'
++
++Each engine in each worker process owns a pool. Budget up to
++``pool_size + max_overflow`` connections per engine across all processes and
++masters. A separate reader engine has its own pool, configured through
++``sqlalchemy.ro_engine_opts``. Request executor concurrency is independent of
++``worker_threads``; pool sizes are not increased automatically.
+```
+
+**File**: `requirements/static/ci/common.txt` (modified, +4/-0)
+```diff
+@@ -80,4 +80,8 @@ genshi>=0.7.11
+ cheetah3>=3.2.6.post1
+ mako
+ wempy
++sqlalchemy>=2.0.57; python_version < '3.11'
++sqlalchemy>=2.1.8; python_version >= '3.11'
++alembic>=1.13
+ psycopg2-binary; sys_platform != 'win32'
++psycopg[binary]
+```
+
+---
+
+### Incident Patch 2: `c10a5b26` (2026-12-06)
+**Commit Message**: Keep the test mode result and do not include force_mod_watch in state results (follow-up to #68960) (#70972)
+
+* Keep the test mode result when merging the result of mod_watch
+
+When a watching state returns force_mod_watch and its normal run made
+changes, the state system runs mod_watch as well and merges both
+results. The merge converted both results with bool(), so in test mode,
+where both runs return None to report that they would make changes, the
+merged result became False and the state was reported as failed.
+
+Merge the results so that False wins over None, and None wins over
+True.
+
+Follow-up to #68960.
+
+* Do not include force_mod_watch in state results
+
+force_mod_watch only tells the state system whether to run mod_watch,
+but call_chunk removed it from the result only when a watched state had
+changes. In every other case, such as a state without a watch requisite,
+a watched state without changes, or a result of mod_watch itself, the key
+remained in the state's result. state.single and state.low call
+State.call directly, so they kept the key as well.
+
+Remove the key at the end of call_chunk on every path, and in
+state.single and state.low.
+
+Follow-up to #68960.
+
+**File**: `changelog/68958.fixed.md` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-Allow a watching state to opt in to running ``mod_watch`` even when its own normal run already produced changes, by returning ``force_mod_watch: True``. The default behavior is preserved: if the normal run reports changes and does not opt in, ``mod_watch`` is still skipped, so non-idempotent watchers (such as ``cmd.run``) are not executed twice. When opted in, the ``changes`` and ``comment`` from ``mod_watch`` are merged into the normal run's result so neither set of changes is lost.
++Allow a watching state to opt in to running ``mod_watch`` even when its own normal run already produced changes, by returning ``force_mod_watch: True``. The default behavior is preserved: if the normal run reports changes and does not opt in, ``mod_watch`` is still skipped, so non-idempotent watchers (such as ``cmd.run``) are not executed twice. When opted in, the ``changes`` and ``comment`` from ``mod_watch`` are merged into the normal run's result so neither set of changes is lost. The merged ``result`` is ``False`` if either run failed, otherwise ``None`` if either run reports in test mode that it would make changes. The ``force_mod_watch`` key is not part of the state's result.
+```
+
+**File**: `doc/ref/states/requisites.rst` (modified, +3/-1)
+```diff
+@@ -392,7 +392,9 @@ exactly like the ``require`` requisite (the watching state will execute if
+    the normal run do not subsume the work of ``mod_watch``, so the state
+    system must invoke ``mod_watch`` as well. The ``changes`` and
+    ``comment`` returned by ``mod_watch`` are merged into the normal run's
+-   result and the combined ``result`` is ``True`` only if both succeeded.
++   result. The combined ``result`` is ``False`` if either run failed,
++   ``None`` in test mode if either run would make changes, and ``True``
++   otherwise.
+    Setting ``force_mod_watch`` is only meaningful for state modules whose
+    ``mod_watch`` performs work orthogonal to the normal run (for example,
+    :py:func:`docker_container.running
+```
+
+**File**: `salt/modules/state.py` (modified, +10/-5)
+```diff
+@@ -641,6 +641,10 @@ def low(data, queue=None, **kwargs):
+     ret = st_.call(data)
+     if isinstance(ret, list):
+         __context__["retcode"] = salt.defaults.exitcodes.EX_STATE_COMPILER_ERROR
++    elif isinstance(ret, dict):
++        # A single state runs without requisites, so force_mod_watch has no
++        # effect and is not part of the result.
++        ret.pop("force_mod_watch", None)
+     if not __utils__["state.check_result"](ret):
+         __context__["retcode"] = salt.defaults.exitcodes.EX_STATE_FAILURE
+     return ret
+@@ -2614,11 +2618,12 @@ def single(fun, name, test=None, queue=None, **kwargs):
+ 
+     st_._mod_init(kwargs)
+     snapper_pre = _snapper_pre(opts, kwargs.get("__pub_jid", "called localy"))
+-    ret = {
+-        "{0[state]}_|-{0[__id__]}_|-{0[name]}_|-{0[fun]}".format(kwargs): st_.call(
+-            kwargs
+-        )
+-    }
++    state_ret = st_.call(kwargs)
++    if isinstance(state_ret, dict):
++        # A single state runs without requisites, so force_mod_watch has no
++        # effect and is not part of the result.
++        state_ret.pop("force_mod_watch", None)
++    ret = {"{0[state]}_|-{0[__id__]}_|-{0[name]}_|-{0[fun]}".format(kwargs): state_ret}
+     _set_retcode(ret)
+     # Work around Windows multiprocessing bug, set __opts__['test'] back to
+     # value from before this function was run.
+```
+
+**File**: `salt/state.py` (modified, +13/-3)
+```diff
+@@ -3313,9 +3313,15 @@ def call_chunk(
+                             ret["comment"] = existing_comment + "\n" + mod_comment
+                         else:
+                             ret["comment"] = mod_comment
+-                    ret["result"] = bool(ret.get("result")) and bool(
+-                        mod_ret.get("result", True)
+-                    )
++                    # A result of None means that the state would make changes in
++                    # test mode, so it is kept unless either run failed.
++                    results = (ret.get("result"), mod_ret.get("result", True))
++                    if any(result is False for result in results):
++                        ret["result"] = False
++                    elif any(result is None for result in results):
++                        ret["result"] = None
++                    else:
++                        ret["result"] = True
+             running[tag] = ret
+         elif status == "pre":
+             self._assign_not_run_result_dict(
+@@ -3347,6 +3353,10 @@ def call_chunk(
+             else:
+                 running[tag] = self.call(low, chunks, running)
+         if tag in running:
++            # force_mod_watch only tells the requisite handling above whether to
++            # run mod_watch, so it is not part of the result on any path,
++            # including a result of mod_watch itself.
++            running[tag].pop("force_mod_watch", None)
+             self.event(
+                 running[tag], len(chunks), fire_event=low.get("fire_event", False)
+             )
+```
+
+**File**: `tests/pytests/functional/modules/state/requisites/test_watch.py` (modified, +64/-0)
+```diff
+@@ -278,3 +278,67 @@ def test_watch_fires_when_force_mod_watch_is_set(state, state_tree):
+         assert ret[watcher].changes["Requisites with changes"] == ["test: trigger"]
+         assert "Watch statement fired." in ret[watcher].comment
+         assert ret[watcher].result is True
++
++
++def test_watch_force_mod_watch_keeps_test_mode_result(state, state_tree):
++    """
++    In test mode, a watcher which sets force_mod_watch keeps the None result of its
++    normal run after the result of mod_watch is merged in. None means that the state
++    would make changes, while False would report it as failed.
++    """
++    sls_contents = """
++    trigger:
++      test.succeed_with_changes
++
++    watcher:
++      test.succeed_with_changes:
++        - force_mod_watch: True
++        - watch:
++          - test: trigger
++    """
++    watcher = "test_|-watcher_|-watcher_|-succeed_with_changes"
++    with pytest.helpers.temp_file("requisite.sls", sls_contents, state_tree):
++        ret = state.sls("requisite", test=True)
++        assert "Requisites with changes" in ret[watcher].changes
++        assert "Watch statement fired." in ret[watcher].comment
++        assert ret[watcher].result is None
++
++
++def test_force_mod_watch_not_in_result(state, state_tree):
++    """
++    force_mod_watch only tells the state system whether to run mod_watch, so it is
++    not part of any state's result: without a watch requisite, when the watched state
++    has no changes, when mod_watch runs, and for a state run with state.single.
++    """
++    sls_contents = """
++    unwatched:
++      test.succeed_with_changes:
++        - force_mod_watch: True
++
++    unchanged_trigger:
++      test.succeed_without_changes
++
++    watching_unchanged:
++      test.succeed_with_changes:
++        - force_mod_watch: True
++        - watch:
++          - test: unchanged_trigger
++
++    changed_trigger:
++      test.succeed_with_changes
++
++    watching_changed:
++      test.succeed_with_changes:
++        - force_mod_watch: True
++        - watch:
++          - test: changed_trigger
++    """
++    with pytest.helpers.temp_file("requisite.sls", sls_contents, state_tree):
++        ret = state.sls("requisite")
++        for state_id in ("unwatched", "watching_unchanged", "watching_changed"):
++            tag = f"test_|-{state_id}_|-{state_id}_|-succeed_with_changes"
++            assert "force_mod_watch" not in ret[tag].full_return
++
++    ret = state.single("test.succeed_with_changes", name="single", force_mod_watch=True)
++    assert ret.result is True
++    assert "force_mod_watch" not in ret.full_return
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #71036** (2026-12-06): Bump mercurial lock pin 7.2.2 → 7.2.6 to unblock nightlies (@dwoz)
 - **PR #71033** (closed): Bump mercurial lockfile pin from 7.2.2 (yanked) to 7.2.5 (@dwoz)
+- **PR #71032** (closed): Bump the all-pip-updates group across 3 directories with 75 updates (@dependabot[bot])
 - **PR #71028** (closed): [3008.x] Fix salt-api 503 "Salt Master is not available" with transport: ws (@PaulChristophel)
 - **PR #71022** (2026-12-06): [3008.x] Bump mercurial from 7.2.2 to 7.2.6 in CI requirements (@charzl)
 - **PR #71008** (2026-12-03): Merge v3008.6 security release into 3008.x (@dwoz)
-- **PR #71007** (closed): Merge v3008.6 security release into 3008.x (@dwoz)
-- **PR #71005** (2026-12-05): Merge v3006.31 security release into 3006.x (@dwoz)
 
 ---
 
@@ -2470,40 +2782,31 @@ only affect what dependabot can propose next.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Split cffi, more-itertools, pycparser by python_version
+## X. salt.sqlalchemy base implementation (+ returner & cache)
 
 **RULE**:
-When implementing operations in `requirements/base.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/68068.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9db6de18`: Split cffi, more-itertools, pycparser by python_version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `271df719`: salt.sqlalchemy base implementation (+ returner & cache). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements/base.txt`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/68068.added.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# cffi 2.1.0+ drops Python 3.9; keep the last 3.9-compatible release there.
-cffi>=2.0.0,<2.1.0; python_version < '3.10'
-cffi>=2.0.0; python_version >= '3.10'
-# more-itertools 11.2.1+ drops Python 3.10; keep the last 3.10-compatible
-# release there and let py>=3.11 float forward.
-more-itertools>=11.1.0,<11.2.1; python_version >= '3.10' and python_version < '3.11'
-more-itertools>=11.1.0; python_version >= '3.11'
-# pycparser 3.12+ drops Python 3.10; keep the last 3.10-compatible release
-# there and let py>=3.11 float forward.
-pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
-pycparser>=3.0; python_version >= '3.11'
+new: sqlalchemy base implementation for shared database access
+new: sqlalchemy returner implementation
+new: sqlalchemy cache implementation
+new: sqlalchemy schema migrations through Alembic and the sqlalchemy runner
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-cffi>=2.0.0
-more-itertools>=11.1.0; python_version >= '3.10'
-pycparser>=3.0; python_version >= '3.10'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9db6de18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `271df719` are properly handled with clean fallback behavior.

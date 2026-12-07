@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T06:10:27.681Z",
+  "last_updated": "2026-12-07T06:22:07.259Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-FTNK",
+      "id": "CD-UTGA",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FTNK-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UTGA-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -117146,6 +117146,55 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0CABE5-bump-version-number.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-UQT0",
+      "directive_title": "change prefix of metric names for replay",
+      "source_repo": "webrecorder-pywb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UQT0-change-prefix-of-metric-names-for-replay.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-US2V",
+      "directive_title": "salt.sqlalchemy base implementation (+ returner & cache)",
+      "source_repo": "saltstack-salt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-US2V-salt-sqlalchemy-base-implementation-returner-cache.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-D5C60E",
+      "directive_title": "change prefix of metric names for replay",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "webrecorder-pywb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D5C60E-change-prefix-of-metric-names-for-replay.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-2E9069",
+      "directive_title": "salt.sqlalchemy base implementation (+ returner & cache)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "saltstack-salt",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2E9069-salt-sqlalchemy-base-implementation-retu.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-C9949D",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C9949D-bump-version-number.md",
       "staged_date": "2026-12-07"
     }
   ]

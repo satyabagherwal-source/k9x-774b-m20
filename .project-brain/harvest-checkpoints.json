@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T06:10:17.779Z",
+  "last_updated": "2026-12-07T06:21:57.482Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7266,14 +7266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saltstack-salt",
-      "content_hash": "55d160ba7df1e13ddf4033cde401edc3341d55bcb412b4f64fda0e4720f0fd83",
-      "verified_at": "2026-12-06T05:01:22.451Z",
+      "content_hash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
+      "verified_at": "2026-12-07T06:21:57.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:01:22.451Z"
+      "last_updated": "2026-12-07T06:21:57.481Z"
     },
     "etcd-io/etcd": {
       "repository": "etcd-io/etcd",
@@ -13896,14 +13896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrecorder-pywb",
-      "content_hash": "c8f8bd57d94fbf2f2c98140f3d0b297313115871e553f1922a5bba025cfd8d2a",
-      "verified_at": "2026-12-03T01:38:05.196Z",
+      "content_hash": "09cd30bb4eabe47da36b8f513825b1de30c07d59c7be0d9fa1e74a40f1c64667",
+      "verified_at": "2026-12-07T06:21:53.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:38:05.196Z"
+      "last_updated": "2026-12-07T06:21:53.295Z"
     },
     "Kruszoneq/macUSB": {
       "repository": "Kruszoneq/macUSB",
