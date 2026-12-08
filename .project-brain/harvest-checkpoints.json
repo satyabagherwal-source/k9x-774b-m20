@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T06:08:21.305Z",
+  "last_updated": "2026-12-08T06:19:03.449Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15936,14 +15936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "content_hash": "2bac520f5f934f20f22e8e73ace2c4447b11b9d3c33c9d16964366614a1f3818",
-      "verified_at": "2026-12-03T18:57:23.895Z",
+      "content_hash": "01d9ff52c1988cb233ee66a5589213268d0ce809c31a1a44212dd567444856e3",
+      "verified_at": "2026-12-08T06:18:47.946Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:57:23.895Z"
+      "last_updated": "2026-12-08T06:18:47.946Z"
     },
     "Comfy-Org/Fibo-2.0": {
       "repository": "Comfy-Org/Fibo-2.0",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
-      "verified_at": "2026-12-07T02:03:26.482Z",
+      "content_hash": "a90ee66a1362b41c0c99e135de42c8330a958f55c11fd6289a7a265dc66979bf",
+      "verified_at": "2026-12-08T06:19:03.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T02:03:26.482Z"
+      "last_updated": "2026-12-08T06:19:03.447Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",
@@ -21516,14 +21516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-uzairansaruzi-hermex",
-      "content_hash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
-      "verified_at": "2026-12-05T08:13:18.333Z",
+      "content_hash": "7e4757ac4bb5d9803e646c8eccd3889f4304b449a431a8a262640794b4e280dc",
+      "verified_at": "2026-12-08T06:18:55.643Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:13:18.333Z"
+      "last_updated": "2026-12-08T06:18:55.643Z"
     },
     "Minglink/dsh-infinite-gen-5": {
       "repository": "Minglink/dsh-infinite-gen-5",

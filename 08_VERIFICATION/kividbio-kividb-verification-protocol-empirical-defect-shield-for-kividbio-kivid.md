@@ -4,22 +4,22 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "e7870c95",
+  "source_version": "8b479ec7",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-07T02:03:26.784Z",
+  "timestamp": "2026-12-08T06:19:03.819Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `e7870c95`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-07T02:03:26.784Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `8b479ec7`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-08T06:19:03.819Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kividbio/kividb` (Commit: `e7870c95`)
+- **Target Repository**: `kividbio/kividb` (Commit: `8b479ec7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T02:03:25.018Z  
+> **Harvest Timestamp**: 2026-12-08T06:19:01.856Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1541,1402 +1541,230 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd9edb62` (2026-12-06)
-**Commit Message**: Replication: a copy of the stream in transit is left out of maxmemory for its whole life (#1149)
+### Incident Patch 1: `8b479ec7` (2026-12-07)
+**Commit Message**: Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule (#1156)
 
-The replication stream on its way from the hub to a replica's socket is left
-out of what `maxmemory` is measured against while it is queued, copied and
-written, and the figure left out follows the queues as they change.
+Two tests whose outcome depended on the machine's speed now wait for the
+condition they are about.
 
-- `ReplState::publish_replica_queued` stores the largest of the replicas'
-  queues under the lock of the hub's list of queues, so the last figure
-  stored is the last one read. The hub calls it at each pass and right after
-  the last replica's queue has a payload; a forwarder calls it after each
-  batch it writes (`QueueRx::written`) and when its end of a queue is dropped.
-- The hub's copy of a run of writes is counted as in flight (`InFlightCopy`)
-  from just before it is allocated until the last replica's queue has it.
-  The last replica is handed the hub's own reference.
-- A forwarder (tokio and io_uring) copies the payloads queued now into one
-  buffer of exactly their size (`QueueRx::batch`). The buffer is part of the
-  replica's queue, and of `client-output-buffer-limit replica`, until it is
-  written.
-- `INFO memory` reads `mem_not_counted_for_evict` next to `us
+- `memory_purge_hands_back_on_every_worker` sends `MEMORY PURGE` once
+  `used_memory` is back within 4 MiB of what it was before the 500
+  connections: a worker frees a connection's buffers when it closes it, after
+  the client has.
+- `after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds`
+  records when each round of the writer's commands is answered, and checks
+  for passes under the writes in the runs where no round took 300 ms or more
+  (three looks of the defrag thread; two quiet looks start a pass by design).
 
-**File**: `src/commands/server.rs` (modified, +6/-4)
+Tests only. On a Standard_D4s_v5, 100 runs each, idle and with 4 CPU-bound
+loops beside them: both tests pass 100 of 100 in each. With every worker's
+hand-back taken out, the first test fails 6 of 6; with every look counted
+quiet, the second fails 6 of 8 (2 runs not checked).
+
+**File**: `tests/defrag_after_delete.rs` (modified, +44/-4)
 ```diff
-@@ -5429,6 +5429,11 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-                 // measured against — as distinct from what the operating
-                 // system has given it, which is the RSS below.
-                 let (used, peak) = crate::commands::memory::used_and_peak();
-+                // Read next to `used_memory`: what `maxmemory` is measured
-+                // against is the one less the other, and memory on its way
-+                // to the AOF and the replicas moves between the two as it is
-+                // queued, copied and written.
-+                let not_counted = crate::memory_use::not_counted();
-                 let (frag_ratio, frag_bytes) = crate::commands::memory::fragmentation(rss, used);
-                 // What the server had allocated before any data; KiviDB
-                 // counts no other overhead apart from the dataset.
-@@ -5564,10 +5569,7 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-                 out.push_str(&format!("mem_fragmentation_bytes:{frag_bytes}\r\n"));
-                 // What a snapshot being written keeps alive (#284): in
-                 // Redis, the forked child's, outside `used_memory` altogether.
--                out.push_str(&format!(
--                    "mem_not_counted_for_evict:{}\r\n",
--                    crate::memory_use::not_counted()
--                ));
-+                out.push_str(&format!("mem_not_counted_for_evict:{not_counted}\r\n"));
-                 // What the backlog has allocated, as Redis reports it (it
-                 // was 0, #152): not counted against `maxmemory`, and part
-                 // of `mem_not_counted_for_evict`.
-```
-
-**File**: `src/replication/mod.rs` (modified, +271/-16)
-```diff
-@@ -130,6 +130,10 @@ pub struct ReplState {
-     /// What this node's hub last reported as held for its replicas and not
-     /// counted against `maxmemory` (`memory_use::set_replica_queued`).
-     pub replica_queued_memory: AtomicU64,
-+    /// The queues of the replicas the hub has, and of those it has let go
-+    /// of while they still hold anything: what
-+    /// [`ReplState::publish_replica_queued`] reads. Kept by the hub.
-+    replica_queues: parking_lot::Mutex<Vec<Arc<ReplicaQueue>>>,
-     /// Monotonic replication epoch. Bumped every time this node's replication
-     /// *intent* changes — a new `REPLICAOF <host> <port>` (via
-     /// [`Self::begin_replication_epoch`], called by `start_replica` itself) or a
-@@ -569,6 +573,44 @@ pub fn unix_ms() -> u64 {
+@@ -10,8 +10,8 @@
+ 
+ use std::io::{BufRead, BufReader, Read, Write};
+ use std::net::TcpStream;
+-use std::sync::Arc;
+ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
++use std::sync::{Arc, Mutex};
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
+@@ -173,6 +173,32 @@ fn start_server(port: u16) {
+     });
  }
  
- impl ReplState {
-+    /// Say what is queued for the replicas and not yet written to their
-+    /// sockets, which is not counted against `maxmemory`
-+    /// (`memory_use::set_replica_queued`): the longest of their queues
-+    /// ([`ReplicaQueue::memory`]), each replica being queued the same
-+    /// payloads. Said by whatever changes a queue, as soon as it has: the
-+    /// hub once it has queued a payload, a forwarder once it has written a
-+    /// batch ([`QueueRx::written`]).
-+    pub fn publish_replica_queued(&self) {
-+        let queues = self.replica_queues.lock();
-+        self.publish_queued(&queues);
-+    }
++/// The longest the writer may wait for the answers to a round of commands, in
++/// a run whose writes the defrag thread is to find busy. The defrag thread
++/// (`src/compaction.rs`) looks every 100 ms while a delete waits
++/// (`QUICK_LOOK`) and finds the server quiet at a look when fewer than ten
++/// commands, from all clients, were served since the previous one
++/// (`QUIET_COMMANDS`); a pass starts at the second quiet look in a row, with
++/// what is in the slabs all but still. The commands are counted as they are
++/// served, so a server that serves none for two looks (a loaded machine, a
++/// `DEL` of many keys holding the shards the writer waits for) is quiet
++/// however many commands the writer has sent, and a pass starts by design.
++/// A round of the writer's that took this long (three looks: two whole ones
++/// fall in that wherever they begin) was a time in which the server could
++/// have been quiet.
++const QUIET_FOR: Duration = Duration::from_millis(300);
 +
-+    /// [`Self::publish_replica_queued`], the hub's queues being `queues`:
-+    /// kept as the list the forwarders read.
-+    fn publish_hub_queues<'a>(&self, queues: impl Iterator<Item = &'a Arc<ReplicaQueue>> + Clone) {
-+        let mut listed = self.replica_queues.lock();
-+        let same = listed.len() == queues.clone().count()
-+            && listed
-+                .iter()
-+                .zip(queues.clone())
-+                .all(|(listed, queue)| Arc::ptr_eq(listed, queue));
-+        if !same {
-+            listed.clear();
-+            listed.extend(queues.cloned());
-+        }
-+        self.publish_queued(&listed);
-+    }
++/// The longest time between two of `marks` (sorted), the first of them the
++/// start of the first round, and `end`.
++fn longest_round(marks: &[Instant], end: Instant) -> Duration {
++    let mut all = marks.to_vec();
++    all.push(end);
++    all.windows(2)
++        .map(|pair| pair[1] - pair[0])
++        .max()
++        .unwrap_or(Duration::MAX)
++}
 +
-+    /// Under the lock of the list, so that the last figure said is the
-+    /// last read.
-+    fn publish_queued(&self, queues: &[Arc<ReplicaQueue>]) {
-+        let queued = queues.iter().map(|queue| queue.memory()).max().unwrap_or(0);
-+        crate::memory_use::set_replica_queued(queued as usize);
-+        if self.replica_queued_memory.load(Ordering::Relaxed) != queued {
-+            self.replica_queued_memory.store(queued, Ordering::Relaxed);
-+        }
-+    }
-+
-     pub fn new_master() -> Self {
-         Self {
-             role: RwLock::new("master".into()),
-@@ -597,6 +639,7 @@ impl ReplState {
-             stream_taps: std::sync::atomic::AtomicUsize::new(0),
-             taps: RwLock::new(Vec::new()),
-             replica_queued_memory: AtomicU64::new(0),
-+            replica_queues: parking_lot::Mutex::new(Vec::new()),
-             repl_generation: AtomicU64::new(0),
-             dataset_commit: parking_lot::Mutex::new(()),
-             master_addr: RwLock::new(None),
-@@ -2477,13 +2520,39 @@ impl ReplicaQueue {
- pub struct QueueRx {
-     rx: Option<mpsc::UnboundedReceiver<ReplPayload>>,
-     queue: Arc<ReplicaQueue>,
-+    /// Where what the queues hold is said
-+    /// ([`ReplState::publish_replica_queued`]): once a batch is written, and
-+    /// once this is dropped ([`Self::publishing_to`]).
-+    state: std::sync::Weak<ReplState>,
-+    /// The payloads of the batch being copied ([`Self::batch`]), its room
-+    /// kept from one batch to the next.
-+    payloads: Vec<ReplPayload>,
+ fn value(i: usize) -> String {
+     format!("{i:0>100}")
  }
- 
-+/// The room [`QueueRx`] keeps for a batch's payloads, at most: a burst of
-+/// small payloads does not leave a large list behind.
-+const BATCH_PAYLOADS_KEPT: usize = 1024;
-+
- impl QueueRx {
-     pub fn new(rx: mpsc::UnboundedReceiver<ReplPayload>, queue: Arc<ReplicaQueue>) -> Self {
-         Self {
-             rx: Some(rx),
-             queue,
-+            state: std::sync::Weak::new(),
-+            payloads: Vec::new(),
-+        }
-+    }
-+
-+    /// Say what the queues hold to `state` once a batch is written
-+    /// ([`Self::written`]) and once this is dropped.
-+    pub fn publishing_to(mut self, state: &Arc<ReplState>) -> Self {
-+        self.state = Arc::downgrade(state);
-+        self
-+    }
-+
-+    fn publish(&self) {
-+        if let Some(state) = self.state.upgrade() {
-+            state.publish_replica_queued();
-         }
-     }
- 
-@@ -2497,13 +2566,98 @@ impl QueueRx {
-             None => Err(mpsc::error::TryRecvError::Disconnected),
-         }
-     }
-+
-+    /// The forwarder's next batch for the replica's socket: `first`, and
-+    /// the payloads queued behind it up to `max` bytes, copied into one
-+    /// buffer of exactly their size. The buffer is part of the queue until
-+    /// [`Self::written`], as the payloads were: left out of what
-+    /// `maxmemory` is measured against, and held to the replica's limits.
-+    /// While it is filled, the payloads and the buffer both exist, and both
-
-```
-
-**File**: `src/replication/replica_client.rs` (modified, +22/-39)
-```diff
-@@ -31,7 +31,6 @@ use std::time::{Duration, Instant};
- use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
- use tokio::net::TcpStream;
- use tokio::sync::mpsc;
--use tokio::sync::mpsc::error::TryRecvError;
- 
- /// Owns the replica link state for the *current* replication task only.
- ///
-@@ -2843,7 +2842,8 @@ where
-     // queueing an unbounded backlog — see `replication::mod::start_hub`.
-     let pending_bytes = Arc::new(crate::replication::ReplicaQueue::default());
-     // Frees what is queued however the forwarder ends, and says so.
--    let mut replica_rx = crate::replication::QueueRx::new(replica_rx, Arc::clone(&pending_bytes));
-+    let mut replica_rx = crate::replication::QueueRx::new(replica_rx, Arc::clone(&pending_bytes))
-+        .publishing_to(&repl_state);
- 
-     // The forwarder writes to the socket itself, one batch at a time, as the
-     // io_uring loop's does. Handed to the writer task, the replica's queue
-@@ -2889,46 +2889,29 @@ where
-                 return;
-             }
- 
--            // Room for what is queued now, so that the batch is about the
--            // size of the payloads it is made of: it is left out of what
--            // `maxmemory` is measured against, as they were, until it is
--            // written (see `ReplicaQueue::taken` below).
--            let queued = (pending_bytes_fwd.bytes() as usize).max(first.len());
--            let mut batch = Vec::with_capacity(queued.min(BATCH_MAX_BYTES));
--            batch.extend_from_slice(first.as_ref());
--            // The memory the payloads took while queued (see `ReplicaQueue`).
--            let mut held = crate::replication::ReplicaQueue::held_for(first.len());
--            drop(first);
--
--            loop {
--                if batch.len() >= BATCH_MAX_BYTES {
--                    break;
--                }
--                match replica_rx.try_recv() {
--                    Ok(p) => {
--                        batch.extend_from_slice(p.as_ref());
--                        held += crate::replication::ReplicaQueue::held_for(p.len());
--                    }
--                    Err(TryRecvError::Empty) => break,
--                    Err(TryRecvError::Disconnected) => {
--                        let len = batch.len();
--                        if !pending_bytes_fwd.abandoned() {
--                            write_batch(batch).await;
--                        }
--                        pending_bytes_fwd.taken(len, held);
--                        return;
--                    }
-+            // What is queued now, in one buffer of its size. Part of the
-+            // replica's queue until it is written, as Redis's output buffer
-+            // is until it reaches the socket: left out of what `maxmemory`
-+            // is measured against, and held to the replica's limits (a
-+            // replica that stops reading is let go of at its limit, and this
-+            // write with it). See `QueueRx::batch`.
-+            let crate::replication::StreamBatch {
-+                buf: batch,
-+                held,
-+                closed,
-+            } = replica_rx.batch(first, BATCH_MAX_BYTES);
-+            let len = batch.len();
-+            if closed {
-+                if pending_bytes_fwd.abandoned() {
-+                    drop(batch);
-+                } else {
-+                    write_batch(batch).await;
-                 }
-+                replica_rx.written(len, held);
-+                return;
-             }
--
--            // Part of the replica's queue until it is written, as Redis's
--            // output buffer is until it reaches the socket: left out of what
--            // `maxmemory` is measured against, and held to the replica's
--            // limits (a replica that stops reading is let go of at its limit,
--            // and this write with it).
--            let len = batch.len();
-             let written = write_batch(batch).await;
--            pending_bytes_fwd.taken(len, held);
-+            replica_rx.written(len, held);
-             if !written {
-                 break;
-             }
-```
-
-**File**: `src/server_uring.rs` (modified, +23/-35)
-```diff
-@@ -100,7 +100,8 @@ pub async fn handle_replica_connection_uring(
-     let pending_bytes = Arc::new(crate::replication::ReplicaQueue::default());
-     // Frees what is queued however the connection ends, also before the
-     // forwarder runs, and says so.
--    let replica_rx = crate::replication::QueueRx::new(replica_rx, Arc::clone(&pending_bytes));
-+    let replica_rx = crate::replication::QueueRx::new(replica_rx, Arc::clone(&pending_bytes))
-+        .publishing_to(&repl_state);
- 
-     // ── 2. A replica that only lost its connection is sent what it missed.
-     // Failing that, take the cut: register with the hub and serialise the
-@@ -209,45 +210,32 @@ pub async fn handle_replica_connection_uring(
-                 // `ReplicaQueue::abandon`).
-                 return;
-             }
--            // Room for what is queued now: see the tokio forwarder
--            // (`replica_client`).
--            let queued = (pending_bytes.bytes() as usize).max(first.len());
--            let mut batch = Vec::with_capacity(queued.min(BATCH_MAX_BYTES));
--            batch.extend_from_slice(first.as_ref());
--            // The memory the payloads took while queued (see `ReplicaQueue`).
--            let mut held = crate::replication::ReplicaQueue::held_for(first.len());
--            drop(first);
--            loop {
--                if batch.len() >= BATCH_MAX_BYTES {
--                    break;
--                }
--                match replica_rx.try_recv() {
--                    Ok(p) => {
--                        batch.extend_from_slice(p.as_ref());
--                        held += crate::replication::ReplicaQueue::held_for(p.len());
--                    }
--                    Err(tokio::sync::mpsc::error::TryRecvError::Empty) => break,
--                    Err(tokio::sync::mpsc::error::TryRecvError::Disconnected) => {
--                        let len = batch.len();
--                        if !pending_bytes.abandoned() {
--                            let (written, batch) = stream_fwd.write_all(batch).await;
--                            drop(batch);
--                            if written.is_ok() {
--                                crate::stats::TOTAL_NET_REPL_OUTPUT_BYTES
--                                    .fetch_add(len as u64, std::sync::atomic::Ordering::Relaxed);
--                            }
--                        }
--                        pending_bytes.taken(len, held);
--                        return;
-+            // What is queued now, in one buffer of its size, part of the
-+            // replica's queue until it is written: see the tokio forwarder
-+            // (`replica_client`) and `QueueRx::batch`.
-+            let crate::replication::StreamBatch {
-+                buf: batch,
-+                held,
-+                closed,
-+            } = replica_rx.batch(first, BATCH_MAX_BYTES);
-+            let len = batch.len() as u64;
-+            if closed {
-+                if pending_bytes.abandoned() {
-+                    drop(batch);
-+                } else {
-+                    let (written, batch) = stream_fwd.write_all(batch).await;
-+                    drop(batch);
-+                    if written.is_ok() {
-+                        crate::stats::TOTAL_NET_REPL_OUTPUT_BYTES
-+                            .fetch_add(len, std::sync::atomic::Ordering::Relaxed);
+@@ -210,10 +236,15 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+     // throughout, and no pass starts for the delete.
+     let stop = Arc::new(AtomicBool::new(false));
+     let writes = Arc::new(AtomicU64::new(0));
++    // When each round of the writer's commands was answered, from the first
++    // being sent.
++    let rounds = Arc::new(Mutex::new(Vec::<Instant>::new()));
+     let writer = {
+         let (stop, writes, kept) = (Arc::clone(&stop), Arc::clone(&writes), kept.clone());
++        let rounds = Arc::clone(&rounds);
+         thread::spawn(move || {
+             let mut w = Conn::connect(port);
++            rounds.lock().unwrap().push(Instant::now());
+             while !stop.load(Ordering::Relaxed) {
+                 // A command a key: thousands between two of the thread's
+                 // looks, far past what counts as quiet.
+@@ -226,6 +257,7 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+                         assert!(matches!(&reply, Reply::Simple(s) if s == "OK"), "{reply:?}");
                      }
-                 }
-+                replica_rx.written(len as usize, held);
-+                return;
-             }
--            // Part of the replica's queue until it is written: see the tokio
--            // forwarder (`replica_client`).
--            let len = batch.len() as u64;
-             let (written, batch) = stream_fwd.write_all(batch).await;
-             drop(batch);
--            pending_bytes.taken(len as usize, held);
-+            replica_rx.written(len as usize, held);
-             if written.is_err() {
-                 break;
-             }
-```
-
----
-
-### Incident Patch 2: `5e0e8778` (2026-12-06)
-**Commit Message**: Active defrag: after a delete, a pass starts once the server is quiet (#1141)
-
-After a delete, active defrag starts a pass as soon as the server is quiet,
-so the room the delete leaves in the value slabs goes back to the system
-within about half a second of the last command.
-
-- A tick that sees the slab content fall by more than a 32nd marks a delete.
-  The thread then looks every 100 ms and starts a pass after two quiet looks
-  in a row: fewer than 10 commands since the previous look, nothing pending
-  in lazyfree, no client pause, and the content fallen by less than a 320th
-  between the looks. While commands keep coming, the five calm seconds apply.
-- That pass runs without rests while the server is quiet. It rests from the
-  first command on, until 20 ms pass with no command, and throughout a
-  snapshot, an AOF rewrite, a backup or a client pause. Every other pass
-  rests at `active-defrag-cycle-max`.
-- A pass started this way that is cut short is followed by the calm seconds
-  before the next one.
-- `value_slab::fill_where` counts the defrag thread's own slabs block by
-  block, so a pass's own moves leave the calm measure where it is.
-
-Suite 03, churn, Standard_D4s_v5: 380 MiB
-
-**File**: `CHANGELOG.md` (modified, +14/-2)
-```diff
-@@ -2689,12 +2689,24 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-   slabs are kept to a 128th of the slabs, or to what is left below the most
-   the slabs have taken before (up to an eighth). No pass starts until the
-   blocks in the slabs have changed by less than a 32nd of them each second
--  for 5 seconds, and a round that sees such a change ends there; the
-+  for 5 seconds, and a round that sees such a change ends there; but after a
-+  delete that the writes have not filled again, a pass starts at the second
-+  look in a row (100 ms apart) that finds the server quiet (fewer than 10
-+  commands since the look before, no client pause, what is in the slabs no
-+  more than a 320th of them lower), once until the calm seconds are next
-+  met if it is cut short; and the defrag thread's own slabs count block by
-+  block, so that its moves look like neither a delete nor a refill. On a
-+  D4s_v5 (suite 03, 300,000 strings of 32 to 4,096 bytes, about half
-+  deleted), RSS 1.5 s after the last command is 379-382 MiB from 686 MiB
-+  loaded. The
-   slab-waste trigger waits while a snapshot, an AOF rewrite or a backup is
-   written, and after a pass that got little back or was cut short it stays
-   off for 10 s, doubling up to a minute. The defrag thread now rests after
-   every 100 us of work instead of every millisecond: with a millisecond,
--  `GET`/`SET` p99.9 during a pass was 1.2-1.3 ms where 1.2.2 had 0.6. New
-+  `GET`/`SET` p99.9 during a pass was 1.2-1.3 ms where 1.2.2 had 0.6.
-+  `active-defrag-cycle-max` applies to every pass, except that the pass
-+  started right after a delete on a quiet server runs without rests until a
-+  command arrives. New
-   `INFO memory` fields: `value_slab_full_free_bytes`,
-   `active_defrag_passes`, `active_defrag_slabs_emptied`,
-   `active_defrag_last_pass_ms`. Measured on an Azure D8s_v5
-```
-
-**File**: `docs/CONFIGURATION.md` (modified, +23/-5)
-```diff
-@@ -302,9 +302,11 @@ default) moves values out of the sparsest slabs so that they empty and their pag
- the system: the slabs a quarter free and more, and the full ones with at least
- `active-defrag-full-slab-free-percent` of their blocks free. What it moves goes into the room
- of the other slabs of its size first, and only then into new slabs. It runs on a thread of its
--own, at most `active-defrag-cycle-max` per cent of one core, resting after every 100 us of
--work, and lets go of a shard between batches, so a command waits for at most one batch of
--moves.
-+own and lets go of a shard between batches, so a command waits for at most one batch of moves.
-+Every pass uses at most `active-defrag-cycle-max` per cent of one core, resting after every
-+100 us of work, except that the pass started right after a delete on a quiet server runs without
-+rests until a command arrives (from then on it rests until 20 ms pass with no command, and
-+throughout a snapshot, an AOF rewrite, a backup or a client pause).
- 
- A pass starts when either of two triggers is met, and stops when the waste is under half of
- both:
-@@ -316,15 +318,26 @@ both:
- | `active-defrag-slab-waste-percent` | `10` | or the free room inside the slabs is more than this many per cent of them ... (`0` turns this trigger off) |
- | `active-defrag-slab-waste-bytes` | `16mb` | ... and more than this many bytes |
- | `active-defrag-full-slab-free-percent` | `12` | a full slab is emptied when at least this many per cent of its blocks are free (`0` or `100`: full slabs are left alone) |
--| `active-defrag-cycle-max` | `10` | the most of one core it uses, a percentage |
-+| `active-defrag-cycle-max` | `10` | the most of one core a pass uses, a percentage (all but the pass started right after a delete on a quiet server, which runs without rests until a command arrives) |
- 
- The slab-waste trigger counts free blocks only: the end of a slab that no block fits in (1,120
- bytes of a slab of 1,952-byte blocks) is no room any pass gets back.
- 
- No pass starts until the bytes of the blocks in the slabs have changed by less than a 32nd of
- the slabs each second for 5 seconds in a row (a large delete, or its refill: the writes take
- the free room themselves), and a round that sees such a change while it runs (it looks every
--10 ms, or every 20 times as long as its last look took, if longer) ends there, with its pass; the next pass then waits for 5 calm seconds again. A round
-+10 ms, or every 20 times as long as its last look took, if longer) ends there, with its pass; the next pass then waits for 5 calm seconds again.
-+After a delete that the writes have not filled again (what is in the slabs has not grown back by
-+a 32nd of them), a pass does not wait for the 5 calm seconds: it starts at the second look in a
-+row that finds the server quiet (the thread looks every 100 ms while a delete waits for that):
-+fewer than 10 commands since the look before, nothing waiting to be freed in the background, no
-+client pause in progress, and what is in the slabs fallen by less than a 320th of them since the
-+look before. While commands keep coming, the 5 calm seconds apply. Once such a pass is cut short,
-+the next one waits for the 5 calm seconds again. The defrag thread's own slabs count block by
-+block in these bytes, so the values a pass moves look like neither a delete nor a refill. In the
-+1.3.0 benchmark suite `03-give-back` (300,000 strings of 32 to 4,096 bytes and 50 hashes, about
-+half the strings deleted, a quarter rewritten and half the hashes deleted, on an Azure D4s_v5),
-+RSS 1.5 s after the last command is 379-382 MiB, from 686 MiB loaded. A round
- moves values out of a set of slabs in one look through the keys; what it puts in new slabs is
- held twice until the round ends, so a round takes at most a 128th of the slabs' size in new
- slabs (at least 1 MiB), or what is left below the most the slabs have taken before, up to an
-@@ -369,6 +382,11 @@ is in huge pages). `disable-thp no` leaves the host's setting in effect. It is r
- only: `CONFIG GET disable-thp` shows it, and `CONFIG SET` to another value is refused as
- immutable.
- 
-+**The slabs' free room** goes back to the system through active defrag (see above): an empty
-+slab's pages at once, and the free blocks inside slabs that still hold values once a pass has
-+moved those values out. After a delete on a quiet server that is within about a second of the
-+last command; under writes, after 5 seconds without a large delete or refill.
-+
- **Free memory** goes back to the system with `allocator-give-back` (on by default). On the
- default build (glibc) a thread trims the allocator once the server is idle, after a large fall
- in what is allocated or once RSS has drifted far above it; `MEMORY PURGE` trims at once. On the
-```
-
-**File**: `src/compaction.rs` (modified, +471/-29)
-```diff
-@@ -48,7 +48,14 @@
- //! one [`REFILL`]th of them each second for [`CALM_TICKS`] seconds: a large
- //! delete, and the writes that fill its room again, take that room
- //! themselves, and the new slabs a pass takes meanwhile would come on top
--//! of theirs. A round ends early, and the pass with it, when a delete or a
-+//! of theirs. But after a delete that nothing has filled again, once the
-+//! server is quiet (fewer than [`QUIET_COMMANDS`] commands between two
-+//! looks, [`QUICK_LOOK`] apart while it waits for that), a pass starts at
-+//! once ([`Streak::deleted`]): no client is writing to take the room, and
-+//! the memory the delete left in sparse slabs goes back within about a
-+//! second of the last command. Every pass rests at `active-defrag-cycle-max`
-+//! ([`Pacer`]), but for that one: it runs without rests while the server
-+//! stays quiet ([`QUIET_REST`]). A round ends early, and the pass with it, when a delete or a
- //! refill starts while it runs ([`Calm`]). A round's new slabs are what the process holds
- //! twice until the round ends, so a round is kept small ([`BUDGET_SHARE`]).
- //! A pass
-@@ -142,6 +149,27 @@ const REFILL: usize = 32;
- /// active defrag off.
- const CALM_TICKS: u32 = 5;
- 
-+/// How often the thread looks, between its ticks, while a delete waits for
-+/// the server to go quiet ([`Streak::deleted`]). A look while the server is
-+/// busy reads one counter; one while it is quiet reads the slabs' headers.
-+const QUICK_LOOK: Duration = Duration::from_millis(100);
-+
-+/// Commands served between two looks under which the server is quiet: a
-+/// hundred a second at [`QUICK_LOOK`], what the allocator's give-back counts
-+/// as idle (`give_back`), so that a monitor's `INFO` now and then does not
-+/// count as load. A paused server (`CLIENT PAUSE`, a handoff), holding its
-+/// writes, is not quiet.
-+const QUIET_COMMANDS: u64 = 10;
-+
-+/// The pass started right after a delete on a quiet server does not rest
-+/// while the server has served no command for this long, and no snapshot,
-+/// AOF rewrite or backup runs and no pause holds clients ([`Quiet`]): the
-+/// rest is there for the workers, which wait for a CPU or a shard while the
-+/// thread works, and with no client there is nobody to wait. The first
-+/// command makes it rest again, at the next quantum. Every other pass rests
-+/// at `active-defrag-cycle-max`, quiet server or not.
-+const QUIET_REST: Duration = Duration::from_millis(20);
-+
- /// A round's budget: bytes of the values moved that may go into new slabs,
- /// one this-many-th of the slabs (at least [`BUDGET_MIN`]). They are held
- /// twice until the slabs they left empty, at the end of the round: what a
-@@ -185,10 +213,10 @@ fn churning(before: usize, now: usize, slabs: usize) -> bool {
- }
- 
- /// What a round watches while it runs: the bytes of the blocks handed out of
--/// the slabs, but for this thread's own (`Fill::others_bytes`), when it
--/// started: the measure the calm before a pass is judged on, which neither
--/// the round's own moves nor the clients' buffers, the AOF's or a replica's
--/// move. A delete or a refill that starts meanwhile moves it by more than
-+/// the slabs, this thread's own slabs counted block by block
-+/// (`Fill::others_bytes`), when it started: the measure the calm before a
-+/// pass is judged on, which neither the round's own moves nor the clients'
-+/// buffers, the AOF's or a replica's move. A delete or a refill that starts meanwhile moves it by more than
- /// one [`REFILL`]th of the slabs, and the round ends there: the partial
- /// slabs it chose go back to their list for the writes to fill, and it takes
- /// no more new slabs on top of theirs. Looked at every [`CALM_EVERY`] at
-@@ -227,6 +255,11 @@ impl Calm {
-     /// Whether the clients started deleting or refilling since the round
-     /// began; once so, so for the rest of the round.
-     fn broken(&self) -> bool {
-+        // Tests that wait out refills cut rounds this way too.
-+        #[cfg(test)]
-+        if CUT_ROUNDS.load(Ordering::Relaxed) {
-+            return true;
-+        }
-         if self.broken.get() || !WAIT_FOR_REFILL.load(Ordering::Relaxed) {
-             return self.broken.get() || CUT_ROUNDS.load(Ordering::Relaxed);
-         }
-@@ -338,7 +371,9 @@ pub fn set_threshold_lower(percent: u32) {
-     THRESHOLD_LOWER.store(percent, Ordering::Relaxed);
- }
- 
--/// `active-defrag-cycle-max`, a percentage of one core.
-+/// `active-defrag-cycle-max`, a percentage of one core: what a pass uses
-+/// at most, but for the one started right after a delete on a quiet server
-+/// while it stays quiet ([`QUIET_REST`]).
- pub fn cycle_max() -> u32 {
-     CYCLE_MAX.load(Ordering::Relaxed)
- }
-@@ -523,6 +558,35 @@ struct Streak {
-     /// row it has moved by less than [`churning`] counts.
-     live_before: Option<usize>,
-     calm: u32,
-+    /// When the last tick was: the calm is counted a [`TICK`] at a time,
-+    /// whatever the looks between ticks ([`QUICK_LOOK`]).
-+    ticked: Option<Inst
-```
-
-**File**: `src/config.rs` (modified, +3/-2)
-```diff
-@@ -324,8 +324,9 @@ pub struct Config {
-     #[arg(long, default_value_t = 20)]
-     pub active_defrag_threshold_lower: u32,
- 
--    /// The most of one core active defrag uses, a percentage (Redis
--    /// `active-defrag-cycle-max`).
-+    /// The most of one core an active defrag pass uses, a percentage (Redis
-+    /// `active-defrag-cycle-max`); the pass started right after a delete on
-+    /// a quiet server runs without rests until a command arrives.
-     #[arg(long, default_value_t = 10)]
-     pub active_defrag_cycle_max: u32,
- 
-```
-
-**File**: `src/pause.rs` (modified, +8/-0)
-```diff
-@@ -112,6 +112,14 @@ pub fn active() -> Option<bool> {
-     Some(PAUSE_MODE_WRITE_ONLY.load(Ordering::Relaxed))
- }
- 
-+/// Whether a pause is in force, or the clients an ended one held are still
-+/// being let go: read without changing anything, for the active defrag
-+/// thread, which takes a paused server for a busy one.
-+pub fn in_force() -> bool {
-+    let until = PAUSE_UNTIL_MS.load(Ordering::Relaxed);
-+    until < 0 || (until > 0 && now_ms() < until)
-+}
-+
- /// `CLIENT PAUSE timeout [WRITE | ALL]`.
- ///
- /// A pause given while clients are already paused does not shorten the
-```
-
-**File**: `src/value_slab.rs` (modified, +59/-7)
-```diff
-@@ -1338,11 +1338,13 @@ pub struct Fill {
-     /// The free blocks of the slabs nobody owns, [`FULL`] and [`PARTIAL`]:
-     /// the room the slab-waste trigger looks at.
-     pub free_bytes: usize,
--    /// The bytes of the blocks handed out of the slabs, but for those of the
--    /// slabs the calling thread owns (counted as `SLAB` each in
--    /// `live_bytes`): what only other threads' allocations and frees move.
--    /// Compaction's own slabs, which it fills with what it moves, then do
--    /// not look like the clients' writes.
-+    /// The bytes of the blocks handed out of the slabs, those of the slabs
-+    /// the calling thread owns counted block by block (where `live_bytes`
-+    /// counts them as `SLAB` each): what only other threads' allocations
-+    /// and frees move. A value compaction moves takes a block of a slab it
-+    /// owns and frees one of a slab being emptied, which leaves this as it
-+    /// was, as does its taking or letting go of a slab; so its moves do not
-+    /// look like the clients' writes.
-     pub others_bytes: usize,
- }
- 
-@@ -1366,7 +1368,7 @@ fn fill_where(keep: impl Fn(usize) -> bool, slab_bytes: fn() -> usize) -> Fill {
-     let regions = REGION_LIST.lock().clone();
-     let mine = MINE.try_with(|m| m as *const Mine as usize).unwrap_or(0);
-     let (mut live_bytes, mut full_free_bytes) = (0usize, 0usize);
--    let (mut free_bytes, mut mine_bytes) = (0usize, 0usize);
-+    let (mut free_bytes, mut mine_bytes, mut mine_used) = (0usize, 0usize, 0usize);
-     for region in regions {
-         for slab in headers_of(region) {
-             // The state first: a slab taken empty gets its class before its
-@@ -1384,6 +1386,11 @@ fn fill_where(keep: impl Fn(usize) -> bool, slab_bytes: fn() -> usize) -> Fill {
-                 live_bytes += slab_size(class);
-                 if mine != 0 && slab.owner.load(Ordering::Relaxed) == mine {
-                     mine_bytes += slab_size(class);
-+                    // SAFETY: this thread owns the slab, and `pending` is
-+                    // the owner's alone.
-+                    let pending = unsafe { *slab.pending.get() };
-+                    let used = (slab.live.load(Ordering::Relaxed) + pending).max(0) as usize;
-+                    mine_used += used * block_size(class);
-                 }
-                 continue;
-             }
-@@ -1403,7 +1410,7 @@ fn fill_where(keep: impl Fn(usize) -> bool, slab_bytes: fn() -> usize) -> Fill {
-         live_bytes,
-         full_free_bytes,
-         free_bytes,
--        others_bytes: live_bytes - mine_bytes,
-+        others_bytes: live_bytes - mine_bytes + mine_used,
+                     writes.fetch_add(chunk.len() as u64, Ordering::Relaxed);
++                    rounds.lock().unwrap().push(Instant::now());
+                     if stop.load(Ordering::Relaxed) {
+                         break;
+                     }
+@@ -255,7 +287,17 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+     // the writes keep from starting. A delete that took 3 s or more (a slow
+     // debug runner) may have let the calm ticks pass meanwhile, and then a
+     // pass under the writes is the ordinary one.
+-    if delete_took < Duration::from_secs(3) {
++    //
++    // Nor do the writes keep the server busy as the defrag thread counts it
++    // when the writer waited for the answers to a round for [`QUIET_FOR`] or
++    // more since it began: a pass may then start by design, and the check is
++    // for the runs in which none did.
++    let longest = longest_round(&rounds.lock().unwrap(), Instant::now());
++    if delete_took >= Duration::from_secs(3) {
++        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
++    } else if longest >= QUIET_FOR {
++        eprintln!("a round of writes took {longest:?}: passes under the writes not checked");
++    } else {
+         assert_eq!(
+             c.info("active_defrag_passes"),
+             passes_before,
+@@ -266,8 +308,6 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+             hits_before,
+             "values moved while the writes kept coming"
+         );
+-    } else {
+-        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
      }
- }
- 
-@@ -2200,6 +2207,51 @@ mod tests {
-         model_run(model_class());
-     }
- 
-+    /// A thread's own slabs count in `others_bytes` block by block: a value
-+    /// moved by it, a block taken in its slab and one freed in another
-+    /// thread's, leaves the count as it was, and its taking a slab with
-+    /// blocks in it does not change it. The largest class, which no other
-+    /// test allocates.
-+    #[test]
-+    fn own_slabs_count_block_by_block_in_others_bytes() {
-+        let _one = EVACUATION_TESTS.lock();
-+        let class = class_of(MAX_BLOCK).unwrap();
-+        let size = block_size(class);
-+        let free_one = move |b: usize| {
-+            // SAFETY: allocated below, freed once.
-+            unsafe { free(NonNull::new(b as *mut u8).unwrap(), class) }
-+        };
-+        // Another thread's blocks, its slab let go of when it ends.
-+        let theirs: Vec<usize> = std::thread::spawn(move || {
-+            (0..8)
-+                .map(|_| alloc(class).as_ptr() as usize)
-+                .collect::<Vec<_>>()
-+        })
-+        .join()
-+        .unwrap();
-+        std::thread::spawn(move || {
-+            let others = || fill_where(move |c| c == class, slab_bytes).others_bytes;
-+            let before = others();
-+            let mut mine = Vec::new();
-+            for &b in &theirs[..4] {
-+                mine.push(alloc(class).as_ptr() as usize);
-+                free_one(b);
-+                assert_eq!(others(), before, "a move changed others_bytes");
-+            }
-+            let one = alloc(class).as_ptr() as usize;
-+            assert_eq!(others(), before + size, "a block more is not one block");
-+            for b in mine
-+                .into_iter()
-+                .chain([one])
-+                .chain(theirs[4..].iter().copied())
-+            {
-+                free_one(b);
-+            }
-+        })
-+        .join()
-+        .unwrap();
-+    }
-+
-     /// The same for a class of large slabs: the largest, which no other
-     /// test allocates.
-     #[test]
+     stop.store(true, Ordering::Relaxed);
+     writer.join().unwrap();
 ```
 
-**File**: `tests/defrag_after_delete.rs` (added, +333/-0)
+**File**: `tests/idle_hand_back.rs` (modified, +46/-7)
 ```diff
-@@ -0,0 +1,333 @@
-+#![allow(clippy::disallowed_methods)]
-+// tests/defrag_after_delete.rs
-+//
-+// Active defrag after a delete (src/compaction.rs, `Streak::deleted`): while
-+// a client keeps writing, no pass starts and no value moves; once the
-+// server is quiet, a pass starts without waiting for five calm seconds, and
-+// the slabs the delete left sparse go back to the system. A binary of its
-+// own: the slabs and active defrag's settings are the process's.
-+// Run with: cargo test --test defrag_after_delete
-+
-+use std::io::{BufRead, BufReader, Read, Write};
-+use std::net::TcpStream;
-+use std::sync::Arc;
-+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-+use std::thread;
-+use std::time::{Duration, Instant};
-+
-+struct Conn {
-+    reader: BufReader<TcpStream>,
-+    writer: TcpStream,
+@@ -167,8 +167,8 @@ fn rss_falls_to(pid: u32, bound: u64, secs: u64) -> u64 {
+     now
+ }
+ 
+-fn info_field(port: u16, field: &str) -> u64 {
+-    let (mut s, mut r) = connect(port);
++/// `field` of `INFO memory`, asked on the connection `s`, `r`.
++fn info_on(s: &mut TcpStream, r: &mut BufReader<TcpStream>, field: &str) -> u64 {
+     s.write_all(&command(&["INFO", "memory"])).unwrap();
+     let mut line = String::new();
+     r.read_line(&mut line).unwrap();
+@@ -182,11 +182,43 @@ fn info_field(port: u16, field: &str) -> u64 {
+         .unwrap_or_else(|| panic!("no {field} in INFO memory"))
+ }
+ 
+-/// Load, settle, and run the connections: RSS before them and after.
+-fn burst(pid: u32, port: u16) -> (u64, u64) {
++fn info_field(port: u16, field: &str) -> u64 {
++    let (mut s, mut r) = connect(port);
++    info_on(&mut s, &mut r, field)
 +}
 +
-+#[derive(Debug)]
-+enum Reply {
-+    Simple(String),
-+    // Read in assertions' messages only.
-+    #[allow(dead_code)]
-+    Error(String),
-+    Integer(i64),
-+    Bulk(Vec<u8>),
-+    Nil,
-+}
-+
-+impl Conn {
-+    fn connect(port: u16) -> Self {
-+        let deadline = Instant::now() + Duration::from_secs(5);
-+        loop {
-+            match TcpStream::connect(("127.0.0.1", port)) {
-+                Ok(s) => {
-+                    let writer = s.try_clone().unwrap();
-+                    return Self {
-+                        reader: BufReader::new(s),
-+                        writer,
-+                    };
-+                }
-+                Err(_) if Instant::now() < deadline => thread::sleep(Duration::from_millis(50)),
-+                Err(e) => panic!("connect failed: {e}"),
-+            }
-+        }
-+    }
-+
-+    fn send(&mut self, args: &[&str]) {
-+        let mut buf = format!("*{}\r\n", args.len());
-+        for a in args {
-+            buf.push_str(&format!("${}\r\n{}\r\n", a.len(), a));
-+        }
-+        self.writer.write_all(buf.as_bytes()).unwrap();
-+    }
-+
-+    fn cmd(&mut self, args: &[&str]) -> Reply {
-+        self.send(args);
-+        self.read()
-+    }
-+
-+    fn read(&mut self) -> Reply {
-+        let mut line = String::new();
-+        self.reader.read_line(&mut line).unwrap();
-+        let line = line.trim_end_matches("\r\n");
-+        match line.as_bytes().first() {
-+            Some(b'+') => Reply::Simple(line[1..].to_string()),
-+            Some(b'-') => Reply::Error(line[1..].to_string()),
-+            Some(b':') => Reply::Integer(line[1..].parse().unwrap()),
-+            Some(b'$') => {
-+                let len: i64 = line[1..].parse().unwrap();
-+                if len < 0 {
-+                    return Reply::Nil;
-+                }
-+                let mut data = vec![0u8; len as usize + 2];
-+                self.reader.read_exact(&mut data).unwrap();
-+                data.truncate(len as usize);
-+                Reply::Bulk(data)
-+            }
-+            _ => panic!("unexpected reply: {line:?}"),
-+        }
-+    }
-+
-+    /// One command per chunk of 500 of `keys`: `cmd` and the keys, each
-+    /// followed by `value(i)` if given (`MSET`), pipelined.
-+    fn many(&mut self, cmd: &str, keys: &[usize], value: Option<fn(usize) -> String>) {
-+        let chunks: Vec<&[usize]> = keys.chunks(500).collect();
-+        for group in chunks.chunks(20) {
-+            for chunk in group {
-+                let mut args: Vec<String> = vec![cmd.to_string()];
-+                for &i in *chunk {
-+                    args.push(format!("k:{i}"));
-+                    if let Some(value) = value {
-+                        args.push(value(i));
-+                    }
-+                }
-+                let args: Vec<&str> = args.iter().map(String::as_str).collect();
-+                self.send(&args);
-+            }
-+            for _ in group {
-+                let reply = self.read();
-+                assert!(!matches!(reply, Reply::Error(_)), "{reply:?}");
-+            }
-+        }
-+    }
-+
-+    fn info(&mut self, field: &str) -> u64 {
-+        let Reply::Bulk(text) = self.cmd(&["INFO", "memory"]) else {
-+            panic!("INFO memory");
-+        };
-+        String::from_utf8(text)
-+            .unwrap()
-+            .lines()
-+            .find_map(|l| l.strip_prefix(&format!("{field}:")).map(str::to_string))
-+            .unwrap_or_else(|| panic!("no {field} in INFO memory"))
-+            .trim()
-+            .parse()
-+            .unwrap()
-+    }
-+
-+    fn ok(&mut self, args: &[&str]) {
-+        let reply = self.cmd(args);
++/// Wait until the server has freed what the connections held: the bytes it
++/// has allocated (`used_memory`, asked on the connection `s`, `r`) are back
++/// within `SLACK` of `used`, what they were before the connections. A
++/// worker closes a connection after the client has, and frees its buffers
++/// then; what a worker frees after it handed back stays in its heap until
++/// the next hand-back. So `MEMORY PURGE` comes after the last of them is
++/// freed, as the idle hand-back does (two seconds after the burst).
++fn wait_for_the_connections_to_be_freed(
++    s: &mut TcpStream,
++    r: &mut BufReader<TcpStream>,
++    used: u64,
++) {
++    /// What the server allocates beyond `used` for the one connection that
++    /// is open and the replies that were sent.
++    const SLACK: u64 = 4 << 20;
++    let deadline = Instant::now() + Duration::from_secs(30);
++    while info_on(s, r, "used_memory") > used + SLACK {
 +        assert!(
-+            matches!(&reply, Reply::Simple(s) if s == "OK"),
-+            "{args:?}: {reply:?}"
++            Instant::now() < deadline,
++            "the server still holds the connections' memory 30 s after the test closed them"
 +        );
++        thread::sleep(Duration::from_millis(20));
 +    }
 +}
 +
-+/// Whether nothing has `port`, asked with a socket that is bound and never
-+/// listens (see `tests/array.rs`).
-+fn port_is_free(port: u16) -> bool {
-+    let Ok(probe) = socket2::Socket::new(socket2::Domain::IPV4, socket2::Type::STREAM, None) else {
-+        return false;
-+    };
-+    #[cfg(unix)]
-+    let _ = probe.set_reuse_address(true);
-+    probe
-+        .bind(&std::net::SocketAddr::from(([127, 0, 0, 1], port)).into())
-+        .is_o
-```
-
----
-
-### Incident Patch 3: `ba5f883c` (2026-12-06)
-**Commit Message**: Suite 09 (vector sets): baseline recorded on master, with the HNSW graph of #710 (#1140)
-
-Suite 09 is recorded on master, where a vector set of 4,096 or more elements
-has the HNSW graph of #710. The tolerances and the "keep 60% of gain" rules
-are the same; only the recorded values change.
-
-768 dimensions, Standard_D4s_v5, candidate / v1.2.2 / Redis 8.10.2:
-
-- `BIN`, 50,000 vectors: 551.9 / 3,167.7 / 854.2 B a vector
-- `Q8`, 50,000 vectors: 1,255.2 / 3,167.7 / 1,525.6 B a vector
-- `Q8`, 10,000 vectors: `VSIM` 11,876 / 921 / 7,461 q/s; `VADD` 12,202 / 66,450 / 3,697 a second
-- f32, 10,000 vectors: `VSIM` 6,954 / 914 / 5,949 q/s; `VADD` 7,101 / 66,104 / 2,130 a second
-
-The judging run after the recording passes all 16 metrics. The suite table,
-the gain tables and the notes of the regressions README, the vector-sets
-README and the #697 CHANGELOG entry state these figures and point to #710.
-
-**File**: `CHANGELOG.md` (modified, +4/-1)
-```diff
-@@ -731,7 +731,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- - **Vector sets store vectors quantized when `VADD` asks for it (#697).**
-   `Q8` keeps each vector as int8 with its norm and range, and `BIN` as one
-   bit per component, as Redis 8 does: about 3.6-3.8x and 15-22x less memory
--  than f32 at 768-1536 dimensions. Quantization, dequantization and scores
-+  than f32 at 768-1536 dimensions for the vectors themselves (a set of 4,096
-+  elements or more also holds the HNSW graph of #710: 50,000 768-d vectors
-+  take 1,255 B each as `Q8` and 551.9 B as `BIN`, against 3,168 B as f32).
-+  Quantization, dequantization and scores
-   follow Redis 8.10.3's formulas, and the Q8 distance is clamped to [0, 2]
-   as in Redis. The norm is computed in f64, so a stored component, norm or
-   range can differ from Redis's in the last bit (Redis's own bytes differ
-```
-
-**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +55/-29)
-```diff
-@@ -25,7 +25,7 @@ and why.
- | `06-stream-consumers` | #637 / #736 | 200k pending over 50 consumers: `XINFO CONSUMERS`, `XPENDING` summary and per consumer, `XREADGROUP` history; `XADD` rate while `XINFO CONSUMERS` is polled every 50 ms; bytes per pending entry |
- | `07-save-ping` | #605 / #696 | worst `PING` during a `SAVE` of 1.5M keys, Tokio `--threads 1` |
- | `08-ft-info` | #590 / #727 | `FT.INFO` of 1,000-document indexes (TEXT, vectors alone) beside 5.4M keys; `SET` rate beside 4 `FT.INFO` pollers; `HSET` and bytes per document of a vector-only index as cost guards |
--| `09-vector-sets` | #697 / #730 | runs `../vector-sets/bench.py`: bytes per vector and recall@10 of 50,000 768-d vectors in `Q8` and `BIN`; `VSIM` q/s of 10,000 `Q8` vectors from 8 clients |
-+| `09-vector-sets` | #697 / #730, #710 | runs `../vector-sets/bench.py`: bytes per vector and recall@10 of 50,000 768-d vectors in `Q8` and `BIN` (a set of 4,096 or more elements holds an HNSW graph since #710, so these bytes include it); `VSIM` q/s and `VADD` a second of 10,000 `Q8` and f32 vectors from 8 clients, `VSIM` through the graph; recorded on master `5da74c98` (`results/master-5da74c98-09-record-d4s_v5`) |
- | `10-redisvl` | #767 / #779 | the RedisVL 0.32.0 harness of `benchmarks/redisvl-compat/` (67 checks), in its own venv |
- | `11-migrate-conns` | #726 / #733 | connections the target of 2,000 `MIGRATE`s receives (a second server of the engine) |
- | `12-search-fanout` | #723 / #725 | 3-master cluster on one VM: connections each other master receives for 2,000 `FT.SEARCH` calls |
-@@ -426,8 +426,11 @@ Why a few rows differ from the plan's defaults:
-   not gated (the same build's `SAVE` took 339 and 503 ms in two runs).
- - `09-vector-sets` `VSIM` q/s: rel 25 % (#730 saw 15 % between repeats). Q8 at
-   10K also keeps 60 % of its gain over v1.2.2's f32 search, measured within the
--  run: since #793 (run-time AVX-512BW / AVX2 int8 kernel) it is 3.7x on this VM
--  size; before it, Q8 was 0.9x and had no gain to keep.
-+  run: since #793 (run-time AVX-512BW / AVX2 int8 kernel) it was 3.7x on this VM
-+  size; before it, Q8 was 0.9x and had no gain to keep. Since #710 `VSIM`
-+  searches the set's graph and the recorded gain is 12.9x (11,876 against
-+  921 q/s), so the same rule now keeps 60 % of that: at least 7.7x, which
-+  holds the graph's gain and the kernel's together.
++/// Load, settle, and run the connections: RSS before them and after, and
++/// the bytes the server has allocated (`used_memory`) before them.
++fn burst(pid: u32, port: u16) -> (u64, u64, u64) {
+     load(port);
+     thread::sleep(Duration::from_secs(2));
+     let before = rss(pid);
++    let used = info_field(port, "used_memory");
+     connections(port);
+     let after = rss(pid);
+     let grew = after.saturating_sub(before);
+@@ -195,7 +227,7 @@ fn burst(pid: u32, port: u16) -> (u64, u64) {
+         grew >= 32 << 20,
+         "RSS grew by only {grew} bytes for the connections"
+     );
+-    (before, after)
++    (before, after, used)
+ }
  
- ## Baselines
- 
-@@ -792,6 +795,15 @@ Runs, all in `results/`:
-   failed its absolute q/s gate in both while the f32 code did not change.
-   Only `q8_768_10k` `vsim_qps` was re-recorded from the first, with the new
-   ratio gate; the rerun is its noise check.
-+- `master-5da74c98-09-record-d4s_v5` and `master-5da74c98-09-judge-d4s_v5`:
-+  suite 09 recorded again on master `5da74c98` (2026-12-06; the first
-+  recording is from `d66f0f93`, before the graph of #710 and its 4,096-element
-+  threshold), `run-all.sh --candidate target/release/kividb --candidate-full
-+  target-full/release/kividb --only 09 --record`, both builds by rustc 1.100.0,
-+  and the same command without `--record` as the judging run: verdict `ok`,
-+  16 metrics, none failed. The record run itself, judged against the old
-+  values, failed 4 gates (`bin_768_50k` and `q8_768_50k` `bytes_per_vector`,
-+  `f32_768_10k` and `q8_768_10k` `vadd_per_s`): the changes #710 makes.
- 
- Run time per suite: 05 109 s, 06 27 s, 07 10 s, 08 59 s, 09 180 s, 10 2 s
- (after the RedisVL venv exists; its first install takes about a minute),
-@@ -817,10 +829,10 @@ gates compare within this suite):
- | another client's `PING` during a `SAVE` of 1.5M keys | #696 | 532 ms / at once / - | 292-336 / 1.1-2.0 / 501-588 ms (Redis blocks all clients by design) |
- | `FT.INFO` beside 5.4M keys (p50) | #727 | 53 / 0.06 ms / - | 115-117 / 0.096-0.125 ms / - |
- | `SET`s a second beside 4 `FT.INFO` pollers | #727 | 15-20k / 50-65k / - | 33-113 / 47,400-53,700 / - |
--| vector set, 768-d, 50k, `Q8`, B a vector | #730 | 3,168 / 864 / 1,526 | 3,168 / 863.7 / 1,526 |
--| the same, `BIN` | #730 | 3,168 / 192 / 854 | 3,168 / 191.7 / 853 |
--| `VSIM` q/s, 768-d, 10k, `Q8`, 8 clients | #730 | 1,637 / 12,635 / 23,625 (HNSW) | 1,093-1,151 / 970-986 / 7,840-7,880 (HNSW) |
--| the same after #793 (another D4s_v5, slower: v1.2.2 f32 639-679) | #793 | 686 / 2,621 / 6,960 (HNSW) | 679 / 2,493 / 6,732 (HNSW) |
-+| vector set, 768-d, 50k, `Q8`, B a vector | #730, #710 | 3,168 / 864 / 1,526 (#730's run kept no graph) | 3,168 / 1,255 / 1,526 (master, with the graph of #710; 863.7 in this suite's first recording, without it) |
-+| the same, `BIN` | #730, #710 | 3,168 / 192 / 854 (no graph) | 3,168 / 551.9 / 854 (with the graph; 191.7 without it) |
-+| `VSIM` q/s, 768-d, 10k, `Q8`, 8 clients | #730, #710 | 1,637 / 12,635 / 23,625 (HNSW) | 902-921 / 11,876-12,060 / 7,461-7,466 (HNSW): master's `VSIM` searches its graph (970-986 q/s in this suite's first recording, an exact scan) |
-+| the same, before #710 (another D4s_v5, slower: v1.2.2 f32 639-679) | #793 | 686 / 2,621 / 6,960 (HNS
-```
-
-**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +148/-84)
-```diff
-@@ -4716,12 +4716,16 @@
-       "better": "lower",
-       "recorded": {
-         "v1_2_2": 3167.7,
--        "candidate": 191.7,
--        "redis": 853.2,
-+        "candidate": 551.9,
-+        "redis": 854.2,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "master-d66f0f93-d4s_v5-part2-09"
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-12-06",
-+        "commit": "5da74c98",
-+        "label": "master-5da74c98-09-record-d4s_v5",
-+        "rustc": "1.100.0",
-+        "rustc_full": "1.100.0",
-+        "nproc": 4
-       },
-       "gate": [
-         {
-@@ -4743,11 +4747,15 @@
-       "recorded": {
-         "v1_2_2": 1.0,
-         "candidate": 0.103,
--        "redis": 0.1067,
-+        "redis": 0.1047,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "master-d66f0f93-d4s_v5-part2-09"
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-12-06",
-+        "commit": "5da74c98",
-+        "label": "master-5da74c98-09-record-d4s_v5",
-+        "rustc": "1.100.0",
-+        "rustc_full": "1.100.0",
-+        "nproc": 4
-       },
-       "gate": [
-         {
-@@ -4763,13 +4771,17 @@
-       "unit": "VADD/s",
-       "better": "higher",
-       "recorded": {
--        "v1_2_2": 95745.6,
--        "candidate": 61976.5,
--        "redis": 5827.4,
-+        "v1_2_2": 77443.8,
-+        "candidate": 10762.7,
-+        "redis": 5263.5,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "master-d66f0f93-d4s_v5-part2-09"
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-12-06",
-+        "commit": "5da74c98",
-+        "label": "master-5da74c98-09-record-d4s_v5",
-+        "rustc": "1.100.0",
-+        "rustc_full": "1.100.0",
-+        "nproc": 4
-       },
-       "gate": [
-         {
-@@ -4784,13 +4796,17 @@
-       "unit": "q/s",
-       "better": "higher",
-       "recorded": {
--        "v1_2_2": 116.1,
--        "candidate": 750.2,
--        "redis": 7918.6,
-+        "v1_2_2": 103.0,
-+        "candidate": 12563.4,
-+        "redis": 7377.9,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "master-d66f0f93-d4s_v5-part2-09"
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-12-06",
-+        "commit": "5da74c98",
-+        "label": "master-5da74c98-09-record-d4s_v5",
-+        "rustc": "1.100.0",
-+        "rustc_full": "1.100.0",
-+        "nproc": 4
-       },
-       "gate": [
-         {
-@@ -4809,9 +4825,13 @@
-         "candidate": 1.0,
-         "redis": 1.0,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "master-d66f0f93-d4s_v5-part2-09"
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-12-06",
-+        "commit": "5da74c98",
-+        "label": "master-5da74c98-09-record-d4s_v5",
-+        "rustc": "1.100.0",
-+        "rustc_full": "1.100.0",
-+        "nproc": 4
-       },
-       "gate": [
-         {
-@@ -4827,13 +4847,17 @@
-       "unit": "VADD/s",
-       "better": "higher",
-       "recorded": {
--        "v1_2_2": 66395.4,
--        "candidate": 62037.9,
--        "redis": 2350.5,
-+        "v1_2_2": 66103.6,
-+        "candidate": 7101.0,
-+        "redis": 2129.7,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "master-d66f0f93-d4s_v5-part2-09"
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-12-06",
-+        "commit": "5da74c98",
-+        "label": "master-5da74c98-09-record-d4s_v5",
-+        "rustc": "1.100.0",
-+        "rustc_full": "1.100.0",
-+        "nproc": 4
-       },
-       "gate": [
-         {
-@@ -4849,13 +4873,17 @@
-       "unit": "ms",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 1.853,
--        "candidate": 1.908,
--        "redis": 0.357,
-+        "v1_2_2": 2.365,
-+        "candidate": 0.401,
-+        "redis": 0.448,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "master-d66f0f93-d4s_v5-part2-09"
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-12-06",
-+        "commit": "5da74c98",
-+        "label": "master-5da74c98-09-record-d4s_v5",
-+        "rustc": "1.100.0",
-+        "rustc_full": "1.100.0",
-+        "nproc": 4
-       },
-       "gate": [
-         {
-@@ -4870,13 +4898,17 @@
-       "unit": "q/s",
-       "better": "higher",
-       "recorded": {
--        "v1_2_2": 1123.9,
--        "candidate": 1115.5,
--        "redis": 6628.9,
-+        "v1_2_2": 913.5,
-+        "candidate": 6953.5,
-+        "redis": 5948.8,
-         "vm": "Standard_D4s_v5",
--        "date": "2026-11-14",
--        "commit": "d66f0f93",
--        "label": "mast
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-5da74c98-09-judge-d4s_v5/env.json` (added, +106/-0)
-```diff
-@@ -0,0 +1,106 @@
-+{
-+ "label": "master-5da74c98-09-judge-d4s_v5",
-+ "date": "2026-12-06",
-+ "vm": "Standard_D4s_v5",
-+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 4,
-+ "cpu_count": 4,
-+ "calib_ms": 101.2,
-+ "kernel": "7.0.0-1017-azure",
-+ "glibc": "2.39",
-+ "python": "3.12.3",
-+ "redis_py": "5.2.1",
-+ "candidate_commit": "5da74c98",
-+ "candidate_allocator": "glibc",
-+ "suite_seconds": {
-+  "09-vector-sets": 191
-+ },
-+ "scale": "1",
-+ "full": "0",
-+ "only": "09",
-+ "engines_selected": [
-+  "v1_2_2",
-+  "candidate",
-+  "redis"
-+ ],
-+ "failures": [],
-+ "expected": [
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "q8_768_50k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "bin_768_50k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "q8_768_10k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "f32_768_10k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  }
-+ ],
-+ "engines": {
-+  "v1_2_2": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
-+   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate": {
-+   "path": "/home/azureuser/kividb/target/release/kividb",
-+   "sha256": "987c4041f3dba2685fe21e2bf18d744e0742ebd5be51a0d24c46a6e823913b8b",
-+   "version": "kividb 1.3.0-rc1 (default build: no Lua, no TLS)",
-+   "rustc": "1.100.0"
-+  },
-+  "redis": {
-+   "path": "/opt/redis-8.10.2/src/redis-server",
-+   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
-+   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
-+   "rustc": null
-+  },
-+  "v1_2_2_full": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
-+   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate_full": {
-+   "path": "/home/azureuser/kividb/target-full/release/kividb",
-+   "sha256": "86c3da739cb1b7e74cde75f7bd305a1e90876cb4af52a19bca82fb64c3ad027d",
-+   "version": "kividb 1.3.0-rc1 (full build: Lua, TLS)",
-+   "rustc": "1.100.0"
-+  }
-+ },
-+ "skipped_configs": [],
-+ "rustc_override": false,
-+ "allow_vm_change": false,
-+ "redis_source_sha256": null,
-+ "needs_more_cpus": {},
-+ "ran_below_min_cpus": {},
-+ "suite_min_cpus": {},
-+ "min_cpus_only": false,
-+ "run_failed": false
-+}
-\ No newline at end of file
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-5da74c98-09-judge-d4s_v5/summary.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"label":"master-5da74c98-09-judge-d4s_v5","env":{"label":"master-5da74c98-09-judge-d4s_v5","date":"2026-12-06","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":101.2,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"5da74c98","candidate_allocator":"glibc","suite_seconds":{"09-vector-sets":191},"scale":"1","full":"0","only":"09","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"09-vector-sets","config":"q8_768_50k","engines":["v1_2_2","candidate","redis"]},{"suite":"09-vector-sets","config":"bin_768_50k","engines":["v1_2_2","candidate","redis"]},{"suite":"09-vector-sets","config":"q8_768_10k","engines":["v1_2_2","candidate","redis"]},{"suite":"09-vector-sets","config":"f32_768_10k","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb/target/release/kividb","sha256":"987c4041f3dba2685fe21e2bf18d744e0742ebd5be51a0d24c46a6e823913b8b","version":"kividb 1.3.0-rc1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate_full":{"path":"/home/azureuser/kividb/target-full/release/kividb","sha256":"86c3da739cb1b7e74cde75f7bd305a1e90876cb4af52a19bca82fb64c3ad027d","version":"kividb 1.3.0-rc1 (full build: Lua, TLS)","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"09-vector-sets/bin_768_50k/bytes_per_vector","suite":"09-vector-sets","config":"bin_768_50k","metric":"bytes_per_vector","unit":"B","better":"lower","values":{"v1_2_2":3167.7,"candidate":552.1,"redis":853.9},"samples":{},"recorded_candidate":551.9,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"pass","limit":"<= 579.5 (5% over 551.9)"},{"gate":{"kind":"ratio","keep":0.6},"status":"pass","limit":"gain over v1.2.2 5.74x >= 3.44x (60% of recorded 5.74x)"}],"status":"pass"},{"key":"09-vector-sets/bin_768_50k/recall_at_10","suite":"09-vector-sets","config":"bin_768_50k","metric":"recall_at_10","unit":"ratio","better":"higher","values":{"v1_2_2":1.0,"candidate":0.103,"redis":0.1067},"samples":{},"recorded_candidate":0.103,"host":null,"gates":[{"gate":{"kind":"rel","pct":2},"status":"pass","limit":">= 0.101 (2% under 0.103)"}],"status":"pass"},{"key":"09-vector-sets/bin_768_50k/vadd_per_s","suite":"09-vector-sets","config":"bin_768_50k","metric":"vadd_per_s","unit":"VADD/s","better":"higher","values":{"v1_2_2":94968.4,"candidate":10913.8,"redis":5322.6},"samples":{},"recorded_candidate":10762.7,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"09-vector-sets/bin_768_50k/vsim_qps","suite":"09-vector-sets","config":"bin_768_50k","metric":"vsim_qps","unit":"q/s","better":"higher","values":{"v1_2_2":107.8,"candidate":12194.1,"redis":7348.9},"samples":{},"recorded_candidate":12563.4,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"09-vector-sets/f32_768_10k/recall_at_10","suite":"09-vector-sets","config":"f32_768_10k","metric":"recall_at_10","unit":"ratio","better":"higher","values":{"v1_2_2":1.0,"candidate":1.0,"redis":1.0},"samples":{},"recorded_candidate":1.0,"host":null,"gates":[{"gate":{"kind":"rel","pct":2},"status":"pass","limit":">= 0.98 (2% under 1)"}],"status":"pass"},{"key":"09-vector-sets/f32_768_10k/vadd_per_s","suite":"09-vector-sets","config":"f32_768_10k","metric":"vadd_per_s","unit":"VADD/s","better":"higher","values":{"v1_2_2":66136.8,"candidate":7056.8,"redis":2200.4},"samples":{},"recorded_candidate":7101.0,"host":{"mode":"group","speed":1.0005,"own":1.0005,"group":1.0005},"gates":[{"gate":{"kind":"rel","pct":25},"status":"pass","limit":">= 5,328 (25% under 7,105, recorded 7,101 scaled by host speed 1.00x (group))"}],"status":"pass"},{"key":"09-vector-sets/f32_768_10k/vsim_p50_ms","suite":"09-vector-sets","config":"f32_768_10k","metric":"vsim_p50_ms","unit":"ms","better":"lower","values":{"v1_2_2":2.481,"candidate":0.385,"redis":0.421},"samples":{},"recorded_candidate":0.401,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"09-vector-sets/f32_768_
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-5da74c98-09-judge-d4s_v5/summary.md` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+# Regression suite: master-5da74c98-09-judge-d4s_v5
-+
-+Verdict: **ok**
-+
-+- Machine: Standard_D4s_v5, 4 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
-+- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 101.2 ms for a fixed sha256 loop, 4 cores
-+- Client: Python 3.12.3, redis-py 5.2.1
-+- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.3.0-rc1 (default build: no Lua, no TLS)`, sha256 `987c4041f3dba2685fe21e2bf18d744e0742ebd5be51a0d24c46a6e823913b8b`, rustc 1.100.0
-+- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
-+- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate_full: `kividb 1.3.0-rc1 (full build: Lua, TLS)`, sha256 `86c3da739cb1b7e74cde75f7bd305a1e90876cb4af52a19bca82fb64c3ad027d`, rustc 1.100.0
-+- candidate commit: `5da74c98`
-+- date: 2026-12-06; FULL=0, SCALE=1
-+- run time: 09-vector-sets 191s
-+
-+Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 1.01x over 10 metrics
-+- 09-vector-sets/bin_768_50k: 1.14x (2 metrics, too few: the recording host's factor is used)
-+- 09-vector-sets/f32_768_10k: 1.00x (3 metrics)
-+- 09-vector-sets/q8_768_10k: 0.98x (3 metrics)
-+- 09-vector-sets/q8_768_50k: 1.15x (2 metrics, too few: the recording host's factor is used)
-+- recorded on Standard_D4s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 1.01x (10 metrics)
-+
-+## 09-vector-sets
-+
-+| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
-+|---|---|---|---:|---:|---:|---:|---|---|
-+| bin_768_50k | bytes_per_vector | B | 3,168 | 552.1 | 853.9 | 551.9 | rel: <= 579.5 (5% over 551.9)<br>ratio: gain over v1.2.2 5.74x >= 3.44x (60% of recorded 5.74x) | pass<br>pass |
-+| bin_768_50k | recall_at_10 | ratio | 1 | 0.103 | 0.107 | 0.103 | rel: >= 0.101 (2% under 0.103) | pass |
-+| bin_768_50k | vadd_per_s | VADD/s | 94,968 | 10,914 | 5,323 | 10,763 | info | info |
-+| bin_768_50k | vsim_qps | q/s | 107.8 | 12,194 | 7,349 | 12,563 | info | info |
-+| f32_768_10k | recall_at_10 | ratio | 1 | 1 | 1 | 1 | rel: >= 0.98 (2% under 1) | pass |
-+| f32_768_10k | vadd_per_s | VADD/s | 66,137 | 7,057 | 2,200 | 7,101 | rel: >= 5,328 (25% under 7,105, recorded 7,101 scaled by host speed 1.00x (group)) | pass |
-+| f32_768_10k | vsim_p50_ms | ms | 2.48 | 0.385 | 0.421 | 0.401 | info | info |
-+| f32_768_10k | vsim_qps | q/s | 923.0 | 6,995 | 6,132 | 6,954 | rel: >= 5,218 (25% under 6,957, recorded 6,954 scaled by host speed 1.00x (group)) | pass |
-+| q8_768_10k | recall_at_10 | ratio | 1 | 0.972 | 0.972 | 0.972 | rel: >= 0.953 (2% under 0.972) | pass |
-+| q8_768_10k | vadd_per_s | VADD/s | 66,153 | 12,236 | 3,861 | 12,202 | rel: >= 8,964 (25% under 11,952, recorded 12,202 scaled by host speed 0.98x (group)) | pass |
-+| q8_768_10k | vsim_p50_ms | ms | 2.54 | 0.193 | 0.308 | 0.261 | info | info |
-+| q8_768_10k | vsim_qps | q/s | 902.1 | 12,060 | 7,466 | 11,876 | rel: >= 8,724 (25% under 11,632, recorded 11,876 scaled by host speed 0.98x (group))<br>ratio: gain over v1.2.2 13.37x >= 7.74x (60% of recorded 12.89x) | pass<br>pass |
-+| q8_768_50k | bytes_per_vector | B | 3,168 | 1,255 | 1,526 | 1,255 | rel: <= 1,318 (5% over 1,255)<br>ratio: gain over v1.2.2 2.52x >= 1.51x (60% of recorded 2.52x) | pass<br>pass |
-+| q8_768_50k | recall_at_10 | ratio | 1 | 0.964 | 0.963 | 0.964 | rel: >= 0.945 (2% under 0.964) | pass |
-+| q8_768_50k | vadd_per_s | VADD/s | 95,812 | 9,032 | 3,334 | 8,636 | info | info |
-+| q8_768_50k | vsim_qps | q/s | 108.6 | 8,865 | 6,289 | 8,031 | info | info |
-+
-+## Not run this time
-+
-+`01-scan-match/default/dbsize`, `01-scan-match/default/hscan_match_c1000_calls`, `01-scan-match/default/hscan_match_c1000_distinct`, `01-scan-match/default/hscan_match_c1000_ms`, `01-scan-match/default/keys_schedule_ms`, `01-scan-match/default/keys_schedule_returned`, `01-scan-match/default/scan_all_c1000_calls`, `01-scan-match/default/scan_all_c1000_distinct`, `01-scan-match/default/scan_all_c1000_ms`, `01-scan-match/default/scan_infix_c1000_calls`, `01-scan-match/default/scan_infix_c1000_distinct`, `01-scan-match/default/scan_infix_c1000_ms`, `01-scan-match/default/scan_match_c10000_calls`, `01-scan-match/default/scan_match_c10000_distinct`, `01-scan-match/default/scan_match_c10000_ms`, `01-scan-match/default/scan_match_c1000_calls`, `01-scan-match/default/scan_match_c1000_distinct`, `01-scan-match/default/scan_match_c1000_ms`, `01-scan-match/default/sscan_match_c1000_calls`, `01-scan-match/default/sscan_match_c1000_distinct`, `01-scan-mat
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-5da74c98-09-record-d4s_v5/env.json` (added, +106/-0)
-```diff
-@@ -0,0 +1,106 @@
-+{
-+ "label": "master-5da74c98-09-record-d4s_v5",
-+ "date": "2026-12-06",
-+ "vm": "Standard_D4s_v5",
-+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 4,
-+ "cpu_count": 4,
-+ "calib_ms": 98.6,
-+ "kernel": "7.0.0-1017-azure",
-+ "glibc": "2.39",
-+ "python": "3.12.3",
-+ "redis_py": "5.2.1",
-+ "candidate_commit": "5da74c98",
-+ "candidate_allocator": "glibc",
-+ "suite_seconds": {
-+  "09-vector-sets": 192
-+ },
-+ "scale": "1",
-+ "full": "0",
-+ "only": "09",
-+ "engines_selected": [
-+  "v1_2_2",
-+  "candidate",
-+  "redis"
-+ ],
-+ "failures": [],
-+ "expected": [
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "q8_768_50k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "bin_768_50k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "q8_768_10k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "09-vector-sets",
-+   "config": "f32_768_10k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  }
-+ ],
-+ "engines": {
-+  "v1_2_2": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
-+   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate": {
-+   "path": "/home/azureuser/kividb/target/release/kividb",
-+   "sha256": "987c4041f3dba2685fe21e2bf18d744e0742ebd5be51a0d24c46a6e823913b8b",
-+   "version": "kividb 1.3.0-rc1 (default build: no Lua, no TLS)",
-+   "rustc": "1.100.0"
-+  },
-+  "redis": {
-+   "path": "/opt/redis-8.10.2/src/redis-server",
-+   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
-+   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
-+   "rustc": null
-+  },
-+  "v1_2_2_full": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
-+   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate_full": {
-+   "path": "/home/azureuser/kividb/target-full/release/kividb",
-+   "sha256": "86c3da739cb1b7e74cde75f7bd305a1e90876cb4af52a19bca82fb64c3ad027d",
-+   "version": "kividb 1.3.0-rc1 (full build: Lua, TLS)",
-+   "rustc": "1.100.0"
-+  }
-+ },
-+ "skipped_configs": [],
-+ "rustc_override": false,
-+ "allow_vm_change": false,
-+ "redis_source_sha256": null,
-+ "needs_more_cpus": {},
-+ "ran_below_min_cpus": {},
-+ "suite_min_cpus": {},
-+ "min_cpus_only": false,
-+ "run_failed": false
-+}
-\ No newline at end of file
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-5da74c98-09-record-d4s_v5/summary.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"label":"master-5da74c98-09-record-d4s_v5","env":{"label":"master-5da74c98-09-record-d4s_v5","date":"2026-12-06","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":98.6,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"5da74c98","candidate_allocator":"glibc","suite_seconds":{"09-vector-sets":192},"scale":"1","full":"0","only":"09","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"09-vector-sets","config":"q8_768_50k","engines":["v1_2_2","candidate","redis"]},{"suite":"09-vector-sets","config":"bin_768_50k","engines":["v1_2_2","candidate","redis"]},{"suite":"09-vector-sets","config":"q8_768_10k","engines":["v1_2_2","candidate","redis"]},{"suite":"09-vector-sets","config":"f32_768_10k","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb/target/release/kividb","sha256":"987c4041f3dba2685fe21e2bf18d744e0742ebd5be51a0d24c46a6e823913b8b","version":"kividb 1.3.0-rc1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate_full":{"path":"/home/azureuser/kividb/target-full/release/kividb","sha256":"86c3da739cb1b7e74cde75f7bd305a1e90876cb4af52a19bca82fb64c3ad027d","version":"kividb 1.3.0-rc1 (full build: Lua, TLS)","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"09-vector-sets/bin_768_50k/bytes_per_vector","suite":"09-vector-sets","config":"bin_768_50k","metric":"bytes_per_vector","unit":"B","better":"lower","values":{"v1_2_2":3167.7,"candidate":551.9,"redis":854.2},"samples":{},"recorded_candidate":191.7,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"FAIL","limit":"<= 201.3 (5% over 191.7)"},{"gate":{"kind":"ratio","keep":0.6},"status":"FAIL","limit":"gain over v1.2.2 5.74x >= 9.91x (60% of recorded 16.52x)"}],"status":"FAIL"},{"key":"09-vector-sets/bin_768_50k/recall_at_10","suite":"09-vector-sets","config":"bin_768_50k","metric":"recall_at_10","unit":"ratio","better":"higher","values":{"v1_2_2":1.0,"candidate":0.103,"redis":0.1047},"samples":{},"recorded_candidate":0.103,"host":null,"gates":[{"gate":{"kind":"rel","pct":2},"status":"pass","limit":">= 0.101 (2% under 0.103)"}],"status":"pass"},{"key":"09-vector-sets/bin_768_50k/vadd_per_s","suite":"09-vector-sets","config":"bin_768_50k","metric":"vadd_per_s","unit":"VADD/s","better":"higher","values":{"v1_2_2":77443.8,"candidate":10762.7,"redis":5263.5},"samples":{},"recorded_candidate":61976.5,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"09-vector-sets/bin_768_50k/vsim_qps","suite":"09-vector-sets","config":"bin_768_50k","metric":"vsim_qps","unit":"q/s","better":"higher","values":{"v1_2_2":103.0,"candidate":12563.4,"redis":7377.9},"samples":{},"recorded_candidate":750.2,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"09-vector-sets/f32_768_10k/recall_at_10","suite":"09-vector-sets","config":"f32_768_10k","metric":"recall_at_10","unit":"ratio","better":"higher","values":{"v1_2_2":1.0,"candidate":1.0,"redis":1.0},"samples":{},"recorded_candidate":1.0,"host":null,"gates":[{"gate":{"kind":"rel","pct":2},"status":"pass","limit":">= 0.98 (2% under 1)"}],"status":"pass"},{"key":"09-vector-sets/f32_768_10k/vadd_per_s","suite":"09-vector-sets","config":"f32_768_10k","metric":"vadd_per_s","unit":"VADD/s","better":"higher","values":{"v1_2_2":66103.6,"candidate":7101.0,"redis":2129.7},"samples":{},"recorded_candidate":62037.9,"host":{"mode":"group","speed":0.8128,"own":0.9956,"group":0.8128},"gates":[{"gate":{"kind":"rel","pct":25},"status":"FAIL","limit":">= 37,818 (25% under 50,424, recorded 62,038 scaled by host speed 0.81x (group))"}],"status":"FAIL"},{"key":"09-vector-sets/f32_768_10k/vsim_p50_ms","suite":"09-vector-sets","config":"f32_768_10k","metric":"vsim_p50_ms","unit":"ms","better":"lower","values":{"v1_2_2":2.365,"candidate":0.401,"redis":0.448},"samples":{},"recorded_candidate":1.908,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"09-vector-sets/f32_
+ /// One test at a time when both run in one process (`cargo test`): each
+@@ -209,7 +241,7 @@ fn idle_workers_hand_their_free_pages_back() {
+     for model in io_models() {
+         let (mut child, port) = start_verified(|port| spawn(port, model, "yes"));
+         let pid = child.id();
+-        let (before, after) = burst(pid, port);
++        let (before, after, _) = burst(pid, port);
+         // Read at once: the workers hand back two seconds after the burst.
+         let trims_before = info_field(port, "allocator_trims");
+         let bound = before + (after - before) / 3;
+@@ -234,10 +266,17 @@ fn memory_purge_hands_back_on_every_worker() {
+     for model in io_models() {
+         let (mut child, port) = start_verified(|port| spawn(port, model, "no"));
+         let pid = child.id();
+-        let (before, after) = burst(pid, port);
++        let (before, after, used) = burst(pid, port);
+         let (mut s, mut r) = connect(port);
++        wait_for_the_connections_to_be_freed(&mut s, &mut r, used);
+         s.write_all(&command(&["MEMORY", "PURGE"])).unwrap();
+         assert_eq!(read_reply(&mut r), "+OK\r\n");
++        // The workers hand back at once, each on its own heap, and mimalloc
++        // returns the memory of its arenas to the system one thread at a
++        // time: a thread whose turn comes while another is at it leaves its
++        // memory to the next purge. So some of the growth can stay (up to
++        // 30% in runs on a loaded machine, little on an idle one); workers
++        // that hand back nothing leave most of it.
+         let bound = before + (after - before) / 3;
+         let now = rss_falls_to(pid, bound, 10);
+         let _ = child.kill();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1156** (2026-12-07): Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule (@murtazayusuf)
+- **PR #1155** (2026-12-07): Package test: the journal is read whole; version 1.3.0-rc2 (@murtazayusuf)
+- **PR #1154** (2026-12-07): Large sets: SDIFFSTORE sizes its result from below; set stores free the replaced value as UNLINK does (@murtazayusuf)
 - **PR #1153** (2026-12-07): Suite 13: reshard time is compared with the recorded time on every host (@murtazayusuf)
 - **PR #1150** (2026-12-06): Replication: WAIT counts each replica once, by the offset it has acknowledged (@murtazayusuf)
 - **PR #1149** (2026-12-06): Replication: a copy of the stream in transit is left out of maxmemory for its whole life (@murtazayusuf)
-- **PR #1148** (2026-12-06): Collection tables map their large arrays and arena chunks (@murtazayusuf)
-- **PR #1147** (2026-12-06): FT.AGGREGATE: write a number's text and a row's reply in one pass (@murtazayusuf)
-- **PR #1146** (2026-12-06): Replication: a replica acknowledges an offset once its AOF holds it (@murtazayusuf)
 
 ---
 
@@ -2956,39 +1784,53 @@ README and the #697 CHANGELOG entry state these figures and point to #710.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Replication: a copy of the stream in transit is left out of maxmemory for its wh
+## X. Tests: MEMORY PURGE waits for the connections to be freed; the defrag check foll
 
 **RULE**:
-When implementing operations in `src/commands/server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/defrag_after_delete.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd9edb62`: Replication: a copy of the stream in transit is left out of maxmemory for its whole life. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b479ec7`: Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/server.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/defrag_after_delete.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // Read next to `used_memory`: what `maxmemory` is measured
-                // against is the one less the other, and memory on its way
-                // to the AOF and the replicas moves between the two as it is
-                // queued, copied and written.
-                let not_counted = crate::memory_use::not_counted();
-                out.push_str(&format!("mem_not_counted_for_evict:{not_counted}\r\n"));
+use std::sync::{Arc, Mutex};
+/// The longest the writer may wait for the answers to a round of commands, in
+/// a run whose writes the defrag thread is to find busy. The defrag thread
+/// (`src/compaction.rs`) looks every 100 ms while a delete waits
+/// (`QUICK_LOOK`) and finds the server quiet at a look when fewer than ten
+/// commands, from all clients, were served since the previous one
+/// (`QUIET_COMMANDS`); a pass starts at the second quiet look in a row, with
+/// what is in the slabs all but still. The commands are counted as they are
+/// served, so a server that serves none for two looks (a loaded machine, a
+/// `DEL` of many keys holding the shards the writer waits for) is quiet
+/// however many commands the writer has sent, and a pass starts by design.
+/// A round of the writer's that took this long (three looks: two whole ones
+/// fall in that wherever they begin) was a time in which the server could
+/// have been quiet.
+const QUIET_FOR: Duration = Duration::from_millis(300);
+
+/// The longest time between two of `marks` (sorted), the first of them the
+/// start of the first round, and `end`.
+fn longest_round(marks: &[Instant], end: Instant) -> Duration {
+    let mut all 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                out.push_str(&format!(
-                    "mem_not_counted_for_evict:{}\r\n",
-                    crate::memory_use::not_counted()
-                ));
+use std::sync::Arc;
+    if delete_took < Duration::from_secs(3) {
+    } else {
+        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd9edb62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b479ec7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-93IE",
-    "timestamp": "2026-12-05T23:17:39.206Z",
-    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-    "contentHash": "42ecc1fc56e5a75dfabfcd1565d9f95ce0243a43de4ee3db5718e117e7ced139",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-9F75",
-    "timestamp": "2026-12-05T23:17:54.353Z",
-    "repository": "datalevin/datalevin",
-    "learningId": "learn-github-datalevin-datalevin",
-    "contentHash": "93a4b96c7f456ef72d18a331c33492ae626bb19ea3c595d9ea8916e1c4a7f443",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-M1U8",
-    "timestamp": "2026-12-05T23:27:43.568Z",
-    "repository": "FacebookAI/xlm-roberta-base",
-    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-    "contentHash": "3a0fe11fdd09fd03f84b62359ea587845fde0a2ae4372ce658b80471f86625ce",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-M7Q1",
     "timestamp": "2026-12-05T23:27:51.193Z",
     "repository": "rafsoh/dimeApp",
@@ -7490,6 +7445,51 @@
     "repository": "Agent-Field/agentfield",
     "learningId": "learn-github-agent-field-agentfield",
     "contentHash": "ffd51ca86de6f610cb88b4c832dd1f1c75b778ce7c4e0bd1d7b19f2d08589644",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-6EBF",
+    "timestamp": "2026-12-08T06:18:47.931Z",
+    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
+    "contentHash": "01d9ff52c1988cb233ee66a5589213268d0ce809c31a1a44212dd567444856e3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-6K98",
+    "timestamp": "2026-12-08T06:18:55.628Z",
+    "repository": "uzairansaruzi/hermex",
+    "learningId": "learn-github-uzairansaruzi-hermex",
+    "contentHash": "7e4757ac4bb5d9803e646c8eccd3889f4304b449a431a8a262640794b4e280dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-6Q9V",
+    "timestamp": "2026-12-08T06:19:03.427Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "a90ee66a1362b41c0c99e135de42c8330a958f55c11fd6289a7a265dc66979bf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

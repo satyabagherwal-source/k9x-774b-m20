@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:08:28.182Z",
+  "last_updated": "2026-12-08T06:19:11.065Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T03:34:06.319Z",
@@ -1573,7 +1573,7 @@
       "staged_for_review": 0
     },
     "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-03T18:57:46.989Z",
+      "processed_at": "2026-12-08T06:19:07.535Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3963,8 +3963,8 @@
       "staged_for_review": 0
     },
     "kividbio-kividb-learnings.md": {
-      "processed_at": "2026-12-07T02:04:02.179Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-08T06:19:09.702Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "yetone-magpie-learnings.md": {
@@ -4428,9 +4428,9 @@
       "staged_for_review": 0
     },
     "uzairansaruzi-hermex-learnings.md": {
-      "processed_at": "2026-12-05T08:13:55.202Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-08T06:19:08.256Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "minglink-dsh-infinite-gen-5-learnings.md": {
       "processed_at": "2026-12-05T11:02:27.907Z",
@@ -4603,7 +4603,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8832,
+  "total_dossiers_evaluated": 8835,
   "total_canonical_promoted": 814,
-  "total_staged_for_review": 6658
+  "total_staged_for_review": 6661
 }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T06:08:27.712Z",
-  "total_records": 3618,
+  "last_updated": "2026-12-08T06:19:10.542Z",
+  "total_records": 3620,
   "domains": {
     "A": {
       "total": 34,
@@ -3054,7 +3054,7 @@
       ]
     },
     "I": {
-      "total": 215,
+      "total": 217,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3270,7 +3270,9 @@
         "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants",
         "domain_intelligence-content-information-intelligence-exyte-popupview-core-invariants",
-        "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants",
+        "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants"
       ]
     },
     "J": {
@@ -29820,17 +29822,17 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "content_hash": "86ef030df02ef5e407d223359d1487fdc167e99f758fd12fd0b51315e38435b6",
-      "created_at": "2026-12-03T18:57:24.165Z"
+      "content_hash": "728d98b8279501549a68a209f13fbc6bc8774eddfb1db29c92768421d8b96fc7",
+      "created_at": "2026-12-08T06:18:48.285Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
-      "content_hash": "70ed270d26f5581a2c6ea0a02bb52f2aafa59ccfda3c2a50e6f0d5e487539839",
-      "created_at": "2026-12-04T03:44:42.898Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "content_hash": "3a555455ade74e950f06ee256e7f42f6516d4805518476977dd11bb0fddfe693",
+      "created_at": "2026-12-08T06:19:07.932Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -47130,8 +47132,8 @@
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "repository": "kividbio/kividb",
-      "content_hash": "4afe0b695dc640e562ef7d18c7261a32077395c4d590d67d08baa87db613e2cb",
-      "created_at": "2026-12-03T23:29:59.818Z"
+      "content_hash": "d1ac0120fd130433d9f6ea6e9ef7e79c27ffc3311c88aa6ad22280e00cd339d0",
+      "created_at": "2026-12-08T06:19:04.170Z"
     },
     "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants",
@@ -47157,8 +47159,8 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-learnings-design-intelligence-kividbio-kividb-learnings-core-inv.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "6dc68fb567573280bfe7e7a7fdbe5535a28c0fa7cb6bd2746ff59519d03284a2",
-      "created_at": "2026-12-03T02:28:24.555Z"
+      "content_hash": "02114b6cf8c401e6de01cd42680461941f3cf2041977fc597dee6f9e6e029497",
+      "created_at": "2026-12-08T06:19:10.542Z"
     },
     "DOM-H-D48F999D": {
       "record_id": "DOM-H-D48F999D",
@@ -63067,6 +63069,24 @@
       "repository": "pku-dair-autosci-learnings",
       "content_hash": "5730fa5287d694665481afb4553612aa2a609c0b5a9ede25a4c8a75bca996bab",
       "created_at": "2026-12-08T05:58:06.981Z"
+    },
+    "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: uzairansaruzi/hermex Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-content-information-intelligence-uzairansaruzi-hermex-core-.md",
+      "repository": "uzairansaruzi/hermex",
+      "content_hash": "16a8fa3bdf81fc77231409c0087d9aabefa7ed49eedadb87ea700122ec855e9f",
+      "created_at": "2026-12-08T06:18:56.360Z"
+    },
+    "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: uzairansaruzi-hermex-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-learnings-content-information-intelligence-uzairansaruzi-he.md",
+      "repository": "uzairansaruzi-hermex-learnings",
+      "content_hash": "443771e047f76ff79cd3d371fcedad76f14b563c7582fdef392a285fd0133d72",
+      "created_at": "2026-12-08T06:19:09.086Z"
     }
   }
 }

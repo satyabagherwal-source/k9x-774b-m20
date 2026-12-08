@@ -10605,8 +10605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "2bac520f5f934f20f22e8e73ace2c4447b11b9d3c33c9d16964366614a1f3818",
-    "lastHarvestedAt": "2026-12-03T18:57:23.885Z",
+    "contentHash": "01d9ff52c1988cb233ee66a5589213268d0ce809c31a1a44212dd567444856e3",
+    "lastHarvestedAt": "2026-12-08T06:18:47.937Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf"
   },
   "hf-comfy-org-fibo-2.0": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "e7870c95",
+    "sourceVersion": "8b479ec7",
     "license": "AGPL-3.0",
-    "contentHash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
-    "lastHarvestedAt": "2026-12-07T02:03:26.473Z",
+    "contentHash": "a90ee66a1362b41c0c99e135de42c8330a958f55c11fd6289a7a265dc66979bf",
+    "lastHarvestedAt": "2026-12-08T06:19:03.432Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
@@ -14223,10 +14223,10 @@
     "repository": "uzairansaruzi/hermex",
     "platform": "github",
     "sourceUrl": "https://github.com/uzairansaruzi/hermex",
-    "sourceVersion": "c6ffcabd",
+    "sourceVersion": "bfd694d8",
     "license": "MIT",
-    "contentHash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
-    "lastHarvestedAt": "2026-12-05T08:13:18.323Z",
+    "contentHash": "7e4757ac4bb5d9803e646c8eccd3889f4304b449a431a8a262640794b4e280dc",
+    "lastHarvestedAt": "2026-12-08T06:18:55.632Z",
     "learningId": "learn-github-uzairansaruzi-hermex"
   },
   "minglink-dsh-infinite-gen-5": {

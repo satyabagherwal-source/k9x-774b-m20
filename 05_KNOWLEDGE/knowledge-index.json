@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T06:08:27.962Z",
+  "last_updated": "2026-12-08T06:19:10.816Z",
   "total_verified_learnings": 9260,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32341,
+  "total_items": 32349,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -290895,7 +290895,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "2bac520f5f934f20f22e8e73ace2c4447b11b9d3c33c9d16964366614a1f3818",
+      "content_hash": "01d9ff52c1988cb233ee66a5589213268d0ce809c31a1a44212dd567444856e3",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -290904,7 +290904,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:57:23.536Z",
+      "verified_at": "2026-12-08T06:18:47.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290921,9 +290921,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "86ef030df02ef5e407d223359d1487fdc167e99f758fd12fd0b51315e38435b6",
+      "content_hash": "728d98b8279501549a68a209f13fbc6bc8774eddfb1db29c92768421d8b96fc7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:57:24.165Z"
+      "persisted_at": "2026-12-08T06:18:48.285Z"
     },
     "rule-9021": {
       "learning_id": "rule-9021",
@@ -290955,13 +290955,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "70ed270d26f5581a2c6ea0a02bb52f2aafa59ccfda3c2a50e6f0d5e487539839",
+      "content_hash": "3a555455ade74e950f06ee256e7f42f6516d4805518476977dd11bb0fddfe693",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:44:42.898Z"
+      "persisted_at": "2026-12-08T06:19:07.932Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -364664,8 +364664,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "e7870c95",
-      "content_hash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
+      "source_version": "8b479ec7",
+      "content_hash": "a90ee66a1362b41c0c99e135de42c8330a958f55c11fd6289a7a265dc66979bf",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -364723,6 +364723,11 @@
           "number": 12688,
           "title": "a copy of the stream in transit is left out of maxmemory for its wh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12901,
+          "title": "MEMORY PURGE waits for the connections to be freed; the defrag check foll",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -364730,7 +364735,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T02:03:26.177Z",
+      "verified_at": "2026-12-08T06:19:03.075Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364772,10 +364777,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "97584275",
-      "content_hash": "4afe0b695dc640e562ef7d18c7261a32077395c4d590d67d08baa87db613e2cb",
+      "source_version": "8b479ec7",
+      "content_hash": "d1ac0120fd130433d9f6ea6e9ef7e79c27ffc3311c88aa6ad22280e00cd339d0",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T23:29:59.818Z"
+      "persisted_at": "2026-12-08T06:19:04.170Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb",
@@ -364784,10 +364789,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "e7870c95",
-      "content_hash": "9f368adfdca6eb39b0374b2120c03f6f1b8d6571949b0a297a2489e3ebda669f",
+      "source_version": "8b479ec7",
+      "content_hash": "419c931b9d715628a101e94a7c31c91ff899ec5ba6fdca98d60963cc394313f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:03:27.283Z"
+      "persisted_at": "2026-12-08T06:19:04.449Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -364873,9 +364878,9 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dc68fb567573280bfe7e7a7fdbe5535a28c0fa7cb6bd2746ff59519d03284a2",
+      "content_hash": "02114b6cf8c401e6de01cd42680461941f3cf2041977fc597dee6f9e6e029497",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T02:28:24.555Z"
+      "persisted_at": "2026-12-08T06:19:10.542Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings",
@@ -364885,9 +364890,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa1121f684cc2f9ff6612c2edf415a91e599859635af06c86f2eb13371ff4522",
+      "content_hash": "f6a7ced373a8ecdd14749e3ef8b5994a1fbeddcf22e8adc2332921fb7d80cc8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:04:03.316Z"
+      "persisted_at": "2026-12-08T06:19:10.816Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -429503,8 +429508,8 @@
       "slug": "uzairansaruzi-hermex",
       "platform": "github",
       "source_url": "https://github.com/uzairansaruzi/hermex",
-      "source_version": "c6ffcabd",
-      "content_hash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
+      "source_version": "bfd694d8",
+      "content_hash": "7e4757ac4bb5d9803e646c8eccd3889f4304b449a431a8a262640794b4e280dc",
       "dossier_path": "07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
       "promoted_rules": [
@@ -429522,6 +429527,11 @@
           "number": 12384,
           "title": "Identity-Coupled ActivityKit Push Registration Eviction",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12900,
+          "title": "send a week's report even when the next week had no launch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -429529,7 +429539,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T08:13:18.008Z",
+      "verified_at": "2026-12-08T06:18:55.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -429635,10 +429645,10 @@
       "relative_path": "08_VERIFICATION/uzairansaruzi-hermex-verification-protocol-empirical-defect-shield-for-uzairansa.md",
       "title": "Verification Protocol: Empirical Defect Shield for uzairansaruzi/hermex",
       "repository": "uzairansaruzi/hermex",
-      "source_version": "c6ffcabd",
-      "content_hash": "826eb4e96bb1d4ba07dea8906fe97196b12884fc2ef3ace0cfbbd8f0cf70b6f1",
+      "source_version": "bfd694d8",
+      "content_hash": "44675c64440609c7feee14717c54ee855576583cadfee95c92fd36e1e06d6e9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T08:13:19.625Z"
+      "persisted_at": "2026-12-08T06:18:56.724Z"
     },
     "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
@@ -429660,9 +429670,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for uzairansaruzi-hermex-learnings",
       "repository": "uzairansaruzi-hermex-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8e68e7c279932683f7731b1575787fd2b75b637ed8d6bd6d4c8201aa2adb70d",
+      "content_hash": "de31c2645876b6af4188f21d5943c17cdef7c7ef92afd6e397dbf9cf8add4735",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T08:13:56.824Z"
+      "persisted_at": "2026-12-08T06:19:09.385Z"
     },
     "agent_contract-agent-contract-aws-aws-cdk-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-aws-aws-cdk-learnings-autonomous-specialist-persona",
@@ -449853,6 +449863,106 @@
       "content_hash": "c33c861d667eeaded37fd01fa5cf674ae9d4f08a6615a681f8775f49f3422cc5",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T06:08:26.207Z"
+    },
+    "rule-12900": {
+      "learning_id": "rule-12900",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12900,
+      "title": "send a week's report even when the next week had no launch",
+      "source_url": "https://github.com/uzairansaruzi/hermex",
+      "source_version": "bfd694d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T06:18:55.238Z"
+    },
+    "candidate_directive-send-a-week-s-report-even-when-the-next-week-had-no-launch": {
+      "item_id": "candidate_directive-send-a-week-s-report-even-when-the-next-week-had-no-launch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6KJJ-send-a-week-s-report-even-when-the-next-week-had-no-launch.md",
+      "title": "send a week's report even when the next week had no launch",
+      "repository": "uzairansaruzi/hermex",
+      "source_version": "bfd694d8",
+      "content_hash": "8dcb0524b54a3a58a66369a83552dd69eaa235b55855ef712b3db119cd7dbd33",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T06:18:56.006Z"
+    },
+    "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-content-information-intelligence-uzairansaruzi-hermex-core-.md",
+      "title": "Content & Information Intelligence: uzairansaruzi/hermex Core Invariants",
+      "repository": "uzairansaruzi/hermex",
+      "source_version": "bfd694d8",
+      "content_hash": "16a8fa3bdf81fc77231409c0087d9aabefa7ed49eedadb87ea700122ec855e9f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T06:18:56.360Z"
+    },
+    "rule-12901": {
+      "learning_id": "rule-12901",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12901,
+      "title": "MEMORY PURGE waits for the connections to be freed; the defrag check foll",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "8b479ec7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T06:19:03.075Z"
+    },
+    "candidate_directive-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll": {
+      "item_id": "candidate_directive-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6QKL-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll.md",
+      "title": "MEMORY PURGE waits for the connections to be freed; the defrag check foll",
+      "repository": "kividbio/kividb",
+      "source_version": "8b479ec7",
+      "content_hash": "758bbe9ed47ee1bef2619e3c32773eef734ca9fa01281ff896229e05dfd81693",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T06:19:03.820Z"
+    },
+    "candidate_directive-usage-reports-send-a-week-s-report-even-when-the-next-week-had-no-launch": {
+      "item_id": "candidate_directive-usage-reports-send-a-week-s-report-even-when-the-next-week-had-no-launch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6UD8-usage-reports-send-a-week-s-report-even-when-the-next-week-had-no-launch.md",
+      "title": "usage-reports): send a week's report even when the next week had no launch",
+      "repository": "uzairansaruzi-hermex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea30a47e826925b98bb0896111661fa7252143b5c5938af89e68a8faadbe604b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T06:19:08.739Z"
+    },
+    "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-learnings-content-information-intelligence-uzairansaruzi-he.md",
+      "title": "Content & Information Intelligence: uzairansaruzi-hermex-learnings Core Invariants",
+      "repository": "uzairansaruzi-hermex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "443771e047f76ff79cd3d371fcedad76f14b563c7582fdef392a285fd0133d72",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T06:19:09.086Z"
+    },
+    "candidate_directive-tests-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll": {
+      "item_id": "candidate_directive-tests-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6VIE-tests-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll.md",
+      "title": "Tests: MEMORY PURGE waits for the connections to be freed; the defrag check foll",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b1f8f0b214558e26f87f137d55438227a77458d963c758ba286a09a52f2a54b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T06:19:10.220Z"
     }
   },
   "ai-builder-brain": {

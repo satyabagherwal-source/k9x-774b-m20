@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T02:28:24.197Z",
+  "timestamp": "2026-12-08T06:19:10.060Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T02:28:24.197Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T06:19:10.060Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio-kividb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `5e993c45`  
+> **Source Version**: `8b479ec7`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:28:19.035Z  
+> **Timestamp**: 2026-12-08T06:19:01.861Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:28:18.916Z  
+> **Harvest Timestamp**: 2026-12-08T06:19:01.856Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1818 stars
+- **Stars / Engagement**: 2060 stars
 
 ---
 
@@ -1558,676 +1558,230 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eefac534` (2026-12-02)
-**Commit Message**: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (#1122)
+### Incident Patch 1: `8b479ec7` (2026-12-07)
+**Commit Message**: Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule (#1156)
 
-`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count:
+Two tests whose outcome depended on the machine's speed now wait for the
+condition they are about.
 
-- Up to as many picks as the key has elements are made under the shard's read lock.
-- More picks than that are made from a copy of the elements, each encoded as it appears in the reply, after the lock is released. Writers to the shard wait only for the copy.
-- The reply is checked as it grows against the hard `client-output-buffer-limit` of normal clients, or 512 MB when that limit is 0. A reply that would pass it gets `ERR the reply would be larger than N bytes`. When the shortest element times the count already passes the ceiling, the command answers at once.
-- Inside a script or `MULTI` the same ceiling applies to each command's reply.
-- Replies within the ceiling match Redis 8.10: the same RESP2 and RESP3 encoding, and each pick uniform over the elements.
+- `memory_purge_hands_back_on_every_worker` sends `MEMORY PURGE` once
+  `used_memory` is back within 4 MiB of what it was before the 500
+  connections: a worker frees a connection's buffers when it closes it, after
+  the client has.
+- `after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds`
+  records when each round of the writer's commands is answered, and checks
+  for passes under the writes in the runs where no round took 300 ms or more
+  (three looks of the defrag thread; two quiet looks start a pass by design).
 
-The shared code is in `src/commands/random_picks.rs`.
+Tests only. On a Standard_D4s_v5, 100 runs each, idle and with 4 CPU-bound
+loops beside them: both tests pass 100 of 100 in each. With every worker's
+hand-back taken out, the first test fails 6 of 6; with every look counted
+quiet, the second fails 6 of 8 (2 runs not checked).
 
-Tests in `tests/random_sample.rs`:
-- a huge negative count on one-element keys while another client writes to them;
-- the configured limit through `CONFIG SET`;
-- repeated picks past t
-
-**File**: `CHANGELOG.md` (modified, +10/-0)
+**File**: `tests/defrag_after_delete.rs` (modified, +44/-4)
 ```diff
-@@ -798,6 +798,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -10,8 +10,8 @@
  
- ### Changed
+ use std::io::{BufRead, BufReader, Read, Write};
+ use std::net::TcpStream;
+-use std::sync::Arc;
+ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
++use std::sync::{Arc, Mutex};
+ use std::thread;
+ use std::time::{Duration, Instant};
  
-+- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
-+  outside the key lock and respect the output limit.** With a negative
-+  count, up to as many picks as the key has elements are made under the
-+  shard's read lock; more picks than that are made from a copy of the
-+  elements once the lock is released, so writers to the shard wait for the
-+  copy only. The reply is checked as it grows against the hard
-+  `client-output-buffer-limit` of normal clients, or 512 MB when that
-+  limit is 0, and a reply that would pass it is answered with an error.
-+  Inside a script or `MULTI` the same ceiling applies to each command's
-+  reply. Replies within it are the same as Redis's.
- - **`ZREMRANGEBYLEX` on a sorted set whose members all have one score finds
-   its range through the set's index (#1111, reported by
-   @Parikalp-Bhardwaj).** The range's two ends are ranks, each found by a walk
-```
-
-**File**: `src/commands/hash.rs` (modified, +116/-73)
-```diff
-@@ -576,91 +576,134 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-             let now = expire_before(ctx, key);
-             let db_ref = &ctx.store[*ctx.selected_db];
-             let shard = store::get_shard(db_ref, key);
--            let map = read_lock!(shard);
--
--            match map.get(key) {
--                Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
--                    // Get a borrow into the field map regardless of variant.
--                    let plain_guard;
--                    let ex_guard;
--                    let ex_view;
--                    let inner: &crate::types::HashFields = match v {
--                        ValueRef::Hash(h) => {
--                            plain_guard = h.read();
--                            &plain_guard
--                        }
--                        ValueRef::HashEx(hx) => {
--                            ex_guard = hx.read();
--                            ex_view = visible(ctx, &ex_guard, now);
--                            &ex_view
-+            let ceiling = crate::commands::random_picks::ceiling(ctx);
-+
-+            // Everything is answered under the lock but more picks than the
-+            // hash has fields: those are made from a copy of its fields,
-+            // once the lock is let go (`random_picks`).
-+            let (copy, picks, entries) = 'locked: {
-+                let map = read_lock!(shard);
-+
-+                match map.get(key) {
-+                    Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
-+                        // Get a borrow into the field map regardless of variant.
-+                        let plain_guard;
-+                        let ex_guard;
-+                        let ex_view;
-+                        let inner: &crate::types::HashFields = match v {
-+                            ValueRef::Hash(h) => {
-+                                plain_guard = h.read();
-+                                &plain_guard
-+                            }
-+                            ValueRef::HashEx(hx) => {
-+                                ex_guard = hx.read();
-+                                ex_view = visible(ctx, &ex_guard, now);
-+                                &ex_view
-+                            }
-+                            _ => unreachable!(),
-+                        };
-+                        crate::stats::record_hit();
-+                        if inner.is_empty() {
-+                            return Some(none);
-                         }
--                        _ => unreachable!(),
--                    };
--                    crate::stats::record_hit();
--                    if inner.is_empty() {
--                        return Some(none);
--                    }
- 
--                    // No count arg — return single random field name
--                    let mut rng = rand::thread_rng();
--                    let Some(count) = count else {
--                        let (field, _) = inner.random(&mut rng).expect("not empty");
--                        return Some(resp_bulk(field));
--                    };
--                    let push =
--                        |result: &mut Vec<Vec<u8>>, f: &[u8], v: crate::hash_fields::Value<'_>| {
--                            if pairs {
--                                result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
--                            } else {
--                                result.push(resp_bulk(f));
-+                        // No count arg — return single random field name
-+                        let mut rng = rand::thread_rng();
-+                        let Some(count) = count else {
-+                            let (field, _) = inner.random(&mut rng).expect("not empty");
-+                            return Some(resp_bulk(field));
-+                        };
-+                        let push =
-+                            |result: &mut Vec<Vec<u8>>,
-+                             f: &[u8],
-+                             v: crate::hash_fields::Value<'_>| {
-+                                if pairs {
-+                                    result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
-+                                } else {
-+                                    result.push(resp_bulk(f));
-+                                    if with_values {
-+                                        result.push(resp_bulk(&v));
-+                                    }
-+                                }
-+                            };
-+                        // One pick of a negative count, as `push` writes it.
-+                        let encode =
-+                            |out: &mut Vec<u8>, f: &[u8], v: crate::hash_fields::Value<'_>| {
-+                                if pairs {
-+                                    out.extend_from_slice(b"*2\r\n");
-+                                }
-+                                crate::commands::random_picks::push_bulk(out, f);
-                                 if with_value
-```
-
-**File**: `src/commands/mod.rs` (modified, +1/-0)
-```diff
-@@ -76,6 +76,7 @@ mod lua {
- pub(crate) mod memory;
- pub(crate) mod memory_layout;
- mod pubsub;
-+mod random_picks;
- pub(crate) mod search;
- pub(crate) mod search_tools;
- pub mod server;
-```
-
-**File**: `src/commands/random_picks.rs` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+//! Replies of picks made with replacement: `SRANDMEMBER`, `HRANDFIELD` and
-+//! `ZRANDMEMBER` with a negative count, where an element may come up more
-+//! than once and the count is not bounded by the size of the key.
-+//!
-+//! - Up to as many picks as the key has elements are made where the key is
-+//!   stored, under its shard's read lock: work bounded by the key's size, as
-+//!   `SMEMBERS` is.
-+//! - For more picks than that, each element's encoded reply is copied out
-+//!   under the lock (again bounded by the key's size), and the picks are
-+//!   made from the copy once the lock is let go: writers to the shard wait
-+//!   for the copy only.
-+//!
-+//! Either way the reply is built up to a ceiling, checked after each pick:
-+//! the `normal` class's hard `client-output-buffer-limit` when it is set,
-+//! else [`DEFAULT_CEILING`]. A reply that would go past it is answered with
-+//! an error instead, and nothing more of it is built.
-+
-+use crate::commands::ctx::Ctx;
-+use crate::resp::write::{push_header, resp_error};
-+use rand::Rng;
-+
-+/// The ceiling of a reply of repeated picks when the `normal` class has no
-+/// hard `client-output-buffer-limit`: 512 MB.
-+pub const DEFAULT_CEILING: usize = 512 << 20;
-+
-+/// The most bytes a reply of repeated picks is built to, for this client.
-+pub fn ceiling(ctx: &Ctx) -> usize {
-+    let hard = ctx
-+        .pubsub
-+        .limits()
-+        .get(crate::output_limits::Class::Normal)
-+        .hard;
-+    if hard == 0 {
-+        DEFAULT_CEILING
-+    } else {
-+        usize::try_from(hard).unwrap_or(usize::MAX)
-+    }
-+}
-+
-+/// The answer to picks whose reply would be larger than `ceiling`.
-+pub fn over(ceiling: usize) -> Vec<u8> {
-+    resp_error(&format!(
-+        "ERR the reply would be larger than {ceiling} bytes"
-+    ))
-+}
-+
-+/// Whether `count` picks from `len` elements are made from a copy, after the
-+/// lock is let go: when there are more picks than elements.
-+#[inline]
-+pub fn from_copy(count: u64, len: usize) -> bool {
-+    count > len as u64
-+}
-+
-+/// An array header for `entries` elements, with room for the first picks.
-+pub fn start(entries: u64) -> Vec<u8> {
-+    let mut out = Vec::with_capacity(16 + entries.min(1 << 12) as usize * 16);
-+    push_header(&mut out, b'*', entries as usize);
-+    out
-+}
-+
-+/// One bulk string, appended to `out`.
-+#[inline]
-+pub fn push_bulk(out: &mut Vec<u8>, bytes: &[u8]) {
-+    push_header(out, b'$', bytes.len());
-+    out.extend_from_slice(bytes);
-+    out.extend_from_slice(b"\r\n");
-+}
-+
-+/// `count` picks, each appended to `out` by `pick`: the reply, or the error
-+/// of [`over`] once it would be larger than `ceiling`.
-+pub fn build(
-+    mut out: Vec<u8>,
-+    count: u64,
-+    ceiling: usize,
-+    mut pick: impl FnMut(&mut Vec<u8>),
-+) -> Vec<u8> {
-+    for _ in 0..count {
-+        pick(&mut out);
-+        if out.len() > ceiling {
-+            return over(ceiling);
-+        }
-+    }
-+    out
-+}
-+
-+/// A key's elements as their replies, copied out under the lock: one buffer,
-+/// where each element ends in it, and the shortest element's length.
-+#[derive(Debug)]
-+pub struct Elements {
-+    bytes: Vec<u8>,
-+    ends: Vec<usize>,
-+    shortest: usize,
-+}
-+
-+impl Elements {
-+    pub fn with_capacity(len: usize) -> Self {
-+        Elements {
-+            bytes: Vec::new(),
-+            ends: Vec::with_capacity(len),
-+            shortest: usize::MAX,
-+        }
-+    }
-+
-+    /// One element, written by `encode` as it is to appear in the reply.
-+    #[inline]
-+    pub fn add(&mut self, encode: impl FnOnce(&mut Vec<u8>)) {
-+        let from = self.bytes.len();
-+        encode(&mut self.bytes);
-+        self.shortest = self.shortest.min(self.bytes.len() - from);
-+        self.ends.push(self.bytes.len());
-+    }
-+
-+    /// `count` picks, each element as likely as another, appended to `out`
-+    /// (its header written): the reply, or the error of [`over`]. A count
-+    /// of the shortest element alone past the ceiling is answered at once,
-+    /// with nothing picked.
-+    pub fn picks(&self, out: Vec<u8>, count: u64, ceiling: usize) -> Vec<u8> {
-+        if self.ends.is_empty() {
-+            return out;
-+        }
-+        let least = (self.shortest as u128) * (count as u128) + out.len() as u128;
-+        if least > ceiling as u128 {
-+            return over(ceiling);
-+        }
-+        let mut rng = rand::thread_rng();
-+        build(out, count, ceiling, |out| {
-+            let at = rng.gen_range(0..self.ends.len());
-+            let from = if at == 0 { 0 } else { self.ends[at - 1] };
-+            out.extend_from_slice(&self.bytes[from..self.ends[at]]);
-+        })
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn picks_are_whole_elements_and_stop_at_the_ceiling() {
-+        let mut copy = Elements::with_capacity(2);
-+        copy.add(|out| push_bulk(out, b"a"));
-+        copy.add(|out| push_bulk(out, b"bc"));
-+        let reply = copy.picks(start(1000), 1000, DEFAULT_CEI
-```
-
-**File**: `src/commands/sets.rs` (modified, +65/-43)
-```diff
-@@ -1,5 +1,6 @@
- use crate::commands::ctx::Ctx;
- use crate::commands::helpers::{applying_stream, integer_arg, lazy_expire_on_read};
-+use crate::commands::random_picks;
- use crate::commands::set_card::{collect_set, diff_each, inter_each, sets_at, union_of};
- use crate::keyspace_events::{KS_SET, notify};
- use crate::member_set::{MemberSet, after_write};
-@@ -454,57 +455,78 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
- 
-             let db_ref = &ctx.store[*ctx.selected_db];
-             let shard = store::get_shard(db_ref, key);
--            let map = read_lock!(shard);
--
--            match map.get(key) {
--                None => match count {
-+            let ceiling = random_picks::ceiling(ctx);
-+
-+            // Everything is answered under the lock but more picks than the
-+            // set has members: those are made from a copy of its members,
-+            // once the lock is let go (`random_picks`).
-+            let (copy, picks) = {
-+                let map = read_lock!(shard);
-+                match map.get(key) {
-                     None => {
-                         crate::stats::record_miss();
--                        Some(resp_null_bulk())
--                    }
--                    Some(_) => {
--                        crate::stats::record_miss();
--                        Some(resp_array(vec![]))
--                    }
--                },
--                Some(ValueRef::Set(s)) => {
--                    let inner = s.read(); // read-only — no removal
--                    let mut rng = rand::thread_rng();
--                    crate::stats::record_hit();
--                    match count {
--                        None => Some(match inner.random(&mut rng) {
--                            Some(member) => resp_bulk(&member),
-+                        return Some(match count {
-                             None => resp_null_bulk(),
--                        }),
--                        // A count: that many distinct members, or all of them.
--                        Some(n) if n >= 0 => Some(resp_array(
--                            inner
--                                .random_distinct(n as usize, &mut rng)
--                                .iter()
--                                .map(|member| resp_bulk(member))
--                                .collect(),
--                        )),
--                        // A negative count: that many picks, each from the
--                        // whole set, so a member may come up more than once.
--                        Some(n) => {
--                            let mut items: Vec<Vec<u8>> = Vec::new();
--                            for _ in 0..n.unsigned_abs() {
--                                match inner.random(&mut rng) {
--                                    Some(member) => items.push(resp_bulk(&member)),
--                                    None => break,
-+                            Some(_) => resp_array(vec![]),
-+                        });
-+                    }
-+                    Some(ValueRef::Set(s)) => {
-+                        let inner = s.read(); // read-only — no removal
-+                        let mut rng = rand::thread_rng();
-+                        crate::stats::record_hit();
-+                        match count {
-+                            None => {
-+                                return Some(match inner.random(&mut rng) {
-+                                    Some(member) => resp_bulk(&member),
-+                                    None => resp_null_bulk(),
-+                                });
-+                            }
-+                            // A count: that many distinct members, or all of them.
-+                            Some(n) if n >= 0 => {
-+                                return Some(resp_array(
-+                                    inner
-+                                        .random_distinct(n as usize, &mut rng)
-+                                        .iter()
-+                                        .map(|member| resp_bulk(member))
-+                                        .collect(),
-+                                ));
-+                            }
-+                            // A negative count: that many picks, each from the
-+                            // whole set, so a member may come up more than once.
-+                            Some(n) => {
-+                                let picks = n.unsigned_abs();
-+                                let len = inner.len();
-+                                if len == 0 {
-+                                    return Some(resp_array(vec![]));
-+                                }
-+                                if !random_picks::from_copy(picks, len) {
-+                                    return Some(random_picks::build(
-+                                        random_picks::start(picks),
-+                                        picks,
-+                                        ceiling,
-+                                        |out| {
-+                      
-```
-
-**File**: `src/commands/zset.rs` (modified, +96/-52)
-```diff
-@@ -2197,71 +2197,115 @@ fn zrandmember(ctx: &mut Ctx) -> Vec<u8> {
-     let resp = reply_resp(ctx);
-     let db_ref = &ctx.store[*ctx.selected_db];
-     let shard = store::get_shard(db_ref, key);
--    let map = read_lock!(shard);
--
--    match map.get(key) {
--        None => {
--            crate::stats::record_miss();
--            if cmd.len() > 2 {
--                resp_array(vec![])
--            } else {
--                resp_null_bulk()
--            }
--        }
--        Some(ValueRef::SortedSet(zs)) => {
--            crate::stats::record_hit();
--            let inner = zs.read();
--            let len = inner.len();
-+    let ceiling = crate::commands::random_picks::ceiling(ctx);
- 
--            if len == 0 {
-+    // Everything is answered under the lock but more picks than the set has
-+    // members: those are made from a copy of its members, once the lock is
-+    // let go (`random_picks`).
-+    let (copy, picks, out) = {
-+        let map = read_lock!(shard);
-+        match map.get(key) {
-+            None => {
-+                crate::stats::record_miss();
-                 return if cmd.len() > 2 {
-                     resp_array(vec![])
-                 } else {
-                     resp_null_bulk()
-                 };
-             }
-+            Some(ValueRef::SortedSet(zs)) => {
-+                crate::stats::record_hit();
-+                let inner = zs.read();
-+                match zrandmember_locked(&inner, count_arg, resp, with_scores, ceiling, cmd.len()) {
-+                    Ok(reply) => return reply,
-+                    Err(copied) => copied,
-+                }
-+            }
-+            Some(_) => {
-+                crate::stats::record_hit();
-+                return resp_error(
-+                    "WRONGTYPE Operation against a key holding the wrong kind of value",
-+                );
-+            }
-+        }
-+    };
-+    copy.picks(out, picks, ceiling)
-+}
- 
--            // Every member is picked by `random` / `random_distinct`: a
--            // block's by its index, the large form's by a random bucket of
--            // its table. The work is the count asked for, not the size of
--            // the set.
--            let mut rng = rand::thread_rng();
-+/// `ZRANDMEMBER` on the set it is asked of, under the shard's lock: its
-+/// reply, or, for more picks than the set has members, the members copied
-+/// out to be picked from once the lock is let go (with the count and the
-+/// reply's header).
-+fn zrandmember_locked(
-+    inner: &SortedSetInner,
-+    count_arg: Option<i64>,
-+    resp: u8,
-+    with_scores: bool,
-+    ceiling: usize,
-+    args: usize,
-+) -> Result<Vec<u8>, (crate::commands::random_picks::Elements, u64, Vec<u8>)> {
-+    let len = inner.len();
- 
--            // No count argument → return single random member as bulk string
--            let Some(count_arg) = count_arg else {
--                return match inner.random(&mut rng) {
--                    Some((member, _)) => resp_bulk(&member),
--                    None => resp_null_bulk(),
--                };
--            };
-+    if len == 0 {
-+        return Ok(if args > 2 {
-+            resp_array(vec![])
-+        } else {
-+            resp_null_bulk()
-+        });
-+    }
- 
--            if count_arg >= 0 && (count_arg as u64) >= len as u64 {
--                // As many as there are, or more: all of them, as Redis
--                // answers, from the highest score down.
--                let all: Vec<(Member<'_>, f64)> = inner.iter().rev().collect();
--                range_reply(&all, resp, with_scores)
--            } else if count_arg >= 0 {
--                // Distinct members, in a random order.
--                let picks = inner.random_distinct(count_arg as usize, &mut rng);
--                range_reply(&picks, resp, with_scores)
--            } else {
--                // Any members, each picked on its own: written as they are
--                // picked (a sparse table: the rest by one walk).
--                let count = count_arg.unsigned_abs() as usize;
--                let paired = with_scores && resp >= 3;
--                let mut out =
--                    Vec::with_capacity(16 + count.min(1 << 16) * if with_scores { 48 } else { 24 });
--                pairs_header(&mut out, count, with_scores, paired);
--                inner.random_each(count, &mut rng, |member, score| {
--                    push_pair(&mut out, &member, score, resp, with_scores, paired);
--                });
--                out
-+    // Every member is picked by `random` / `random_distinct`: a
-+    // block's by its index, the large form's by a random bucket of
-+    // its table. The work is the count asked for, not the size of
-+    // the set.
-+    let mut rng = rand::thread_rng();
-+
-+    // No count argument → return single random member as bulk string
-+    let Some(count_arg) = count_arg else {
-+        return Ok(match inner.random(&mut rng) {
-+            Some((member, _)) => resp_bulk(&member),
-+            None => resp_null_bulk(),
-+        })
-```
-
-**File**: `tests/random_sample.rs` (modified, +203/-0)
-```diff
-@@ -1,3 +1,4 @@
-+#![allow(clippy::disallowed_methods)]
- // tests/random_sample.rs
- //
- // `ZRANDMEMBER` and `HRANDFIELD` with a count (#839). They copied the whole
-@@ -799,3 +800,205 @@ fn draining_a_big_sorted_set_does_not_stall_a_pop() {
-     let x = chi_square(&counts);
-     assert!(x < bound(99, 7.0), "chi-square {x}");
+@@ -173,6 +173,32 @@ fn start_server(port: u16) {
+     });
  }
+ 
++/// The longest the writer may wait for the answers to a round of commands, in
++/// a run whose writes the defrag thread is to find busy. The defrag thread
++/// (`src/compaction.rs`) looks every 100 ms while a delete waits
++/// (`QUICK_LOOK`) and finds the server quiet at a look when fewer than ten
++/// commands, from all clients, were served since the previous one
++/// (`QUIET_COMMANDS`); a pass starts at the second quiet look in a row, with
++/// what is in the slabs all but still. The commands are counted as they are
++/// served, so a server that serves none for two looks (a loaded machine, a
++/// `DEL` of many keys holding the shards the writer waits for) is quiet
++/// however many commands the writer has sent, and a pass starts by design.
++/// A round of the writer's that took this long (three looks: two whole ones
++/// fall in that wherever they begin) was a time in which the server could
++/// have been quiet.
++const QUIET_FOR: Duration = Duration::from_millis(300);
 +
-+/// More picks than the key has elements, with repeats: every pick is one of
-+/// them, each as likely as another, and carries its own score or value,
-+/// flat under RESP2 and a pair each under RESP3. `SRANDMEMBER` too.
-+#[test]
-+fn repeated_picks_past_the_size_carry_their_own_scores_and_values() {
-+    let server = Server::start();
-+    let mut c = server.conn();
-+    let n = 20;
-+    fill_zset(&mut c, "z", n);
-+    fill_hash(&mut c, "h", n);
-+    for i in 1..=n {
-+        assert_eq!(c.cmd(&["SADD", "s", &format!("m{i}")]), V::Int(1));
-+    }
-+    let limit = bound(n - 1, 7.0);
++/// The longest time between two of `marks` (sorted), the first of them the
++/// start of the first round, and `end`.
++fn longest_round(marks: &[Instant], end: Instant) -> Duration {
++    let mut all = marks.to_vec();
++    all.push(end);
++    all.windows(2)
++        .map(|pair| pair[1] - pair[0])
++        .max()
++        .unwrap_or(Duration::MAX)
++}
 +
-+    let picks = c.cmd(&["SRANDMEMBER", "s", "-40000"]);
-+    let mut counts = vec![0u64; n];
-+    for m in picks.arr() {
-+        counts[index_of(&m.text())] += 1;
-+    }
-+    assert_eq!(counts.iter().sum::<u64>(), 40000);
-+    let x = chi_square(&counts);
-+    assert!(x < limit, "SRANDMEMBER -40000: chi-square {x}");
+ fn value(i: usize) -> String {
+     format!("{i:0>100}")
+ }
+@@ -210,10 +236,15 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+     // throughout, and no pass starts for the delete.
+     let stop = Arc::new(AtomicBool::new(false));
+     let writes = Arc::new(AtomicU64::new(0));
++    // When each round of the writer's commands was answered, from the first
++    // being sent.
++    let rounds = Arc::new(Mutex::new(Vec::<Instant>::new()));
+     let writer = {
+         let (stop, writes, kept) = (Arc::clone(&stop), Arc::clone(&writes), kept.clone());
++        let rounds = Arc::clone(&rounds);
+         thread::spawn(move || {
+             let mut w = Conn::connect(port);
++            rounds.lock().unwrap().push(Instant::now());
+             while !stop.load(Ordering::Relaxed) {
+                 // A command a key: thousands between two of the thread's
+                 // looks, far past what counts as quiet.
+@@ -226,6 +257,7 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+                         assert!(matches!(&reply, Reply::Simple(s) if s == "OK"), "{reply:?}");
+                     }
+                     writes.fetch_add(chunk.len() as u64, Ordering::Relaxed);
++                    rounds.lock().unwrap().push(Instant::now());
+                     if stop.load(Ordering::Relaxed) {
+                         break;
+                     }
+@@ -255,7 +287,17 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+     // the writes keep from starting. A delete that took 3 s or more (a slow
+     // debug runner) may have let the calm ticks pass meanwhile, and then a
+     // pass under the writes is the ordinary one.
+-    if delete_took < Duration::from_secs(3) {
++    //
++    // Nor do the writes keep the server busy as the defrag thread counts it
++    // when the writer waited for the answers to a round for [`QUIET_FOR`] or
++    // more since it began: a pass may then start by design, and the check is
++    // for the runs in which none did.
++    let longest = longest_round(&rounds.lock().unwrap(), Instant::now());
++    if delete_took >= Duration::from_secs(3) {
++        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
++    } else if longest >= QUIET_FOR {
++        eprintln!("a round of writes took {longest:?}: passes under the writes not checked");
++    } else {
+         assert_eq!(
+             c.info("active_defrag_passes"),
+             passes_before,
+@@ -266,8 +308,6 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
+             hits_before,
+             "values moved while the writes kept coming"
+         );
+-    } else {
+-        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
+     }
+     stop.store(true, Ordering::Relaxed);
+     writer.join().unwrap();
+```
+
+**File**: `tests/idle_hand_back.rs` (modified, +46/-7)
+```diff
+@@ -167,8 +167,8 @@ fn rss_falls_to(pid: u32, bound: u64, secs: u64) -> u64 {
+     now
+ }
+ 
+-fn info_field(port: u16, field: &str) -> u64 {
+-    let (mut s, mut r) = connect(port);
++/// `field` of `INFO memory`, asked on the connection `s`, `r`.
++fn info_on(s: &mut TcpStream, r: &mut BufReader<TcpStream>, field: &str) -> u64 {
+     s.write_all(&command(&["INFO", "memory"])).unwrap();
+     let mut line = String::new();
+     r.read_line(&mut line).unwrap();
+@@ -182,11 +182,43 @@ fn info_field(port: u16, field: &str) -> u64 {
+         .unwrap_or_else(|| panic!("no {field} in INFO memory"))
+ }
+ 
+-/// Load, settle, and run the connections: RSS before them and after.
+-fn burst(pid: u32, port: u16) -> (u64, u64) {
++fn info_field(port: u16, field: &str) -> u64 {
++    let (mut s, mut r) = connect(port);
++    info_on(&mut s, &mut r, field)
++}
 +
-+    for resp in ["2", "3"] {
-+        c.cmd(&["HELLO", resp]);
-+        let z = c.cmd(&["ZRANDMEMBER", "z", "-30000", "WITHSCORES"]);
-+        let h = c.cmd(&["HRANDFIELD", "h", "-30000", "WITHVALUES"]);
-+        type Picks = Vec<(String, V)>;
-+        let (z, h): (Picks, Picks) = if resp == "2" {
-+            let flat = |r: &V| {
-+                r.arr()
-+                    .chunks(2)
-+                    .map(|p| (p[0].text(), p[1].clone()))
-+                    .collect::<Vec<_>>()
-+            };
-+            (flat(&z), flat(&h))
-+        } else {
-+            let paired = |r: &V| {
-+                r.arr()
-+                    .iter()
-+                    .map(|p| (p.arr()[0].text(), p.arr()[1].clone()))
-+                    .collect::<Vec<_>>()
-+            };
-+            (paired(&z), paired(&h))
-+        };
-+        assert_eq!((z.len(), h.len()), (30000, 30000), "RESP{resp}");
-+        let mut zc = vec![0u64; n];
-+        for (name, score) in &z {
-+            assert_eq!(score.num() as usize, index_of(name) + 1, "RESP{resp}");
-+            zc[index_of(name)] += 1;
-+        }
-+        let mut hc = vec![0u64; n];
-+        for (name, value) in &h {
-+            assert_eq!(value.text(), format!("v{}", &name[1..]), "RESP{resp}");
-+            hc[index_of(name)] += 1;
-+        }
-+        let x = chi_square(&zc);
-+        assert!(x < limit, "ZRANDMEMBER RESP{resp}: chi-square {x}");
-+        let x = chi_square(&hc);
-+        assert!(x < limit, "HRANDFIELD RESP{resp}: chi-square {x}");
++/// Wait until the server has freed what the connections held: the bytes it
++/// has allocated (`used_memory`, asked on the connection `s`, `r`) are back
++/// within `SLACK` of `used`, what they were before the connections. A
++/// worker closes a connection after the client has, and frees its buffers
++/// then; what a worker frees after it handed back stays in its heap until
++/// the next hand-back. So `MEMORY PURGE` comes after the last of them is
++/// freed, as the idle hand-back does (two seconds after the burst).
++fn wait_for_the_connections_to_be_freed(
++    s: &mut TcpStream,
++    r: &mut BufReader<TcpStream>,
++    used: u64,
++) {
++    /// What the server allocates beyond `used` for the one connection that
++    /// is open and the replies that were sent.
++    const SLACK: u64 = 4 << 20;
++    let deadline = Instant::now() + Duration::from_secs(30);
++    while info_on(s, r, "used_memory") > used + SLACK {
++        assert!(
++            Instant::now() < deadline,
++            "the server still holds the connections' memory 30 s after the test closed them"
++        );
++        thread::sleep(Duration::from_millis(20));
 +    }
 +}
 +
-+/// `SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count far
-+/// past the size of a one-element key: the shortest element times the
-+/// count is past the ceiling (512 MB with no `client-output-buffer-limit`
-+/// for normal clients), so the command is refused at once, and another
-+/// client writing to the same key is answered meanwhile.
-+#[test]
-+fn a_huge_negative_count_is_refused_at_the_reply_ceiling_while_the_key_takes_writes() {
-+    let server = Server::start();
-+    let mut c = server.conn();
-+    assert_eq!(c.cmd(&["SADD", "s", "a"]), V::Int(1));
-+    assert_eq!(c.cmd(&["HSET", "h", "f", "v"]), V::Int(1));
-+    assert_eq!(c.cmd(&["ZADD", "z", "1", "m"]), V::Int(1));
-+    let huge = "-9223372036854775807";
-+    // The most a reply of pairs can count.
-+    let half = "-4611686018427387903";
-+    type Case<'a> = (&'a [&'a str], &'a [&'a str], &'a [&'a str], V);
-+    let cases: [Case; 5] = [
-+        (
-+            &["SRANDMEMBER", "s", huge],
-+            &["SADD", "s", "w1"],
-+            &["SISMEMBER", "s", "w1"],
-+            V::Int(1),
-+        ),
-+        (
-+            &["HRANDFIELD", "h", huge],
-+            &["HSET", "h", "w1", "x"],
-+            &["HGET", "h", "w1"],
-+            V::Str(b"x".to_vec()),
-+        ),
-+        (
-+            &["HRANDFIELD", "h", half, "WITHVALUES"],
-+            &["HSET", "h", "w2", "y"],
-+            &["HGET", "h", "w2"],
-+            V::Str(b"y".to_vec()),
-+        ),
-+        (
-+            &["ZRANDMEMBER", "z", huge],
-+            &["ZADD", "z", "2", "w1"],
-+            &["ZSCORE", "z", "w1"],
-+            V::Str(b"2".to_vec()),
-+        ),
-+        (
-+            &["ZRANDMEMBER", "z", half, "WITHSCORES"],
-+            &["ZADD", "z", "3", "w2"],
-+            &["ZSCORE", "z", "w2"],
-+            V::Str(b"3".to_vec()),
-+        ),
-+    ];
-+    for (picks, write, check, written) in cases {
-+        // Back to one element, so that the picks are past its size.
-+        c.cmd(&["DEL", "s", "h", "z"]);
-+        c.cmd(&["SADD", "s", "a"]);
-+        c.cmd(&["HSET", "h", "f", "v"]);
-+        c.cmd(&["ZADD", "z", "1", "m"]);
-+
-+        let port = server.port;
-+        let owned: Vec<String> = picks.iter().map(|s| s.to_string()).collect();
-
++/// Load, settle, and run the connections: RSS before them and after, and
++/// the bytes the server has allocated (`used_memory`) before them.
++fn burst(pid: u32, port: u16) -> (u64, u64, u64) {
+     load(port);
+     thread::sleep(Duration::from_secs(2));
+     let before = rss(pid);
++    let used = info_field(port, "used_memory");
+     connections(port);
+     let after = rss(pid);
+     let grew = after.saturating_sub(before);
+@@ -195,7 +227,7 @@ fn burst(pid: u32, port: u16) -> (u64, u64) {
+         grew >= 32 << 20,
+         "RSS grew by only {grew} bytes for the connections"
+     );
+-    (before, after)
++    (before, after, used)
+ }
+ 
+ /// One test at a time when both run in one process (`cargo test`): each
+@@ -209,7 +241,7 @@ fn idle_workers_hand_their_free_pages_back() {
+     for model in io_models() {
+         let (mut child, port) = start_verified(|port| spawn(port, model, "yes"));
+         let pid = child.id();
+-        let (before, after) = burst(pid, port);
++        let (before, after, _) = burst(pid, port);
+         // Read at once: the workers hand back two seconds after the burst.
+         let trims_before = info_field(port, "allocator_trims");
+         let bound = before + (after - before) / 3;
+@@ -234,10 +266,17 @@ fn memory_purge_hands_back_on_every_worker() {
+     for model in io_models() {
+         let (mut child, port) = start_verified(|port| spawn(port, model, "no"));
+         let pid = child.id();
+-        let (before, after) = burst(pid, port);
++        let (before, after, used) = burst(pid, port);
+         let (mut s, mut r) = connect(port);
++        wait_for_the_connections_to_be_freed(&mut s, &mut r, used);
+         s.write_all(&command(&["MEMORY", "PURGE"])).unwrap();
+         assert_eq!(read_reply(&mut r), "+OK\r\n");
++        // The workers hand back at once, each on its own heap, and mimalloc
++        // returns the memory of its arenas to the system one thread at a
++        // time: a thread whose turn comes while another is at it leaves its
++        // memory to the next purge. So some of the growth can stay (up to
++        // 30% in runs on a loaded machine, little on an idle one); workers
++        // that hand back nothing leave most of it.
+         let bound = before + (after - before) / 3;
+         let now = rss_falls_to(pid, bound, 10);
+         let _ = child.kill();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1126** (2026-12-03): Eviction counts a collection's bytes as being freed before its key leaves the shard (@murtazayusuf)
-- **PR #1125** (2026-12-02): Collection tables free their entries read ahead when dropped (@murtazayusuf)
-- **PR #1124** (2026-12-02): A master resuming from its saved replication point takes a new replication ID (@murtazayusuf)
-- **PR #1122** (2026-12-02): SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (@murtazayusuf)
-- **PR #1117** (2026-12-01): Command tables: CLUSTER DROPORPHANS and ORPHANSLOTS in arity_kividb.json (@lofoneh)
-- **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
+- **PR #1156** (2026-12-07): Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule (@murtazayusuf)
+- **PR #1155** (2026-12-07): Package test: the journal is read whole; version 1.3.0-rc2 (@murtazayusuf)
+- **PR #1154** (2026-12-07): Large sets: SDIFFSTORE sizes its result from below; set stores free the replaced value as UNLINK does (@murtazayusuf)
+- **PR #1153** (2026-12-07): Suite 13: reshard time is compared with the recorded time on every host (@murtazayusuf)
+- **PR #1150** (2026-12-06): Replication: WAIT counts each replica once, by the offset it has acknowledged (@murtazayusuf)
+- **PR #1149** (2026-12-06): Replication: a copy of the stream in transit is left out of maxmemory for its whole life (@murtazayusuf)
 
 ---
 
@@ -2247,40 +1801,53 @@ Tests in `tests/random_sample.rs`:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key loc
+## X. Tests: MEMORY PURGE waits for the connections to be freed; the defrag check foll
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/defrag_after_delete.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eefac534`: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b479ec7`: Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/defrag_after_delete.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
-  outside the key lock and respect the output limit.** With a negative
-  count, up to as many picks as the key has elements are made under the
-  shard's read lock; more picks than that are made from a copy of the
-  elements once the lock is released, so writers to the shard wait for the
-  copy only. The reply is checked as it grows against the hard
-  `client-output-buffer-limit` of normal clients, or 512 MB when that
-  limit is 0, and a reply that would pass it is answered with an error.
-  Inside a script or `MULTI` the same ceiling applies to each command's
-  reply. Replies within it are the same as Redis's.
+use std::sync::{Arc, Mutex};
+/// The longest the writer may wait for the answers to a round of commands, in
+/// a run whose writes the defrag thread is to find busy. The defrag thread
+/// (`src/compaction.rs`) looks every 100 ms while a delete waits
+/// (`QUICK_LOOK`) and finds the server quiet at a look when fewer than ten
+/// commands, from all clients, were served since the previous one
+/// (`QUIET_COMMANDS`); a pass starts at the second quiet look in a row, with
+/// what is in the slabs all but still. The commands are counted as they are
+/// served, so a server that serves none for two looks (a loaded machine, a
+/// `DEL` of many keys holding the shards the writer waits for) is quiet
+/// however many commands the writer has sent, and a pass starts by design.
+/// A round of the writer's that took this long (three looks: two whole ones
+/// fall in that wherever they begin) was a time in which the server could
+/// have been quiet.
+const QUIET_FOR: Duration = Duration::from_millis(300);
+
+/// The longest time between two of `marks` (sorted), the first of them the
+/// start of the first round, and `end`.
+fn longest_round(marks: &[Instant], end: Instant) -> Duration {
+    let mut all 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use std::sync::Arc;
+    if delete_took < Duration::from_secs(3) {
+    } else {
+        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eefac534` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b479ec7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

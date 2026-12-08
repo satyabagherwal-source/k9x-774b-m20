@@ -17102,3 +17102,6 @@ Every entry in this ledger must capture:
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `9395199e` | Multi-dimensional audit evidence | 2026-12-08T05:57:56.406Z |
 | `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-08T06:08:11.858Z |
 | `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `43ee81c5` | Multi-dimensional audit evidence | 2026-12-08T06:08:21.296Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-08T06:18:47.937Z |
+| `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `bfd694d8` | Multi-dimensional audit evidence | 2026-12-08T06:18:55.632Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `8b479ec7` | Multi-dimensional audit evidence | 2026-12-08T06:19:03.432Z |

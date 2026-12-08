@@ -17069,3 +17069,6 @@
 | `CYCLE-20261208-FKMO` | `2026-12-08T05:57:56.400Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/datalevin-datalevin-learnings.md` | Yes (`c5a70a8d...`) |
 | `CYCLE-20261208-SRIL` | `2026-12-08T06:08:11.853Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`0605beaf...`) |
 | `CYCLE-20261208-SYSR` | `2026-12-08T06:08:21.291Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12899` | Yes (`ffd51ca8...`) |
+| `CYCLE-20261208-6EBF` | `2026-12-08T06:18:47.931Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md` | Yes (`01d9ff52...`) |
+| `CYCLE-20261208-6K98` | `2026-12-08T06:18:55.628Z` | `uzairansaruzi/hermex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12900` | Yes (`7e4757ac...`) |
+| `CYCLE-20261208-6Q9V` | `2026-12-08T06:19:03.427Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12901` | Yes (`a90ee66a...`) |
