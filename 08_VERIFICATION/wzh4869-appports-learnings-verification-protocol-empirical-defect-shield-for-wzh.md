@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T21:50:42.453Z",
+  "timestamp": "2026-12-08T22:43:37.388Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-wzh4869-appports-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [wzh4869-appports-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T21:50:42.453Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T22:43:37.388Z`  
 > **Learning ID**: `LEARN-EVO-wzh4869-appports-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source**: github ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
-> **Source Version**: `77590941`  
+> **Source Version**: `799ca8fb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T21:50:27.689Z  
+> **Timestamp**: 2026-12-08T22:43:23.765Z  
 > **Learning ID**: `learn-github-wzh4869-appports`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T21:50:27.682Z  
+> **Harvest Timestamp**: 2026-12-08T22:43:23.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 📦 A macOS utility to seamlessly migrate applications to external storage and reclaim local disk space.【一款 macOS 工具，无缝迁移应用到外部存储并自动建立链接，释放宝贵的本地空间】
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2334 stars
+- **Stars / Engagement**: 2342 stars
 
 ---
 
@@ -599,12 +599,15 @@ enum VolumeStateReporting {
 
 import AppKit
 import Combine
+import CoreServices
+import Darwin
 import Foundation
 
 /// 应用内可选图标方案。
 ///
-/// 默认方案（`.liquidGlass`）保留应用包内编译后的原生 Icon Composer 资产，
-/// 其余方案通过运行期 `NSApplication.applicationIconImage` 切换，避免修改 `.app` 包破坏签名。
+/// 默认方案（`.liquidGlass`）恢复应用包内原生 Icon Composer 资产并清除 `.app` 自定义 `Icon\r`；
+/// 其余方案同时更新运行期 `NSApplication.applicationIconImage`、写入 `.app` 根目录 `Icon\r`
+/// 并通知 `DockTilePlugin`，使访达与程序坞在退出后也持续保留所选图标。
 enum AppIconChoice: String, CaseIterable, Identifiable {
     case liquidGlass
     case azure
@@ -626,10 +629,25 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
         }
     }
 
+    /// 非默认方案用于覆盖应用图标的资源名；默认 `.liquidGlass` 返回 `nil` 表示使用原生 `Assets.car`。
     var resourceName: String? {
         switch self {
         case .liquidGlass:
             return nil
+        case .azure:
+            return "app_icon_azure"
+        case .frost:
+            return "app_icon_frost"
+        case .classic:
+            return "app_icon_classic"
+        }
+    }
+
+    /// 应用内预览与品牌图标组件固定读取的内嵌位图资源名，避免 `.app` 写入 `Icon\r` 后污染默认项预览。
+    var previewResourceName: String {
+        switch self {
+        case .liquidGlass:
+            return "app_icon_liquid_glass"
         case .azure:
             return "app_icon_azure"
         case .frost:
@@ -647,20 +665,28 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
     }
 }
 
-/// 管理应用运行期图标偏好，并驱动应用内图标展示实时同步。
+/// 管理应用全局图标偏好，驱动运行期、访达 `.app` 包图标与 `DockTilePlugin` 同步。
 @MainActor
 final class AppIconManager: ObservableObject {
     static let defaultsKey = "appIconChoice"
+    static let persistedBundleMarkerKey = "appIconPersistedBundleMarker"
+    static let appBundleIdentifier = "com.shimoko.AppPorts"
+    static let dockIconDidChangeNotification = Notification.Name("com.shimoko.AppPorts.iconDidChange")
+    static let dockTransientRestoreUserInfoKey = "transientRestore"
     static let shared = AppIconManager()
 
     @Published private(set) var selectedChoice: AppIconChoice
     @Published private(set) var currentIconImage: NSImage
+    @Published private(set) var bundleIconPersistenceDegraded = false
 
     private let defaults: UserDefaults
     private let bundle: Bundle
     private let appliesToApplication: Bool
     private let defaultIconProvider: () -> NSImage
+    private let restoredRuntimeDefaultIconProvider: () -> NSImage?
     private let applyImage: (NSImage?) -> Void
+    private let persistBundleIcon: (NSImage?, URL) -> Bool
+    private let notifyDockPlugin: (AppIconChoice, Bool) -> Void
     private var imageCache: [AppIconChoice: NSImage] = [:]
 
     static var isRunningTests: Bool {
@@ -676,30 +702,56 @@ final class AppIconManager: ObservableObject {
         bundle: Bundle = .main,
         appliesInTests: Bool = false,
         defaultIconProvider: (() -> NSImage)? = nil,
-        applyImage: ((NSImage?) -> Void)? = nil
+        restoredRuntimeDefaultIconProvider: (() -> NSImage?)? = nil,
+        applyImage: ((NSImage?) -> Void)? = nil,
+        persistBundleIcon: ((NSImage?, URL) -> Bool)? = nil,
+        notifyDockPlugin: ((AppIconChoice, Bool) -> Void)? = nil
     ) {
         let resolvedDefaultProvider = defaultIconProvider ?? { Self.nativeBundleIcon(for: bundle) }
         self.defaults = defaults
         self.bundle = bundle
         self.appliesToApplication = appliesInTests || !Self.isRunningTests
         self.defaultIconProvider = resolvedDefaultProvider
-        self.applyImage = applyImage ?? { NSApplication.shared.applicationIconImage = $0 }
+        self.restoredRuntimeDefaultIconProvider = restoredRuntimeDefaultIconProvider ?? {
+            Self.liveRestoredDefaultIcon(for: bundle)
+        }
+        self.applyImage = applyImage ?? { image in
+            NSApplication.shared.applicationIconImage = image
+            NSApplication.shared.dockTile.display()
+        }
+        if let persistBundleIcon {
+            self.persistBundleIcon = persistBundleIcon
+        } else if Self.isRunningTests {
+            self.persistBundleIcon = { _, _ in true }
+        } else {
+            self.persistBundleIcon = Self.applyWorkspaceBundleIcon
+        }
+        if let notifyDockPlugin {
+            self.notifyDockPlugin = notifyDockPlugin
+        } else if Self.isRunningTests {
+            self.notifyDockPlugin = { _, _ in }
+        } else {
+            self.notifyDockPlugin = Self.postDockIconDidChangeNotification
+        }
 
         let initialChoice = AppIconChoice.resolved(from: defaults.string(forKey: Self.defaultsKey))
         self.selectedChoice = initialChoice
-        if let customImage = Self.bundledImage(for: initialChoice, in: bundle) {
-            self.imageCache[initialChoice] = customImage
-            self.currentIconImage = customImage
-        } else {
-            let nativeIcon = resolvedDefaultProvider()
-            self.imageCache[.liquidGlass] = nativeIcon
-            self.currentIconImage = nativeIcon
-        }
+        let preview = Self.bundledPreviewImage(for: initialChoice, in: bundle, fallback: resolvedDefaultProvider)
+        self.imageCache[initialChoice] = preview
+        self.currentIconImage = preview
     }
 
     static func resourceURL(for choice: AppIconChoice, in bundle: Bundle) -> URL? {
         guard let resourceName = choice.resourceName else { return nil }
-        return bundle.url(forResource: resourceName, withExtension: "png", subdirectory: "AppIcons")
+        return resourceURL(named: resourceName, in: bundle)
+    }
+
+    static func previewResourceURL(for choice: AppIconChoice, in bundle: Bundle) -> URL? {
+        resourceURL(named: choice.previewResourceName, in: bundle)
+    }
+
+    private static func resourceURL(named resourceName: String, in bundle: Bundle) -> URL? {
+        bundle.url(forResource: resourceName, withExtension: "png", subdirectory: "AppIcons")
             ?? bundle.url(forResource: resourceName, withExtension: "png")
     }
 
@@ -708,23 +760,83 @@ final class AppIconManager: ObservableObject {
         return NSImage(contentsOf: url)
     }
 
+    static func bundledPreviewImage(
+        for choice: AppIconChoice,
+        in bundle: Bundle,
+        fallback: () -> NSImage
+    ) -> NSImage {
+        if let url = previewResourceURL(for: choice, in: bundle),
+           let image = NSImage(contentsOf: url) {
+            return image
+        }
+        return fallback()
+    }
+
     static func nativeBundleIcon(for bundle: Bundle) -> NSImage {
+        if let url = previewResourceURL(for: .liquidGlass, in: bundle),
+           let image = NSImage(contentsOf: url) {
+            return image
+        }
         if bundle.bundleURL.pathExtension.lowercased() == "app" {
             return NSWorkspace.shared.icon(forFile: bundle.bundlePath)
         }
         return NSImage(named: NSImage.applicationIconName) ?? NSApplication.shared.applicationIconImage
     }
 
+    static func liveRestoredDefaultIcon(for bundle: Bundle) -> NSImage? {
+        guard isAppBundle(bundle.bundleURL), !hasCustomFinderIcon(at: bundle.bundleURL) else {
+            return nil
+        }
+        return NSWorkspace.shared.icon(forFile: bundle.bundlePath)
+    }
+
+    static func hasCustomFinderIcon(at bundleURL: URL) -> Bool {
+        let iconFile = bundleURL.appendingPathComponent("Icon\r")
+        var info = stat()
+        return lstat(iconFile.path, &info) == 0
+    }
+
+    static func applyWorkspaceBundleIcon(_ image: NSImage?, to bundleURL: URL) -> Bool {
+        guard isAppBundle(bundleURL) else { return true }
+        let applied = NSWorkspace.shared.setIcon(image, forFile: bundleURL.path, options: [])
+        if applied {
+            // Update outer .app bundle mtime (outside Contents/ code-seal) and re-register with LaunchServices
+            // so Dock/IconServices invalidate cached static bundle icons when Icon\r is written or removed.
+            try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: bundleURL.path)
+            NSWorkspace.shared.noteFileSystemChanged(bundleURL.path)
+            _ = LSRegisterURL(bundleURL as CFURL, true)
+        }
+        return applied
+    }
+
+    private static func postDockIconDidChangeNotification(_ choice: AppIconChoice, transientRestore: Bool) {
+        var userInfo: [AnyHashable: Any] = ["choice": choice.rawValue]
+        if transientRestore {
+            userInfo[dockTransientRestoreUserInfoKey] = true
+        }
+        DistributedNotificationCenter.default().postNotificationName(
+            dockIconDidChangeNotification,
+            object: appBundleIdentifier,
+            userInfo: userInfo,
+            deliverImmediately: true
+        )
+    }
+
+    private static func isAppBundle(_ url: URL) -> Bool {
+        url.isFileURL && url.pathExtension.lowercased() == "app"
+    }
+
+    private static func bundleFileIdentity(at url: URL) -> String? {
+        var info = stat()
+        guard lstat(url.path, &info) == 0 else { return nil }
+        return "\(info.st_dev):\(info.st_ino)"
+    }
+
     func previewImage(for choice: AppIconChoice) -> NSImage {
         if let cached = imageCache[choice] {
             return cached
         }
-        let image: NSImage
-        if let customImage = Self.bundledImage(for: choice, in: bundle) {
-            image = customImage
-        } else {
-            image = defaultIconProvider()
-        }
+        let image = Self.bundledPreviewImage(for: choice, in: bundle, fallback: defaultIconProvider)
         imageCache[choice] = image
         return image
     }
@@ -734,41 +846,12 @@ final class AppIconManager: ObservableObject {
         selectedChoice = choice
         currentIconImage = previewImage(for: choice)
         guard appliesToApplication else { return }
-        applyImage(applicationIconOverride(for: choice))
-    }
-
-    func select(_ choice: AppIconChoice) {
-        let previousChoice = selectedChoice
-        defaults.set(choice.rawValue, forKey: Self.defaultsKey)
-        selectedChoice = choice
-        currentIconImage = previewImage(for: choice)
-
-        if appliesToApplication {
-            applyImage(applicationIconOverride(for: choice))
-        }
-
-        if previousChoice != choice {
-            AppLogger.shared.logContext("切换应用图标", details: [
-                ("from", previousChoice.rawValue),
-                ("to", choice.rawValue)
-            ])
-        }
-    }
-
-    private func applicationIconOverride(for choice: AppIconChoice) -> NSImage? {
-        guard choice != .liquidGlass else { return nil }
-        if let cached = imageCache[choice] {
-            return cached
-        }
-        guard let image = Self.bundledImage(for: choice, in: bundle) else {
-            AppLogger.shared.log("应用图标资源缺失，回退为默认图标: \(choice.rawValue)", level: "WARN")
-            return nil
-        }
-        imageCache[choice] = image
-        return image
-    }
-}
-
+        let overrideImage = applicationIconOverride(for: choice)
+        // Must sync/clear `.app/Icon\r` before setting `applicationIconImage = nil`,
+        // otherwise AppKit reloads the stale custom `Icon\r` from disk onto the Dock tile.
+        syncPersistentBundleIcon(for: choice, overrideImage: overrideImage, force: false)
+        applyImage(overrideImage)
+        notifyD
 ```
 
 ### Core Architecture Module: `AppPorts/Utils/AppIdentityResolver.swift`
@@ -1227,11 +1310,11 @@ enum AppRunningState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #124** (2026-12-06): **[BUG] 迁移Xcode 时间过长，中途睡觉了回来显示输入密码，输入完后 没继续**
+  *Symptoms*: ### 问题描述 / Problem  <img width="667" height="525" alt="image" src="https://github.com/user-attachments/assets/80bcdfac-bf70-4afb-957a-a6ec5feae43d" /> 想要等5小时后 输入密码后继续 而不是 不继续，取消也卡住  ### 复现步骤（选填） / Steps to reproduce (optional)  App列表里搜Xcode 锁定迁移 等5小时出现 回来 看到80%进度 密码确认 输入密码 观察是否继续  ### 发生问题的操作 / Affected operation  应用迁出或迁回 / Move an app out or back  ### AppPorts 版本 / AppPorts version  2.5.0  ### Build 号（选填） / Build number (optional)  _No response_  ### macOS 版本 / macOS version  macOS 27  ### Mac 芯片 / Mac processor  None  ### 外置存储类型 / External storage type  None  ### 目标文件系统 / Destination filesystem  None  ### 卷加密状态 / Volume encryption  None  ### 环境补充（选填） / Environment details (optional)  _No response_  ### 截图（选填） / Screenshots (optional)  _No response_  ### 诊断日志包（强烈推荐） / Diagnostic logs (strongly recommended)  _No response_
+
 - **Issue #115** (2026-11-27): **[BUG] macOS 27.2.1 Temgram App数据 还原失败（仅迁移了数据）**
   *Symptoms*: ### 问题描述 / Problem  AppPorts 暂时无法访问这个位置，请在系统设置中检查访问权限，然后继续：/Users/xxxx/Library/Group Containers/6N38VWS5BX.ru.keepcoder.Telegram/appstore  <img width="478" height="464" alt="截屏2026-11-25 23 02 34" src="https://github.com/user-attachments/assets/a83de5d9-3b25-493b-a976-822018b6f58e" />  <img width="1207" height="794" alt="截屏2026-11-25 23 00 34" src="https://github.com/user-attachments/assets/9b334231-0494-4eaf-a73f-d2c5b2662ecb" />   ### 复现步骤（选填） / Steps to reproduce (optional)  _No response_  ### 发生问题的操作 / Affected operation  容器数据挂载迁移或还原 / Container mount migration or restore  ### AppPorts 版本 / AppPorts version  2.3.0  ### Build 号（选填） / Build number (optional)  2.3.1  ### macOS 版本 / macOS version  macOS 27  ### Mac 芯片 / Mac processor  Apple Silicon（M 系列 / M-series）  ### 外置存储类型 / External storage type  磁盘映像 / Disk image  ### 目标存储的文件系统 / Destination filesystem  APFS  ### 相关外置卷或数据卷是否加密 / External or data volume encryption  未加密 / Not encrypted  ### 环境补充（选填） / Additional environment details (optional)  macOS 27.2.1   ### 截图（选填） / Screenshots (optional)  _No response_  ### 诊断包或相关日志（选填） / Diagnostic package or relevant logs (optional)  [AppPorts-Diagnostic-20261125-225211.zip](https://github.com/user-attachments/files/35418261/AppPorts-Diagnostic-20261125-225211.zip)
-
-- **Issue #109** (2026-11-27): **[BUG] 软件迁移回本地报错，不适当的设备ioctl**
-  *Symptoms*: ### 问题描述 / Problem  软件迁移回本地时报错，显示：未能完成该操作。不适当的设备ioctl。  ### 复现步骤（选填） / Steps to reproduce (optional)  _No response_  ### 发生问题的操作 / Affected operation  应用迁出或迁回 / Move an app out or back  ### AppPorts 版本 / AppPorts version  其他版本或自行编译 / Other version or self-built  ### Build 号（选填） / Build number (optional)  2.1.0 (51)  ### macOS 版本 / macOS version  macOS 14  ### Mac 芯片 / Mac processor  Intel  ### 外置存储类型 / External storage type  外置 SSD / External SSD  ### 目标存储的文件系统 / Destination filesystem  None  ### 相关外置卷或数据卷是否加密 / External or data volume encryption  None  ### 环境补充（选填） / Additional environment details (optional)  _No response_  ### 截图（选填） / Screenshots (optional)  <img width="861" height="607" alt="截屏2026-11-12 22 03 31" src="https://github.com/user-attachments/assets/bcce3d43-156a-4a79-8861-041abf985044" />  ### 诊断包或相关日志（选填） / Diagnostic package or relevant logs (optional)  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1248,1134 +1331,433 @@ enum AppRunningState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6f80bab` (2026-12-04)
-**Commit Message**: fix(transfer): 修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）
+### Incident Patch 1: `46b81534` (2026-12-07)
+**Commit Message**: fix(docs): route /latest.json directly via edge-functions/latest.json.js
 
-- AppTransferTransaction：在入口交换和还原切换前恢复 .switching 阶段避免误报 failure_stage=verifying；补录入口基线时不倒退回 .scanning；分阶段展示等待授权与执行状态，并扩展受保护应用（App Store 与非当前用户属主）提权判定
-- AdministratorAuthorization & PrivilegedAppTransfer/PrivilegedDataCleanup：改用独立 /usr/bin/osascript 子进程替代后台 NSAppleScript，通过 authorized/cancelled 标记支持 180 秒密码等待超时、大应用放行与随时取消，并补齐脱敏诊断日志与 Dock 轻提醒
-- AppMigrationService & AppMigrationTaskRecoveryView & ContentView：前台「重试处理」允许弹窗授权（后台维护保持静默）；迁移前预检「App 管理」权限并合并提示，异常弹窗与权限失败文案提供直达设置引导，修正受保护应用过时提示
-- Localization & Tests & Notes：补齐 22 语言翻译、新增 AdministratorAuthorizationTests 与 AppTransferTransactionTests 回归用例、同步决策笔记并将 Build 号更新至 122
-
-**File**: `.agents/notes/implemented/bug-fix/2026-10-20-root应用迁移授权.md` (modified, +3/-1)
+**File**: `.agents/notes/implemented/feature/2026-12-08-latest-json-umami-launch-stats.md` (modified, +4/-4)
 ```diff
-@@ -14,7 +14,9 @@ Xcode 的根目录属于 root、模式为 0755。用户能在 `/Applications` 
+@@ -8,14 +8,14 @@ AppPorts 客户端在每次启动时都会静默请求 `https://docs-appports.sh
  
- 密码输入可能很久。交换前辅助进程重新验证源应用、外置候选和入口的原基线、原有有效签名、卷及父目录身份，以及运行状态；对象改变就退出。应用复制 profile 不逐文件哈希，因此授权请求另外使用 SignatureSnapshot 的完整内容指纹绑定密码输入前后的源、候选和入口，避免同长度修改穿过授权边界。清理同样绑定授权前后的保留副本指纹，只接受已提交、签名关联已完成且 deletionStarted 已保存的原件，核对活动外置副本、本地入口、暂存目录、清理身份及原基线，复用 TreeCopySession 的无跟随、可续删清理。权限失败不会降级为无校验 rm；取消授权保留两边副本。
+ ## Decision
  
--`retryTransfer` 是后台维护路径，不弹授权框。用户主动重试迁移会通过 start/resume 再次获得授权机会；交换完成但清理待授权的事务仍保留原记录和基线。恢复格式与原件位置不变。
-+`retryTransfer` 默认作为后台维护路径，不弹授权框；前台异常恢复弹窗（`AppMigrationTaskRecoveryView`）显式传入 `allowsAdministratorPrompt: true` 以允许用户主动重试时重新获得授权机会，同时用户直接再次发起迁移也会通过 start/resume 获得授权机会；交换完成但清理待授权的事务仍保留原记录和基线。恢复格式与原件位置不变。
-+
-+> 后续演进：关于管理员授权执行器改为独立可取消 `/usr/bin/osascript` 子进程（两阶段超时与标记文件协作）、提权判定扩展至 App Store 与非当前用户属主应用、以及「App 管理」权限前置引导，见[管理员授权可取消、分阶段超时与受保护应用重试](../../implemented/bug-fix/2026-12-04-管理员授权可取消与受保护应用重试.md)。
+-在 `User_docs` 的 EdgeOne Pages 部署层增加边缘函数 `User_docs/edge-functions/api/latest.js` 与 `User_docs/edgeone.json` 路由重写，将 `/latest.json` 透明重写至 `/api/latest`，在不改动 AppPorts 客户端的前提下完成匿名汇总统计，并将事件异步上报至维护者自托管的 Umami 实例（NAS Docker 经既有 frp + 1Panel HTTPS 反代暴露 `/api/send`）。
++在 `User_docs` 的 EdgeOne Pages 部署层增加边缘函数 `User_docs/edge-functions/latest.json.js`，直接按文件路由接管 `/latest.json`，在不改动 AppPorts 客户端的前提下完成匿名汇总统计，并将事件异步上报至维护者自托管的 Umami 实例（NAS Docker 经既有 frp + 1Panel HTTPS 反代暴露 `/api/send`）。
  
- ## Related decisions
+ 历史审计中，[三语文档站替代旧站](../architecture/2026-10-15-three-language-docs-replacement.md)确立了 `docs/public/latest.json` 根路径静态输出的契约，本次保留 `out/latest.json` 原样输出以确保纯静态托管和 `docs:check` 不受影响；[恢复文档站 Umami 页面统计](../bug-fix/2026-11-20-restore-docs-umami.md)覆盖的是文档站浏览器页面 PV（上报至 Umami Cloud），本次启动统计独立上报至自托管 Umami，避免两类指标混淆。其余活跃笔记未涉及 `/latest.json` 统计架构，无过时或需归档提案。
  
-```
-
-**File**: `.agents/notes/implemented/bug-fix/2026-12-04-管理员授权可取消与受保护应用重试.md` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+# Agent Note: 管理员授权可取消、分阶段超时与受保护应用重试
-+
-+Status: implemented
-+
-+## Problem
-+
-+排查 GitHub Issue #123（v2.5.0 build 115 在 macOS 27.2 上迁移 Mac App Store 版 `NeteaseMusic.app`）暴露出四处叠加缺陷：
-+
-+1. `AppTransferTransaction.continueTransfer` 在 88% `.switching` 阶段内先执行 `verifySource`（把进度改写为 `.verifying`），随后调用 `hooks.exchange(source, portal)` 前未切回 `.switching`，导致 `renameatx_np` 返回 `EACCES (13)` 时日志误记为 `failure_stage: verifying`。
-+2. 触发管理员授权前，`captureBaseline(portal)` 对目录型 `.stubPortal` 调用 `TreeCopySession.snapshot`，把界面倒退回「扫描 · 正在记录文件结构和属性」（进度停在 88%），后续 `authorize(...)` 全程未更新进度，造成“卡在扫描”的假象。
-+3. `AdministratorAuthorization` 在 Swift Concurrency 后台线程持全局 `NSLock` 同步执行 `NSAppleScript.executeAppleEvent`，既不线程安全，也没有超时与取消机制；一旦授权弹窗被遮挡或挂起，用户点取消后永久滞留在「正在取消，等待安全收尾」，并阻塞后续提权操作。
-+4. 两处提权死角：`AppMigrationTaskRecoveryView` 前台「重试处理」按钮直接调用按后台路径设计的 `retryTransfer`（固定 `allowsAdministratorPrompt: false`），导致前台重试必然跳过提权直接报 `EACCES`；且 `mayAuthorize` 仅接受根目录 `st_uid == 0`，遗漏非 `root` 属主的 App Store 应用或内部子项属主非当前用户的场景。此外，迁移前未预检已明确拒绝的「App 管理」权限，受保护应用弹窗仍残留过时的“垃圾桶声音”文案。
-+
-+## Decision
-+
-+1. **阶段与进度语义单调准确**：
-+   - `AppTransferTransaction` 在 `verifySource` / `verifyExistingDestination` 之后、真正执行 `exchange` / `moveExclusively` 之前统一恢复 `.switching` 阶段。
-+   - `captureBaseline(portal, reportsProgress: false)` 在 `DataTransferSession.$progress.withValue(nil)` 下采集入口基线，不再把进度回退到 `.scanning`。
-+   - `authorize` 进入前将进度切换为明确标题与说明（`.exchange` 保持 `.switching`，`.remove` 保持 `.cleaning`），区分「正在等待管理员授权」与「正在执行管理员操作」两段提示。
-+
-+2. **独立 `/usr/bin/osascript` 子进程 + 两阶段超时 + 标记文件取消协作**：
-+   - `AdministratorAuthorization` 改用非阻塞管道轮询的独立 `/usr/bin/osascript` 子进程（参数继续通过 `argv` 传递，不做脚本字符串拼接），移除跨等待区间的全局 `NSLock`，并在应用非活跃时通过 `NSApp.requestUserAttention(.informationalRequest)` 轻提醒而不抢占焦点。
-+   - 沿用 `PrivilegedAppTransfer.authorize` 既有的 `0700` 单次临时目录：特权子进程（含 `PrivilegedAppTransfer` 与 `PrivilegedDataCleanup`）通过请求校验后以 `O_CREAT | O_EXCL | O_NOFOLLOW` 写入同目录 `authorized` 标记；收到该标记前应用 180 秒密码等待超时，收到后触发 `onAuthorized` 回调并解除短超时限制，避免 Xcode 等大型应用在完整指纹/签名核验期间被误杀。
-+   - 输密码前取消立即终止 `osascript`；输密码后取消写入同目录 `cancelled` 标记，特权子进程通过 `MigrationExecution.externalCancellationCheck` 在 `SignatureSnapshot.fingerprint`、`TreeCopySession` 与交换前检查点安全中止，并保留 3 秒宽限期；若子进程在取消前已完成原子交换并返回 `status == 0`，仍按成功提交处理，不丢弃已切换状态。
-+   - 保留 `osascript` 的 `(-128)` / `user canceled` 映射到 `administratorPromptCancelled` → `CancellationError`，并在关键节点记录脱敏诊断日志（触发原因、`AppManagementPermission.state()`、是否已获授权启动、超时/退出码）。
-+
-+3. **前台重试许可、受保护对象判定与「App 管理」权限引导**：
-+   - `AppMigrationService.retryTransfer` 增加默认参数 `allowsAdministratorPrompt: Bool = false`，保持 `OperationMaintenance` 后台维护静默；`AppMigrationTaskRecoveryView` 前台「重试处理」显式传 `allowsAdministratorPrompt: true`。
-+   - `AppTransferTransaction.authorizationReason` 在保持前台许可与实际 `EACCES`/`EPERM` 前提下，除 `st_uid == 0` 外补充识别非当前用户属主（含报错子路径）与 App Store 应用包（`Contents/_MASReceipt`、`WrappedBundle`、`Wrapper/*.app` 及其套件目录）。
-+   - 迁移前若 `AppManagementPermission.state() == .denied`，合并展示「App 管理」权限引导（提供「前往『App 管理』设置」与「仍然继续」，不连弹双窗）；同时更新受保护应用提示文案并同步测试。在异常恢复弹窗和特权失败文案中，若判定为权限拒绝且未获「App 管理」授权，提供直达设置入口。
-+
-+## Existing-note audit
-+
-+- [root 所有的应用只授权位置交换和已验证旧副本清理](../../implemented/bug-fix/2026-10-20-root应用迁移授权.md)：部分重叠并演进；已原地同步 `retryTransfer` 前台许可说明并互链，保留其原有一次性特权边界、无跟随句柄交换与指纹绑定决策。
-+- [旧数据副本按需授权清理并显示当前数据位置](../../implemented/bug-fix/2026-10-28-data-cleanup-administrator-authorization.md)：部分重叠；`PrivilegedDataCleanup` 复用 `PrivilegedAppTransfer.runValidated` 与 `AdministratorAuthorization`，自动获得可取消与分阶段超时能力，不改变其清理校验与账本契约。
-+- 未发现同范围的 `proposed` 或 `rejected` 笔记。
-+
-+## Alternatives considered
-+
-+- **将 `NSAppleScript` 切回主线程同步执行**：可避开非主线程 `NSAppleScript` 线程安全隐患，但同步调用 `executeAppleEvent` 会直接冻结整个 AppPorts 窗口（进度与取消按钮全部失效），且仍无超时与取消能力，不采用。
-+- **把 `exchange` 与 `remove` 合并进同一次管理员进程或常驻特权服务以减少密码次数**：虽然可避免受保护应用在交换和清理两步分别输入密码，但两步之间必须先由普通进程持久化提交记录、迁移签名事实并更新 Dock，合并或常驻特权服务会扩大权限面并打破既有安全隔离，不采用。
-+- **对 `osascript` 全程使用固定 180 秒总超时**：实现更简单，但密码输入后特权子进程需对源/目标完整重算指纹与签名，Xcode 等大型应用可能合法运行超过 3 分钟，固定总超时会误杀正常切换，因此改用 `authorized` 标记解绑密码等待超时。
-+
-+## Consequences
-+
-+- **收益**：彻底消除后台 `NSAppleScript` 挂起与「正在取消，等待安全收尾」无限卡死；大应用授权核验不被误杀；进度阶段与失败日志准确反映真实环节；前台「重试处理」与非 `root` 的 App Store 应用可正常走提权流程；缺少「App 管理」权限时事前与事后均有直达设置引导。
-+- **代价与边界**：放弃 `NSAppleScript` 实例级 120 秒会话复用后，受保护应用在“切换入口”和“清理旧副本”两步均需提权时，系统可能分别弹出一次密码框；若父进程本身无「App 管理」权限且系统连同特权子进程一并拦截，仍需用户在系统设置开启权限后点重试继续，AppPorts 不绕过 TCC。
-+
-+## Testing
-+
-+- 专项自动化测试（`xcodebuild test -configuration Debug`，`/tmp/AppPortsFix123-tests.log`）：
-+  - `AdministratorAuthorizationTests`：8/8 通过（密码等待超时终止、收到 `authorized` 标记解除短超时、授权前取消即时中断、授权后写 `cancelled` 标记中止子进程、`(-128)` 映射、并发不死锁、权限失败附加「App 管理」提示、`externalCancellationCheck` 检查点）。
-+  - `AppTransferTransactionTests`：95/95 通过（含新增 4 项：交换失败报 `.switching` 非 `.verifying`、目录 portal 提权期间不倒退回 `.scanning`、前台 `retryTransfer(allowsAdministratorPrompt: true)` 允许提权而后台默认静默、非 `root` 的 App Store/iOS 应用允许提权）。
-+  - `AppMigrationServiceTests`：62/62 通过。
-+  - `LocalizationAuditTests`：29/29 通过（全部 22 语言、盲文、繁中简体漏字、占位符、无过期键审计均通过）。
-+  - `PrivilegedDataCleanupTests` 与 `MigrationTaskCenterTests`：2 个套件共 21/21 通过。
-+- Release 清洁构建（`xcodebuil
-```
-
-**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
-```diff
-@@ -392,7 +392,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
- 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
-@@ -429,7 +429,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
- 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
-```
-
-**File**: `AppPorts/ContentView.swift` (modified, +52/-20)
-```diff
-@@ -2508,12 +2508,13 @@ struct ContentView: View {
-         
-         guard !validApps.isEmpty else { return }
+ ## Contract and runtime invariants
  
--        // 受保护应用（App Store / root 拥有）预警：自动迁移可能因权限被拒，先提示用户
-+        // 迁移前统一检查「App 管理」权限与受保护应用（App Store / root 拥有），合并为单个提示避免连弹。
-+        let needsAppManagement = AppManagementPermission.state() == .denied
-         let protectedApps = validApps.filter { protectedMigrationReason(for: $0) != nil }
--        if !protectedApps.isEmpty {
-+        if needsAppManagement || !protectedApps.isEmpty {
-             pendingProtectedApps = protectedApps
-             pendingMigrationAfterWarning = validApps
--            protectedAppsRequest = makeProtectedAppsRequest()
-+            protectedAppsRequest = makeProtectedAppsRequest(needsAppManagement: needsAppManagement)
-             return
-         }
- 
-@@ -2619,28 +2620,59 @@ struct ContentView: View {
-         )
-     }
- 
--    /// 组装「受保护应用」迁移预警的内容快照。
--    private func makeProtectedAppsRequest() -> WarningSheetRequest {
-+    /// 组装迁移前「App 管理」权限或「受保护应用」预警的内容快照。
-+    private func makeProtectedAppsRequest(needsAppManagement: Bool) -> WarningSheetRequest {
-         let names = pendingProtectedApps.map { $0.displayName }.localizedListJoined
-+        let clearPending: () -> Void = {
-+            pendingProtectedApps = []
-+            pendingMigrationAfterWarning = []
-+        }
-+        let continueMigration: () -> Void = {
-+            let apps = pendingMigrationAfterWarning
-+            clearPending()
-+            if let dest = externalDriveURL {
-+                DispatchQueue.main.async {
-+                    proceedWithMigration(validApps: apps, dest: dest)
-+                }
-+            }
-+        }
-+        let openAppManagementSettings: () -> Void = {
-+            clearPending()
-+            FullDiskAccessGuide.shared.openSettings(for: .appManagement, dismiss: {
-+                protectedAppsRequest = nil
-+            })
-+        }
-+
-+        if needsAppManagement {
-+            let intro: String
-+            if pendingProtectedApps.isEmpty {
-+                intro = "AppPorts 尚未获得系统的「App 管理」权限。继续迁移可能在切换本地入口或清理旧副本时被系统拒绝。\n\n建议先前往系统设置开启权限，再开始迁移。".localized
-+            } else {
-+                intro = String(
-+                    format: "以下应用来自 App Store 或归属系统（root），受 macOS 保护：\n\n%@\n\n当前 AppPorts 尚未获得「App 管理」权限。建议先开启该权限，否则可能在切换本地入口时被系统拒绝；切换入口和清理旧副本时，系统也可能请求输入管理员密码。".localized,
-+                    names
-+                )
-+            }
-+            return WarningSheetRequest(
-+                title: pendingProtectedApps.isEmpty ? "需要「App 管理」权限".localized : "受保护的应用".localized,
-+                icon: "app.badge.checkmark",
-+                tint: .orange,
-+                intro: intro,
-+                onCancel: clearPending,
-+                actions: [
-+                    WarningAction("仍然继续".localized, style: .normal, handler: continueMigration),
-+                    WarningAction("前往「App 管理」设置".localized, style: .preferred, isDefault: true, handler: openAppManagementSettings)
-+                ]
-+            )
-+        }
-+
-         return WarningSheetRequest(
-             title: "受保护的应用".localized,
-             tint: .orange,
--            intro: String(format: "以下应用来自 App Store 或归属系统（root），受 macOS 保护：\n\n%@\n\n迁移时 AppPorts 会先把应用完整复制到外部存储，再删除本地副本。\n\n删除本地副本时系统会要求输入管理员密码，你也会听到垃圾桶的声音 —— 这都是正常的，点允许即可，AppPorts 会自动完成后续步骤。".localized, names),
--            onCancel: {
--                pendingProtectedApps = []
--                pendingMigrationAfterWarning = []
--            },
-+            intro: String(format: "以下应用来自 App Store 或归属系统（root），受 macOS 保护：\n\n%@\n\n迁移时 AppPorts 会先将应用完整复制到外部存储并核验签名，再切换本地入口并清理旧副本。\n\n切换本地入口和清理旧副本时，系统可能会请求输入管理员密码，确认后 AppPorts 会自动完成后续步骤。".localized, names),
-+            onCancel: clearPending,
-             actions: [
--                WarningAction("继续迁移".localized, style: .preferred) {
--                    let apps = pendingMigrationAfterWarning
--                    pendingProtectedApps = []
--                    pendingMigrationAfterWarning = []
--                    if let dest = externalDriveURL {
--                        DispatchQueue.main.async {
--                            proceedWithMigration(validApps: apps, dest: dest)
--                        }
--                    }
--                }
-+                WarningAction("继续迁移".localized, style: .preferred, handler: continueMigration)
-             ]
-         )
-     }
-```
-
-**File**: `AppPorts/Models/MigrationTaskControl.swift` (modified, +4/-0)
-```diff
-@@ -113,9 +113,13 @@ enum MigrationExecution {
-     /// Managed jobs have already claimed all overlapping paths. Their leases
-     /// share one process lock, still excluding agents and older app instances.
-     @TaskLocal static var managed = false
-+    /// Allows a one-shot privileged child process to observe parent cancellation
-+    /// through an owner-verified marker file inside its request directory.
-+    @TaskLocal static var externalCancellationCheck: (@Sendable () -> Bool)?
- 
-     static func checkpoint() throws {
-         try Task.checkCancellation()
-+        if externalCancellationCheck?() == true { throw CancellationError() }
-         try control?.checkpoint()
-     }
- }
-```
-
-**File**: `AppPorts/Services/AdministratorAuthorization.swift` (modified, +215/-56)
-```diff
-@@ -1,74 +1,233 @@
--import Carbon
-+import AppKit
-+import Darwin
- import Foundation
- 
--/// Retain the same script identity across an application's exchange and cleanup
--/// commands so macOS can reuse its administrator authorization. No credentials
--/// are stored by AppPorts; the system still decides whether to prompt again.
-+/// Runs a one-shot administrator command via an independent `/usr/bin/osascript`
-+/// subprocess so authorization prompts stay off non-thread-safe `NSAppleScript`,
-+/// honor task cancellation, and enforce a password-wait timeout that lifts once
-+/// a privileged child reports it has started work.
- final class AdministratorAuthorization: @unchecked Sendable {
-     static let shared = AdministratorAuthorization()
- 
--    private let lock = NSLock()
--    private var script: NSAppleScript?
--    private var expiresAt: TimeInterval = 0
--    private let reuseInterval: TimeInterval = 120
-+    static let defaultPasswordWaitTimeout: TimeInterval = 180
-+    static let defaultPostAuthorizationCancelGrace: TimeInterval = 3
- 
--    func run(command: String) throws -> ShellCommandResult {
--        lock.lock()
--        defer { lock.unlock() }
--        try Task.checkCancellation()
-+    struct Options: Sendable {
-+        /// Maximum time to wait before authorization succeeds (or for the full
-+        /// command when `readyMarkerURL` is nil).
-+        var passwordWaitTimeout: TimeInterval = AdministratorAuthorization.defaultPasswordWaitTimeout
-+        /// Grace window for an already-authorized child to observe `cancelMarkerURL`
-+        /// and exit cleanly before terminating `osascript`.
-+        var postAuthorizationCancelGrace: TimeInterval = AdministratorAuthorization.defaultPostAuthorizationCancelGrace
-+        /// When created by the privileged child, lifts `passwordWaitTimeout` so
-+        /// large-application verification is never killed mid-flight.
-+        var readyMarkerURL: URL? = nil
-+        /// Created by the parent if cancellation occurs after authorization starts.
-+        var cancelMarkerURL: URL? = nil
-+        /// Called at most once when `readyMarkerURL` appears.
-+        var onAuthorized: (@Sendable () -> Void)? = nil
-+        /// Requests a non-intrusive Dock bounce when the app is inactive.
-+        var requestsUserAttention: Bool = true
-+    }
-+
-+    typealias Launcher = @Sendable (_ command: String) -> (executable: String, arguments: [String])
-+    typealias AttentionRequester = @Sendable () -> Void
- 
--        let now = ProcessInfo.processInfo.systemUptime
--        if now >= expiresAt {
--            script = nil
-+    private let launcher: Launcher
-+    private let requestAttention: AttentionRequester
-+
-+    init(
-+        launcher: @escaping Launcher = { AdministratorAuthorization.defaultLauncher(command: $0) },
-+        requestAttention: @escaping AttentionRequester = { AdministratorAuthorization.defaultRequestAttention() }
-+    ) {
-+        self.launcher = launcher
-+        self.requestAttention = requestAttention
-+    }
-+
-+    static func defaultLauncher(command: String) -> (executable: String, arguments: [String]) {
-+        (
-+            executable: "/usr/bin/osascript",
-+            arguments: [
-+                "-e", "on run argv",
-+                "-e", "do shell script (item 1 of argv) with administrator privileges",
-+                "-e", "end run",
-+                "--", command
-+            ]
-+        )
-+    }
-+
-+    static func defaultRequestAttention() {
-+        DispatchQueue.main.async {
-+            guard let app = NSApp, !app.isActive else { return }
-+            _ = app.requestUserAttention(.informationalRequest)
-+        }
-+    }
-+
-+    func run(command: String, options: Options = Options()) throws -> ShellCommandResult {
-+        try checkCancellation()
-+        if options.requestsUserAttention {
-+            requestAttention()
-         }
--        var errorInfo: NSDictionary?
--        if script == nil {
--            let candidate = NSAppleScript(source: """
--                on runAuthorizedCommand(commandText)
--                    do shell script commandText with administrator privileges
--                end runAuthorizedCommand
--                """)
--            guard let candidate, candidate.compileAndReturnError(&errorInfo) else {
--                return try failure(errorInfo, command: command)
-+
-+        let launch = launcher(command)
-+        let process = Process()
-+        process.executableURL = URL(fileURLWithPath: launch.executable)
-+        process.arguments = launch.arguments
-+        process.standardInput = FileHandle.nullDevice
-+
-+        let output = Pipe(), error = Pipe()
-+        process.standardOutput = output
-+        process.standardError = error
-+        let handles = [output.fileHandleForReading, error.fileHandleForReading]
-+        defer { handles.forEach { try? $0.close() } }
-+        let fds = handles.map(\.fileDescriptor)
-+        for fd in fds {
-+            let flags = fcntl(fd, F_GETFL)
-+            guard flags >= 0, fcntl(f
-```
-
-**File**: `AppPorts/Services/AppMigrationService.swift` (modified, +9/-4)
-```diff
-@@ -598,7 +598,9 @@ struct AppMigrationService {
-     }
- 
-     @discardableResult
--    func retryTransfer(operationID: UUID, progressHandler: FileCopier.ProgressHandler? = nil) async throws -> AppTransferResult {
-+    func retryTransfer(operationID: UUID,
-+                       allowsAdministratorPrompt: Bool = false,
-+                       progressHandler: FileCopier.ProgressHandler? = nil) async throws -> AppTransferResult {
-         try await Self.mutationCoordinator.begin()
-         defer { Self.mutationCoordinator.end() }
-         let operationLock = makeOperationLock()
-@@ -617,7 +619,9 @@ struct AppMigrationService {
-         guard !ejection.blocks(volumeUUIDs: [record.sourceIdentity.volumeUUID,
-             record.sourceParentIdentity.volumeUUID, record.destinationParentIdentity.volumeUUID],
-             paths: [record.sourcePath, record.destinationPath, record.stagePath]) else { throw DiskEjectionError.paused }
--        return try await transferTransaction(retrying: true).resume(operationID, progress: progressHandler)
-+        return try await transferTransaction(retrying: true,
-+                                             allowsAdministratorPrompt: allowsAdministratorPrompt)
-+            .resume(operationID, progress: progressHandler)
-     }
- 
-     /// User-requested recovery bypasses content verification, never the operation locks.
-@@ -776,7 +780,7 @@ struct AppMigrationService {
-         return notes
-     }
- 
--    private func transferTransaction(retrying: Bool = false) -> AppTransferTransaction {
-+    private func transferTransaction(retrying: Bool = false, allowsAdministratorPrompt: Bool? = nil) -> AppTransferTransaction {
-         AppTransferTransaction(store: transferStore, fileManager: fileManager, facts: signatureFactStore,
-             buildPortal: { record, localURL in
-                 let external = URL(fileURLWithPath: record.destinationPath)
-@@ -795,7 +799,8 @@ struct AppMigrationService {
-             prepareUpdaterCaches: { source, isFolder in
-                 try self.unlockUpdaterCaches(at: source, isFolder: isFolder)
-             },
--            homebrew: homebrewRouting, runningApplications: runningApplications, hooks: transferHooks, allowsAdministratorPrompt: !retrying)
-+            homebrew: homebrewRouting, runningApplications: runningApplications, hooks: transferHooks,
-+            allowsAdministratorPrompt: allowsAdministratorPrompt ?? !retrying)
-     }
- 
-     private func sameApplicationContainer(_ source: URL, _ destination: URL, folder: Bool) -> Bool {
-```
-
-**File**: `AppPorts/Services/AppTransferTransaction.swift` (modified, +88/-21)
-```diff
-@@ -452,11 +452,10 @@ final class AppTransferTransaction {
-         // performs the same final source/process checks immediately afterwards.
-         try verifySource(journal.record)
-         try requireNotRunning(source: source, applicationPaths: journal.record.applicationPaths)
--        DataTransferSession.progress?.begin(.switching,
--            detail: journal.record.direction == .migrate
--                ? "应用文件已检查，正在将本地入口连接到外置盘上的应用，并保存记录。".localized
--                : "应用文件已检查，正在将应用放回本地并更新入口及记录。".localized,
--            title: "正在切换应用位置".localized)
-+        let switchDetail = journal.record.direction == .migrate
-+            ? "应用文件已检查，正在将本地入口连接到外置盘上的应用，并保存记录。".localized
-+            : "应用文件已检查，正在将应用放回本地并更新入口及记录。".localized
-+        DataTransferSession.progress?.begin(.switching, detail: switchDetail, title: "正在切换应用位置".localized)
-         journal.record.phase = .switching
-         journal.record.switchIntentRecorded = true
-         try journal.save()
-@@ -474,18 +473,20 @@ final class AppTransferTransaction {
-                 throw Self.failure("暂存入口已改变，未切换应用。".localized, at: portal)
-             }
-             try store.recheckWriterAdmission()
-+            DataTransferSession.progress?.begin(.switching, detail: switchDetail, title: "正在切换应用位置".localized)
-             do { try hooks.exchange(source, portal) }
-             catch {
--                guard mayAuthorize(error, at: source) else { throw error }
-+                guard let reason = authorizationReason(for: error, at: source) else { throw error }
-                 try authorize(.init(action: .exchange, record: journal.record,
-                     sourceBaseline: store.baseline("source", operationID: journal.record.operationID),
-                     candidateBaseline: store.baseline("candidate", operationID: journal.record.operationID),
--                    portalBaseline: captureBaseline(portal)))
-+                    portalBaseline: captureBaseline(portal, reportsProgress: false)), reason: reason)
-             }
-         } else {
-             let destination = URL(fileURLWithPath: journal.record.destinationPath)
-             try verifyExistingDestination(journal.record)
-             try store.recheckWriterAdmission()
-+            DataTransferSession.progress?.begin(.switching, detail: switchDetail, title: "正在切换应用位置".localized)
-             if journal.record.existingDestinationIdentity != nil { try Self.exchange(destination, journal.record.candidateURL) }
-             else { try Self.moveExclusively(journal.record.candidateURL, destination) }
-         }
-@@ -876,9 +877,9 @@ final class AppTransferTransaction {
-             catch {
-                 let retained = try TreeCopySession.retainedRemovalURL(at: url, removalID: item.id) ?? url
-                 guard item.role == .source, journal.record.direction == .migrate,
--                      mayAuthorize(error, at: retained) else { throw error }
-+                      let reason = authorizationReason(for: error, at: retained) else { throw error }
-                 try authorize(.init(action: .remove, record: journal.record, sourceBaseline: baseline,
--                                    cleanupItem: item))
-+                                    cleanupItem: item), reason: reason)
-             }
-         } else if !item.deletionStarted {
-             throw Self.failure("旧副本已不在记录位置，未将其视为已清理。".localized, at: url)
-@@ -1099,14 +1100,21 @@ final class AppTransferTransaction {
-         return value
-     }
- 
--    private func captureBaseline(_ url: URL) throws -> AppTransferBaseline {
-+    private func captureBaseline(_ url: URL, reportsProgress: Bool = true) throws -> AppTransferBaseline {
-         if try SignatureSnapshot.info(at: url).st_mode & S_IFMT == S_IFLNK {
-             return .init(tree: nil, linkTarget: try fileManager.destinationOfSymbolicLink(atPath: url.path), linkIdentity: try DataPathIdentity.capture(url))
-         }
--        return .init(tree: try TreeCopySession.snapshot(at: url, profile: Self.copyProfile,
--            scanTitle: "正在记录应用文件状态".localized,
--            scanDetail: "正在记录文件结构和属性，作为后续复核及安全清理的依据。".localized),
--                     linkTarget: nil, linkIdentity: nil,
-+        let snapshot: TreeCopySnapshot
-+        if reportsProgress {
-+            snapshot = try TreeCopySession.snapshot(at: url, profile: Self.copyProfile,
-+                scanTitle: "正在记录应用文件状态".localized,
-+                scanDetail: "正在记录文件结构和属性，作为后续复核及安全清理的依据。".localized)
-+        } else {
-+            snapshot = try DataTransferSession.$progress.withValue(nil) {
-+                try TreeCopySession.snapshot(at: url, profile: Self.copyProfile)
-+            }
-+        }
-+        return .init(tree: snapshot, linkTarget: nil, linkIdentity: nil,
-                      volumeUUID: try DataPathIdentity.capture(url).volumeUUID)
-     }
- 
-@@ -1278,20 +1286,79 @@ final class AppTransferTransaction {
-         }
-     }
- 
--    private func mayAuthorize(_ error: Error, at url: URL) -> Bool {
-+    static func isProtectedBundleFo
-```
-
----
-
-### Incident Patch 2: `851e4057` (2026-12-03)
-**Commit Message**: fix: 处理 PR review 反馈
-
-占用检查的失败路径一律改为阻断而不是放行：
-- detectWriterProcesses 复用 requireNoKnownWriters 的诊断校验，lsof 遍历
-  受阻时不再被当成「没有占用」。
-- 探测前先解析符号链接的真实目录，还原场景传入的本地链接路径不会再
-  漏掉外部数据目录里的写入者。
-- 结束进程与退出父应用后的复检都改用 do/catch，探测失败即停止。
-
-父进程处理：
-- addingParentInfo 改为一次 `ps -axo` 全表查询，父进程名取父进程自己的
-  命令而不是写入者的；launchd 不算父应用。
-- 退出父应用先按 PID 请求 NSRunningApplication 正常退出，只有非 GUI
-  进程才发信号，避免跳过未保存文档确认。
-- 复检只用 PID 差集判断「被重新启动」，有父进程不再是重启证据。
-
-占用窗口：
-- 请求串行排队，多选还原不会再互相覆盖 continuation 并让前一个目录挂起。
-- 标题栏关闭按钮接管为取消，等待中的目录操作不会永久悬停。
-- 界面日志改用 AppLogger，进入诊断包。
-
-其他：
-- 自定义目录刷新时保留卷行选中（外部列存的是 local.id）。
-- 等待解锁纳入 CustomDirStatus.mountStatuses，并提供解锁入口。
-- 卷仍挂载时禁用「移除记录」，避免留下无法收拾的挂载账本。
-- 工具目录不再沿用应用数据页选中的应用，避免抛 Failure.changed。
-- 应用数据的非容器挂载（Application Support 等）也进入路径索引，
-  获得挂载状态与离线保护。
-- 决策记录补 Status 头与 Agent Note 标题，过格式校验。
-
-**File**: `.agents/notes/implemented/feature/2026-12-03-卷挂载目录还原.md` (modified, +3/-1)
-```diff
-@@ -1,4 +1,6 @@
--# 卷挂载的自定义目录支持还原
-+# Agent Note: 卷挂载的自定义目录支持还原
-+
-+Status: implemented
- 
- ## Problem
- 
-```
-
-**File**: `.agents/notes/implemented/feature/2026-12-03-迁移前进程占用拦截.md` (modified, +2/-0)
-```diff
-@@ -1,5 +1,7 @@
- # Agent Note: 迁移前的进程占用拦截
- 
-+Status: implemented
-+
- ## Problem
- 
- 迁移要求源目录在复制期间不被写入，否则搬过去的数据可能不完整、切换后应用读到的是残缺副本。项目里本来就有检测能力（`DataOperationSafety.requireNoKnownWriters`，走 `lsof`），但它只做了一件事：发现占用者就 `throw Failure.writers`，界面上显示一行文字让用户「退出后重试」。
-```
-
-**File**: `AppPorts/Localizable.xcstrings` (modified, +137/-0)
-```diff
-@@ -197696,6 +197696,143 @@
-           }
-         }
-       }
-+    },
-+    "解锁卷" : {
-+      "extractionState" : "manual",
-+      "localizations" : {
-+        "ar" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "فتح الحجم"
-+          }
-+        },
-+        "br" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "⠥⠝⠇⠕⠉⠅ ⠧⠕⠇⠥⠍⠑"
-+          }
-+        },
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Volume entsperren"
-+          }
-+        },
-+        "en" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Unlock volume"
-+          }
-+        },
-+        "eo" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Malŝlosi volumon"
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Desbloquear volumen"
-+          }
-+        },
-+        "fr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Déverrouiller le volume"
-+          }
-+        },
-+        "hi" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "वॉल्यूम अनलॉक करें"
-+          }
-+        },
-+        "id" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Buka kunci volume"
-+          }
-+        },
-+        "it" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Sblocca volume"
-+          }
-+        },
-+        "ja" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "ボリュームのロックを解除"
-+          }
-+        },
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "볼륨 잠금 해제"
-+          }
-+        },
-+        "nl" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Volume ontgrendelen"
-+          }
-+        },
-+        "pl" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Odblokuj wolumin"
-+          }
-+        },
-+        "pt" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Desbloquear volume"
-+          }
-+        },
-+        "ru" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Разблокировать том"
-+          }
-+        },
-+        "th" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "ปลดล็อกโวลุ่ม"
-+          }
-+        },
-+        "tr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Birimi kilitten çıkar"
-+          }
-+        },
-+        "vi" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Mở khóa ổ"
-+          }
-+        },
-+        "zh-Hans" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "解锁卷"
-+          }
-+        },
-+        "zh-Hant" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "解鎖卷"
-+          }
-+        },
-+        "zh-martian" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "解锁卷"
-+          }
-+        }
-+      }
-     }
-   },
-   "version" : "1.1"
-```
-
-**File**: `AppPorts/Models/CustomDirModels.swift` (modified, +4/-1)
-```diff
-@@ -27,9 +27,12 @@ enum CustomDirStatus {
-     static let mounted = DataDirStatus.mounted
-     static let pendingMount = DataDirStatus.pendingMount
-     static let volumeMissing = DataDirStatus.volumeMissing
-+    /// 加密卷在线但未解锁。与 `isVolumeBacked` 使用的 `DataDirStatus.mountStatuses`
-+    /// 保持一致，否则这类条目会掉进本地列且没有任何解锁入口。
-+    static let waitingForUnlock = DataDirStatus.waitingForUnlock
- 
-     /// 由挂载账本管理的状态：本地项显示挂载/卸载，不再提供符号链接迁移。
--    static let mountStatuses: Set<String> = [mounted, pendingMount, volumeMissing]
-+    static let mountStatuses: Set<String> = [mounted, pendingMount, volumeMissing, waitingForUnlock]
- 
-     static func localized(_ status: String) -> String {
-         switch status {
-```
-
-**File**: `AppPorts/Services/DataOperationSafety.swift` (modified, +48/-17)
-```diff
-@@ -171,25 +171,50 @@ struct DataOperationSafety: Sendable {
-             if errno == EACCES || errno == EPERM { throw Failure.accessDenied(url.path) }
-             throw Failure.inspection(url.path)
-         }
--        let directory = info.st_mode & S_IFMT == S_IFDIR
-+        // 软链本身不是目录，`+D` 不会跟进，外部真实数据目录里的写入者会被漏掉。
-+        // 还原场景传入的正是本地链接路径，所以这里解析一次真实目标再判断。
-+        // 链接目标不存在时保留原行为：只检查链接本身。
-+        var inspected = url
-+        var directory = info.st_mode & S_IFMT == S_IFDIR
-+        if info.st_mode & S_IFMT == S_IFLNK {
-+            var target = stat()
-+            if stat(url.path, &target) == 0 {
-+                inspected = URL(fileURLWithPath: url.path).resolvingSymlinksInPath()
-+                directory = target.st_mode & S_IFMT == S_IFDIR
-+            }
-+        }
-         let selection: [String]
-         let timeout: TimeInterval
-         if preferWholeVolumeInspection, directory,
--           let mountPoint = DiskUtility.mountedVolumePath(containing: url),
--           DiskUtility.pathsMatch(mountPoint, url.path) {
-+           let mountPoint = DiskUtility.mountedVolumePath(containing: inspected),
-+           DiskUtility.pathsMatch(mountPoint, inspected.path) {
-             selection = ["+f", "--", mountPoint]
-             timeout = 30
-         } else {
--            selection = directory ? ["+D", url.path] : ["--", url.path]
-+            selection = directory ? ["+D", inspected.path] : ["--", inspected.path]
-             timeout = directory ? 1800 : 30
-         }
-         let result = try await runner.run(executable: "/usr/sbin/lsof",
-             arguments: ["-nP", "-F", "pcfan"] + selection, timeout: timeout)
--        guard !result.timedOut else { throw Failure.inspectionTimedOut(url.path) }
--        guard [0, 1].contains(result.status) else { throw Failure.inspection(url.path) }
-+        // 与 `requireNoKnownWriters` 同一套判定：lsof 遍历受阻时也可能返回 0/1
-+        // 并把错误写进 stderr，只看退出码会把不完整的探测当成「没有占用」。
-+        let unexplained = Self.unexplainedLsofDiagnostics(in: result.stderrText, root: inspected,
-+                                                          excludingRootEntries: excludingRootEntries)
-+        let permissionLines = unexplained.filter {
-+            let lower = $0.lowercased()
-+            return lower.contains("permission denied") || lower.contains("operation not permitted")
-+        }
-+        if !permissionLines.isEmpty {
-+            let failingPath = permissionLines.compactMap(Self.lsofWarningTargetPath(in:)).first ?? inspected.path
-+            throw Failure.accessDenied(failingPath)
-+        }
-+        guard !result.timedOut else { throw Failure.inspectionTimedOut(inspected.path) }
-+        guard [0, 1].contains(result.status), unexplained.isEmpty else {
-+            throw Failure.inspection(inspected.path)
-+        }
-         let writers = Self.writerProcesses(in: result.stdoutText,
-                                           ownPID: ProcessInfo.processInfo.processIdentifier,
--                                          under: url.path)
-+                                          under: inspected.path)
-         return await Self.addingParentInfo(to: writers, runner: runner)
-     }
- 
-@@ -201,22 +226,28 @@ struct DataOperationSafety: Sendable {
-     static func addingParentInfo(to processes: [WriterProcess],
-                                  runner: any ShellCommandRunning = ProcessCommandRunner()) async -> [WriterProcess] {
-         guard !processes.isEmpty else { return processes }
--        let list = processes.map { String($0.pid) }.joined(separator: ",")
-+        // 一次取全表：既得到写入者的 ppid，也得到父进程自己的命令。
-+        // 分两次 `ps -p <pid>` 在高负载或并行测试下更容易失手，而且父进程的
-+        // 名字必须单独查——`ps -p <写入者>` 给出的是写入者自己的命令。
-         guard let result = try? await runner.run(executable: "/bin/ps",
--                                                 arguments: ["-o", "pid=,ppid=,comm=", "-p", list],
--                                                 timeout: 15) else { return processes }
--        var parents: [Int32: (Int32, String)] = [:]
-+                                                 arguments: ["-axo", "pid=,ppid=,comm="],
-+                                                 timeout: 20) else { return processes }
-+        var table: [Int32: (ppid: Int32, comm: String)] = [:]
-         for line in result.stdoutText.split(whereSeparator: \.isNewline) {
-             let parts = line.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: true)
--            guard parts.count == 3, let pid = Int32(parts[0]),
--                  let ppid = Int32(parts[1]) else { continue }
--            parents[pid] = (ppid, String(parts[2]))
-+            guard parts.count == 3, let pid = Int32(parts[0]), let ppid = Int32(parts[1]) else { continue }
-+            table[pid] = (ppid, String(parts[2]))
-         }
-+        guard !table.isEmpty else { return processes }
-         return processes.map { process in
--            guard let (ppid, command) = parents[process.pid] else { return process }
-+            guard let row = table[proce
-```
-
-**File**: `AppPorts/Utils/DataDirScanner.swift` (modified, +19/-10)
-```diff
-@@ -877,7 +877,9 @@ actor DataDirScanner {
-                     let baseCanonical = base.resolvingSymlinksInPath().path
-                     return url.path.hasPrefix(base.path + "/") || canonical.hasPrefix(baseCanonical + "/")
-                 }
--                guard insideContainerBase else { continue }
-+                // 路径索引与离线保护不区分目录类型：挂载账本按路径生效，
-+                // 应用数据页现在也能卷挂载 Application Support 这类非容器目录，
-+                // 跳过它们会让这些目录失去挂载状态与离线保护。
-                 mountRecordsByPath[url.path] = record
-                 mountRecordsByPath[canonical] = record
-                 if inspection.validationError == nil,
-@@ -890,7 +892,8 @@ actor DataDirScanner {
-                 }
-                 if let bundleID = record.bundleIdentifier, !bundleID.isEmpty {
-                     mountsByBundleID[bundleID, default: []].append(record)
--                } else {
-+                } else if insideContainerBase {
-+                    // 无归属信息的旧记录仍按容器路径匹配，非容器路径无从归属，跳过。
-                     legacyMounts.append(record)
-                 }
-             }
-@@ -1824,17 +1827,23 @@ actor DataDirScanner {
-             let containerBases = ["Library/Containers", "Library/Group Containers"].map {
-                 homeDir.appendingPathComponent($0).standardizedFileURL
-             }
--            guard containerBases.contains(where: { base in
-+            let insideContainerBase = containerBases.contains { base in
-                 let canonical = base.resolvingSymlinksInPath().path
-                 let source = url.resolvingSymlinksInPath().path
-                 return url.path.hasPrefix(base.path + "/") || source.hasPrefix(canonical + "/")
--            }) else { continue }
--            let root = homeDir.appendingPathComponent("Library/Containers/" + bundleID).standardizedFileURL.path
--            let canonicalRoot = URL(fileURLWithPath: root).resolvingSymlinksInPath().path
--            let legacyIdentityMatches = record.bundleIdentifier == nil
--                && (url.path == root || url.path.hasPrefix(root + "/")
--                    || path == canonicalRoot || path.hasPrefix(canonicalRoot + "/"))
--            guard record.bundleIdentifier == bundleID || legacyIdentityMatches else { continue }
-+            }
-+            if insideContainerBase {
-+                let root = homeDir.appendingPathComponent("Library/Containers/" + bundleID).standardizedFileURL.path
-+                let canonicalRoot = URL(fileURLWithPath: root).resolvingSymlinksInPath().path
-+                let legacyIdentityMatches = record.bundleIdentifier == nil
-+                    && (url.path == root || url.path.hasPrefix(root + "/")
-+                        || path == canonicalRoot || path.hasPrefix(canonicalRoot + "/"))
-+                guard record.bundleIdentifier == bundleID || legacyIdentityMatches else { continue }
-+            } else {
-+                // 非容器挂载（Application Support、Caches 等）按归属信息校验：
-+                // 没有归属信息的旧记录一律不归到具体应用，避免串目录。
-+                guard record.bundleIdentifier == bundleID else { continue }
-+            }
-             mountRecordsByPath[url.path] = record
-             mountRecordsByPath[path] = record
-             // Offline guards hide external data even when automatic mounting is not paused.
-```
-
-**File**: `AppPorts/Views/Components/CustomDirRowView.swift` (modified, +8/-2)
-```diff
-@@ -113,17 +113,23 @@ struct CustomDirRowView: View {
-                     Button("还原到本地".localized) { onRestore(entry) }
-                 }
-             } else if entry.kind == .local,
--                      [CustomDirStatus.pendingMount, CustomDirStatus.volumeMissing].contains(entry.status),
-+                      [CustomDirStatus.pendingMount, CustomDirStatus.volumeMissing,
-+                       CustomDirStatus.waitingForUnlock].contains(entry.status),
-                       let onMount {
-                 Divider()
--                Button("挂载卷".localized) { onMount(entry) }
-+                Button(entry.status == CustomDirStatus.waitingForUnlock ? "解锁卷".localized : "挂载卷".localized) {
-+                    onMount(entry)
-+                }
-             }
-             if showsDeleteLinkButton {
-                 Divider()
-                 Button("断开链接".localized) { onDeleteLink(entry) }
-             }
-             Divider()
-+            // 卷还挂着时移除记录会删掉配置却留下 ContainerMountRecord：
-+            // 行消失了，卸载/还原入口也跟着消失，只能从账本里手动收拾。
-             Button("移除记录".localized) { onRemove(entry.config) }
-+                .disabled(entry.status == CustomDirStatus.mounted)
-         }
-     }
- }
-```
-
-**File**: `AppPorts/Views/CustomDirsView.swift` (modified, +9/-2)
-```diff
-@@ -488,7 +488,12 @@ struct CustomDirsView: View {
-                 guard isVisible, refreshRequestID == requestID, configs == requestedConfigs else { return }
-                 pairs = result
-                 selectedLocalIDs.formIntersection(Set(result.map(\.local.id)))
--                selectedExternalIDs.formIntersection(Set(result.map(\.external.id)))
-+                // 外部列对卷挂载展示的是本地条目（存 local.id），链接行存 external.id，
-+                // 两个都要保留，否则每次刷新都会把卷行的选中清掉。
-+                selectedExternalIDs.formIntersection(
-+                    Set(result.map(\.external.id))
-+                        .union(result.filter { $0.config.isVolumeCarrier }.map(\.local.id))
-+                )
-                 isScanning = false
-             }
-         }
-@@ -784,7 +789,9 @@ struct CustomDirsView: View {
-                     showError = true
-                     return
-                 }
--                NSLog("[AppPorts][writers] submit path=%@ detected=%d", source.path, writers.count)
-+                AppLogger.shared.logContext("提交目录任务前的写入者检查", details: [
-+                    ("path", source.path), ("detected", String(writers.count))
-+                ])
-                 guard !writers.isEmpty else { continue }
-                 let allowed = await WriterInterventionPanel.shared.present(targetPath: source.path, processes: writers)
-                 guard allowed else {
-```
-
----
-
-### Incident Patch 3: `98881c74` (2026-12-04)
-**Commit Message**: fix(diagnostics): 补齐 plist 卷名、转义 JSON 路径、扩展路径字段与占位符续扫脱敏（Build 124）
-
-- 扩展 XML plist 脱敏规则：除 VolumeName 外，同步覆盖 diskutil info/apfs list 输出中的
-  IORegistryEntryName 与 Name 字段（保留系统固定卷名，AppPorts-* 走卷名脱敏，其余用户
-  外置盘卷名统一替换为 <redacted-volume>）。
-- 升级结构化字段识别：补齐 external_path、local_path、old_path、real_path、original_path、
-  retained_path、library_path、failing_path、recorded_application_path、current_directory、
-  volume_root、existing_destination、backup、mount、unclaimed_paths、item_name，并增加
-  *_path / *_paths / *_directory / *_dir / *_root 后缀自动识别，防止后续新增日志字段漏网。
-- 新增对日志内嵌 JSON 转义路径（\/Users\/... 与 \/Volumes\/...）的识别与保留转义脱敏。
-- 允许路径正则识别已知占位符（<redacted-user> / <redacted-volume> / <item_...> / <account_...>），
-  修复含占位符路径在 < 处截断导致后续子目录跳过脱敏的问题（继续避开 XML 结束标签）。
-- 优化 task_title 中 Group Containers: / Containers: 等分类前缀的拆段脱敏，消除误标
-  [special_chars] 并复用同路径段代号；移除 DiagnosticRedaction 中的无用可变变量警告。
-- 递增 Build 号至 124，补充回归单测并更新决策记录。
-
-**File**: `.agents/notes/implemented/architecture/2026-12-04-诊断包路径脱敏与本机代号反查.md` (modified, +4/-4)
-```diff
-@@ -20,7 +20,7 @@ Status: implemented
-   - 可选 `share_safe_full_paths`（由用户在 `DiagnosticExportDialog` 勾选“允许包含完整文件名与子目录路径”开启，仍隐藏用户名、外置盘名、`drive_name`、网络共享与主机名）。
- - **白名单保留范围**：保留系统与标准目录骨架（`/Applications`、`~/Documents`、`~/Library/Containers/.../Data/...`、`AppPorts` 固定目录、常见工具根目录）、`.app` 应用包名及其标准内部结构、容器 Bundle ID（如 `com.tencent.xinWeChat`、`com.tencent.qq`）、文件扩展名与系统特殊文件名（`.DS_Store`、`._*`、`.icloud` 等）。
- - **匿名化与一致性**：单次导出生成独立临时随机盐值（不落盘），社交账号目录映射为 `<account_xxxx>`，其余敏感路径段映射为 `<item_xxxx>`（保留安全扩展名，并在名称超 180 字节、NFD、控制字符、特殊符号或首尾空白时附加技术特征标签）；同一路径段在主日志、追踪日志、`recent-operations.json`、`recent-failures.json` 以及绝对路径、相对路径和裸文件名中保持 100% 一致，跨次导出不可关联。
--- **双层管线补齐漏网**：结合字段感知脱敏（路径类字段、`drive_name`、`task_title`、`issues`、自定义日志名）与全文扫描兜底（绝对路径、`file://` 百分号解码、`AppPorts-*` 自定义 APFS 卷名、`wxid_`、已知错误文案后相对路径、`*.local` 与本机主机名）。
-+- **双层管线补齐漏网**：结合字段感知脱敏（显式路径键 + `*_path`/`*_paths`/`*_directory`/`*_dir`/`*_root` 后缀自动识别、`drive_name`、`item_name`、`task_title`（保留 `Group Containers: ` 等分类前缀并复用同段代号）、`issues`、自定义日志名）与全文扫描兜底（绝对路径含已有占位符续扫、`file://` 百分号解码、内嵌 JSON 转义路径 `\/Users\/...`/`\/Volumes\/...`、`diskutil` XML 的 `VolumeName`/`IORegistryEntryName`/`Name`、`AppPorts-*` 自定义 APFS 卷名、`wxid_`、已知错误文案后相对路径、`*.local` 与本机主机名）。
- - `diagnostic-summary.json` / `diagnostic-summary.txt` 显式输出 `redaction_mode`、`full_file_names_included` 与 `export_id`。本地原始日志文件与界面报错提示保持明文不变。
- 
- ### 2. 单文件报错非隐私体检单（仅出错路径采集）
-@@ -54,9 +54,9 @@ Status: implemented
+-- **单一真源与无循环回源**：`User_docs/docs/public/latest.json` 仍是发版唯一真源。`User_docs/scripts/prepare-fumadocs.mjs` 在构建时同时输出 `public/latest.json` 与完全一致的 `public/latest-feed.json`。`edgeone.json` 仅将 `/latest.json` 重写至 `/api/latest`，边缘函数内部通过标准 Fetch 读取同源静态缓存资源 `/latest-feed.json`，避免重写死循环，也避免依赖特定打包器的 JSON 模块加载器或构建顺序。
+-- **防缓存旁路与零阻塞交付**：`/api/latest` 响应必须返回 `Cache-Control: no-store`，防止 CDN 边缘缓存直接命中并跳过边缘函数；内部静态文件 `/latest-feed.json` 仍可由边缘节点缓存，保证响应延迟维持在毫秒级。所有统计上报必须通过 `context.waitUntil` 异步执行，附带 4 秒超时并吞掉全部异常，确保 NAS 或隧道不可用时 `latest.json` 仍正常返回 HTTP 200（满足客户端 3 秒更新检查超时边界）。
++- **单一真源与无循环回源**：`User_docs/docs/public/latest.json` 仍是发版唯一真源。`User_docs/scripts/prepare-fumadocs.mjs` 在构建时同时输出 `public/latest.json` 与完全一致的 `public/latest-feed.json`。边缘函数位于 `User_docs/edge-functions/latest.json.js`（直接匹配 `/latest.json`，不使用 `edgeone.json` 重写，因为 EdgeOne Pages 的 `rewrites` 只面向静态资源、重定向至边缘函数会返回 404），内部通过标准 Fetch 读取同源静态缓存资源 `/latest-feed.json`，避免死循环，也避免依赖特定打包器的 JSON 模块加载器或构建顺序。
++- **防缓存旁路与零阻塞交付**：`/latest.json` 边缘函数响应必须返回 `Cache-Control: no-store`，防止 CDN 边缘缓存直接命中并跳过边缘函数；内部静态文件 `/latest-feed.json` 仍可由边缘节点缓存，保证响应延迟维持在毫秒级。所有统计上报必须通过 `context.waitUntil` 异步执行，附带 4 秒超时并吞掉全部异常，确保 NAS 或隧道不可用时 `latest.json` 仍正常返回 HTTP 200（满足客户端 3 秒更新检查超时边界）。
+ - **客户端识别与防误杀**：仅当请求方法为 `GET`、上游静态响应成功且 `User-Agent` 匹配 `/^AppPorts(?:$|[-\s/])/` 时才上报，排除普通浏览器、爬虫及 `HEAD` 探测。向 Umami `/api/send` 发送请求时使用固定通用 macOS Safari User-Agent，防止 Umami 内置 bot 过滤丢弃 `AppPorts-UpdateChecker`。
+ - **真实国家解析与入口防刷**：边缘函数提取客户端真实 IP（依次检查 `context.clientIp`、`request.eo?.clientIp`、`eo-connecting-ip`、`x-real-ip`、`x-forwarded-for`）并放入 Umami v2.17+ 原生支持的 `payload.ip`，使自托管 Umami 在本地解析国家/地区与访客去重，无需改动 frp 透传链路。上报地址 `UMAMI_INGEST_URL`、站点标识 `UMAMI_WEBSITE_ID` 与请求头校验密钥 `UMAMI_INGEST_SECRET` 均通过 EdgeOne Pages 环境变量注入，不硬编码进仓库；1Panel 反代层对 `POST /api/send` 强制校验 `X-Ingest-Secret`。
+ - **隐私披露同步**：根目录 [PRIVACY.md](../../../../PRIVACY.md) 与文档站三语隐私政策（`User_docs/docs/privacy.md`、`User_docs/docs/zh-Hant/privacy.md`、`User_docs/docs/en/privacy.md`）同步更新日期并在第四、六、十条披露 `/latest.json` 的自托管 Umami 匿名汇总统计（无 Cookie、不存储原始 IP、仅保留汇总数据）。
+@@ -48,6 +48,6 @@ Shynet（Python/Django）内存占用平稳，支持无 JS 的 `pixel.gif` 追
  
  ## Verification
  
--- 专项单元测试与本地化审计全部通过（共 118 项，1 项性能基准默认跳过，0 失败）：
--  - `AppLoggerTests`：29/29 通过（覆盖绝对路径/相对路径/裸文件名脱敏、微信 `wxid_` 与 QQ 数字账号 `<account_...>`、外盘子目录、`drive_name`、`AppPorts-*` APFS 卷名、`task_title`、`file://` 百分号编码、`*.local` 主机名、自定义日志名、同包跨文件代号一致性与跨导出隔离、完整路径放开模式、真实 ZIP 打包零对照表泄露、`0700`/`0600` 权限、10 份上限淘汰、整行与单代号反查、单查目录代号前缀截断、多路径主显示与 Finder 定位对齐、`lstat` 隐藏目录/悬空软链与无权限父目录回退、`clearLog` 联动清除、非隐私体检单不含用户名）。
-+- 专项单元测试与本地化审计全部通过（共 119 项，1 项性能基准默认跳过，0 失败）：
-+  - `AppLoggerTests`：30/30 通过（覆盖绝对路径/相对路径/裸文件名脱敏、微信 `wxid_` 与 QQ 数字账号 `<account_...>`、外盘子目录、`drive_name`、`item_name`、`*_path` 后缀扩展键、`diskutil` XML `VolumeName`/`IORegistryEntryName`/`Name`、内嵌 JSON 转义路径 `\/Users\/...`、含占位符路径续扫、`AppPorts-*` APFS 卷名、`task_title` 分类前缀对齐、`file://` 百分号编码、`*.local` 主机名、自定义日志名、同包跨文件代号一致性与跨导出隔离、完整路径放开模式、真实 ZIP 打包零对照表泄露、`0700`/`0600` 权限、10 份上限淘汰、整行与单代号反查、单查目录代号前缀截断、多路径主显示与 Finder 定位对齐、`lstat` 隐藏目录/悬空软链与无权限父目录回退、`clearLog` 联动清除、非隐私体检单不含用户名）。
-   - `LocalizationAuditTests`：29/29 通过（验证 19 条新增词条全覆盖 22 种语言、无过期键、无未本地化 AppKit 字符串、盲文/繁中/占位符全部合规）。
-   - `AppDataMigrationPreparationTests`：4/4 通过；`TreeCopySessionTests`：55/55 通过（1 项 benchmark 跳过）。
--- Release 双架构（`arm64` + `x86_64`）`xcodebuild clean build` 成功（`2.6.0 (123)`，Hardened Runtime 签名校验通过），且 `verify-agent-note-tree.ts` / `verify-agent-note-format.ts` / `verify-archived-agent-notes.ts` 全部通过。
-+- Release 双架构（`arm64` + `x86_64`）`xcodebuild clean build` 成功（`2.6.0 (124)`，Hardened Runtime 签名校验通过），22 份真实样本复测 0 泄露且 `-warnings-as-errors` 零编译警告，`verify-agent-note-tree.ts` / `verify-agent-note-format.ts` / `verify-archived-agent-notes.ts` 全部通过。
- - 范围边界：未在本机运行全量 CI 套件（遵循仓库对一次性 runner 的要求），未进行图形界面手工点击录制，已替换安装本机 `/Applications/AppPorts.app` 供直接体验核对。
+-- `User_docs/scripts/check-docs.mjs` 校验 `out/latest-feed.json` 与 `docs/public/latest.json` 字节一致、`edgeone.json` 包含 `/latest.json -> /api/latest` 重写，并直接调用 `edge-functions/api/latest.js` 验证 4 个核心路径：① `AppPorts-UpdateChecker` GET 触发带 `X-Ingest-Secret` 与 `payload.ip` 的 Umami 上报且响应带 `Cache-Control: no-store`；② 浏览器 UA 不触发上报；③ `HEAD` 请求不触发上报；④ 上报抛出异常时主响应仍返回 HTTP 200 与完整 `latest.json`。
++- `User_docs/scripts/check-docs.mjs` 校验 `out/latest-feed.json` 与 `docs/public/latest.json` 字节一致，并直接调用 `edge-functions/latest.json.js` 验证 4 个核心路径：① `AppPorts-UpdateChecker` GET 触发带 `X-Ingest-Secret` 与 `payload.ip` 的 Umami 上报且响应带 `Cache-Control: no-store`；② 浏览器 UA 不触发上报；③ `HEAD` 请求不触发上报；④ 上报抛出异常时主响应仍返回 HTTP 200 与完整 `latest.json`。
+ - 运行 `npm run docs:build`、`npm run docs:typecheck`、`npm run docs:check`（于 `User_docs/`）、`node .github/scripts/check-markdown-sync.mjs` 与 Agent Note 树/格式/归档校验脚本全部通过。
+ - 线上部署后验收项：在 EdgeOne Pages 控制台配置 `UMAMI_INGEST_URL`、`UMAMI_WEBSITE_ID`、`UMAMI_INGEST_SECRET` 并完成 DNSPod 解析、NAS Umami 与 1Panel HTTPS 反代后，用浏览器与 `curl -A "AppPorts-UpdateChecker"` 实测 `/latest.json` 响应与 NAS Umami 国家/访客记录。
 ```
 
-**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
+**File**: `User_docs/edgeone.json` (removed, +0/-8)
 ```diff
-@@ -392,7 +392,7 @@
+@@ -1,8 +0,0 @@
+-{
+-  "rewrites": [
+-    {
+-      "source": "/latest.json",
+-      "destination": "/api/latest"
+-    }
+-  ]
+-}
+```
+
+**File**: `User_docs/scripts/check-docs.mjs` (modified, +1/-3)
+```diff
+@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
+ import { readFile, access, stat } from 'node:fs/promises';
+ import path from 'node:path';
+ import { convert } from './prepare-fumadocs.mjs';
+-import { onRequest as latestEdgeHandler } from '../edge-functions/api/latest.js';
++import { onRequest as latestEdgeHandler } from '../edge-functions/latest.json.js';
+ 
+ const root = path.resolve(import.meta.dirname, '..');
+ const out = path.join(root, 'out');
+@@ -121,8 +121,6 @@ assert.deepEqual(JSON.parse(await readFile(path.join(out, 'sponsors.json'))), JS
+ for (const asset of ['latest.json', 'logo.png']) assert.deepEqual(await readFile(path.join(out, asset)), await readFile(path.join(root, 'docs/public', asset)));
+ const latestRaw = await readFile(path.join(root, 'docs/public/latest.json'), 'utf8');
+ assert.equal(await readFile(path.join(out, 'latest-feed.json'), 'utf8'), latestRaw);
+-const edgeoneConfig = JSON.parse(await readFile(path.join(root, 'edgeone.json'), 'utf8'));
+-assert.ok(edgeoneConfig.rewrites.some(rule => rule.source === '/latest.json' && rule.destination === '/api/latest'), 'Missing /latest.json rewrite in edgeone.json');
+ {
+   const env = {
+     UMAMI_INGEST_URL: 'https://umami-ingest.shimoko.com/api/send',
+```
+
+---
+
+### Incident Patch 2: `39911893` (2026-12-07)
+**Commit Message**: chore(release): 更新版本号至 2.6.2 (Build 130)
+
+**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +4/-4)
+```diff
+@@ -430,7 +430,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
+-				CURRENT_PROJECT_VERSION = 129;
++				CURRENT_PROJECT_VERSION = 130;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
-@@ -429,7 +429,7 @@
+@@ -448,7 +448,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 12.0;
+-				MARKETING_VERSION = 2.6.1;
++				MARKETING_VERSION = 2.6.2;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.shimoko.AppPorts;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
+@@ -468,7 +468,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
+-				CURRENT_PROJECT_VERSION = 129;
++				CURRENT_PROJECT_VERSION = 130;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
+@@ -486,7 +486,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 12.0;
+-				MARKETING_VERSION = 2.6.1;
++				MARKETING_VERSION = 2.6.2;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.shimoko.AppPorts;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
 ```
 
-**File**: `AppPorts/Services/DiagnosticRedaction.swift` (modified, +129/-25)
+---
+
+### Incident Patch 3: `3ff37dd3` (2026-12-07)
+**Commit Message**: fix: 切回液态玻璃图标时刷新缓存并临时覆盖程序坞过期静态图
+
+**File**: `.agents/notes/implemented/feature/2026-12-07-应用图标液态玻璃折射与全局持久化替换.md` (modified, +2/-2)
 ```diff
-@@ -56,8 +56,11 @@ final class DiagnosticRedactionSession: @unchecked Sendable {
-         "path", "standardized_path", "parent_path",
-         "symlink_target", "contents_symlink_target", "macos_symlink_target",
-         "relative_path", "source", "destination", "source_path", "destination_path",
-+        "external_path", "local_path", "old_path", "real_path", "original_path",
-+        "retained_path", "library_path", "failing_path", "recorded_application_path",
-         "mount_point", "target_mount_point", "current_mount_point",
-         "external_root", "external_directory", "local_apps_directory",
-+        "current_directory", "volume_root", "existing_destination", "backup", "mount",
-         "bundle_path", "target", "log_file", "new_path", "directory",
-         "app_path", "identity_bundle_path", "real_app_path",
-         "executable", "previous_executable", "plist",
-@@ -73,11 +76,15 @@ final class DiagnosticRedactionSession: @unchecked Sendable {
-         "application_path", "related_record_path", "lock_path"
-     ]
+@@ -15,8 +15,8 @@ Status: implemented
+    - 「湛蓝」与「素白」以统一 `460×460` 外轮廓矢量源（前层实心圆角块 `[58, -58]`、后层圆端 8 段虚线圆角框加半透明内衬 `[-58, 58]`）经 `actool` 与系统 `IconServices` 导出为 `1024×1024` 标准 `824×824` 外框带阴影 PNG（`app_icon_azure.png`、`app_icon_frost.png`），内部图形联合包围盒中心精确落在 `(511.5, 511.5)`。
+    - 新增内嵌 `app_icon_liquid_glass.png` 作为 `.liquidGlass` 的应用内固定预览图（`AppIconChoice.previewResourceName`），防止 `.app` 包根目录写入其他方案的 `Icon\r` 后 `NSWorkspace.shared.icon(forFile:)` 把默认项预览误读为当前自定义图标。
+ 2. **双通道全局持久化替换（`AppIconManager`、`Tools/DockTilePlugin/`、`script/build_dock_tile_plugin.sh`）**：
+-   - **访达 / Spotlight / 启动台持久化**：选择非默认图标时，`AppIconManager` 调用 `NSWorkspace.shared.setIcon(_:forFile:options:)` 向 `.app` 包根目录（`Contents/` 密封资源范围外）写入隐藏 `Icon\r` 并触发 `noteFileSystemChanged`，再更新运行期 `NSApplication.shared.applicationIconImage` 并刷新 `dockTile`，同时将当前 `.app` 目录 `dev:ino` 与方案名记录到 `UserDefaults` 键 `appIconPersistedBundleMarker`。下次常规启动若标记与 `Icon\r` 均匹配则跳过重复写盘；若应用内更新（`AppUpdateInstaller`）替换了 `.app` 包导致 `dev:ino` 变化或 `Icon\r` 缺失，`applyStoredIconIfNeeded()` 在新版首次启动时自动重放写入。切回 `.liquidGlass` 时，**必须先调用 `setIcon(nil, forFile:)` 清除 `Icon\r` 再将 `NSApplication.shared.applicationIconImage` 置为 `nil`**（否则 AppKit 在重置运行期图标时会立即从磁盘重读尚未删掉的旧 `Icon\r`，导致程序坞停留在上一款图标）；同时仅当 `Icon\r` 存在且确由用户主动切换或存在 `appIconPersistedBundleMarker` 记录时才清除，避免常规默认启动写盘或误删用户在访达「显示简介」中手工粘贴的自定义图标。
+-   - **程序坞退出后常驻（`DockTilePlugin.plugin`）**：新增无资源冗余的轻量通用架构（`arm64` + `x86_64` `MH_BUNDLE`）插件 `Contents/PlugIns/DockTilePlugin.plugin`（`Info.plist` 声明 `NSDockTilePlugIn = DockTilePlugin.plugin`，主类 `AppPortsDockTilePlugin`），直接复用主包 `Contents/Resources/AppIcons/` 下的 PNG。插件由 `Dock.app` 独立加载，通过 `CFPreferencesCopyAppValue` 读取 `com.shimoko.AppPorts` 的 `appIconChoice` 并订阅 `DistributedNotificationCenter`（`com.shimoko.AppPorts.iconDidChange`）：非默认方案设置 `dockTile.contentView` 常驻展示对应图标，退出 AppPorts 后程序坞图标依然保留；选择 `.liquidGlass` 时将 `dockTile.contentView` 置回 `nil`，完整交还系统原生深浅色/透明/着色动态液态玻璃合成。
++   - **访达 / Spotlight / 启动台持久化**：选择非默认图标时，`AppIconManager` 调用 `NSWorkspace.shared.setIcon(_:forFile:options:)` 向 `.app` 包根目录（`Contents/` 密封资源范围外）写入隐藏 `Icon\r`，同步刷新 `.app` 根目录修改时间、调用 `noteFileSystemChanged` 与 `CoreServices.LSRegisterURL(bundleURL, true)` 主动失效 LaunchServices 缓存，再更新运行期 `NSApplication.shared.applicationIconImage` 并刷新 `dockTile`，同时将当前 `.app` 目录 `dev:ino` 与方案名记录到 `UserDefaults` 键 `appIconPersistedBundleMarker`。下次常规启动若标记与 `Icon\r` 均匹配则跳过重复写盘；若应用内更新（`AppUpdateInstaller`）替换了 `.app` 包导致 `dev:ino` 变化或 `Icon\r` 缺失，`applyStoredIconIfNeeded()` 在新版首次启动时自动重放写入。切回 `.liquidGlass` 时，**必须先调用 `setIcon(nil, forFile:)` 清除 `Icon\r` 并触发 `LSRegisterURL` 刷新**；在主动切回的当次运行期，用此时 `NSWorkspace.shared.icon(forFile:)` 返回的系统渲染版「液态玻璃」立即刷新运行期程序坞图标（避免 `Dock.app` 静态固定项缓存滞后导致程序坞停留在上一款自定义图标），而冷启动 `applyStoredIconIfNeeded()` 仍将 `applicationIconImage` 保持为 `nil` 以完整保留原生动态液态玻璃材质；同时仅当 `Icon\r` 存在且确由用户主动切换或存在 `appIconPersistedBundleMarker` 记录时才清除，避免常规默认启动写盘或误删用户在访达「显示简介」中手工粘贴的自定义图标。
++   - **程序坞退出后常驻（`DockTilePlugin.plugin`）**：新增无资源冗余的轻量通用架构（`arm64` + `x86_64` `MH_BUNDLE`）插件 `Contents/PlugIns/DockTilePlugin.plugin`（`Info.plist` 声明 `NSDockTilePlugIn = DockTilePlugin.plugin`，主类 `AppPortsDockTilePlugin`），直接复用主包 `Contents/Resources/AppIcons/` 下的 PNG。插件由 `Dock.app` 独立加载，通过 `CFPreferencesCopyAppValue` 读取 `com.shimoko.AppPorts` 的 `appIconChoice` 并订阅 `DistributedNotificationCenter`（`com.shimoko.AppPorts.iconDidChange`）：非默认方案设置 `dockTile.contentView` 常驻展示对应图标，退出 AppPorts 后程序坞图标依然保留；当用户从非默认方案主动切回 `.liquidGlass` 且 `.app/Icon\r` 已确认清除时，通知携带一次性标记 `transientRestore = true`，插件直接读取主包内嵌位图 `app_icon_liquid_glass.png` 临时盖住 `Dock.app` 尚未刷新的过期静态文件图标缓存（避免 `com.apple.dock.external.extra` 内 `NSWorkspace.icon(forFile:)` 懒加载代理图无法绘制为空白占位，并防止当次退出闪回上一款自定义图标）；到下一次冷启动 `applyStoredIconIfNeeded()`（或插件初始化 `setDockTile`）时，`Dock.app` 静态缓存已随应用启动完成刷新，插件收到 `transientRestore = false` 后将 `dockTile.contentView` 置回 `nil`，完整交还系统原生深浅色/透明/着色动态液态玻璃合成。
+    - **只读位置优雅降级（`AppIconPickerView`）**：当应用直接运行于只读磁盘映像等不可写路径导致 `setIcon` 返回 `false` 时，`bundleIconPersistenceDegraded` 置为 `true` 并记录 `AppLogger` 警告，仅在此时于选择器下方展示「仅在应用运行时生效；退出后，访达中仍显示默认图标。」提示；正常可写安装下隐藏该限制文案。
  
--    private static let multiLinePathKeys: Set<String> = ["resource_paths"]
-+    private static let nonPathSuffixKeys: Set<String> = [
-+        "is_directory", "directory_count", "path_utf8_bytes"
-+    ]
-+    private static let multiLinePathKeys: Set<String> = ["resource_paths", "unclaimed_paths"]
-     private static let commaSeparatedPathKeys: Set<String> = ["roots"]
-     private static let issueListKeys: Set<String> = ["issues"]
-     private static let logFileNameKeys: Set<String> = ["log_file_name", "trace_log_file_name"]
--    private static let taskTitleKeys: Set<String> = ["task_title"]
-+    private static let taskTitleKeys: Set<String> = ["task_title", "title"]
-+    private static let itemNameKeys: Set<String> = ["item_name"]
-     private static let errorDescriptionKeys: Set<String> = [
-         "error_description", "error_underlying_description", "error_NSDebugDescription",
-         "cause_description", "cause_underlying_description", "cause_NSDebugDescription",
-@@ -166,11 +173,21 @@ final class DiagnosticRedactionSession: @unchecked Sendable {
-         "Application", "Support", "Library", "Containers"
-     ]
- 
-+    private static let taskCategoryPrefixes: [String] = [
-+        "Group Containers: ", "Containers: ", "Application Support: ",
-+        "Caches: ", "Preferences: ", "Saved Application State: ", "Logs: "
-+    ]
-+
-+    private static let systemAPFSVolumeNames: Set<String> = [
-+        "Macintosh HD", "Macintosh HD - Data", "Preboot", "Recovery", "VM",
-+        "Update", "Data", "Hardware", "xART", "iSCPreboot", "AppleAPFSMedia"
-+    ]
-+
-     private static let networkShareRegex = try! NSRegularExpression(
-         pattern: #"(?i)\b(smb|afp|cifs|nfs)://[^\s"'<>]+"#
-     )
--    private static let plistVolumeNameRegex = try! NSRegularExpression(
--        pattern: #"(<key>VolumeName</key>\s*<string>)[^<]*(</string>)"#
-+    private static let plistVolumeEntryRegex = try! NSRegularExpression(
-+        pattern: #"(<key>(VolumeName|IORegistryEntryName|Name)</key>\s*<string>)([^<]*)(</string>)"#
-     )
-     private static let usersPathRegex = try! NSRegularExpression(
-         pattern: #"/Users/[^/\r\n"',;<>]+"#
-@@ -184,8 +201,11 @@ final class DiagnosticRedactionSession: @unchecked Sendable {
-     private static let fileURLRegex = try! NSRegularExpression(
-         pattern: #"file:///[^\s"'<>|,;）\)\]]+"#
-     )
-+    private static let escapedJSONPathRegex = try! NSRegularExpression(
-+        pattern: #"\\/(?:Users|Volumes|Applications|Library|System|private|var|tmp)\\/(?:<(?:redacted-user|redacted-volume|(?:item|account)_[0-9a-f]{4,16})>|[^\r\n"'<>|,;）\)\]])+"#
-+    )
-     private static let absolutePathInTextRegex = try! NSRegularExpression(
--        pattern: #"(?:~/|/(?:Users|Volumes|Applications|Library|System|private|var|tmp)/)[^\r\n"'<>|,;）\)\]]+"#
-+        pattern: #"(?:~/|/(?:Users|Volumes|Applications|Library|System|private|var|tmp)/)(?:<(?:redacted-user|redacted-volume|(?:item|account)_[0-9a-f]{4,16})>|[^\r\n"'<>|,;）\)\]])+"#
-     )
-     private static let apfsVolumeNameRegex = try! NSRegularExpression(
-         pattern: #"\bAppPorts-(?!Diagnostic-|update-)([^\s"'<>/,;）\)\]]+)"#
-@@ -294,8 +314,8 @@ final class DiagnosticRedactionSession: @unchecked Sendable {
-     /// 对自由日志文本或完整多行日志执行脱敏。
-     nonisolated func redactLogText(_ rawText: String) -> String {
-         guard !rawText.isEmpty else { return rawText }
--        // 先处理跨行 XML plist VolumeName，再逐行做字段感知与全文脱敏
--        let plistProtected = replaceRegex(Self.plistVolumeNameRegex, in: rawText, template: "$1<redacted-volume>$2")
-+        // 先处理跨行 XML plist 卷名字段（VolumeName / IORegistryEntryName / Name），再逐行做字段感知与全文脱敏
-+        let plistProtected = redactPlistVolumeEntries(in: rawText)
-         let lines = plistProtected.components(separatedBy: "\n")
-         return lines.map(redactSingleLogLine).joined(separator: "\n")
-     }
-@@ -331,10 +351,13 @@ final class DiagnosticRedactionSession: @unchecked Sendable {
-             if Sel
+ ## Existing-note audit
 ```
 
-**File**: `AppPortsTests/AppLoggerTests.swift` (modified, +60/-0)
+**File**: `AppPorts/Utils/AppIconManager.swift` (modified, +45/-10)
 ```diff
-@@ -1120,6 +1120,66 @@ final class AppLoggerTests: XCTestCase {
-         XCTAssertTrue(dirLookup.resolvedPaths.contains("/Volumes/hano/appdisks/AppPorts_Tools/.gradle"))
+@@ -5,6 +5,7 @@
+ 
+ import AppKit
+ import Combine
++import CoreServices
+ import Darwin
+ import Foundation
+ 
+@@ -77,6 +78,7 @@ final class AppIconManager: ObservableObject {
+     static let persistedBundleMarkerKey = "appIconPersistedBundleMarker"
+     static let appBundleIdentifier = "com.shimoko.AppPorts"
+     static let dockIconDidChangeNotification = Notification.Name("com.shimoko.AppPorts.iconDidChange")
++    static let dockTransientRestoreUserInfoKey = "transientRestore"
+     static let shared = AppIconManager()
+ 
+     @Published private(set) var selectedChoice: AppIconChoice
+@@ -87,9 +89,10 @@ final class AppIconManager: ObservableObject {
+     private let bundle: Bundle
+     private let appliesToApplication: Bool
+     private let defaultIconProvider: () -> NSImage
++    private let restoredRuntimeDefaultIconProvider: () -> NSImage?
+     private let applyImage: (NSImage?) -> Void
+     private let persistBundleIcon: (NSImage?, URL) -> Bool
+-    private let notifyDockPlugin: (AppIconChoice) -> Void
++    private let notifyDockPlugin: (AppIconChoice, Bool) -> Void
+     private var imageCache: [AppIconChoice: NSImage] = [:]
+ 
+     static var isRunningTests: Bool {
+@@ -105,15 +108,19 @@ final class AppIconManager: ObservableObject {
+         bundle: Bundle = .main,
+         appliesInTests: Bool = false,
+         defaultIconProvider: (() -> NSImage)? = nil,
++        restoredRuntimeDefaultIconProvider: (() -> NSImage?)? = nil,
+         applyImage: ((NSImage?) -> Void)? = nil,
+         persistBundleIcon: ((NSImage?, URL) -> Bool)? = nil,
+-        notifyDockPlugin: ((AppIconChoice) -> Void)? = nil
++        notifyDockPlugin: ((AppIconChoice, Bool) -> Void)? = nil
+     ) {
+         let resolvedDefaultProvider = defaultIconProvider ?? { Self.nativeBundleIcon(for: bundle) }
+         self.defaults = defaults
+         self.bundle = bundle
+         self.appliesToApplication = appliesInTests || !Self.isRunningTests
+         self.defaultIconProvider = resolvedDefaultProvider
++        self.restoredRuntimeDefaultIconProvider = restoredRuntimeDefaultIconProvider ?? {
++            Self.liveRestoredDefaultIcon(for: bundle)
++        }
+         self.applyImage = applyImage ?? { image in
+             NSApplication.shared.applicationIconImage = image
+             NSApplication.shared.dockTile.display()
+@@ -128,7 +135,7 @@ final class AppIconManager: ObservableObject {
+         if let notifyDockPlugin {
+             self.notifyDockPlugin = notifyDockPlugin
+         } else if Self.isRunningTests {
+-            self.notifyDockPlugin = { _ in }
++            self.notifyDockPlugin = { _, _ in }
+         } else {
+             self.notifyDockPlugin = Self.postDockIconDidChangeNotification
+         }
+@@ -182,6 +189,13 @@ final class AppIconManager: ObservableObject {
+         return NSImage(named: NSImage.applicationIconName) ?? NSApplication.shared.applicationIconImage
      }
  
-+    func testRedactionCoversPlistRegistryNamesEscapedJSONPathsExtraKeysPlaceholderContinuationAndTaskPrefixes() {
-+        let raw = """
-+        \t<key>IORegistryEntryName</key>
-+        \t<string>Devil</string>
-+        \t<key>Name</key>
-+        \t<string>Data_b</string>
-+        \t<key>Name</key>
-+        \t<string>Macintosh HD</string>
-+        \t<key>IORegistryEntryName</key>
-+        \t<string>AppPorts-com.tencent.WeWorkMac-cefcache-87cb09</string>
-+        \t<key>IORegistryEntryName</key>
-+        \t<string>AppPorts-CorpSecret-cs-918e28</string>
-+        [2026-10-15 17:38:24] [ERROR] [session:TEST] [pid:1]   external_path: /Volumes/<redacted-volume>/00_System_Infra/SecretProject
-+        [2026-10-15 17:38:24] [ERROR] [session:TEST] [pid:1]   local_path: /Users/alice/Documents/SecretProject
-+        [2026-10-15 17:38:24] [ERROR] [session:TEST] [pid:1]   item_name: SecretProject
-+        [2026-10-15 17:38:24] [ERROR] [session:TEST] [pid:1]   item_name: WeChat.app
-+        [2026-10-15 17:38:24] [ERROR] [session:TEST] [pid:1]   custom_backup_path: /Volumes/Devil/PrivateBackup/Report.pdf
-+        [2026-11-25 22:52:00] [ERROR] [session:TEST] [pid:1]   task_title: 正在还原「Group Containers: appstore」
-+        [2026-11-25 22:52:00] [ERROR] [session:TEST] [pid:1]   path: ~/Library/Group Containers/6N38VWS5BX.ru.keepcoder.Telegram/appstore
-+          "asiSignatures" : ["failed integrity checks for container at \\/Users\\/alice_real\\/Library\\/Containers\\/com.tencent.WeWorkMac\\/Data: Invalid argument"],
-+        """
-+
-+        let session = DiagnosticRedactionSession(mode: .redactedPaths)
-+        let redacted = session.redactLogText(raw)
-+
-+        // 1. Plist IORegistryEntryName & Name redact user external volumes while keeping system & standard AppPorts volume names.
-+        XCTAssertTrue(redacted.contains("<key>IORegistryEntryName</key>\n\t<string><redacted-volume></string>"))
-+        XCTAssertTrue(redacted.contains("<key>Name</key>\n\t<string><redacted-volume></string>"))
-+        XCTAssertTrue(redacted.contains("<key>Name</key>\n\t<string>Macintosh HD</string>"))
-+        XCTAssertTrue(redacted.contains("<string>AppPorts-com.tencent.WeWorkMac-cefcache-87cb09</string>"))
-+        XCTAssertFalse(redacted.contains("Devil"))
-+        XCTAssertFalse(redacted.contains("Data_b"))
-+        XCTAssertFalse(redacted.contains("CorpSecret"))
-+
-+        // 2. Placeholder-containing paths and extra path/item_name keys are redacted cleanly.
-+        XCTAssertFalse(redacted.contains("00_System_Infra"))
-+        XCTAssertFalse(redacted.contains("SecretProject"))
-+        XCTAssertFalse(redacted.contains("PrivateBackup"))
-+        XCTAssertFalse(redacted.contains("Report.pdf"))
-+        XCTAssertTrue(redacted.contains("item_name: WeChat.app"))
-+        XCTAssertTrue(redacted.contains(".pdf"))
-+
-+        // 3. JSON-escaped paths redact username while preserving JSON escaping and trailing error text.
-+        XCTAssertFalse(redacted.contains("alice_real"))
-+        XCTAssertTrue(redacted.contains(#"\/Users\/<redacted-user>\/Library\/Containers\/com.tencent.WeWorkMac\/Data: Invalid argument"#))
-+
-+        // 4. task_title preserves category prefix without spurious [special_chars] and matches the path token.
-+        XCTAssertFalse(redacted.contains("[special_chars]"))
-+        XCTAssertTrue(redacted.contains("正在还原「Group Containers: <item_"))
-+        let tokenRegex = try! NSRegularExpression(pattern: #"<item_[0-9a-f]+>"#)
-+        let titleLine = redacted.components(separatedBy: "\n").first { $0.contains("task_title:") }!
-+        let pathLine = redacted.components(separatedBy: "\n").first { $0.contains("6N38VWS5BX.ru.keepcoder.Telegram/") }!
-+        let titleMatch = tokenRegex.firstMatch(in: titleLine, range: NSRange(titleLine.startIndex..<titleLine.endIndex, in: titleLine))!
-+        let pathMatch = tokenRegex.firstMatch(in: pathLine, range: NSRange(pathLine.startIndex..<pathLine.endIndex, in: pathLine))!
-+        XCTAssertEqual(
-+            String(titleLine[Range(titleMatch.range, in: titleLine)!]),
-+            String(pathLine[Range(pathMatch.range, in: pathLine)!])
-+        )
++    static func liveRestoredDefaultIcon(for bundle: Bundle) -> NSImage? {
++        guard isAppBundle(bundle.bundleURL), !hasCustomFinderIcon(at: bundle.bundleURL) else {
++            return nil
++        }
++        return NSWorkspace.shared.icon(forFile: bundle.bundlePath)
 +    }
 +
-     private func stringValues(in value: Any) -> [String] {
-         if let string = value as? String { return [string] }
-         if let array = value as? [Any] { return array.flatMap(stringValues) }
+     static func hasCustomFinderIcon(at bundleURL: URL) -> Bool {
+         let iconFile = bundleURL.appendingPathComponent("Icon\r")
+         var info = stat()
+@@ -192,16 +206,24 @@ final class AppIconManager: ObservableObject {
+         guard isAppBundle(bundleURL) else { return true }
+         let applied = NSWorkspace.shared.setIcon(image, forFile: bundleURL.path, options: [])
+         if applied {
++            // Update outer .app bundle mtime (outside Contents/ code-seal) and re-register with LaunchServices
++            // so Dock/IconServices invalidate cached static bundle icons when Icon\r is written or removed.
++            try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: bundleURL.path)
+             NSWorkspace.shared.noteFileSystemChanged(bundleURL.path)
++            _ = LSRegisterURL(bundleURL as CFURL, true)
+         }
+         return applied
+     }
+ 
+-    private static func postDockIconDidChangeNotification(_ choice: AppIconChoice) {
++    private static func postDockIconDidChangeNotification(_ choice: AppIconChoice, transientRestore: Bool) {
++        var userInfo: [AnyHashable: Any] = ["choice": choice.rawValue]
++        if transientRestore {
++            userInfo[dockTransientRestoreUserInfoKey] = true
++        }
+         DistributedNotificationCenter.default().postNotificationName(
+             dockIconDidChangeNotification,
+             object: appBundleIdentifier,
+-            userInfo: ["choice": choice.rawValue],
++            userInfo: userInfo,
+             deliverImmediately: true
+         )
+     }
+@@ -235,7 +257,7 @@ final class AppIconManager: ObservableObject {
+         // otherwise AppKit reloads the stale custom `Icon\r` from disk onto the Dock tile.
+         syncPersistentBundleIcon(for: choice, overrideImage: overrideImage, fo
+```
+
+**File**: `AppPortsTests/AppIconManagerTests.swift` (modified, +46/-19)
+```diff
+@@ -82,15 +82,17 @@ final class AppIconManagerTests: XCTestCase {
+ 
+         var appliedImages: [NSImage?] = []
+         var persistedCalls: [(hasImage: Bool, url: URL)] = []
+-        var dockNotifications: [AppIconChoice] = []
++        var dockNotifications: [(choice: AppIconChoice, transientRestore: Bool)] = []
+         var simulatedCustomIconOnDisk = false
+         let fallbackIcon = NSImage(size: NSSize(width: 64, height: 64))
++        let restoredDefaultIcon = NSImage(size: NSSize(width: 128, height: 128))
+ 
+         let manager = AppIconManager(
+             defaults: defaults,
+             bundle: fakeBundle,
+             appliesInTests: true,
+             defaultIconProvider: { fallbackIcon },
++            restoredRuntimeDefaultIconProvider: { restoredDefaultIcon },
+             applyImage: { appliedImages.append($0) },
+             persistBundleIcon: { image, url in
+                 persistedCalls.append((image != nil, url))
+@@ -104,7 +106,9 @@ final class AppIconManagerTests: XCTestCase {
+                 }
+                 return true
+             },
+-            notifyDockPlugin: { dockNotifications.append($0) }
++            notifyDockPlugin: { choice, transientRestore in
++                dockNotifications.append((choice, transientRestore))
++            }
+         )
+ 
+         XCTAssertEqual(manager.selectedChoice, .liquidGlass)
+@@ -115,30 +119,34 @@ final class AppIconManagerTests: XCTestCase {
+         XCTAssertEqual(manager.selectedChoice, .azure)
+         XCTAssertNotNil(appliedImages.last ?? nil)
+         XCTAssertTrue(simulatedCustomIconOnDisk)
+-        XCTAssertEqual(dockNotifications.last, .azure)
++        XCTAssertEqual(dockNotifications.last?.choice, .azure)
++        XCTAssertEqual(dockNotifications.last?.transientRestore, false)
+         XCTAssertNotNil(defaults.string(forKey: AppIconManager.persistedBundleMarkerKey))
+ 
+         manager.select(.frost)
+         XCTAssertEqual(defaults.string(forKey: AppIconManager.defaultsKey), "frost")
+         XCTAssertEqual(manager.selectedChoice, .frost)
+         XCTAssertNotNil(appliedImages.last ?? nil)
+-        XCTAssertEqual(dockNotifications.last, .frost)
++        XCTAssertEqual(dockNotifications.last?.choice, .frost)
++        XCTAssertEqual(dockNotifications.last?.transientRestore, false)
+ 
+         manager.select(.classic)
+         XCTAssertEqual(defaults.string(forKey: AppIconManager.defaultsKey), "classic")
+         XCTAssertEqual(manager.selectedChoice, .classic)
+         XCTAssertNotNil(appliedImages.last ?? nil)
+-        XCTAssertEqual(dockNotifications.last, .classic)
++        XCTAssertEqual(dockNotifications.last?.choice, .classic)
++        XCTAssertEqual(dockNotifications.last?.transientRestore, false)
+ 
+         manager.select(.liquidGlass)
+         XCTAssertEqual(defaults.string(forKey: AppIconManager.defaultsKey), "liquidGlass")
+         XCTAssertEqual(manager.selectedChoice, .liquidGlass)
+         XCTAssertEqual(appliedImages.count, 4)
+-        XCTAssertNil(appliedImages[3])
++        XCTAssertTrue(appliedImages[3] === restoredDefaultIcon)
+         XCTAssertFalse(simulatedCustomIconOnDisk)
+         XCTAssertEqual(persistedCalls.last?.hasImage, false)
+         XCTAssertNil(defaults.string(forKey: AppIconManager.persistedBundleMarkerKey))
+-        XCTAssertEqual(dockNotifications, [.azure, .frost, .classic, .liquidGlass])
++        XCTAssertEqual(dockNotifications.map(\.choice), [.azure, .frost, .classic, .liquidGlass])
++        XCTAssertEqual(dockNotifications.map(\.transientRestore), [false, false, false, true])
+         XCTAssertGreaterThan(manager.currentIconImage.size.width, fallbackIcon.size.width)
+     }
+ 
+@@ -180,7 +188,7 @@ final class AppIconManagerTests: XCTestCase {
+                 }
+                 return true
+             },
+-            notifyDockPlugin: { lastNotified = $0 }
++            notifyDockPlugin: { choice, _ in lastNotified = choice }
+         )
+ 
+         manager.applyStoredIconIfNeeded()
+@@ -219,7 +227,7 @@ final class AppIconManagerTests: XCTestCase {
+             defaultIconProvider: { NSImage(size: NSSize(width: 64, height: 64)) },
+             applyImage: { runtimeApplied = $0 },
+             persistBundleIcon: { _, _ in false },
+-            notifyDockPlugin: { _ in }
++            notifyDockPlugin: { _, _ in }
+         )
+ 
+         manager.select(.azure)
+@@ -289,15 +297,25 @@ final class AppIconManagerTests: XCTestCase {
+         let fakeBundle = try XCTUnwrap(Bundle(url: fakeAppURL))
+ 
+         var events: [String] = []
+-        var customIconPresentWhenApplyNilCalled: Bool?
++        var customIconPresentWhenRestoredIconRead: Bool?
++        var customIconPresentWhenApplyCalled: Bool?
++        let restoredLiquidGlassIcon = NSImage(size: NSSize(width: 256, height: 256))
+         let manager = AppIconManager(
+             defaults: defaults,
+             bundle: fakeBundle,
+             appliesInTests: true,
+             defaultIconProvider: { NSImage(size: NSSize(width: 64, height: 64)) },
++          
+```
+
+**File**: `Tools/DockTilePlugin/DockTilePlugin.swift` (modified, +25/-5)
+```diff
+@@ -10,12 +10,14 @@ import Foundation
+ /// 程序坞常驻图标插件（`NSDockTilePlugIn`）。
+ ///
+ /// 由 `Dock.app` 在应用运行期及退出后加载，确保用户选择的非默认图标在退出 AppPorts 后
+-/// 仍在程序坞保持显示；当选择默认「液态玻璃」时将 `contentView` 置回 `nil`，保留系统原生动态材质。
++/// 仍在程序坞保持显示；当选择默认「液态玻璃」时，仅在当次从自定义图标主动切回后短暂用
++/// 内嵌 PNG 覆盖 `Dock.app` 过期的静态缓存，下次冷启动即置回 `nil` 交还原生动态材质。
+ @objc(AppPortsDockTilePlugin)
+ public final class AppPortsDockTilePlugin: NSObject, NSDockTilePlugIn {
+     private static let appDomain = "com.shimoko.AppPorts" as CFString
+     private static let defaultsKey = "appIconChoice" as CFString
+     private static let iconDidChangeNotification = Notification.Name("com.shimoko.AppPorts.iconDidChange")
++    private static let transientRestoreKey = "transientRestore"
+ 
+     private var currentDockTile: NSDockTile?
+     private var notificationObserver: NSObjectProtocol?
+@@ -30,7 +32,7 @@ public final class AppPortsDockTilePlugin: NSObject, NSDockTilePlugIn {
+ 
+         guard let dockTile else { return }
+ 
+-        applyChoice(Self.readStoredChoice(), to: dockTile)
++        applyChoice(Self.readStoredChoice(), transientRestore: false, to: dockTile)
+ 
+         notificationObserver = DistributedNotificationCenter.default().addObserver(
+             forName: Self.iconDidChangeNotification,
+@@ -39,7 +41,8 @@ public final class AppPortsDockTilePlugin: NSObject, NSDockTilePlugIn {
+         ) { [weak self] notification in
+             guard let self, let tile = self.currentDockTile else { return }
+             let rawChoice = (notification.userInfo?["choice"] as? String) ?? Self.readStoredChoice()
+-            self.applyChoice(rawChoice, to: tile)
++            let transientRestore = (notification.userInfo?[Self.transientRestoreKey] as? NSNumber)?.boolValue ?? false
++            self.applyChoice(rawChoice, transientRestore: transientRestore, to: tile)
+         }
+     }
+ 
+@@ -71,6 +74,14 @@ public final class AppPortsDockTilePlugin: NSObject, NSDockTilePlugIn {
+         guard let resourceName = customResourceName(for: rawChoice) else {
+             return nil
+         }
++        return resolveBundledPNG(named: resourceName, pluginBundleURL: pluginBundleURL)
++    }
++
++    static func resolveTransientDefaultIcon(pluginBundleURL: URL) -> NSImage? {
++        resolveBundledPNG(named: "app_icon_liquid_glass", pluginBundleURL: pluginBundleURL)
++    }
++
++    private static func resolveBundledPNG(named resourceName: String, pluginBundleURL: URL) -> NSImage? {
+         // DockTilePlugin.plugin 位于 AppPorts.app/Contents/PlugIns/DockTilePlugin.plugin
+         let contentsDirectory = pluginBundleURL
+             .deletingLastPathComponent()
+@@ -87,9 +98,18 @@ public final class AppPortsDockTilePlugin: NSObject, NSDockTilePlugIn {
+         return nil
+     }
+ 
+-    private func applyChoice(_ rawChoice: String?, to dockTile: NSDockTile) {
++    private func applyChoice(_ rawChoice: String?, transientRestore: Bool, to dockTile: NSDockTile) {
+         let pluginURL = Bundle(for: Self.self).bundleURL
+-        guard let image = Self.resolveIconImage(for: rawChoice, pluginBundleURL: pluginURL) else {
++        let image: NSImage?
++        if let customImage = Self.resolveIconImage(for: rawChoice, pluginBundleURL: pluginURL) {
++            image = customImage
++        } else if transientRestore, (rawChoice == nil || rawChoice == "liquidGlass") {
++            image = Self.resolveTransientDefaultIcon(pluginBundleURL: pluginURL)
++        } else {
++            image = nil
++        }
++
++        guard let image else {
+             dockTile.contentView = nil
+             dockTile.display()
+             return
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #129** (2026-12-07): feat: 引入批量目录遍历精准归属并支持应用图标全局持久化替换 (@trah01)
+- **PR #127** (2026-12-07): feat: 工具目录支持按大小排序，默认大小降序 (@x22x22)
 - **PR #125** (2026-12-05): feat: 工具目录补充开发相关目录并细分 ~/.local (@x22x22)
 - **PR #122** (2026-12-04): feat: 允许创建不限容量的 APFS 卷，卷挂载成为目录迁移的可选载体 (@x22x22)
 - **PR #121** (closed): feat: 关闭或最小化窗口后隐藏 Dock 图标（含菜单栏入口） (@x22x22)
 - **PR #120** (2026-11-30): feat: 支持自定义外置目录名（不影响已有迁移） (@x22x22)
-- **PR #119** (2026-11-28): chore(deps): bump katex and mermaid in /User_docs (@dependabot[bot])
-- **PR #118** (2026-11-28): chore(deps): bump compression and serve in /User_docs (@dependabot[bot])
 
 ---
 
@@ -2395,33 +1777,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. transfer): 修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）
+## X. docs): route /latest.json directly via edge-functions/latest.json.js
 
 **RULE**:
-When implementing operations in `.agents/notes/implemented/bug-fix/2026-10-20-root应用迁移授权.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/notes/implemented/feature/2026-12-08-latest-json-umami-launch-stats.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6f80bab`: transfer): 修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46b81534`: docs): route /latest.json directly via edge-functions/latest.json.js. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/notes/implemented/bug-fix/2026-10-20-root应用迁移授权.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/notes/implemented/feature/2026-12-08-latest-json-umami-launch-stats.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-`retryTransfer` 默认作为后台维护路径，不弹授权框；前台异常恢复弹窗（`AppMigrationTaskRecoveryView`）显式传入 `allowsAdministratorPrompt: true` 以允许用户主动重试时重新获得授权机会，同时用户直接再次发起迁移也会通过 start/resume 获得授权机会；交换完成但清理待授权的事务仍保留原记录和基线。恢复格式与原件位置不变。
-
-> 后续演进：关于管理员授权执行器改为独立可取消 `/usr/bin/osascript` 子进程（两阶段超时与标记文件协作）、提权判定扩展至 App Store 与非当前用户属主应用、以及「App 管理」权限前置引导，见[管理员授权可取消、分阶段超时与受保护应用重试](../../implemented/bug-fix/2026-12-04-管理员授权可取消与受保护应用重试.md)。
+在 `User_docs` 的 EdgeOne Pages 部署层增加边缘函数 `User_docs/edge-functions/latest.json.js`，直接按文件路由接管 `/latest.json`，在不改动 AppPorts 客户端的前提下完成匿名汇总统计，并将事件异步上报至维护者自托管的 Umami 实例（NAS Docker 经既有 frp + 1Panel HTTPS 反代暴露 `/api/send`）。
+- **单一真源与无循环回源**：`User_docs/docs/public/latest.json` 仍是发版唯一真源。`User_docs/scripts/prepare-fumadocs.mjs` 在构建时同时输出 `public/latest.json` 与完全一致的 `public/latest-feed.json`。边缘函数位于 `User_docs/edge-functions/latest.json.js`（直接匹配 `/latest.json`，不使用 `edgeone.json` 重写，因为 EdgeOne Pages 的 `rewrites` 只面向静态资源、重定向至边缘函数会返回 404），内部通过标准 Fetch 读取同源静态缓存资源 `/latest-feed.json`，避免死循环，也避免依赖特定打包器的 JSON 模块加载器或构建顺序。
+- **防缓存旁路与零阻塞交付**：`/latest.json` 边缘函数响应必须返回 `Cache-Control: no-store`，防止 CDN 边缘缓存直接命中并跳过边缘函数；内部静态文件 `/latest-feed.json` 仍可由边缘节点缓存，保证响应延迟维持在毫秒级。所有统计上报必须通过 `context.waitUntil` 异步执行，附带 4 秒超时并吞掉全部异常，确保 NAS 或隧道不可用时 `latest.json` 仍正常返回 HTTP 200（满足客户端 3 秒更新检查超时边界）。
+- `User_docs/scripts/check-docs.mjs` 校验 `out/latest-feed.json` 与 `docs/public/latest.json` 字节一致，并直接调用 `edge-functions/latest.json.js` 验证 4 个核心路径：① `AppPorts-UpdateChecker` GET 触发带 `X-Ingest-Secret` 与 `payload.ip` 的 Umami 上报且响应带 `Cache-Control: no-store`；② 浏览器 UA 不触发上报；③ `HEAD` 请求不触发上报；④ 上报抛出异常时主响应仍返回 HTTP 200 与完整 `latest.json`。
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-`retryTransfer` 是后台维护路径，不弹授权框。用户主动重试迁移会通过 start/resume 再次获得授权机会；交换完成但清理待授权的事务仍保留原记录和基线。恢复格式与原件位置不变。
+在 `User_docs` 的 EdgeOne Pages 部署层增加边缘函数 `User_docs/edge-functions/api/latest.js` 与 `User_docs/edgeone.json` 路由重写，将 `/latest.json` 透明重写至 `/api/latest`，在不改动 AppPorts 客户端的前提下完成匿名汇总统计，并将事件异步上报至维护者自托管的 Umami 实例（NAS Docker 经既有 frp + 1Panel HTTPS 反代暴露 `/api/send`）。
+- **单一真源与无循环回源**：`User_docs/docs/public/latest.json` 仍是发版唯一真源。`User_docs/scripts/prepare-fumadocs.mjs` 在构建时同时输出 `public/latest.json` 与完全一致的 `public/latest-feed.json`。`edgeone.json` 仅将 `/latest.json` 重写至 `/api/latest`，边缘函数内部通过标准 Fetch 读取同源静态缓存资源 `/latest-feed.json`，避免重写死循环，也避免依赖特定打包器的 JSON 模块加载器或构建顺序。
+- **防缓存旁路与零阻塞交付**：`/api/latest` 响应必须返回 `Cache-Control: no-store`，防止 CDN 边缘缓存直接命中并跳过边缘函数；内部静态文件 `/latest-feed.json` 仍可由边缘节点缓存，保证响应延迟维持在毫秒级。所有统计上报必须通过 `context.waitUntil` 异步执行，附带 4 秒超时并吞掉全部异常，确保 NAS 或隧道不可用时 `latest.json` 仍正常返回 HTTP 200（满足客户端 3 秒更新检查超时边界）。
+- `User_docs/scripts/check-docs.mjs` 校验 `out/latest-feed.json` 与 `docs/public/latest.json` 字节一致、`edgeone.json` 包含 `/latest.json -> /api/latest` 重写，并直接调用 `edge-functions/api/latest.js` 验证 4 个核心路径：① `AppPorts-UpdateChecker` GET 触发带 `X-Ingest-Secret` 与 `payload.ip` 的 Umami 上报且响应带 `Cache-Control: no-store`；② 浏览器 UA 不触发上报；③ `HEAD` 请求不触发上报；④ 上报抛出异常时主响应仍返回 HTTP 200 与完整 `latest.json`。
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6f80bab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46b81534` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

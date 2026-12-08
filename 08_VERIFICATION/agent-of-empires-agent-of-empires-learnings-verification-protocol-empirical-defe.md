@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T07:27:28.458Z",
+  "timestamp": "2026-12-08T22:43:35.060Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T07:27:28.458Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T22:43:35.060Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `f27ae55b`  
+> **Source Version**: `a6b32ffb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T07:27:16.815Z  
+> **Timestamp**: 2026-12-08T22:43:18.552Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:27:16.604Z  
+> **Harvest Timestamp**: 2026-12-08T22:43:18.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5279 stars
+- **Stars / Engagement**: 5418 stars
 
 ---
 
@@ -65,7 +65,7 @@ PROVENANCE_END -->
 ### Core Architecture Module: `acp-worker/aoe-agent/src/aoeMeta.ts`
 ```
 /**
- * `_meta.aoe` v2 for outgoing updates, see
+ * `_meta.aoe` v3 for outgoing updates, see
  * docs/development/internals/acp-primitive-contract.md. Its own module so it
  * is testable without connecting to stdio.
  */
@@ -74,7 +74,7 @@ PROVENANCE_END -->
 export function toolCallMeta(toolCallId: string, label: string) {
   return {
     aoe: {
-      v: 2,
+      v: 3,
       key: `tool-call:${toolCallId}`,
       tool_presentation: { label },
     },
@@ -110,6 +110,7 @@ import { toolCallMeta } from "./aoeMeta.ts";
 import { classifyKind } from "./toolKind.ts";
 import { createAgentStream } from "./transport.ts";
 import { DEFAULT_MODEL, pickModel } from "./model.ts";
+import { shellInvocation } from "./shell.ts";
 
 interface SessionState {
   pendingPrompt: AbortController | null;
@@ -301,19 +302,24 @@ function buildTools(sessionId: string, client: acp.AgentContext) {
     }),
     Bash: tool({
       description:
-        "Run a shell command and capture its output. Used for one-shot tasks; long-running processes are not supported.",
+        "Run a shell command and capture its output. Used for one-shot tasks; long-running processes are not supported. Do not background work with `&`, which holds the output and stalls the call until the process exits.",
       inputSchema: z.object({
-        command: z.string().describe("Shell command to run."),
+        command: z
+          .string()
+          .describe(
+            "Shell line to run under `/bin/sh -c`, so pipes, `&&` and globs work. When `args` is present, this is instead the path of the program to run.",
+          ),
         args: z
           .array(z.string())
           .optional()
-          .describe("Arguments passed to the command."),
+          .describe(
+            "Arguments for the program in `command`, each passed as one word. Any `args`, even an empty array, runs `command` as a program path; omit `args` to run `command` as a shell line.",
+          ),
       }),
       execute: async ({ command, args }) => {
         const { terminalId } = await client.request("terminal/create", {
           sessionId,
-          command,
-          args: args ?? [],
+          ...shellInvocation(command, args),
         });
         try {
           const exit = await client.request("terminal/wait_for_exit", {
@@ -378,17 +384,7 @@ function main() {
     }))
     .onRequest("authenticate", () => ({}))
     .onRequest("session/new", async () => {
-      const sessionId = randomHexId();
-      const artifactDir = process.env.AOE_ARTIFACT_DIR;
-      // Best-effort: a non-writable artifact dir must not block the clear.
-      // The session runs ephemerally; a later load of a missing transcript
-      // resets context rather than replaying another session's history.
-      if (artifactDir) {
-        try {
-          await createTranscript(artifactDir, sessionId);
-        } catch (err) {
-          process.stderr.write(
-            
+    
 ```
 
 ### Core Architecture Module: `acp-worker/aoe-agent/src/model.ts`
@@ -525,6 +521,43 @@ export function pickModel(modelId: string, env: Env = process.env) {
       })(route.modelId);
     }
   }
+}
+
+```
+
+### Core Architecture Module: `acp-worker/aoe-agent/src/shell.ts`
+```
+/**
+ * ACP `terminal/create` takes a program plus argv and runs it without a shell,
+ * so a model-written script such as `pwd && ls -la` needs an explicit shell.
+ *
+ * Its own module so it is testable: `index.ts` calls `main()` at module scope.
+ */
+
+const SHELL = "/bin/sh";
+
+/** The `terminal/create` payload: a program and the argv it runs with. */
+export interface ShellInvocation {
+  command: string;
+  args: string[];
+}
+
+/**
+ * With no `args`, `command` is a shell line: it runs verbatim under `sh -c`,
+ * so the shell syntax the model wrote survives.
+ *
+ * With `args`, even an empty array, `command` is the program: program and argv
+ * go to ACP unchanged, so a path with spaces or quotes stays one executable and
+ * no shell can reinterpret it as a builtin or alias.
+ */
+export function shellInvocation(
+  command: string,
+  args?: readonly string[],
+): ShellInvocation {
+  if (args === undefined) {
+    return { command: SHELL, args: ["-c", command] };
+  }
+  return { command, args: [...args] };
 }
 
 ```
@@ -836,6 +869,7 @@ use crate::acp::acp_client::delete::handle_delete_session_cmd;
 use crate::acp::acp_client::errors::acp_internal_error;
 use crate::acp::acp_client::errors::AcpError;
 use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
+use crate::acp::acp_client::pre_assignment::CarriedPrompts;
 use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
 use crate::acp::acp_client::reset::{
     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
@@ -869,6 +903,9 @@ pub(super) struct Session {
     /// Steers the adapter handed back unconsumed, run as ordinary turns.
     /// Kept here rather than re-sent on the bounded channel this task drains.
     pub(super) pending_prompts: VecDeque<PromptInput>,
+    /// Accepted before `cmd_rx`; stays shared until popped so a stop or a
+    /// second restart still sees what has not run.
+    pub(super) carried_prompts: CarriedPrompts,
 }
 
 /// A named cancel whose control write failed: the turn is still live, so the
@@ -982,8 +1019,16 @@ impl Session {
                     acp_internal_error("native session is not established".into())
                 })?;
             let cancel_deadline = *shared.cancel_deadline.lock().unwrap();
-            // Fallback prompts go first so later messages cannot overtake them.
-            let cmd = match self.pending_prompts.pop_front() {
+            // Carried and fallback prompts go first. They wait while an adopted turn is
+            // outstanding, since sending now would supersede it; new prompts queue behind them.
+            let queued = if shared.adopted_turn_active.load(Ordering::Relaxed) {
+                None
+            } else {
+                self.carried_prompts
+                    .pop_front()
+                    .or_else(|| self.pending_prompts.pop_front())
+            };
+            let cmd = match queued {
                 Some(prompt) => Some(ClientCmd::Prompt(prompt)),
                 None => tokio::select! {
                     biased;
@@ -1022,21 +1067,7 @@ impl Session {
                         continue;
                     }
                 },
-            };
-            match cmd {
-                Some(ClientCmd::Prompt(prompt)) => {
-                    if self.run_prompt(prompt).await? {
-                        break;
-                    }
-                }
-                Some(ClientCmd::CancelChild {
-                    session_id,
-                    respond_to,
-                }) => {
-                    let _ = respond_to.send(self.cancel_child(session_id).await);
-                }
-                Some(ClientCmd::Cancel { expect, respond_to }) => {
-                    // A claimed terminal is already being published, so
+     
 ```
 
 ### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
@@ -1308,308 +1339,17 @@ pub(super) fn detect_off_protocol_work_completed(
 /// `ToolCall` is excluded because the tool may stil
 ```
 
-### Core Architecture Module: `src/acp/runner_lifecycle.rs`
-```
-//! Per-session ownership of a structured-view runner.
-
-use crate::time::Timestamp;
-use std::collections::HashMap;
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
-use tokio_util::sync::CancellationToken;
-
-/// Registry generation and kernel birth identity of one runner.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct RunnerIdentity {
-    pub pid: u32,
-    pub generation: u64,
-    pub birth_fingerprint: Option<crate::process::ProcessBirthFingerprint>,
-}
-
-impl RunnerIdentity {
-    pub fn unattested(pid: u32, generation: u64) -> Self {
-        Self {
-            pid,
-            generation,
-            birth_fingerprint: None,
-        }
-    }
-
-    pub fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
-        Self {
-            pid: record.pid,
-            generation: record.generation,
-            birth_fingerprint: record
-                .runner_identity
-                .as_ref()
-                .map(crate::process::process_birth_fingerprint),
-        }
-    }
-
-    pub fn owns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
-        self.pid == record.pid
-            && self.generation == record.generation
-            && self.birth_fingerprint
-                == record
-                    .runner_identity
-                    .as_ref()
-                    .map(crate::process::process_birth_fingerprint)
-    }
-    pub fn disowns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
-        !self.matches_record(record.pid, record.generation)
-            || self
-                .birth_fingerprint
-                .zip(
-                    record
-                        .runner_identity
-                        .as_ref()
-                        .map(crate::process::process_birth_fingerprint),
-                )
-                .is_some_and(|(expected, current)| expected != current)
-    }
-
-    /// Legacy zero generations do not establish destructive authority.
-    pub fn matches_record(&self, pid: u32, generation: u64) -> bool {
-        self.pid == pid
-            && (self.generation == 0 || generation == 0 || self.generation == generation)
-    }
-}
-
-/// Frozen authority for native processes outside the runner's process group.
-#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-#[serde(tag = "state", rename_all = "snake_case")]
-pub(crate) enum PrimeOwnership {
-    #[default]
-    Unresolved,
-    NotPrime,
-    Owned {
-        runtime: Box<crate::process::prime::PrimeRuntime>,
-    },
-}
-
-impl PrimeOwnership {
-    pub(crate) fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
-        match &record.prime_runtime {
-            Some(runtime) => Self::Owned {
-                runtime: Box::new(runtime.clone()),
-            },
-            None if record.agent_key != "prime-agent" => Self::NotPrime,
-            None => Self::Unresolved,
-        }
-    }
-
-    pub(crate) fn ensure_stopped(&self) -> anyhow::Result<()> {
-        match self {
-            Self::NotPrime => Ok(()),
-            Self::Owned { runtime } => runtime.verify_stopped(),
-            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
-        }
-    }
-
-    pub(crate) fn retire(&self) -> anyhow::Result<()> {
-        match self {
-            Self::NotPrime => Ok(()),
-            Self::Owned { runtime } => runtime.cleanup(),
-            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
-        }
-    }
-}
-
-/// Which code path is bringing a worker up.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ResumeKind {
-    Attach,
-    /// A spawn for a session with a stored ACP session id.
-    Spawn,
-    /// A spawn for a session that has no stored ACP session id yet.
-    SpawnFirst,
-}
-
-/// When the current start was admitted, and whether it is a session's first.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct WorkerStart {
-    pub first_start: bool,
-    pub started_at: Timestamp,
-}
-
-fn report_exit(
-    status: std::io::Result<std::process::ExitStatus>,
-    exited: &tokio::sync::watch::Sender<Option<String>>,
-) {
-    let _ = exited.send(Some(match status {
-        Ok(status) => status.to_string(),
-        Err(error) => format!("wait failed: {error}"),
-    }));
-}
-
-/// Authority token for one epoch of one session.
-#[derive(Debug, Clone)]
-pub struct Lease {
-    session_id: String,
-    epoch: u64,
-    construction: Arc<Construction>,
-}
-
-#[derive(Debug, Clone)]
-pub(crate) struct StopCompletion {
-    pub(crate) reason: Option<String>,
-    pub(crate) done: bool,
-}
-
-struct Construction {
-    id: uuid::Uuid,
-    cancellation: CancellationToken,
-    retirement_authorized: std::sync::atomic::AtomicBool,
-    runner: Mutex<Option<RunnerIdentity>>,
-    scopes: Mutex<Vec<crate::process::worker_registry::ScopeOwnership>>,
-    admission: Mutex<Option<crate::acp::supervisor::LaunchAdmission>>,
-    prime: Mutex<PrimeOwnership>,
-    cancelled_before_birth: std::sync::atomic::AtomicBool,
-    adapter_route: Mutex<Option<Arc<AdapterRetirementRoute>>>,
-    adapter_delete_handled: std::sync::atomic::AtomicBool,
-    stop_completion: Mutex<Option<StopCompletion>>,
-    retirement: crate::acp::supervisor::RetirementResources,
-    previous_runner: Mutex<Option<RunnerIdentity>>,
-    retire_previous: std::sync::atomic::AtomicBool,
-    spawn_attestor:
-        Mutex<Option<tokio::sync::mpsc::UnboundedSender<tokio::sync::oneshot::Sender<bool>>>>,
-    /// Wall-clock ms of admission, refreshed on install so a slow start
-    /// does not read as idle; atomic only so tests can backdate it.
-    idle_baseline_ms: std::sync::atomic::AtomicI64,
-    /// Prompts admitted to this epoch; an idle stop observed before one is void.
-    admissions: std::sync::atomic::AtomicU64,
-    /// Admitted prompts whose publication has not settled yet.
-    unsettled_admissions: std::sync::atomic::AtomicU64,
-    /// A rate limit rejecting this launch belongs to its caller, which reads it from the error.
-    defers_rate_limit_rejection: std::sync::atomic::AtomicBool,
-}
-
-impl Default for Construction {
-    fn default() -> Self {
-        Self {
-            id: uuid::Uuid::new_v4(),
-            cancellation: CancellationToken::new(),
-            retirement_authorized: std::sync::atomic::AtomicBool::new(true),
-            runner: Mutex::default(),
-            scopes: Mutex::default(),
-            admission: Mutex::default(),
-            prime: Mutex::default(),
-            cancelled_before_birth: std::sync::atomic::AtomicBool::new(false),
-            adapter_route: Mutex::default(),
-            adapter_delete_handled: std::sync::atomic::AtomicBool::new(false),
-            stop_completion: Mutex::default(),
-            retirement: crate::acp::supervisor::RetirementResources::default(),
-            previous_runner: Mutex::default(),
-            retire_previous: std::sync::atomic::AtomicBool::new(false),
-            spawn_attestor: Mutex::default(),
-            idle_baseline_ms: std::sync::atomic::AtomicI64::new(
-                crate::time::Timestamp::now().as_millis(),
-            ),
-            admissions: std::sync::atomic::AtomicU64::new(0),
-            unsettled_admissions: std::sync::atomic::AtomicU64::new(0),
-            defers_rate_limit_rejection: std::sync::atomic::AtomicBool::new(false),
-        }
-    }
-}
-
-impl std::fmt::Debug for Construction {
-    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        fmt.debug_struct("Construction").finish_non_exhaustive()
-    }
-}
-
-impl PartialEq for Lease {
-    fn eq(&self, other: &Self) -> bool {
-        self.session_id == other.session_id
-            && self.epoch == other.epoch
-            && self.producer_id() == other.producer_id()
-    }
-}
-
-impl Eq for Lease {}
-pub(crate) struct AdapterRetirementRoute {
-    pub(crate) client: Arc<crate::acp::acp_client::AcpClient>,
-    pub(crate) identity: RunnerIdentity,
-    pub(crate) acp_id: String,
-    pub(crate) adapter: String,
-    pub(crate) gate: tokio::sync::Mutex<()>,
-    pub(crate) retired: std::sync::atomic::AtomicBool,
-}
-
-/// Holds an admission unsettled until its prompt's publication ends.
-pub(crate) struct AdmissionGuard(Arc<Construction>);
-
-impl Drop for AdmissionGuard {
-    fn drop(&mut self) {
-        self.0
-            .unsettled_admissions
-            .fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
-    }
-}
-
-impl Lease {
-    /// When this epoch was admitted or last became running, in ms since the Unix epoch.
-    pub(crate) fn idle_baseline_ms(&self) -> i64 {
-        self.construction
-            .idle_baseline_ms
-            .load(std::sync::atomic::Ordering::Relaxed)
-    }
-
-    pub(crate) fn admissions(&self) -> u64 {
-        self.construction
-            .admissions
-            .load(std::sync::atomic::Ordering::Acquire)
-    }
-
-    /// Whether an admitted prompt is still being published. Read after
-    /// [`Self::admissions`]: an admission that count missed fails a stop
-    /// observed with it, and one it saw is either settled or reported here.
-    pub(crate) fn has_unsettled_admission(&self) -> bool {
-        self.construction
-            .unsettled_admissions
-            .load(std::sync::atomic::Ordering::Acquire)
-            > 0
-    }
-
-    #[cfg(test)]
-    pub(crate) fn test_backdate_idle_baseline(&self, ms: i64) {
-        self.construction
-            .idle_baseline_ms
-            .store(ms, std::sync::atomic::Ordering::Relaxed);
-    }
-
-    /// The closing `Stopped` reason a stop asked for, published or not.
-    #[cfg(test)]
-    pub(crate) fn test_stop_reason(&self) -> Option<String> {
-        self.construction
-            .stop_completion
-            .lock()
-            .unwrap()
-            .as_ref()
-            .and_then(|debt| debt.reason.clone())
-    }
-
-    /// An attach observes the original runner until installation or an explicit stop.
-    pub(crate) fn is_borrowed_attach(&self) -> bool {
-        !self
-            .construction
-            .retirement_authorized
-  
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6592** (2026-12-06): **Featured pins: scheduled workflow cannot assume the Kache AWS role**
-  *Symptoms*: ### What happened?  The scheduled `Featured pins` workflow on `main` fails in `.github/actions/kache`, before the pin command, with `Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity`.  - [Failure before #6580](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47394834215/job/145257486395) - [Same failure after #6580](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47459031692/job/145479671477)  The workflow and Kache action were unchanged by #6580. This is the scheduled workflow on `main`, not the merge-queue cache case in #5257. The specific AWS trust condition causing the denial has not been verified.  ### Expected  The scheduled workflow reaches the pin command without broadening the AWS role's trust beyond its intended scope.  ### AI usage  Codex assisted with CI evidence and drafting. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6311 - ci: pin featured plugins outside the release PR [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedb
+- **Issue #6702** (2026-12-08): **Forward scrollbar: queued notches and a thumb drag keep scrolling a terminal after it goes inactive**
+  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  Found in review of #6670 (CodeRabbit thread 4832690284, and jerome-benoit's approval review). Part of #6561.  ## What happens The forward scrollbar beside a full-screen mouse app keeps scrolling a terminal after it goes inactive (deselected, or its selection held): - **Queued notches.** A held arrow or a Page button queues wheel notches in `NotchPacer` (`web/src/components/live-terminal/pacing.ts`). With #6670 a hold ends when the scrollbar is disabled, but the pacer keeps its backlog, and its fallback timer still sends it through `forwardWheel`: up to 64 notches reach the pane after it was deselected. - **Thumb drag.** A drag in progress keeps its `requestAnimationFrame` loop calling `scrollNotches` while `disabled` is true, until the pointer is released.  ## Expected When the scrollbar becomes disabled, a drag in progress ends and the pacer drops any queued notches, so nothing more reaches the inactive pane.  ## Where - `web/src/components/live-terminal/ForwardScrollbar.tsx`: the unmount-only `stopDrag` effect; `disabled` isn't watched for a drag or the queue. - `MobileLiveTerminal.tsx` passes the pacer's cancel as `cancelScroll`.  ## Done when - Disabling the scrollbar during a hold drops the queued notches (`cancelScroll` runs), and enabling again doesn't resume. - Disabling it during a drag ends the drag: the thumb springs back and no further notches go out. - Rows in `ForwardScrollbar.test.tsx` for both, ea
 
-- **Issue #6591** (2026-12-05): **Playwright mocked: plan modal test leaves diff/file request unmocked**
-  *Symptoms*: ### What happened?  `web/tests/acp-plan-modal.spec.ts:141` fails when clicking `PLAN.md` with an approval pending. The mocked test harness rejects `GET /api/sessions/sess-1/diff/file` as unmocked, including after a retry.  - [First merge-group failure](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47452157897/job/145456416292) - [Same failure on main](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47455620470/job/145468205750) - [Passing second merge-group run](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47453936275/job/145462490976)  The `web/` tree and `tests.yml` were unchanged by #6580. The cause of the variation is not established.  ### Expected  Opening the plan file should exercise the file viewer without leaking an unmocked API request. Preserve the assertions that the modal closes and approval stays pending.  ### AI usage  Codex assisted with CI evidence and drafting. 
+- **Issue #6668** (2026-12-07): **TUI: a dismissed sandbox image update can come back after a newer one is dismissed**
+  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.   Follow-up from Seluj78's review of #5942.  The TUI remembers one dismissed image digest (`dismissed_image_digest` in `src/tui/app.rs`), and the Daemon saves one (`app_state.dismissed_image_digest`, reported as `dismissed_digest` by `image-status`). Dismissing D1 and then D2 replaces D1 in both places, so if the image tag moves back to D1, its update is offered again. On a Daemon that cannot save the dismissal, the TUI's slot is the only record, so this happens within one run as well.  It needs the tag to go back to a digest that was already offered, so it should be rare. A fix could keep the digests dismissed during this run as a small set in the TUI, so none of them is offered again on that run, whether or not the Daemon saved them. Keeping a set across restarts would change the saved schema (`app_state.dismissed_image_digest` is one string) and need a migration in `src/migrations/`, so it is worth deciding first whether a dismissed digest should stay dismissed after a newer one.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1626,1178 +1366,1317 @@ impl Lease {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `340b8daa` (2026-12-06)
-**Commit Message**: feat(setup): add a first-session step and a first-run record shared with the TUI (#6318)
+### Incident Patch 1: `bb8ed75b` (2026-12-08)
+**Commit Message**: fix(acp): carry prompts accepted before assignment across restart (#6195)
 
-* feat(setup): first-session step and a first-run record both surfaces share
+* fix(acp): track prompts accepted before the session is assigned (#5270)
 
-The setup record gains the first-run goal and project path and a final
-First session step, configured once any session exists. Start session
-saves the goal, finishes setup and opens the new-session form with the
-goal as its prompt. Finishing or leaving setup also ends the TUI's
-first-run screen (`has_seen_welcome`), and `welcome_seen` lets the TUI
-end first run without finishing web setup.
-
-Hook approval stays on the Daemon host: the step points to
-`aoe hooks approve` instead of granting it through this un-elevated
-route.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* feat(setup): start without a repo in a scratch folder and drop steps that can't apply
-
-The Project step loses its Clone tab; with no repo the first session opens
-as a scratch session. Worktrees shows only once a repo is set up and
-Sandbox only with a container runtime on PATH. Setup rows show a label and
-a control, the Access step is one sentence, and the leave note is gone.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(setup): carr
-
-**File**: `docs/guides/web/dashboard.md` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ Individual settings appear under `Settings`: a writable toggle flips inline with
- 
- ## First-run onboarding
- 
--Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
-+Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
- 
- Once setup is out of the way, an interactive walkthrough highlights the major regions (command bar, sidebar, starting a session, settings, and inside a session the diff panel and composer). Two of its steps open Settings for you: the Worktree tab, explaining the per-session path templates, and the Plugins tab, explaining how to find, install, and trust plugins. Each step lists its keyboard shortcuts and has a **Skip** button.
- 
-```
-
-**File**: `src/containers/mod.rs` (modified, +15/-9)
-```diff
-@@ -25,19 +25,25 @@ pub(crate) use execution::{ContainerExecutionSnapshot, RuntimeExecutionSnapshot}
- pub(crate) use runtime::RuntimeKind;
- pub use runtime::{ContainerRuntime, ContainerState};
- 
--/// Returns the CLI binary name for the configured container runtime.
--pub fn runtime_binary() -> &'static str {
--    if let Ok(cfg) = Config::load() {
--        match cfg.sandbox.container_runtime {
--            ContainerRuntimeName::AppleContainer => "container",
--            ContainerRuntimeName::Docker => "docker",
--            ContainerRuntimeName::Podman => "podman",
-+impl ContainerRuntimeName {
-+    /// The runtime's CLI binary name.
-+    pub fn binary(self) -> &'static str {
-+        match self {
-+            Self::AppleContainer => "container",
-+            Self::Docker => "docker",
-+            Self::Podman => "podman",
-         }
--    } else {
--        "docker"
-     }
- }
- 
-+/// Returns the CLI binary name for the configured container runtime.
-+pub fn runtime_binary() -> &'static str {
-+    Config::load()
-+        .map(|cfg| cfg.sandbox.container_runtime)
-+        .unwrap_or_default()
-+        .binary()
-+}
-+
- /// Name prefix every aoe sandbox container carries. Also the filter a batch
- /// listing passes to the runtime, so the two cannot drift.
- pub const SANDBOX_NAME_PREFIX: &str = "aoe-sandbox-";
-```
-
-**File**: `src/server/api/setup.rs` (modified, +191/-16)
-```diff
-@@ -1,6 +1,7 @@
--//! Web setup wizard state. Step progress is derived from real configuration on
--//! every read; `state.toml` only records which steps were skipped or confirmed
--//! and whether the wizard was finished, deferred, or its banner dismissed.
-+//! First-run setup state for the web wizard. Step progress is derived from real
-+//! configuration on every read; `state.toml` only records which steps were skipped or
-+//! confirmed, the first session's folder, and whether setup was finished, deferred, or its
-+//! banner dismissed. Finishing or deferring the wizard also marks the TUI welcome seen.
- 
- use std::sync::Arc;
- 
-@@ -11,13 +12,14 @@ use super::{api_error, AppState};
- use crate::session::config::AppStateConfig;
- 
- /// The closed step catalog, in wizard order: `(key, required)`.
--const STEPS: [(&str, bool); 6] = [
-+const STEPS: [(&str, bool); 7] = [
-     ("theme_telemetry", false),
-     ("agents", true),
-     ("project", false),
-     ("worktrees", false),
-     ("sandbox", false),
-     ("notifications", false),
-+    ("first_session", false),
- ];
- 
- /// Global `config.toml` keys that configure a step. Every config write saves
-@@ -56,6 +58,11 @@ struct SetupInputs {
-     telemetry_answered: bool,
-     agent_installed: bool,
-     project_exists: bool,
-+    /// A registered Project or the first session's folder is a git repository; either
-+    /// can be a plain folder.
-+    repo_exists: bool,
-+    session_exists: bool,
-+    container_runtime: bool,
-     config: toml::Table,
-     defaults: toml::Table,
- }
-@@ -65,6 +72,7 @@ fn step_configured(key: &str, inputs: &SetupInputs) -> bool {
-         "theme_telemetry" => inputs.telemetry_answered,
-         "agents" => inputs.agent_installed,
-         "project" => inputs.project_exists,
-+        "first_session" => inputs.session_exists,
-         _ => CONFIG_KEYS
-             .iter()
-             .find(|(step, _, _)| *step == key)
-@@ -88,7 +96,7 @@ pub struct SetupStep {
-     pub required: bool,
-     /// Set up, from config or by keeping the defaults in the wizard.
-     pub configured: bool,
--    /// The user kept this optional step's defaults in the wizard.
-+    /// Configured only because the user kept this optional step's defaults in the wizard.
-     pub confirmed: bool,
-     pub skipped: bool,
- }
-@@ -106,6 +114,11 @@ pub struct SetupStatus {
-     pub deferred: bool,
-     pub banner_dismissed: bool,
-     pub steps: Vec<SetupStep>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub project_path: Option<String>,
-+    /// Host sessions of most agents need this approval, which is only granted on the
-+    /// Daemon host (`aoe hooks approve` or the TUI), never through this route.
-+    pub agent_hooks_acknowledged: bool,
-     pub tmux: bool,
-     pub git: bool,
-     pub access: SetupAccess,
-@@ -116,20 +129,33 @@ fn build_steps(inputs: &SetupInputs, app: &AppStateConfig) -> Vec<SetupStep> {
-     let confirmed = known_steps(&app.setup_confirmed_steps);
-     STEPS
-         .iter()
-+        .filter(|(key, _)| step_applies(key, inputs))
-         .map(|(key, required)| {
-             // A required step is only ever done by being configured.
--            let confirmed = !required && confirmed.contains(key);
-+            let from_config = step_configured(key, inputs);
-+            let confirmed = !required && !from_config && confirmed.contains(key);
-             SetupStep {
-                 key: key.to_string(),
-                 required: *required,
--                configured: confirmed || step_configured(key, inputs),
-+                configured: confirmed || from_config,
-                 confirmed,
-                 skipped: skipped.contains(key),
-             }
-         })
-         .collect()
- }
- 
-+/// Worktrees need a repo and Sandbox a container runtime; a step whose settings
-+/// were already changed stays so they can be changed back.
-+fn step_applies(key: &str, inputs: &SetupInputs) -> bool {
-+    let usable = match key {
-+        "worktrees" => inputs.repo_exists,
-+        "sandbox" => inputs.container_runtime,
-+        _ => true,
-+    };
-+    usable || step_configured(key, inputs)
-+}
-+
- /// Stored skip keys a newer or older build no longer knows are dropped.
- fn known_steps(stored: &[String]) -> Vec<&'static str> {
-     STEPS
-@@ -156,14 +182,31 @@ fn open_required_step(inputs: &SetupInputs) -> Option<&'static str> {
-         .map(|(key, _)| *key)
- }
- 
--fn load_inputs(profile: &str, project_exists: bool) -> SetupInputs {
-+/// What the setup record knows before it reads configuration.
-+struct Existing {
-+    project_paths: Vec<String>,
-+    sessions: bool,
-+}
-+
-+fn load_inputs(profile: &str, existing: Existing, first_session: Option<&str>) -> SetupInputs {
-     // Typed, so a value `Config` rejects counts as unset rather than configured.
-     let config = crate::session::Config::load_or_warn();
-     SetupInputs {
-         telemetry_answered: config.app_state.has_responded_to_telemetry
-             || crate::telemetry::do_not_track(),
-         agent_inst
-```
-
-**File**: `src/session/config/mod.rs` (modified, +3/-0)
-```diff
-@@ -1020,6 +1020,9 @@ pub struct AppStateConfig {
-     /// The user closed the dashboard's "Finish setting up" banner.
-     #[serde(default)]
-     pub setup_banner_dismissed: bool,
-+    /// Where the first session starts, from either first-run surface.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub setup_project_path: Option<String>,
- 
-     /// Server-side mirror of the web dashboard's syncable UI state, keyed by
-     /// the frontend's localStorage key (the value is the opaque string the
-```
-
-**File**: `src/session/config/persisted_sample.rs` (modified, +1/-0)
-```diff
-@@ -99,6 +99,7 @@ pub(crate) fn app_state() -> Value {
-         "archived_section_collapsed": true,
-         "project_group_collapsed": ["p"],
-         "tips_seen": ["t"],
-+        "setup_project_path": "/p",
-         "setup_skipped_steps": ["s"],
-         "setup_confirmed_steps": ["c"],
-         "web_ui_state": {"k": "v"},
-```
-
-**File**: `tests/fixtures/persisted-shapes.json` (modified, +1/-0)
-```diff
-@@ -32,6 +32,7 @@
-       ],
-       "setup_deferred": "boolean",
-       "setup_finished": "boolean",
-+      "setup_project_path": "string",
-       "setup_skipped_steps": [
-         "string"
-       ],
-```
-
-**File**: `web/src/App.tsx` (modified, +9/-1)
-```diff
-@@ -3141,7 +3141,15 @@ function AppContent({
-         about={serverAbout}
-         profile={serverAbout?.profile ?? ""}
-         refresh={setup.refresh}
--        onLeave={() => navigate("/")}
-+        onLeave={(firstSession) => {
-+          navigate("/");
-+          if (firstSession) {
-+            // A leftover failed-create restore would outrank this prefill.
-+            clearRestore();
-+            setWizardPrefill(firstSession);
-+            setShowSessionWizard(true);
-+          }
-+        }}
-       />
-     );
-   }
-```
-
-**File**: `web/src/components/settings/SchemaSection.tsx` (modified, +4/-4)
-```diff
-@@ -29,8 +29,8 @@ interface Props {
-   /** CityHall curation: an allowlist and a denylist of field names. */
-   onlyFields?: readonly string[];
-   hideFields?: readonly string[];
--  /** The setup wizard shows rows without their config keys. */
--  hideKeys?: boolean;
-+  /** The setup wizard shows only each row's label and control. */
-+  compact?: boolean;
- }
- 
- /** Client-side list-entry check mirroring the server rule. */
-@@ -212,7 +212,7 @@ export function SchemaSection({
-   focusRequest,
-   onlyFields,
-   hideFields,
--  hideKeys = false,
-+  compact = false,
- }: Props) {
-   const fields = schema.filter(
-     (d) =>
-@@ -249,7 +249,7 @@ export function SchemaSection({
-         data-settings-field={`${d.section}.${d.field}`}
-         className={isTarget ? "animate-settings-highlight" : undefined}
-       >
--        <SettingRow descriptor={d} placement={placement(d)} group={isGroup(d)} hideKey={hideKeys}>
-+        <SettingRow descriptor={d} placement={placement(d)} group={isGroup(d)} compact={compact}>
-           {(row) => node(row)}
-         </SettingRow>
-       </div>
-```
-
----
-
-### Incident Patch 2: `d8a1c78c` (2026-12-07)
-**Commit Message**: fix(process): stop setsid descendants when a runner settles (#6221)
-
-* fix(process): stop a runner's setsid descendants when it is settled
-
-RunnerProcessGuard::settle signalled only the runner's process group, so
-a child the Agent started with setsid kept running after a Structured
-Session restart and held its port. Snapshot the attested runner's
-parent-PID descendants, bound to their start identity, before the first
-signal, and TERM then KILL them under the same deadline as the group.
-A fork after the snapshot is still missed.
+A client now records each prompt until its session is assigned, so a restart
+can take them synchronously. The old command loop skips a handed-off prompt,
+and a replacement's connection runs carried prompts first, after session/new.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(process): call process_birth_fingerprint now that main moved it
+* fix(acp): let a restart handoff stop owe a non-publishing Stopped (#5270)
+
+A real stop replaces an unpublished handoff debt; a handoff after a real
+reason keeps the real reason.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(process): keep group KILL escalation when a descendant signal fails
+* fix(acp): carry pre-assignment prompts across a restart (#5270)
 
-Descendant TERM, KILL and exit probes are best effort: an error on one
-no longer returns before the group's escalation. The setsid test now
-requires a live child in its own group and kills it on drop.
-
-Addresses review feedback on #6221.
+Restart takes the old worker's unassigned prompts after the submission
+barrier, stops it with the handoff policy, and hands them to the replacement.
+A failed replacement ends the turn Stopped(user_stopped) once; force stop
+drops carried prompts.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(process): track escaped descendants by physical birth and bound macOS ps
+* fix(web): drop the Restart caption now that a pending prompt survives it (#5270)
 
-A descendant that execs changes its ma
+The server now carries a prompt accepted before session assignment across
+Re
 
-**File**: `src/process/linux.rs` (modified, +114/-6)
+**File**: `docs/structured-view/troubleshooting.md` (modified, +1/-1)
 ```diff
-@@ -2519,14 +2519,20 @@ pub(super) fn collect_pid_tree(pid: u32) -> Vec<u32> {
-     pids
- }
+@@ -75,7 +75,7 @@ Some adapters finish a turn, stream the final message and end-of-turn usage, but
  
--pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
-+/// Every readable entry, and whether the whole table was read before `deadline`.
-+fn read_children_map(deadline: std::time::Instant) -> Option<(HashMap<u32, Vec<u32>>, bool)> {
-     let mut children_map: HashMap<u32, Vec<u32>> = HashMap::new();
-+    let mut complete = true;
-     let proc_dir = Path::new("/proc");
-     let Ok(entries) = fs::read_dir(proc_dir) else {
--        return children_map;
-+        return None;
-     };
+ - Read `aoe acp logs --session <id>`, or **Open agent log** on the red startup-error banner.
+ - Check the connection chrome at the top of the view for reconnect status.
+-- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is stopped; send it again once the agent is ready.
++- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is delivered once after Restart. If the replacement fails to start, that message is stopped; send it again once the agent is ready.
+ - A repeatedly-failing worker is parked with a red "session parked" banner: retry from the dashboard or run `aoe acp restart <session>`.
  
-     for entry in entries.flatten() {
-+        if std::time::Instant::now() >= deadline {
-+            complete = false;
-+            break;
-+        }
-         let name = entry.file_name();
-         let name_str = name.to_string_lossy();
- 
-@@ -2535,16 +2541,64 @@ pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
-         };
- 
-         let stat_path = entry.path().join("stat");
--        let Ok(content) = fs::read_to_string(&stat_path) else {
--            continue;
-+        // `comm` may hold arbitrary bytes, so read lossily; only a vanished entry is skipped.
-+        let content = match fs::read(&stat_path) {
-+            Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
-+            Err(error) if process_disappeared(&error) => continue,
-+            Err(error) => {
-+                use std::os::unix::fs::MetadataExt as _;
-+                let owner = entry.metadata().ok().map(|metadata| metadata.uid());
-+                // A foreign entry hidden by hidepid cannot be our descendant.
-+                if !foreign_process_permission_error(&error, owner, unsafe { libc::geteuid() }) {
-+                    complete = false;
-+                }
-+                continue;
-+            }
-         };
- 
-         if let Some(ppid) = parse_stat_field(&content, 3) {
-             children_map.entry(ppid as u32).or_default().push(child_pid);
-         }
-     }
- 
--    children_map
-+    Some((children_map, complete))
-+}
-+
-+/// Pidfds capture may hold: half the free descriptors, so group settlement keeps the rest.
-+/// Zero when usage is unknown, so capture never runs without proven headroom.
-+pub(super) fn descriptor_budget() -> usize {
-+    let mut limit = std::mem::MaybeUninit::<libc::rlimit>::uninit();
-+    if unsafe { libc::getrlimit(libc::RLIMIT_NOFILE, limit.as_mut_ptr()) } != 0 {
-+        return 0;
-+    }
-+    let soft = unsafe { limit.assume_init() }.rlim_cur;
-+    let open = fs::read_dir("/proc/self/fd")
-+        .ok()
-+        .map(|entries| entries.count());
-+    budget_from(soft, open)
-+}
-+
-+fn budget_from(soft: u64, open: Option<usize>) -> usize {
-+    let Some(open) = open else { return 0 };
-+    usize::try_from(soft.saturating_sub(open as u64) / 2).unwrap_or(usize::MAX)
-+}
-+
-+pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
-+    read_children_map(std::time::Instant::now() + std::time::Duration::from_secs(5))
-+        .map(|(map, _)| map)
-+        .unwrap_or_default()
-+}
-+
-+/// `pid`'s descendants among the entries read, and whether the table was read completely;
-+/// `None` when it could not be opened.
-+pub(super) fn collect_descendant_pids(
-+    pid: u32,
-+    deadline: std::time::Instant,
-+) -> Option<(Vec<u32>, bool)> {
-+    let (children_map, read_complete) = read_children_map(deadline)?;
-+    let mut pids = vec![pid];
-+    let walked = super::collect_descendants_until(pid, &children_map, Some(deadline), &mut pids);
-+    Some((pids, read_complete && walked))
- }
- 
- /// One `/proc` walk deciding, for each candidate `i`, whether a live process
-@@ -2748,6 +2802,17 @@ impl ProcessHandle {
-         Self::capture_identity(identity, false)
-     }
- 
-+    /// A handle on `pid`'s current incarnation, kept across exec.
-+    pub(super) fn capture_descendant(
-+        pid: u32,
-+        _deadline: std::time::Instant,
-+    ) -> anyhow::Result<Option<Self>> {
-+        let Some(start_id) = process_start_id(pid)? else {
-+            return Ok(None);
-+        };
-+        Self::capture(&super::PrimeProcessIdentity { pid, start_id })
-+    }
-+
-     pub(super) fn capture_owned(
-         identity: &super::PrimeProcessIdentity,
-         _root: &super::OwnedProcessGroup,
-@@ -2846,6 +2911,11 @@ impl ProcessHandle {
-     }
- 
-     pub(super) fn signal(&self, signal: i32) -> anyhow::Result<()> {
-+        self.signal_delivered(signal).map(|_| ())
-+    }
-+
-+    /// Whether the signal reached the live incarnation; false once it is gone.
-+    pub(super) fn signal_delivered(&self, signal: i32) -> anyhow::Result<bool> {
-         use std::os::fd::AsRawFd as _;
-         let result = unsafe {
-             libc::syscall(
-@@ -2861,8 +2931,9 @@ impl ProcessHandle {
-             if !process_disappeared(&error) {
-                 return Err(error).context("signalling owned process handle");
-             }
-+            return Ok(false);
-         }
--        Ok(())
-+        Ok(true)
-     }
- }
- 
-@@ -3285,6 +3356,15 @@ pub(super) fn foregroun
+ The view auto-reconnects with exponential backoff if the WebSocket drops and resumes the transcript where it left off. A **Reconnecting…** line shows only once a drop outlasts two seconds, and not while the dashboard's Daemon unreachable banner already says so; once the attempts are exhausted it offers **Reconnect**, and returning the tab to the foreground reconnects immediately.
 ```
 
-**File**: `src/process/macos.rs` (modified, +69/-7)
+**File**: `src/acp/acp_client/commands.rs` (modified, +4/-1)
 ```diff
-@@ -1838,18 +1838,27 @@ pub(super) fn collect_pid_tree(pid: u32) -> Vec<u32> {
-     pids
+@@ -16,11 +16,13 @@ use crate::acp::state::TurnIdentity;
+ /// receives, and refs to the stored attachments among them, which a refusal
+ /// hands back so Retry resends the same payload.
+ #[derive(Debug, Clone, Default)]
+-pub(super) struct PromptInput {
++pub(crate) struct PromptInput {
+     pub(super) blocks: Vec<ContentBlock>,
+     pub(super) attachments: Vec<PromptAttachmentRef>,
+     /// What the user typed when `blocks` carry more (default instructions).
+     pub(super) original: Option<String>,
++    /// Names this prompt in the client's pre-assignment tracker; 0 when untracked.
++    pub(super) token: u64,
  }
  
--pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
-+fn try_children_map(
-+    timeout: std::time::Duration,
-+    deadline: Option<std::time::Instant>,
-+) -> Option<(HashMap<u32, Vec<u32>>, bool)> {
-     let mut children_map: HashMap<u32, Vec<u32>> = HashMap::new();
- 
--    let Ok(output) = Command::new("ps").args(["-o", "pid=,ppid=", "-A"]).output() else {
--        return children_map;
-+    let Ok(Some(output)) = crate::process::run_with_timeout(
-+        Command::new("ps").args(["-o", "pid=,ppid=", "-A"]),
-+        timeout,
-+    ) else {
-+        return None;
-     };
- 
-     if !output.status.success() {
--        return children_map;
-+        return None;
-     }
- 
-     for line in String::from_utf8_lossy(&output.stdout).lines() {
-+        if deadline.is_some_and(|deadline| std::time::Instant::now() >= deadline) {
-+            return Some((children_map, false));
-+        }
-         let parts: Vec<&str> = line.split_whitespace().collect();
-         if parts.len() >= 2 {
-             if let (Ok(child_pid), Ok(ppid)) = (parts[0].parse::<u32>(), parts[1].parse::<u32>()) {
-@@ -1858,7 +1867,33 @@ pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
+ impl PromptInput {
+@@ -39,6 +41,7 @@ impl From<Vec<ContentBlock>> for PromptInput {
+             blocks,
+             attachments: Vec::new(),
+             original: None,
++            token: 0,
          }
      }
- 
--    children_map
-+    Some((children_map, true))
-+}
-+
-+/// Capture holds audit tokens, not descriptors.
-+pub(super) fn descriptor_budget() -> usize {
-+    usize::MAX
-+}
-+
-+pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
-+    try_children_map(std::time::Duration::from_secs(5), None)
-+        .map(|(map, _)| map)
-+        .unwrap_or_default()
-+}
-+
-+/// `pid`'s descendants, or `None` when the process table could not be read.
-+pub(super) fn collect_descendant_pids(
-+    pid: u32,
-+    deadline: std::time::Instant,
-+) -> Option<(Vec<u32>, bool)> {
-+    let remaining = deadline.saturating_duration_since(std::time::Instant::now());
-+    let (children_map, parsed) = try_children_map(
-+        remaining.min(std::time::Duration::from_secs(5)),
-+        Some(deadline),
-+    )?;
-+    let mut pids = vec![pid];
-+    let walked = super::collect_descendants_until(pid, &children_map, Some(deadline), &mut pids);
-+    Some((pids, parsed && walked))
  }
- 
- /// One `ps -A -ww -E -o command=` fork deciding, for each candidate `i`,
-@@ -2259,6 +2294,24 @@ impl ProcessHandle {
-         }))
-     }
- 
-+    /// A handle on `pid`'s physical birth. Unlike [`Self::capture`], it survives an exec, which
-+    /// changes the audit token's version but not the birth.
-+    pub(super) fn capture_descendant(
-+        pid: u32,
-+        deadline: std::time::Instant,
-+    ) -> anyhow::Result<Option<Self>> {
-+        let Some(birth) = unique_identity(pid, false)?.map(|info| info.unique_id) else {
-+            return Ok(None);
-+        };
-+        let Some(token) = owned_audit_token(pid, birth, deadline)? else {
-+            return Ok(None);
-+        };
-+        Ok(Some(Self {
-+            initial_token: token,
-+            owned_birth: Some(birth),
-+        }))
-+    }
-+
-     pub(super) fn capture_owned(
-         identity: &super::PrimeProcessIdentity,
-         root: &super::OwnedProcessGroup,
-@@ -2355,13 +2408,18 @@ impl ProcessHandle {
-     }
- 
-     pub(super) fn signal(&self, signal: i32) -> anyhow::Result<()> {
-+        self.signal_delivered(signal).map(|_| ())
-+    }
-+
-+    /// Whether the signal reached the live incarnation; false for a stale token or a gone process.
-+    pub(super) fn signal_delivered(&self, signal: i32) -> anyhow::Result<bool> {
-         match signal_audit_token(self.initial_token, signal) {
--            Ok(()) => Ok(()),
-+            Ok(()) => Ok(true),
-             Err(error)
-                 if error.raw_os_error() == Some(libc::ESRCH)
-                     || (error.raw_os_error() == Some(libc::EPERM) && self.exited()?) =>
-             {
--                Ok(())
-+                Ok(false)
-             }
-             Err(error) => Err(error).context("signalling owned audit token"),
-         }
-@@ -2416,6 +2474,10 @@ pub(super) fn process_group_id(pid: u32) -> anyhow::Result<Option<u32>> {
-     }
- }
- 
-+pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
-+    Ok(process_membership(pid)?.map(|info| info.pbi_ppid))
-+}
-+
- fn process_membership(pid: u32) -> anyhow::Result<Option<libc::proc_bsdinfo>> {
-     let mut info = std::mem::MaybeUninit::<libc::proc_bsdinfo>::uninit();
-     let size = std::mem::size_of::<libc::proc_bsdinfo>() as i32;
 ```
 
-**File**: `src/process/mod.rs` (modified, +505/-19)
+**File**: `src/acp/acp_client/connection/command_loop.rs` (modified, +35/-2)
 ```diff
-@@ -1222,21 +1222,36 @@ pub fn reset_signals_on_exec(cmd: &mut Command) {
-     }
+@@ -31,6 +31,7 @@ use crate::acp::acp_client::delete::handle_delete_session_cmd;
+ use crate::acp::acp_client::errors::acp_internal_error;
+ use crate::acp::acp_client::errors::AcpError;
+ use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
++use crate::acp::acp_client::pre_assignment::CarriedPrompts;
+ use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
+ use crate::acp::acp_client::reset::{
+     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
+@@ -64,6 +65,9 @@ pub(super) struct Session {
+     /// Steers the adapter handed back unconsumed, run as ordinary turns.
+     /// Kept here rather than re-sent on the bounded channel this task drains.
+     pub(super) pending_prompts: VecDeque<PromptInput>,
++    /// Accepted before `cmd_rx`; stays shared until popped so a stop or a
++    /// second restart still sees what has not run.
++    pub(super) carried_prompts: CarriedPrompts,
  }
  
--/// Recursively collect all descendant PIDs of `pid` using a pre-built
--/// parent -> children map. Shared by the per-OS `collect_pid_tree`
--/// implementations, which each build the map their own way (a `/proc`
--/// scan on Linux, a `ps` parse on macOS).
-+/// Collect all descendant PIDs of `pid` using a pre-built parent -> children map.
-+/// Shared by the per-OS `collect_pid_tree` implementations, which each build the map
-+/// their own way (a `/proc` scan on Linux, a `ps` parse on macOS).
- fn collect_descendants_from_map(
-     pid: u32,
-     children_map: &HashMap<u32, Vec<u32>>,
-     pids: &mut Vec<u32>,
- ) {
--    if let Some(children) = children_map.get(&pid) {
--        for &child_pid in children {
--            pids.push(child_pid);
--            collect_descendants_from_map(child_pid, children_map, pids);
-+    collect_descendants_until(pid, children_map, None, pids);
-+}
-+
-+/// Parent-first walk that stops at `deadline`, keeping what it found.
-+/// False when the deadline cut it short.
-+fn collect_descendants_until(
-+    pid: u32,
-+    children_map: &HashMap<u32, Vec<u32>>,
-+    deadline: Option<Instant>,
-+    pids: &mut Vec<u32>,
-+) -> bool {
-+    let mut stack = vec![pid];
-+    while let Some(parent) = stack.pop() {
-+        if deadline.is_some_and(|deadline| Instant::now() >= deadline) {
-+            return false;
-+        }
-+        for &child in children_map.get(&parent).into_iter().flatten().rev() {
-+            pids.push(child);
-+            stack.push(child);
-         }
-     }
-+    true
- }
- 
- /// The live shell PID in the exact session’s first pane, the agent pane.
-@@ -1564,6 +1579,22 @@ mod captured_process_tests {
-         child
-     }
- 
-+    #[test]
-+    fn a_handle_reports_delivery_only_to_a_live_incarnation() {
-+        let mut child = waiting_child();
-+        let pid = child.0.id();
-+        let handle = platform::ProcessHandle::capture_descendant(
-+            pid,
-+            Instant::now() + Duration::from_secs(2),
-+        )
-+        .unwrap()
-+        .unwrap();
-+        assert!(handle.signal_delivered(libc::SIGCONT).unwrap());
-+        child.0.kill().unwrap();
-+        child.0.wait().unwrap();
-+        assert!(!handle.signal_delivered(libc::SIGCONT).unwrap());
-+    }
-+
-     #[test]
-     fn single_process_capture_refuses_another_birth() {
-         let child = waiting_child();
-@@ -1629,6 +1660,77 @@ pub(crate) struct RunnerProcessGuard {
-     group_anchor: Option<platform::ProcessHandle>,
- }
- 
-+/// Upper bound on handles kept for escaped descendants.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+const MAX_DESCENDANT_HANDLES: usize = 256;
-+/// One deadline for the whole pre-signal descendant scan, so TERM is never delayed past it.
-+const DESCENDANT_CAPTURE_BUDGET: Duration = Duration::from_secs(2);
-+
-+/// A captured descendant: its pid only filters who the group signal already reached; every
-+/// signal goes through the incarnation-bound handle.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+struct Descendant {
-+    pid: u32,
-+    handle: platform::ProcessHandle,
-+}
-+
-+/// Capture handles reserved by settlements in flight, so concurrent ones share the
-+/// daemon-wide descriptor headroom instead of each spending all of it.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+static RESERVED_HANDLES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-+
-+/// A claim on `RESERVED_HANDLES`, held until the captured handles are released.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+struct HandleReservation<'a> {
-+    granted: usize,
-+    pool: &'a std::sync::atomic::AtomicUsize,
-+}
-+
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+impl<'a> HandleReservation<'a> {
-+    /// Up to `wanted` handles from what `budget` leaves after the claims already held.
-+    fn take(pool: &'a std::sync::atomic::AtomicUsize, wanted: usize, budget: usize) -> Self {
-+        use std::sync::atomic::Ordering::SeqCst;
-+        let mut granted = 0;
-+        let _ = pool.try_update(SeqCst, SeqCst, |held| {
-+            granted = wanted.min(budget.saturating_sub(held));
-+            Some(held + granted)
-+        });
-+        Self { granted, pool }
-+    }
-+}
-+
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+impl Drop for HandleReservation<'_> {
-+    fn drop(&mut self) {
-+        self.pool
-+            .fetch_sub(self.granted, std::sync::atomic::Ordering::SeqCst);
-+    }
-+}
-+
-+/// Whether `pid` still sits in the runner's process group. An unreadable group reads as
-+/// "not in it", so the descendant is signalled directly.
-+#[cfg(target_os = "linux")]
-+fn in_runner_group(pid: u32, runner: u32) -> bool {
-+    i32::try_from(pid).is_ok_and(|pid| unsafe { libc::getpgid(pid) } == runner as i32)
-+}
-+
-+/// A failed discovery is an incomplete census, not a reason to skip group settlement.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+fn discovery_or_incomplete(
-+   
-```
-
-**File**: `src/server/session_service.rs` (modified, +7/-0)
-```diff
-@@ -6678,6 +6678,13 @@ mod tests {
-             return;
-         }
-         let _app_dir = crate::session::test_support::isolate_app_dir();
-+        // Each case kills its only session; without this one the server exits mid-case and the
-+        // next `new-session` can reach it while it is dying.
-+        let _keepalive = start_terminal_pane(
-+            &terminal_turn_instance("sess-wait-keepalive", "keepalive", "unused"),
-+            "exec cat",
-+            false,
-+        );
-         enum Then {
-             KillFirst,
-             KillOnDraft,
-```
-
----
-
-### Incident Patch 3: `21bfffcf` (2026-12-05)
-**Commit Message**: fix(cli): route group moves through daemon (#6609)
-
-* fix(cli): route group moves through daemon
-
-Persist the destination group with the Session so it remains after the last Session leaves. Keep implicit group assignments unchanged.
-
-Refs #2734
-
-* fix(api): retain group PATCH field errors
-
-Keep legacy assignment diagnostics without accepting duplicate move
-fields. Test locked selector revalidation and one-shot receipts.
-
-Refs #2734
-
-* fix(api): reject reserved group move destinations
-
-Use the registry path validator for durable moves. Assert that legacy
-assignments persist each change without modifying the registry.
-
-Refs #2734
-
-**File**: `aoe-daemon-client/src/error.rs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ pub enum ApiErrorCode {
-     LifecycleLocked,
-     TrashIncomplete,
-     LifecycleSuperseded,
--    /// A turn-conditioned cancel or stop named a turn that is no longer the live one.
-+    /// A conditional mutation no longer identifies its selected target.
-     StaleTarget,
-     /// The caller selected its target under a profile the Daemon does not serve.
-     ProfileMismatch,
-```
-
-**File**: `aoe-daemon-client/src/lib.rs` (modified, +29/-3)
-```diff
-@@ -699,13 +699,40 @@ impl DaemonClient {
-         mutation: &SessionMutation,
-         epoch: &str,
-     ) -> Result<RuntimeCursor, DaemonClientError> {
-+        self.request_mutation(self.session_mutation_request(session_id, mutation)?, epoch)
-+            .await
-+    }
-+
-+    pub async fn move_session_group(
-+        &self,
-+        session_id: &str,
-+        destination: GroupLocation,
-+        identifier: String,
-+        epoch: &str,
-+    ) -> Result<MutationReceipt<MoveSessionGroupOutcome>, DaemonClientError> {
-+        let mutation = SessionMutation::Group(UpdateGroupBody::Move {
-+            destination,
-+            identifier,
-+        });
-+        self.request_mutation_with_outcome(
-+            self.session_mutation_request(session_id, &mutation)?,
-+            epoch,
-+        )
-+        .await
-+    }
-+
-+    fn session_mutation_request(
-+        &self,
-+        session_id: &str,
-+        mutation: &SessionMutation,
-+    ) -> Result<reqwest::RequestBuilder, DaemonClientError> {
-         let url = format!(
-             "{}/{}/{}",
-             self.sessions_url,
-             transport::path_segment(session_id)?,
-             mutation.route(),
-         );
--        let request = match mutation {
-+        Ok(match mutation {
-             SessionMutation::Start(body) => self
-                 .http
-                 .post(url)
-@@ -721,8 +748,7 @@ impl DaemonClient {
-             SessionMutation::Stop => self.http.post(url),
-             SessionMutation::Access => self.http.patch(url),
-             _ => self.http.patch(url).json(mutation),
--        };
--        self.request_mutation(request, epoch).await
-+        })
-     }
- 
-     pub async fn restore_session(
-```
-
-**File**: `aoe-daemon-client/src/tests.rs` (modified, +75/-0)
-```diff
-@@ -269,6 +269,81 @@ async fn pin_requires_a_newer_receipt_in_the_selected_epoch() {
-     }
- }
- 
-+#[tokio::test]
-+async fn group_move_does_not_repeat_a_refusal_or_an_unconfirmed_write() {
-+    use std::sync::atomic::{AtomicUsize, Ordering};
-+    use std::sync::Arc;
-+
-+    for (status, reply_epoch) in [
-+        (422, None),
-+        (200, None),
-+        (200, Some("replaced-epoch")),
-+        (200, Some("epoch-1")),
-+    ] {
-+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let base = format!("http://{}", listener.local_addr().unwrap());
-+        let calls = Arc::new(AtomicUsize::new(0));
-+        let captured = calls.clone();
-+        let server = tokio::spawn(async move {
-+            loop {
-+                let (stream, _) = listener.accept().await.unwrap();
-+                let captured = captured.clone();
-+                serve_stream(stream, move |request| async move {
-+                    assert_eq!(request.method(), "PATCH");
-+                    captured.fetch_add(1, Ordering::Relaxed);
-+                    let body = request.into_body().collect().await.unwrap().to_bytes();
-+                    assert_eq!(
-+                        serde_json::from_slice::<serde_json::Value>(&body).unwrap(),
-+                        serde_json::json!({
-+                            "destination": {"profile": "work", "path": "team/new"},
-+                            "identifier": "session",
-+                        })
-+                    );
-+                    if let Some(epoch) = reply_epoch {
-+                        reply(
-+                            status,
-+                            [
-+                                (RUNTIME_EPOCH_HEADER, epoch),
-+                                (RUNTIME_REVISION_HEADER, "8"),
-+                            ],
-+                            r#"{"previous_group":"before"}"#,
-+                        )
-+                    } else {
-+                        reply(status, [], "")
+ /// A named cancel whose control write failed: the turn is still live, so the
+@@ -177,8 +181,16 @@ impl Session {
+                     acp_internal_error("native session is not established".into())
+                 })?;
+             let cancel_deadline = *shared.cancel_deadline.lock().unwrap();
+-            // Fallback prompts go first so later messages cannot overtake them.
+-            let cmd = match self.pending_prompts.pop_front() {
++            // Carried and fallback prompts go first. They wait while an adopted turn is
++            // outstanding, since sending now would supersede it; new prompts queue behind them.
++            let queued = if shared.adopted_turn_active.load(Ordering::Relaxed) {
++                None
++            } else {
++                self.carried_prompts
++                    .pop_front()
++                    .or_else(|| self.pending_prompts.pop_front())
++            };
++            let cmd = match queued {
+                 Some(prompt) => Some(ClientCmd::Prompt(prompt)),
+                 None => tokio::select! {
+                     biased;
+@@ -220,6 +232,16 @@ impl Session {
+             };
+             match cmd {
+                 Some(ClientCmd::Prompt(prompt)) => {
++                    // A replacement worker owns it now.
++                    if shared.pre_assignment.is_handed_off(prompt.token) {
++                        continue;
 +                    }
++                    if shared.adopted_turn_active.load(Ordering::Relaxed)
++                        && (!self.carried_prompts.is_empty() || !self.pending_prompts.is_empty())
++                    {
++                        self.defer_to_carrier(prompt);
++                        continue;
++                    }
+                     if self.run_prompt(prompt).await? {
+                         break;
+                     }
+@@ -345,6 +367,17 @@ impl Session {
+         Ok(())
+     }
+ 
++    /// Moves a prompt queued behind the adopted turn to the shared carrier, so a
++    /// second restart still sees it. Tokens are per client, so it loses its own.
++    fn defer_to_carrier(&mut self, mut prompt: PromptInput) {
++        prompt.token = 0;
++        let mut deferred: Vec<_> = self.pending_prompts.drain(..).collect();
++        deferred.push(prompt);
++        if let Err(deferred) = self.carried_prompts.try_extend(deferred) {
++            self.pending_prompts.extend(deferred);
++        }
++    }
++
+     /// Ends an adopted turn with the runner's reported outcome. Returns `false`
+     /// when the turn was already superseded, ended or claimed elsewhere.
+     async fn finish_adopted_turn(
+```
+
+**File**: `src/acp/acp_client/connection/establish.rs` (modified, +4/-0)
+```diff
+@@ -35,6 +35,7 @@ use crate::acp::acp_client::control::{establish_session_v3, DaemonControlClient}
+ use crate::acp::acp_client::errors::{acp_internal_error, AcpError, IncompatibleAgentError};
+ use crate::acp::acp_client::handshake::{build_initialize_request, should_fork};
+ use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
++use crate::acp::acp_client::pre_assignment::CarriedPrompts;
+ use crate::acp::acp_client::session_identity::ordered_session_request;
+ 
+ /// Fully silent grace after reattaching to an in-flight turn.
+@@ -106,6 +107,7 @@ pub(super) struct EstablishCtx {
+     pub(super) agent_cwd: PathBuf,
+     pub(super) cmd_rx: mpsc::Receiver<ClientCmd>,
+     pub(super) lifecycle_rx: mpsc::Receiver<LifecycleEnvelope>,
++    pub(super) carried_prompts: CarriedPrompts,
+ }
+ 
+ /// Whether the agent is proxied, or why its hello is unacceptable. A launched
+@@ -305,6 +307,7 @@ pub(super) async fn establish(
+         cmd_rx: ctx.cmd_rx,
+         lifecycle_rx: ctx.lifecycle_rx,
+         pending_prompts: VecDeque::new(),
++        carried_prompts: ctx.carried_prompts,
+     };
+     session.acp_session_id = match ctx.mode {
+         ConnectMode::Resume { acp_session_id, .. } => {
+@@ -613,6 +616,7 @@ impl Session {
+                     );
+                     self.channels =
+                         SessionChannels::new(resp.modes.as_ref(), resp.config_options.as_deref());
++                    self.shared.pre_assignment.mark_assigned();
+                     self.shared
+                         .emit(Event::AcpSessionAssigned {
+                             acp_session_id: stored.clone(),
+```
+
+**File**: `src/acp/acp_client/connection/mod.rs` (modified, +33/-1)
+```diff
+@@ -41,6 +41,7 @@ use super::errors::{acp_internal_error, AcpError};
+ use super::fs_handlers::{handle_read_text_file, handle_write_text_file};
+ use super::pending::PendingResponders;
+ use super::permission_handlers::{handle_elicitation_request, handle_permission_request};
++use super::pre_assignment::{CarriedPrompts, PreAssignment};
+ use super::rate_limit::{
+     captured_rate_limit_reset, classify_rate_limit_error, classify_rate_limit_from_message,
+ };
+@@ -92,6 +93,8 @@ pub(super) struct ConnectionParams {
+     pub(super) state: Arc<SessionState>,
+     pub(super) cancellation: tokio_util::sync::CancellationToken,
+     pub(super) shutdown: tokio_util::sync::CancellationToken,
++    pub(super) pre_assignment: Arc<PreAssignment>,
++    pub(super) carried_prompts: CarriedPrompts,
+ }
+ 
+ /// Handlers compute an answer without knowing whether the request arrived over
+@@ -165,6 +168,8 @@ pub(super) async fn run_connection_task<W, R>(
+         state,
+         cancellation,
+         shutdown,
++        pre_assignment,
++        carried_prompts,
+     } = params;
+     let label = resources.label.clone();
+     let (lifecycle_tx, lifecycle_rx) = mpsc::channel(128);
+@@ -200,6 +205,7 @@ pub(super) async fn run_connection_task<W, R>(
+         resources.sandbox.as_ref(),
+         ingress.clone(),
+         claude_home,
++        pre_assignment,
+     ));
+     let ready_tx = Arc::new(Mutex::new(Some(ready_tx)));
+ 
+@@ -420,6 +426,13 @@ pub(super) async fn run_connection_task<W, R>(
+     );
+ 
+     let control_for_report = control.clone();
++    let reattaching = matches!(
++        &mode,
++        ConnectMode::Resume {
++            live_recovery: Some(_),
++            ..
++        }
++    );
+     let establish_ctx = establish::EstablishCtx {
+         shared: shared.clone(),
+         control: control.clone(),
+@@ -437,6 +450,7 @@ pub(super) async fn run_connection_task<W, R>(
+         agent_cwd: resources.agent_cwd(),
+         cmd_rx,
+         lifecycle_rx,
++        carried_prompts: carried_prompts.clone(),
+     };
+     let result = builder
+         .connect_with(
+@@ -462,8 +476,26 @@ pub(super) async fn run_connection_task<W, R>(
+         )
+         .await;
+ 
+-    let control_lost = control_for_report.is_some_and(|control| control.lost());
++    let control_lost = control_for_report
++        .as_ref()
++        .is_some_and(|control| control.lost());
++    // The drain retries a reattach attempt that never established, so the
++    // shared prompts stay for it; once established, nothing else settles them.
++    let reattach_retried = reattaching && shared.ingress.current().is_none();
+     if let Err(e) = &result {
++        let spawn_pending = ready_tx.lock().await.is_some();
++        // A failed spawn is the restart handler's to report, and an
++        // unestablished reattach attempt leaves the shared prompts to the
++        // drain. Otherwise the prompts this worker never ran end their turn
++        // here, once, before the error's own Stopped so that one stays last.
++        if !spawn_pending && !control_lost && !reattach_retried && carried_prompts.clear() {
++            let _ = shared
++                .event_tx
++                .send(Event::Stopped {
++                    reason: "user_stopped".into(),
 +                })
++                .await;
++        }
+         report_connection_error(e, &shared, &ready_tx, control_lost).await;
+     } else {
+         info!(target: "acp.protocol", session = %label, "ACP connection task ended cleanly");
+```
+
+**File**: `src/acp/acp_client/connection/notifications.rs` (modified, +7/-0)
+```diff
+@@ -20,6 +20,7 @@ use crate::acp::acp_client::between_prompt::BetweenPromptTracker;
+ use crate::acp::acp_client::lifecycle::{
+     forward_lifecycle_signals, LifecycleEnvelope, LifecycleSignal, TerminalClaim,
+ };
++use crate::acp::acp_client::pre_assignment::PreAssignment;
+ use crate::acp::acp_client::rate_limit::{record_rate_limit_report, AgentTurnText};
+ use crate::acp::acp_client::session_identity::SessionIngress;
+ use crate::acp::acp_client::session_sandbox::SessionSandbox;
+@@ -107,6 +108,8 @@ pub(super) struct Shared {
+     /// The agent closed the transport, as opposed to any other connection error.
+     pub(super) transport_closed: AtomicBool,
+     claude_home: Option<std::path::PathBuf>,
++    /// Marked assigned right before each `AcpSessionAssigned`.
++    pub(super) pre_assignment: Arc<PreAssignment>,
+ }
+ 
+ impl Shared {
+@@ -121,6 +124,7 @@ impl Shared {
+         sandbox: Option<&SessionSandbox>,
+         ingress: Arc<SessionIngress>,
+         claude_home: Option<std::path::PathBuf>,
++        pre_assignment: Arc<PreAssignment>,
+     ) -> Self {
+         // A sandboxed session's sub-agent transcripts live in the container.
+         let bg_transcript_source = match sandbox {
+@@ -167,6 +171,7 @@ impl Shared {
+             aoe: AoeIngress::default(),
+             transport_closed: AtomicBool::new(false),
+             claude_home,
++            pre_assignment,
+         }
+     }
+ 
+@@ -273,6 +278,7 @@ impl Shared {
+     ) -> Result<(), agent_client_protocol::Error> {
+         let _guard = self.ingress.fence.lock().await;
+         let replay = self.ingress.finish(Some(id.clone()))?;
++        self.pre_assignment.mark_assigned();
+         self.emit(Event::AcpSessionAssigned {
+             acp_session_id: id.0.to_string(),
+         })
+@@ -705,6 +711,7 @@ mod tests {
+             None,
+             Arc::new(SessionIngress::new(Some(SessionId::from("native")))),
+             None,
++            Arc::new(PreAssignment::new(false)),
+         );
+         (shared, event_rx)
+     }
+```
+
+**File**: `src/acp/acp_client/connection/subagents.rs` (modified, +6/-0)
+```diff
+@@ -478,6 +478,7 @@ mod tests {
+     use super::super::notifications::now_ms;
+     use super::*;
+     use crate::acp::acp_client::lifecycle::LifecycleSignal;
++    use crate::acp::acp_client::pre_assignment::PreAssignment;
+     use crate::acp::acp_client::session_identity::SessionIngress;
+     use crate::acp::acp_client::SessionState;
+     use crate::acp::agent_profiles::CLAUDE;
+@@ -548,6 +549,7 @@ mod tests {
+             None,
+             ingress.clone(),
+             None,
++            Arc::new(PreAssignment::new(false)),
+         );
+         (ingress, shared, events)
+     }
+@@ -638,6 +640,7 @@ mod tests {
+             None,
+             ingress.clone(),
+             None,
++            Arc::new(PreAssignment::new(false)),
+         );
+         shared.prompt_epoch.store(1, Ordering::Relaxed);
+         shared
+@@ -882,6 +885,7 @@ mod tests {
+             None,
+             ingress.clone(),
+             None,
++            Arc::new(PreAssignment::new(false)),
+         );
+         let update = |capabilities: serde_json::Value| {
+             serde_json::json!({
+@@ -1009,6 +1013,7 @@ mod tests {
+                 None,
+                 ingress.clone(),
+                 None,
++                Arc::new(PreAssignment::new(false)),
+             );
+             shared.prompt_epoch.store(1, Ordering::Relaxed);
+             feed(
+@@ -1163,6 +1168,7 @@ mod tests {
+                 None,
+                 ingress.clone(),
+                 None,
++                Arc::new(PreAssignment::new(false)),
+             ));
+             shared.prompt_epoch.store(1, Ordering::Relaxed);
+             for frame in setup {
+```
+
+**File**: `src/acp/acp_client/connection/tests.rs` (modified, +1222/-0)
+```diff
+@@ -132,6 +132,8 @@ async fn cancel_under_flood() {
+         winner: Some(winner_tx),
+     });
+     let params = ConnectionParams {
++        pre_assignment: Arc::new(PreAssignment::new(false)),
++        carried_prompts: Default::default(),
+         claude_home: None,
+         shutdown: tokio_util::sync::CancellationToken::new(),
+         cancellation: tokio_util::sync::CancellationToken::new(),
+@@ -231,6 +233,286 @@ async fn cancel_under_flood() {
+     let _ = tokio::join!(flood, agent, connection);
+ }
+ 
++/// A reattach that adopts a turn already running on the runner settles it
++/// before the carried prompt behind it is sent, which would supersede it. A
++/// new prompt sent meanwhile queues behind the carried one.
++#[tokio::test]
++async fn a_carried_prompt_waits_for_the_adopted_turn_to_settle() {
++    adopted_turn_with_carried_prompt(Scenario::Settle).await;
++}
++
++/// A prompt queued behind the adopted turn lives on the shared carrier, so a
++/// second restart that takes it leaves nothing for this worker to send.
++#[tokio::test]
++async fn a_prompt_deferred_during_an_adopted_turn_is_taken_by_a_second_restart() {
++    adopted_turn_with_carried_prompt(Scenario::SecondRestart).await;
++}
++
++/// `send_prompt` puts a prompt behind the adopted turn on the carrier at
++/// acceptance, so a second restart that takes it before the command loop reads
++/// the channel still carries it.
++#[tokio::test]
++async fn a_prompt_accepted_during_an_adopted_turn_is_on_the_carrier_before_the_loop_runs() {
++    adopted_turn_with_carried_prompt(Scenario::AcceptedBeforeLoop).await;
++}
++
++#[derive(Clone, Copy, PartialEq)]
++enum Scenario {
++    Settle,
++    SecondRestart,
++    AcceptedBeforeLoop,
++}
++
++async fn adopted_turn_with_carried_prompt(scenario: Scenario) {
++    let second_restart = scenario != Scenario::Settle;
++    use super::super::lifecycle::TerminalClaim;
++    use crate::acp::control_protocol::{self, ControlBody, PromptOutcome};
++
++    let tmp = tempfile::tempdir().unwrap();
++    let socket = crate::process::worker::control_socket_sibling(&tmp.path().join("s.sock"));
++    let listener = tokio::net::UnixListener::bind(&socket).unwrap();
++    let hello = ControlBody::Hello {
++        control_protocol_version: control_protocol::CONTROL_PROTOCOL_VERSION,
++        session_id: "s-adopted".into(),
++    };
++    let log = Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
++    let (sent_tx, mut sent_rx) = mpsc::unbounded_channel::<()>();
++    let (done_tx, done_rx) = oneshot::channel::<()>();
++    let (peer_tx, peer_rx) = oneshot::channel();
++    let peer = tokio::spawn({
++        let log = Arc::clone(&log);
++        async move {
++            let (peer, _) = listener.accept().await.unwrap();
++            let (mut read, write) = tokio::io::split(peer);
++            let write = Arc::new(tokio::sync::Mutex::new(write));
++            control_protocol::write_frame(&mut *write.lock().await, &hello)
 +                .await
 +                .unwrap();
++            let _ = peer_tx.send(Arc::clone(&write));
++            let mut started = 0;
++            while let Some(frame) = control_protocol::read_frame(&mut read).await.unwrap() {
++                let reply = match frame {
++                    ControlBody::Initialize { .. } => ControlBody::Initialized {
++                        result: serde_json::json!({
++                            "protocolVersion": 1,
++                            "agentCapabilities": {},
++                            "_meta": {"aoe": {"proxy": {
++                                "plugin_id": "p", "protocol_version": 1, "primitive_schema_version": 3
++                            }}},
++                        }),
++                    },
++                    ControlBody::ResumeSession => ControlBody::SessionReady {
++                        acp_session_id: "native".into(),
++                        result: serde_json::json!({}),
++                        adapter_frames: 0,
++                    },
++                    ControlBody::Prompt { request } => {
++                        let text = request["prompt"][0]["text"].as_str().unwrap().to_owned();
++                        log.lock().unwrap().push(format!("{text} sent"));
++                        let _ = sent_tx.send(());
++                        started += 1;
++                        ControlBody::PromptStarted {
++                            prompt_req_id: started,
++                        }
++                    }
++                    _ => continue,
++                };
++                control_protocol::write_frame(&mut *write.lock().await, &reply)
++                    .await
++                    .unwrap();
 +            }
-+        });
-+        let result = DaemonClient::new(&base, None)
-+            .unwrap()
-+            .move_session_group(
-+                "session",
-+                GroupLocation {
-+                    profile: "work".into(),
-+                    path: "team/new".into(),
-+                },
-+                "session".into(),
-+                "epoch-1",
-+            )
-+            .await;
-+        server.abort();
-+        assert_eq!(calls.load(Ordering::Relaxed), 1);
-+        match (status, reply_epoch) {
-+            (422, _) => assert!(matches!(
-+                result,
-+                Err(DaemonClientError::Status { status, .. }) if status == StatusCode::UNPROCESSABLE_ENTITY
-+            )),
-+            (_, Some("epoch-1")) => assert_eq!(result.unwrap().outcome.previous_group, "before"),
-+            _ => assert!(matches!(
-+                result,
-+                Err(DaemonClientError::InvalidMutationReceipt)
-+            )),
++            let _ = done_rx.await;
 +        }
-+    }
-+}
-+
- #[tokio::test]
- async fn strict_set_base_requires_a_matching_commit_receipt() {
-     let baseline = RuntimeCursor {
++    });
++    // The runner is mid-turn on the adopted prompt.
++    let prompt_in_flight = Arc::new(AtomicBool::new(true));
++    let (control, crate_side) = super::super::control::connect_runner_control_v3(
++        &socket,
++        "s-adopted".into(),
++        Arc::new(TerminalClaim::new()),
++        prompt_in
 ```
 
-**File**: `aoe-daemon-client/src/wire.rs` (modified, +62/-4)
+---
+
+### Incident Patch 2: `7f8c6d10` (2026-12-07)
+**Commit Message**: fix(acp): bound WS replay and report a cursor outside retained history (#6206)
+
+* fix(web): recover from a replay cursor the daemon no longer retains
+
+A lost forward replay or a cursor_outside_retained_history frame now resets
+state, reloads the tail once and adopts the daemon head as the cursor
+instead of leaving the transcript flagged lagged on a stale cursor.
+
+Refs #6127
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp): bound WS replay and report a cursor outside retained history
+
+The WS connect drain and the lag rebuild read the whole log into one Vec.
+They now fold page by page. A cursor below the retained window or ahead of
+the head gets one cursor_outside_retained_history frame before the
+snapshot, and the REST replay reports lost for the same cursors through a
+shared helper.
+
+Refs #6127
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp): judge cursor validity from the lowest unpinned retained seq
+
+Pinned rows survive pruning, so the lowest stored seq hid a pruned gap and a
+stale cursor was reported valid. Both the WS frame and REST lost now use one
+replay floor that skips pinned rows.
+
+Refs #6127
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_
+
+**File**: `docs/development/internals/structured-view.md` (modified, +13/-0)
 ```diff
-@@ -392,7 +392,8 @@ pub struct AttachProjectOutcome {
-     pub worker: AttachedWorkerOutcome,
- }
+@@ -117,6 +117,19 @@ only still-open tools once. Turn endings discard orphaned output; metadata
+ alone does not reopen completed or elicited tools. After broadcast lag, both
+ projections rebuild from retained history before processing queued frames.
  
--/// Persisted group identity; empty paths and synthetic sidebar sections are invalid.
-+/// A profile-scoped group path. A Session move can use an empty path to clear its group.
-+/// Registry operations require an explicit path, not a synthetic sidebar section.
- #[derive(Debug, Serialize, Deserialize)]
- pub struct GroupLocation {
-     pub profile: String,
-@@ -1080,10 +1081,67 @@ pub struct UpdateUnreadBody {
-     pub unread: bool,
- }
- 
-+#[derive(Serialize)]
-+#[serde(untagged)]
-+pub enum UpdateGroupBody {
-+    /// Assign an implicit group without writing the group registry.
-+    Assign { group: String },
-+    /// Retain the destination in the registry after its last Session leaves.
-+    /// The distinct payload makes older Daemons reject rather than assign implicitly.
-+    Move {
-+        destination: GroupLocation,
-+        identifier: String,
-+    },
-+}
++A non-zero `since` outside the retained window makes the daemon send one
++`cursor_outside_retained_history` frame (`since`, `lowest_seq`,
++`highest_seq`) before `reduced_state`; the snapshot is rebuilt from retained
++rows.
++When a replay ends incomplete, the frame has `lowest_seq: null` and
++`highest_seq` is the last forwarded seq, which can be below the session
++head. Clients treat both shapes the same: reset and resync.
++The native client resets its cursor and transcript, then applies the rebuilt
++snapshot. The web client ignores `highest_seq`: it drops its cursor, reloads
++the tail once over HTTP and resumes from the head that reload returns. It holds
++the rebuilt snapshot as a fallback used only if the tail reload fails, and
++queues live updates until the tail commits.
 +
-+impl<'de> Deserialize<'de> for UpdateGroupBody {
-+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-+        #[derive(Deserialize)]
-+        struct Request {
-+            // Decode `group` directly so legacy requests keep field-specific errors.
-+            #[serde(default, deserialize_with = "present_group")]
-+            group: Option<String>,
-+            #[serde(flatten)]
-+            move_fields: MoveFields,
-+        }
-+
-+        #[derive(Deserialize)]
-+        #[serde(untagged)]
-+        enum MoveFields {
-+            Move {
-+                destination: GroupLocation,
-+                identifier: String,
-+            },
-+            Other {},
-+        }
-+
-+        fn present_group<'de, D: serde::Deserializer<'de>>(
-+            deserializer: D,
-+        ) -> Result<Option<String>, D::Error> {
-+            String::deserialize(deserializer).map(Some)
-+        }
-+
-+        let Request { group, move_fields } = Request::deserialize(deserializer)?;
-+        match (group, move_fields) {
-+            (Some(group), _) => Ok(Self::Assign { group }),
+ Trash inspection orders unfinished snapshots by their first content event rather
+ than tool start order. Replacement snapshots keep that order. Turn endings move
+ orphan snapshots into read-only history without inventing stopped rows or feeding
+```
+
+**File**: `src/acp/client/ws.rs` (modified, +21/-0)
+```diff
+@@ -75,6 +75,10 @@ pub enum WsMessage {
+     /// Consumer should drop local reducer state and call
+     /// `HttpClient::replay(since=last_seq)` to rehydrate.
+     Lagged,
++    /// The reconnect cursor lies outside the retained history. The snapshots
++    /// that follow rebuild the view from the retained rows, so the consumer
++    /// must reset its cursor and rows before applying them.
++    CursorOutsideRetainedHistory,
+     /// Connect (and reconnect) snapshot of the server-folded transcript
+     /// rows. The consumer reconciles these into its row buffer by id, so an
+     /// overlap with an initial `?view=rows` replay is idempotent.
+@@ -421,6 +425,9 @@ fn parse_text(raw: &str) -> Result<Option<WsMessage>, WsError> {
+         let kind = kind.unwrap_or(serde_json::Value::Null);
+         match kind.as_str() {
+             Some("lagged") => return Ok(Some(WsMessage::Lagged)),
++            Some("cursor_outside_retained_history") => {
++                return Ok(Some(WsMessage::CursorOutsideRetainedHistory))
++            }
+             // App-level keepalive (#2287).
+             Some("heartbeat") => return Ok(None),
+             // Server-folded transcript rows (Tier 4). The connect snapshot
+@@ -578,6 +585,7 @@ mod tests {
+     #[derive(Debug)]
+     enum Expect {
+         Lagged,
++        CursorLost,
+         Ignored,
+         ParseError,
+     }
+@@ -587,6 +595,15 @@ mod tests {
+         let cases = [
+             // Ring buffer evicted events; consumer must rehydrate.
+             (r#"{"kind":"lagged"}"#, Expect::Lagged),
++            // Reconnect cursor outside the retained history; both shapes.
 +            (
-+                None,
-+                MoveFields::Move {
-+                    destination,
-+                    identifier,
-+                },
-+            ) => Ok(Self::Move {
-+                destination,
-+                identifier,
-+            }),
-+            (None, MoveFields::Other {}) => Err(serde::de::Error::missing_field("group")),
-+        }
++                r#"{"kind":"cursor_outside_retained_history","since":20,"lowest_seq":5,"highest_seq":8}"#,
++                Expect::CursorLost,
++            ),
++            (
++                r#"{"kind":"cursor_outside_retained_history","since":20,"lowest_seq":null,"highest_seq":8}"#,
++                Expect::CursorLost,
++            ),
+             // Keepalive: no consumer-visible state, must not wake the
+             // consumer and must not read as a dropped socket.
+             (r#"{"kind":"heartbeat"}"#, Expect::Ignored),
+@@ -612,6 +629,10 @@ mod tests {
+                     matches!(got, Ok(Some(WsMessage::Lagged))),
+                     "{raw}: expected Lagged, got {got:?}"
+                 ),
++                Expect::CursorLost => assert!(
++                    matches!(got, Ok(Some(WsMessage::CursorOutsideRetainedHistory))),
++                    "{raw}: expected CursorOutsideRetainedHistory, got {got:?}"
++                ),
+                 Expect::Ignored => assert!(
+                     matches!(got, Ok(None)),
+                     "{raw}: expected to be ignored, got {got:?}"
+```
+
+**File**: `src/acp/event_store/mod.rs` (modified, +12/-1)
+```diff
+@@ -25,7 +25,7 @@ use crate::events;
+ pub use account_limits::{AccountState, WindowLimit};
+ pub use attachments::AttachmentBlob;
+ pub use rate_limit::{RateLimitPark, ResetProvenance};
+-pub use replay::ReplayPage;
++pub use replay::{cursor_evicted, cursor_outside_retained, ReplayPage, ReplaySnapshot};
+ pub use search::ContentHit;
+ pub use turns::{CompletedTurn, TerminalRepairProbe, UnresolvedBackgroundAgentLaunch};
+ 
+@@ -99,6 +99,8 @@ pub struct EventStore {
+     revision: AtomicU64,
+     #[cfg(test)]
+     retained_read_gate: Mutex<Option<test_support::RetainedReadGate>>,
++    #[cfg(test)]
++    floor_fails: std::sync::atomic::AtomicBool,
+     #[cfg(any(test, debug_assertions))]
+     _temp_directory: Option<tempfile::TempDir>,
+ }
+@@ -178,6 +180,8 @@ impl EventStore {
+             revision: AtomicU64::new(0),
+             #[cfg(test)]
+             retained_read_gate: Mutex::new(None),
++            #[cfg(test)]
++            floor_fails: std::sync::atomic::AtomicBool::new(false),
+             #[cfg(any(test, debug_assertions))]
+             _temp_directory: None,
+         })
+@@ -242,6 +246,13 @@ impl EventStore {
+             .unwrap();
+     }
+ 
++    /// Make the replay floor read fail while the bounds and row scans keep working.
++    #[cfg(test)]
++    pub(crate) fn test_fail_floor_reads(&self) {
++        self.floor_fails
++            .store(true, std::sync::atomic::Ordering::SeqCst);
++    }
++
+     /// Append one event (a duplicate seq is ignored), then prune past the retention cap.
+     pub fn record(&self, session_id: &str, seq: u64, event: &Event) -> Result<()> {
+         let json = serde_json::to_string(event)
+```
+
+**File**: `src/acp/event_store/replay.rs` (modified, +278/-21)
+```diff
+@@ -20,6 +20,35 @@ pub struct ReplayPage {
+     pub lowest_seq: Option<u64>,
+ }
+ 
++/// True when the cursor predates the replay floor: events it missed were evicted.
++pub fn cursor_evicted(since: u64, floor: Option<u64>) -> bool {
++    floor.is_some_and(|lo| since < lo.saturating_sub(1))
++}
++
++/// True when a forward cursor cannot resume from the retained rows: it is evicted or
++/// past the head. An empty store only accepts 0.
++pub fn cursor_outside_retained(since: u64, floor: Option<u64>, highest_seq: u64) -> bool {
++    match floor {
++        None => since != 0,
++        Some(_) => cursor_evicted(since, floor) || since > highest_seq,
 +    }
 +}
 +
- #[derive(Serialize, Deserialize)]
--pub struct UpdateGroupBody {
--    /// Empty means ungrouped; nonempty paths create an implicit group.
--    pub group: String,
-+pub struct MoveSessionGroupOutcome {
-+    pub previous_group: String,
- }
++/// A replay page with the replay floor read in the same snapshot, so retention cannot move
++/// between the rows, the head and the floor.
++pub struct ReplaySnapshot {
++    pub page: ReplayPage,
++    /// Lowest seq a forward cursor can resume from; see `events::replay_floor`.
++    pub floor: Option<u64>,
++}
++
++impl std::ops::Deref for ReplaySnapshot {
++    type Target = ReplayPage;
++    fn deref(&self) -> &ReplayPage {
++        &self.page
++    }
++}
++
+ impl EventStore {
+     /// All events with `seq < before`, oldest first.
+     pub fn replay_before(&self, session_id: &str, before: u64) -> Vec<(u64, Event)> {
+@@ -74,6 +103,35 @@ impl EventStore {
+         page
+     }
  
- #[derive(Serialize, Deserialize)]
-```
-
-**File**: `src/cli/group.rs` (modified, +32/-18)
-```diff
-@@ -9,7 +9,6 @@ use crate::daemon::{
-     DeleteGroupMode, GroupLocation, RuntimeHealth, RUNTIME_PROTOCOL_VERSION,
- };
- use crate::session::config::resolve_default_profile;
--use crate::session::{GroupTree, Storage};
- 
- #[derive(Subcommand)]
- pub enum GroupCommands {
-@@ -166,24 +165,39 @@ async fn delete_group(profile: &str, args: GroupDeleteArgs) -> Result<()> {
- }
- 
- async fn move_session(profile: &str, args: GroupMoveArgs) -> Result<()> {
--    let storage = Storage::open_unwatched(profile)?;
--    let identifier = args.identifier.trim().to_string();
--    let group = args.group.trim().to_string();
--
--    let old_group = storage.update(|instances, groups| {
--        let old = super::patch_instance(instances, &identifier, |inst| {
--            let old = inst.group_path.clone();
--            inst.group_path = group.clone();
--            Ok(old)
-+    let identifier = args.identifier.trim();
-+    let group = args.group.trim();
-+    let (client, info, (id, profile)) = super::session::daemon_row(Some(profile), |rows| {
-+        let row = super::resolve_session(identifier, rows)?;
-+        Ok((row.id.clone(), row.profile.clone()))
-+    })
-+    .await?;
-+    let receipt = client
-+        .move_session_group(
-+            &id,
-+            GroupLocation {
-+                profile,
-+                path: group.into(),
-+            },
-+            identifier.into(),
-+            &info.epoch,
-+        )
-+        .await
-+        .map_err(|error| {
-+            if matches!(
-+                &error,
-+                DaemonClientError::Status {
-+                    code: Some(ApiErrorCode::StaleTarget),
-+                    ..
++    /// Like `replay_page`, with the replay floor from the same snapshot. A failed read is an
++    /// error, not an empty page.
++    pub fn replay_page_with_floor(
++        &self,
++        session_id: &str,
++        since: u64,
++        limit: Option<usize>,
++    ) -> rusqlite::Result<ReplaySnapshot> {
++        let (page, floor) = self.try_page_with(
++            session_id,
++            SeqBound::After(since),
++            Order::Asc,
++            limit,
++            |conn| {
++                #[cfg(test)]
++                if self.floor_fails.load(std::sync::atomic::Ordering::SeqCst) {
++                    return Err(rusqlite::Error::InvalidQuery);
 +                }
-+            ) {
-+                anyhow::Error::from(error)
-+                    .context("Session selection changed; no group move was made")
-+            } else {
-+                error.into()
-+            }
-         })?;
--
--        if !group.is_empty() {
--            let mut group_tree = GroupTree::new_with_groups(instances, groups);
--            group_tree.create_group(&group);
--            *groups = group_tree.get_all_groups();
--        }
--        Ok(old)
--    })?;
-+    let old_group = super::terminal_text(&receipt.outcome.previous_group);
- 
-     if old_group.is_empty() {
-         println!("✓ Moved session to group: {}", group);
-```
-
-**File**: `src/cli/session.rs` (modified, +10/-10)
-```diff
-@@ -1092,33 +1092,33 @@ async fn restart_session_dispatch(profile: &str, args: RestartArgs) -> Result<()
-     restart_session(profile, SessionIdArgs { identifier }).await
- }
- 
--/// Picks one row from the Daemon's rows, then checks its runtime is ready.
-+/// Picks from the Daemon's rows after checking runtime readiness.
- /// `profile` narrows the rows; `None` searches every profile.
--async fn daemon_row(
-+pub(super) async fn daemon_row<R>(
-     profile: Option<&str>,
--    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
--) -> Result<(DaemonClient, RuntimeInfo, SessionResponse)> {
-+    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
-+) -> Result<(DaemonClient, RuntimeInfo, R)> {
-     let client = crate::acp::client::HttpClient::new(crate::acp::client::require_daemon().await?)?;
-     row_from_snapshot(client.daemon_client().await?, profile, pick).await
- }
- 
- /// Reads the row from a snapshot bound to the checked epoch, so a replaced Daemon fails the read.
--async fn row_from_snapshot(
-+async fn row_from_snapshot<R>(
-     daemon: DaemonClient,
-     profile: Option<&str>,
--    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
--) -> Result<(DaemonClient, RuntimeInfo, SessionResponse)> {
-+    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
-+) -> Result<(DaemonClient, RuntimeInfo, R)> {
-     let info = daemon.runtime_info().await?;
-     let (_, row) = snapshot_row(&daemon, &info, profile, pick).await?;
-     Ok((daemon, info, row))
- }
- 
--async fn snapshot_row(
-+async fn snapshot_row<R>(
-     daemon: &DaemonClient,
-     info: &RuntimeInfo,
-     profile: Option<&str>,
--    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
--) -> Result<(crate::daemon::RuntimeCursor, SessionResponse)> {
-+    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
-+) -> Result<(crate::daemon::RuntimeCursor, R)> {
-     anyhow::ensure!(
-         info.protocol_version == RUNTIME_PROTOCOL_VERSION && info.health == RuntimeHealth::Healthy,
-         "Daemon runtime is not ready"
-```
-
-**File**: `src/main.rs` (modified, +7/-0)
-```diff
-@@ -402,6 +402,13 @@ async fn run(
-             let profile = cli.profile.as_deref().unwrap_or_default();
-             return exit_zero(cli::add::run(profile, *args).await);
++                events::replay_floor(
++                    conn,
++                    &self.schema,
++                    session_id,
++                    super::RETENTION_PINNED_EVENT_DISCRIMINANTS,
++                )
++            },
++        )?;
++        Ok(ReplaySnapshot { page, floor })
++    }
++
+     /// Up to `limit` events closest below `before`, oldest first. When older
+     /// events remain, a leading partial turn is trimmed so pages start on a
+     /// user turn boundary.
+@@ -121,8 +179,8 @@ impl EventStore {
+         before: Option<u64>,
+         limit: usize,
+         expected_identity: Option<&str>,
+-    ) -> anyhow::Result<Option<(ReplayPage, String)>> {
+-        let (rows, highest_seq, lowest_seq, identity) = {
++    ) -> anyhow::Result<Option<(ReplaySnapshot, String)>> {
++        let (rows, highest_seq, lowest_seq, floor, identity) = {
+             let mut conn = self.read_conn();
+             let tx = conn.transaction()?;
+             let identity = super::identity::read(&tx, session_id)?;
+@@ -143,6 +201,12 @@ impl EventStore {
+             )?;
+             let highest_seq = highest.map(u64::try_from).transpose()?.unwrap_or(0);
+             let lowest_seq = lowest.map(u64::try_from).transpose()?;
++            let floor = events::replay_floor(
++                &tx,
++                &self.schema,
++                session_id,
++                super::RETENTION_PINNED_EVENT_DISCRIMINANTS,
++            )?;
+             let (comparison, order, cursor) = match before {
+                 Some(before) if before > i64::MAX as u64 => ("<=", "DESC", before),
+                 Some(before) => ("<", "DESC", before),
+@@ -165,7 +229,7 @@ impl EventStore {
+                 found.collect::<rusqlite::Result<Vec<_>>>()?
+             };
+             tx.commit()?;
+-            (rows, highest_seq, lowest_seq, identity)
++            (rows, highest_seq, lowest_seq, floor, identity)
+         };
+         #[cfg(test)]
+         self.pause_retained_read(
+@@ -177,12 +241,15 @@ impl EventStore {
+             events.reverse();
          }
-+        Some(Commands::Group {
-+            command: command @ cli::group::GroupCommands::Move(_),
-+        }) => {
-+            return exit_zero(
-+                cli::group::run(cli.profile.as_deref().unwrap_or_default(), command).await,
-+            );
-+        }
-         Some(Commands::Setup(args)) => return exit_zero(cli::setup::run(args).await),
-         Some(Commands::Session {
-             command:
+         Ok(Some((
+-            ReplayPage {
+-                events,
+-                last_scanned_seq,
+-                has_more,
+-                highest_seq,
+-                lowest_seq,
++            ReplaySnapshot {
++                page: ReplayPage {
++                    events,
++                    last_scanned_seq,
++                    has_more,
++                    highest_seq,
++                    lowest_seq,
++                },
++                floor,
+             },
+             identity,
+         )))
+@@ -195,28 +262,52 @@ impl EventStore {
+         order: Order,
+         limit: Option<usize>,
+     ) -> ReplayPage {
++        self.try_page_with(session_id, bound, order, limit, |_| Ok(()))
++            .map(|(page, ())| page)
++            .unwrap_or_else(|e| {
++                warn!(target: "acp.event_store", "replay page for {session_id}: {e}");
++                ReplayPage {
++                    events: Vec::
 ```
 
-**File**: `src/server/api/acp/mod.rs` (modified, +2/-1)
+**File**: `src/acp/protocol.rs` (modified, +2/-2)
 ```diff
-@@ -566,7 +566,8 @@ mod tests {
-         let mut group = Box::pin(crate::server::api::sessions::update_session_group(
-             State(state.clone()),
-             Path(id.clone()),
--            Ok(Json(crate::daemon::UpdateGroupBody {
-+            axum::http::HeaderMap::new(),
-+            Ok(Json(crate::daemon::UpdateGroupBody::Assign {
-                 group: "moved".into(),
-             })),
-         ));
+@@ -204,8 +204,8 @@ pub struct ReplayQuery {
+ pub struct ReplayResponse {
+     /// Frames the client missed, in publish order.
+     pub frames: Vec<AcpBroadcastFrame>,
+-    /// True when the requested `since` predates what's still in the
+-    /// buffer (the client missed events that have since been evicted).
++    /// True only when `since` predates the retained history (events were
++    /// evicted). A cursor past the head is not lost.
+     pub lost: bool,
+     /// Highest seq the buffer has seen, even if it's been evicted.
+     pub highest_seq: u64,
+```
+
+**File**: `src/cli/acp.rs` (modified, +3/-1)
+```diff
+@@ -1191,7 +1191,6 @@ async fn status(session: &str, json: bool) -> Result<()> {
+             "session_id": session,
+             "highest_seq": probe.highest_seq,
+             "lowest_seq": probe.lowest_seq,
+-            "lost": probe.lost,
+             "daemon_source": format!("{:?}", endpoint.source),
+         });
+         println!("{}", serde_json::to_string_pretty(&blob)?);
+@@ -1347,6 +1346,9 @@ async fn tail(session: &str, since: u64) -> Result<()> {
+             Ok(WsMessage::Lagged) => {
+                 eprintln!("warning: ring buffer lagged; some events lost. Refetch with `aoe acp history <session>`.");
+             }
++            Ok(WsMessage::CursorOutsideRetainedHistory) => {
++                eprintln!("warning: cursor outside retained history; some events lost.");
++            }
+             Ok(WsMessage::TranscriptSnapshot(_))
+             | Ok(WsMessage::TranscriptDelta { .. })
+             | Ok(WsMessage::ReducedState { .. }) => {}
+```
+
+**File**: `src/events/mod.rs` (modified, +92/-47)
+```diff
+@@ -353,6 +353,7 @@ pub fn prune_retention(
+     }
+ }
+ 
++/// `try_scan` that logs a failure and returns no rows.
+ pub fn scan(
+     conn: &Connection,
+     schema: &Schema,
+@@ -361,6 +362,21 @@ pub fn scan(
+     order: Order,
+     limit: Option<usize>,
+ ) -> Vec<(u64, String)> {
++    try_scan(conn, schema, topic, bound, order, limit).unwrap_or_else(|e| {
++        warn!(target: "events", "scan for {topic}: {e}");
++        Vec::new()
++    })
++}
++
++/// A row-level error fails the page: a partial page would break the caller's cursor arithmetic.
++pub fn try_scan(
++    conn: &Connection,
++    schema: &Schema,
++    topic: &str,
++    bound: SeqBound,
++    order: Order,
++    limit: Option<usize>,
++) -> rusqlite::Result<Vec<(u64, String)>> {
+     // Clamp before the cast so a `u64::MAX` cursor does not wrap negative.
+     let (predicate, mut values) = match bound {
+         SeqBound::After(v) => ("seq > ?", vec![v]),
+@@ -379,13 +395,7 @@ pub fn scan(
+          WHERE session_id = ? AND {predicate}
+          ORDER BY seq {order_sql}{limit_sql}"
+     );
+-    let mut stmt = match conn.prepare(&sql) {
+-        Ok(s) => s,
+-        Err(e) => {
+-            warn!(target: "events", "prepare scan for {topic}: {e}");
+-            return Vec::new();
+-        }
+-    };
++    let mut stmt = conn.prepare(&sql)?;
+     let map_row = |row: &rusqlite::Row| {
+         let seq: i64 = row.get(0)?;
+         let json: String = row.get(1)?;
+@@ -399,56 +409,91 @@ pub fn scan(
+             .into_iter()
+             .map(|v| Value::Integer(i64::try_from(v).unwrap_or(i64::MAX))),
+     );
+-    let rows = stmt.query_map(params_from_iter(args), map_row);
+-    let rows = match rows {
+-        Ok(r) => r,
+-        Err(e) => {
+-            warn!(target: "events", "query scan for {topic}: {e}");
+-            return Vec::new();
+-        }
+-    };
+-    let mut out = Vec::new();
+-    for row in rows {
+-        match row {
+-            Ok(pair) => out.push(pair),
+-            Err(e) => warn!(target: "events", "row error: {e}"),
+-        }
+-    }
+-    out
++    let rows = stmt.query_map(params_from_iter(args), map_row)?.collect();
++    rows
+ }
+ 
+ pub fn highest_seq(conn: &Connection, schema: &Schema, topic: &str) -> u64 {
+-    match conn
+-        .query_row(
+-            &format!(
+-                "SELECT MAX(seq) FROM {} WHERE session_id = ?1",
+-                schema.events_table()
+-            ),
+-            params![topic],
+-            |row| row.get::<_, Option<i64>>(0),
+-        )
+-        .optional()
+-    {
+-        Ok(Some(Some(max))) => max as u64,
+-        _ => 0,
+-    }
++    try_highest_seq(conn, schema, topic).unwrap_or(0)
++}
++
++pub fn try_highest_seq(conn: &Connection, schema: &Schema, topic: &str) -> rusqlite::Result<u64> {
++    let max: Option<i64> = conn.query_row(
++        &format!(
++            "SELECT MAX(seq) FROM {} WHERE session_id = ?1",
++            schema.events_table()
++        ),
++        params![topic],
++        |row| row.get(0),
++    )?;
++    Ok(max.map_or(0, |max| max as u64))
+ }
+ 
+ pub fn lowest_seq(conn: &Connection, schema: &Schema, topic: &str) -> Option<u64> {
+-    match conn
++    try_lowest_seq(conn, schema, topic).unwrap_or(None)
++}
++
++pub fn try_lowest_seq(
++    conn: &Connection,
++    schema: &Schema,
++    topic: &str,
++) -> rusqlite::Result<Option<u64>> {
++    let min: Option<i64> = conn.query_row(
++        &format!(
++            "SELECT MIN(seq) FROM {} WHERE session_id = ?1",
++            schema.events_table()
++        ),
++        params![topic],
++        |row| row.get(0),
++    )?;
++    Ok(min.map(|m| m as u64))
++}
++
++/// Lowest seq a forward cursor can resume from without a gap. Retention keeps pinned rows,
++/// so the first non-pinned row marks where the pruned history ends. Returns 1 when every
++/// seq below it is still stored. When only pinned rows remain it is the lowest stored seq, or
++/// one past the head if the seqs have a hole. Its queries read one snapshot only when the
++/// caller holds a read transaction on `conn`.
++pub fn replay_floor(
++    conn: &Connection,
++    schema: &Schema,
++    topic: &str,
++    pinned_prefixes: &[&str],
++) -> rusqlite::Result<Option<u64>> {
++    let events = schema.events_table();
++    let (clauses, patterns) = not_like_clauses(pinned_prefixes);
++    let mut bind: Vec<Value> = vec![Value::Text(topic.to_owned())];
++    bind.extend(patterns.into_iter().map(Value::Text));
++    let first_unpinned: Option<i64> = conn
+         .query_row(
+             &format!(
+-                "SELECT MIN(seq) FROM {} WHERE session_id = ?1",
+-                schema.events_table()
++                "SELECT seq FROM {events} WHERE session_id = ? {clauses} ORDER BY seq LIMIT 1"
+             ),
+-            params![topic],
+-            |row| row.get::<_, Option<i64>>(0),
++            params_from_iter(bind),
++            |row| row.get(0),
+         )
+-        .optional()
+-    {
+-        Ok(Some(Some(m))) => Some(m as u64),
+-        _ => None,
+-    }
++        .optional()?;
++    let Some(first) = first_unpi
+```
+
+**File**: `src/server/acp_ws.rs` (modified, +998/-71)
+```diff
+@@ -17,11 +17,15 @@ use tracing::{debug, warn};
+ /// WebSocket close code 1001 ("going away").
+ const CLOSE_CODE_GOING_AWAY: u16 = 1001;
+ 
++use super::pane::CLOSE_CODE_TRY_AGAIN_LATER;
+ use super::{AcpBroadcastFrame, AppState};
+ use crate::acp::state::{projects_control_state, AcpSessionId, AcpState, AgentName, Event};
+ use crate::acp::transcript::TranscriptModel;
+ use crate::daemon::RUNTIME_PROTOCOL_VERSION;
+ 
++/// Rows per replay read, so a long history never sits in memory at once.
++const REPLAY_PAGE_ROWS: usize = 512;
++
+ /// Cadence at which the server emits an application-level Ping.
+ const PING_INTERVAL: Duration = Duration::from_secs(30);
+ 
+@@ -161,16 +165,22 @@ async fn handle(
+     };
+ 
+     // Replay events newer than `since` immediately on connect.
+-    let replay_count = drain_replay_into_socket(
+-        &mut socket,
+-        &state,
++    let mut drain = ReplayDrain::new(
++        Arc::clone(&state.acp_event_store),
+         &session_id,
+         since,
+         forward_frames,
+-        projection,
+-        &mut folds,
+-    )
+-    .await;
++        seed.clone(),
++    );
++    drain.report_cursor = since != 0;
++    let Some((replay_count, loss_reported)) =
++        drain_replay_into_socket(&mut socket, drain, projection, &mut folds).await
++    else {
++        let _ = socket
++            .send(Message::Close(Some(replay_incomplete_close())))
++            .await;
++        return;
++    };
+     // Carried out of `folds` so the live loop can keep the control fold
+     // idempotent against the drain/broadcast overlap.
+     let mut last_applied_seq = folds.last_applied_seq;
+@@ -190,6 +200,7 @@ async fn handle(
+     let mut last_pong_at = Instant::now();
+ 
+     let mut shutting_down = false;
++    let mut replay_incomplete = false;
+     loop {
+         select! {
+             _ = shutdown.cancelled() => {
+@@ -302,24 +313,25 @@ async fn handle(
+                             seed.0.clone(),
+                             seed.1.clone(),
+                         );
+-                        let store = Arc::clone(&state.acp_event_store);
+-                        let session_for_read = session_id.clone();
+-                        let entries = tokio::task::spawn_blocking(move || {
+-                            store.replay_from(&session_for_read, 0)
+-                        })
+-                        .await
+-                        .unwrap_or_else(|error| {
+-                            warn!(target: "acp.ws", %error, "replay rebuild task failed");
+-                            Vec::new()
+-                        });
+                         let mut rebuilt_transcript = TranscriptModel::new();
+                         let mut folds = ConnectionFolds {
+                             reduced: &mut rebuilt,
+                             transcript: &mut rebuilt_transcript,
+                             cold: &mut cold,
+                             last_applied_seq: 0,
+                         };
+-                        fold_connect_history(entries, since, &mut folds, false);
++                        let mut drain = ReplayDrain::new(
++                            Arc::clone(&state.acp_event_store),
++                            &session_id,
++                            if loss_reported { 0 } else { since },
++                            false,
++                            seed.clone(),
++                        );
++                        while drain.next_page(&mut folds).await.is_some() {}
++                        if drain.incomplete {
++                            replay_incomplete = true;
++                            break;
++                        }
+                         let highest = folds.last_applied_seq;
+                         reduced = rebuilt;
+                         transcript = rebuilt_transcript;
+@@ -341,7 +353,7 @@ async fn handle(
+                         if !send_transcript_snapshot(
+                             &mut socket,
+                             &session_id,
+-                            highest.max(since),
++                            highest,
+                             &transcript,
+                         )
+                         .await
+@@ -361,65 +373,270 @@ async fn handle(
+             code: CLOSE_CODE_GOING_AWAY,
+             reason: "server shutdown".into(),
+         })
++    } else if replay_incomplete {
++        Some(replay_incomplete_close())
+     } else {
+         None
+     };
+     let _ = socket.send(Message::Close(close_frame)).await;
+ }
+ 
+-/// Read every stored event for `session_id` with `seq > since` out of the disk-backed event
+-/// store, fold it into both projections, and (unless the client opted out with `frames=0`)
+-/// forward it to the socket as an `AcpBroadcastFrame`.
+-async fn drain_replay_into_socket(
+-    socket: &mut WebSocket,
+-    state: &AppState,
+-    session_id: &str,
++/// Close frame telling the client to reconnect and replay again.
++fn replay_incomplete_close() -> CloseFrame {
++    CloseFrame {
++        code: CLOSE_CODE_TRY_AGAIN_LATER,
++        reason: "replay 
+```
+
+---
+
+### Incident Patch 3: `caeb0c2f` (2026-12-07)
+**Commit Message**: feat(tui): a one-question welcome, and Enter opens live mode for everyone (Open a Session with: Tmux switches back) (#6319)
+
+* feat(tui): one welcome screen that starts the first session or hands off to the web
+
+The first `aoe` opens one welcome screen instead of the six-page intro:
+what to get done first, and whether to work in the terminal or the
+browser. Hook approval, folder trust (terminal), agent installs
+(browser) and telemetry are one unticked line each, so the first
+session is not stopped by a later dialog.
+
+- Terminal: the new-session form opens with the goal as its prompt and
+  the agent it will preselect, a project's own agent included.
+- Browser: aoe starts the dashboard on loopback (or reuses a running
+  one) and opens the web setup on its First session step, with the goal
+  and folder carried over through the shared setup record.
+- Answers are saved when given; quitting before answering brings the
+  welcome back.
+- tests/e2e/welcome.rs replaces the e2e test of the old intro.
+- Copy follows the software factory wording from #6281.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(tui): a two-line telemetry prompt that never opens before the welcome
+
+- The tel
+
+**File**: `.claude/skills/record-pr-demo/TECHNIQUES.md` (modified, +1/-1)
+```diff
+@@ -106,7 +106,7 @@ await prep(async () => {
+ Each browser connection to ttyd starts a fresh `aoe`, so everything the TUI replays on start shows in the clip.
+ 
+ - Install with `brew install ttyd` (`/opt/homebrew/bin/ttyd` on macOS). Start it from the shell that exported the isolated env (`XDG_CONFIG_HOME`, `AOE_TMUX_SOCKET`, `CLAUDE_CONFIG_DIR`): it passes its environment to `aoe`. On macOS set `LANG=en_US.UTF-8` so glyphs render. `-t rendererType=dom` makes the screen text, so scripts can assert on it. `launch()` uses a 1280x800 viewport; `fontSize=15` shows Home with its preview at that size.
+-- Replayed notices show in the clip. If the Welcome walkthrough shows, press Escape once in an unrecorded connection (open `http://127.0.0.1:7683` in a plain browser, sign in as `demo` with `$TTYD_PW`, and do not record that page). "Prompt not delivered" modals replay once per old session that missed its prompt: connect the same way and press Enter until none show, and have the clip script dismiss any left before its first caption. To remove the old sessions, first check `echo $XDG_CONFIG_HOME` and that `aoe list` shows only scene sessions, then `aoe rm --purge <id>`; add `--delete-worktree` to also remove a managed worktree, which is kept by default.
++- Replayed notices show in the clip. If the first-run welcome shows, press Escape once in an unrecorded connection (open `http://127.0.0.1:7683` in a plain browser, sign in as `demo` with `$TTYD_PW`, and do not record that page). "Prompt not delivered" modals replay once per old session that missed its prompt: connect the same way and press Enter until none show, and have the clip script dismiss any left before its first caption. To remove the old sessions, first check `echo $XDG_CONFIG_HOME` and that `aoe list` shows only scene sessions, then `aoe rm --purge <id>`; add `--delete-worktree` to also remove a managed worktree, which is kept by default.
+ - Keys go where the selection is. Enter on a session row attaches it, and keys then reach the agent. Move the selection first (`End` selects the last row in your scene, such as Suggested) and check `innerText` after each key instead of sleeping.
+ - Claude Code's own terminal dialogs (folder trust, project MCP approval) can block a typed prompt. Use a Structured view for the start: the `Structured:` row of the New session dialog (its default comes from the suggestion's kind preset), or `aoe add --structured-view`. It needs the Claude ACP adapter: run `aoe acp doctor` first (`aoe acp doctor --fix` installs it), or the session falls back to a terminal view and the dialogs return.
+ - Captions cover the key-hint footer; pass `{ top: true }` when a step needs it.
+```
+
+**File**: `docs/guides/configuration.md` (modified, +1/-1)
+```diff
+@@ -38,7 +38,7 @@ A project registry entry can override `worktree.enabled`, `session.smart_rename`
+ 
+ ### `state.toml`
+ 
+-`state.toml` sits alongside `config.toml` and holds global-only runtime/UI bookkeeping, such as the welcome tour, last browse directory, sort order, and dismissed tips and updates. It has no profile or repo layer and is not part of the settings schema. `GET /api/settings` exposes `app_state.*` for read-only compatibility; `PATCH /api/settings` rejects those fields with HTTP 400.
++`state.toml` sits alongside `config.toml` and holds global-only runtime/UI bookkeeping, such as whether the first-run welcome was answered, last browse directory, sort order, and dismissed tips and updates. It has no profile or repo layer and is not part of the settings schema. `GET /api/settings` exposes `app_state.*` for read-only compatibility; `PATCH /api/settings` rejects those fields with HTTP 400.
+ 
+ It also holds the one-time [agent hook approval](#agent-hook-approval), set by `aoe hooks approve` or accepted in the TUI, and hand-editable.
+ 
+```
+
+**File**: `docs/guides/live-mode.md` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ Live mode is a "feels attached" alternative to a full tmux attach: the home view
+ 
+ ## Entering and leaving
+ 
+-Press `Tab` on a runnable session, or set live mode as your default so `Enter` and a click drop straight into it. **Open a new Session with** makes new sessions open in live mode without changing what `Enter` does. `Ctrl+Q` always leaves, in a single press, independent of the leader below. The status bar shows a `● LIVE → <session>` banner with the exit chord while you are relayed.
++`Enter` or a double-click on a runnable session drops straight into live mode, and `Tab` attaches its tmux pane instead. Setting **Open a Session with** to Tmux swaps the two keys. **Open a new Session with** picks how new sessions open without changing what `Enter` does. `Ctrl+Q` always leaves, in a single press, independent of the leader below. The status bar shows a `● LIVE → <session>` banner with the exit chord while you are relayed.
+ 
+ Control chords reach the agent: `Ctrl+C` interrupts it rather than quitting AoE, and the banner flashes a brief reminder on each press. To quit AoE, leave live mode first.
+ 
+```
+
+**File**: `docs/guides/suggested-sessions.md` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ With no provider installed, the web homepage and the empty `/suggestions` view o
+ 
+ Providers are off until you turn one on, in the setup sheet, in Settings › Suggestions › Sources, or through the API (`PATCH /api/suggestions/prefs` with `provider_enabled`). The sheet turns on each source it installs, and no other. To skip the sheet, install a provider with `aoe plugin install` ([Plugins](../plugins.md)), then turn it on. While every installed provider is off, the homepage section and `/suggestions` say so and offer **Turn it on** (**Turn them on** for several); a read-only dashboard says it can't turn them on.
+ 
+-Suggestions stay off until you set them up. A **New: suggested sessions** tip shows once in the TUI and the dashboard, saying how to turn them on, while every installed provider is off, or while none is installed and a featured plugin offers them. The dashboard walkthrough also has a step on the homepage's Suggested section, skipped when the section is not on the page. The TUI intro's last page lists `S`.
++Suggestions stay off until you set them up. A **New: suggested sessions** tip shows once in the TUI and the dashboard, saying how to turn them on, while every installed provider is off, or while none is installed and a featured plugin offers them. The dashboard walkthrough also has a step on the homepage's Suggested section, skipped when the section is not on the page.
+ 
+ ## Web dashboard
+ 
+```
+
+**File**: `docs/guides/web/dashboard.md` (modified, +2/-0)
+```diff
+@@ -74,6 +74,8 @@ Individual settings appear under `Settings`: a writable toggle flips inline with
+ 
+ Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
+ 
++The TUI's first-run welcome writes the same record. Picking the browser there starts the dashboard and opens `/setup` on the First session step with the folder already filled in, and finishing or leaving either one ends first run on both.
++
+ Once setup is out of the way, an interactive walkthrough highlights the major regions (command bar, sidebar, starting a session, settings, and inside a session the diff panel and composer). Two of its steps open Settings for you: the Worktree tab, explaining the per-session path templates, and the Plugins tab, explaining how to find, install, and trust plugins. Each step lists its keyboard shortcuts and has a **Skip** button.
+ 
+ Completing or skipping the tour records `app_state.has_seen_web_tour` on the server, so it does not relaunch on reload or on another device pointed at the same server. That flag persists in the server's `state.toml` (a sibling of `config.toml`, see [Configuration Reference](../configuration.md#statetoml)); the `GET /api/settings` JSON key is unchanged, still `app_state.has_seen_web_tour`. To replay it, open the overflow menu and choose **Show tutorial**; re-triggering adapts to where you are (dashboard regions, or composer / mode picker / send controls inside a session). It does not auto-launch on touch devices, where it is menu-only.
+```
+
+**File**: `docs/quick-start.md` (modified, +3/-1)
+```diff
+@@ -10,6 +10,8 @@ aoe
+ 
+ `aoe` starts or reuses the local Daemon, which keeps running when you quit; `aoe serve --stop` stops it. If no Daemon can be reached or started, `aoe` exits with the error. If the connection drops later, or a Daemon left over from an upgrade shows as **Outdated**, the TUI says why and `r` retries. Startup and recovery are covered in [Starting the server](guides/web-dashboard.md#starting-the-server).
+ 
++The first `aoe` opens a welcome screen that asks one thing: whether to work here or in the browser. Here, the new-session form opens next. The browser starts the dashboard and continues in its [setup](guides/web/dashboard.md#first-run-onboarding). Answering or skipping on either surface ends first run on both.
++
+ | Key | Action |
+ |-----|--------|
+ | `n` | New session |
+@@ -28,7 +30,7 @@ aoe
+ | `q` | Quit |
+ | `Ctrl+b d` | Detach from the tmux session |
+ 
+-These are the welcome wizard's defaults. Choosing tmux there, or skipping that page, swaps `Enter` and `Tab`.
++These are the defaults. Setting **Open a Session with** to Tmux in Settings swaps `Enter` and `Tab`.
+ 
+ ## Your first session
+ 
+```
+
+**File**: `docs/structured-view/quickstart.md` (modified, +16/-6)
+```diff
+@@ -9,14 +9,18 @@ aoe setup
+ ```
+ 
+ `aoe setup` prints every setting it wrote, how to undo it, and the session command that fits
+-this machine; it starts nothing itself. Where it installed the bundled adapter, that command
+-is:
++this machine; it starts nothing itself. Where it installed the bundled adapter and finds no
++other provider key, that command is:
+ 
+ ```bash
+ aoe add . --agent aoe-agent --structured-view \
+   --model openai-compatible:anthropic/claude-fable-5
+ ```
+ 
++With `ANTHROPIC_API_KEY` set and no gateway key it leaves out `--model`, since the adapter's
++Anthropic default runs on that key, and an `OPENAI_BASE_URL` gateway gets an
++`openai-compatible:<vendor>/<model>` placeholder to fill in.
++
+ Two things have to be in place first. The model id is what routes the turn through Otari, so
+ a session needs `OTARI_API_KEY` ([Create an Otari account](#create-an-otari-account)
+ below); a direct-provider model such as `claude-opus-4-7` uses that provider's key instead,
+@@ -35,7 +39,7 @@ default the supervisor would refuse.
+ | Detect | Reads what `aoe agents` and `aoe acp doctor` already report: which agents resolve on this machine, and whether the bundled adapter is installed. |
+ | Default the agent | Writes `acp.default_agent = "aoe-agent"`, the one adapter AoE ships and maintains, while nothing is saved there. A saved value is kept, and `--agent` is how you change it. An agent `acp.allowed_agents` does not permit is never suggested, saved, or installed. |
+ | Default the view | Writes `acp.structured_view = "structured"` while it is still `auto`. `terminal` and `off` are left alone. |
+-| Pick the model | Unless a detected `OPENAI_BASE_URL` gateway supplies its own model ids, writes `acp.acp_defaults.aoe-agent.model = "openai-compatible:anthropic/claude-fable-5"` while that agent has no model. Without it the adapter's own default is an Anthropic id your Otari key cannot authenticate. The model is written before a key exists, so exporting `OTARI_API_KEY` afterwards is enough. A model you set for `aoe-agent` is kept. |
++| Pick the model | Unless a detected `OPENAI_BASE_URL` gateway supplies its own model ids or `ANTHROPIC_API_KEY` is set with no gateway key, writes `acp.acp_defaults.aoe-agent.model = "openai-compatible:anthropic/claude-fable-5"` while that agent has no model. Without it the adapter's own default is an Anthropic id your Otari key cannot authenticate. The model is written before a key exists, so exporting `OTARI_API_KEY` afterwards is enough. A model you set for `aoe-agent` is kept, and so is a `pin_model` with no model. |
+ | Install the adapter | Offers the bundled `aoe-agent` adapter with consent. It installs into the data dir with bundled Node's npm, exactly as `aoe acp doctor --fix --adapter aoe-agent` does. |
+ | Otari guidance | With no gateway credential present, prints the account steps below. Setup never blocks on it. |
+ 
+@@ -114,9 +118,15 @@ a missing key reported. `aoe setup` detects by that rule too, so a lone `OTARI_B
+ beside a complete OpenAI pair leaves the pair in charge. Both are per adapter, not per
+ session, so they are environment, not settings.
+ 
+-`aoe setup` and the first-run wizard therefore save an Otari model for `aoe-agent` when only
+-`OTARI_API_KEY` is present, so the first Structured session reaches Otari without a `--model`
+-flag. Any `--model` or picker choice still wins over it.
++`aoe setup`, and the first Structured launch of `aoe-agent` with no model set, therefore save
++an Otari model for `aoe-agent`, so the first Structured session reaches Otari without a
++`--model` flag. Neither saves one when an `OPENAI_BASE_URL` gateway is in charge, when
++`ANTHROPIC_API_KEY` is set with no gateway key (the adapter's Anthropic default runs on it),
++or when `pin_model` is on with no model. Any `--model` or picker choice still wins over it.
++The launch saves it in the Session's profile, so a profile with other credentials detects its
++own. A host launch whose profile has a `before_session` hook gets no Otari model, saved or
++not, since the hook may supply the key: it runs on the adapter's Anthropic default, so set a
++model for `aoe-agent` yourself when the hook supplies an Otari key.
+ 
+ ## Requirements
+ 
+```
+
+**File**: `docs/telemetry.md` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ The install id exists only to count distinct installs: a random UUID generated l
+ - **TUI**: Settings, System, Telemetry
+ - **Web**: Settings, Telemetry, or the one-time consent prompt on first load
+ 
+-New users see a telemetry pane in the first-run walkthrough; anyone who finished that walkthrough before telemetry existed gets a one-time opt-in popup.
++New users answer it in the web setup, or on a one-line prompt at the bottom of the TUI's Home from the launch after first run: `+` shares, `-` declines (or click either), and every other key keeps working. Live mode hides it until you leave. It stays until answered there or in Settings, and it is off until they opt in. Under `DO_NOT_TRACK` the prompt never shows.
+ 
+ Setting `DO_NOT_TRACK` to `1`, `true`, or `yes` suppresses telemetry absolutely: nothing is sent and no install id is generated, whatever the config says. Every surface shows that suppressed state.
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6629** (closed): feat(daemon): send the agent's input box and mode row over the live socket (@klubrake)
-- **PR #6627** (2026-12-06): test(acp): isolate HOME in importable_sessions_maps_list_errors (@njbrake)
-- **PR #6625** (2026-12-06): chore(xtask): drop a format! with no arguments from a test (@klubrake)
-- **PR #6621** (closed): feat(web): the phone typing bar is the agent pane's text field (@klubrake)
-- **PR #6618** (2026-12-06): test(tui): cover read-only native admission (@jerome-benoit)
-- **PR #6617** (2026-12-06): refactor(config): own the narrow layout default (@jerome-benoit)
+- **PR #6727** (2026-12-08): test(session): give the tests that read project files their own dir (@klubrake)
+- **PR #6726** (2026-12-08): fix(web): retry the unreachable banner in place and track Offline live (@klubrake)
+- **PR #6710** (2026-12-08): feat(web): keep a Compose draft per Session terminal, with minimize and discard (@klubrake)
+- **PR #6709** (2026-12-08): fix(web): end a scrollbar drag and drop queued notches when the terminal goes inactive (@klubrake)
+- **PR #6695** (2026-12-07): feat(web): move the arrow joystick into the bottom row (@klubrake)
+- **PR #6689** (2026-12-07): docs: place the free_text_options bullet after the memory regex note (@klubrake)
 
 ---
 
@@ -2817,31 +2696,31 @@ Refs #2734
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. setup): add a first-session step and a first-run record shared with the TUI
+## X. acp): carry prompts accepted before assignment across restart
 
 **RULE**:
-When implementing operations in `docs/guides/web/dashboard.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/structured-view/troubleshooting.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `340b8daa`: setup): add a first-session step and a first-run record shared with the TUI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb8ed75b`: acp): carry prompts accepted before assignment across restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/guides/web/dashboard.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/structured-view/troubleshooting.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again 
+- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is delivered once after Restart. If the replacement fails to start, that message is stopped; send it again once the agent is ready.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
+- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is stopped; send it again once the agent is ready.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `340b8daa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb8ed75b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

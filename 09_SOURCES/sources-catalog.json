@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "3c9e996f",
+    "sourceVersion": "ae04fbc0",
     "license": "NOASSERTION",
-    "contentHash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
-    "lastHarvestedAt": "2026-12-08T17:06:30.860Z",
+    "contentHash": "6f7a544f0c2833abdab22c31f0652c46f08ec21b5f92713a189bc9532e7eba8d",
+    "lastHarvestedAt": "2026-12-08T22:43:30.808Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "f27ae55b",
+    "sourceVersion": "a6b32ffb",
     "license": "MIT",
-    "contentHash": "26a569186e39b7698954657664968618292f47f51116ff5c9118888043f4b9ff",
-    "lastHarvestedAt": "2026-12-07T07:27:18.655Z",
+    "contentHash": "525084b05e04d7885ff5246ab4dd0c0f09bc7602161b24662a655e1e6de54e6e",
+    "lastHarvestedAt": "2026-12-08T22:43:20.100Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "77590941",
+    "sourceVersion": "799ca8fb",
     "license": "Apache-2.0",
-    "contentHash": "1fdabddac20d4d6e96913611276a6647f7a508fb810907f1e5107f0470fe7a2d",
-    "lastHarvestedAt": "2026-12-05T21:50:29.182Z",
+    "contentHash": "bc670467489d1a929895d4ac005c4b1814e6d2a121f6e9ce5d4af6b138392110",
+    "lastHarvestedAt": "2026-12-08T22:43:25.335Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {
@@ -12195,8 +12195,8 @@
     "sourceUrl": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
     "sourceVersion": "hf-audio-cpp-audio.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "ba035814bb4e5a8fb87742010a138b1aa007169b16c46360791e3e834280bfcd",
-    "lastHarvestedAt": "2026-12-04T06:04:48.798Z",
+    "contentHash": "c10abd8d95719c6d638ea86d44dfccad8e09145a7daef6385a41786424d50f90",
+    "lastHarvestedAt": "2026-12-08T22:43:17.159Z",
     "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf"
   },
   "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf": {

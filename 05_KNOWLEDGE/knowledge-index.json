@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T22:32:55.662Z",
+  "last_updated": "2026-12-08T22:43:38.100Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32603,
+  "total_items": 32611,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "3c9e996f",
-      "content_hash": "70a104e7fbc579c008358bf242a5ded23b24533feb792e9ced80294fa48aa2f8",
+      "source_version": "ae04fbc0",
+      "content_hash": "42bcf45cc76b1f25675bf9ca5b0a18060293109973dae84cdce1ae40d73cc017",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T17:06:31.684Z"
+      "persisted_at": "2026-12-08T22:43:31.403Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "3c9e996f",
-      "content_hash": "132690b28e709f5bdea11e466af56acea1b31fedf475022a876ae9d828d51283",
+      "source_version": "ae04fbc0",
+      "content_hash": "89ffcd0a5d6f6eb5b62ca36466e681a936e40fec4f4c35a5a1dad869976f353b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:06:32.012Z"
+      "persisted_at": "2026-12-08T22:43:31.663Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -223252,8 +223252,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "3c9e996f",
-      "content_hash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
+      "source_version": "ae04fbc0",
+      "content_hash": "6f7a544f0c2833abdab22c31f0652c46f08ec21b5f92713a189bc9532e7eba8d",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223681,6 +223681,11 @@
           "number": 12953,
           "title": "admit a subscribed contract before registering its downstream subscriber",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12996,
+          "title": "lift compaction marker after hosted state shrinks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223688,7 +223693,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:06:30.457Z",
+      "verified_at": "2026-12-08T22:43:30.472Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236190,8 +236195,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "f27ae55b",
-      "content_hash": "26a569186e39b7698954657664968618292f47f51116ff5c9118888043f4b9ff",
+      "source_version": "a6b32ffb",
+      "content_hash": "525084b05e04d7885ff5246ab4dd0c0f09bc7602161b24662a655e1e6de54e6e",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -236279,6 +236284,11 @@
           "number": 12717,
           "title": "add a first-session step and a first-run record shared with the TUI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12994,
+          "title": "carry prompts accepted before assignment across restart",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236286,7 +236296,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T07:27:18.248Z",
+      "verified_at": "2026-12-08T22:43:19.773Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236341,9 +236351,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b10e015eb9cbd032bcb4417afa796a0d1d66533090a187846d0bf362a307c97",
+      "content_hash": "400790f417e2c7adffc2fc9601cbcc66aa9248450dbe821b31e11089fb60e29b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:27:29.356Z"
+      "persisted_at": "2026-12-08T22:43:35.776Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -276017,8 +276027,8 @@
       "slug": "wzh4869-appports",
       "platform": "github",
       "source_url": "https://github.com/wzh4869/AppPorts",
-      "source_version": "77590941",
-      "content_hash": "1fdabddac20d4d6e96913611276a6647f7a508fb810907f1e5107f0470fe7a2d",
+      "source_version": "799ca8fb",
+      "content_hash": "bc670467489d1a929895d4ac005c4b1814e6d2a121f6e9ce5d4af6b138392110",
       "dossier_path": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "promoted_rules": [
@@ -276051,6 +276061,11 @@
           "number": 12484,
           "title": "修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12995,
+          "title": "route /latest.json directly via edge-functions/latest.json.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276058,7 +276073,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:50:28.861Z",
+      "verified_at": "2026-12-08T22:43:25.012Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276100,10 +276115,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "repository": "wzh4869/AppPorts",
-      "source_version": "77590941",
-      "content_hash": "55a1d03f0d5bab73cef9720ea3ede0957cc75b56c10351555c97848f2f40bd17",
+      "source_version": "799ca8fb",
+      "content_hash": "f0e2ca75cc2477ffbf915cbe9d2f95a44ab595ee25a8774834e5749cbbfe67ee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:50:29.829Z"
+      "persisted_at": "2026-12-08T22:43:25.935Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports",
@@ -276112,10 +276127,10 @@
       "relative_path": "08_VERIFICATION/wzh4869-appports-verification-protocol-empirical-defect-shield-for-wzh4869-apppo.md",
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869/AppPorts",
       "repository": "wzh4869/AppPorts",
-      "source_version": "77590941",
-      "content_hash": "7c5d10eab7f9c955eb5700eca17e8be5cb3e6d721b82467d4d4798018a10866f",
+      "source_version": "799ca8fb",
+      "content_hash": "3d5bae4ad10af8e3b11bc0851ebd5a32e2f636b0f10b71ca8491a7660f860372",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:50:30.096Z"
+      "persisted_at": "2026-12-08T22:43:26.191Z"
     },
     "learn-github-kubeedge-kubeedge": {
       "learning_id": "learn-github-kubeedge-kubeedge",
@@ -276331,9 +276346,9 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8cd84363866730cbf9119fc9b2c8d4f226ab074448cc275b183d91b1f9d8574",
+      "content_hash": "a12eaf36a75acf9220a72407f550cf9cfc17b0910ecd22f9838e3a525d42299f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:50:42.918Z"
+      "persisted_at": "2026-12-08T22:43:37.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings",
@@ -276343,9 +276358,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869-appports-learnings",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "2740cd4c6fd7056ca1a7f0d5889dbd09a02ae9c1438cd4d36e83288a768b4499",
+      "content_hash": "293ab393d06b6eee4121c477d770000718587983c4e8eae3cc67479e7ec7d781",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:50:43.183Z"
+      "persisted_at": "2026-12-08T22:43:38.100Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -292614,10 +292629,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-of-empires-agent-of-empires-technical-construction-intelligence-agent-of-e.md",
       "title": "Technical Construction Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "f27ae55b",
-      "content_hash": "92c2407914a4c5bf7f8eb7cdb99dd0ba42decd3a3bbdd02253eee52db5cadca8",
+      "source_version": "a6b32ffb",
+      "content_hash": "2e330c2539715943f398d22d04d5918426a2ce3b5d6110663209f28381d1a5ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:27:19.501Z"
+      "persisted_at": "2026-12-08T22:43:20.719Z"
     },
     "candidate_directive-plugin-avoid-blocking-runtime-on-asset-downloads": {
       "item_id": "candidate_directive-plugin-avoid-blocking-runtime-on-asset-downloads",
@@ -292639,9 +292654,9 @@
       "title": "Technical Construction Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "cae51d5fe4889834af980fe4e22cbfc6a91a5430cee81c4f3ec1ad3b19d1940f",
+      "content_hash": "b073bc43e0ff2de8eae0a8f1f43aa0d8f7c4ae8d52e8f593cd99ebcadc27d31b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:27:28.996Z"
+      "persisted_at": "2026-12-08T22:43:35.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv",
@@ -294825,7 +294840,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "ba035814bb4e5a8fb87742010a138b1aa007169b16c46360791e3e834280bfcd",
+      "content_hash": "c10abd8d95719c6d638ea86d44dfccad8e09145a7daef6385a41786424d50f90",
       "dossier_path": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "promoted_rules": [],
@@ -294834,7 +294849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:04:48.492Z",
+      "verified_at": "2026-12-08T22:43:16.800Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294851,9 +294866,9 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "repository": "audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "0dc6e5bbaf7fec16a941a3555f13589c8b542375c2cff93d9bbb6d1f4aae8ad1",
+      "content_hash": "db8fb70c3e08e5b92288cb6d11e27cdf41e3d00b8763e694184eca4838f5c9d6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:04:49.059Z"
+      "persisted_at": "2026-12-08T22:43:17.470Z"
     },
     "rule-9075": {
       "learning_id": "rule-9075",
@@ -294927,9 +294942,9 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0493823106818f3dc285607f7737e3fbf2d2d79119a3faf568ef08dd2bec9c2",
+      "content_hash": "8875efb5765c00dd2c7888ff10709d61b4f76ef05393f21748ddb16ac1c98aea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:05:02.098Z"
+      "persisted_at": "2026-12-08T22:43:36.357Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-dev": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
@@ -453761,6 +453776,108 @@
       "content_hash": "3dee3564f478ca8f3e78821a3bc9eade42c6a653205a9c2e61cd89d593c982de",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T22:22:23.869Z"
+    },
+    "rule-12994": {
+      "learning_id": "rule-12994",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12994,
+      "title": "carry prompts accepted before assignment across restart",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "a6b32ffb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T22:43:19.773Z"
+    },
+    "candidate_directive-carry-prompts-accepted-before-assignment-across-restart": {
+      "item_id": "candidate_directive-carry-prompts-accepted-before-assignment-across-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CIY8-carry-prompts-accepted-before-assignment-across-restart.md",
+      "title": "carry prompts accepted before assignment across restart",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "a6b32ffb",
+      "content_hash": "004bb60eb1d0a7016fd977a6a42d624e6ce165c5e9b23f73c81156452b7ddf8e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T22:43:20.437Z"
+    },
+    "rule-12995": {
+      "learning_id": "rule-12995",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12995,
+      "title": "route /latest.json directly via edge-functions/latest.json.js",
+      "source_url": "https://github.com/wzh4869/AppPorts",
+      "source_version": "799ca8fb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T22:43:25.012Z"
+    },
+    "candidate_directive-route-latest-json-directly-via-edge-functions-latest-json-js": {
+      "item_id": "candidate_directive-route-latest-json-directly-via-edge-functions-latest-json-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CMZ9-route-latest-json-directly-via-edge-functions-latest-json-js.md",
+      "title": "route /latest.json directly via edge-functions/latest.json.js",
+      "repository": "wzh4869/AppPorts",
+      "source_version": "799ca8fb",
+      "content_hash": "bf345782fe387166cfad18f32f68be0b64e0cd3b7b104fdd7e57297be5c053ac",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T22:43:25.658Z"
+    },
+    "rule-12996": {
+      "learning_id": "rule-12996",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12996,
+      "title": "lift compaction marker after hosted state shrinks",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "ae04fbc0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T22:43:30.472Z"
+    },
+    "candidate_directive-lift-compaction-marker-after-hosted-state-shrinks": {
+      "item_id": "candidate_directive-lift-compaction-marker-after-hosted-state-shrinks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CR7H-lift-compaction-marker-after-hosted-state-shrinks.md",
+      "title": "lift compaction marker after hosted state shrinks",
+      "repository": "freenet/freenet-core",
+      "source_version": "ae04fbc0",
+      "content_hash": "febd74f3102d515ef6b60b94b4e0d198ef652aa7f0c17959f7e6a023e5cfa00a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T22:43:31.137Z"
+    },
+    "candidate_directive-acp-carry-prompts-accepted-before-assignment-across-restart": {
+      "item_id": "candidate_directive-acp-carry-prompts-accepted-before-assignment-across-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CUDD-acp-carry-prompts-accepted-before-assignment-across-restart.md",
+      "title": "acp): carry prompts accepted before assignment across restart",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ddfab99555fc38484b802980364e671c1bf54fa6b0fe163d20042802087d00c1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T22:43:35.238Z"
+    },
+    "candidate_directive-docs-route-latest-json-directly-via-edge-functions-latest-json-js": {
+      "item_id": "candidate_directive-docs-route-latest-json-directly-via-edge-functions-latest-json-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CW5X-docs-route-latest-json-directly-via-edge-functions-latest-json-js.md",
+      "title": "docs): route /latest.json directly via edge-functions/latest.json.js",
+      "repository": "wzh4869-appports-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23f74f796eeda2fb918ae76bf5c7144f455a127c7e83d13318fec36abb91fce5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T22:43:37.561Z"
     }
   },
   "ai-builder-brain": {

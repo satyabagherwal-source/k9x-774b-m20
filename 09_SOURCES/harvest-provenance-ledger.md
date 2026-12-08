@@ -17303,3 +17303,7 @@ Every entry in this ledger must capture:
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `9a82d4eb` | Multi-dimensional audit evidence | 2026-12-08T22:22:19.107Z |
 | `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-08T22:32:36.469Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `8d41a4ed` | Multi-dimensional audit evidence | 2026-12-08T22:32:48.733Z |
+| `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-12-08T22:43:17.159Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `a6b32ffb` | Multi-dimensional audit evidence | 2026-12-08T22:43:20.100Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `799ca8fb` | Multi-dimensional audit evidence | 2026-12-08T22:43:25.335Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ae04fbc0` | Multi-dimensional audit evidence | 2026-12-08T22:43:30.808Z |

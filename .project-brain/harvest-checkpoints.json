@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T22:32:48.742Z",
+  "last_updated": "2026-12-08T22:43:30.817Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
-      "verified_at": "2026-12-08T17:06:30.872Z",
+      "content_hash": "6f7a544f0c2833abdab22c31f0652c46f08ec21b5f92713a189bc9532e7eba8d",
+      "verified_at": "2026-12-08T22:43:30.816Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:06:30.872Z"
+      "last_updated": "2026-12-08T22:43:30.816Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "26a569186e39b7698954657664968618292f47f51116ff5c9118888043f4b9ff",
-      "verified_at": "2026-12-07T07:27:18.667Z",
+      "content_hash": "525084b05e04d7885ff5246ab4dd0c0f09bc7602161b24662a655e1e6de54e6e",
+      "verified_at": "2026-12-08T22:43:20.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:27:18.667Z"
+      "last_updated": "2026-12-08T22:43:20.108Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
@@ -14781,14 +14781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wzh4869-appports",
-      "content_hash": "1fdabddac20d4d6e96913611276a6647f7a508fb810907f1e5107f0470fe7a2d",
-      "verified_at": "2026-12-05T21:50:29.191Z",
+      "content_hash": "bc670467489d1a929895d4ac005c4b1814e6d2a121f6e9ce5d4af6b138392110",
+      "verified_at": "2026-12-08T22:43:25.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:50:29.191Z"
+      "last_updated": "2026-12-08T22:43:25.344Z"
     },
     "AndyTheFactory/newspaper4k": {
       "repository": "AndyTheFactory/newspaper4k",
@@ -18351,14 +18351,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "content_hash": "ba035814bb4e5a8fb87742010a138b1aa007169b16c46360791e3e834280bfcd",
-      "verified_at": "2026-12-04T06:04:48.807Z",
+      "content_hash": "c10abd8d95719c6d638ea86d44dfccad8e09145a7daef6385a41786424d50f90",
+      "verified_at": "2026-12-08T22:43:17.169Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:04:48.807Z"
+      "last_updated": "2026-12-08T22:43:17.169Z"
     },
     "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF": {
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",

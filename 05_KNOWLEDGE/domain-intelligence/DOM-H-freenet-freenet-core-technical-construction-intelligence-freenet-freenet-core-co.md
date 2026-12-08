@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "3c9e996f",
+  "source_version": "ae04fbc0",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T17:06:31.284Z",
+  "timestamp": "2026-12-08T22:43:31.133Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `3c9e996f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T17:06:31.284Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ae04fbc0`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T22:43:31.133Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:06:29.035Z  
+> **Harvest Timestamp**: 2026-12-08T22:43:29.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6736** (2026-12-08): **fix(storage): lift compaction marker after hosted state shrinks (#5853)**
+  *Symptoms*: Part of #5853.  ## Problem  `ReDb::reclaim_free_pages` skips startup compaction whenever the redb file is at most `1.25x` (`COMPACTION_REGROWTH_FACTOR`) the size recorded by the last compaction (`settled_at_bytes`), and it checks this marker before inspecting live page usage. Because redb reuses freed pages without returning them to the OS, a node that settled at a higher watermark (for example 20 GiB) and later trims its hosted state (for example under #6729's 5 GiB desktop default) keeps a 20 GiB file across restarts forever.  ## Fix  1. **Track held hosted state beside `settled_at_bytes` in `COMPACTION_MARKER_TABLE`**:    - Store `settled_held_bytes` (cheap sum of `HostingMetadata::size_bytes` across valid 32-byte-keyed rows of `HOSTING_METADATA_TABLE`, avoiding `WriteTransaction::stats()`'s full-file tree walk) alongside `settled_held_for_bytes` (the exact `settled_at_bytes` it was written with).    - Lift the settled marker at startup when held state drops to at most `0.6x` (`COMPACTION_HELD_SHRINK_FACTOR = 0.6`, a 40% drop) of a positive recorded baseline, so compaction runs once after a large shed (including desktop peers trimming from 8.5-10 GiB or restarting midway through #6729's paced shrink to 5 GiB) and then re-settles.    - Backward/forward and rollback compatibility: older builds read only `settled_at_bytes`. On upgrade from an older build (or re-upgrade after a rollback where an older build overwrote only `settled_at_bytes`), `settled_held_for_bytes` is absent
+
 - **Issue #6734** (2026-12-08): **ci(release): add standing workflow_dispatch cold-install E2E check**
   *Symptoms*: Closes #6732.  ## Summary  Ports and hardens the macOS and Windows cold-install E2E workflow from closed draft #6706 into a standing `workflow_dispatch` workflow (`.github/workflows/install-e2e.yml`) and documents it in `docs/RELEASING.md` and `AGENTS.md`.  ### Changes  - **`.github/workflows/install-e2e.yml`**:   - `workflow_dispatch` inputs: `freenet_release_tag` (default `latest`, or a specific `vX.Y.Z` tag >= `v0.2.172`) and `river_desktop_version` (default `latest` resolved from `https://freenet.org/river/update/stable/manifest.json`, or an explicit `X.Y.Z`). Also triggers on `pull_request` touching `.github/workflows/install-e2e.yml`.   - Uses `permissions: contents: read`, `persist-credentials: false` on `actions/checkout@v7`, and per-run concurrency groups for manual dispatches.   - **macOS (`macos-install-e2e`)**: resolves `latest` once via redirect; downloads `Freenet.dmg` and `SHA256SUMS.txt{,.sig,.sigset}`; verifies Ed25519 `.sig` fail-closed with OpenSSL >= 3.0 against `docker/freenet-node/release-signing-key.der`, SHA-256, Apple notarization (`xcrun stapler validate`), `codesign` (pinned to Team ID `R55ZESJCXG` and `Developer ID Application: Ian CLARKE (R55ZESJCXG)`, plus hardened runtime on `.app`), and Gatekeeper `Notarized Developer ID` on both DMG and `Freenet.app`; verifies universal `x86_64` + `arm64` slices via `lipo -archs` for both `freenet-bin` and `fdev`, hybrid `.sigset` via `freenet-bin verify-release --expect release`, and exact `--version` match; 
-
-- **Issue #6732** (2026-12-08): **ci(release): add standing workflow_dispatch cold-install E2E check for macOS and Windows**
-  *Symptoms*: Add a standing `workflow_dispatch` GitHub Actions workflow (`.github/workflows/install-e2e.yml`), ported and hardened from closed draft #6706, so the release process can verify the cold new-user install paths on macOS and Windows on demand:  - **macOS**: `Freenet.dmg` (Ed25519 `SHA256SUMS.txt.sig`, SHA-256, hybrid `.sigset` via `freenet verify-release`, notarization staple, `codesign`, Gatekeeper `spctl`, cold node start, live network connection, River contract fetch, restart Peer ID persistence), `install.sh`, and River desktop DMG. - **Windows**: `freenet.exe` (SHA-256, Authenticode with timestamp and `CN=Freenet Project Inc`, hybrid `.sigset` via `freenet verify-release`, cold node start, live network connection, River contract fetch, restart Peer ID persistence), `install.ps1` + `service install/status/uninstall`, and River desktop installer + zip. - Document how and when to dispatch the workflow in `docs/RELEASING.md`.  [AI-assisted - Gemini]
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,1417 +1773,1042 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d57d3fa5` (2026-12-08)
-**Commit Message**: fix: admit a subscribed contract before registering its downstream subscriber (#6725)
+### Incident Patch 1: `ae04fbc0` (2026-12-08)
+**Commit Message**: fix(storage): lift compaction marker after hosted state shrinks (#5853) (#6736)
 
-**File**: `.claude/rules/operations.md` (modified, +13/-0)
+**File**: `crates/core/src/contract/executor.rs` (modified, +8/-0)
 ```diff
-@@ -473,6 +473,19 @@ drivers. The source-scrape pin tests
- pin tests should be added if a relay driver in another op grows a
- post-forward contract-handling step.
- 
-+Exception: the SUBSCRIBE local hit (`drive_relay_subscribe`, a relay that
-+already holds the contract's state and code). It runs
-+`finalize_host_subscribe_local` BEFORE the `Subscribed` reply: one
-+contract-handler query on the relay lane, the hosting-cache admission, and,
-+for a new subscriber, the handler read in `flush_pending_broadcast_on_interest`.
-+A `Subscribed` reply must mean the requester is registered, and registration
-+requires the contract to be hosted, so admission and registration cannot
-+follow the reply. Everything else (the interest broadcast and the hosting
-+announcement, via `PendingFormation::complete`) still runs after the reply.
-+The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
-+their reply for the same reason. Do not add other contract-handling work to
-+the pre-reply part of this arm.
-+
- The originator (`drive_client_get_inner`, `drive_client_put_inner`,
- etc.) and sub-op drivers must STILL cache before completing to the
- client — they validate the state for the local client, and skipping
+@@ -3303,6 +3303,14 @@ mod tests {
+                 "MIN_COMPACTION_RECLAIM_BYTES",
+                 "threshold that decides whether redb compaction is worth running, not a budget",
+             ),
++            (
++                "MIN_COMPACTION_FREE_DISK_BYTES",
++                "minimum free disk headroom required before running redb startup compaction, not memory",
++            ),
++            (
++                "MAX_COMPACTION_FREE_DISK_BYTES",
++                "ceiling on free disk headroom required before running redb startup compaction, not memory",
++            ),
+             // Test-support harness, not a running node.
+             (
+                 "STANDALONE_CONTRACT_STORE_BYTES",
 ```
 
-**File**: `.claude/rules/ring.md` (modified, +20/-0)
+**File**: `crates/core/src/contract/storages/redb.rs` (modified, +1848/-89)
 ```diff
-@@ -601,6 +601,26 @@ shared handle_peer_interests_hashes helper):
-     downstream map is still load-bearing for UPDATE forwarding through chain
-     hops; the fix is fetch-then-register, not never-register and not
-     repair-or-drop.
-+  → admit-before-register: the downstream subscriber is registered only for a
-+    contract that is in the hosting cache. finalize_host_subscribe fetches,
-+    admits (ensure_subscribed_contract_hosted, which returns the pending
-+    formation or an UnadmittedCause: lane overload, cannot host, evicted),
-+    then registers; the registration itself re-checks hosting under the
-+    hosting-cache lock that eviction takes (add_downstream_subscriber_if_hosted),
-+    so a contract evicted since admission gains no subscriber. A refused
-+    admission registers nothing and the requester gets the fetch-failure
-+    answer, so its next renewal retries. A local-hit SUBSCRIBE requires state
-+    AND code (has_contract_for_relay treats state without code as Missing and
-+    the request routes onward). The relay GET paths register a subscribe=true
-+    requester through the same hosted-only call, after the hosting step; that
-+    check is on hosting, not code. Never add a downstream subscriber through
-+    ring.add_downstream_subscriber (test-only); pins in subscribe/tests.rs and
-+    the GET and subscribe drivers forbid it.
-+  → in_use_unhosted_contracts (router snapshot and OTLP) gauges contracts with a
-+    downstream subscriber that are not in the hosting cache, and
-+    subscribe_unadmitted_{lane_overload,cannot_host,evicted}_total count
-+    requests that ended unregistered. The gauge should read 0; a persistent
-+    non-zero value means a registration path bypassed admission.
+@@ -67,11 +67,113 @@ const COMPACTION_MARKER_TABLE: TableDefinition<&[u8], u64> =
+ /// Key under which the post-compaction file size is stored.
+ const COMPACTION_MARKER_KEY: &[u8] = b"settled_at_bytes";
+ 
++/// Key under which the sum of `HostingMetadata::size_bytes` at settlement is
++/// stored, paired with [`COMPACTION_MARKER_HELD_FOR_KEY`].
++///
++/// Stored as additional keys in [`COMPACTION_MARKER_TABLE`] so older releases
++/// (which read only [`COMPACTION_MARKER_KEY`]) remain forward- and
++/// backward-compatible without any schema change.
++const COMPACTION_MARKER_HELD_KEY: &[u8] = b"settled_held_bytes";
++
++/// Key recording the exact `settled_at_bytes` value that
++/// [`COMPACTION_MARKER_HELD_KEY`] was written alongside. If a rollback to an
++/// older release later compacts and overwrites only [`COMPACTION_MARKER_KEY`],
++/// this mismatch detects the stale held-state value and falls back to comparing
++/// current held state against `settled_at_bytes`.
++const COMPACTION_MARKER_HELD_FOR_KEY: &[u8] = b"settled_held_for_bytes";
++
+ /// How much the file must grow past the last settled size before compaction is
+ /// worth attempting again. Compaction cannot help until genuinely new dead
+ /// space has accumulated, and the marker records where it bottomed out.
+ const COMPACTION_REGROWTH_FACTOR: f64 = 1.25;
+ 
++/// Fraction of the held hosted-state sum at last compaction at or below which
++/// the settled marker is lifted (a 40% drop).
++///
++/// redb reuses freed pages without shrinking the file, so a node that compacted
++/// at e.g. 20 GiB and later trims to 5 GiB stays within
++/// [`COMPACTION_REGROWTH_FACTOR`] forever unless a large drop in held state
++/// also lifts the marker (#5853).
++///
++/// Stricter than `1.0 - MIN_COMPACTION_RECLAIM_FRACTION` (0.75) so normal
++/// restart-to-restart hosting churn does not trigger futile stats walks, while
++/// loose enough that desktop peers settled in the 8.5-10 GiB range or
++/// restarting midway through #6729's paced shrink to 5 GiB still lift the
++/// marker and reclaim their dead space.
++const COMPACTION_HELD_SHRINK_FACTOR: f64 = 0.6;
++
++/// Minimum free disk space on the database mount required before running
++/// trailing-slack trim or [`Database::compact`].
++///
++/// redb compacts in-place by relocating high pages into lower free slots, which
++/// normally reuses space inside the file on non-CoW mounts. However, even
++/// `Database::drop` commits `ALLOCATOR_STATE_TABLE` before trimming, and
++/// `compact()` can need transient disk space (buddy-allocator `grow()`, CoW
++/// blocks on APFS/Btrfs/ZFS or sparse holes, and commit/repair metadata). An
++/// `ENOSPC` mid-trim or mid-compaction can leave the file needing repair on
++/// reopen, which fails startup on a full disk.
++///
++/// Pre-trim requires at least `MIN_COMPACTION_FREE_DISK_BYTES` (64 MiB) before
++/// any stats walk or close/reopen. Pre-compaction scales as `in_use_bytes / 8`
++/// clamped to `[MIN_COMPACTION_FREE_DISK_BYTES, MAX_COMPACTION_FREE_DISK_BYTES]`
++/// (64-256 MiB): enough to protect a nearly full disk from `ENOSPC` during
++/// startup compaction without trapping a tight-disk peer (e.g. 300 MiB free
++/// with a bloated 20 GiB file) from reclaiming 15 GiB. On CoW filesystems with
++/// snapshots (e.g. APFS) or heavily sparse files, a single relocation commit
++/// can transiently need more than 256 MiB; if `compact()` exhausts the disk to
++/// 0 bytes, no data is lost (redb's commit protocol preserves the last durable
++/// slot), but reopening to repair will still require space to be freed first.
++const MIN_COMPACTION_FREE_DISK_BYTES: u64 = 64 * 1024 * 1024;
++const MAX_COMPACTION_FREE_DISK_BYTES: u64 = 256 * 1024 * 1024;
++const COMPACTION_FREE_DISK_IN_USE_DIVISOR: u64 = 8;
++
++/// Persisted snapshot of where the last compaction settled.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct CompactionMarker {
++    settled_bytes: u64,
++    /// Sum of `HostingMetadata::size_bytes` when `settled_bytes` was recorded,
++    /// or `None` if written (or later overwritten) by a pre-#5853 build.
++    settled_held_bytes: Option<u64>,
++}
++
++/// Result of reading the held hosted-state sum from `HOSTING_METADATA_TABLE`.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum HeldStateRead {
++    /// Sum of `HostingMetadata::size_bytes` across valid 32-byte-keyed rows.
++    Bytes(u64),
++    /// `HOSTING_METADATA_TABLE` is absent or empty while `STATE_TABLE` still
++    /// holds rows (an unmigrated legacy database, a crash before migration, or
++    /// a test fixture without hosting metadata). Kept distinct from `Bytes(0)`
++    /// so startup does not mistake unpopulated metadata for "all contracts
++    /// evicted" or persist `settled_held_bytes = Some(0)` before
++    /// `HostingManager::load_from_storage` runs.
++    Unpopulated,
++}
++
++impl HeldStateRead {
++    fn as_bytes(self) -> Option<u64> {
++        match self {
++            Self::Bytes(b) => Some(b),
++            Self::Unpopulated => None,
++        }
++    }
+
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +108/-2)
+```diff
+@@ -4662,20 +4662,38 @@ impl HostingManager {
+ 
+         let total_loaded = loaded + migrated;
+         self.hold_restored_state(&mut cache);
++        let restored_bytes = cache.current_bytes();
++        drop(cache);
++
++        // Raise any lowered compaction-marker held baseline up to
++        // `restored_bytes` (an O(1) read-only no-op in steady state when the
++        // stored baseline is already >= `restored_bytes` or absent). Calling
++        // unconditionally (not only when `migrated > 0`) both recovers after a
++        // crash between persisting migrated rows and updating the marker and
++        // keeps the baseline accurate if hosted state grew inside the 1.25x
++        // regrowth window before a later trim (#5853).
++        if let Err(e) = storage.raise_compaction_marker_held_bytes(restored_bytes) {
++            tracing::warn!(
++                error = %e,
++                migrated_legacy = migrated,
++                restored_bytes,
++                "Failed to raise compaction marker held baseline after loading hosted state"
++            );
++        }
+ 
+         if migrated > 0 || migration_failures > 0 {
+             tracing::info!(
+                 loaded_with_metadata = loaded,
+                 migrated_legacy = migrated,
+                 migration_failures = migration_failures,
+                 total_contracts = total_loaded,
+-                total_bytes = cache.current_bytes(),
++                total_bytes = restored_bytes,
+                 "Loaded hosting cache from storage (with legacy migration)"
+             );
+         } else {
+             tracing::info!(
+                 loaded_contracts = total_loaded,
+-                total_bytes = cache.current_bytes(),
++                total_bytes = restored_bytes,
+                 "Loaded hosting cache from storage"
+             );
+         }
+@@ -7365,6 +7383,94 @@ mod tests {
+         );
+     }
+ 
++    /// Regression for #5853 startup ordering: if a node crashed between
++    /// synchronous `HOSTING_METADATA_TABLE` removal and async `STATE_TABLE`
++    /// deletion, `ReDb::new` may have refreshed `settled_held_bytes` down to
++    /// the remaining metadata sum on `NotWorthwhile` before `load_from_storage`
++    /// resurrected those rows. Migrating them back must raise the marker's
++    /// held baseline so later real eviction still lifts the marker.
++    #[cfg(feature = "redb")]
++    #[tokio::test]
++    async fn load_from_storage_raises_compaction_marker_held_bytes_when_migrating() {
++        use freenet_stdlib::prelude::WrappedState;
++
++        let temp_dir = tempfile::TempDir::new().unwrap();
++        let storage = crate::contract::storages::ReDb::new(temp_dir.path())
++            .await
++            .unwrap();
++
++        let kept = make_contract_key(90);
++        let resurrected = make_contract_key(91);
++
++        // `kept` has both state and metadata (500 bytes).
++        storage
++            .store_state_sync(&kept, WrappedState::new(vec![0x11; 500]))
++            .unwrap();
++        storage
++            .store_hosting_metadata(
++                &kept,
++                crate::contract::storages::HostingMetadata::new(
++                    1_700_000_000_000,
++                    1,
++                    500,
++                    **kept.code_hash(),
++                    false,
++                ),
++            )
++            .unwrap();
++
++        // `resurrected` still has state (1500 bytes) but lost its metadata row
++        // before a crash.
++        storage
++            .store_state_sync(&resurrected, WrappedState::new(vec![0x22; 1500]))
++            .unwrap();
++
++        // Simulate `ReDb::new` having refreshed the marker down to 500 bytes.
++        storage.test_set_compaction_marker(20_000, Some(500));
++
++        let manager = HostingManager::new(DEFAULT_HOSTING_BUDGET_BYTES);
++        let loaded = manager
++            .load_from_storage(&storage, |id| {
++                if *id == *resurrected.id() {
++                    Some(*resurrected.code_hash())
++                } else if *id == *kept.id() {
++                    Some(*kept.code_hash())
++                } else {
++                    None
++                }
++            })
++            .unwrap();
++        assert_eq!(loaded, 2);
++        assert_eq!(
++            storage.test_compaction_marker_held_bytes(),
++            Some(2_000),
++            "migrating resurrected rows must raise settled_held_bytes to restored total"
++        );
++
++        // Steady-state restart (`migrated == 0`) with a lowered marker must
++        // also self-heal (e.g. crash after persisting migrated rows, or growth
++        // within the 1.25x regrowth window followed by restart).
++        storage.test_set_compaction_marker(20_000, Some(800));
++        let manager2 = HostingManager::new(DEFAULT_HOSTING_BUDGET_BYTES);
++        let loaded2 = manager2
++            .load_from_storage(&storage, |id| {
++                if *id == *resurrected.id() {
++                    Some(*resurrected.code_hash())
++               
+```
+
+---
+
+### Incident Patch 2: `cddc2e6d` (2026-12-08)
+**Commit Message**: ci(test): fix and run loopback test-network tests (#6712) (#6726)
+
+**File**: `.claude/rules/testing.md` (modified, +8/-0)
+```diff
+@@ -175,6 +175,14 @@ Running all tests?
+ 
+ Running specific integration test?
+   → Use: cargo test -p freenet --test simulation_integration
++
++Running loopback `test-network` integration tests?
++  → Use: cargo nextest run -p freenet --features test-network --test gateway_inbound_identity --test test_network_integration
++  → Rules for `freenet-test-network` real-process tests:
++    - Always use a real-time Tokio runtime (`flavor = "multi_thread"` or default `#[tokio::test]`), NEVER `start_paused = true`.
++    - Pin `.backend(Backend::Local)` for loopback tests, reuse `.binary(FreenetBinary::Path(PathBuf::from(env!("CARGO_BIN_EXE_freenet"))))`, and pass `.extra_args_all(["--disable-auto-update", "--ws-api-address", "127.0.0.1"])` (so the WS API binds IPv4 loopback directly instead of silently degrading to `[::1]`-only when `127.0.0.1` collides).
++    - Serialize multi-test binaries with `#[serial_test::serial]` for plain `cargo test` safety, set `FREENET_LOG_TO_STDERR=1` when running so child logs land in `peer.log`, and call `network.dump_logs(None)` before failing after `build()`.
++    - Because `test_unit` in `.github/workflows/ci.yml` compiles with `freenet/test-network`, keep any new non-ignored `test-network` binary in sync across `ci.yml` (parallel `Test` exclusion + serial loopback step) and `.config/nextest.toml` (`test-network-nodes`).
  ```
  
- ### Cleanup Exemptions Must Be Bounded
+ ### Cross-test interference is invisible to CI — only plain `cargo test` can see it
 ```
 
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +3/-9)
+**File**: `.config/nextest.toml` (modified, +12/-0)
 ```diff
-@@ -4788,16 +4788,10 @@ mod tests {
-             holder.public().clone(),
-             false,
-         ));
--        crate::operations::subscribe::register_downstream_subscriber(
--            &op_manager,
-+        op_manager.ring.add_downstream_subscriber(
-             &key,
--            holder_addr,
--            Some(holder.public()),
--            None,
--            &crate::message::Transaction::new::<crate::operations::subscribe::SubscribeMsg>(),
--            "",
--        )
--        .await;
-+            crate::ring::interest::PeerKey::from(holder.public().clone()),
+@@ -311,7 +311,19 @@ slow-timeout = { period = "1200s", terminate-after = 2 }
+ # other's. Default-profile overrides also apply to every other profile.
+ [test-groups]
+ opt-out-nodes = { max-threads = 1 }
++# #6712 loopback `test-network` tests spawn real nodes via `freenet-test-network`,
++# which creates run directories with 1-second timestamp granularity (`!exists()`
++# check) and binds loopback ports via `UdpSocket::bind("127.0.0.1:0")` without an
++# in-process port-retry loop (even for TCP `ws_port`). Serializing them prevents
++# same-second temp-dir collisions and reduces port races in both local and CI
++# nextest runs; `[profile.ci]`'s `retries = 2` is intentionally retained here to
++# absorb `freenet-test-network`'s lack of an in-process port-retry loop.
++test-network-nodes = { max-threads = 1 }
+ 
+ [[profile.default.overrides]]
+ filter = "binary(update_honours_opt_out)"
+ test-group = "opt-out-nodes"
++
++[[profile.default.overrides]]
++filter = "binary(gateway_inbound_identity) | binary(test_network_integration) | binary(connection_cap) | binary(diagnose_connectivity)"
++test-group = "test-network-nodes"
+```
+
+**File**: `.github/workflows/ci-cache-warm.yml` (modified, +2/-2)
+```diff
+@@ -120,15 +120,15 @@ jobs:
+           export PATH="$PWD/target/debug:$PATH"
+           make -C apps/freenet-ping -f run-ping.mk build
+ 
+-      # The three test invocations of ci.yml test_unit, compiled but not run.
++      # The test invocations of ci.yml test_unit, compiled but not run.
+       - name: Compile tests
+         env:
+           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
+           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: -C link-arg=-fuse-ld=mold
+         run: |
+           cargo nextest run --workspace --exclude freenet-ping-types \
+             --no-default-features \
+-            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection \
++            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network \
+             --profile ci --no-run
+           cargo nextest run -p freenet-ping-app \
+             --features testing --profile ci --no-run
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +39/-4)
+```diff
+@@ -984,8 +984,9 @@ jobs:
+       # Conversely this step is the ONLY gate on the bench targets, which declare
+       # `required-features = ["bench"]` and so build under no other invocation,
+       # and on non-default-feature code (`sqlite`, `console-subscriber`,
+-      # `test-network`, `jemalloc-prof`, `nightly_tests`). Do not "simplify" the
+-      # two into one; neither subsumes the other.
++      # `jemalloc-prof`, `nightly_tests`), as well as the only clippy gate on
++      # `test-network` (which `test_unit` compiles and runs for loopback tests).
++      # Do not "simplify" the two into one; neither subsumes the other.
+       #
+       # KNOWN GAP, not closed here: `redb` is default-ON, so the ~16
+       # `cfg(not(feature = "redb"))` / `cfg(all(feature = "sqlite",
+@@ -1189,6 +1190,7 @@ jobs:
+           fallback: none
+ 
+       - name: Build
++        id: build
+         env:
+           # Use mold linker to avoid rust-lld crashes (see issue #2519)
+           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
+@@ -1221,6 +1223,12 @@ jobs:
+         # feature, breaking test code that uses Ping::insert().
+         # Skip blocked_peers tests (run serially below — they spin up 3 real
+         # nodes each and timeout under parallel resource contention).
++        # Also enable `freenet/test-network` here so the workspace compiles once
++        # with the same feature set, while skipping the test-network binaries in
++        # the parallel sweep: `gateway_inbound_identity` and
++        # `test_network_integration` run serially below (#6712), and
++        # `connection_cap` / `diagnose_connectivity` remain manual-only (the
++        # other four test-network files are `#[ignore]`).
+         # `quic-panic-injection` (test builds only; it refuses to build without
+         # debug assertions) lets graceful_shutdown_exit_code abort a unix peer
+         # on an injected QUIC panic, the only real-process test of the peer
+@@ -1231,8 +1239,35 @@ jobs:
+         run: |
+           cargo nextest run --workspace --exclude freenet-ping-types \
+             --no-default-features \
+-            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection \
+-            --profile ci -E 'not test(blocked_peers)'
++            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network \
++            --profile ci -E 'not test(blocked_peers) and not binary(gateway_inbound_identity) and not binary(test_network_integration) and not binary(connection_cap) and not binary(diagnose_connectivity)'
++
++      - name: Test loopback test-network (serial)
++        # Continue after a `Test` failure so a red unit test does not hide this
++        # signal, while skipping if tool install or workspace `Build` failed.
++        # Placed immediately after `Test` (before `Test blocked-peers`) so Cargo
++        # reuses `Test`'s compiled workspace artifacts without re-linking
++        # `freenet-ping-app`.
++        if: ${{ !cancelled() && steps.install-nextest.conclusion == 'success' && steps.build.conclusion == 'success' }}
++        env:
++          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
++          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: -C link-arg=-fuse-ld=mold
++          FREENET_BACKOFF_BASE_SECS: "5"
++          # Spawned child nodes inherit RUST_LOG and FREENET_LOG_TO_STDERR;
++          # sending info logs to stderr directs them into each node's `peer.log`
++          # so `freenet-test-network` failure dumps actually contain child logs
++          # (step-level env vars do not enter the rust-cache key).
++          RUST_LOG: info
++          FREENET_LOG_TO_STDERR: "1"
++        # Runs the loopback `test-network` integration tests (`gateway_inbound_identity`
++        # and `test_network_integration`, #6712) sequentially with the exact same
++        # workspace/feature flags as the main `Test` step so Cargo reuses all
++        # compiled artifacts without rebuilding `freenet`.
++        run: |
++          cargo nextest run --workspace --exclude freenet-ping-types \
++            --no-default-features \
++            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network \
++            --profile ci -E 'binary(gateway_inbound_identity) | binary(test_network_integration)' -j 1
+ 
+       - name: Test blocked-peers (serial)
+         # `!cancelled()` deliberately keeps this running after an earlier
+```
+
+**File**: `crates/core/tests/gateway_inbound_identity.rs` (modified, +97/-30)
+```diff
+@@ -6,47 +6,114 @@
+ //! and the bridge synthesized a PeerId with its own pubkey, never re-keying to the remote.
+ //! The result: gateways had zero routable neighbors even though peers connected successfully.
+ 
+-use std::time::Duration;
++use std::collections::BTreeSet;
++use std::path::PathBuf;
++use std::time::{Duration, Instant};
+ 
+-use freenet_test_network::{BuildProfile, FreenetBinary, TestNetwork};
++use freenet_test_network::{Backend, FreenetBinary, TestNetwork};
+ 
+-/// Gateways should expose at least one non-gateway neighbor in their ring snapshot after peers join.
+-#[test_log::test(tokio::test(flavor = "current_thread", start_paused = true))]
++/// Gateways should expose every joined remote peer under its real peer ID
++/// (and never under the gateway's own ID) in raw node diagnostics.
++// Real spawned node processes talk over real sockets, so this test must use a
++// real-time Tokio runtime (not `start_paused = true`, which immediately advances
++// connectivity and RPC timeouts while waiting on child-process I/O).
++#[test_log::test(tokio::test(flavor = "multi_thread", worker_threads = 2))]
+ async fn gateway_records_real_peer_ids_on_inbound() -> anyhow::Result<()> {
+-    // Small, fast network: 1 gateway + 2 peers.
++    // Small, fast loopback network: 1 gateway + 2 peers.
++    // 60s connectivity_timeout gives debug-build CI runner startup headroom.
+     let network = TestNetwork::builder()
++        .backend(Backend::Local)
+         .gateways(1)
+         .peers(2)
+         .require_connectivity(0.5) // Allow startup even if the bug is present; assertions below enforce correctness.
+-        .connectivity_timeout(Duration::from_secs(20))
++        .connectivity_timeout(Duration::from_secs(60))
+         .preserve_temp_dirs_on_failure(true)
+-        .binary(FreenetBinary::CurrentCrate(BuildProfile::Debug))
++        .binary(FreenetBinary::Path(PathBuf::from(env!(
++            "CARGO_BIN_EXE_freenet"
++        ))))
++        .extra_args_all(["--disable-auto-update", "--ws-api-address", "127.0.0.1"])
+         .build()
+         .await?;
+ 
+-    // Give topology maintenance a moment to run.
+-    tokio::time::sleep(Duration::from_secs(5)).await;
+-
+-    let snapshots = network.ring_snapshot().await?;
+-    let gateways: Vec<_> = snapshots.iter().filter(|p| p.is_gateway).collect();
+-    assert_eq!(
+-        gateways.len(),
+-        1,
+-        "expected exactly one gateway in the snapshot"
+-    );
+-
+-    let gateway = gateways[0];
+-    assert!(
+-        !gateway.connections.is_empty(),
+-        "gateway should report at least one peer connection, found none"
+-    );
+-    assert!(
+-        gateway
+-            .connections
++    // Query raw `collect_diagnostics()` rather than `ring_snapshot()`, because
++    // `ring_snapshot()` strips `conn == self.peer_id` before returning (which
++    // would make the self-ID assertion vacuous). Poll up to 15s so staggered
++    // peers finish binding their WebSocket listeners and connecting without
++    // paying a blind fixed sleep.
++    let deadline = Instant::now() + Duration::from_secs(15);
++
++    loop {
++        let diagnostics = network.collect_diagnostics().await?;
++        assert_eq!(
++            diagnostics.peers.len(),
++            3,
++            "expected 1 gateway and 2 peers in diagnostics"
 +        );
-         assert!(
-             op_manager
-                 .build_reconcile_inputs(&key)
-```
-
-**File**: `crates/core/src/node/testing_impl.rs` (modified, +10/-0)
-```diff
-@@ -821,6 +821,16 @@ impl ControlledSimulationResult {
-             .unwrap_or(0)
-     }
- 
-+    /// Number of contracts `label`'s node had a downstream subscriber for while
-+    /// not hosting them, at the end of the run (0 is correct). `None` when the
-+    /// node never published its Ring. See
-+    /// [`Ring::in_use_unhosted_count`](crate::ring::Ring::in_use_unhosted_count).
-+    pub fn node_in_use_unhosted_count(&self, label: &NodeLabel) -> Option<u64> {
-+        self.node_rings
-+            .get(label)
-+            .map(|ring| ring.in_use_unhosted_count())
-+    }
 +
-     /// Number of active network subscription leases `label`'s node held at the
-     /// end of the run. Returns 0 if the node never published its Ring. See
-     /// [`Ring::active_subscription_count`](crate::ring::Ring::active_subscription_count).
-```
-
-**File**: `crates/core/src/operations.rs` (modified, +62/-15)
-```diff
-@@ -350,16 +350,57 @@ pub(crate) async fn admit_hosted_contract(
-     verify_code_on_rehost: bool,
-     is_relay: bool,
- ) -> AdmitHostedOutcome {
-+    let (outcome, pending) = admit_hosted_contract_deferred(
-+        op_manager,
-+        key,
-+        size_bytes,
-+        access_type,
-+        cause,
-+        origin,
-+        policy,
-+        mark_local_client,
-+        state_persisted_now,
-+        verify_code_on_rehost,
-+        is_relay,
-+    )
-+    .await;
-+    if let Some(removed) = pending {
-+        complete_host_formation(op_manager, key, removed).await;
-+    }
-+    outcome
-+}
-+
-+/// [`admit_hosted_contract`] without the final [`complete_host_formation`]:
-+/// the second value is `Some(removed)` when host formation is still to run
-+/// (the caller then calls [`complete_host_formation`] with `removed`), so a
-+/// caller that must reply first can do so before the network-bound announce.
-+#[allow(clippy::too_many_arguments)]
-+pub(crate) async fn admit_hosted_contract_deferred(
-+    op_manager: &OpManager,
-+    key: ContractKey,
-+    size_bytes: u64,
-+    access_type: crate::ring::AccessType,
-+    cause: crate::ring::HostingCause,
-+    origin: crate::ring::DemandOrigin,
-+    policy: crate::ring::AdmissionPolicy,
-+    mark_local_client: bool,
-+    state_persisted_now: bool,
-+    verify_code_on_rehost: bool,
-+    is_relay: bool,
-+) -> (AdmitHostedOutcome, Option<Vec<ContractKey>>) {
-     let access_result =
-         op_manager
-             .ring
-             .admit_contract(key, size_bytes, access_type, cause, origin, policy);
-     if !access_result.admitted {
--        return AdmitHostedOutcome {
--            admitted: false,
--            is_new: false,
--            forms_host: false,
--        };
-+        return (
-+            AdmitHostedOutcome {
-+                admitted: false,
-+                is_new: false,
-+                forms_host: false,
-+            },
-+            None,
++        let gateways: Vec<_> = diagnostics.peers.iter().filter(|p| p.is_gateway).collect();
++        assert_eq!(
++            gateways.len(),
++            1,
++            "expected exactly one gateway in diagnostics"
 +        );
-     }
- 
-     if mark_local_client {
-@@ -410,17 +451,23 @@ pub(crate) async fn admit_hosted_contract(
-         && (state_persisted_now || rehost_has_code)
-         && op_manager.ring.is_hosting_contract(&key);
- 
--    if forms_host {
--        complete_host_formation(op_manager, key, removed_contracts).await;
--    } else if !removed_contracts.is_empty() {
--        broadcast_change_interests(op_manager, Vec::new(), removed_contracts).await;
--    }
-+    let pending = if forms_host {
-+        Some(removed_contracts)
-+    } else {
-+        if !removed_contracts.is_empty() {
-+            broadcast_change_interests(op_manager, Vec::new(), removed_contracts).await;
-+        }
-+        None
-+    };
- 
--    AdmitHostedOutcome {
--        admitted: true,
--        is_new: access_result.is_new,
--        forms_host,
--    }
-+    (
-+        AdmitHostedOutcome {
-+            admitted: true,
-+            is_new: access_result.is_new,
-+            forms_host,
-+        },
-+        pending,
-+    )
- }
- 
- /// Side effects of a contract becoming hosted with its state held locally
-```
-
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +162/-33)
-```diff
-@@ -6211,26 +6211,14 @@ where
-             );
-         }
- 
--        // Register interest for the requester (mirrors get.rs:1447-1476).
--        // register-after-state (step 10 §1a): safe to register BEFORE the cache
--        // call below because this is the local-hit arm — `local_value` is
--        // `Some`, so the contract's state is already present on disk. The
--        // phantom (contract_in_use && !state) is impossible here.
--        if subscribe {
--            crate::operations::subscribe::register_downstream_subscriber(
--                op_manager,
--                &key,
--                upstream_addr,
--                None,
--                None,
--                &incoming_tx,
--                " (relay loopback, piggybacked on GET)",
--            )
--            .await;
--        } else if let Some(pkl) = op_manager
--            .ring
--            .connection_manager
--            .get_peer_by_addr(upstream_addr)
-+        // Register interest for the requester (mirrors get.rs:1447-1476). A
-+        // `subscribe=true` requester is registered as a downstream subscriber
-+        // after the cache call below instead, only if the contract is hosted.
-+        if !subscribe
-+            && let Some(pkl) = op_manager
-+                .ring
-+                .connection_manager
-+                .get_peer_by_addr(upstream_addr)
-         {
-             let peer_key = crate::ring::interest::PeerKey::from(pkl.pub_key);
-             // Refresh-if-present, register-if-absent (#4672). A bare
-@@ -6334,6 +6322,19 @@ where
-             )
-             .await;
-         }
-+        // The subscriber is registered only for a contract this node hosts, so
-+        // it follows the cache call (which admits it).
-+        if subscribe {
-+            crate::operations::subscribe::register_downstream_subscriber_if_hosted(
-+                op_manager,
-+                &key,
-+                upstream_addr,
-+                None,
-+                &incoming_tx,
-+                " (relay loopback, piggybacked on GET)",
-+            )
-+            .await;
-+        }
-         send_result?;
-         return Ok(());
-     }
-@@ -7164,12 +7165,11 @@ where
-                 // On cache failure (put rejected / no contract code) we register
-                 // NOTHING; the chain hole heals on the requester's next renewal.
-                 if subscribe && state_present {
--                    crate::operations::subscribe::register_downstream_subscriber(
-+                    crate::operations::subscribe::register_downstream_subscriber_if_hosted(
-                         op_manager,
-                         &key,
-                         upstream_addr,
-                         None,
--                        None,
-                         &incoming_tx,
-                         " (relay, inline Found GET response)",
-                     )
-@@ -7579,12 +7579,11 @@ where
-                 //    assembly failure); the chain hole heals on the requester's
-                 //    next renewal — acceptable (D-CACHE-RET).
-                 if subscribe && state_present {
--                    crate::operations::subscribe::register_downstream_subscriber(
-+                    crate::operations::subscribe::register_downstream_subscriber_if_hosted(
-                         op_manager,
-                         &key,
-                         upstream_addr,
-                         None,
--                        None,
-                         &incoming_tx,
-                         " (relay, streamed GET response)",
-                     )
-@@ -9205,7 +9204,10 @@ mod tests {
-             "GET cache path must route admission through operations::admit_hosted_contract"
-         );
-         const OPS: &str = include_str!("../../operations.rs");
--        let admit_body = extract_fn_body(OPS, "pub(crate) async fn admit_hosted_contract(");
-+        let admit_body = code_only(extract_fn_body(
-+            OPS,
-+            "pub(crate) async fn admit_hosted_contract_deferred(",
-+        ));
-         assert!(
-             admit_body.contains("evicted_in_use_teardown"),
-             "shared admission chokepoint must consume access_result.evicted_in_use_teardown"
-@@ -9246,7 +9248,7 @@ mod tests {
-         const OPS: &str = include_str!("../../operations.rs");
-         let body = code_only(extract_fn_body(
-             OPS,
--            "pub(crate) async fn admit_hosted_contract(",
-+            "pub(crate) async fn admit_hosted_contract_deferred(",
-         ));
-         let gate = concat!(
-             "letforms_host=access_result.is_new&&(state_persisted_now||rehost_has_code)",
-@@ -9273,10 +9275,41 @@ mod tests {
-             body.contains(gate),
-             "forms_host must require is_new, held state and still hosted"
-         );
--        let call = concat!("ifforms_host{", "complete_host_formation(");
-+        // A forming host hands its formation back to the wrapper, which is the
-+        // only place that runs the shared host-formation helper.
-         assert!(
--            body
-```
-
-**File**: `crates/core/src/operations/subscribe.rs` (modified, +653/-58)
-```diff
-@@ -64,9 +64,82 @@ pub(super) const RETRY_BASE_DELAY: Duration = Duration::from_millis(50);
- /// Used when a subscription arrives before the contract has been propagated via PUT.
- pub(super) const CONTRACT_WAIT_TIMEOUT_MS: u64 = 2_000;
- 
-+/// Why a relayed SUBSCRIBE ended with no downstream subscriber registered
-+/// although this node held, or was handed, the contract. A refusal on the local
-+/// hit that the forwarded path later registers is not counted. Each cause has
-+/// its own remedy, so the router snapshot counts them separately.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(crate) enum UnadmittedCause {
-+    /// The relay-lane contract-handler query was refused or timed out.
-+    LaneOverload,
-+    /// The stored state and code do not match, or the code is missing.
-+    CannotHost,
-+    /// The contract was evicted from the hosting cache before the
-+    /// registration completed.
-+    EvictedDuringRegistration,
-+}
++        let gateway = gateways[0];
 +
-+impl UnadmittedCause {
-+    /// Position in the per-cause counter arrays: `[lane overload, cannot
-+    /// host, evicted during registration]`.
-+    pub(crate) const fn index(self) -> usize {
-+        match self {
-+            Self::LaneOverload => 0,
-+            Self::CannotHost => 1,
-+            Self::EvictedDuringRegistration => 2,
-+        }
-+    }
-+}
-+
-+/// Result of [`finalize_host_subscribe`].
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(super) enum HostFormation {
-+    /// The requester was registered and the node hosts the contract.
-+    Registered,
-+    /// The body did not arrive; nothing was registered.
-+    FetchFailed,
-+    /// The contract could not be admitted; nothing was registered.
-+    Unadmitted(UnadmittedCause),
-+}
-+
-+/// Records at most one unadmitted-subscribe cause per relayed request, when
-+/// dropped, so a request that fails on the local hit and again on the
-+/// forwarded path is counted once.
-+pub(super) struct UnadmittedRecorder<'a> {
-+    op_manager: &'a OpManager,
-+    cause: Option<UnadmittedCause>,
-+}
-+
-+impl<'a> UnadmittedRecorder<'a> {
-+    pub(super) fn new(op_manager: &'a OpManager) -> Self {
-+        Self {
-+            op_manager,
-+            cause: None,
-+        }
-+    }
-+
-+    /// Forget the noted cause: the request was registered after all.
-+    pub(super) fn clear(&mut self) {
-+        self.cause = None;
-+    }
-+
-+    /// Note the cause; the first one wins.
-+    pub(super) fn note(&mut self, cause: UnadmittedCause) {
-+        self.cause.get_or_insert(cause);
-+    }
-+}
-+
-+impl Drop for UnadmittedRecorder<'_> {
-+    fn drop(&mut self) {
-+        if let Some(cause) = self.cause {
-+            self.op_manager.ring.record_subscribe_unadmitted(cause);
-+        }
-+    }
-+}
-+
- /// Outcome of a local contract presence check in relay subscribe paths.
- pub(super) enum LocalContractWait {
--    /// Contract state is stored locally.
-+    /// Contract state and code are both stored locally.
-     Found(ContractKey),
-     /// Contract is not present locally.
-     Missing,
-@@ -75,14 +148,35 @@ pub(super) enum LocalContractWait {
-     HandlerOverloaded,
- }
- 
-+/// Whether this node holds the contract: its state AND its code. A copy
-+/// without code is not one this node can host, so it counts as `Missing`.
- pub(super) async fn has_contract_for_relay(
-     op_manager: &OpManager,
-     instance_id: ContractInstanceId,
-     originator_loopback: bool,
-+) -> Result<LocalContractWait, OpError> {
-+    local_contract_lookup(op_manager, instance_id, originator_loopback, true).await
-+}
-+
-+/// [`has_contract_for_relay`] for callers that only need the state (an inbound
-+/// `Unsubscribe` removes a registration whatever the node still stores).
-+async fn has_contract_state_for_relay(
-+    op_manager: &OpManager,
-+    instance_id: ContractInstanceId,
-+    originator_loopback: bool,
-+) -> Result<LocalContractWait, OpError> {
-+    local_contract_lookup(op_manager, instance_id, originator_loopback, false).await
-+}
-+
-+async fn local_contract_lookup(
-+    op_manager: &OpManager,
-+    instance_id: ContractInstanceId,
-+    originator_loopback: bool,
-+    require_code: bool,
- ) -> Result<LocalContractWait, OpError> {
-     let query = crate::contract::ContractHandlerEvent::GetQuery {
-         instance_id,
--        return_contract_code: false,
-+        return_contract_code: require_code,
-     };
-     let result = if originator_loopback {
-         op_manager
-@@ -103,8 +197,13 @@ pub(super) async fn has_contract_for_relay(
-     };
-     if let crate::contract::ContractHandlerEvent::GetResponse { key, response } = event {
-         match response {
--            Ok(crate::contract::StoreResponse { state: Some(_), .. }) => {
--                if let Some(key) = key {
-+            Ok(crate::contract::StoreResponse {
-+                state: Some(_),
-+                contract,
-+            }) => {
-+                if let Some(key) = key
-+                    && (contract.is_some() || !require_code)
-+                {
-                     return Ok(LocalContractWait::Found(key));
-  
-```
-
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +605/-97)
-```diff
-@@ -1813,6 +1813,8 @@ async fn drive_relay_subscribe(
-     // anything reads it, as the GET relay does (ANT-2026-QLQ8OSNJ). The visited
-     // bloom alone does not stop a long walk.
-     let htl = htl.min(op_manager.ring.max_hops_to_live);
-+    // Counts at most one unadmitted cause for this request when it ends.
-+    let mut unadmitted = super::UnadmittedRecorder::new(op_manager);
- 
-     tracing::info!(
-         tx = %incoming_tx,
-@@ -1840,45 +1842,71 @@ async fn drive_relay_subscribe(
-                 contract = %key,
-                 is_renewal,
-                 phase = "relay_subscribe_local_hit",
--                "SUBSCRIBE relay: fulfilled locally, sending Response"
-+                "SUBSCRIBE relay: local copy found, becoming host"
-             );
--            // Local-hit storer arm: this node hosts the contract.
--            // hop_count = max_htl - htl_we_received.
-+            // Local-hit storer arm: the node holds the state and the code, so
-+            // host formation is local. Admit and register FIRST and answer
-+            // `Subscribed` only if that succeeded, so the requester is never
-+            // told it is subscribed by a node that registered nothing; the
-+            // network-bound formation and announce run AFTER the reply (the
-+            // forward-before-handler-work rule; the work before the reply is
-+            // one contract-handler query, the local cache write, and the
-+            // handler read when the subscriber is new). A node that cannot
-+            // admit the contract treats the request as a local miss and routes
-+            // it onward below, except on lane overload, which answers
-+            // `NotFound` without forwarding like the overload arm below. The
-+            // relay driver path does not know the requester's
-+            // `TransportPublicKey`; the addr-based fallback in
-+            // `register_downstream_subscriber_if_hosted` is adequate for relay
-+            // hops.
-             let hop_count = op_manager.ring.max_hops_to_live.saturating_sub(htl);
--            // Forward-Upstream-Before-Contract-Handling-Work (Fix A / operations.md):
--            // send the Subscribed ACK upstream FIRST, THEN become a real subscribed
--            // host. `finalize_host_subscribe` registers the requester as our downstream,
--            // installs our own subscription lease, and announces hosting (register-
--            // after-state — it fetches first, a no-op here since state is present, so
--            // it can never leave a phantom). Deferring it past the send keeps any
--            // contract-handling work off the upstream critical path (uniform with the
--            // forwarded path, where the fetch can take up to CONTRACT_WAIT_TIMEOUT_MS
--            // and must not stack across a multi-hop chain). The relay driver path does
--            // not know the requester's `TransportPublicKey`; the addr-based fallback in
--            // `register_downstream_subscriber` is adequate for relay hops.
--            let send_result = relay_subscribe_send_response(
--                op_manager,
--                incoming_tx,
--                instance_id,
--                SubscribeMsgResult::Subscribed { key },
--                upstream_addr,
--                hop_count,
--            )
--            .await;
--            super::finalize_host_subscribe(
-+            let local = super::finalize_host_subscribe_local(
-                 op_manager,
-                 key,
-                 upstream_addr,
-                 Some(upstream_addr),
--                // Local hit: state is already present, so the fetch is a no-op — no
--                // directed holder needed.
--                None,
-                 originator_loopback,
-                 &incoming_tx,
-                 " (driver relay local hit)",
-             )
-             .await;
--            return send_result;
-+            match local {
-+                Ok(pending) => {
-+                    let send_result = relay_subscribe_send_response(
-+                        op_manager,
-+                        incoming_tx,
-+                        instance_id,
-+                        SubscribeMsgResult::Subscribed { key },
-+                        upstream_addr,
-+                        hop_count,
-+                    )
-+                    .await;
-+                    super::announce_local_host(op_manager, &key, pending).await;
-+                    return send_result;
-+                }
-+                Err(cause @ super::UnadmittedCause::LaneOverload) if !originator_loopback => {
-+                    unadmitted.note(cause);
-+                    return relay_subscribe_send_response(
-+                        op_manager,
-+                        incoming_tx,
-+                        instance_id,
-+                        SubscribeMsgResult::NotFound,
-+                        upstream_addr,
-+                        hop_count,
-+                    )
-+                    .await;
-+                }
-+                Err(ca
-```
-
----
-
-### Incident Patch 2: `2c6e0c20` (2026-12-08)
-**Commit Message**: fix: refuse an all-zero X25519 shared secret on intro decrypt (#6731)
-
-**File**: `.claude/rules/transport.md` (modified, +3/-0)
-```diff
-@@ -15,6 +15,9 @@ This file holds the rules, invariants and prohibitions, each with its reason. Th
- Handshake phase:
-   → USE: X25519 key exchange + ChaCha20Poly1305
-   → Keys: Ephemeral X25519 keypair per connection
-+  → Refuse a non-contributory (all-zero) X25519 shared secret when deriving
-+    a key from a peer's ephemeral key (crypto.rs `decrypt`,
-+    quic/hybrid_kx.rs), RFC 7748 6.1
- 
- Data phase:
-   → USE: AES-128-GCM for all data packets
-```
-
-**File**: `crates/core/src/transport/connection_handler/legacy_responder.rs` (modified, +21/-0)
-```diff
-@@ -242,6 +242,27 @@ mod tests {
-         ));
-     }
- 
-+    /// An intro whose ephemeral key is a small-order point gets no reply,
-+    /// even though its payload (a version and a key) is well formed.
-+    #[test]
-+    fn an_intro_with_a_small_order_ephemeral_key_gets_no_reply() {
-+        use crate::transport::crypto::contributory_tests::{
-+            intro_sealed_under_zero_key, small_order_encodings,
-+        };
-+        let gw = TransportKeypair::new();
-+        let mut plain = vec![7u8; 24];
-+        plain[..8].copy_from_slice(&version_cmp::PROTOC_VERSION);
-+        for (i, point) in small_order_encodings().iter().enumerate() {
-+            let vt = VirtualTime::new();
-+            let mut r = responder(&vt);
-+            let intro = intro_sealed_under_zero_key(point, &plain);
-+            assert!(
-+                matches!(r.respond(&gw.secret, &intro), Outcome::Invalid),
-+                "encoding {i} must get no reply"
++        // Fail immediately if the gateway itself responded and reported its own
++        // peer ID as a neighbor, even while another peer is still booting.
++        if gateway.error.is_none()
++            && gateway
++                .connected_peer_ids
++                .iter()
++                .any(|peer_id| peer_id == &gateway.peer_id)
++        {
++            network.dump_logs(None);
++            anyhow::bail!(
++                "gateway connections must reference remote peers, not itself (gateway={}, conns={:?})",
++                gateway.peer_id,
++                gateway.connected_peer_ids
 +            );
 +        }
-+    }
 +
-     /// Past 20 intros a second the responder drops without decrypting. A
-     /// garbage intro is `Invalid` when it reaches the decrypt and
-     /// `RateLimited` when it does not, so the outcome shows which.
-```
-
-**File**: `crates/core/src/transport/crypto.rs` (modified, +103/-1)
-```diff
-@@ -345,8 +345,12 @@ impl TransportSecretKey {
-             .copy_from_slice(&data[PACKET_TYPE_SIZE..PACKET_TYPE_SIZE + X25519_PUBLIC_KEY_SIZE]);
-         let ephemeral_public = PublicKey::from(ephemeral_bytes);
- 
--        // Compute shared secret
-+        // Compute shared secret, refusing an all-zero result (RFC 7748
-+        // section 6.1), as the QUIC key exchange does (quic/hybrid_kx.rs).
-         let shared_secret = self.0.diffie_hellman(&ephemeral_public);
-+        if !shared_secret.was_contributory() {
-+            return Err(DecryptionError::DecryptionFailed);
-+        }
- 
-         // Use shared secret as ChaCha20Poly1305 key
-         let cipher = ChaCha20Poly1305::new(shared_secret.as_bytes().into());
-@@ -751,3 +755,101 @@ mod packet_type_tests {
-         }
-     }
- }
++        let peer_errors: Vec<(&str, &str)> = diagnostics
++            .peers
+             .iter()
+-            .all(|peer_id| peer_id != &gateway.id),
+-        "gateway connections must reference remote peers, not itself"
+-    );
++            .filter_map(|p| p.error.as_deref().map(|err| (p.peer_id.as_str(), err)))
++            .collect();
 +
-+#[cfg(test)]
-+pub(crate) mod contributory_tests {
-+    use super::*;
-+
-+    /// The u-coordinate encodings below 2^255 of the small-order Curve25519
-+    /// points (the list libsodium blocks): 0, 1, the two points of order 8,
-+    /// p - 1, and p and p + 1 (non-canonical encodings of 0 and 1). With any
-+    /// of them as the ephemeral key X25519 yields the all-zero shared secret,
-+    /// which RFC 7748 section 6.1 says to refuse.
-+    const SMALL_ORDER_U: [[u8; 32]; 7] = {
-+        let mut p = [[0u8; 32]; 7];
-+        // 0, then 1
-+        p[1][0] = 1;
-+        // order 8
-+        p[2] = [
-+            0xe0, 0xeb, 0x7a, 0x7c, 0x3b, 0x41, 0xb8, 0xae, 0x16, 0x56, 0xe3, 0xfa, 0xf1, 0x9f,
-+            0xc4, 0x6a, 0xda, 0x09, 0x8d, 0xeb, 0x9c, 0x32, 0xb1, 0xfd, 0x86, 0x62, 0x05, 0x16,
-+            0x5f, 0x49, 0xb8, 0x00,
-+        ];
-+        p[3] = [
-+            0x5f, 0x9c, 0x95, 0xbc, 0xa3, 0x50, 0x8c, 0x24, 0xb1, 0xd0, 0xb1, 0x55, 0x9c, 0x83,
-+            0xef, 0x5b, 0x04, 0x44, 0x5c, 0xc4, 0x58, 0x1c, 0x8e, 0x86, 0xd8, 0x22, 0x4e, 0xdd,
-+            0xd0, 0x9f, 0x11, 0x57,
-+        ];
-+        // p - 1, p, p + 1
-+        let mut i = 0;
-+        while i < 3 {
-+            let mut v = [0xffu8; 32];
-+            v[0] = 0xec + i as u8;
-+            v[31] = 0x7f;
-+            p[4 + i] = v;
-+            i += 1;
-+        }
-+        p
-+    };
-+
-+    /// Every encoding of a small-order point: each u-coordinate with bit 255
-+    /// clear and set (X25519 ignores that bit, so both reach the same point).
-+    pub(crate) fn small_order_encodings() -> Vec<[u8; 32]> {
-+        SMALL_ORDER_U
-+            .iter()
-+            .flat_map(|u| {
-+                let mut high = *u;
-+                high[31] |= 0x80;
-+                [*u, high]
-+            })
-+            .collect()
-+    }
-+
-+    /// An intro whose ephemeral key is `point`, sealed under the all-zero key
-+    /// that a small-order point produces.
-+    pub(crate) fn intro_sealed_under_zero_key(point: &[u8; 32], payload: &[u8]) -> Vec<u8> {
-+        let cipher = ChaCha20Poly1305::new(&[0u8; 32].into());
-+        let ciphertext = cipher
-+            .encrypt(&Nonce::default(), payload)
-+            .expect("encryption");
-+        let mut packet = vec![PACKET_TYPE_INTRO];
-+        packet.extend_from_slice(point);
-+        packet.extend_from_slice(&ciphertext);
-+        packet
-+    }
-+
-+    #[test]
-+    fn an_intro_with_a_small_order_ephemeral_key_is_refused() {
-+        let keypair = TransportKeypair::new();
-+        let encodings = small_order_encodings();
-+        assert_eq!(encodings.len(), 14);
-+        for (i, point) in encodings.iter().enumerate() {
-+            // The fixture really is small order: without this, a mistyped
-+            // point would also fail to decrypt (under a non-zero key) and the
-+            // assertion below would pass without the refusal.
-+            assert!(
-+                !keypair
-+                    .secret
-+                    .0
-+                    .diffie_hellman(&PublicKey::from(*point))
-+                    .was_contributory(),
-+                "encoding {i} is not a small-order point"
-+            );
-+            let packet = intro_sealed_under_zero_key(point, b"intro payload");
++        if peer_errors.is_empty() {
++            let expected_peers: BTreeSet<String> = diagnostics
++                .peers
++                .iter()
++                .filter(|p| !p.is_gateway)
++                .map(|p| p.peer_id.clone())
++                .collect();
 +            assert_eq!(
-+                keypair.secret.decrypt(&packet),
-+                Err(DecryptionError::DecryptionFailed),
-+                "encoding {i} must not yield a usable shared secret"
++                expected_peers.len(),
++                2,
++                "expected two distinct non-gateway peer IDs"
 +            );
-+        }
-+    }
 +
-+    #[test]
-+    fn an_intro_from_an_honest_ephemeral_key_still_decrypts() {
-+        let keypair = TransportKeypair::new();
-+        for _ in 0..64 {
-+            let packet = keypair.public.encrypt(b"intro payload");
-+            assert_eq!(keypair.secret.decrypt(&packet).unwrap(), b"intro payload");
-+        }
-+    }
-+}
++            let observ
 ```
 
-**File**: `crates/core/src/transport/peer_connection.rs` (modified, +3/-1)
+**File**: `crates/core/tests/test_network_integration.rs` (modified, +74/-36)
 ```diff
-@@ -1828,7 +1828,9 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-                             match self.remote_conn.transport_secret_key.decrypt(packet_data.data()) {
-                                 Ok(_decrypted_intro) => {
-                                     // Authenticated by asymmetric decryption (peer
--                                    // restart-detection path). Meter as a normal
-+                                    // restart-detection path; success means the
-+                                    // sender encrypted to our public key, it does
-+                                    // not identify the sender). Meter as a normal
-                                     // received packet — bytes still represent real
-                                     // authenticated traffic on the wire (#3999).
-                                     super::TRANSPORT_METRICS.record_packet_received(
-```
-
-**File**: `docs/architecture/transport/security.md` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ Alice                                                Bob
+@@ -3,26 +3,36 @@
+ //!
+ //! This shows how much simpler tests become with the test-network crate
  
- ✅ **Authentication**
- - AEAD tags on every packet (128-bit)
--- Intro packets prove possession of private key
-+- Intro packets decrypt only under the recipient's private key; a non-contributory X25519 shared secret is refused (RFC 7748 section 6.1)
- - Failed authentication → packet dropped
++use std::path::PathBuf;
++use std::time::Duration;
++
+ use freenet_stdlib::client_api::WebApi;
+-use freenet_test_network::TestNetwork;
++use freenet_test_network::{Backend, FreenetBinary, TestNetwork};
++use serial_test::serial;
+ use testresult::TestResult;
+ use tokio_tungstenite::connect_async;
+ use tracing::info;
  
- ✅ **Integrity**
+-// Helper to get or create network
++// Helper to get or create a loopback network.
++// 60s connectivity_timeout gives debug-build CI runner startup headroom.
+ async fn get_network() -> TestNetwork {
+     TestNetwork::builder()
++        .backend(Backend::Local)
+         .gateways(1)
+         .peers(2)
+-        .binary(freenet_test_network::FreenetBinary::CurrentCrate(
+-            freenet_test_network::BuildProfile::Debug,
+-        ))
++        .connectivity_timeout(Duration::from_secs(60))
++        .preserve_temp_dirs_on_failure(true)
++        .binary(FreenetBinary::Path(PathBuf::from(env!(
++            "CARGO_BIN_EXE_freenet"
++        ))))
++        .extra_args_all(["--disable-auto-update", "--ws-api-address", "127.0.0.1"])
+         .build()
+         .await
+         .expect("Failed to start test network")
+ }
+ 
+ #[test_log::test(tokio::test)]
++#[serial]
+ async fn test_network_connectivity() -> TestResult {
+     let network = get_network().await;
+ 
+@@ -40,6 +50,7 @@ async fn test_network_connectivity() -> TestResult {
+ }
+ 
+ #[test_log::test(tokio::test)]
++#[serial]
+ async fn test_multiple_connections() -> TestResult {
+     let network = get_network().await;
+ 
+@@ -60,43 +71,70 @@ async fn test_multiple_connections() -> TestResult {
+     Ok(())
+ }
+ 
+-/// Verify that all peers have ring locations after network startup.
+-///
+-/// This test catches bugs where ObservedAddress is not properly sent to peers,
+-/// which would leave them without a ring location (loc=N/A).
++/// Verify that every node in a loopback TestNetwork reports a valid ring
++/// location via `NodeDiagnostics` after startup.
+ ///
+-/// See PR #2333 for context on why this validation is important.
++/// Note: `freenet-test-network` passes `--public-network-address` to local
++/// peers, so this loopback check validates the diagnostics reporting path;
++/// `ObservedAddress` discovery for peers without a preconfigured public
++/// address is covered by NAT tests.
+ #[test_log::test(tokio::test)]
++#[serial]
+ async fn test_all_peers_have_ring_locations() -> TestResult {
+-    use std::time::Duration;
++    use std::time::Instant;
+     use tokio::time::sleep;
+ 
+     let network = get_network().await;
+-
+-    // Give network time to fully establish connections and exchange locations
+-    sleep(Duration::from_secs(5)).await;
+-
+-    let diagnostics = network.collect_diagnostics().await?;
+-
+-    let mut missing_locations = Vec::new();
+-    for peer in &diagnostics.peers {
+-        let has_location = peer
+-            .location
+-            .as_ref()
+-            .map(|s| !s.is_empty() && s != "N/A")
+-            .unwrap_or(false);
+-
+-        if !has_location {
+-            missing_locations.push(peer.peer_id.clone());
++    let deadline = Instant::now() + Duration::from_secs(15);
++
++    loop {
++        let diagnostics = network.collect_diagnostics().await?;
++        assert_eq!(
++            diagnostics.peers.len(),
++            3,
++            "expected 1 gateway and 2 peers in diagnostics"
++        );
++
++        let peer_errors: Vec<(&str, &str)> = diagnostics
++            .peers
++            .iter()
++            .filter_map(|p| p.error.as_deref().map(|err| (p.peer_id.as_str(), err)))
++            .collect();
++
++        if peer_errors.is_empty() {
++            let missing_locations: Vec<_> = diagnostics
++                .peers
++                .iter()
++                .filter(|peer| {
++                    !peer
++                        .location
++                        .as_deref()
++                        .and_then(|s| s.parse::<f64>().ok())
++                        .is_some_and(|loc| (0.0..=1.0).contains(&loc))
++                })
++                .map(|peer| (peer.peer_id.clone(), peer.location.clone()))
++                .collect();
++
++            if missing_locations.is_empty() {
++                info!("All {} peers have ring locations", diagnostics.peers.len());
++                return Ok(());
++            }
++
++            if Instant::now() >= deadline {
++                network.dump_logs(None);
++                panic!(
++                    "Peers missing valid ring locations after 15s: {:?}",
++                    missing_locations
++                );
++            }
++        } else if Instant::now() >= deadline {
++            network.dump_logs(None);
++            panic!(
++                "Diagnostics queries still failing after 15s: {:?}",
++                peer_errors
++            );
+         }
+-    }
+-
+-    assert!(
+-        missing_locations.is_empty(),
+-        "Peers missing ring locations (ObservedAddress may not be working): {:?}",
+-        missing
 ```
 
 ---
 
-### Incident Patch 3: `b2c0f239` (2026-12-08)
-**Commit Message**: fix(connect): probe gateway version via handshake-only transient dial and close promptly (#6727)
+### Incident Patch 3: `3fc3558b` (2026-12-08)
+**Commit Message**: fix: 5 GiB desktop hosting cap, gradual shrink, admit at the cap (#6729)
 
-**File**: `.claude/rules/operations.md` (modified, +1/-1)
+**File**: `crates/core/src/config.rs` (modified, +752/-62)
 ```diff
-@@ -34,7 +34,7 @@ Driver entry points:
+@@ -171,12 +171,16 @@ pub struct ConfigArgs {
+     /// memory overhead is bounded independently at 1/8 of the host/cgroup
+     /// memory limit); WASM code blobs and the compile cache share the disk
+     /// budget (`--hosting-disk-pct` of reachable disk up to `--max-hosting-disk`,
+-    /// default 32 GiB).
++    /// default 5 GiB on a desktop peer, 32 GiB on a gateway or hosted server).
+     ///
+     /// When omitted, state storage tracks available disk headroom directly
+     /// (`disk_budget - wasm_bytes - compile_cache_bytes`, up to `--max-hosting-disk`,
+     /// eliminating the `#5652` dead-band). Set this explicitly to cap contract
+-    /// state below the disk budget.
++    /// state below the disk budget. A value above the profile's default disk
++    /// cap leaves an unset `--max-hosting-disk` at 32 GiB, as on releases
++    /// before the 5 GiB desktop default, and that 32 GiB is then saved to
++    /// `config.toml` as the disk cap; to return to the default later, remove
++    /// both `max-hosting-storage` and `max-hosting-disk` from the file.
+     #[arg(long, env = "MAX_HOSTING_STORAGE")]
+     pub max_hosting_storage: Option<u64>,
  
- | Op | Entry points |
- |----|--------------|
--| CONNECT | `connect/op_ctx_task.rs::start_client_connect` (`ClientConnectKind::{Standard, LatticeProbe, VersionProbe, Bootstrap}`), `start_client_connect_counted`, `start_relay_connect` |
-+| CONNECT | `connect/op_ctx_task.rs::start_client_connect` (`ClientConnectKind::{Standard, LatticeProbe, Bootstrap}`), `start_client_connect_counted`, `start_relay_connect`; `connect.rs::gateway_version_probe` uses `NodeEvent::ProbeGatewayVersion` (handshake-only transient dial) |
- | GET | `get/op_ctx_task.rs::start_client_get`, `start_relay_get`, `start_sub_op_get`, `start_delegate_sub_op_get`, `start_targeted_sub_op_get`, `start_pinned_sub_op_get` |
- | PUT | `put/op_ctx_task.rs::start_client_put`, `start_relay_put`, `start_relay_put_streaming` |
- | UPDATE | `update/op_ctx_task.rs::start_client_update`, `start_relay_request_update`, `start_relay_broadcast_to`, `start_relay_request_update_streaming`, `start_relay_broadcast_to_streaming` |
-```
-
-**File**: `.config/nextest.toml` (modified, +11/-0)
-```diff
-@@ -277,6 +277,17 @@ retries = 0
- [[profile.ci.overrides]]
- filter = "binary(quic_breaker_windows)"
- retries = 0
-+
-+# #6703 short-interval gateway version probe simulations on virtual time with
-+# fixed seeds: deterministic, so retries waste runner time on real failures or
-+# hide regressions. `native_gateway_version_probes_at_short_interval_bound_evictions`
-+# runs 24 joiners through saturation plus 120 s of 10 s probing (measured 104-159 s
-+# wall-clock locally in debug builds; `gateway_version_probes_do_not_promote_into_unsaturated_gateway_ring`
-+# measured 14 s), so a 300 s period gives headroom on contended CI runners.
-+[[profile.ci.overrides]]
-+filter = "test(native_gateway_version_probes_at_short_interval_bound_evictions) | test(gateway_version_probes_do_not_promote_into_unsaturated_gateway_ring)"
-+slow-timeout = { period = "300s", terminate-after = 2 }
-+retries = 0
- # #6138 the QUIC data ramp over a 26 h virtual day: 772 s alone on nova and
- # 1536 s beside other simulations, against the profile's 1800 s cap. The
- # nightly step runs one test at a time, but give it room.
-```
-
-**File**: `crates/core/src/message.rs` (modified, +25/-0)
-```diff
-@@ -959,6 +959,25 @@ pub(crate) enum NodeEvent {
-         addr: SocketAddr,
-         done: tokio::sync::mpsc::Sender<()>,
-     },
-+    /// Open a transient transport connection to `gateway` solely to learn its
-+    /// protocol version during the transport handshake (#3677, #6703), without
-+    /// sending a `ConnectMsg::Request` or promoting the link into the ring.
-+    /// Replies on `callback` once the handshake finishes (or `Err(None)` if
-+    /// skipped or failed).
-+    ProbeGatewayVersion {
-+        gateway: PeerKeyLocation,
-+        tx: Transaction,
-+        callback: tokio::sync::mpsc::Sender<ConnectResult>,
-+    },
-+    /// Drop a non-ring gateway link opened exclusively by a periodic version
-+    /// probe (#6703), unless another caller claimed or promoted it, the gateway
-+    /// is now in the ring or has a pending ring reservation, a native upgrade
-+    /// is held, or another caller is actively dialing or awaiting replies on
-+    /// it. `done` is signalled either way.
-+    DropProbeGatewayLink {
-+        addr: SocketAddr,
-+        done: tokio::sync::mpsc::Sender<()>,
-+    },
-     /// Drop all connections (ring + transient). Used after suspend/resume
-     /// to force fresh transport reconnection to gateways.
-     DropAllConnections,
-@@ -1131,6 +1150,12 @@ impl Display for NodeEvent {
-             NodeEvent::DropStaleGatewayLink { addr, .. } => {
-                 write!(f, "DropStaleGatewayLink (from {addr})")
+@@ -191,7 +195,10 @@ pub struct ConfigArgs {
+     /// large data disk does not get an unbounded budget. Bounds contract state,
+     /// WASM code, and the compile cache together (database overhead is extra).
+     /// Raising this automatically raises default state storage capacity unless
+-    /// `--max-hosting-storage` is set lower. Default: 32 GiB.
++    /// `--max-hosting-storage` is set lower. Default: 5 GiB on a desktop peer,
++    /// 32 GiB on a gateway or hosted-mode server. Lowering it (including the
++    /// 32 GiB -> 5 GiB default change for desktop peers) sheds the excess
++    /// gradually, lowest-value unsubscribed contracts first.
+     #[arg(long, env = "MAX_HOSTING_DISK")]
+     pub max_hosting_disk: Option<u64>,
+ 
+@@ -1013,6 +1020,7 @@ impl ConfigArgs {
+         // Set when the merge below reads a format-1 `compile-isolation = "off"`
+         // as the old default; reported by `Config::log_config_file_notes`.
+         let mut compile_isolation_legacy_off = false;
++        let mut hosting_disk_legacy_default = false;
+ 
+         // Captured BEFORE the merge below, because the merge folds a PERSISTED
+         // `allowed-source-cidrs` back into `self` and `build()` then persists
+@@ -1287,23 +1295,49 @@ impl ConfigArgs {
              }
-+            NodeEvent::ProbeGatewayVersion { gateway, .. } => {
-+                write!(f, "ProbeGatewayVersion (to {gateway})")
-+            }
-+            NodeEvent::DropProbeGatewayLink { addr, .. } => {
-+                write!(f, "DropProbeGatewayLink (from {addr})")
-+            }
-             NodeEvent::DropAllConnections => {
-                 write!(f, "DropAllConnections")
-             }
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +77/-0)
-```diff
-@@ -2388,6 +2388,9 @@ impl P2pConnManager {
- 
-                             match peer_connection {
-                                 Some(peer_connection) => {
-+                                    // Any outbound message sent over a connection claims it
-+                                    // away from version-probe-only ownership (#6703).
-+                                    state.claim_probe_only_link(target_addr);
-                                     // Short timeout avoids head-of-line blocking: if
-                                     // the channel doesn't drain within 500ms the peer
-                                     // is congested/dead, so we drop the message and
-@@ -2751,6 +2754,7 @@ impl P2pConnManager {
-                             const SEND_TIMEOUT: std::time::Duration =
-                                 std::time::Duration::from_millis(500);
-                             if let Some(peer_connection) = ctx.connections.get(&target_addr) {
-+                                state.claim_probe_only_link(target_addr);
-                                 match tokio::time::timeout(
-                                     SEND_TIMEOUT,
-                                     peer_connection.sender.reserve(),
-@@ -2831,6 +2835,7 @@ impl P2pConnManager {
-                             const SEND_TIMEOUT: std::time::Duration =
-                                 std::time::Duration::from_millis(500);
-                             if let Some(peer_connection) = ctx.connections.get(&target_addr) {
-+                                state.claim_probe_only_link(target_addr);
-                                 match tokio::time::timeout(
-                                     SEND_TIMEOUT,
-                                     peer_connection.sender.reserve(),
-@@ -3088,7 +3093,37 @@ impl P2pConnManager {
-                                     );
-                                 }
-                             }
-+                            NodeEvent::ProbeGatewayVersion {
-+                                gateway,
-+                                tx,
-+                                callback,
-+                            } => {
-+                                ctx.probe_gateway_version(
-+                                    gateway,
-+                                    tx,
-+                                    Box::new(callback),
-+                                    &handshake_cmd_sender,
-+                                    &mut state,
-+                                )
-+                                .await?;
-+                            }
-+                            NodeEvent::DropProbeGatewayLink { addr, done } => {
-+                                ctx.drop_probe_gateway_link(
-+                                    addr,
-+                                    &mut state,
-+                                    &handshake_cmd_sender,
-+                                )
-+                                .await;
-+                                // The sender waits on this with a timeout.
-+                                if done.try_send(()).is_err() {
-+                                    tracing::debug!(
-+                                        peer_addr = %addr,
-+                                        "Probe gateway link handled after its sender stopped waiting"
-+                                    );
-+                                }
-+                            }
-                             NodeEvent::DropAllConnections => {
-+                                state.clear_probe_only_links();
-                                 let all_addrs: Vec<SocketAddr> =
-                                     ctx.connections.keys().copied().collect();
-                                 tracing::warn!(
-@@ -3689,6 +3724,8 @@ trait ConnectResultSender: Send {
-         &mut self,
-         result: crate::message::ConnectResult,
-     ) -> Pin<Box<dyn Future<Output = Result<(), ()>> + Send + '_>>;
-+
-+    fn is_closed(&self) -> bool;
- }
- 
- impl ConnectResultSender for mpsc::Sender<crate::message::ConnectResult> {
-@@ -3698,6 +3735,10 @@ impl ConnectResultSender for mpsc::Sender<crate::message::ConnectResult> {
-     ) -> Pin<Box<dyn Future<Output = Result<(), ()>> + Send + '_>> {
-         async move { self.send(result).await.map_err(|_| ()) }.boxed()
-     }
-+
-+    fn is_closed(&self) -> bool {
-+        mpsc::Sender::is_closed(self)
-+    }
- }
- 
- /// End `tx`'s driver because the peer it waits on is gone (#4313) or its
-@@ -3849,6 +3890,8 @@ async fn fail_awaiting_connection(
- ) {
-     // (2) drain both maps in lock-step.
-     let pending_txs = state.awaiting_connection_txs.remove(&peer_addr);
-+    state.probe_only_dials.remove(&peer_addr);
-+    state.awaiting_promote.remove(&peer_addr);
- 
-     // (1) fail every awaiting callback — never leave one parked.
-     if let Some(callbacks) = state.awaiting_connection.remove(&peer_addr) {
-@@ -3896,6 +3939,25 @@ struct EventListenerState {
-     awaiting_connection:
-         crate::util::DecisionHashMap<SocketAddr, Vec<Box<dyn Connect
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +217/-1)
-```diff
-@@ -506,6 +506,165 @@ impl P2pConnManager {
-         true
-     }
- 
-+    /// Open a transient transport connection to `gateway` solely to learn its
-+    /// protocol version during the transport handshake (#3677, #6703), without
-+    /// sending a `ConnectMsg::Request` or promoting the connection into either
-+    /// peer's ring.
-+    ///
-+    /// Skips dialing (and replies `Err(None)` on `callback`) when `callback` is
-+    /// already closed (caller cancelled), this node is a gateway, `gateway` has
-+    /// no socket address, the gateway is already in the ring or has a pending
-+    /// ring reservation, an open transport already exists (by address or public
-+    /// key), a native upgrade is held (`held_native`), or a dial is already in
-+    /// flight (the existing dial will run the transport handshake on its own).
-+    pub(super) async fn probe_gateway_version(
-+        &mut self,
-+        gateway: PeerKeyLocation,
-+        tx: Transaction,
-+        mut callback: Box<dyn ConnectResultSender>,
-+        handshake_commands: &HandshakeCommandSender,
-+        state: &mut EventListenerState,
-+    ) -> anyhow::Result<()> {
-+        if callback.is_closed() {
-+            tracing::debug!(%tx, "probe_gateway_version: caller already cancelled; skipping");
-+            return Ok(());
-+        }
-+        let Some(addr) = gateway.socket_addr() else {
-+            // Fresh capacity-1 channel owned solely by this caller; single send cannot block.
-+            if callback.send_result(Err(None)).await.is_err() {
-+                tracing::debug!(%tx, "probe_gateway_version: callback dropped before skip reply");
-+            }
-+            return Ok(());
-+        };
-+        let cm = &self.bridge.op_manager.ring.connection_manager;
-+        if cm.is_gateway()
-+            || cm.has_connection_or_pending(addr)
-+            || self.connections.contains_key(&addr)
-+            || self
-+                .connection_entry_by_pub_key(gateway.pub_key())
-+                .is_some()
-+            || self.held_native.contains_key(&addr)
-+            || has_in_flight_dial(state, &addr)
-+            || state.awaiting_connection_txs.contains_key(&addr)
-+        {
-+            tracing::debug!(
-+                %tx,
-+                gateway = %addr,
-+                "probe_gateway_version: gateway already connected or dial in flight; skipping"
+             self.log_level.get_or_insert(cfg.log_level);
+             // #4565 / #6636 upgrade migration: skip merging `cfg.max_hosting_storage`
+-            // when it matches the legacy 1 GiB flat sentinel, the 32 GiB default, or
+-            // `cfg.max_hosting_disk`, so upgrading or raising `--max-hosting-disk` on
+-            // an existing node is never silently pinned to the previous cap. Explicit
+-            // operator overrides smaller than `max_hosting_disk` still persist across
+-            // flagless restarts.
+-            if cfg.max_hosting_storage != crate::ring::LEGACY_FLAT_HOSTING_BUDGET_BYTES
+-                && cfg.max_hosting_storage != default_max_hosting_storage()
+-                && cfg.max_hosting_storage != cfg.max_hosting_disk
+-            {
++            // when it matches the legacy 1 GiB flat sentinel or the node's disk
++            // cap, so upgrading or raising `--max-hosting-disk` on an existing node
++            // is never silently pinned to the previous cap. Explicit operator
++            // overrides still persist across flagless restarts.
++            //
++            // An ABSENT key deserializes to 32 GiB, so only a key the file sets
++            // is merged. Releases 0.2.173 and 0.2.174 skipped the key at exactly
++            // 32 GiB, and earlier ones wrote a RAM-scaled value of at most 1 GiB,
++            // so a 32 GiB the file holds was chosen. It matches the disk cap only
++            // when the file chose that too: on a desktop peer the disk key must
++            // be in the file (a legacy file's old 32 GiB disk default was read as
++            // unset, and an absent one deserializes to 32 GiB, not the desktop
++            // default); on a gateway or hosted server an absent disk key is that
++            // profile's own 32 GiB default. From format 3 the key is written only
++            // when it differs from the disk cap, so a key the file sets is a
++            // choice whatever disk cap the node now runs with.
++            let storage_profile = MemoryProfile::from_roles(
++                self.network_api.is_gateway || cfg.is_gateway,
++                self.ws_api.hosted_mode.unwrap_or(cfg.ws_api.hosted_mode),
 +            );
-+            // Fresh capacity-1 channel owned solely by this caller; single send cannot block.
-+            if callback.send_result(Err(None)).await.is_err() {
-+                tracing::debug!(
-+                    %tx,
-+                    gateway = %addr,
-+                    "probe_gateway_version: callback dropped before skip reply"
-+                );
-+            }
-+            return Ok(());
-+        }
-+        self.handle_connect_peer(
-+            gateway,
-+            callback,
-+            tx,
-+            handshake_commands,
-+            state,
-+            true,
-+            crate::transport::NatAttemptOrigin::Gateway,
-+            crate::operations::connect::native::DialTransport::Udp,
-+        )
-+        .await?;
-+        if state.awaiting_connection.contains_key(&addr) {
-+            state.probe_only_dials.insert(addr);
-+        }
-+        Ok(())
-+    }
-+
-+    /// Drop a non-ring gateway connection opened exclusively by a version probe
-+    /// (#6703), unless another caller claimed or promoted it, the gateway has
-+    /// entered the ring or has a pending ring reservation, a native upgrade is
-+    /// held, or another caller is actively dialing or awaiting replies on it.
-+    pub(super) async fn drop_probe_gateway_link(
-+        &mut self,
-+        addr: SocketAddr,
-+        state: &mut EventListenerState,
-+        handshake_cmd_sender: &HandshakeCommandSender,
-+    ) -> bool {
-+        let Some(&owned_conn_id) = state.probe_only_links.get(&addr) else {
-+            tracing::debug!(
-+                peer_addr = %addr,
-+                "Probe gateway link is not owned by a version probe - keeping it"
-+            );
-+            return false;
-+        };
-+        if self
-+            .connections
-+            .get(&addr)
-+            .is_none_or(|entry| entry.connection_id != owned_conn_id)
-+        {
-+            state.probe_only_links.remove(&addr);
-+            tracing::debug!(
-+                peer_addr = %addr,
-+                "Probe gateway link already gone or replaced - ignoring"
-+            );
-+            return false;
-+        }
-+        let ring = &self.bridge.op_manager.ring;
-+        if ring.connection_manager.has_connection_or_pending(addr) {
-+            state.probe_only_links.remove(&addr);
-+            tracing::debug!(
-+                peer_addr = %addr,
-+                "Probe gateway link is in ring or has a pending reservation - keeping it"
-+            );
-+            return false;
-+        }
-+        if has_in_flight_dial(state, &addr)
-+            || state.awaiting_connection_txs.contains_key(&addr)
-+            || self.held_native.contains_key
++            let storage_is_default = cfg.max_hosting_storage
++                == crate::ring::LEGACY_FLAT_HOSTING_BUDGET_BYTES
++                || !file_meta.values.contains_key("max-hosting-storage")
++                || (file_meta.legacy
++                    && cfg.max_hosting_storage == cfg.max_hosting_disk
++                    && (storage_profile !=
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +1180/-8)
+**File**: `crates/core/src/contract/executor.rs` (modified, +20/-0)
 ```diff
-@@ -8392,9 +8392,7 @@ fn gateway_version_probes_run_at_the_production_interval_unless_set() {
-             .all(|(interval, _)| *interval == Duration::from_secs(10)),
-         "the interval set on the network reaches every peer (interval and probes per peer: {set:?})"
-     );
--    // Measured [1, 1, 1, 7]: the maintenance loop awaits each probe's
--    // CONNECT, so one slow probe holds a peer past the interval. Every peer
--    // probes, and the network more than once per peer.
-+    // At a 10 s interval, every peer probes repeatedly in 150 s.
-     assert!(
-         set.iter().all(|(_, probes)| *probes >= 1)
-             && set.iter().map(|(_, probes)| probes).sum::<u64>() > set.len() as u64,
-@@ -8521,11 +8519,12 @@ fn joiners_behind_one_address_recover_from_saturation(
- /// At the production probe interval seeds 1 to 5 join in 70, 35, 45, 65 and
- /// 35 s with 9 to 12 evictions and at most 1 of one joiner in the CI build,
- /// and in 65, 35, 45, 65 and 95 s with 9 to 12 and at most 1 in the other.
--/// Each run takes 16 to 53 s of wall time in the CI build. Putting the 10 s
--/// interval back fails seed 5 in the CI build (33 evictions); the other seeds
--/// then evict 9 to 14 times, so the eviction bound is a coarse guard, and
--/// `gateway_version_probes_run_at_the_production_interval_unless_set` is the
--/// one that pins the interval.
-+/// Each run takes 16 to 53 s of wall time in the CI build. Prior to #6703,
-+/// putting the 10 s interval back failed seed 5 in the CI build (33 evictions)
-+/// while the other seeds evicted 9 to 14 times; #6703 fixed probe link
-+/// retention and added `native_gateway_version_probes_at_short_interval_bound_evictions`
-+/// below, while `gateway_version_probes_run_at_the_production_interval_unless_set`
-+/// still pins the default interval.
- ///
- /// These runs end once every node has a ring connection. Run on for 900 s,
- /// with every joiner still below its connection threshold and dialing, seeds
-@@ -8609,6 +8608,1179 @@ fn joiners_behind_one_address_recover_from_saturation_on_udp_gateway_joins() {
-     );
- }
- 
-+/// Native gateway joins with a short gateway version probe interval (10 s)
-+/// against a saturated transient budget (8) and a gateway whose own ring is
-+/// held full (`max_connections = 2`), followed by 120 s of sustained probing
-+/// after every peer joins (#6703).
-+///
-+/// Without #6703's fix, every non-gateway peer without a gateway ring link
-+/// holds a gateway transient slot for ~2 minutes per probe, turning short
-+/// probes into the #6626 eviction chain. With the fix, each probe drops its
-+/// non-ring gateway link as soon as it completes, keeping transient evictions
-+/// bounded even when probes fire every 10 s.
-+#[test]
-+fn native_gateway_version_probes_at_short_interval_bound_evictions() {
-+    use crate::node::testing_impl::{NodeLabel, SimNetwork};
-+    use crate::ring::PeerConnectionBackoff;
-+
-+    const NAME: &str = "one-address-saturated-native-short-probe";
-+    const SEED: u64 = 5;
-+    const NODES: usize = 24;
-+    const BUDGET: usize = 8;
-+    let allowed = join_time_budget(NODES, BUDGET);
-+    let post_join = Duration::from_secs(120);
-+
-+    let rt = tokio::runtime::Builder::new_current_thread()
-+        .enable_all()
-+        .build()
-+        .unwrap();
-+    let mut sim = rt.block_on(SimNetwork::new(NAME, 1, NODES, 7, 3, 10, 2, SEED));
-+    sim.with_start_backoff(Duration::ZERO);
-+    sim.with_transient_budget(BUDGET);
-+    sim.with_gateway_max_connections(2);
-+    sim.with_gateway_version_probe_interval(Duration::from_secs(10));
-+    sim.with_connect_backoff_base(PeerConnectionBackoff::DEFAULT_BASE_INTERVAL);
-+    sim.wait_for_join_convergence_before_ops(1.0, allowed);
-+
-+    let result = sim.run_controlled_simulation(
-+        SEED,
-+        Vec::new(),
-+        allowed + post_join + Duration::from_secs(60),
-+        post_join,
-+    );
-+    assert!(
-+        result.turmoil_result.is_ok(),
-+        "[{NAME}] simulation must complete: {:?}",
-+        result.turmoil_result.err()
-+    );
-+    assert_eq!(
-+        result.node_rings.len(),
-+        NODES + 1,
-+        "[{NAME}] every node started"
-+    );
-+
-+    let gateway = NodeLabel::gateway(NAME, 0);
-+    let gw_cm = &result
-+        .node_rings
-+        .get(&gateway)
-+        .expect("the gateway started")
-+        .connection_manager;
-+    let gw_ring_conns = gw_cm.connection_count();
-+    assert!(
-+        (1..=2).contains(&gw_ring_conns),
-+        "[{NAME}] premise: gateway ring must stay capped at max_connections=2 \
-+         (observed {gw_ring_conns} ring connections)"
-+    );
-+    let evicted = gw_cm.transient_evictions();
-+    let evicted_by_all: u64 = result
-+        .node_rings
-+        .values()
-+        .map(|ring| ring.connection_manager.transient_evictions())
-+        .sum();
-+    let most_evictions_of_one_joiner = gw_cm.max_transient_evictions_of_one_victim();
-+    let probes_total: u64 = result
-+        .node_rings
-+        .iter()
-+        .filter(|(label, _)| !label.i
+@@ -3239,6 +3239,26 @@ mod tests {
+                 "DEFAULT_MAX_HOSTING_DISK_BYTES",
+                 "DISK cap for hosted contracts, not resident memory",
+             ),
++            (
++                "DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES",
++                "DISK cap for hosted contracts on desktop peers, not resident memory",
++            ),
++            (
++                "LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES",
++                "old persisted DISK-cap default recognised on upgrade, not a budget",
++            ),
++            (
++                "SHRINK_PACE_MIN_STEP_BYTES",
++                "per-sweep step of a paced hosting shrink, on disk, not memory",
++            ),
++            (
++                "SHRINK_PACE_MIN_FREE_DISK_BYTES",
++                "free-DISK threshold below which a hosting shrink is not paced",
++            ),
++            (
++                "WRITE_ADMISSION_HEADROOM_BYTES",
++                "DISK pre-write admission headroom over the hosting disk budget, not memory",
++            ),
+             (
+                 "DEFAULT_MAX_TOTAL_SNAPSHOT_BYTES",
+                 "on-disk aggregate cap for delegate secret snapshots across all delegates/secrets, not resident memory",
 ```
 
-**File**: `crates/core/src/operations/connect.rs` (modified, +165/-22)
+**File**: `crates/core/src/ring.rs` (modified, +36/-1)
 ```diff
-@@ -2895,33 +2895,176 @@ pub(crate) fn resolve_probe_gateway_addr(
-     })
- }
- 
--/// Initiate a CONNECT to a gateway for version discovery (#3677).
-+/// Maximum time a periodic gateway version probe waits for the transient
-+/// transport handshake to complete (#6703). Exceeds `GATEWAY_JOIN_BUDGET`
-+/// (16 s) so a native-first dial that falls back to UDP completes before the
-+/// probe times out.
-+pub(crate) const GATEWAY_VERSION_PROBE_TIMEOUT: Duration = Duration::from_secs(20);
-+
-+/// Bound on waiting for the event loop to drop a version probe's transient
-+/// gateway link (#6703).
-+const PROBE_LINK_DROP_WAIT: Duration = Duration::from_secs(2);
-+
-+/// RAII guard that queues a best-effort `NodeEvent::DropProbeGatewayLink` if
-+/// [`gateway_version_probe`] is cancelled while awaiting the dial callback.
-+struct ProbeLinkCleanupGuard<'a> {
-+    op_manager: &'a OpManager,
-+    gateway_addr: SocketAddr,
-+    armed: bool,
-+}
-+
-+impl Drop for ProbeLinkCleanupGuard<'_> {
-+    fn drop(&mut self) {
-+        if self.armed
-+            && !self
-+                .op_manager
-+                .ring
-+                .connection_manager
-+                .has_connection_or_pending(self.gateway_addr)
-+        {
-+            let (done, _rx) = tokio::sync::mpsc::channel(1);
-+            if let Err(e) = self
-+                .op_manager
-+                .try_notify_node_event(NodeEvent::DropProbeGatewayLink {
-+                    addr: self.gateway_addr,
-+                    done,
-+                })
-+            {
-+                tracing::debug!(
-+                    gateway = %self.gateway_addr,
-+                    error = %e,
-+                    "gateway version probe: could not queue link drop on cancellation"
-+                );
-+            }
-+        }
-+    }
-+}
-+
-+/// Release a non-ring gateway link opened for a periodic version probe (#6703),
-+/// so the gateway does not hold a transient slot until the zombie sweep. Never
-+/// drops a ring connection, a pending ring reservation, or a link with another
-+/// active dial or transaction (checked on the event loop).
-+async fn drop_probe_gateway_link(
-+    op_manager: &OpManager,
-+    tx: Transaction,
-+    gateway_addr: SocketAddr,
-+) {
-+    if op_manager
-+        .ring
-+        .connection_manager
-+        .has_connection_or_pending(gateway_addr)
-+    {
-+        return;
-+    }
-+    let (done, mut dropped) = tokio::sync::mpsc::channel(1);
-+    if let Err(e) = op_manager.try_notify_node_event(NodeEvent::DropProbeGatewayLink {
-+        addr: gateway_addr,
-+        done,
-+    }) {
-+        tracing::debug!(
-+            %tx,
-+            gateway = %gateway_addr,
-+            error = %e,
-+            "gateway version probe: could not queue drop of probe gateway link"
-+        );
-+        return;
-+    }
-+    if tokio::time::timeout(PROBE_LINK_DROP_WAIT, dropped.recv())
-+        .await
-+        .is_err()
-+    {
-+        tracing::debug!(
-+            %tx,
-+            gateway = %gateway_addr,
-+            "gateway version probe: probe gateway link drop not confirmed in time; continuing"
-+        );
-+    }
-+}
-+
-+/// Probe a gateway for its protocol version via a handshake-only transient
-+/// transport dial (#3677, #6703).
-+///
-+/// Both QUIC-native (`Hello` exchange, via `report_peer_version()` /
-+/// `signal_urgent_update()`, or `signal_version_mismatch()` on
-+/// `VersionIncompatible`) and legacy UDP (`AckConnectionV2` via
-+/// `report_peer_version()`, or `SymmetricMessage::ack_error` via
-+/// `signal_version_mismatch()`) exchange version info during the transport
-+/// handshake before any application message is sent. Probing at the transport
-+/// layer skips `ConnectMsg::Request` (so unsaturated or lattice-active gateways
-+/// never promote the prober into their ring) and closes the probe-only
-+/// transient link as soon as the handshake finishes, freeing the gateway's
-+/// transient slot in ~1 RTT over QUIC-native instead of holding it until the
-+/// zombie sweep.
-+///
-+/// Called periodically from `Ring::connection_maintenance`. Skips dialing when
-+/// the gateway is already connected or has a pending dial.
- ///
--/// Skips `should_accept()` so the probe runs even when the ring is full.
--/// The transport handshake exchanges version info via `report_peer_version()`
--/// / `signal_urgent_update()`. Called periodically from `connection_maintenance`.
-+/// # Cancellation safety
-+///
-+/// Cancellation-safe: `ProbeLinkCleanupGuard` is declared before the dial
-+/// callback receiver `rx`, so dropping the future closes `rx` before queuing
-+/// `NodeEvent::DropProbeGatewayLink`. If the dial is still in flight when
-+/// cancelled, `handle_successful_connection` sees the closed callback and
-+/// closes the probe-only link immediately on establishment.
- #[tracing::instrument(fields(peer = %op_manager.ring.connection_manager.pub_key), skip_all)]
- pub(crate) async fn gateway_version_probe(
-     gateway: &PeerKeyLocation,
-     op_manager: &OpManager,
- ) -> Result<(), OpError> {
-     let gate
-```
-
-**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +234/-14)
-```diff
-@@ -113,11 +113,6 @@ pub(crate) enum ClientConnectKind {
-     /// where the first hop may not be in `connection_manager` or
-     /// `configured_gateways` and must be registered for unconnected outbound dialing.
-     Bootstrap,
--    /// Periodic gateway version probe (#3677). Never treated as a bootstrap
--    /// join: it runs outside the bootstrap pacer (and is skipped while this
--    /// peer has no connection), so a probe that hears nothing does not count
--    /// toward redialling the gateway link.
--    VersionProbe,
-     /// Route-to-self nearest-neighbor lattice probe (`Ring::connection_maintenance`),
-     /// issued in scheduler `generation`: an acceptor that is not a lattice edge
-     /// is reported as a probe miss for that generation
-@@ -235,9 +230,8 @@ pub(crate) async fn start_client_connect_counted(
- ) -> Result<usize, OpError> {
-     // Count this CONNECT toward the connection_maintenance acquisition throttle.
-     // `start_client_connect` is the single entry for every *self-initiated*
--    // (originator) CONNECT — ring acquisition (`Ring::acquire_new`), gateway
--    // joins (`join_ring_request`), and version probes (`gateway_version_probe`)
--    // all route through here — so registering once here keeps the throttle's
-+    // (originator) CONNECT (ring acquisition `Ring::acquire_new` and gateway
-+    // joins `join_ring_request`), so registering once here keeps the throttle's
-     // storm-safety cap honest across all of them. Relayed CONNECTs go through
-     // `start_relay_connect` and are deliberately NOT counted (#4348). Registered
-     // before the first send below so it precedes any reply or completion.
-@@ -4119,20 +4113,246 @@ mod driver_timing_tests {
-         let gateway = peer(24868);
-         let gateway_addr = gateway.socket_addr().unwrap();
-         let script = scripted_gateway(op_execution, |_| None);
--        for kind in [
--            ClientConnectKind::VersionProbe,
--            ClientConnectKind::VersionProbe,
--            ClientConnectKind::Standard,
--        ] {
--            connect_once(&op_manager, &gateway, kind).await;
-+        for _ in 0..2 {
-+            super::super::gateway_version_probe(&gateway, &op_manager)
-+                .await
-+                .expect("silent version probe exits cleanly on timeout");
-         }
-+        connect_once(&op_manager, &gateway, ClientConnectKind::Standard).await;
-         assert!(
-             !drops_link(&mut events, gateway_addr),
-             "a probe's silence redialled the gateway link"
+@@ -169,8 +169,13 @@ pub use hosting::{AdmissionPolicy, DemandOrigin};
+ /// `hosting-disk-pct` / `max-hosting-disk` defaults from these so the operator-
+ /// facing defaults and the in-code sizing math share one source of truth.
+ pub(crate) use hosting::{
+-    DEFAULT_HOSTING_DISK_PCT, DEFAULT_MAX_HOSTING_DISK_BYTES, DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE,
++    DEFAULT_HOSTING_DISK_PCT, DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE,
++    LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES, default_max_hosting_disk_bytes_for_profile,
+ };
++/// The per-profile values behind [`default_max_hosting_disk_bytes_for_profile`],
++/// named by `config` tests.
++#[cfg(test)]
++pub(crate) use hosting::{DEFAULT_MAX_HOSTING_DISK_BYTES, DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES};
+ /// Widths of the two hosted-set demand-signal histograms carried on the router
+ /// snapshot, re-exported so `router` sizes its wire arrays from the same
+ /// definition the bucketing code uses.
+@@ -8801,6 +8806,36 @@ mod k_closest_source_tests {
          );
-         script.abort();
      }
  
-+    /// `gateway_version_probe` (#6703) probes via a handshake-only transient
-+    /// transport dial (`NodeEvent::ProbeGatewayVersion`) without issuing a
-+    /// `ConnectMsg::Request`, immediately drops the transient link via
-+    /// `NodeEvent::DropProbeGatewayLink` once the handshake completes, skips
-+    /// when the gateway is already in the ring or has a pending reservation,
-+    /// bounds an unresponsive gateway by `GATEWAY_VERSION_PROBE_TIMEOUT`, and
-+    /// triggers best-effort teardown if cancelled mid-flight.
-+    #[tokio::test(start_paused = true)]
-+    async fn gateway_version_probe_handshake_only_drop_timeout_and_cancel() {
-+        let (op_manager, mut events, mut op_execution) =
-+            unaddressed_op_manager("version-probe-handshake-only").await;
-+        let gateway = peer(24868);
-+        let gateway_addr = gateway.socket_addr().unwrap();
++    /// The hosting budget's write admission is re-based on current usage at
++    /// each recompute, and the shrink converges under a steady writer only if
++    /// every re-base follows a shed (`HostingManager::recompute_effective_budget`).
++    /// So each maintenance tick must run the eviction sweep before the
++    /// recompute. Comment lines are dropped, so a commented-out call fails.
++    #[test]
++    fn the_maintenance_tick_sheds_before_it_recomputes_the_budget() {
++        let src = production_source();
++        let body = extract_fn_body(
++            src,
++            "async fn sweep_get_subscription_cache(ring: Arc<Self>, interval_duration: Duration) {",
++        );
++        let code: String = body
++            .lines()
++            .filter(|line| !line.trim_start().starts_with("//"))
++            .flat_map(|line| line.chars())
++            .filter(|c| !c.is_whitespace())
++            .collect();
++        let sweep_at = code
++            .find("ring.sweep_expired_get_subscriptions();")
++            .expect("the tick runs the eviction sweep");
++        let recompute_at = code
++            .find("ring.hosting_manager.recompute_effective_budget(post_available);")
++            .expect("the tick recomputes the hosting budget");
++        assert!(
++            sweep_at < recompute_at,
++            "the eviction sweep must run before recompute_effective_budget in each tick"
++        );
++    }
 +
-+        // Case 1: Successful handshake emits ProbeGatewayVersion (zero
-+        // ConnectMsg::Request on op_execution) followed by DropProbeGatewayLink.
-+        let probe_handle = tokio::spawn({
-+            let op_manager = op_manager.clone();
-+            let gateway = gateway.clone();
-+            async move { super::super::gateway_version_probe(&gateway, &op_manager).await }
-+        });
-+        let probe_ev = tokio::time::timeout(Duration::from_secs(1), events.recv())
-+            .await
-+            .expect("ProbeGatewayVersion emitted")
-+            .expect("channel open");
-+        let Either::Right(NodeEvent::ProbeGatewayVersion {
-+            gateway: ev_gw,
-+            callback,
-+            ..
-+        }) = probe_ev
-+        else {
-+            panic!("expected ProbeGatewayVersion, got {probe_ev:?}");
-+        };
-+        assert_eq!(ev_gw.socket_addr(), Some(gateway_addr));
-+        callback
-+            .send(Ok((gateway_addr, None)))
-+            .await
-+            .expect("deliver handshake success");
-+        let drop_ev = tokio::time::timeout(Duration::from_secs(1), events.recv())
-+            .await
-+            .expect("DropProbeGatewayLink emitted after handshake")
-+            .expect("channel open");
-+        let Either::Right(NodeEvent::DropProbeGatewayLink { addr, done }) = drop_ev else {
-+            panic!("expected DropProbeGatewayLink, got {drop_ev:?}");
-+        };
-+        assert_eq!(addr, gateway_addr);
-+        done.try_send(()).expect("signal drop done");
-+        probe_handle.await.expect
+     /// In a simulation the sweep's free-space figure is the fixed fallback and
+     /// the real read is never made; outside one it is the real read.
+     #[test]
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +1165/-25)
+```diff
+@@ -42,6 +42,8 @@ use crate::util::backoff::{ExponentialBackoff, TrackedBackoff};
+ use crate::util::time_source::{DynTimeSource, InstantTimeSrc, TimeSource};
+ #[cfg(test)]
+ pub(crate) use cache::DEFAULT_FANOUT_BANDWIDTH_CEILING_BYTES_PER_SEC;
++#[cfg(test)]
++pub(crate) use cache::DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES;
+ /// Fixed per-entry resident charge; re-exported for the `Ring` wiring tests (#5647).
+ #[cfg(test)]
+ pub(crate) use cache::HOSTED_ENTRY_BYTES;
+@@ -66,6 +68,7 @@ pub(crate) use cache::{
+ };
+ pub(crate) use cache::{
+     DEFAULT_HOSTING_DISK_PCT, DEFAULT_MAX_HOSTING_DISK_BYTES, DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE,
++    LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES, default_max_hosting_disk_bytes_for_profile,
+ };
+ pub(crate) use cache::{GENUINE_ACCESS_RECENCY_BUCKETS, READ_COUNT_HIST_BUCKETS};
+ use cache::{HostingCache, HostingCacheStats, ReasonRow};
+@@ -107,6 +110,140 @@ use crate::tracing::event_kind::{STATE_SIZE_BUCKET_COUNT, state_size_bucket};
+ /// restores hosting headroom without delay.
+ pub(crate) const DISK_BUDGET_SHRINK_WINDOW: usize = 3;
+ 
++/// A shrinking state budget lowers the installed eviction ceiling by at most
++/// `1/SHRINK_PACE_DIVISOR` of the hosted bytes per sweep (~3% a minute at the
++/// 60 s cadence), so a node holding far more than its new budget sheds it over
++/// tens of minutes instead of in one pass.
++///
++/// Why pace at all: the unified decision sheds everything above the budget in
++/// one call, and a budget can drop far below what a node holds: a desktop peer
++/// upgrading from the 32 GiB to the 5 GiB default cap, or an operator lowering
++/// `--max-hosting-disk`. Shedding thousands of copies at once is the #6527
++/// incident shape (v0.2.172 evicted ~75% of desktop peers' hosted contracts in
++/// one sweep). The decision still picks the victims, so the order is unchanged:
++/// lowest-value unsubscribed contracts first, subscribed ones only as a last
++/// resort on hard overflow.
++pub(crate) const SHRINK_PACE_DIVISOR: u64 = 32;
++
++/// Smallest per-sweep step of a paced shrink (128 MiB), so a small excess is
++/// shed promptly rather than approached asymptotically.
++pub(crate) const SHRINK_PACE_MIN_STEP_BYTES: u64 = 128 * 1024 * 1024;
++
++/// Free space on the data-dir mount below which a cap-driven shrink is no
++/// longer paced at its usual rate (1 GiB): with the disk this full, freeing
++/// space slowly could let it fill, so it sheds what the disk is short of this
++/// floor, at least one pace step, per sweep ([`short_disk_state_budget`]).
++pub(crate) const SHRINK_PACE_MIN_FREE_DISK_BYTES: u64 = 1024 * 1024 * 1024;
++
++/// Room over the disk budget that pre-write admission allows while the data-dir
++/// mount has at least [`SHRINK_PACE_MIN_FREE_DISK_BYTES`] free (64 MiB, above
++/// the 50 MiB state size limit so any single state fits).
++///
++/// Without it a node whose state has filled its budget refuses every fresh PUT,
++/// growing UPDATE and new code blob, its own client's included: eviction sheds
++/// down to the budget, the gate refuses anything that would pass it, and nothing
++/// evicts to make room for a refused write. With it the write lands and the next
++/// eviction sheds the lowest-value copies instead. During a paced shrink it is
++/// measured from current usage; it stays below [`SHRINK_PACE_MIN_STEP_BYTES`],
++/// so the shrink still converges under a constant writer.
++pub(crate) const WRITE_ADMISSION_HEADROOM_BYTES: u64 = 64 * 1024 * 1024;
++
++// A paced shrink converges under a constant writer only while the admission
++// headroom re-based at each recompute is smaller than the step shed per sweep,
++// and the shed bytes have been deleted by then (see the admission comment in
++// `recompute_effective_budget` for when deletion lags).
++const _: () = assert!(WRITE_ADMISSION_HEADROOM_BYTES < SHRINK_PACE_MIN_STEP_BYTES);
++
++/// The state budget to install this sweep: `target`, raised so that at most
++/// one pace step of hosted state is shed per sweep when `target` is below what
++/// the node holds.
++///
++/// Unpaced when the target already covers the hosted bytes (nothing to shed)
++/// or when `pace` is false. Callers pace only a shrink a configured cap drives
++/// ([`shrink_may_be_paced`]): a budget that dropped because free disk shrank
++/// is shed at once, as before pacing existed.
++pub(crate) fn paced_state_budget(target: u64, current_bytes: u64, pace: bool) -> u64 {
++    if !pace || target >= current_bytes {
++        return target;
++    }
++    let step = (current_bytes / SHRINK_PACE_DIVISOR).max(SHRINK_PACE_MIN_STEP_BYTES);
++    target.max(current_bytes.saturating_sub(step))
++}
++
++/// The state budget to install when a configured cap binds but the mount has
++/// less than [`SHRINK_PACE_MIN_FREE_DISK_BYTES`] free: shed what the disk is
++/// short of that floor, and at least one pace step, but not the whole excess
++/// over the cap. A single low reading (a large download, an OS update) would
++/// otherwise turn a paced shrink into a bulk shed of the remaini
+```
+
+**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +43/-2)
+```diff
+@@ -62,10 +62,48 @@ const FALLBACK_TOTAL_RAM_BYTES: u64 = 1024 * 1024 * 1024;
+ /// via `--hosting-disk-pct`.
+ pub const DEFAULT_HOSTING_DISK_PCT: f64 = 0.5;
+ 
+-/// Default hard upper clamp for the aggregate disk budget (#4683): 32 GiB.
++/// Default hard upper clamp for the aggregate disk budget (#4683) on a
++/// gateway or hosted-mode server (`MemoryProfile::Server`): 32 GiB.
+ /// Operator-overridable via `--max-hosting-disk`.
++///
++/// Through 0.2.174 this was the default for EVERY node, and `config.toml`
++/// persists `max-hosting-disk`, so every install from that era carries this
++/// value; see [`LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES`].
+ pub const DEFAULT_MAX_HOSTING_DISK_BYTES: u64 = 32 * 1024 * 1024 * 1024;
+ 
++/// Default hard upper clamp for the aggregate disk budget on a background
++/// desktop peer (`MemoryProfile::Desktop`): 5 GiB.
++///
++/// A desktop peer shares a user's own disk, and 32 GiB of contract state is
++/// enough to alarm someone who installed Freenet to chat. Dedicated gateways
++/// and hosted servers keep [`DEFAULT_MAX_HOSTING_DISK_BYTES`]: their operators
++/// provisioned the disk to serve the network. Operator-overridable via
++/// `--max-hosting-disk`. The 50%-of-reachable-disk share still applies below
++/// this cap.
++pub const DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES: u64 = 5 * 1024 * 1024 * 1024;
++
++/// The `max-hosting-disk` value every node auto-persisted before the desktop
++/// default dropped to [`DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES`] (32 GiB, the
++/// default since #4702).
++///
++/// Used ONLY as an upgrade-migration sentinel in `config::ConfigArgs::build`:
++/// a persisted file value equal to this on a desktop peer is treated as the
++/// old auto-written default, not an operator choice, so upgrading desktop
++/// peers adopt the new default. Kept separate from
++/// [`DEFAULT_MAX_HOSTING_DISK_BYTES`] so the sentinel stays put if the server
++/// default ever moves.
++pub const LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES: u64 = 32 * 1024 * 1024 * 1024;
++
++/// Default aggregate disk-budget cap for a node with the given memory profile.
++pub(crate) const fn default_max_hosting_disk_bytes_for_profile(
++    profile: crate::config::MemoryProfile,
++) -> u64 {
++    match profile {
++        crate::config::MemoryProfile::Desktop => DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES,
++        crate::config::MemoryProfile::Server => DEFAULT_MAX_HOSTING_DISK_BYTES,
++    }
++}
++
+ /// Minimum state-byte floor retained by `recompute_effective_budget` when
+ /// non-state disk usage (`wasm_bytes + compile_cache_bytes`) alone approaches
+ /// or exceeds `disk_budget`: 16 MiB (capped by `disk_budget` itself). Prevents
+@@ -80,7 +118,10 @@ pub(crate) const MIN_STATE_DISK_FLOOR_BYTES: u64 = 16 * 1024 * 1024;
+ /// resident-overhead memory axis). When no explicit `--max-hosting-storage` cap
+ /// is set, `HostingManager::recompute_effective_budget` sizes the live state
+ /// budget directly to `disk_budget - wasm_bytes - compile_cache_bytes` (fixing
+-/// `#5652`), up to [`DEFAULT_MAX_HOSTING_DISK_BYTES`].
++/// `#5652`), up to the node's `max-hosting-disk`. This value is only the
++/// serde fallback for `max-hosting-storage` and the budget before
++/// `configure_disk_budget` runs; `ConfigArgs::build` resolves the real default
++/// per profile ([`default_max_hosting_disk_bytes_for_profile`]).
+ pub fn default_hosting_budget_bytes() -> u64 {
+     DEFAULT_MAX_HOSTING_DISK_BYTES
+ }
+```
+
+**File**: `crates/core/src/ring/hosting/disk_usage.rs` (modified, +3/-2)
+```diff
+@@ -14,7 +14,8 @@
+ //!   rejects a new state write that would push aggregate on-disk usage past the
+ //!   disk budget.
+ //!
+-//! The disk budget is `clamp(0.5 * (used + available), 128 MiB, 32 GiB)`, tunable
++//! The disk budget is `clamp(0.5 * (used + available), 128 MiB, max-hosting-disk)`
++//! (5 GiB by default on a desktop peer, 32 GiB on a gateway or hosted server), tunable
+ //! via `--hosting-disk-pct` / `--max-hosting-disk`. This module owns the
+ //! accounting + telemetry those two decisions read.
+ //!
+@@ -1846,7 +1847,7 @@ mod tests {
+     /// The database size is injected at 40 GiB. Each gate is probed at its
+     /// exact admit/refuse boundary computed from the figure WITHOUT it, so
+     /// charging any part of it to any gate turns an admit into a refusal. (The
+-    /// eviction-budget side, where the 32 GiB cap matters, is
++    /// eviction-budget side, where the disk cap matters, is
+     /// `measured_db_size_does_not_change_the_eviction_budget` in `hosting.rs`.)
+     #[test]
+     fn reported_gauges_never_enter_the_budget_or_admission() {
+```
+
+**File**: `docs/design/hosting-eviction.md` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ Hosting retention and transit offer admission are governed by one unified multi-
+ - **Zero slack eviction.** When all five ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
+ - **Subscription-first tiering.** Unsubscribed contracts (Tier 0) are always evicted before downstream-subscribed contracts (Tier 1), which are always evicted before locally-subscribed contracts (Tier 2). Within a tier, victims are ordered ascending by net score `B_i - sum_r p_r * C_{i,r}` with deterministic `recency_seq` and key-bytes tiebreaks.
+ - **Transit offers (`AdmissionPolicy::Offer`, `#4735`).** Non-terminus transit PUT hops and non-subscribing transit GET return paths evaluate `evaluate_offer` before storing: they admit under slack or when strictly beating Tier 0 victims, never displacing subscribed incumbents or higher-value Tier 0 incumbents. Recently evicted contracts' ongoing CPU/bandwidth/message costs are remembered in a bounded decaying LRU (`PostEvictionCostHistory`, cap 1024, `H = 4 days`) so storm contracts re-offered on transit are priced honestly without a binary quarantine.
+-- **Disk-sized default state budget.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set, the state budget tracks available disk capacity (`hosting_disk_pct` of reachable disk up to `max_hosting_disk`, minus WASM and compile-cache usage), while in-RAM hosting overhead is bounded independently by the resident memory axis. Downward shrinks of the disk-derived eviction ceiling are debounced across 3 sweep ticks (~3 min) so brief third-party disk dips do not trigger mass eviction (while pre-write admission remains immediate), and under sustained tight-disk pressure oldest-used on-disk Wasmtime compile-cache artifacts are reclaimed down to a 32 MiB floor before hosted contract state is squeezed.
++- **Disk-sized default state budget.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set, the state budget tracks available disk capacity (`hosting_disk_pct` of reachable disk up to `max_hosting_disk`, minus WASM and compile-cache usage), while in-RAM hosting overhead is bounded independently by the resident memory axis. `max_hosting_disk` defaults to 5 GiB on a desktop peer and 32 GiB on a gateway or hosted server; a desktop peer's persisted 32 GiB default (written by every release through 0.2.174) is re-derived on upgrade. Downward shrinks of the disk-derived eviction ceiling are debounced across 3 sweep ticks (~3 min) so brief third-party disk dips do not trigger mass eviction. A node holding more than its new budget (an upgrade to the lower desktop default, an operator lowering the cap) sheds the excess a pace step per sweep (`paced_state_budget`: 1/32 of hosted bytes, at least 128 MiB, ~3% a minute), lowest-value copies first. Only a shrink that a configured cap drives is paced: a drop caused by free disk shrinking is shed at once, and a cap-driven shrink with under 1 GiB free sheds what the disk is short of that 1 GiB, at least one pace step, per sweep (`short_disk_state_budget`). A restored set is kept whole for one subscription lease after startup (`STARTUP_SHRINK_GRACE`) unless the disk is short. A budget held at startup because the restored set exceeds it is paced down by the sweep even if no disk recompute ever runs. Pre-write admission (state writes, growing UPDATEs, new code blobs) allows 64 MiB past the disk budget while the mount has at least 1 GiB free, measured from current usage during a paced shrink, so a node whose state fills its cap still takes new writes and eviction sheds lowest-value copies for them; with under 1 GiB free the gate is the budget itself. Under sustained tight-disk pressure oldest-used on-disk Wasmtime compile-cache artifacts are reclaimed down to a 32 MiB floor before hosted contract state is squeezed.
+ 
+ ## Telemetry
+ - Per-node aggregate gauges on `RouterSnapshotInfo` (mirroring unified total, resident-memory, and ongoing-cost evictions onto existing fields; retired legacy counters remain `Option<u64>` `None` for 1-release positional bincode wire compatibility).
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6736** (2026-12-08): fix(storage): lift compaction marker after hosted state shrinks (#5853) (@sanity)
 - **PR #6734** (2026-12-08): ci(release): add standing workflow_dispatch cold-install E2E check (@sanity)
 - **PR #6731** (2026-12-08): fix: refuse an all-zero X25519 shared secret on intro decrypt (@sanity)
 - **PR #6730** (2026-12-08): test: pin connect backoff in the single-host GET sims (@sanity)
+- **PR #6729** (2026-12-08): fix: 5 GiB desktop hosting cap, gradual shrink, admit at the cap (@sanity)
 - **PR #6727** (2026-12-08): fix(connect): probe gateway version via handshake-only transient dial and close promptly (@sanity)
-- **PR #6725** (2026-12-08): fix: admit a subscribed contract before registering its downstream subscriber (@sanity)
-- **PR #6724** (2026-12-08): fix(config): write only chosen settings to config.toml (@sanity)
 
 ---
 
@@ -3203,33 +2828,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. admit a subscribed contract before registering its downstream subscriber
+## X. storage): lift compaction marker after hosted state shrinks
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/contract/executor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d57d3fa5`: admit a subscribed contract before registering its downstream subscriber. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae04fbc0`: storage): lift compaction marker after hosted state shrinks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/contract/executor.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Exception: the SUBSCRIBE local hit (`drive_relay_subscribe`, a relay that
-already holds the contract's state and code). It runs
-`finalize_host_subscribe_local` BEFORE the `Subscribed` reply: one
-contract-handler query on the relay lane, the hosting-cache admission, and,
-for a new subscriber, the handler read in `flush_pending_broadcast_on_interest`.
-A `Subscribed` reply must mean the requester is registered, and registration
-requires the contract to be hosted, so admission and registration cannot
-follow the reply. Everything else (the interest broadcast and the hosting
-announcement, via `PendingFormation::complete`) still runs after the reply.
-The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
-their reply for the same reason. Do not add other contract-handling work to
-the pre-reply part of this arm.
-
+            (
+                "MIN_COMPACTION_FREE_DISK_BYTES",
+                "minimum free disk headroom required before running redb startup compaction, not memory",
+            ),
+            (
+                "MAX_COMPACTION_FREE_DISK_BYTES",
+                "ceiling on free disk headroom required before running redb startup compaction, not memory",
+            ),
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3239,7 +2859,7 @@ the pre-reply part of this arm.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d57d3fa5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae04fbc0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

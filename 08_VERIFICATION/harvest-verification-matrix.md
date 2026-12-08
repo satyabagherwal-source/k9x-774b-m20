@@ -17270,3 +17270,7 @@
 | `CYCLE-20261208-LHP9` | `2026-12-08T22:22:19.101Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12993` | Yes (`e68f53ab...`) |
 | `CYCLE-20261208-YQ27` | `2026-12-08T22:32:36.463Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`2400d06c...`) |
 | `CYCLE-20261208-YZIV` | `2026-12-08T22:32:48.727Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`06b39dec...`) |
+| `CYCLE-20261208-CGF6` | `2026-12-08T22:43:17.154Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`c10abd8d...`) |
+| `CYCLE-20261208-CIOU` | `2026-12-08T22:43:20.094Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12994` | Yes (`525084b0...`) |
+| `CYCLE-20261208-CMQA` | `2026-12-08T22:43:25.330Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12995` | Yes (`bc670467...`) |
+| `CYCLE-20261208-CQYA` | `2026-12-08T22:43:30.802Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12996` | Yes (`6f7a544f...`) |
