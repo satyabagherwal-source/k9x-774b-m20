@@ -17058,3 +17058,8 @@ Every entry in this ledger must capture:
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `8bf79717` | Multi-dimensional audit evidence | 2026-12-08T03:44:15.943Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `b8241553` | Multi-dimensional audit evidence | 2026-12-08T03:44:23.889Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `ffce0b37` | Multi-dimensional audit evidence | 2026-12-08T03:44:29.776Z |
+| `learn-huggingface-openbmb-minicpm5-15b-a2-5b` | `https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-08T03:56:09.075Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `8b8bb8b2` | Multi-dimensional audit evidence | 2026-12-08T03:56:13.767Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `0436e420` | Multi-dimensional audit evidence | 2026-12-08T03:56:18.113Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `01014085` | Multi-dimensional audit evidence | 2026-12-08T03:56:25.719Z |
+| `learn-dom-d-27271614` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-08T03:57:08.979Z |

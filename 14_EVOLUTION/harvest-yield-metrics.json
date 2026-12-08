@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T03:44:29.782Z",
-  "total_cycles_completed": 16087,
-  "total_learnings_persisted": 16087,
-  "total_rules_promoted": 13941,
+  "last_updated": "2026-12-08T03:56:25.726Z",
+  "total_cycles_completed": 16091,
+  "total_learnings_persisted": 16091,
+  "total_rules_promoted": 13943,
   "history": [
-    {
-      "timestamp": "2026-12-07T06:42:14.387Z",
-      "repository": "alibaba/zvec",
-      "learningId": "learn-github-alibaba-zvec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T06:42:17.055Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T06:51:30.139Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T06:51:39.720Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T07:01:46.358Z",
       "repository": "lxml/lxml",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-08T03:44:29.782Z",
       "repository": "genkit-ai/genkit",
       "learningId": "learn-github-genkit-ai-genkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T03:56:09.082Z",
+      "repository": "openbmb/MiniCPM5-15B-A2.5B",
+      "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T03:56:13.775Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T03:56:18.120Z",
+      "repository": "jellyfin/Swiftfin",
+      "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T03:56:25.726Z",
+      "repository": "RediSearch/RediSearch",
+      "learningId": "learn-github-redisearch-redisearch",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

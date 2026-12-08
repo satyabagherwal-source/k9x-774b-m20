@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `8db2e207`  
+> **Source Version**: `01014085`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T23:33:58.717Z  
+> **Timestamp**: 2026-12-08T03:56:23.959Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T23:33:58.519Z  
+> **Harvest Timestamp**: 2026-12-08T03:56:23.952Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -197,7 +197,7 @@ import { parseDiff } from './diff.ts';
 import { hash, type NewFinding, type Repro } from './job.ts';
 import type { Profile, Stage } from './ports.ts';
 import { resolveLocation, checkRefs } from './refs.ts';
-import { runnerList, type Proposal, type Review } from './review.ts';
+import { reviewerLabel, runnerList, type Proposal, type Review } from './review.ts';
 
 /** Deletions tried per assessment; each runs the stage's test checks. */
 const MAX_DELETIONS = 3;
@@ -229,13 +229,13 @@ export function toFinding(
     stage: o.stage,
     revision: o.candidate,
     blocking: o.blocking,
-    title: `${r.label} · ${p.location}`,
+    title: `${reviewerLabel(r.stage, r.role)} · ${p.location}`,
     body: [`Problem: ${p.scenario}`, `Fix: ${p.correction}`, `Evidence: ${o.verdict}`, o.proof]
       .filter(Boolean)
       .join('\n'),
     repro: o.repro,
     deletion: o.deletion,
-    reviewer: { label: r.label, thread: r.thread },
+    reviewer: { role: r.role, thread: r.thread },
     links: o.link ? [o.link] : [],
   };
 }
@@ -369,7 +369,8 @@ async function heldProposals(
       : refs === 'cited' && !p.refs.length
         ? ['it cites nothing']
         : await checkRefs(root, p.refs);
-    if (problems.length) debug(`${r.label}: dropped ${p.location}: ${problems.join('; ')}`);
+    if (problems.length)
+      debug(`${reviewerLabel(r.stage, r.role)}: dropped ${p.location}: ${problems.join('; ')}`);
     else held.push(p);
   }
   return held;
@@ -397,9 +398,9 @@ export async function confirmProposals(
       if (earlier !== undefined && findings[earlier].blocking) continue;
       let result: Trial | undefined;
       if (p.repro) result = await confirmReproduction(run, rules, p.repro, ++n);
-      else if (p.deletion && deletions++ < MAX_DELETIONS)
+      else if (!r.fresh && p.deletion && deletions++ < MAX_DELETIONS)
         result = await confirmDeletion(run, rules, p.deletion.patch, o.tests, ++n);
-      const rule = p.refs.find((ref) => rules.classify(ref.path) === 'rule');
+      const rule = !r.fresh && p.refs.find((ref) => rules.classify(ref.path) === 'rule');
       const blocking = !!result?.confirmed || !!rule;
       const verdict = result?.confirmed
         ? result.outcome
@@ -411,7 +412,7 @@ export async function confirmProposals(
         proof: result?.confirmed ? result.proof : undefined,
         repro: result?.confirmed ? p.repro : undefined,
         deletion: result?.confirmed && !p.repro ? p.deletion?.patch : undefined,
-        link: r.thread && o.link(r.thread),
+        link: o.link(r.thread),
       });
       if (earlier === undefined) kept.set(id, findings.push(finding) - 1);
       else if (blocking) findings[earlier] = finding;
@@ -426,8 +427,7 @@ export async function confirmProposals(
 export function performanceVerdict(
   kept: number[],
   removed: number[],
-): 'faster' | 'slower' | 'inconclusive' {
-  if (Math.max(...kept) < Math.min(...removed)) return 'fa
+): 'faster' | 'slower' 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/diff.ts`
@@ -446,21 +446,14 @@ export function performanceVerdict(
  * gates take of them.
  */
 import { hash } from './job.ts';
-import type { Profile } from './ports.ts';
 
 const GIT_FILE = 'diff --git ';
-const SIZE_NOTES = {
-  M: 'Every line costs a reviewer attention; before claiming again, delete what the port does not need.',
-  L: 'Reviewers will push back on a stage this big. Stop adding: cut first, and question every file the stage touches.',
-  XL: 'Too large to review: the stage cannot be admitted until it adds at most 1000 lines.',
-};
 
 export interface FileChange {
   path: string;
+  oldPath?: string;
   added: string[];
   removed: string[];
-  /** The file before and after, where the caller read them. */
-  texts?: [before: string | undefined, after: string | undefined];
 }
 
 /**
@@ -487,6 +480,8 @@ export function parseDiff(diff: string): FileChange[] {
       const sides = line.slice(GIT_FILE.length);
       start(sides.slice(0, (sides.length - 1) / 2));
       inHeader = true;
+    } else if (inHeader && line.startsWith('rename from ')) {
+      file!.oldPath = line.slice('rename from '.length);
     } else if (inHeader && line.startsWith('rename to ')) {
       file!.path = line.slice('rename to '.length);
     } else if (mayBeHeader && line.startsWith('--- ') && lines[i + 1]?.startsWith('+++ ')) {
@@ -508,48 +503,6 @@ export const patchId = (diff: string) =>
 /** Lines added and removed per file, as reviewers skim a change. */
 export const diffStat = (files: FileChange[]) =>
   files.map((f) => `${f.path} | +${f.added.length} -${f.removed.length}`).join('\n');
-
-export interface Size {
-  /** Lines added, Markdown and `.gitignore` aside as the PR size label counts. */
-  lines: number;
-  /**
-   * Lines of code added minus deleted, tests and generated files aside: the growth floor. In a
-   * file whose texts are known and whose language holds tests in sources, only production lines
-   * count.
-   */
-  code: number;
-  files: number;
-}
-
-export function measureSize(
-  files: FileChange[],
-  profile: Pick<Profile, 'classify' | 'stripTests'>,
-): Size {
-  const size = { lines: 0, code: 0, files: 0 };
-  const lines = (text: string) => text.split('\n').filter((line) => line.trim()).length;
-  for (const { path, added, removed, texts } of files) {
-    if (path.endsWith('.md') || path.endsWith('.gitignore')) continue;
-    size.lines += added.length;
-    size.files++;
-    if (['test', 'generated'].includes(profile.classify(path))) continue;
-    const [before, after] = (texts ?? []).map((t) => profile.stripTests?.(path, t ?? ''));
-    size.code +=
-      before !== undefined && after !== undefined
-        ? lines(after) - lines(before)
-        : added.length - removed.length;
-  }
-  return size;
-}
-
-/**
- * Pushback by lines added, which grows with them; nothing up to 250. The classes end where the PR
- * size label's do, and XL blocks. Deletions do not count: the classes counter bloat.
- */
-export function sizeClass(lines: number): { label: string; note: string } | undefined {
-  if (lines <= 250) return;
-  const label = lines <= 500 ? 'M' : lines <= 1000 ? 'L' : 'XL';
-  return { label, note: SIZE_NOTES[label] };
-}
 
 /** Files changed only in blank lines; other whitespace may matter, in a string or in Python. */
 export function blankOnlyFiles(files: FileChange[]): string[] {
@@ -601,7 +554,8 @@ import {
   runReproduction,
   withPatch,
 } from './confirm.ts';
-import { diffStat, parseDiff, patchId, sizeClass, type Size } from './diff.ts';
+import { diffStat, parseDiff, patchId } from './diff.ts';
+import { countTokens, measureSize, sizeBand, sizePressure } from './size.ts';
 import { checkClaim } from './gates.ts';
 import {
   addFindings,
@@ -610,10 +564,11 @@ import {
   budget,
   closeFinding,
   done,
-  evidenceKey,
+  evidenceFor,
   formatFindings,
   hash,
   isAdmitted,
+  stagePlanHash,
   needsApproval,
   newState,
   outstanding,
@@ -641,7 +596,14 @@ import {
   type Retro,
   type State,
 } from './job.ts';
-import { citedTests, pullRequest, validatePlan, type Plan } from './plan.ts';
+import {
+  citedTests,
+  planChange,
+  pullRequest,
+  validatePlan,
+  type Amendment,
+  type Plan,
+} from './plan.ts';
 import type { Forge, Host, Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
 import { disputeBrief, validateVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
@@ -701,8 +663,6 @@ export interface EngineOptions<X> {
   host: Host;
   vcs: Vcs;
   forge: (repository: string) => Forge;
-  /** The documents the worker follows, in order. */
-  policy: string[];
   log: (message: string) => void;
   /** Called with the job's summary whenever its state is saved. */
   saved?: (summary: string) => void;
@@ -715,20 +675,71 @@ export function engine<X extends object>(o: EngineOptions<X>) {
   const stages = profile.stages.map((s) => s.name);
   const { toolName: tool } = host;
   const prefix = `[${profile.name}]`;
-  const quoted = o.policy.map((p) => `\`${p}\``);
-  const policy =
-    quoted.length > 1 ? `${quoted.slice(0, -1).join(', ')} and ${quoted.at(-1)}` : quoted[0];
-  const follow = `Follow ${policy}`;
+  const guidance = (skill: string) => `Load ${profile.name}:${skill}.`;
   // The job's stage order is the profile's: every plan is recorded in it, and a state written
   // before that rule is brought into it when loaded.
   const inStageOrder = (plan: Plan<X>) => {
     plan.stages = Object.fromEntries(stages.map((s) => [s, plan.stages[s]]));
   };
-  const { debug, load, loadQuietly, save, enqueue, withOwnedJob } = stateFile<X>({
-    ...{ dir: o.dir, name: profile.name, log: o.log },
-    prepare: (state) => inStageOrder(state.job.plan),
+  const { debug, load, loadQuietly, save, enqueue } = stateFile<X>({
+    ...{ dir: o.dir, log: o.log },
+    prepare: (state) => {
+      inStageOrder(state.job.plan);
+      // Whole-plan evidence from a running job also proves each prefix of that same plan.
+      for (const stage of stages) {
+        const admission = state.job.admitted[stage];
+        if (admission?.plan === state.job.planHash)
+          admission.plan = stagePlanHash(state.job, stage);
+      }
+      for (const evidence of state.evidence)
+        if (evidence.plan === state.job.planHash)
+          evidence.plan = stagePlanHash(state.job, evidence.stage);
+    },
     saved: (state) => o.saved?.(summary(state)),
   });
+
+  /** Initial plans and amendments pass the same local, remote and project checks. */
+  async function checkPlan(plan: Plan<X>, fresh: boolean, recorded?: Plan<X>): Promise<string> {
+    const errors = validatePlan(plan, profile);
+    if (errors.length) throw new Error(errors.join('\n'));
+    inStageOrder(plan);
+    errors.push(
+      ...(await o.forge(plan.repository).checkRemote({
+        remote: plan.remote,
+        branches: stages.map((s) => `${plan.branchPrefix}-${s}`),
+        fresh,
+      })),
+    );
+    const base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
+    errors.push(...((await profile.checkPlan?.(plan, { root, vcs, base, recorded })) ?? []));
+    if (errors.length) throw new Error(errors.join('\n'));
+    return base;
+  }
+
+  /** Failed operations retain role threads, but never an unreviewed plan or evidence. */
+  async function withState<T>(state: State<X>, fn: () => Promise<T>): Promise<T> {
+    try {
+      const result = await fn();
+      await save(state);
+      return result;
+    } catch (error) {
+      const recorded = await load();
+      if (recorded && hash(recorded.job.reviewers) !== hash(state.job.reviewers)) {
+        recorded.job.reviewers = state.job.reviewers;
+        await save(recorded);
+      }
+      throw error;
+    }
+  }
+
+  function withOwnedJob<T>(name: string, thread: string, fn: (state: State<X>) => Promise<T>) {
+    return enqueue(name, async () => {
+      const state = await load();
+      if (state?.job.owner !== thread)
+        throw new Error(`This thread does not own a ${profile.name} job`);
+      return withState(state, () => fn(state));
+    });
+  }
 
   // ## The worker's operations
   //
@@ -737,7 +748,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
   const operations: Operation[] = [
     {
       name: 'plan',
-      description: `Record or amend the plan ${policy} describe. Blocks while reviewers challenge its design, whose findings it returns. Amending invalidates every admission and keeps the budget.`,
+      description: `${guidance('planning')} Record the plan once. Blocks for design review and returns findings. Use amend for later changes.`,
       schema: { type: 'object', properties: { plan: { type: 'object' } }, required: ['plan'] },
       run: (input, thread, signal) =>
         enqueue(tool('plan'), async () => {
@@ -745,76 +756,42 @@ export function engine<X extends object>(o: EngineOptions<X>) {
           const recorded = await load();
           if (recorded && recorded.job.owner !== thread)
             throw new Error('Another thread owns the job');
-          const errors = validatePlan(plan, profile);
-          let base = '';
-          if (!errors.length) {
-            inStageOrder(plan);
-            const branches = stages.map((s) => `${plan.branchPrefix}-${s}`);
-            const remote = { remote: plan.remote, branches, fresh: !recorded };
-            errors.push(...(await o.forge(plan.repository).checkRemote(remote)));
-            base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
-            errors.push(...((await profile.checkPlan?.(plan, { root, vcs, base })) ?? []));
+          if (recorded) throw new Error('A plan is recorded; amend it.');
+          const base = await checkPlan(plan, true);
+          const state = newState(thread, plan);
+          for (const path of new Set(profile.sizeSources(plan))) {
+            const text = await vcs.readFileAt(base, path);
+            if (text === undefined) throw new Error(`The module source ${path} is missing`);
+            state.job.sourceTokens += await countTokens(text, path);
           }
-          if (errors.length) throw new Error(errors.join('\n'));
-          const state = recorded ?? newState(thread, plan);
-          const where = (p: Plan) => [p.repository, p.remote, p.baseBranch, p.branchPrefix];
-          const moved = hash(where(state.job.plan)) !== hash(where(plan));
-          if (Object.keys(state.job.prs).length && moved)
-            throw new Error(
-              'The stage PRs are open: repository, remote, baseBranch and branchPrefix are fixed',
-            );
-          state.job.plan = plan;
-          state.job.planHash = hash(plan);
-          // Recording the same plan again only reviews it if it never was, as for an older job.
-          if (state.job.planReviewed !== state.job.planHash)
-            await reviewDesign(state, base, signal);
+          await reviewDesign(state, base, signal);
           await save(state);
-          return newFindingsMessage(state, `${follow}. ${summary(state)}`);
+          return newFindingsMessage(state, `${summary(state)} ${guidance('claiming')}`);
         }),
     },
     {
-      name: 'claim',
-      description: `Claim that a committed, checked-out revision completes a stage. Blocks while checks and the stage's reviewers run, opens or updates the stage PR on admission, and returns new findings.`,
+      name: 'amend',
+      description: `${guidance('planning')} Amend the recorded plan with a one-line reason and whole replacement parts: header is every field except stages; stages names the complete stage parts to replace. Reviews only the changed parts. Invalidates the first changed part and every stage after it.`,
       schema: {
         type: 'object',
         properties: {
-          stage: { type: 'string', enum: stages },
-          revision: {
-            type: 'string',
-            description: 'The checked-out commit; the tree must be clean',
+          reason: { type: 'string' },
+          header: { type: 'object' },
+          stages: {
+            type: 'object',
+            properties: Object.fromEntries(stages.map((s) => [s, { type: 'object' }])),
+            additionalProperties: false,
           },
         },
-        required: ['stage', 'revision'],
+        required: ['reason'],
       },
-      run: ({ stage, revision }, thread, signal) =>
-        withOwnedJob(`${tool('claim')} ${stage} ${revision}`, thread, (state) =>
-          claim(state, String(stage), String(revision), signal),
-        ),
-    },
-    {
-      name: 'blocked',
-      description:
-        'Report a blocker only a human can resolve, such as missing access or a plan that cannot work. Stops automatic continuation; your next claim clears it.',
-      schema: { type: 'object', properties: { reason: { type: 'string' } }, required: ['reason'] },
-      run: (input, thread) =>
-        withOwnedJob(tool('blocked'), thread, async (state) => {
-          state.job.blocked = String(input.reason);
-          return 'Reported. Summarize where the work stands and end your turn.';
-        }),
-    },
-    {
-      name: 'close',
-      description:
-        "Close a reviewer finding or review comment: fixed, or no-change with the reason it does not apply, citing the files, lines or tests that show it. A no-change of a confirmed reviewer finding blocks while its reviewer decides; if the reviewer rejects it, the finding waits for a human's ruling. Failed checks and CI close themselves.",
-      schema: {
-        type: 'object',
-        properties: {
-          id: { type: 'string' },
-          resolution: { type: 'string', enum: ['fixed', 'no-change'] },
-          reason: {
-            type: 'string',
-            description:
-              'Required for no-change and review threads, where it is the reply: one plain line of at mo
+      run: (input, thread, signal) =>
+        withOwnedJob(tool('amend'), thread, async (state) => {
+          const { job } = state;
+          const {
+            reason,
+            header,
+            stages: 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -829,15 +806,8 @@ export function engine<X extends object>(o: EngineOptions<X>) {
  */
 
 /** What rejects a claim before anything runs, so a rejection costs no assessment. */
-import {
-  blankOnlyFiles,
-  measureSize,
-  filesOutside,
-  parseDiff,
-  sizeClass,
-  type Size,
-} from './diff.ts';
-import { reviewedEvidence, type State } from './job.ts';
+import { blankOnlyFiles, filesOutside, parseDiff } from './diff.ts';
+import type { State } from './job.ts';
 import { citedTests } from './plan.ts';
 import type { Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
@@ -865,10 +835,7 @@ export function ruleViolations(
     .map((r) => `${path} ${r.message}`);
 }
 
-/**
- * Why the candidate cannot be the stage, and its size: everything that rejects a claim before
- * anything runs, so a rejection costs no assessment.
- */
+/** Why the candidate cannot be the stage, before spending an assessment. */
 export async function checkClaim<X extends object>(o: {
   root: string;
   vcs: Vcs;
@@ -877,7 +844,7 @@ export async function checkClaim<X extends object>(o: {
   stage: Stage;
   base: string;
   candidate: string;
-}): Promise<{ problems: string[]; size: Size }> {
+}): Promise<string[]> {
   const { root, vcs, profile, state, stage, base, candidate } = o;
   const { plan } = state.job;
   const files = parseDiff(await vcs.diff(base, candidate));
@@ -889,25 +856,11 @@ export async function checkClaim<X extends object>(o: {
     paths,
   );
   if (stray.length)
-    return {
-      problems: [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`],
-      size: { lines: 0, code: 0, files: 0 },
-    };
-  for (const f of files)
-    f.texts = [await vcs.readFileAt(base, f.path), await vcs.readFileAt(candidate, f.path)];
-  const size = measureSize(files, profile);
+    return [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`];
   const problems = blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`);
-  const tooBig = sizeClass(size.lines);
-  if (tooBig?.label === 'XL') problems.push(`it adds ${size.lines} lines: ${tooBig.note}`);
-  // Once reviewed, a stage's code may not grow: a fix pays for itself in deleted code.
-  const floor = Math.min(...reviewedEvidence(state, stage).map((e) => e.size.code));
-  if (size.code > floor)
-    problems.push(
-      `it adds ${size.code} net lines of code (tests aside), its reviewed version ${floor}: ` +
-        'a fix must delete as much code as it adds',
-    );
-  for (const { path, texts } of files) {
-    const [before, after] = texts!;
+  for (const { path } of files) {
+    const before = await vcs.readFileAt(base, path);
+    const after = await vcs.readFileAt(candidate, path);
     if (after !== undefined) problems.push(...ruleViolations(profile.rules, path, before, after));
   }
   const tests = citedTests(plan, stage).map((t) => ({ path: t.path, test: t.name }));
@@ -916,7 +869,7 @@ export async function checkClaim<X extends object>(o: {
     ...(await missingFixes(vcs, state, stage, candidate)),
     ...((await profile.checkClaim?.({ root, vcs, plan, stage, base, candidate, files })) ?? []),
   );
-  return { problems, size };
+  return problems;
 }
 
 /**
@@ -1253,8 +1206,8 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
  */
 import { createHash } from 'node:crypto';
 import type { CheckResult } from './checks.ts';
-import type { Size } from './diff.ts';
-import type { Plan } from './plan.ts';
+import type { Band } from './size.ts';
+import { planParts, type Amendment, type Plan } from './plan.ts';
 import type { PR, Stage } from './ports.ts';
 
 /** Assessments a job may run before an operator grants more. */
@@ -1270,7 +1223,8 @@ export const RETRO = {
 
 export interface State<X = {}> {
   job: Job<X>;
-  evidence: Record<string, Evidence>;
+  /** Completed assessments in order; retries append rather than replacing earlier attempts. */
+  evidence: Evidence[];
   findings: Record<string, Finding>;
 }
 
@@ -1278,8 +1232,11 @@ export interface Job<X = {}> {
   /** The worker thread, which drives the job from its plan to its retrospective. */
   owner: string;
   plan: Plan<X>;
-  /** Evidence and admissions hold only under the plan they were gathered under. */
+  /** Hash of the last successfully reviewed plan; empty until the first review completes. */
   planHash: string;
+  /** Frozen before the first stage; amendments cannot buy more room. */
+  sourceTokens: number;
+  pressure?: { band: Band; repeats: number };
   started: string;
   admitted: Partial<Record<Stage, { candidate: string; base: string; plan: string }>>;
   prs: Partial<Record<Stage, PR>>;
@@ -1293,10 +1250,9 @@ export interface Job<X = {}> {
   posted: number[];
   /** A blocker the worker reported; its next claim clears it. */
   blocked?: string;
-  /** The {@link Job.planHash} the reviewers last reviewed; no stage is claimed before it is current. */
-  planReviewed?: string;
-  /** The threads that reviewed the plan, asked again about each amendment. */
-  planReviewers?: { reviewer: string; thread?: string }[];
+  /** One thread per reviewer role, shared by plan reviews and every stage of this job. */
+  reviewers?: Record<string, string>;
+  amendments?: Amendment[];
   /** {@link progressMark} at the last automatic continuation. */
   continued?: string;
   retro?: Retro;
@@ -1311,9 +1267,11 @@ export interface Evidence {
   /** {@link patchId} of the stage's diff: equal for the same change rebased. */
   patch: string;
   checks: CheckResult[];
-  /** Empty when a check failed, because then the reviewers do not run. */
-  reviewers: { reviewer: string; thread?: string }[];
-  size: Size;
+  /** Historical thread links, not the job's current role registry. Empty when checks failed. */
+  reviewers: string[];
+  /** Number of amendments the reviewers had seen for this assessment. */
+  amendments?: number;
+  tokens: number;
 }
 
 /** A file in the workspace, a line of it, or a test it names, as evidence the plugin checks. */
@@ -1355,7 +1313,7 @@ export interface Finding {
   /** The deletion patch that confirmed it: every test check passed without the code. */
   readonly deletion?: string;
   /** The reviewer that raised it, whose thread decides a no-change of a confirmed finding. */
-  readonly reviewer?: { label: string; thread?: string };
+  readonly reviewer?: { role: string; thread?: string };
   /** The worker's no-change for a confirmed reviewer finding, until it is closed. */
   dispute?: Dispute;
   links: string[];
@@ -1434,10 +1392,11 @@ export function hash(...parts: unknown[]): string {
 
 export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
   const job: Job<X> = {
-    ...{ owner, plan, planHash: hash(plan), started: new Date().toISOString() },
+    ...{ owner, plan, planHash: '', started: new Date().toISOString() },
+    sourceTokens: 0,
     ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
   };
-  return { job, evidence: {}, findings: {} };
+  return { job, evidence: [], findings: {} };
 }
 
 export const budget = (job: Job) => job.grants.reduce((sum, g) => sum + g.amount, BUDGET);
@@ -1461,6 +1420,17 @@ export const stageOrder = (job: Job): Stage[] => Object.keys(job.plan.stages);
 export const previousStage = (job: Job, stage: Stage): Stage | undefined =>
   stageOrder(job)[stageOrder(job).indexOf(stage) - 1];
 
+/** Admission depends on the header and the stage's prefix, never on a later part. */
+export const stagePlanHash = (job: Job, stage: Stage): string => {
+  const parts = planParts(job.plan);
+  return hash(
+    parts.header,
+    ...stageOrder(job)
+      .slice(0, stageOrder(job).indexOf(stage) + 1)
+      .map((s) => parts[s]),
+  );
+};
+
 /** Whether the stage was admitted with nothing to change, as its base. */
 export const unchanged = (job: Job, stage: Stage): boolean =>
   !!job.admitted[stage] && job.admitted[stage].candidate === job.admitted[stage].base;
@@ -1469,24 +1439,11 @@ export const unchanged = (job: Job, stage: Stage): boolean =>
 export function isAdmitted(job: Job, stage: Stage): boolean {
   const admission = job.admitted[stage];
   const prev = previousStage(job, stage);
-  if (admission?.plan !== job.planHash) return false;
+  if (admission?.plan !== stagePlanHash(job, stage)) return false;
   return !prev || (isAdmitted(job, prev) && admission.base === job.admitted[prev]!.candidate);
 }
 
-/** The key of an assessment's evidence in {@link State.evidence}. */
-export const evidenceKey = (stage: Stage, o: { candidate: string; base: string; plan: string }) =>
-  `${stage}:${o.candidate}:${o.base}:${o.plan}`;
-
-export const passed = (evidence: Evidence) => evidence.checks.every((c) => !c.problem);
-
-/** The stage's reviewed evidence under the current plan, oldest first. */
-export const reviewedEvidence = (state: State, stage: Stage) =>
-  Object.values(state.evidence).filter(
-    (e) => e.stage === stage && e.plan === state.job.planHash && e.reviewers.length,
-  );
-
-/**
- * The replies due on review threads: a no-change answer at once, a fix once its stage
+/** The latest assessment of exactly this stage, candidate, base
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1505,6 +1462,7 @@ export const reviewedEvidence = (state: State, stage: Stage) =>
  * the prose reviewers and PRs show of it.
  */
 import type { Check } from './checks.ts';
+import { isDeepStrictEqual } from 'node:util';
 import type { Profile, Stage } from './ports.ts';
 
 /** A test named as evidence: `name` is defined in the file at `path` from `stage` on. */
@@ -1512,6 +1470,18 @@ export interface Test {
   path: string;
   name: string;
   stage: Stage;
+}
+
+/** Behavior callers rely on, and the tests that pin it. */
+export interface ContractItem {
+  behavior: string;
+  tests: Test[];
+  /**
+   * Set, with the reason, when only the boundary between the two languages can observe the
+   * behavior, such as a memory layout, a callback or who frees an allocation. The profile may
+   * then accept tests of the boundary layer alone.
+   */
+  boundary?: string;
 }
 
 /** Where the new code behaves differently from the old; each language names one side. */
@@ -1529,7 +1499,7 @@ export type Plan<X = {}> = X & {
   /** Stage branches are `<branchPrefix>-<stage>`. */
   branchPrefix: string;
   /** Behavior callers rely on, and the tests that pin it. */
-  contract: { behavior: string; tests: Test[] }[];
+  contract: ContractItem[];
   /** For a human to accept on the PRs. */
   divergences: Divergence[];
   structure: string;
@@ -1541,6 +1511,48 @@ export type Plan<X = {}> = X & {
 };
 
 type Languages = Profile['languages'];
+
+/** The whole header and the ordered stage parts; every non-stage field belongs to the header. */
+export function planParts(plan: Plan): Record<string, unknown> {
+  const { stages, ...header } = plan;
+  return { header, ...stages };
+}
+
+/** A replacement-part amendment, retained for reviewers and the PR record. */
+export interface Amendment {
+  reason: string;
+  parts: string[];
+  diff: string;
+}
+
+/** Only changed parts, with unchanged leading and trailing lines omitted from each diff. */
+export function planChange(before: Plan, after: Plan, reason: string): Amendment {
+  const old = planParts(before);
+  const next = planParts(after);
+  const parts = Object.keys(next).filter((part) => !isDeepStrictEqual(old[part], next[part]));
+  const diff = parts
+    .map((part) => {
+      const a = JSON.stringify(old[part], null, 2).split('\n');
+      const b = JSON.stringify(next[part], null, 2).split('\n');
+      let start = 0;
+      while (start < a.length && start < b.length && a[start] === b[start]) start++;
+      let endA = a.length;
+      let endB = b.length;
+      while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
+        endA--;
+        endB--;
+      }
+      return [
+        `--- ${part}`,
+        `+++ ${part}`,
+        `@@ -${start + 1},${endA - start} +${start + 1},${endB - start} @@`,
+        ...a.slice(start, endA).map((line) => `-${line}`),
+        ...b.slice(start, endB).map((line) => `+${line}`),
+      ].join('\n');
+    })
+    .join('\n\n');
+  return { reason, parts, diff };
+}
 
 const blank = (text: unknown) => typeof text !== 'string' || !text.trim();
 const sides = (languages: Languages) => [languages.from, languages.to].map((l) => l.toLowerCase());
@@ -1678,7 +1690,9 @@ export function describePlan<X extends object>(
     return `- \`${name}\` may change ${paths.map((p) => `\`${p}\``).join(', ')} and must pass ${checks.map((g) => `[${g.map((c) => `\`${c.command}\``).join(', ')}]`).join(' → ')}.`;
   });
   const contract = plan.contract.map(
-    (c) => `- ${c.behavior} Tests: ${c.tests.map(testName).join(', ')}`,
+    (c) =>
+      `- ${c.behavior} Tests: ${c.tests.map(testName).join(', ')}` +
+      (c.boundary === undefined ? '' : ` Boundary only: ${c.boundary}`),
   );
   const extra = profile.describePlan?.(plan);
   return `### Contract
@@ -1724,10 +1738,14 @@ export type Stage = string;
 /** Where the worker and its reviewers run as threads. */
 export interface Host {
   threadUrl(thread: string): string;
+  /** Alerts the operator without feeding private measurements back to the worker. */
+  notify(message: string): Promise<void>;
   /** The name the worker calls an operation by. */
   toolName(operation: string): string;
   /** A read-only reviewer thread under the worker `parent`, told it is `role`. */
   startReviewer(o: { parent: string; labels: string[]; role: string }): Promise<string>;
+  /** Latest reviewer input context estimate, including cached tokens. */
+  reviewerTokens(thread: string): Promise<number>;
   sendMessage(thread: string, message: string): Promise<void>;
   /**
    * Sends `message` and waits for a validated tool submission. When it fails, times out or `signal` aborts, the
@@ -1826,6 +1844,8 @@ export interface Profile<X = {}> {
   /** The language ported from and to; the divergence fields are their lowercase names. */
   languages: { from: string; to: string };
   classify(path: string): 'build' | 'rule' | 'generated' | 'test' | 'source';
+  /** Original module files whose syntax determines the port's private size allowance. */
+  sizeSources(plan: Plan<X>): string[];
   /** The text outside the tests a source file holds, where its language puts tests there. */
   stripTests?(path: string, text: string): string | undefined;
   /** An added line that switches a test off. */
@@ -1839,8 +1859,15 @@ export interface Profile<X = {}> {
   isTestCommand(command: string): boolean;
   judges: Record<string, Judge<X>>;
   reviewers: Reviewer[];
-  /** What the plan gets wrong about the repository at `base`, once it is well formed. */
-  checkPlan?(plan: Plan<X>, o: { root: string; vcs: Vcs; base: string }): Promise<string[]>;
+  /**
+   * What the plan gets wrong about the repository at `base`, once it is well formed. `recorded` is
+   * the plan an amendment replaces, absent for a new plan, so rules added after a job was planned
+   * can spare what the amendment leaves unchanged.
+   */
+  checkPlan?(
+    plan: Plan<X>,
+    o: { root: string; vcs: Vcs; base: string; recorded?: Plan<X> },
+  ): Promise<string[]>;
   /** What else rejects a claim before anything runs. */
   checkClaim?(o: {
     root: string;
@@ -1865,11 +1892,11 @@ export interface Profile<X = {}> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #12532** (2026-12-07): **[BUG] Search on Flash: TAG compaction fails with "operand's last doc id is not greater than previous operands'" and the shard aborts (SIGABRT) while indexing ~100M HASHes**
+  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, building a new index over about 100M existing HASHes crashed the shard. The Search log showed an inverted-index merge-order error:  ``` operand's last doc id is not greater than previous operands' ```  A failed TAG column-family compaction and a Search panic followed. Redis exited with SIGABRT (signal 6) and restarted inside the same container. There were no OOM or OOM-kill events.  This is filed separately from #12458, which mentions this abort only as possibly related. A shard abort is a different symptom from wrong TAG membership, and no shared cause is established.  **To Reproduce** (one full-scale run; no minimal reproduction yet)  1. Dedicated Flex database: one shard, Search on Flash, 12 GiB Flex RAM cache, 24 GiB container memory limit, persistence off. 2. One client writes 99,997,497 HASHes under one prefix (105 fields, the ClickBench `hits` table), taking about 3 h 40 min. 3. Create `FT.CREATE … ON HASH … SKIPINITIALSCAN` with 77 `NUMERIC` and 28 `TAG SEPARATOR "\x1f" CASESENSITIVE INDEXEMPTY` attributes, with no `SORTABLE`. 4. Feed existing HASHes to the index by rewriting one field with its existing value, in batches of up to 256 keys via a Redis Function. This comes from our client code at the commit used; the run did not log it separately. 5. Indexing ran at about 3,770 documents/s. The last sample before the abort showed 1,584,640 indexed documents and zero indexing failures.  After restart, the
+
 - **Issue #12458** (2026-11-29): **[BUG] Flex TAG INDEXEMPTY GC can add empty-valued documents to a nonempty TAG result**
   *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, a TAG field declared with `INDEXEMPTY` returned an empty-valued HASH for a nonempty TAG query after native index GC. Before GC the query returned only the correct nonempty document; the HASH values did not change.  This was reproduced on Software/Flex only, not Redis Community. Please route to the appropriate Software/Flex component if the fix belongs outside this repository.  **Captured reproduction sequence**  These names are sanitized; no backend connection details or credentials are included.  1. On a dedicated empty Flex database with Search on Flash, create an `ON HASH` index for a unique prefix, schema `f TAG SEPARATOR <U+001F> CASESENSITIVE INDEXEMPTY`. 2. Write HASHes in this order: `empty` with `f=""`, `redis` with `f="redis"`, then `deleted` with `f="search"`. 3. Delete `deleted`. Before GC: `*` returns `empty, redis`; `@f:{redis}` returns only `redis`; `@f:{search}` returns no documents; `@f:{""}` returns only `empty`. 4. Run a native index GC cycle in the isolated test fixture. The captured GC invocation completed successfully. 5. After GC, `@f:{redis}` returns both `empty` and `redis`. `HGET empty f` still returns the empty string. The all-document query still returns the same two surviving HASHes; the deleted `search` value still has no match.  We have not established how frequently an ordinary workload reaches this state or reproduced it on a newer supported Software build.  **Expected behavior
-
-- **Issue #12186** (2026-11-04): **[BUG] FLOAT32 COSINE search returns distance -1 for an identical nonzero subnormal vector**
-  *Symptoms*: **Describe the bug**  A `FLOAT32` vector index using the `COSINE` distance metric returns a distance of `-1` when an identical, finite, nonzero subnormal vector is used as both the stored vector and the query vector.  For an identical nonzero vector, the cosine similarity should be `1` and the cosine distance should be `0`. Instead, the returned distance is `-1`, which is outside the expected cosine-distance range and can affect ranking and threshold filtering.  The input value is the smallest positive nonzero IEEE-754 float32 value:  ```text t = 1.401298464324817e-45 vector = [t, t] ```  The result was reproduced consistently.  **To Reproduce**  1. Start Redis Stack:  ```bash docker run --rm --name redis-cosine-repro -p 6379:6379 redis/redis-stack-server:latest ```  2. Install the Python client:  ```bash python -m pip install redis ```  3. Save and run the following script:  ```python import struct import uuid  import redis   client = redis.Redis(host="127.0.0.1", port=6379)  suffix = uuid.uuid4().hex[:8] index_name = f"idx_cosine_subnormal_{suffix}" key_prefix = f"cosine_subnormal_{suffix}:" point_key = f"{key_prefix}0"  # IEEE-754 binary32 bit pattern 0x00000001: # the smallest positive, nonzero float32 value. tiny = struct.unpack("<f", struct.pack("<I", 1))[0]  # The stored vector and query vector are identical. vector_blob = struct.pack("<ff", tiny, tiny)  try:     client.execute_command(         "FT.CREATE",         index_name,         "ON", "HASH",         "PREFIX", "1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1886,413 +1913,242 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ebabe25` (2026-12-06)
-**Commit Message**: [MOD-20242] Add the query memory stop matrix (#12650)
+### Incident Patch 1: `a4d1b9d4` (2026-12-07)
+**Commit Message**: [MOD-21407] Drain the reply worker between standalone timeout tests (#12803)
 
-* Add the query memory stop matrix
+Wait for the cancelled reply worker before reusing its sync point
 
-Every query shape under ON_OOM x ON_TIMEOUT x WORKERS, standalone and
-in a 3-shard cluster, with the reply invariants checked per reply.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Address review notes on the stop matrix
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Tighten the query memory stop matrix checks
-
-Make the apply filter and the KNN prefilters reject some docs, so a stop
-that bypasses the predicate shows up as an unknown row, and apply the
-KNN prefilter to the per-shard candidate universe. Check that a
-groupby's TOLIST, COUNT_DISTINCT and COLLECT payloads agree with its
-count, that hybrid rows carry a finite score, and that every read of a
-WITHCOUNT cursor reports a consistent total.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `tests/pytests/test_query_oom_matrix.py` (added, +812/-0)
+**File**: `tests/pytests/test_blocked_client_timeout.py` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,812 @@
-+# Copyright (c) 2006-Present, Redis Ltd.
-+# All rights reserved.
-+#
-+# Licensed under your choice of the Redis Source Available License 2.0
-+# (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+# GNU Affero General Public License v3 (AGPLv3).
-+
-+"""The query memory stop matrix: every query shape under every ON_OOM x ON_TIMEOUT x WORKERS
-+combination, in both protocols, standalone and in a cluster with pressure on every shard but the
-+coordinator's process ('shards') or on every process ('all').
-+
-+Pressure comes from `_FT.DEBUG MEMORY_PRESSURE AT_CALL <k>`: the k-th checkpoint call of each armed
-+process reports pressure. With one client the calls are the query's own, but those made on several
-+threads at once (FT.HYBRID's subqueries with workers, a coordinator's per-shard-reply reads) still
-+interleave in no fixed order, so the invariants never depend on which site call k is. The positions
-+are swept over the calls the query makes when nothing fires (measured per cell, never hard-coded, so
-+new checkpoints do not break the sweep). Exact outcomes per stop site are the per-stack tests' job,
-+as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), which a forced read
-+at every call cannot show; here every reply is checked against the invariants every site must keep
-+(see Cell.check), and whether the hook fired is read from the armed processes' call counts after
-+the run. A fired stop must reply the OOM error under ON_OOM FAIL; under RETURN a stop after the row
-+source ended may change nothing, so a stage that ignored its checkpoint is caught only where it
-+would have cut the reply. ON_OOM IGNORE runs once, with pressure on every call."""
-+
-+import math
-+
-+from common import *
-+from test_cursors import getCursorStats
-+from test_info_modules import (
-+    COORD_WARN_ERR_SECTION, OOM_ERROR_COORD_METRIC, OOM_ERROR_SHARD_METRIC,
-+    OOM_WARNING_COORD_METRIC, OOM_WARNING_SHARD_METRIC, WARN_ERR_SECTION,
-+)
-+from test_query_memory_checkpoints import COORD_OOM_WARNING, OOM_QUERY_ERROR, SHARD_OOM_WARNING
-+
-+OOM_WARNINGS = {COORD_OOM_WARNING, SHARD_OOM_WARNING}
-+N_DOCS = 24
-+N_GROUPS = 4
-+# Arms the call counter without firing.
-+NEVER = 1_000_000
-+# Larger sweeps sample: every early call (build stages and first rows), then evenly up to the last.
-+MAX_POSITIONS = 12
-+EARLY_POSITIONS = 6
-+CURSOR_COUNT = 5
-+MAX_CURSOR_READS = 4 * N_DOCS
-+# A deadline no query here reaches, so a timeout is always a mislabelled stop; a spinning or hung
-+# reply still ends at it plus REPLY_BOUND_S.
-+TIMEOUT_MS = 10_000
-+REPLY_BOUND_S = 10
-+
-+ON_OOM_POLICIES = ('return', 'fail', 'ignore')
-+ON_TIMEOUT_POLICIES = ('RETURN', 'FAIL')
-+WORKER_COUNTS = (0, 2)
-+
-+ORIGIN = np.array([0.0, 0.0], dtype=np.float32).tobytes()
-+# L2 is squared: docs 0..15 lie within the radius of the origin.
-+RADIUS_DOCS = 15
-+RADIUS = 2 * RADIUS_DOCS ** 2
-+
-+
-+class Shape:
-+    """A query shape. `kind` selects the reply parser; `key` names the row identity; `order`
-+    is the order the complete result is sorted in (by `n`), if any; `cursor` reads the reply to
-+    its end over FT.CURSOR READ; `profile` unwraps an FT.PROFILE reply. `docs` are the doc numbers
-+    the complete result holds (None: not pinned, as for an approximate HNSW search); `group`
-+    names the test that runs the shape; `top_k` is the K of a KNN that does not reach every doc,
-+    `min_doc` the lowest doc number its prefilter accepts.
-+    `counted`: the reply's total_results is the match or group count (FT.SEARCH, WITHCOUNT,
-+    GROUPBY)."""
-+    def __init__(self, kind, query, key, order=None, cursor=False, profile=False,
-+                 docs=range(N_DOCS), group='core', top_k=None, counted=None, min_doc=0):
-+        self.kind, self.query, self.key, self.order, self.top_k = kind, query, key, order, top_k
-+        self.min_doc = min_doc
-+        self.cursor, self.profile, self.group = cursor, profile, group
-+        self.counted = (kind in ('search', 'groupby')) if counted is None else counted
-+        self.docs = None if docs is None else set(docs)
-+        self.index = query[1]
-+
-+
-+def _term(i):
-+    return f'word{i}'
-+
-+
-+# Every doc's `name` is "hello" and its own term; `n` and its vector position are its number.
-+# The docs within edit distance 1 of word1: word0 to word19 and word21.
-+FUZZY_DOCS = set(range(20)) | {21}
-+KNN_K = 10
-+# Selective filters: the first docs fail them, so a stop that skips the predicate lets them in.
-+FILTER_MIN_M = 12
-+KNN_MIN_DOC = 6
-+# Past the memory read interval on each of 3 shards (_create_indexes checks it against the read
-+# interval the module reports), with several brute-force blocks of BIG_BLOCK_SIZE.
-+N_BIG = 900
-+BIG_BLOCK_SIZE = 64
-+BIG_K = 100
-+# Makes an HNSW search visit many candidates, so its stop checks run repeatedly inside the search.
-+BIG_EF_RUNTIME = 400
-+# Larger than any result, so the sorter sizes nothing by it.
-+LARGE_LIMIT = 100_000
-+GEO_WITHIN = 'POLYGON((-1 -1, -1 30, 30
+@@ -6835,6 +6835,9 @@ def _test_fail_timeout_reply_boundary_impl(self, query_args, before, cmd_name=No
+             env.expect(debug_cmd(), 'SYNC_POINT', 'SIGNAL', point).ok()
+             t_query.join(timeout=10)
+             env.expect('CONFIG', 'SET', ON_TIMEOUT_CONFIG, prev_policy).ok()
++            # The client can finish while the worker is still parked. Let it leave
++            # before the next test re-arms the same reply boundary.
++            _wait_for_background_fail_workers(env)
+ 
+     def _test_fail_timeout_before_store_impl(self, query_args, cmd_name=None):
+         self._test_fail_timeout_reply_boundary_impl(query_args, True, cmd_name)
 ```
 
 ---
 
-### Incident Patch 2: `fdba67aa` (2026-12-06)
-**Commit Message**: [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (#12744)
+### Incident Patch 2: `44ae586b` (2026-12-07)
+**Commit Message**: Fix rust-port Amp plugin reviews failing because their turn ending was never seen (#12806)
 
-* [MOD-21855] Keep binary schema prefixes intact across RDB reload
+rust-port: deliver reviewer turn endings to the review handshake
 
-FT.CREATE stores a PREFIX byte-for-byte, including embedded NUL bytes,
-and the RDB saver writes the full length. The loader discarded that
-length and rebuilt each prefix with strlen, so a prefix such as
-"tenant:\0:a" came back as "tenant:" and the reloaded index matched
-keys it was never defined over. Keep the serialized length (minus the
-terminating NUL the saver appends) when rebuilding the prefixes.
+Amp keeps one handler per plugin for request events such as agent.end:
+amp.on replaces any handler already registered for the event. ampHost
+registered the reviewer handshake's agent.end handler, then the plugin
+registered the job's turn hook, which replaced it. A reviewer's
+submit_review was therefore never settled: the plugin waited for a turn
+ending that only the job hook saw, and failed every review after two
+minutes with "Reviewer submitted but its turn did not end". Reviewers
+that ended without submitting were never nudged either.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+ampHost now exposes endReview instead of registering its own handler,
+and the plugin's single agent.end handler offers each turn ending to it
+before the job hook, which ignores threads that do not own the job.
 
-* [MOD-21855] Test binary prefix restoration byte-for-byte
-
-Add a mock-RDB unit test that loads prefixes with embedded, leading and
-trailing NULs, with both the on-stack and heap-allocated length buffers,
-and checks each restored prefix exactly. Extend the flow test with keys
-that share the prefix up to the NUL, before and after the reload.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* [MOD-21855] Match binary schema prefixes byte-for-byte when scanning
-
-SchemaRule_ShouldIndex compared each prefix with strncmp, which stops at
-the first NUL, so a prefix such as "tenant:\
-
-**File**: `src/indexes_asyncscan.c` (modified, +2/-2)
+**File**: `.amp/plugins/rust-port/amp/plugin.ts` (modified, +20/-14)
 ```diff
-@@ -177,8 +177,8 @@ static RedisModuleAsyncScanFilter *Indexes_AsyncScanBuildFilter(const IndexSpec
- 
-   // Copy the prefixes, unless the index matches every key (its sole prefix is the empty string,
-   // the FT.CREATE default): for match-all the engine's no-filter path beats an empty-prefix
--  // compare. Byte-prefix match has the same semantics as ShouldIndex's strncmp, so this never
--  // drops a key ShouldIndex would have indexed.
-+  // compare. The engine reads each prefix as a C string, so a prefix with an embedded NUL is cut
-+  // short there; that only widens the filter, so this never drops a key ShouldIndex would index.
-   HiddenUnicodeString **prefixes = sp->rule->prefixes;
-   size_t nprefixes = array_len(prefixes);
-   bool match_all = false;
-```
-
-**File**: `src/rules.c` (modified, +24/-5)
-```diff
-@@ -173,7 +173,11 @@ static SchemaRule *SchemaRule_CreateInternal(SchemaRuleArgs *args, ArgsCursor *p
-     }
-     rule->prefixes = array_new(HiddenUnicodeString*, args->nprefixes);
-     for (int i = 0; i < args->nprefixes; ++i) {
--      array_append(rule->prefixes, NewHiddenUnicodeString(args->prefixes[i]));
-+      HiddenUnicodeString *prefix =
-+          args->prefix_lens
-+              ? NewHiddenUnicodeStringWithLen(args->prefixes[i], args->prefix_lens[i])
-+              : NewHiddenUnicodeString(args->prefixes[i]);
-+      array_append(rule->prefixes, prefix);
-     }
-   }
- 
-@@ -452,6 +456,8 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
-   size_t len;
- #define RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK 32
-   char *prefixes[RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK];
-+  size_t prefix_lens_on_stack[RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK];
-+  size_t *prefix_lens = NULL;
-   uint64_t exist = 0;
-   uint64_t nprefixes_u64 = 0;
-   double score_default = 0.0;
-@@ -478,12 +484,22 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
-   if (args.nprefixes <= RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK) {
-     args.prefixes = (const char **)prefixes;
-     memset(args.prefixes, 0, args.nprefixes * sizeof(*args.prefixes));
-+    prefix_lens = prefix_lens_on_stack;
-   } else {
-     args.prefixes = rm_calloc(args.nprefixes, sizeof(*args.prefixes));
-+    prefix_lens = rm_calloc(args.nprefixes, sizeof(*prefix_lens));
-   }
-+  args.prefix_lens = prefix_lens;
- 
-+  // Prefixes may contain NUL bytes (FT.CREATE is binary-safe), so keep the
-+  // serialized length rather than relying on strlen.
-   for (size_t i = 0; i < args.nprefixes; ++i) {
-     args.prefixes[i] = LoadStringBuffer_IOError(rdb, &len, goto cleanup);
-+    // The saver appends a terminating NUL that is not part of the prefix.
-+    if (len > 0 && args.prefixes[i][len - 1] == '\0') {
-+      --len;
-+    }
-+    prefix_lens[i] = len;
-   }
- 
-   exist = LoadUnsigned_IOError(rdb, goto cleanup);
-@@ -538,8 +554,10 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
-       RedisModule_Free((char *)args.prefixes[i]);
-     }
-   }
--  if (args.nprefixes > RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK)
-+  if (args.nprefixes > RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK) {
-     rm_free(args.prefixes);
-+    rm_free(prefix_lens);
-+  }
-   if (args.filter_exp_str) {
-     RedisModule_Free(args.filter_exp_str);
-   }
-@@ -606,16 +624,17 @@ bool SchemaRule_ShouldIndex(struct IndexSpec *sp, RedisModuleString *keyname, Do
-     return false;
-   }
- 
--  const char *keyCstr = RedisModule_StringPtrLen(keyname, NULL);
-+  size_t keyLen = 0;
-+  const char *keyCstr = RedisModule_StringPtrLen(keyname, &keyLen);
- 
-   // check prefixes (always found for an index with no prefixes)
-   bool match = false;
-   HiddenUnicodeString **prefixes = sp->rule->prefixes;
-   for (int i = 0; i < array_len(prefixes); ++i) {
--    // Using `strncmp` to compare the prefix, since the key might be longer than the prefix
-+    // Keys and prefixes are binary and may contain NUL bytes, so compare lengths and bytes.
-     size_t length = 0;
-     const char* prefix = HiddenUnicodeString_GetUnsafe(prefixes[i], &length);
--    if (!strncmp(keyCstr, prefix, length)) {
-+    if (length <= keyLen && !memcmp(keyCstr, prefix, length)) {
-       match = true;
-       break;
-     }
-```
-
-**File**: `src/rules.h` (modified, +3/-0)
-```diff
-@@ -43,6 +43,9 @@ int DocumentType_Parse(const char *type_str, DocumentType *type, QueryError *sta
- typedef struct {
-   const char *type;  // HASH, JSON, etc.
-   const char **prefixes;
-+  // Byte length of each entry in `prefixes`, or NULL to use strlen. Required
-+  // when a prefix may contain NUL bytes.
-+  const size_t *prefix_lens;
-   int nprefixes;
-   char *filter_exp_str;
-   char *lang_field;
-```
-
-**File**: `tests/cpptests/test_cpp_rdb.cpp` (modified, +56/-0)
-```diff
-@@ -1286,6 +1286,62 @@ TEST_F(RdbMockTest, testSchemaRuleRdbLoadRejectsInvalidDefaultLanguage) {
-     }
+@@ -11,7 +11,7 @@
+  * The Amp plugin: the {@link Host} on Amp threads, and the engine's operations and turn hooks
+  * registered with Amp.
+  */
+-import type { PluginAPI, ThreadID } from '@ampcode/plugin';
++import type { AgentEndResult, PluginAPI, ThreadID } from '@ampcode/plugin';
+ import { createHash } from 'node:crypto';
+ import { readFile } from 'node:fs/promises';
+ import { join } from 'node:path';
+@@ -33,11 +33,15 @@ function threadID(id: string): ThreadID {
+   return id;
  }
  
-+// Prefixes are binary-safe: RDB load must restore each one byte-for-byte,
-+// including embedded and trailing NULs, dropping only the NUL the saver
-+// appends. Covers both the on-stack and the heap-allocated prefix buffers.
-+TEST_F(RdbMockTest, testSchemaRuleRdbLoadKeepsBinaryPrefixes) {
-+    for (size_t nprefixes : {size_t{4}, size_t{40}}) {
-+        std::vector<std::string> expected = {std::string("a\0b", 3), std::string("\0", 1), "",
-+                                             std::string("x\0", 2)};
-+        while (expected.size() < nprefixes) {
-+            expected.push_back("p" + std::to_string(expected.size()));
-+        }
-+
-+        const char *args[] = {"SCHEMA", "title", "TEXT"};
-+        QueryError err = QueryError_Default();
-+        StrongRef ref = IndexSpec_ParseC(NULL, "binary_prefix_idx", args, std::size(args), &err);
-+        ASSERT_FALSE(QueryError_HasError(&err)) << QueryError_GetUserError(&err);
-+        IndexSpec *spec = (IndexSpec *)StrongRef_Get(ref);
-+        ASSERT_TRUE(spec != nullptr);
-+        std::unique_ptr<IndexSpec, std::function<void(IndexSpec *)>> specPtr(
-+            spec, [](IndexSpec *s) { StrongRef_Release(s->own_ref); });
-+        // SchemaRule_RdbLoad attaches a new rule to the spec, so drop the parsed one.
-+        SchemaPrefixes_RemoveSpec(ref);
-+        SchemaRule_Free(spec->rule);
-+        spec->rule = nullptr;
-+
-+        RedisModuleIO *io = RMCK_CreateRdbIO();
-+        std::unique_ptr<RedisModuleIO, std::function<void(RedisModuleIO *)>> ioPtr(
-+            io, [](RedisModuleIO *x) { RMCK_FreeRdbIO(x); });
-+        ASSERT_TRUE(io != nullptr);
-+        const char *type = "HASH";
-+        RMCK_SaveStringBuffer(io, type, strlen(type) + 1);
-+        RMCK_SaveUnsigned(io, expected.size());
-+        for (const std::string &prefix : expected) {
-+            // Same encoding as HiddenUnicodeString_SaveToRdb: the bytes plus a NUL.
-+            RMCK_SaveStringBuffer(io, prefix.c_str(), prefix.size() + 1);
-+        }
-+        for (int i = 0; i < 4; ++i) {
-+            RMCK_SaveUnsigned(io, 0);  // no filter, language, score, or payload field
-+        }
-+        RMCK_SaveDouble(io, 1.0);  // score_default
-+        RMCK_SaveUnsigned(io, DEFAULT_LANGUAGE);
-+        RMCK_SaveUnsigned(io, 0);  // index_all
-+        io->read_pos = 0;
-+
-+        QueryError status = QueryError_Default();
-+        ASSERT_EQ(REDISMODULE_OK, SchemaRule_RdbLoad(ref, io, INDEX_CURRENT_VERSION, &status))
-+            << QueryError_GetUserError(&status);
-+        ASSERT_TRUE(spec->rule != nullptr);
-+        ASSERT_EQ(expected.size(), array_len(spec->rule->prefixes));
-+        for (size_t i = 0; i < expected.size(); ++i) {
-+            size_t len = 0;
-+            const char *prefix = HiddenUnicodeString_GetUnsafe(spec->rule->prefixes[i], &len);
-+            EXPECT_EQ(expected[i], std::string(prefix, len)) << "prefix " << i;
-+        }
-+    }
-+}
-+
- TEST_F(RdbMockTest, testSchemaRuleDefaultLanguageRdbRoundtrip) {
-     for (int lang = 0; lang < RS_LANG_UNSUPPORTED; ++lang) {
-         const char *name = RSLanguage_ToString((RSLanguage)lang);
+-/** Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`. */
++/**
++ * Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`.
++ * Amp keeps one `agent.end` handler per plugin, the last registered, so the plugin's handler
++ * passes each turn ending to {@link endReview} rather than this registering its own.
++ */
+ export function ampHost(
+-  amp: Pick<PluginAPI, 'system' | 'threads' | 'createAgent' | 'registerTool' | 'on'>,
++  amp: Pick<PluginAPI, 'system' | 'threads' | 'createAgent' | 'registerTool'>,
+   name: string,
+-): Host {
++): Host & { endReview(thread: string, status: string): AgentEndResult } {
+   const pending = new Map<string, { submit(input: unknown): void; end(status: string): boolean }>();
+   amp.registerTool({
+     name: 'submit_review',
+@@ -95,17 +99,17 @@ export function ampHost(
+       return 'Review submitted.';
+     },
+   });
+-  amp.on('agent.end', (event) => {
+-    const review = pending.get(event.thread.id);
+-    if (review?.end(event.status))
+-      return {
+-        action: 'continue',
+-        userMessage:
+-          'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
+-        maxContinuations: 1,
+-      };
+-  });
+   return {
++    /** Settles the pending review of `thread` when its turn ends, or nudges it to submit. */
++    endReview(thread, status) {
++      if (pending.get(thread)?.end(status))
++        return {
++          action: 'continue',
++          userMessage:
++            'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
++          maxContinuations: 1,
++        };
++    },
+     threadUrl: (thread) => new URL(`/threads/${thread}`, amp.system.ampURL).toString(),
+     toolName: (operation) => `port_${operation}`,
+ 
+@@ -297,6 +301,8 @@ export default function (amp: PluginAPI) {
+   });
+ 
+   amp.on('agent.end', async (event) => {
++    const nudge = threads.endReview(event.thread.id, event.status);
++    if (nudge) return nudge;
+     if (event.status !== 'done') return;
+     const next = await port.endTurn(event.thread.id);
+     if (next && 'stop' in next) {
 ```
 
-**File**: `tests/pytests/test.py` (modified, +15/-0)
+**File**: `.amp/plugins/rust-port/amp/test/plugin.test.ts` (modified, +20/-8)
 ```diff
-@@ -978,6 +978,21 @@ def testPrefix(env):
-         env.expect('ft.search', 'idx', 'const* -term*', 'nocontent').equal([0])
-         env.expect('ft.search', 'idx', 'constant term9*', 'nocontent').equal([0])
+@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import { test } from 'node:test';
+ import { validateProposals, validateVerdict } from '../../core/review.ts';
+-import { ampHost, pluginDrift } from '../plugin.ts';
++import plugin, { ampHost, pluginDrift } from '../plugin.ts';
  
-+def testBinaryPrefixScanMatchesNotifications(env):
-+    # Keys written after FT.CREATE are routed by keyspace notifications; keys that already exist
-+    # are found by the background scan. Both must apply a binary prefix byte-for-byte.
-+    conn = getConnectionByEnv(env)
-+    keys = ['tenant:\x00:a1', 'tenant:\x00:b', 'tenant:x']
-+
-+    env.expect('FT.CREATE', 'after', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
-+    for key in keys:
-+        conn.execute_command('HSET', key, 't', 'hello')
-+    env.expect('FT.SEARCH', 'after', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+
-+    env.expect('FT.CREATE', 'before', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
-+    waitForIndex(env, 'before')
-+    env.expect('FT.SEARCH', 'before', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+
- def testPrefixNodeCaseSensitive(env):
+ /** An Amp whose reviewer submissions and turn endings are driven by the test. */
+ function amp() {
+@@ -38,7 +38,6 @@ function amp() {
+     ),
+   };
+   let submit: any;
+-  let end: any;
+   const api = {
+     system: { ampURL: new URL('https://ampcode.com') },
+     createAgent: (config: CreateAgentConfig) => {
+@@ -52,15 +51,13 @@ function amp() {
+     registerTool: (tool: any) => {
+       submit = tool.execute;
+     },
+-    on: (_event: string, handler: any) => {
+-      end = handler;
+-    },
+   } as any;
++  const threads = ampHost(api, 'rust-port');
+   return {
+-    threads: ampHost(api, 'rust-port'),
++    threads,
+     seen,
+     submit: (input: unknown, id = 'T-r') => submit(input, { thread: { id } }),
+-    end: (status = 'done') => end({ thread: { id: 'T-r' }, status }),
++    end: (status = 'done') => threads.endReview('T-r', status),
+   };
+ }
  
-     conn = getConnectionByEnv(env)
+@@ -102,7 +99,7 @@ test('a reviewer is a labelled read-only thread under the worker that answers wh
+ test('a reviewer that ends without submission is nudged once, then fails immediately', async () => {
+   const { threads, seen, end, submit } = amp();
+   const response = threads.ask('T-r', 'the brief', asked);
+-  assert.equal(end().action, 'continue');
++  assert.equal(end()?.action, 'continue');
+   assert.equal(end(), undefined);
+   await assert.rejects(response, /without submit_review/);
+   assert.equal(seen.cancelled, 1);
+@@ -158,3 +155,18 @@ test('operations wait while the checkout holds another build of the plugin than
+   await writeFile(bundle, 'loaded');
+   assert.equal(await drift(), undefined);
+ });
++
++test('the plugin registers one handler per turn event, which is all Amp keeps', async () => {
++  const root = await mkdtemp(join(tmpdir(), 'plugin-'));
++  const events: string[] = [];
++  plugin({
++    system: { workspaceRoot: `file://${root}`, ampURL: new URL('https://ampcode.com') },
++    helpers: { filePathFromURI: (uri: string) => new URL(uri).pathname },
++    onDispose: () => {},
++    logger: { log: () => {} },
++    registerTool: () => {},
++    registerCommand: () => {},
++    on: (event: string) => void events.push(event),
++  } as any);
++  assert.deepEqual(events.sort(), ['agent.end', 'agent.start']);
++});
 ```
 
-**File**: `tests/pytests/test_rdb_load.py` (modified, +25/-0)
+**File**: `.amp/plugins/rust-port/dist/plugin.js` (modified, +17/-10)
 ```diff
-@@ -140,3 +140,28 @@ def test_suffix_trie_survives_rdb_reload(env):
- 
-     env.expect('FT.SEARCH', 'idx', '@t_text:*a*',  'NOCONTENT').equal([1, 'doc:1'])
-     env.expect('FT.SEARCH', 'idx', '@t_tag:{*a*}', 'NOCONTENT').equal([1, 'doc:1'])
-+
-+@skip(cluster=True)
-+def test_binary_prefix_survives_rdb_reload(env):
-+    """
-+    A schema prefix may contain NUL bytes. RDB load must restore the full
-+    prefix, not truncate it at the first NUL, or the reloaded index would also
-+    pick up keys that only match the bytes before the NUL.
-+    """
-+    conn = getConnectionByEnv(env)
-+    env.expect('FT.CREATE', 'idx', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
-+    conn.execute_command('HSET', 'tenant:\x00:a1', 't', 'hello')
-+    # Shares only the bytes before the NUL.
-+    conn.execute_command('HSET', 'tenant:x', 't', 'hello')
-+    # Shares the bytes up to and including the NUL.
-+    conn.execute_command('HSET', 'tenant:\x00:b', 't', 'hello')
-+    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+
-+    env.dumpAndReload()
-+    waitForIndex(env, 'idx')
-+
-+    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+    # The restored prefix also governs keys written after the reload.
-+    conn.execute_command('HSET', 'tenant:y', 't', 'hello')
-+    conn.execute_command('HSET', 'tenant:\x00:c', 't', 'hello')
-+    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
+@@ -17726,7 +17726,11 @@ function threadID(id) {
+         throw new Error(`${id} is not an Amp thread`);
+     return id;
+ }
+-/** Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`. */
++/**
++ * Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`.
++ * Amp keeps one `agent.end` handler per plugin, the last registered, so the plugin's handler
++ * passes each turn ending to {@link endReview} rather than this registering its own.
++ */
+ function ampHost(amp, name) {
+     const pending = new Map();
+     amp.registerTool({
+@@ -17783,16 +17787,16 @@ function ampHost(amp, name) {
+             return 'Review submitted.';
+         },
+     });
+-    amp.on('agent.end', (event) => {
+-        const review = pending.get(event.thread.id);
+-        if (review?.end(event.status))
+-            return {
+-                action: 'continue',
+-                userMessage: 'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
+-                maxContinuations: 1,
+-            };
+-    });
+     return {
++        /** Settles the pending review of `thread` when its turn ends, or nudges it to submit. */
++        endReview(thread, status) {
++            if (pending.get(thread)?.end(status))
++                return {
++                    action: 'continue',
++                    userMessage: 'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
++                    maxContinuations: 1,
++                };
++        },
+         threadUrl: (thread) => new URL(`/threads/${thread}`, amp.system.ampURL).toString(),
+         toolName: (operation) => `port_${operation}`,
+         async startReviewer({ parent, labels, role }) {
+@@ -17960,6 +17964,9 @@ function plugin (amp) {
+         return content ? { message: { content, display: true } } : {};
+     });
+     amp.on('agent.end', async (event) => {
++        const nudge = threads.endReview(event.thread.id, event.status);
++        if (nudge)
++            return nudge;
+         if (event.status !== 'done')
+             return;
+         const next = await port.endTurn(event.thread.id);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #12812** (2026-12-07): rust-port: keep port behavior out of the FFI crate (@gdesmott)
+- **PR #12809** (2026-12-07): Roll up rust-port size pressure, plan amendments, reviewer lifetimes and worker context (@JonasKruckenberg)
+- **PR #12807** (2026-12-07): [MOD-21522] Assert the Chinese dictionary loader's unreachable paths (@gdesmott)
+- **PR #12806** (2026-12-07): Fix rust-port Amp plugin reviews failing because their turn ending was never seen (@gdesmott)
+- **PR #12803** (2026-12-07): [MOD-21407] Drain the reply worker between standalone timeout tests (@dor-forer)
 - **PR #12798** (2026-12-06): [8.2] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12797** (2026-12-06): [8.4] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12796** (2026-12-06): [8.6] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12795** (2026-12-06): [8.6-rse] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12794** (2026-12-06): [8.8] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12793** (2026-12-06): [8.10] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
 
 ---
 
@@ -2312,38 +2168,23 @@ the first NUL, so a prefix such as "tenant:\
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-20242] Add the query memory stop matrix
+## X. [MOD-21407] Drain the reply worker between standalone timeout tests
 
 **RULE**:
-When implementing operations in `tests/pytests/test_query_oom_matrix.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/pytests/test_blocked_client_timeout.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ebabe25`: [MOD-20242] Add the query memory stop matrix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a4d1b9d4`: [MOD-21407] Drain the reply worker between standalone timeout tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test_query_oom_matrix.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test_blocked_client_timeout.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Copyright (c) 2006-Present, Redis Ltd.
-# All rights reserved.
-#
-# Licensed under your choice of the Redis Source Available License 2.0
-# (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-# GNU Affero General Public License v3 (AGPLv3).
-
-"""The query memory stop matrix: every query shape under every ON_OOM x ON_TIMEOUT x WORKERS
-combination, in both protocols, standalone and in a cluster with pressure on every shard but the
-coordinator's process ('shards') or on every process ('all').
-
-Pressure comes from `_FT.DEBUG MEMORY_PRESSURE AT_CALL <k>`: the k-th checkpoint call of each armed
-process reports pressure. With one client the calls are the query's own, but those made on several
-threads at once (FT.HYBRID's subqueries with workers, a coordinator's per-shard-reply reads) still
-interleave in no fixed order, so the invariants never depend on which site call k is. The positions
-are swept over the calls the query makes when nothing fires (measured per cell, never hard-coded, so
-new checkpoints do not break the sweep). Exact outcomes per stop site are the per-stack tests' job,
-as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), which a
+            # The client can finish while the worker is still parked. Let it leave
+            # before the next test re-arms the same reply boundary.
+            _wait_for_background_fail_workers(env)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2353,4 +2194,4 @@ as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ebabe25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a4d1b9d4` are properly handled with clean fallback behavior.

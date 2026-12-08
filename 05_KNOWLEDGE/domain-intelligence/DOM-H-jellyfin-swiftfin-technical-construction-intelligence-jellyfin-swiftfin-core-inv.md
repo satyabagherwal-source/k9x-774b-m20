@@ -4,24 +4,24 @@
 {
   "source_repository": "jellyfin/Swiftfin",
   "source_url": "https://github.com/jellyfin/Swiftfin",
-  "source_version": "9a8666ee",
+  "source_version": "0436e420",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-05T05:37:34.983Z",
+  "timestamp": "2026-12-08T03:56:18.551Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jellyfin-swiftfin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `9a8666ee`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-05T05:37:34.983Z`  
+> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `0436e420`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-08T03:56:18.551Z`  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin/Swiftfin:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:37:32.822Z  
+> **Harvest Timestamp**: 2026-12-08T03:56:17.169Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4319 stars
+- **Stars / Engagement**: 4324 stars
 
 ---
 
@@ -671,40 +671,35 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc260bf2` (2026-12-03)
-**Commit Message**: Fix player overlay failing to auto-dismiss after activity ends (#2471)
+### Incident Patch 1: `0436e420` (2026-12-07)
+**Commit Message**: Translated using Weblate (Danish)
 
-**File**: `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift` (modified, +5/-8)
-```diff
-@@ -520,14 +520,11 @@ extension VideoPlayer {
- 
-                 for await activity in activities {
-                     guard !Task.isCancelled else { return }
--                    guard activity == (mediaSession?.activity, mediaSession?.canSeek == true),
--                          let currentActivity = activity.0,
--                          previousActivity != (
--                              currentActivity,
--                              activity.1
--                          ) else { continue }
--
--                    previousActivity = (currentActivity, activity.1)
-+                    guard let mediaSession,
-+                          activity == (mediaSession.activity, mediaSession.canSeek),
-+                          previousActivity != activity else { continue }
-+
-+                    previousActivity = activity
-                     self?.playbackActivityDidChange(canSeek: activity.1)
-                 }
-             }
-```
+Currently translated at 100.0% (1040 of 1040 strings)
+
+Translation: Swiftfin/Swiftfin
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/da/
+
+
+
+---
+
+### Incident Patch 2: `2a4107fb` (2026-12-07)
+**Commit Message**: Translated using Weblate (Greek)
+
+Currently translated at 7.8% (82 of 1040 strings)
+
+Translation: Swiftfin/Swiftfin
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/el/
+
+
 
 #### Recent Merged Pull Requests:
+- **PR #2498** (closed): Item page follows autoplay and shows updated progress (@alex-hall)
+- **PR #2493** (closed): Ab/offline downloads (@aymericbeaumet)
 - **PR #2489** (closed): Add a native Swiftfin macOS app and Xcode scheme (@atinseau)
 - **PR #2485** (2026-12-01): Speak Play button durations in words for VoiceOver (@knottx)
 - **PR #2479** (2026-11-27): Keep connection form footers mounted to fix tvOS keyboard dismissal (@liamdty)
 - **PR #2478** (closed): Fix Played/Unplayed Loop (@JPKribs)
-- **PR #2476** (closed): Keep validation footers in the view hierarchy (@liamdty)
-- **PR #2473** (2026-11-25): Respect Chromecast device / profile maximum bit rate value (@gspetrou)
 
 ---
 
@@ -718,48 +713,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. player overlay failing to auto-dismiss after activity ends
-
-**RULE**:
-When implementing operations in `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `cc260bf2`: player overlay failing to auto-dismiss after activity ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-                    guard let mediaSession,
-                          activity == (mediaSession.activity, mediaSession.canSeek),
-                          previousActivity != activity else { continue }
-
-                    previousActivity = activity
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-                    guard activity == (mediaSession?.activity, mediaSession?.canSeek == true),
-                          let currentActivity = activity.0,
-                          previousActivity != (
-                              currentActivity,
-                              activity.1
-                          ) else { continue }
-
-                    previousActivity = (currentActivity, activity.1)
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc260bf2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

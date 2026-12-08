@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T03:44:29.786Z",
+  "last_updated": "2026-12-08T03:56:25.731Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
-      "verified_at": "2026-12-06T15:48:57.481Z",
+      "content_hash": "03205d15399ed7dd21b9e33e51cdc6eca7713f4be7057be8b9fb4f49c9063c26",
+      "verified_at": "2026-12-08T03:56:13.779Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T15:48:57.481Z"
+      "last_updated": "2026-12-08T03:56:13.779Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "d52d2d9472f0f5e64aa673acfb00e8625a472cbf91271c08ac4ccdb73572ce49",
-      "verified_at": "2026-12-06T23:34:00.276Z",
+      "content_hash": "6a59c1047cadb01f4fd0ac6b1405ea2ca22a186c0fa0f369eb4284260abc8d90",
+      "verified_at": "2026-12-08T03:56:25.730Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T23:34:00.276Z"
+      "last_updated": "2026-12-08T03:56:25.730Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "1bb2ea076c8161b945d8bb229f1b9d31bd147973b46b32e3faaccd5c92147f9d",
-      "verified_at": "2026-12-05T05:37:34.604Z",
+      "content_hash": "4f05ce656a48620b50bf3c316ca6299dda4fac7aaa239b0ad9dbb415fbb77b2f",
+      "verified_at": "2026-12-08T03:56:18.124Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:37:34.604Z"
+      "last_updated": "2026-12-08T03:56:18.124Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",
@@ -21216,14 +21216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
-      "content_hash": "37a73073995f4399c56a8354b2afe1a21d418328a0ff41bd9baa929b113b3cbf",
-      "verified_at": "2026-12-03T16:48:18.363Z",
+      "content_hash": "5eda70a47976d21645d037c83c821a1073441eaa017b0a23f21b4489a2953521",
+      "verified_at": "2026-12-08T03:56:09.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T16:48:18.363Z"
+      "last_updated": "2026-12-08T03:56:09.086Z"
     },
     "OpenUncensored/Ergo-Uncensored": {
       "repository": "OpenUncensored/Ergo-Uncensored",

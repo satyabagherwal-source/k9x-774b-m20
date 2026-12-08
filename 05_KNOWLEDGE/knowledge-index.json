@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T03:44:36.693Z",
+  "last_updated": "2026-12-08T03:57:10.382Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32265,
+  "total_items": 32270,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -255274,8 +255274,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "50cab109",
-      "content_hash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
+      "source_version": "8b8bb8b2",
+      "content_hash": "03205d15399ed7dd21b9e33e51cdc6eca7713f4be7057be8b9fb4f49c9063c26",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -255388,6 +255388,11 @@
           "number": 12637,
           "title": "avoid aliasing violations in async `WithSidebands::poll_fill_bu",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12877,
+          "title": "rebuild topological walks after graph fallback",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255395,7 +255400,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T15:48:57.082Z",
+      "verified_at": "2026-12-08T03:56:13.374Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255437,10 +255442,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "50cab109",
-      "content_hash": "784ae16d5025b0abb083babbe28e7b9a538a76a587f976c256a87a755a24e767",
+      "source_version": "8b8bb8b2",
+      "content_hash": "c7f3c9896499a970ff758f3e984f39954c78b85b7cfe6bd1ff12dc214e229b31",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T15:48:58.244Z"
+      "persisted_at": "2026-12-08T03:56:14.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -255449,10 +255454,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "50cab109",
-      "content_hash": "97a3538361cc51ba38f6f0de5f4387b80d21cdf579f8fc7ed9c39f0fe1d410c2",
+      "source_version": "8b8bb8b2",
+      "content_hash": "89395608e971e574610b86cb029c2f1c310c6ee741cefe29e6b838ac837d0db0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:48:58.578Z"
+      "persisted_at": "2026-12-08T03:56:14.916Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -255634,9 +255639,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2d24122a6b8ae05fd72178078349d8880376490df4da81a2b37eee2d084a36e",
+      "content_hash": "348d0f986e02ed4f866c8dd6e0d0ff9ffe7ec5f6aef8757a621c0765e2c841cc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T15:49:16.587Z"
+      "persisted_at": "2026-12-08T03:56:31.261Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -255646,9 +255651,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3d166989c2cb1575e0f649b43c883c117942b7f7ca506f93896d483a2ef70ed",
+      "content_hash": "bf8e4d7dc547162ea71f1a3b1daddc3e9c74f16664a410ae5155e92daa231c77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:49:16.912Z"
+      "persisted_at": "2026-12-08T03:56:31.577Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -262009,8 +262014,8 @@
       "slug": "jellyfin-swiftfin",
       "platform": "github",
       "source_url": "https://github.com/jellyfin/Swiftfin",
-      "source_version": "9a8666ee",
-      "content_hash": "1bb2ea076c8161b945d8bb229f1b9d31bd147973b46b32e3faaccd5c92147f9d",
+      "source_version": "0436e420",
+      "content_hash": "4f05ce656a48620b50bf3c316ca6299dda4fac7aaa239b0ad9dbb415fbb77b2f",
       "dossier_path": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "promoted_rules": [
@@ -262055,7 +262060,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T05:37:34.201Z",
+      "verified_at": "2026-12-08T03:56:17.730Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262097,10 +262102,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "9a8666ee",
-      "content_hash": "6341aaa6124629316fc09b5e58ab2f9175423b89bc713354823df579a7b36ecf",
+      "source_version": "0436e420",
+      "content_hash": "b00be1c44db881694f02d9a89faba2ac96367f004dece81e937a9e31d3cfb6d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:37:35.316Z"
+      "persisted_at": "2026-12-08T03:56:18.552Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin",
@@ -262160,9 +262165,9 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "daca86ee1f794868a03771ed1726046cede567b69613eceabe78346b9262fcb9",
+      "content_hash": "a3dda77e3ba69955cb0502003472b2698de6058c3066c1ce42f6b3d469f60f79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:37:49.155Z"
+      "persisted_at": "2026-12-08T03:57:10.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings",
@@ -267240,8 +267245,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "8db2e207",
-      "content_hash": "d52d2d9472f0f5e64aa673acfb00e8625a472cbf91271c08ac4ccdb73572ce49",
+      "source_version": "01014085",
+      "content_hash": "6a59c1047cadb01f4fd0ac6b1405ea2ca22a186c0fa0f369eb4284260abc8d90",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -267319,6 +267324,11 @@
           "number": 12671,
           "title": "[MOD-20242] Add the query memory stop matrix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12878,
+          "title": "[MOD-21407] Drain the reply worker between standalone timeout tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267326,7 +267336,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T23:33:59.935Z",
+      "verified_at": "2026-12-08T03:56:25.332Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287597,10 +287607,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "8db2e207",
-      "content_hash": "5ac23a14eda867e7f67a7ab3c391ad5e3903b101b6af2eb1e13f2ad42a73343e",
+      "source_version": "01014085",
+      "content_hash": "6bad6b0b2e27b33cabf1d63a08cde5bceb28660b41f6709e6847dc5fb0a24fa0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:34:00.857Z"
+      "persisted_at": "2026-12-08T03:56:26.529Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -287609,10 +287619,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "8db2e207",
-      "content_hash": "454930979c46ac9833c9e8347d60bf6eee69b57f7f8fc7fa2ab7499838f74798",
+      "source_version": "01014085",
+      "content_hash": "0c884e489fcd94e2bbbd0f7c94c8a1dbe9cd9b4c9b247db980349872e1f463c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:34:01.117Z"
+      "persisted_at": "2026-12-08T03:56:26.851Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -416848,7 +416858,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
       "source_version": "hf-openbmb-minicpm5-15b-a2.5b",
-      "content_hash": "37a73073995f4399c56a8354b2afe1a21d418328a0ff41bd9baa929b113b3cbf",
+      "content_hash": "5eda70a47976d21645d037c83c821a1073441eaa017b0a23f21b4489a2953521",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md",
       "promoted_rules": [],
@@ -416857,7 +416867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T16:48:17.952Z",
+      "verified_at": "2026-12-08T03:56:08.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -416874,9 +416884,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM5-15B-A2.5B Core Invariants",
       "repository": "openbmb/MiniCPM5-15B-A2.5B",
       "source_version": "hf-openbmb-minicpm5-15b-a2.5b",
-      "content_hash": "8df86a388820239312fbbbe92bc1b4573af2be20bf595fc99a5783069f25f495",
+      "content_hash": "513947080c86237d652f72cb94941d0c72f61444ef21ca8da43feb18f20eceeb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T16:48:18.669Z"
+      "persisted_at": "2026-12-08T03:56:09.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv",
@@ -416886,9 +416896,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm5-15b-a2.5b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm5-15b-a2.5b-learnings",
       "source_version": "HEAD",
-      "content_hash": "21f4a8ee3f7ebdf823417968847fe1cd0756e55a2fcd37ddb89560ea5298ae90",
+      "content_hash": "27e997db9c307187010ad1951f206e3b4b91f933cebcbd478b262da65606e0c1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T16:49:06.431Z"
+      "persisted_at": "2026-12-08T03:56:32.341Z"
     },
     "candidate_directive-docs-readme-update-geoport-for-ios-to-general-availability-ga-20-languages": {
       "item_id": "candidate_directive-docs-readme-update-geoport-for-ios-to-general-availability-ga-20-languages",
@@ -448740,6 +448750,70 @@
       "content_hash": "aa63da829b2161acec2dc050caf293cc292a3e8e5b3ffbc44ba9d0aa53fc8b4b",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T03:44:35.949Z"
+    },
+    "rule-12877": {
+      "learning_id": "rule-12877",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12877,
+      "title": "rebuild topological walks after graph fallback",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "8b8bb8b2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T03:56:13.374Z"
+    },
+    "candidate_directive-rebuild-topological-walks-after-graph-fallback": {
+      "item_id": "candidate_directive-rebuild-topological-walks-after-graph-fallback",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-327K-rebuild-topological-walks-after-graph-fallback.md",
+      "title": "rebuild topological walks after graph fallback",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "8b8bb8b2",
+      "content_hash": "92f28dc1c4b47c2427500a27c4e415039624e14e1102984e6d1734f158e20633",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T03:56:14.200Z"
+    },
+    "rule-12878": {
+      "learning_id": "rule-12878",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12878,
+      "title": "[MOD-21407] Drain the reply worker between standalone timeout tests",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "01014085",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T03:56:25.332Z"
+    },
+    "candidate_directive-mod-21407-drain-the-reply-worker-between-standalone-timeout-tests": {
+      "item_id": "candidate_directive-mod-21407-drain-the-reply-worker-between-standalone-timeout-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3BFC-mod-21407-drain-the-reply-worker-between-standalone-timeout-tests.md",
+      "title": "[MOD-21407] Drain the reply worker between standalone timeout tests",
+      "repository": "RediSearch/RediSearch",
+      "source_version": "01014085",
+      "content_hash": "dd0d913ece19971dfec59b75a253b60be522c303cd1122bac5c77400223efd66",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T03:56:26.144Z"
+    },
+    "candidate_directive-gix-traverse-rebuild-topological-walks-after-graph-fallback": {
+      "item_id": "candidate_directive-gix-traverse-rebuild-topological-walks-after-graph-fallback",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3F3U-gix-traverse-rebuild-topological-walks-after-graph-fallback.md",
+      "title": "gix-traverse): rebuild topological walks after graph fallback",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a6cfc651a2485dced459ea2f5166b21e6a903e862109c2c982ca53a947b1afc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T03:56:30.914Z"
     }
   },
   "ai-builder-brain": {

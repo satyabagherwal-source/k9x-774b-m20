@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
   "source_version": "hf-openbmb-minicpm5-15b-a2.5b",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T16:48:18.668Z",
+  "timestamp": "2026-12-08T03:56:09.474Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) (Revision: `hf-openbmb`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T16:48:18.668Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T03:56:09.474Z`  
 > **Learning ID**: `learn-huggingface-openbmb-minicpm5-15b-a2-5b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T16:48:17.375Z  
+> **Harvest Timestamp**: 2026-12-08T03:56:08.049Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 15 downloads | 149 likes
+- **Stars / Engagement**: 16940 downloads | 992 likes
 
 ---
 

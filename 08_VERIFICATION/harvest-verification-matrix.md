@@ -17025,3 +17025,8 @@
 | `CYCLE-20261208-NO02` | `2026-12-08T03:44:15.938Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12874` | Yes (`3fd7c6a5...`) |
 | `CYCLE-20261208-NU4R` | `2026-12-08T03:44:23.883Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12875` | Yes (`10853331...`) |
 | `CYCLE-20261208-NYOB` | `2026-12-08T03:44:29.771Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12876` | Yes (`bf04f0ab...`) |
+| `CYCLE-20261208-2Y99` | `2026-12-08T03:56:09.069Z` | `openbmb/MiniCPM5-15B-A2.5B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md` | Yes (`5eda70a4...`) |
+| `CYCLE-20261208-31VL` | `2026-12-08T03:56:13.761Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12877` | Yes (`03205d15...`) |
+| `CYCLE-20261208-358B` | `2026-12-08T03:56:18.107Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`4f05ce65...`) |
+| `CYCLE-20261208-3B3M` | `2026-12-08T03:56:25.714Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12878` | Yes (`6a59c104...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T03:57:08.979Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-27271614` [Domain D] | Yes (`89c550e1...`) |

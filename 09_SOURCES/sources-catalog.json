@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "50cab109",
+    "sourceVersion": "8b8bb8b2",
     "license": "Apache-2.0",
-    "contentHash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
-    "lastHarvestedAt": "2026-12-06T15:48:57.470Z",
+    "contentHash": "03205d15399ed7dd21b9e33e51cdc6eca7713f4be7057be8b9fb4f49c9063c26",
+    "lastHarvestedAt": "2026-12-08T03:56:13.767Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "8db2e207",
+    "sourceVersion": "01014085",
     "license": "NOASSERTION",
-    "contentHash": "d52d2d9472f0f5e64aa673acfb00e8625a472cbf91271c08ac4ccdb73572ce49",
-    "lastHarvestedAt": "2026-12-06T23:34:00.267Z",
+    "contentHash": "6a59c1047cadb01f4fd0ac6b1405ea2ca22a186c0fa0f369eb4284260abc8d90",
+    "lastHarvestedAt": "2026-12-08T03:56:25.719Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "9a8666ee",
+    "sourceVersion": "0436e420",
     "license": "MPL-2.0",
-    "contentHash": "1bb2ea076c8161b945d8bb229f1b9d31bd147973b46b32e3faaccd5c92147f9d",
-    "lastHarvestedAt": "2026-12-05T05:37:34.593Z",
+    "contentHash": "4f05ce656a48620b50bf3c316ca6299dda4fac7aaa239b0ad9dbb415fbb77b2f",
+    "lastHarvestedAt": "2026-12-08T03:56:18.113Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {
@@ -14035,8 +14035,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
     "sourceVersion": "hf-openbmb-minicpm5-15b-a2.5b",
     "license": "Open-Source",
-    "contentHash": "37a73073995f4399c56a8354b2afe1a21d418328a0ff41bd9baa929b113b3cbf",
-    "lastHarvestedAt": "2026-12-03T16:48:18.353Z",
+    "contentHash": "5eda70a47976d21645d037c83c821a1073441eaa017b0a23f21b4489a2953521",
+    "lastHarvestedAt": "2026-12-08T03:56:09.075Z",
     "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b"
   },
   "hf-openuncensored-ergo-uncensored": {

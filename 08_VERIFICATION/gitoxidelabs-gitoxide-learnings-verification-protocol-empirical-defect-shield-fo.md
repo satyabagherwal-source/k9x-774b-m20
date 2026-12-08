@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T15:49:16.027Z",
+  "timestamp": "2026-12-08T03:56:30.722Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T15:49:16.027Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T03:56:30.722Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `50cab109`  
+> **Source Version**: `8b8bb8b2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T15:48:55.689Z  
+> **Timestamp**: 2026-12-08T03:56:11.960Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T15:48:55.499Z  
+> **Harvest Timestamp**: 2026-12-08T03:56:11.953Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12199 stars
+- **Stars / Engagement**: 12206 stars
 
 ---
 
@@ -1661,13 +1661,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3292** (2026-12-06): **fix(gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()`**
-  *Symptoms*: _Written by Claude, an AI agent, through @cogito233's account. Found while checking the `unsafe` blocks of the network-facing crates under Miri._  `WithSidebands::poll_fill_buf()` in the async implementation violates Rust's aliasing rules. Reading a single line through it is rejected by Miri on `main` (a6ad1362) under both Stacked Borrows and Tree Borrows:  ``` error: Undefined Behavior: trying to retag from <169529> for Unique permission at alloc58842[0x0], but that tag does not exist in the borrow stack for this location    --> gix-packetline/src/async_io/sidebands.rs:276:54 ``` ``` error: Undefined Behavior: reborrow through <165726> at alloc59190[0x0] is forbidden    --> gix-packetline/src/async_io/sidebands.rs:276:54 ```  ### Cause  The parent `&mut StreamingPeekableIter` is parked as a raw pointer while the boxed `read_line()` future borrows it, and is recovered once the future is done.  1. The raw pointer is created from `parent`, but `read_line()` is then called on `parent` itself, which invalidates the pointer. 2. The parent is recovered with `&mut *parent` while the `read_line` future is still stored in `this.state`, and `line`, which borrows the parent's buffer, is used afterwards for `decode_band()`, the progress handler and `as_slice()`.  ### Fix  - The future borrows through the raw pointer, so the pointer stays valid. - `next_action()` reduces the line to plain offsets. Then the future is dropped, and only then is the parent reference recovered, so the two are 
+- **Issue #3295** (2026-12-07): **Expire unreachable observations in dynamic ODB fuzzing**
+  *Symptoms*: ## Tasks  * [x] refackiew  ----  > Authored and submitted by **Kimi K3.1 Pro**, an AI coding assistant, through Byron's account.  ## Motivation  Resolve the ClusterFuzz failure from `clusterfuzz-testcase-minimized-gix-odb-dynamic_store-5292376514691072` so the dynamic-store fuzzer can continue checking real preservation invariants without panicking on a stale observation.  The input opens a store with `Slots::Limit(1)`, reads pack B, removes its pack, and later publishes B and C before a refresh reports slot exhaustion. The fuzzer retained B's original observation, so republishing B revived its preservation requirement even though B had become unreachable in the meantime. With two packs and one slot, that assertion cannot be satisfied and does not describe an ODB invariant.  ## Changes  - Expire packed-object observations when fixture mutations make their objects unreachable. - Require a new successful query after republication before applying another preservation requirement. - Preserve failed-operation checks for objects that remained continuously reachable. - Treat corrupt indices like corrupt packs in `OdbFixture::reachable_ids()`.  No public ODB behavior is changed.  ## Validation  - The original minimized ClusterFuzz artifact completes normally and reports the intended final capacity error without panicking. - `GIX_TEST_IGNORE_ARCHIVES=1 cargo test -p gix-odb`: **147 unit, integration, and documentation tests passed**. - `cargo +nightly check --manifest-path gix-odb/fuz
 
-- **Issue #3291** (2026-12-05): **gix-config: skip tab-continuation baseline record on Git < 2.45.0**
-  *Symptoms*: gix-config's baseline test reads values out of Git itself and compares them to what gix-config parses. On a runner whose Git is older than 2.45.0 it fails on one record: for a value that continues onto a line indented with a tab, Git used to replace the literal tab in the value with a space, so the value it recorded is not the value Git reads today.  That single record is now skipped when the runner's Git is older than 2.45.0. The skip is a version check rather than a deletion, so on a Git at or above 2.45 the record is still compared; on the machine this was prepared on, which has Git 2.34.1, it is skipped. The other records in the file are untouched.  Motivation: a baseline test that fails on older Git says nothing about gix-config, and the failure hides the records that would.  This was prepared by an AI agent working through Hossam Radwan's account.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"e93b934560df1c0ef2b8f87d2ccfa27be2e3abe7","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-05T10:53:26.576467Z">2026-12-05T10:53:26.576467Z</relative-time> | `e93b934` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
+- **Issue #3294** (2026-12-07): **OSS-Fuzz issue 594210557**
+  *Symptoms*: OSS-Fuzz has found a bug in this project. Please see https://oss-fuzz.com/testcase?key=5292376514691072 for details and reproducers.  This issue is mirrored from https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=594210557 and will auto-close if the status changes there.  If you have trouble accessing this report, please file an issue at https://github.com/google/oss-fuzz/issues/new. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1684,621 +1682,988 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b3a2bb7` (2026-12-06)
-**Commit Message**: fix(gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()`
+### Incident Patch 1: `05f4e8ac` (2026-12-07)
+**Commit Message**: fix(gix-traverse): rebuild topological walks after graph fallback
 
-`poll_fill_buf()` parks the parent `&mut StreamingPeekableIter` as a raw pointer
-while the boxed `read_line()` future borrows it, and recovers the reference once
-the future is done. Miri rejects this under both Stacked Borrows and Tree Borrows
-as soon as a single line is read through `WithSidebands`:
+<!-- agent -->
+Codex review found that a failed parent edge could leave cached
+graph timestamps, parent ranges, indegrees, and queue keys in use.
+Restart the walk from the object database once an edge fails.
+Reuse predicate decisions and skip commits already returned.
 
-* the raw pointer was created from `parent`, but `read_line()` was then called on
-  `parent` itself, which invalidates the pointer under Stacked Borrows.
-* the parent was recovered with `&mut *parent` while the `read_line` future was
-  still stored in `this.state`, and while `line`, which borrows the parent's buffer,
-  was still used afterwards to decode the band and to call the progress handler.
+Store graph-only metadata separately. Graphless first-parent ranges
+keep only the first parent in the topological walk. Their separate
+hidden-frontier pass still follows the necessary side ancestry.
 
-Now the future borrows *through* the raw pointer, the line is reduced to plain
-offsets by `next_action()` first, and the future is dropped before the parent
-reference is recovered, so only one of them is ever live.
+A corrupt octopus fixture checks object timestamps and generations
+after fallback, result order against Git, and a late fallback with
+no repeated results or predicate calls. The traversal suite passed
+for SHA-1 and SHA-256.
 
-As the state is `Idle { parent: None }` for the moment in which the future is
-dropped, `Drop` no longer expects the parent to be present, which would turn a
-panic while dropping the future i
+In paired SHA-1-only release runs, peak RSS for 800,000 linear
+commits fell from 65.61 to 52.31 MiB and was 86.27 MiB before the
+original caching change. A 250,000-commit merge-heavy first-parent
+range went from 134.67 to 114.53 MiB. Both workloads matched output.
 
-**File**: `gix-packetline/src/async_io/sidebands.rs` (modified, +76/-62)
+On the 17,743-commit Gitoxide clone, the follow-up changed full
+graph-backed time from 2.58 to 2.80 ms and object-database time from
+91.26 to 93.99 ms. The first 1,000 grap
+
+**File**: `gix-traverse/src/commit/mod.rs` (modified, +10/-1)
 ```diff
-@@ -29,11 +29,8 @@ where
-     T: AsyncRead,
- {
-     fn drop(&mut self) {
--        if let State::Idle { ref mut parent } = self.state {
--            parent
--                .as_mut()
--                .expect("parent is always available if we are idle")
--                .reset();
-+        if let State::Idle { parent: Some(parent) } = &mut self.state {
-+            parent.reset();
-         }
-     }
- }
-@@ -235,14 +232,59 @@ where
-     }
- }
- 
-+/// What `poll_fill_buf()` does once a line was read.
-+enum Next {
-+    /// Make `cap` bytes of the parent's buffer available, starting at `ofs`. Both are zero once the stream ended.
-+    Fill { ofs: usize, cap: usize },
-+    /// The line held no data, read the next one.
-+    ReadLine,
-+}
-+
-+/// Handle `line`, passing progress and error bands to `handle_progress`.
-+fn next_action<F>(line: ReadLineResult<'_>, handle_progress: Option<&mut F>) -> std::io::Result<Next>
-+where
-+    F: FnMut(bool, &[u8]) -> ProgressAction,
-+{
-+    use std::io;
-+
-+    let Some(line) = line else {
-+        return Ok(Next::Fill { ofs: 0, cap: 0 });
-+    };
-+    let line = line?.map_err(io::Error::other)?;
-+    let Some(handle_progress) = handle_progress else {
-+        let data = line
-+            .as_slice()
-+            .ok_or_else(|| io::Error::other("encountered non-data line in a data-line only context"))?;
-+        return Ok(Next::Fill {
-+            ofs: U16_HEX_BYTES,
-+            cap: data.len(),
-+        });
-+    };
-+
-+    const ENCODED_BAND: usize = 1;
-+    let (is_err, text) = match line.decode_band().map_err(io::Error::other)? {
-+        BandRef::Data([]) => return Ok(Next::ReadLine),
-+        BandRef::Data(d) => {
-+            return Ok(Next::Fill {
-+                ofs: U16_HEX_BYTES + ENCODED_BAND,
-+                cap: d.len(),
-+            });
-+        }
-+        BandRef::Progress(d) => (false, TextRef::from(d).0),
-+        BandRef::Error(d) => (true, TextRef::from(d).0),
-+    };
-+    if handle_progress(is_err, text).is_break() {
-+        return Err(io::Error::other("interrupted by user"));
-+    }
-+    Ok(Next::ReadLine)
-+}
-+
- impl<T, F> AsyncBufRead for WithSidebands<'_, T, F>
- where
-     T: AsyncRead + Unpin,
-     F: FnMut(bool, &[u8]) -> ProgressAction + Unpin,
- {
-     fn poll_fill_buf(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<&[u8]>> {
--        use std::io;
--
-         use futures_lite::FutureExt;
-         {
-             let this = self.as_mut().get_mut();
-@@ -252,8 +294,14 @@ where
-                         State::Idle { ref mut parent } => {
-                             let parent = parent.take().expect("parent to be present here");
-                             let inactive = std::ptr::from_mut(parent);
-+                            // SAFETY: `inactive` was just created from `parent`, which is not used again.
-+                            // Deriving `read_line`'s mutable reference from `inactive` preserves Stacked/Tree
-+                            // Borrows provenance so `inactive` remains valid to re-borrow once `read_line`
-+                            // is dropped.
-+                            #[expect(unsafe_code)]
-+                            let read_line = unsafe { &mut *inactive }.read_line().boxed_local();
-                             this.state = State::ReadLine {
--                                read_line: parent.read_line().boxed_local(),
-+                                read_line,
-                                 parent_inactive: Some(inactive),
-                             }
-                         }
-@@ -262,61 +310,27 @@ where
-                             ref mut parent_inactive,
-                         } => {
-                             let line = ready!(read_line.poll(cx));
-+                            // Reduce `line`, which borrows the parent's buffer, to plain offsets
-+                            // so that the borrow has ended before the parent is recovered below.
-+                            let next = next_action(line, this.handle_progress.as_mut());
-+
-+                            let parent_ptr = parent_inactive.take().expect("parent pointer always set");
-+                            // `line` was consumed above. Transition to `Idle { parent: None }` first
-+                            // so `read_line` (which still holds its `&mut StreamingPeekableIter<T>`) is
-+                            // dropped before we re-borrow `parent_ptr`.
-+                            this.state = State::Idle { parent: None };
-+                            // SAFETY: Both `line` and `read_line` are gone, so no reference derived from
-+                            // `parent_ptr` is live anymore. `read_line` borrowed through `parent_ptr`, which thus
-+                            // remained valid, and either the future or the reference in `Idle` is accessible,
-+                            // never both at the same time.
-+                            #[expect(unsafe_code)]
-+                            let parent = unsafe { &mut *parent_ptr };
-+      
+@@ -27,6 +27,15 @@ pub mod simple;
+ /// Instantiate with [`topo::Builder`].
+ pub struct Topo<Find, Predicate> {
+     commit_graph: Option<gix_commitgraph::Graph>,
++    /// Commit-graph metadata, indexed like `commits`.
++    ///
++    /// Cached graph positions let the walker read parents without looking up commit IDs again.
++    /// Traversal priorities let it limit how much history it explores before yielding commits.
++    /// Keeping this metadata separate keeps `commits` smaller for walks without a commit graph.
++    graph_commits: Vec<topo::GraphCommit>,
++    /// Tips and ends passed to [`Self::restart_without_graph()`] if a graph edge is unreadable during iteration.
++    /// Consumed on the first restart attempt, even if it fails, so later errors cannot trigger another restart.
++    graph_roots: Option<(Vec<topo::CommitIdx>, Vec<topo::CommitIdx>)>,
+     find: Find,
+     predicate: Predicate,
+     /// All commits seen so far, in order of discovery.
+@@ -35,7 +44,7 @@ pub struct Topo<Find, Predicate> {
+     commit_idx_by_id: gix_hashtable::hash_table::HashTable<topo::CommitIdx>,
+     /// The parents of all loaded `commits`, with each commit owning one contiguous range.
+     parents_pool: Vec<topo::CommitIdx>,
+-    /// With no hidden tips a first-parent walk will never need the other parents of an object.
++    /// Graphless first-parent walks handle hidden side ancestry in the separate frontier walk.
+     odb_first_parent_only: bool,
+     explore_queue: PriorityQueue<u64, topo::CommitIdx>,
+     indegree_queue: PriorityQueue<u64, topo::CommitIdx>,
 ```
 
-**File**: `gix-packetline/tests/packetline/read/sideband.rs` (modified, +27/-0)
+**File**: `gix-traverse/src/commit/topo/init.rs` (modified, +79/-35)
 ```diff
-@@ -230,6 +230,33 @@ async fn empty_progress_and_error_sidebands_are_forwarded_without_panic() -> gix
-     Ok(())
+@@ -7,7 +7,7 @@ use gix_revwalk::PriorityQueue;
+ use crate::commit::{
+     Parents, Topo,
+     topo::{
+-        Sorting, WalkFlags,
++        CommitIdx, Sorting, WalkFlags,
+         iter::{intern, is_selected},
+     },
+ };
+@@ -129,15 +129,19 @@ where
+     /// extreme clock skew can leave hidden ancestors beyond the stopping point.
+     /// With a commit graph containing an uncomputed-generation layer, this explores all reachable
+     /// history and computes indegrees before yielding, while still using the graph for lookups.
++    /// An unreadable graph parent edge restarts the walk from the object database and skips commits already yielded.
+     pub fn build(self) -> Result<Topo<Find, Predicate>> {
+         let mut w = Topo {
++            odb_first_parent_only: matches!(self.parents, Parents::First)
++                && (self.commit_graph.is_none() || self.ends.is_empty()),
+             commit_graph: self.commit_graph,
++            graph_commits: Vec::new(),
++            graph_roots: None,
+             find: self.find,
+             predicate: self.predicate,
+             commits: Vec::new(),
+             commit_idx_by_id: Default::default(),
+             parents_pool: Vec::new(),
+-            odb_first_parent_only: matches!(self.parents, Parents::First) && self.ends.is_empty(),
+             explore_queue: PriorityQueue::new(),
+             indegree_queue: PriorityQueue::new(),
+             topo_queue: super::iter::Queue::new(self.sorting),
+@@ -157,7 +161,47 @@ where
+             .iter()
+             .map(|end_id| intern(&mut w.commits, &mut w.commit_idx_by_id, end_id))
+             .collect::<Result<_>>()?;
++        let had_graph = w.commit_graph.is_some();
++        if let Err(err) = w.initialize(&tips, &ends) {
++            if !had_graph || w.commit_graph.is_some() {
++                return Err(err);
++            }
++            w.restart_without_graph(&tips, &ends)?;
++        }
++        if w.commit_graph.is_some() {
++            w.graph_roots = Some((tips, ends));
++        }
++        Ok(w)
++    }
++}
+ 
++impl<Find, Predicate> Topo<Find, Predicate>
++where
++    Find: gix_object::Find,
++    Predicate: FnMut(&oid) -> bool,
++{
++    /// Restart the walk from its original `tips` and `ends` using the object database.
++    ///
++    /// Call this after an unreadable parent edge has disabled the commit graph during initialization
++    /// or iteration. Rebuild traversal state, including indegrees and hidden ancestry, but retain
++    /// cached predicate decisions and remember which commits have already been yielded to avoid duplicates.
++    pub(super) fn restart_without_graph(&mut self, tips: &[CommitIdx], ends: &[CommitIdx]) -> Result {
++        for commit in &mut self.commits {
++            commit.flags &= WalkFlags::Selected | WalkFlags::Rejected | WalkFlags::Yielded;
++            commit.parents_start = 0;
++            commit.parents_len = 0;
++        }
++        self.graph_commits = Vec::new();
++        self.parents_pool.clear();
++        self.explore_queue.clear();
++        self.indegree_queue.clear();
++        self.topo_queue.clear();
++        self.odb_first_parent_only = matches!(self.parents, Parents::First);
++        self.min_gen = u64::MAX;
++        self.initialize(tips, ends)
++    }
++
++    fn initialize(&mut self, tips: &[CommitIdx], ends: &[CommitIdx]) -> Result {
+         // Both tips and ends start in the explore and indegree queues.
+         let tip_flags = WalkFlags::Explored | WalkFlags::InDegree | WalkFlags::HasIndegree;
+         let end_flags = tip_flags | WalkFlags::Uninteresting;
+@@ -167,73 +211,73 @@ where
+             .map(|idx| (*idx, tip_flags))
+             .chain(ends.iter().map(|idx| (*idx, end_flags)))
+         {
+-            w.load(idx)?;
+-            let commit = &mut w.commits[idx.index()];
++            self.load(idx)?;
++            let priority = self.priority(idx);
++            let commit = &mut self.commits[idx.index()];
+             commit.indegree = 1;
+             commit.flags |= flags;
+ 
+-            if commit.priority < w.min_gen {
+-                w.min_gen = commit.priority;
+-            }
+-
+-            w.explore_queue.insert(commit.priority, idx);
+-            w.indegree_queue.insert(commit.priority, idx);
++            self.min_gen = self.min_gen.min(priority);
++            self.explore_queue.insert(priority, idx);
++            self.indegree_queue.insert(priority, idx);
+         }
+ 
+-        if w.commit_graph.is_none() && !self.ends.is_empty() {
+-            let mut sorted_tips: Vec<_> = tips.iter().map(|idx| w.commits[idx.index()].id).collect();
++        if self.commit_graph.is_none() && !ends.is_empty() {
++            let mut sorted_tips: Vec<_> = tips.iter().map(|idx| self.commits[idx.index()].id).collect();
++            let end_ids: Vec<_> = ends.iter().map(|idx| self.commits[idx.index()].id).collect();
+             sorted_tips.sort_unstable();
+             let hidden = crate::commit::simple::compute_hidden_frontier(
+                 &sorted_tips,
+-                &self.end
+```
+
+**File**: `gix-traverse/src/commit/topo/iter.rs` (modified, +81/-45)
+```diff
+@@ -7,7 +7,7 @@ use smallvec::SmallVec;
+ 
+ use crate::commit::{
+     Info, ParentIds, Parents, Topo,
+-    topo::{Commit, CommitIdx, Sorting, WalkFlags},
++    topo::{Commit, CommitIdx, GraphCommit, Sorting, WalkFlags},
+ };
+ 
+ fn missing_indegree() -> Error {
+@@ -51,18 +51,32 @@ impl Queue {
+             inner_vec.sort_by_key(|a| a.0);
+         }
+     }
++
++    pub(super) fn clear(&mut self) {
++        match self {
++            Self::Date(q) => q.clear(),
++            Self::Topo(q) => q.clear(),
++        }
++    }
  }
  
-+/// Driven by `block_on()` so it can run under Miri, which doesn't support the reactor of `async_std::test`:
-+/// `cargo +nightly miri test -p gix-packetline --features async-io --test async-packetline with_block_on`.
-+#[cfg(all(feature = "async-io", not(feature = "blocking-io")))]
-+#[test]
-+fn progress_and_data_sidebands_with_block_on() -> gix_testtools::TestResult {
-+    let input = b"000b\x02hello\n000a\x01world0000";
-+    let mut rd = StreamingPeekableIter::new(&input[..], &[PacketLineRef::Flush], false);
-+    let mut seen = Vec::new();
-+    let mut reader = rd.as_read_with_sidebands(|is_err, data| {
-+        seen.push((is_err, data.to_owned()));
-+        std::ops::ControlFlow::Continue(())
-+    });
+ impl<Find, Predicate> Topo<Find, Predicate>
+ where
+     Find: gix_object::Find,
+     Predicate: FnMut(&oid) -> bool,
+ {
+-    /// Once a corrupt graph is dropped, unknown generations may lead back to any queued commit.
+     fn cutoff(&self, generation: u64) -> u64 {
+         if self.commit_graph.is_some() { generation } else { 0 }
+     }
+ 
++    pub(super) fn priority(&self, idx: CommitIdx) -> u64 {
++        if self.commits[idx.index()].flags.contains(WalkFlags::InGraph) {
++            self.graph_commits[idx.index()].priority
++        } else {
++            u64::MAX
++        }
++    }
 +
-+    let mut out = Vec::new();
-+    futures_lite::future::block_on(reader.read_to_end(&mut out))?;
-+    drop(reader);
-+
-+    assert_eq!(out, b"world", "only the data sideband reaches the reader");
-+    assert_eq!(
-+        seen,
-+        [(false, b"hello".to_vec())],
-+        "the progress sideband is passed to the handler without its trailing newline"
-+    );
-+
-+    Ok(())
+     pub(super) fn compute_indegrees_to_depth(&mut self, gen_cutoff: u64) -> Result {
+         while let Some((generation, _)) = self.indegree_queue.peek() {
+             if *generation >= self.cutoff(gen_cutoff) {
+@@ -93,7 +107,7 @@ where
+ 
+                 if !parent.flags.contains(WalkFlags::InDegree) {
+                     parent.flags |= WalkFlags::InDegree;
+-                    self.indegree_queue.insert(parent.priority, parent_idx);
++                    self.indegree_queue.insert(self.priority(parent_idx), parent_idx);
+                 }
+             }
+         }
+@@ -120,7 +134,7 @@ where
+                 let parent = &mut self.commits[parent_idx.index()];
+                 if !parent.flags.contains(WalkFlags::Explored) {
+                     parent.flags |= WalkFlags::Explored;
+-                    self.explore_queue.insert(parent.priority, parent_idx);
++                    self.explore_queue.insert(self.priority(parent_idx), parent_idx);
+                 }
+             }
+         }
+@@ -137,7 +151,7 @@ where
+                 continue;
+             }
+ 
+-            let cutoff = self.cutoff(parent.priority);
++            let cutoff = self.cutoff(self.priority(parent_idx));
+             if cutoff < self.min_gen {
+                 self.min_gen = cutoff;
+                 self.compute_indegrees_to_depth(self.min_gen)?;
+@@ -188,7 +202,7 @@ where
+         if commit.flags.contains(WalkFlags::Added) {
+             // A late hidden mark must reach every parent, including ones skipped by first-parent traversal.
+             commit.flags.remove(WalkFlags::Added);
+-            self.explore_queue.insert(commit.priority, idx);
++            self.explore_queue.insert(self.priority(idx), idx);
+         }
+     }
+ 
+@@ -226,20 +240,21 @@ where
+                 && let Some(pos) = graph.lookup(commit.id)
+             {
+                 commit.flags |= WalkFlags::InGraph;
+-                commit.graph_pos = pos;
++                graph_commit_slot(&mut self.graph_commits, idx).pos = pos;
+             }
+             if commit.flags.contains(WalkFlags::InGraph) {
+-                let graph_commit = graph.commit_at(commit.graph_pos);
+-                commit.generation = graph_commit.generation();
+-                commit.priority = if graph.corrected_commit_dates_available()
++                let cached = &mut self.graph_commits[idx.index()];
++                let graph_commit = graph.commit_at(cached.pos);
++                cached.generation = graph_commit.generation();
++                cached.priority = if graph.corrected_commit_dates_available()
+                     && let Some(date) = graph_commit.corrected_commit_date()?
+                 {
+                     if date == u64::MAX {
+                         return Err(corruption("Commit-graph corrected commit date cannot be infinity").raise());
+                     }
+                     date
+                 } else {
+-                    u64::from(commit.generation.get())
++                    u64::from(cached.generation.get())
+                 };
+                 commit.flags |= WalkFlags::Loaded;
+                 commit.commit_time = graph_commit.committer_timestamp() as i64;
+@@ -263,17 +278,18 @@ where
+             "only commits in the graph are loaded without their parents"
+         );
+         let parents_start = self.parents_pool.len();
+-        for parent_pos in graph.commit_at(commit.graph_pos).iter_parents() {
+-            let Ok(parent_pos) = parent_pos else {
+-                // Discard the incomplete range and use the object database from now on.
+-                self.parents_pool.truncate(parents_start);
+-                self.commit_graph = None;
+-                return self.load_from_odb(idx);
++        for parent_pos in graph.commit_at(self.graph_commits[idx.index()].pos).iter_parents() {
++            let parent_pos = match parent_pos {
++                Ok(pos) => pos,
++    
+```
+
+**File**: `gix-traverse/src/commit/topo/mod.rs` (modified, +21/-7)
+```diff
+@@ -30,6 +30,8 @@ bitflags! {
+         const ParentsLoaded = 0b100000000000;
+         /// The position in the commit-graph is known.
+         const InGraph = 0b1000000000000;
++        /// An item already returned to the caller before a possible fallback to objects.
++        const Yielded = 0b10000000000000;
+     }
+ }
+ 
+@@ -43,25 +45,37 @@ impl CommitIdx {
+     }
+ }
+ 
+-/// Everything known about a commit, kept once per commit for the duration of the walk.
++/// Data used by both object-database and commit-graph walks.
+ pub(super) struct Commit {
+     id: gix_hash::ObjectId,
+     /// Only valid if [`WalkFlags::Loaded`] is set.
+     commit_time: gix_date::SecondsSinceUnixEpoch,
+     /// Only valid if [`WalkFlags::HasIndegree`] is set.
+     indegree: i32,
+-    /// Only valid if [`WalkFlags::Loaded`] is set.
+-    generation: gix_commitgraph::Generation,
+-    /// Generation used for ordering: corrected date on a v2 graph, topological generation on v1, infinity otherwise.
+-    priority: u64,
+-    /// Only valid if [`WalkFlags::InGraph`] is set.
+-    graph_pos: gix_commitgraph::Position,
+     /// The cached range in `Topo::parents_pool`. A first-parent walk need not cache the other parents.
+     parents_start: u32,
+     parents_len: u32,
+     flags: WalkFlags,
+ }
+ 
++#[derive(Clone, Copy)]
++pub(super) struct GraphCommit {
++    pos: gix_commitgraph::Position,
++    generation: gix_commitgraph::Generation,
++    /// Corrected commit date when available, otherwise the topological generation.
++    priority: u64,
 +}
 +
- #[crate::bisync::bisync]
- #[cfg_attr(feature = "blocking-io", test)]
- #[cfg_attr(all(feature = "async-io", not(feature = "blocking-io")), async_std::test)]
++impl Default for GraphCommit {
++    fn default() -> Self {
++        Self {
++            pos: gix_commitgraph::Position(0),
++            generation: gix_commitgraph::Generation::UNCOMPUTED,
++            priority: u64::MAX,
++        }
++    }
++}
++
+ impl Commit {
+     /// The range of parents in `Topo::parents_pool`, limited to the first parent if `first_only` is `true`.
+     fn parents_range(&self, first_only: bool) -> std::ops::Range<usize> {
+```
+
+**File**: `gix-traverse/tests/traverse/commit/topo.rs` (modified, +44/-12)
+```diff
+@@ -462,23 +462,33 @@ fn assert_unseen_generation_matches_git(
+ }
+ 
+ /// Return the `repo_name` repository with octopus merges inside and outside of a commit-graph that covers the
+-/// older half of the history. In `corrupt`, the graph can't provide the second parent of its octopus merge.
++/// older half of the history. In `corrupt`, the octopus merge has an unreadable parent and a different graph timestamp.
+ fn octopus_fixture(repo_name: &str) -> gix_testtools::TestResult<(PathBuf, gix_odb::Handle)> {
+     let (fixture_dir, ()) =
+-        gix_testtools::scripted_fixture_read_only_with_post("make_repo_for_topo_octopus.sh", 1, |fixture| {
++        gix_testtools::scripted_fixture_read_only_with_post("make_repo_for_topo_octopus.sh", 2, |fixture| {
+             if let gix_testtools::FixtureState::Uninitialized(path) = fixture {
+-                let graph_path = path.join("corrupt/.git/objects/info/commit-graph");
++                let repo_dir = path.join("corrupt");
++                let commits = parse_commit_names(&repo_dir)?;
++                let graph_path = repo_dir.join(".git/objects/info/commit-graph");
++                let file = gix_commitgraph::File::at(&graph_path)?;
++                let octopus = file.lookup(commits["octo3"]).expect("the octopus is in the graph");
++                let hash_len = file.object_hash().len_in_bytes();
+                 let mut data = std::fs::read(&graph_path)?;
+                 let table_end = 8 + usize::from(data[6]) * 12;
+-                let extra_edges = data[8..table_end]
+-                    .as_chunks::<12>()
+-                    .0
+-                    .iter()
+-                    .find(|entry| &entry[..4] == b"EDGE")
+-                    .expect("Git writes an extra-edge list for octopus merges");
+-                let first_edge_offset = usize::try_from(u64::from_be_bytes(extra_edges[4..].try_into()?))?;
++                let chunks = data[8..table_end].as_chunks::<12>().0;
++                let chunk_offset = |name: &[u8; 4]| {
++                    let entry = chunks
++                        .iter()
++                        .find(|entry| &entry[..4] == name)
++                        .expect("the fixture has this chunk");
++                    let offset = u64::from_be_bytes(entry[4..].try_into().expect("eight-byte chunk offset"));
++                    usize::try_from(offset).expect("the fixture offset fits in usize")
++                };
++                let first_edge_offset = chunk_offset(b"EDGE");
++                let date_offset = chunk_offset(b"CDAT") + octopus.0 as usize * (hash_len + 16) + hash_len + 12;
+                 // The last edge of a commit, pointing to a commit position that is far out of range.
+                 data[first_edge_offset..][..4].copy_from_slice(&0x80ff_ffff_u32.to_be_bytes());
++                data[date_offset..][..4].copy_from_slice(&1_700_000_650_u32.to_be_bytes());
+                 // Replace Git's read-only file rather than changing a live mapping.
+                 let replacement = graph_path.with_file_name("corrupt-commit-graph");
+                 std::fs::write(&replacement, data)?;
+@@ -613,24 +623,46 @@ fn corrupt_commit_graph_parents_are_read_from_the_odb() -> gix_testtools::TestRe
+                 first_only,
+                 "only a walk that needs the unreadable edge must fall back to the object database"
+             );
++            assert_eq!(
++                actual.iter().all(|info| info.generation.is_none()),
++                !first_only,
++                "after fallback, returned metadata comes from the object database"
++            );
++            assert_eq!(
++                actual[0].commit_time,
++                Some(if first_only { 1_700_000_650 } else { 1_700_000_600 }),
++                "the merge uses its object timestamp once the graph is discarded"
++            );
+             assert_eq!(
+                 actual[0].parent_ids.as_slice(),
+                 &all_parents[..if first_only { 1 } else { 3 }],
+                 "--{order} --{parent_mode}: the merge reports the requested parents in order"
+             );
+         }
+     }
++    let mut selected = std::collections::HashSet::new();
+     let late_fallback = topo::Builder::from_iters(&odb, [commits["left"], commits["right"]], None::<Vec<ObjectId>>)
+         .sorting(topo::Sorting::TopoOrder)
+         .with_commit_graph(Some(graph))
++        .with_predicate(|id| {
++            assert!(selected.insert(id.to_owned()), "fallback reuses the predicate decision");
++            true
++        })
+         .build()?
+-        .map(|info| info.map(|info| info.id))
+         .collect::<gix_error::Result<Vec<_>>>()?;
+     assert_eq!(
+-        late_fallback,
++        late_fallback.iter().map(|info| info.id).collect::<Vec<_>>(),
+         rev_list_baseline(&repo_dir, "late-fallback")?,
+         "a fallback on one branch must count outstanding children on the other before emitting their common root"
+     );
++    let octopus = late_fallback
++        .iter()
++        .position(|
 ```
 
 ---
 
-### Incident Patch 2: `4da13424` (2026-11-28)
-**Commit Message**: fix(gix-worktree): give `info/attributes` precedence at every depth
+### Incident Patch 2: `34be18fb` (2026-12-06)
+**Commit Message**: change(gix-traverse)!: require `Visit::should_visit_entry`
 
-Loading `$GIT_DIR/info/attributes` onto the directory stack let a
-descendant `.gitattributes` override it. Keep it in a separate group
-and search it before directory and global rules. Load the root list
-once: looking up the empty path before the first file must not put
-root macro definitions back above those from `info/attributes`.
+<!-- agent -->
+Breadth-first and depth-first tree traversals ask `Visit` delegates
+whether to visit an entry before tracking its path. A delegate can skip
+an entry and its subtree by returning `false`. Implementors must supply
+`should_visit_entry` and can return `true` to visit every entry.
 
-An `Outcome` created before the stack reads local attribute files can
-also retain an obsolete macro expansion if a definition changes but
-the number of names does not. Identify the metadata snapshot with a
-shared token that detaches on mutation. Refresh macro assignments and
-selected IDs together when an outcome sees different metadata, even
-when two collections contain the same number of names.
+`gix rev list` uses the predicate to reject objects it has already seen
+before assembling their paths. This keeps the first encountered path
+and preserves interrupt handling. The remaining in-tree delegates
+explicitly accept every entry in the pre-visit check.
 
-Compare worktree and index-backed lookups to `git check-attr` across
-directory transitions, including an index without a root attribute file.
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Astra <[REDACTED_EMAIL]>
 
-**File**: `gix-worktree/src/stack/state/attributes.rs` (modified, +20/-11)
+**File**: `gitoxide-core/src/repository/revision/list.rs` (modified, +4/-3)
 ```diff
-@@ -60,7 +60,6 @@ impl Attributes {
-     ///
-     /// * `globals` contribute first and consist of all globally available, static files.
-     /// * `info_attributes` is a path that should refer to `.git/info/attributes`, and it's not an error if the file doesn't exist.
--    /// * `case` is used to control case-sensitivity during matching.
-     /// * `source` specifies from where the directory-based attribute files should be loaded from.
-     pub fn new(
-         globals: AttributeMatchGroup,
-@@ -71,6 +70,7 @@ impl Attributes {
-         Attributes {
-             globals,
-             stack: Default::default(),
-+            info: Default::default(),
-             info_attributes,
-             source,
-             collection,
-@@ -94,11 +94,15 @@ impl Attributes {
-         objects: &dyn gix_object::Find,
-         stats: &mut Statistics,
-     ) -> std::io::Result<()> {
-+        let read_macros_as_dir_is_root = root == dir;
-+        // An empty path or a failed first component can cause another push of the root, which is never popped.
-+        if read_macros_as_dir_is_root && self.stack.num_pattern_lists() != 0 {
-+            return self.load_info_attributes(buf, stats);
-+        }
-         let attr_path_relative = gix_path::join_bstr_unix_pathsep(rela_dir, ".gitattributes");
-         let attr_file_in_index = id_mappings.binary_search_by(|t| t.0.as_bstr().cmp(attr_path_relative.as_ref()));
-         // Git does not follow symbolic links as per documentation.
-         let no_follow_symlinks = false;
--        let read_macros_as_dir_is_root = root == dir;
+@@ -341,6 +341,10 @@ mod objects {
+     }
  
-         let mut added = false;
-         match self.source {
-@@ -162,23 +166,29 @@ impl Attributes {
+     impl<W: Write> Visit for Visitor<'_, W> {
++        fn should_visit_entry(&mut self, entry: &EntryRef<'_>) -> bool {
++            !entry.mode.is_commit() && (!self.seen.contains(entry.oid) || gix::interrupt::is_triggered())
++        }
++
+         fn pop_back_tracked_path_and_set_current(&mut self) {
+             self.path.pop_back_tracked_path_and_set_current();
+         }
+@@ -360,9 +364,6 @@ mod objects {
+             self.visit(entry, Kind::Tree)
+         }
+         fn visit_nontree(&mut self, entry: &EntryRef<'_>) -> Action {
+-            if entry.mode.is_commit() {
+-                return ControlFlow::Continue(false);
+-            }
+             self.visit(entry, Kind::Blob)
+         }
+     }
+```
+
+**File**: `gitoxide-core/src/repository/tree.rs` (modified, +4/-0)
+```diff
+@@ -72,6 +72,10 @@ mod entries {
+     }
+ 
+     impl gix::traverse::tree::Visit for Traverse<'_, '_> {
++        fn should_visit_entry(&mut self, _entry: &EntryRef<'_>) -> bool {
++            true
++        }
++
+         fn pop_back_tracked_path_and_set_current(&mut self) {
+             self.path = self.path_deque.pop_back().unwrap_or_default();
+         }
+```
+
+**File**: `gix-diff/src/tree_with_rewrites/function.rs` (modified, +4/-0)
+```diff
+@@ -236,6 +236,10 @@ mod tree_to_changes {
+     }
+ 
+     impl gix_traverse::tree::Visit for Delegate<'_> {
++        fn should_visit_entry(&mut self, _entry: &EntryRef<'_>) -> bool {
++            true
++        }
++
+         fn pop_back_tracked_path_and_set_current(&mut self) {
+             self.recorder.pop_back_tracked_path_and_set_current();
+         }
+```
+
+**File**: `gix-index/src/init.rs` (modified, +4/-0)
+```diff
+@@ -174,6 +174,10 @@ pub mod from_tree {
+     }
+ 
+     impl Visit for CollectEntries {
++        fn should_visit_entry(&mut self, _entry: &gix_object::tree::EntryRef<'_>) -> bool {
++            true
++        }
++
+         fn pop_back_tracked_path_and_set_current(&mut self) {
+             self.path = self.path_deque.pop_back().unwrap_or_default();
+         }
+```
+
+**File**: `gix-pack/src/data/output/count/objects/tree.rs` (modified, +4/-0)
+```diff
+@@ -94,6 +94,10 @@ pub mod traverse {
+     where
+         H: InsertImmutable,
+     {
++        fn should_visit_entry(&mut self, _entry: &EntryRef<'_>) -> bool {
++            true
++        }
++
+         fn pop_back_tracked_path_and_set_current(&mut self) {}
+ 
+         fn pop_front_tracked_path_and_set_current(&mut self) {}
+```
+
+**File**: `gix-traverse/src/tree/breadthfirst.rs` (modified, +3/-0)
+```diff
+@@ -57,6 +57,9 @@ pub(super) mod function {
+         loop {
+             for entry in tree {
+                 let entry = entry.or_raise(|| gix_error::corruption("A tree could not be decoded during traversal"))?;
++                if !delegate.should_visit_entry(&entry) {
++                    continue;
++                }
+                 if entry.mode.is_tree() {
+                     delegate.push_path_component(entry.filename);
+                     let action = delegate.visit_tree(&entry);
+```
+
+**File**: `gix-traverse/src/tree/depthfirst.rs` (modified, +3/-0)
+```diff
+@@ -71,6 +71,9 @@ pub(super) mod function {
+                     delegate.pop_back_tracked_path_and_set_current();
+                     while let Some(entry) = iter.next() {
+                         let entry = entry.or_raise(|| corruption("A tree could not be decoded during traversal"))?;
++                        if !delegate.should_visit_entry(&entry) {
++                            continue;
++                        }
+                         if entry.mode.is_tree() {
+                             delegate.push_path_component(entry.filename);
+                             let res = delegate.visit_tree(&entry);
+```
+
+**File**: `gix-traverse/src/tree/mod.rs` (modified, +3/-0)
+```diff
+@@ -5,6 +5,9 @@ use gix_object::bstr::{BStr, BString};
+ /// A trait to allow responding to a traversal designed to observe all entries in a tree, recursively while keeping track of
+ /// paths if desired.
+ pub trait Visit {
++    /// Return `false` to skip an entry and its subtree before tracking its path, or `true` to visit it.
++    fn should_visit_entry(&mut self, entry: &gix_object::tree::EntryRef<'_>) -> bool;
++
+     /// Sets the full path in the back of the queue so future calls to push and pop components affect it instead.
+     ///
+     /// Note that the first call is made without an accompanying call to [`Self::push_back_tracked_path_component()`]
+```
+
+---
+
+### Incident Patch 3: `6d02bc1e` (2026-12-06)
+**Commit Message**: Review corrected-date walks and document the old Git truncation bug
+
+- [P2] Fall back when older Git wrote nonmonotonic corrected dates — gix-revision/src/merge_base/function.rs:299-303
+  Older Git versions, including Apple Git 2.54, could truncate corrected dates above `u32::MAX` when computing a child's date. Those caches still advertise `GDA2`. On one such cache, the patch rejected a direct ancestor, counted a shared commit as exclusive, and yielded a parent before its child; the prior topological-level walks got all three right. Detect affected caches before using their dates as bounds and fall back to topological levels, preserving older-cache compatibility.
+
+  Resolution: Leave affected commit-graphs unsupported, matching Git’s normal read path. A likely uncommon legacy cache does not justify the extra code or the cost of scanning every v2 graph on first use. Affected caches can be discarded and rebuilt with a fixed Git without changing repository history. Keep this test as an ignored reproducer.
+
+- [P2] Check the remaining parents before returning ancestry success — gix-revision/src/merge_base/function.rs:446-447
+  For an uncached merge whose first parent is the queried ance
+
+**File**: `gix-revision/src/ahead_behind_counts.rs` (modified, +49/-10)
+```diff
+@@ -22,6 +22,8 @@ pub(crate) mod function {
+         },
+     };
+ 
++    const BOTH: Flags = Flags::COMMIT1.union(Flags::COMMIT2);
++
+     /// Count commits reachable exclusively from `tip_commit_id` or `base_commit_id`, matching
+     /// `git rev-list --left-right --count tip...base`. Equal commits return zero for both counts.
+     /// All input commits must exist. Missing parents are treated as the end of the available history.
+@@ -31,8 +33,8 @@ pub(crate) mod function {
+     /// Reuse `graph` to retain cached commits between calls. Its flags are automatically cleared.
+     /// With nonzero, unsaturated commit-graph generations, traversal stops once only shared history remains.
+     /// Otherwise, the walk may visit all available ancestors to account for colors arriving at already visited commits.
+-    /// Like in Git, the generation is the corrected commit date if all layers of the commit-graph have it, which limits
+-    /// the walk to recent history, or the topological level otherwise.
++    /// The walk uses corrected commit dates if every commit-graph layer provides them, and topological levels otherwise.
++    /// When using corrected dates, it can defer shared commits whose topological levels are too low to reach the next exclusive commit.
+     /// Exact counts can require substantially more traversal than [`is_ancestor()`](crate::merge_base::is_ancestor()).
+     pub fn ahead_behind_counts(
+         tip_commit_id: ObjectId,
+@@ -47,8 +49,12 @@ pub(crate) mod function {
+ 
+         graph.reset_commit_data(drop);
+         let kind = GenerationKind::from_graph(graph);
+-        let both = Flags::COMMIT1 | Flags::COMMIT2;
++        let bound_shared_history = matches!(kind, GenerationKind::CorrectedCommitDate)
++            && graph
++                .commit_graph()
++                .is_some_and(gix_commitgraph::Graph::generation_numbers_available);
+         let mut queue = PriorityQueue::new();
++        let mut deferred_shared = PriorityQueue::new();
+         let mut pending_exclusive = 2;
+         let mut pending_outside_commit_graph = 0;
+         let mut unreliable_generations = false;
+@@ -63,13 +69,18 @@ pub(crate) mod function {
+ 
+         // Commits outside the commit-graph sort first; zero or saturated generations can violate parent ordering.
+         while pending_exclusive != 0 || pending_outside_commit_graph != 0 || unreliable_generations {
+-            let Some((info, commit_id)) = queue.pop() else {
++            let next = if bound_shared_history {
++                pop_with_topological_bound(&mut queue, &mut deferred_shared, graph)
++            } else {
++                queue.pop_value()
++            };
++            let Some(commit_id) = next else {
+                 break;
+             };
+-            pending_outside_commit_graph -= usize::from(info.is_outside_commit_graph());
+             let commit = graph.get_mut(&commit_id).expect("everything queued is in graph");
+-            let colors = commit.data & both;
+-            pending_exclusive -= usize::from(colors != both);
++            pending_outside_commit_graph -= usize::from(commit.generation.is_none());
++            let colors = commit.data & BOTH;
++            pending_exclusive -= usize::from(colors != BOTH);
+             commit.data.remove(Flags::ENQUEUED);
+             for parent_commit_id in commit.parents.clone() {
+                 graph
+@@ -80,14 +91,14 @@ pub(crate) mod function {
+                         let info = GenThenTime::new(parent, kind);
+                         unreliable_generations |= !info.has_reliable_generation() && !info.is_outside_commit_graph();
+                         if parent.data.contains(Flags::ENQUEUED) {
+-                            pending_exclusive -= usize::from((parent.data & both) != both);
++                            pending_exclusive -= usize::from(!parent.data.contains(BOTH));
+                         } else {
+                             pending_outside_commit_graph += usize::from(info.is_outside_commit_graph());
+                             queue.insert(info, parent_commit_id);
+                             parent.data |= Flags::ENQUEUED;
+                         }
+                         parent.data |= colors;
+-                        pending_exclusive += usize::from((parent.data & both) != both);
++                        pending_exclusive += usize::from(!parent.data.contains(BOTH));
+                     })
+                     .or_raise(|| message("could not insert parent commit into graph for ahead/behind traversal"))?;
+             }
+@@ -96,10 +107,38 @@ pub(crate) mod function {
+         // Date ordering can revisit commits, so count only after their colors have settled.
+         let mut counts = Outcome::default();
+         graph.reset_commit_data(|flags| {
+-            let colors = flags & both;
++            let colors = flags & BOTH;
+             counts.ahead += usize::from(colors == Flags::COMMIT1);
+             counts.behind += usize::from(colors == Flags::COMMIT2);
+         });
+         Ok(
+```
+
+**File**: `gix-revision/src/merge_base/function.rs` (modified, +9/-7)
+```diff
+@@ -65,7 +65,7 @@ pub fn merge_base(
+ /// generation of `ancestor_commit_id` stops the walk once only commits with a lower generation remain.
+ /// Like in Git, generations are corrected commit dates if all layers of the commit-graph have them, which limits the walk
+ /// to recent history, and topological levels otherwise. The latter still rule out commits if the former can't.
+-/// In any case, the walk stops once `ancestor_commit_id` is reached.
++/// Once the walk finds `ancestor_commit_id` among a commit's parents, it validates that full parent list before stopping.
+ pub fn is_ancestor(
+     ancestor_commit_id: ObjectId,
+     descendant_commit_id: ObjectId,
+@@ -367,9 +367,9 @@ enum PaintMode {
+ }
+ 
+ /// Paint the histories of `first` and `others` in their own color and return the merge-base candidates found on the way.
+-/// In ancestor mode, only find out if `first` is an ancestor of one of the `others`: all parents must exist,
+-/// commits with a lower reliable generation than `first` are skipped as they can't reach it, and the walk stops once
+-/// it is reached. The returned candidates are incomplete then.
++/// In ancestor mode, skip commits with a lower reliable generation than `first`. The parents of each processed
++/// commit must exist. If one is `first` and was reached from the `others`, stop after checking the full parent list.
++/// The returned candidates are incomplete then.
+ fn paint_down_to_common(
+     first: ObjectId,
+     others: &[ObjectId],
+@@ -431,6 +431,7 @@ fn paint_down_to_common(
+             flags_without_result |= Flags::STALE;
+         }
+ 
++        let mut found_ancestor = false;
+         for parent_id in commit.parents.clone() {
+             let parent = graph
+                 .get_or_insert_full_commit(parent_id, |parent| {
+@@ -443,11 +444,12 @@ fn paint_down_to_common(
+                 parent.ok_or_raise(|| {
+                     message!("Parent commit {parent_id} could not be found for ancestry traversal").not_found()
+                 })?;
+-                if parent_id == first && flags_without_result.contains(Flags::COMMIT2) {
+-                    return Ok(out);
+-                }
++                found_ancestor |= parent_id == first && flags_without_result.contains(Flags::COMMIT2);
              }
          }
- 
--        // Need one stack level per component so push and pop matches, but only if this isn't the root level which is never popped.
--        if !added && self.info_attributes.is_none() {
-+        // Keep one list per directory, even for a root without a .gitattributes file.
-+        if !added {
-             self.stack
-                 .add_patterns_buffer(&[], "<empty dummy>".into(), None, &mut self.collection, true)?;
-         }
- 
--        // When reading the root, always the first call, we can try to also read the `.git/info/attributes` file which is
--        // by nature never popped, and follows the root, as global.
--        if let Some(info_attr) = self.info_attributes.take() {
--            let added = self.stack.add_patterns_file(
--                info_attr,
-+        if read_macros_as_dir_is_root {
-+            self.load_info_attributes(buf, stats)?;
++        if found_ancestor {
++            break;
 +        }
-+        Ok(())
-+    }
-+
-+    fn load_info_attributes(&mut self, buf: &mut Vec<u8>, stats: &mut Statistics) -> std::io::Result<()> {
-+        if let Some(info_attr) = &self.info_attributes {
-+            let added = self.info.add_patterns_file(
-+                info_attr.clone(),
-                 true,
-                 None,
-                 buf,
-                 &mut self.collection,
-                 true, /* read macros */
-             )?;
-+            self.info_attributes = None;
-             stats.pattern_files += usize::from(added);
-             stats.tried_pattern_files += 1;
-         }
-@@ -193,10 +203,9 @@ impl Attributes {
-         is_dir: Option<bool>,
-         out: &mut gix_attributes::search::Outcome,
-     ) -> bool {
--        // assure `out` is ready to deal with possibly changed collections (append-only)
-         out.initialize(&self.collection);
+     }
  
--        let groups = [&self.globals, &self.stack];
-+        let groups = [&self.globals, &self.stack, &self.info];
-         let mut has_match = false;
-         groups.iter().rev().any(|group| {
-             has_match |= group.pattern_matching_relative_path(relative_path, case, is_dir, out);
+     Ok(out)
 ```
 
-**File**: `gix-worktree/src/stack/state/mod.rs` (modified, +6/-7)
+**File**: `gix-revision/tests/fixtures/make_ancestor_missing_parent_repo.sh` (modified, +4/-1)
 ```diff
-@@ -11,15 +11,14 @@ type IgnoreMatchGroup = gix_ignore::Search;
- #[derive(Default, Clone)]
- #[cfg(feature = "attributes")]
- pub struct Attributes {
--    /// Attribute patterns which aren't tied to the repository root, hence are global, they contribute first.
-+    /// Attribute patterns which aren't tied to the repository root, hence are global; they have the lowest precedence.
-     globals: AttributeMatchGroup,
--    /// Attribute patterns that match the currently set directory (in the stack).
--    ///
--    /// Note that the root-level file is always loaded, if present, followed by, the `$GIT_DIR/info/attributes`, if present, based
--    /// on the location of the `info_attributes` file.
-+    /// Attribute patterns that match the currently set directory (in the stack), ordered from repository root to deepest directory.
-     stack: AttributeMatchGroup,
--    /// The first time we push the root, we have to load additional information from this file if it exists along with the root attributes
--    /// file if possible, and keep them there throughout.
-+    /// Attribute patterns loaded from `$GIT_DIR/info/attributes` (or `$GIT_COMMON_DIR/info/attributes`), which have the highest
-+    /// precedence and override `.gitattributes` files at any depth.
-+    info: AttributeMatchGroup,
-+    /// The first time we push the root, we load this file if it exists into `info` and keep it there throughout.
-     info_attributes: Option<std::path::PathBuf>,
-     /// A lookup table to accelerate searches.
-     collection: gix_attributes::search::MetadataCollection,
+@@ -8,12 +8,15 @@ tree_id=$(git mktree </dev/null)
+ base_commit_id=$(printf 'base\n' | git commit-tree "$tree_id")
+ parent_commit_id=$(printf 'parent\n' | git commit-tree "$tree_id" -p "$base_commit_id")
+ tip_commit_id=$(printf 'tip\n' | git commit-tree "$tree_id" -p "$parent_commit_id")
++# This merge reaches base directly, but its second parent will be missing.
++merge_commit_id=$(printf 'merge\n' | git commit-tree "$tree_id" -p "$base_commit_id" -p "$parent_commit_id")
+ git update-ref refs/tags/base "$base_commit_id"
+ git update-ref refs/tags/parent "$parent_commit_id"
+ git update-ref refs/tags/tip "$tip_commit_id"
++git update-ref refs/tags/merge "$merge_commit_id"
+ rm ".git/objects/${parent_commit_id:0:2}/${parent_commit_id:2}"
+ 
+-for direction in base-tip tip-base; do
++for direction in base-tip tip-base base-merge; do
+   ancestor=${direction%-*}
+   descendant=${direction#*-}
+   status=0
 ```
 
-**File**: `gix-worktree/tests/fixtures/generated-archives/.gitignore` (modified, +1/-0)
+**File**: `gix-revision/tests/fixtures/make_merge_base_repo_with_corrected_dates.sh` (modified, +5/-3)
 ```diff
-@@ -10,6 +10,7 @@ make_ignore_and_attributes_setup_sha256.tar
- # Bakes `git check-attr` baseline output, which may vary by git version.
- make_attributes_baseline.tar
- make_attributes_baseline_sha256.tar
-+make_attributes_info_precedence*.tar*
- # Sparse flags and diagnostics are recorded from the host Git, not archived.
- make_sparse_baseline*.tar*
- # Uses `ln -s` (including a symlink to the base directory); symlinks do not
+@@ -13,7 +13,8 @@ set -eu -o pipefail
+ # The topological generations of the side branch are low, so walks that are limited or ordered by them have to
+ # go far down the mainline once they see the side branch. Its corrected commit dates are high though, which
+ # keeps such walks at the top of the history.
+-# `m20` continues the mainline after the side branch was created, without merging it.
++# `m20` continues the old mainline without merging the side branch.
++# `merge-m20` merges it with s3, making `m20` the only difference in ancestry between the two merges.
+ # `past` is older than all other commits, but its parent `future` raises its corrected commit date so much
+ # that the offset to its own date needs the overflow chunk of the commit-graph.
+ # The `uncached*` commits are created after writing the commit-graphs, so they are never part of them.
+@@ -41,10 +42,11 @@ commit 1001 s1 s0
+ commit 1002 s2 s1
+ commit 1003 s3 s2
+ commit 1010 alt s1
+-commit 1100 m20 m19
++commit 20 m20 m19
+ commit 1500 merge1 m19 s1
+ commit 2000 merge m19 s3
+ commit 2001 top merge
++commit 2002 merge-m20 m20 s3
+ commit 2010 A m19 s3
+ commit 2011 B s3 m19
+ commit 3000000000 future s3
+@@ -82,7 +84,7 @@ function baseline () {
+   echo
+ }
+ 
+-commits="m0 m19 m20 s1 s3 alt merge1 merge top A B past uncached1 uncached2"
++commits="m0 m19 m20 s1 s3 alt merge1 merge merge-m20 top A B past uncached1 uncached2"
+ for first in $commits; do
+   for second in $commits; do
+     baseline "$first" "$second"
 ```
 
-**File**: `gix-worktree/tests/fixtures/make_attributes_info_precedence.sh` (added, +43/-0)
+**File**: `gix-revision/tests/revision/merge_base/corrected_dates.rs` (modified, +16/-0)
 ```diff
-@@ -0,0 +1,43 @@
+@@ -138,6 +138,22 @@ fn recent_commits_do_not_walk_old_history() -> TestResult {
+              and is visited first unless ordered by corrected commit date"
+         );
+ 
++        let mut graph = new_graph();
++        assert_eq!(
++            ahead_behind_counts(
++                tag_commit_id(&root, "merge")?,
++                tag_commit_id(&root, "merge-m20")?,
++                &mut graph
++            )?,
++            Outcome { ahead: 1, behind: 2 },
++            "each merge is exclusive and merge-m20 adds m20"
++        );
++        assert_eq!(
++            graph.len(),
++            5,
++            "{graph_name}: the shared s3 has a higher corrected date than m20, but its level is too low to reach m20"
++        );
++
+         let mut graph = new_graph();
+         assert_eq!(
+             merge_base(tag_commit_id(&root, "A")?, &[tag_commit_id(&root, "B")?], &mut graph)?,
+```
+
+**File**: `gix-revision/tests/revision/merge_base/is_ancestor.rs` (modified, +17/-0)
+```diff
+@@ -216,5 +216,22 @@ fn missing_parents_are_errors_unless_the_graph_represents_a_shallow_boundary() -
+             "callers can represent intentional shallow roots by clearing their parents"
+         );
+     }
++    let merge_commit_id = tag_commit_id(&root, "merge")?;
++    assert_eq!(
++        std::fs::read_to_string(root.join("base-merge.status"))?.trim(),
++        "128",
++        "Git fails when a later parent is missing"
++    );
++    let mut graph = gix_revision::Graph::new(&odb, None);
++    let err =
++        is_ancestor(base_commit_id, merge_commit_id, &mut graph).expect_err("the merge's second parent is missing");
++    assert!(
++        err.is_not_found(),
++        "the missing parent retains its not-found classification"
++    );
++    assert!(
++        err.to_string().contains(&parent_commit_id.to_string()),
++        "the error identifies the missing parent"
++    );
+     Ok(())
+ }
+```
+
+**File**: `gix/tests/fixtures/make_nonmonotonic_commit_graph.sh` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
 +#!/usr/bin/env bash
 +set -eu -o pipefail
 +
-+# Only the worktree has a root .gitattributes; the index-only baseline thus has no root list.
-+# Compare the same stack across deep paths, empty and populated siblings, and back at the root.
++# Older Git truncates the corrected date of "future" (2^32) when calculating
++# the date of "child". The edge crosses a split commit-graph layer boundary.
++# With the resulting dates, "root" sorts ahead of "child" as well.
 +git init -q
-+mkdir -p sub/leaf sibling empty
-+cat >user.attributes <<'EOF'
-+[attr]flavor expanded=global
-+[attr]cleared obsolete=global
-+[attr]from-root used=global
-+* flavor cleared global-only
-+EOF
-+cat >.gitattributes <<'EOF'
-+[attr]flavor expanded=root
-+[attr]from-root used=root
-+* winner=root local=root root-only
-+EOF
-+cat >sub/.gitattributes <<'EOF'
-+[attr]flavor expanded=ignored
-+* winner=sub local=sub sub-only
-+EOF
-+printf '* winner=leaf local=leaf enable=no disable=yes clear=yes binary\n' >sub/leaf/.gitattributes
-+printf '* local=sibling\n' >sibling/.gitattributes
-+cat >.git/info/attributes <<'EOF'
-+[attr]flavor expanded=info
-+[attr]cleared
-+[attr]binary -diff -merge text
-+* from-root
-+sub/leaf/* winner=info enable -disable !clear
-+EOF
-+git add sub/leaf/.gitattributes sub/.gitattributes sibling/.gitattributes
-+
-+record() {
-+  for path in sub/leaf/a empty/b sibling/c root-file sub/d sub/leaf/e; do
-+    echo "$path"
-+    git -c core.attributesFile="$PWD/user.attributes" check-attr "$@" \
-+      winner local root-only sub-only global-only expanded used obsolete enable disable clear text -- "$path"
-+    echo
-+  done
++commit() {
++  GIT_AUTHOR_DATE="@$1 +0000" GIT_COMMITTER_DATE="@$1 +0000" git commit -qm "$2" --allow-empty
++  # Older 32-bit Git formats the commit date even when creating a lightweight tag.
++  git update-ref "refs/tags/$2" HEAD
 +}
-+record >baseline.worktree
-+record --cached >baseline.cached
++commit 3100000000 root
++commit 4294967296 future
++git -c commitGraph.generationVersion=2 commit-graph write --reachable --split=no-merge
++commit 3000000000 child
++commit 3000000001 tip
++
++# Record Git's answers from the objects before installing the affected graph.
++git -c core.commitGraph=false merge-base --is-ancestor future child
++printf '%s %s 0 ' "$(git rev-parse child)" "$(git rev-parse future)" >.git/history.baseline
++git -c core.commitGraph=false rev-list --left-right --count child...future >>.git/history.baseline
++git -c core.commitGraph=false rev-list --topo-order future tip >.git/topo.baseline
++
++git -c commitGraph.generationVersion=2 commit-graph write --reachable --split=no-merge
 ```
 
-**File**: `gix-worktree/tests/worktree/stack/attributes.rs` (modified, +44/-0)
+**File**: `gix/tests/gix/repository/revision.rs` (modified, +85/-0)
 ```diff
-@@ -74,6 +74,50 @@ fn baseline() -> TestResult {
+@@ -446,6 +446,91 @@ fn ahead_behind_counts_match_git() -> TestResult {
      Ok(())
  }
  
 +#[test]
-+fn info_attributes_override_per_directory_files() -> TestResult {
-+    use state::attributes::Source::{IdMapping, IdMappingThenWorktree, WorktreeThenIdMapping};
++#[ignore = "commit-graphs with corrected dates truncated by older Git are unsupported"]
++fn nonmonotonic_corrected_dates_fall_back_to_topological_generations() -> TestResult {
++    use gix::revision::walk::Sorting;
 +
-+    let base = crate::scripted_fixture_read_only("make_attributes_info_precedence.sh")?;
-+    let git_dir = base.join(".git");
-+    let hash = gix_testtools::object_hash();
-+    let index = gix_index::File::at(git_dir.join("index"), hash, false, Default::default())?;
-+    let odb = gix_odb::at(git_dir.join("objects"), hash)?;
-+    let case = gix_glob::pattern::Case::Sensitive;
-+    for source in [WorktreeThenIdMapping, IdMapping, IdMappingThenWorktree] {
-+        let mut buf = Vec::new();
-+        let mut collection = gix_attributes::search::MetadataCollection::default();
-+        let globals = gix_attributes::Search::new_globals([base.join("user.attributes")], &mut buf, &mut collection)?;
-+        let state = gix_worktree::stack::State::AttributesStack(state::Attributes::new(
-+            globals,
-+            Some(git_dir.join("info/attributes")),
-+            source,
-+            collection,
-+        ));
-+        let mappings = state.id_mappings_from_index(&index, index.path_backing(), case);
-+        let mut stack = gix_worktree::Stack::new(&base, state, case, buf, mappings);
++    let (path, ()) =
++        gix_testtools::scripted_fixture_read_only_with_post("make_nonmonotonic_commit_graph.sh", 3, |fixture| {
++            if let gix_testtools::FixtureState::Uninitialized(path) = fixture {
++                let repo = gix::open_opts(path, crate::util::restricted())?;
++                let graph = repo.commit_graph()?;
++                let split_dir = repo.objects.store_ref().path().join("info/commit-graphs");
++                let chain_path = split_dir.join("commit-graph-chain");
++                let chain = std::fs::read_to_string(&chain_path)?;
++                let mut layers = chain.lines();
++                let base = layers.next().expect("Git wrote a base layer");
++                let layer = layers.next().expect("Git wrote a layer above the base");
++                let base_graph = gix_commitgraph::Graph::from_file(
++                    &split_dir.join(format!("graph-{base}.graph")),
++                    repo.object_hash(),
++                )?;
++                assert!(
++                    base_graph.corrected_commit_dates_available(),
++                    "a valid layer can use dates above u32::MAX"
++                );
++                let graph_path = split_dir.join(format!("graph-{layer}.graph"));
++                let mut data = std::fs::read(&graph_path)?;
++                let generation_data = data[8..][..usize::from(data[6]) * 12]
++                    .as_chunks::<12>()
++                    .0
++                    .iter()
++                    .find(|entry| &entry[..4] == b"GDA2")
++                    .expect("Git wrote corrected commit dates");
++                let start = usize::try_from(u64::from_be_bytes(generation_data[4..].try_into()?))?;
++                // Force the dates an affected Git writes, even when the fixture runs with fixed Git.
++                for name in ["child", "tip"] {
++                    let commit = graph
++                        .commit_by_id(repo.rev_parse_single(name)?)
++                        .expect("commit is cached");
++                    data[start + commit.position().0 as usize * 4..][..4].fill(0);
++                }
++                let trailer_offset = data.len() - repo.object_hash().len_in_bytes();
++                let (contents, trailer) = data.split_at_mut(trailer_offset);
++                let mut hasher = gix_hash::hasher(repo.object_hash());
++                hasher.update(contents);
++                let checksum = hasher.try_finalize()?;
++                trailer.copy_from_slice(checksum.as_slice());
++                if checksum != layer {
++                    std::fs::write(split_dir.join(format!("graph-{checksum}.graph")), data)?;
++                    let replacement = split_dir.join("new-chain");
++                    std::fs::write(&replacement, format!("{base}\n{checksum}\n"))?;
++                    gix_testtools::rename(replacement, chain_path)?;
++                }
++            }
++            Ok(())
++        })?;
++    let repo = gix::open_opts(path, crate::util::restricted())?;
++    let mut graph = repo.revision_graph()?;
++    assert!(
++        graph.commit_graph().is_some(),
++        "the revision walks use the split commit-graph"
++    );
++    assert_history_queries_match_git(&repo, &mut graph, "history.baseline")?;
 +
-+        let baseline = if matches!(source, IdMapping) {
-+            "baseline.cached"
-+        } else {
-+            "baseline.worktree"
-+        };
-+        let input = std::fs::read(base.join(baseline))?;
-+        let mut cases = (baseline::Expectations { lines: input.lines() }).peekable();
-+        let (_, first) = cases.peek().expect("fixture has Git reference results");
-+        let mut out = stack.selected_attribute_matches(first.iter().map(|a| a.name.as_str()));
-+
-+        // Looking up the root before the first file must not re-install root macros above info macros.
-+        let _root = stack.at_entry("", None, &odb)?;
-+        for (path, expected) in cases {
-+            stack.at_entry(path, None, &odb)?.matching_attributes(&mut out);
-+            let actual: Vec<_> = out.iter_selected().map(|m| m.assignment).collect();
-+            assert_eq!(actual, expected, "{source:?} must match git check-attr for {path:?}");
-+        }
-+    }
-+    Ok(())
-+}
-+
- fn assert_references(out: &Outcome) {
-     for m in out.iter() {
-         if let Some(source) = m.kind.source_id() {
-```
-
----
-
-### Incident Patch 3: `96a58b9f` (2026-12-04)
-**Commit Message**: fix(gix-attributes): refresh outcomes when attribute metadata changes
-
-A reused `Outcome` could retain old macro assignments or selected IDs
-when its collection changed without changing the number of names. This
-can happen when loading higher-priority macros from `info/attributes`
-or reusing an outcome with another collection.
-
-Track the metadata version shared by collections and outcomes. Refresh
-macro assignments and resolve selections by name when it changes.
-
-Co-authored-by: Mark Blum <[REDACTED_EMAIL]>
-
-**File**: `gix-attributes/src/search/mod.rs` (modified, +5/-0)
-```diff
-@@ -109,6 +109,8 @@ pub struct Outcome {
-     /// The amount of attributes that still need to be set, or `None` if this outcome is consumed which means it
-     /// needs to be re-initialized.
-     remaining: Option<usize>,
-+    /// Identifies the collection contents last synchronized into `matches_by_id`.
-+    metadata_version: Option<OwnShared<()>>,
- }
- 
- #[derive(Default, Clone)]
-@@ -136,6 +138,9 @@ pub struct MetadataCollection {
-     ///
-     /// This is the inverse of the order attributes are searched.
-     name_to_meta: HashMap<Name, Metadata>,
-+    /// Shared by collections and outcomes with the same names, IDs and macro definitions.
-+    /// Detach with `make_mut` before changing any of these.
-+    version: OwnShared<()>,
- }
- 
- /// Metadata associated with an attribute or macro name.
-```
-
-**File**: `gix-attributes/src/search/outcome.rs` (modified, +17/-25)
-```diff
-@@ -15,21 +15,24 @@ impl Outcome {
-     /// Initialize this instance to collect outcomes for all names in `collection`, which represents all possible attributes
-     /// or macros we may visit, and [`reset`][Self::reset()] it unconditionally.
-     ///
--    /// This must be called after each time `collection` changes.
-+    /// Call this whenever the collection changes. Any previous selection is retained by name.
-     pub fn initialize(&mut self, collection: &MetadataCollection) {
--        if self.matches_by_id.len() != collection.name_to_meta.len() {
--            let global_num_attrs = collection.name_to_meta.len();
--
--            self.matches_by_id.resize(global_num_attrs, Default::default());
-+        if self
-+            .metadata_version
-+            .as_ref()
-+            .is_none_or(|version| !OwnShared::ptr_eq(version, &collection.version))
-+        {
-+            self.matches_by_id
-+                .resize(collection.name_to_meta.len(), Default::default());
- 
--            // NOTE: This works only under the assumption that macros remain defined.
--            for (order, macro_attributes) in collection.iter().filter_map(|(_, meta)| {
--                (!meta.macro_attributes.is_empty()).then_some((meta.id.0, &meta.macro_attributes))
--            }) {
--                self.matches_by_id[order].macro_attributes.clone_from(macro_attributes);
-+            for (_, meta) in collection.iter() {
-+                self.matches_by_id[meta.id.0]
-+                    .macro_attributes
-+                    .clone_from(&meta.macro_attributes);
-             }
-+            self.metadata_version = Some(collection.version.clone());
- 
--            for (name, id) in self.selected.iter_mut().filter(|(_, id)| id.is_none()) {
-+            for (name, id) in &mut self.selected {
-                 *id = collection.name_to_meta.get(name.as_ref()).map(|meta| meta.id);
-             }
-         }
-@@ -295,22 +298,10 @@ impl MetadataCollection {
- 
- impl MetadataCollection {
-     pub(crate) fn id_for_macro(&mut self, name: &str, attrs: &mut Assignments) -> AttributeId {
--        let order = match self.name_to_meta.get_mut(name) {
--            Some(meta) => meta.id,
--            None => {
--                let order = AttributeId(self.name_to_meta.len());
--                self.name_to_meta.insert(
--                    NameRef(name).to_owned(),
--                    Metadata {
--                        id: order,
--                        macro_attributes: Default::default(),
--                    },
--                );
--                order
--            }
--        };
-+        let order = self.id_for_attribute(name);
- 
-         self.assign_order_to_attributes(attrs);
-+        OwnShared::make_mut(&mut self.version);
-         self.name_to_meta
-             .get_mut(name)
-             .expect("just added")
-@@ -324,6 +315,7 @@ impl MetadataCollection {
-             Some(meta) => meta.id,
-             None => {
-                 let order = AttributeId(self.name_to_meta.len());
-+                OwnShared::make_mut(&mut self.version);
-                 self.name_to_meta.insert(NameRef(name).to_owned(), order.into());
-                 order
-             }
-```
-
-**File**: `gix-attributes/tests/attributes/search.rs` (modified, +58/-1)
-```diff
-@@ -315,10 +315,67 @@ fn assert_baseline(name: &str) -> gix_testtools::Result {
-     Ok(())
- }
- 
-+#[test]
-+fn macro_redefinition_updates_existing_outcome_without_new_attribute_names() -> gix_testtools::TestResult {
-+    let mut collection = gix_attributes::search::MetadataCollection::default();
-+    let mut group = gix_attributes::Search::default();
-+    let mut out = Outcome::default();
-+    out.initialize_with_selection(&collection, ["text"]);
-+    for (rules, expected) in [
-+        (
-+            "[attr]m text=global
-+          * m",
-+            "text=global",
-+        ),
-+        ("[attr]m -text", "-text"),
-+        ("[attr]m", "!text"),
-+    ] {
-+        group.add_patterns_buffer(rules.as_bytes(), "attrs".into(), None, &mut collection, true)?;
-+        out.initialize(&collection);
-+        group.pattern_matching_relative_path("file".into(), Case::Sensitive, None, &mut out);
-+        let text = out.iter_selected().next().expect("one selected attribute");
-+        assert_eq!(text.assignment.to_string(), expected, "use the latest macro definition");
-+    }
-+    Ok(())
-+}
-+
-+#[test]
-+fn reusing_an_outcome_across_collections_refreshes_macros_and_selected_ids() -> gix_testtools::TestResult {
-+    let mut out = Outcome::default();
-+    let empty = gix_attributes::search::MetadataCollection::default();
-+    out.initialize_with_selection(&empty, ["value"]);
-+    for (rules, expected) in [
-+        (
-+            "[attr]m value=first
-+             * m other",
-+            "value=first",
-+        ),
-+        (
-+            "* other
-+             [attr]m value=second
-+             * m",
-+            "value=second",
-+        ),
-+    ] {
-+        let mut collection = empty.clone();
-+        let mut group = gix_attributes::Search::default();
-+        group.add_patterns_buffer(rules.as_bytes(), "attrs".into(), None, &mut collection, true)?;
-+        out.initialize(&collection);
-+        group.pattern_matching_relative_path("file".into(), Case::Sensitive, None, &mut out);
-+        let value = out.iter_selected().next().expect("one selected attribute");
++    let expected = std::fs::read_to_string(repo.git_dir().join("topo.baseline"))?;
++    for sorting in [Sorting::TopoOrder, Sorting::DateOrder] {
++        let actual = repo
++            .rev_walk([repo.rev_parse_single("future")?, repo.rev_parse_single("tip")?])
++            .sorting(sorting)
++            .all()?
++            .map(|info| {
++                info.map(|info| {
++                    assert!(info.generation.is_some(), "the walk still reads from the commit-graph");
++                    info.id.to_string()
++                })
++            })
++            .collect::<gix::Result<Vec<_>>>()?;
 +        assert_eq!(
-+            value.assignment.to_string(),
-+            expected,
-+            "use this collection's macro and IDs"
++            actual,
++            expected.lines().collect::<Vec<_>>(),
++            "{sorting:?} yields children before parents"
 +        );
 +    }
 +    Ok(())
 +}
 +
  #[test]
- fn size_of_outcome() {
-     let actual = std::mem::size_of::<Outcome>();
--    let expected = 752;
-+    let expected = 760;
-     assert!(
-         size_ok(actual, expected),
-         "it's quite big, shouldn't change without us noticing: {actual} <~ {expected}"
+ fn shallow_boundaries_stop_ancestry_and_counting_like_git() -> TestResult {
+     let repo = revision_query_repo("shallow")?;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3295** (2026-12-07): Expire unreachable observations in dynamic ODB fuzzing (@Byron)
+- **PR #3293** (2026-12-07): Skip advisory QA jobs on main (@Byron)
 - **PR #3292** (2026-12-06): fix(gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()` (@cogito233)
 - **PR #3291** (2026-12-05): gix-config: skip tab-continuation baseline record on Git < 2.45.0 (@hossamradwaneg87-max)
 - **PR #3288** (2026-12-05): Match URL-scoped credential configuration like Git (@Byron)
 - **PR #3287** (closed): gix-dir: don't fold a directory the pathspec only partly matches (@hossamradwaneg87-max)
-- **PR #3285** (2026-12-04): fix(gix-url): keep the host case of non-HTTP URLs like Git (@pengzh1)
-- **PR #3284** (2026-12-04): fix(url): parse scp-like URLs with a user and a bracketed IPv6 host (@Denimworld12)
 
 ---
 
@@ -2318,70 +2683,40 @@ Co-authored-by: Mark Blum <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_bu
+## X. gix-traverse): rebuild topological walks after graph fallback
 
 **RULE**:
-When implementing operations in `gix-packetline/src/async_io/sidebands.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-traverse/src/commit/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b3a2bb7`: gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05f4e8ac`: gix-traverse): rebuild topological walks after graph fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-packetline/src/async_io/sidebands.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-traverse/src/commit/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if let State::Idle { parent: Some(parent) } = &mut self.state {
-            parent.reset();
-/// What `poll_fill_buf()` does once a line was read.
-enum Next {
-    /// Make `cap` bytes of the parent's buffer available, starting at `ofs`. Both are zero once the stream ended.
-    Fill { ofs: usize, cap: usize },
-    /// The line held no data, read the next one.
-    ReadLine,
-}
-
-/// Handle `line`, passing progress and error bands to `handle_progress`.
-fn next_action<F>(line: ReadLineResult<'_>, handle_progress: Option<&mut F>) -> std::io::Result<Next>
-where
-    F: FnMut(bool, &[u8]) -> ProgressAction,
-{
-    use std::io;
-
-    let Some(line) = line else {
-        return Ok(Next::Fill { ofs: 0, cap: 0 });
-    };
-    let line = line?.map_err(io::Error::other)?;
-    let Some(handle_progress) = handle_progress else {
-        let data = line
-            .as_slice()
-            .ok_or_else(|| io::Error::other("encountered non-data line in a data-line only context"))?;
-        return Ok(Next::Fill {
-            ofs: U16_HEX_BYTES,
-            cap: data.len(),
-        });
-    };
-
-    const ENCODED_BAND: usize = 1;
-    let (is_err, text) = match line.decode_band().map_err(io::Error::other)
+    /// Commit-graph metadata, indexed like `commits`.
+    ///
+    /// Cached graph positions let the walker read parents without looking up commit IDs again.
+    /// Traversal priorities let it limit how much history it explores before yielding commits.
+    /// Keeping this metadata separate keeps `commits` smaller for walks without a commit graph.
+    graph_commits: Vec<topo::GraphCommit>,
+    /// Tips and ends passed to [`Self::restart_without_graph()`] if a graph edge is unreadable during iteration.
+    /// Consumed on the first restart attempt, even if it fails, so later errors cannot trigger another restart.
+    graph_roots: Option<(Vec<topo::CommitIdx>, Vec<topo::CommitIdx>)>,
+    /// Graphless first-parent walks handle hidden side ancestry in the separate frontier walk.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if let State::Idle { ref mut parent } = self.state {
-            parent
-                .as_mut()
-                .expect("parent is always available if we are idle")
-                .reset();
-        use std::io;
-
-                                read_line: parent.read_line().boxed_local(),
+    /// With no hidden tips a first-parent walk will never need the other parents of an object.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b3a2bb7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05f4e8ac` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

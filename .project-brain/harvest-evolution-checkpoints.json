@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T03:44:36.924Z",
+  "last_updated": "2026-12-08T03:57:10.734Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T03:34:06.319Z",
@@ -643,7 +643,7 @@
       "staged_for_review": 1
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-06T15:49:15.680Z",
+      "processed_at": "2026-12-08T03:56:29.933Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1068,9 +1068,9 @@
       "staged_for_review": 1
     },
     "jellyfin-swiftfin-learnings.md": {
-      "processed_at": "2026-12-05T05:37:47.477Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-08T03:57:08.979Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "bridgecrewio-checkov-learnings.md": {
       "processed_at": "2026-12-02T18:42:49.711Z",
@@ -4313,8 +4313,8 @@
       "staged_for_review": 1
     },
     "hf-openbmb-minicpm5-15b-a2.5b-learnings.md": {
-      "processed_at": "2026-12-03T16:49:05.902Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-08T03:56:31.892Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "maotoumao-musicfree-learnings.md": {
@@ -4583,7 +4583,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8793,
-  "total_canonical_promoted": 812,
-  "total_staged_for_review": 6633
+  "total_dossiers_evaluated": 8796,
+  "total_canonical_promoted": 813,
+  "total_staged_for_review": 6634
 }
