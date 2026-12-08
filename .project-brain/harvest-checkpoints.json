@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T18:26:41.647Z",
+  "last_updated": "2026-12-08T18:47:27.274Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4791,14 +4791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuron-core-neuron-ai",
-      "content_hash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
-      "verified_at": "2026-12-01T18:22:20.662Z",
+      "content_hash": "c4a0a9b96a4f0c862b55d0873c7ca8935960029237e09114a1acf734814e01fb",
+      "verified_at": "2026-12-08T18:47:27.274Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:22:20.662Z"
+      "last_updated": "2026-12-08T18:47:27.274Z"
     },
     "GeekyAnts/NativeBase": {
       "repository": "GeekyAnts/NativeBase",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "b59cfa5cc90457189e65aa79f3195e20a3b51358faba042095f6780d8b07353f",
-      "verified_at": "2026-12-08T04:38:34.291Z",
+      "content_hash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
+      "verified_at": "2026-12-08T18:47:24.742Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:38:34.291Z"
+      "last_updated": "2026-12-08T18:47:24.742Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -17796,14 +17796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-      "content_hash": "93a878cc5eb088fe7b938908aef227c9d6e4eb6e1bc96e4e2ede7e9bdc8ccbb3",
-      "verified_at": "2026-12-04T02:43:06.120Z",
+      "content_hash": "2bbe3cd5475490974d6d09a50c009e442cf553a7fecf4b039b9ba67679600d2c",
+      "verified_at": "2026-12-08T18:47:12.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T02:43:06.120Z"
+      "last_updated": "2026-12-08T18:47:12.303Z"
     },
     "abenzerps/Qwen-Image-2.1-Turbo-Quantized": {
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",

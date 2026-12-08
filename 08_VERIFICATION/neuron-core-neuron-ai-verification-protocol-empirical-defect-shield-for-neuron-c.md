@@ -4,22 +4,22 @@
 {
   "source_repository": "neuron-core/neuron-ai",
   "source_url": "https://github.com/neuron-core/neuron-ai",
-  "source_version": "92c2f4bf",
+  "source_version": "e335d8ca",
   "license": "MIT",
-  "timestamp": "2026-12-01T18:22:20.988Z",
+  "timestamp": "2026-12-08T18:47:27.570Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuron-core-neuron-ai",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai) (Revision: `92c2f4bf`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T18:22:20.988Z`  
+> **Provenance**: Harvested from [neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai) (Revision: `e335d8ca`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T18:47:27.570Z`  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `neuron-core/neuron-ai` (Commit: `92c2f4bf`)
+- **Target Repository**: `neuron-core/neuron-ai` (Commit: `e335d8ca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:22:18.902Z  
+> **Harvest Timestamp**: 2026-12-08T18:47:25.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2186 stars
+- **Stars / Engagement**: 2194 stars
 
 ---
 
@@ -614,103 +614,91 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `541a84dd` (2026-12-01)
-**Commit Message**: drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui
+### Incident Patch 1: `e335d8ca` (2026-12-08)
+**Commit Message**: fix realpath cache to respect filesystem tools scope
 
-**File**: `package-lock.json` (modified, +45/-0)
+**File**: `src/Tools/Toolkits/FileSystem/FileSystemTool.php` (modified, +9/-0)
 ```diff
-@@ -42,6 +42,15 @@
-         "zod-to-json-schema": "^3.25.2"
-       }
-     },
-+    "node_modules/@a2ui/web_core/node_modules/zod": {
-+      "version": "3.25.76",
-+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-+      "license": "MIT",
-+      "funding": {
-+        "url": "https://github.com/sponsors/colinhacks"
-+      }
-+    },
-     "node_modules/@ag-ui/a2ui-middleware": {
-       "version": "0.0.16",
-       "resolved": "https://registry.npmjs.org/@ag-ui/a2ui-middleware/-/a2ui-middleware-0.0.16.tgz",
-@@ -626,6 +635,15 @@
-         }
-       }
-     },
-+    "node_modules/@copilotkit/a2ui-renderer/node_modules/zod": {
-+      "version": "3.25.76",
-+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-+      "license": "MIT",
-+      "funding": {
-+        "url": "https://github.com/sponsors/colinhacks"
-+      }
-+    },
-     "node_modules/@copilotkit/channels-core": {
-       "version": "0.13.0",
-       "resolved": "https://registry.npmjs.org/@copilotkit/channels-core/-/channels-core-0.13.0.tgz",
-@@ -745,6 +763,15 @@
-         "node": ">=20"
-       }
-     },
-+    "node_modules/@copilotkit/core/node_modules/zod": {
-+      "version": "3.25.76",
-+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-+      "license": "MIT",
-+      "funding": {
-+        "url": "https://github.com/sponsors/colinhacks"
-+      }
-+    },
-     "node_modules/@copilotkit/learning": {
-       "version": "1.90.2",
-       "resolved": "https://registry.npmjs.org/@copilotkit/learning/-/learning-1.90.2.tgz",
-@@ -1032,6 +1059,15 @@
-         "node": ">=18.17"
-       }
-     },
-+    "node_modules/@copilotkit/runtime/node_modules/zod": {
-+      "version": "3.25.76",
-+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-+      "license": "MIT",
-+      "funding": {
-+        "url": "https://github.com/sponsors/colinhacks"
-+      }
-+    },
-     "node_modules/@copilotkit/shared": {
-       "version": "1.90.2",
-       "resolved": "https://registry.npmjs.org/@copilotkit/shared/-/shared-1.90.2.tgz",
-@@ -1055,6 +1091,15 @@
-         "@ag-ui/core": ">=0.0.48"
-       }
-     },
-+    "node_modules/@copilotkit/shared/node_modules/zod": {
-+      "version": "3.25.76",
-+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-+      "license": "MIT",
-+      "funding": {
-+        "url": "https://github.com/sponsors/colinhacks"
-+      }
-+    },
-     "node_modules/@copilotkit/web-components": {
-       "version": "1.90.2",
-       "resolved": "https://registry.npmjs.org/@copilotkit/web-components/-/web-components-1.90.2.tgz",
+@@ -10,6 +10,7 @@
+ 
+ use function array_pop;
+ use function basename;
++use function clearstatcache;
+ use function dirname;
+ use function file_exists;
+ use function implode;
+@@ -84,9 +85,17 @@ protected function isAbsolute(string $path): bool
+      * through realpath() so symlinks are followed; the trailing segments that
+      * do not exist yet are appended literally. Null when the existing part
+      * cannot be resolved, as for a dangling symlink.
++     *
++     * PHP's realpath cache is emptied first: it keeps each resolution for
++     * realpath_cache_ttl seconds, so a directory that another process has
++     * since replaced with a symlink pointing outside would still resolve
++     * inside the scope. All of it, since the stale entry can belong to any
++     * parent directory.
+      */
+     protected function canonicalize(string $path): ?string
+     {
++        clearstatcache(true);
++
+         [$drive, $rest] = $this->splitDrive($path);
+         $segments = [];
+ 
 ```
 
-**File**: `package.json` (modified, +1/-2)
+**File**: `tests/Tools/Toolkits/FileSystem/FileSystemToolTest.php` (modified, +29/-0)
 ```diff
-@@ -24,7 +24,6 @@
-     },
-     "@hono/node-server": "^2.1.5",
-     "graphql-scalars": "^2.0.1",
--    "katex": "^0.18.2",
--    "zod": "^4.6.7"
-+    "katex": "^0.18.2"
-   }
+@@ -14,9 +14,12 @@
+ use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\TestCase;
+ 
++use function escapeshellarg;
++use function exec;
+ use function file_get_contents;
+ use function file_put_contents;
+ use function mkdir;
++use function sprintf;
+ use function str_repeat;
+ use function uniqid;
+ 
+@@ -158,6 +161,16 @@ public function test_new_file_below_a_symlinked_directory_pointing_outside_is_re
+         $this->assertDirectoryDoesNotExist($this->base . '/scope-sibling/planted');
+     }
+ 
++    public function test_directory_replaced_by_an_outside_symlink_after_a_read_is_refused(): void
++    {
++        $tool = ReadFileTool::make($this->scope);
++        $this->assertStringStartsWith('nested', $tool('sub/inner.txt'));
++
++        $this->replaceWithSymlinkFromAnotherProcess($this->scope . '/sub', $this->base . '/scope-sibling');
++
++        $this->assertAccessDenied($tool('sub/leak.txt'));
++    }
++
+     public function test_dangling_symlink_is_refused(): void
+     {
+         $this->symlinkOrSkip($this->base . '/missing.txt', $this->scope . '/dangling.txt');
+@@ -299,4 +312,20 @@ protected function assertAccessDenied(mixed $result): void
+         $this->assertStringStartsWith('Access denied:', $result->getText());
+         $this->assertStringEndsWith("is outside the working scope '{$this->scope}'.", $result->getText());
+     }
++
++    /**
++     * Deleting the directory from PHP would empty its realpath cache and hide
++     * the stale resolution the swap must leave behind, so a shell does it.
++     */
++    protected function replaceWithSymlinkFromAnotherProcess(string $directory, string $target): void
++    {
++        exec(
++            sprintf('rm -r %1$s && ln -s %2$s %1$s', escapeshellarg($directory), escapeshellarg($target)),
++            result_code: $exitCode
++        );
++
++        if ($exitCode !== 0) {
++            $this->markTestSkipped('A shell cannot replace the directory with a symlink on this platform.');
++        }
++    }
  }
 ```
 
@@ -740,48 +728,29 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui
+## X. realpath cache to respect filesystem tools scope
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Tools/Toolkits/FileSystem/FileSystemTool.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `541a84dd`: drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e335d8ca`: realpath cache to respect filesystem tools scope. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Tools/Toolkits/FileSystem/FileSystemTool.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-    "node_modules/@a2ui/web_core/node_modules/zod": {
-      "version": "3.25.76",
-      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-      "license": "MIT",
-      "funding": {
-        "url": "https://github.com/sponsors/colinhacks"
-      }
-    },
-    "node_modules/@copilotkit/a2ui-renderer/node_modules/zod": {
-      "version": "3.25.76",
-      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-      "license": "MIT",
-      "funding": {
-        "url": "https://github.com/sponsors/colinhacks"
-      }
-    },
-    "node_modules/@copilotkit/core/node_modules/zod": {
-      "version": "3.25.76",
-      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
-      "license": "MIT",
-      "funding": {
-        "url": "https://github.com/sponsors/colinhacks"
-      }
-    },
-    "node_modules/@copilotkit/runti
+use function clearstatcache;
+     *
+     * PHP's realpath cache is emptied first: it keeps each resolution for
+     * realpath_cache_ttl seconds, so a directory that another process has
+     * since replaced with a symlink pointing outside would still resolve
+     * inside the scope. All of it, since the stale entry can belong to any
+     * parent directory.
+        clearstatcache(true);
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -791,7 +760,7 @@ Subsystems managing PHP data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `541a84dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e335d8ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

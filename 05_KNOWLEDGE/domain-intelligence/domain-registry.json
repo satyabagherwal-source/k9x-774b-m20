@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T18:27:10.573Z",
+  "last_updated": "2026-12-08T18:47:33.838Z",
   "total_records": 3639,
   "domains": {
     "A": {
@@ -14257,8 +14257,8 @@
       "title": "Technical Construction Intelligence: neuron-core/neuron-ai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-technical-construction-intelligence-neuron-core-neuron-ai-.md",
       "repository": "neuron-core/neuron-ai",
-      "content_hash": "13a39e88681ead03ad5ae36fc9754ef2228aea8565edce0c75f54c08ef3cdaf0",
-      "created_at": "2026-12-01T18:22:21.355Z"
+      "content_hash": "45dfbe5b21fb61f8ac60e917ae219a6632b90696be72c1cc4115dbbbc24a0f75",
+      "created_at": "2026-12-08T18:47:27.827Z"
     },
     "DOM-D-78E4F99B": {
       "record_id": "DOM-D-78E4F99B",
@@ -14326,8 +14326,8 @@
       "title": "Technical Construction Intelligence: neuron-core-neuron-ai-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-learnings-technical-construction-intelligence-neuron-core-.md",
       "repository": "neuron-core-neuron-ai-learnings",
-      "content_hash": "ae2e44b17324df121f0d43cde6846a335300f2ddeace51f76306ff9b4bd5c7f3",
-      "created_at": "2026-12-01T04:39:57.334Z"
+      "content_hash": "bd5fb8c30b14fb038485996be86da1c985bf10f17cd5c982e62e6fe4c7b9cb11",
+      "created_at": "2026-12-08T18:47:33.838Z"
     },
     "domain_intelligence-technical-construction-intelligence-i18next-react-i18next-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-i18next-react-i18next-core-invariants",
@@ -25978,8 +25978,8 @@
       "title": "Research & Knowledge Intelligence: divagr1925/Qwen3.5-4B-Qwenputer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-research-knowledge-intelligence-divagr1925-qw.md",
       "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "content_hash": "4ebb9c5ab55461ce93b9f8344f8edad7f6df3a5cb58360711ee64276f919acfc",
-      "created_at": "2026-12-04T02:43:06.390Z"
+      "content_hash": "afd4ef8ef7efa7381361cc692e5231be4ca2a173c51f384096d610e0eab55e3f",
+      "created_at": "2026-12-08T18:47:12.586Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor",
@@ -25987,8 +25987,8 @@
       "title": "Research & Knowledge Intelligence: hf-divagr1925-qwen3.5-4b-qwenputer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-divagr1925-qwen3.5-4b-qwenputer-learnings",
-      "content_hash": "0e5a0d7913e38c03f2517493676fc38873ee3f8b2b6a5b35f5f918ffc15e7aa9",
-      "created_at": "2026-12-04T02:43:18.266Z"
+      "content_hash": "72f328d0860cee969b18f4798a151e9fd6772e17520456d6fd4432cfb73f41f8",
+      "created_at": "2026-12-08T18:47:31.351Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants",
@@ -26425,8 +26425,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "d0b8c8b34e835508945455c873d229486ae01c199db8de3766e96892ef39158d",
-      "created_at": "2026-12-08T04:38:34.817Z"
+      "content_hash": "df20d4cef1a2a05b1bc016022fc6d1a5946207bc614fbd024b572c6ed97090f2",
+      "created_at": "2026-12-08T18:47:25.296Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -26443,8 +26443,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "4d3d2b0abf25cf4c86dd94d24d6514e735d76e21eb9c68e0c5520d3751d0a47d",
-      "created_at": "2026-12-08T04:38:45.121Z"
+      "content_hash": "a92462324c56a207bb908e960b38130485299c3aab301a8b0fb4d1ae9a3f021a",
+      "created_at": "2026-12-08T18:47:32.531Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",

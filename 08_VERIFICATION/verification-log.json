@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-GT55",
-    "timestamp": "2026-12-06T08:43:31.337Z",
-    "repository": "pyannote/speaker-diarization-community-1",
-    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-    "contentHash": "dddbad61361bce6c4cc5dbdefcb4844886339da9245167ad499c072ba6575454",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-H339",
-    "timestamp": "2026-12-06T08:43:44.229Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "ec94fcb767d93c8b69b2ea51d40754ad43edff90bbbb45ca227300cd21fe5934",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-80IS",
-    "timestamp": "2026-12-06T09:04:40.612Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-    "contentHash": "85f9a159f7f58eab61987af0a7a28aeb6c17c63cef7dae0a4bbd8fcfeef28052",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-89TW",
     "timestamp": "2026-12-06T09:04:52.676Z",
     "repository": "react-hook-form/react-hook-form",
@@ -7492,6 +7447,51 @@
     "contentHash": "0b06062203fdf3b90354d0f3af1595893ba7381f8edf94f5f084c060e01f1828",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-WUQP",
+    "timestamp": "2026-12-08T18:47:12.289Z",
+    "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
+    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
+    "contentHash": "2bbe3cd5475490974d6d09a50c009e442cf553a7fecf4b039b9ba67679600d2c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-X4C9",
+    "timestamp": "2026-12-08T18:47:24.729Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-X6AK",
+    "timestamp": "2026-12-08T18:47:27.260Z",
+    "repository": "neuron-core/neuron-ai",
+    "learningId": "learn-github-neuron-core-neuron-ai",
+    "contentHash": "c4a0a9b96a4f0c862b55d0873c7ca8935960029237e09114a1acf734814e01fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

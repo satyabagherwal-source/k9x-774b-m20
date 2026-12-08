@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T18:27:07.645Z",
-    "lastVerified": "2026-12-08T18:27:07.645Z",
+    "lastChecked": "2026-12-08T18:47:30.823Z",
+    "lastVerified": "2026-12-08T18:47:30.823Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T17:54:21.925Z",
+    "lastChecked": "2026-12-08T18:47:23.577Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T17:54:21.925Z"
+    "lastVerified": "2026-12-08T18:47:23.577Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1866,22 +1866,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T12:44:46.808Z",
-    "lastVerified": "2026-12-08T12:44:46.808Z",
+    "lastChecked": "2026-12-08T18:47:23.249Z",
+    "lastVerified": "2026-12-08T18:47:23.249Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "b59cfa5cc90457189e65aa79f3195e20a3b51358faba042095f6780d8b07353f",
+    "contentHash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7e6aad1e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -3496,22 +3495,21 @@
     "revisionIdentifier": "cb8b0d5f"
   },
   "neuron-core-neuron-ai": {
-    "name": "neuron-ai",
+    "name": "neuron-core/neuron-ai",
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
     "sourceType": "github",
     "technology": "PHP",
-    "lastChecked": "2026-12-07T13:20:23.919Z",
-    "lastVerified": "2026-12-07T13:20:23.919Z",
+    "lastChecked": "2026-12-08T18:47:25.830Z",
+    "lastVerified": "2026-12-08T18:47:25.830Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuron-core-neuron-ai",
-    "contentHash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
+    "contentHash": "c4a0a9b96a4f0c862b55d0873c7ca8935960029237e09114a1acf734814e01fb",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "92c2f4bf"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ekzhang-bore": {
     "name": "bore",
@@ -7110,9 +7108,9 @@
   "ynqa-jnv": {
     "name": "jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-07T03:35:04.809Z",
+    "lastChecked": "2026-12-08T18:47:08.588Z",
     "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-07T03:35:04.809Z"
+    "lastVerified": "2026-12-08T18:47:08.588Z"
   },
   "hf-zai-org-glm-5.3": {
     "name": "zai-org/GLM-5.3",
@@ -7355,12 +7353,12 @@
     "lastVerified": "2026-12-07T08:17:14.367Z"
   },
   "fabio-rovai-open-ontologies": {
-    "name": "fabio-rovai/open-ontologies",
+    "name": "open-ontologies",
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T15:01:59.268Z",
-    "lastVerified": "2026-12-07T15:01:59.268Z",
+    "lastChecked": "2026-12-08T18:47:16.109Z",
+    "lastVerified": "2026-12-08T18:47:16.109Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -7369,7 +7367,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fefed342"
   },
   "tursodatabase-limbo": {
     "name": "tursodatabase/turso",
@@ -11150,9 +11149,9 @@
   "paololeonardi-waterfallgrid": {
     "name": "WaterfallGrid",
     "officialUrl": "https://github.com/paololeonardi/WaterfallGrid",
-    "lastChecked": "2026-12-05T18:08:54.954Z",
+    "lastChecked": "2026-12-08T18:47:13.737Z",
     "revisionIdentifier": "c7c08652",
-    "lastVerified": "2026-12-05T18:08:54.954Z"
+    "lastVerified": "2026-12-08T18:47:13.737Z"
   },
   "remarkjs-remark": {
     "name": "remark",
@@ -14008,12 +14007,12 @@
     "officialUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T02:43:05.301Z",
-    "lastVerified": "2026-12-04T02:43:05.301Z",
+    "lastChecked": "2026-12-08T18:47:11.405Z",
+    "lastVerified": "2026-12-08T18:47:11.405Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-    "contentHash": "93a878cc5eb088fe7b938908aef227c9d6e4eb6e1bc96e4e2ede7e9bdc8ccbb3",
+    "contentHash": "2bbe3cd5475490974d6d09a50c009e442cf553a7fecf4b039b9ba67679600d2c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

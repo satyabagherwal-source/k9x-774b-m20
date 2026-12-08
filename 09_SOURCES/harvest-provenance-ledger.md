@@ -17243,3 +17243,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen4-35b-a3b` | `https://huggingface.co/Qwen/Qwen4-35B-A3B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T18:15:51.320Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `80ae3092` | Multi-dimensional audit evidence | 2026-12-08T18:16:02.322Z |
 | `learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T18:26:41.638Z |
+| `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-08T18:47:12.294Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `49d32e54` | Multi-dimensional audit evidence | 2026-12-08T18:47:24.734Z |
+| `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `e335d8ca` | Multi-dimensional audit evidence | 2026-12-08T18:47:27.265Z |

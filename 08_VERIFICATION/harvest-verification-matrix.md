@@ -17210,3 +17210,6 @@
 | `CYCLE-20261208-SJDF` | `2026-12-08T18:15:51.315Z` | `Qwen/Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | Yes (`17a0b282...`) |
 | `CYCLE-20261208-SRV1` | `2026-12-08T18:16:02.317Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12963` | Yes (`92e195c4...`) |
 | `CYCLE-20261208-6H5S` | `2026-12-08T18:26:41.632Z` | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md` | Yes (`0b060622...`) |
+| `CYCLE-20261208-WUQP` | `2026-12-08T18:47:12.289Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`2bbe3cd5...`) |
+| `CYCLE-20261208-X4C9` | `2026-12-08T18:47:24.729Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12964` | Yes (`161e1ad0...`) |
+| `CYCLE-20261208-X6AK` | `2026-12-08T18:47:27.260Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12965` | Yes (`c4a0a9b9...`) |

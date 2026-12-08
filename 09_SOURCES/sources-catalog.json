@@ -3113,10 +3113,10 @@
     "repository": "neuron-core/neuron-ai",
     "platform": "github",
     "sourceUrl": "https://github.com/neuron-core/neuron-ai",
-    "sourceVersion": "92c2f4bf",
+    "sourceVersion": "e335d8ca",
     "license": "MIT",
-    "contentHash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
-    "lastHarvestedAt": "2026-12-01T18:22:20.650Z",
+    "contentHash": "c4a0a9b96a4f0c862b55d0873c7ca8935960029237e09114a1acf734814e01fb",
+    "lastHarvestedAt": "2026-12-08T18:47:27.265Z",
     "learningId": "learn-github-neuron-core-neuron-ai"
   },
   "geekyants-nativebase": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "7e6aad1e",
+    "sourceVersion": "49d32e54",
     "license": "Apache-2.0",
-    "contentHash": "b59cfa5cc90457189e65aa79f3195e20a3b51358faba042095f6780d8b07353f",
-    "lastHarvestedAt": "2026-12-08T04:38:34.282Z",
+    "contentHash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
+    "lastHarvestedAt": "2026-12-08T18:47:24.734Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -11825,8 +11825,8 @@
     "sourceUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
     "sourceVersion": "hf-divagr1925-qwen3.5-4b-qwenputer",
     "license": "Open-Source",
-    "contentHash": "93a878cc5eb088fe7b938908aef227c9d6e4eb6e1bc96e4e2ede7e9bdc8ccbb3",
-    "lastHarvestedAt": "2026-12-04T02:43:06.112Z",
+    "contentHash": "2bbe3cd5475490974d6d09a50c009e442cf553a7fecf4b039b9ba67679600d2c",
+    "lastHarvestedAt": "2026-12-08T18:47:12.294Z",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer"
   },
   "hf-abenzerps-qwen-image-2.1-turbo-quantized": {
