@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T01:18:57.430Z",
+  "updated_at": "2026-12-08T01:29:27.332Z",
   "stats": {
-    "total_discovered": 15558,
-    "approved_pending_harvest": 14792,
+    "total_discovered": 15569,
+    "approved_pending_harvest": 14803,
     "harvested_count": 0,
     "rejected_count": 766,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14786,
+      "COMMUNITY_AND_EXPERT": 14797,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -336944,6 +336944,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
         "fileName": "yugabyte-yugabyte-db-learnings.md"
+      }
+    },
+    "SRC-CF59512DFEED": {
+      "id": "SRC-CF59512DFEED",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10263",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10263",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.036Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-E9FE43A6E561": {
+      "id": "SRC-E9FE43A6E561",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10265",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10265",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.164Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-18E1C8CB73C0": {
+      "id": "SRC-18E1C8CB73C0",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10296",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10296",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.322Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-46044B13DC2F": {
+      "id": "SRC-46044B13DC2F",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10882",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10882",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.446Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-15F975D02D64": {
+      "id": "SRC-15F975D02D64",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10955",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10955",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.572Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-B934767A4355": {
+      "id": "SRC-B934767A4355",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10953",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10953",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-54F16A80A78A": {
+      "id": "SRC-54F16A80A78A",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10954",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10954",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-3E99D27A39CB": {
+      "id": "SRC-3E99D27A39CB",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10957",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10957",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:26.953Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-07A687251859": {
+      "id": "SRC-07A687251859",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10958",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10958",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:27.080Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-F471D9429C1A": {
+      "id": "SRC-F471D9429C1A",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10960",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10960",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:27.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-FFDA08F4F5DC": {
+      "id": "SRC-FFDA08F4F5DC",
+      "url": "https://github.com/GreptimeTeam/gre",
+      "title": "https://github.com/GreptimeTeam/gre",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T01:29:27.332Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
       }
     }
   }

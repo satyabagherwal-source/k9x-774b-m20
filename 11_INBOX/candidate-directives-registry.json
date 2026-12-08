@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T01:18:57.741Z",
+  "last_updated": "2026-12-08T01:29:30.144Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-TMKA",
+      "id": "CD-UC0O",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TMKA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UC0O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -114105,11 +114105,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-TNI1",
+      "id": "CD-UCYO",
       "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TNI1-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UCYO-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -120734,6 +120734,46 @@
       "source_repo": "yugabyte-yugabyte-db",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E788B0--40506-ysql-fix-pganalyzereadbufferlimit.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-U6WL",
+      "directive_title": "defer GC deletion when the manifest snapshot changes",
+      "source_repo": "GreptimeTeam/greptimedb",
+      "source_commit": "e0c4f53c",
+      "staged_file": "11_INBOX/candidate-directives/CD-U6WL-defer-gc-deletion-when-the-manifest-snapshot-changes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-UB2K",
+      "directive_title": "mito2): defer GC deletion when the manifest snapshot changes",
+      "source_repo": "greptimeteam-greptimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UB2K-mito2-defer-gc-deletion-when-the-manifest-snapshot-changes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-161423",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-161423-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-46748A",
+      "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-46748A-tooltips-fix-exception-when-a-hovered-ch.md",
       "staged_date": "2026-12-08"
     }
   ]

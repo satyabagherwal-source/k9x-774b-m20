@@ -16994,3 +16994,4 @@
 | `CYCLE-20261208-GE0N` | `2026-12-08T01:18:38.327Z` | `fastify/fastify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12854` | Yes (`c66769eb...`) |
 | `CYCLE-20261208-GHGW` | `2026-12-08T01:18:42.800Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12855` | Yes (`7f8edbae...`) |
 | `CYCLE-20261208-GN0B` | `2026-12-08T01:18:49.979Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12856` | Yes (`640e212a...`) |
+| `CYCLE-20261208-U6NZ` | `2026-12-08T01:29:21.983Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12857` | Yes (`f864572d...`) |

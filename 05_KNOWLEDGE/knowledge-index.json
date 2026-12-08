@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T01:18:58.217Z",
+  "last_updated": "2026-12-08T01:29:30.633Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32210,
+  "total_items": 32213,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0041c516232d71b7b83285e7ef60aaf326703371fcccc95386fcfd45173a59cb",
+      "content_hash": "61949daa7d86947eb8c05ebc8edb4f365ce9c7d0e5ab121768dd8dda68d814b2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:32:58.155Z"
+      "persisted_at": "2026-12-08T01:29:30.389Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a685234bf77426f2f148ea3a817cf260946649a252bd12d1dbc22460b97b90b",
+      "content_hash": "25519e0d3d765b9d0683e3166c201ec5203564bf73efef27cacc93494673cd34",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:32:58.398Z"
+      "persisted_at": "2026-12-08T01:29:30.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "15c3074ff02e3dfff72c06af67337596f483e8f0247b00c15c02659fb76c11ae",
+      "content_hash": "4ef9a36bf3cc7486d7d7a6df163ad3a4a69559fd6a39b31625b97cb7a7412bfd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T00:32:56.944Z"
+      "persisted_at": "2026-12-08T01:29:29.172Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a38df1282fa7959f6f49daa3db867d6698ed58534dc219837a87379e32deec02",
+      "content_hash": "615f647fd93f576ea7ced7c75bcb7fd6fa904a71f2ca4a5b0166b683644ab6fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:32:57.194Z"
+      "persisted_at": "2026-12-08T01:29:29.425Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -241982,8 +241982,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "d09d118c",
-      "content_hash": "1e6844160c280b24f485953c56700866b41e2aa9e6b9746ac028fd434662dbce",
+      "source_version": "e0c4f53c",
+      "content_hash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -242081,6 +242081,11 @@
           "number": 12659,
           "title": "build Narthex series indexes eagerly",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12857,
+          "title": "defer GC deletion when the manifest snapshot changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242088,7 +242093,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T20:40:21.949Z",
+      "verified_at": "2026-12-08T01:29:21.672Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242130,10 +242135,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "d09d118c",
-      "content_hash": "6395ff59d533a0373a4840d8e15f31ec2933255ccabf8a02b8e71b17225f4a1d",
+      "source_version": "e0c4f53c",
+      "content_hash": "021b9580d79d101b96b2012544a61d910a8d0174828779dfa0e3fb9b84c4fdcb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T20:40:23.078Z"
+      "persisted_at": "2026-12-08T01:29:22.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -242142,10 +242147,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "d09d118c",
-      "content_hash": "f1dccf78def0e240328855037f53a5363335f3ce87f955522993b3b4f9082ddf",
+      "source_version": "e0c4f53c",
+      "content_hash": "3f8f875da6144c98d86567eb74115fe268cb08c3a0240ac2e1b2bdbf08336721",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:40:23.404Z"
+      "persisted_at": "2026-12-08T01:29:22.836Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -242203,9 +242208,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "68e7e6bc79e017a02ece4600dd2acd88c173b155e9a847ef017987f4a27bdc63",
+      "content_hash": "f8fdf27a34b4b64e0c22c32450060d5ded903b71b18062a5a45a0b9a37b78ac7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T20:41:06.781Z"
+      "persisted_at": "2026-12-08T01:29:27.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -242215,9 +242220,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "20bfc67c95d28b24e01a64b5b4d0f9f3b1e28518607636f8ec838834ac91220f",
+      "content_hash": "6183a0518e1cf760a969a345c8b7c524c8525c96a410885abf6ca86f358c7af1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:41:07.143Z"
+      "persisted_at": "2026-12-08T01:29:28.223Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -370542,13 +370547,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TMKA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UC0O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ed5718ac8037692bdf0aebd0862d648f95b9e945d4a94b2bde30d9127c4cb0e",
+      "content_hash": "a828bb6f8bd934f7a65f2e7d86f9813d7d84c91c47a7281119de9eeac8efd7a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T00:32:56.702Z"
+      "persisted_at": "2026-12-08T01:29:28.923Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -438056,13 +438061,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TNI1-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UCYO-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f4a3b47b9b401b09695dc30cea68b9640e94f707b157996b95113e1179d3486",
+      "content_hash": "b138ff00de0cb2f53c1386cf53492d22f389ac46ce25ffdbf864871473e4f093",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:32:57.913Z"
+      "persisted_at": "2026-12-08T01:29:30.144Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -447937,6 +447942,44 @@
       "content_hash": "69668539ec62e4c7ab1bc969b872eb6f0ffb753867485a9e755bfe443175eb8b",
       "domain_letter": "B",
       "persisted_at": "2026-12-08T01:18:55.709Z"
+    },
+    "rule-12857": {
+      "learning_id": "rule-12857",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12857,
+      "title": "defer GC deletion when the manifest snapshot changes",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "e0c4f53c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:29:21.672Z"
+    },
+    "candidate_directive-defer-gc-deletion-when-the-manifest-snapshot-changes": {
+      "item_id": "candidate_directive-defer-gc-deletion-when-the-manifest-snapshot-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U6WL-defer-gc-deletion-when-the-manifest-snapshot-changes.md",
+      "title": "defer GC deletion when the manifest snapshot changes",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "e0c4f53c",
+      "content_hash": "8926a4d017e0db16f6e1643ebb8467bc812499554dc8858627484be6404590fa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T01:29:22.297Z"
+    },
+    "candidate_directive-mito2-defer-gc-deletion-when-the-manifest-snapshot-changes": {
+      "item_id": "candidate_directive-mito2-defer-gc-deletion-when-the-manifest-snapshot-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UB2K-mito2-defer-gc-deletion-when-the-manifest-snapshot-changes.md",
+      "title": "mito2): defer GC deletion when the manifest snapshot changes",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f13c0aac5818156bda753b9b579668a33059d7c15e903b48ef6b8250ce753d89",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T01:29:27.697Z"
     }
   },
   "ai-builder-brain": {

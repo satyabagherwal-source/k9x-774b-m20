@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T01:18:49.988Z",
-  "total_cycles_completed": 16056,
-  "total_learnings_persisted": 16056,
-  "total_rules_promoted": 13917,
+  "last_updated": "2026-12-08T01:29:21.996Z",
+  "total_cycles_completed": 16057,
+  "total_learnings_persisted": 16057,
+  "total_rules_promoted": 13918,
   "history": [
-    {
-      "timestamp": "2026-12-07T01:11:26.878Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T01:11:30.729Z",
       "repository": "cilium/cilium",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-08T01:18:49.988Z",
       "repository": "yugabyte/yugabyte-db",
       "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T01:29:21.996Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

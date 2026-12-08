@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T01:18:53.498Z",
-    "lastVerified": "2026-12-08T01:18:53.498Z",
+    "lastChecked": "2026-12-08T01:29:25.576Z",
+    "lastVerified": "2026-12-08T01:29:25.576Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -142,8 +142,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T00:44:29.021Z",
-    "lastVerified": "2026-12-08T00:44:29.021Z",
+    "lastChecked": "2026-12-08T01:29:14.475Z",
+    "lastVerified": "2026-12-08T01:29:14.475Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -481,9 +481,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-07T16:00:04.595Z",
+    "lastChecked": "2026-12-08T01:29:09.407Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-07T16:00:04.595Z"
+    "lastVerified": "2026-12-08T01:29:09.407Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2516,12 +2516,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuddev-pebrel": {
-    "name": "Kuddev/pebrel",
+    "name": "pebrel",
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T09:28:19.697Z",
-    "lastVerified": "2026-12-06T09:28:19.697Z",
+    "lastChecked": "2026-12-08T01:28:59.414Z",
+    "lastVerified": "2026-12-08T01:28:59.414Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
@@ -2530,7 +2530,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b7524360"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
     "name": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -2637,8 +2638,8 @@
     "officialUrl": "https://github.com/Permify/permify",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T22:46:29.234Z",
-    "lastVerified": "2026-12-06T22:46:29.234Z",
+    "lastChecked": "2026-12-08T01:29:06.923Z",
+    "lastVerified": "2026-12-08T01:29:06.923Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-permify-permify",
@@ -6178,14 +6179,14 @@
     "officialUrl": "https://github.com/GreptimeTeam/greptimedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T20:40:20.408Z",
-    "lastVerified": "2026-12-06T20:40:20.408Z",
+    "lastChecked": "2026-12-08T01:29:20.341Z",
+    "lastVerified": "2026-12-08T01:29:20.341Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "1e6844160c280b24f485953c56700866b41e2aa9e6b9746ac028fd434662dbce",
+    "contentHash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9697,9 +9698,9 @@
   "nsh07-tomato": {
     "name": "Tomato",
     "officialUrl": "https://github.com/nsh07/Tomato",
-    "lastChecked": "2026-12-05T03:15:08.360Z",
+    "lastChecked": "2026-12-08T01:29:04.356Z",
     "revisionIdentifier": "719a5800",
-    "lastVerified": "2026-12-05T03:15:08.360Z"
+    "lastVerified": "2026-12-08T01:29:04.356Z"
   },
   "booltools-booltools-seo-crawler": {
     "name": "booltools-seo-crawler",
@@ -12512,9 +12513,9 @@
   "expressjs-express": {
     "name": "express",
     "officialUrl": "https://github.com/expressjs/express",
-    "lastChecked": "2026-12-03T14:19:14.258Z",
+    "lastChecked": "2026-12-08T01:29:02.017Z",
     "revisionIdentifier": "43fca52d",
-    "lastVerified": "2026-12-03T14:19:14.258Z"
+    "lastVerified": "2026-12-08T01:29:02.017Z"
   },
   "shifthackz-sdai-kmp": {
     "name": "ShiftHackZ/SDAI-KMP",

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-DDFG",
-    "timestamp": "2026-12-05T16:49:04.060Z",
-    "repository": "0xCUB3/wBlock",
-    "learningId": "learn-github-0xcub3-wblock",
-    "contentHash": "907a59c6f24fae333ecbec16734a2d43388e87d849a412481003c2f04922c503",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-TCR6",
     "timestamp": "2026-12-05T17:01:29.682Z",
     "repository": "Comfy-Org/MiniMax-H3",
@@ -7490,6 +7475,21 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-U6NZ",
+    "timestamp": "2026-12-08T01:29:21.983Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

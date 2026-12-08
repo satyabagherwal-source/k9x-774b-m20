@@ -17027,3 +17027,4 @@ Every entry in this ledger must capture:
 | `learn-github-fastify-fastify` | `https://github.com/fastify/fastify` | `45a7975d` | Multi-dimensional audit evidence | 2026-12-08T01:18:38.330Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `a9808565` | Multi-dimensional audit evidence | 2026-12-08T01:18:42.804Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `ee11d26c` | Multi-dimensional audit evidence | 2026-12-08T01:18:49.983Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `e0c4f53c` | Multi-dimensional audit evidence | 2026-12-08T01:29:21.989Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T01:18:57.998Z",
+  "last_updated": "2026-12-08T01:29:30.389Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -9422,8 +9422,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "0041c516232d71b7b83285e7ef60aaf326703371fcccc95386fcfd45173a59cb",
-      "created_at": "2026-12-08T00:32:58.155Z"
+      "content_hash": "61949daa7d86947eb8c05ebc8edb4f365ce9c7d0e5ab121768dd8dda68d814b2",
+      "created_at": "2026-12-08T01:29:30.389Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10340,8 +10340,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "15c3074ff02e3dfff72c06af67337596f483e8f0247b00c15c02659fb76c11ae",
-      "created_at": "2026-12-08T00:32:56.944Z"
+      "content_hash": "4ef9a36bf3cc7486d7d7a6df163ad3a4a69559fd6a39b31625b97cb7a7412bfd",
+      "created_at": "2026-12-08T01:29:29.172Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18594,8 +18594,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "6395ff59d533a0373a4840d8e15f31ec2933255ccabf8a02b8e71b17225f4a1d",
-      "created_at": "2026-12-06T20:40:23.078Z"
+      "content_hash": "021b9580d79d101b96b2012544a61d910a8d0174828779dfa0e3fb9b84c4fdcb",
+      "created_at": "2026-12-08T01:29:22.587Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -18663,8 +18663,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "68e7e6bc79e017a02ece4600dd2acd88c173b155e9a847ef017987f4a27bdc63",
-      "created_at": "2026-12-06T20:41:06.781Z"
+      "content_hash": "f8fdf27a34b4b64e0c22c32450060d5ded903b71b18062a5a45a0b9a37b78ac7",
+      "created_at": "2026-12-08T01:29:27.977Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",

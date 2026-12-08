@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "d09d118c",
+    "sourceVersion": "e0c4f53c",
     "license": "Apache-2.0",
-    "contentHash": "1e6844160c280b24f485953c56700866b41e2aa9e6b9746ac028fd434662dbce",
-    "lastHarvestedAt": "2026-12-06T20:40:22.331Z",
+    "contentHash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
+    "lastHarvestedAt": "2026-12-08T01:29:21.989Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {

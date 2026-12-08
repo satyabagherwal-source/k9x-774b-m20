@@ -990574,3 +990574,101 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9c8e3048` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12857. defer GC deletion when the manifest snapshot changes (Harvested from GreptimeTeam/greptimedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "defer GC deletion when the manifest snapshot changes",
+  "source": "GreptimeTeam/greptimedb",
+  "source_url": "https://github.com/GreptimeTeam/greptimedb",
+  "source_version": "e0c4f53c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T01:29:21.243Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-greptimeteam-greptimedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `e0c4f53c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/mito2/src/gc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0c1bc8db`: mito2): defer GC deletion when the manifest snapshot changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mito2/src/gc.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                snapshot_changed,
+            // succeeds and the snapshot recheck allows deletion; retry it next
+            // pass instead.
+            if extension_cleanup_failed || snapshot_changed {
+    /// `true` if the manifest snapshot or leadership changed before deletion;
+    /// the caller retries the region next pass.
+    pub snapshot_changed: bool,
+                    snapshot_changed: false,
+                    snapshot_changed: false,
+        let mut deletable_files = self
+        // The manifest snapshot is taken before the object listing, so an
+        // ingestion (for example `/v1/sst/ingest`) can commit an SST while we
+        // list. Recheck the snapshot once more without holding the manifest
+        // lock across remote deletion. An empty candidate set takes neither the
+        // lock nor the recheck.
+        let snapshot_changed = !deletable_files.is_empty()
+            && if let (Some(region), Some(snapshot)) = (&region, &manifest) {
+                let manifest_guard = region.manifest_ctx.manifest_manager.read().await;
+                manifest_guard.is_stopped()
+                    || manifest_guard.manifest().manifest_version != snapshot.manifest_versi
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            // succeeds; retry it next pass instead.
+            if extension_cleanup_failed {
+        let deletable_files = self
+        self.delete_files(region_id, &deletable_files).await?;
+
+        debug!(
+            "Successfully deleted {} unused files for region {}",
+            deletable_files.len(),
+            region_id
+        );
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0c1bc8db` are properly handled with clean fallback behavior.
