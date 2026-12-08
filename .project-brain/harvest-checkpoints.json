@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T05:22:45.199Z",
+  "last_updated": "2026-12-08T05:33:32.493Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "06f67ed19ec92adf5ef98b39c78674a7eb3a67e199b1318efb71def3b762f189",
-      "verified_at": "2026-12-05T22:54:23.303Z",
+      "content_hash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
+      "verified_at": "2026-12-08T05:33:32.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:54:23.303Z"
+      "last_updated": "2026-12-08T05:33:32.492Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "40ff494b53bb9b11d8d831bfdf78b252a994ca6cf428a7771b7396ab92829592",
-      "verified_at": "2026-12-08T00:22:15.225Z",
+      "content_hash": "f059c19c409326a3cfff067fc3bc550914bdfca8fd4abeaf1db936966a6719a5",
+      "verified_at": "2026-12-08T05:33:29.926Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:22:15.225Z"
+      "last_updated": "2026-12-08T05:33:29.926Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -15816,14 +15816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-14b",
-      "content_hash": "a94d79c91ceb11928c728678c6fcb5c23169d78a0029499ada6dec6e17002bc4",
-      "verified_at": "2026-12-03T18:14:04.141Z",
+      "content_hash": "1edc919936bc07688654bacb4cc057a27acee48a53ae765a62604166bb846f4d",
+      "verified_at": "2026-12-08T05:33:17.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:14:04.141Z"
+      "last_updated": "2026-12-08T05:33:17.049Z"
     },
     "SolaceProducts/solace-agent-mesh": {
       "repository": "SolaceProducts/solace-agent-mesh",

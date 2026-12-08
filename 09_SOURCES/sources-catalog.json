@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "1ba89eaf",
+    "sourceVersion": "efaf7442",
     "license": "AGPL-3.0",
-    "contentHash": "06f67ed19ec92adf5ef98b39c78674a7eb3a67e199b1318efb71def3b762f189",
-    "lastHarvestedAt": "2026-12-05T22:54:23.293Z",
+    "contentHash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
+    "lastHarvestedAt": "2026-12-08T05:33:32.483Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "69ae4b20",
+    "sourceVersion": "ea511942",
     "license": "MIT",
-    "contentHash": "40ff494b53bb9b11d8d831bfdf78b252a994ca6cf428a7771b7396ab92829592",
-    "lastHarvestedAt": "2026-12-08T00:22:15.217Z",
+    "contentHash": "f059c19c409326a3cfff067fc3bc550914bdfca8fd4abeaf1db936966a6719a5",
+    "lastHarvestedAt": "2026-12-08T05:33:29.917Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -10525,8 +10525,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-14B",
     "sourceVersion": "hf-qwen-qwen3-14b",
     "license": "Open-Source",
-    "contentHash": "a94d79c91ceb11928c728678c6fcb5c23169d78a0029499ada6dec6e17002bc4",
-    "lastHarvestedAt": "2026-12-03T18:14:04.134Z",
+    "contentHash": "1edc919936bc07688654bacb4cc057a27acee48a53ae765a62604166bb846f4d",
+    "lastHarvestedAt": "2026-12-08T05:33:17.039Z",
     "learningId": "learn-huggingface-qwen-qwen3-14b"
   },
   "solaceproducts-solace-agent-mesh": {

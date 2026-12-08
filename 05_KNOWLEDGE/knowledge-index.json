@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T05:22:53.176Z",
+  "last_updated": "2026-12-08T05:33:40.866Z",
   "total_verified_learnings": 9259,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32317,
+  "total_items": 32323,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112610,10 +112610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "69ae4b20",
-      "content_hash": "cdecd8d6d50d49e2f4c02c80cbe68ebfd8976803d812471acaefa862d48398c7",
+      "source_version": "ea511942",
+      "content_hash": "ae2c935699f374df4ebdcb9040c67e53dd25b0db0c5a58c47c65898273432e82",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:22:15.781Z"
+      "persisted_at": "2026-12-08T05:33:30.552Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112634,10 +112634,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "69ae4b20",
-      "content_hash": "562259f6784c2480b20da106795f7eafade4302fc9e2dcaf9f37cb590af16264",
+      "source_version": "ea511942",
+      "content_hash": "490651b1f093ae1175fdbb69ef597c036704d210d81c937fe324203c7263dd85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:22:16.031Z"
+      "persisted_at": "2026-12-08T05:33:30.888Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -112719,9 +112719,9 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "b85a89e0da85baf147cb7ece59c2f4ba25cbed76cb97bec68770442b7a527429",
+      "content_hash": "983188e68a5f08767326aaf11eb48ca86f7b684bf7a5a2f10f389babd297e4ed",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T12:51:35.078Z"
+      "persisted_at": "2026-12-08T05:33:38.478Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings",
@@ -112743,9 +112743,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy-mitmproxy-learnings",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "865e58922657bed2972ee16aa26f9c067485685ed3af07f2ce4f6a7294020c9d",
+      "content_hash": "dc586985d4144e436ca9666d64e0af93d7faff3e9ed2bb384f518beae6815e32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T12:51:35.298Z"
+      "persisted_at": "2026-12-08T05:33:38.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "1ba89eaf",
-      "content_hash": "562516e046d1c88ad63f549ead8a4c494bf636461876ab227698dc8f48cf5f4f",
+      "source_version": "efaf7442",
+      "content_hash": "d925a8ae5784decfa3b723e1b93f81048272ceebaed10f5c57a19f80f804ea2e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:54:24.018Z"
+      "persisted_at": "2026-12-08T05:33:33.230Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "1ba89eaf",
-      "content_hash": "92a3ec05d0587fe0905d1f7ae4f9234490eb01e951415fb98ba0ae3f388695fa",
+      "source_version": "efaf7442",
+      "content_hash": "d70b2c2e95100a8c3867b62a2d32bc9b94f8b0796215b95a42dea7f4e26c6fc2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:54:24.331Z"
+      "persisted_at": "2026-12-08T05:33:33.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113607,9 +113607,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "351b8229a78fb350a3b02f0f4280b009085d3a870282307da805f35de3c635e2",
+      "content_hash": "d989dcf392a0b9265166e03c6a1ba5d1b01cd3fb6a5d465b875eadac55044141",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:54:34.154Z"
+      "persisted_at": "2026-12-08T05:33:40.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "45bb5111d5ceeecc4f1e0c7fa564d4060df9025e344fb18fb8a9a0beae1aa968",
+      "content_hash": "a2ba44b494099fb6b36946dba2dae5c466dea1f6e27c4156354cbc07f29c87bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:54:34.488Z"
+      "persisted_at": "2026-12-08T05:33:40.866Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -227717,8 +227717,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "69ae4b20",
-      "content_hash": "40ff494b53bb9b11d8d831bfdf78b252a994ca6cf428a7771b7396ab92829592",
+      "source_version": "ea511942",
+      "content_hash": "f059c19c409326a3cfff067fc3bc550914bdfca8fd4abeaf1db936966a6719a5",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -227761,6 +227761,11 @@
           "number": 12844,
           "title": "Update to aioquic 1.9.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12893,
+          "title": "fix ImportError in ntlm_upstream_proxy.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227768,7 +227773,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:22:14.877Z",
+      "verified_at": "2026-12-08T05:33:29.509Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249179,8 +249184,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "1ba89eaf",
-      "content_hash": "06f67ed19ec92adf5ef98b39c78674a7eb3a67e199b1318efb71def3b762f189",
+      "source_version": "efaf7442",
+      "content_hash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -249263,6 +249268,11 @@
           "number": 12490,
           "title": "docs(onboarding): simplify team onboarding to three turns and two decisions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12894,
+          "title": "own scheduled tasks, allow add-resource into output dirs, and clarify",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249270,7 +249280,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T22:54:22.922Z",
+      "verified_at": "2026-12-08T05:33:32.088Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290200,7 +290210,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
       "source_version": "hf-qwen-qwen3-14b",
-      "content_hash": "a94d79c91ceb11928c728678c6fcb5c23169d78a0029499ada6dec6e17002bc4",
+      "content_hash": "1edc919936bc07688654bacb4cc057a27acee48a53ae765a62604166bb846f4d",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
       "promoted_rules": [],
@@ -290209,7 +290219,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:14:03.861Z",
+      "verified_at": "2026-12-08T05:33:16.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290226,9 +290236,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-14B Core Invariants",
       "repository": "Qwen/Qwen3-14B",
       "source_version": "hf-qwen-qwen3-14b",
-      "content_hash": "abd1221771b93a0058f12c5c2bcec9d1f49805265a6a1ef1432b9b07c21160f8",
+      "content_hash": "4fa586ce075a2205a7491eaa7da5cb7defebad1b9afbbb88e6cb8732b6c738f1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:14:04.394Z"
+      "persisted_at": "2026-12-08T05:33:17.390Z"
     },
     "learn-github-margelo-react-native-vision-camera": {
       "learning_id": "learn-github-margelo-react-native-vision-camera",
@@ -290352,9 +290362,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-14b-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e8d0371dd737f44ca15d064fe2ac05aeaf5c106b291fc3a42eaa3833b6b21c1",
+      "content_hash": "74afe0401f59bc552aad2b4f27c8687d48a4b9f808ac77e11316c7c23cd2170c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:14:23.964Z"
+      "persisted_at": "2026-12-08T05:33:36.900Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings": {
       "item_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings",
@@ -449500,6 +449510,82 @@
       "content_hash": "8dda186bbc749a8ec935674610510bf878d218b2658a8188a2bb07c50ad2064a",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T05:22:50.920Z"
+    },
+    "rule-12893": {
+      "learning_id": "rule-12893",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12893,
+      "title": "fix ImportError in ntlm_upstream_proxy.py",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "ea511942",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:33:29.509Z"
+    },
+    "candidate_directive-fix-importerror-in-ntlm_upstream_proxy-py": {
+      "item_id": "candidate_directive-fix-importerror-in-ntlm_upstream_proxy-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K5CR-fix-importerror-in-ntlm_upstream_proxy-py.md",
+      "title": "fix ImportError in ntlm_upstream_proxy.py",
+      "repository": "mitmproxy/mitmproxy",
+      "source_version": "ea511942",
+      "content_hash": "333ccaa020dc8ed2325a0b939f79b1d03d2b771875b96803d37280a2afd94f24",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:33:30.269Z"
+    },
+    "rule-12894": {
+      "learning_id": "rule-12894",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12894,
+      "title": "own scheduled tasks, allow add-resource into output dirs, and clarify",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "efaf7442",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:33:32.088Z"
+    },
+    "candidate_directive-own-scheduled-tasks-allow-add-resource-into-output-dirs-and-clarify": {
+      "item_id": "candidate_directive-own-scheduled-tasks-allow-add-resource-into-output-dirs-and-clarify",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K7C5-own-scheduled-tasks-allow-add-resource-into-output-dirs-and-clarify.md",
+      "title": "own scheduled tasks, allow add-resource into output dirs, and clarify",
+      "repository": "volcengine/OpenViking",
+      "source_version": "efaf7442",
+      "content_hash": "c948939e8bcacb08edb75016efc57e35fad2a7a004d85454150a157258a24e91",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T05:33:32.844Z"
+    },
+    "candidate_directive-examples-fix-importerror-in-ntlm_upstream_proxy-py": {
+      "item_id": "candidate_directive-examples-fix-importerror-in-ntlm_upstream_proxy-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KBF2-examples-fix-importerror-in-ntlm_upstream_proxy-py.md",
+      "title": "examples: fix ImportError in ntlm_upstream_proxy.py",
+      "repository": "mitmproxy-mitmproxy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "741295337145a7b7e9286cdbacf3ca1c97271350b03b226d833ef94c37f3a8d5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:33:38.126Z"
+    },
+    "candidate_directive-compile-own-scheduled-tasks-allow-add-resource-into-output-dirs-and-clarify": {
+      "item_id": "candidate_directive-compile-own-scheduled-tasks-allow-add-resource-into-output-dirs-and-clarify",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KD1L-compile-own-scheduled-tasks-allow-add-resource-into-output-dirs-and-clarify.md",
+      "title": "compile): own scheduled tasks, allow add-resource into output dirs, and clarify",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1bdbba6c1eb71a42709a6c613cf863574c4594686da86df51305ec8b14d448ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T05:33:40.239Z"
     }
   },
   "ai-builder-brain": {

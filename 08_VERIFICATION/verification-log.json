@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-W48T",
-    "timestamp": "2026-12-05T22:11:34.397Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "9e5f656577b33242b31acfad0d2bcd19aba36bf0dfc21e8b7b186cddf754c839",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-9LJ9",
-    "timestamp": "2026-12-05T22:22:03.333Z",
-    "repository": "NaiveAI/Naive-N0.5-Flash",
-    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
-    "contentHash": "f6f1ab9c6efdaf58c1bf2661d65463eab35a995a0e73e17b20f2fc34435f91b6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-9MN9",
-    "timestamp": "2026-12-05T22:22:04.773Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-9X8K",
     "timestamp": "2026-12-05T22:22:18.500Z",
     "repository": "Open-Source-Legal/OpenContracts",
@@ -7490,6 +7445,51 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "3a36bc0324a28daa456fb9b9606b640e50568086d669f4a6fd5aeea3a917c2f9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-JV56",
+    "timestamp": "2026-12-08T05:33:17.034Z",
+    "repository": "Qwen/Qwen3-14B",
+    "learningId": "learn-huggingface-qwen-qwen3-14b",
+    "contentHash": "1edc919936bc07688654bacb4cc057a27acee48a53ae765a62604166bb846f4d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-K52W",
+    "timestamp": "2026-12-08T05:33:29.912Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "f059c19c409326a3cfff067fc3bc550914bdfca8fd4abeaf1db936966a6719a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-K726",
+    "timestamp": "2026-12-08T05:33:32.478Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

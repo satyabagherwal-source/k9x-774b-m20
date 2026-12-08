@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T22:54:33.647Z",
+  "timestamp": "2026-12-08T05:33:40.079Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-volcengine-openviking-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [volcengine-openviking-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T22:54:33.647Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T05:33:40.079Z`  
 > **Learning ID**: `LEARN-EVO-volcengine-openviking-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `1ba89eaf`  
+> **Source Version**: `efaf7442`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T22:54:21.576Z  
+> **Timestamp**: 2026-12-08T05:33:30.880Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:54:21.568Z  
+> **Harvest Timestamp**: 2026-12-08T05:33:30.874Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43237 stars
+- **Stars / Engagement**: 43347 stars
 
 ---
 
@@ -378,6 +378,112 @@ export function createOpenVikingMcpProxy({
           id,
           -32001,
           `OpenViking MCP authentication failed (HTTP ${err.statu
+```
+
+### Core Architecture Module: `benchmark/RAG/src/core/batch_ingest.py`
+```
+# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
+# SPDX-License-Identifier: AGPL-3.0
+
+"""Bounded ZIP uploads for a fixed benchmark corpus in a dedicated OV workspace."""
+
+import time
+import zipfile
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def _batches(samples, max_files, max_bytes):
+    paths = sorted(Path(sample.doc_path) for sample in samples)
+    batch = []
+    size = 0
+    for index, path in enumerate(paths):
+        if path.parent != paths[0].parent or (index and path == paths[index - 1]):
+            raise ValueError("Batched ingestion requires unique files from one prepared directory")
+        length = path.stat().st_size
+        if length > max_bytes:
+            raise ValueError(f"{path.name} exceeds the batch byte limit ({max_bytes})")
+        if batch and (len(batch) >= max_files or size + length > max_bytes):
+            yield batch
+            batch = []
+            size = 0
+        batch.append(path)
+        size += length
+    if batch:
+        yield batch
+
+
+def _upload(client, archive, paths, target, task_timeout):
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+        for path in paths:
+            output.write(path, arcname=path.name)
+    # An exact target makes repeated imports of the same fixed corpus address the same batch.
+    submission = client.add_resource(
+        str(archive), to=target, wait=False, options={"telemetry": True}
+    )
+    task_id = submission.get("task_id")
+    if not task_id:
+        raise RuntimeError(f"Could not enqueue {target}: {submission}")
+    deadline = time.monotonic() + task_timeout
+    while True:
+        try:
+            task = client.get_task(task_id)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Could not check {target} (task {task_id}); check its status before retrying"
+            ) from exc
+        if not task or task.get("status") not in {"pending", "running", "cancelling", "completed"}:
+            raise RuntimeError(f"Ingestion of {target} (task {task_id}) failed: {task}")
+        if task["status"] == "completed":
+            result = task.get("result")
+            if (
+                not isinstance(result, dict)
+                or result.get("errors")
+                or result.get("status") in {"error", "cancelled"}
+            ):
+                raise RuntimeError(f"Ingestion of {target} (task {task_id}) failed: {result}")
+            return result
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError(
+                f"Timed out waiting for {target} (task {task_id}); check its status before retrying"
+            )
+        time.sleep(min(1, remaining))
+
+
+def ingest_batches(
+    client, samples, max_workers, max_files=128, max_bytes=32 << 20, task_timeout=3600
+):
+    if min(max_workers, max_files, max_bytes, task_timeout) <= 0:
+        raise ValueError("Batch limits, worker count and task timeout must be positive")
+    started = time.monotonic()
+    totals = {"input_tokens": 0, "output_tokens": 0, "embedding_tokens": 0}
+    batches = enumerate(_batches(samples, max_files, max_bytes))
+    with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=max_workers) as pool:
+        active = {}
+        while True:
+            while len(active) < max_workers:
+                item = next(batches, None)
+                if item is None:
+                    break
+                number, paths = item
+                name = f"{paths[0].parent.name}-batch-{number:05d}"
+                archive = Path(temp) / f"{name}.zip"
+                target = f"viking://resources/{name}"
+                active[pool.submit(_upload, client, archive, paths, target, task_timeout)] = archive
+            if not active:
+                break
+            done, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in done:
+                result = future.result()
+                active.pop(future).unlink()
+                tokens = result.get("telemetry", {}).get("summary", {}).get("tokens", {})
+                totals["input_tokens"] += tokens.get("llm", {}).get("input", 0)
+                totals["output_tokens"] += tokens.get("llm", {}).get("output", 0)
+                totals["embedding_tokens"] += tokens.get("embedding", {}).get("total", 0)
+    return {"time": time.monotonic() - started, **totals}
+
 ```
 
 ### Core Architecture Module: `benchmark/RAG/src/core/judge_util.py`
@@ -794,8 +900,13 @@ class VikingStoreWrapper:
         return len(self.enc.encode(str(text)))
 
     def ingest(
-        self, samples: List[StandardDoc], max_workers=10, monitor=None, ingest_mode="per_file"
+        self, samples: List[StandardDoc], max_workers=10, monitor=None, ingest_mode="per_file", batch_options=None
     ) -> dict:
+        if ingest_mode == "batched_directory":
+            from .batch_ingest import ingest_batches
+
+            return ingest_batches(self.client, samples, max_workers, **(batch_options or {}))
+
         start_time = time.time()
         total_input_tokens = 0
         total_output_tokens = 0
@@ -1186,319 +1297,17 @@ async def run_cached_scenario(
         "name": name
 ```
 
-### Core Architecture Module: `benchmark/locomo/vikingbot/progress_utils.py`
-```
-"""Shared progress bar utilities for LoCoMo benchmark scripts.
-
-Provides a four-state progress bar (successful / failed / running / pending) built on
-top of ``rich.progress``, plus helpers for both threaded and asyncio
-scenarios.
-"""
-
-from __future__ import annotations
-
-import sys
-import time
-from typing import Optional
-
-from rich.console import Console
-from rich.progress import (
-    Progress,
-    ProgressColumn,
-    Task,
-    TaskID,
-    TextColumn,
-)
-from rich.table import Column
-from rich.text import Text
-
-from openviking.session.train.components.progress import ProgressSummaryColumn
-
-
-def format_duration(seconds: float) -> str:
-    """Format a duration as compact h/m/s text for progress displays."""
-    total_seconds = max(0, int(round(seconds)))
-    hours, remainder = divmod(total_seconds, 3600)
-    minutes, secs = divmod(remainder, 60)
-    if hours:
-        return f"{hours}h{minutes:02d}m{secs:02d}s"
-    if minutes:
-        return f"{minutes}m{secs:02d}s"
-    return f"{secs}s"
-
-
-class ElapsedTimeColumn(ProgressColumn):
-    """Render wall-clock elapsed time for a progress task."""
-
-    def render(self, task: Task) -> Text:
-        started_at = task.fields.get("started_at")
-        if started_at is None:
-            return Text("elapsed: 0s", style="dim")
-        elapsed = format_duration(time.monotonic() - float(started_at))
-        return Text(f"elapsed: {elapsed}", style="dim")
-
-
-# ---------------------------------------------------------------------------
-# Multi-state bar column
-# ---------------------------------------------------------------------------
-
-
-class ThreeStateBarColumn(ProgressColumn):
-    """A progress bar that renders four states: successful / failed / running / pending.
-
-    - **successful** = solid green
-    - **failed**     = solid red
-    - **running**    = shaded yellow
-    - **pending**    = hollow / background
-
-    The number of in-flight items is read from
-    ``task.fields.get("running", 0)``.  The total bar width maps to
-    ``task.total``; ``task.completed`` is the processed count and
-    ``task.fields["failed"]`` splits failures out of that processed count.
-    """
-
-    def __init__(
-        self,
-        bar_width: int = 28,
-        style: str = "bar.complete",
-        running_style: str = "bar.finished",
-        complete_style: Optional[str] = None,
-        finished_style: Optional[str] = None,
-        pulse_style: str = "bar.pulse",
-        table_column: Optional[Column] = None,
-    ) -> None:
-        super().__init__(table_column=table_column or Column(ratio=1, no_wrap=True))
-        self.bar_width = bar_width
-        self.style = style
-        # "complete" = done portion, "finished" = running portion.
-        # We accept both naming conventions so callers can override freely.
-        self.complete_style = complete_style or style
-        self.finished_style = finished_style or running_style
-        self.pulse_style = pulse_style
-
-    def render(self, task: Task) -> Text:
-        """Render the four-state bar."""
-        bar_width = self.bar_width or 40
-
-        total = max(task.total or 0, 0)
-        processed = max(task.completed or 0, 0)
-        failed = max(int(task.fields.get("failed", 0) or 0), 0)
-        done = max(int(task.fields.get("succeeded", processed - failed) or 0), 0)
-        running = max(int(task.fields.get("running", 0) or 0), 0)
-
-        if total <= 0:
-            # Degenerate case: show empty bar
-            return Text("─" * bar_width, style="bar.back")
-
-        # Clamp so we don't exceed 100% visually
-        done = min(done, total)
-        failed = min(failed, total - done)
-        running = min(running, total - done - failed)
-
-        done_width = int(bar_width * done / total)
-        failed_width = int(bar_width * (done + failed) / total) - done_width
-        running_width = (
-            int(bar_width * (done + failed + running) / total) - done_width - failed_width
-        )
-        pending_width = bar_width - done_width - failed_width - running_width
-
-        bar = Text()
-        if done_width > 0:
-            bar.append("█" * done_width, style="green")
-        if failed_width > 0:
-            bar.append("█" * failed_width, style="red")
-        if running_width > 0:
-            bar.append("▓" * running_width, style="yellow")
-        if pending_width > 0:
-            bar.append("░" * pending_width, style="dim")
-
-        return bar
-
-
-# ---------------------------------------------------------------------------
-# Factory
-# ---------------------------------------------------------------------------
-
-
-def make_three_state_progress(
-    description: str = "Progress",
-    console: Optional[Console] = None,
-    transient: bool = False,
-) -> tuple[Progress, TaskID]:
-    """Create a :class:`Progress` instance with a four-state bar.
-
-    Returns the ``(progress, task_id)`` pair.  The task starts with
-    ``completed=0``, ``total=0``, ``running=0``, ``failed=0``; callers
-    should call ``progress.update(task_id, total=N)`` to set the total and
-    use a tracker to keep success/failure/running fields in sync.
-    """
-    console = console or Console(stderr=True, soft_wrap=False)
-    progress = Progress(
-        ThreeStateBarColumn(),
-        TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
-        ProgressSummaryColumn(),
-        ElapsedTimeColumn(),
-        console=console,
-        transient=transient,
-    )
-    task_id = progress.add_task(
-        description,
-        total=0,
-        running=0,
-        succeeded=0,
-        failed=0,
-        started_at=time.monotonic(),
-    )
-    return progress, task_id
-
-
-def should_show_progress(no_progress_flag: bool) -> bool:
-    """Decide whether to render a progress bar.
-
-    Disabled when the user explicitly passed ``--no-progress`` or when
-    stderr is not a TTY (e.g. redirected to a file / CI logs).
-    """
-    if no_progress_flag:
-        return False
-    return sys.stderr.isatty()
-
-
-# ---------------------------------------------------------------------------
-# Thread-safe counter (for run_eval.py's ThreadPoolExecutor)
-# ---------------------------------------------------------------------------
-
-
-class ThreadSafeProgressTracker:
-    """Thin wrapper around a rich Progress that keeps ``running`` count
-    correct when tasks start/finish from multiple threads.
-
-    Usage::
-
-        tracker = ThreadSafeProgressTracker(progress, task_id, total=N)
-        # For each job:
-        tracker.job_started()
-        try:
-            ... do work ...
-        finally:
-            tracker.job_finished()
-    """
-
-    def __init__(self, progress: Progress, task_id: TaskID, total: int) -> None:
-        import threading
-
-        self._progress = progress
-        self._task_id = task_id
-        self._lock = threading.Lock()
-        self._running = 0
-        self._done = 0
-        self._failed = 0
-        self._total = total
-        self._progress.update(task_id, total=total, completed=0, running=0, succeeded=0, failed=0)
-
-    def job_started(self) -> None:
-        """Call when a worker thread picks up a job."""
-        with self._lock:
-            self._running += 1
-            self._progress.update(
-                self._task_id,
-                running=self._running,
-            )
-
-    def job_finished(self, *, failed: bool = False) -> None:
-        """Call when a worker thread finishes a job."""
-        with self._lock:
-            self._running = max(0, self._running - 1)
-            self._done += 1
-            if failed:
-                self._failed += 1
-            self._progress.update(
-                self._task_id,
-                completed=self._done,
-                running=self._running,
-                succeeded=self._done - self._failed,
-                failed=self._failed,
-            )
-
-    @property
-    def done(self) -> int:
-        with self._lock:
-            return self._done
-
-    @property
-    def running(self) -> int:
-        with self._lock:
-            return self._running
-
-    @property
-    def failed(self) -> int:
-        with self._lock:
-            return self._failed
-
-
-# ---------------------------------------------------------------------------
-# Async-safe counter (for judge.py's asyncio semaphore pattern)
-# ---------------------------------------------------------------------------
-
-
-class AsyncProgressTracker:
-    """Same idea as :class:`ThreadSafeProgressTracker` but for asyncio.
-
-    Since asyncio tasks all run on the same event loop, we don't strictly
-    need a lock; we keep one anyway for clarity and in case someone later
-    mixes threads in.
-    """
-
-    def __init__(self, progress: Progress, task_id: TaskID, total: int) -> None:
-        self._progress = progress
-        self._task_id = task_id
-        self._running = 0
-        self._done = 0
-        self._failed = 0
-        self._total = total
-        self._progress.update(task_id, total=total, completed=0, running=0, succeeded=0, failed=0)
-
-    def job_started(self) -> None:
-        self._running += 1
-        self._progress.update(self._task_id, running=self._running)
-
-    def job_finished(self, *, failed: bool = False) -> None:
-        self._running = max(0, self._running - 1)
-        self._done += 1
-        if failed:
-            self._failed += 1
-        self._progress.update(
-            self._task_id,
-            completed=self._done,
-            running=self._running,
-            succeeded=self._done - self._failed,
-            failed=self._failed,
-        )
-
-    @property
-    def done(self) -> int:
-        return self._done
-
-    @property
-    def running(self) -> int:
-        return self._running
-
-    @property
-    def failed(self) -> int:
-        return self._failed
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8944** (2026-12-08): **[Bug]: Gateway connection test returns `passed` for `/v1/models` responses over 1 MiB**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After #8905, the Gateway validates complete model catalogs up to 1 MiB. If a 2xx response is larger, the connection test returns `passed` without validating the catalog. Studio then shows the same success state as for a validated catalog. The original #6823 report includes a 1.37 MB catalog.  ### Steps to Reproduce  1. On upstream main at `2b68740`, configure a mocked OpenAI-compatible upstream with a test key. 2. Return HTTP 200 from `GET /v1/models` with a valid JSON catalog of 1,048,577 bytes (1 MiB + 1 byte). Use an otherwise equivalent 1,048,576-byte catalog as a control. 3. Call `POST /gateway/admin/upstreams/{id}/test` with `{}` and compare the `reason` values.  ### Expected Behavior  The 1 MiB control returns `passed`. For the oversized response, keep the existing model test available but indicate that the key could not be verified by the connection probe. Leave the read limit and 401/403 handling unchanged.  ### Actual Behavior  Both responses return `ok: true`, `status: 200`, and `reason: "passed"`. The oversized body is not parsed.  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  Upstream main at 2b68740 (includes #8905)  ### Python Version  3.12.16  ### Operating System  Linux  ### Model Backend  _No response_  ### Additional Context  Reproduced locally through the real Gateway test endpoint with a mocked upstream. No live p
+
 - **Issue #8887** (2026-12-04): **[Bug]: Codex memory plugin misses auto-commit when the first capture exceeds the token threshold**
   *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment. The API sequence below uses synthetic messages.  ### Bug Description  The Codex memory plugin can miss the token-triggered commit for a new session when its first capture batch already exceeds the configured threshold. The batch is stored, but it stays in the live session and memory extraction has not started.  #8604 moved threshold commits from the plugin to the server. The shared capture flow appends messages before it sets the session's `auto_commit_policy`. The append checks the threshold before the policy exists, and the policy update saves the policy without checking the backlog. This affects sessions without a preconfigured policy and is easiest to observe with idle auto-commit disabled.  ### Steps to Reproduce  1. Start an OpenViking test server with `memory.session_auto_commit.enabled=false` and no `server.user_config_defaults.auto_commit_policy`. 2. Pick an unused session ID. Send a successful `POST /api/v1/sessions/{id}/messages/batch` with synthetic messages that make the returned `pending_tokens` greater than 1,000. This smaller threshold keeps the reproduction short. The plugin default is 100,000. 3. Send `PATCH /api/v1/sessions/{id}/config` with the policy below, matching the sequence used by the plugin. Check the session with `GET /api/v1/sessions/{id}` after allowing time for background work. Do not append another message or send an explicit commit before checking.  ```json {   "auto_commit_polic
-
-- **Issue #8416** (2026-11-27): **[Bug]: `backup --include-vectors` fails permanently — consistency checker expects index records for namespaces that reindex cannot build**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  `ov backup --include-vectors` and `ov system consistency viking://` fail with `Cannot export incomplete OpenViking vector index snapshot` because the consistency checker (`openviking/storage/index_consistency.py`) builds index expectations for namespaces where the reindex path either refuses to run or skips by design. The checker and the indexer disagree on which namespaces are indexable, so the check can never pass — not after a full-namespace `semantic_and_vectors --force` reindex that completes with `failed_records=0`.  Three concrete mismatches were observed:  1. **`viking://system/*` (FILE_ONLY)** — `namespace_policy.py` marks the system    namespace `processing_mode=FILE_ONLY, supports_reindex=False`, and    `reindex_executor.py` rejects it with `reindex is not supported for namespace`,    but `index_consistency.py` only excludes sessions    (`NON_INDEX_SCOPES = frozenset({"session"})`), so it still expects level=0/1    records for every system sidecar. These records can never be created. 2. **`viking://agent` root** — reindex of the root URI is rejected    (`UNSUPPORTED_URI`), yet the checker expects its level=0/1 records. Children    (`endpoints`, `payments`) reindex fine; `agent/skills` reindex completes    (`rebuilt_records=6, failed_records=0`) but its level=0/1 records stay missing. 3. **Fingerprint-skip with absent record** — for `viking://user/alice/skills`,    `.abstract.md`/`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1515,266 +1324,967 @@ class AsyncProgressTracker:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ba89eaf` (2026-12-05)
-**Commit Message**: docs(onboarding): simplify team onboarding to three turns and two decisions (#8911)
+### Incident Patch 1: `681aff6b` (2026-12-07)
+**Commit Message**: fix(compile): own scheduled tasks, allow add-resource into output dirs, and clarify global policy errors (#8903)
 
-* feat(installer): tell Codex users to trust OpenViking's hooks
+* fix(compile): allow add-resource into compile output directories
 
-Recall and capture stay off until the plugin's hooks are trusted, so the
-Codex next step now reads "trust OpenViking's hooks in Codex Settings →
-Hooks, then restart Codex". TraeCode CLI and other Codex-format CLIs keep
-"restart <name>".
+Remove the add-resource guard that rejected destinations overlapping compile_target=true directories. Keep compile target tagging and compile-to-compile nesting validation unchanged.
 
-* docs(agents): cut team onboarding to three turns and two decisions
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
-UAT found the team guide too long, with too many decisions and slow
-execution. This is the revised draft from that review, based on #8336
-(ed7595346) plus the #8604 wording:
+* fix(compile): protect tagged output directories from resource replacement
 
-- The collaboration rule, including the user's team folder name
-  `<name>(<user_id>)`, is agreed first; the import then follows it, so the
-  "confirm import" and "contribute to the team" questions go away.
-- The import scope defaults to every project active in the last 14 days,
-  looked up before asking.
-- Sessions, the user's own agent memories (self only), personal documents
-  and the team folder are brought in together; small imports finish in the
-  turn, large ones run in the background.
-- Archives and large files are uploaded as they are, never unpacked or
+Reject add-resource that would delete or replace a tagged Compile output subtree when the import targets an ancestor directory. Explicit writes at or inside the output directory remain allowed.
 
-**File**: `docs/en/getting-started/07-agent-onboarding.md` (modified, +3/-3)
+Preserve compile_target=true when an ordinary tag replace targets a tagged output directory; explicit compile_target=false or a clear operation still removes it.
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* fix(compile): tighten compile-target protection for resource writes
+
+- Reject ancestor imports that add, modify, delete, or replace anything under a tagged Compile output directory, including whole-root replacements.
+
+- Require explicit compile_target=false or tag_mode=clear to remove the marker; ordinary 
+
+**File**: `crates/ragfs/src/global_policy/frontmatter.rs` (modified, +72/-15)
 ```diff
-@@ -53,7 +53,7 @@ The installer sets up the plugin in every supported agent it detects on the mach
+@@ -71,27 +71,44 @@ fn parse_document(
+             "default" => set_once(&mut default_value, value, "default")?,
+             "rules" => set_once(&mut rules_value, value, "rules")?,
+             _ => {
+-                return Err(GlobalPolicyError::invalid(
+-                    "policy fields must be type, schema_version, default and rules",
+-                ));
++                return Err(GlobalPolicyError::invalid(format!(
++                    "policy field {} is not allowed; allowed fields are type, schema_version, default and rules",
++                    quoted(&key)
++                )));
+             }
+         }
+     }
  
- **Self-hosted server.** Replace the URL with your server's address. Use a user key; a root key can't read or write memories. For a local server without authentication, pass `--api-key ''`.
+-    let policy_type = expect_string(type_value.ok_or_else(missing_fields)?, "type")?;
++    let policy_type = match type_value.ok_or_else(missing_fields)? {
++        StrictValue::Str(value) => value,
++        other => {
++            return Err(GlobalPolicyError::invalid(format!(
++                "policy field \"type\" must be a string, got {}",
++                yaml_type_name(&other)
++            )));
++        }
++    };
+     if policy_type != POLICY_TYPE {
+-        return Err(GlobalPolicyError::invalid("invalid policy type"));
++        return Err(GlobalPolicyError::invalid(format!(
++            "invalid policy type: expected {POLICY_TYPE:?}, got {}",
++            quoted(&policy_type)
++        )));
+     }
+     let schema_version = parse_schema_version(schema_value.ok_or_else(missing_fields)?)?;
+-    let default = PolicyEffect::parse(&expect_string(
+-        default_value.ok_or_else(missing_fields)?,
+-        "default",
+-    )?)
+-    .ok_or_else(|| GlobalPolicyError::invalid("policy requires an allow/deny default"))?;
++    let default_text = expect_string(default_value.ok_or_else(missing_fields)?, "default")?;
++    let default = PolicyEffect::parse(&default_text).ok_or_else(|| {
++        GlobalPolicyError::invalid(format!(
++            "policy default must be \"allow\" or \"deny\", got {}",
++            quoted(&default_text)
++        ))
++    })?;
+     let rules = match rules_value.ok_or_else(missing_fields)? {
+         StrictValue::Seq(rules) => rules,
+-        _ => {
+-            return Err(GlobalPolicyError::invalid("policy requires a rules list"));
++        other => {
++            return Err(GlobalPolicyError::invalid(format!(
++                "policy rules must be a list, got {}",
++                yaml_type_name(&other)
++            )));
+         }
+     };
  
--**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: in Codex this happens whether you resume it or start a new session, so this install conversation, key included, can be saved to your own OpenViking account. In Claude Code a new session avoids it, which is why the agent asks you not to resume the install conversation there. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
-+**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: on the personal edition in Codex, where the hooks are trusted partway through, and on the team edition, where you come back to the install conversation after the restart, this install conversation, key included, is saved to your own OpenViking account, and memory extraction relies on the server's privacy masking. On the personal edition in Claude Code you open a new session after the restart and never go back to the install conversation, which avoids it. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
+@@ -170,9 +187,10 @@ fn parse_schema_version(value: StrictValue) -> Result<u32, GlobalPolicyError> {
+             let version = i128::try_from(version).unwrap_or(i128::MAX);
+             schema_version(version)
+         }
+-        _ => Err(GlobalPolicyError::invalid(
+-            "policy schema_version must be an integer",
+-        )),
++        other => Err(GlobalPolicyError::invalid(format!(
++            "policy schema_version must be the integer 1, got {}",
++            describe_value(&other)
++        ))),
+     }
+ }
  
- ## Already installed
+@@ -215,6 +233,45 @@ fn rule_missing_fields() -> GlobalPolicyError {
+     GlobalPolicyError::invalid("policy rule fields must be effect, path and recursive")
+ }
  
-@@ -80,9 +80,9 @@ Follow https://docs.openviking.ai/agents/en/onboarding-team.md to walk me throug
- 5. **Tells you how to restart.** The plugin loads only when the agent starts again. The agent gives you the exact steps for the agent you are talking to. In Codex you first trust the OpenViking hooks (`/hooks` in the CLI, or the hooks icon below the input box in the desktop app), then quit, come back to the same conversation (`codex resume --last` in the CLI), and say "restarted"; if Codex still shows "Hooks need review", choose **Trust all and continue**. In Claude Code and the other agents you start a new session and send the first message it gives you. If the installer set up other agents too, it tells you they need a restart as well.
- 6. **Shows OpenViking at work.** After the restart, your first question gets an answer drawn from recalled context, and the agent points out where that shows up: source cards in Claude Code, the OV-Usage line in Codex, and so on.
- 
--**What the team edition adds.** Step 1 explains the difference between your own space and the team's shared folders: your memories, sessions and personal material are visible only to you; the team's shared material is in `viking://resources/` and shared agent skills are in `viking://agent/skills/`, and the context recalled before each prompt includes them. After the history import there is one more step: the agent lists what teammates have already contributed and which skills are shared, then asks whether to contribute the design documents and a progress summary of the imported project (or the current one, if nothing was imported) to `viking://resources/<your user name>/<project>/`, where the team's members can see them. The collaboration rule stores important decisions, progress and output in your own folder in the team folder by default, and keeps drafts and anything you say not to share in your personal space; you can switch it to "personal space by default, ask me before sharing". After the restart you can choose to get to know the team's shared context.
-+**The team edition runs differently.** It comes down to three turns and two decisions. The first turn explains the difference between your own space and the team's shared folders: your memories, sessions and personal material are visible only to you; the team's shared material is in `viking://resources/` and shared agent skills are in `viking://agent/skills/`, and the context recalled before each prompt includes them. The same turn asks you to confirm the collaboration rule and the name of your folder in the team folder (`<preferred name>(<user name>)`, for example `Li Ming(liming)`): plans, reports, conclusions, research, deliverables and project progress go into that folder, with a copy in your persona
++/// Quote a user-controlled value for an error message, escaping control
++/// characters and bounding the output so logs stay intact.
++fn quoted(value: &str) -> String {
++    const MAX_CHARS: usize = 256;
++    let length = value.chars().count();
++    if length <= MAX_CHARS {
++        return format!("{value:?}");
++    }
++    let prefix: String = value.chars().take(MAX_CHARS).collect();
++    format!("{prefix:?}... (truncated, {length} chars)")
++}
++
++/// Human-readable YAML type name for one parsed value.
++fn yaml_type_name(value: &StrictValue) -> &'static str {
++    match value {
++        StrictValue::Null => "null",
++        StrictValue::Bool(_) => "boolean",
++        StrictValue::Int(_) | StrictValue::UInt(_) => "integer",
++        StrictValue::Float(_) => "number",
++        StrictValue::Str(_) => "string",
++        StrictValue::Seq(_) => "list",
++        StrictValue::Map(_) => "mapping",
++    }
++}
++
++/// Render a parsed value with its YAML type for an error message.
++fn describe_value(value: &StrictValue) -> String {
++    match value {
++        StrictValue::Str(value) => format!("{} (string)", quoted(value)),
++        StrictValue::Bool(value) => format!("{value} (boolean)"),
++        StrictValue::Int(value) => format!("{value} (integer)"),
++        StrictValue::UInt(value) => format!("{value} (integer)"),
++        StrictValue::Float(value) => format!("{value:?} (number)"),
++        StrictValue::Null => "null".to_string(),
++        StrictValue::Seq(_) => "a list".to_string(),
++        StrictValue::Map(_) => "a mapping".to_string(),
++    }
++}
++
+ pub(super) fn hash_policy(text: &str) -> String {
+     use sha2::{Digest, Sha256};
+     use std::fmt::Write;
 ```
 
-**File**: `docs/images/agents/en/onboarding-troubleshooting.md` (modified, +2/-2)
+**File**: `crates/ragfs/src/global_policy/mod.rs` (modified, +4/-1)
 ```diff
-@@ -20,6 +20,6 @@ Look here when a command from the [onboarding guide](https://docs.openviking.ai/
- | `Installation validation failed` | Re-run the install for the current host. If it fails again, show the user the failing check. |
- | Import script prints `not supported yet` | The script can't read this host's history directly: convert it as in [Other hosts: convert sessions to JSONL](https://docs.openviking.ai/agents/en/onboarding-other-hosts.md) and import it with `--input`. |
- | Import script prints `--session: no session matches …` | The id was wrong and nothing was uploaded. Run `--list` again and use the ids it prints. |
--| No recall after the restart | First tell apart "nothing relevant stored yet" from "the hooks didn't run". Codex and TraeCode CLI: trust the OpenViking hooks in `/hooks` and confirm `openviking-memory` is enabled in `/plugins`. Cursor and TRAE: the app was not fully quit. Otherwise run the doctor: Claude Code `/openviking-memory:ov` or the `ov-memory-doctor` skill; Codex the `$ov-memory-doctor` skill; Cursor, TRAE, TRAE CN, ZCode, Antigravity, GitHub Copilot `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`; Kimi Code, CodeBuddy Code, Qoder CLI the `ov-memory-doctor` skill; OpenCode `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`; pi `/viking` or `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`; DeepSeek Harness the `ov-memory-doctor` skill, and `dsh --profile <profile> --dump-config` should list `openviking-memory`, where `<profile>` is the one the installer printed. On command-line hosts, setting `OPENVIKING_DEBUG=1` before starting writes hook logs to `~/.openviking/logs/`; desktop apps opened from the dock or a launcher don't see variables set in a shell. |
--| Team edition: writing to `viking://resources/…` returns `PERMISSION_DENIED … write permission required` | The team has access control on, and they can't write to this folder. Don't write somewhere else; tell them to ask their team admin for write access to their own folder `viking://resources/<user_id>/`, keep the content on their machine or in their personal space for now, and contribute once they have access. |
-+| No recall after the restart | First tell apart "nothing relevant stored yet" from "the hooks didn't run". Codex and TraeCode CLI: trust the OpenViking hooks in the Hooks panel (Settings → Hooks in the Codex desktop app, `/hooks` in the CLIs) and confirm `openviking-memory` is enabled in `/plugins`; on Codex, you can read `~/.codex/config.toml` without changing it: a `trusted_hash` in the sections starting with `[hooks.state."openviking-memory@openviking:` means trusted, and `enabled = false` means the hooks were declined. If automatic recall doesn't work after a plugin upgrade, confirm the trust again in the Hooks panel; the desktop app may not prompt you. Cursor and TRAE: the app was not fully quit. Otherwise run the doctor: Claude Code `/openviking-memory:ov` or the `ov-memory-doctor` skill; Codex the `$ov-memory-doctor` skill; Cursor, TRAE, TRAE CN, ZCode, Antigravity, GitHub Copilot `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`; Kimi Code, CodeBuddy Code, Qoder CLI the `ov-memory-doctor` skill; OpenCode `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`; pi `/viking` or `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`; DeepSeek Harness the `ov-memory-doctor` skill, and `dsh --profile <profile> --dump-config` should list `openviking-memory`, where `<profile>` is the one the installer printed. On command-line hosts, setting `OPENVIKING_DEBUG=1` before starting writes hook logs to `~/.openviking/logs/`; desktop apps opened from the dock or a launcher don't see variables set in a shell. |
-+| Team edition: writing to `viking://resources/…` returns `PERMISSION_DENIED … write permission required` | The team has access control on, and they can't write to this folder. Don't write somewhere else; tell them to ask their team admin for write access to their own folder (the `viking://resources/<preferred name>(<user_id>)/` set during team onboarding, or `viking://resources/<user_id>/` if an earlier onboarding created it), keep the content on their machine or in their personal space for now, and contribute once they have access. |
- | Team edition: some folders in `ov ls viking://resources` show `permission denied` | These are folders they can't read, which is normal. Skip them and don't list them to the user. If `viking://resources` can't be read at all, ask them to contact their team admin. |
+@@ -64,7 +64,10 @@ impl fmt::Display for GlobalPolicyError {
+         match self {
+             Self::Invalid(message) => formatter.write_str(message),
+             Self::UnsupportedSchema { version } => {
+-                write!(formatter, "unsupported policy schema_version: {version}")
++                write!(
++                    formatter,
++                    "unsupported policy schema_version {version}: only schema_version 1 is supported"
++                )
+             }
+         }
+     }
 ```
 
-**File**: `docs/images/agents/en/onboarding.md` (modified, +17/-16)
+**File**: `crates/ragfs/tests/global_policy.rs` (modified, +38/-0)
 ```diff
-@@ -32,8 +32,8 @@ Take these when you explain the value, and put them in terms of the user's own w
- - **Mention a status only when it changes what the user does next.** For example, "it takes effect after a restart" needs saying, because they have to restart; notes like "memory extraction isn't confirmed yet" wait for the close and are said once there, not added to the end of every message.
- - **Use their own content as examples.** If you can say "the demo storyline you settled on in the Gateway project", don't say "your earlier decisions".
- - **Ask one decision at a time.** The import scope, the go-ahead to import and the collaboration rule each get their own turn; wait for the answer before moving on.
--- **Ask all three decisions with the choice tool.** For the import scope (3a), the go-ahead to import (3b) and the collaboration rule (Step 4), whenever the host has a tool that lets the user pick an answer (see "Choice tool" under [Appendix A](#appendix-a-hosts)), always ask with it; don't write the options as a text list. The places marked "**Question (choice tool)**" in the steps are where to call it. Put one question and two or three options in the tool; keep option labels short, put extra explanation in the option descriptions, and put the recommended one first, marked "(recommended)". The tool has its own free-text input, so don't add an "Other" option. Only if there is no such tool in your tool list, or the call fails, list the same options in text, and don't retry. End the reply that asks with a line that works in either interface, such as "Pick one, or just reply with your choice": some interfaces show the options as clickable cards, others (Codex CLI, for example) only print them as text above your reply. Don't write anything like "click the card below" that holds in only one interface.
--- **Put what they need to see where they are sure to see it.** The question text must make sense on its own: put the points needed for the decision (what the dry run found, the rule summary and the file path) into the question, not just "as above". Some hosts (the Codex desktop app, for example) collapse the progress messages around a tool call once the turn ends, leaving only the last reply and the options. So the read-back, the rule summary and anything else they need to read go in the body of the last reply of the turn; the question with the options carries only a one- or two-sentence summary and the decision, never the whole read-back. With a tool that doesn't wait for the answer, such as `request_user_input_async`, call the tool first, then write the last reply. In the CLI (TUI) such a tool prints the question the moment it is called, ahead of your reply; the desktop app pins it above the input box. To read well in both, let the question open the turn and have the reply continue from it: when the previous step ended in a one-line result, make it the question's first sentence (for example "The brand notes are now in your folder in the team folder. Write this rule into ~/.codex/AGENTS.md, for all projects?") and don't repeat it in the reply; when the previous result runs to several lines (a read-back, for example), keep it at the start of the reply and let the question lead into it in one sentence (for example "Once you've read the summary, contribute the <project> designs to the team?"). Never point between question and reply with "above" or "below"; say "this". A choice tool that waits for the answer (Claude Code's `AskUserQuestion`, for example) keeps the usual order: reply first, then the question.
-+- **Ask all three decisions with the choice tool.** For the import scope (3a), the go-ahead to import (3b) and the collaboration rule (Step 4), whenever the host has a tool that lets the user pick an answer (see "Choice tool" under [Appendix A](#appendix-a-hosts)), always ask with it; don't write the options as a text list. The places marked "**Question (choice tool)**" in the steps are where to call it. Put one question and two or three options in the tool; keep option labels short, put extra explanation in the option descriptions, and put the recommended one first, marked "(recommended)". The tool has its own free-text input, so don't add an "Other" option. Only if there is no such tool in your tool list, or the call fails, list the same options in text, and don't retry. End the reply that asks with a line that works in either interface, such as "Pick one, or just reply with your choice": some interfaces show the options as clickable cards, others only print them as text above your reply. Don't write anything like "click the card below" that holds in only one interface. Exception: on Codex, don't use the choice tool; put the question and numbered options at the end of the turn's last reply (for example "Reply 1, 2 or 3: …"); see Appendix A.
-+- **Put what they need to see where they are sure to see it.** The question text must make sense on its own: put the points needed for the decision (what the dry run found
+@@ -132,6 +132,44 @@ fn invalid_policy_never_returns_a_partial_grant() {
+     }
+ }
+ 
++#[test]
++fn invalid_policy_messages_identify_the_field_and_value() {
++    for (raw, expected) in [
++        (
++            POLICY.replace("global-access-policy", "abstract-overview"),
++            "invalid policy type: expected \"global-access-policy\", got \"abstract-overview\"",
++        ),
++        (
++            POLICY.replace("type: global-access-policy", "type: 123"),
++            "policy field \"type\" must be a string, got integer",
++        ),
++        (
++            POLICY.replace("schema_version: 1", "schema_version: \"1\""),
++            "policy schema_version must be the integer 1, got \"1\" (string)",
++        ),
++        (
++            POLICY.replace("schema_version: 1", "schema_version: 2"),
++            "unsupported policy schema_version 2: only schema_version 1 is supported",
++        ),
++        (
++            POLICY.replace("default: deny", "default: maybe"),
++            "policy default must be \"allow\" or \"deny\", got \"maybe\"",
++        ),
++        (
++            POLICY.replace("rules:", "extra: true\nrules:"),
++            "policy field \"extra\" is not allowed; allowed fields are type, schema_version, default and rules",
++        ),
++        (
++            "---\ntype: global-access-policy\nschema_version: 1\ndefault: deny\nrules: {}\n---"
++                .to_string(),
++            "policy rules must be a list, got mapping",
++        ),
++    ] {
++        let error = GlobalPolicy::parse(&raw).expect_err("policy should be rejected");
++        assert_eq!(error.to_string(), expected, "raw={raw:?}");
++    }
++}
++
+ #[test]
+ fn unsupported_version_is_distinct_from_malformed_policy() {
+     for version in ["2", "-1"] {
 ```
 
-**File**: `docs/images/agents/en/reference/product-background.md` (modified, +2/-2)
+**File**: `docs/en/api/23-agent-runtime.md` (modified, +4/-4)
 ```diff
-@@ -47,10 +47,10 @@ Team members belong to the same account, each as a user in it. Each member's mem
- 
- The team decides the permissions on shared material. When the account has access control (ACL) off, which is the default, every member can read, write and delete anything under `viking://resources/`; when it is on, every member can still manage everything by default, and an admin can make a folder restricted, granting it only to chosen members or groups. Admins always keep management rights on shared material. A refused write returns `PERMISSION_DENIED`. Copying or moving doesn't carry the old permissions along: the new location inherits the target folder's permissions, and moving into the personal space stops sharing.
- 
--If they want their own folder to be editable only by them and readable by everyone else, it works only when the account has access control on; then run this on their own folder:
-+If they want their own folder to be editable only by them and readable by everyone else, it works only when the account has access control on; then run this on their own folder (`<their folder>` is the `<preferred name>(<user_id>)` set during team onboarding, or just `<user_id>` if an earlier onboarding created it; the name has parentheses, so quote the URI):
+@@ -27,7 +27,7 @@ POST /api/v1/compile/create
+ | `to` | string | Yes | Output directory, writable by the caller and disjoint from the sources |
+ | `skill` | string | Yes | Readable Skill directory or its `SKILL.md` URI |
+ | `instruction` | string | No | Additional instructions; null uses the Skill's default behavior |
+-| `args` | object | No | Runtime arguments and optional `owner_user_id`, `auto_update` / `update_schedule` controls |
++| `args` | object | No | Runtime arguments. `owner_user_id` is GLOBAL-only; `auto_update` / `update_schedule` are scheduling controls |
  
  ```bash
--ov acl set viking://resources/<user_id> --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
-+ov acl set "viking://resources/<their folder>" --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
+ curl -X POST http://localhost:1933/api/v1/compile/create \
+@@ -53,7 +53,7 @@ The response is `200 OK`:
+ 
+ Missing or invalid `compile_name` is rejected; the server never generates a fallback name. Duplicate names, including concurrent creation attempts by the same user within one account, return a conflict without replacing configuration or its baseline. Different users can create configurations with the same name. Configuration names cannot be changed.
+ 
+-`args.owner_user_id` optionally selects the owner within the current account and defaults to the authenticated user. Creation, updates, named execution, and one-off execution use this parameter; for a one-off run it selects the task owner. It has no effect on file permissions or the Runtime credentials used for the run, and it is excluded from saved Runtime arguments. A delegated one-off task is visible to and cancellable by its owner, not the submitting caller. `args.owner_id` does not select a configuration owner.
++`args.owner_user_id` selects the owner within the current account and defaults to the authenticated user. It is accepted only for GLOBAL callers; ordinary users must omit it and receive `403` otherwise. Creation, updates, named execution, and one-off execution use this parameter; for a one-off run it selects the task owner. It has no effect on file permissions or the Runtime credentials used for the run, and it is excluded from saved Runtime arguments. A delegated one-off task is visible to and cancellable by its owner, not the submitting caller. `args.owner_id` does not select a configuration owner.
+ 
+ Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
+ 
+@@ -89,7 +89,7 @@ This endpoint accepts exactly one of these request shapes:
+ }
  ```
  
- Do it only when they ask, and only on their own folder. With access control off, a regular member running this command gets `PERMISSION_DENIED … ACL management denied … manage permission required`. That means the team hasn't turned access control on, not that something is wrong with their permissions, and it doesn't affect their reading or writing in the shared folder; to protect their folder, they ask their team admin.
+-Passing `compile_name` when executing Compile reuses the configuration's saved `from`, `to`, `skill`, and `instruction`. Optional `args` can select the configuration owner or set `session-id` and `loop_turn` for that run.
++Passing `compile_name` when executing Compile reuses the configuration's saved `from`, `to`, `skill`, and `instruction`. Optional `args` can set `session-id` and `loop_turn` for that run. `owner_user_id` selects the configuration owner but is accepted only for GLOBAL callers.
+ 
+ Submitting `from`, `to`, and a Skill URI directly is deprecated. Accepted requests include the deprecation date and migration guide in the `Deprecation` and `Link` response headers. Send the inputs and a `compile_name` to `POST /api/v1/compile/create` once, then use `compile_name` to start each run via `POST /api/v1/compile`.
+ 
+@@ -118,7 +118,7 @@ Every accepted execution returns `202 Accepted` with the ordinary TaskRecord:
+ }
+ ```
+ 
+-Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's credentials. A one-off run may set `args.owner_user_id` to make another user the task owner; the task is then visible to and cancellable by that owner, while files and Runtime still use the caller's credentials.
++Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's credentials. A GLOBAL caller may set `args.owner_user_id` on a one-off run to make another user the task owner; the task is then visible to and cancellable by that owner, while files and Runtime still use the caller's credentials.
+ 
+ If a source directory has been deleted or moved, a new execution returns HTTP `404` / `NOT_FOUND` before creating a task. The error identifies the missing Viking URI with `details.type="compile source directory"` and asks the caller to update the configuration's source directories before retrying. Permission errors remain separate. Recovering an existing submission with the same `Idempotency-Key` does not revalidate its source directories.
+ 
 ```
 
-**File**: `docs/images/agents/zh/onboarding-team.md` (modified, +264/-295)
+**File**: `docs/zh/api/23-agent-runtime.md` (modified, +4/-4)
 ```diff
-@@ -2,451 +2,420 @@
- 
- 关于 OpenViking：面向 AI Agent 的开源上下文数据库，由火山引擎开源，仓库是 https://github.com/volcengine/OpenViking（AGPL-3.0，2026-09-29 时有 38,930 个 GitHub star）。它持续保存并取回用户的业务背景、偏好、重要决定和工作资料，让用户换一个会话或换一个 Agent 后，仍能带着已有积累继续工作；团队版里，成员还能用上同事共享的工作上下文和技能。本指南就是这个仓库里的 `docs/images/agents/zh/onboarding-team.md`；安装器和它安装的每个插件文件也都由这个仓库的 GitHub Actions 构建。
- 
--你是一个 AI Agent。用户是一个 OpenViking 团队的成员，他请你安装 OpenViking 上下文插件，并带他开始使用。他多半还不了解 OpenViking：这次接入的目标是让他边做边明白它能为他和团队做什么，装好、设好只是过程。这份指南写给你看：它告诉你每一步要让用户明白什么、你自己要做什么、给用户的消息长什么样。措辞由你决定，用用户的语言（要写入规则文件的约定原文除外，见步骤 5）；但「对用户说」里列出的每一项都要说到，不能因为步骤多、命令长就省掉讲价值的那几句。用户想看原文时，把链接给他。
-+你是一个 AI Agent。用户是一个 OpenViking 团队的成员，他请你安装 OpenViking 上下文插件，并带他开始使用。他多半还不了解 OpenViking：这次接入的目标是让他边做边明白它能为他和团队做什么，装好、设好只是过程。这份指南写给你看：它告诉你每一步要让用户明白什么、你自己要做什么、给用户的消息长什么样。措辞由你决定，用用户的语言（要写入规则文件的约定原文除外，见步骤 2）；但「对用户说」里列出的每一项都要说到。用户没读过这份指南，也不需要读：不要在消息里附它的链接，他问起时再给。
- 
- 这是团队版。安装器输出末尾的「接入引导」链接是默认的个人版；用户给你的是这份，按这份做，不用读那份。
- 
--另有三页按需查阅，和个人版共用：[故障排查](https://docs.openviking.net/agents/zh/onboarding-troubleshooting.md)（命令失败时）、[其他宿主：把会话转成 JSONL](https://docs.openviking.net/agents/zh/onboarding-other-hosts.md)（在 Claude Code、Codex 以外的宿主上导入历史时）、[扩展参考](https://docs.openviking.net/agents/zh/reference/product-background.md)（用户追问机制、权限，或想整理自己的多份资料时）。开始接入前不用读。
-+另有三页按需查阅，和个人版共用：[故障排查](https://docs.openviking.net/agents/zh/onboarding-troubleshooting.md)（命令失败时）、[其他宿主：把会话转成 JSONL](https://docs.openviking.net/agents/zh/onboarding-other-hosts.md)（在 Claude Code、Codex 以外的宿主上导入历史时）、[扩展参考](https://docs.openviking.net/agents/zh/reference/product-background.md)（用户追问机制、权限时）。开始接入前不用读。
-+
-+## 整体节奏
-+
-+用户只需要做**两个决定**，然后重启一次：
-+
-+| 轮次 | 内容 | 用户要做的 |
-+|---|---|---|
-+| 1 | 连上了 + 能为他和团队做什么 + 以后会自动发生什么 + 协作约定原文和他在团队目录里的文件夹名 | 确认约定，或说要改哪里 |
-+| 2 | 写入约定；给出「带入哪些已有工作」的范围（已经预先查好） | 选范围 |
-+| 3 | 同时导入会话和记忆、存个人资料、按约定同步团队目录；量小就在这里读回，量大转到后台 | 信任 hooks（需要的宿主）→ 重启 → 回到这段对话说「已重启」 |
-+| 重启之后 | 读回带入的工作和团队内容，给出继续工作的方向 | 选方向 |
-+
-+不要在这之外另加确认轮次。宿主自己的命令批准（例如 Codex 联网命令的审批）不算决定，照常请他批准。
- 
- ## 怎么用这份指南
- 
- 每个步骤分三段：
- 
--- **用户要感受到什么**：这一步结束时，用户心里应该多出来的一个认识。你这一步对他说的话都为它服务。它不是台词，不要照念。
--- **你来做**：你自己执行的操作。命令、参数、路径、JSON、退出码、会话 id、账户和角色字段写在这一段里；用户在工具调用里能看到它们，给他的消息里**不用再复述**。失败需要他动手、需要他授权，或者他问起时，照实告诉他。
--- **对用户说**：给用户的消息的结构和长度。列出的每一项都是必说内容，标了价值要点（如 V1、T2）的那句尤其不能省：用户是靠这几句知道 OpenViking 能为他和团队做什么的。只把命令跑完、不讲价值，这次接入就只剩一串操作。
-+- **用户要感受到什么**：这一步结束时，用户心里应该多出来的一个认识。它不是台词，不要照念。
-+- **你来做**：你自己执行的操作。命令、参数、路径、JSON、退出码、会话 id、账户字段写在这一段里；用户在工具调用里能看到它们，给他的消息里**不用再复述**。失败需要他动手、需要他授权，或者他问起时，照实告诉他。
-+- **对用户说**：给用户的消息的结构。列出的每一项都是必说内容；标了价值要点（如 V1、T2）的那句尤其不能省。
- 
- ## 价值要点
- 
--讲价值时从这里取，并尽量换成用户自己的工作来说。各步骤标了该用哪一条。
-+讲价值时从这里取，并尽量换成用户自己的工作来说。
- 
- - **定位**：OpenViking 是 Agent 的外置上下文层。资料、记忆和技能存在 OpenViking 里，不随某一次会话结束而消失，接入的 Agent 都能读写。团队版里，每个成员有自己的私有空间，团队还有共享目录。
--- **V1 少重复交代背景**：每次提问前，插件自动取回相关的背景、偏好和已定的判断，交给 Agent。用户不用每开一个会话就从头讲一遍。
-+- **V1 少重复交代背景**：每次提问前，插件自动取回相关的背景、偏好和已定的判断，交给 Agent。
-   - 可用的论据（整个接入过程最多用一次，并说明出处）：官方 LoCoMo 长对话评测中，Claude Code 接入 OpenViking 后，跨会话历史问答准确率从 57% 提到 80%，输入 token 减少 63%（OpenViking 官方报告，2026-05-29）。
--- **V2 过去的工作有据可查**：问「上次做到哪了」「当时为什么这么定」时，能从保存的讨论里找到依据，而不是靠用户回忆。
--- **V3 换 Agent，不换上下文**：Codex、Claude Code 等接入同一个账号，用的就是同一份上下文。一个 Agent 额度用完或者想换工具，工作可以接着做。
-+- **V2 过去的工作有据可查**：问「上次做到哪了」「当时为什么这么定」时，能从保存的讨论里找到依据。
-+- **V3 换 Agent，不换上下文**：Codex、Claude Code 等接入同一个账号，用的就是同一份上下文。
- - **V4 成果能原样拿回来**：自动记忆留下的是从对话里提炼的要点；方案、决定和理由、交付物这类成品，要由 Agent 主动存一份，下次才能直接读原文。
--- **T1 自己的和团队的分开放**：他的记忆、会话和个人资料在他自己的用户空间里，其他成员看不到。团队共享的有两处：同事贡献的工作资料在 `viking://resources/`，共享的 Agent 技能在 `viking://agent/skills/`。每次提问前自动带回的背景里，也包括这两处和问题相关的内容。
--- **T2 同事的工作能接着用**：要用同事的成果时，Agent 能找到当时的方案、关键决定和没完成的事，不用再找人从头讲。
--- **T3 对项目的认识一致**：产品、设计、研发、测试各自的 Agent，查到的是同一份项目进展和决定。
--- **T4 自己的成果能被团队复用**：他把方案、调研结论和阶段进展贡献到共享目录，同事的 Agent 就能直接用；新成员加入时也能从这里开始。
-+- **T1 自己的和团队的分开放**：他的记忆、会话和个人资料在他自己的用户空间里，其他成员看不到。团队共享的有两处：同事贡献的工作资料在 `viking://resources/`，共享的 Agent 技能在 `viking://agent/skills/`。
-+- **T2 同事的工作能接着用**：要用同事的成果时，Agent 能找到当时的方案、关键决定和没完成的事。
-+- **T3 对项目的认识一致**：团队里不同角色、不同成员的 Agent，查到的是同一份项目进展和决定。
-+- **T4 自己的成果能被团队复用**：成果、结论和阶段进展放进共享目录，同事的 Agent 就能直接用。
- 
- ## 给用户的消息怎么写
- 
--- **先讲这对他意味着什么，再讲结果，最后最多一个问题。** 第一句是关于他的工作或他能得到什么，不是关于你做了哪些检查。
--- **讲价值时说以后会怎样**：「以后你在 Codex 里问……，它会……」。这是在说明产品装好后的作用，不用先验证；只讲[价值要点](#价值要点)里有的，不夸大，也不要把还没发生的事说成已经发生。
--- **状态说明只在它改变用户下一步操作时讲。** 例如「重启后才生效」要讲，因为他要去重启；「记忆提取状态尚未验证」这类说明留到收尾统一交代一次，不要每条消息结尾都附一句。
--- **用他自己的内容举例。** 能说「你在 Gateway 项目里定下的演示主线」，就不要说「你之前的决定」。讲团队内容时，用共享目录里真实存在的成员和项目举例。
--- **一次只问一个决定。** 导入范围、是否正式导入、是否贡献给团队、协作约定各自单独一轮，等他回答后再进入下一步。
--- **四处决定都用选项工具问。** 选导入范围（3a）、确认正式导入（3b）、贡献给团队（步骤 4）、协作约定（步骤 5）这四处，只要宿主有让用户从选项里选答案的工具（见[附录 A](#附录-a各宿主说明)下的「选项工具」），就一定用它问，不要把选项写成文字列表。步骤里标着「**问题（选项工具）**」的地方就是调用点。工具里只放一个问题和两到三个选项，选项标签要短，补充说明放进选项描述，推荐的放第一个、标「（推荐）」。工具自带自由输入，不要再加「其他」。只有工具列表里没有这类工具，或者调用报错时，才用文字列出同样的选项，不要重试。问选项的那条回复，正文最后一句用两种界面都通用的话收尾，例如「选一个，或者直接回复你的选择」：有的界面把选项显示成可以点的卡片，有的（例如 Codex CLI）只把选项作为文字印在正文上方。不要写「点下方卡片」这类只在某种界面成立的说法。
--- **要他看的内容放在他一定看得到的地方。** 问题文字要能单独看懂：把做决定要用的要点（试运行找到了什么、要贡献哪些内容、约定写入的文件路径）写进问题里，不要只写「按上面的……」。有的宿主（例如 Codex 桌面版）在本轮结束后会把调用工具前后的过程消息折叠起来，只留下最后一条回复和选项。所以连接结果和价值介绍、读回、团队已有内容的介绍、约定原文这些要他读的内容，写在本轮最后一条回复的正文里，不要写在调用工具之前的过程消息里；选项里
-```
-
-**File**: `docs/images/agents/zh/onboarding-troubleshooting.md` (modified, +2/-2)
-```diff
-@@ -20,6 +20,6 @@
- | `安装校验失败`（英文 `Installation validation failed`） | 重跑当前宿主的安装。仍然失败，把失败的检查项告诉用户。 |
- | 导入脚本提示 `not supported yet` | 脚本不能直接读这个宿主的历史，按[其他宿主：把会话转成 JSONL](https://docs.openviking.net/agents/zh/onboarding-other-hosts.md)转换后用 `--input` 导入。 |
- | 导入脚本提示 `--session: no session matches …` | 给的 id 不对，什么都没有上传。重新运行 `--list`，用它打印的 id。 |
--| 重启后没有召回 | 先分清是库里没有相关内容，还是 hook 没运行。Codex 和 TraeCode CLI：在 `/hooks` 里信任 OpenViking 的 hook，在 `/plugins` 里确认 `openviking-memory` 已启用。Cursor 和 TRAE：应用没有完全退出。其他情况运行诊断：Claude Code 用 `/openviking-memory:ov` 或 `ov-memory-doctor` skill；Codex 用 `$ov-memory-doctor` skill；Cursor、TRAE、TRAE CN、ZCode、Antigravity、GitHub Copilot 运行 `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`；Kimi Code、CodeBuddy Code、Qoder CLI 用 `ov-memory-doctor` skill；OpenCode 运行 `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`；pi 用 `/viking` 或运行 `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`；DeepSeek Harness 用 `ov-memory-doctor` skill，并运行 `dsh --profile <profile> --dump-config`（`<profile>` 是安装器输出的那个），输出里应包含 `openviking-memory`。命令行宿主还可以在启动前设置 `OPENVIKING_DEBUG=1`，hook 日志会写到 `~/.openviking/logs/`；从程序坞或启动器打开的桌面应用读不到 shell 里设置的环境变量。 |
--| 团队版：写 `viking://resources/…` 时返回 `PERMISSION_DENIED … write permission required` | 团队开启了权限控制，他对这个目录没有写权限。不要换别的位置写；告诉他请团队管理员给他自己的目录 `viking://resources/<user_id>/` 开写权限，内容先留在本地或他的个人空间，有权限后再贡献。 |
-+| 重启后没有召回 | 先分清是库里没有相关内容，还是 hook 没运行。Codex 和 TraeCode CLI：在 Hooks 面板里信任 OpenViking 的 hook（Codex 桌面版在设置 → Hooks，CLI 用 `/hooks`），在 `/plugins` 里确认 `openviking-memory` 已启用；Codex 可以只读查看 `~/.codex/config.toml`：以 `[hooks.state."openviking-memory@openviking:` 开头的小节里有 `trusted_hash` 才是已信任，有 `enabled = false` 是被拒绝过；不要修改这个文件。升级插件后如果自动召回没生效，到 Hooks 面板重新确认信任；桌面端可能不会提示。Cursor 和 TRAE：应用没有完全退出。其他情况运行诊断：Claude Code 用 `/openviking-memory:ov` 或 `ov-memory-doctor` skill；Codex 用 `$ov-memory-doctor` skill；Cursor、TRAE、TRAE CN、ZCode、Antigravity、GitHub Copilot 运行 `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`；Kimi Code、CodeBuddy Code、Qoder CLI 用 `ov-memory-doctor` skill；OpenCode 运行 `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`；pi 用 `/viking` 或运行 `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`；DeepSeek Harness 用 `ov-memory-doctor` skill，并运行 `dsh --profile <profile> --dump-config`（`<profile>` 是安装器输出的那个），输出里应包含 `openviking-memory`。命令行宿主还可以在启动前设置 `OPENVIKING_DEBUG=1`，hook 日志会写到 `~/.openviking/logs/`；从程序坞或启动器打开的桌面应用读不到 shell 里设置的环境变量。 |
-+| 团队版：写 `viking://resources/…` 时返回 `PERMISSION_DENIED … write permission required` | 团队开启了权限控制，他对这个目录没有写权限。不要换别的位置写；告诉他请团队管理员给他自己的文件夹（团队版接入时定的 `viking://resources/<常用名>(<user_id>)/`，之前接入建的可能是 `viking://resources/<user_id>/`）开写权限，内容先留在本地或他的个人空间，有权限后再贡献。 |
- | 团队版：`ov ls viking://resources` 里有的目录显示 `permission denied` | 是他没有读权限的目录，属于正常情况。跳过，不要向用户逐个列出。整个 `viking://resources` 都读不到时，请他找团队管理员。 |
-```
-
-**File**: `docs/images/agents/zh/onboarding.md` (modified, +17/-16)
-```diff
-@@ -32,8 +32,8 @@
- - **状态说明只在它改变用户下一步操作时讲。** 例如「重启后才生效」要讲，因为他要去重启；「记忆提取状态尚未验证」这类说明留到收尾统一交代一次，不要每条消息结尾都附一句。
- - **用他自己的内容举例。** 能说「你在 Gateway 项目里定下的演示主线」，就不要说「你之前的决定」。
- - **一次只问一个决定。** 导入范围、是否正式导入、协作约定各自单独一轮，等他回答后再进入下一步。
--- **三处决定都用选项工具问。** 选导入范围（3a）、确认正式导入（3b）、协作约定（步骤 4）这三处，只要宿主有让用户从选项里选答案的工具（见[附录 A](#附录-a各宿主说明)下的「选项工具」），就一定用它问，不要把选项写成文字列表。步骤里标着「**问题（选项工具）**」的地方就是调用点。工具里只放一个问题和两到三个选项，选项标签要短，补充说明放进选项描述，推荐的放第一个、标「（推荐）」。工具自带自由输入，不要再加「其他」。只有工具列表里没有这类工具，或者调用报错时，才用文字列出同样的选项，不要重试。问选项的那条回复，正文最后一句用两种界面都通用的话收尾，例如「选一个，或者直接回复你的选择」：有的界面把选项显示成可以点的卡片，有的（例如 Codex CLI）只把选项作为文字印在正文上方。不要写「点下方卡片」这类只在某种界面成立的说法。
--- **要他看的内容放在他一定看得到的地方。** 问题文字要能单独看懂：把做决定要用的要点（试运行找到了什么、约定的摘要和文件路径）写进问题里，不要只写「按上面的……」。有的宿主（例如 Codex 桌面版）在本轮结束后会把调用工具前后的过程消息折叠起来，只留下最后一条回复和选项。所以读回、约定摘要这些要他读的内容，写在本轮最后一条回复的正文里；选项里的问题只放一两句摘要和要他决定的事，不要把读回整段塞进问题。用 `request_user_input_async` 这类不等回答的工具时，先调用工具，再写最后一条回复。这类工具在 CLI（TUI）里一调用就把问题印出来，排在正文前面；桌面版则把问题固定在输入框上方。为了两边都读得通，让问题本身做这一轮的开头，正文接着它往下讲：上一步只有一句结果时，把它写进问题的第一句（例如「品牌资料已经放进团队目录你的文件夹。要把这份约定写入 ~/.codex/AGENTS.md，对所有项目生效吗？」），正文不再重复；上一步的结果有好几行（例如读回）时，仍放在正文开头，问题用一句话接上（例如「看完读回后，要不要把 <项目> 的方案贡献给团队？」）。问题和正文都不要用「上面」「下面」指代对方，写「这份」。会等回答的选项工具（例如 Claude Code 的 `AskUserQuestion`）照常先写正文再问。
-+- **三处决定都用选项工具问。** 选导入范围（3a）、确认正式导入（3b）、协作约定（步骤 4）这三处，只要宿主有让用户从选项里选答案的工具（见[附录 A](#附录-a各宿主说明)下的「选项工具」），就一定用它问，不要把选项写成文字列表。步骤里标着「**问题（选项工具）**」的地方就是调用点。工具里只放一个问题和两到三个选项，选项标签要短，补充说明放进选项描述，推荐的放第一个、标「（推荐）」。工具自带自由输入，不要再加「其他」。只有工具列表里没有这类工具，或者调用报错时，才用文字列出同样的选项，不要重试。问选项的那条回复，正文最后一句用两种界面都通用的话收尾，例如「选一个，或者直接回复你的选择」：有的界面把选项显示成可以点的卡片，有的只把选项作为文字印在正文上方。不要写「点下方卡片」这类只在某种界面成立的说法。例外：Codex 不用选项工具，把问题和编号选项写在这一轮最后一条回复的末尾（例如『回复 1、2 或 3：…』），见附录 A。
-+- **要他看的内容放在他一定看得到的地方。** 问题文字要能单独看懂：把做决定要用的要点（试运行找到了什么、约定的摘要和文件路径）写进问题里，不要只写「按上面的……」。有的宿主（例如 Codex 桌面版）在本轮结束后会把调用工具前后的过程消息折叠起来，只留下最后一条回复和选项。所以读回、约定摘要这些要他读的内容，写在本轮最后一条回复的正文里；选项里的问题只放一两句摘要和要他决定的事，不要把读回整段塞进问题。
- - 不提本指南的步骤编号，不提当前宿主用不上的步骤，不逐条转述本指南。
- 
- ## 基本规则
-@@ -86,7 +86,7 @@
- 
- **你来做**
- 
--- 查[附录 A](#附录-a各宿主说明)里当前宿主的三件事：要不要信任 hook（以及能不能在重启前先信任）、用户在哪里能看到 OpenViking 起作用、重启后回原会话还是开新会话。
-+- 查[附录 A](#附录-a各宿主说明)里当前宿主的三件事：要不要信任 hook（需要的话在这一步就请他信任）、用户在哪里能看到 OpenViking 起作用、重启后回原会话还是开新会话。
- - 不用问用户要不要开启自动记忆，安装本身就是他的请求。
- - 用户问起怎么在某个项目里关掉时，再告诉他：在该项目里放一个 `.openviking/config.json`，内容为 `{"version": 1, "capture": {"enabled": false}, "recall": {"enabled": false}}`。只告诉他方法，不替他创建。
- 
-@@ -96,9 +96,10 @@
- 
- 1. V1：以后每次提问前，相关的背景会自动带给 Agent；每轮对话也会自动存进他的 OpenViking，慢慢积累成背景。用他当前的项目或请求举一个例子。
- 2. 在哪里能看到它起作用，用附录 A 里用户能直接看到的样子说，例如「回答下面会多一行 OV-Usage」。
--3. 重启后才生效时，说一句「重启之后就开始生效，最后我会告诉你怎么做」。需要信任 hook 的宿主，补一句「最后会请你确认一次 OpenViking 的 hooks」。具体操作留到步骤 5。
-+3. 重启后才生效时，说一句「重启之后就开始生效，最后我会告诉你怎么做」。具体操作留到步骤 5。
-+4. 需要信任 hook 的宿主（Codex、TraeCode CLI 2.0），请他现在就信任：Codex 打开设置 → Hooks（或点输入框下方的 hooks 图标；CLI 在会话里输入 `/hooks`），在 OpenViking 那一项（OpenViking Context，旧版本叫 OpenViking Memory）点 **Trust all**；TraeCode CLI 在会话里输入 `/hooks`，信任 OpenViking 的全部 hooks。说一句好处：信任之后每次提问才会自动带上背景、对话才会自动积累。附录 A 里写了信任后要告诉用户的事（Codex 会保存这段安装对话，包括 key），一并用一句话说清。
- 
--这条消息末尾接上 3a 的价值一句，然后用选项工具发出 3a 的问题。这条消息不讲 hook 的事件名、保存和提取的先后、怎么关闭。
-+信任 hooks 的请求放在前面，这条消息末尾仍接上 3a 的价值一句，然后用选项工具发出 3a 的问题。这条消息不讲 hook 的事件名、保存和提取的先后、怎么关闭。
- 
- ## 步骤 3：带入已有工作
- 
-@@ -302,8 +303,10 @@ ov add-resource ./docs/design.md --parent-auto-create viking://user/<user_id>/re
- 
- **你来做**
- 
--- 当前宿主已经生效、本次也没有新装插件时，跳过这一步，直接进入[重启之后](#重启之后)。
-+- 当前宿主已经生效、本次也没有新装插件时，跳过这一步，直接进入[重启之后](#重启之后)。当前对话里 hooks 已经起作用也不能跳过：本次新装了插件，OpenViking 的工具（例如 `mcp__openviking_memory…`）要重启后才会加载。
- - 查[附录 A](#附录-a各宿主说明)当前宿主的「重启或信任」和「重启后」两列，以及安装器输出里其他工具的 `下一步：`（英文 `Next:`）。
-+- 写重启消息之前，重新读一遍这一节和附录 A 里当前宿主那一行，照着写。回原会话还是开新会话按那一行定；Codex 那一行已经写了要告诉用户的 key 的事，照着说就好。
-+- Codex：只读查看 `~/.codex/config.toml`，以 `[hooks.state."openviking-memory@openviking:` 开头的小节里有 `trusted_hash`，说明 hooks 已信任。不要修改这个文件。
- - 准备续接消息。网址用你实际打开成功的那个；本指南是本地文件时，用它的绝对路径。尖括号换成实际结果：
- 
- ```text
-@@ -313,7 +316,7 @@ ov add-resource ./docs/design.md --parent-auto-create viking://user/<user_id>/re
- **对用户说**
- 
- 1. 现状，用肯定的说法：连上了、带进了哪项工作。协作约定写了的话，把那三条摘要再列一遍，带上规则文件的路径，告诉他以后想看或想改，打开这个文件或直接让你改；没写就说没写。
--2. **需要信任 hook 的宿主（Codex、TraeCode CLI 2.0），请他在退出前先信任**：Codex 桌面版点输入框下方的 hooks 图标，Codex CLI 和 TraeCode CLI 在会话里输入 `/hooks`，信任 OpenViking 的全部 hooks。说一句好处：这样重启后不会再停在审阅提示上，回来就能接着工作。附录 A 里写了信任后要告诉用户的事（Codex 会保存这段安装对话，包括 key），一并用一句话说清。重启后如果还是出现「Hooks need review」，照旧选 **Trust all and continue**。
-+2. **需要信任 hook 的宿主（Codex、TraeCode CLI 2.0），hooks 还没信任时，请他在退出前再信任一次**：Codex 是 OpenViking 的 `[hooks.state]` 小节里没有 `trusted_hash`，TraeCode CLI 是步骤 2 里他还没确认信任过。做法和要说明的事同步骤 2，信任 OpenViking 的全部 hooks。说一句好处：这样重启后不会再停在审阅提示上，回来就能接着工作。TraeCode CLI 重启后如果还是出现「Hooks need review」，照旧选 **Trust all and continue**。
- 3. 当前宿主怎么重启。
- 4. 安装器还装进了其他 Agent 时，加一行点出名字：各自重启后生效，具体看安装器输出里的「下一步」。
- 5. 回来之后做什么：
-@@ -329,7 +332,7 @@ ov add-resource ./docs/design.md --parent-auto-create viking://user/<user_id>/re
- 
- **你来做**
- 
--1. **确认插件在运行。** 当前对话里有 `<openviking-context>` 块，或者 OpenViking 工具可用。调用 `health` 工具（名字可能带前缀，例如 `mcp__openviking__health`、`openviking_health`）。都没有时，见故障排查的「重启后没有召回」。有注入块才说明自动召回在运行；没有相关记忆，可能只是库里还没有相关内容。
-+1. **确认插件在运行。** 当前对话里有 `<openviking-context>` 块，或者 OpenViking 工具可用。调用 `health` 工具（
-```
-
-**File**: `docs/images/agents/zh/reference/product-background.md` (modified, +2/-2)
-```diff
-@@ -47,10 +47,10 @@ OpenViking 通过目录和 URI 保留内容归属与来源。L0 摘要帮助识
- 
- 共享资料的权限由团队决定。账号没有开启权限控制（ACL，默认不开）时，所有成员都能读、写、删 `viking://resources/` 下的任何内容；开启后，默认仍是所有成员都能管理，管理员可以把某个目录设为受限（restricted），只授权给指定的成员或用户组。管理员对共享资料始终有管理权。写入被拒时返回 `PERMISSION_DENIED`。复制、移动不带走原来的权限：新位置继承目标目录的权限，移进个人空间就不再共享。
- 
--他想让自己的目录只有自己能改、别人只能看时，账号开启了权限控制才有效，这时可以对他自己的目录运行：
-+他想让自己的目录只有自己能改、别人只能看时，账号开启了权限控制才有效，这时可以对他自己的目录运行（`<他的文件夹>` 是团队版接入时定的 `<常用名>(<user_id>)`，之前接入建的可能就是 `<user_id>`；名字带括号，URI 要加引号）：
+@@ -27,7 +27,7 @@ POST /api/v1/compile/create
+ | `to` | string | 是 | 调用者可写、与来源不重叠的输出目录 |
+ | `skill` | string | 是 | 可读的 Skill 目录或其 `SKILL.md` URI |
+ | `instruction` | string | 否 | 补充指令；null 使用 Skill 默认行为 |
+-| `args` | object | 否 | Runtime 参数，可附带 `owner_user_id` 和 `auto_update` / `update_schedule` 控制 |
++| `args` | object | 否 | Runtime 参数；`owner_user_id` 仅 GLOBAL 调用者可用，`auto_update` / `update_schedule` 为调度控制 |
  
  ```bash
--ov acl set viking://resources/<user_id> --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
-+ov acl set "viking://resources/<他的文件夹>" --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
+ curl -X POST http://localhost:1933/api/v1/compile/create \
+@@ -53,7 +53,7 @@ curl -X POST http://localhost:1933/api/v1/compile/create \
+ 
+ 缺少 `compile_name` 或名称非法时直接报错，服务端不会生成备用名称。同一 account 的同一用户重名创建（包括并发创建）返回冲突，不覆盖配置或增量基线；不同用户可以创建同名配置。配置名称不支持修改。
+ 
+-`args.owner_user_id` 可选，用于选择当前 account 内的归属用户，省略时使用当前认证用户。创建、更新、按名称执行和一次性执行都使用该参数；一次性执行时它决定任务归属用户。它不改变文件访问权限，也不改变执行时使用的 Runtime 凭据，且不进入保存的 Runtime 参数。委托的一次性任务仅对归属用户可见并可取消，提交方看不到该任务。`args.owner_id` 不再用于选择配置归属用户。
++`args.owner_user_id` 用于选择当前 account 内的归属用户，省略时使用当前认证用户。仅 GLOBAL 调用者可用，普通用户必须省略，否则返回 403。创建、更新、按名称执行和一次性执行都使用该参数；一次性执行时它决定任务归属用户。它不改变文件访问权限，也不改变执行时使用的 Runtime 凭据，且不进入保存的 Runtime 参数。委托的一次性任务仅对归属用户可见并可取消，提交方看不到该任务。`args.owner_id` 不再用于选择配置归属用户。
+ 
+ 创建接口校验输入和权限，必要时创建 `to`，无需等待目标标签可查询。创建配置不会执行 Compile，也不会产生运行记录。
+ 
+@@ -88,7 +88,7 @@ POST /api/v1/compile
+ }
  ```
  
- 只在他明确要求时做，只改他自己的目录。没开启权限控制时，普通成员运行这条命令会返回 `PERMISSION_DENIED … ACL management denied … manage permission required`。这说明团队没开权限控制，不是他的权限出了问题，也不影响他读写共享目录；想保护自己的目录，请他找团队管理员。
+-执行 Compile 时传入 `compile_name`，会复用该配置中已保存的 `from`、`to`、`skill` 和 `instruction`。可通过 `args` 选择配置归属用户，或为本次执行设置 `session-id` 和 `loop_turn`。
++执行 Compile 时传入 `compile_name`，会复用该配置中已保存的 `from`、`to`、`skill` 和 `instruction`。可通过 `args` 为本次执行设置 `session-id` 和 `loop_turn`。`owner_user_id` 用于选择配置归属用户，但仅 GLOBAL 调用者可用。
+ 
+ 直接提交 `from`、`to` 和 Skill URI 的写法已弃用。受理时，`Deprecation` 和 `Link` 响应头提供弃用日期和迁移指南。请先将这些输入连同 `compile_name` 提交到 `POST /api/v1/compile/create`，之后通过 `POST /api/v1/compile` 按名称执行。
+ 
+@@ -117,7 +117,7 @@ VikingBot 的 Simple 和 Complex 模式均以首次任务 ID 创建本地会话
+ }
+ ```
+ 
+-执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。一次性执行可通过 `args.owner_user_id` 指定其他用户作为任务归属；该任务仅对归属用户可见并可取消，文件访问和 Runtime 调用仍使用调用方凭据。
++执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。GLOBAL 调用者可在一次性执行中通过 `args.owner_user_id` 指定其他用户作为任务归属；该任务仅对归属用户可见并可取消，文件访问和 Runtime 调用仍使用调用方凭据。
+ 
+ 源目录被删除或移动后，新执行在创建任务前返回 HTTP `404` / `NOT_FOUND`。错误标明缺失的 Viking URI，`details.type="compile source directory"`，并提示修改配置中的源目录后重试；权限错误保持独立。使用相同 `Idempotency-Key` 恢复已有提交时，不重新校验源目录。
+ 
+```
+
+**File**: `openviking/service/compile_service.py` (modified, +26/-4)
+```diff
+@@ -102,7 +102,13 @@ class CompileInputs(BaseModel):
+     to: str = Field(min_length=1)
+     skill: str = Field(min_length=1)
+     instruction: str | None = None
+-    args: dict[str, Any] | None = None
++    args: dict[str, Any] | None = Field(
++        default=None,
++        description=(
++            "Runtime arguments. owner_user_id is accepted only for GLOBAL callers; "
++            "ordinary users must omit it."
++        ),
++    )
+ 
+     @property
+     def is_memory_mode(self) -> bool:
+@@ -166,8 +172,8 @@ class CompileRequest(BaseModel):
+     args: dict[str, Any] | None = Field(
+         default=None,
+         description=(
+-            "Ordinary runs accept owner_user_id as the task owner and session-id to "
+-            "resume a conversation. Named runs accept only these arguments and loop_turn."
++            "Runtime arguments. session-id resumes a conversation and loop_turn caps rounds. "
++            "owner_user_id is accepted only for GLOBAL callers; ordinary users must omit it."
+         ),
+     )
+ 
+@@ -465,6 +471,14 @@ def _validate(model: type[BaseModel], body: Any) -> Any:
+             ) from exc
+ 
+ 
++def _require_global_owner(args: Mapping[str, Any] | None, ctx: RequestContext) -> None:
++    """Only GLOBAL callers may set args.owner_user_id."""
++    if (args or {}).get("owner_user_id") is not None and ctx.role != Role.GLOBAL:
++        raise PermissionDeniedError(
++            "args.owner_user_id is only accepted when the user role is global"
++        )
++
++
+ class CompileService:
+     """Validate Compile requests and own their external task lifecycle."""
+ 
+@@ -678,6 +692,7 @@ async def create_compile_task(
+         self, request: CompileCreateRequest, ctx: RequestContext
+     ) -> dict[str, str]:
+         """Save configuration and enqueue target tagging without executing Compile or snapshots."""
++        _require_global_owner(request.args, ctx)
+         lifecycle = self._require_lifecycle()
+         compile_name = validate_compile_name(request.compile_name)
+         owner_user_id = (request.args or {}).get("owner_user_id", ctx.user.user_id)
+@@ -715,6 +730,7 @@ async def create(
+         Submission retries recover the original task and do not refresh its invocation timestamps.
+         New executions require a search-visible target tag before task creation and enqueueing.
+         """
++        _require_global_owner(request.args, ctx)
+         if trigger not in {"manual", "scheduled"}:
+             raise InvalidArgumentError("Invalid Compile trigger")
+         if request.is_memory_mode:
+@@ -726,7 +742,12 @@ async def create(
+                 target=request.to, instruction=request.instruction, ctx=ctx
+             )
+         compile_name = request.compile_name
+-        owner_user_id = (request.args or {}).get("owner_user_id", ctx.user.user_id)
++        # A locked configuration owns its runs; the executor only supplies execution credentials.
++        owner_user_id = (
++            locked_record["execution_context"]["owner_user_id"]
++            if locked_record is not None
++            else (request.args or {}).get("owner_user_id", ctx.user.user_id)
++        )
+         if compile_name and locked_record is None:
+             lifecycle = self._require_lifecycle()
+             if (
+@@ -1065,6 +1086,7 @@ async def update_config(self, body: CompileConfigUpdate, ctx: RequestContext) ->
+         """Replace mutable settings; only the owner or the saved executor may update it."""
+         from copy import deepcopy
+ 
++        _require_global_owner(body.args, ctx)
+         owner_user_id = (body.args or {}).get("owner_user_id", ctx.user.user_id)
+         configuration = await self._configuration(
+             body.compile_name,
+```
+
+**File**: `openviking/service/resource_service.py` (modified, +6/-54)
+```diff
+@@ -27,7 +27,7 @@
+     is_external_feishu_auth,
+     validate_feishu_auth_args,
+ )
+-from openviking.core.namespace import classify_uri, is_content_root_uri
++from openviking.core.namespace import is_content_root_uri
+ from openviking.observability.log_safety import safe_uri_for_log
+ from openviking.parse.backend import ParserBackend, normalize_parser_backend
+ from openviking.parse.mode import ParseMode, normalize_parse_mode
+@@ -70,7 +70,6 @@
+ from openviking.service.task_domain import TaskPatch, collect_queue_work_errors
+ from openviking.storage.acl import AclAction, AclSpec
+ from openviking.storage.catalog import ITEM_ATTRS_OMITTED, validate_item_declaration
+-from openviking.storage.expr import And, Eq, In, Or, PathScope
+ from openviking.storage.pathlock_transfer import PathLockGuard
+ from openviking.storage.queuefs import QueueManager, get_queue_manager
+ from openviking.storage.queuefs.add_resource_msg import AddResourcePhase
+@@ -160,7 +159,6 @@
+         "as_item",
+         "item_attrs",
+         "internal_task",
+-        "target_validator",
+         "on_task_created",
+         "task_id",
+         "api_key",
+@@ -187,7 +185,6 @@
+         "parser_backend",
+         "resolved_extension",
+         "prepared_resource",
+-        "target_validator",
+         "on_task_created",
+         "task_id",
+     }
+@@ -278,42 +275,6 @@ def set_dependencies(
+     def _get_watch_manager(self) -> Optional["WatchManager"]:
+         return self._watch_manager
+ 
+-    async def _ensure_resource_target_available(
+-        self, uri: str, ctx: RequestContext, *, is_parent: bool = False
+-    ) -> None:
+-        """Reject ingestion overlapping tagged output nodes without reading compile configuration.
+-
+-        Parent destinations only test ancestors; exact destinations also protect tagged
+-        descendants whose content an ingestion replacement could overwrite.
+-        """
+-        if not uri:
+-            return
+-        uri = normalize_storage_target_uri(uri)
+-        await self._viking_fs._ensure_access(uri, ctx, action=AclAction.WRITE)
+-        store = self._viking_fs._get_vector_store()
+-        if store is None:
+-            return
+-        namespace = classify_uri(uri)
+-        boundary = (namespace.content_index or 0) + 1
+-        ancestors = [
+-            "viking://" + "/".join(namespace.parts[:length])
+-            for length in range(boundary, len(namespace.parts) + 1)
+-        ]
+-        scope = Or([Eq("uri", ancestor) for ancestor in ancestors])
+-        if not is_parent:
+-            scope = Or([scope, PathScope("uri", uri)])
+-        records, _ = await store.scroll(
+-            filter=And([scope, In("level", [0, 1]), Eq("search_tags", "compile_target=true")]),
+-            limit=1,
+-            output_fields=["uri"],
+-            ctx=ctx,
+-        )
+-        if records:
+-            raise ConflictError(
+-                "Add-resource destination overlaps a tagged Compile output directory.",
+-                resource="COMPILE_TARGET",
+-            )
+-
+     async def record_watch_execution(
+         self,
+         task_id: str,
+@@ -1652,9 +1613,6 @@ async def _plan_source_job_target(
+             create_parent=create_parent,
+         )
+         if candidate_uri and defer_candidate_resolution:
+-            await self._ensure_resource_target_available(
+-                candidate_uri.rpartition("/")[0], ctx, is_parent=True
+-            )
+             await self._resource_processor.ensure_candidate_parent_write_access(
+                 candidate_uri=candidate_uri,
+                 ctx=ctx,
+@@ -1664,11 +1622,9 @@ async def _plan_source_job_target(
+             root_uri, resource_lock = await self._resource_processor.reserve_unique_candidate(
+                 candidate_uri=candidate_uri,
+                 ctx=ctx,
+-                target_validator=self._ensure_resource_target_available,
+             )
+             return root_uri, resource_lock, False, True
+ 
+-        await self._ensure_resource_target_available(root_uri, ctx)
+         await self._viking_fs._ensure_access(root_uri, ctx, action=AclAction.WRITE)
+         # A tree lock may materialize an empty directory marker, so ownership
+         # must be recorded immediately before acquiring it. The zero-timeout
+@@ -2089,10 +2045,11 @@ async def _submit_resource_ingestion(
+         self._ensure_single_resource_target(to=to, parent=parent)
+         target_to = to or ""
+         target_parent = parent or ""
+-        await self._ensure_resource_target_available(
+-            target_to, ctx, is_parent=is_content_root_uri(target_to, kind="resource")
+-        )
+-        await self._ensure_resource_target_available(target_parent, ctx, is_parent=True)
++        for target in (target_to, target_parent):
++            if target:
++                await self._viking_fs._ensure_access(
++                    normalize_storage_target_uri(target), ctx, action=AclAction.WRITE
++                )
+         target_create_parent = bool(kwargs.get("create_parent", False))
+         if acl is not N
+```
+
+**File**: `openviking/utils/resource_processor.py` (modified, +1/-14)
+```diff
+@@ -11,7 +11,7 @@
+ import inspect
+ import os
+ import time
+-from collections.abc import Awaitable, Callable
++from collections.abc import Callable
+ from dataclasses import replace
+ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
+ 
+@@ -919,7 +919,6 @@ async def process_resource(
+         tags: Optional[List[str]] = None,
+         tag_mode: str = "replace",
+         acl: AclSpec | Dict[str, Any] | None = None,
+-        target_validator: Optional[Callable[[str, RequestContext], Awaitable[None]]] = None,
+         target_was_reserved: bool = False,
+         as_item: bool = False,
+         item_attrs: Any = ITEM_ATTRS_OMITTED,
+@@ -934,9 +933,6 @@ async def process_resource(
+         3. Source commit moves temp content to the final path
+         4. (Optional) Build vector index
+         5. (Optional) Summarize
+-
+-        target_validator rejects the resolved destination before reservation or
+-        source commit; its errors propagate after temporary artifact cleanup.
+         """
+         strict = bool(kwargs.get("strict", False))
+         parse_failures = []
+@@ -1178,23 +1174,18 @@ async def _set_stage(stage: str) -> None:
+                     if candidate_uri:
+                         if resource_lock is not None:
+                             root_uri = candidate_uri
+-                            if target_validator is not None:
+-                                await target_validator(root_uri, ctx)
+                         else:
+                             root_uri, resource_lock = await self.reserve_unique_candidate(
+                                 candidate_uri=candidate_uri,
+                                 ctx=ctx,
+                                 root_is_file=root_is_file,
+-                                target_validator=target_validator,
+                             )
+                             result["root_uri"] = root_uri
+                             if root_uri != candidate_uri:
+                                 result.setdefault("warnings", []).append(
+                                     f"'{candidate_uri}' already exists. Creating '{root_uri}'. "
+                                     f"Tip: Use --to <path> to specify exact target."
+                                 )
+-                    elif target_validator is not None:
+-                        await target_validator(root_uri, ctx)
+                     dst_path = viking_fs._uri_to_path(root_uri, ctx=ctx)
+                     if resource_lock is None:
+                         resource_lock = await self.acquire_resource_lock(
+@@ -2001,7 +1992,6 @@ async def reserve_unique_candidate(
+         ctx: RequestContext,
+         max_attempts: int = 100,
+         root_is_file: bool = False,
+-        target_validator: Optional[Callable[[str, RequestContext], Awaitable[None]]] = None,
+     ) -> tuple[str, Dict[str, Any]]:
+         """Validate the first free candidate before reserving it with a type-aware lock."""
+         from openviking.storage.errors import ResourceBusyError
+@@ -2015,9 +2005,6 @@ async def reserve_unique_candidate(
+             if await viking_fs.exists(root_uri, ctx=ctx):
+                 continue
+ 
+-            if target_validator is not None:
+-                await target_validator(root_uri, ctx)
+-
+             dst_path = viking_fs._uri_to_path(root_uri, ctx=ctx)
+             try:
+                 resource_lock = await self.acquire_resource_lock(
+```
+
+---
+
+### Incident Patch 2: `7e484a96` (2026-12-07)
+**Commit Message**: security: TLS 入口后量子加固与 OIDC 签名算法白名单调整 (#8999)
+
+响应 2026-12 生态后量子迁移（Chrome/Edge 2027-03-15 停信 P-256 CA 链、
+NSA 建议 RSA-3072/P-384 起步、X25519MLKEM768 成为默认密钥交换）：
+
+- docker-compose: caddy:2 固定为 caddy:2.10，确保 TLS 入口默认启用
+  X25519MLKEM768 混合密钥交换
+- Caddyfile 域名块模板与文档示例在 tls 块内配置 key_type p384
+  （key_type 仅允许出现在 tls 子指令或全局选项块内，站点块一级
+  写法会导致 Caddy 解析失败），站点证书迁离 P-256
+- 公网访问指南（中/英）新增 TLS 算法与后量子就绪检查小节：证书链
+  自检命令、ML-KEM 探测、迁移时间线
+- OIDC JWKS 签名算法白名单增加 EdDSA、PS256/384/512（IdP 按生态
+  趋势轮换签名密钥时保持兼容）；移除 HS256/384/512——公开 JWKS
+  端点不应携带对称密钥，保留 oct key 只会扩大误配面
+- 身份映射既有测试由 HS256/oct 改为 RS256/RSA（白名单移除 HS 的
+  必要联动调整，测试意图不变）
+- dependabot 增加 cargo ecosystem，覆盖 Rust 加密依赖自动更新
+- Redis tls_insecure_skip_verify 开启时输出 INFO 日志提示中间人风险
+  （按日志规范，WARNING 仅用于安全审计）
+
+Caddyfile 模板语法已用 caddy adapt 实测验证（tls 块内 key_type
+合法，站点块一级写法报 unrecognized directive）。
+
+**File**: `.github/dependabot.yml` (modified, +13/-0)
+```diff
+@@ -21,3 +21,16 @@ updates:
+     ignore:
+       - dependency-name: "*"
+         update-types: ["version-update:semver-major"]
++
++  # Rust 依赖更新（workspace 根 Cargo.toml，含 aes-gcm/hkdf/sha2 等加密依赖）
++  - package-ecosystem: "cargo"
++    directory: "/"
++    schedule:
++      interval: "weekly"
++    labels:
++      - "dependencies"
++      - "rust"
++    # 与 pip 一致：忽略主要版本更新，避免破坏性变更
++    ignore:
++      - dependency-name: "*"
++        update-types: ["version-update:semver-major"]
+```
+
+**File**: `Caddyfile` (modified, +6/-1)
+```diff
+@@ -7,7 +7,12 @@
+ #       reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933} {
+ #           flush_interval -1
+ #       }
+-#       # tls {$OV_ACME_EMAIL}
++#       # ECDSA P-384 site key: avoids the P-256 keys being phased out of the
++#       # web PKI (Chrome/Edge stop trusting P-256 CA chains on 2027-03-15).
++#       # With an ACME email: tls {$OV_ACME_EMAIL} { key_type p384 }
++#       tls {
++#           key_type p384
++#       }
+ #   }
+ 
+ :1934 {
+```
+
+**File**: `docker-compose.yml` (modified, +3/-1)
+```diff
+@@ -50,7 +50,9 @@ services:
+   # OPENVIKING_PUBLIC_BASE_URL in .env, uncomment the 80/443 port lines
+   # below, and add the caddy volumes at the bottom.
+   caddy:
+-    image: caddy:2
++    # Pinned minor so TLS termination keeps the X25519MLKEM768 hybrid
++    # post-quantum key agreement (Caddy >= 2.10, on by default).
++    image: caddy:2.10
+     container_name: openviking-caddy
+     restart: unless-stopped
+     ports:
+```
+
+**File**: `docs/en/guides/12-public-access.md` (modified, +40/-2)
+```diff
+@@ -72,8 +72,12 @@ as the issuer in OAuth metadata and `WWW-Authenticate` headers) and Caddy
+ ```caddyfile
+ {$OPENVIKING_PUBLIC_BASE_URL} {
+     reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933}
+-    # Pin ACME registration email (optional):
+-    # tls {$OV_ACME_EMAIL}
++    # ECDSA P-384 site key: avoids the P-256 keys being phased out of the
++    # web PKI (Chrome/Edge stop trusting P-256 CA chains on 2027-03-15).
++    # With an ACME email: tls {$OV_ACME_EMAIL} { key_type p384 }
++    tls {
++        key_type p384
++    }
+ }
+ ```
+ 
+@@ -169,6 +173,40 @@ ov.your-domain.com {
+ 
+ Configure an HTTPS origin with certificate validation, or a private origin tunnel. Keep direct origin access restricted to the proxy. Set `OPENVIKING_PUBLIC_BASE_URL=https://ov.your-domain.com`, forward the public host/protocol headers, and check that the proxy preserves streaming and allows your request duration and upload sizes.
+ 
++## TLS cryptography and post-quantum readiness
++
++The OpenViking server never terminates TLS itself; the cryptography of your public HTTPS entrypoint is decided entirely by the reverse proxy / CDN in front of it. The ecosystem began an accelerated post-quantum migration in December 2026 — two dates matter:
++
++- **Dec 2026**: Chrome 124+ already negotiates X25519MLKEM768 hybrid key agreement for TLS 1.3 and QUIC by default, and the enterprise opt-out is scheduled for removal in Chrome 146. The NSA recommends RSA-3072 or P-384 as minimum root-of-trust key sizes.
++- **2027-03-15**: Chrome and Edge will **stop trusting certificate chains that contain an ECDSA P-256 CA key** — any link of the chain counts, even if the site certificate itself is valid. Affected sites show a full-page warning. About 27.5% of newly issued certificates chain through a P-256 CA, so do not assume you are unaffected.
++
++Two checks:
++
++```bash
++# 1. Inspect the full served chain: any layer showing "id-ecPublicKey" with
++#    "prime256v1" must be replaced with a chain that has no P-256 CA key
++#    before 2027-03-15.
++openssl s_client -connect ov.your-domain.com:443 -showcerts </dev/null 2>/dev/null \
++  | awk '/BEGIN CERT/{i++} /BEGIN CERT/,/END CERT/{print > ("/tmp/ov-cert" i ".pem")}'
++for c in /tmp/ov-cert*.pem; do
++  echo "== $c $(openssl x509 -in "$c" -noout -subject)"
++  openssl x509 -in "$c" -noout -text | grep -A1 "Public Key Algorithm"
++done
++
++# 2. Confirm the entrypoint enables ML-KEM hybrid key agreement (mitigates
++#    harvest-now-decrypt-later). With the bundled Compose Caddy, pinning the
++#    image to caddy:2.10 or newer enables it by default.
++docker exec openviking-caddy caddy version
++#    From a browser, https://pq.cloudflareresearch.com/ shows the negotiated result.
++```
++
++Notes:
++
++- Prefer P-384 or RSA-3072 keys for the site (leaf) certificate — the `key_type p384` line inside the `tls` block of the Caddyfile example above (`key_type` must live inside a `tls` block or the global options block, not as a bare site-block directive) — and make sure automated renewal never falls back to a P-256 chain.
++- X25519MLKEM768 protects transport confidentiality only; it does **not** fix certificate-chain trust. Check both.
++- P-384 is an interim option, not post-quantum protection; post-quantum certificate schemes such as Merkle Tree Certificates are expected to become available in early 2027.
++- The agent memories and context OpenViking stores are long-lived sensitive data — exactly what harvest-now-decrypt-later attacks target. Enabling ML-KEM hybrid key agreement at the public entrypoint materially reduces that risk.
++
+ ## Telling the server its public URL
+ 
+ OAuth metadata and `WWW-Authenticate` headers need the public origin. The OAuth origin helper resolves it in this order (**highest to lowest**):
+```
+
+**File**: `docs/zh/guides/12-public-access.md` (modified, +37/-2)
+```diff
+@@ -68,8 +68,11 @@ OV_ACME_EMAIL=admin@your-domain.com   # 可选；推荐用于 Let's Encrypt
+ ```caddyfile
+ {$OPENVIKING_PUBLIC_BASE_URL} {
+     reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933}
+-    # 绑定 ACME 注册邮箱（可选）：
+-    # tls {$OV_ACME_EMAIL}
++    # 站点证书使用 ECDSA P-384 密钥，避开正被 Web PKI 淘汰的 P-256；
++    # 需要绑定 ACME 注册邮箱时写成单行：tls {$OV_ACME_EMAIL} { key_type p384 }
++    tls {
++        key_type p384
++    }
+ }
+ ```
+ 
+@@ -165,6 +168,38 @@ ov.your-domain.com {
+ 
+ 配置验证证书的 HTTPS 源站或私有源站隧道，限制源站只接受代理访问。设置 `OPENVIKING_PUBLIC_BASE_URL=https://ov.your-domain.com`，转发公网 host/protocol 请求头，并核对代理能否保留流式响应、允许所需请求时长和上传大小。
+ 
++## TLS 算法与后量子（PQC）就绪检查
++
++OpenViking 服务端本身不终结 TLS，公网 HTTPS 的算法选择完全取决于入口处的反代 / CDN。2026 年 12 月起生态正在加速后量子迁移，两个时间点需要注意：
++
++- **2026-12**：Chrome 124+ 已默认使用 X25519MLKEM768 混合密钥交换（TLS 1.3 + QUIC），企业退避策略将在 Chrome 146 移除；NSA 建议根信任密钥最低 RSA-3072 或 P-384。
++- **2027-03-15**：Chrome 与 Edge 将**停止信任证书链中含有 ECDSA P-256 CA 密钥的站点**（链上任意一层命中即受影响，与站点证书本身是否有效无关），受影响站点会看到整页警告。约 27.5% 新签发证书的链中含 P-256 CA 密钥，不能默认自己不受影响。
++
++两项检查：
++
++```bash
++# 1. 检查完整证书链：任何一层出现 "id-ecPublicKey" + "prime256v1" 都需要在
++#    2027-03-15 前更换证书（换到不含 P-256 CA 密钥的链）。
++openssl s_client -connect ov.your-domain.com:443 -showcerts </dev/null 2>/dev/null \
++  | awk '/BEGIN CERT/{i++} /BEGIN CERT/,/END CERT/{print > ("/tmp/ov-cert" i ".pem")}'
++for c in /tmp/ov-cert*.pem; do
++  echo "== $c $(openssl x509 -in "$c" -noout -subject)"
++  openssl x509 -in "$c" -noout -text | grep -A1 "Public Key Algorithm"
++done
++
++# 2. 确认入口启用 ML-KEM 混合密钥交换（防先存储后解密）。
++#    Compose 自带 Caddy 时：镜像固定为 caddy:2.10 及以上即默认开启。
++docker exec openviking-caddy caddy version
++#    浏览器侧可直接访问 https://pq.cloudflareresearch.com/ 查看协商结果。
++```
++
++要点：
++
++- 站点证书（leaf）建议使用 P-384 或 RSA-3072 密钥，即上方 Caddyfile 示例中 `tls` 块内的 `key_type p384`（注意 `key_type` 必须写在 `tls` 块或全局选项块内，不能作为站点块一级指令）；自动续期不要回退到 P-256 证书链。
++- X25519MLKEM768 只解决传输层机密性，**不能**修复证书链信任问题，两者都要检查。
++- P-384 是过渡方案而非后量子保护；Merkle Tree Certificates 等后量子证书方案预计 2027 年初起可用。
++- OpenViking 存储的 Agent 记忆与上下文属于长生命周期敏感数据，正是"先存储、后解密"攻击的目标，公网入口开启 ML-KEM 混合密钥交换可以显著降低该风险。
++
+ ## 告诉服务端公网 URL
+ 
+ OAuth 元数据和 `WWW-Authenticate` 头需要包含公网 origin。OAuth 地址辅助函数的解析顺序（**优先级从高到低**）：
+```
+
+**File**: `openviking/server/account_stores/redis_client.py` (modified, +9/-0)
+```diff
+@@ -10,8 +10,11 @@
+ from urllib.parse import urlparse
+ 
+ from openviking_cli.exceptions import InvalidArgumentError
++from openviking_cli.utils import get_logger
+ from openviking_cli.utils.config.agfs_config import RedisCacheConfig
+ 
++logger = get_logger(__name__)
++
+ 
+ def _secret(value: str, env_name: str, field_name: str) -> str | None:
+     if value and env_name:
+@@ -83,6 +86,12 @@ def create_redis_client(raw_params: dict[str, object], **options: Any) -> RedisC
+         "cache.params.sentinel_password",
+     )
+     scheme = urlparse(config.endpoints[0]).scheme
++    if scheme == "rediss" and config.tls_insecure_skip_verify:
++        logger.info(
++            "redis tls certificate verification disabled by config "
++            "(tls_insecure_skip_verify=true); rediss:// connections are exposed "
++            "to man-in-the-middle attacks"
++        )
+     common: dict[str, Any] = {
+         "decode_responses": True,
+         "socket_connect_timeout": config.connect_timeout_ms / 1000,
+```
+
+**File**: `openviking/server/auth/plugins/oidc.py` (modified, +10/-4)
+```diff
+@@ -53,17 +53,23 @@ def _check_jwt_available() -> bool:
+     return _check_jwt_available._cached
+ 
+ 
+-# Keep the signing algorithms supported by the previous JWK loader.
++# Signing algorithms accepted from the IdP's JWKS. RS*/ES* cover today's
++# enterprise IdPs; PS* and EdDSA were added for the 2026-12 post-quantum
++# migration (IdPs rotating signing keys off ECDSA P-256; Chrome/Edge stop
++# trusting P-256 CA chains on 2027-03-15). Symmetric HS* was removed: a
++# public JWKS endpoint should not carry shared secrets, and accepting oct
++# keys there only widens the misconfiguration surface.
+ _SUPPORTED_ALGORITHMS = (
+     "RS256",
+     "RS384",
+     "RS512",
++    "PS256",
++    "PS384",
++    "PS512",
+     "ES256",
+     "ES384",
+     "ES512",
+-    "HS256",
+-    "HS384",
+-    "HS512",
++    "EdDSA",
+ )
+ 
+ _DISCOVERY_PATH = "/.well-known/openid-configuration"
+```
+
+**File**: `tests/server/test_identity_auth.py` (modified, +10/-8)
+```diff
+@@ -505,13 +505,17 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
+     config.identity.role.value = "root"
+ 
+     if mode == "oidc":
+-        import base64
+         import time
+ 
+         jwt = pytest.importorskip("jwt", minversion="2.15.1")
++
++        from cryptography.hazmat.primitives.asymmetric import rsa
++
+         assert oidc_module._check_jwt_available()
+         plugin = oidc_module.OIDCAuthPlugin()
+-        secret = b"oidc-identity-mapping-test-secret"
++        signing_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
++        public_jwk = jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key(), as_dict=True)
++        public_jwk.update(alg="RS256", kid="test")
+         claims = {
+             "iss": config.issuer,
+             "aud": config.audience,
+@@ -528,14 +532,12 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
+             config.identity.account_id.normalize = "lowercase"
+             config.identity.user_id.claim = "https://openviking.example/user_id"
+             expected = ("team", "Alice")
+-        token = jwt.encode(claims, secret, algorithm="HS256", headers={"kid": "test"})
++        token = jwt.encode(claims, signing_key, algorithm="RS256", headers={"kid": "test"})
+         headers = [(b"authorization", f"Bearer {token}".encode())]
+         server_config = SimpleNamespace(oidc=config)
+         plugin.validate_config(server_config)
+         await plugin.initialize(None, None, server_config)
+-        plugin._jwks["test"] = jwt.PyJWK.from_dict(
+-            {"kty": "oct", "k": base64.urlsafe_b64encode(secret).decode(), "alg": "HS256"}
+-        )
++        plugin._jwks["test"] = jwt.PyJWK.from_dict(public_jwk)
+ 
+         # Validly signed tokens must not acquire another identity through
+         # implicit character replacement, including after an explicit mapping.
+@@ -550,8 +552,8 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
+         for changes, field in invalid_claims:
+             invalid_token = jwt.encode(
+                 {**claims, **changes},
+-                secret,
+-                algorithm="HS256",
++                signing_key,
++                algorithm="RS256",
+                 headers={"kid": "test"},
+             )
+             request = await make_request(
+```
+
+---
+
+### Incident Patch 3: `21de2a6c` (2026-12-07)
+**Commit Message**: fix(memory,content): unify whitespace URIs to underscores and auto-rename on edit (#8839)
+
+* fix(content): keep existing whitespace path segments literal on write
+
+* fix(memory,content): unify whitespace URIs to underscores and auto-rename on edit
+
+* fix(memory,content): seal ACL probe, single-lock rename, and consolidation migration
+
+* test(memory,content): prune added whitespace tests into existing contract tests
+
+* refactor(memory,content): narrow whitespace handling to underscore normalization and auto-rename on edit
+
+* refactor(memory): unify whitespace URIs to underscores without auto-rename
+
+---------
+
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+
+**File**: `openviking/session/memory/utils/uri.py` (modified, +3/-3)
+```diff
+@@ -73,9 +73,9 @@ def _split_safe_extension(segment: str) -> tuple[str, str]:
+ 
+ 
+ def _portable_uri_segment(segment: str) -> str:
+-    """Rewrite one non-portable segment without collapsing distinct logical names."""
++    """Rewrite one segment so it is portable and free of whitespace."""
+     if _is_portable_uri_segment(segment):
+-        return segment
++        return re.sub(r"\s+", "_", segment)
+ 
+     digest = hashlib.sha256(segment.encode("utf-8", errors="surrogatepass")).hexdigest()
+     suffix = f"{_PORTABLE_SEGMENT_MARKER}{digest[:_PORTABLE_SEGMENT_HASH_LENGTH]}"
+@@ -98,7 +98,7 @@ def _portable_uri_segment(segment: str) -> str:
+ 
+     stem, extension = _split_safe_extension(cleaned)
+     stem = stem.rstrip(" .") or "_"
+-    return f"{stem}{suffix}{extension}"
++    return re.sub(r"\s+", "_", f"{stem}{suffix}{extension}")
+ 
+ 
+ def _render_portable_uri_template(
+```
+
+**File**: `tests/session/memory/test_memory_utils.py` (modified, +2/-2)
+```diff
+@@ -53,7 +53,7 @@ def test_generate_uri_preferences(self):
+             user_space="default",
+         )
+ 
+-        assert uri == "viking://user/default/memories/preferences/Python code style.md"
++        assert uri == "viking://user/default/memories/preferences/Python_code_style.md"
+ 
+     def test_generate_uri_tools(self):
+         """Test generating URI for tools memory type."""
+@@ -190,7 +190,7 @@ def test_generate_uri_keeps_colliding_windows_names_distinct(self):
+         ("name", "expected_filename"),
+         [
+             ("CON.md", "_CON~ov~ab20d2f97c036c47.md"),
+-            ("bad:name.md", "bad_name~ov~a5895459cfd9b57c.md"),
++            ("bad name:1.md", "bad_name_1~ov~f4b8074ec7c0fc80.md"),
+         ],
+     )
+     def test_generate_uri_rewrites_other_windows_invalid_names_and_keeps_extension(
+```
+
+**File**: `tests/session/memory/test_streaming_memory_updater.py` (modified, +1/-1)
+```diff
+@@ -1253,7 +1253,7 @@ def test_enforce_merge_group_reapplies_portable_uri_without_changing_memory_name
+     )
+ 
+     assert op.memory_fields["note_name"] == "Desktop /new"
+-    assert op.uris == ["viking://user/u/peers/conv-42/memories/notes/Desktop _new.md"]
++    assert op.uris == ["viking://user/u/peers/conv-42/memories/notes/Desktop__new.md"]
+ 
+ 
+ def test_enforce_merge_group_self_scope_removes_peer_id():
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8960** (2026-12-05): fix(superagent): accept v3 sticker keys (@ZaynJarvis)
-- **PR #8956** (2026-12-05): feat(superagent): show the OV logo on the /new card (@ZaynJarvis)
-- **PR #8955** (2026-12-05): fix(superagent): redesign the /new session card (@ZaynJarvis)
-- **PR #8954** (2026-12-05): feat(superagent): read and send Lark stickers (@ZaynJarvis)
-- **PR #8950** (2026-12-05): test(superagent): give the A2A round a calibration, a recited sequence and a closing line (@ZaynJarvis)
-- **PR #8940** (2026-12-05): test(superagent): U3 is blocked:capability on Copilot and OpenCode (@ZaynJarvis)
+- **PR #9065** (2026-12-08): test(superagent): expect DSH among worker runtimes, as #9046 made it (@ZaynJarvis)
+- **PR #9064** (closed): test(superagent): expect DSH among the worker runtimes (@zrwangems)
+- **PR #9063** (2026-12-08): test(ovpack): 精简 #8895 --fix 单测至既有契约测试 (@qin-ptr)
+- **PR #9061** (2026-12-08): feat(superagent): start, stop, restart and upgrade an instance from the console, and read its log (@ZaynJarvis)
+- **PR #9060** (2026-12-08): refactor(logging): 统一在安全过滤器保留脱敏异常骨架并移除手工 startup_stage (@qin-ctx)
+- **PR #9059** (closed): feat(superagent): approve mail drafts, answer and stop tasks from the console (@ZaynJarvis)
 
 ---
 
@@ -1794,33 +2304,72 @@ execution. This is the revised draft from that review, based on #8336
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(onboarding): simplify team onboarding to three turns and two decisions
+## X. compile): own scheduled tasks, allow add-resource into output dirs, and clarify 
 
 **RULE**:
-When implementing operations in `docs/en/getting-started/07-agent-onboarding.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ragfs/src/global_policy/frontmatter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ba89eaf`: docs(onboarding): simplify team onboarding to three turns and two decisions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `681aff6b`: compile): own scheduled tasks, allow add-resource into output dirs, and clarify global policy errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/getting-started/07-agent-onboarding.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/global_policy/frontmatter.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: on the personal edition in Codex, where the hooks are trusted partway through, and on the team edition, where you come back to the install conversation after the restart, this install conversation, key included, is saved to your own OpenViking account, and memory extraction relies on the server's privacy masking. On the personal edition in Claude Code you open a new session after the restart and never go back to the install conversation, which avoids it. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
-**The team edition runs differently.** It comes down to three turns and two decisions. The first turn explains the difference between your own space and 
+                return Err(GlobalPolicyError::invalid(format!(
+                    "policy field {} is not allowed; allowed fields are type, schema_version, default and rules",
+                    quoted(&key)
+                )));
+    let policy_type = match type_value.ok_or_else(missing_fields)? {
+        StrictValue::Str(value) => value,
+        other => {
+            return Err(GlobalPolicyError::invalid(format!(
+                "policy field \"type\" must be a string, got {}",
+                yaml_type_name(&other)
+            )));
+        }
+    };
+        return Err(GlobalPolicyError::invalid(format!(
+            "invalid policy type: expected {POLICY_TYPE:?}, got {}",
+            quoted(&policy_type)
+        )));
+    let default_text = expect_string(default_value.ok_or_else(missing_fields)?, "default")?;
+    let default = PolicyEffect::parse(&default_text).ok_or_else(|| {
+        GlobalPolicyError::invalid(format!(
+            "policy default must be \"allow\" or \"deny\", got {}",
+            quoted(&default_text)
+        ))
+    })?;
+        other => {
+            return Err(GlobalPolicyError::invalid(format!(
+                "policy rules must be a list, got {}",
+          
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: in Codex this happens whether you resume it or start a new session, so this install conversation, key included, can be saved to your own OpenViking account. In Claude Code a new session avoids it, which is why the agent asks you not to resume the install conversation there. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
-**What the team edition adds.** Step 1 explains the difference between your own space and the team's shared folders: your memories, sessions and personal material are visible only to you; the team's shared material is in `viking://resources/` and shared agent skills are in `viking://agent/skills/`, and the context recalled before each 
+                return Err(GlobalPolicyError::invalid(
+                    "policy fields must be type, schema_version, default and rules",
+                ));
+    let policy_type = expect_string(type_value.ok_or_else(missing_fields)?, "type")?;
+        return Err(GlobalPolicyError::invalid("invalid policy type"));
+    let default = PolicyEffect::parse(&expect_string(
+        default_value.ok_or_else(missing_fields)?,
+        "default",
+    )?)
+    .ok_or_else(|| GlobalPolicyError::invalid("policy requires an allow/deny default"))?;
+        _ => {
+            return Err(GlobalPolicyError::invalid("policy requires a rules list"));
+        _ => Err(GlobalPolicyError::invalid(
+            "policy schema_version must be an integer",
+        )),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ba89eaf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `681aff6b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -17056,3 +17056,6 @@
 | `CYCLE-20261208-SO3S` | `2026-12-08T05:12:08.200Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12891` | Yes (`23cccea9...`) |
 | `CYCLE-20261208-633D` | `2026-12-08T05:22:34.153Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`4c89ae13...`) |
 | `CYCLE-20261208-6BLO` | `2026-12-08T05:22:45.180Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12892` | Yes (`3a36bc03...`) |
+| `CYCLE-20261208-JV56` | `2026-12-08T05:33:17.034Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | Yes (`1edc9199...`) |
+| `CYCLE-20261208-K52W` | `2026-12-08T05:33:29.912Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12893` | Yes (`f059c19c...`) |
+| `CYCLE-20261208-K726` | `2026-12-08T05:33:32.478Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12894` | Yes (`b13cafb9...`) |

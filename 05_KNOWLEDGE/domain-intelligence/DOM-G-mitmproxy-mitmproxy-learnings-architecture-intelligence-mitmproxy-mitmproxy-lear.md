@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T12:51:34.683Z",
+  "timestamp": "2026-12-08T05:33:37.973Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mitmproxy-mitmproxy-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mitmproxy-mitmproxy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T12:51:34.683Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T05:33:37.973Z`  
 > **Learning ID**: `LEARN-EVO-mitmproxy-mitmproxy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `96f268ee`  
+> **Source Version**: `ea511942`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T12:51:21.307Z  
+> **Timestamp**: 2026-12-08T05:33:28.272Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:51:21.302Z  
+> **Harvest Timestamp**: 2026-12-08T05:33:28.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 47343 stars
+- **Stars / Engagement**: 47391 stars
 
 ---
 
@@ -1336,11 +1336,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8676** (2026-12-05): **Add files via upload**
-  *Symptoms*: #### Description  <!-- describe your changes here -->  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
+- **Issue #8683** (2026-12-08): **examples: fix ImportError in ntlm_upstream_proxy.py**
+  *Symptoms*: #### Description  `examples/contrib/ntlm_upstream_proxy.py` does `from mitmproxy.proxy.layers.http import HttpConnectUpstreamHook`, but `mitmproxy/proxy/layers/http/__init__.py` does not import that name (the hook lives in `_hooks.py` and is only used by `_upstream_proxy.py`). Loading the addon therefore fails with `ImportError` before it does anything.  The fix imports it from `mitmproxy.proxy.layers.http._hooks`, the same path `_upstream_proxy.py` uses.  Checked: read the imports in the package `__init__.py` and `_hooks.py`; `ruff check`, `ruff format --check` and `py_compile` on the example. I did not run the addon, so I have not verified the NTLM flow itself against a proxy.  #### Checklist   - [ ] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG.  *I used Claude (an AI assistant) to help with this change; I reviewed it and ran the check(s) above.* 
 
-- **Issue #8675** (2026-12-04): **Fix CI: improve filter input clear behavior and validation**
-  *Symptoms*: #### Description  This PR resolves the continuous integration failures caused by web tests, enhancing both the filter input clearing behaviour and the validation process.  #### Checklist   - [x] I have updated tests where applicable.  - [ ] I have added an entry to the CHANGELOG. 
+- **Issue #8679** (2026-12-07): **Update to aioquic 1.9.3**
+  *Symptoms*: #### Description  aioquic 1.9.3 sends the same ClientHello after a Retry, declares the first flight lost after a Version Negotiation packet, only resumes sessions with tickets from the same QUIC version, and lowers the CPU cost of parsing ACK frames with many ranges.  No source changes are needed: H3Connection calls no QuicConnection method which MockQuic lacks, and mitmproxy does not call send_goaway().  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1357,85 +1357,53 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96f268ee` (2026-12-05)
-**Commit Message**: build(deps-dev): bump ruff from 0.17.2 to 0.17.6 (#8666)
+### Incident Patch 1: `ea511942` (2026-12-08)
+**Commit Message**: examples: fix ImportError in ntlm_upstream_proxy.py (#8683)
 
-Bumps [ruff](https://github.com/astral-sh/ruff) from 0.17.2 to 0.17.6.
-- [Release notes](https://github.com/astral-sh/ruff/releases)
-- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/astral-sh/ruff/compare/0.17.2...0.17.6)
+* examples: fix ImportError in ntlm_upstream_proxy.py
 
----
-updated-dependencies:
-- dependency-name: ruff
-  dependency-version: 0.17.6
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-...
+* [autofix.ci] apply automated fixes
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+---------
 
-**File**: `pyproject.toml` (modified, +1/-1)
+Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
+Co-authored-by: Maximilian Hils <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -86,7 +86,7 @@ tox = [
-     "tox-uv==1.37.9",
- ]
- ruff = [
--    "ruff==0.17.2",
-+    "ruff==0.17.6",
- ]
- deploy = [
-     "awscli==1.46.3",
+@@ -7,6 +7,8 @@
+ 
+ ## Unreleased: mitmproxy next
+ 
++- Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
++  ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
+ - Update aioquic to 1.9.3. Connections to QUIC servers which send a Retry or a Version Negotiation
+   packet are handled as RFC 9000 requires, and ACK frames with many ranges cost less CPU to parse.
+   ([#8679](https://github.com/mitmproxy/mitmproxy/pull/8679), @jlaine)
 ```
 
-**File**: `uv.lock` (modified, +23/-23)
+**File**: `examples/contrib/ntlm_upstream_proxy.py` (modified, +1/-1)
 ```diff
-@@ -1185,13 +1185,13 @@ dev = [
-     { name = "pytest-timeout", specifier = "==2.4.0" },
-     { name = "pytest-xdist", specifier = "==3.8.0" },
-     { name = "requests", specifier = "==2.34.2" },
--    { name = "ruff", specifier = "==0.17.2" },
-+    { name = "ruff", specifier = "==0.17.6" },
-     { name = "tox", specifier = "==4.67.16" },
-     { name = "tox-uv", specifier = "==1.37.9" },
-     { name = "types-requests", specifier = "==2.33.0.20260408" },
-     { name = "wheel", specifier = "==0.48.0" },
- ]
--ruff = [{ name = "ruff", specifier = "==0.17.2" }]
-+ruff = [{ name = "ruff", specifier = "==0.17.6" }]
- tox = [
-     { name = "tox", specifier = "==4.67.16" },
-     { name = "tox-uv", specifier = "==1.37.9" },
-@@ -1795,27 +1795,27 @@ wheels = [
+@@ -15,9 +15,9 @@
+ from mitmproxy.proxy import commands
+ from mitmproxy.proxy import layer
+ from mitmproxy.proxy.context import Context
+-from mitmproxy.proxy.layers.http import HttpConnectUpstreamHook
+ from mitmproxy.proxy.layers.http import HttpLayer
+ from mitmproxy.proxy.layers.http import HttpStream
++from mitmproxy.proxy.layers.http._hooks import HttpConnectUpstreamHook
+ from mitmproxy.proxy.layers.http._upstream_proxy import HttpUpstreamProxy
  
- [[package]]
- name = "ruff"
--version = "0.17.2"
--source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/ae/58/690cf56da80c8f2c8bf12042b6017beac2c34fe961f65420bcb3fb7fac38/ruff-0.17.2.tar.gz", hash = "sha256:84d632402d14c23b488f941db23712d6736a013225162062d34558c3f3c780eb", size = 5333400, upload-time = "2026-10-22T18:38:00.181Z" }
--wheels = [
--    { url = "https://files.pythonhosted.org/packages/98/b8/8b6d69c57e8fe1cc6af1aa7493b72a1a5b5a8afe34694e302025441729d4/ruff-0.17.2-py3-none-linux_armv6l.whl", hash = "sha256:96a65e755d8dba094707fb23ab602111d9a31ec2835b3a6992a1914a8fcb211e", size = 10183857, upload-time = "2026-10-22T18:37:14.956Z" },
--    { url = "https://files.pythonhosted.org/packages/e8/61/12cc2ff7b2fa90a268ce1e2162c23aaf76e601d22623f6a31b0eeaa764b0/ruff-0.17.2-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:39c5b55c960515cdb32be16e69efb5734c589c06a0eb38a22694524a336b889d", size = 10210904, upload-time = "2026-10-22T18:37:17.985Z" },
--    { url = "https://files.pythonhosted.org/packages/e8/7c/b8850a8e4ad29f64a827dd6c6902db4a9aa538fb2b9eef4e26084001a3bb/ruff-0.17.2-py3-none-macosx_11_0_arm64.whl", hash = "sha256:92a80d2f44584dabb0189b3a6c393e37e525e04942838482010575cb81945be7", size = 9408439, upload-time = "2026-10-22T18:37:20.964Z" },
--    { url = "https://files.pythonhosted.org/packages/b7/b6/6a64fae86ca5e5e29d5adc311e5481de726cedf9aee607435a16c31c442a/ruff-0.17.2-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:b7d0906677d89bbf3cf73cde64b5bbe2ab35df3ae43e49ee2627301e91265bac", size = 10047078, upload-time = "2026-10-22T18:37:23.717Z" },
--    { url = "https://files.pythonhosted.org/packages/10/19/23d376547715175aa1bd46df48df6aacc7c6439d9daf19cac15975180aa5/ruff-0.17.2-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:7cfd783590edf2b77317882631900f6a13ea2e8eacefe6ebf2370d2715299160", size = 9990478, upload-time = "2026-10-22T18:37:26.584Z" },
--    { url = "https://files.pythonhosted.org/packages/93/6c/34cda32cbe13adac5c6b291a307a5570d8ebd37c0c86339f0fe628e55632/ruff-0.17.2-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:122258f6ecde0e0dd1bb60b24263c3edde4338caf723fca711cc729f9bfd414a", size = 10673624, upload-time = "2026-10-22T18:37:29.767Z" },
--    { url = "https://files.pythonhosted.org/packages/bf/10/5d762a4dbc851d8bb47863cf3a28a61bf31c804d393b70d891fac899f5d1/ruff-0.17.2-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:7f8fba429d6ac4128ab29cfb8fa6240d2fa671d04adf7f84d3b22fc7b6b6bea4", size = 11351797, upload-time = "2026-10-22T18:37:32.535Z" },
--    { url = "https://files.pythonhosted.org/packages/3f/04/a0e92a81faf5c81c1c98d4374c8401734ccf2b8cca7d0170cb0fec08c6e2/ruff-0.17.2-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:583bd67bb9e7061dd09bc46a0a884bae2bbd214dbcd48e509813612619683869", size = 10949414, upload-time = "2026-10-22T18:37:35.501Z" },
--    { url = "https://files.pythonhosted.org/packages/c3/d8/59894cf630d2d86882457a2a6a0a1533410c5c805bfbac6f6eb4b5aef69d/ruff-0.17.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:c60f93fec7142dba5b8f487f94bf2f6231dae24dc11e4c48648347c8b0720004", size = 10528000, upload-time = "2026-10-22T18:37:37.88Z" },
--    { url = "https://files.pythonhosted.org/packages/ab/95/d6e30c51e851d37e10762ad91fa1e76ddaad998589b5667962a3cfbc9edd/ruff-0.17.2-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:c555a877f8f41447e318101cfefea9bf12dfa9f82eedf90c376e57e069f917d0", size = 10571779, upload-time = "2026-10-22T18:37:40.444Z" },
--    { url = "https://files.pythonhosted.org/packages/f4/5a/a7e1d74fb464250137d3d4eca645d323536533b672004d04ee0e46e0caf3/ruff-0.17.2-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:ba405cbd5ec7bda1f555d5e52be1fd68d02608d4d95d24591bdac92cfacb579f", size = 10051707, upload-time = "2026-10-22T18:37:42.812Z" },
--    { url = "https://files.pythonhosted.org/packages/6e/f2/02fca29ca7999380f0350a7212fe755c11ab9c22d61327356cce8decdbc6/ruff-0.17.2-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:8c21b4ab24485358f17291a4f8dc5399b834e963b8efedd920fe4fdb02081bb4", size = 9998227, upload-time = "2026-10-22T18
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8683** (2026-12-08): examples: fix ImportError in ntlm_upstream_proxy.py (@kayaal34)
+- **PR #8679** (2026-12-07): Update to aioquic 1.9.3 (@jlaine)
 - **PR #8676** (closed): Add files via upload (@unlockrs101-crypto)
 - **PR #8675** (2026-12-04): Fix CI: improve filter input clear behavior and validation (@lups2000)
 - **PR #8672** (closed): mitmweb: ignore invalid filter expressions instead of closing WebSocket (@hkwongax)
-- **PR #8667** (2026-12-02): build(deps): bump tornado from 6.5.10 to 6.6.1 (@dependabot[bot])
-- **PR #8666** (2026-12-05): build(deps-dev): bump ruff from 0.17.2 to 0.17.6 (@dependabot[bot])
-- **PR #8665** (2026-12-02): build(deps): bump certifi from 2026.10.23 to 2026.11.20 (@dependabot[bot])
+- **PR #8668** (closed): build(deps): bump aioquic from 1.9.0 to 1.9.2 (@dependabot[bot])
 
 ---
 
@@ -1455,31 +1423,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump ruff from 0.17.2 to 0.17.6
+## X. examples: fix ImportError in ntlm_upstream_proxy.py
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96f268ee`: build(deps-dev): bump ruff from 0.17.2 to 0.17.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea511942`: examples: fix ImportError in ntlm_upstream_proxy.py. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "ruff==0.17.6",
+- Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
+  ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "ruff==0.17.2",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96f268ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea511942` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

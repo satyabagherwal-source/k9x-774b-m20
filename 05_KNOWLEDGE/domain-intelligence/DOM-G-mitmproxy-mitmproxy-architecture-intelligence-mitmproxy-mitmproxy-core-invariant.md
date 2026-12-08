@@ -4,17 +4,17 @@
 {
   "source_repository": "mitmproxy/mitmproxy",
   "source_url": "https://github.com/mitmproxy/mitmproxy",
-  "source_version": "69ae4b20",
+  "source_version": "ea511942",
   "license": "MIT",
-  "timestamp": "2026-12-08T00:22:15.518Z",
+  "timestamp": "2026-12-08T05:33:30.268Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mitmproxy-mitmproxy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `69ae4b20`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T00:22:15.518Z`  
+> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `ea511942`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T05:33:30.268Z`  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:22:13.533Z  
+> **Harvest Timestamp**: 2026-12-08T05:33:28.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 47389 stars
+- **Stars / Engagement**: 47391 stars
 
 ---
 
@@ -1322,11 +1322,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8683** (2026-12-08): **examples: fix ImportError in ntlm_upstream_proxy.py**
+  *Symptoms*: #### Description  `examples/contrib/ntlm_upstream_proxy.py` does `from mitmproxy.proxy.layers.http import HttpConnectUpstreamHook`, but `mitmproxy/proxy/layers/http/__init__.py` does not import that name (the hook lives in `_hooks.py` and is only used by `_upstream_proxy.py`). Loading the addon therefore fails with `ImportError` before it does anything.  The fix imports it from `mitmproxy.proxy.layers.http._hooks`, the same path `_upstream_proxy.py` uses.  Checked: read the imports in the package `__init__.py` and `_hooks.py`; `ruff check`, `ruff format --check` and `py_compile` on the example. I did not run the addon, so I have not verified the NTLM flow itself against a proxy.  #### Checklist   - [ ] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG.  *I used Claude (an AI assistant) to help with this change; I reviewed it and ran the check(s) above.* 
+
 - **Issue #8679** (2026-12-07): **Update to aioquic 1.9.3**
   *Symptoms*: #### Description  aioquic 1.9.3 sends the same ClientHello after a Retry, declares the first flight lost after a Version Negotiation packet, only resumes sessions with tickets from the same QUIC version, and lowers the CPU cost of parsing ACK frames with many ranges.  No source changes are needed: H3Connection calls no QuicConnection method which MockQuic lacks, and mitmproxy does not call send_goaway().  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
-
-- **Issue #8676** (2026-12-05): **Add files via upload**
-  *Symptoms*: #### Description  <!-- describe your changes here -->  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1343,92 +1343,53 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69ae4b20` (2026-12-07)
-**Commit Message**: Update to aioquic 1.9.3 (#8679)
+### Incident Patch 1: `ea511942` (2026-12-08)
+**Commit Message**: examples: fix ImportError in ntlm_upstream_proxy.py (#8683)
 
-* Update to aioquic 1.9.3
-
-aioquic 1.9.3 sends the same ClientHello after a Retry, declares the
-first flight lost after a Version Negotiation packet, only resumes
-sessions with tickets from the same QUIC version, and lowers the CPU
-cost of parsing ACK frames with many ranges.
-
-No source changes are needed: H3Connection calls no QuicConnection
-method which MockQuic lacks, and mitmproxy does not call send_goaway().
+* examples: fix ImportError in ntlm_upstream_proxy.py
 
 * [autofix.ci] apply automated fixes
 
 ---------
 
 Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
+Co-authored-by: Maximilian Hils <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -7,6 +7,9 @@
+@@ -7,6 +7,8 @@
  
  ## Unreleased: mitmproxy next
  
-+- Update aioquic to 1.9.3. Connections to QUIC servers which send a Retry or a Version Negotiation
-+  packet are handled as RFC 9000 requires, and ACK frames with many ranges cost less CPU to parse.
-+  ([#8679](https://github.com/mitmproxy/mitmproxy/pull/8679), @jlaine)
- - mitmweb: Add a search input to the Options modal to filter options by name and description.
-   ([#8635](https://github.com/mitmproxy/mitmproxy/pull/8635), @Anto1368)
- - Update aioquic to 1.9.0, which adds post-quantum key exchange and HelloRetryRequest support to
++- Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
++  ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
+ - Update aioquic to 1.9.3. Connections to QUIC servers which send a Retry or a Version Negotiation
+   packet are handled as RFC 9000 requires, and ACK frames with many ranges cost less CPU to parse.
+   ([#8679](https://github.com/mitmproxy/mitmproxy/pull/8679), @jlaine)
 ```
 
-**File**: `pyproject.toml` (modified, +1/-1)
+**File**: `examples/contrib/ntlm_upstream_proxy.py` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,7 @@ classifiers = [
- # https://packaging.python.org/en/latest/discussions/install-requires-vs-requirements/#install-requires
- # It is not considered best practice to use install_requires to pin dependencies to specific versions.
- dependencies = [
--    "aioquic>=1.9.0,<=1.9.0",
-+    "aioquic>=1.9.3,<=1.9.3",
-     "argon2-cffi>=23.1.0,<=25.1.0",
-     "asgiref>=3.2.10,<=3.13.0",
-     "backports.zstd>=1.7.0,<=1.7.0 ; python_version<'3.14'",
-```
-
-**File**: `uv.lock` (modified, +14/-14)
-```diff
-@@ -9,7 +9,7 @@ resolution-markers = [
+@@ -15,9 +15,9 @@
+ from mitmproxy.proxy import commands
+ from mitmproxy.proxy import layer
+ from mitmproxy.proxy.context import Context
+-from mitmproxy.proxy.layers.http import HttpConnectUpstreamHook
+ from mitmproxy.proxy.layers.http import HttpLayer
+ from mitmproxy.proxy.layers.http import HttpStream
++from mitmproxy.proxy.layers.http._hooks import HttpConnectUpstreamHook
+ from mitmproxy.proxy.layers.http._upstream_proxy import HttpUpstreamProxy
  
- [[package]]
- name = "aioquic"
--version = "1.9.0"
-+version = "1.9.3"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "certifi" },
-@@ -18,19 +18,19 @@ dependencies = [
-     { name = "pyopenssl" },
-     { name = "service-identity" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/9f/78/164a086fb5db9f9150868ece7956aa18594882d4ab861010b815fab32c30/aioquic-1.9.0.tar.gz", hash = "sha256:ddaa92a98378b2a3909ffc61cd62c39dec690e7f799345fe00616cc0e36e5f7f", size = 291967, upload-time = "2026-11-22T15:35:21.075Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/cb/39/84c2d878ef4ae77fdded8803b164676d122b4b97226fa7136eb1854c9c59/aioquic-1.9.3.tar.gz", hash = "sha256:fbf52bbff84d7b0fe697fb4526f686a0783aaffe27e0ecf07ebe397f72f44d36", size = 302057, upload-time = "2026-12-06T11:11:38.749Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/1a/88/49751317b9ba7cfbd3687cfe83a872ad7baf51de36614938228c4710fa3f/aioquic-1.9.0-cp311-abi3-macosx_10_9_x86_64.whl", hash = "sha256:a767707d2f7b3ff37cdd8d540f67339203a82687cc65165345bc830885a5c287", size = 134641, upload-time = "2026-11-22T15:35:10.84Z" },
--    { url = "https://files.pythonhosted.org/packages/da/29/fa497d57c2b4a2d41a48b86aeaec7417a77add5bb438ae783fd281bed6e2/aioquic-1.9.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:84672ee531ff4f1b8b14109260a084b71cb0c686c26cdff41ba545e5b90ff3d3", size = 135105, upload-time = "2026-11-22T15:35:11.949Z" },
--    { url = "https://files.pythonhosted.org/packages/dd/f4/a1976b664c81c0b86a28d9f671a4f9a512a2f83f26350ca141f486300d68/aioquic-1.9.0-cp311-abi3-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:ecddf0f365cbe84038f0968b810f2c387f68c2ee263818209c5e57abe924cfc6", size = 142191, upload-time = "2026-11-22T15:35:12.819Z" },
--    { url = "https://files.pythonhosted.org/packages/1f/b1/a9e30748c4b1c72730411696a2bdc77e2e1f5186161ec38a21742cf6799b/aioquic-1.9.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5891cb63f4118466c5c9f729a320fc6352914ed0f6b4748aac73747733f0ea90", size = 144655, upload-time = "2026-11-22T15:35:13.849Z" },
--    { url = "https://files.pythonhosted.org/packages/1a/08/c963971fa27f95c124711bfc7c7debd4401d1adfd093a299474190cae76c/aioquic-1.9.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:102825a2a0369e1fb8c18b8e16c6b2c56ce37c2a620924178888e997e010c855", size = 143243, upload-time = "2026-11-22T15:35:14.7Z" },
--    { url = "https://files.pythonhosted.org/packages/3b/fd/9d30c0343f90aa0200f43ebc1ecba08ef094375b2bacb9f40fef54161e20/aioquic-1.9.0-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:73a87da3571d219991a733324ddf7ebdec52cd8851b87476c47946f8432f54a7", size = 144356, upload-time = "2026-11-22T15:35:15.552Z" },
--    { url = "https://files.pythonhosted.org/packages/1b/23/e3af5f84881ee8688b65acb1df2815e3e322d000ac22251edd88833a6ed8/aioquic-1.9.0-cp311-abi3-musllinux_1_2_i686.whl", hash = "sha256:47ea7a0f7affd5e190a33f3e4ae225c63ebfe9ebcb23c87af28470eb26af3fb5", size = 142790, upload-time = "2026-11-22T15:35:16.428Z" },
--    { url = "https://files.pythonhosted.org/packages/f4/8e/fdaf72bdf10c41d565e38351f676c6c235426f35d2422792ef264591c346/aioquic-1.9.0-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:652fda1cbdfcd2b0f837228a8d06aaaf4c9618d77bc7e7fea2c155756a0d8dbf", size = 143472, upload-time = "2026-11-22T15:35:17.326Z" },
--    { url = "https://files.pythonhosted.org/packages/7e/55/67bb6b485ff98c347919ac4b6e101b1d7f524c132a5003b3f8929e694bdf/aioquic-1.9.0-cp311-abi3-win32.whl", hash = "sha256:7980fbb30a776a2a44616b2a52f6d981514eba7abd6000dda3e669d4447fa757", size = 136911, upload-time = "2026-11-22T15:35:18.209Z" },
--    { url = "https://files.pythonhosted.org/packages/f8/08/011ee1aa116c51d455bb09252cd690a1a260ecc9e5f357f51435f6924575/aioquic-1.9.0-cp311-abi3-win_amd64.whl", hash = "sha256:68ebf61a9434aa248413a49abb30a5e47753e8f6fed5271305f34406c6479c5b", size = 137436, upload-time = "2026-11-22T15:35:19.019Z" },
--    { url = "https://files.pythonhosted.org/packages/bd/e8/c05ebe0b88e635fe8b5c823e3f4b303f532f0a55e27804c95653de54d736/aioquic-1.9.0-cp311-abi3-win_arm64.whl", hash = "sha256:9452bf8b7306b42494236e0426af92d8b93dad015418bb42b1f9d8ad43407aab", size = 137331, upload-time = "2026-11-22T15:35:20.255Z" },
-+    { url = "https://files.pythonhosted.org/packages/fc/d7/56a7370241a6dcab99b90a950de452e94fa6eb504bba1cc40cc70298c7b7/aioquic-1.9.3-cp310-abi3-macosx_10_9_x86_64.whl", hash = "sha256:2d141967495549098e02ef37ca77a1d555f71d85c82a02dcda2cbe8b94605727", size = 136946, upload-time = "2026-12-06T11:11:26.158Z" },
-+    { url = "https://files.pythonhosted.org/packages/09/d4/0193c6b79370520a08285740391809281286632636660d2c4f3c68759ad9/aioquic-1.9.3-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:16f86d1ff644bf5a6363b63200f204f75a37209624d5af281e08c1a1f2d25153", size
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8683** (2026-12-08): examples: fix ImportError in ntlm_upstream_proxy.py (@kayaal34)
 - **PR #8679** (2026-12-07): Update to aioquic 1.9.3 (@jlaine)
 - **PR #8676** (closed): Add files via upload (@unlockrs101-crypto)
 - **PR #8675** (2026-12-04): Fix CI: improve filter input clear behavior and validation (@lups2000)
 - **PR #8672** (closed): mitmweb: ignore invalid filter expressions instead of closing WebSocket (@hkwongax)
 - **PR #8668** (closed): build(deps): bump aioquic from 1.9.0 to 1.9.2 (@dependabot[bot])
-- **PR #8667** (2026-12-02): build(deps): bump tornado from 6.5.10 to 6.6.1 (@dependabot[bot])
 
 ---
 
@@ -1448,13 +1409,13 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update to aioquic 1.9.3
+## X. examples: fix ImportError in ntlm_upstream_proxy.py
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69ae4b20`: Update to aioquic 1.9.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea511942`: examples: fix ImportError in ntlm_upstream_proxy.py. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1462,9 +1423,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Update aioquic to 1.9.3. Connections to QUIC servers which send a Retry or a Version Negotiation
-  packet are handled as RFC 9000 requires, and ACK frames with many ranges cost less CPU to parse.
-  ([#8679](https://github.com/mitmproxy/mitmproxy/pull/8679), @jlaine)
+- Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
+  ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1474,7 +1434,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69ae4b20` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea511942` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

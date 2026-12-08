@@ -17089,3 +17089,6 @@ Every entry in this ledger must capture:
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9679605c` | Multi-dimensional audit evidence | 2026-12-08T05:12:08.205Z |
 | `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-08T05:22:34.158Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `1780eabb` | Multi-dimensional audit evidence | 2026-12-08T05:22:45.186Z |
+| `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T05:33:17.039Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `ea511942` | Multi-dimensional audit evidence | 2026-12-08T05:33:29.917Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `efaf7442` | Multi-dimensional audit evidence | 2026-12-08T05:33:32.483Z |
