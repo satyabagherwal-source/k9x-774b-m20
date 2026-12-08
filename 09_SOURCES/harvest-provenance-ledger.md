@@ -17107,3 +17107,5 @@ Every entry in this ledger must capture:
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `8b479ec7` | Multi-dimensional audit evidence | 2026-12-08T06:19:03.432Z |
 | `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-08T06:30:42.379Z |
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `ad195837` | Multi-dimensional audit evidence | 2026-12-08T06:30:59.640Z |
+| `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-08T06:41:15.384Z |
+| `learn-github-zoontek-react-native-bootsplash` | `https://github.com/zoontek/react-native-bootsplash` | `b1edfdf3` | Multi-dimensional audit evidence | 2026-12-08T06:41:22.080Z |

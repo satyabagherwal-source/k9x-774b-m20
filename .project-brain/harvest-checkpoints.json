@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T06:30:59.744Z",
+  "last_updated": "2026-12-08T06:41:22.089Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12846,14 +12846,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zoontek-react-native-bootsplash",
-      "content_hash": "b7584c8aa75dc96991cc74b28de1ce057669631427a1dcc3cdc20a02118e1f8a",
-      "verified_at": "2026-11-25T14:23:51.482Z",
+      "content_hash": "0b3fd0eda08f913406b470dea701df991051dc28df36a67abd0bab71146f5fb6",
+      "verified_at": "2026-12-08T06:41:22.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T14:23:51.482Z"
+      "last_updated": "2026-12-08T06:41:22.089Z"
     },
     "melbahja/seo": {
       "repository": "melbahja/seo",
@@ -15921,14 +15921,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
-      "content_hash": "b277e57b08f2aea1ea72f9d368928c2ff777869452d4b8ee2e3f28c5e31b25b7",
-      "verified_at": "2026-12-03T19:16:39.967Z",
+      "content_hash": "b7f2b459fcf96b7ec771833edc4d24c05b69fa6e5ac19c11a257a401e46d0992",
+      "verified_at": "2026-12-08T06:41:15.393Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:16:39.967Z"
+      "last_updated": "2026-12-08T06:41:15.393Z"
     },
     "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",

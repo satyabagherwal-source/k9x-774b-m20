@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-07TL",
-    "timestamp": "2026-12-05T23:38:44.505Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-DPQT",
-    "timestamp": "2026-12-05T23:49:14.261Z",
-    "repository": "Qwen/Qwen3-VL-8B-Instruct",
-    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-    "contentHash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-DR7U",
     "timestamp": "2026-12-05T23:49:16.170Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7492,6 +7462,36 @@
     "contentHash": "ecb4ecc02bdf3272e9a9f15966c2fdf281df2cfbcf3d81709d5a8ca865e31a5f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZA0I",
+    "timestamp": "2026-12-08T06:41:15.378Z",
+    "repository": "KRAFTON/Raon-1-mini-preview",
+    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
+    "contentHash": "b7f2b459fcf96b7ec771833edc4d24c05b69fa6e5ac19c11a257a401e46d0992",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZF6I",
+    "timestamp": "2026-12-08T06:41:22.074Z",
+    "repository": "zoontek/react-native-bootsplash",
+    "learningId": "learn-github-zoontek-react-native-bootsplash",
+    "contentHash": "0b3fd0eda08f913406b470dea701df991051dc28df36a67abd0bab71146f5fb6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

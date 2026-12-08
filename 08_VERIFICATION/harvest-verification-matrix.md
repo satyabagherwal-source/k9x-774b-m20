@@ -17074,3 +17074,5 @@
 | `CYCLE-20261208-6Q9V` | `2026-12-08T06:19:03.427Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12901` | Yes (`a90ee66a...`) |
 | `CYCLE-20261208-LPL1` | `2026-12-08T06:30:42.373Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`16a12622...`) |
 | `CYCLE-20261208-M2WJ` | `2026-12-08T06:30:59.635Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | Yes (`ecb4ecc0...`) |
+| `CYCLE-20261208-ZA0I` | `2026-12-08T06:41:15.378Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`b7f2b459...`) |
+| `CYCLE-20261208-ZF6I` | `2026-12-08T06:41:22.074Z` | `zoontek/react-native-bootsplash` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12898` | Yes (`0b3fd0ed...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T06:31:09.359Z",
+  "last_updated": "2026-12-08T06:41:29.761Z",
   "total_verified_learnings": 9260,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbf87b784bb82431eb85f007071bb90135eafb238ae84ef3cd51ec9de84e728b",
+      "content_hash": "25759323c31eed69ee7aee25bb49c7e916574cf4d0906d951f4adc6d52c6d1d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T06:31:09.008Z"
+      "persisted_at": "2026-12-08T06:41:29.506Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "108d549a2d7def5eac96bc7c23f6f31698678f450965835444f82a2e1bbf34c2",
+      "content_hash": "53c84bf96edddf508a3bd11e4750dddab0d61e90935974162d9d476fef08b409",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:31:09.359Z"
+      "persisted_at": "2026-12-08T06:41:29.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -233463,9 +233463,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2765a2c609937d981c1a247f35227fb71149c79574b7bf0f04a90eb92f169117",
+      "content_hash": "df0ebda8d2483b723d919580d121c897e6fb0e53915836c3ae14924a5c2706e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:35:50.779Z"
+      "persisted_at": "2026-12-08T06:41:28.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233475,9 +233475,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6745c1144e3bbf5439d2648da494d9cb7415d266913a2814b67fdfb858553eb",
+      "content_hash": "6d911b711e66250799502f41a9373eabaaea45b98b1db525c89a4e9970af29e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:35:51.107Z"
+      "persisted_at": "2026-12-08T06:41:28.576Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -291073,7 +291073,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
       "source_version": "hf-krafton-raon-1-mini-preview",
-      "content_hash": "b277e57b08f2aea1ea72f9d368928c2ff777869452d4b8ee2e3f28c5e31b25b7",
+      "content_hash": "b7f2b459fcf96b7ec771833edc4d24c05b69fa6e5ac19c11a257a401e46d0992",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "promoted_rules": [],
@@ -291082,7 +291082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:16:39.633Z",
+      "verified_at": "2026-12-08T06:41:15.057Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291099,9 +291099,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini-preview Core Invariants",
       "repository": "KRAFTON/Raon-1-mini-preview",
       "source_version": "hf-krafton-raon-1-mini-preview",
-      "content_hash": "5b5beed3137d2914c982f94510dbb1d6897f6578586525266499892d6467017d",
+      "content_hash": "f1e30251ff04612e9bc403f17792c0c823e63f384fb96c67442c6e8d359f7757",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T19:16:40.211Z"
+      "persisted_at": "2026-12-08T06:41:15.672Z"
     },
     "rule-9023": {
       "learning_id": "rule-9023",
@@ -291137,9 +291137,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "c011e9b68be0859dd684a4b2b32c4ffa1bc124b1c0a76e1893baa3150ec9d6c9",
+      "content_hash": "fa65170365753bf7ea56a8f9c80b8b29c984494d18ec69f44d708d6d80eceddb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T19:16:55.447Z"
+      "persisted_at": "2026-12-08T06:41:27.231Z"
     },
     "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
@@ -316083,8 +316083,8 @@
       "slug": "zoontek-react-native-bootsplash",
       "platform": "github",
       "source_url": "https://github.com/zoontek/react-native-bootsplash",
-      "source_version": "8eda4c0b",
-      "content_hash": "b7584c8aa75dc96991cc74b28de1ce057669631427a1dcc3cdc20a02118e1f8a",
+      "source_version": "b1edfdf3",
+      "content_hash": "0b3fd0eda08f913406b470dea701df991051dc28df36a67abd0bab71146f5fb6",
       "dossier_path": "07_PROJECT_LEARNING/zoontek-react-native-bootsplash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zoontek-react-native-bootsplash-learnings.md",
       "promoted_rules": [
@@ -316097,6 +316097,11 @@
           "number": 10535,
           "title": "Bump version number",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12898,
+          "title": "register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -316104,7 +316109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T14:23:51.200Z",
+      "verified_at": "2026-12-08T06:41:21.767Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316146,10 +316151,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-technical-construction-intelligence-zoontek-reac.md",
       "title": "Technical Construction Intelligence: zoontek/react-native-bootsplash Core Invariants",
       "repository": "zoontek/react-native-bootsplash",
-      "source_version": "8eda4c0b",
-      "content_hash": "ac4c32914ea87571ad0a4ab0aa5d23ffdf21a6a4501711401940fa5a271984a0",
+      "source_version": "b1edfdf3",
+      "content_hash": "05708b7c23cfd1eb0c6c3900e7e64166f183730768a9f43566d1f85b8511f82f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T14:23:51.994Z"
+      "persisted_at": "2026-12-08T06:41:22.637Z"
     },
     "rule-9518": {
       "learning_id": "rule-9518",
@@ -370742,13 +370747,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M9V9-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZKQ0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4389501681f72470e58cfeca92dd120f018ce3150187ab7f78ad42b0be5f5094",
+      "content_hash": "56589a2b85fb22614438c325629239e3f56c399e12f6a197b1f0e5d53b3de4c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T06:31:08.668Z"
+      "persisted_at": "2026-12-08T06:41:29.260Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -449769,26 +449774,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12898,
       "title": "register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "source_url": "https://github.com/zoontek/react-native-permissions",
-      "source_version": "16cef1a5",
+      "source_url": "https://github.com/zoontek/react-native-bootsplash",
+      "source_version": "b1edfdf3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T05:57:48.920Z"
+      "verified_at": "2026-12-08T06:41:21.767Z"
     },
     "candidate_directive-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built": {
       "item_id": "candidate_directive-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FFJB-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZFF0-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek/react-native-permissions",
-      "source_version": "16cef1a5",
-      "content_hash": "fd3d4c390f761878a613fd5017336657ce87d9a8f710aa2858d6fac6f185a4af",
+      "repository": "zoontek/react-native-bootsplash",
+      "source_version": "b1edfdf3",
+      "content_hash": "a8614d3bc28525bc58b259f4ec66fe476b7ef9e6b1d3ee8403b9497a31140b85",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:57:49.800Z"
+      "persisted_at": "2026-12-08T06:41:22.381Z"
     },
     "candidate_directive-security-revert-malicious-requests-dependency-supply-chain-compromise": {
       "item_id": "candidate_directive-security-revert-malicious-requests-dependency-supply-chain-compromise",
@@ -449830,13 +449835,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T3J8-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZJTB-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c73489844a8498c60ef4bdbb7cff7f8f2de431b4195117e6b49d7df59833b6a",
+      "content_hash": "7c486e09fd88774be6e84112f8968aadde79168cd00c2510cf2e0c194df9a360",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:08:27.428Z"
+      "persisted_at": "2026-12-08T06:41:28.079Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:30:59.739Z",
-  "total_cycles_completed": 16134,
-  "total_learnings_persisted": 16134,
-  "total_rules_promoted": 13968,
+  "last_updated": "2026-12-08T06:41:22.086Z",
+  "total_cycles_completed": 16136,
+  "total_learnings_persisted": 16136,
+  "total_rules_promoted": 13969,
   "history": [
-    {
-      "timestamp": "2026-12-07T12:27:51.407Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T12:43:21.942Z",
-      "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
-      "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T12:43:31.345Z",
       "repository": "CrossPaste/crosspaste-desktop",
@@ -1403,6 +1389,20 @@
       "repository": "oracle-devrel/oracle-ai-developer-hub",
       "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T06:41:15.390Z",
+      "repository": "KRAFTON/Raon-1-mini-preview",
+      "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T06:41:22.086Z",
+      "repository": "zoontek/react-native-bootsplash",
+      "learningId": "learn-github-zoontek-react-native-bootsplash",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
