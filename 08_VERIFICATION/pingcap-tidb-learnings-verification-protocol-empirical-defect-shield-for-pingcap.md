@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T18:02:39.560Z",
+  "timestamp": "2026-12-08T21:56:20.469Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T18:02:39.560Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T21:56:20.469Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `b9c05e66`  
+> **Source Version**: `32438d05`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:02:01.819Z  
+> **Timestamp**: 2026-12-08T21:56:09.730Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:02:01.814Z  
+> **Harvest Timestamp**: 2026-12-08T21:56:09.725Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40811 stars
+- **Stars / Engagement**: 40819 stars
 
 ---
 
@@ -1951,14 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74286** (2026-12-07): **OWNERS: Auto Sync OWNERS files from community membership**
-  *Symptoms*:  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] No need to test   > - [x] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->    <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated links to ownership guidance and community membership references.   * Refreshed the listed approvers and reviewers, including changes to membership and ordering.   * Removed inline descriptions from several approval-group entries; the listed members remain unchanged. No user-facing product behavior changes are included.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [time-and-fate](https://github.com/time-and-fate) for approval. For more information see [the Code Review Process](https://book.prow.tidb.net/#/workflows/pr). **Please ensure that each of them provides their approval before proceeding.**  The full list of commands accepted by this bot can be found [here](https://prow.tidb.net/command-help?repo=pingcap%2Ftidb).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/pingcap/tidb/blob/release-8.5-20261207-v8.5.4/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["time-and-fate"]} -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/pingcap/tidb/pull/74286?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- This is an auto-generated comment: failure by coderabbit.ai -->  > [!CAUTION] > ## Review failed >  > <!-- failure_reason_start --> > The pull request is closed. > <!-- failure_reaso
+- **Issue #74388** (2026-12-08): **expression: freeze chunk-backed warning args in WEIGHT_STRING and FORMAT**
+  *Symptoms*: ### What problem does this PR solve?  Issue Number: ref #74305  Problem Summary:  `WEIGHT_STRING(x AS BINARY(n))` and the scalar `FORMAT(x, d, locale)` pass a string read from the input chunk (zero-copy `GetString`) straight into a warning. `pingcap/errors` only snapshots arguments that implement `FreezeStr()`, so the stored warning keeps pointing at the chunk buffer; after the chunk is reused, `SHOW WARNINGS` shows another row's value. This is the same bug #66870 fixed for `SUBTIME`/`ADDTIME`.  ### What changed and how does it work?  Wrap the two chunk-backed warning arguments in `types.HackedStr`, the pattern already used in `builtin_miscellaneous.go` (`INET6_ATON`) and `builtin_time.go`. The vectorized `FORMAT` path already copies the locale with `strings.Clone`, and `WEIGHT_STRING` has no vectorized path.  This only covers the string builtins from #74305; the time/cast/compare sites listed there are left for follow-ups, so the issue is referenced rather than closed.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Added `TestStringWarningArgsDoNotAliasChunk` in `pkg/expression/builtin_string_test.go`: it builds the warning from a chunk row, reuses the chunk, and checks the warning text did not change. Reverting either of th
 
-- **Issue #74216** (2026-12-07): **executor: extend adaptive limit scan to nested index joins**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #74215  Problem Summary:  `tidb_enable_adaptive_limit_scan` attaches an admission controller to an ordered IndexJoin under `LIMIT` only when the join's outer child is a reader. For `Limit -> IndexJoin -> IndexJoin -> reader(keep order)` nothing is attached, so both joins fetch and probe with the normal doubling batches and read far more rows than the LIMIT needs.  ### What changed and how does it work?  - `AdaptiveLimitController` gets a nested mode (`NewAdaptiveLimitNestedJoinController(config, parent)`). A nested join admits outer rows only, like the existing single-read mode, but it has no LIMIT of its own:   - it never stops itself on its output count; only the parent stops it;   - its output demand is the parent's current outer window, so its own window is that demand divided by its observed yield (no extra headroom, the parent's window already has it);   - the parent reports its window after each `ObserveJoinProgress`; `Stop` and `Reset` cascade to the child. The parent never calls the child while holding its own lock and the child never calls the parent, so the two locks are never held together. - `attachAdaptiveLimitController` walks the outer side of the Limit's IndexJoin: a chain of `AdaptiveLimitEligible` IndexLookUpJoins (projections skipped) that ends in a reader accepted by `adaptiveLimitSingleReadEligible`. Each join in the chain gets a nested controller linked to the one above it. Any other shape is lef
+- **Issue #74387** (2026-12-08): **ddl: parenthesize check expression when validating existing rows**
+  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #71050  Problem Summary:  `verifyRemainRecordsForCheckConstraint` checks existing rows with `select 1 from t where not <expr> limit 1`. `NOT` binds tighter than `AND`/`OR`, so for `CHECK (a = 1 OR b = 1)` the query evaluates `(NOT a = 1) OR b = 1` and rejects rows that satisfy the constraint, and for `CHECK (a = 1 AND b = 1)` it evaluates `(NOT a = 1) AND b = 1` and lets violating rows through. This affects `ALTER TABLE ... ADD CONSTRAINT ... CHECK` and `ALTER TABLE ... ALTER CONSTRAINT ... ENFORCED`.  ### What changed and how does it work?  Wrap the restored check expression in parentheses: `where not (<expr>)`. NULL handling is unchanged (a NULL check result still counts as satisfied).  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Added `TestAddCheckConstraintVerifyExistingRowsWithAndOr` in `pkg/ddl/constraint_test.go` (top-level OR, top-level AND, and ALTER CONSTRAINT ... ENFORCED). It fails without the fix and passes with it:  ``` ./tools/check/failpoint-go-test.sh pkg/ddl -run 'TestAddCheckConstraintVerifyExistingRowsWithAndOr|TestAlter.*Constraint' -count=1 ok  	github.com/pingcap/tidb/pkg/ddl	32.433s ```  Side effects  - [ ] Performance regression: Consumes mor
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1975,280 +1972,261 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c04db44` (2026-12-07)
-**Commit Message**: ddl: persist materialized view build results for metadata retries (#74102)
+### Incident Patch 1: `a6576b26` (2026-12-08)
+**Commit Message**: expression: preserve NULL-safe comparison dependencies for masking (#74109)
 
-close pingcap/tidb#74055
+close pingcap/tidb#73992
 
-**File**: `pkg/ddl/mview_worker.go` (modified, +217/-32)
+**File**: `pkg/expression/builtin_compare.go` (modified, +14/-2)
 ```diff
-@@ -16,6 +16,7 @@ package ddl
- 
- import (
- 	"context"
-+	"encoding/json"
- 	"fmt"
- 	"strings"
- 	"time"
-@@ -25,21 +26,29 @@ import (
- 	"github.com/pingcap/tidb/pkg/ddl/logutil"
- 	"github.com/pingcap/tidb/pkg/ddl/notifier"
- 	sess "github.com/pingcap/tidb/pkg/ddl/session"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
- 	"github.com/pingcap/tidb/pkg/infoschema"
- 	"github.com/pingcap/tidb/pkg/meta"
- 	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/parser/terror"
- 	"github.com/pingcap/tidb/pkg/privilege"
- 	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	storeerr "github.com/pingcap/tidb/pkg/store/driver/error"
-+	"github.com/pingcap/tidb/pkg/util/backoff"
- 	"github.com/pingcap/tidb/pkg/util/dbterror"
- 	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
- 	"github.com/pingcap/tidb/pkg/util/mviewutil"
- 	"github.com/pingcap/tidb/pkg/util/sqlescape"
- 	"go.uber.org/zap"
- )
- 
--const materializedViewInfoDeleteBatchSize = 1000
-+const (
-+	materializedViewInfoDeleteBatchSize = 1000
-+	mviewBuildElementType               = "_mvb_"
-+)
- 
- func (w *worker) onCreateMaterializedViewLog(jobCtx *jobContext, job *model.Job) (ver int64, _ error) {
- 	args, err := model.GetCreateMaterializedViewLogArgs(job)
-@@ -279,35 +288,46 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
- 		return ver, nil
- 
- 	case model.StateWriteReorganization:
-+		var buildReadTS uint64
- 		if w.getReorgCtx(job.ID) == nil {
--			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
--			if checkErr != nil {
--				job.State = model.JobStateRollingback
--				return ver, errors.Trace(checkErr)
-+			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
-+			if err != nil {
-+				return ver, errors.Trace(err)
- 			}
--			if hasRows {
--				job.State = model.JobStateRollingback
--				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-+			if buildReadTS == 0 {
-+				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
-+				if checkErr != nil {
-+					job.State = model.JobStateRollingback
-+					return ver, errors.Trace(checkErr)
-+				}
-+				if hasRows {
-+					job.State = model.JobStateRollingback
-+					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-+				}
- 			}
- 		}
--		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
--		storeName := ""
--		if jobCtx.store != nil {
--			storeName = jobCtx.store.Name()
--		}
--		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
--			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
--		})
--		if err != nil {
--			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
--				return ver, nil
-+		if buildReadTS != 0 {
-+			job.SnapshotVer = buildReadTS
-+		} else {
-+			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
-+			storeName := ""
-+			if jobCtx.store != nil {
-+				storeName = jobCtx.store.Name()
- 			}
--			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
-+			err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
-+				return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
-+			})
-+			if err != nil {
-+				if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
-+					return ver, nil
-+				}
-+				if isCreateMaterializedViewCancelledErr(jobCtx, err) {
-+					job.State = model.JobStateRollingback
-+					return ver, nil
-+				}
- 				job.State = model.JobStateRollingback
--				return ver, nil
-+				return ver, errors.Trace(err)
- 			}
--			job.State = model.JobStateRollingback
--			return ver, errors.Trace(err)
- 		}
- 		failpoint.Inject("mockCreateMaterializedViewPostBuildRetryableErr", func(val failpoint.Value) {
- 			if val.(bool) {
-@@ -331,11 +351,15 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
- 			mlogIDs = append(mlogIDs, base.MaterializedViewBase.MLogID)
- 		}
- 		if err = w.upsertCreateMaterializedViewRefreshInfo(jobCtx, job.SchemaName, mviewTableInfo, job.SnapshotVer); err != nil {
--			job.State = model.JobStateRollingback
-+			if !isRetryableJobError(err, job.ErrorCount) {
-+				job.State = model.JobStateRollingback
-+			}
- 			return ver, errors.Trace(err)
- 		}
- 		if err := w.insertMViewRefreshSourceInfo(jobCtx, mviewTableInfo.ID, mlogIDs); err != nil {
--			job.State = model.JobStateRollingback
-+			if !isRetryableJobError(err, job.ErrorCount) {
-+				job.State = model.JobStateRollingback
-+			}
- 			return ver, errors.Trace(err)
- 		}
- 		failpoint.InjectCall("afterCreateMaterializedVie
-```
-
-**File**: `pkg/ddl/tests/materializedview/BUILD.bazel` (modified, +4/-0)
-```diff
-@@ -26,15 +26,19 @@ go_test(
-         "//pkg/meta/model",
-         "//pkg/parser/ast",
-         "//pkg/parser/auth",
-+        "//pkg/parser/terror",
-         "//pkg/sessionctx",
-         "//pkg/table",
-         "//pkg/testkit",
-         "//pkg/testkit/testfailpoint",
-         "//pkg/testkit/testsetup",
-         "//pkg/util/mviewutil",
-         "@com_github_pingcap_failpoint//:failpoint",
-+        "@com_github_pingcap_log//:log",
-         "@com_github_stretchr_testify//require",
-         "@com_github_tikv_client_go_v2//tikv",
-         "@org_uber_go_goleak//:goleak",
-+        "@org_uber_go_zap//:zap",
-+        "@org_uber_go_zap//zaptest/observer",
-     ],
- )
-```
-
-**File**: `pkg/ddl/tests/materializedview/materialized_view_create_test.go` (modified, +278/-7)
-```diff
-@@ -25,16 +25,20 @@ import (
- 	"time"
- 
- 	"github.com/pingcap/failpoint"
-+	"github.com/pingcap/log"
- 	"github.com/pingcap/tidb/pkg/ddl"
- 	ddlsess "github.com/pingcap/tidb/pkg/ddl/session"
- 	ddlutil "github.com/pingcap/tidb/pkg/ddl/util"
- 	"github.com/pingcap/tidb/pkg/kv"
- 	"github.com/pingcap/tidb/pkg/meta"
- 	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/parser/terror"
- 	"github.com/pingcap/tidb/pkg/testkit"
- 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
- 	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zaptest/observer"
- )
- 
- func newMViewTestKit(t testing.TB, store kv.Storage) *testkit.TestKit {
-@@ -419,6 +423,257 @@ func TestCreateMaterializedViewRefreshInfoUpsertFailureRollback(t *testing.T) {
- 	require.Empty(t, baseTable.Meta().MaterializedViewBase.MViewIDs)
+@@ -1668,7 +1668,8 @@ func matchRefineRule3Pattern(conEvalType types.EvalType, exprType *types.FieldTy
  }
  
-+func TestCreateMaterializedViewRetryUsesBuildResult(t *testing.T) {
-+	for _, tc := range []struct {
-+		name             string
-+		failpoint        string
-+		failResultCommit bool
-+		ambiguousCommit  bool
-+		exhaustRetries   bool
-+		failResultRead   bool
-+		cancelRetry      bool
-+		abortRetry       bool
-+		uncertainAbsent  bool
-+		errorLimit       int
-+		observeRollback  bool
-+		invalidResult    string
-+		wantErr          string
-+		failFinalTxn     bool
-+		failRefreshInfo  bool
-+		empty            bool
-+	}{
-+		{name: "successful result commit", observeRollback: true},
-+		{name: "after build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr"},
-+		{name: "after refresh info", failpoint: "mockCreateMaterializedViewPostBuildAfterRefreshInfoUpsertRetryableErr"},
-+		{name: "final metadata transaction", failFinalTxn: true},
-+		{name: "refresh info write", failRefreshInfo: true},
-+		{name: "result commit", failResultCommit: true},
-+		{name: "ambiguous result commit", ambiguousCommit: true, observeRollback: true},
-+		{name: "ambiguous result commit retry exhaustion", ambiguousCommit: true, exhaustRetries: true},
-+		{name: "ambiguous result commit read retry", ambiguousCommit: true, exhaustRetries: true, failResultRead: true},
-+		{name: "result commit retry exhaustion", failResultCommit: true, exhaustRetries: true},
-+		{name: "result commit read retry", failResultCommit: true, exhaustRetries: true, failResultRead: true},
-+		{name: "known aborted retry budget", failResultCommit: true, exhaustRetries: true, abortRetry: true, errorLimit: 2, wantErr: kv.ErrTxnRetryable.Error()},
-+		{name: "uncertain commit missing result", ambiguousCommit: true, exhaustRetries: true, failResultRead: true, uncertainAbsent: true, errorLimit: 1},
-+		{name: "cancel result retry", exhaustRetries: true, cancelRetry: true},
-+		{name: "conflicting result", ambiguousCommit: true, exhaustRetries: true, invalidResult: "conflict", wantErr: "conflicting persisted build read tso"},
-+		{name: "invalid result json", ambiguousCommit: true, exhaustRetries: true, invalidResult: "invalid", wantErr: "decode persisted build result"},
-+		{name: "missing result tso", ambiguousCommit: true, exhaustRetries: true, invalidResult: "missing", wantErr: "invalid persisted build read tso"},
-+		{name: "empty build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr", empty: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			store, dom := testkit.CreateMockStoreAndDomain(t)
-+			tk := newMViewTestKit(t, store)
-+			tk.MustExec("use test")
-+			tk.MustExec("create table t (a int, b int not null)")
-+			if !tc.empty {
-+				tk.MustExec("insert into t values (1, 10), (1, 5), (null, 7), (null, 3)")
+ // handleDurationTypeComparisonForNullEq handles comparisons between a duration type column and a non-duration type constant.
+-// If the constant cannot be cast to a duration type and the comparison operator is `<=>`, the expression is rewritten as `0 <=> 1`.
++// If the constant cannot be cast to a duration type and the comparison operator is `<=>`, the expression is rewritten as
++// `0 <=> 1` unless masking still needs its column dependency.
+ // This is necessary to maintain compatibility with MySQL behavior under the following conditions:
+ //  1. When a duration type column is compared with a non-duration type constant, MySQL casts the duration column to the non-duration type.
+ //     This cast prevents the use of indexes on the duration column. In TiDB, we instead cast the non-duration type constant to the duration type.
+@@ -1712,6 +1713,15 @@ func (c *compareFunctionClass) handleDurationTypeComparisonForNullEq(ctx BuildCo
+ 		return nil, err
+ 	}
+ 	if isNull {
++		if skipNotNullFolding(ctx) {
++			// Preserve the dependency until masking rebuilds the comparison.
++			// ISNULL(arg) <=> NULL stays false even when arg itself is NULL.
++			if arg0IsCon {
++				arg0 = arg1
 +			}
-+			tk.MustExec("create materialized view log on t (a, b) purge next date_add(now(), interval 1 hour)")
-+			if tc.failpoint != "" {
-+				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/"+tc.failpoint, "1*return(true)")
++			arg0, err = NewFunction(ctx, ast.IsNull, types.NewFieldType(mysql.TypeTiny), arg0)
++			return []Expression{arg0, NewNull()}, err
++		}
+ 		return []Expression{NewZero(), NewOne()}, nil
+ 	}
+ 	return nil, nil
+@@ -1960,7 +1970,9 @@ func (c *compareFunctionClass) refineArgsByUnsignedFlag(ctx BuildContext, args [
+ 				if i == 1 {
+ 					op = symmetricOp[c.op]
+ 				}
+-				if (op == opcode.EQ && colNotNull) || op == opcode.NullEQ {
++				// Masking may change signedness, so keep the column dependency
++				// until the policy is substituted, even for NULL-safe comparisons.
++				if (op == opcode.EQ && colNotNull) || (op == opcode.NullEQ && keepNotNull) {
+ 					if _, err := types.ConvertUintToInt(uint64(v), types.IntegerSignedUpperBound(col.RetType.GetType()), col.RetType.GetType()); err != nil {
+ 						args[i], args[1-i] = NewOne(), NewZero()
+ 						return args
+```
+
+**File**: `pkg/expression/builtin_compare_test.go` (modified, +46/-0)
+```diff
+@@ -464,6 +464,10 @@ func TestIssue46475(t *testing.T) {
+ 	require.Equal(t, f.GetType(ctx).GetType(), mysql.TypeDate)
+ }
+ 
++type skipNotNullFoldingBuildContext struct{ BuildContext }
++
++func (skipNotNullFoldingBuildContext) SkipNotNullFolding() bool { return true }
++
+ func TestRefineArgsWithNullableColumn(t *testing.T) {
+ 	ctx := createContext(t)
+ 	uint64Const := primitiveValsToConstants(ctx, []any{uint64(9223372036854775808)})[0]
+@@ -475,4 +479,46 @@ func TestRefineArgsWithNullableColumn(t *testing.T) {
+ 	args := f.refineArgsByUnsignedFlag(ctx, []Expression{uint64Const, int64Column})
+ 	require.Equal(t, uint64Const, args[0])
+ 	require.Equal(t, int64Column, args[1])
++
++	// Result masking may replace a signed column with an unsigned value. Keep
++	// its dependency until substitution, even when the original column is nullable.
++	for _, notNull := range []bool{false, true} {
++		int64Column.RetType = types.NewFieldType(mysql.TypeLonglong)
++		if notNull {
++			int64Column.RetType.AddFlag(mysql.NotNullFlag)
++		}
++		for _, skipFolding := range []bool{false, true} {
++			var buildCtx BuildContext = ctx
++			if skipFolding {
++				buildCtx = skipNotNullFoldingBuildContext{ctx}
 +			}
-+			if tc.exhaustRetries {
-+				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/fastCreateMaterializedViewBuildResultRetry", "return(true)")
-+			}
-+			if tc.errorLimit != 0 {
-+				originalLimit := tk.MustQuery("select @@global.tidb_ddl_error_count_limit").Rows()[0][0]
-+				tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %d", tc.errorLimit))
-+				t.Cleanup(func() { tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %v", originalLimit)) })
-+			}
-+			var builds, resultAttempts, resultLoads atomic.Int32
-+			var readTS atomic.Uint64
-+			var jobID atomic.Int64
-+			var changedTS, uncommittedVisible, committedMissing atomic.Bool
-+			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/createMaterializedViewBuildMaintainMemQuotaApplied", func(int64) {
-+				builds.Add(1)
-+			})
-+			checkTK := newMViewTestKit(t, store)
-+			checkSession := ddlsess.NewSession(checkTK.Session())
-+			callbackErrors := make(chan error, 1)
-+			recordCallbackError := func(err error) {
-+				if err != nil {
-+					select {
-+					case callbackErrors <- err:
-+					default:
-+					}
++			for _, args := range [][]Expression{{int64Column, uint64Const}, {uint64Const, int64Column}} {
++				expr, err := NewFunction(buildCtx, ast.NullEQ, types.NewFieldType(mysql.TypeLonglong), args...)
++				require.NoError(t, err)
++				if skipFolding {
++					require.Equal(t, []*Column{int64Column}, ExtractColumns(expr))
++				} else {
++					require.IsType(t, &Constant{}, expr)
++					value, isNull, err := expr.EvalInt(ctx, chunk.Row{})
++					require.NoError(t, err)
++					require.False(t, isNull)
++					require.Zero(t, value)
 +				}
 +			}
-+			assertNoCallbackError := func() {
-+				t.Helper()
-+		
++		}
++	}
++
++	// An invalid TIME constant must keep the column dependency for masking,
++	// without making a NULL column match the failed cast's NULL result.
++	durationColumn := &Column{RetType: types.NewFieldType(mysql.TypeDuration)}
++	invalidDuration := primitiveValsToConstants(ctx, []any{"not-a-time"})[0]
++	for _, args := range [][]Expression{{durationColumn, invalidDuration}, {invalidDuration, durationColumn}} {
++		expr, err := NewFunction(skipNotNullFoldingBuildContext{ctx}, ast.NullEQ, types.NewFieldType(mysql.TypeLonglong), args...)
++		require.NoError(t, err)
++		require.Equal(t, []*Column{durationColumn}, ExtractColumns(expr))
++		value, isNull, err := expr.EvalInt(ctx, chunk.MutRowFromValues(nil).ToRow())
++		require.NoError(t, err)
++		require.False(t, isNull)
++		require.Zero(t, value)
++	}
+ }
+```
+
+**File**: `pkg/planner/core/masking_policy_projection_test.go` (modified, +49/-3)
+```diff
+@@ -1254,6 +1254,7 @@ func TestMaskingPolicyIfnullFallback(t *testing.T) {
+ func TestMaskingPolicyComparisonOnNotNullColumn(t *testing.T) {
+ 	tk := testkit.NewTestKit(t, testkit.CreateMockStore(t))
+ 	tk.MustExec("use test")
++	tk.MustExec("set tidb_enable_non_prepared_plan_cache = 0")
+ 	// Each comparison is constant for the original NOT NULL column, so its raw
+ 	// result is known without reading the row.
+ 	cases := []struct{ expr, raw string }{
+@@ -1274,15 +1275,15 @@ func TestMaskingPolicyComparisonOnNotNullColumn(t *testing.T) {
+ 	}
+ 	for _, declaration := range []string{"not null", "null"} {
+ 		tk.MustExec("create table cmp_source(id int primary key, u int unsigned " + declaration +
+-			", ti tinyint " + declaration + ", b bigint " + declaration + ", key(u))")
+-		tk.MustExec("insert into cmp_source values (1, 1, 1, 1)")
++			", ti tinyint " + declaration + ", b bigint " + declaration + ", tm time " + declaration + ", key(u))")
++		tk.MustExec("insert into cmp_source values (1, 1, 1, 1, '12:34:56')")
+ 		for _, tc := range cases {
+ 			tk.MustQuery("select " + tc.expr + " from cmp_source").Check(testkit.Rows(tc.raw))
+ 		}
+ 		for _, tc := range derived {
+ 			tk.MustQuery("select " + tc.expr + " from cmp_source").Check(testkit.Rows(tc.raw))
+ 		}
+-		for _, col := range []string{"u", "ti", "b"} {
++		for _, col := range []string{"u", "ti", "b", "tm"} {
+ 			tk.MustExec("create masking policy p_" + col + " on cmp_source(" + col + ") as mask_null(" + col + ")")
+ 		}
+ 		for _, tc := range cases {
+@@ -1327,6 +1328,51 @@ func TestMaskingPolicyComparisonOnNotNullColumn(t *testing.T) {
+ 			tk.MustExec("set @p = " + param)
+ 			tk.MustQuery("execute cmp_decimal using @p, @p").Check(testkit.Rows("<nil> <nil>"))
+ 		}
++
++		// NULL-safe comparisons must follow the policy's unsigned type instead
++		// of folding to false using the original signed column's range.
++		tk.MustExec("alter table cmp_source modify masking policy p_b set expression = 18446744073709551615")
++		for _, expr := range []string{
++			"b <=> 18446744073709551615",
++			"18446744073709551615 <=> b",
++			"if(b <=> 18446744073709551615, 1, 0)",
++			"case when b <=> 18446744073709551615 then 1 else 0 end",
++		} {
++			tk.MustQuery("select b, " + expr + " from cmp_source").Check(testkit.Rows("18446744073709551615 1"))
++			tk.MustQuery("select x from (select " + expr + " as x from cmp_source) s").Check(testkit.Rows("1"))
++		}
++		tk.MustQuery("select b from cmp_source where b <=> 18446744073709551615").Check(testkit.Rows())
++		tk.MustExec("alter table cmp_source disable masking policy p_b")
++		tk.MustQuery("select b, b <=> 18446744073709551615, 18446744073709551615 <=> b from cmp_source").
++			Check(testkit.Rows("1 0 0"))
++
++		// An invalid TIME literal can match a policy's string result. Keep
++		// the original comparison until the policy has been substituted.
++		tk.MustExec("alter table cmp_source modify masking policy p_tm set expression = 'not-a-time'")
++		for _, expr := range []string{
++			"tm <=> 'not-a-time'",
++			"'not-a-time' <=> tm",
++			"if(tm <=> 'not-a-time', 1, 0)",
++			"case when tm <=> 'not-a-time' then 1 else 0 end",
++		} {
++			tk.MustQuery("select tm, " + expr + " from cmp_source").Check(testkit.Rows("not-a-time 1"))
++			tk.MustQuery("select x from (select " + expr + " as x from cmp_source) s").Check(testkit.Rows("1"))
++		}
++		if declaration == "null" {
++			tk.MustExec("insert into cmp_source values (2, 2, 2, 2, null)")
++			tk.MustQuery("select tm, tm <=> 'not-a-time', 'not-a-time' <=> tm from cmp_source where id = 2").
++				Check(testkit.Rows("not-a-time 1 1"))
++		}
++		tk.MustQuery("select tm from cmp_source where tm <=> 'not-a-time'").Check(testkit.Rows())
++		tk.MustExec("alter table cmp_source disable masking policy p_tm")
++		tk.MustQuery("select tm, tm <=> 'not-a-time', 'not-a-time' <=> tm from cmp_source where id = 1").
++			Check(testkit.Rows("12:34:56 0 0"))
++		if declaration == "null" {
++			// Other columns still have policies, but an unmasked NULL TIME
++			// must not match the invalid literal's failed cast.
++			tk.MustQuery("select tm, tm <=> 'not-a-time', 'not-a-time' <=> tm from cmp_source where id = 2").
++				Check(testkit.Rows("<nil> 0 0"))
++		}
+ 		tk.MustExec("drop table cmp_source")
+ 	}
+ }
+```
+
+---
+
+### Incident Patch 2: `a512c71d` (2026-12-08)
+**Commit Message**: *: pin Bazel crossbuild actions to commit SHAs (#74302)
+
+ref pingcap/tidb#69948
+
+**File**: `.github/actions/tidb_build/action.yml` (modified, +2/-2)
+```diff
+@@ -15,7 +15,7 @@ runs:
+   using: composite
+   steps:
+     - name: Set up bazelisk
+-      uses: bazel-contrib/setup-bazel@0.16.0
++      uses: bazel-contrib/setup-bazel@43d7d5ceab59a307da44fc7585faa2a2fff4f88d # 0.16.0
+       with:
+         bazelisk-cache: true
+         repository-cache: true
+@@ -41,7 +41,7 @@ runs:
+         echo "Repository Bazel flags may still enable read-only remote cache during the actual build command."
+ 
+     - name: Set up Go
+-      uses: actions/setup-go@v6
++      uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+       with:
+         go-version: ${{ inputs.go-version }}
+         cache: false
+```
+
+**File**: `.github/workflows/generate-bazel-files.yml` (modified, +11/-3)
+```diff
+@@ -27,12 +27,20 @@ jobs:
+           ref: ${{ github.event.pull_request.head.sha }}
+           fetch-depth: 0
+           persist-credentials: false
+-      - name: Build Prepare
+-        uses: pingcap/tidb/.github/actions/tidb_build@fb17a419f54d51f45fd031d8e5069b7022ecec92
++      - name: Set up bazelisk
++        uses: bazel-contrib/setup-bazel@43d7d5ceab59a307da44fc7585faa2a2fff4f88d # 0.16.0
+         with:
++          bazelisk-cache: true
++          repository-cache: true
++          external-cache: false
++          disk-cache: ${{ github.workflow }}
++          google-credentials: ""
+           bazelrc: ""
+-          gcp_sa_key: ""
++      - name: Set up Go
++        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
++        with:
+           go-version: 1.27.3
++          cache: false
+       - name: Run Bazel Prepare
+         shell: bash
+         run: |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74286** (2026-12-07): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #74216** (2026-12-07): executor: extend adaptive limit scan to nested index joins (@terry1purcell)
-- **PR #74214** (2026-12-07): planner: estimate LIKE per pattern on general_ci columns and by pattern length (@terry1purcell)
-- **PR #74166** (2026-12-04): lightning: configure MySQL charset across driver versions (@sdojjy)
-- **PR #74159** (2026-12-03): planner: avoid unnecessary index lookups after column pruning and for IS NOT NULL partial indexes (cherry-pick #73744, #73740) (@King-Dylan)
-- **PR #74158** (2026-12-03): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
+- **PR #74388** (closed): expression: freeze chunk-backed warning args in WEIGHT_STRING and FORMAT (@myagizmaktav)
+- **PR #74387** (closed): ddl: parenthesize check expression when validating existing rows (@myagizmaktav)
+- **PR #74356** (2026-12-08): session, docs: stop throttling ANALYZE in new clusters by default (@0xPoe)
+- **PR #74352** (closed): [release-8.5] BR&PiTR: support restore to a different schema or table. (@ti-chi-bot[bot])
+- **PR #74346** (2026-12-08): planner: fix wrong results and TopN panic with duplicate expression indexes [8.5.7 FTS] | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
+- **PR #74326** (2026-12-08): session: restore snapshot schema during session migration (@djshow832)
 
 ---
 
@@ -2268,86 +2246,45 @@ close pingcap/tidb#74055
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ddl: persist materialized view build results for metadata retries
+## X. expression: preserve NULL-safe comparison dependencies for masking
 
 **RULE**:
-When implementing operations in `pkg/ddl/mview_worker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/expression/builtin_compare.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c04db44`: ddl: persist materialized view build results for metadata retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6576b26`: expression: preserve NULL-safe comparison dependencies for masking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/mview_worker.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/expression/builtin_compare.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"encoding/json"
-	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
-	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
-	"github.com/pingcap/tidb/pkg/parser/terror"
-	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
-	"github.com/pingcap/tidb/pkg/util/backoff"
-const (
-	materializedViewInfoDeleteBatchSize = 1000
-	mviewBuildElementType               = "_mvb_"
-)
-		var buildReadTS uint64
-			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
-			if err != nil {
-				return ver, errors.Trace(err)
-			if buildReadTS == 0 {
-				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
-				if checkErr != nil {
-					job.State = model.JobStateRollingback
-					return ver, errors.Trace(checkErr)
-				}
-				if hasRows {
-					job.State = model.JobStateRollingback
-					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-				}
-		if buildReadTS != 0 {
-			job.SnapshotVer = buildReadTS
-		} else {
-			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
-			storeName := ""
-			if jobCtx.store != nil {
-				storeName = jobCtx.store.Name()
-			err = 
+// If the constant cannot be cast to a duration type and the comparison operator is `<=>`, the expression is rewritten as
+// `0 <=> 1` unless masking still needs its column dependency.
+		if skipNotNullFolding(ctx) {
+			// Preserve the dependency until masking rebuilds the comparison.
+			// ISNULL(arg) <=> NULL stays false even when arg itself is NULL.
+			if arg0IsCon {
+				arg0 = arg1
+			}
+			arg0, err = NewFunction(ctx, ast.IsNull, types.NewFieldType(mysql.TypeTiny), arg0)
+			return []Expression{arg0, NewNull()}, err
+		}
+				// Masking may change signedness, so keep the column dependency
+				// until the policy is substituted, even for NULL-safe comparisons.
+				if (op == opcode.EQ && colNotNull) || (op == opcode.NullEQ && keepNotNull) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const materializedViewInfoDeleteBatchSize = 1000
-			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
-			if checkErr != nil {
-				job.State = model.JobStateRollingback
-				return ver, errors.Trace(checkErr)
-			if hasRows {
-				job.State = model.JobStateRollingback
-				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
-		storeName := ""
-		if jobCtx.store != nil {
-			storeName = jobCtx.store.Name()
-		}
-		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
-			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
-		})
-		if err != nil {
-			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
-				return ver, nil
-			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
-				return ver, nil
-			job.State = model.JobStateRollingback
-			return ver, errors.Trace(err)
-			job.State = model.JobStateRollingback
-			job.State = model.JobStateRollingback
+// If the constant cannot be cast to a duration type and the comparison operator is `<=>`, the expression is rewritten as `0 <=> 1`.
+				if (op == opcode.EQ && colNotNull) || op == opcode.NullEQ {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c04db44` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6576b26` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

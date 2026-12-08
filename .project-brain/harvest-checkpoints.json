@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T21:46:38.939Z",
+  "last_updated": "2026-12-08T21:56:15.700Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6156,14 +6156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "71b5c1ec4877843faa60c403903d9185c6bf3c3956f8ff93b8965ba8939dc9ca",
-      "verified_at": "2026-12-04T13:21:45.098Z",
+      "content_hash": "38cdffc6d54aaac96e9d94e07af9e8391c6d2d858e004b6612deed87ebd27ab9",
+      "verified_at": "2026-12-08T21:56:15.699Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T13:21:45.098Z"
+      "last_updated": "2026-12-08T21:56:15.699Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "07156462e95d08869c142c2ed6b22ba2fd1de0deef263fa3e47c68d1cf208334",
-      "verified_at": "2026-12-07T18:02:03.277Z",
+      "content_hash": "f5a88d02782bddb0ff8dc24e60fa3391bb4dd16dd1fccf7b83f73df8dc86b5da",
+      "verified_at": "2026-12-08T21:56:10.959Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T18:02:03.277Z"
+      "last_updated": "2026-12-08T21:56:10.959Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -18231,14 +18231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-      "content_hash": "30748092284965201cbdcef796779c4d113b2291afc28bdd9b5cc3983ba8b501",
-      "verified_at": "2026-12-04T05:15:43.955Z",
+      "content_hash": "f3af15a2b8aa7ca926ebaa92bfe87fea530625f520325364004780ceb90c510b",
+      "verified_at": "2026-12-08T21:55:58.099Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:15:43.955Z"
+      "last_updated": "2026-12-08T21:55:58.099Z"
     },
     "PrunaAI/P-H3-Image": {
       "repository": "PrunaAI/P-H3-Image",

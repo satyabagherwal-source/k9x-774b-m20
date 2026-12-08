@@ -17292,3 +17292,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-08T21:46:23.871Z |
 | `learn-github-emberstack-kubernetes-reflector` | `https://github.com/emberstack/kubernetes-reflector` | `0bc04b2f` | Multi-dimensional audit evidence | 2026-12-08T21:46:33.025Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `6193ac34` | Multi-dimensional audit evidence | 2026-12-08T21:46:38.931Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-08T21:55:58.092Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `32438d05` | Multi-dimensional audit evidence | 2026-12-08T21:56:10.952Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `0dd679c9` | Multi-dimensional audit evidence | 2026-12-08T21:56:15.691Z |

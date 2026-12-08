@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T21:46:45.263Z",
+  "last_updated": "2026-12-08T21:56:22.451Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -413,7 +413,7 @@
       "staged_for_review": 1
     },
     "pingcap-tidb-learnings.md": {
-      "processed_at": "2026-12-07T18:02:38.549Z",
+      "processed_at": "2026-12-08T21:56:20.051Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -528,9 +528,9 @@
       "staged_for_review": 1
     },
     "trailbaseio-trailbase-learnings.md": {
-      "processed_at": "2026-12-04T13:22:25.565Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-08T21:56:21.344Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "scrapy-scrapy-learnings.md": {
       "processed_at": "2026-12-07T04:53:58.882Z",
@@ -893,7 +893,7 @@
       "staged_for_review": 1
     },
     "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md": {
-      "processed_at": "2026-12-04T05:15:55.812Z",
+      "processed_at": "2026-12-08T21:56:19.372Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9021,
+  "total_dossiers_evaluated": 9024,
   "total_canonical_promoted": 825,
-  "total_staged_for_review": 6780
+  "total_staged_for_review": 6783
 }

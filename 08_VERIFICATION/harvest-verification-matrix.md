@@ -17259,3 +17259,6 @@
 | `CYCLE-20261208-BAPN` | `2026-12-08T21:46:23.867Z` | `baidu/ERNIE-5.5-Flash-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | Yes (`7dfd8556...`) |
 | `CYCLE-20261208-BHRX` | `2026-12-08T21:46:33.021Z` | `emberstack/kubernetes-reflector` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12987` | Yes (`d285d50c...`) |
 | `CYCLE-20261208-BMBZ` | `2026-12-08T21:46:38.927Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12988` | Yes (`4333fb27...`) |
+| `CYCLE-20261208-NLS9` | `2026-12-08T21:55:58.089Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`f3af15a2...`) |
+| `CYCLE-20261208-NVP8` | `2026-12-08T21:56:10.940Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12989` | Yes (`f5a88d02...`) |
+| `CYCLE-20261208-NZD3` | `2026-12-08T21:56:15.687Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12990` | Yes (`38cdffc6...`) |

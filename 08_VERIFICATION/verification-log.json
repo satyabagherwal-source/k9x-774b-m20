@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-NX88",
-    "timestamp": "2026-12-06T15:48:57.464Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-O80G",
-    "timestamp": "2026-12-06T15:49:11.440Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-H8L4",
-    "timestamp": "2026-12-06T16:39:44.824Z",
-    "repository": "seo-skills/seo-audit-skill",
-    "learningId": "learn-github-seo-skills-seo-audit-skill",
-    "contentHash": "bc1c898d71da9f4ed8d747f9f9750660ecf5f02d300f04d6cae5b2269d49dbdf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-HG0Q",
     "timestamp": "2026-12-06T16:39:54.458Z",
     "repository": "slatedb/slatedb",
@@ -7490,6 +7445,51 @@
     "repository": "HelixDB/helix-db",
     "learningId": "learn-github-helixdb-helix-db",
     "contentHash": "4333fb27139915356c622f0b0a90b7bf1c424ac6544a6a2eddc72920237660ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-NLS9",
+    "timestamp": "2026-12-08T21:55:58.089Z",
+    "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
+    "contentHash": "f3af15a2b8aa7ca926ebaa92bfe87fea530625f520325364004780ceb90c510b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-NVP8",
+    "timestamp": "2026-12-08T21:56:10.940Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "f5a88d02782bddb0ff8dc24e60fa3391bb4dd16dd1fccf7b83f73df8dc86b5da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-NZD3",
+    "timestamp": "2026-12-08T21:56:15.687Z",
+    "repository": "trailbaseio/trailbase",
+    "learningId": "learn-github-trailbaseio-trailbase",
+    "contentHash": "38cdffc6d54aaac96e9d94e07af9e8391c6d2d858e004b6612deed87ebd27ab9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

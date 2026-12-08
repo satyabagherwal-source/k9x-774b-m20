@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T21:46:44.828Z",
+  "last_updated": "2026-12-08T21:56:22.017Z",
   "total_records": 3650,
   "domains": {
     "A": {
@@ -13698,8 +13698,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "5c5ffc8355669a5c7f0cc3c6f7f27dd03ab2dde0c5ae2d27df942a45b012d572",
-      "created_at": "2026-12-04T22:12:51.713Z"
+      "content_hash": "304c5c2c711010b7d9c462c570291afcc83b0df75b9d08c7e219c7c8939289aa",
+      "created_at": "2026-12-08T21:56:11.515Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -13767,8 +13767,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "1a8af983f0205fe4c219ae2702b6a03e096a760b0c990a927d112f4c170cae30",
-      "created_at": "2026-12-04T22:13:04.167Z"
+      "content_hash": "26aa3e9a817be56db3f60b89412799dd3de34b842805f11de7ec636bc1e6375b",
+      "created_at": "2026-12-08T21:56:20.876Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -26571,8 +26571,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-      "content_hash": "7f72f33429791cf9ade489c712000c3fd711a52cd0181d426d38140b6a5e7db9",
-      "created_at": "2026-12-04T05:15:44.236Z"
+      "content_hash": "e047f9e74a0c99dc7b21cd69888ca04dbe3216f50654d86f97ef10806411703e",
+      "created_at": "2026-12-08T21:55:58.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -26589,8 +26589,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
-      "content_hash": "c6ca21b049992f1241cb1edb2c0a8ca291a3c810e8906cbb91880c7205dee451",
-      "created_at": "2026-12-04T05:15:56.121Z"
+      "content_hash": "22d26d038472ac1a6c71b443d2f2d86a110be763db6fd9c41b3cd2a9f5762213",
+      "created_at": "2026-12-08T21:56:19.696Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -33508,8 +33508,8 @@
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "repository": "trailbaseio/trailbase",
-      "content_hash": "2525a43540952bdf865f6ddfedced056a26d750e210025ecf91f76fa8f90f6fe",
-      "created_at": "2026-12-04T13:21:45.763Z"
+      "content_hash": "49f959475c60b9808dc4ebaaea51e97f03c2d30e119f4393fc4f254f5e94250c",
+      "created_at": "2026-12-08T21:56:16.205Z"
     },
     "DOM-H-26FD692A": {
       "record_id": "DOM-H-26FD692A",
@@ -33559,8 +33559,8 @@
       "title": "Architecture Intelligence: trailbaseio-trailbase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-learnings-architecture-intelligence-trailbaseio-trailbase-.md",
       "repository": "trailbaseio-trailbase-learnings",
-      "content_hash": "385cfe982993d1a9366fae819e331ffd9f03385e851e2c923dc6acc1e35a695a",
-      "created_at": "2026-12-04T13:22:26.697Z"
+      "content_hash": "4930d2718a9d31ca99d3bd690895092b9559e026134b143c63de9eade11907b1",
+      "created_at": "2026-12-08T21:56:22.017Z"
     },
     "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants",

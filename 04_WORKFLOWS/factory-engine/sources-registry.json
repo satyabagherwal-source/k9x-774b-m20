@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T21:46:42.438Z",
-    "lastVerified": "2026-12-08T21:46:42.438Z",
+    "lastChecked": "2026-12-08T21:56:19.193Z",
+    "lastVerified": "2026-12-08T21:56:19.193Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T21:14:15.426Z",
+    "lastChecked": "2026-12-08T21:56:09.725Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T21:14:15.426Z"
+    "lastVerified": "2026-12-08T21:56:09.725Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -928,9 +928,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-08T16:15:03.354Z",
+    "lastChecked": "2026-12-08T21:56:04.815Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-08T16:15:03.354Z"
+    "lastVerified": "2026-12-08T21:56:04.815Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1241,14 +1241,14 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T18:02:01.814Z",
-    "lastVerified": "2026-12-07T18:02:01.814Z",
+    "lastChecked": "2026-12-08T21:56:09.725Z",
+    "lastVerified": "2026-12-08T21:56:09.725Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "07156462e95d08869c142c2ed6b22ba2fd1de0deef263fa3e47c68d1cf208334",
+    "contentHash": "f5a88d02782bddb0ff8dc24e60fa3391bb4dd16dd1fccf7b83f73df8dc86b5da",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4490,22 +4490,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "trailbaseio-trailbase": {
-    "name": "trailbase",
+    "name": "trailbaseio/trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T16:21:43.759Z",
-    "lastVerified": "2026-12-07T16:21:43.759Z",
+    "lastChecked": "2026-12-08T21:56:14.417Z",
+    "lastVerified": "2026-12-08T21:56:14.417Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trailbaseio-trailbase",
-    "contentHash": "71b5c1ec4877843faa60c403903d9185c6bf3c3956f8ff93b8965ba8939dc9ca",
+    "contentHash": "38cdffc6d54aaac96e9d94e07af9e8391c6d2d858e004b6612deed87ebd27ab9",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b818849a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -7972,9 +7971,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-12-07T06:41:56.014Z",
+    "lastChecked": "2026-12-08T21:55:54.874Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-12-07T06:41:56.014Z"
+    "lastVerified": "2026-12-08T21:55:54.874Z"
   },
   "hf-qwen-qwen3-4b": {
     "name": "Qwen/Qwen3-4B",
@@ -11483,9 +11482,9 @@
   "kartiklabhshetwar-better-shot": {
     "name": "better-shot",
     "officialUrl": "https://github.com/KartikLabhshetwar/better-shot",
-    "lastChecked": "2026-12-05T21:07:05.445Z",
+    "lastChecked": "2026-12-08T21:55:59.776Z",
     "revisionIdentifier": "0e005e9c",
-    "lastVerified": "2026-12-05T21:07:05.445Z"
+    "lastVerified": "2026-12-08T21:55:59.776Z"
   },
   "andythefactory-newspaper4k": {
     "name": "newspaper4k",
@@ -14284,12 +14283,12 @@
     "officialUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T05:15:43.141Z",
-    "lastVerified": "2026-12-04T05:15:43.141Z",
+    "lastChecked": "2026-12-08T21:55:57.382Z",
+    "lastVerified": "2026-12-08T21:55:57.382Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-    "contentHash": "30748092284965201cbdcef796779c4d113b2291afc28bdd9b5cc3983ba8b501",
+    "contentHash": "f3af15a2b8aa7ca926ebaa92bfe87fea530625f520325364004780ceb90c510b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

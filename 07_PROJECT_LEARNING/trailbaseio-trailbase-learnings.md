@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source**: github ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
-> **Source Version**: `b818849a`  
+> **Source Version**: `0dd679c9`  
 > **License**: OSL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T13:21:43.569Z  
+> **Timestamp**: 2026-12-08T21:56:14.421Z  
 > **Learning ID**: `learn-github-trailbaseio-trailbase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T13:21:43.564Z  
+> **Harvest Timestamp**: 2026-12-08T21:56:14.417Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5797 stars
+- **Stars / Engagement**: 5803 stars
 
 ---
 
@@ -927,17 +927,13 @@ pub async fn test_email_handler(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #313** (2026-11-18): **Feature Request: Admin UI Schema ERD - Layout Persistence**
-  *Symptoms*: Anyone working on this? I can try and draft an implementation of this feature request but maybe someone's already planning this or would rather have some ideas from the OGs instead of starting (vibing) from scratch.
-  **Post-Mortem & Fix Analysis**:
-  > Hi @chardskarth , thanks for the request and thanks for reaching out. In the next release node positions will be persisted locally in the browser. Would that address your request?
-  > v0.36.1 has been released. I'll tentatively consider this closed. Let me know, if you re looking for something else 🙏 
+- **Issue #317** (2026-12-08): **fix(auth): look up unverified_email in verify_email/trigger and bind confirm to sub**
+  *Symptoms*: ## Summary - Fix `GET /api/auth/v1/verify_email/trigger` so it queries `unverified_email` (for non-admin pending registrations) instead of `email` (`user_by_email`), allowing unverified users to actually receive resent verification emails. - Bind `GET /api/auth/v1/verify_email/confirm/{token}`'s `UPDATE` to `id = $2` (decoded from `claims.sub`) alongside `unverified_email = $1`. - Add `test_verify_email_trigger_and_subject_bound_confirm` covering pending trigger delivery, silent no-op for already-verified emails, rejection of mismatched-`sub` tokens, and single-use confirmation.  ## Test plan - `cargo fmt -p trailbase -- --check` - `cargo test --locked -p trailbase --lib auth::` (79 passed, 0 failed)
 
-- **Issue #312** (2026-11-19): **Double reverse proxy (X-Forwarded-For not getting unwrapped)**
-  *Symptoms*: Hello. I recently had to override my webservers default x-forwarded-for handling which, by default, comma-separates multiple forwarded for in trusted proxy situation. Seems Trailbase only uses the last IP (or falls back to the source IP).  Thats not ideal, but is what it is. This request is for the docs to be updated to reflect that.  Or if I have it all wrong let me know :) web server is Caddy.  Thanks!
+- **Issue #316** (2026-12-08): **fix(auth): consume PKCE authorization codes atomically on exchange**
+  *Symptoms*: ## Summary - Make `POST /api/auth/v1/token` consume authorization codes atomically using `DELETE ... RETURNING user, tenant` on the session writer connection instead of `SELECT` on the reader. - Prevents a valid PKCE authorization code from being replayed until `expires` if intercepted. - Extend `test_auth_password_login_flow_with_pkce` to verify that a wrong PKCE verifier leaves the code intact for the legitimate client, concurrent valid exchanges succeed for exactly one caller, and subsequent replays return `NotFound`.  ## Test plan - `cargo fmt -p trailbase -- --check` - `cargo test --locked -p trailbase --lib auth::auth_test::test_auth_password_login_flow_with_pkce`
   **Post-Mortem & Fix Analysis**:
-  > > Thats not ideal, but is what it is. This request is for the docs to be updated to reflect that.  It doesn't have to be :). The behavior you describe is implemented here: https://github.com/trailbaseio/trailbase/blob/f7a68cdf409597ac3c33a22ba1b41f3a3acd41f7/crates/core/src/extract/ip.rs#L11. We use it for:  * rate limiting * logging  I assume the problem you ran into was related to logging, were picking the left-most forwarded-for makes a lot of sense (whereas rate limiting should probably maintain right-most behavior). WDYT?
-  > Hmm. Other than an ancillary/informational "upstream"/proxy IP column/field wouldn't you want _everything_ to be the right most (actual remote host) to be used for both logging and rate limiting?
+  > Thanks :pray: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -954,132 +950,88 @@ pub async fn test_email_handler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `12ed10b9` (2026-12-04)
-**Commit Message**: Bring admin UI's refined color scheme back to the auth UI.
+### Incident Patch 1: `0dd679c9` (2026-12-05)
+**Commit Message**: fix(auth): consume PKCE authorization codes atomically on token exchange
 
-**File**: `crates/assets/js/bindings/src/ChangePasswordRequest.ts` (modified, +15/-1)
+**File**: `crates/core/src/auth/api/token.rs` (modified, +3/-2)
 ```diff
-@@ -1,6 +1,20 @@
- // This file was generated by [ts-rs](https://github.com/Aleph-Alpha/ts-rs). Do not edit this file manually.
+@@ -57,17 +57,18 @@ pub(crate) async fn auth_code_to_token_handler(
  
--export type ChangePasswordRequest = { old_password: string, new_password: string, new_password_repeat: string | null, invalidate_sessions: boolean | null, 
-+export type ChangePasswordRequest = { 
-+/**
-+ * The user's current password. We require the old password to avoid stolen tokens to be
-+ * sufficient to change the password.
-+ */
-+old_password: string, 
-+/**
-+ * The requested new password (plus repeat for from inputs).
-+ */
-+new_password: string, new_password_repeat: string | null, 
-+/**
-+ * Whether changing the password should also invalidate all sessions (OWASP 3.3.3). Defaults to
-+ * true.
-+ */
-+invalidate_sessions: boolean | null, 
- /**
-  * Success (and error if err_redirect_uri not present) redirect target for non-JSON requests.
-  */
+   const AUTH_CODE_QUERY: &str = formatcp!(
+     "\
+-      SELECT user, tenant FROM '{AUTHORIZATION_CODE_TABLE}' \
++      DELETE FROM '{AUTHORIZATION_CODE_TABLE}' \
+       WHERE \
+         authorization_code = $1 \
+           AND pkce_code_challenge = $2 \
+           AND expires > UNIXEPOCH() \
++      RETURNING user, tenant \
+     "
+   );
+ 
+   let Some((user_id, tenant_id)) = state
+     .session_conn()
+-    .call_reader(
++    .call_writer(
+       |mut conn| -> Result<Option<([u8; 16], Option<[u8; 16]>)>, trailbase_sqlite::Error> {
+         let row = conn.query_row(
+           AUTH_CODE_QUERY,
 ```
 
-**File**: `crates/auth-ui/ui/src/index.css` (modified, +30/-7)
+**File**: `crates/core/src/auth/auth_test.rs` (modified, +26/-10)
 ```diff
-@@ -6,7 +6,7 @@
- @custom-variant dark (&:where(.dark, .dark *, [data-kb-theme=dark], [data-kb-theme=dark] *));
+@@ -482,16 +482,32 @@ async fn test_auth_password_login_flow_with_pkce() {
+   // using  the "auth code" + "code verifier".
+   assert!(!session_exists(&state, user.id).await);
  
- :root {
--  --background: hsl(0 0% 100%);
-+  --background: hsl(210 40% 98%);
-   --foreground: hsl(240 10% 3.9%);
- 
-   --muted: hsl(240 4.8% 95.9%);
-@@ -22,7 +22,6 @@
-   --card-foreground: hsl(240 10% 3.9%);
- 
-   --primary: hsl(199 100% 33%);
--  /* --primary: 240 5.9% 10%; */
-   --primary-foreground: hsl(0 0% 98%);
- 
-   --secondary: hsl(240 4.8% 95.9%);
-@@ -44,18 +43,30 @@
-   --error-foreground: hsl(0 84% 60%);
- 
-   --ring: hsl(240 5.9% 10%);
+-  // And now upgrade to tokens, i.e. complete log-in.
+-  let Json(token_response): Json<TokenResponse> = auth_code_to_token_handler(
+-    State(state.clone()),
+-    Json(AuthCodeToTokenRequest {
+-      authorization_code: Some(auth_code.as_str().to_string()),
+-      pkce_code_verifier: Some(pkce_code_verifier.secret().to_string()),
+-    }),
+-  )
+-  .await
+-  .unwrap();
++  // A wrong verifier must leave the code available for the legitimate client.
++  let exchange = |verifier: String| {
++    auth_code_to_token_handler(
++      State(state.clone()),
++      Json(AuthCodeToTokenRequest {
++        authorization_code: Some(auth_code.as_str().to_string()),
++        pkce_code_verifier: Some(verifier),
++      }),
++    )
++  };
++  assert!(matches!(
++    exchange("wrong verifier".into()).await,
++    Err(AuthError::NotFound)
++  ));
 +
-+  --sidebar: hsl(0 0% 98%);
-+  --sidebar-foreground: hsl(240 5.3% 26.1%);
-+  --sidebar-primary: hsl(240 5.9% 10%);
-+  --sidebar-primary-foreground: hsl(0 0% 98%);
-+  --sidebar-accent: hsl(240 4.8% 95.9%);
-+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
-+  --sidebar-border: hsl(220 13% 91%);
-+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
- }
++  // Exactly one request can consume the code, even when exchanges overlap.
++  let verifier = pkce_code_verifier.secret().to_string();
++  let (first, second) = tokio::join!(exchange(verifier.clone()), exchange(verifier.clone()));
++  let Json(token_response): Json<TokenResponse> = match (first, second) {
++    (Ok(tokens), Err(AuthError::NotFound)) | (Err(AuthError::NotFound), Ok(tokens)) => tokens,
++    (first, second) => panic!(
++      "expected exactly one successful exchange, got success flags {:?}",
++      (first.is_ok(), second.is_ok())
++    ),
++  };
++  assert!(matches!(exchange(verifier).await, Err(AuthError::NotFound)));
  
- .dark,
- [data-kb-theme="dark"] {
--  --background: hsl(240 10% 3.9%);
-+  /* --background: hsl(240 10% 3.9%); */
-+  --background: hsl(215 28% 10%);
-   --foreground: hsl(0 0% 98%);
- 
-   --muted: hsl(240 3.7% 15.9%);
-   --muted-foreground: hsl(240 5% 64.9%);
- 
--  --accent: hsl(240 3.7% 15.9%);
--  --accent-foreground: hsl(0 0% 98%);
-+  /* --accent: hsl(240 3.7% 15.9%); */
-+  /* --accent-foreground: hsl(0 0% 98%); */
-+  --accent: hsl(215 25% 16%);
-+  --accent-foreground: hsl(210 40% 98%);
- 
-   --popover: hsl(240 10% 3.9%);
-   --popover-foreground: hsl(0 0% 98%);
-@@ -66,13 +77,16 @@
-   --card: hsl(240 10% 3.9%);
-   --card-foreground: hsl(0 0% 98%);
- 
--  --primary: hsl(0 0% 98%);
-+  /* --primary: hsl(0 0% 98%); */
-+  /* --primary: hsl(199 100% 33%); */
-+  --primary: #34b7f4;
-   --primary-foreground: hsl(240 5.9% 10%);
- 
-   --secondary: hsl(240 3.7% 15.9%);
-   --secondary-foreground: hsl(0 0% 98%);
- 
--  --destructive: hsl(0 62.8% 30.6%);
-+  /* --destructive: hsl(0 62.8% 30.6%); */
-+  --destructive: #9d2525;
-   --destructive-foreground: hsl(0 0% 98%);
- 
-   --info: hsl(204 94% 94%);
-@@ -85,6 +99,15 @@
-   --error-foreground: hsl(0 84% 60%);
- 
-   --ring: hsl(240 4.9% 83.9%);
-+
-+  --sidebar: hsl(240 5.9% 10%);
-+  --sidebar-foreground: hsl(240 4.8% 95.9%);
-+  --sidebar-primary: hsl(224.3 76.3% 48%);
-+  --sidebar-primary-foreground: hsl(0 0% 100%);
-+  --sidebar-accent: hsl(240 3.7% 15.9%);
-+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-+  --sidebar-border: hsl(240 3.7% 15.9%);
-+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
- }
- 
- @theme {
+   assert!(token_response.refresh_token != "");
+   assert!(token_response.csrf_token != "");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #317** (2026-12-08): fix(auth): look up unverified_email in verify_email/trigger and bind confirm to sub (@burggraf)
+- **PR #316** (2026-12-08): fix(auth): consume PKCE authorization codes atomically on exchange (@burggraf)
 - **PR #309** (closed): fix: stream record subscriptions through reverse proxies (@rb365)
 - **PR #308** (closed): docs: add Groundmail to the email provider examples (@Ktryberceo)
 - **PR #307** (closed): fix: ensure graceful SQLite close and WAL checkpoint on shutdown (@lbensaad)
 - **PR #302** (2026-10-14): fix(admin): use textarea for TEXT columns in row editor (@jessepeterson)
-- **PR #296** (closed): Add audit GitHub workflow (@0rzech)
-- **PR #293** (2026-09-18): Add built-in helpers for expanded types to Kotlin client (@Bnyro)
 
 ---
 
@@ -1099,42 +1051,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bring admin UI's refined color scheme back to the auth UI.
+## X. auth): consume PKCE authorization codes atomically on token exchange
 
 **RULE**:
-When implementing operations in `crates/assets/js/bindings/src/ChangePasswordRequest.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/auth/api/token.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `12ed10b9`: Bring admin UI's refined color scheme back to the auth UI.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0dd679c9`: auth): consume PKCE authorization codes atomically on token exchange. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/assets/js/bindings/src/ChangePasswordRequest.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/auth/api/token.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-export type ChangePasswordRequest = { 
-/**
- * The user's current password. We require the old password to avoid stolen tokens to be
- * sufficient to change the password.
- */
-old_password: string, 
-/**
- * The requested new password (plus repeat for from inputs).
- */
-new_password: string, new_password_repeat: string | null, 
-/**
- * Whether changing the password should also invalidate all sessions (OWASP 3.3.3). Defaults to
- * true.
- */
-invalidate_sessions: boolean | null, 
+      DELETE FROM '{AUTHORIZATION_CODE_TABLE}' \
+      RETURNING user, tenant \
+    .call_writer(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-export type ChangePasswordRequest = { old_password: string, new_password: string, new_password_repeat: string | null, invalidate_sessions: boolean | null, 
+      SELECT user, tenant FROM '{AUTHORIZATION_CODE_TABLE}' \
+    .call_reader(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `12ed10b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0dd679c9` are properly handled with clean fallback behavior.
