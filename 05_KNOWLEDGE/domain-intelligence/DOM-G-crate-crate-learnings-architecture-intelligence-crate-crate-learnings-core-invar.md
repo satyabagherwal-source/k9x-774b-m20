@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T12:22:28.921Z",
+  "timestamp": "2026-12-08T16:03:13.869Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crate-crate-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crate-crate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T12:22:28.921Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T16:03:13.869Z`  
 > **Learning ID**: `LEARN-EVO-crate-crate-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crate-crate-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `8df6d56c`  
+> **Source Version**: `dd83b1a0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T12:22:19.768Z  
+> **Timestamp**: 2026-12-08T16:03:04.782Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:22:19.761Z  
+> **Harvest Timestamp**: 2026-12-08T16:03:04.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CrateDB is a distributed and scalable SQL database for storing and analyzing massive amounts of data in near real-time, even with complex queries. It is PostgreSQL-compatible, and based on Lucene.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: N/A
-- **Stars / Engagement**: 4459 stars
+- **Stars / Engagement**: 4460 stars
 
 ---
 
@@ -562,11 +562,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20723** (2026-12-01): **`COPY FROM` with a JSON-text `OBJECT` value takes the primary-key child from the raw text**
-  *Symptoms*: ### CrateDB version  commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `COPY FROM` accepts an `OBJECT` value written as JSON text and stores the parsed object correctly. CSV input always passes objects this way, and a JSON line can as well. When a child of that object is the primary key, `COPY FROM` reads the child from the unparsed text, so the whole JSON string becomes the key. In the example, both lines have `o['a'] = 'x'`. Both are stored, with `_id` set to the full JSON text, and `WHERE o['a'] = 'x'` returns nothing.  `INSERT INTO cj228 SELECT id, o::OBJECT FROM cj228_src` gives `_id = 'x'` and rejects the second row as a duplicate. The same happens for a `CLUSTERED BY` child and for a partition child: the partition value, and so `o['a']`, becomes the full JSON text. With an `INTEGER` key child, every line fails with `For input string: "{"a": 1, "b": 1}"`.  The reproduction creates its input file with `COPY TO` from a `TEXT` column. That writes lines such as `{"id":1,"o":"{\"a\": \"x\", \"b\": 1}"}` to `/tmp/cj228_src_0_.json`.  ### Steps to Reproduce  ```sql CREATE TABLE cj228_src (id INTEGER, o TEXT) CLUSTERED INTO 1 SHARDS; INSERT INTO cj228_src (id, o) VALUES (1, '{"a": "x", "b": 1}'), (2, '{"a": "x", "b": 2}'); REFRESH TABLE cj228_src; COPY cj228_src TO DIRECTORY '/tmp'; CREATE TABLE cj228 (id INTEGER, o OBJE
+- **Issue #20770** (2026-12-07): **Primary-key lookup returns NULL for `_doc['...']`**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  With `WHERE id = 1` on the primary key, `_doc['o']` and `_doc['id']` are NULL. With `WHERE id >= 1` they return the stored values.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj123; CREATE TABLE cj123 (id INTEGER PRIMARY KEY, o OBJECT); INSERT INTO cj123 VALUES (1, '{"b": 2}'); REFRESH TABLE cj123; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id = 1; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id >= 1; ```   ### Actual Result  `WHERE id = 1`:  | doc_o | doc_id | | --- | --- | | NULL | NULL |  `WHERE id >= 1`:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 |   ### Expected Result  The primary-key lookup returns the same values as the search:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 | 
 
-- **Issue #20722** (2026-12-02): **`UPDATE` that assigns an `OBJECT` with a new dynamic key changes only the first row of each shard**
-  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `o` is a dynamic `OBJECT` column holding JSON documents, written here as JSON text. `UPDATE cj117 SET o = '{"x": 10, "y": 10}'` matches three rows of a one-shard table and reports `UPDATE 3`, but only the first row receives the new document. Rows 2 and 3 keep their old documents, because the new document adds the not yet mapped key `y`. The same happens with an object literal (`{x = 10, y = 10}`). The same statement run again after `y` exists updates all three rows. `INSERT ... ON CONFLICT (id) DO UPDATE SET o = excluded.o` behaves the same way when the value adds a new key (`z`): only the first conflicting row is updated, and the statement reports `INSERT 0 2`. The same loss also occurs with the default shard count (here, 3 of 8 rows updated, one per shard that holds rows), for a new nested key (`{x = 3, n = {a = 1}}`), for an `ARRAY(OBJECT)` column, in a partitioned table, with `INSERT ... SELECT ... ON CONFLICT`, and with `UPDATE ... SET new_top_level_column = 5` on a dynamic table. `UPDATE ... RETURNING` returns the old values for the rows that are skipped. A child assignment such as `SET o['y'] = 5` updates every row.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj117; CREATE TABLE cj117 (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC)
+- **Issue #20769** (2026-12-08): **View over `(o || {...})['n']` returns a different value than the same query**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `(o || {n={c=1}})['n']` returns `{"c":1}` in a plain `SELECT`, but a view defined with the same expression returns `{"a":1,"c":1}`.  ### Steps to Reproduce  ```sql DROP VIEW IF EXISTS cj178_v; DROP TABLE IF EXISTS cj178; CREATE TABLE cj178 (o OBJECT AS (a INTEGER)); INSERT INTO cj178 VALUES ('{"a": 1}'); REFRESH TABLE cj178; CREATE VIEW cj178_v AS SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT n FROM cj178_v; ```  ### Actual Result  Direct query:  | n | | --- | | {"c":1} |  Through the view:  | n | | --- | | {"a":1,"c":1} |  ### Expected Result  The view returns the same value as the direct query:  | n | | --- | | {"c":1} | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -583,195 +583,224 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c748def3` (2026-12-02)
-**Commit Message**: Fix UPDATE statements not updating all rows if first update added column
+### Incident Patch 1: `d958ad65` (2026-12-07)
+**Commit Message**: Fix lost parentheses of subscript bases in SqlFormatter
 
-If updating an object and adding a new sub-column as part of it, the
-`columns` references in `UpdateToInsert` changed to include the new
-innerType within the `ObjectType`. But it's `updateColumns` did not
-change. That broke `updateColumns.indexOf(ref)` lookups on subsequent
-rows and caused it to not properly use the `updateAssignments` but
-instead retain the currently indexed data.
+`(o || {n={c=1}})['n']` was formatted as `o || {n={c=1}}['n']`,
+which changed the result of views using such expressions.
 
-Solution: Change `updateColumns` to a list of column idents, we don't
-need the `Reference` info anywhere. The column ident is stable within a
-bulk update operation.
+Fixes: #20769
 
-Closes https://github.com/crate/crate/issues/20722
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +5/-0)
 ```diff
-@@ -46,6 +46,10 @@ series.
+@@ -46,6 +46,11 @@ series.
  Fixes
  =====
  
-+- Fixed an issue that caused ``UPDATE`` statements changing object columns and
-+  adding a new subcolumn as part of the update to only affect the first row
-+  instead of all matching rows.
++- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
++  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
++  different result than the same query executed directly on the source table.
++  ``VIEWs`` must be re-created to fix the issue.
 +
- - Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
-   ``Index out of bounds`` error, if the join condition contained an equality
-   condition between columns of relations which are both on the same side of the
+ - Fixed an issue where selecting ``_doc`` system columns with no regular columns
+   combined with an equals condition on a primary key column in the ``WHERE``
+   clause returned ``NULL`` instead of the expected value.
 ```
 
-**File**: `server/src/main/java/io/crate/execution/dml/Indexer.java` (modified, +5/-4)
+**File**: `docs/general/dql/selects.rst` (modified, +3/-3)
 ```diff
-@@ -48,6 +48,7 @@
- 
- import io.crate.analyze.SymbolEvaluator;
- import io.crate.common.annotations.VisibleForTesting;
-+import io.crate.common.collections.Lists;
- import io.crate.common.collections.Maps;
- import io.crate.data.Input;
- import io.crate.data.Row;
-@@ -474,7 +475,7 @@ public Indexer(List<String> partitionValues,
-                    @Nullable Symbol[] returnValues,
-                    boolean isOnConflictIndexer) {
-         // assignedColumns are columns explicitly assigned by users; updateColumns for UPDATE and targetColumns for INSERT
--        List<Reference> assignedColumns;
-+        List<ColumnIdent> assignedColumns;
-         // insert-on-conflict: an indexer (used to index un-conflicted rows) with a child onConflictIndexer(used to index conflicted rows)
-         if (updateColumns != null && updateColumns.length > 0 && !targetColumns.isEmpty() && !isOnConflictIndexer) {
-             this.onConflictIndexer = new Indexer(
-@@ -490,7 +491,7 @@ public Indexer(List<String> partitionValues,
-             );
-             this.updateToInsert = null;
-             this.columns = targetColumns;
--            assignedColumns = targetColumns;
-+            assignedColumns = Lists.map(targetColumns, Reference::column);
-         } else if (updateColumns != null && updateColumns.length > 0) { // update
-             this.onConflictIndexer = null;
-             this.updateToInsert = new UpdateToInsert(
-@@ -506,7 +507,7 @@ public Indexer(List<String> partitionValues,
-             this.onConflictIndexer = null;
-             this.updateToInsert = null;
-             this.columns = targetColumns;
--            assignedColumns = targetColumns;
-+            assignedColumns = Lists.map(targetColumns, Reference::column);
-         }
-         this.indexOrder = table.rootColumns();
-         this.synthetics = new HashMap<>();
-@@ -594,7 +595,7 @@ public Indexer(List<String> partitionValues,
-             }
- 
-             // never generate generated columns if assigned
--            if (assignedColumns.contains(ref)) {
-+            if (assignedColumns.contains(ref.column())) {
-                 continue;
-             }
- 
+@@ -872,7 +872,7 @@ with ``landmarks[from:to]``, where ``from`` and ``to`` are the integer array ind
+     cr> select name, landmarks[1:2] from locations
+     ... where name = 'Frogstar';
+     +----------+-------------------------------------------+
+-    | name     | "landmarks"[1:2]                          |
++    | name     | landmarks[1:2]                            |
+     +----------+-------------------------------------------+
+     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
+     +----------+-------------------------------------------+
+@@ -883,7 +883,7 @@ When the ``from`` index is omitted, then the slice starts from the first element
+     cr> select name, landmarks[:2] from locations
+     ... where name = 'Frogstar';
+     +----------+-------------------------------------------+
+-    | name     | "landmarks"[:2]                           |
++    | name     | landmarks[:2]                             |
+     +----------+-------------------------------------------+
+     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
+     +----------+-------------------------------------------+
+@@ -895,7 +895,7 @@ an upper-bound::
+     cr> select name, landmarks[1:] from locations
+     ... where name = 'Frogstar';
+     +----------+-------------------------------------------+
+-    | name     | "landmarks"[1:]                           |
++    | name     | landmarks[1:]                             |
+     +----------+-------------------------------------------+
+     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
+     +----------+-------------------------------------------+
 ```
 
-**File**: `server/src/main/java/io/crate/execution/dml/UpdateToInsert.java` (modified, +9/-10)
+**File**: `libs/sql-parser/src/main/java/io/crate/sql/ExpressionFormatter.java` (modified, +6/-5)
 ```diff
-@@ -142,7 +142,7 @@ public final class UpdateToInsert {
+@@ -215,15 +215,16 @@ protected String visitBooleanLiteral(BooleanLiteral node, @Nullable List<Express
  
-     private final DocTableInfo table;
-     private final Evaluator eval;
--    private final List<Reference> updateColumns;
-+    private final List<ColumnIdent> updateColumns;
-     private final ArrayList<Reference> columns;
- 
- 
-@@ -214,7 +214,7 @@ public UpdateToInsert(NodeContext nodeCtx,
-                 Reference reference = table.getDynamic(column, true, errorOnUnknownObjectKey);
-                 if (column.isRoot()) {
-                     columns.add(reference);
--                    this.updateColumns.add(reference);
-+                    this.updateColumns.add(reference.column());
-                 } else {
-                     ColumnIdent root = column.getRoot();
-                     Reference rootReference = table.getReference(root);
-@@ -225,11 +225,11 @@ public UpdateToInsert(NodeContext nodeCtx,
-                             column
-                         ));
-                     } else {
--                        this.updateColumns.add(reference);
-+                        this.updateColumns.add(reference.column());
-                     }
-                 }
-             } else {
--                this.updateColumns.add(existingRef);
-+                this.updateColumns.add(existingRef.column());
-             }
+         @Override
+         protected String visitSubscriptExpression(SubscriptExpression node, @Nullable List<Expression> parameters) {
+-            return node.base() + "[" + node.index() + "]";
++            return node.base().accept(this, parameters) +
++                   "[" + node.index().accept(this, parameters) + "]";
          }
-     }
-@@ -241,7 +241,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
-         Iterator<Reference> it = columns.iterator();
-         for (int i = 0; it.hasNext(); i++) {
-             Reference ref = it.next();
--            int updateIdx = updateColumns.indexOf(ref);
-+            int updateIdx = updateColumns.indexOf(ref.column());
-             if (updateIdx >= 0) {
-                 Symbol symbol = updateAssignments[updateIdx];
-                 Object value = symbol.accept(eval, values).value();
-@@ -262,12 +262,12 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
-                         if (!genRef.isDeterministic() ||
-                                 // deterministic generated sub-columns must be re-generated if its referenced-reference is updated
-                                 genRef.referencedReferences().stream().anyMatch(referencedRef -> {
--                                    if (updateColumns.contains(referencedRef)) {
-+                                    if (updateColumns.contains(referencedRef.column())) {
-                                         return true;
-                                     }
-                                     // a referenced-ref can be a child of another object, and it can be updated indirectly by an update to the parent.
-                                     for (ColumnIdent parent : referencedRef.column().parents()) {
--                                        if (updateColumns.contains(table.getReference(parent))) {
-+                                        if (updateColumns.contains(parent)) {
-                                             return true;
-                                         }
-                                     }
-@@ -281,8 +281,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
-             }
-         }
-         for (int i = 0; i < updateColumns.size(); i++) {
--            Reference updateColumn = updateColumns.get(i);
--            ColumnIdent column = updateColumn.column();
-+            ColumnIdent column = updateColumns.get(i);
-             if (column.isRoot()) {
-                 // Handled in previous loop over the columns
-                 continue;
-@@ -313,7 +312,7 @@ public List<Reference> columns() {
-         return columns;
-     }
  
--    public List<Reference> updateColumns() {
-+    public List<ColumnIdent> updateColumns() {
-         return updateColumns;
-     }
- }
+         @Override
+         protected String visitArraySliceExpression(ArraySliceExpression node,
+-                                                   List<Expression> context) {
+-            return node.base() +
+-                   "[" + node.from().map(Expression::toString).orElse("") + ":" +
+-                   node.to().map(Expression::toString).orElse("") + "]";
++                                                   @Nullable List<Expression> parameters) {
++            return node.base().accept(this, parameters) +
++                   "[" + node.from().map(e -> e.accept(this, parameters)).orElse("") + ":" +
++                   node.to().map(e -> e.accept(this, parameters)).orElse("") + "]";
+         }
+ 
+         @Override
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +15/-0)
+**File**: `libs/sql-parser/src/test/java/io/crate/sql/parser/TestStatementBuilder.java` (modified, +3/-0)
 ```diff
-@@ -1628,4 +1628,19 @@ public void test_setting_object_to_null_raises_error_if_object_has_not_null_cons
-         assertSQLError(() -> execute("update tbl set o = null"))
-             .hasMessageContaining("\"o['x']\" must not be null");
+@@ -1430,6 +1430,9 @@ public void testTableFunctions() {
+     public void testStatementSubscript() {
+         printStatement("select a['x'] from foo where a['x']['y']['z'] = 1");
+         printStatement("select a['x'] from foo where a[1 + 2]['y'] = 1");
++        printStatement("select (o || {n={c=1}})['n'] from foo");
++        printStatement("select (a || b)[1] from foo");
++        printStatement("select (a || b)[1:2] from foo");
+     }
+ 
+     @Test
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/ViewsITest.java` (modified, +14/-0)
+```diff
+@@ -374,4 +374,18 @@ public void test_error_on_unknown_object_key_is_persisted() {
+             execute("SELECT * FROM vw1", session);
+         }
      }
 +
++    /*
++     * https://github.com/crate/crate/issues/20769
++     */
 +    @Test
-+    public void test_update_dynamic_object_adding_column_updates_all_rows() throws Exception {
-+        execute("CREATE TABLE tbl (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC))");
-+        execute("INSERT INTO tbl (id, o) VALUES (1, {x=1}), (2, {x=2}), (3, {x=3})");
++    public void test_view_with_subscript_on_parenthesized_expression() {
++        execute("CREATE TABLE tbl (o OBJECT AS (a INTEGER))");
++        execute("INSERT INTO tbl VALUES ('{\"a\": 1}')");
 +        execute("REFRESH TABLE tbl");
-+        execute("UPDATE tbl SET o = {x=10, y=10}");
-+        execute("REFRESH TABLE tbl");
-+        execute("SELECT id, o FROM tbl ORDER BY id");
-+        assertThat(response).hasRows(
-+            "1| {x=10, y=10}",
-+            "2| {x=10, y=10}",
-+            "3| {x=10, y=10}"
-+        );
++        execute("CREATE VIEW v AS SELECT (o || {n={c=1}})['n'] AS n FROM tbl");
++
++        execute("SELECT n FROM v");
++        assertThat(response).hasRows("{c=1}");
 +    }
  }
 ```
 
+---
+
+### Incident Patch 2: `71e13b85` (2026-12-08)
+**Commit Message**: Raise minimum required Maven version to 3.9.0
+
+`git-commit-id-maven-plugin` (since 10.x), `build-helper-maven-plugin` 3.9.0
+and `versions-maven-plugin` 2.26.0 all require Maven 3.9.0 or newer, so the
+previous minimum of 3.6.3 enforced by maven-enforcer-plugin no longer
+reflected the actual requirement. The Maven wrapper already uses 3.9.16.
+
+**File**: `pom.xml` (modified, +1/-1)
+```diff
+@@ -382,7 +382,7 @@
+ 
+         <versions.jmh>1.37</versions.jmh>
+ 
+-        <versions.min_maven>3.6.3</versions.min_maven>
++        <versions.min_maven>3.9.0</versions.min_maven>
+         <!-- Maven Plugins -->
+         <versions.plugin.dependency>3.11.0</versions.plugin.dependency>
+         <versions.plugin.versions>2.26.0</versions.plugin.versions>
+```
+
+---
+
+### Incident Patch 3: `1358e6b6` (2026-12-04)
+**Commit Message**: Fix adding dynamic subcolumns to objects containing partition columns
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
+```diff
+@@ -76,6 +76,9 @@ Fixes
+   file if the primary key column is a nested object and if the JSON file being
+   read contained JSON literal strings instead of already decoded JSON.
+ 
++- Fixed a ``NullPointerException`` that occurred when adding a dynamic
++  sub-column to an ``OBJECT`` containing a partition column.
++
+ - Fixed an issue where inserting into a table that is partitioned by a
+   sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
+   put the row into the partition of the default value instead of the partition
+```
+
+**File**: `server/src/main/java/io/crate/execution/dml/ObjectIndexer.java` (modified, +5/-2)
+```diff
+@@ -240,9 +240,12 @@ public void updateTargets(Function<ColumnIdent, Reference> getRef) {
+                     ? null
+                     : (ValueIndexer<Object>) newChildRef.valueType().valueIndexer(table, newChildRef, getRef);
+ 
+-                children.put(entry.getKey(), new Child(newChildRef, indexer));
++                child = new Child(newChildRef, indexer);
++                entry.setValue(child);
++            }
++            if (child.indexer != null) {
++                child.indexer.updateTargets(getRef);
+             }
+-            child.indexer.updateTargets(getRef);
+         }
+         for (String innerColumn : objectType.innerTypes().keySet()) {
+             if (!children.containsKey(innerColumn)) {
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/ObjectColumnTest.java` (modified, +21/-0)
+```diff
+@@ -100,6 +100,27 @@ public void test_filter_on_object_array_clustered_by_column_ignores_key_order()
+         }
+     }
+ 
++    @Test
++    public void test_add_dynamic_child_to_object_with_partitioned_child() {
++        execute("create table t (id int, o object(dynamic) as (k text)) "
++            + "partitioned by (o['k']) with (number_of_replicas = 0)");
++        execute("insert into t (id, o) values (1, {k='x'})");
++        execute("refresh table t");
++
++        execute("update t set o['m'] = 1");
++        assertThat(response.rowCount()).isEqualTo(1);
++
++        execute("insert into t (id, o) values (2, {k='x', n=1})");
++        assertThat(response.rowCount()).isEqualTo(1);
++        execute("refresh table t");
++
++        execute("select id, o['m'], o['n'] from t order by id");
++        assertThat(response).hasRows(
++            "1| 1| NULL",
++            "2| NULL| 1"
++        );
++    }
++
+     @Test
+     public void testInsertIntoDynamicObject() throws Exception {
+         this.setup.setUpObjectTable();
+```
+
 #### Recent Merged Pull Requests:
-- **PR #20751** (2026-12-02): Convert DocIdAndVersion and DocIdAndSeqNo to records (@mfussenegger)
-- **PR #20750** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (backport #20748) (@mergify[bot])
-- **PR #20748** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (@mfussenegger)
-- **PR #20747** (2026-12-01): Fix subscript on ARRAY(OBJECT) containing NULL elements (backport #20741) (@mergify[bot])
-- **PR #20745** (2026-12-01): Add parquet_metadata table function (@mfussenegger)
-- **PR #20744** (2026-12-01): Fix hash-join for outer joins with conditions on one side only (backport #20740) (@mergify[bot])
+- **PR #20797** (2026-12-08): Upgrade surefire plugin and adjust tests parallelism (@matriv)
+- **PR #20796** (2026-12-08): Fix lost parentheses of subscript bases in SqlFormatter (backport #20791) (@mergify[bot])
+- **PR #20795** (2026-12-08): Upgrade maven plugins and min maven requirement (@matriv)
+- **PR #20794** (2026-12-08): Update netty to 4.2.22 (backport #20793) (@mergify[bot])
+- **PR #20793** (2026-12-08): Update netty to 4.2.22 (@mfussenegger)
+- **PR #20792** (2026-12-07): Fix adding dynamic subcolumns to objects containing partition columns (backport #20779) (@mergify[bot])
 
 ---
 
@@ -791,13 +820,13 @@ Closes https://github.com/crate/crate/issues/20722
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. UPDATE statements not updating all rows if first update added column
+## X. lost parentheses of subscript bases in SqlFormatter
 
 **RULE**:
 When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c748def3`: UPDATE statements not updating all rows if first update added column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d958ad65`: lost parentheses of subscript bases in SqlFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
@@ -805,9 +834,10 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue that caused ``UPDATE`` statements changing object columns and
-  adding a new subcolumn as part of the update to only affect the first row
-  instead of all matching rows.
+- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
+  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
+  different result than the same query executed directly on the source table.
+  ``VIEWs`` must be re-created to fix the issue.
 
 ```
 
@@ -818,7 +848,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c748def3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d958ad65` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

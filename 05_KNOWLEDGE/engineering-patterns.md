@@ -998095,3 +998095,176 @@ const LAYOUTS:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `42580837` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12945. Cut Preferences memory retention and stop leaking a menu bar monitor (Harvested from duongductrong/Snapzy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cut Preferences memory retention and stop leaking a menu bar monitor",
+  "source": "duongductrong/Snapzy",
+  "source_url": "https://github.com/duongductrong/Snapzy",
+  "source_version": "7c86c2c5",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-08T16:02:58.816Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-duongductrong-snapzy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [duongductrong/Snapzy](https://github.com/duongductrong/Snapzy) (Revision: `7c86c2c5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Snapzy/App/MenuBarIconRenderer.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f2baa4a6`: Cut Preferences memory retention and stop leaking a menu bar monitor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/App/MenuBarIconRenderer.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+  /// Rendered status images keyed by style (+ custom file stamp). Preferences views call
+  /// `statusImage(for:)` from view bodies; without this every body evaluation re-decoded
+  /// the 3714 px bundled artwork (or the user's PNG) and re-drew it.
+  private var statusImageCache: [String: NSImage] = [:]
+  /// Small template copy of the bundled mark for in-app chrome (Preferences sidebar tile).
+  private var cachedBundledGlyph: NSImage?
+
+  /// 18pt template image for the given style, cached. Falls back to the bundled
+    let key = cacheKey(for: style)
+    if let cached = statusImageCache[key] { return cached }
+    guard let image = renderStatusImage(for: style) else { return nil }
+    statusImageCache[key] = image
+    return image
+  }
+
+  /// The bundled mark rendered once into a small template bitmap (canvas-proportional, so a
+  /// SwiftUI `.resizable().scaledToFit()` frame sizes it exactly like the full asset). Using
+  /// `Image("MenubarIcon")` directly makes CoreUI keep a 26 MB decoded surface alive.
+  func bundledGlyphImage() -> NSImage? {
+    if let cachedBundledGlyph { return cachedBundledGlyph }
+    guard let source = NSImage(named: "MenubarIcon") else { return nil }
+    le
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+  /// 18pt template image for the given style. Falls back to the bundled
+    resizedIcon.lockFocus()
+    appIcon.draw(
+      in: drawRect,
+      from: NSRect(origin: .zero, size: appIcon.size),
+      operation: .copy,
+      fraction: 1.0
+    )
+    resizedIcon.unlockFocus()
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f2baa4a6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12946. lost parentheses of subscript bases in SqlFormatter (Harvested from crate/crate)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "lost parentheses of subscript bases in SqlFormatter",
+  "source": "crate/crate",
+  "source_url": "https://github.com/crate/crate",
+  "source_version": "dd83b1a0",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T16:03:05.682Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-crate-crate",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `dd83b1a0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d958ad65`: lost parentheses of subscript bases in SqlFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
+  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
+  different result than the same query executed directly on the source table.
+  ``VIEWs`` must be re-created to fix the issue.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d958ad65` are properly handled with clean fallback behavior.

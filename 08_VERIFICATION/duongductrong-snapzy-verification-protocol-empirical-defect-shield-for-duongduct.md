@@ -4,22 +4,22 @@
 {
   "source_repository": "duongductrong/Snapzy",
   "source_url": "https://github.com/duongductrong/Snapzy",
-  "source_version": "297751f2",
+  "source_version": "7c86c2c5",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-05T15:26:55.463Z",
+  "timestamp": "2026-12-08T16:03:00.153Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duongductrong-snapzy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duongductrong/Snapzy](https://github.com/duongductrong/Snapzy) (Revision: `297751f2`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-05T15:26:55.463Z`  
+> **Provenance**: Harvested from [duongductrong/Snapzy](https://github.com/duongductrong/Snapzy) (Revision: `7c86c2c5`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-08T16:03:00.153Z`  
 > **Learning ID**: `learn-github-duongductrong-snapzy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `duongductrong/Snapzy` (Commit: `297751f2`)
+- **Target Repository**: `duongductrong/Snapzy` (Commit: `7c86c2c5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T15:26:53.675Z  
+> **Harvest Timestamp**: 2026-12-08T16:02:57.877Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An open-source native macOS screenshot and screen recording app. A CleanShot X alternative.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3677 stars
+- **Stars / Engagement**: 3699 stars
 
 ---
 
@@ -1092,1035 +1092,655 @@ struct MeasureCommand: AsyncParsableCommand {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `436910a9` (2026-12-05)
-**Commit Message**: fix: report OCR engine failures and slow runs instead of "no text found" (#843)
+### Incident Patch 1: `f2baa4a6` (2026-12-08)
+**Commit Message**: fix: Cut Preferences memory retention and stop leaking a menu bar monitor (#849)
 
-* fix: report OCR engine failures and slow runs instead of "no text found"
+* fix: cut Preferences memory retention and stop leaking a menu bar monitor
 
-- Treat CRImageReaderError / E5RT model load errors as an engine failure: retry
-  once, stop the fallback profiles, and say recognition failed.
-- Announce a capture that runs longer than 3 s, whether or not the menu bar icon
-  is visible.
-- Do not overwrite a clipboard that changed during a slow run; hold the result in
-  a prompt. A translation slower than 10 s waits for a click.
-- Bound recovery passes once a usable candidate exists.
-- Keep a toast presented during another toast's fade from being ordered out.
-- Log slow and failed Vision calls with error codes and time since launch/wake.
+Opening Preferences kept ~125 MB resident after close (#409):
+- Quick Access preview decoded two 6016 px wallpapers into static lets (52 MB
+  IOSurface); now a <=1024 px CGImageSource thumbnail in an NSCache.
+- Sidebar About tile used Image("MenubarIcon") (3714 px, 26 MB CoreUI surface);
+  now a cached 32 pt glyph from MenuBarIconRenderer, which also memoizes
+  statusImage(for:) so preview views stop re-rendering from the full-res asset.
+- Menu Bar tab installed one leftMouseUp monitor per group section into a shared
+  @State, orphaning monitors and retaining view state on every open; replaced by
+  a single page-level monitor owned by a StateObject and removed on stop/deinit.
 
-Refs #842
+Adds default-icon occupancy and golden-mask tests, and documents the rules in
+docs/PREFERENCES.md. Measured on a Debug build, 10 open/close cycles: closed
+footprint 163-173 MB -> 88-92 MB, IOSurface 83 MB -> 5 MB, leaked event
+observers 10 -> 0.
 
-* docs: describe OCR failure, slow-run and late-result behavior
+* fix: render default menu bar icon at fixed 1x/2x scales
 
-* fix: avoid a macOS 15 runtime import from the OCR recognizer closure type
+lockFocus baked the 18pt status glyph at the main
 
-Optimized builds would call swift_getExtendedFunctionTypeMetadata, which is missing on macOS 13/14 (#725). Mark the closure type @concurrent.
-
-**File**: `Snapzy/Features/Annotate/AnnotateState.swift` (modified, +1/-1)
+**File**: `Snapzy/App/MenuBarIconRenderer.swift` (modified, +92/-9)
 ```diff
-@@ -2473,7 +2473,7 @@ final class AnnotateState: ObservableObject {
-       } catch {
-         guard let self, self.finishOCRExtraction(operationID: operationID, imageID: imageID) else { return }
-         DiagnosticLogger.shared.logError(.ocr, error, "Annotate OCR failed")
--        OCRResultNotifier.shared.report(.failed(errorDescription: error.localizedDescription))
-+        OCRResultNotifier.shared.report(.failure(for: error))
-       }
-     }
+@@ -31,9 +31,60 @@ final class MenuBarIconRenderer {
+ 
+   // MARK: - Rendering
+ 
+-  /// 18pt template image for the given style. Falls back to the bundled
++  /// Rendered status images keyed by style (+ custom file stamp). Preferences views call
++  /// `statusImage(for:)` from view bodies; without this every body evaluation re-decoded
++  /// the 3714 px bundled artwork (or the user's PNG) and re-drew it.
++  private var statusImageCache: [String: NSImage] = [:]
++  /// Small template copy of the bundled mark for in-app chrome (Preferences sidebar tile).
++  private var cachedBundledGlyph: NSImage?
++
++  /// 18pt template image for the given style, cached. Falls back to the bundled
+   /// default artwork when a custom icon is missing or undecodable.
+   func statusImage(for style: MenuBarIconStyle) -> NSImage? {
++    let key = cacheKey(for: style)
++    if let cached = statusImageCache[key] { return cached }
++    guard let image = renderStatusImage(for: style) else { return nil }
++    statusImageCache[key] = image
++    return image
++  }
++
++  /// The bundled mark rendered once into a small template bitmap (canvas-proportional, so a
++  /// SwiftUI `.resizable().scaledToFit()` frame sizes it exactly like the full asset). Using
++  /// `Image("MenubarIcon")` directly makes CoreUI keep a 26 MB decoded surface alive.
++  func bundledGlyphImage() -> NSImage? {
++    if let cachedBundledGlyph { return cachedBundledGlyph }
++    guard let source = NSImage(named: "MenubarIcon") else { return nil }
++    let canvas = NSSize(width: 32, height: 32)
++    let glyph = NSImage(size: canvas)
++    glyph.lockFocus()
++    NSGraphicsContext.current?.imageInterpolation = .high
++    source.draw(
++      in: NSRect(origin: .zero, size: canvas),
++      from: NSRect(origin: .zero, size: source.size),
++      operation: .copy,
++      fraction: 1.0
++    )
++    glyph.unlockFocus()
++    glyph.isTemplate = true
++    cachedBundledGlyph = glyph
++    return glyph
++  }
++
++  private func invalidateCaches() {
++    statusImageCache.removeAll()
++  }
++
++  private func cacheKey(for style: MenuBarIconStyle) -> String {
++    guard style == .custom, let url = customIconURL,
++          let attributes = try? fileManager.attributesOfItem(atPath: url.path) else {
++      return style.rawValue
++    }
++    let modified = (attributes[.modificationDate] as? Date)?.timeIntervalSinceReferenceDate ?? 0
++    let size = (attributes[.size] as? NSNumber)?.intValue ?? 0
++    return "\(style.rawValue)|\(modified)|\(size)"
++  }
++
++  private func renderStatusImage(for style: MenuBarIconStyle) -> NSImage? {
+     switch style {
+     case .default:
+       return makeBundledStatusImage()
+@@ -66,20 +117,50 @@ final class MenuBarIconRenderer {
+       height: drawSize.height
+     )
+ 
++    // Explicit 1x and 2x reps instead of `lockFocus`, which bakes a single bitmap at whatever
++    // backing scale the main screen has at render time (1x on CI / external displays). With
++    // both reps AppKit picks the sharp one per display, and the output is deterministic.
+     let resizedIcon = NSImage(size: canvasSize)
+-    resizedIcon.lockFocus()
+-    appIcon.draw(
+-      in: drawRect,
+-      from: NSRect(origin: .zero, size: appIcon.size),
+-      operation: .copy,
+-      fraction: 1.0
+-    )
+-    resizedIcon.unlockFocus()
++    for scale in [1, 2] {
++      guard let rep = Self.makeBitmapRep(canvasSize: canvasSize, scale: scale, draw: {
++        appIcon.draw(
++          in: drawRect,
++          from: NSRect(origin: .zero, size: appIcon.size),
++          operation: .copy,
++          fraction: 1.0
++        )
++      }) else { return nil }
++      resizedIcon.addRepresentation(rep)
++    }
+     // Template images let AppKit adapt the glyph color to the current menu bar material.
+     resizedIcon.isTemplate = true
+     return resizedIcon
    }
+ 
++  /// Transparent bitmap of `canvasSize` points at `scale`, with `draw` run in point coordinates.
++  private static func makeBitmapRep(
++    canvasSize: NSSize,
++    scale: Int,
++    draw: () -> Void
++  ) -> NSBitmapImageRep? {
++    guard let rep = NSBitmapImageRep(
++      bitmapDataPlanes: nil,
++      pixelsWide: Int(canvasSize.width) * scale,
++      pixelsHigh: Int(canvasSize.height) * scale,
++      bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
++      colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
++    ), let context = NSGraphicsContext(bitmapImageRep: rep) else { return nil }
++    rep.size = canvasSize
++    NSGraphicsContext.saveGraphicsState()
++    defer { NSGraphicsContext.restoreGraphicsState() }
++    NSGraphicsContext.current = context
++    context.imageInterpolation = .high
++    context.cgContext.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
++    draw()
++    context.flushGraphics()
++    return rep
++  }
++
+   private func makeSymbolStatusImage(symbolName: String?) -> NSImage? {
+     guard let symbolName else { return nil }
+     let config = NSImage.SymbolConfiguration(pointSize: 15, weight: .regular)
+@@ -204,6 +285,7 @@ final
 ```
 
-**File**: `Snapzy/Features/Capture/CaptureViewModel.swift` (modified, +103/-15)
+**File**: `Snapzy/Features/Preferences/Components/PreferencesAnnotatePreview.swift` (modified, +2/-94)
 ```diff
-@@ -111,6 +111,8 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-   private var isAreaSelectionActive = false
-   /// True from OCR area selection (mouse-up) until text recognition finishes.
-   private var isOCRProcessing = false
-+  /// The running OCR capture's slow notice, so a repeated shortcut reports the same state.
-+  private var ocrSlowNotice: OCRSlowRunNotice?
-   private var activeAreaSelectionSessionID: UUID?
-   private var lazyAreaSnapshotTasks: [CGDirectDisplayID: Task<Void, Never>] = [:]
-   private var lazyAreaSnapshotFailedDisplayIDs = Set<CGDirectDisplayID>()
-@@ -2636,7 +2638,7 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-     // instead of silently ignoring the shortcut (which reads as the app hanging).
-     if isOCRProcessing {
-       DiagnosticLogger.shared.log(.debug, .ocr, "captureOCR blocked: previous OCR still processing")
--      CursorBubbleController.shared.show(L10n.OCR.alreadyRunning)
-+      CursorBubbleController.shared.show(ocrSlowNotice?.repeatTriggerMessage ?? L10n.OCR.alreadyRunning)
+@@ -75,7 +75,7 @@ struct AnnotateSettingsPreview: View {
+ 
+   private var sceneCanvas: some View {
+     ZStack(alignment: .topLeading) {
+-      PaintedSkyBackdrop()
++      CloudSkyBackdrop()
+ 
+       annotateWindow
+         .frame(width: Self.windowSize.width, height: Self.windowSize.height, alignment: .topLeading)
+@@ -369,7 +369,7 @@ struct AnnotateSettingsPreview: View {
+ 
+       // Selected wallpaper framing the screenshot.
+       ZStack(alignment: .topLeading) {
+-        Y2KSkyBackdrop()
++        CloudSkyBackdrop()
+           .clipShape(RoundedRectangle(cornerRadius: Radius.controlS, style: .continuous))
+ 
+         annotatedScreenshot
+@@ -442,98 +442,6 @@ struct AnnotateSettingsPreview: View {
+   }
+ }
+ 
+-// MARK: - Y2K Backdrop
+-
+-/// Blue-and-white sky in a Y2K graphic style: the brand cloud backdrop with a
+-/// receding grid floor, an orbit ring, a glossy chrome orb and sparkles.
+-private struct Y2KSkyBackdrop: View {
+-  /// (x, y, size, opacity) in unit space.
+-  private static let sparkles: [(CGFloat, CGFloat, CGFloat, Double)] = [
+-    (0.95, 0.10, 18, 0.95), (0.86, 0.24, 9, 0.8), (0.04, 0.12, 12, 0.85),
+-    (0.97, 0.52, 11, 0.75), (0.02, 0.62, 8, 0.7), (0.6, 0.04, 7, 0.7),
+-  ]
+-
+-  var body: some View {
+-    GeometryReader { proxy in
+-      let size = proxy.size
+-
+-      ZStack(alignment: .topLeading) {
+-        PaintedSkyBackdrop()
+-
+-        Y2KGridFloor()
+-          .stroke(Color.white.opacity(0.35), lineWidth: 0.6)
+-          .frame(width: size.width, height: size.height * 0.42)
+-          .offset(y: size.height * 0.58)
+-
+-        Ellipse()
+-          .stroke(Color.white.opacity(0.55), style: StrokeStyle(lineWidth: 1, dash: [3, 4]))
+-          .frame(width: size.width * 0.5, height: size.height * 0.22)
+-          .rotationEffect(.degrees(-14))
+-          .position(x: size.width * 0.86, y: size.height * 0.2)
+-
+-        Circle()
+-          .fill(
+-            RadialGradient(
+-              colors: [Color.white, Color(red: 0.72, green: 0.84, blue: 1.0), Color(red: 0.2, green: 0.4, blue: 0.95)],
+-              center: UnitPoint(x: 0.32, y: 0.28),
+-              startRadius: 1,
+-              endRadius: 26
+-            )
+-          )
+-          .overlay(Circle().strokeBorder(Color.white.opacity(0.8), lineWidth: 0.75))
+-          .frame(width: 34, height: 34)
+-          .position(x: size.width * 0.92, y: size.height * 0.2)
+-
+-        ForEach(Self.sparkles.indices, id: \.self) { index in
+-          let sparkle = Self.sparkles[index]
+-          Y2KSparkle()
+-            .fill(Color.white)
+-            .frame(width: sparkle.2, height: sparkle.2)
+-            .opacity(sparkle.3)
+-            .position(x: size.width * sparkle.0, y: size.height * sparkle.1)
+-        }
+-      }
+-      .frame(width: size.width, height: size.height)
+-    }
+-  }
+-}
+-
+-/// Four-point star with concave sides.
+-private struct Y2KSparkle: Shape {
+-  func path(in rect: CGRect) -> Path {
+-    let c = CGPoint(x: rect.midX, y: rect.midY)
+-    var path = Path()
+-    path.move(to: CGPoint(x: c.x, y: rect.minY))
+-    path.addQuadCurve(to: CGPoint(x: rect.maxX, y: c.y), control: c)
+-    path.addQuadCurve(to: CGPoint(x: c.x, y: rect.maxY), control: c)
+-    path.addQuadCurve(to: CGPoint(x: rect.minX, y: c.y), control: c)
+-    path.addQuadCurve(to: CGPoint(x: c.x, y: rect.minY), control: c)
+-    path.closeSubpath()
+-    return path
+-  }
+-}
+-
+-/// Perspective grid receding toward a horizon at the top of its frame.
+-private struct Y2KGridFloor: Shape {
+-  func path(in rect: CGRect) -> Path {
+-    var path = Path()
+-    let vanishing = CGPoint(x: rect.midX, y: rect.minY - rect.height * 0.6)
+-    for index in -8...8 {
+-      let x = rect.midX + CGFloat(index) * rect.width / 8
+-      let t = rect.height * 0.6 / (rect.height * 1.6)
+-      path.move(to: CGPoint(x: vanishing.x + (x - vanishing.x) * t, y: rect.minY))
+-      path.addLine(to: CGPoint(x: x, y: rect.maxY))
+-    }
+-    for row in 0..<7 {
+-      let progress = pow(CGFloat(row) / 6, 1.8)
+-      let y = rect.minY + rect.height * progress
+-      path.move(to: CGPoint(x: rect.minX, y: y))
+-      path.addLine(to: CGPoint(x: rect.maxX, y: y))
+-    }
+-    return path
+-  }
+-}
+-
+ // MARK: - Mock Screenshot
+ 
+ /// Light web-dashboard snapshot used as the image being annotated.
+```
+
+**File**: `Snapzy/Features/Preferences/Components/PreferencesCapturePreview.swift` (modified, +74/-20)
+```diff
+@@ -2,10 +2,12 @@
+ //  PreferencesCapturePreview.swift
+ //  Snapzy
+ //
+-//  Animated preview above the Capture tab's segmented control. Shows the
+-//  top-right corner of a display and plays a short, looping simulation of the
+-//  active pane (area selection, screenshot, recording, OCR) using the live
+-//  preference values.
++//  Preview above the Capture tab's segmented control. Shows the top-right
++//  corner of a display and plays one short simulation of the active pane (area
++//  selection, screenshot, recording, OCR) using the live preference values,
++//  then rests on a still frame. It replays once whenever the pane or a setting
++//  changes, so an idle Capture tab costs no CPU (a continuous loop used ~19%
++//  app CPU plus ~14% WindowServer, Debug build, while the tab was visible).
+ //
+ 
+ import SwiftUI
+@@ -72,6 +74,8 @@ struct CaptureSettingsPreview: View {
+   @State private var elapsed = 0
+   /// Bumped on each simulated click so ripples restart.
+   @State private var clickCount = 0
++  /// False once the single pass has settled on the resting frame.
++  @State private var isPlaying = false
+ 
+   // MARK: - Canvas
+ 
+@@ -113,7 +117,7 @@ struct CaptureSettingsPreview: View {
+ 
+   private var sceneCanvas: some View {
+     ZStack(alignment: .topLeading) {
+-      PaintedSkyBackdrop()
++      CloudSkyBackdrop()
+ 
+       notesWindow
+       // Capture overlays sit above the menu bar, so dimming covers the whole display.
+@@ -133,9 +137,19 @@ struct CaptureSettingsPreview: View {
+ 
+   // MARK: - Script
+ 
+-  /// Restarts the loop whenever the pane or a timing-relevant value changes.
++  /// Replays the pass whenever the pane or any previewed setting changes, so a
++  /// toggle that only shows mid-script (window detection, click ripples) still
++  /// gives visible feedback.
+   private var scriptID: String {
+-    "\(scene)-\(keystrokeDuration)-\(reduceMotion)"
++    let settings: [Any] = [
++      showSelectionAreaOverlay, autoDetectWindow, autoDetectElement, showMagnifier,
++      showMagnifierColorPanel, magnifierSize, screenshotShowCursor, includeWindowShadow,
++      recordingShowCursor, dimNonSelectedArea, showAreaBorder, hoverBarVisible,
++      showTimeOnMenuBar, highlightSize, highlightDuration, rippleCount, highlightOpacity,
++      highlightColorData?.hashValue ?? 0, keystrokeFontSize, keystrokePosition,
++      keystrokeDuration, ocrNotification, ocrLinkDetection,
++    ]
++    return "\(scene)-\(reduceMotion)-" + settings.map { "\($0)" }.joined(separator: ",")
+   }
+ 
+   private var stepDurations: [Double] {
+@@ -159,23 +173,28 @@ struct CaptureSettingsPreview: View {
+     withTransaction(transaction) { step = 0 }
+ 
+     guard !reduceMotion else {
+-      withTransaction(transaction) { step = restingStep }
++      withTransaction(transaction) {
++        isPlaying = false
++        step = restingStep
++      }
        return
      }
  
-@@ -2727,6 +2729,7 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-           // `isOCRProcessing` alone guards against starting a second OCR.
-           self.isAreaSelectionActive = false
-           self.isOCRProcessing = true
-+          let clipboardChangeCount = NSPasteboard.general.changeCount
+-    // State changes only a few times a second; SwiftUI interpolates the rest
+-    // on the render server, so the loop itself costs almost nothing.
+-    let durations = stepDurations
+-    while !Task.isCancelled {
+-      for (index, duration) in durations.enumerated() {
+-        withAnimation(.easeInOut(duration: min(duration, 0.8))) { step = index }
+-        if scene == .recording {
+-          elapsed += 1
+-          if index == 1 || index == 4 { clickCount += 1 }
+-        }
+-        try? await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
+-        if Task.isCancelled { return }
++    // One pass, then rest. A forever loop kept SwiftUI re-rendering the whole
++    // scene and WindowServer compositing it for as long as the tab was open.
++    isPlaying = true
++    for (index, duration) in stepDurations.enumerated() {
++      withAnimation(.easeInOut(duration: min(duration, 0.8))) { step = index }
++      if scene == .recording {
++        elapsed += 1
++        if index == 1 || index == 4 { clickCount += 1 }
+       }
++      try? await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
++      if Task.isCancelled { return }
++    }
++    withAnimation(.easeInOut(duration: 0.5)) {
++      isPlaying = false
++      step = restingStep
+     }
+   }
  
-           let progressToast = AppStatusBarController.shared.isMenuBarIconVisible
-             ? nil
-@@ -2738,10 +2741,15 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-               iconMode: .spinner
-             )
+@@ -541,6 +560,19 @@ struct CaptureSettingsPreview: View {
+       .position(Self.recordingCursorPath[isClickStep ? step : 1])
+       .opacity(isClickStep ? 1 : 0)
  
-+          let slowNotice = OCRSlowRunNotice(progressToast: progressToast)
-+          self.ocrSlowNotice = slowNotice
++      // The resting frame keeps the click highlight visible as frozen rings, so the
++      // mouse-highlight settings stay readable without animating.
++      if !isPlaying {
++        FrozenClickRipples(
++          color: highlightColor,
++          diameter: highlightSize * 0.7,
++          opacity: highlightOpacity,
++          count: max(1, min(rippleCount, 5))
++        )
++        .position(recordingCursor)
++        .transition(.opacity)
++      }
 +
-           Task { @MainActor in
-             var progressToastResolved = false
-             defer {
-               self.isOCRProcessing = false
-+              self.ocrSlowNotice = nil
-+              slowNotice.dismiss()
-               hiddenWindowSession.restore()
-               if let progressToast, !progressToastResolved {
-                 AppToastManager.shared.dismiss(progressToast)
-@@ -2779,9 +2787,13 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-               let captureDurationMs = Self.elapsedMilliseconds(since: captureStartTime)
+       if showsKeystroke {
+         keystrokeBadge
+           .frame(width: rect.width - 20, height: rect.height - 20, alignment: keystrokeAlignment)
+@@ -1018,6 +1050,28 @@ private struct ClickRipple: View {
+   }
+ }
  
-               let processingStartTime = CFAbsoluteTimeGetCurrent()
-+              slowNotice.start()
-               async let qrResultTask = self.detectQRCodes(in: image)
--              async let recognizedTextTask = self.recognizeOCRText(in: image)
--              let (qrResult, recognizedText) = await (qrResultTask, recognizedTextTask)
-+              async let textOutcomeTask = self.recognizeOCRText(in: image)
-+              let (qrResult, textOutcome) = await (qrResultTask, textOutcomeTask)
-+              slowNotice.stop()
-+              let recognizedText = textOutcome.text
-+              let processingDuration = CFAbsoluteTimeGetCurrent() - processingStartTime
-               let processingDurationMs = Self.elapsedMilliseconds(since: processingStartTime)
-               let totalDurationMs = Self.elapsedMilliseconds(since: operationStartTime)
- 
-@@ -2793,6 +2805,22 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-                   "processingMs": processingDurationMs,
-                   "totalMs": totalDurationMs,
-                 ]
-+                if let failure = textOutcome.failure {
-+                  if let progressToast {
-+                    AppToastManager.shared.update(
-+                      progressToast,
-+                      message: failure.localizedDescription,
-+                      style: .error,
-+                      duration: 4,
-+                      variant: .compact
-+                    )
-+                    progressToastResolved = true
-+                  } else {
-+                    AppToastManager.shared.show(message: failure.localizedDescription, style: .error, duration: 4)
-+                  }
-+                  QuickAccessSound.failed.play()
-+                  return
-+                }
-                 guard let recognizedText,
-                       !recognizedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                   if let progressToast {
-@@ -2804,6 +2832,8 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-                       variant: .compact
-                     )
-                     progressToastResolved = true
-+                  } else {
-+                    AppToastManager.shared.show(message: L10n.OCR.noTextFound, style: .warning)
-                   }
-                   DiagnosticLogger.shared.log(
-                     .warning,
-@@ -2817,7 +2847,16 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-                 var context = performanceContext
-       
++/// Still vers
 ```
 
-**File**: `Snapzy/Features/Capture/OCRDelivery.swift` (added, +116/-0)
+**File**: `Snapzy/Features/Preferences/Components/PreferencesDragEndMouseUpMonitor.swift` (added, +46/-0)
 ```diff
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,46 @@
 +//
-+//  OCRDelivery.swift
++//  PreferencesDragEndMouseUpMonitor.swift
 +//  Snapzy
 +//
-+//  How an OCR capture reports a slow run and hands over a late result.
++//  Owns the app-local `leftMouseUp` monitor the reorderable settings lists use as the
++//  authoritative drag-end signal. Lives in a `@StateObject` so the monitor is removed when
++//  the view graph is released, because SwiftUI does not fire `onDisappear` when the
++//  Preferences window tears its hosting view down (`contentView = nil`).
 +//
 +
 +import AppKit
++import Combine
 +
-+/// What text recognition produced for one capture. "Failed" must never be shown as "no text".
-+enum OCRTextOutcome {
-+  case recognized(String)
-+  case noText
-+  case failed(Error)
++final class PreferencesDragEndMouseUpMonitor: ObservableObject {
++  private var token: Any?
++  private var handler: (() -> Void)?
 +
-+  var text: String? {
-+    if case .recognized(let text) = self { return text }
-+    return nil
-+  }
-+
-+  var failure: Error? {
-+    if case .failed(let error) = self { return error }
-+    return nil
-+  }
-+}
-+
-+/// Rules for results that arrive after the user has likely moved on.
-+nonisolated enum OCRDeliveryPolicy {
-+  /// Recognition running longer than this is announced as slow.
-+  static let slowThreshold: TimeInterval = 3
-+  /// Past this, a translation waits for a click instead of popping up.
-+  static let unattendedThreshold: TimeInterval = 10
-+
-+  /// A late result must not replace something the user copied while waiting.
-+  /// Quick runs always write: the capture is still what the user is doing.
-+  static func shouldHoldClipboard(
-+    elapsed: TimeInterval,
-+    changeCountAtStart: Int,
-+    currentChangeCount: Int
-+  ) -> Bool {
-+    elapsed >= slowThreshold && currentChangeCount != changeCountAtStart
-+  }
-+
-+  static func shouldHoldTranslation(elapsed: TimeInterval) -> Bool {
-+    elapsed >= unattendedThreshold
-+  }
-+}
-+
-+/// Tells the user why one OCR capture is taking long, whether or not the menu bar
-+/// spinner is visible.
-+@MainActor
-+final class OCRSlowRunNotice {
-+  private let progressToast: AppToastHandle?
-+  private var ownToast: AppToastHandle?
-+  private var timer: Task<Void, Never>?
-+  private var isSlow = false
-+  private var usesBuiltInEngine = true
-+
-+  /// - Parameter progressToast: the capture's existing progress toast, reused when present.
-+  init(progressToast: AppToastHandle?) {
-+    self.progressToast = progressToast
-+  }
-+
-+  /// Message for a repeated shortcut press, or nil while the run is not slow yet.
-+  var repeatTriggerMessage: String? {
-+    isSlow && usesBuiltInEngine ? L10n.OCR.stillPreparing : nil
-+  }
-+
-+  func start() {
-+    usesBuiltInEngine = OCRModelResolver().resolveStoredSelection().selection == .builtIn
-+    timer = Task { [weak self] in
-+      try? await Task.sleep(nanoseconds: UInt64(OCRDeliveryPolicy.slowThreshold * 1_000_000_000))
-+      guard !Task.isCancelled else { return }
-+      self?.announce()
-+    }
-+  }
-+
-+  /// Recognition finished: stop waiting, but leave any toast for the result to replace.
-+  func stop() {
-+    timer?.cancel()
-+    timer = nil
-+  }
-+
-+  /// Removes the slow toast unless another toast has already replaced it.
-+  func dismiss() {
++  /// Installs the monitor. Idempotent: any previous monitor is removed first, so repeated
++  /// `onAppear` calls (one per section, or re-appearance) can never orphan a monitor.
++  func start(_ handler: @escaping () -> Void) {
 +    stop()
-+    if let ownToast {
-+      AppToastManager.shared.dismiss(ownToast)
-+      self.ownToast = nil
++    self.handler = handler
++    // `[weak self]`: the global monitor registry must never keep this object (or the view
++    // state captured by `handler`) alive if removal is somehow missed.
++    token = NSEvent.addLocalMonitorForEvents(matching: .leftMouseUp) { [weak self] event in
++      self?.handler?()
++      return event
 +    }
 +  }
 +
-+  private func announce() {
-+    isSlow = true
-+    DiagnosticLogger.shared.log(.info, .ocr, "OCR capture is slow", context: OCRDiagnostics.runtimeContext())
-+    let message = usesBuiltInEngine ? L10n.OCR.preparingModel : L10n.OCR.takingLonger
-+    if let progressToast {
-+      AppToastManager.shared.update(
-+        progressToast,
-+        message: message,
-+        style: .info,
-+        duration: nil,
-+        variant: .compact,
-+        iconMode: .spinner
-+      )
-+    } else {
-+      ownToast = AppToastManager.shared.show(
-+        message: message,
-+        style: .info,
-+        duration: nil,
-+        variant: .compact,
-+        iconMode: .spinner
-+      )
++  func stop() {
++    if let token {
++      NSEvent.removeMonitor(token)
++    }
++    token = nil
++    handler = nil
++  }
++
++  /// Deliberately not `@MainActor`: a main-actor deinit would hop through the back-deployed
++  /// swift_task_deinitOnExecutor, which aborts on macOS 13-15 (#668).
++  deinit {
++    if let token {
++      NSEvent.removeMonitor(token)
 +    }
 +  }
 +}
 ```
 
-**File**: `Snapzy/Features/Capture/OCRPendingResultPrompt.swift` (added, +143/-0)
+**File**: `Snapzy/Features/Preferences/Components/PreferencesMenuBarPreview.swift` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,143 @@
-+//
-+//  OCRPendingResultPrompt.swift
-+//  Snapzy
-+//
-+//  Floating prompt holding a late OCR result until the user takes it. It stays until
-+//  clicked or closed, needs no notification permission, and keeps the text in memory only.
-+//
-+
-+import AppKit
-+import SwiftUI
-+
-+@MainActor
-+final class OCRPendingResultPrompt {
-+  static let shared = OCRPendingResultPrompt()
-+
-+  fileprivate static let panelWidth: CGFloat = 380
-+  /// Same slot as the OCR link prompt, above the bottom-center toasts.
-+  private static let bottomMargin: CGFloat = 100
-+
-+  private var panel: NSPanel?
-+
-+  private init() {}
-+
-+  func showCopy(text: String, onCopy: @escaping () -> Void) {
-+    show(
-+      message: L10n.OCR.pendingCopyMessage,
-+      preview: OCRNotificationContent.preview(text),
-+      actionTitle: L10n.OCR.pendingCopyAction,
-+      action: onCopy
-+    )
-+  }
-+
-+  func showTranslation(sourceText: String, onTranslate: @escaping () -> Void) {
-+    show(
-+      message: L10n.OCR.pendingTranslateMessage,
-+      preview: OCRNotificationContent.preview(sourceText),
-+      actionTitle: L10n.OCR.pendingTranslateAction,
-+      action: onTranslate
-+    )
-+  }
-+
-+  private func show(message: String, preview: String, actionTitle: String, action: @escaping () -> Void) {
-+    let mouseLocation = NSEvent.mouseLocation
-+    guard let screen = NSScreen.screens.first(where: { $0.frame.contains(mouseLocation) })
-+      ?? NSScreen.main ?? NSScreen.screens.first
-+    else { return }
-+
-+    close()
-+
-+    let view = OCRPendingResultView(
-+      message: message,
-+      preview: preview,
-+      actionTitle: actionTitle,
-+      onAction: { [weak self] in
-+        self?.close()
-+        action()
-+      },
-+      onClose: { [weak self] in self?.close() }
-+    )
-+    let hostingView = NSHostingView(rootView: view)
-+    let size = CGSize(width: Self.panelWidth, height: hostingView.fittingSize.height)
-+    let visibleFrame = screen.visibleFrame
-+    let frame = CGRect(
-+      x: visibleFrame.midX - size.width / 2,
-+      y: visibleFrame.minY + Self.bottomMargin,
-+      width: size.width,
-+      height: size.height
-+    )
-+
-+    let newPanel = NSPanel(
-+      contentRect: frame,
-+      styleMask: [.borderless, .nonactivatingPanel],
-+      backing: .buffered,
-+      defer: false
-+    )
-+    newPanel.level = .statusBar
-+    newPanel.isOpaque = false
-+    newPanel.backgroundColor = .clear
-+    newPanel.hasShadow = true
-+    newPanel.hidesOnDeactivate = false
-+    newPanel.isMovableByWindowBackground = true
-+    newPanel.becomesKeyOnlyIfNeeded = true
-+    newPanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-+    CaptureChromeWindowRegistry.configureAppWindow(newPanel)
-+    newPanel.contentView = hostingView
-+    newPanel.orderFrontRegardless()
-+    panel = newPanel
-+    DiagnosticLogger.shared.log(.info, .ocr, "OCR pending result prompt shown")
-+  }
-+
-+  private func close() {
-+    panel?.orderOut(nil)
-+    panel = nil
-+  }
-+}
-+
-+private struct OCRPendingResultView: View {
-+  let message: String
-+  let preview: String
-+  let actionTitle: String
-+  let onAction: () -> Void
-+  let onClose: () -> Void
-+
-+  var body: some View {
-+    VStack(alignment: .leading, spacing: 8) {
-+      HStack(alignment: .top, spacing: 8) {
-+        VStack(alignment: .leading, spacing: 2) {
-+          Text(L10n.OCR.pendingTitle)
-+            .font(.system(size: 13, weight: .semibold))
-+          Text(message)
-+            .font(.system(size: 11))
-+            .foregroundColor(.secondary)
-+            .fixedSize(horizontal: false, vertical: true)
-+        }
-+        Spacer(minLength: 6)
-+        Button(action: onClose) {
-+          Image(systemName: "xmark")
-+            .font(.system(size: 10, weight: .bold))
-+            .foregroundColor(.secondary)
-+            .frame(width: 20, height: 20)
-+            .contentShape(Circle())
-+        }
-+        .buttonStyle(.plain)
-+        .accessibilityLabel(L10n.Common.close)
-+      }
-+
-+      Text(verbatim: preview)
-+        .font(.system(size: 12))
-+        .lineLimit(2)
-+        .frame(maxWidth: .infinity, alignment: .leading)
-+
-+      HStack {
-+        Spacer()
-+        Button(actionTitle, action: onAction)
-+          .controlSize(.small)
+@@ -32,7 +32,7 @@ struct MenuBarSettingsPreview: View {
+ 
+   private var screen: some View {
+     ZStack(alignment: .topLeading) {
+-      PaintedSkyBackdrop()
++      CloudSkyBackdrop()
+ 
+       menuBar
+     }
+```
+
+**File**: `Snapzy/Features/Preferences/Components/PreferencesMenuBarSettingsView.swift` (modified, +13/-21)
+```diff
+@@ -16,7 +16,7 @@ struct MenuBarSettingsView: View {
+   @ObservedObject private var store = MenuBarCustomizationStore.shared
+   @State private var draggedItem: MenuBarItemKind?
+   @State private var activeDragID: UUID?
+-  @State private var mouseUpMonitor: Any?
++  @StateObject private var dragEndMonitor = PreferencesDragEndMouseUpMonitor()
+   @State private var iconRefreshID = UUID()
+   @State private var showImportError = false
+   @State private var isCustomDropTargeted = false
+@@ -65,6 +65,18 @@ struct MenuBarSettingsView: View {
+       }
+     }
+     .formStyle(.grouped)
++    .onAppear {
++      // Authoritative drag-end signal: leftMouseUp always fires on the main thread at the
++      // end of every drag, even when SwiftUI replaces a row's drop delegate mid-reorder.
++      // One monitor for the whole page (not per group section) so none can be orphaned.
++      let dragged = $draggedItem
++      let active = $activeDragID
++      dragEndMonitor.start {
++        if dragged.wrappedValue != nil { dragged.wrappedValue = nil }
++        if active.wrappedValue != nil { active.wrappedValue = nil }
 +      }
 +    }
-+    .padding(12)
-+    .frame(width: OCRPendingResultPrompt.panelWidth, alignment: .leading)
-+    .background(.regularMaterial, in: Radius.rect(Radius.panel))
-+    .overlay(Radius.rect(Radius.panel).strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5))
-+  }
-+}
-```
-
-**File**: `Snapzy/Features/Capture/OCRResultNotifier.swift` (modified, +7/-0)
-```diff
-@@ -71,6 +71,13 @@ final class OCRResultNotifier {
-         style: .warning,
-         position: .bottomCenter
-       )
-+    case .engineUnavailable:
-+      AppToastManager.shared.show(
-+        message: L10n.OCR.engineUnavailable,
-+        style: .error,
-+        position: .bottomCenter,
-+        duration: 4
-+      )
-     case .failed(let errorDescription):
-       AppToastManager.shared.show(
-         message: errorDescription,
-```
-
-**File**: `Snapzy/Resources/Localization/Features/Capture.xcstrings` (modified, +639/-0)
-```diff
-@@ -29762,6 +29762,645 @@
-           }
++    .onDisappear { dragEndMonitor.stop() }
+     .alert(L10n.PreferencesMenuBar.importFailedTitle, isPresented: $showImportError) {
+       Button(L10n.Common.ok, role: .cancel) {}
+     } message: {
+@@ -230,26 +242,6 @@ struct MenuBarSettingsView: View {
          }
        }
-+    },
-+    "ocr.engine-unavailable": {
-+      "extractionState": "manual",
-+      "localizations": {
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Die Texterkennung konnte nicht geladen werden. Versuche es erneut oder starte Snapzy neu, falls das Problem bleibt."
-+          }
-+        },
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Text recognition couldn't load. Try again, or quit and reopen Snapzy if it keeps happening."
-+          }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "No se pudo cargar el reconocimiento de texto. Inténtalo de nuevo o cierra y vuelve a abrir Snapzy si persiste."
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Impossible de charger la reconnaissance de texte. Réessayez, ou quittez puis rouvrez Snapzy si le problème persiste."
-+          }
-+        },
-+        "he": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "לא ניתן היה לטעון את זיהוי הטקסט. נסה שוב, ואם זה חוזר, צא מ-Snapzy ופתח מחדש."
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "テキスト認識を読み込めませんでした。もう一度試すか、繰り返す場合は Snapzy を再起動してください。"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "텍스트 인식을 불러올 수 없습니다. 다시 시도하고, 계속되면 Snapzy를 종료 후 다시 실행하세요."
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Не удалось загрузить распознавание текста. Повторите попытку или перезапустите Snapzy, если ошибка повторяется."
-+          }
-+        },
-+        "vi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Không tải được bộ nhận dạng văn bản. Hãy thử lại; nếu vẫn lỗi, thoát rồi mở lại Snapzy."
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "无法加载文字识别。请重试；如果仍然失败，请退出并重新打开 Snapzy。"
-+          }
-+        },
-+        "zh-Hant": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "無法載入文字辨識。請再試一次；若持續發生，請結束並重新開啟 Snapzy。"
-+          }
-+        }
-+      }
-+    },
-+    "ocr.preparing-model": {
-+      "extractionState": "manual",
-+      "localizations": {
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Text wird noch gelesen. macOS bereitet möglicherweise das Erkennungsmodell vor, das kann über eine Minute dauern."
-+          }
-+        },
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Still reading text. macOS may be preparing the recognition model, which can take over a minute."
-+          }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Todavía leyendo el texto. Es posible que macOS esté preparando el modelo de reconocimiento, lo que puede tardar más de un minuto."
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Lecture du texte en cours. macOS prépare peut-être le modèle de reconnaissance, ce qui peut prendre plus d’une minute."
-+          }
-+        },
-+        "he": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "עדיין קורא את הטקסט. ייתכן ש-macOS מכין את מודל הזיהוי, וזה עשוי לקחת יותר מדקה."
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "テキストを読み取り中です。macOS が認識モデルを準備している可能性があり、1分以上かかることがあります。"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "아직 텍스트를 읽는 중입니다. macOS가 인식 모델을 준비 중일 수 있으며 1분 넘게 걸릴 수 있습니다."
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Текст всё ещё читается. Возможно, macOS готовит модель распознавания, это может занять больше минуты."
-+          }
-+        },
-+        "vi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Vẫn đang đọc văn bản. macOS có thể đang chuẩn bị model nhận dạng, việc này có thể mất hơn một phút."
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "仍在读取文字。macOS 可能正在准备识别模型，这可能需要一分钟以上。"
-+          }
-+        },
-+        "zh-Hant": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "仍在讀取文字。macOS 可能正在準備辨識模型，這可能需要一分鐘以上。"
-+          }
-+        }
-+      }
-+    },
-+    "ocr.taking-longer": {
-```
-
-**File**: `Snapzy/Services/Diagnostics/AppToastManager.swift` (modified, +6/-2)
-```diff
-@@ -358,8 +358,12 @@ final class AppToastManager {
-     NSAnimationContext.runAnimationGroup({ context in
-       context.duration = 0.16
-       panel.animator().alphaValue = 0
--    }, completionHandler: {
--      panel.orderOut(nil)
-+    }, completionHandler: { [weak self] in
-+      // A toast presented during the fade reuses this panel and must stay up.
-+      MainActor.assumeIsolated {
-+        guard presentationID == self?.activePresentationID else { return }
-+        panel.orderOut(nil)
-+      }
-     })
+       .padding(.vertical, 4)
+-      .onAppear {
+-        // Authoritative drag-end signal: leftMouseUp always fires on the main
+-        // thread at the end of every drag, even when SwiftUI replaces a row's
+-        // drop delegate mid-reorder.
+-        mouseUpMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseUp) { event in
+-          if self.draggedItem != nil {
+-            self.draggedItem = nil
+-          }
+-          if self.activeDragID != nil {
+-            self.activeDragID = nil
+-          }
+-          return event
+-        }
+-      }
+-      .onDisappear {
+-        if let monitor = mouseUpMonitor {
+-          NSEvent.removeMonitor(monitor)
+-          mouseUpMonitor = nil
+-        }
+-      }
+     }
    }
  
 ```
 
-**File**: `Snapzy/Services/Media/OCR/OCREngineFailure.swift` (added, +66/-0)
+**File**: `Snapzy/Features/Preferences/Components/PreferencesQuickAccessActionCustomizationView.swift` (modified, +7/-15)
 ```diff
-@@ -0,0 +1,66 @@
-+//
-+//  OCREngineFailure.swift
-+//  Snapzy
-+//
-+//  Tells a broken Vision text engine apart from an image with no text, and gathers
-+//  the context needed to diagnose slow or failed recognition.
-+//
-+
-+import AppKit
-+import Foundation
-+
-+/// A failure of the Vision text recognition engine itself (model load, Neural Engine
-+/// runtime). No other profile or image variant can get past it.
-+nonisolated enum OCREngineFailure {
-+  private static let maximumUnderlyingDepth = 5
-+
-+  /// - Parameter imageWasNormalized: false when Vision got the original bitmap. An image
-+  ///   reader error may then be about those pixels, which a re-rendered pass can still read.
-+  static func matches(_ error: Error, imageWasNormalized: Bool = true) -> Bool {
-+    var current: NSError? = error as NSError
-+    var depth = 0
-+    while let candidate = current, depth < maximumUnderlyingDepth {
-+      if imageWasNormalized, candidate.domain.contains("CRImageReaderError") { return true }
-+      if "\(candidate.domain) \(candidate.localizedDescription)".lowercased().contains("e5rt") { return true }
-+      current = candidate.userInfo[NSUnderlyingErrorKey] as? NSError
-+      depth += 1
-+    }
-+    return false
-+  }
-+}
-+
-+nonisolated enum OCRDiagnostics {
-+  /// A single Vision call slower than this is logged. Warm recognition is well under 1 s.
-+  static let slowRecognitionThreshold: TimeInterval = 5
-+
-+  /// How long ago the app launched and the Mac last woke, to correlate cold model caches.
-+  static func runtimeContext(now: Date = Date()) -> [String: String] {
-+    var context: [String: String] = [:]
-+    if let launchDate = NSRunningApplication.current.launchDate {
-+      context["secondsSinceLaunch"] = "\(Int(now.timeIntervalSince(launchDate)))"
-+    }
-+    if let wakeDate = lastWakeDate() {
-+      context["secondsSinceWake"] = "\(Int(now.timeIntervalSince(wakeDate)))"
-+    }
-+    return context
-+  }
-+
-+  static func errorContext(_ error: Error) -> [String: String] {
-+    let nsError = error as NSError
-+    var context = ["errorDomain": nsError.domain, "errorCode": "\(nsError.code)"]
-+    if let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError {
-+      context["underlyingErrorDomain"] = underlying.domain
-+      context["underlyingErrorCode"] = "\(underlying.code)"
-+    }
-+    return context
-+  }
-+
-+  private static func lastWakeDate() -> Date? {
-+    var wakeTime = timeval()
-+    var size = MemoryLayout<timeval>.stride
-+    guard sysctlbyname("kern.waketime", &wakeTime, &size, nil, 0) == 0, wakeTime.tv_sec > 0 else {
-+      return nil
-+    }
-+    return Date(timeIntervalSince1970: TimeInterval(wakeTime.tv_sec))
-+  }
-+}
+@@ -14,7 +14,7 @@ struct QuickAccessActionCustomizationView: View {
+   @ObservedObject private var swipeActionStore = QuickAccessSwipeActionStore.shared
+   @State private var draggedAction: QuickAccessActionKind? = nil
+   @State private var activeDragID: UUID? = nil
+-  @State private var mouseUpMonitor: Any?
++  @StateObject private var dragEndMonitor = PreferencesDragEndMouseUpMonitor()
+ 
+   var body: some View {
+     Section(L10n.PreferencesQuickAccess.previewSection) {
+@@ -62,22 +62,14 @@ struct QuickAccessActionCustomizationView: View {
+           // Authoritative drag-end signal: leftMouseUp always fires on the main thread
+           // at the end of every drag, even when performDrop is skipped because SwiftUI
+           // replaced a List row's drop delegate mid-reorder.
+-          mouseUpMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseUp) { event in
+-            if self.draggedAction != nil {
+-              self.draggedAction = nil
+-            }
+-            if self.activeDragID != nil {
+-              self.activeDragID = nil
+-            }
+-            return event
+-          }
+-        }
+-        .onDisappear {
+-          if let monitor = mouseUpMonitor {
+-            NSEvent.removeMonitor(monitor)
+-            mouseUpMonitor = nil
++          let dragged = $draggedAction
++          let active = $activeDragID
++          dragEndMonitor.start {
++            if dragged.wrappedValue != nil { dragged.wrappedValue = nil }
++            if active.wrappedValue != nil { active.wrappedValue = nil }
+           }
+         }
++        .onDisappear { dragEndMonitor.stop() }
+ 
+         HStack {
+           Spacer()
 ```
 
----
-
-### Incident Patch 2: `074af933` (2026-12-04)
-**Commit Message**: fix: stop area capture freezing when the system has thousands of off-screen windows (#839)
-
-Screenshot flows prefetched SCShareableContent.current, which also walks every
-off-screen window of every process. With thousands of them (a leaking
-CursorUIViewService) the fetch took seconds, and the synchronous mouse-up grab
-queued behind it on the main actor.
-
-Fetch on-screen windows only. That content usually omits a menu-bar-only
-Snapzy, so resolve the app's own SCRunningApplication separately to keep
-"exclude own app" working. Before macOS 14.4 there is no cheap way to do that,
-so the standard prefetch there is unchanged.
-
-Also log fetch duration, and the system window count after a slow grab.
-
-Fixes #838
-
-**File**: `Snapzy/Features/Capture/CaptureViewModel.swift` (modified, +22/-1)
+**File**: `Snapzy/Features/Preferences/Components/PreferencesQuickAccessPreviewThumbnail.swift` (modified, +37/-13)
 ```diff
-@@ -1662,18 +1662,39 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
-       return snapshot
-     }
-     if !snapshots.isEmpty {
-+      let grabMs = Int(Date().timeIntervalSince(grabStartedAt) * 1000)
-       DiagnosticLogger.shared.log(
-         .info, .capture,
-         "Mouse-up fast snapshots grabbed",
-         context: [
-           "displays": "\(snapshots.count)",
--          "grabMs": "\(Int(Date().timeIntervalSince(grabStartedAt) * 1000))"
-+          "grabMs": "\(grabMs)"
-         ]
-       )
-+      if grabMs > Self.slowMouseUpGrabThresholdMs {
-+        logWindowCountAfterSlowGrab(grabMs: grabMs)
-+      }
-     }
-     return snapshots
-   }
+@@ -5,6 +5,7 @@
+ //  Screenshot-like thumbnail used by the Quick Access settings preview.
+ //
  
-+  private static let slowMouseUpGrabThresholdMs = 500
++import ImageIO
+ import SwiftUI
+ 
+ struct QuickAccessSettingsPreviewThumbnail: View {
+@@ -13,29 +14,52 @@ struct QuickAccessSettingsPreviewThumbnail: View {
+ 
+   @Environment(\.colorScheme) private var colorScheme
+ 
+-  private static let lightWallpaperImage = loadBundledWallpaper(named: "default-tahoe-light")
+-  private static let darkWallpaperImage = loadBundledWallpaper(named: "default-tahoe-dark")
++  /// Downsampled wallpaper thumbnails. The bundled wallpapers are 6016 px (a full decode is
++  /// ~52 MB of IOSurface), but this preview draws ~100 pt, so only a small thumbnail is
++  /// decoded, and it lives in an `NSCache` the system can purge instead of a `static let`.
++  private static let thumbnailCache: NSCache<NSString, NSImage> = {
++    let cache = NSCache<NSString, NSImage>()
++    cache.countLimit = 4
++    cache.totalCostLimit = 8 * 1024 * 1024
++    return cache
++  }()
+ 
+-  private static func loadBundledWallpaper(named resourceName: String) -> NSImage? {
+-    [
++  private static func wallpaperThumbnail(named resourceName: String, maxPixelSize: Int) -> NSImage? {
++    let key = "\(resourceName)@\(maxPixelSize)" as NSString
++    if let cached = thumbnailCache.object(forKey: key) { return cached }
 +
-+  /// A slow grab can mean WindowServer is crowded with another process's off-screen windows
-+  /// (issue #838). Counting them is itself slow there, so it runs off the main actor.
-+  private func logWindowCountAfterSlowGrab(grabMs: Int) {
-+    Task {
-+      let windowCount = await Task.detached(priority: .utility) {
-+        (CGWindowListCopyWindowInfo(.optionAll, kCGNullWindowID) as? [[String: Any]])?.count ?? 0
-+      }.value
-+      DiagnosticLogger.shared.log(
-+        .warning, .capture,
-+        "Slow mouse-up snapshot grab",
-+        context: ["grabMs": "\(grabMs)", "systemWindows": "\(windowCount)"]
-+      )
-+    }
++    let url = [
+       Bundle.main.url(forResource: resourceName, withExtension: "jpg", subdirectory: "Wallpapers"),
+       Bundle.main.url(forResource: resourceName, withExtension: "jpg", subdirectory: "Resources/Wallpapers"),
+       Bundle.main.url(forResource: resourceName, withExtension: "jpg"),
+     ]
+     .compactMap { $0 }
+-    .compactMap { NSImage(contentsOf: $0) }
+     .first
++    guard let url,
++          let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
++          let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, [
++            kCGImageSourceCreateThumbnailFromImageAlways: true,
++            kCGImageSourceCreateThumbnailWithTransform: true,
++            kCGImageSourceShouldCacheImmediately: true,
++            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
++          ] as CFDictionary)
++    else { return nil }
++
++    let image = NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
++    thumbnailCache.setObject(image, forKey: key, cost: cgImage.width * cgImage.height * 4)
++    return image
 +  }
 +
-   /// Testable core of `captureLiveMouseUpSnapshots`: fast-path gating plus the
-   /// all-or-nothing per-display gather. Returns `[]` when the requested options can't be
-   /// honored by the CG fast path or when ANY display's grab fails — a partial result would
-```
-
-**File**: `Snapzy/Services/Capture/ScreenCaptureManager.swift` (modified, +62/-11)
-```diff
-@@ -492,6 +492,11 @@ final class ScreenCaptureManager: ObservableObject {
-       throw CaptureError.noDisplayFound
-     }
- 
-+    let ownApplications = try await ownApplicationsForFilter(
-+      content: content,
-+      excludeOwnApplication: excludeOwnApplication
-+    )
-+
-     var snapshots = try await withThrowingTaskGroup(
-       of: (CGDirectDisplayID, FrozenDisplaySnapshot).self,
-       returning: [CGDirectDisplayID: FrozenDisplaySnapshot].self
-@@ -509,7 +514,8 @@ final class ScreenCaptureManager: ObservableObject {
-           content: content,
-           excludeDesktopIcons: excludeDesktopIcons,
-           excludeDesktopWidgets: excludeDesktopWidgets,
--          excludeOwnApplication: excludeOwnApplication
-+          excludeOwnApplication: excludeOwnApplication,
-+          ownApplications: ownApplications
-         )
-         let scaleFactor = displaySnapshotScaleFactor(
-           for: screen,
-@@ -635,7 +641,11 @@ final class ScreenCaptureManager: ObservableObject {
-         content: content,
-         excludeDesktopIcons: excludeDesktopIcons,
-         excludeDesktopWidgets: excludeDesktopWidgets,
--        excludeOwnApplication: excludeOwnApplication
-+        excludeOwnApplication: excludeOwnApplication,
-+        ownApplications: try await ownApplicationsForFilter(
-+          content: content,
-+          excludeOwnApplication: excludeOwnApplication
-+        )
-       )
-       // Get the display's backing scale factor dynamically
-       let matchedScreen = NSScreen.screens.first(where: {
-@@ -928,6 +938,16 @@ final class ScreenCaptureManager: ObservableObject {
-       return targets.map { .failure($0.displayID, .noDisplayFound) }
-     }
- 
-+    let ownApplications: [SCRunningApplication]
-+    do {
-+      ownApplications = try await ownApplicationsForFilter(
-+        content: content,
-+        excludeOwnApplication: excludeOwnApplication
-+      )
-+    } catch {
-+      return targets.map { .failure($0.displayID, .captureFailed(error.localizedDescription)) }
-+    }
-+
-     let requests = targets.compactMap {
-       target -> (
-         displayID: CGDirectDisplayID,
-@@ -944,7 +964,8 @@ final class ScreenCaptureManager: ObservableObject {
-         content: content,
-         excludeDesktopIcons: excludeDesktopIcons,
-         excludeDesktopWidgets: excludeDesktopWidgets,
--        excludeOwnApplication: excludeOwnApplication
-+        excludeOwnApplication: excludeOwnApplication,
-+        ownApplications: ownApplications
-       )
-       let nativeScaleFactor = displaySnapshotScaleFactor(
-         for: target.screen,
-@@ -2042,7 +2063,11 @@ final class ScreenCaptureManager: ObservableObject {
-       content: content,
-       excludeDesktopIcons: excludeDesktopIcons,
-       excludeDesktopWidgets: excludeDesktopWidgets,
--      excludeOwnApplication: excludeOwnApplication
-+      excludeOwnApplication: excludeOwnApplication,
-+      ownApplications: try await ownApplicationsForFilter(
-+        content: content,
-+        excludeOwnApplication: excludeOwnApplication
-+      )
-     )
-     guard let matchingScreen = targetScreen ?? NSScreen.screens.first(where: {
-       Int($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID ?? 0)
-@@ -2835,10 +2860,21 @@ final class ScreenCaptureManager: ObservableObject {
++  /// Covers a 2x display at the preview's largest overlay scale (1.5x) without upscaling.
++  private var thumbnailMaxPixelSize: Int {
++    min(1024, max(256, Int((max(width, height) * 3).rounded(.up))))
    }
  
-   private func fetchShareableContent(includeDesktopWindows: Bool) async throws -> SCShareableContent {
--    if includeDesktopWindows {
--      return try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+   private var previewWallpaperImage: NSImage? {
+-    switch colorScheme {
+-    case .dark:
+-      return Self.darkWallpaperImage ?? Self.lightWallpaperImage
+-    case .light:
+-      return Self.lightWallpaperImage ?? Self.darkWallpaperImage
+-    @unknown default:
+-      return Self.lightWallpaperImage ?? Self.darkWallpaperImage
 -    }
--    return try await SCShareableContent.current
-+    let startedAt = Date()
-+    let content = try await ShareableContentQuery.forCapturePrefetch(
-+      includeDesktopWindows: includeDesktopWindows
-+    )
-+    DiagnosticLogger.shared.log(
-+      .debug,
-+      .capture,
-+      "Shareable content fetched",
-+      context: [
-+        "mode": shareableContentCacheMode(includeDesktopWindows: includeDesktopWindows).rawValue,
-+        "duration_ms": "\(Int(Date().timeIntervalSince(startedAt) * 1000))",
-+        "windows": "\(content.windows.count)",
-+      ]
-+    )
-+    return content
++    let primary = colorScheme == .dark ? "default-tahoe-dark" : "default-tahoe-light"
++    let fallback = colorScheme == .dark ? "default-tahoe-light" : "default-tahoe-dark"
++    return Self.wallpaperThumbnail(named: primary, maxPixelSize: thumbnailMaxPixelSize)
++      ?? Self.wallpaperThumbnail(named: fallback, maxPixelSize: thumbnailMaxPixelSize)
    }
  
-   private func makeShareableContentPrefetchTask(includeDesktopWindows: Bool) -> ShareableContentPrefetchTask {
-@@ -2898,6 +2934,20 @@ final class ScreenCaptureManager: ObservableObject {
-     }
-   }
- 
-+  /// Snapzy's entry for `buildFilter`, or empty when the filter has no use for it: own app
-+  /// included and no visible capture chrome to leave out. Resolved apart from `buildFilter`
-+  /// because `content` usually doesn't list a menu-bar-only Snapzy.
-+  private func ownApplicationsForFilter(
-+    content: SCShareableContent,
-+    excludeOwnApplication: Bool
-+  ) async throws -> [SCRunningApplication] {
-+    let hasVisibleChrome = !CaptureChromeWindowRegistry.shared
-+      .screenshotExcludedWindowIDs(visibleOnly: true)
-+      .isEmpty
-+    guard excludeOwnApplication || hasVisibleChrome else { return [] }
-+    return try await ShareableContentQuery.ownApplicatio
-```
-
-**File**: `Snapzy/Services/Capture/ShareableContentQuery.swift` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+//
-+//  ShareableContentQuery.swift
-+//  Snapzy
-+//
-+//  ScreenCaptureKit shareable-content queries used by screenshot flows
-+//
-+
-+import Foundation
-+import ScreenCaptureKit
-+
-+nonisolated enum ShareableContentQuery {
-+  /// On-screen windows only, desktop windows included.
-+  ///
-+  /// Screenshot flows must not use `SCShareableContent.current`: it also walks every
-+  /// off-screen window of every process, which takes seconds once WindowServer holds
-+  /// thousands of them, and the synchronous mouse-up grab queues behind that fetch
-+  /// (issue #838).
-+  static func onScreen() async throws -> SCShareableContent {
-+    try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
-+  }
-+
-+  /// Content prefetched for a capture. On-screen only, except for standard prefetches
-+  /// before macOS 14.4: there `ownApplications(in:)` could only recover Snapzy through a
-+  /// full enumeration after the mouse is released, so the full one stays up front.
-+  static func forCapturePrefetch(includeDesktopWindows: Bool) async throws -> SCShareableContent {
-+    if !includeDesktopWindows, #unavailable(macOS 14.4) {
-+      return try await SCShareableContent.current
-+    }
-+    return try await onScreen()
-+  }
-+
-+  /// Snapzy's own entry for an app-level capture filter.
-+  ///
-+  /// `onScreen()` lists only apps that own an on-screen window, so a menu-bar-only Snapzy
-+  /// is usually missing from it. The filter still needs the entry: excluding the app also
-+  /// covers windows it shows after the content was fetched.
-+  static func ownApplications(in content: SCShareableContent) async throws -> [SCRunningApplication] {
-+    guard let bundleID = Bundle.main.bundleIdentifier else { return [] }
-+    return try await matches(
-+      in: content.applications,
-+      where: { $0.bundleIdentifier == bundleID },
-+      otherwiseSearching: { try await contentListingOwnApplication().applications }
-+    )
-+  }
-+
-+  /// `listed` entries passing `isIncluded`; only when there are none, the entries passing it
-+  /// from `fallback`, which is therefore never queried for an app that is already listed.
-+  static func matches<Element>(
-+    in listed: [Element],
-+    where isIncluded: (Element) -> Bool,
-+    otherwiseSearching fallback: () async throws -> [Element]
-+  ) async rethrows -> [Element] {
-+    let found = listed.filter(isIncluded)
-+    guard found.isEmpty else { return found }
-+    return try await fallback().filter(isIncluded)
-+  }
-+
-+  /// macOS 14.4+ can list just this process, at a cost independent of how many windows
-+  /// other processes own. Earlier releases only offer the full enumeration.
-+  private static func contentListingOwnApplication() async throws -> SCShareableContent {
-+    if #available(macOS 14.4, *), let content = try? await currentProcessContent() {
-+      return content
-+    }
-+    return try await SCShareableContent.current
-+  }
-+
-+  @available(macOS 14.4, *)
-+  private static func currentProcessContent() async throws -> SCShareableContent {
-+    try await withCheckedThrowingContinuation { continuation in
-+      SCShareableContent.getCurrentProcessShareableContent { content, error in
-+        if let content {
-+          continuation.resume(returning: content)
-+        } else {
-+          continuation.resume(throwing: error ?? CocoaError(.featureUnsupported))
-+        }
-+      }
-+    }
-+  }
-+}
-```
-
-**File**: `Snapzy/Services/Capture/WindowSelectionQueryService.swift` (modified, +2/-2)
-```diff
-@@ -345,7 +345,7 @@ enum WindowSelectionQueryService {
-         )
-       }
- 
--      let refreshedContent = try await SCShareableContent.current
-+      let refreshedContent = try await ShareableContentQuery.onScreen()
-       return refreshedContent.windows.first { $0.windowID == windowID && $0.isOnScreen }
-     } catch {
-       DiagnosticLogger.shared.logError(
-@@ -389,7 +389,7 @@ enum WindowSelectionQueryService {
-     if let prefetchedContentTask {
-       return try await prefetchedContentTask.value
-     }
--    return try await SCShareableContent.current
-+    return try await ShareableContentQuery.onScreen()
-   }
- 
-   private static func displayID(for frame: CGRect) -> CGDirectDisplayID? {
-```
-
-**File**: `SnapzyTests/Services/Capture/ShareableContentQueryTests.swift` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+//
-+//  ShareableContentQueryTests.swift
-+//  SnapzyTests
-+//
-+//  Own-application lookup for on-screen-only shareable content (issue #838).
-+//  `SCShareableContent` cannot be constructed in tests, so the lookup rule is
-+//  covered through its generic core.
-+//
-+
-+@testable import Snapzy
-+import XCTest
-+
-+final class ShareableContentQueryTests: XCTestCase {
-+  func testListedMatchDoesNotQueryFallback() async {
-+    var fallbackQueries = 0
-+
-+    let result = await ShareableContentQuery.matches(
-+      in: ["finder", "snapzy"],
-+      where: { $0 == "snapzy" },
-+      otherwiseSearching: {
-+        fallbackQueries += 1
-+        return []
-+      }
-+    )
-+
-+    XCTAssertEqual(result, ["snapzy"])
-+    XCTAssertEqual(fallbackQueries, 0)
-+  }
-+
-+  func testUnlistedAppIsTakenFromFallback() async {
-+    let result = await ShareableContentQuery.matches(
-+      in: ["finder"],
-+      where: { $0 == "snapzy" },
-+      otherwiseSearching: { ["dock", "snapzy"] }
-+    )
-+
-+    XCTAssertEqual(result, ["snapzy"])
-+  }
-+
-+  func testAppMissingEverywhereYieldsNothing() async {
-+    let result = await ShareableContentQuery.matches(
-+      in: ["finder"],
-+      where: { $0 == "snapzy" },
-+      otherwiseSearching: { ["dock"] }
-+    )
-+
-+    XCTAssertEqual(result, [])
-+  }
-+
-+  func testFallbackErrorPropagates() async {
-+    struct QueryFailed: Error {}
-+
-+    do {
-+      _ = try await ShareableContentQuery.matches(
-+        in: [String](),
-+        where: { _ in true },
-+        otherwiseSearching: { throw QueryFailed() }
-+      )
-+      XCTFail("expected the fallback error")
-+    } catch {
-+      XCTAssertTrue(error is QueryFailed)
-+    }
-+  }
-+}
+   var body: some View {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #851** (2026-12-08): chore: release v2.3.0-beta.18 (@github-actions[bot])
+- **PR #849** (2026-12-08): fix: cut Preferences memory retention and stop leaking a menu bar monitor (@duongductrong)
 - **PR #844** (2026-12-05): chore: release v2.3.0-beta.17 (@github-actions[bot])
 - **PR #843** (2026-12-05): fix: report OCR engine failures and slow runs instead of "no text found" (@duongductrong)
 - **PR #840** (2026-12-04): chore: release v2.3.0-beta.16 (@github-actions[bot])
 - **PR #839** (2026-12-04): fix: stop area capture freezing when the system has thousands of off-screen windows (@duongductrong)
-- **PR #831** (2026-12-01): chore: release v2.3.0-beta.15 (@github-actions[bot])
-- **PR #828** (2026-12-01): fix(config): preserve symlinks when writing config.toml (@harshit97)
 
 ---
 
@@ -2140,31 +1760,60 @@ Fixes #838
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. report OCR engine failures and slow runs instead of "no text found"
+## X. Cut Preferences memory retention and stop leaking a menu bar monitor
 
 **RULE**:
-When implementing operations in `Snapzy/Features/Annotate/AnnotateState.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Snapzy/App/MenuBarIconRenderer.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `436910a9`: report OCR engine failures and slow runs instead of "no text found". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f2baa4a6`: Cut Preferences memory retention and stop leaking a menu bar monitor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Features/Annotate/AnnotateState.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/App/MenuBarIconRenderer.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        OCRResultNotifier.shared.report(.failure(for: error))
+  /// Rendered status images keyed by style (+ custom file stamp). Preferences views call
+  /// `statusImage(for:)` from view bodies; without this every body evaluation re-decoded
+  /// the 3714 px bundled artwork (or the user's PNG) and re-drew it.
+  private var statusImageCache: [String: NSImage] = [:]
+  /// Small template copy of the bundled mark for in-app chrome (Preferences sidebar tile).
+  private var cachedBundledGlyph: NSImage?
+
+  /// 18pt template image for the given style, cached. Falls back to the bundled
+    let key = cacheKey(for: style)
+    if let cached = statusImageCache[key] { return cached }
+    guard let image = renderStatusImage(for: style) else { return nil }
+    statusImageCache[key] = image
+    return image
+  }
+
+  /// The bundled mark rendered once into a small template bitmap (canvas-proportional, so a
+  /// SwiftUI `.resizable().scaledToFit()` frame sizes it exactly like the full asset). Using
+  /// `Image("MenubarIcon")` directly makes CoreUI keep a 26 MB decoded surface alive.
+  func bundledGlyphImage() -> NSImage? {
+    if let cachedBundledGlyph { return cachedBundledGlyph }
+    guard let source = NSImage(named: "MenubarIcon") else { return nil }
+    le
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        OCRResultNotifier.shared.report(.failed(errorDescription: error.localizedDescription))
+  /// 18pt template image for the given style. Falls back to the bundled
+    resizedIcon.lockFocus()
+    appIcon.draw(
+      in: drawRect,
+      from: NSRect(origin: .zero, size: appIcon.size),
+      operation: .copy,
+      fraction: 1.0
+    )
+    resizedIcon.unlockFocus()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `436910a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f2baa4a6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

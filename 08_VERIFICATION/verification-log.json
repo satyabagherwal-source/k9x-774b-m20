@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-67J9",
-    "timestamp": "2026-12-06T05:47:19.077Z",
-    "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-    "contentHash": "e16e3b48a68b12d4e02d9263bc4dfc860805b926e8c7fc48c249d785029e65e8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-68YT",
-    "timestamp": "2026-12-06T05:47:20.933Z",
-    "repository": "ducaale/xh",
-    "learningId": "learn-github-ducaale-xh",
-    "contentHash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-6CP5",
-    "timestamp": "2026-12-06T05:47:25.769Z",
-    "repository": "yazinsai/OpenOats",
-    "learningId": "learn-github-yazinsai-openoats",
-    "contentHash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-L5R2",
     "timestamp": "2026-12-06T05:58:56.606Z",
     "repository": "facebook/sam3",
@@ -7492,6 +7447,51 @@
     "contentHash": "99a258259437440464a932953d6c157e8df7254b27b5565926f20c67eb7edcc2",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-1I81",
+    "timestamp": "2026-12-08T16:02:51.649Z",
+    "repository": "Edge0/Audio8-TTS-Realistic-Air",
+    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
+    "contentHash": "66df2dbb451596d46a87a102429e97ed428f8dce742961b9d5a320b693da6fae",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-1OFW",
+    "timestamp": "2026-12-08T16:02:59.708Z",
+    "repository": "duongductrong/Snapzy",
+    "learningId": "learn-github-duongductrong-snapzy",
+    "contentHash": "5eb5ccb2e2d42a30258528a0ce395959d0688d284baac7674995599703f03001",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-1TQL",
+    "timestamp": "2026-12-08T16:03:06.573Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "e5cc9f2ffecadf73742f054753bb29d6ed968821e33d99efa26aa63361066a34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

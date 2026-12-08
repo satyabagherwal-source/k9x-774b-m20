@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T15:50:26.658Z",
+  "last_updated": "2026-12-08T16:03:14.388Z",
   "total_records": 3635,
   "domains": {
     "A": {
@@ -13062,8 +13062,8 @@
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "8ea56d3b277eeba2c1eb152847a13a9083999113d1077619534d39f14fbc97dd",
-      "created_at": "2026-12-02T12:22:22.236Z"
+      "content_hash": "ce3aa570b0ea96b785aecb01ba48db1e7b8234d7b7924e11f5dab4c298550729",
+      "created_at": "2026-12-08T16:03:07.348Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants",
@@ -21873,10 +21873,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "314dffda6fd0f3a510214855f1d36174a66f914eb0e0930d4517126a6dab2308",
-      "created_at": "2026-12-04T01:06:42.790Z"
+      "content_hash": "f8625aed224071a2b43f4dbe95a5ed4ad75c75401f6fdd2942a19e4b1dd7511a",
+      "created_at": "2026-12-08T16:02:52.066Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -25415,8 +25415,8 @@
       "title": "Technical Construction Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-technical-construction-intelligence-duongductrong-snapzy-co.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "a38c170f1529e0ddedc4d0b1a06fcf1c4f0089bfd6c298ad8b25f4fe4b6e4df9",
-      "created_at": "2026-12-05T15:26:55.716Z"
+      "content_hash": "5a65211a151e926c9944400688859021d3adcd9d9335eb0ca6fd1b9303ea2a47",
+      "created_at": "2026-12-08T16:03:00.515Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian",
@@ -25424,8 +25424,8 @@
       "title": "Technical Construction Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-learnings-technical-construction-intelligence-duongductrong.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "2f2da0a3552124a9686bea356ce1717d2cb9c8e1a5b5e0a212e78cb419687c55",
-      "created_at": "2026-12-05T15:27:03.042Z"
+      "content_hash": "12a09b28d51fc518e6119cf10e9de1a74e7ebbb66fbed6cd066d4155d8346b86",
+      "created_at": "2026-12-08T16:03:12.576Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants",
@@ -35407,8 +35407,8 @@
       "title": "Architecture Intelligence: crate-crate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-learnings-architecture-intelligence-crate-crate-learnings-core-invar.md",
       "repository": "crate-crate-learnings",
-      "content_hash": "b5d0760c7df58ae6c23b1f1a50f3b7171c48c8c43f7877286f7057f252e26252",
-      "created_at": "2026-12-02T12:22:29.443Z"
+      "content_hash": "bfd692e2243c8a0fc50f141f2047e8aec9694b1bb0a793965520bebedf67a630",
+      "created_at": "2026-12-08T16:03:14.388Z"
     },
     "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -39902,8 +39902,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
-      "content_hash": "d9c9c0e203e75f3baf3dc278d42310fc60cdeeb1140c59dfdc3cf6ec046d699e",
-      "created_at": "2026-12-04T00:44:20.508Z"
+      "content_hash": "c93f9e79129ea86e38963ebb25f0d5e5583c34dbc44f8dbe1e4187da736ac2b7",
+      "created_at": "2026-12-08T16:03:11.233Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants",

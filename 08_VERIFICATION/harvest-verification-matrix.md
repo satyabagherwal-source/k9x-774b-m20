@@ -17171,3 +17171,6 @@
 | `CYCLE-20261208-K79S` | `2026-12-08T15:49:24.304Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`bfcf3e69...`) |
 | `CYCLE-20261208-KIZT` | `2026-12-08T15:49:39.497Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | Yes (`99a25825...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T15:50:22.391Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6D63C97B` [Domain D] | Yes (`445035dd...`) |
+| `CYCLE-20261208-1I81` | `2026-12-08T16:02:51.649Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md` | Yes (`66df2dbb...`) |
+| `CYCLE-20261208-1OFW` | `2026-12-08T16:02:59.708Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12945` | Yes (`5eb5ccb2...`) |
+| `CYCLE-20261208-1TQL` | `2026-12-08T16:03:06.573Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12946` | Yes (`e5cc9f2f...`) |

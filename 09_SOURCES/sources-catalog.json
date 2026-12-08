@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "84f73329",
+    "sourceVersion": "dd83b1a0",
     "license": "Apache-2.0",
-    "contentHash": "c2e631d075548d733c5db03a49f65a893d7866cb485cca2d17feb50b1959b047",
-    "lastHarvestedAt": "2026-12-05T07:02:36.613Z",
+    "contentHash": "e5cc9f2ffecadf73742f054753bb29d6ed968821e33d99efa26aa63361066a34",
+    "lastHarvestedAt": "2026-12-08T16:03:06.578Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -9153,10 +9153,10 @@
     "repository": "duongductrong/Snapzy",
     "platform": "github",
     "sourceUrl": "https://github.com/duongductrong/Snapzy",
-    "sourceVersion": "297751f2",
+    "sourceVersion": "7c86c2c5",
     "license": "BSD-3-Clause",
-    "contentHash": "9127d18c5fba51436e3a9f454e09f1f4a94c267fca8f6c5081366857517c8d41",
-    "lastHarvestedAt": "2026-12-05T15:26:55.160Z",
+    "contentHash": "5eb5ccb2e2d42a30258528a0ce395959d0688d284baac7674995599703f03001",
+    "lastHarvestedAt": "2026-12-08T16:02:59.714Z",
     "learningId": "learn-github-duongductrong-snapzy"
   },
   "scrapy-plugins-scrapy-deltafetch": {
@@ -11665,8 +11665,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-0.6b",
     "license": "Open-Source",
-    "contentHash": "f6fbe91955b2f6629cc2e23d4258f73588dddf8a931376ff44043e47bce717db",
-    "lastHarvestedAt": "2026-12-04T00:44:02.346Z",
+    "contentHash": "66df2dbb451596d46a87a102429e97ed428f8dce742961b9d5a320b693da6fae",
+    "lastHarvestedAt": "2026-12-08T16:02:51.655Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b"
   },
   "dagoste-squadra": {

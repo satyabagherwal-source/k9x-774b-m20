@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T15:50:24.148Z",
+  "updated_at": "2026-12-08T16:03:13.575Z",
   "stats": {
-    "total_discovered": 15848,
-    "approved_pending_harvest": 15070,
+    "total_discovered": 15849,
+    "approved_pending_harvest": 15071,
     "harvested_count": 0,
     "rejected_count": 778,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15065,
+      "COMMUNITY_AND_EXPERT": 15066,
       "OFFICIAL_DOCUMENTATION": 446,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -343240,6 +343240,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
         "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-6000C75B6A4C": {
+      "id": "SRC-6000C75B6A4C",
+      "url": "https://github.com/crate/crate/issues/20769",
+      "title": "https://github.com/crate/crate/issues/20769",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T16:03:13.574Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
       }
     }
   }

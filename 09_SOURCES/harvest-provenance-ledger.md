@@ -17204,3 +17204,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-08T15:49:24.310Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `0ed80586` | Multi-dimensional audit evidence | 2026-12-08T15:49:39.503Z |
 | `learn-dom-d-6d63c97b` | `project://caviraoss-longmemory` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-08T15:50:22.391Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-08T16:02:51.655Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `7c86c2c5` | Multi-dimensional audit evidence | 2026-12-08T16:02:59.714Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `dd83b1a0` | Multi-dimensional audit evidence | 2026-12-08T16:03:06.578Z |
