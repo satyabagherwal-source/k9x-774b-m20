@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T00:11:52.339Z",
-  "total_records": 3599,
+  "last_updated": "2026-12-08T00:22:28.416Z",
+  "total_records": 3601,
   "domains": {
     "A": {
       "total": 34,
@@ -2116,7 +2116,7 @@
       ]
     },
     "H": {
-      "total": 917,
+      "total": 919,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3034,7 +3034,9 @@
         "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor"
       ]
     },
     "I": {
@@ -9591,8 +9593,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "da59449b44ae91eed49a86b06686d98c36f9c68dbb8a0caef24a7d38a0365d86",
-      "created_at": "2026-12-05T12:51:23.262Z"
+      "content_hash": "cdecd8d6d50d49e2f4c02c80cbe68ebfd8976803d812471acaefa862d48398c7",
+      "created_at": "2026-12-08T00:22:15.781Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -17857,8 +17859,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "c3b68719accf6185e94a7dfddf91a9a99e77bbb3a0275dd336e30a06c8d1567b",
-      "created_at": "2026-12-06T19:23:30.476Z"
+      "content_hash": "d468615e278576292a0dc00d7d7843077be64e67db2923c6e7ff0d873a853bec",
+      "created_at": "2026-12-08T00:22:19.181Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -20588,8 +20590,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "6ebc0fbbef045fb40014f3959e3612e0d7dfcf12a182715f4ff2c78c578e3367",
-      "created_at": "2026-12-06T07:49:00.822Z"
+      "content_hash": "dc88ca7f4e478fd0ee3ac8be7eec5e7a8e1fe461c334ed661ebf3fe04881d55c",
+      "created_at": "2026-12-08T00:22:05.904Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -20615,8 +20617,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "a69967ecf958db66b8722ff8e1d4c9c1c62c94199f630a4660bc50ab3609455e",
-      "created_at": "2026-12-06T07:49:15.806Z"
+      "content_hash": "2b4e9b992aea7fa9e9c34bd3b381f1290490de5826a25950366084207d813df6",
+      "created_at": "2026-12-08T00:22:24.041Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -58378,8 +58380,8 @@
       "title": "Technical Construction Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chaos-mesh-chaos-mesh-technical-construction-intelligence-chaos-mesh-chaos-mesh-.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "a1f6fad23eeef435514fec41ef1790003ff6dcfbfc83698033331ba75e9f8438",
-      "created_at": "2026-12-05T00:05:44.615Z"
+      "content_hash": "38a5cf5060f60dd1b36a77df4d4b6a50629267ff7082e8bca99e649a1c53d5e5",
+      "created_at": "2026-12-08T00:22:13.810Z"
     },
     "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria",
@@ -58387,8 +58389,8 @@
       "title": "Technical Construction Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chaos-mesh-chaos-mesh-learnings-technical-construction-intelligence-chaos-mesh-c.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "114b990c116290fb59fa92f0e4d5014fd7e69f83c825393b278814c7bb4dffa1",
-      "created_at": "2026-12-05T00:05:50.714Z"
+      "content_hash": "6706f78cb7a2ccd052aeb2144a0102b0a68cc60c638a17ba4585f4a1ef615f97",
+      "created_at": "2026-12-08T00:22:28.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants",
@@ -62778,6 +62780,24 @@
       "repository": "arnasdon-wacrm-learnings",
       "content_hash": "286c9f22b78bd6675e1ba3d3313b271f07f57f4a62e7838f2d22f18044717fe2",
       "created_at": "2026-12-08T00:11:48.453Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: GitLiveApp/firebase-kotlin-sdk Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gitliveapp-firebase-kotlin-sdk-technical-construction-intelligence-gitliveapp-fi.md",
+      "repository": "GitLiveApp/firebase-kotlin-sdk",
+      "content_hash": "bfdc845ada1c991cd13cb8bfa7e18306df9b279c56a30295500298be9440169d",
+      "created_at": "2026-12-08T00:22:10.778Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: gitliveapp-firebase-kotlin-sdk-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gitliveapp-firebase-kotlin-sdk-learnings-technical-construction-intelligence-git.md",
+      "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "content_hash": "f47015ee2f99c187feb3e2722bbfe357ef0cba0f52a8673c36c1f712b39b5636",
+      "created_at": "2026-12-08T00:22:25.860Z"
     }
   }
 }

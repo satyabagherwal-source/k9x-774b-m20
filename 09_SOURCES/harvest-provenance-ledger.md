@@ -17008,3 +17008,8 @@ Every entry in this ledger must capture:
 | `learn-github-arnasdon-wacrm` | `https://github.com/ArnasDon/wacrm` | `97f74e03` | Multi-dimensional audit evidence | 2026-12-08T00:11:23.314Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `6081a920` | Multi-dimensional audit evidence | 2026-12-08T00:11:38.536Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `95384610` | Multi-dimensional audit evidence | 2026-12-08T00:11:42.948Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `10d9a6d3` | Multi-dimensional audit evidence | 2026-12-08T00:22:05.306Z |
+| `learn-github-gitliveapp-firebase-kotlin-sdk` | `https://github.com/GitLiveApp/firebase-kotlin-sdk` | `3e85c14e` | Multi-dimensional audit evidence | 2026-12-08T00:22:10.202Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `17b3ff69` | Multi-dimensional audit evidence | 2026-12-08T00:22:13.199Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `69ae4b20` | Multi-dimensional audit evidence | 2026-12-08T00:22:15.217Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `cb6fa320` | Multi-dimensional audit evidence | 2026-12-08T00:22:18.603Z |

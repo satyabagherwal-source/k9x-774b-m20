@@ -1,58 +1,44 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for gitliveapp/firebase/kotlin/sdk
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for GitLiveApp/firebase-kotlin-sdk
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "gitliveapp/firebase/kotlin/sdk",
-  "source_url": "https://github.com/gitliveapp/firebase/kotlin/sdk",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "GitLiveApp/firebase-kotlin-sdk",
+  "source_url": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
+  "source_version": "3e85c14e",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-08T00:22:10.512Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-gitliveapp-firebase-kotlin-sdk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gitliveapp/firebase/kotlin/sdk](https://github.com/gitliveapp/firebase/kotlin/sdk) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk) (Revision: `3e85c14e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T00:22:10.512Z`  
+> **Learning ID**: `learn-github-gitliveapp-firebase-kotlin-sdk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gitliveapp/firebase/kotlin/sdk` (Commit: `historical`)
+- **Target Repository**: `GitLiveApp/firebase-kotlin-sdk` (Commit: `3e85c14e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md`  
-> **Source**: github ([https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk))  
-> **Source Version**: `888384d7`  
-> **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T05:33:10.229Z  
-> **Learning ID**: `learn-github-gitliveapp-firebase-kotlin-sdk`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): GitLiveApp/firebase-kotlin-sdk
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T05:33:09.180Z  
+> **Harvest Timestamp**: 2026-12-08T00:22:08.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `GitLiveApp/firebase-kotlin-sdk`
-- **Description**: A Kotlin-first SDK for Firebase
+- **Description**: Firebase Kotlin Multiplatform SDK
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1730 stars
+- **Stars / Engagement**: 1735 stars
 
 ---
 
@@ -61,6 +47,72 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `firebase-app/src/commonMain/kotlin/java/util/Date.kt`
+```
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package java.util
+
+import dev.gitlive.firebase.DATE_JVM_ONLY
+
+/**
+ * Stands in for `java.util.Date` so that the Firebase Android SDK members taking or returning one (`Timestamp(Date)`,
+ * `Timestamp.toDate()`) can be declared in common code and deprecated with an error naming their `kotlin.time.Instant`
+ * counterparts. A value of this type cannot exist in common code: the class has no members and cannot be constructed.
+ * On Android and the JVM the class is a header stub that is stripped from the output (see buildSrc utils/HeaderStubs.kt),
+ * so code there uses the JDK's.
+ */
+@Deprecated(DATE_JVM_ONLY, level = DeprecationLevel.ERROR)
+public class Date private constructor()
+
+```
+
+### Core Architecture Module: `firebase-app/src/commonMain/kotlin/java/util/concurrent/Executor.kt`
+```
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package java.util.concurrent
+
+import dev.gitlive.firebase.EXECUTOR_JVM_ONLY
+
+/**
+ * Stands in for `java.util.concurrent.Executor` so that the Firebase Android SDK members taking one (the `Executor` overloads
+ * of the `Task` listeners and continuations and of `addSnapshotListener`, `SnapshotListenOptions.Builder.setExecutor`) can be
+ * declared in common code and deprecated with an error naming their multiplatform counterparts. A value of this type cannot
+ * exist in common code: the interface has no members and nothing implements it. On Android and the JVM the interface is a
+ * header stub that is stripped from the output (see buildSrc utils/HeaderStubs.kt), so code there uses the JDK's.
+ */
+@Deprecated(EXECUTOR_JVM_ONLY, level = DeprecationLevel.ERROR)
+public interface Executor
+
+```
+
+### Core Architecture Module: `firebase-app/src/commonMain/kotlin/java/util/concurrent/TimeUnit.kt`
+```
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package java.util.concurrent
+
+import dev.gitlive.firebase.TIME_UNIT_JVM_ONLY
+
+/**
+ * Stands in for `java.util.concurrent.TimeUnit` so that the Firebase Android SDK members taking one
+ * (`HttpsCallableReference.setTimeout(Long, TimeUnit)`) can be declared in common code and deprecated with an error
+ * naming their `kotlin.time.Duration` counterparts. A value of this type cannot exist in common code: the class has no
+ * members and cannot be constructed. On Android and the JVM the class is a header stub that is stripped from the output
+ * (see buildSrc utils/HeaderStubs.kt), so code there uses the JDK's enum.
+ */
+@Deprecated(TIME_UNIT_JVM_ONLY, level = DeprecationLevel.ERROR)
+public class TimeUnit private constructor()
+
+```
 
 ### Core Architecture Module: `.claude/skills/update-api-coverage/api_coverage.py`
 ```
@@ -287,791 +339,579 @@ def compat_report_coverage(moddir):
     path = os.path.join(ROOT, moddir, 'api', 'android-sdk-compat
 ```
 
-### Core Architecture Module: `firebase-analytics/src/androidMain/kotlin/dev/gitlive/firebase/analytics/analytics.kt`
+### Core Architecture Module: `firebase-analytics/src/androidMain/kotlin/android/os/Bundle.android.kt`
 ```
-@file:JvmName("analyticsAndroid")
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package android.os
+
+import dev.gitlive.firebase.analytics.stub
+
+/*
+ * Header stub for android.os.Bundle (see buildSrc utils/HeaderStubs.kt): it only satisfies the `expect` declaration at
+ * compile time and is deleted from the compilation output, so the platform class binds at runtime. Every member must
+ * exist on the real class with the same JVM signature (verified by the build against the Android platform jar, and
+ * against firebase-java-sdk's class on the JVM).
+ */
+public actual class Bundle : Parcelable {
+    public actual constructor()
+
+    public actual constructor(bundle: Bundle)
+
+    public actual fun putString(key: String?, value: String?): Unit = stub()
+    public actual fun putInt(key: String?, value: Int): Unit = stub()
+    public actual fun putLong(key: String?, value: Long): Unit = stub()
+    public actual fun putDouble(key: String?, value: Double): Unit = stub()
+    public actual fun putBoolean(key: String?, value: Boolean): Unit = stub()
+    public actual fun putBundle(key: String?, value: Bundle?): Unit = stub()
+    public actual fun putAll(bundle: Bundle): Unit = stub()
+
+    /** The `items` of an e-commerce event; bundles are parcelable on Android. */
+    public fun putParcelableArray(key: String?, value: Array<out Parcelable>?): Unit = stub()
+
+    public actual fun getString(key: String?): String? = stub()
+    public actual fun getString(key: String?, defaultValue: String): String = stub()
+    public actual fun getInt(key: String?): Int = stub()
+    public actual fun getInt(key: String?, defaultValue: Int): Int = stub()
+    public actual fun getLong(key: String?): Long = stub()
+    public actual fun getLong(key: String?, defaultValue: Long): Long = stub()
+    public actual fun getDouble(key: String?): Double = stub()
+    public actual fun getDouble(key: String?, defaultValue: Double): Double = stub()
+    public actual fun getBoolean(key: String?): Boolean = stub()
+    public actual fun getBoolean(key: String?, defaultValue: Boolean): Boolean = stub()
+    public actual fun getBundle(key: String?): Bundle? = stub()
+
+    public actual fun containsKey(key: String?): Boolean = stub()
+    public actual fun keySet(): Set<String> = stub()
+    public actual fun size(): Int = stub()
+    public actual fun isEmpty(): Boolean = stub()
+    public actual fun remove(key: String?): Unit = stub()
+    public actual fun clear(): Unit = stub()
+
+    override fun describeContents(): Int = stub()
+    override fun writeToParcel(dest: Parcel, flags: Int): Unit = stub()
+}
+
+```
+
+### Core Architecture Module: `firebase-analytics/src/androidMain/kotlin/com/google/firebase/analytics/FirebaseAnalytics.android.kt`
+```
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package com.google.firebase.analytics
+
+import dev.gitlive.firebase.analytics.SET_CURRENT_SCREEN_DEPRECATED
+import android.content.Context
+import android.os.Bundle
+import com.google.android.gms.tasks.Task
+import dev.gitlive.firebase.analytics.internal.NativeAnalytics
+import dev.gitlive.firebase.analytics.stub
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmStatic
+
+/*
+ * Header stub for com.google.firebase:firebase-analytics (see buildSrc utils/HeaderStubs.kt): compiled against, verified
+ * to match the real class (the Android SDK's, or firebase-java-sdk's no-op on the JVM), and deleted from the output so
+ * the real SDK binds at runtime.
+ */
+public actual class FirebaseAnalytics private constructor() {
+    internal actual val native: NativeAnalytics get() = stub()
+
+    public actual fun logEvent(name: String, params: Bundle?): Unit = stub()
+
+    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(SET_CURRENT_SCREEN_DEPRECATED, level = DeprecationLevel.ERROR)
+    public actual fun setCurrentScreen(activity: android.app.Activity, screenName: String?, screenClassOverride: String?): Unit = stub()
+    public actual fun setDefaultEventParameters(parameters: Bundle?): Unit = stub()
+    public actual fun setUserProperty(name: String, value: String?): Unit = stub()
+    public actual fun setConsent(consentSettings: Map<ConsentType, ConsentStatus>): Unit = stub()
+    public actual fun setAnalyticsCollectionEnabled(enabled: Boolean): Unit = stub()
+    public actual fun setUserId(id: String?): Unit = stub()
+    public actual fun setSessionTimeoutDuration(milliseconds: Long): Unit = stub()
+    public actual fun getAppInstanceId(): Task<String?> = stub()
+
+    @Deprecated("Use getAppInstanceId()", ReplaceWith("getAppInstanceId()"))
+    public actual fun getFirebaseInstanceId(): String? = stub()
+    public actual fun getSessionId(): Task<Long?> = stub()
+    public actual fun resetAnalyticsData(): Unit = stub()
+
+    /** The recommended event names. */
+    public actual open class Event protected actual constructor() {
+        public actual companion object {
+            @JvmField public actual val ADD_PAYMENT_INFO: String = "add_payment_info"
+
+            @JvmField public actual val ADD_SHIPPING_INFO: String = "add_shipping_info"
+
+            @JvmField public actual val ADD_TO_CART: String = "add_to_cart"
+
+            @JvmField public actual val ADD_TO_WISHLIST: String = "add_to_wishlist"
+
+            @JvmField public actual val AD_IMPRESSION: String = "ad_impression"
+
+            @JvmField public actual val APP_OPEN: String = "app_open"
+
+            @JvmField public actual val BEGIN_CHECKOUT: String = "begin_checkout"
+
+            @JvmField public actual val CAMPAIGN_DETAILS: String = "campaign_details"
+
+            @JvmField public actual val EARN_VIRTUAL_CURRENCY: String = "earn_virtual_currency"
+
+            @JvmField public actual val GENERATE_LEAD: String = "generate_lead"
+
+            @JvmField public actual val IN_APP_PURCHASE: String = "in_app_purchase"
+
+            @JvmField public actual val JOIN_GROUP: String = "join_group"
+
+            @JvmField public actual val LEVEL_END: String = "level_end"
+
+            @JvmField public actual val LEVEL_START: String = "level_start"
+
+            @JvmField public actual val LEVEL_UP: String = "level_up"
+
+            @JvmField public actual val LOGIN: String = "login"
+
+            @JvmField public actual val POST_SCORE: String = "post_score"
+
+            @JvmField public actual val PURCHASE: String = "purchase"
+
+            @JvmField public actual val REFUND: String = "refund"
+
+            @JvmField public actual val REMOVE_FROM_CART: String = "remove_from_cart"
+
+            @JvmField public actual val SCREEN_VIEW: String = "screen_view"
+
+            @JvmField public actual val SEARCH: String = "search"
+
+            @JvmField public actual val SELECT_CONTENT: String = "select_content"
+
+            @JvmField public actual val SELECT_ITEM: String = "select_item"
+
+            @JvmField public actual val SELECT_PROMOTION: String = "select_promotion"
+
+            @JvmField public actual val SHARE: String = "share"
+
+            @JvmField public actual val SIGN_UP: String = "sign_up"
+
+            @JvmField public actual val SPEND_VIRTUAL_CURRENCY: String = "spend_virtual_currency"
+
+            @JvmField public actual val TUTORIAL_BEGIN: String = "tutorial_begin"
+
+            @JvmField public actual val TUTORIAL_COMPLETE: String = "tutorial_complete"
+
+            @JvmField public actual val UNLOCK_ACHIEVEMENT: String = "unlock_achievement"
+
+            @JvmField public actual val VIEW_CART: String = "view_cart"
+
+            @JvmField public actual val VIEW_ITEM: String = "view_item"
+
+            @JvmField public actual val VIEW_ITEM_LIST: String = "view_item_list"
+
+            @JvmField public actual val VIEW_PROMOTION: String = "view_promotion"
+
+            @JvmField public actual val VIEW_SEARCH_RESULTS: String = "view_search_results"
+        }
+    }
+
+    /** The recommended parameter names. */
+    public actual open class Param protected actual constructor() {
+        public actual companion object {
+            @JvmField public actual val ACHIEVEMENT_ID: String = "achievement_id"
+
+            @JvmField public actual val ACLID: String = "aclid"
+
+            @JvmField public actual val AD_FORMAT: String = "ad_format"
+
+            @JvmField public actual val AD_PLATFORM: String = "ad_platform"
+
+            @JvmField public actual val AD_SOURCE: String = "ad_source"
+
+            @JvmField public actual val AD_UNIT_NAME: String = "ad_unit_name"
+
+            @JvmField public actual val AFFILIATION: String = "affiliation"
+
+            @JvmField public actual val CAMPAIGN: String = "campaign"
+
+            @JvmField public actual val CAMPAIGN_ID: String = "campaign_id"
+
+            @JvmField public actual val CHARACTER: String = "character"
+
+            @JvmField public actual val CONTENT: String = "content"
+
+            @JvmField public actual val CONTENT_TYPE: String = "content_type"
+
+            @JvmField public actual val COUPON: String = "coupon"
+
+            @JvmField public actual val CP1: String = "cp1"
+
+            @JvmField public actual val CREATIVE_FORMAT: String = "creative_format"
+
+            @JvmField public actual val CREATIVE_NAME: String = "creative_name"
+
+            @JvmField public actual val CREATIVE_SLOT: String = "creative_slot"
+
+            @JvmField public actual val CURRENCY: String = "currency"
+
+            @JvmField public actual val DESTINATION: String = "destination"
+
+            @JvmField public actual val DISCOUNT: String = "discount"
+
+            @JvmField public actual val END_DATE: String = "end_date"
+
+            @JvmField public actual val EXTEND_SESSION: String = "extend_session"
+
+            @JvmField public actual val FLIGHT_NUMBER: String = "flight_number"
+
+            @JvmField public actual val FREE_TRIAL: String = "free_trial"
+
+            @JvmField public actual val GROUP_ID: String = "group_id"
+
+            @JvmField public actual val INDEX: String = "index"
+
+            @JvmField public actual val ITEMS: String = "items"
+
+            @JvmField public actual val ITEM_BRAND: String = "item_brand"
+
+            @JvmField public actual val ITEM_CATEGORY: String = "item_category"
+
+            @JvmField public actual val ITEM_CATEGORY2: String = "item_category2"
+
+            @JvmField public actual val ITEM_CATEGORY3: String = "item_category3"
+
+            @JvmField public actual val ITEM_CATEGORY4: String = "item_category4"
+
+            @JvmField public actual val ITEM_CATEGORY5: String = "item_category5"
+
+            @JvmField public actual val ITEM_ID: String = "item_id"
+
+            @JvmField public actual val ITEM_LIST_ID: String = "item_list_id"
+
+            @JvmField public actual val ITEM_LIST_NAME: String = "item_list_name"
+
+            @JvmField public actual val ITEM_NAME: String = "item_name"
+
+            @JvmField public actual val ITEM_VARIANT: String = "item_variant"
+
+            @JvmField public actual val LEVEL: String = "level"
+
+            @JvmField public actual val LEVEL_NAME: String = "level_name"
+
+            @JvmField public actual val LOCATION: String = "location"
+
+            @JvmField public actual val LOCATION_ID: String = "location_id"
+
+            @JvmField public actual val MARKETING_TACTIC: String = "marketing_tactic"
+
+            @JvmField public actual val MEDIUM: String = "medium"
+
+            @JvmField public actual val METHOD: String = "method"
+
+            @JvmField public actual val NUMBER_OF_NIGHTS: String = "number_of_nights"
+
+            @JvmField public actual val NUMBER_OF_PASSENGERS: String = "number_of_passengers"
+
+            @JvmField public actual val NUMBER_OF_ROOMS: String = "number_of_rooms"
+
+            @JvmField public actual val ORIGIN: String = "origin"
+
+            @JvmField public actual val PAYMENT_TYPE: String = "payment_type"
+
+            @JvmField public actual val PRICE: String = "price"
+
+            @JvmField public actual val PRICE_IS_DISCOUNTED: String = "price_is_discounted"
+
+            @JvmField public actual val PRODUCT_ID: String = "product_id"
+
+            @JvmField public actual val PRODUCT_NAME: String = "product_name"
+
+            @JvmField public actual val PROMOTION_ID: String = "promotion_id"
+
+            @JvmField public actual val PROMOTION_NAME: String = "promotion_name"
+
+            @JvmField public actual val QUANTITY: String = "quantity"
+
+            @JvmField public actual val SCORE: String = "score"
+
+            @JvmField public actual val SCREEN_CLASS: String = "screen_class"
+
+            @JvmField public actual val SCREEN_NAME: String = "screen_name"
+
+            @JvmField public actual val SEARCH_TERM: String = "search_term"
+
+            @JvmField public actual val SHIPPING: String = "shipping"
+
+            @JvmField public actual val SHIPPING_TIER: String = "ship
+```
+
+### Core Architecture Module: `firebase-analytics/src/androidMain/kotlin/dev/gitlive/firebase/analytics/HeaderStub.kt`
+```
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
 
 package dev.gitlive.firebase.analytics
+
+internal fun stub(): Nothing = throw UnsupportedOperationException("Header stub; the real Firebase Android SDK class is used at runtime")
+
+```
+
+### Core Architecture Module: `firebase-analytics/src/androidMain/kotlin/dev/gitlive/firebase/analytics/analytics.android.kt`
+```
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
+
+@file:JvmName("analyticsAndroid")
+@file:JvmMultifileClass
+
+package dev.gitlive.firebase.analytics
+
+/** The Firebase Android SDK object this wraps. */
+public val FirebaseAnalytics.android: com.google.firebase.analytics.FirebaseAnalytics get() = compat
+
+```
+
+### Core Architecture Module: `firebase-analytics/src/androidMain/kotlin/dev/gitlive/firebase/analytics/internal/Native.android.kt`
+```
+/*
+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
+ */
+
+package dev.gitlive.firebase.analytics.internal
 
 import android.os.Bundle
+import com.google.android.gms.tasks.Task
+import com.google.firebase.FirebaseApp
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
-import com.google.firebase.analytics.setConsent
-import dev.gitlive.firebase.Firebase
-import dev.gitlive.firebase.FirebaseApp
-import kotlinx.coroutines.tasks.await
-import kotlin.time.Duration
+import dev.gitlive.firebase.analytics.stub
 
-public actual val Firebase.analytics: FirebaseAnalytics
-    get() = FirebaseAnalytics(com.google.firebase.Firebase.analytics)
-
-public actual fun Firebase.analytics(app: FirebaseApp): FirebaseAnalytics = FirebaseAnalytics(com.google.firebase.Firebase.analytics)
-
-public val FirebaseAnalytics.android: com.google.firebase.analytics.FirebaseAnalytics get() = android
-
-public actual class FirebaseAnalytics(internal val android: com.google.firebase.analytics.FirebaseAnalytics) {
-    public actual fun logEvent(name: String, parameters: Map<String, Any>?) {
-        android.logEvent(name, parameters?.toBundle())
-    }
-    public actual fun setUserProperty(name: String, value: String) {
-        android.setUserProperty(name, value)
-    }
-    public actual fun setUserId(id: String?) {
-        android.setUserId(id)
-    }
-    public actual fun resetAnalyticsData() {
-        android.resetAnalyticsData()
-    }
-    public actual fun setDefaultEventParameters(parameters: Map<String, String>) {
-        android.setDefaultEventParameters(parameters.toBundle())
-    }
-
-    public actual fun setAnalyticsCollectionEnabled(enabled: Boolean) {
-        android.setAnalyticsCollectionEnabled(enabled)
-    }
-
-    public actual fun setSessionTimeoutInterval(sessionTimeoutInterval: Duration) {
-        android.setSessionTimeoutDuration(sessionTimeoutInterval.inWholeMilliseconds)
-    }
-
-    public actual suspend fun getSessionId(): Long? = android.sessionId.await()
-
-    public actual fun setConsent(consentSettings: Map<ConsentType, ConsentStatus>) {
-        consentSettings.entries.associate {
-            it.key to when (it.value) {
-                ConsentStatus.GRANTED -> com.google.firebase.analytics.FirebaseAnalytics.ConsentStatus.GRANTED
-                ConsentStatus.DENIED -> com.google.firebase.analytics.FirebaseAnalytics.ConsentStatus.DENIED
-            }
-        }.let { androidConsentSettings ->
-            android.setConsent {
-                androidConsentSettings.entries.forEach {
-                    when (it.key) {
-                        ConsentType.AD_PERSONALIZATION ->
-                            this.adPersonalization = it.value
-
-                        ConsentType.AD_STORAGE ->
-                            this.adStorage = it.value
-
-                        ConsentType.AD_USER_DATA ->
-                            this.adUserData = it.value
-
-                        ConsentType.ANALYTICS_STORAGE ->
-                            this.analyticsStorage = it.value
-                    }
-                }
-            }
-        }
-    }
-
-    public actual enum class ConsentType {
-        AD_PERSONALIZATION,
-        AD_STORAGE,
-        AD_USER_DATA,
-        ANALYTICS_STORAGE,
-    }
-
-    public actual enum class ConsentStatus {
-        GRANTED,
-        DENIED,
-    }
+/** Unused on Android and the JVM, where [FirebaseAnalytics] is a header stub for the real class. */
+internal actual class NativeAnalytics {
+    actual fun logEvent(name: String, params: Bundle?): Unit = stub()
+    actual fun setDefaultEventParameters(parameters: Bundle?): Unit = stub()
+    actual fun setUserProperty(name: String, value: String?): Unit = stub()
+    actual fun setConsent(consentSettings: Map<FirebaseAnalytics.ConsentType, FirebaseAnalytics.ConsentStatus>): Unit = stub()
+    actual fun setAnalyticsCollectionEnabled(enabled: Boolean): Unit = stub()
+    actual fun setUserId(id: String?): Unit = stub()
+    actual fun setSessionTimeoutDuration(milliseconds: Long): Unit = stub()
+    actual fun getAppInstanceId(): Task<String?> = stub()
+    actual fun getFirebaseInstanceId(): String? = stub()
+    actual fun getSessionId(): Task<Long?> = stub()
+    actual fun resetAnalyticsData(): Unit = stub()
 }
 
-public actual class FirebaseAnalyticsException(message: String) : Exception(message)
+internal actual fun nativeAnalytics(app: FirebaseApp?): NativeAnalytics = stub()
 
-private fun Map<String, Any>.toBundle() = Bundle().apply {
+/** Analytics is per process on Android and the JVM; `Firebase.analytics` is the real SDK's `AnalyticsKt.getAnalytics`. */
+internal actual fun compatAnalytics(app: FirebaseApp?): FirebaseAnalytics = com.google.firebase.Firebase.analytics
+
+internal actual fun Map<String, Any?>.toBundle(): Bundle = Bundle().also { bundle ->
     forEach { (key, value) ->
-        when (value::class) {
-            String::class -> putString(key, value as String)
-            Int::class -> putInt(key, value as Int)
-            Long::class -> putLong(key, value as Long)
-            Double::class -> putDouble(key, value as Double)
-            Boolean::class -> putBoolean(key, value as Boolean)
+        when (value) {
+            null -> bundle.putString(key, null)
+            is String -> bundle.putString(key, value)
+            is Int -> bundle.putInt(key, value)
+            is Long -> bundle.putLong(key, value)
+            is Float -> bundle.putDouble(key, value.toDouble())
+            is Double -> bundle.putDouble(key, value)
+            is Boolean -> bundle.putBoolean(key, value)
+            is Bundle -> bundle.putBundle(key, value)
+            is Map<*, *> -> bundle.putBundle(key, value.toStringKeyedBundle())
+            is Array<*> -> bundle.putBundleArray(key, value.map { it.toBundleElement(key) }.toTypedArray())
+            is List<*> -> bundle.putBundleArray(key, value.map { it.toBundleElement(key) }.toTypedArray())
+            else -> throw IllegalArgumentException("Unsupported analytics parameter type ${value::class} for $key")
         }
     }
 }
 
-```
+private fun Map<*, *>.toStringKeyedBundle(): Bundle = entries.associate { (k, v) -> k.toString() to v }.toBundle()
 
-### Core Architecture Module: `firebase-analytics/src/appleMain/kotlin/dev/gitlive/firebase/analytics/analytics.kt`
-```
-package dev.gitlive.firebase.analytics
-
-import cocoapods.FirebaseAnalytics.FIRAnalytics
-import cocoapods.FirebaseAnalytics.setConsent
-import dev.gitlive.firebase.Firebase
-import dev.gitlive.firebase.FirebaseApp
-import dev.gitlive.firebase.FirebaseException
-import kotlinx.coroutines.CompletableDeferred
-import platform.Foundation.NSError
-import kotlin.time.Duration
-import kotlin.time.DurationUnit
-
-public actual val Firebase.analytics: FirebaseAnalytics
-    get() = FirebaseAnalytics(FIRAnalytics)
-
-public actual fun Firebase.analytics(app: FirebaseApp): FirebaseAnalytics = FirebaseAnalytics(FIRAnalytics)
-
-public val FirebaseAnalytics.ios: FIRAnalytics.Companion get() = ios
-
-public actual class FirebaseAnalytics(internal val ios: FIRAnalytics.Companion) {
-    public actual fun logEvent(name: String, parameters: Map<String, Any>?) {
-        val mappedParameters: Map<Any?, Any>? = parameters?.map { it.key to it.value }?.toMap()
-        ios.logEventWithName(name, mappedParameters)
-    }
-    public actual fun setUserProperty(name: String, value: String) {
-        ios.setUserPropertyString(value, name)
-    }
-    public actual fun setUserId(id: String?) {
-        ios.setUserID(id)
-    }
-    public actual fun resetAnalyticsData() {
-        ios.resetAnalyticsData()
-    }
-
-    public actual fun setAnalyticsCollectionEnabled(enabled: Boolean) {
-        ios.setAnalyticsCollectionEnabled(enabled)
-    }
-
-    public actual fun setSessionTimeoutInterval(sessionTimeoutInterval: Duration) {
-        ios.setSessionTimeoutInterval(sessionTimeoutInterval.toDouble(DurationUnit.SECONDS))
-    }
-
-    public actual suspend fun getSessionId(): Long? = ios.awaitResult { sessionIDWithCompletion(it) }
-
-    public actual fun setDefaultEventParameters(parameters: Map<String, String>) {
-        val mappedParameters: Map<Any?, String> = parameters.map { it.key to it.value }.toMap()
-        ios.setDefaultEventParameters(mappedParameters)
-    }
-
-    public actual fun setConsent(consentSettings: Map<ConsentType, ConsentStatus>) {
-        val mappedConsentSettings: Map<Any?, *> = consentSettings.map { it.key.name to it.value.name }.toMap()
-        ios.setConsent(mappedConsentSettings)
-    }
-
-    public actual enum class ConsentType {
-        AD_PERSONALIZATION,
-        AD_STORAGE,
-        AD_USER_DATA,
-        ANALYTICS_STORAGE,
-    }
-
-    public actual enum class ConsentStatus {
-        GRANTED,
-        DENIED,
-    }
+/** An element of an `items` array: a bundle or a map of one. */
+private fun Any?.toBundleElement(key: String): Bundle = when (this) {
+    is Bundle -> this
+    is Map<*, *> -> toStringKeyedBundle()
+    else -> throw IllegalArgumentException("Unsupported analytics parameter element type ${this?.let { it::class }} in $key")
 }
 
-public actual class FirebaseAnalyticsException(message: String) : FirebaseException(message)
-
-internal suspend inline fun <T> T.await(function: T.(callback: (NSError?) -> Unit) -> Unit) {
-    val job = CompletableDeferred<Unit>()
-    function { error ->
-        if (error == null) {
-            job.complete(Unit)
-        } else {
-            job.completeExceptionally(FirebaseAnalyticsException(error.toString()))
-        }
-    }
-    job.await()
-}
-
-internal suspend inline fun <T, reified R> T.awaitResult(function: T.(callback: (R?, NSError?) -> Unit) -> Unit): R {
-    val job = CompletableDeferred<R?>()
-    function { result, error ->
-        if (error == null) {
-            job.complete(result)
-        } else {
-            job.completeExceptionally(FirebaseAnalyticsException(error.toString()))
-        }
-    }
-    return job.await() as R
-}
+internal actual fun Bundle.putBundleArray(key: String?, value: Array<Bundle>): Unit = putParcelableArray(key, value)
 
 ```
 
-### Core Architecture Module: `firebase-analytics/src/commonMain/kotlin/dev/gitlive/firebase/analytics/AnalyticEventConstants.kt`
-```
-@file:Suppress("UnusedReceiverParameter")
-
-package dev.gitlive.firebase.analytics
-
-public val FirebaseAnalytics.Event: FirebaseAnalyticsEvents
-    get() = FirebaseAnalyticsEvents
-
-public object FirebaseAnalyticsEvents {
-    public const val ADD_PAYMENT_INFO: String = "add_payment_info"
-    public const val ADD_SHIPPING_INFO: String = "add_shipping_info"
-    public const val ADD_TO_CART: String = "add_to_cart"
-    public const val ADD_TO_WISHLIST: String = "add_to_wishlist"
-    public const val AD_IMPRESSION: String = "ad_impression"
-    public const val APP_OPEN: String = "app_open"
-    public const val BEGIN_CHECKOUT: String = "begin_checkout"
-    public const val CAMPAIGN_DETAILS: String = "campaign_details"
-    public const val EARN_VIRTUAL_CURRENCY: String = "earn_virtual_currency"
-    public const val GENERATE_LEAD: String = "generate_lead"
-    public const val JOIN_GROUP: String = "join_group"
-    public const val LEVEL_END: String = "level_end"
-    public const val LEVEL_START: String = "level_start"
-    public const val LEVEL_UP: String = "level_up"
-    public const val LOGIN: String = "login"
-    public const val POST_SCORE: String = "post_score"
-    public const val PURCHASE: String = "purchase"
-    public const val REFUND: String = "refund"
-    public const val REMOVE_FROM_CART: String = "remove_from_cart"
-    public const val SCREEN_VIEW: String = "screen_view"
-    public const val SEARCH: String = "search"
-    public const val SELECT_CONTENT: String = "select_content"
-    public const val SELECT_ITEM: String = "select_item"
-    public const val SELECT_PROMOTION: String = "select_promotion"
-    public const val SHARE: String = "share"
-    public const val SIGN_UP: String = "sign_up"
-    public const val SPEND_VIRTUAL_CURRENCY: String = "spend_virtual_currency"
-    public const val TUTORIAL_BEGIN: String = "tutorial_begin"
-    public const val TUTORIAL_COMPLETE: String = "tutorial_complete"
-    public const val UNLOCK_ACHIEVEMENT: String = "unlock_achievement"
-    public const val VIEW_CART: String = "view_cart"
-    public const val VIEW_ITEM: String = "view_item"
-    public const val VIEW_ITEM_LIST: String = "view_item_list"
-    public const val VIEW_PROMOTION: String = "view_promotion"
-    public const val VIEW_SEARCH_RESULTS: String = "view_search_results"
-}
-
-public val FirebaseAnalytics.Param: FirebaseAnalyticsParam
-    get() = FirebaseAnalyticsParam
-
-public object FirebaseAnalyticsParam {
-    public const val ACHIEVEMENT_ID: String = "achievement_id"
-    public const val ACLID: String = "aclid"
-    public const val AD_FORMAT: String = "ad_format"
-    public const val AD_PLATFORM: String = "ad_platform"
-    public const val AD_SOURCE: String = "ad_source"
-    public const val AD_UNIT_NAME: String = "ad_unit_name"
-    public const val AFFILIATION: String = "affiliation"
-    public const val CAMPAIGN: String = "campaign"
-    public const val CAMPAIGN_ID: String = "campaign_id"
-    public const val CHARACTER: String = "character"
-    public const val CONTENT: String = "content"
-    public const val CONTENT_TYPE: String = "content_type"
-    public const val COUPON: String = "coupon"
-    public const val CP1: String = "cp1"
-    public const val CREATIVE_FORMAT: String = "creative_format"
-    public const val CREATIVE_NAME: String = "creative_name"
-    public const val CREATIVE_SLOT: String = "creative_slot"
-    public const val CURRENCY: String = "currency"
-    public const val DESTINATION: String = "destination"
-    public const val DISCOUNT: String = "discount"
-    public const val END_DATE: String = "end_date"
-    public const val EXTEND_SESSION: String = "extend_session"
-    public const val FLIGHT_NUMBER: String = "flight_number"
-    public const val GROUP_ID: String = "group_id"
-    public const val INDEX: String = "index"
-    public const val ITEMS: String = "items"
-    public const val ITEM_BRAND: String = "item_brand"
-    public const val ITEM_CATEGORY: String = "item_category"
-    public const val ITEM_CATEGORY2: String = "item_category2"
-    public const val ITEM_CATEGORY3: String = "item_category3"
-    public const val ITEM_CATEGORY4: String = "item_category4"
-    public const val ITEM_CATEGORY5: String = "item_category5"
-    public const val ITEM_ID: String = "item_id"
-    public const val ITEM_LIST_ID: String = "item_list_id"
-    public const val ITEM_LIST_NAME: String = "item_list_name"
-    public const val ITEM_NAME: String = "item_name"
-    public const val ITEM_VARIANT: String = "item_variant"
-    public const val LEVEL: String = "level"
-    public const val LEVEL_NAME: String = "level_name"
-    public const val LOCATION: String = "location"
-    public const val LOCATION_ID: String = "location_id"
-    public const val MARKETING_TACTIC: String = "marketing_tactic"
-    public const val MEDIUM: String = "medium"
-    public const val METHOD: String = "method"
-    public const val NUMBER_OF_NIGHTS: String = "number_of_nights"
-    public const val NUMBER_OF_PASSENGERS: String = "number_of_passengers"
-    public const val NUMBER_OF_ROOMS: String = "number_of_rooms"
-    public const val ORIGIN: String = "origin"
-    public const val PAYMENT_TYPE: String = "payment_type"
-    public const val PRICE: String = "price"
-    public const val PROMOTION_ID: String = "promotion_id"
-    public const val PROMOTION_NAME: String = "promotion_name"
-    public const val QUANTITY: String = "quantity"
-    public const val SCORE: String = "score"
-    public const val SCREEN_CLASS: String = "screen_class"
-    public const val SCREEN_NAME: String = "screen_name"
-    public const val SEARCH_TERM: String = "search_term"
-    public const val SHIPPING: String = "shipping"
-    public const val SHIPPING_TIER: String = "shipping_tier"
-    public const val SOURCE: String = "source"
-    public const val SOURCE_PLATFORM: String = "source_platform"
-    public const val START_DATE: String = "start_date"
-    public const val SUCCESS: String = "success"
-    public const val TAX: String = "tax"
-    public const val TERM: String = "term"
-    public const val TRANSACTION_ID: String = "transaction_id"
-    public const val TRAVEL_CLASS: String = "travel_class"
-    public const val VALUE: String = "value"
-    public const val VIRTUAL_CURRENCY_NAME: String = "virtual_currency_name"
-}
-
-public val FirebaseAnalytics.UserProperty: FirebaseAnalyticsUserProperty
-    get() = FirebaseAnalyticsUserProperty
-
-public object FirebaseAnalyticsUserProperty {
-    public const val ALLOW_AD_PERSONALIZATION_SIGNALS: String = "allow_personalized_ads"
-    public const val SIGN_UP_METHOD: String = "sign_up_method"
-}
-
-```
-
-### Core Architecture Module: `firebase-analytics/src/commonMain/kotlin/dev/gitlive/firebase/analytics/analytics.kt`
-```
-package dev.gitlive.firebase.analytics
-
-import dev.gitlive.firebase.Firebase
-import dev.gitlive.firebase.FirebaseApp
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-
-public expect val Firebase.analytics: FirebaseAnalytics
-
-/** Returns the [FirebaseStorage] instance of a given [FirebaseApp]. */
-public expect fun Firebase.analytics(app: FirebaseApp): FirebaseAnalytics
-
-public expect class FirebaseAnalytics {
-    public fun logEvent(name: String, parameters: Map<String, Any>? = null)
-    public fun setUserProperty(name: String, value: String)
-    public fun setUserId(id: String?)
-    public fun setAnalyticsCollectionEnabled(enabled: Boolean)
-    public fun setSessionTimeoutInterval(sessionTimeoutInterval: Duration)
-    public suspend fun getSessionId(): Long?
-    public fun resetAnalyticsData()
-    public fun setDefaultEventParameters(parameters: Map<String, String>)
-    public fun setConsent(consentSettings: Map<ConsentType, ConsentStatus>)
-
-    public enum class ConsentType {
-        AD_PERSONALIZATION,
-        AD_STORAGE,
-        AD_USER_DATA,
-        ANALYTICS_STORAGE,
-    }
-
-    public enum class ConsentStatus {
-        GRANTED,
-        DENIED,
-    }
-}
-
-@Deprecated("Use Kotlin Duration", replaceWith = ReplaceWith("setSessionTimeoutInterval(sessionTimeoutInterval.milliseconds)"))
-public fun FirebaseAnalytics.setSessionTimeoutInterval(sessionTimeoutInterval: Long) {
-    setSessionTimeoutInterval(sessionTimeoutInterval.milliseconds)
-}
-
-public fun FirebaseAnalytics.setConsent(builder: FirebaseAnalyticsConsentBuilder.() -> Unit) {
-    val consentBuilder = FirebaseAnalyticsConsentBuilder()
-    consentBuilder.builder()
-    setConsent(consentBuilder.consentSettings)
-}
-
-public fun FirebaseAnalytics.logEvent(name: String, builder: FirebaseAnalyticsParameters.() -> Unit) {
-    val params = FirebaseAnalyticsParameters()
-    params.builder()
-    logEvent(name, params.parameters)
-}
-
-public expect class FirebaseAnalyticsException
-
-public data class FirebaseAnalyticsParameters(
-    val parameters: MutableMap<String, Any> = mutableMapOf(),
-) {
-    public fun param(key: String, value: String) {
-        parameters[key] = value
-    }
-
-    public fun param(key: String, value: Double) {
-        parameters[key] = value
-    }
-
-    public fun param(key: String, value: Long) {
-        parameters[key] = value
-    }
-
-    public fun param(key: String, value: Int) {
-        parameters[key] = value
-    }
-
-    public fun param(key: String, value: Boolean) {
-        parameters[key] = value
-    }
-}
-
-public data class FirebaseAnalyticsConsentBuilder(
-    val consentSettings: MutableMap<FirebaseAnalytics.ConsentType, FirebaseAnalytics.ConsentStatus> = mutableMapOf(),
-) {
-    var adPersonalization: FirebaseAnalytics.ConsentStatus?
-        get() = consentSettings[FirebaseAnalytics.ConsentType.AD_PERSONALIZATION]
-        set(value) {
-            value?.let {
-                consentSettings[FirebaseAnalytics.ConsentType.AD_PERSONALIZATION] = it
-            }
-        }
-
-    var adStorage: FirebaseAnalytics.ConsentStatus?
-        get() = consentSettings[FirebaseAnalytics.ConsentType.AD_STORAGE]
-        set(value) {
-            value?.let {
-                consentSettings[FirebaseAnalytics.ConsentType.AD_STORAGE] = it
-            }
-        }
-
-    var adUserData: FirebaseAnalytics.ConsentStatus?
-        get() = consentSettings[FirebaseAnalytics.ConsentType.AD_USER_DATA]
-        set(value) {
-            value?.let {
-                consentSettings[FirebaseAnalytics.ConsentType.AD_USER_DATA] = it
-            }
-        }
-
-    var analyticsStorage: FirebaseAnalytics.ConsentStatus?
-        get() = consentSettings[FirebaseAnalytics.ConsentType.ANALYTICS_STORAGE]
-        set(value) {
-            value?.let {
-                consentSettings[FirebaseAnalytics.ConsentType.ANALYTICS_STORAGE] = it
-            }
-        }
-}
-
-```
-
-### Core Architecture Module: `firebase-analytics/src/jsMain/kotlin/dev/gitlive/firebase/analytics/analytics.kt`
-```
-package dev.gitlive.firebase.analytics
-
-import dev.gitlive.firebase.Firebase
-import dev.gitlive.firebase.FirebaseApp
-import dev.gitlive.firebase.FirebaseException
-import dev.gitlive.firebase.analytics.externals.getAnalytics
-import dev.gitlive.firebase.js
-import kotlinx.coroutines.await
-import kotlin.time.Duration
-import kotlin.js.json
-
-public actual val Firebase.analytics: FirebaseAnalytics
-    get() = FirebaseAnalytics(getAnalytics())
-
-public actual fun Firebase.analytics(app: FirebaseApp): FirebaseAnalytics = FirebaseAnalytics(getAnalytics(app.js))
-
-public val FirebaseAnalytics.js: dev.gitlive.firebase.analytics.externals.FirebaseAnalytics get() = js
-
-public actual class FirebaseAnalytics(internal val js: dev.gitlive.firebase.analytics.externals.FirebaseAnalytics) {
-    public actual fun logEvent(
-        name: String,
-        parameters: Map<String, Any>?,
-    ) {
-        val json = json(*parameters?.map { it.key to it.value }.orEmpty().toTypedArray())
-        dev.gitlive.firebase.analytics.externals.logEvent(js, name, json)
-    }
-
-    public actual fun setUserProperty(name: String, value: String) {
-        dev.gitlive.firebase.analytics.externals.setUserProperties(js, json(name to value))
-    }
-
-    public actual fun setUserId(id: String?) {
-        dev.gitlive.firebase.analytics.externals.setUserId(js, id)
-    }
-
-    public actual fun setAnalyticsCollectionEnabled(enabled: Boolean) {
-        dev.gitlive.firebase.analytics.externals.setAnalyticsCollectionEnabled(js, enabled)
-    }
-
-    public actual fun setSessionTimeoutInterval(sessionTimeoutInterval: Duration) {
-        dev.gitlive.firebase.analytics.externals.setSessionTimeoutInterval(js, sessionTimeoutInterval.inWholeMilliseconds)
-    }
-
-    public actual suspend fun getSessionId(): Long? = rethrow { dev.gitlive.firebase.analytics.externals.getSessionId(js).await() }
-
-    public actual fun resetAnalyticsData() {
-        dev.gitlive.firebase.analytics.externals.resetAnalyticsData(js)
-    }
-
-    public actual fun setDefaultEventParameters(parameters: Map<String, String>) {
-        dev.gitlive.firebase.analytics.externals.setDefaultEventParameters(js, parameters)
-    }
-
-    public actual fun setConsent(consentSettings: Map<ConsentType, ConsentStatus>) {
-        val consent = dev.gitlive.firebase.analytics.externals.ConsentSettings()
-        consentSettings.forEach {
-            when (it.key) {
-                ConsentType.AD_PERSONALIZATION -> consent.ad_personalization = it.value.name
-                ConsentType.AD_STORAGE -> consent.ad_storage = it.value.name
-                ConsentType.AD_USER_DATA -> consent.ad_user_data = it.value.name
-                ConsentType.ANALYTICS_STORAGE -> consent.analytics_storage = it.value.name
-            }
-        }
-        dev.gitlive.firebase.analytics.externals.setConsent(js, consent)
-    }
-
-    public actual enum class ConsentType {
-        AD_PERSONALIZATION,
-        AD_STORAGE,
-        AD_USER_DATA,
-        ANALYTICS_STORAGE,
-    }
-
-    public actual enum class ConsentStatus {
-        GRANTED,
-        DENIED,
-    }
-}
-
-public actual open class FirebaseAnalyticsException(code: String, cause: Throwable) : FirebaseException(code, cause)
-
-internal inline fun <R> rethrow(function: () -> R): R {
-    try {
-        return function()
-    } catch (e: Exception) {
-        throw e
-    } catch (e: dynamic) {
-        throw errorToException(e)
-    }
-}
-
-internal fun errorToException(error: dynamic) = (error?.code ?: error?.message ?: "")
-    .toString()
-    .lowercase()
-    .let { code ->
-        when {
-            else -> {
-                println("Unknown error code in ${JSON.stringify(error)}")
-                FirebaseAnalyticsException(code, error.unsafeCast<Throwable>())
-            }
-        }
-    }
-
-```
-
-### Core Architecture Module: `firebase-analytics/src/jsMain/kotlin/dev/gitlive/firebase/analytics/externals/analytics.kt`
-```
-@file:Suppress("ktlint:standard:property-naming", "PropertyName")
-@file:JsModule("firebase/analytics")
-@file:JsNonModule
-
-package dev.gitlive.firebase.analytics.externals
-
-import dev.gitlive.firebase.externals.FirebaseApp
-import kotlin.js.Promise
-import kotlin.js.Json
-
-public external fun getAnalytics(app: FirebaseApp? = definedExternally): FirebaseAnalytics
-
-public external fun logEvent(app: FirebaseAnalytics, name: String, parameters: Json?)
-public external fun setUserProperties(app: FirebaseAnalytics, properties: Json)
-public external fun setUserId(app: FirebaseAnalytics, id: String?)
-public external fun resetAnalyticsData(app: FirebaseAnalytics)
-public external fun setDefaultEventParameters(app: FirebaseAnalytics, parameters: Map<String, String>)
-public external fun setAnalyticsCollectionEnabled(app: FirebaseAnalytics, enabled: Boolean)
-public external fun setSessionTimeoutInterval(app: FirebaseAnalytics, sessionTimeoutInterval: Long)
-public external fun getSessionId(app: FirebaseAnalytics): Promise<Long?>
-public external fun setConsent(app: FirebaseAnalytics, consentSettings: ConsentSettings)
-
-public external interface FirebaseAnalytics
-
-public external class ConsentSettings {
-    public var ad_personalization: String?
-    public var ad_storage: String?
-    public var ad_user_data: String?
-    public var analytics_storage: String?
-    public var functionality_storage: String?
-    public var personalization_storage: String?
-    public var security_storage: String?
-}
-
-```
-
-### Core Architecture Module: `firebase-analytics/src/jvmMain/kotlin/dev/gitlive/firebase/analytics/analytics.jvm.kt`
-```
-package dev.gitlive.firebase.analytics
-
-import dev.gitlive.firebase.Firebase
-import dev.gitlive.firebase.FirebaseApp
-import dev.gitlive.firebase.FirebaseException
-import kotlin.time.Duration
-
-public actual val Firebase.analytics: FirebaseAnalytics
-    get() = TODO("Not yet implemented")
-
-public actual fun Firebase.analytics(app: FirebaseApp): FirebaseAnalytics {
-    TODO("Not yet implemented")
-}
-
-public actual class FirebaseAnalytics {
-    public actual fun setUserProperty(name: String, value: String) {}
-    public actual fun setUserId(id: String?) {}
-    public actual fun resetAnalyticsData() {}
-    public actual fun setAnalyticsCollectionEnabled(enabled: Boolean) {}
-    public actual fun setSessionTimeoutInterval(sessionTimeoutInterval: Duration) {}
-    public actual suspend fun getSessionId(): Long? = TODO("Not yet implemented")
-    public actual fun setDefaultEventParameters(parameters: Map<String, String>) {}
-    public actual fun logEvent(name: String, parameters: Map<String, Any>?) {}
-
-    public actual fun setConsent(consentSettings: Map<ConsentType, ConsentStatus>) {}
-
-    public actual enum class ConsentType {
-        AD_PERSONALIZATION,
-        AD_STORAGE,
-        AD_USER_DATA,
-        ANALYTICS_STORAGE,
-    }
-
-    public actual enum class ConsentStatus {
-        GRANTED,
-        DENIED,
-    }
-}
-
-public actual class FirebaseAnalyticsException internal constructor(message: String) : FirebaseException(message)
-
-```
-
-### Core Architecture Module: `firebase-app/src/androidMain/kotlin/com/google/android/gms/tasks/Task.android.kt`
+### Core Architecture Module: `firebase-analytics/src/appleMain/kotlin/com/google/firebase/analytics/FirebaseAnalytics.apple.kt`
 ```
 /*
  * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
-package com.google.android.gms.tasks
+package com.google.firebase.analytics
 
-import dev.gitlive.firebase.stub
+import dev.gitlive.firebase.analytics.SET_CURRENT_SCREEN_DEPRECATED
+import android.content.Context
+import android.os.Bundle
+import com.google.android.gms.tasks.Task
+import dev.gitlive.firebase.analytics.internal.NativeAnalytics
+import dev.gitlive.firebase.analytics.internal.compatAnalytics
 
-/*
- * Header stubs for the Play Services Tasks API.
- *
- * Android and the JVM already have these classes (from play-services-tasks and firebase-java-sdk respectively) and
- * consumers get them from Play Services too, so they must not be shipped by this library. These declarations only
- * satisfy the `expect` declarations at compile time; the build deletes them from the compilation output
- * (see buildSrc utils/HeaderStubs.kt), so everything binds to the real classes. Only members that exist on the real
- * classes with the same JVM signature may be declared here (verified by the build).
- */
+/** Real code over the platform SDK through [native]; see the common declaration. */
+public actual class FirebaseAnalytics private constructor(internal actual val native: NativeAnalytics) {
+    public actual fun logEvent(name: String, params: Bundle?): Unit = native.logEvent(name, params)
 
-public actual abstract class Task<TResult> actual constructor() {
-    public actual abstract val isComplete: Boolean
-    public actual abstract val isSuccessful: Boolean
-    public actual abstract val isCanceled: Boolean
-    public actual abstract val result: TResult
-    public actual abstract val exception: Exception?
-    public actual abstract fun addOnSuccessListener(listener: OnSuccessListener<TResult>): Task<TResult>
-    public actual abstract fun addOnFailureListener(listener: OnFailureListener): Task<TResult>
-    public actual abstract fun addOnCompleteListener(listener: OnCompleteListener<TResult>): Task<TResult>
-    public actual abstract fun addOnCanceledListener(listener: OnCanceledListener): Task<TResult>
-    public actual abstract fun <TContinuationResult> continueWith(continuation: Continuation<TResult, TContinuationResult>): Task<TContinuationResult>
-    public actual abstract fun <TContinuationResult> continueWithTask(continuation: Continuation<TResult, Task<TContinuationResult>>): Task<TContinuationResult>
-    public actual abstract fun <TContinuationResult> onSuccessTask(successContinuation: SuccessContinuation<TResult, TContinuationResult>): Task<TContinuationResult>
-}
+    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(SET_CURRENT_SCREEN_DEPRECATED, level = DeprecationLevel.ERROR)
+    public actual fun setCurrentScreen(activity: android.app.Activity, screenName: String?, screenClassOverride: String?): Unit = throw UnsupportedOperationException(SET_CURRENT_SCREEN_DEPRECATED)
 
-public actual class TaskCompletionSource<TResult> actual constructor() {
-    public actual val task: Task<TResult> get() = stub()
-    public actual fun setResult(result: TResult?): Unit = stub()
-    public actual fun setException(e: Exception): Unit = stub()
-    public actual fun trySetResult(result: TResult?): Boolean = stub()
-    public actual fun trySetException(e: Exception): Boolean = stub()
-}
+    public actual fun setDefaultEventParameters(parameters: Bundle?): Unit = native.setDefaultEventParameters(parameters)
 
-```
+    public actual fun setUserProperty(name: String, value: String?): Unit = native.setUserProperty(name, value)
 
-### Core Architecture Module: `firebase-app/src/androidMain/kotlin/com/google/firebase/FirebaseApp.android.kt`
-```
-/*
- * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
- */
+    public actual fun setConsent(consentSettings: Map<ConsentType, ConsentStatus>): Unit = native.setConsent(consentSettings)
 
-package com.google.firebase
+    public actual fun setAnalyticsCollectionEnabled(enabled: Boolean): Unit = native.setAnalyticsCollectionEnabled(enabled)
 
-import dev.gitlive.firebase.APPLICATION_CONTEXT_ANDROID_ONLY
-import dev.gitlive.firebase.FROM_RESOURCE_ANDROID_ONLY
-import dev.gitlive.firebase.GET_APPS_ANDROID_ONLY
-import dev.gitlive.firebase.INITIALIZE_APP_ANDROID_ONLY
-import dev.gitlive.firebase.stub
+    public actual fun setUserId(id: String?): Unit = native.setUserId(id)
 
-/*
- * Header stubs for the Firebase Android SDK core classes (see buildSrc utils/HeaderStubs.kt): they only satisfy the
- * `expect` declarations at compile time and are deleted from the compilation output, so the real classes from
- * com.google.firebase:firebase-common bind at runtime. Every member must exist on the real class with the same JVM
- * signature (verified by the build), except the `@Deprecated(level = ERROR)` members, which cannot be called: Android
- * code calling `initializeApp(Context)` binds to the real member.
- */
+    /** The session timeout in [milliseconds]. */
+    public actual fun setSessionTimeoutDuration(milliseconds: Long): Unit = native.setSessionTimeoutDuration(milliseconds)
 
-public actual open class FirebaseException : Exception {
-    public actual constructor(message: String) : super(message)
-    public actual constructor(message: String, cause: Throwable) : super(message, cause)
-}
+    public actual fun getAppInstanceId(): Task<String?> = native.getAppInstanceId()
 
-public actual class FirebaseNetworkException actual constructor(message: String) : FirebaseException(message)
+    @Deprecated("Use getAppInstanceId()", ReplaceWith("getAppInstanceId()"))
+    public actual fun getFirebaseInstanceId(): String? = native.getFirebaseInstanceId()
 
-public actual open class FirebaseTooManyRequestsException actual constructor(message: String) : FirebaseException(message)
+    public actual fun getSessionId(): Task<Long?> = native.getSessionId()
 
-public actual open class FirebaseApiNotAvailableException actual constructor(message: String) : FirebaseException(message)
+    public actual fun resetAnalyticsData(): Unit = native.resetAnalyticsData()
 
-public actual class FirebaseApp private constructor() {
-    public actual val name: String get() = stub()
-    public actual val options: FirebaseOptions get() = stub()
-    public actual fun delete(): Unit = stub()
-    public actual fun setAutomaticResourceManagementEnabled(enabled: Boolean): Unit = stub()
+    override fun equals(other: Any?): Boolean = other is FirebaseAnalytics && other.native == native
 
-    @Deprecated(APPLICATION_CONTEXT_ANDROID_ONLY, level = DeprecationLevel.ERROR)
-    public actual fun getApplicationContext(): Any = stub()
+    override fun hashCode(): Int = native.hashCode()
 
-    public actual companion object {
-        @JvmField
-        public actual val DEFAULT_APP_NAME: String = "[DEFAULT]"
+    override fun toString(): String = "FirebaseAnalytics"
 
-        @JvmStatic
-        public actual fun getInstance(): FirebaseApp = stub()
-
-        @JvmStatic
-        public actual fun getInstance(name: String): FirebaseApp = stub()
-
-        @JvmStatic
-        @Deprecated(INITIALIZE_APP_ANDROID_ONLY, ReplaceWith("Firebase.initialize(context)", "com.google.firebase.Firebase", "com.google.firebase.initialize"), DeprecationLevel.ERROR)
-        public actual fun initializeApp(context: Any?): FirebaseApp? = stub()
-
-        @JvmStatic
-        @Deprecated(INITIALIZE_APP_ANDROID_ONLY, ReplaceWith("Firebase.initialize(context, options)", "com.google.firebase.Firebase", "com.google.firebase.initialize"), DeprecationLevel.ERROR)
-        public actual fun initializeApp(context: Any?, options: FirebaseOptions): FirebaseApp = stub()
-
-        @JvmStatic
-        @Deprecated(INITIALIZE_APP_ANDROID_ONLY, ReplaceWith("Firebase.initialize(context, options, name)", "com.google.firebase.Firebase", "com.google.firebase.initialize"), DeprecationLevel.ERROR)
-        public actual fun initializeApp(context: Any?, options: FirebaseOptions, name: String): FirebaseApp = stub()
-
-        @JvmStatic
-        @Deprecated(GET_APPS_ANDROID_ONLY, ReplaceWith("Firebase.getApps(context)", "com.google.firebase.Firebase", "com.google.firebase.getApps"), DeprecationLevel.ERROR)
-        public actual fun getApps(context: Any?): List<FirebaseApp> = stub()
-    }
-}
-
-public actual class FirebaseOptions private constructor() {
-    public actual val apiKey: String get() = stub()
-    public actual val applicationId: String get() = stub()
-    public actual val databaseUrl: String? get() = stub()
-    public actual val gcmSenderId: String? get() = stub()
-    public actual val projectId: String? get() = stub()
-    public actual val storageBucket: String? get() = stub()
-    public actual val gaTrackingId: String? get() = stub()
-
-    public actual class Builder actual constructor() {
-        public actual constructor(options: FirebaseOptions) : this()
-        public actual fun setApiKey(apiKey: String): Builder = stub()
-        public actual fun setApplicationId(applicationId: String): Builder = stub()
-        public actual fun setDatabaseUrl(databaseUrl: String?): Builder = stub()
-        public actual fun setGcmSenderId(gcmSenderId: String?): Builder = stub()
-        public actual fun setProjectId(projectId: String?): Builder = stub()
-        public actual fun setStorageBucket(storageBucket: String?): Builder = stub()
-        public actual fun setGaTrackingId(gaTrackingId: String?): Builder = stub()
-        public actual fun build(): FirebaseOptions = stub()
+    /** The recommended event names. */
+    public actual open class Event protected actual constructor() {
+        public actual companion object {
+            public actual val ADD_PAYMENT_INFO: String = "add_payment_info"
+            public actual val ADD_SHIPPING_INFO: String = "add_shipping_info"
+            public actual val ADD_TO_CART: String = "add_to_cart"
+            public actual val ADD_TO_WISHLIST: String = "add_to_wishlist"
+            public actual val AD_IMPRESSION: String = "ad_impression"
+            public actual val APP_OPEN: String = "app_open"
+            public actual val BEGIN_CHECKOUT: String = "begin_checkout"
+            public actual val CAMPAIGN_DETAILS: String = "campaign_details"
+            public actual val EARN_VIRTUAL_CURRENCY: String = "earn_virtual_currency"
+            public actual val GENERATE_LEAD: String = "generate_lead"
+            public actual val IN_APP_PURCHASE: String = "in_app_purchase"
+            public actual val JOIN_GROUP: String = "join_group"
+            public actual val LEVEL_END: String = "level_end"
+            public actual val LEVEL_START: String = "level_start"
+            public actual val LEVEL_UP: String = "level_up"
+            public actual val LOGIN: String = "login"
+            public actual val POST_SCORE: String = "post_score"
+            public actual val PURCHASE: String = "purchase"
+            public actual val REFUND: String = "refund"
+            public actual val REMOVE_FROM_CART: String = "remove_from_cart"
+            public actual val SCREEN_VIEW: String = "screen_view"
+            public actual val SEARCH: String = "search"
+            public actual val SELECT_CONTENT: String = "select_content"
+            public actual val SELECT_ITEM: String = "select_item"
+            public actual val SELECT_PROMOTION: String = "select_promotion"
+            public actual val SHARE: String = "share"
+            public actual val SIGN_UP: String = "sign_up"
+            public actual val SPEND_VIRTUAL_CURRENCY: String = "spend_virtual_currency"
+            public actual val TUTORIAL_BEGIN: String = "tutorial_begin"
+            public actual val TUTORIAL_COMPLETE: String = "tutorial_complete"
+            public actual val UNLOCK_ACHIEVEMENT: String = "unlock_achievement"
+            public actual val VIEW_CART: String = "view_cart"
+            public actual val VIEW_ITEM: String = "view_item"
+            public actual val VIEW_ITEM_LIST: String = "view_item_list"
+            public actual val VIEW_PROMOTION: String = "view_promotion"
+            public actual val VIEW_SEARCH_RESULTS: String = "view_search_results"
+        }
     }
 
-    public actual companion object {
-        @JvmStatic
-        @Deprecated(FROM_RESOURCE_ANDROID_ONLY, ReplaceWith("Firebase.fromResource(context)", "com.google.firebase.Firebase", "com.google.firebase.fromResource"), DeprecationLevel.ERROR)
-        public actual fun fromResource(context: Any?): FirebaseOptions? = stub()
-    }
-}
-
+    /** The recommended parameter names. */
+    public actual open class Param protected actual constructor() {
+        public actual companion object {
+            public actual val ACHIEVEMENT_ID: String = "achievement_id"
+            public actual val ACLID: String = "aclid"
+            public actual val AD_FORMAT: String = "ad_format"
+            public actual val AD_PLATFORM: String = "ad_platform"
+            public actual val AD_SOURCE: String = "ad_source"
+            public actual val AD_UNIT_NAME: String = "ad_unit_name"
+            public actual val AFFILIATION: String = "affiliation"
+            public actual val CAMPAIGN: String = "campaign"
+            public actual val CAMPAIGN_ID: String = "campaign_id"
+            public actual val CHARACTER: String = "character"
+            public actual val CONTENT: String = "content"
+            public actual val CONTENT_TYPE: String = "content_type"
+            public actual val COUPON: String = "coupon"
+            public actual val CP1: String = "cp1"
+            public actual val CREATIVE_FORMAT: String = "creative_format"
+            public actual val CREATIVE_NAME: String = "creative_name"
+            public actual val CREATIVE_SLOT: String = "creative_slot"
+            public actual val CURRENCY: String = "currency"
+            public actual val DESTINATION: String = "destination"
+            public actual val DISCOUNT: String = "discount"
+            public actual val END_DATE: String = "end_date"
+            public actual val EXTEND_SESSION: String = "extend_session"
+            public actual val FLIGHT_NUMBER: String = "flight_number"
+            public actual val FREE_TRIAL: String = "free_trial"
+            public actual val GROUP_ID: String = "group_id"
+            public actual val INDEX: String = "index"
+            public actual val ITEMS: String = "items"
+            public actual val ITEM_BRAND: String = "item_brand"
+            public actual val ITEM_CATEGORY: String = "item_category"
+            public actual val ITEM_CATEGORY2: String = "item_category2"
+            public actual val ITEM_CATEGORY3: String = "item_category3"
+            public actual val ITEM_CATEGORY4: String = "item_category4"
+            public actual val ITEM_CATEGORY5: String = "item_category5"
+            public actual val ITEM_ID: String = "item_id"
+            public actual val ITEM_LIST_ID: String = "item_list_id"
+            public actual val ITEM_LIST_NAME: String = "item_list_name"
+            public actual val ITEM_NAME: String = "item_name"
+            public actual val ITEM_VARIANT: String = "item_variant"
+            public actual val LEVEL: String = "level"
+            public actual val LEVEL_NAME: String = "level_name"
+            public actual val LOCATION: String = "location"
+            public actual val LOCATION_ID: String = "location_id"
+            public actual val MARKETING_TACTIC: String = "marketing_tactic"
+            public actual val MEDIUM: String = "medium"
+            public actual val METHOD: String = "method"
+            public actual val NUMBER_OF_NIGHTS: String = "number_of_nights"
+            public actual val NUMBER_OF_PASSENGERS: String = "number_of_passengers"
+            public actual val NUMBER_OF_ROOMS: String = "number_of_rooms"
+            public actual val ORIGIN: String = "origin"
+            public actual val PAYMENT_TYPE: String = "payment_type"
+            public actual val PRICE: String = "price"
+            public actual val PRICE_IS_DISCOUNTED: String = "price_is_discounted"
+            public actual val PRODUCT_ID: String = "product_id"
+            public actual val PRODUCT_NAME: String = "product_name"
+            public actual val PROMOTION_ID: String = "promotion_id"
+            public actual val PROMOTION_NAME: String = "promotion_name"
+            public actual val QUANTITY: String = "quantity"
+            public actual val SCORE: String = "score"
+            public actual val SCREEN_CLASS: String = "screen_class"
+            public actual val SCREEN_NAME: String = "screen_name"
+            public actual val SEARCH_TERM: String = "search_term"
+            public actual val SHIPPING: String = "shipping"
+            public actual val SHIPPING_TIER: String = "shipping_tier"
+            public actual val SOURCE: String = "source"
+            public actual val SOURCE_PLATFORM: String = "source_platform"
+            public actual val START_DATE: String = "start_date"
+            public actual val SUBSCRIPTION: String = "subscription"
+            public actual val SUCCESS: String = "success"
+            public actual val TAX: String = "tax"
+            public actual val TERM: String = "term"
+            public actual val TRANSACTION_ID: String = "transaction_id"
+            public actual val TRAVEL_CLASS: String = "travel_class"
+            public actual val VALUE: String = "value"
+            public actual val VIRTUAL_CURRENCY_NAME: String = "virtual_currency_name"
+    
 ```
 
 
@@ -1101,146 +941,479 @@ public actual class FirebaseOptions private constructor() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d65b8e3` (2026-11-05)
-**Commit Message**: Bump firebase-ios-sdk to 12.19.3 for the eMudhra CA fix (2.x) (#939)
+### Incident Patch 1: `8b55a533` (2026-12-07)
+**Commit Message**: Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS import (#975)
 
-* Bump firebase-ios-sdk to 12.19.3 for the eMudhra CA fix (2.x)
+firebase-crashlytics now publishes every target the other modules do. On the JVM the header stubs bind to the no-op Crashlytics of firebase-java-sdk; on JS and Wasm the module carries its own no-op, every member of which is marked @UnsupportedOnJs, so a shared module that uses Crashlytics compiles everywhere and reports from Android and Apple. The common tests run on the three new targets.
 
-firebase-ios-sdk 12.19.2 and earlier (and 13.0.0-13.1.0) compile a TLS
-root bundle into the Firestore SDK that still trusts the compromised
-eMudhra intermediate CAs. 12.19.3 is the patched release published to
-CocoaPods; there is no patched 11.x.
-See https://firebase.google.com/support/guides/compromised-emudhra-intermediate-ca
+firebase-messaging's JS externals had no @file:JsModule("firebase/messaging"), so FirebaseMessaging.getInstance() failed in any JS consumer with "getMessaging is not defined"; the import is added and JS and Wasm tests get a real instance in the browser.
 
-BREAKING CHANGE: minimum apple deployment targets raised to iOS 15.0 and
-tvOS 15.0 (from 13.0), as required by firebase-ios-sdk 12. macOS remains
-10.15.
+firebase-java-sdk goes to 0.8.6, which takes the shapes Android code relies on, so the Android SDK compatibility test of firebase-auth now runs on the JVM too and the JVM joins the module's CI test targets.
 
-Ports the two source changes the 3.x line made for firebase-ios-sdk 12
-(9ddf3e07). Without them, 2.x crashes with an unrecognized selector when
-an app links firebase-ios-sdk 12 or 13 (#833, #786):
-
-- FIROptions.trackingID was removed, so FirebaseOptions.gaTrackingId is
-  always null on apple targets and is no longer passed to FIROptions.
-  Previously FirebaseOptions.Builder.build(), used by
-  Firebase.initialize(context, options), always called setTrackingID:.
-- FIRActionCodeSettings.dynamicLinkDomain was removed, so the apple
-  binding now sets only linkDomain.
-
-Refs #937
-
-
-**File**: `README.md` (modified, +2/-0)
+**File**: `README.md` (modified, +6/-3)
 ```diff
-@@ -143,6 +143,8 @@ On android, some modules (`config`) require you to enable [Core library desugari
+@@ -142,7 +142,9 @@ from (`putString`, `putLong`, `putDouble`, nested bundles and the `items` array)
+ `logEvent(FirebaseAnalytics.Event.PURCHASE) { param(FirebaseAnalytics.Param.VALUE, 9.99) }` and
+ `logEvent(name, Bundle().apply { putString(...) })` work in common code. On the JVM analytics is a no-op, as Google Analytics has no
+ client for the JVM and the [Firebase Java SDK](https://github.com/GitLiveApp/firebase-java-sdk)'s implementation drops what it receives; on JS and wasmJs the session timeout,
+-session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
++session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. Crashlytics has no client for the JVM, JS or wasmJs
++at all: `firebase-crashlytics` still publishes those targets, with the Firebase Java SDK's no-op on the JVM and the module's own no-op on JS and wasmJs, so a shared module
++that uses it compiles everywhere and reports from Android and Apple; every `FirebaseCrashlytics` member carries `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
+ into a shared module, including the compiler-guided replacement of the Android-only members, see
+ [Migrating from the Firebase Android SDK](documentation/migrate-from-android.md). Custom classes are mapped by
+ `com.google.firebase.serialization.FirebaseFormat` on every platform, Android included: a model class needs `@Serializable`
+@@ -182,13 +184,14 @@ available in common code
+ |------------------------------------------------------------------------------------------------------------|------:|-------:|-------------:|
+ | Available with the same signature (`OK`)                                                                   |  2893 |  92.9% |        97.3% |
+ | &nbsp;&nbsp;of which the signature uses a shim or stand-in type (`Task`, `Context`, `Uri`, `Bundle`, `URL`) |   120 |   3.9% |         4.0% |
+-| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.7% |
++| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    41 |   1.3% |         1.4% |
+ | Available as a deprecated member with a replacement (`MAP`)                                                |    54 |   1.7% |         1.8% |
+ | Available through an inherited member or a property (`MAP`)                                                |    25 |   0.8% |         0.8% |
+ | Omitted (`OMIT`)                                                                                           |     6 |   0.2% |              |
+ | Excluded from the count: hidden, Android-only or unavailable in the iOS or JS SDK (`HIDE`, `PLAT`, `UNAV`, `SKIP`) |   135 |   4.3% |              |
  
- On iOS the official [Firebase iOS SDK](https://github.com/firebase/firebase-ios-sdk) is not linked as a transitive dependency. Therefore, any project using this SDK needs to link the actual Firestore SDK as well. This can be done through your preferred installation method (Cocoapods/SPM).
- 
-+This SDK is built against Firebase iOS SDK **12.19** (FirebaseCore and FirebaseFirestore **12.19.3**) and requires a minimum deployment target of **iOS 15 / tvOS 15 / macOS 10.15**. Link `firebase-ios-sdk` **12.19.3** (CocoaPods: FirebaseFirestore 12.19.3, the other pods 12.19.0) or **13.1.1+** (SPM only; Firebase 13 itself requires macOS 11+ and Xcode 26.2+): older versions are affected by the [compromised eMudhra intermediate CA](https://firebase.google.com/support/guides/compromised-emudhra-intermediate-ca) issue in the Firestore SDK. On Apple targets `FirebaseOptions.gaTrackingId` is always `null` and `ActionCodeSettings.dynamicLinkDomain` is ignored (use `linkDomain`), as both were removed in firebase-ios-sdk 12.
-+
- Similarly, tests require linking as well. Make sure to add the required frameworks to the search path of your test targets. This can be done by specifying a `cocoapods` block in your `build.gradle`:
- ```kotlin
- cocoapods {
+-The 21 `@UnsupportedOnJs` members are the analytics session timeout, session ID and data reset, the auth custom domain, the
++The 41 `@UnsupportedOnJs` members are the whole `FirebaseCrashlytics` API (there is no Crashlytics JS SDK; the builders of its
++custom keys work), the analytics session timeout, session ID and data reset, the auth custom domain, the
+ database persistence settings and `keepSynced`, the synchronous Firestore `Transaction.get`, the messaging topic subscriptions
+ and auto-init flag, the `URL`- and `String`-taking `newHttpMetric` on perf, and the storage download retry time and
+ file-path uploads and downloads; they compile in common code and carry an opt-in warning until the caller accepts that they
 ```
 
-**File**: `firebase-app/build.gradle.kts` (modified, +1/-1)
+**File**: `firebase-auth/build.gradle.kts` (modified, +7/-3)
 ```diff
-@@ -121,7 +121,7 @@ kotlin {
-             }
-             noPodspec()
-             pod("FirebaseCore") {
--                version = libs.versions.firebase.cocoapods.get()
-+                version = libs.versions.firebase.core.firestore.cocoapods.get()
-                 extraOpts += listOf("-compiler-option", "-fmodules")
+@@ -204,13 +204,17 @@ kotlin {
+             project.extensions.getByType<SourceSetContainer>().getByName("jvmMain").java.srcDir("src/jvmMain/java")
+         }
+ 
+-        // The test written against the com.google.firebase.auth API is shared by every test target but the JVM: tests compile
+-        // against firebase-java-sdk's own classes (the header stubs are stripped), whose Kotlin shapes differ in places from the
+-        // Android SDK's Java ones (listener interfaces are not `fun interface`s, `setLanguageCode` is a property setter).
++        // The test written against the com.google.firebase.auth API is shared by every test target. On the JVM it compiles
++        // against firebase-java-sdk's own classes (the header stubs are stripped), which since 0.8.6 take the shapes Android
++        // code relies on: the listener interfaces are `fun interface`s, the settings the Android SDK exposes as Java setters
++        // have setter functions beside their properties, and errors carry the Android SDK's exception types and codes.
+         val androidSdkCompatTest = "src/androidSdkCompatTest/kotlin"
+         if (supportedPlatforms.contains(TargetPlatform.Js) || supportedPlatforms.contains(TargetPlatform.WasmJs) || supportedPlatforms.supportsApple()) {
+             getByName("nonJvmTest") { kotlin.srcDir(androidSdkCompatTest) }
+         }
++        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
++            getByName("jvmTest") { kotlin.srcDir(androidSdkCompatTest) }
++        }
+ 
+         if (supportedPlatforms.contains(TargetPlatform.Android)) {
+             // The Android tests compile against the real SDK, whose listener interfaces carry checker-framework annotations
+```
+
+**File**: `firebase-auth/src/jvmTest/kotlin/dev/gitlive/firebase/auth/auth.kt` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ package dev.gitlive.firebase.auth
+ 
+ import dev.gitlive.firebase.testContext
+ 
+-actual val emulatorHost: String = "10.0.2.2"
++actual val emulatorHost: String = "localhost"
+ 
+ actual val context: Any = testContext
+ 
+```
+
+**File**: `firebase-crashlytics/api/firebase-crashlytics.klib.api` (modified, +16/-7)
+```diff
+@@ -1,5 +1,6 @@
+ // Klib ABI Dump
+-// Targets: [iosArm64, iosSimulatorArm64, iosX64, macosArm64]
++// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, wasmJs]
++// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64]
+ // Rendering settings:
+ // - Signature version: 2
+ // - Show manifest properties: true
+@@ -23,16 +24,12 @@ final class com.google.firebase.crashlytics/CustomKeysAndValues { // com.google.
+ }
+ 
+ final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.firebase.crashlytics/FirebaseCrashlytics|null[0]
+-    final val ios // com.google.firebase.crashlytics/FirebaseCrashlytics.ios|{}ios[0]
+-        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.ios.<get-ios>|<get-ios>(){}[0]
+     final val isCrashlyticsCollectionEnabled // com.google.firebase.crashlytics/FirebaseCrashlytics.isCrashlyticsCollectionEnabled|{}isCrashlyticsCollectionEnabled[0]
+         final fun <get-isCrashlyticsCollectionEnabled>(): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.isCrashlyticsCollectionEnabled.<get-isCrashlyticsCollectionEnabled>|<get-isCrashlyticsCollectionEnabled>(){}[0]
+ 
+     final fun checkForUnsentReports(): com.google.android.gms.tasks/Task<kotlin/Boolean> // com.google.firebase.crashlytics/FirebaseCrashlytics.checkForUnsentReports|checkForUnsentReports(){}[0]
+     final fun deleteUnsentReports() // com.google.firebase.crashlytics/FirebaseCrashlytics.deleteUnsentReports|deleteUnsentReports(){}[0]
+     final fun didCrashOnPreviousExecution(): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.didCrashOnPreviousExecution|didCrashOnPreviousExecution(){}[0]
+-    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
+-    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
+     final fun log(kotlin/String) // com.google.firebase.crashlytics/FirebaseCrashlytics.log|log(kotlin.String){}[0]
+     final fun recordException(kotlin/Throwable) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable){}[0]
+     final fun recordException(kotlin/Throwable, com.google.firebase.crashlytics/CustomKeysAndValues) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable;com.google.firebase.crashlytics.CustomKeysAndValues){}[0]
+@@ -52,6 +49,16 @@ final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.
+     final object Companion { // com.google.firebase.crashlytics/FirebaseCrashlytics.Companion|null[0]
+         final fun getInstance(): com.google.firebase.crashlytics/FirebaseCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.Companion.getInstance|getInstance(){}[0]
+     }
++
++    // Targets: [apple]
++    final val ios // com.google.firebase.crashlytics/FirebaseCrashlytics.ios|{}ios[0]
++        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.ios.<get-ios>|<get-ios>(){}[0]
++
++    // Targets: [apple]
++    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
++
++    // Targets: [apple]
++    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
+ }
+ 
+ final class com.google.firebase.crashlytics/KeyValueBuilder { // com.google.firebase.crashlytics/KeyValueBuilder|null[0]
+@@ -95,11 +102,13 @@ final val com.google.firebase.crashlytics/crashlytics // com.google.firebase.cra
+     final fun (com.google.firebase/Firebase).<get-crashlytics>(): com.google.firebase.crashlytics/FirebaseCrashlytics // com.google.firebase.crashlytics/crashlytics.<get-crashlytics>|<get-crashlytics>@com.google.firebase.Firebase(){}[0]
+ final val dev.gitlive.firebase.crashlytics/crashlytics // dev.gitlive.firebase.crashlytics/crashlytics|@dev.gitlive.firebase.Firebase{}crashlytics[0]
+     final fun (dev.gitlive.firebase/Firebase).<get-crashlytics>(): dev.gitlive.firebase.crashlytics/FirebaseCrashlytics // dev.gitlive.firebase.crashlytics/crashlytics.<get-crashlytics>|<get-crashlytics>@dev.gitlive.firebase.Firebase(){}[0]
+-final val dev.gitlive.firebase.crashlytics/ios // dev.gitlive.firebase.crashlytics/ios|@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics{}ios[0]
+-    final fun (dev.gitlive.firebase.crashlytics/FirebaseCrashlytics).<get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // dev.gitlive.firebase.crashlytics/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics(){}[0]
+ 
+ final fun (com.google.firebase.crashlytics/FirebaseCrashlytics).com.google.firebase.crashlytics/recordException(kotlin/Throwable, kotlin/Function1<com.google.firebase.crash
+```
+
+**File**: `firebase-crashlytics/api/jvm/firebase-crashlytics.api` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++public final class dev/gitlive/firebase/crashlytics/CrashlyticsKt {
++	public static final fun crashlytics (Ldev/gitlive/firebase/Firebase;Ldev/gitlive/firebase/FirebaseApp;)Ldev/gitlive/firebase/crashlytics/FirebaseCrashlytics;
++	public static final fun getAndroid (Ldev/gitlive/firebase/crashlytics/FirebaseCrashlytics;)Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
++	public static final fun getCrashlytics (Ldev/gitlive/firebase/Firebase;)Ldev/gitlive/firebase/crashlytics/FirebaseCrashlytics;
++	public static final fun recordException (Lcom/google/firebase/crashlytics/FirebaseCrashlytics;Ljava/lang/Throwable;Ljava/util/Map;)V
++	public static final fun setCustomKeys (Lcom/google/firebase/crashlytics/FirebaseCrashlytics;Ljava/util/Map;)V
++}
++
++public final class dev/gitlive/firebase/crashlytics/FirebaseCrashlytics {
++	public final fun deleteUnsentReports ()V
++	public final fun didCrashOnPreviousExecution ()Z
++	public fun equals (Ljava/lang/Object;)Z
++	public final fun getCompat ()Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
++	public fun hashCode ()I
++	public final fun log (Ljava/lang/String;)V
++	public final fun recordException (Ljava/lang/Throwable;)V
++	public final fun recordException (Ljava/lang/Throwable;Ljava/util/Map;)V
++	public final fun sendUnsentReports ()V
++	public final fun setCrashlyticsCollectionEnabled (Z)V
++	public final fun setCustomKey (Ljava/lang/String;D)V
++	public final fun setCustomKey (Ljava/lang/String;F)V
++	public final fun setCustomKey (Ljava/lang/String;I)V
++	public final fun setCustomKey (Ljava/lang/String;J)V
++	public final fun setCustomKey (Ljava/lang/String;Ljava/lang/String;)V
++	public final fun setCustomKey (Ljava/lang/String;Z)V
++	public final fun setCustomKeys (Ljava/util/Map;)V
++	public final fun setUserId (Ljava/lang/String;)V
++	public fun toString ()Ljava/lang/String;
++}
++
++public class dev/gitlive/firebase/crashlytics/FirebaseCrashlyticsException : com/google/firebase/FirebaseException {
++	public fun <init> (Ljava/lang/String;)V
++}
++
+```
+
+**File**: `firebase-crashlytics/build.gradle.kts` (modified, +42/-3)
+```diff
+@@ -84,7 +84,9 @@ kotlin {
+         }
+     }
+ 
+-    // jvm()
++    if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
++        jvm()
++    }
+ 
+     if (supportedPlatforms.contains(TargetPlatform.Ios)) {
+         iosArm64()
+@@ -113,6 +115,33 @@ kotlin {
+         }
+     }
+ 
++    if (supportedPlatforms.contains(TargetPlatform.WasmJs)) {
++        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
++        wasmJs {
++            nodejs()
++            browser {
++                testTask {
++                    useKarma {
++                        useChromeHeadless()
++                    }
++                }
++            }
++        }
++    }
++
++    if (supportedPlatforms.contains(TargetPlatform.Js)) {
++        js(IR) {
++            useCommonJs()
++            browser {
++                testTask {
++                    useKarma {
++                        useChromeHeadless()
++                    }
++                }
++            }
++        }
++    }
++
+     sourceSets {
+         all {
+             languageSettings.apply {
+@@ -154,8 +183,18 @@ kotlin {
              }
          }
-```
-
-**File**: `firebase-app/src/appleMain/kotlin/com/google/firebase/FirebaseApp.apple.kt` (modified, +5/-2)
-```diff
-@@ -75,7 +75,10 @@ public actual class FirebaseOptions internal constructor(public val ios: FIROpti
-     public actual val gcmSenderId: String? get() = ios.GCMSenderID
-     public actual val projectId: String? get() = ios.projectID
-     public actual val storageBucket: String? get() = ios.storageBucket
--    public actual val gaTrackingId: String? get() = ios.trackingID
-+
-+    // FIROptions.trackingID was removed in firebase-ios-sdk 12.0.0, where it had long been
-+    // deprecated as unused, so gaTrackingId cannot be round tripped on apple targets
-+    public actual val gaTrackingId: String? get() = null
  
-     override fun toString(): String = "FirebaseOptions(applicationId=$applicationId, projectId=$projectId)"
- 
-@@ -112,7 +115,7 @@ public actual class FirebaseOptions internal constructor(public val ios: FIROpti
-                 databaseURL = this@Builder.databaseUrl
-                 projectID = this@Builder.projectId
-                 storageBucket = this@Builder.storageBucket
--                trackingID = this@Builder.gaTrackingId
-+                // gaTrackingId is dropped here - FIROptions.trackingID was removed in firebase-ios-sdk 12.0.0
-             },
-         )
+-//        getByName("jvmMain") {
+-//        }
++        // The header stubs and the wrapper's Android code are shared by the Android and JVM targets: firebase-java-sdk
++        // ports the Android Crashlytics API as a no-op, so the stubs are stripped on both and bind to its classes.
++        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
++            getByName("jvmMain") {
++                kotlin.srcDir("src/androidMain/kotlin")
++            }
++            getByName("jvmTest") {
++                dependencies {
++                    implementation(kotlin("test-junit"))
++                }
++            }
++        }
      }
+ }
+ 
 ```
 
-**File**: `firebase-auth/src/appleMain/kotlin/dev/gitlive/firebase/auth/auth.kt` (modified, +2/-1)
+**File**: `firebase-crashlytics/src/commonMain/kotlin/dev/gitlive/firebase/crashlytics/crashlytics.kt` (modified, +7/-0)
 ```diff
-@@ -154,7 +154,8 @@ public actual class AuthTokenResult(internal val ios: FIRAuthTokenResult) {
- internal fun ActionCodeSettings.toIos() = FIRActionCodeSettings().also {
-     it.setURL(NSURL.URLWithString(url))
-     androidPackageName?.run { it.setAndroidPackageName(packageName, installIfNotAvailable, minimumVersion) }
--    dynamicLinkDomain?.run { it.setDynamicLinkDomain(this) }
-+    // dynamicLinkDomain is ignored here - FIRActionCodeSettings.dynamicLinkDomain was removed in
-+    // firebase-ios-sdk 12.0.0 with the dynamic links shutdown, linkDomain replaces it
-     linkDomain?.run { it.setLinkDomain(this) }
-     it.setHandleCodeInApp(canHandleCodeInApp)
-     iOSBundleId?.run { it.setIOSBundleID(this) }
+@@ -4,6 +4,9 @@
+ 
+ @file:JvmName("CrashlyticsKt")
+ @file:JvmMultifileClass
++// The wrapper delegates to the com.google.firebase.crashlytics layer, which is a no-op on JS and Wasm (there is no
++// Crashlytics JS SDK) and says so with @UnsupportedOnJs on every member; the wrapper's own documentation says the same.
++@file:OptIn(UnsupportedOnJs::class)
+ 
+ package dev.gitlive.firebase.crashlytics
+ 
+@@ -14,6 +17,7 @@ import com.google.firebase.crashlytics.CustomKeysAndValues
+ import dev.gitlive.firebase.Firebase
+ import dev.gitlive.firebase.FirebaseApp
+ import dev.gitlive.firebase.FirebaseException
++import dev.gitlive.firebase.UnsupportedOnJs
+ import com.google.firebase.Firebase as CompatFirebase
+ import com.google.firebase.crashlytics.FirebaseCrashlytics as CompatFirebaseCrashlytics
+ import com.google.firebase.crashlytics.crashlytics as compatCrashlytics
+@@ -38,6 +42,9 @@ public fun Firebase.crashlytics(app: FirebaseApp): FirebaseCrashlytics = crashly
+  *
+  * By default, Firebase Crashlytics is automatically initialized.
+  *
++ * Reports are sent from Android and Apple. Crashlytics has no client for the JVM, JS or Wasm, where every call is accepted
++ * and dropped (recorded exceptions and log messages go to the platform log) so that shared code compiles and runs everywhere.
++ *
+  * Call [Firebase.crashlytics] to get the singleton instance of
+  * [FirebaseCrashlytics].
+  *
 ```
 
-**File**: `firebase-firestore/build.gradle.kts` (modified, +2/-2)
+**File**: `firebase-crashlytics/src/jsMain/kotlin/com/google/firebase/crashlytics/FirebaseCrashlytics.js.kt` (added, +145/-0)
 ```diff
-@@ -119,11 +119,11 @@ kotlin {
-             // As of Firebase 10.17 Firestore has moved all ObjC headers to FirebaseFirestoreInternal and the kotlin cocoapods plugin does not handle this well
-             // Adding it manually seems to resolve the issue
-             pod("FirebaseFirestoreInternal") {
--                version = libs.versions.firebase.cocoapods.get()
-+                version = libs.versions.firebase.core.firestore.cocoapods.get()
-                 extraOpts += listOf("-compiler-option", "-fmodules")
-             }
-             pod("FirebaseFirestore") {
--                version = libs.versions.firebase.cocoapods.get()
-+                version = libs.versions.firebase.core.firestore.cocoapods.get()
-                 extraOpts += listOf("-compiler-option", "-fmodules")
-                 useInteropBindingFrom("FirebaseFirestoreInternal")
-             }
+@@ -0,0 +1,145 @@
++/*
++ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
++ */
++
++package com.google.firebase.crashlytics
++
++import com.google.android.gms.tasks.Task
++import com.google.android.gms.tasks.TaskCompletionSource
++import com.google.firebase.FirebaseApp
++import dev.gitlive.firebase.UnsupportedOnJs
++
++/**
++ * Crashlytics has no JS SDK, so on JS and Wasm this is a no-op: recorded exceptions and log messages are written to the
++ * console and dropped, custom keys and the user ID are dropped, there are never unsent reports or a previous crash, and
++ * the collection flag is kept in memory. Every member carries [UnsupportedOnJs], as the firebase-java-sdk stand-in does
++ * the same on the JVM.
++ */
++public actual class FirebaseCrashlytics private constructor() {
++
++    private var collectionEnabled = true
++
++    /** A task completed with false: nothing is reported, so nothing is ever unsent. */
++    @UnsupportedOnJs
++    public actual fun checkForUnsentReports(): Task<Boolean> = TaskCompletionSource<Boolean>().apply { setResult(false) }.task
++
++    @UnsupportedOnJs
++    public actual fun deleteUnsentReports(): Unit = Unit
++
++    /** Always false: no crash is recorded. */
++    @UnsupportedOnJs
++    public actual fun didCrashOnPreviousExecution(): Boolean = false
++
++    /** The value set with [setCrashlyticsCollectionEnabled], true by default; nothing is collected either way. */
++    @UnsupportedOnJs
++    public actual val isCrashlyticsCollectionEnabled: Boolean get() = collectionEnabled
++
++    /** Written to the console, as there is no report to attach it to. */
++    @UnsupportedOnJs
++    public actual fun log(message: String) {
++        println("Crashlytics log: $message")
++    }
++
++    /** Written to the console, as there is no report to send. */
++    @UnsupportedOnJs
++    public actual fun recordException(throwable: Throwable) {
++        println("Crashlytics recorded exception: ${throwable.stackTraceToString()}")
++    }
++
++    @UnsupportedOnJs
++    public actual fun recordException(throwable: Throwable, keysAndValues: CustomKeysAndValues): Unit = recordException(throwable)
++
++    @UnsupportedOnJs
++    public actual fun sendUnsentReports(): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setCrashlyticsCollectionEnabled(enabled: Boolean) {
++        collectionEnabled = enabled
++    }
++
++    /** Null restores the default, which is enabled. */
++    @UnsupportedOnJs
++    public actual fun setCrashlyticsCollectionEnabled(enabled: Boolean?) {
++        collectionEnabled = enabled ?: true
++    }
++
++    @UnsupportedOnJs
++    public actual fun setCustomKey(key: String, value: Boolean): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setCustomKey(key: String, value: Double): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setCustomKey(key: String, value: Float): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setCustomKey(key: String, value: Int): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setCustomKey(key: String, value: Long): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setCustomKey(key: String, value: String): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setCustomKeys(keysAndValues: CustomKeysAndValues): Unit = Unit
++
++    @UnsupportedOnJs
++    public actual fun setUserId(identifier: String): Unit = Unit
++
++    override fun toString(): String = "FirebaseCrashlytics"
++
++    public actual companion object {
++        private val instance = FirebaseCrashlytics()
++
++        /** The no-op singleton; like the Android SDK, it needs the default [FirebaseApp] to be initialized. */
++        @UnsupportedOnJs
++        public actual fun getInstance(): FirebaseCrashlytics {
++            FirebaseApp.getInstance()
++            return instance
++        }
++    }
++}
++
++/** Custom keys and values, held in memory like the Apple implementation; nothing reads them on JS. */
++public actual class CustomKeysAndValues internal constructor(internal val keysAndValues: Map<String, Any>) {
++
++    override fun toString(): String = "CustomKeysAndValues($keysAndValues)"
++
++    public actual class Builder actual constructor() {
++        private val keysAndValues = mutableMapOf<String, Any>()
++
++        public actual fun putString(key: String, value: String): Builder = apply { keysAndValues[key] = value }
++        public actual fun putBoolean(key: String, value: Boolean): Builder = apply { keysAndValues[key] = value }
++        public actual fun putDouble(key: String, value: Double): Builder = apply { keysAndValues[key] = value }
++        public actual fun putFloat(key: String, value: Float): Builder = apply { keysAndValues[key] = value }
++        public actual fun putLong(key: String, value: Long): Builder = apply { keysAndValues[key] = value }
++        public actual fun putInt(key: String, value: Int): Builder = apply { keysAndValues[key] = value }
++        public actual fun build(): CustomKeysAndValues = Custom
 ```
 
-**File**: `gradle/libs.versions.toml` (modified, +7/-3)
+---
+
+### Incident Patch 2: `e1f45af5` (2026-11-09)
+**Commit Message**: Bring the migration guide up to date with the whole compatibility layer (#949)
+
+* Bring the migration guide up to date with the whole compatibility layer
+
+The guide still described firebase-app and firebase-installations as the only migrated modules. It now names every module
+of the layer, extends the checklist with the kinds of members the later modules added (the other JVM types and their
+kotlinx-io and kotlin.time counterparts, the reflective custom-class members and the SDK's mapping annotations, the
+@UnsupportedOnJs opt-in, and the members left out with the exclusions file that lists them), and adds a worked
+custom-class example whose diagnostics and fixed code were compiled against the Firestore module for JS and the JVM.
+
+* Say the SDK's reflective mapping exists on the JVM as well
+
+**File**: `documentation/migrate-from-android.md` (modified, +132/-22)
 ```diff
-@@ -17,9 +17,13 @@ kotlinx-datetime = "0.7.1"
- kotlinter = "5.2.0"
- settings-api = "2.2"
- settings-language = "2.2"
--firebase-cocoapods = "11.8.0"
--ios-deploymentTarget = "13.0"
--tvos-deploymentTarget = "13.0"
-+firebase-cocoapods = "12.19.0"
-+# 12.19.3 is a patch release of only FirebaseCore, FirebaseFirestore and FirebaseFirestoreInternal (eMudhra CA fix);
-+# every other pod's latest 12.x is 12.19.0, which accepts FirebaseCore ~> 12.19.0
-+firebase-core-firestore-cocoapods = "12.19.3"
-+# firebase-ios-sdk 12 requires iOS 15 / tvOS 15 (macOS 10.15 is unchanged)
-+ios-deploymentTarget = "15.0"
-+tvos-deploymentTarget = "15.0"
- macos-deploymentTarget = "10.15"
- test-logger-plugin = "4.0.0"
- dokka = "2.0.0"
+@@ -11,34 +11,61 @@ JVM the SDK adds nothing to your app: it depends on the official Firebase Androi
+ the real classes exactly as before. On iOS, JS and Wasm the same declarations are implemented on top of the Firebase iOS
+ SDK and the Firebase JS SDK.
+ 
+-> This guide covers the `com.google.firebase` API only, and the modules migrated so far: `firebase-app` (`FirebaseApp`,
+-> `FirebaseOptions`, `Timestamp`, the exceptions, `Task` and `Task.await()`) and `firebase-installations`. The Kotlin-first
+-> `dev.gitlive.firebase` API, which the SDK also provides, is described in the [README](../README.md#kotlin-first-design).
++> This guide covers the `com.google.firebase` API only. Every module of the SDK provides it: `firebase-app` (`FirebaseApp`,
++> `FirebaseOptions`, `Timestamp`, the exceptions, `Task` and `Task.await()`), `firebase-installations`, `firebase-crashlytics`,
++> `firebase-config`, `firebase-functions`, `firebase-analytics`, `firebase-auth`, `firebase-perf`, `firebase-messaging`,
++> `firebase-storage`, `firebase-database` and `firebase-firestore`. The Kotlin-first `dev.gitlive.firebase` API, which the SDK
++> also provides, is described in the [README](../README.md#kotlin-first-design).
+ 
+ ## Checklist for a migration
+ 
+ Most Firebase code moves to `commonMain` unchanged. Before you start, look for the few things that cannot cross the
+ platform boundary; the compiler will find them for you in step 3, but it helps to know what to expect.
+ 
+-1. **JVM time types in your own signatures.** `java.util.Date` or `java.time.Instant` in a class you are moving must
+-   become `kotlin.time.Instant`. `android.content.Context` can stay: the SDK provides the class in common code (on the
+-   platforms that have no context it is a placeholder that platform code creates with `Context()`), so the members that
+-   take or return a context keep the Android SDK's exact signatures.
+-2. **Members that take or return a JVM time type.** `Timestamp(Date)`, `Timestamp(Instant)`, `toDate()` and
+-   `toInstant()` exist in common code but are deprecated with an error whose message names the replacement, and where
+-   the replacement is a drop-in expression the IDE quick-fix applies it. Android code in `androidMain` keeps calling
+-   them as before.
+-3. **`Parcelable`.** `Timestamp` is `Parcelable` on Android only. Passing it through an `Intent` or `Bundle` stays in
++1. **JVM types in your own signatures.** `java.util.Date` or `java.time.Instant` in a class you are moving must become
++   `kotlin.time.Instant`, `java.util.concurrent.TimeUnit` a `kotlin.time.Duration`, `java.io.File` a kotlinx-io `Path`,
++   `java.io.InputStream` a kotlinx-io `RawSource` and `java.nio.ByteBuffer` a `ByteArray`. `android.content.Context` can
++   stay: the SDK provides the class in common code (on the platforms that have no context it is a placeholder that
++   platform code creates with `Context()`), so the members that take or return a context keep the Android SDK's exact
++   signatures, and `android.net.Uri` and the subset of `android.os.Bundle` that analytics events use are provided too.
++2. **Members that take or return a JVM type.** `Timestamp(Date)`, `Timestamp(Instant)`, `toDate()`, `toInstant()`,
++   `DocumentSnapshot.getDate`, `loadBundle(InputStream)`, `getFile(File)`, `putStream(InputStream)`,
++   `setTimeout(Long, TimeUnit)` and the other members of this kind exist in common code but are deprecated with an error
++   whose message names the replacement (`Timestamp(Instant)` with a `kotlin.time.Instant`, `getFile(Path)`,
++   `putStream(RawSource)`, `setTimeout(Duration)`, and so on), and where the replacement is a drop-in expression the IDE
++   quick-fix applies it. Android code in `androidMain` keeps calling them as before.
++3. **Custom classes.** The Android SDK maps your model classes by reflection, which only exists on Android and the JVM, so the
++   writes that take one (`set(Any)`, `update(Map)` and `add(Any)` on Firestore, `setValue(Any?)` and
++   `updateChildren(Map)` on the database) are deprecated with an error, and the class-taking reads (`toObject(Class)`,
++   `toObjects(Class)`, `getValue(Class)` and `getValue(GenericTypeIndicator)`) are not declared in common code at all,
++   as `java.lang.Class` is JVM-only (see item 8), so they are reported as unresolved. The replacements map a
++   `@Serializable` class with kotlinx.serialization on every platform: `setData`, `updateData` and `addData`, and the
++   reified `toObject<T>()`, `toObjects<T>()`, `getField<T>()`, `dataObjects<T>()` and `getValue<T>()` in
++   `com.google.firebase.serialization`. Plain values and maps work through them too. The SDK's mapping annotations
++   (`@PropertyName`, `@Exclude`, `@DocumentId`, `@ServerTimestamp`, `@IgnoreExtraProperties`, `@ThrowOnExtraProperties`)
++   are deprecated with a `ReplaceWith` towards kotlinx.serialization's `@SerialName` and `@Transient` and the
++   `com.google.firebase.serialization` annotations of the same names. See [Custom classe
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #941** (2026-11-05): Bump version to 2.8.0 (@nbransby)
-- **PR #940** (2026-11-05): Bump firebase-ios-sdk to 13.1.1 for the eMudhra CA fix (3.x) (@nbransby)
-- **PR #939** (2026-11-05): Bump firebase-ios-sdk to 12.19.3 for the eMudhra CA fix (2.x) (@nbransby)
-- **PR #938** (closed): Critical fix for eMudhra compromise (@Daeda88)
-- **PR #935** (2026-11-02): Match member exclusions on nested classes written in source form (@nbransby)
-- **PR #934** (2026-11-01): Remove the unused two-argument exception constructors from the JS and wasmJs actuals (@nbransby)
+- **PR #977** (2026-12-07): Merge v3.0.0 into master (@nbransby)
+- **PR #976** (2026-12-07): Release 3.0.0 (@nbransby)
+- **PR #975** (2026-12-07): Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS import (@nbransby)
+- **PR #970** (2026-11-29): Release 3.0.0-rc1 (@nbransby)
+- **PR #969** (2026-11-29): Check that every available Android SDK member is visible to common code (@nbransby)
+- **PR #968** (2026-11-29): Bump Kotlin to 2.4.21 (@nbransby)
 
 ---
 
@@ -1260,13 +1433,13 @@ Refs #937
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump firebase-ios-sdk to 12.19.3 for the eMudhra CA fix (2.x) (#939)
+## X. Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitLiveApp/firebase-kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d65b8e3`: Bump firebase-ios-sdk to 12.19.3 for the eMudhra CA fix (2.x) (#939). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b55a533`: Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -1274,18 +1447,24 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-This SDK is built against Firebase iOS SDK **12.19** (FirebaseCore and FirebaseFirestore **12.19.3**) and requires a minimum deployment target of **iOS 15 / tvOS 15 / macOS 10.15**. Link `firebase-ios-sdk` **12.19.3** (CocoaPods: FirebaseFirestore 12.19.3, the other pods 12.19.0) or **13.1.1+** (SPM only; Firebase 13 itself requires macOS 11+ and Xcode 26.2+): older versions are affected by the [compromised eMudhra intermediate CA](https://firebase.google.com/support/guides/compromised-emudhra-intermediate-ca) issue in the Firestore SDK. On Apple targets `FirebaseOptions.gaTrackingId` is always `null` and `ActionCodeSettings.dynamicLinkDomain` is ignored (use `linkDomain`), as both were removed in firebase-ios-sdk 12.
-
+session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. Crashlytics has no client for the JVM, JS or wasmJs
+at all: `firebase-crashlytics` still publishes those targets, with the Firebase Java SDK's no-op on the JVM and the module's own no-op on JS and wasmJs, so a shared module
+that uses it compiles everywhere and reports from Android and Apple; every `FirebaseCrashlytics` member carries `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
+| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    41 |   1.3% |         1.4% |
+The 41 `@UnsupportedOnJs` members are the whole `FirebaseCrashlytics` API (there is no Crashlytics JS SDK; the builders of its
+custom keys work), the analytics session timeout, session ID and data reset, the auth custom domain, the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
+| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.7% |
+The 21 `@UnsupportedOnJs` members are the analytics session timeout, session ID and data reset, the auth custom domain, the
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d65b8e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b55a533` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

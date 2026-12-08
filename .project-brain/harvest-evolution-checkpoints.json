@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:11:52.991Z",
+  "last_updated": "2026-12-08T00:22:28.898Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-06T07:49:14.640Z",
+      "processed_at": "2026-12-08T00:22:22.381Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -538,7 +538,7 @@
       "staged_for_review": 1
     },
     "chaos-mesh-chaos-mesh-learnings.md": {
-      "processed_at": "2026-12-06T21:19:50.993Z",
+      "processed_at": "2026-12-08T00:22:26.615Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4576,9 +4576,14 @@
       "processed_at": "2026-12-08T00:11:47.287Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "gitliveapp-firebase-kotlin-sdk-learnings.md": {
+      "processed_at": "2026-12-08T00:22:24.559Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8736,
+  "total_dossiers_evaluated": 8739,
   "total_canonical_promoted": 811,
-  "total_staged_for_review": 6584
+  "total_staged_for_review": 6587
 }

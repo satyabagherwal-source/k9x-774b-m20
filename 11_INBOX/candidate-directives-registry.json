@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:11:51.993Z",
+  "last_updated": "2026-12-08T00:22:28.149Z",
   "directives": [
     {
       "id": "CD-001",
@@ -120396,6 +120396,90 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9EA6E2-shared-graph-traversal-suite-builder-fix.md",
       "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-G26O",
+      "directive_title": "COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G26O-cor-2179-hold-debugged-services-net-runtimes-at-startup-in-mirrord-up-debug.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G3L4",
+      "directive_title": "Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo",
+      "source_repo": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G3L4-give-firebase-crashlytics-jvm-js-and-wasm-targets-and-fix-the-messaging-js-impo.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FU9V",
+      "directive_title": "package Toda v0.5.0",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "17b3ff69",
+      "staged_file": "11_INBOX/candidate-directives/CD-FU9V-package-toda-v0-5-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FVTP",
+      "directive_title": "Update to aioquic 1.9.3",
+      "source_repo": "mitmproxy/mitmproxy",
+      "source_commit": "69ae4b20",
+      "staged_file": "11_INBOX/candidate-directives/CD-FVTP-update-to-aioquic-1-9-3.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FYG8",
+      "directive_title": "flaky Cassandra TLS default trust anchor tests",
+      "source_repo": "trinodb/trino",
+      "source_commit": "cb6fa320",
+      "staged_file": "11_INBOX/candidate-directives/CD-FYG8-flaky-cassandra-tls-default-trust-anchor-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-52AB3C",
+      "directive_title": "COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "metalbear-co-mirrord",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-52AB3C-cor-2179-hold-debugged-services-net-runt.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-DB9E73",
+      "directive_title": "Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gitliveapp-firebase-kotlin-sdk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DB9E73-give-firebase-crashlytics-jvm-js-and-was.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-G5KL",
+      "directive_title": "iochaos): package Toda v0.5.0",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G5KL-iochaos-package-toda-v0-5-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
     }
   ]
 }

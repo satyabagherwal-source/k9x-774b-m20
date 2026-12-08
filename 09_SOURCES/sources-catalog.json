@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "86442479",
+    "sourceVersion": "17b3ff69",
     "license": "Apache-2.0",
-    "contentHash": "f1608963216c35cbc55636b254c421921bb9865acc0a80fa46ad2a0cd6fb5f01",
-    "lastHarvestedAt": "2026-12-06T21:19:46.768Z",
+    "contentHash": "4006fd32f360b404e3cb5503e2503be746a420826cef7250c29431c6255b59e9",
+    "lastHarvestedAt": "2026-12-08T00:22:13.199Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "d2204194",
+    "sourceVersion": "10d9a6d3",
     "license": "MIT",
-    "contentHash": "6f7e692c4567b82dc90814e3987cb85e914fb40c204e5ed7767a828e71af16be",
-    "lastHarvestedAt": "2026-12-06T07:49:00.125Z",
+    "contentHash": "770afeb6b0081d03119cb2767ffd02142bdcef212f8bb0365e0a9bb4f4cdefdf",
+    "lastHarvestedAt": "2026-12-08T00:22:05.306Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "96f268ee",
+    "sourceVersion": "69ae4b20",
     "license": "MIT",
-    "contentHash": "7434553dec58c0cff42d595a1082522fc3cd1023c02c5c6629ca151f79f55d08",
-    "lastHarvestedAt": "2026-12-05T12:51:22.719Z",
+    "contentHash": "40ff494b53bb9b11d8d831bfdf78b252a994ca6cf428a7771b7396ab92829592",
+    "lastHarvestedAt": "2026-12-08T00:22:15.217Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "2cdf8023",
+    "sourceVersion": "cb6fa320",
     "license": "Apache-2.0",
-    "contentHash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
-    "lastHarvestedAt": "2026-12-06T19:23:29.663Z",
+    "contentHash": "237f20d9080d27c8d2e7829ae4b6acfb427251e10b7e8afb417327f034bf909f",
+    "lastHarvestedAt": "2026-12-08T00:22:18.603Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -8143,10 +8143,10 @@
     "repository": "GitLiveApp/firebase-kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
-    "sourceVersion": "888384d7",
+    "sourceVersion": "3e85c14e",
     "license": "Apache-2.0",
-    "contentHash": "3fb75e5e0bce41cc08de5850c3c5190ff7f16558a16911103d8b14e1f87803a1",
-    "lastHarvestedAt": "2026-11-08T05:33:11.239Z",
+    "contentHash": "7792e93e1cdd41c104e0fdb157017de72b58076aadd841ad63d583f0d8f37264",
+    "lastHarvestedAt": "2026-12-08T00:22:10.202Z",
     "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk"
   },
   "igorescodro-alkaa": {

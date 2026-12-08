@@ -16975,3 +16975,8 @@
 | `CYCLE-20261208-1WKS` | `2026-12-08T00:11:23.308Z` | `ArnasDon/wacrm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12838` | Yes (`4f76d7d3...`) |
 | `CYCLE-20261208-28BN` | `2026-12-08T00:11:38.531Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12839` | Yes (`83166733...`) |
 | `CYCLE-20261208-2BQ7` | `2026-12-08T00:11:42.943Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12840` | Yes (`9442de96...`) |
+| `CYCLE-20261208-FNXW` | `2026-12-08T00:22:05.300Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12841` | Yes (`770afeb6...`) |
+| `CYCLE-20261208-FRPW` | `2026-12-08T00:22:10.196Z` | `GitLiveApp/firebase-kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12842` | Yes (`7792e93e...`) |
+| `CYCLE-20261208-FU15` | `2026-12-08T00:22:13.193Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12843` | Yes (`4006fd32...`) |
+| `CYCLE-20261208-FVL7` | `2026-12-08T00:22:15.211Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12844` | Yes (`40ff494b...`) |
+| `CYCLE-20261208-FY79` | `2026-12-08T00:22:18.597Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12845` | Yes (`237f20d9...`) |

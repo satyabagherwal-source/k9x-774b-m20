@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T07:49:15.279Z",
+  "timestamp": "2026-12-08T00:22:23.600Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metalbear-co-mirrord-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metalbear-co-mirrord-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T07:49:15.279Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T00:22:23.600Z`  
 > **Learning ID**: `LEARN-EVO-metalbear-co-mirrord-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Source Version**: `d2204194`  
+> **Source Version**: `10d9a6d3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T07:48:58.566Z  
+> **Timestamp**: 2026-12-08T00:22:03.767Z  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T07:48:58.560Z  
+> **Harvest Timestamp**: 2026-12-08T00:22:03.576Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5441 stars
+- **Stars / Engagement**: 5448 stars
 
 ---
 
@@ -1517,162 +1517,397 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2204194` (2026-12-06)
-**Commit Message**: Add a guide for testing Devin changes against staging (#5378)
+### Incident Patch 1: `25381d9f` (2026-12-07)
+**Commit Message**: COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug` (#5248)
 
-* Add a guide for testing Devin changes against staging
+* refactor(debug-hold): move the hold gates into a crate of their own
 
-Show how Devin installs mirrord in its blueprint, gets the cluster
-credentials as secrets, and verifies a change with mirrord up as
-AGENTS.md describes, before it opens a pull request.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Stop mirrord by its PID in the Devin guide
-
-Save the PID of mirrord up, stop the session before each new try, and
-stop it with the saved PID.
+mirrord up needs the gates too, and layer-lib pulls in frida-gum on
+Unix. No behavior change: layer-lib re-exports the crate as
+process::hold, and CI runs the moved tests on Linux and Windows, as it
+did in layer-lib.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01VHoiBK8YztssGKzSSkJqKk
 
-* Fix more review findings in the Devin guide
+* feat(debug-hold): announce holds as one JSON line, and their end
 
-Wait for the service's health check after Ready, name the paths that
-stay local, and say that the MCP server checks configs only when Devin
-calls validate_config.
+The hold line becomes `debug-hold {json}`, versioned, with the facts
+an IDE needs to attach: the trigger, the image, the parent and the
+command line, which have spaces the `key=value` form could not carry.
+A `debug-hold-ended {json}` line follows the wait, so an IDE learns
+when a hold is over without polling the release.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The text form `debug-hold pid=... release=...` is gone: no IDE reads
+it yet.
 
-* Use SVG diagrams in place of Mermaid
+- utils-win's `process_image_path` reads the image. A path longer than
+  its first 1024-unit buffer, which long paths allow, is read again
+  into a buffer of the longest path Windows has, so such a program's
+  hold still names
 
-Draw the flow diagrams as SVG files in the docs style that
-docs/DIAGRAMS.md describes.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Route outgoing calls through the agent in the Devin diagram, and drop the production warning
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Route all session traffic through the operator in th
-
-**File**: `docs/docs/.gitbook/assets/devin-staging-flow.svg` (added, +98/-0)
+**File**: `.github/workflows/test-integration.yaml` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,98 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-+  <title id="t">mirrord with Devin</title>
-+  <desc id="d">Devin runs on its machine. Devin starts the changed service with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. Devin then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the changed service on Devin's machine, and all other requests to the deployed service. The changed service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
-+  <defs>
-+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-+    </marker>
-+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
-+    </marker>
-+    <symbol id="k8s" viewBox="0 0 32 32">
-+      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
-+      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
-+        <circle cx="16" cy="16" r="7"/>
-+        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
-+      </g>
-+      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
-+    </symbol>
-+    <symbol id="mirrord" viewBox="97 61 391 696">
-+<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
-+<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
-+<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7
+@@ -96,6 +96,7 @@ jobs:
+         with:
+           command: |
+             cargo xtask test-ut \
++              -p mirrord-debug-hold \
+               -p mirrord-layer-lib \
+               -p mirrord-layer \
+               -p mirrord-protocol \
+@@ -111,7 +112,7 @@ jobs:
+               -p mirrord-up \
+               -p mirrord-mcp \
+               -p mirrord-tui \
+-              --features mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
++              --features mirrord-debug-hold/runtime-pause,mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
+       # Built from its own directory, so that the crate is checked the way someone working only on
+       # it builds it, rather than with whatever features the rest of the workspace happens to turn
+       # on.
 ```
 
-**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
+**File**: `.github/workflows/test-windows.yaml` (modified, +1/-1)
 ```diff
-@@ -32,6 +32,7 @@
-   * [Configure AI Agents to Use mirrord](using-mirrord-with-ai/the-meta-prompt.md)
-   * [Agent-Started Trials](using-mirrord-with-ai/agent-started-trials.md)
-   * [Using mirrord with Cloud Agents](using-mirrord-with-ai/cloud-agents.md)
-+  * [Test Devin Changes Against Staging](using-mirrord-with-ai/devin.md)
-   * [Run AI Sandbox Code Against Staging](using-mirrord-with-ai/sandboxes.md)
-     * [Test E2B Sandbox Code Against Staging](using-mirrord-with-ai/e2b.md)
-     * [Test Modal Sandbox Code Against Staging](using-mirrord-with-ai/modal.md)
+@@ -100,7 +100,7 @@ jobs:
+       - name: run UT
+         run: |
+           $ErrorActionPreference = "Stop"
+-          cargo nextest run -p mirrord -p mirrord-layer-win -p mirrord-layer-lib -p mirrord-command -p mirrord-up -p mirrord-mcp
++          cargo nextest run -p mirrord -p mirrord-layer-win -p mirrord-layer-lib -p mirrord-debug-hold -p mirrord-command -p mirrord-up -p mirrord-mcp --features mirrord-debug-hold/runtime-pause
+       - name: mirrord intproxy UT
+         run: |
+           $ErrorActionPreference = "Stop"
 ```
 
-**File**: `docs/docs/using-mirrord-with-ai/devin.md` (added, +316/-0)
+**File**: `Cargo.lock` (modified, +36/-1)
 ```diff
-@@ -0,0 +1,316 @@
-+---
-+title: Test Devin Changes Against Staging
-+description: Set up Devin to run the code it changes against the real services in your shared staging Kubernetes cluster with mirrord, before it opens a pull request.
-+draft: false
-+toc: true
-+tags: ["enterprise"]
-+---
+@@ -2413,6 +2413,16 @@ version = "0.15.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
+ 
++[[package]]
++name = "dotnot"
++version = "0.1.0"
++source = "git+https://github.com/metalbear-co/dotnot.git?rev=2960471c7deaf7676bc744eebe9077b58f0603b5#2960471c7deaf7676bc744eebe9077b58f0603b5"
++dependencies = [
++ "dataview",
++ "pelite",
++ "thiserror 2.0.20",
++]
 +
-+# Test Devin Changes Against Staging
+ [[package]]
+ name = "double_listen"
+ version = "3.294.0"
+@@ -4956,6 +4966,7 @@ dependencies = [
+  "const-random",
+  "crossterm",
+  "dotenvy",
++ "dotnot",
+  "drain",
+  "dunce",
+  "flate2",
+@@ -4980,6 +4991,7 @@ dependencies = [
+  "mirrord-command",
+  "mirrord-config",
+  "mirrord-console",
++ "mirrord-debug-hold",
+  "mirrord-intproxy",
+  "mirrord-intproxy-protocol",
+  "mirrord-kube",
+@@ -5308,6 +5320,25 @@ dependencies = [
+  "winapi",
+ ]
+ 
++[[package]]
++name = "mirrord-debug-hold"
++version = "3.294.0"
++dependencies = [
++ "libc",
++ "mirrord-command",
++ "nix 0.31.3",
++ "rstest",
++ "serde",
++ "serde_json",
++ "tempfile",
++ "thiserror 2.0.20",
++ "tokio",
++ "tracing",
++ "utils-win",
++ "uuid",
++ "winapi",
++]
 +
-+Devin writes and ships code changes from its own cloud machine. To check that a change to a microservice works, Devin needs the things that the service talks to: other services, queues, databases, and the configuration of the real environment. In Devin's machine, those are missing or mocked.
+ [[package]]
+ name = "mirrord-intproxy"
+ version = "3.294.0"
+@@ -5435,6 +5466,7 @@ dependencies = [
+  "futures",
+  "libc",
+  "mirrord-config",
++ "mirrord-debug-hold",
+  "mirrord-intproxy",
+  "mirrord-intproxy-protocol",
+  "mirrord-layer-core",
+@@ -5501,6 +5533,7 @@ dependencies = [
+  "libc",
+  "mirrord-config",
+  "mirrord-console",
++ "mirrord-debug-hold",
+  "mirrord-intproxy-protocol",
+  "mirrord-layer-macro",
+  "mirrord-progress",
+@@ -5521,7 +5554,6 @@ dependencies = [
+  "tracing",
+  "tracing-subscriber",
+  "utils-win",
+- "uuid",
+  "winapi",
+  "windows-strings 0.4.2",
+ ]
+@@ -5569,6 +5601,7 @@ dependencies = [
+  "libc",
+  "minhook-detours-rs",
+  "mirrord-config",
++ "mirrord-debug-hold",
+  "mirrord-intproxy-protocol",
+  "mirrord-layer-lib",
+  "mirrord-layer-macro",
+@@ -6017,6 +6050,7 @@ dependencies = [
+  "mirrord-analytics",
+  "mirrord-command",
+  "mirrord-config",
++ "mirrord-debug-hold",
+  "mirrord-kube",
+  "mirrord-operator-websocket",
+  "mirrord-progress",
+@@ -6041,6 +6075,7 @@ dependencies = [
+  "thiserror 2.0.20",
+  "tokio",
+  "tokio-stream",
++ "tracing",
+  "uuid",
+  "winapi",
+  "yamlpatch",
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -133,6 +133,7 @@ derive_more = "2.0.1"
+ dirs = "6"
+ dns-lookup = "3"
+ dotenvy = "0.15"
++dotnot = { git = "https://github.com/metalbear-co/dotnot.git", rev = "2960471c7deaf7676bc744eebe9077b58f0603b5" }
+ drain = "0.1"
+ dunce = "1"
+ enum_dispatch = "0.3"
+```
+
+**File**: `changelog.d/+dotnet-runtime-pause.added.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Experimental: `mirrord up --debug <service>` also holds each .NET program the service starts, such as the app under `dotnet run`, before any of its .NET code runs, until an IDE attaches its debugger and releases it. This needs .NET 5 or later. Every session, debugged or not, now also leaves the target's .NET diagnostic-port variables out of the local program's environment: `DOTNET_DiagnosticPorts`, `COMPlus_DiagnosticPorts` and both spellings of `DefaultDiagnosticPortSuspend`. They name sockets inside the pod, and one that says `suspend` could keep a local .NET program paused. A value you set locally, in an env file or in `env.override` still applies.
+```
+
+**File**: `deny.toml` (modified, +1/-0)
+```diff
+@@ -103,4 +103,5 @@ allow-git = [
+   "https://github.com/metalbear-co/null-terminated.rs",
+   "https://github.com/metalbear-co/rust-rdkafka",
+   "https://github.com/metalbear-co/stork",
++  "https://github.com/metalbear-co/dotnot",
+ ]
+```
+
+**File**: `mirrord/cli/Cargo.toml` (modified, +2/-0)
+```diff
+@@ -26,6 +26,7 @@ mirrord-intproxy-protocol = { path = "../intproxy/protocol" }
+ mirrord-progress = { path = "../progress", features = ["implementations"] }
+ mirrord-kube = { path = "../kube", features = ["portforward"] }
+ mirrord-config = { path = "../config" }
++mirrord-debug-hold = { path = "../debug-hold" }
+ mirrord-up = { path = "../up" }
+ mirrord-tui = { path = "../tui" }
+ mirrord-mcp = { path = "../mcp" }
+@@ -44,6 +45,7 @@ actix-codec.workspace = true
+ atomic-write-file.workspace = true
+ clap.workspace = true
+ dotenvy.workspace = true
++dotnot.workspace = true
+ tracing.workspace = true
+ serde_json.workspace = true
+ serde-saphyr.workspace = true
+```
+
+**File**: `mirrord/cli/src/config.rs` (modified, +4/-1)
+```diff
+@@ -2246,7 +2246,10 @@ pub(super) struct UpArgs {
+     pub context: Option<Arc<str>>,
+ 
+     /// Experimental: hold this service's program at its entry point until an IDE releases it, so
+-    /// a debugger attaches before its first line runs.
++    /// a debugger attaches before its first line runs. A .NET program, and every .NET program the
++    /// service starts, is held at its runtime's startup instead, on a diagnostic port `up` serves.
++    /// That pause needs .NET 5 or later: an older runtime doesn't read the port, and runs on
++    /// without being held.
+     ///
+     /// Repeat it to hold several services, e.g. `--debug api --debug web`. Each one must be
+     /// among the services launched, and run with `type: exec`.
+```
+
+---
+
+### Incident Patch 2: `73c01b89` (2026-12-07)
+**Commit Message**: Leave an attached debugger's suspension to it when `exec` resumes a held program (#5338)
+
+* test(windows): pin that a second suspension fails a held program's launch
+
+A program mirrord exec holds for an IDE is resumed once the IDE releases
+it. When something else suspended it meanwhile, with no debugger to lift
+that suspension, the launch fails and the program never runs, instead of
+staying suspended forever.
+
+- The fake IDE gets the child's primary thread id, so it can open that
+  thread and suspend it once more before releasing the hold.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01VHoiBK8YztssGKzSSkJqKk
+
+* fix(windows): leave an attached debugger's suspension to the debugger
+
+Attaching a debugger to a suspended process adds a suspension to its
+primary thread, which Windows lifts once the debugger handles the
+attach's first event. Visual Studio's Native engine attaches at the
+debug hold, and the hold is released before it handles that event, so
+the resume found two suspensions, failed, and ended the program.
+
+- The resume lifts the launcher's own suspension and accepts the others
+  only while a debugger is attached, asked wi
+
+**File**: `changelog.d/+native-debugger-resume.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Fixed `mirrord up --debug` on Windows ending a native program about a second after Visual Studio's debugger attached to it, with `expected one suspension before resume, got 2`.
+```
+
+**File**: `mirrord/layer-lib/src/process/windows/execution/mod.rs` (modified, +265/-11)
+```diff
+@@ -20,6 +20,7 @@ use winapi::{
+         ntdef::{HANDLE, LPCWSTR, LPWSTR},
+     },
+     um::{
++        debugapi::CheckRemoteDebuggerPresent,
+         handleapi::{CloseHandle, SetHandleInformation},
+         jobapi2::{AssignProcessToJobObject, CreateJobObjectW, SetInformationJobObject},
+         minwinbase::LPSECURITY_ATTRIBUTES,
+@@ -103,6 +104,23 @@ fn loader_status_name(exit_code: u32) -> Option<&'static str> {
+         .map(|(_, name)| *name)
+ }
+ 
++/// Whether a resume that found `previous` suspensions on the primary thread lifted only the
++/// launcher's own, so the rest belong to the attached debugger.
++///
++/// One is the launcher's alone. More are expected only while a debugger is attached: Windows
++/// suspends the primary thread of a process a debugger attaches to, until the debugger handles
++/// the attach's first event.
++///
++/// `debugger_attached` is asked only then. Zero (the thread was already running) and `u32::MAX`
++/// (the resume failed) are never the launcher's.
++fn resumed_only_ours(previous: u32, debugger_attached: impl FnOnce() -> bool) -> bool {
++    match previous {
++        1 => true,
++        0 | u32::MAX => false,
++        _ => debugger_attached(),
++    }
++}
 +
-+mirrord lets Devin run the changed service against your real staging cluster. Devin starts the service in its machine, and mirrord connects the process to a pod in staging. The process gets the pod's environment variables, DNS, network access, and the incoming requests that carry Devin's session key. Devin then calls the service, reads the real result, and fixes what breaks before it opens a pull request. Nothing is built or deployed.
+ /// The injector for `method`.
+ ///
+ /// A layer that waits for a debugger does so inside `DllMain`, which holds a load-library
+@@ -1096,13 +1114,45 @@ impl LayerManagedProcess {
+ 
+     /// Lifts the one suspension this launcher added.
+     ///
++    /// A debugger that attached during the hold may still hold a suspension of its own. Windows
++    /// lifts it only once the debugger handles the attach's first event, and an IDE can release
++    /// the hold before that, as Visual Studio's Native engine does.
++    ///
++    /// That suspension is the debugger's to lift, so it is left in place. The program runs once
++    /// the debugger lets it.
++    ///
++    /// Without a debugger, a count other than one means something else suspended the process,
++    /// and the resume fails (see [`resumed_only_ours`]).
++    ///
+     /// A process that already ended has nothing to resume, and that is not an error: whatever
+     /// ended it (its own startup, another process) is the outcome the caller gets.
+     fn resume_main_thread(&self) -> LayerResult<()> {
+         let previous = unsafe { ResumeThread(self.process_info.hThread) };
++        if resumed_only_ours(previous, || self.debugger_attached()) {
++            match previous {
++                1 => {}
++                // The one suspension an attach adds.
++                2 => tracing::debug!(
++                    child_pid = self.process_info.dwProcessId,
++                    previous,
++                    "resumed; the other suspension is the attached debugger's"
++                ),
++                // More than an attach adds: someone else suspended the program too. Said loudly,
++                // so a program that stays paused is explainable from the logs.
++                _ => tracing::warn!(
++                    child_pid = self.process_info.dwProcessId,
++                    previous,
++                    "resumed only mirrord's own suspension of the program; the other {} belong to \
++                     someone else, such as the attached debugger, an antivirus or a suspend tool, \
++                     and the program stays paused until they're lifted",
++                    previous - 1
++                ),
++            }
++            return Ok(());
++        }
+         // A process being ended stops answering for its threads before it is signaled, so an
+         // unexpected answer gets a moment to turn into an exit.
+-        if previous != 1 && self.exits_within(EXIT_GRACE_MS) {
++        if self.exits_within(EXIT_GRACE_MS) {
+             tracing::debug!(
+                 child_pid = self.process_info.dwProcessId,
+                 "the process ended before its primary thread was resumed"
+@@ -1114,12 +1164,20 @@ impl LayerManagedProcess {
+                 WindowsError::last_error(),
+             ));
+         }
+-        if previous != 1 {
+-            return Err(LayerError::ProcessSynchronization(format!(
+-                "expected one suspension before resume, got {previous}"
+-            )));
+-        }
+-        Ok(())
++        Err(LayerError::ProcessSynchronization(format!(
++            "expected one suspension before resume, got {previous}"
++        )))
++    }
 +
-+A common alternative is a personal environment for each Devin session: a copy of the services, queues, and databases in a namespace, a separate cluster, or Docker Compose in Devin's machine. Each copy costs money and takes time to start, and it is not the same as staging. It often has old versions of the other services, test data, and mocks in place of the services that do not fit. With mirrord, all Devin sessions share one staging environment. Each session runs only the changed service, and it uses the real versions of all other services and data.
-+
-+Other developers and agents keep using staging at the same time. Each Devin session uses its own session key, and steals only the requests whose `baggage` header carries that key. All other requests go to the deployed service.
-+
-+## How it works
-+
-+You install mirrord in Devin's machine setup and give Devin two secrets: a kubeconfig for a staging service account and a mirrord CI API key. An `AGENTS.md` file in the repository tells Devin when to verify a change, and how. For each verification, Devin makes a new session key, starts the service with `mirrord up`, sends requests with the key in the `baggage` header, checks the result, and stops the session.
-+
-+![How Devin verifies a change against staging with mirrord](../.gitbook/assets/devin-staging-flow.svg)
-+
-+{% hint style="info" %}
-+This guide targets a service in Kubernetes. mirrord can also target Amazon ECS tasks. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md).
-+{% endhint %}
-+
-+## Prerequisites
-+
-+- The mirrord Operator in the staging cluster, on the Enterprise plan or the 7-day trial. Devin needs a CI API key, and only the Enterprise plan has CI API keys. The trial includes the Enterprise features, so you can follow this guide during the trial. To install the Operator, see [Install the Operator](../getting-started/install-the-operator.md).
-+- `kubectl` access to the staging cluster as a cluster admin, to make the service account in step 1.
-+- A staging service with an HTTP endpoint that Devin can reach, for example through an ingress. The ingress must forward the [OpenTelemetry `baggage`](https://opentelemetry.io/docs/concepts/signals/baggage/) header to the service. If the requests come through other services, those services must [propagate the header](../sharing-the-cluster/header-propagation.md).
-+- The source code of the service in the repository that Devin works on.
-+- Network access from Devin's machine to the Kubernetes API server of the staging cluster. If your API server allows only known IP addresses, add the addresses that Devin publishes for allowlists ([Devin docs](https://docs.devin.ai/admin/common-issues.md)). Traffic from Devin's sessions comes from the `140.232.64.0/26` range on that list.
-+
-+## 1. Give Devin access to staging
-+
-+Devin uses its own Kubernetes identity and a CI API key. Sessions with a CI API key are machine sessions, and they do not take seats. Do these steps on your machine, with your admin access to the cluster. The examples use the namespace `staging` and the deployment `orders`.
-+
-+1. Make a service account for Devin, and a token for it:
-+
-+   ```yaml
-+   apiVersion: v1
-+   kind: ServiceAccount
-+   metadata:
-+     name: devin
-+     namespace: staging
-+   ---
-+   apiVersion: v1
-+   kind: Secret
-+   metadata:
-+     name: devin-token
-+     namespace: staging
-+     annotations:
-+       kubernetes.io/service-account.name: devin
-+   type: kubernetes.io/service-account-token
-+   ```
-+
-+2. Let the service account use the Operator, and target the deployment. The `mirrord-operator-ci` ClusterRole comes with the Operator. It gives access to the Operator API for machine sessions. The Role gives `get` on the target deployment and `list` on its pods, which mirrord needs to find the target:
-+
-+   ```yaml
-+   apiVersion: rbac.authorization.k8s.io/v1
-+   kind: ClusterRoleBinding
-+   metadata:
-+     name: devin-mir
++    /// Whether a debugger is attached to the process. One that cannot be asked counts as none, so
++    /// an unexpected suspension still fails the resume.
++    fn debugger_attached(&self) -> bool {
++        let mut attached = 0;
++        // SAFETY: `hProcess` is this launcher's own open handle to the process, from its creation,
++        // and `attached` is a live local the call writes once.
++        let asked =
++            unsafe { CheckRemoteDebuggerPresent(self.process_info.hProcess, &mut attached) } != 0;
++        asked && attached != 0
+     }
+ 
+     /// Whether the process ends within `timeout_ms`.
+@@ -1209,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5452** (2026-12-07): deps: bump serde_json to 1.0.157 for RUSTSEC-2026-0649 (@vladrbg)
+- **PR #5448** (2026-12-07): preview: check shared DB branch copy modes before any preview starts (INT-1393) (@vladrbg)
 - **PR #5445** (2026-12-04): Skip SIP for macOS utils (@0x00A5)
 - **PR #5444** (2026-12-03): cli: show the SIP report prompt only to sessions without the operator (@0x00A5)
 - **PR #5443** (2026-12-03): Skip SIP patching of networksetup by default (@linear-code[bot])
 - **PR #5442** (closed): Skip patching /usr/bin/profiles by default (COR-2291) (@linear-code[bot])
-- **PR #5441** (closed): Skip SIP patching of kextstat and kmutil by default (@linear-code[bot])
-- **PR #5440** (closed): Skip SIP patching of codesign by default (@linear-code[bot])
 
 ---
 
@@ -1692,38 +1927,32 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a guide for testing Devin changes against staging
+## X. COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug
 
 **RULE**:
-When implementing operations in `docs/docs/.gitbook/assets/devin-staging-flow.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/test-integration.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d2204194`: Add a guide for testing Devin changes against staging. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25381d9f`: COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/.gitbook/assets/devin-staging-flow.svg`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test-integration.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">mirrord with Devin</title>
-  <desc id="d">Devin runs on its machine. Devin starts the changed service with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. Devin then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the changed service on Devin's machine, and all other requests to the deployed service. The changed service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-    </marker>
-    
+              -p mirrord-debug-hold \
+              --features mirrord-debug-hold/runtime-pause,mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+              --features mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2204194` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25381d9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

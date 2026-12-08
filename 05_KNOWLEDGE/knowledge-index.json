@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T00:11:52.694Z",
-  "total_verified_learnings": 9256,
+  "last_updated": "2026-12-08T00:22:28.678Z",
+  "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32162,
+  "total_items": 32179,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112610,10 +112610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "96f268ee",
-      "content_hash": "da59449b44ae91eed49a86b06686d98c36f9c68dbb8a0caef24a7d38a0365d86",
+      "source_version": "69ae4b20",
+      "content_hash": "cdecd8d6d50d49e2f4c02c80cbe68ebfd8976803d812471acaefa862d48398c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T12:51:23.262Z"
+      "persisted_at": "2026-12-08T00:22:15.781Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112634,10 +112634,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "96f268ee",
-      "content_hash": "afe52cc0e1f097250a46b1bdb023e8877d304b021bb3c2d911eb22f43dc967c3",
+      "source_version": "69ae4b20",
+      "content_hash": "562259f6784c2480b20da106795f7eafade4302fc9e2dcaf9f37cb590af16264",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T12:51:23.507Z"
+      "persisted_at": "2026-12-08T00:22:16.031Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -227702,8 +227702,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "96f268ee",
-      "content_hash": "7434553dec58c0cff42d595a1082522fc3cd1023c02c5c6629ca151f79f55d08",
+      "source_version": "69ae4b20",
+      "content_hash": "40ff494b53bb9b11d8d831bfdf78b252a994ca6cf428a7771b7396ab92829592",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -227741,6 +227741,11 @@
           "number": 12439,
           "title": "build(deps-dev): bump ruff from 0.17.2 to 0.17.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12844,
+          "title": "Update to aioquic 1.9.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227748,7 +227753,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T12:51:22.426Z",
+      "verified_at": "2026-12-08T00:22:14.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239165,8 +239170,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "2cdf8023",
-      "content_hash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
+      "source_version": "cb6fa320",
+      "content_hash": "237f20d9080d27c8d2e7829ae4b6acfb427251e10b7e8afb417327f034bf909f",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -239284,6 +239289,11 @@
           "number": 12652,
           "title": "Document Type operator requirements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12845,
+          "title": "flaky Cassandra TLS default trust anchor tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239291,7 +239301,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T19:23:29.195Z",
+      "verified_at": "2026-12-08T00:22:18.291Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239333,10 +239343,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "2cdf8023",
-      "content_hash": "c3b68719accf6185e94a7dfddf91a9a99e77bbb3a0275dd336e30a06c8d1567b",
+      "source_version": "cb6fa320",
+      "content_hash": "d468615e278576292a0dc00d7d7843077be64e67db2923c6e7ff0d873a853bec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:23:30.476Z"
+      "persisted_at": "2026-12-08T00:22:19.181Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -239345,10 +239355,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "2cdf8023",
-      "content_hash": "3a73491d81742af3597d11329abfa68d6a29cb1b316e880f7a14b4e28b24448b",
+      "source_version": "cb6fa320",
+      "content_hash": "a41e682e49575f06b085548e5ad95d9727b3f9d6d3fef1b5194ca46de78ea395",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:23:30.865Z"
+      "persisted_at": "2026-12-08T00:22:19.430Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -250129,8 +250139,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "d2204194",
-      "content_hash": "6f7e692c4567b82dc90814e3987cb85e914fb40c204e5ed7767a828e71af16be",
+      "source_version": "10d9a6d3",
+      "content_hash": "770afeb6b0081d03119cb2767ffd02142bdcef212f8bb0365e0a9bb4f4cdefdf",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -250218,6 +250228,11 @@
           "number": 12561,
           "title": "Add a guide for testing Devin changes against staging",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12841,
+          "title": "COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250225,7 +250240,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:48:59.785Z",
+      "verified_at": "2026-12-08T00:22:04.970Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250267,10 +250282,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "d2204194",
-      "content_hash": "6ebc0fbbef045fb40014f3959e3612e0d7dfcf12a182715f4ff2c78c578e3367",
+      "source_version": "10d9a6d3",
+      "content_hash": "dc88ca7f4e478fd0ee3ac8be7eec5e7a8e1fe461c334ed661ebf3fe04881d55c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:49:00.822Z"
+      "persisted_at": "2026-12-08T00:22:05.904Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -250279,10 +250294,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "d2204194",
-      "content_hash": "a8555500e226094301016035ac8a442c55224e6315ff904f98a8bea57cb190ab",
+      "source_version": "10d9a6d3",
+      "content_hash": "5042b32e24f7c8f759801f0ae4216761083a8d3880f0a239603de537f5f38060",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:49:01.096Z"
+      "persisted_at": "2026-12-08T00:22:06.182Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -250453,9 +250468,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "a69967ecf958db66b8722ff8e1d4c9c1c62c94199f630a4660bc50ab3609455e",
+      "content_hash": "2b4e9b992aea7fa9e9c34bd3b381f1290490de5826a25950366084207d813df6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:49:15.806Z"
+      "persisted_at": "2026-12-08T00:22:24.041Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -250465,9 +250480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "647ecb67bb73ce48308d979e035ba6f3597cb7a6a29d881be884787759094d69",
+      "content_hash": "7917ed5c402f473ddbf19ec7fda69f16ff1331083f28c36d4ddb32a6c4418756",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:49:16.080Z"
+      "persisted_at": "2026-12-08T00:22:24.292Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -275048,8 +275063,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "86442479",
-      "content_hash": "f1608963216c35cbc55636b254c421921bb9865acc0a80fa46ad2a0cd6fb5f01",
+      "source_version": "17b3ff69",
+      "content_hash": "4006fd32f360b404e3cb5503e2503be746a420826cef7250c29431c6255b59e9",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -275117,6 +275132,11 @@
           "number": 12661,
           "title": "package Toda v0.4.1 for amd64 and arm64",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12843,
+          "title": "package Toda v0.5.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275124,7 +275144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T21:19:46.377Z",
+      "verified_at": "2026-12-08T00:22:12.885Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275178,10 +275198,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "86442479",
-      "content_hash": "62854c342dbb4128fa9b327078cb49354e27fc3af373fdbbaf711f15f3cb05ce",
+      "source_version": "17b3ff69",
+      "content_hash": "9f5e194eccca59a8615c3a0a241c3397baa823bf4a564ab91c6c11940f98cb12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:19:47.865Z"
+      "persisted_at": "2026-12-08T00:22:14.090Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -275277,9 +275297,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fcf0663451aee16a30a6e004e5ec7eab6761e8ad5748485c39260dda979ee94",
+      "content_hash": "b31289570dd19f2c9631eb654212e25d6fcf5a03ca0e3195295c3efdf9cbce83",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:19:53.592Z"
+      "persisted_at": "2026-12-08T00:22:28.678Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -427123,10 +427143,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chaos-mesh-chaos-mesh-technical-construction-intelligence-chaos-mesh-chaos-mesh-.md",
       "title": "Technical Construction Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "4337af8d",
-      "content_hash": "a1f6fad23eeef435514fec41ef1790003ff6dcfbfc83698033331ba75e9f8438",
+      "source_version": "17b3ff69",
+      "content_hash": "38a5cf5060f60dd1b36a77df4d4b6a50629267ff7082e8bca99e649a1c53d5e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T00:05:44.615Z"
+      "persisted_at": "2026-12-08T00:22:13.810Z"
     },
     "candidate_directive-go-bump-github-com-jackc-pgx-v5-from-5-9-2-to-5-13-0": {
       "item_id": "candidate_directive-go-bump-github-com-jackc-pgx-v5-from-5-9-2-to-5-13-0",
@@ -427148,9 +427168,9 @@
       "title": "Technical Construction Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "114b990c116290fb59fa92f0e4d5014fd7e69f83c825393b278814c7bb4dffa1",
+      "content_hash": "6706f78cb7a2ccd052aeb2144a0102b0a68cc60c638a17ba4585f4a1ef615f97",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T00:05:50.714Z"
+      "persisted_at": "2026-12-08T00:22:28.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants",
@@ -447233,6 +447253,241 @@
       "content_hash": "63d72ce6348dd8cfff21cb0fc950fc0ad4941dcd10d79f010d7e545e7974d412",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T00:11:48.787Z"
+    },
+    "rule-12841": {
+      "learning_id": "rule-12841",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12841,
+      "title": "COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "10d9a6d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:22:04.970Z"
+    },
+    "candidate_directive-cor-2179-hold-debugged-services-net-runtimes-at-startup-in-mirrord-up-debug": {
+      "item_id": "candidate_directive-cor-2179-hold-debugged-services-net-runtimes-at-startup-in-mirrord-up-debug",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G26O-cor-2179-hold-debugged-services-net-runtimes-at-startup-in-mirrord-up-debug.md",
+      "title": "COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f88165ea0e3c6c75f474c8535cc79358f413f9786e88832b742e13c421073638",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:23.764Z"
+    },
+    "learn-github-gitliveapp-firebase-kotlin-sdk": {
+      "learning_id": "learn-github-gitliveapp-firebase-kotlin-sdk",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "GitLiveApp/firebase-kotlin-sdk",
+      "repository": "GitLiveApp/firebase-kotlin-sdk",
+      "slug": "gitliveapp-firebase-kotlin-sdk",
+      "platform": "github",
+      "source_url": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
+      "source_version": "3e85c14e",
+      "content_hash": "7792e93e1cdd41c104e0fdb157017de72b58076aadd841ad63d583f0d8f37264",
+      "dossier_path": "07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12842,
+          "title": "Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T00:22:09.879Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12842": {
+      "learning_id": "rule-12842",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12842,
+      "title": "Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo",
+      "source_url": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
+      "source_version": "3e85c14e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:22:09.879Z"
+    },
+    "candidate_directive-give-firebase-crashlytics-jvm-js-and-wasm-targets-and-fix-the-messaging-js-impo": {
+      "item_id": "candidate_directive-give-firebase-crashlytics-jvm-js-and-wasm-targets-and-fix-the-messaging-js-impo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3L4-give-firebase-crashlytics-jvm-js-and-wasm-targets-and-fix-the-messaging-js-impo.md",
+      "title": "Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo",
+      "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed9c978900f9ab377a26ea847536692897b7d0f746d6e2fccc4936f9a8798b4a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:25.580Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gitliveapp-firebase-kotlin-sdk-technical-construction-intelligence-gitliveapp-fi.md",
+      "title": "Technical Construction Intelligence: GitLiveApp/firebase-kotlin-sdk Core Invariants",
+      "repository": "GitLiveApp/firebase-kotlin-sdk",
+      "source_version": "3e85c14e",
+      "content_hash": "bfdc845ada1c991cd13cb8bfa7e18306df9b279c56a30295500298be9440169d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:10.778Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-gitliveapp-firebase-kotlin-sdk": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-gitliveapp-firebase-kotlin-sdk",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/gitliveapp-firebase-kotlin-sdk-skill-operational-integration-playbook-for-gitliv.md",
+      "title": "Skill: Operational & Integration Playbook for GitLiveApp/firebase-kotlin-sdk",
+      "repository": "GitLiveApp/firebase-kotlin-sdk",
+      "source_version": "3e85c14e",
+      "content_hash": "1dc0c52b8f58cfa26e13cc955e168ecf24ac5cd02f998235135893c92edd687c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:11.041Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-gitliveapp-firebase-kotlin-sdk": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitliveapp-firebase-kotlin-sdk",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/gitliveapp-firebase-kotlin-sdk-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for gitliveapp-firebase-kotlin-sdk-learnings",
+      "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f2a9deb6e5399bb55f0a39b36a38f9c0e82f930142c5068248ec05e6e2f81ea5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T00:22:26.335Z"
+    },
+    "rule-12843": {
+      "learning_id": "rule-12843",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12843,
+      "title": "package Toda v0.5.0",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "17b3ff69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:22:12.885Z"
+    },
+    "candidate_directive-package-toda-v0-5-0": {
+      "item_id": "candidate_directive-package-toda-v0-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FU9V-package-toda-v0-5-0.md",
+      "title": "package Toda v0.5.0",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "17b3ff69",
+      "content_hash": "a26ddbf1b258d9926fd3329868082db4f5e66bb89c6a763ed22362bff41b090f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:13.508Z"
+    },
+    "rule-12844": {
+      "learning_id": "rule-12844",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12844,
+      "title": "Update to aioquic 1.9.3",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "69ae4b20",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:22:14.877Z"
+    },
+    "candidate_directive-update-to-aioquic-1-9-3": {
+      "item_id": "candidate_directive-update-to-aioquic-1-9-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FVTP-update-to-aioquic-1-9-3.md",
+      "title": "Update to aioquic 1.9.3",
+      "repository": "mitmproxy/mitmproxy",
+      "source_version": "69ae4b20",
+      "content_hash": "3801e1ca548d3bba70b8c0168d22b9cbad841883a888a3b135837abf3b36abbe",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T00:22:15.518Z"
+    },
+    "rule-12845": {
+      "learning_id": "rule-12845",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12845,
+      "title": "flaky Cassandra TLS default trust anchor tests",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "cb6fa320",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:22:18.291Z"
+    },
+    "candidate_directive-flaky-cassandra-tls-default-trust-anchor-tests": {
+      "item_id": "candidate_directive-flaky-cassandra-tls-default-trust-anchor-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FYG8-flaky-cassandra-tls-default-trust-anchor-tests.md",
+      "title": "flaky Cassandra TLS default trust anchor tests",
+      "repository": "trinodb/trino",
+      "source_version": "cb6fa320",
+      "content_hash": "fe944e1d459f8cf029dabbc8421ef18a79afff65cbcc0d53ea76d4118b4bef3b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T00:22:18.924Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gitliveapp-firebase-kotlin-sdk-learnings-technical-construction-intelligence-git.md",
+      "title": "Technical Construction Intelligence: gitliveapp-firebase-kotlin-sdk-learnings Core Invariants",
+      "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f47015ee2f99c187feb3e2722bbfe357ef0cba0f52a8673c36c1f712b39b5636",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:25.860Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-gitliveapp-firebase-kotlin-sdk-learni": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-gitliveapp-firebase-kotlin-sdk-learni",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/gitliveapp-firebase-kotlin-sdk-learnings-skill-operational-integration-playbook-.md",
+      "title": "Skill: Operational & Integration Playbook for gitliveapp-firebase-kotlin-sdk-learnings",
+      "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ebccb9cd4abc8ab83dca7bf74b950d1f078495614fce521886c25a7b9680bbff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:26.113Z"
+    },
+    "candidate_directive-iochaos-package-toda-v0-5-0": {
+      "item_id": "candidate_directive-iochaos-package-toda-v0-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G5KL-iochaos-package-toda-v0-5-0.md",
+      "title": "iochaos): package Toda v0.5.0",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4b3037d92a10f20388ae861b9f9494926995496d2ab53f62dda129bcb56deef0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:22:28.149Z"
     }
   },
   "ai-builder-brain": {

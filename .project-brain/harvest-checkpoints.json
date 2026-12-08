@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T00:11:42.961Z",
+  "last_updated": "2026-12-08T00:22:18.612Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "f1608963216c35cbc55636b254c421921bb9865acc0a80fa46ad2a0cd6fb5f01",
-      "verified_at": "2026-12-06T21:19:46.779Z",
+      "content_hash": "4006fd32f360b404e3cb5503e2503be746a420826cef7250c29431c6255b59e9",
+      "verified_at": "2026-12-08T00:22:13.207Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T21:19:46.779Z"
+      "last_updated": "2026-12-08T00:22:13.207Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "6f7e692c4567b82dc90814e3987cb85e914fb40c204e5ed7767a828e71af16be",
-      "verified_at": "2026-12-06T07:49:00.136Z",
+      "content_hash": "770afeb6b0081d03119cb2767ffd02142bdcef212f8bb0365e0a9bb4f4cdefdf",
+      "verified_at": "2026-12-08T00:22:05.316Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:49:00.136Z"
+      "last_updated": "2026-12-08T00:22:05.316Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "7434553dec58c0cff42d595a1082522fc3cd1023c02c5c6629ca151f79f55d08",
-      "verified_at": "2026-12-05T12:51:22.727Z",
+      "content_hash": "40ff494b53bb9b11d8d831bfdf78b252a994ca6cf428a7771b7396ab92829592",
+      "verified_at": "2026-12-08T00:22:15.225Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:51:22.727Z"
+      "last_updated": "2026-12-08T00:22:15.225Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
-      "verified_at": "2026-12-06T19:23:29.674Z",
+      "content_hash": "237f20d9080d27c8d2e7829ae4b6acfb427251e10b7e8afb417327f034bf909f",
+      "verified_at": "2026-12-08T00:22:18.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T19:23:29.674Z"
+      "last_updated": "2026-12-08T00:22:18.611Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -12246,14 +12246,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitliveapp-firebase-kotlin-sdk",
-      "content_hash": "3fb75e5e0bce41cc08de5850c3c5190ff7f16558a16911103d8b14e1f87803a1",
-      "verified_at": "2026-11-08T05:33:11.246Z",
+      "content_hash": "7792e93e1cdd41c104e0fdb157017de72b58076aadd841ad63d583f0d8f37264",
+      "verified_at": "2026-12-08T00:22:10.211Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-08T05:33:11.246Z"
+      "last_updated": "2026-12-08T00:22:10.211Z"
     },
     "igorescodro/alkaa": {
       "repository": "igorescodro/alkaa",

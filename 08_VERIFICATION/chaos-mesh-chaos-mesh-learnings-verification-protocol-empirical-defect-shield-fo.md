@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T21:19:52.761Z",
+  "timestamp": "2026-12-08T00:22:27.989Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-chaos-mesh-chaos-mesh-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [chaos-mesh-chaos-mesh-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T21:19:52.761Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T00:22:27.989Z`  
 > **Learning ID**: `LEARN-EVO-chaos-mesh-chaos-mesh-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source**: github ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
-> **Source Version**: `86442479`  
+> **Source Version**: `17b3ff69`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T21:19:44.987Z  
+> **Timestamp**: 2026-12-08T00:22:11.613Z  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T21:19:44.842Z  
+> **Harvest Timestamp**: 2026-12-08T00:22:11.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -942,11 +942,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5308** (2026-12-06): **docs: align the maintainer roster with .project**
-  *Symptoms*: ## What problem does this PR solve?  The public maintainer roster in `MAINTAINERS.md` is out of date. Apply the two emeritus changes recorded in [chaos-mesh/.project#5](https://github.com/chaos-mesh/.project/pull/5).  ## What's changed and how does it work?  Move `YangKeao` and `dcalvin` to Emeritus Maintainers.  ## Related changes  - [ ] Website update - [ ] UI update  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [ ] I have updated `CHANGELOG.md` - [x] I have labeled this PR with `no-need-update-changelog`  ### Tests  - [ ] Unit test - [ ] E2E test - [x] Manual test  Verified both moves against the .project emeritus roster.  ### Side effects  - [ ] Breaking backward compatibility  ## DCO  The commits include DCO sign-offs. 
+- **Issue #5311** (2026-12-07): **fix(iochaos): package Toda v0.5.0**
+  *Symptoms*: ## What problem does this PR solve?  Package Toda v0.5.0 so IOChaos can forward supported read-only `ioctl` calls and keep open files usable after unlink or rename-overwrite.  ## What's changed and how does it work?  Use the amd64 and arm64 archives from [Toda v0.5.0](https://github.com/chaos-mesh/toda/releases/tag/v0.5.0) in the chaos-daemon image. The update also fixes inode identity across renames, hard links, and submounts. IOChaos rules that select all operations now apply to supported `ioctl` calls.  ## Related changes  - [ ] This change also requires further updates to the website - [ ] This change also requires further updates to the UI interface  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [ ] Unit test - [ ] E2E test - [x] Manual test  Verified that each Daemon download URL extracts a Linux binary for the expected architecture and that both archives match their published SHA-256 digests.  ### Side effects  - [ ] Breaking backward compatibility 
 
-- **Issue #5304** (2026-12-06): **fix(iochaos): package Toda v0.4.1 for amd64 and arm64**
-  *Symptoms*: ## Why  Ship a native Toda binary in the ARM64 chaos-daemon image. Existing IOChaos rules also need to keep matching when the mount path includes a symlink such as `/var/run`.  ## What changed  Select the amd64 or arm64 archive from [Toda v0.4.1](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) using the existing target platform. Toda v0.4.1 restores rule matching against the path passed to `--path`.  ## Related changes  - [ ] Website update - [ ] UI update  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated `CHANGELOG.md` - [ ] I have labeled this PR with `no-need-update-changelog`  ### Tests  - [ ] Unit test - [x] E2E test - [x] Manual test  Verified the published archive and binary for each architecture. The Basic and Graceful-Shutdown IOChaos suites passed on Kubernetes v1.35 and v1.37. [E2E run](https://github.com/chaos-mesh/chaos-mesh/actions/runs/47605399948)  ### Side effects  - [ ] Breaking backward compatibility 
+- **Issue #5310** (2026-12-07): **refactor(stresschaos): build daemon arguments in the controller**
+  *Symptoms*: ## What problem does this PR solve?  The StressChaos controller uses a Go API method to assemble command-line flags for the daemon. Chaosd has already moved its argument assembly into its own execution code. [Chaosd #307](https://github.com/chaos-mesh/chaosd/pull/307)  ## What's changed and how does it work?  Build the CPU and memory arguments in the StressChaos controller. Reuse the existing memory size validation for admission and execution.  Deprecate `Stressors.Normalize()` and preserve its behavior for Go callers. StressChaos manifests and daemon requests keep the same format and behavior.  ## Related changes  - [ ] Website updates - [ ] UI interface updates  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [x] Unit test - [ ] E2E test - [ ] Manual test  ### Side effects  - [ ] **Breaking backward compatibility** 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -963,18 +963,14 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61c3f561` (2026-12-06)
-**Commit Message**: fix(iochaos): package Toda v0.4.1 for amd64 and arm64 (#5304)
+### Incident Patch 1: `17b3ff69` (2026-12-07)
+**Commit Message**: fix(iochaos): package Toda v0.5.0 (#5311)
 
-* fix(iochaos): package Toda v0.4.0 for amd64 and arm64
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
-* docs(changelog): link the Toda v0.4.0 upgrade PR
+* fix(iochaos): package Toda v0.5.0
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* fix(iochaos): package Toda v0.4.1
+* docs(changelog): link the Toda v0.5.0 upgrade PR
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
@@ -988,33 +984,309 @@ Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
  
  ### Changed
  
-+- Package [Toda v0.4.1](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) in the chaos-daemon image to support IOChaos on ARM64 nodes and preserve rules that use symlinked mount paths [#5304](https://github.com/chaos-mesh/chaos-mesh/pull/5304)
++- Package [Toda v0.5.0](https://github.com/chaos-mesh/toda/releases/tag/v0.5.0) in the chaos-daemon image to support read-only ioctl passthrough and fault injection, fix inode identity, and preserve operations on open files after unlink or rename-overwrite [#5311](https://github.com/chaos-mesh/chaos-mesh/pull/5311)
+ - Package [Toda v0.4.1](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) in the chaos-daemon image to support IOChaos on ARM64 nodes and preserve rules that use symlinked mount paths [#5304](https://github.com/chaos-mesh/chaos-mesh/pull/5304)
  - Detect the host iptables backend (`nft` or `legacy`) at runtime in `chaos-daemon` instead of forcing `iptables-legacy` at image build time, with a `--iptables-mode` / `chaosDaemon.iptablesMode` (`auto`, `legacy`, `nft`) override. Stale Chaos Mesh rules left in the other backend are cleaned up automatically, though finishing active `NetworkChaos` experiments before upgrading is still recommended [#4959](https://github.com/chaos-mesh/chaos-mesh/pull/4959)
  - Avoid unnecessary Pod rollouts when cert-manager manages the certificates [#5246](https://github.com/chaos-mesh/chaos-mesh/pull/5246)
- - Validate the JVMChaos action fields, the StressChaos stressors, and the PhysicalMachineChaos stress, disk, process and `user_defined` action fields with CEL rules in the CRD schemas, including when embedded in Schedules and Workflows [#5268](https://github.com/chaos-mesh/chaos-mesh/pull/5268)
 ```
 
-**File**: `images/chaos-daemon/Dockerfile` (modified, +1/-2)
+**File**: `images/chaos-daemon/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -16,8 +16,7 @@ RUN mkdir -p /tmp/bin && \
+@@ -16,7 +16,7 @@ RUN mkdir -p /tmp/bin && \
      mv /usr/local/byteman-chaos-mesh-download-v4.0.27-0.12 /tmp/byteman && \
      rm /usr/local/byteman.tar.gz
  
--# toda doesn't support arm64 yet
--RUN curl -L https://github.com/chaos-mesh/toda/releases/download/v0.3.0/toda-linux-amd64.tar.gz | tar xz -C /tmp/bin
-+RUN curl -L "https://github.com/chaos-mesh/toda/releases/download/v0.4.1/toda-linux-${TARGET_PLATFORM}.tar.gz" | tar xz -C /tmp/bin
+-RUN curl -L "https://github.com/chaos-mesh/toda/releases/download/v0.4.1/toda-linux-${TARGET_PLATFORM}.tar.gz" | tar xz -C /tmp/bin
++RUN curl -L "https://github.com/chaos-mesh/toda/releases/download/v0.5.0/toda-linux-${TARGET_PLATFORM}.tar.gz" | tar xz -C /tmp/bin
  RUN case "$TARGET_PLATFORM" in \
      'amd64') \
      export NSEXEC_ARCH='x86_64'; \
 ```
 
+---
+
+### Incident Patch 2: `5bf92c61` (2026-12-07)
+**Commit Message**: refactor(stresschaos): build daemon arguments in the controller (#5310)
+
+* refactor(stresschaos): build daemon arguments in the controller
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* docs(changelog): note Stressors.Normalize deprecation
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -75,6 +75,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ 
+ ### Deprecated
+ 
++- Deprecate the `Stressors.Normalize()` Go method while preserving compatibility for existing callers [#5310](https://github.com/chaos-mesh/chaos-mesh/pull/5310)
+ - Remove install.sh [#4853](https://github.com/chaos-mesh/chaos-mesh/pull/4853)
+ 
+ ### Removed
+```
+
+**File**: `api/v1alpha1/stresschaos_types.go` (modified, +4/-2)
+```diff
+@@ -113,14 +113,16 @@ type Stressors struct {
+ 	CPUStressor *CPUStressor `json:"cpu,omitempty"`
+ }
+ 
+-// Normalize the stressors to comply with stress-ng
++// Normalize returns the stress-ng CPU arguments and memStress memory arguments.
++//
++// Deprecated: The StressChaos controller builds daemon arguments from the structured stressors.
+ func (in *Stressors) Normalize() (cpuStressors string, memoryStressors string, err error) {
+ 	cpuStressors = ""
+ 	memoryStressors = ""
+ 	err = nil
+ 
+ 	if memory := in.MemoryStressor; memory != nil && memory.Workers != 0 {
+-		if err := memory.validateSize(field.NewPath("stressors", "memory"), true); err != nil {
++		if err := memory.ValidateSize(field.NewPath("stressors", "memory"), true); err != nil {
+ 			return "", "", err
+ 		}
+ 		args := []string{"--workers", strconv.Itoa(memory.Workers)}
+```
+
+**File**: `api/v1alpha1/stresschaos_webhook.go` (modified, +4/-2)
+```diff
+@@ -38,7 +38,7 @@ func (in *StressChaosSpec) Validate(_ any, path *field.Path) field.ErrorList {
+ 		}
+ 	}
+ 	if in.Stressors != nil && in.Stressors.MemoryStressor != nil {
+-		if err := in.Stressors.MemoryStressor.validateSize(path.Child("stressors", "memory"), in.StressngStressors == ""); err != nil {
++		if err := in.Stressors.MemoryStressor.ValidateSize(path.Child("stressors", "memory"), in.StressngStressors == ""); err != nil {
+ 			return field.ErrorList{err}
+ 		}
+ 	}
+@@ -107,7 +107,9 @@ func memorySizeOverride(options []string) (*string, error) {
+ 	return size, nil
+ }
+ 
+-func (in *MemoryStressor) validateSize(path *field.Path, active bool) *field.Error {
++// ValidateSize checks the size field and requires a positive effective size when
++// the memory stressor is active and has workers.
++func (in *MemoryStressor) ValidateSize(path *field.Path, active bool) *field.Error {
+ 	sizePath := path.Child("size")
+ 	size := in.Size
+ 	positive, err := positiveMemorySize(size)
+```
+
+**File**: `controllers/chaosimpl/stresschaos/impl.go` (modified, +38/-1)
+```diff
+@@ -17,12 +17,16 @@ package stresschaos
+ 
+ import (
+ 	"context"
++	"fmt"
++	"strconv"
++	"strings"
+ 	"time"
+ 
+ 	"github.com/go-logr/logr"
+ 	"github.com/pkg/errors"
+ 	"go.uber.org/fx"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/util/validation/field"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 
+ 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
+@@ -66,7 +70,7 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 	cpuStressors := ""
+ 	memoryStressors := ""
+ 	if len(stressors) == 0 {
+-		cpuStressors, memoryStressors, err = stresschaos.Spec.Stressors.Normalize()
++		cpuStressors, memoryStressors, err = buildStressArgs(stresschaos.Spec.Stressors)
+ 		if err != nil {
+ 			impl.Log.Info("fail to ")
+ 			// TODO: add an event here
+@@ -104,6 +108,39 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 	return v1alpha1.Injected, nil
+ }
+ 
++func buildStressArgs(stressors *v1alpha1.Stressors) (cpuArgs, memoryArgs string, err error) {
++	if memory := stressors.MemoryStressor; memory != nil && memory.Workers != 0 {
++		if err := memory.ValidateSize(field.NewPath("stressors", "memory"), true); err != nil {
++			return "", "", err
++		}
++		args := []string{"--workers", strconv.Itoa(memory.Workers)}
++		if memory.Size != "" {
++			args = append(args, "--size", memory.Size)
++		}
++		if memory.Time != "" {
++			args = append(args, "--time", memory.Time)
++		}
++		for _, option := range memory.Options {
++			args = append(args, strings.Fields(option)...)
++		}
++		memoryArgs = strings.Join(args, " ")
++	}
++
++	if cpu := stressors.CPUStressor; cpu != nil && cpu.Workers != 0 {
++		// These defaults help multiple workers reach the pod's CPU limit.
++		// See https://github.com/chaos-mesh/chaos-mesh/issues/3100.
++		cpuArgs = fmt.Sprintf(" --cpu-load-slice 10 --cpu-method sqrt --cpu %d", cpu.Workers)
++		if cpu.Load != nil {
++			cpuArgs += fmt.Sprintf(" --cpu-load %d", *cpu.Load)
++		}
++		for _, option := range cpu.Options {
++			cpuArgs += " " + option + " "
++		}
++	}
++
++	return cpuArgs, memoryArgs, nil
++}
++
+ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Record, obj v1alpha1.InnerObject) (v1alpha1.Phase, error) {
+ 	decodedContainer, err := impl.decoder.DecodeContainerRecord(ctx, records[index], obj)
+ 	pbClient := decodedContainer.PbClient
+```
+
+**File**: `controllers/chaosimpl/stresschaos/impl_test.go` (modified, +118/-39)
+```diff
+@@ -36,8 +36,10 @@ import (
+ 	ctrl "sigs.k8s.io/controller-runtime"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++	"sigs.k8s.io/yaml"
+ 
+ 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
++	impltypes "github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/types"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/utils"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/common/records"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/config"
+@@ -63,49 +65,126 @@ func (d *cancelStressDaemon) CancelStressors(context.Context, *pb.CancelStressRe
+ 	return &emptypb.Empty{}, nil
+ }
+ 
++const stressTarget = "default/target/app"
++
++func newStressTestImpl(daemon pb.ChaosDaemonServer, objects ...client.Object) (client.Client, *impltypes.ChaosImplPair) {
++	GinkgoHelper()
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	Expect(err).NotTo(HaveOccurred())
++	server := grpc.NewServer()
++	pb.RegisterChaosDaemonServer(server, daemon)
++	go func() { _ = server.Serve(listener) }()
++	DeferCleanup(server.Stop)
++
++	oldConfig := config.ControllerCfg
++	cfg := *oldConfig
++	cfg.ChaosDaemonPort = listener.Addr().(*net.TCPAddr).Port
++	cfg.ChaosMeshCACert = ""
++	config.ControllerCfg = &cfg
++	DeferCleanup(func() { config.ControllerCfg = oldConfig })
++
++	pod := &v1.Pod{
++		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "target"},
++		Spec:       v1.PodSpec{NodeName: "node"},
++		Status:     v1.PodStatus{ContainerStatuses: []v1.ContainerStatus{{Name: "app", ContainerID: "containerd://app"}}},
++	}
++	endpoints := &discoveryv1.EndpointSlice{
++		ObjectMeta:  metav1.ObjectMeta{Namespace: cfg.Namespace, Name: "chaos-daemon-test"},
++		AddressType: discoveryv1.AddressTypeIPv4,
++		Endpoints:   []discoveryv1.Endpoint{{NodeName: &pod.Spec.NodeName, Addresses: []string{"127.0.0.1"}}},
++	}
++
++	scheme := runtime.NewScheme()
++	Expect(v1.AddToScheme(scheme)).To(Succeed())
++	Expect(discoveryv1.AddToScheme(scheme)).To(Succeed())
++	Expect(v1alpha1.AddToScheme(scheme)).To(Succeed())
++	cli := fake.NewClientBuilder().WithScheme(scheme).WithObjects(append(objects, pod, endpoints)...).Build()
++	log := logr.Discard()
++	decoder := utils.NewContainerRecordDecoder(cli, &chaosdaemon.ClientBuilder{Reader: cli})
++	return cli, NewImpl(cli, log, decoder)
++}
++
++type execStressDaemon struct {
++	pb.UnimplementedChaosDaemonServer
++	requests chan *pb.ExecStressRequest
++}
++
++func (d *execStressDaemon) ExecStressors(_ context.Context, req *pb.ExecStressRequest) (*pb.ExecStressResponse, error) {
++	d.requests <- req
++	return &pb.ExecStressResponse{}, nil
++}
++
++var _ = DescribeTable("StressChaos arguments sent to the daemon",
++	func(ctx SpecContext, spec string, cpu string, memory string, oomScoreAdj int32, invalidField string) {
++		applyCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
++		defer cancel()
++
++		daemon := &execStressDaemon{requests: make(chan *pb.ExecStressRequest, 1)}
++		_, impl := newStressTestImpl(daemon)
++		chaos := &v1alpha1.StressChaos{}
++		Expect(yaml.UnmarshalStrict([]byte(spec), &chaos.Spec)).To(Succeed())
++
++		phase, err := impl.Impl.Apply(applyCtx, 0, []*v1alpha1.Record{{Id: stressTarget}}, chaos)
++		if invalidField != "" {
++			Expect(err).To(HaveField("Field", invalidField))
++			Expect(phase).To(Equal(v1alpha1.NotInjected))
++			Expect(daemon.requests).To(BeEmpty())
++			return
++		}
++		Expect(err).NotTo(HaveOccurred())
++		Expect(phase).To(Equal(v1alpha1.Injected))
++		var req *pb.ExecStressRequest
++		Expect(daemon.requests).To(Receive(&req))
++		Expect(req.Scope).To(Equal(pb.ExecStressRequest_CONTAINER))
++		Expect(req.Target).To(Equal("containerd://app"))
++		Expect(req.EnterNS).To(BeTrue())
++		Expect(req.CpuStressors).To(Equal(cpu))
++		Expect(req.MemoryStressors).To(Equal(memory))
++		Expect(req.OomScoreAdj).To(Equal(oomScoreAdj))
++	},
++	Entry("CPU load zero, memory ramp-up and ordered overrides",
++		`stressors:
++  cpu:
++    workers: 2
++    load: 0
++    options: ["--cpu-method fft"]
++  memory:
++    workers: 1
++    size: "25%"
++    time: 2s
++    oomScoreAdj: -10
++    options: ["--size=32MiB", "--size   64MiB"]
++`, " --cpu-load-slice 10 --cpu-method sqrt --cpu 2 --cpu-load 0 --cpu-method fft ",
++		"--workers 1 --size 25% --time 2s --size=32MiB --size 64MiB", int32(-10), ""),
++	Entry("omitted CPU load and a disabled memory stressor",
++		`stressors:
++  cpu: {workers: 1}
++  memory: {workers: 0}
++`, " --cpu-load-slice 10 --cpu-method sqrt --cpu 1", "", int32(0), ""),
++	Entry("absolute memory size",
++		`stressors:
++  memory: {workers: 2, size: 64MiB}
++`, "", "--workers 2 --size 64MiB", int32(0), ""),
++	Entry("an invalid final size override prevents the RPC",
++		`stressors:
++  memory:
++    workers: 1
++    size: 32MiB
++    options: ["--size=64MiB", "--size=0%"]
++`, "", "", int32(0), "stressors.memory.options"),
++)
++
+ var _ = Describe("StressChaos recovery", func() {
+ 	It("requeues a failed cancellation and clears the instance when the retry succeeds", func(ctx SpecContext) {
+-		listener, err := net.Lis
+```
+
 #### Recent Merged Pull Requests:
+- **PR #5311** (2026-12-07): fix(iochaos): package Toda v0.5.0 (@g1eny0ung)
+- **PR #5310** (2026-12-07): refactor(stresschaos): build daemon arguments in the controller (@g1eny0ung)
+- **PR #5309** (2026-12-07): refactor(dashboard): move StatusCheck template ConfigMap helpers out of the API (@g1eny0ung)
 - **PR #5308** (2026-12-06): docs: align the maintainer roster with .project (@g1eny0ung)
 - **PR #5304** (2026-12-06): fix(iochaos): package Toda v0.4.1 for amd64 and arm64 (@g1eny0ung)
 - **PR #5303** (2026-12-05): fix(iochaos): isolate rules by container and volume mount (@g1eny0ung)
-- **PR #5302** (2026-12-05): fix(iochaos): preserve zero percent and reject empty volume paths (@g1eny0ung)
-- **PR #5301** (2026-12-05): fix(deps): update vulnerable Go and Dashboard dependencies (@g1eny0ung)
-- **PR #5300** (2026-12-05): ci(e2e): consolidate affected suite path rules (@g1eny0ung)
 
 ---
 
@@ -1034,13 +1306,13 @@ Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iochaos): package Toda v0.4.1 for amd64 and arm64
+## X. iochaos): package Toda v0.5.0
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61c3f561`: iochaos): package Toda v0.4.1 for amd64 and arm64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17b3ff69`: iochaos): package Toda v0.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1048,7 +1320,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Package [Toda v0.4.1](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) in the chaos-daemon image to support IOChaos on ARM64 nodes and preserve rules that use symlinked mount paths [#5304](https://github.com/chaos-mesh/chaos-mesh/pull/5304)
+- Package [Toda v0.5.0](https://github.com/chaos-mesh/toda/releases/tag/v0.5.0) in the chaos-daemon image to support read-only ioctl passthrough and fault injection, fix inode identity, and preserve operations on open files after unlink or rename-overwrite [#5311](https://github.com/chaos-mesh/chaos-mesh/pull/5311)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1058,7 +1330,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61c3f561` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17b3ff69` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

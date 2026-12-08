@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `2cdf8023`  
+> **Source Version**: `cb6fa320`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T19:23:27.811Z  
+> **Timestamp**: 2026-12-08T00:22:17.124Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T19:23:27.596Z  
+> **Harvest Timestamp**: 2026-12-08T00:22:17.119Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13574 stars
+- **Stars / Engagement**: 13575 stars
 
 ---
 
@@ -1854,58 +1854,373 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2cdf8023` (2026-11-27)
-**Commit Message**: Document Type operator requirements
+### Incident Patch 1: `2ed38910` (2026-12-03)
+**Commit Message**: Fix flaky Cassandra TLS default trust anchor tests
 
-**File**: `core/trino-spi/src/main/java/io/trino/spi/type/Type.java` (modified, +16/-6)
+The tests which add the test certificate authority to the default
+trust anchors of the JVM failed with 'unable to find valid
+certification path to requested target' now and then.
+
+The JDK caches the default trust anchors together with the properties
+they were loaded for. When another thread of the JVM loads the trust
+anchors at the same time as the test changes the properties, the test
+can read the anchors of the previous properties. The same applies when
+the properties are restored. Wait until the JDK returns the anchors
+of the current properties after changing them.
+
+**File**: `plugin/trino-cassandra/src/test/java/io/trino/plugin/cassandra/tls/TestCassandraTls.java` (modified, +53/-6)
 ```diff
-@@ -19,6 +19,7 @@
- import io.trino.spi.block.BlockBuilder;
- import io.trino.spi.block.BlockBuilderStatus;
- import io.trino.spi.block.ValueBlock;
-+import io.trino.spi.function.OperatorType;
- import jakarta.annotation.Nullable;
+@@ -27,9 +27,11 @@
+ import org.junit.jupiter.api.TestInstance;
+ import org.junit.jupiter.api.parallel.ResourceLock;
  
++import javax.net.ssl.TrustManagerFactory;
++import javax.net.ssl.X509TrustManager;
++
+ import java.io.File;
+ import java.io.FileInputStream;
+-import java.io.IOException;
+ import java.io.InputStream;
+ import java.io.OutputStream;
+ import java.net.InetAddress;
+@@ -38,17 +40,21 @@
+ import java.net.UnknownHostException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import java.security.GeneralSecurityException;
+ import java.security.KeyStore;
+ import java.security.cert.CertificateException;
+ import java.security.cert.CertificateFactory;
++import java.security.cert.X509Certificate;
+ import java.util.Collection;
  import java.util.List;
-@@ -59,14 +60,23 @@ default String getBaseName()
-      */
-     String getDisplayName();
+ import java.util.Map;
+ import java.util.concurrent.atomic.AtomicInteger;
++import java.util.stream.Stream;
  
--    /**
--     * True if the type supports equalTo and hash.
--     */
-+    /// Returns whether this type supports equality and hashing.
-+    ///
-+    /// A comparable type must declare [OperatorType#EQUAL] and [OperatorType#XX_HASH_64]
-+    /// in its [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
-+    /// [TypeOperators] uses [OperatorType#XX_HASH_64] if [OperatorType#HASH_CODE] is not declared
-+    /// and provides defaults for [OperatorType#IDENTICAL] and [OperatorType#INDETERMINATE].
-+    /// Override those defaults if the type needs special handling for unordered values or nested nulls.
-     boolean isComparable();
+ import static com.google.common.collect.MoreCollectors.onlyElement;
+ import static com.google.common.io.Resources.getResource;
+ import static io.airlift.testing.Closeables.closeAll;
++import static io.airlift.testing.Closeables.closeAllSuppress;
+ import static io.trino.testing.TestingSession.testSessionBuilder;
+ import static io.trino.testing.assertions.Assert.assertEventually;
+ import static org.assertj.core.api.Assertions.assertThat;
+@@ -364,31 +370,72 @@ private static class DefaultTrustStore
  
--    /**
--     * True if the type supports compareTo.
--     */
-+    /// Returns whether this type supports ordering comparisons.
-+    ///
-+    /// An orderable type must declare [OperatorType#COMPARISON_UNORDERED_FIRST] and
-+    /// [OperatorType#COMPARISON_UNORDERED_LAST] in its
-+    /// [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
-+    /// If the type has no unordered values (such as NaN), either comparison operator suffices.
-+    /// [TypeOperators] derives [OperatorType#LESS_THAN] and [OperatorType#LESS_THAN_OR_EQUAL]
-+    /// from the comparison operators if they are not declared.
-     boolean isOrderable();
+         private final String originalTrustStore = System.getProperty(TRUST_STORE);
+         private final String originalTrustStorePassword = System.getProperty(TRUST_STORE_PASSWORD);
++        private final X509Certificate certificateAuthority;
+         private final Path trustStore;
  
-     /**
+         private DefaultTrustStore()
+                 throws Exception
+         {
+-            KeyStore keyStore = KeyStore.getInstance("PKCS12");
+-            keyStore.load(null, null);
+             try (InputStream input = new FileInputStream(trustStore())) {
+-                keyStore.setCertificateEntry("ca", CertificateFactory.getInstance("X.509").generateCertificate(input));
++                certificateAuthority = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(input);
+             }
++            KeyStore keyStore = KeyStore.getInstance("PKCS12");
++            keyStore.load(null, null);
++            keyStore.setCertificateEntry("ca", certificateAuthority);
+             trustStore = Files.createTempFile("cassandra-tls", ".p12");
+             try (OutputStream output = Files.newOutputStream(trustStore)) {
+                 keyStore.store(output, PASSWORD.toCharArray());
+             }
+             System.setProperty(TRUST_STORE, trustStore.toString());
+             System.setProperty(TRUST_STORE_PASSWORD, PASSWORD);
++            try {
++                awaitDefaultTrustAnchors(true);
++            }
++            catch (Throwable e) {
++                // close() is not called for a resource whose constructor failed
++                restoreProperties();
++                closeAllSuppress(e, () -> Files.delete(trustStore));
++                throw e;
++            }
+         }
+ 
+         @Override
+         public void close()
+-                throws IOException
++                throws Exception
++        {
++            try {
++                restoreProperties();
++                awaitDefaultTrustAnchors(false);
++            }
++            finally {
++                Files.delete(trustStore);
++            }
++        }
++
++        private void restoreProperties()
+         {
+             restore(TRUST_STORE, originalTrustStore);
+             restore(TRUST_STORE_PASSWORD, originalTrustStorePassword);
+-            Files.delete(trustStore);
++        }
++
++        // TODO (https://bugs.java/bugdatabase/JDK-8399084): Remove the wait once the JDK is fixed.
++        // TrustStoreManager of the JDK caches the default trust anchors. It records the new properties before it loads their trust anchors,
++        // and readers which skip its lock get the previous anchors meanwhile. Wait until the anchors of the current properties are loaded.
++        // This does not close the race completely: a thread which read the previous properties before the change can still
++        // load their anchors into the cache later.
++        private void awaitDefaultTrustAnchors(boolean trusted)
++                throws Exception
++        {
++            assertEventually(() -> assertThat(isDefaultTrustAnchor(certificateAuthority)).isEqualTo(trusted));
++        }
++
++        private static boolean isDefaultTrustAnchor(X509Certificate certificate)
++                throws GeneralSecurityException
++        {
++            TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
++            trustManagerFactory.init((KeyStore) null);
++            X509TrustManager trustManager = (X509TrustManager) Stream.of(trustManagerFactory.getTrustManagers()).collect(onlyElement());
++            return Stream.of(trustManager.getAcceptedIssuers()).any
+```
+
+---
+
+### Incident Patch 2: `b78ee912` (2026-12-07)
+**Commit Message**: Fix date_trunc around time zone offset changes
+
+date_trunc on timestamp with time zone relied on Joda's zoned
+roundFloor, which maps the truncated local time back to an instant
+incorrectly near an offset change:
+
+- For day and coarser units, when the local start of the day was
+  observed twice, it returned the second occurrence, so values from
+  the same day could truncate to different instants.
+- For sub-day units, it subtracted the input's offset from the
+  truncated local time. When the offset changed by less than the unit
+  in between, as on Lord Howe Island, the result was not a whole hour.
+
+Truncate in local time and convert back to an instant: for sub-day
+units prefer the input's offset, so a repeated wall-clock hour
+truncates within its own occurrence; for day and coarser units take
+the first occurrence.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamptz/DateTrunc.java` (modified, +19/-12)
+```diff
+@@ -19,14 +19,17 @@
+ import io.trino.spi.function.ScalarFunction;
+ import io.trino.spi.function.SqlType;
+ import io.trino.spi.type.LongTimestampWithTimeZone;
++import org.joda.time.DateTimeField;
++import org.joda.time.DateTimeZone;
+ import org.joda.time.chrono.ISOChronology;
+ 
+ import static io.trino.operator.scalar.DateTimeFunctions.getTimestampField;
+ import static io.trino.spi.type.DateTimeEncoding.unpackMillisUtc;
+ import static io.trino.spi.type.DateTimeEncoding.updateMillisUtc;
+ import static io.trino.spi.type.TimeZoneKey.getTimeZoneKey;
+-import static io.trino.util.DateTimeZoneIndex.getChronology;
+-import static io.trino.util.DateTimeZoneIndex.unpackChronology;
++import static io.trino.spi.type.Timestamps.MILLISECONDS_PER_DAY;
++import static io.trino.util.DateTimeZoneIndex.getDateTimeZone;
++import static io.trino.util.DateTimeZoneIndex.unpackDateTimeZone;
+ 
+ @Description("Truncate to the specified precision")
+ @ScalarFunction("date_trunc")
+@@ -40,11 +43,7 @@ public static long truncate(
+             @SqlType("varchar(x)") Slice unit,
+             @SqlType("timestamp(p) with time zone") long packedEpochMillis)
+     {
+-        ISOChronology chronology = unpackChronology(packedEpochMillis);
+-        long epochMillis = unpackMillisUtc(packedEpochMillis);
+-
+-        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
+-
++        long epochMillis = truncateEpochMillis(unpackDateTimeZone(packedEpochMillis), unit, unpackMillisUtc(packedEpochMillis));
+         return updateMillisUtc(epochMillis, packedEpochMillis);
+     }
+ 
+@@ -54,12 +53,20 @@ public static LongTimestampWithTimeZone truncate(
+             @SqlType("varchar(x)") Slice unit,
+             @SqlType("timestamp(p) with time zone") LongTimestampWithTimeZone timestamp)
+     {
+-        ISOChronology chronology = getChronology(getTimeZoneKey(timestamp.getTimeZoneKey()));
+-        long epochMillis = timestamp.getEpochMillis();
+-
+-        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
+-
++        long epochMillis = truncateEpochMillis(getDateTimeZone(getTimeZoneKey(timestamp.getTimeZoneKey())), unit, timestamp.getEpochMillis());
+         // smallest unit of truncation is "millisecond", so the fraction is always 0
+         return LongTimestampWithTimeZone.fromEpochMillisAndFraction(epochMillis, 0, timestamp.getTimeZoneKey());
+     }
++
++    private static long truncateEpochMillis(DateTimeZone zone, Slice unit, long epochMillis)
++    {
++        DateTimeField field = getTimestampField(ISOChronology.getInstanceUTC(), unit);
++        long truncatedLocalMillis = field.roundFloor(zone.convertUTCToLocal(epochMillis));
++        if (field.getDurationField().getUnitMillis() < MILLISECONDS_PER_DAY) {
++            // A repeated wall-clock hour is two distinct hours, so prefer the instant with the input's offset
++            return zone.convertLocalToUTC(truncatedLocalMillis, false, epochMillis);
++        }
++        // A day whose start was observed twice starts at the first occurrence
++        return zone.convertLocalToUTC(truncatedLocalMillis, false);
++    }
+ }
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamptz/TestDateTrunc.java` (modified, +43/-0)
+```diff
+@@ -204,4 +204,47 @@ public void testDateTruncMilliSecond()
+         assertThat(assertions.expression("date_trunc('millisecond', TIMESTAMP '2020-05-10 12:34:56.12345678901 Asia/Kathmandu')")).matches("TIMESTAMP '2020-05-10 12:34:56.12300000000 Asia/Kathmandu'");
+         assertThat(assertions.expression("date_trunc('millisecond', TIMESTAMP '2020-05-10 12:34:56.123456789012 Asia/Kathmandu')")).matches("TIMESTAMP '2020-05-10 12:34:56.123000000000 Asia/Kathmandu'");
+     }
++
++    @Test
++    public void testDateTruncAmbiguousMidnight()
++    {
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30:00.123456 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
++    }
++
++    @Test
++    public void testDateTruncRepeatedHour()
++    {
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 05:00 UTC' AT TIME ZONE 'America/New_York'");
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-11-02 06:30 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:00 UTC' AT TIME ZONE 'America/New_York'");
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:00:00.000000 UTC' AT TIME ZONE 'America/New_York'");
++        assertThat(assertions.expression("date_trunc('minute', TIMESTAMP '2025-11-02 06:30:15 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:00 UTC' AT TIME ZONE 'America/New_York'");
++        assertThat(assertions.expression("date_trunc('minute', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:00.000000 UTC' AT TIME ZONE 'America/New_York'");
++        assertThat(assertions.expression("date_trunc('second', TIMESTAMP '2025-11-02 06:30:15.123 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:15.000 UTC' AT TIME ZONE 'America/New_York'");
++        assertThat(assertions.expression("date_trunc('second', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:15.000000 UTC' AT TIME ZONE 'America/New_York'");
++        assertThat(assertions.expression("date_trunc('millisecond', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:15.123000 UTC' AT TIME ZONE 'America/New_York'");
++
++        assertThat(assertions.expression("date_trunc('millisecond', ts) = ts")
++                .binding("ts", "TIMESTAMP '2025-11-02 06:30:15.123000 UTC' AT TIME ZONE 'America/New_York'"))
++                .matches("true");
++    }
++
++    @Test
++    public void testDateTruncHourAcrossHalfHourOffsetChange()
++    {
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15:00.123456 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00:00.000000 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
++
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30 Australia/Lord_Howe'");
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45:00.123456 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30:00.000000 Australia/Lord_Howe'");
++    }
++
++    @Test
++    public void testDateTruncSkippedMidnight()
++    {
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-03-09 10:00 America/Havana')")).matches("TIMESTAMP '2025-03-09 01:00 America/Havana'");
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-03-09 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-03-09 01:00:00.000000 America/Havana'");
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `72a424f7` (2026-11-05)
+**Commit Message**: Fix IN self-match for NaN values
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/ir/optimizer/rule/RemoveRedundantInItems.java` (modified, +2/-1)
+```diff
+@@ -36,6 +36,7 @@
+ 
+ import static io.trino.SystemSessionProperties.getCharVarcharCoercion;
+ import static io.trino.spi.function.OperatorType.INDETERMINATE;
++import static io.trino.spi.type.TypeUtils.containsTypeWithNaN;
+ import static io.trino.sql.ir.Booleans.NULL_BOOLEAN;
+ import static io.trino.sql.ir.Booleans.TRUE;
+ import static io.trino.sql.ir.IrExpressions.comparison;
+@@ -82,7 +83,7 @@ public Optional<Expression> apply(Expression expression, Session session, Symbol
+                 }
+ 
+                 if (isDeterministic(item)) {
+-                    exactMatchFound = exactMatchFound || value.equals(item);
++                    exactMatchFound = exactMatchFound || (value.equals(item) && !containsTypeWithNaN(value.type()));
+                     seen.add(item);
+                 }
+             }
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/ir/optimizer/TestRemoveRedundantInItems.java` (modified, +19/-0)
+```diff
+@@ -17,6 +17,7 @@
+ import com.google.common.collect.ImmutableMap;
+ import io.trino.metadata.ResolvedFunction;
+ import io.trino.metadata.TestingFunctionResolution;
++import io.trino.spi.type.RowType;
+ import io.trino.sql.analyzer.TypeDescriptorProvider;
+ import io.trino.sql.ir.Call;
+ import io.trino.sql.ir.Cast;
+@@ -31,6 +32,7 @@
+ 
+ import static io.trino.spi.function.OperatorType.INDETERMINATE;
+ import static io.trino.spi.type.BigintType.BIGINT;
++import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.TinyintType.TINYINT;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
+ import static io.trino.sql.ir.Booleans.NULL_BOOLEAN;
+@@ -100,6 +102,23 @@ void test()
+                                         new Reference(BIGINT, "x"),
+                                         new Cast(new Reference(VARCHAR, "y"), BIGINT)))));
+ 
++        assertThat(optimize(
++                new In(new Reference(DOUBLE, "x"),
++                        ImmutableList.of(
++                                new Reference(DOUBLE, "x"),
++                                new Reference(DOUBLE, "y")))))
++                .describedAs("exact match, NaN is not equal to itself")
++                .isEqualTo(Optional.empty());
++
++        RowType rowType = RowType.anonymous(ImmutableList.of(DOUBLE));
++        assertThat(optimize(
++                new In(new Reference(rowType, "x"),
++                        ImmutableList.of(
++                                new Reference(rowType, "x"),
++                                new Reference(rowType, "y")))))
++                .describedAs("exact match, row containing NaN is not equal to itself")
++                .isEqualTo(Optional.empty());
++
+         assertThat(optimize(
+                 new In(new Reference(TINYINT, "x"),
+                         ImmutableList.of(
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestExpressions.java` (modified, +15/-0)
+```diff
+@@ -132,6 +132,21 @@ FROM UNNEST(ARRAY[NULL, BIGINT '0', BIGINT '5']) t(x)
+                         """);
+     }
+ 
++    @Test
++    public void testInSelfMatchWithNaN()
++    {
++        assertThat(assertions.query(
++                """
++                SELECT x IN (x, y), a IN (a, b)
++                FROM UNNEST(
++                    ARRAY[1e0, nan()],
++                    ARRAY[2e0, 2e0],
++                    ARRAY[ARRAY[1e0], ARRAY[nan()]],
++                    ARRAY[ARRAY[2e0], ARRAY[2e0]]) t(x, y, a, b)
++                """))
++                .matches("VALUES (true, true), (false, false)");
++    }
++
+     @Test
+     public void testInShortCircuit()
+     {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32604** (2026-12-07): Update ClickHouse driver to 0.11.3 (@krvikash)
+- **PR #32602** (2026-12-07): Compare event CPU time as java.time Duration (@andrewdibiasio6)
+- **PR #32601** (2026-12-07): Fix date_trunc around time zone offset changes (@findepi)
+- **PR #32596** (2026-12-07): Print custom pattern diagnostics as literal text (@kasiafi)
+- **PR #32594** (2026-12-07): Bump software.amazon.awssdk:bom from 2.59.11 to 2.59.12 (@dependabot[bot])
 - **PR #32592** (closed): Bump dep.airlift.version from 463 to 464 (@dependabot[bot])
-- **PR #32574** (2026-12-04): Reduce lock contention in thread-per-driver scheduler (@raunaqmorarka)
-- **PR #32568** (2026-12-04): Bump io.airlift:aircompressor-v3 from 3.16 to 3.17 (@dependabot[bot])
-- **PR #32567** (2026-12-04): Bump com.microsoft.sqlserver:mssql-jdbc from 13.6.2.jre11 to 13.6.3.jre11 (@dependabot[bot])
-- **PR #32566** (2026-12-04): Remove redundant Type#getDisplayName overrides (@electrum)
-- **PR #32565** (2026-12-04): Update dependencies (@wendigo)
 
 ---
 
@@ -1925,48 +2240,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Document Type operator requirements
+## X. flaky Cassandra TLS default trust anchor tests
 
 **RULE**:
-When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/type/Type.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-cassandra/src/test/java/io/trino/plugin/cassandra/tls/TestCassandraTls.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2cdf8023`: Document Type operator requirements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ed38910`: flaky Cassandra TLS default trust anchor tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/type/Type.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-cassandra/src/test/java/io/trino/plugin/cassandra/tls/TestCassandraTls.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import io.trino.spi.function.OperatorType;
-    /// Returns whether this type supports equality and hashing.
-    ///
-    /// A comparable type must declare [OperatorType#EQUAL] and [OperatorType#XX_HASH_64]
-    /// in its [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
-    /// [TypeOperators] uses [OperatorType#XX_HASH_64] if [OperatorType#HASH_CODE] is not declared
-    /// and provides defaults for [OperatorType#IDENTICAL] and [OperatorType#INDETERMINATE].
-    /// Override those defaults if the type needs special handling for unordered values or nested nulls.
-    /// Returns whether this type supports ordering comparisons.
-    ///
-    /// An orderable type must declare [OperatorType#COMPARISON_UNORDERED_FIRST] and
-    /// [OperatorType#COMPARISON_UNORDERED_LAST] in its
-    /// [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
-    /// If the type has no unordered values (such as NaN), either comparison operator suffices.
-    /// [TypeOperators] derives [OperatorType#LESS_THAN] and [OperatorType#LESS_THAN_OR_EQUAL]
-    /// from the comparison operators if they are not declared.
+import javax.net.ssl.TrustManagerFactory;
+import javax.net.ssl.X509TrustManager;
+
+import java.security.GeneralSecurityException;
+import java.security.cert.X509Certificate;
+import java.util.stream.Stream;
+import static io.airlift.testing.Closeables.closeAllSuppress;
+        private final X509Certificate certificateAuthority;
+                certificateAuthority = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(input);
+            KeyStore keyStore = KeyStore.getInstance("PKCS12");
+            keyStore.load(null, null);
+            keyStore.setCertificateEntry("ca", certificateAuthority);
+            try {
+                awaitDefaultTrustAnchors(true);
+            }
+            catch (Throwable e) {
+                // close() is not called for a resource whose constructor failed
+                restoreProperties();
+                closeAllSuppress(e, () -> Files.delete(trustStore));
+                throw e;
+            }
+                throws Exception
+        {
+            try {
+                restoreProperties();
+                awaitDefaultTrustAnchors(false);
+            }
+            finally {
+                Files.delete(trustStore);
+           
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    /**
-     * True if the type supports equalTo and hash.
-     */
-    /**
-     * True if the type supports compareTo.
-     */
+import java.io.IOException;
+            KeyStore keyStore = KeyStore.getInstance("PKCS12");
+            keyStore.load(null, null);
+                keyStore.setCertificateEntry("ca", CertificateFactory.getInstance("X.509").generateCertificate(input));
+                throws IOException
+            Files.delete(trustStore);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2cdf8023` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ed38910` are properly handled with clean fallback behavior.
