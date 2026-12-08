@@ -17318,3 +17318,5 @@ Every entry in this ledger must capture:
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `b44a85cc` | Multi-dimensional audit evidence | 2026-12-08T23:29:32.064Z |
 | `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-08T23:42:46.883Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `fbfb0473` | Multi-dimensional audit evidence | 2026-12-08T23:42:51.279Z |
+| `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-08T23:53:56.803Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `025a9d71` | Multi-dimensional audit evidence | 2026-12-08T23:54:01.139Z |

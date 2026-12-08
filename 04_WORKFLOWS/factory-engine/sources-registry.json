@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T23:06:22.185Z",
+    "lastChecked": "2026-12-08T23:54:08.056Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T23:06:22.185Z"
+    "lastVerified": "2026-12-08T23:54:08.056Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T23:42:58.164Z",
-    "lastVerified": "2026-12-08T23:42:58.164Z",
+    "lastChecked": "2026-12-08T23:54:08.065Z",
+    "lastVerified": "2026-12-08T23:54:08.065Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1694,9 +1694,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-08T18:15:57.424Z",
+    "lastChecked": "2026-12-08T23:54:03.258Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-08T18:15:57.424Z"
+    "lastVerified": "2026-12-08T23:54:03.258Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2120,9 +2120,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-08T00:11:28.682Z",
+    "lastChecked": "2026-12-08T23:54:00.605Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-08T00:11:28.682Z"
+    "lastVerified": "2026-12-08T23:54:00.605Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflesecurity/trufflehog",
@@ -5138,9 +5138,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-07T18:14:52.382Z",
+    "lastChecked": "2026-12-08T23:54:05.640Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-12-07T18:14:52.382Z"
+    "lastVerified": "2026-12-08T23:54:05.640Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -8396,14 +8396,14 @@
     "officialUrl": "https://github.com/biomejs/biome",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T09:50:37.274Z",
-    "lastVerified": "2026-12-07T09:50:37.274Z",
+    "lastChecked": "2026-12-08T23:53:59.578Z",
+    "lastVerified": "2026-12-08T23:53:59.578Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-biomejs-biome",
-    "contentHash": "de5c61cdd4cf7cc46b13f064d44ef4153b710400f878932d0c693f4f603b3c14",
+    "contentHash": "2ada99fce0fb1c00828de543f3acbfbc281fedca80cd522bed8801c0e877b4c1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11734,9 +11734,9 @@
   "shpigford-chops": {
     "name": "chops",
     "officialUrl": "https://github.com/Shpigford/chops",
-    "lastChecked": "2026-12-05T22:54:10.536Z",
+    "lastChecked": "2026-12-08T23:53:58.195Z",
     "revisionIdentifier": "9d379d58",
-    "lastVerified": "2026-12-05T22:54:10.536Z"
+    "lastVerified": "2026-12-08T23:53:58.195Z"
   },
   "rollup-rollup": {
     "name": "rollup/rollup",
@@ -14470,12 +14470,12 @@
     "officialUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T06:57:15.160Z",
-    "lastVerified": "2026-12-04T06:57:15.160Z",
+    "lastChecked": "2026-12-08T23:53:55.903Z",
+    "lastVerified": "2026-12-08T23:53:55.903Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-    "contentHash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
+    "contentHash": "ecce4a2068e6eaa69c2a0d2195c7b1787427559ca5a461d8a1558119a103f763",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

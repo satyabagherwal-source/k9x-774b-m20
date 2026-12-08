@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T23:43:04.177Z",
+  "last_updated": "2026-12-08T23:54:12.406Z",
   "total_records": 3651,
   "domains": {
     "A": {
@@ -17666,8 +17666,8 @@
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "c1e1afac660aae435a0deb1063bed79cb5502f5d94e9685c5c89a9bc75ec450a",
-      "created_at": "2026-12-07T09:51:05.354Z"
+      "content_hash": "621bd859227b4d90e70f6482835cf95102b90523d3537ef1154ca271a5afbd01",
+      "created_at": "2026-12-08T23:54:01.737Z"
     },
     "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants",
@@ -17726,8 +17726,8 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-learnings-architecture-intelligence-biomejs-biome-learnings-core-i.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "8a9b5b567d84ad9252f24d8cf2c24be6237c3922588bc1e3d8d368ca59874096",
-      "created_at": "2026-12-07T09:51:09.488Z"
+      "content_hash": "d5f78ab3acafc25ad96a8ebae378b55c1e91fef91a2d7264f8a7cd4945a93772",
+      "created_at": "2026-12-08T23:54:10.191Z"
     },
     "DOM-L-817D65B4": {
       "record_id": "DOM-L-817D65B4",
@@ -23605,8 +23605,8 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-videorebirthai-hyperflow-h3-flash-research-knowledge-intelligence-videorebirt.md",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
-      "content_hash": "c8a6be50668dba497b2c27fed2ad091af5298374a8ccaf3e87e9b988cf06f359",
-      "created_at": "2026-12-04T06:57:16.671Z"
+      "content_hash": "dd6fc75131f3f3a7de9ee66d376774d43fd016429fd9b8e604bad8023a18479c",
+      "created_at": "2026-12-08T23:53:57.109Z"
     },
     "domain_intelligence-architecture-intelligence-nsh07-tomato-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nsh07-tomato-core-invariants",
@@ -23665,8 +23665,8 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-videorebirthai-hyperflow-h3-flash-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
-      "content_hash": "48989eb13c439b3a6bfa8de757c497905ad588e7a1a21a623cfaa9c05556522d",
-      "created_at": "2026-12-04T06:57:29.117Z"
+      "content_hash": "39141c7c65cf0b5122b4ac2e442dd3deee23260b5d2d0b9d0e01648c4be256aa",
+      "created_at": "2026-12-08T23:54:11.048Z"
     },
     "domain_intelligence-architecture-intelligence-nsh07-tomato-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nsh07-tomato-learnings-core-invariants",
@@ -34781,8 +34781,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "96609446ae19270cda8e4fe778665276904960808e8aeb985e8a8225012fd949",
-      "created_at": "2026-12-08T23:06:27.285Z"
+      "content_hash": "615fbcc7d9670cf78850e8c5bba5061265f273c8587f6db4897cfe9ef379fde8",
+      "created_at": "2026-12-08T23:54:12.406Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

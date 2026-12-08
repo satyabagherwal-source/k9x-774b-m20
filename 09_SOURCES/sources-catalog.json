@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "2782fe17",
+    "sourceVersion": "025a9d71",
     "license": "Apache-2.0",
-    "contentHash": "de5c61cdd4cf7cc46b13f064d44ef4153b710400f878932d0c693f4f603b3c14",
-    "lastHarvestedAt": "2026-12-07T09:51:04.787Z",
+    "contentHash": "2ada99fce0fb1c00828de543f3acbfbc281fedca80cd522bed8801c0e877b4c1",
+    "lastHarvestedAt": "2026-12-08T23:54:01.139Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {
@@ -12275,8 +12275,8 @@
     "sourceUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceVersion": "hf-videorebirthai-hyperflow-h3-flash",
     "license": "Open-Source",
-    "contentHash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
-    "lastHarvestedAt": "2026-12-04T06:57:16.309Z",
+    "contentHash": "ecce4a2068e6eaa69c2a0d2195c7b1787427559ca5a461d8a1558119a103f763",
+    "lastHarvestedAt": "2026-12-08T23:53:56.803Z",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash"
   },
   "hf-comfy-org-minimax-h3-image": {

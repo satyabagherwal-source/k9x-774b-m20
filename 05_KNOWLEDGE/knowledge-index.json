@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T23:43:04.539Z",
+  "last_updated": "2026-12-08T23:54:12.913Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32623,
+  "total_items": 32626,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d442394c489f784fafb70dd66b5a90a23d4c8269d7bb93f4007c41adefa3408",
+      "content_hash": "06155fb8ce7c05dcc81dcb6d4f5f41219f6215324948e039d30b379ac9d722a0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:06:27.537Z"
+      "persisted_at": "2026-12-08T23:54:12.679Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "48d4e13263b1b24afd607d390f150903b98ea993ed50a5d0fca6d63882ff01a9",
+      "content_hash": "adeeb27fd08f8c8f21d114d92d69173cb39d9827a329bef620141de31f73027f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:06:27.763Z"
+      "persisted_at": "2026-12-08T23:54:12.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -238346,8 +238346,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "2782fe17",
-      "content_hash": "de5c61cdd4cf7cc46b13f064d44ef4153b710400f878932d0c693f4f603b3c14",
+      "source_version": "025a9d71",
+      "content_hash": "2ada99fce0fb1c00828de543f3acbfbc281fedca80cd522bed8801c0e877b4c1",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -238460,6 +238460,11 @@
           "number": 12733,
           "title": "update useBaseline data",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13002,
+          "title": "fix WASM artifact name in jobs without a matrix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238467,7 +238472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T09:51:04.487Z",
+      "verified_at": "2026-12-08T23:54:00.806Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238509,10 +238514,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "2782fe17",
-      "content_hash": "c1e1afac660aae435a0deb1063bed79cb5502f5d94e9685c5c89a9bc75ec450a",
+      "source_version": "025a9d71",
+      "content_hash": "621bd859227b4d90e70f6482835cf95102b90523d3537ef1154ca271a5afbd01",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:51:05.354Z"
+      "persisted_at": "2026-12-08T23:54:01.737Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome",
@@ -238521,10 +238526,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "2782fe17",
-      "content_hash": "c499d0ae15b5cb42a66f8eab454fa27b4261cae9e0a7b4c2913644c70e59b4ae",
+      "source_version": "025a9d71",
+      "content_hash": "69014304946dc43f2e01839a9886cdfc62ed0c22b9809b7af9552fa77d809ff1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:51:05.580Z"
+      "persisted_at": "2026-12-08T23:54:02.004Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -238730,9 +238735,9 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a9b5b567d84ad9252f24d8cf2c24be6237c3922588bc1e3d8d368ca59874096",
+      "content_hash": "d5f78ab3acafc25ad96a8ebae378b55c1e91fef91a2d7264f8a7cd4945a93772",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:51:09.488Z"
+      "persisted_at": "2026-12-08T23:54:10.191Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings",
@@ -238742,9 +238747,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dc1b447eb8ca586f5e8c84a27f567edfb7789a2e4d975bf93a67be1f48cdec2",
+      "content_hash": "cb14feba66fcea0a743cdd0a4bd01865bc3c7e508b9f82492d80adaa9f7b5e33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:51:09.732Z"
+      "persisted_at": "2026-12-08T23:54:10.452Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -260743,7 +260748,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
+      "content_hash": "ecce4a2068e6eaa69c2a0d2195c7b1787427559ca5a461d8a1558119a103f763",
       "dossier_path": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "promoted_rules": [],
@@ -260752,7 +260757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:57:15.803Z",
+      "verified_at": "2026-12-08T23:53:56.435Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260769,9 +260774,9 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "c8a6be50668dba497b2c27fed2ad091af5298374a8ccaf3e87e9b988cf06f359",
+      "content_hash": "dd6fc75131f3f3a7de9ee66d376774d43fd016429fd9b8e604bad8023a18479c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:57:16.671Z"
+      "persisted_at": "2026-12-08T23:53:57.109Z"
     },
     "learn-github-nsh07-tomato": {
       "learning_id": "learn-github-nsh07-tomato",
@@ -260879,9 +260884,9 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "48989eb13c439b3a6bfa8de757c497905ad588e7a1a21a623cfaa9c05556522d",
+      "content_hash": "39141c7c65cf0b5122b4ac2e442dd3deee23260b5d2d0b9d0e01648c4be256aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:57:29.117Z"
+      "persisted_at": "2026-12-08T23:54:11.048Z"
     },
     "candidate_directive-concurrency-remove-state-read-on-io-thread": {
       "item_id": "candidate_directive-concurrency-remove-state-read-on-io-thread",
@@ -310343,9 +310348,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "96609446ae19270cda8e4fe778665276904960808e8aeb985e8a8225012fd949",
+      "content_hash": "615fbcc7d9670cf78850e8c5bba5061265f273c8587f6db4897cfe9ef379fde8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:06:27.285Z"
+      "persisted_at": "2026-12-08T23:54:12.406Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -453476,13 +453481,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-68U6-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VNL3-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "34cdb449c8f541ee7154ebcc3050f55f9e9470964aeef3ba9d06dc2e49e13be2",
+      "content_hash": "a23f7e0369051fd38b7c23c5772690a7fc32921a53b8f3d7690629f585715e06",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:06:27.010Z"
+      "persisted_at": "2026-12-08T23:54:12.138Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
@@ -454057,6 +454062,44 @@
       "content_hash": "cb4684a957953bdb561e17c3eac4e83266436629f259d532b77f0f5b260012ce",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T23:43:01.062Z"
+    },
+    "rule-13002": {
+      "learning_id": "rule-13002",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13002,
+      "title": "fix WASM artifact name in jobs without a matrix",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "025a9d71",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T23:54:00.806Z"
+    },
+    "candidate_directive-fix-wasm-artifact-name-in-jobs-without-a-matrix": {
+      "item_id": "candidate_directive-fix-wasm-artifact-name-in-jobs-without-a-matrix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFCH-fix-wasm-artifact-name-in-jobs-without-a-matrix.md",
+      "title": "fix WASM artifact name in jobs without a matrix",
+      "repository": "biomejs/biome",
+      "source_version": "025a9d71",
+      "content_hash": "2894118a4e8d98d37f37e7a8015ce79a1b829a599731470c096b11a800648811",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T23:54:01.461Z"
+    },
+    "candidate_directive-ci-fix-wasm-artifact-name-in-jobs-without-a-matrix": {
+      "item_id": "candidate_directive-ci-fix-wasm-artifact-name-in-jobs-without-a-matrix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VLUW-ci-fix-wasm-artifact-name-in-jobs-without-a-matrix.md",
+      "title": "ci: fix WASM artifact name in jobs without a matrix",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1638c59c79b8ecd730b990d667bb7ad44504e7cefe2390bbd87352347d3b769b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T23:54:09.902Z"
     }
   },
   "ai-builder-brain": {
