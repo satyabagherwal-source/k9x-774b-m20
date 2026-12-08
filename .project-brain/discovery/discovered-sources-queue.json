@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T13:22:29.829Z",
+  "updated_at": "2026-12-08T13:35:08.783Z",
   "stats": {
-    "total_discovered": 15811,
-    "approved_pending_harvest": 15033,
+    "total_discovered": 15823,
+    "approved_pending_harvest": 15045,
     "harvested_count": 0,
     "rejected_count": 778,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15031,
-      "OFFICIAL_DOCUMENTATION": 443,
+      "COMMUNITY_AND_EXPERT": 15042,
+      "OFFICIAL_DOCUMENTATION": 444,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 108,
@@ -342426,6 +342426,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
         "fileName": "projectdiscovery-nuclei-learnings.md"
+      }
+    },
+    "SRC-2843CFDFC37A": {
+      "id": "SRC-2843CFDFC37A",
+      "url": "https://app.loops.so/api/v1/api-key",
+      "title": "https://app.loops.so/api/v1/api-key",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:03.219Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-3A2732274555": {
+      "id": "SRC-3A2732274555",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding",
+      "title": "https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:04.384Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-DEB25368BCA2": {
+      "id": "SRC-DEB25368BCA2",
+      "url": "https://github.com/org/repo.git",
+      "title": "https://github.com/org/repo.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:04.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-058F53BAFFD8": {
+      "id": "SRC-058F53BAFFD8",
+      "url": "https://github.com/org/repo/blob/abc123",
+      "title": "https://github.com/org/repo/blob/abc123",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:04.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-9545E642A20D": {
+      "id": "SRC-9545E642A20D",
+      "url": "https://gitlab.com/org/repo.git",
+      "title": "https://gitlab.com/org/repo.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:04.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-57700660ECFF": {
+      "id": "SRC-57700660ECFF",
+      "url": "https://gitlab.com/org/repo/blob/abc123",
+      "title": "https://gitlab.com/org/repo/blob/abc123",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:05.089Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-0E25B9600640": {
+      "id": "SRC-0E25B9600640",
+      "url": "https://bitbucket.org/org/repo.git",
+      "title": "https://bitbucket.org/org/repo.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:05.254Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-D33EB3F7CEA9": {
+      "id": "SRC-D33EB3F7CEA9",
+      "url": "https://bitbucket.org/org/repo/src/abc123",
+      "title": "https://bitbucket.org/org/repo/src/abc123",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:05.415Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-F4D8560E11CD": {
+      "id": "SRC-F4D8560E11CD",
+      "url": "https://git.example.com/org/repo.git",
+      "title": "https://git.example.com/org/repo.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:05.573Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-5C011A421424": {
+      "id": "SRC-5C011A421424",
+      "url": "https://git.example.com/org/repo/blob/abc123",
+      "title": "https://git.example.com/org/repo/blob/abc123",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:05.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-3ADEC846525D": {
+      "id": "SRC-3ADEC846525D",
+      "url": "https://github.com/dathere/qsv/pull/5178",
+      "title": "https://github.com/dathere/qsv/pull/5178",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:08.470Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-77C83812504A": {
+      "id": "SRC-77C83812504A",
+      "url": "https://github.com/dathere/qsv/releases",
+      "title": "https://github.com/dathere/qsv/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:35:08.783Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

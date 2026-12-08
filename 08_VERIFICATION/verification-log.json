@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-LLRK",
-    "timestamp": "2026-12-06T04:07:18.896Z",
-    "repository": "Jarvis322/macos-sysdata",
-    "learningId": "learn-github-jarvis322-macos-sysdata",
-    "contentHash": "498fbb56d2f6ee449e9a1cd02637b9bf416625745b931e14d169325ed4a8c4a9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-YKRZ",
-    "timestamp": "2026-12-06T04:17:24.143Z",
-    "repository": "autotrust/GEV-26B-Decide-NVFP4",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-    "contentHash": "355f5737de4a161e840f52f4ea5f6b9982c5c6b36e6cdef16e72a5187c7349b6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-YMJF",
-    "timestamp": "2026-12-06T04:17:26.427Z",
-    "repository": "rtk-ai/rtk",
-    "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "03576113b0221f2ad1af99568e0e3036192a1fe1af9b7df33d5f3b9b7fb4a56a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-YQOF",
     "timestamp": "2026-12-06T04:17:31.791Z",
     "repository": "a2ui-project/a2ui",
@@ -7492,6 +7447,51 @@
     "contentHash": "3a134c4d06fc4badb820a8ca44804d80c664dabe1b4174487a5a4cd9334f674e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-QXXE",
+    "timestamp": "2026-12-08T13:34:40.706Z",
+    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
+    "contentHash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R7ED",
+    "timestamp": "2026-12-08T13:34:52.981Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "2daa6789cda8575fd82c7f6eddbea593ecf87fc1651c2f1a794e0f1ef4d418ee",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-RAYG",
+    "timestamp": "2026-12-08T13:34:57.592Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -17140,3 +17140,6 @@
 | `CYCLE-20261208-AKNH` | `2026-12-08T13:21:57.005Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12931` | Yes (`e3f522d1...`) |
 | `CYCLE-20261208-ANA5` | `2026-12-08T13:22:00.413Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12932` | Yes (`3a134c4d...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T13:22:27.342Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-97D7F08E` [Domain H] | Yes (`a0a87be6...`) |
+| `CYCLE-20261208-QXXE` | `2026-12-08T13:34:40.706Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`d31c39d3...`) |
+| `CYCLE-20261208-R7ED` | `2026-12-08T13:34:52.981Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12933` | Yes (`2daa6789...`) |
+| `CYCLE-20261208-RAYG` | `2026-12-08T13:34:57.592Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`f29c0dbc...`) |

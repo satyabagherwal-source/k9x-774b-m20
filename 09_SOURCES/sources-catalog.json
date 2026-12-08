@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "e03d08f0",
+    "sourceVersion": "fecdc9e0",
     "license": "NOASSERTION",
-    "contentHash": "a2c096dd837d51be73ec2ca29996a94892770bb8cac13b61a57fc107167a0c33",
-    "lastHarvestedAt": "2026-12-08T12:31:58.182Z",
+    "contentHash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
+    "lastHarvestedAt": "2026-12-08T13:34:57.598Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "53994e5f",
+    "sourceVersion": "a6483ef0",
     "license": "AGPL-3.0",
-    "contentHash": "bded28c43d9333c6b42f9a4890d4334fdef1fdc148a1094204dbff527c0f5a7e",
-    "lastHarvestedAt": "2026-12-07T23:54:21.163Z",
+    "contentHash": "2daa6789cda8575fd82c7f6eddbea593ecf87fc1651c2f1a794e0f1ef4d418ee",
+    "lastHarvestedAt": "2026-12-08T13:34:52.987Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -11465,8 +11465,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
     "sourceVersion": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
     "license": "Open-Source",
-    "contentHash": "aed5ca119e1e9ae0c28622935b049fe0e4810be9fd60601ffc76bd5c6f27ddb4",
-    "lastHarvestedAt": "2026-12-03T22:37:43.150Z",
+    "contentHash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
+    "lastHarvestedAt": "2026-12-08T13:34:40.712Z",
     "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf"
   },
   "liketrek-trek": {

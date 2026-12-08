@@ -17173,3 +17173,6 @@ Every entry in this ledger must capture:
 | `learn-github-react-react-native` | `https://github.com/react/react-native` | `441b7051` | Multi-dimensional audit evidence | 2026-12-08T13:21:57.009Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `c4b32bdb` | Multi-dimensional audit evidence | 2026-12-08T13:22:00.416Z |
 | `learn-dom-h-97d7f08e` | `project://react-react-native` | `441b7051` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-08T13:22:27.342Z |
+| `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T13:34:40.712Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `a6483ef0` | Multi-dimensional audit evidence | 2026-12-08T13:34:52.987Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fecdc9e0` | Multi-dimensional audit evidence | 2026-12-08T13:34:57.598Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T13:22:00.424Z",
+  "last_updated": "2026-12-08T13:34:57.717Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "a2c096dd837d51be73ec2ca29996a94892770bb8cac13b61a57fc107167a0c33",
-      "verified_at": "2026-12-08T12:31:58.194Z",
+      "content_hash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
+      "verified_at": "2026-12-08T13:34:57.716Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:31:58.194Z"
+      "last_updated": "2026-12-08T13:34:57.717Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "bded28c43d9333c6b42f9a4890d4334fdef1fdc148a1094204dbff527c0f5a7e",
-      "verified_at": "2026-12-07T23:54:21.172Z",
+      "content_hash": "2daa6789cda8575fd82c7f6eddbea593ecf87fc1651c2f1a794e0f1ef4d418ee",
+      "verified_at": "2026-12-08T13:34:52.999Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T23:54:21.172Z"
+      "last_updated": "2026-12-08T13:34:52.999Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -17241,14 +17241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-      "content_hash": "aed5ca119e1e9ae0c28622935b049fe0e4810be9fd60601ffc76bd5c6f27ddb4",
-      "verified_at": "2026-12-03T22:37:43.159Z",
+      "content_hash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
+      "verified_at": "2026-12-08T13:34:40.724Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:37:43.159Z"
+      "last_updated": "2026-12-08T13:34:40.724Z"
     },
     "liketrek/TREK": {
       "repository": "liketrek/TREK",

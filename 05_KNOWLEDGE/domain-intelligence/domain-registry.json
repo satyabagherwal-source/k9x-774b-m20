@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T13:22:30.583Z",
+  "last_updated": "2026-12-08T13:35:09.642Z",
   "total_records": 3633,
   "domains": {
     "A": {
@@ -14347,8 +14347,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "078ff51341e80d1aab81f4c15f63d67fe414ad08d58633cab8eeb65846c209da",
-      "created_at": "2026-12-07T23:54:21.844Z"
+      "content_hash": "c7f044b82e63e9f9cbe91d45459569a283001a3dca3f83e86c4ed034b79aaa3d",
+      "created_at": "2026-12-08T13:34:53.769Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -19668,8 +19668,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "8bbb7aeb27ca2f6d5e709d9b352751692c51e4931f131dd49fb4c290f54314be",
-      "created_at": "2026-12-07T15:12:38.533Z"
+      "content_hash": "3583742e48ba8eeea4e17fa15b7cdf1fd9c51d798c8bf1a4bbc63a80b90d7cb7",
+      "created_at": "2026-12-08T13:34:58.498Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -23020,8 +23020,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-research-knowledge-intelligence-uns.md",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-      "content_hash": "0b3799fb20a43681e594a5fc03ce3ae7205bee6f27bdd67696a737ae74331aa3",
-      "created_at": "2026-12-03T22:37:43.429Z"
+      "content_hash": "9399b0467132158f906cf5ef0ae36f2219dc8271c3f33cb4c3bb8d90461c06f9",
+      "created_at": "2026-12-08T13:34:41.101Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants",
@@ -23080,8 +23080,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings",
-      "content_hash": "d2e00b56b5b536d1b3dee5af2405f9d6ceeed3cc2e12ed10cf1d9ec007a538a3",
-      "created_at": "2026-12-03T22:37:55.289Z"
+      "content_hash": "ba53ee23b5f9661677bc312824d4229f93453d8a8ce39792d1820a112cba4c01",
+      "created_at": "2026-12-08T13:35:02.414Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants",
@@ -23578,8 +23578,8 @@
       "title": "Technical Construction Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-learnings-technical-construction-intelligence-dathere-qsv-learnings-.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "3939b04f35174b6b10c6f63f473c018ca86d1e90d728409cb46c79b439de51a2",
-      "created_at": "2026-12-03T16:37:12.642Z"
+      "content_hash": "ce94c8e29d73de87c756cfbd3daa925edebc73b0d622a00ce27d3e9707c14a1b",
+      "created_at": "2026-12-08T13:35:09.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant",
@@ -24091,8 +24091,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "3d93b5fbe9d939c79a15e2cb30888e39edad0f6d5fdeca4eb9db70724e2fc281",
-      "created_at": "2026-12-07T23:54:31.427Z"
+      "content_hash": "5b9fbe09a051d737f896d8d0e7eb37c9387d34690f197e9673ffcd28bd106b62",
+      "created_at": "2026-12-08T13:35:06.621Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",

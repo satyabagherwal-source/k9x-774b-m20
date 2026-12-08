@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "72c4b1d7",
+  "source_version": "fecdc9e0",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T15:12:38.267Z",
+  "timestamp": "2026-12-08T13:34:58.112Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `72c4b1d7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T15:12:38.267Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `fecdc9e0`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T13:34:58.112Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:12:36.548Z  
+> **Harvest Timestamp**: 2026-12-08T13:34:56.594Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3977 stars
+- **Stars / Engagement**: 3988 stars
 
 ---
 
@@ -2293,252 +2293,540 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72c4b1d7` (2026-12-07)
-**Commit Message**: deps: bump calamine to 0.40; excel --error-format formula|both on ODS (#5174)
+### Incident Patch 1: `fecdc9e0` (2026-12-08)
+**Commit Message**: fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (#5178)
 
-* deps: bump calamine to 0.40; excel --error-format formula|both on ODS
+* fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough
 
-calamine 0.40 reads ODS error cells as Data::Error instead of strings, so
-excel --error-format formula|both now apply to ODS files. Strip the "of:="
-OpenFormula prefix from ODS formulas, as qsv adds its own "=".
+- synthesize --format parquet counts as binary output: it needs an
+  output_file instead of landing in an auto-created .tsv temp file that the
+  server read back as UTF-8. JSONL saved to a file gets .jsonl. One helper
+  (textOutputExt) now names both the temp file and the saved artifact.
+  synthesize always writes to a file (output size follows --rows).
+- synthesize with model and no input_file runs (qsv refuses an input with
+  --model); its output_file is still resolved through the filesystem
+  provider's allowed-directory checks.
+- Binary auto-detection tries candidates in preference order and keeps the
+  first that validates, so an outdated qsvmcp on PATH no longer shadows a
+  compatible qsv. An explicit QSV_MCP_BIN_PATH is unchanged.
+- Stale counts: 287 usage examples, 71/81 commands; 29.0.x changelog
+  entries point to the 30.0.0 section.
+- Test: classify excel --error-format (from #5174) as not a path.
 
-Test fixtures are calamine's ods_error_values_en.ods (LibreOffice) and
-ods_error_values_excel.ods (Excel).
+Addresses roborev job 6929.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMA
 
-* docs(changelog): cite #5174 for calamine 0.40 [skip ci]
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/qsv/qsv-excel.json` (modified, +1/-1)
+**File**: `.claude/skills/CHANGELOG.md` (modified, +8/-2)
 ```diff
-@@ -32,7 +32,7 @@
-       {
-         "flag": "--error-format",
-         "type": "string",
--        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
-+        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) ODS files may also have their own error text (e.g. Err:502). * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
-         "default": "code"
-       },
-       {
-```
-
-**File**: `CHANGELOG.md` (modified, +11/-0)
-```diff
-@@ -17,9 +17,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - The curated UCUM unit table gains the mass concentrations `mg/L` and `ug/L` (shown as `µg/L`), so `describegpt --dictionary` can propose them and `viz smart --dictionary` labels water- and air-quality readings with them instead of dropping the unit ([#5160](https://github.com/dathere/qsv/pull/5160)).
- - `sqlp` SQL from Polars b70a8ad: negative INTERVALs (`d + INTERVAL '-1 day'`), `EXTRACT` of a time part from a DATE, `ERROR`, `ASCII`, `UNICODE`, `FACTORIAL`, `LAST_DAY`, `TIMEZONE` and one-argument `LOG` (base 10), `ORDER BY` inside any aggregate (`FIRST(id ORDER BY ts DESC)`), `[NOT] MATERIALIZED` CTEs, and `CREATE OR REPLACE TABLE` ([#5163](https://github.com/dathere/qsv/pull/5163)).
- - `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
-+- `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
+@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Changed
+ ## [Unreleased]
  
-+- `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
-+  - XLSB cells stored as short cell records were read as empty.
-+  - XLS text had a NUL after every character when the file declares a single-byte code page such as 1252.
-+  - Some XLS files failed to open with a "malformed FAT/MiniFAT" error.
-+  - XLS and XLSB strings lost a leading byte-order mark.
-+  - XLSX numbers and shared-string indexes padded with spaces failed to parse.
-+  - Custom number formats whose only date token is the weekday, Buddhist-era year or era were read as numbers instead of dates.
++### Fixed
++- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
++- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
++- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0.0 both installed the Desktop extension listed only its setup tools. Detection now tries each candidate in preference order (every `qsvmcp` on PATH, then every `qsv`, then the common install locations) and uses the first that passes the version and Polars checks. A `QSV_MCP_BIN_PATH` you set is still used as is. ([#5178](https://github.com/dathere/qsv/pull/5178))
++- Stale counts: 287 usage examples in the README (was 263/286) and 71/81 commands in qsvmcp/qsv in the Desktop bundle guide (was 70/80); the 29.0.1 and 29.0.2 entries now point to the 30.0.0 section for the `qsv-synthesize` options. ([#5178](https://github.com/dathere/qsv/pull/5178))
 +
-+  Malformed XLS, XLSB and ODS files now return errors instead of panicking or using up all memory ([#5174](https://github.com/dathere/qsv/pull/5174)).
-+
- - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
-```
-
-**File**: `Cargo.lock` (modified, +7/-7)
-```diff
-@@ -1273,9 +1273,9 @@ checksum = "57cfe7199ce8ae32d990141e29f68d2507ee8dfcfab58c442a0112b398e46f66"
+ ## [30.0.0] - 2026-11-30
+ Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MCP server tracks the qsv binary version per the policy adopted in 20.0.0, and `minimum_qsv_version` is raised to 30.0.0 because the regenerated skills describe a command and options that only the new binary has: the new `qsv-timebucketp` skill, and `qsv-synthesize`'s `--target`, `--quantiles`, `--format`, `--save-model`/`--model`, `--shard` and `--report`. The skill count rises from 57 to **58**. Update your qsv binary first.
  
- [[package]]
- name = "calamine"
--version = "0.39.0"
-+version = "0.40.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9398389a38765d5f346e2c6fff6515d2b222b3d1578c1177bc2222e9e5f17710"
-+checksum = "553a225397137420dc7aac65d854e91063d61a311e642b5ab1ab65e4219418cb"
- dependencies = [
-  "atoi_simd",
-  "byteorder",
-@@ -1322,9 +1322,9 @@ dependencies = [
+@@ -31,7 +37,7 @@ Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MC
+ - **Path-classification test: `stats --quote` and `validate --quote` are not paths.** Since #5104 the test that every skill option whose description mentions files is classified failed on every PR: these options take a quote character, and their descriptions mention the file being read. They are now listed with the other options that aren't paths. Test-only change. ([#5115](https://github.com/dathere/qsv/pull/5115))
  
- [[package]]
- name = "cfb"
--version = "0.16.0"
-+version = "0.17.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fef29b910ef2b9dbecc60168d1568d643c633b0518af970c17e83bd5f6e2c94f"
-+checksum = "e248fafff4fe4ec504973c4f6789f29f1b5d5131f2999949abba8e661275d197"
- dependencies = [
-  "fnv",
-  "uuid",
-@@ -1545,14 +1545,14 @@ dependencies = [
+ ## [29.0.2] - 2026-11-23
+-Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
++Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [30.0.0]); with qsv 29.0.0 those options are rejected as unknown flags.
  
- [[package]]
- name = "console"
--version = "0.16.7"
-+version = "0.16.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c6d7d7104419e9f286686dbf55e39bcd6671b36c3e3d65eab354be7941b0d03e"
-+checksum = "dd750a4de70c5061be919fd94fc5a79d6edb134ca5c1b18e0826c8de9e4f72f3"
- dependencies = [
-  "encode_unicode",
-  "libc",
-  "unicode-width",
-- "windows-link 0.2.1",
-+ "windows-link 0.101.0",
- ]
+ ### Security
+ - **Input and output paths can no longer reach credential directories or shell startup files.** The protected home directories (`~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, ...) were enforced only for `qsv_set_working_dir` and directory browsing, not for the paths a tool call names (`input_file`, `output_file`, path options). With the home directory allowed (the default when `QSV_MCP_ALLOWED_DIRS` is unset) or in plugin mode, a tool call could write to `~/.ssh/authorized_keys`. Every path now gets the same check, applied before plugin mode adds a directory to the allowed list, including output directories a command creates. Also newly protected: `~/.config/gh`; places where a written file runs code at login or in the next agent session (`~/Library/LaunchAgents`, `~/.config/systemd`, `~/.config/autostart`, `~/.config/fish`, the Windows Startup folder, `~/.claude`); and home dotfiles that run code or hold credentials (
+```
+
+**File**: `.claude/skills/README.md` (modified, +3/-3)
+```diff
+@@ -29,7 +29,7 @@ This directory contains:
+ Each skill file provides:
+ - **Command specification**: Binary, subcommand, arguments, and options (parsed with qsv-docopt)
+ - **Rich descriptions**: Extracted from usage text
+-- **Usage examples**: Real usage examples from documentation (263 total)
++- **Usage examples**: Real usage examples from documentation (287 total)
+ - **Type information**: Inferred parameter types and validation
+ - **Performance hints**: Memory usage, streaming capability, indexing benefits
+ - **Links to tests**: For additional context and validation
+@@ -141,7 +141,7 @@ npm run mcpb:package
  
- [[package]]
+ **Total Statistics:**
+ - **Skills**: 58 commands
+-- **Usage Examples**: 286 from documentation
++- **Usage Examples**: 287 from documentation
+ - **Options**: 824 command-line options
+ - **Arguments**: 99 positional arguments
+ 
+@@ -471,7 +471,7 @@ MIT
+ **Version**: 30.0.0
+ **Generator**: `qsv --update-mcp-skills`
+ **Skills**: 58 commands
+-**Usage Examples**: 263 from documentation
++**Usage Examples**: 287 from documentation
+ **Parsing**: qsv-docopt (robust, accurate)
+ **Features**: MCP server, filesystem access, type-safe execution
+ **Status**: ✅ Production Ready
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `.claude/skills/docs/desktop/README-MCPB.md` (modified, +4/-4)
 ```diff
-@@ -180,7 +180,7 @@ bytecount = "0.6"
- byteorder = "1.5"
- bytes = "1"
- cached = { version = "4.2", features = ["ahash", "redb_store", "redis_store"] }
--calamine = { version = "0.39", features = ["chrono"] }
-+calamine = { version = "0.40", features = ["chrono"] }
- censor = { version = "0.3", optional = true }
- chrono = { version = "0.4", default-features = false }
- chrono-tz = "0.10"
+@@ -18,7 +18,7 @@ Under the hood, it's powered by **qsv**: a purpose-built CLI tool written in hig
+ 
+ Claude handles the rest automatically — no commands to remember, no syntax to learn.
+ 
+-The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 70 commands (vs 80 in the full qsv binary), plus built-in session logging for increased reproducibility.
++The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 71 commands (vs 81 in the full qsv binary), plus built-in session logging for increased reproducibility.
+ 
+ ## Installation (Simple)
+ 
+@@ -139,7 +139,7 @@ Claude: [Performs all three operations in sequence]
+    - **Linux**: Place in `/usr/local/bin/` or specify the full path in settings
+ 4. Restart Claude Desktop
+ 
+-> **Note**: qsvmcp is the recommended binary — it includes the 70 commands needed by the MCP server and is purpose-built for MCP server use.
++> **Note**: qsvmcp is the recommended binary — it includes the 71 commands needed by the MCP server and is purpose-built for MCP server use.
+ 
+ ### "Permission denied" or "Access denied" errors
+ 
+@@ -265,7 +265,7 @@ qsv-mcp-server-<version>.mcpb
+ ┌──────────────▼──────────────────────┐
+ │   qsvmcp binary (preferred) / qsv   │
+ │  • Tabular data processing         │
+-│  • 70 commands (qsvmcp) / 80 (qsv)  │
++│  • 71 commands (qsvmcp) / 81 (qsv)  │
+ │  • High-performance operations      │
+ │  • Multi-format support             │
+ └─────────────────────────────────────┘
+@@ -362,7 +362,7 @@ The MCP server enforces limits to prevent DoS attacks and resource exhaustion:
+ **CRITICAL**: The `QSV_MCP_BIN_PATH` must point to a trusted qsvmcp or qsv binary:
+ 
+ - Only use official releases from https://github.com/dathere/qsv/releases
+-- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 70 commands
++- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 71 commands
+ - Verify binary integrity (checksums provided in releases)
+ - Ensure binary path is not writable by untrusted users
+ - Do not use binaries from unknown sources
 ```
 
-**File**: `docs/help/excel.md` (modified, +1/-1)
+**File**: `.claude/skills/src/config.ts` (modified, +50/-23)
 ```diff
-@@ -178,7 +178,7 @@ qsv excel --help
- | &nbsp;`‑‑table`&nbsp; | string | An Excel table (case-insensitive) to extract to a CSV. Only valid for XLSX files. The --sheet option is ignored as a table could be in any sheet. Overrides --range option. |  |
- | &nbsp;`‑‑range`&nbsp; | string | An Excel format range - like RangeName, C:T, C3:T25 or 'Sheet1!C3:T25' to extract to the CSV. If the specified range contains the required sheet, the --sheet option is ignored. If the range is not found, qsv will exit with an error. |  |
- | &nbsp;`‑‑cell`&nbsp; | string | A single cell reference - like C3 or 'Sheet1!C3' to extract. This is a convenience option equivalent to --range C3:C3. If both --cell and --range are specified, --cell takes precedence. |  |
--| &nbsp;`‑‑error‑format`&nbsp; | string | The format to use when formatting error cells. There are 3 formats:<ul><li>"code": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!)</li><li>"formula": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0)</li><li>"both": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)</li></ul> | `code` |
-+| &nbsp;`‑‑error‑format`&nbsp; | string | The format to use when formatting error cells. There are 3 formats:<ul><li>"code": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) ODS files may also have their own error text (e.g. Err:502).</li><li>"formula": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0)</li><li>"both": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)</li></ul> | `code` |
- | &nbsp;`‑‑flexible`&nbsp; | flag | Continue even if the number of columns is different from row to row. |  |
- | &nbsp;`‑‑trim`&nbsp; | flag | Trim all fields so that leading & trailing whitespaces are removed. Also removes embedded linebreaks. |  |
- | &nbsp;`‑‑fill‑merged`&nbsp; | flag | Copy the value of each merged region's top-left cell into the region's other cells, which are otherwise exported empty. Only the part of a region inside the exported sheet, range or table is filled, and a region whose top-left cell is outside it stays empty. Supported for xls, xlsx, xlsm and xlsb files. A header cell merged across columns repeats its name in each of them; pipe the output to "qsv safenames" for unique names. |  |
-```
-
-**File**: `src/cmd/excel.rs` (modified, +6/-1)
-```diff
-@@ -138,6 +138,7 @@ Excel options:
-                                There are 3 formats:
-                                  * "code": return the error code.
-                                     (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!)
-+                                    ODS files may also have their own error text (e.g. Err:502).
-                                  * "formula": return the formula, prefixed with '#'.
-                                     (e.g. #=A1/B1 where B1 is 0; #=100/0)
-                                  * "both": return both error code and the formula.
-@@ -1305,9 +1306,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                             if error_format == ErrorFormat::Code {
-                                 write!(error_buffer, "{e}").unwrap();
-                             } else {
-+                                // ODS formulas carry the OpenFormula namespace ("of:=1/0");
-+                                // drop it, as qsv adds its own "=" below
-                                 cell_formula = sheet_formulas
-                                     .get_value((*row_idx, range_start.1 + col_idx as u32))
--                                    .unwrap_or(&formula_get_value_error);
-+                                    .map_or(formula_get_value_error.as_str(), |f| {
-+                                        f.strip_prefix("of:=").unwrap_or(f)
-+                                    });
-                                 if error_format == ErrorFormat::Formula {
-                                     write!(error_buffer, "#={cell_formula}").unwrap();
-                                 } else {
-```
-
-**File**: `tests/test_excel.rs` (modified, +69/-0)
-```diff
-@@ -1923,6 +1923,75 @@ fn excel_table_error_format_both() {
-     );
+@@ -233,37 +233,44 @@ export function getDetectionDiagnostics() {
  }
  
-+#[test]
-+fn excel_ods_error_format() {
-+    // calamine 0.40 reads ODS error cells as errors rather than strings, so --error-format
-+    // formula|both now apply to ODS. The fixtures are calamine's ods_error_values_en.ods
-+    // (saved by LibreOffice, which writes its own "Err:5xx" codes) and
-+    // ods_error_values_excel.ods (saved by Excel, which marks error cells differently).
-+    let wrk = Workdir::new("excel_ods_error_format");
-+    let libreoffice = wrk.load_test_file("excel-ods-errors-libreoffice.ods");
-+    let excel = wrk.load_test_file("excel-ods-errors-excel.ods");
-+
-+    // the LibreOffice file has no header, so its first error cell (=1/0) is the header
-+    for (format, rows) in [
-+        (
-+            "code",
-+            vec![
-+                svec!["#N/A"],
-+                svec!["#NAME?"],
-+                svec!["Err:509"],
-+                svec!["#NUM!"],
-+                svec!["Err:502"],
-+                svec!["#VALUE!"],
-+            ],
-+        ),
-+        (
-+            "formula",
-+            vec![
-+                svec!["#=NA()"],
-+                svec!["#=xyz/3"],
-+                svec!["#=SUM([.B1] [.C1])"],
-+                svec!["#=ASIN(123)"],
-+                svec!["#=OFFSET([.A1];0;20000)"],
-+                svec!["#=1+\"ABC\""],
-+            ],
-+        ),
-+        (
-+            "both",
-+            vec![
-+                svec!["#N/A: =NA()"],
-+                svec!["#NAME?: =xyz/3"],
-+                svec!["Err:509: =SUM([.B1] [.C1])"],
-+                svec!["#NUM!: =ASIN(123)"],
-+                svec!["Err:502: =OFFSET([.A1];0;20000)"],
-+                svec!["#VALUE!: =1+\"ABC\""],
-+            ],
-+        ),
-+    ] {
-+        let mut cmd = wrk.command("excel");
-+        cmd.args(["--error-format", format]).arg(&libreoffice);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(got[1..], rows, "LibreOffice --error-format {format}");
+ /**
+- * Auto-detect absolute path to qsv binary
+- * 1. Uses 'which' on Unix/macOS or 'where' on Windows
+- * 2. If that fails, checks common installation locations
++ * Yield candidate absolute paths to a qsv binary, in preference order:
++ * 1. Every PATH match from 'which -a' ('where' on Windows) for qsvmcp, then qsv
++ * 2. Common installation locations that run `--version`
+  */
+-function detectQsvBinaryPath(): string | null {
++function* qsvBinaryCandidates(): Generator<string> {
+   // Reset diagnostics
+   lastDetectionDiagnostics = {
+     whichAttempted: true,
+     locationsChecked: [],
+   };
++  const seen = new Set<string>();
+ 
+-  // Try using which/where first — prefer qsvmcp, then fall back to qsv
+-  const command = process.platform === "win32" ? "where" : "which";
++  // Try using which/where first — prefer qsvmcp, then fall back to qsv. Every
++  // PATH match is a candidate (`where` lists them all; `which` needs -a), so an
++  // outdated copy earlier on PATH doesn't hide a compatible one of the same name.
++  const isWindows = process.platform === "win32";
+   for (const binName of ["qsvmcp", "qsv"]) {
++    let paths: string[] = [];
+     try {
+-      const result = execFileSync(command, [binName], {
++      const result = execFileSync(isWindows ? "where" : "which", isWindows ? [binName] : ["-a", binName], {
+         encoding: "utf8",
+         stdio: ["ignore", "pipe", "ignore"],
+       });
+-      const path = result.trim().split(/\r?\n/)[0]; // Trim full output first, then split for Windows \r\n
+-      if (path) {
+-        lastDetectionDiagnostics.whichResult = path;
+-        return path;
+-      }
++      paths = result.trim().split(/\r?\n/); // Trim full output first, then split for Windows \r\n
+     } catch (error: unknown) {
+       // Preserve errors from all attempts for diagnostics
+       const errMsg = getErrorMessage(error);
+       lastDetectionDiagnostics.whichError = lastDetectionDiagnostics.whichError
+         ? `${lastDetectionDiagnostics.whichError}; ${binName}: ${errMsg}`
+         : `${binName}: ${errMsg}`;
+     }
++    for (const path of paths) {
++      if (path && !seen.has(path)) {
++        seen.add(path);
++        lastDetectionDiagnostics.whichResult ??= path;
++        yield path;
++      }
 +    }
-+
-+    let mut cmd = wrk.command("excel");
-+    cmd.args(["--error-format", "both", "--range", "A1:B5"])
-+        .arg(&excel);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        got,
-+        vec![
-+            svec!["case", "formula"],
-+            svec!["div0", "#DIV/0!: =1/0"],
-+            svec!["na", "#N/A: =NA()"],
-+            svec!["num", "#NUM!: =SQRT(-1)"],
-+            svec!["value", "#VALUE!: =\"a\"+1"],
-+        ],
-+        "Excel --error-format both"
-+    );
+   }
+ 
+   // Check common installation locations
+@@ -295,6 +302,7 @@ function detectQsvBinaryPath(): string | null {
+ 
+   // Try each common location
+   for (const location of commonLocations) {
++    if (seen.has(location)) continue;
+     const diagnostic: {
+       path: string;
+       exists: boolean;
+@@ -303,6 +311,7 @@ function detectQsvBinaryPath(): string | null {
+       error?: string;
+       version?: string;
+     } = { path: location, exists: false };
++    let runs = false;
+ 
+     try {
+       // Check if file exists and is executable
+@@ -320,8 +329,7 @@ function detectQsvBinaryPath(): string | null {
+           });
+           diagnostic.executable = true;
+           diagnostic.version = versionOutput.split(/\r?\n/)[0]?.trim();
+-          lastDetectionDiagnostics.locationsChecked.push(diagnostic);
+-          return location; // Found it!
++          runs = true;
+         } catch (execError) {
+           diagnostic.executable = false;
+           diagnostic.error =
+@@ -334,9 +342,31 @@ function detectQsvBinaryPath(): string | null {
+     }
+ 
+     lastDetectionDiagnostics.locationsChecked.push(diagnostic);
++    if (runs) {
++      seen.add(location);
++      yield location;
++    }
+   }
++}
+ 
+-  return null;
++/**
++ * Pick the first candidate that validates, so an outdated binary found first
++ * (e.g. an old qsvmcp on PATH) doesn't shadow a compatible one found later.
++ * With none valid, returns the first candidate and its failed validation, so the
++ * error names the binary the user most likely meant; null when there are none.
++ * Candidates are consumed lazily: nothing after the first valid one is probed.
++ */
++export function pickFirstValidBinary(
++  candidates: Iterable<string>,
++  validate: (path: string) => QsvValidationResult,
++): { path: string; validation: QsvValidationResult } | null {
++  let first: { path: string; validation: QsvValidationResult } | null = null;
++  for (const path of candidates) {
++    const validation = validate(path);
++    if (validation.valid) return { path, validation };
++    first ??= { path, validation };
++  }
++  return first;
+ }
+ 
+ /**
+@@ -598,15 +628,12 @@ function initializeQsvBinaryPath(): {
+   }
+ 
+   // Try to auto-detect from PATH
+-  const detectedPath = detectQsvBinaryPath();
+-  if (detectedPath) {
+-    const validation = validateQsvBinary(detectedPath);
+-    if (validation.valid) {
+-      // In extension mode, ensure path is fully qualified
+-      return { path: detectedPath, validation };
+-    }
+-    // Detected but invalid version - continue to fallback
++  const detected = pickFirstValidBinary(qsvBinaryCandidates(), validateQsvBinary);
++  if (detected?.validation.valid) {
++    return d
+```
+
+**File**: `.claude/skills/src/file-operations.ts` (modified, +17/-1)
+```diff
+@@ -240,6 +240,22 @@ export function skillTakesOutputFile(skill: QsvSkill): boolean {
+   );
+ }
+ 
++/**
++ * Extension for an output file the server names (auto temp file, saved
++ * artifact) for a text result: .jsonl for synthesize's JSONL, else .tsv in TSV
++ * mode for tabular commands, else .csv.
++ */
++export function textOutputExt(commandName: string, params: Record<string, unknown>): string {
++  if (commandName === "synthesize" && String(params.format ?? "").toLowerCase() === "jsonl") {
++    return "jsonl";
++  }
++  return config.outputFormat === "tsv" &&
++    !NON_TABULAR_COMMANDS.has(commandName) &&
++    !isBinaryOutputFormat(commandName, params)
++    ? "tsv"
++    : "csv";
 +}
 +
- #[test]
- fn excel_range_error_formula_uses_the_sheet_column() {
-     // with --range starting at column B, an error cell's formula must come from its own cell,
+ export async function shouldUseTempFile(
+   command: string,
+   inputFile: string,
+@@ -875,7 +891,7 @@ export async function formatToolResult(
+             .split(".")[0];
+           const savedExt = forceFileArtifact
+             ? "html"
+-            : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName) && !isBinaryOutputFormat(commandName, params) ? "tsv" : "csv";
++            : textOutputExt(commandName, params);
+           // Append a short random suffix so two saves in the same second (the
+           // timestamp is second-resolution) don't rename onto the same path and
+           // clobber the earlier artifact.
+```
+
+**File**: `.claude/skills/src/tool-constants.ts` (modified, +4/-2)
+```diff
+@@ -71,6 +71,8 @@ export const ALWAYS_FILE_COMMANDS = new Set([
+   "pragmastat",
+   "tojsonl",
+   "viz",
++  // output size follows -n, not the input's size (and --model has no input)
++  "synthesize",
+ ]);
+ 
+ /**
+@@ -89,7 +91,7 @@ export const NON_TABULAR_COMMANDS = new Set([
+   "viz",                 // Interactive HTML chart/Data Schematic artifact
+ ]);
+ 
+-/** Binary output formats from sqlp that should never get a .tsv extension */
++/** Binary output formats (sqlp, synthesize) that should never get a .tsv extension */
+ export const BINARY_OUTPUT_FORMATS = new Set(["parquet", "arrow", "avro"]);
+ 
+ /**
+@@ -202,7 +204,7 @@ export const DIRECTORY_PATH_ARGS = new Set(["outdir"]);
+  */
+ export function isBinaryOutputFormat(commandName: string, params: Record<string, unknown>): boolean {
+   if (commandName === "writestat") return true;
+-  return commandName === "sqlp" &&
++  return (commandName === "sqlp" || commandName === "synthesize") &&
+     BINARY_OUTPUT_FORMATS.has(String(params.format ?? "").toLowerCase());
+ }
+ 
+```
+
+**File**: `.claude/skills/src/tool-handlers.ts` (modified, +20/-11)
+```diff
+@@ -25,7 +25,6 @@ import {
+   PIPELINE_METADATA,
+   FINAL_OUTPUT_FILE,
+   COMMON_COMMANDS,
+-  NON_TABULAR_COMMANDS,
+   FILE_PATH_OUTPUT_OPTIONS,
+   MAX_LOG_MESSAGE_LEN,
+   LOG_ENTRY_TYPES,
+@@ -46,6 +45,7 @@ import {
+   resolveParamAliases,
+   shouldUseTempFile,
+   skillTakesOutputFile,
++  textOutputExt,
+   canonicalFlag,
+   isSqlScriptArg,
+ } from "./file-operations.js";
+@@ -765,7 +765,14 @@ export async function handleToolCall(
+       delete params["--help"];
+     }
+ 
+-    if (!inputFile && !isHelpRequest) {
++    // synthesize --model generates from a saved model; qsv refuses an input with it
++    const generatesFromModel =
++      commandName === "synthesize" &&
++      Object.entries(params).some(
++        ([key, value]) => canonicalFlag(key, commandName) === "--model" && typeof value === "string" && value !== "",
++      );
++
++    if (!inputFile && !isHelpRequest && !generatesFromModel) {
+       return errorResult("Error: input_file parameter is required (unless using help=true to view command documentation)");
+     }
+ 
+@@ -808,6 +815,13 @@ export async function handleToolCall(
+         );
+         return errorResult(errorMessage);
+       }
++    } else if (filesystemProvider && outputFile && !isHelpRequest) {
++      // No input (synthesize --model): the output still has to pass path validation
++      try {
++        outputFile = await filesystemProvider.resolvePath(outputFile);
++      } catch (error: unknown) {
++        return errorResult(`Error: ${maybeSanitize(getErrorMessage(error))}`);
++      }
+     }
+ 
+     // Resolve additional file-path parameters (positional args and options beyond input/output)
+@@ -860,7 +874,7 @@ export async function handleToolCall(
+     }
+ 
+     // Binary results can't come back as text, so they need a validated destination
+-    if (commandName === "sqlp" && !isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
++    if (!isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
+       return errorResult(
+         "Error: output_file is required for parquet, arrow and avro output (binary results can't be returned as text).",
+       );
+@@ -903,20 +917,15 @@ export async function handleToolCall(
+     if (
+       !outputFile &&
+       !isHelpRequest &&
+-      inputFile &&
++      (inputFile || generatesFromModel) &&
+       commandName !== "describegpt" &&
+       !isBinaryOutputFormat(commandName, params) &&
+       skillTakesOutputFile(skill) &&
+-      (await shouldUseTempFile(commandName, inputFile))
++      (await shouldUseTempFile(commandName, inputFile ?? ""))
+     ) {
+       // viz emits a self-contained interactive HTML artifact; its output format is
+       // inferred from the -o extension, so the temp file must be named .html.
+-      const tempExt =
+-        commandName === "viz"
+-          ? "html"
+-          : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName)
+-            ? "tsv"
+-            : "csv";
++      const tempExt = commandName === "viz" ? "html" : textOutputExt(commandName, params);
+       const tempFileName = `qsv-output-${randomUUID()}.${tempExt}`;
+       outputFile = join(tmpdir(), tempFileName);
+       autoCreatedTempFile = true;
+```
+
+**File**: `.claude/skills/tests/config.test.ts` (modified, +126/-0)
+```diff
+@@ -16,8 +16,14 @@ import {
+   hasExplicitAllowedDirs,
+   isPluginAutoAddDirs,
+   applySqlFileWritePolicy,
++  pickFirstValidBinary,
+ } from '../src/config.js';
+ import { QSV_AVAILABLE } from './test-helpers.js';
++import { execFileSync } from 'node:child_process';
++import { chmodSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { dirname, isAbsolute, join } from 'node:path';
++import { fileURLToPath, pathToFileURL } from 'node:url';
+ 
+ test('config has all required properties', () => {
+   assert.ok(typeof config.operationTimeoutMs === 'number');
+@@ -652,3 +658,123 @@ test('plugin mode auto-adds dirs only when QSV_MCP_ALLOWED_DIRS is unset', () =>
+     }
+   }
+ });
++
++// ============================================================================
++// Binary auto-detection: an outdated candidate must not shadow a valid one
++// ============================================================================
++
++test('pickFirstValidBinary skips an outdated qsvmcp for a valid qsv found later', () => {
++  const validity: Record<string, boolean> = {
++    '/usr/local/bin/qsvmcp': false, // e.g. 29.0.0, below the minimum
++    '/usr/local/bin/qsv': true,
++  };
++  const picked = pickFirstValidBinary(Object.keys(validity), (p) => ({
++    valid: validity[p],
++    error: validity[p] ? undefined : `${p} is too old`,
++  }));
++  assert.deepStrictEqual(picked, { path: '/usr/local/bin/qsv', validation: { valid: true, error: undefined } });
++});
++
++test('pickFirstValidBinary reports the first candidate when none validate', () => {
++  const picked = pickFirstValidBinary(['/a/qsvmcp', '/b/qsv'], (p) => ({ valid: false, error: `bad ${p}` }));
++  assert.deepStrictEqual(picked, { path: '/a/qsvmcp', validation: { valid: false, error: 'bad /a/qsvmcp' } });
++});
++
++test('pickFirstValidBinary returns null with no candidates', () => {
++  assert.strictEqual(pickFirstValidBinary([], () => ({ valid: true })), null);
++});
++
++test('pickFirstValidBinary stops probing at the first valid candidate', () => {
++  const probed: string[] = [];
++  function* candidates() {
++    for (const p of ['/a', '/b', '/c']) {
++      probed.push(p);
++      yield p;
++    }
++  }
++  const picked = pickFirstValidBinary(candidates(), (p) => ({ valid: p === '/b' }));
++  assert.strictEqual(picked?.path, '/b');
++  assert.deepStrictEqual(probed, ['/a', '/b']);
++});
++
++/** Load config in a child process with this PATH (and env), as the Desktop extension does. */
++function detectInChild(pathDirs: string[], extraEnv: NodeJS.ProcessEnv = {}): { path: string; valid: boolean } {
++  const configUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), '../src/config.js')).href;
++  const env: NodeJS.ProcessEnv = {
++    ...process.env,
++    PATH: [...pathDirs, '/bin', '/usr/bin'].join(':'),
++    MCPB_EXTENSION_MODE: 'true',
++  };
++  delete env.QSV_MCP_BIN_PATH;
++  Object.assign(env, extraEnv);
++  const out = execFileSync(
++    process.execPath,
++    ['--input-type=module', '-e', `const { config } = await import(${JSON.stringify(configUrl)}); console.log(JSON.stringify({ path: config.qsvBinPath, valid: config.qsvValidation.valid }));`],
++    { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
++  );
++  return JSON.parse(out.trim().split('\n').pop() ?? '{}');
++}
++
++/** The real qsv as an absolute path: CI sets QSV_MCP_BIN_PATH to a bare `qsv`. */
++function realQsvPath(): string {
++  const p = config.qsvBinPath;
++  return isAbsolute(p) ? p : execFileSync('which', [p], { encoding: 'utf8' }).trim().split('\n')[0];
++}
++
++/** A fake binary reporting a version below the minimum. */
++function writeOutdatedBinary(dir: string, name: string): string {
++  const path = join(dir, name);
++  writeFileSync(path, `#!/bin/sh\necho "${name} 1.0.0-mimalloc-polars-0.1.0"\n`);
++  chmodSync(path, 0o755);
++  return path;
++}
++
++test(
++  'auto-detection in extension mode falls through an outdated qsvmcp on PATH to a valid qsv',
++  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
++  () => {
++    const binDir = mkdtempSync(join(tmpdir(), 'qsv-detect-'));
++    try {
++      writeOutdatedBinary(binDir, 'qsvmcp');
++      symlinkSync(realQsvPath(), join(binDir, 'qsv'));
++      assert.deepStrictEqual(detectInChild([binDir]), { path: join(binDir, 'qsv'), valid: true });
++    } finally {
++      rmSync(binDir, { recursive: true, force: true });
++    }
++  },
++);
++
++test(
++  'auto-detection tries every PATH match of the same name, not just the first',
++  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
++  () => {
++    const oldDir = mkdtempSync(join(tmpdir(), 'qsv-detect-old-'));
++    const newDir = mkdtempSync(join(tmpdir(), 'qsv-detect-new-'));
++    try {
++      writeOutdatedBinary(oldDir, 'qsvmcp');
++      symlinkSync(realQsvPath(), join(newDir, 'qsvmcp'));
++      assert.deepStrictEqual(detectInChild([oldDir, newDir]), { path: join(newDir, 'qsvmcp'), valid: true });
++    } finally {
++      rmSync(oldDir, { recursive: true, fo
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
+- **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
+- **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
+- **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
+- **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
 - **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
-- **PR #5173** (2026-12-07): build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294 (@dependabot[bot])
-- **PR #5172** (2026-12-06): chore(clippy): apply and enforce map_unwrap_or (@jqnatividad)
-- **PR #5169** (2026-12-05): docs(viz): restricted CARTO key works in allow-same-origin frames (@jqnatividad)
-- **PR #5168** (2026-12-05): deps: bump polars to bb50785 (16 commits past b70a8ad) (@jqnatividad)
-- **PR #5167** (2026-12-05): ci: ban `ring` with cargo-deny (@jqnatividad)
 
 ---
 
@@ -2558,31 +2846,34 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump calamine to 0.40; excel --error-format formula|both on ODS
+## X. mcp): synthesize Parquet/JSONL output, --model without input, binary detection f
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-excel.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72c4b1d7`: deps: bump calamine to 0.40; excel --error-format formula|both on ODS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fecdc9e0`: mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-excel.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) ODS files may also have their own error text (e.g. Err:502). * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
+### Fixed
+- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
+- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
+- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
+Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72c4b1d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fecdc9e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

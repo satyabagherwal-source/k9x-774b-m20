@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T13:22:31.051Z",
+  "last_updated": "2026-12-08T13:35:10.333Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T11:13:32.868Z",
@@ -103,7 +103,7 @@
       "staged_for_review": 0
     },
     "trufflesecurity-trufflehog-learnings.md": {
-      "processed_at": "2026-12-07T23:54:29.630Z",
+      "processed_at": "2026-12-08T13:35:02.850Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -748,7 +748,7 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-07T23:54:32.025Z",
+      "processed_at": "2026-12-08T13:35:07.419Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3008,7 +3008,7 @@
       "staged_for_review": 1
     },
     "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md": {
-      "processed_at": "2026-12-03T22:37:54.948Z",
+      "processed_at": "2026-12-08T13:35:01.977Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4623,7 +4623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8898,
+  "total_dossiers_evaluated": 8901,
   "total_canonical_promoted": 818,
-  "total_staged_for_review": 6701
+  "total_staged_for_review": 6703
 }

@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T13:22:03.874Z",
-    "lastVerified": "2026-12-08T13:22:03.874Z",
+    "lastChecked": "2026-12-08T13:35:01.732Z",
+    "lastVerified": "2026-12-08T13:35:01.732Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,13 +144,13 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T12:31:56.307Z",
-    "lastVerified": "2026-12-08T12:31:56.307Z",
+    "lastChecked": "2026-12-08T13:34:56.594Z",
+    "lastVerified": "2026-12-08T13:34:56.594Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a2c096dd837d51be73ec2ca29996a94892770bb8cac13b61a57fc107167a0c33",
-    "promotedRulesCount": 1,
+    "contentHash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
+    "promotedRulesCount": 0,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1692,9 +1692,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-07T06:32:08.285Z",
+    "lastChecked": "2026-12-08T13:34:49.462Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-07T06:32:08.285Z"
+    "lastVerified": "2026-12-08T13:34:49.462Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -2117,22 +2117,21 @@
     "lastVerified": "2026-12-08T00:11:28.682Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflehog",
+    "name": "trufflesecurity/trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T05:11:59.151Z",
-    "lastVerified": "2026-12-08T05:11:59.151Z",
+    "lastChecked": "2026-12-08T13:34:51.046Z",
+    "lastVerified": "2026-12-08T13:34:51.046Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "bded28c43d9333c6b42f9a4890d4334fdef1fdc148a1094204dbff527c0f5a7e",
+    "contentHash": "2daa6789cda8575fd82c7f6eddbea593ecf87fc1651c2f1a794e0f1ef4d418ee",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "53994e5f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -5264,9 +5263,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-12-06T22:46:21.737Z",
+    "lastChecked": "2026-12-08T13:34:36.985Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-12-06T22:46:21.737Z"
+    "lastVerified": "2026-12-08T13:34:36.985Z"
   },
   "hf-deepseek-ai-deepseek-v3": {
     "name": "deepseek-ai/DeepSeek-V3",
@@ -5720,12 +5719,12 @@
     "revisionIdentifier": "bc3d2942"
   },
   "goss-org-goss": {
-    "name": "goss-org/goss",
+    "name": "goss",
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T08:43:27.317Z",
-    "lastVerified": "2026-12-07T08:43:27.317Z",
+    "lastChecked": "2026-12-08T13:34:44.484Z",
+    "lastVerified": "2026-12-08T13:34:44.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
@@ -5734,7 +5733,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cd4bf48f"
   },
   "arangodb-arangodb": {
     "name": "arangodb/arangodb",
@@ -10578,9 +10578,9 @@
   "touchlab-kermit": {
     "name": "Kermit",
     "officialUrl": "https://github.com/touchlab/Kermit",
-    "lastChecked": "2026-12-05T12:40:55.186Z",
+    "lastChecked": "2026-12-08T13:34:42.206Z",
     "revisionIdentifier": "21eb2603",
-    "lastVerified": "2026-12-05T12:40:55.186Z"
+    "lastVerified": "2026-12-08T13:34:42.206Z"
   },
   "trybyte-app-sitemap-validator": {
     "name": "sitemap-validator",
@@ -13561,12 +13561,12 @@
     "officialUrl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T22:37:42.312Z",
-    "lastVerified": "2026-12-03T22:37:42.312Z",
+    "lastChecked": "2026-12-08T13:34:39.565Z",
+    "lastVerified": "2026-12-08T13:34:39.565Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-    "contentHash": "aed5ca119e1e9ae0c28622935b049fe0e4810be9fd60601ffc76bd5c6f27ddb4",
+    "contentHash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
