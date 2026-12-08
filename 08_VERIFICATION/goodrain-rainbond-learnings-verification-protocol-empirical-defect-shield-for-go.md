@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T01:06:59.631Z",
+  "timestamp": "2026-12-08T01:18:55.335Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T01:06:59.631Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T01:18:55.335Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `7319e8d0`  
+> **Source Version**: `a9808565`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:06:53.589Z  
+> **Timestamp**: 2026-12-08T01:18:41.584Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:06:53.583Z  
+> **Harvest Timestamp**: 2026-12-08T01:18:41.580Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rainbond is an open-source container platform that requires no Kubernetes expertise. Its core capabilities are 100% open source.  It abstracts away infrastructure complexity and provides a unified way to deploy and manage business applications, AI-generated projects, open-source AI software, and large language model services. AI helps teams deploy 
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6313 stars
+- **Stars / Engagement**: 6318 stars
 
 ---
 
@@ -1315,1341 +1315,544 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `855448ec` (2026-12-03)
-**Commit Message**: fix: verify secure CNB dependencies on native architectures (#2776)
+### Incident Patch 1: `39ba0382` (2026-12-07)
+**Commit Message**: fix: preserve captured VM boot hardware (#2787)
 
-Rebuild and verify native CNB dependencies, preserve immutable package provenance, and retain current build images during cleanup.
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-Signed-off-by: ZhangSetSail <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/cnb-buildkit-image.yml` (added, +153/-0)
+**File**: `api/controller/vm_delivery.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,153 @@
-+name: cnb-buildkit-image
-+
-+on:
-+  workflow_call:
-+    inputs:
-+      lock:
-+        required: true
-+        type: string
-+      architecture:
-+        required: true
-+        type: string
-+      runner:
-+        required: true
-+        type: string
-+    outputs:
-+      payload:
-+        description: The immutable native BuildKit candidate and repair provenance
-+        value: ${{ jobs.image.outputs.payload }}
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  image:
-+    environment: release-v6
-+    runs-on: ${{ inputs.runner }}
-+    timeout-minutes: 90
-+    outputs:
-+      payload: ${{ steps.payload.outputs.payload }}
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          persist-credentials: false
-+      - name: Free unused hosted-runner SDKs
-+        run: bash hack/cnb-release/free-space.sh
-+      - uses: actions/setup-python@v5
-+        with:
-+          python-version: '3.12'
-+      - name: Restore the exact lock and native runner contract
-+        id: lock
-+        env:
-+          CNB_PAYLOAD: ${{ inputs.lock }}
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+          RUNNER_LABEL: ${{ inputs.runner }}
-+        run: |
-+          set -euo pipefail
-+          case "$ARCHITECTURE/$RUNNER_LABEL/$(uname -m)" in amd64/ubuntu-24.04/x86_64|arm64/ubuntu-24.04-arm/aarch64) ;; *) exit 1 ;; esac
-+          python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/lock.json"
-+          echo "DOCKER_CONFIG=$RUNNER_TEMP/cnb-engine-docker" >> "$GITHUB_ENV"
-+          install -d -m700 "$RUNNER_TEMP/cnb-engine-docker"
-+          printf '%s\n' '{"auths":{}}' > "$RUNNER_TEMP/cnb-engine-docker/config.json"
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, buildkit_proof
-+          lock = json.loads(Path(os.environ['RUNNER_TEMP'], 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-+              output.write('go=' + lock['go_version'] + '\n')
-+          PY
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: ${{ steps.lock.outputs.go }}
-+      - name: Install locked registry tools
-+        run: python3 hack/cnb-release/release.py install-tools --lock "$RUNNER_TEMP/lock.json" --tools crane registry
-+      - name: Start the anonymous loopback candidate registry
-+        run: |
-+          set -euo pipefail
-+          registry -port=0 > "$RUNNER_TEMP/cnb-engine-registry.log" 2>&1 &
-+          echo "$!" > "$RUNNER_TEMP/cnb-engine-registry.pid"
-+          python3 - <<'PY'
-+          import os, re, time, urllib.request
-+          from pathlib import Path
-+          log = Path(os.environ['RUNNER_TEMP'], 'cnb-engine-registry.log')
-+          for _ in range(100):
-+              match = re.search(r'serving on port ([0-9]+)', log.read_text())
-+              if match:
-+                  port = int(match.group(1))
-+                  if not 1 <= port <= 65535: raise SystemExit('invalid loopback registry port')
-+                  address = '127.0.0.1:' + str(port)
-+                  with urllib.request.urlopen('http://' + address + '/v2/', timeout=10) as response:
-+                      if response.status != 200: raise SystemExit('registry protocol failed')
-+                  with open(os.environ['GITHUB_ENV'], 'a') as output: output.write('CNB_ENGINE_REGISTRY=' + address + '\n')
-+                  break
-+              time.sleep(0.1)
-+          else: raise SystemExit('loopback registry failed to start')
-+          PY
-+      - name: Build and strictly scan the native candidate before registry authentication
-+        env:
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+        run: |
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, buildkit_repair, buildkit_proof
-+          from smoke import scan_image
-+          root = Path(os.environ['RUNNER_TEMP'])
-+          lock = json.loads((root / 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          arch = os.environ['ARCHITECTURE']
-+          if lock['buildkit'].get('repair'):
-+              evidence = buildkit_repair.build(lock, arch, root / 'cnb-engine-repair', os.environ['CNB_ENGINE_REGISTRY'] + '/rainbond/buildkit:candidate')
-+              image = evidence['image']
-+          else:
-+              if lock['buildkit']['image'].rsplit('@', 1)[-1] == buildkit_proof.UNREPAIRED_IMAGE_DIGEST:
-+                  raise SystemExit('the audited vulnerable upstream image requires its exact native repair')
-+              image = release.platform_image(lock['buildkit']['image'], arch)
-+              e
+@@ -32,7 +32,7 @@ func VMDeliveryCapture(w http.ResponseWriter, r *http.Request) {
+ 	result, err := handler.VMDeliveryCaptureCommand(r.Context(), r.Context().Value(ctxutil.ContextKey("service_id")).(string), chi.URLParam(r, "name"), action, request)
+ 	if err != nil {
+ 		message := "vm_delivery_unavailable"
+-		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse} {
++		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse, handler.ErrVMDeliveryDiskBus} {
+ 			if errors.Is(err, safe) {
+ 				message = safe.Error()
+ 			}
 ```
 
-**File**: `.github/workflows/cnb-noble-buildpacks.yml` (added, +152/-0)
+**File**: `api/handler/vm_delivery.go` (modified, +30/-1)
 ```diff
-@@ -0,0 +1,152 @@
-+name: cnb-noble-buildpacks
-+
-+on:
-+  workflow_call:
-+    inputs:
-+      lock:
-+        required: true
-+        type: string
-+      architecture:
-+        required: true
-+        type: string
-+      runner:
-+        required: true
-+        type: string
-+    outputs:
-+      payload:
-+        description: The complete immutable native Noble buildpack repair results
-+        value: ${{ jobs.image.outputs.payload }}
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  image:
-+    environment: release-v6
-+    runs-on: ${{ inputs.runner }}
-+    timeout-minutes: 90
-+    outputs:
-+      payload: ${{ steps.payload.outputs.payload }}
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          persist-credentials: false
-+      - name: Free unused hosted-runner SDKs
-+        run: bash hack/cnb-release/free-space.sh
-+      - uses: actions/setup-python@v5
-+        with:
-+          python-version: '3.12'
-+      - name: Restore the exact lock and native runner contract
-+        id: lock
-+        env:
-+          CNB_PAYLOAD: ${{ inputs.lock }}
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+          RUNNER_LABEL: ${{ inputs.runner }}
-+        run: |
-+          set -euo pipefail
-+          case "$ARCHITECTURE/$RUNNER_LABEL/$(uname -m)" in amd64/ubuntu-24.04/x86_64|arm64/ubuntu-24.04-arm/aarch64) ;; *) exit 1 ;; esac
-+          python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/lock.json"
-+          echo "DOCKER_CONFIG=$RUNNER_TEMP/cnb-noble-docker" >> "$GITHUB_ENV"
-+          install -d -m700 "$RUNNER_TEMP/cnb-noble-docker"
-+          printf '%s\n' '{"auths":{}}' > "$RUNNER_TEMP/cnb-noble-docker/config.json"
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, buildkit_proof
-+          lock = json.loads(Path(os.environ['RUNNER_TEMP'], 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-+              output.write('go=' + lock['go_version'] + '\n')
-+          PY
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: ${{ steps.lock.outputs.go }}
-+      - name: Install locked registry tools
-+        run: python3 hack/cnb-release/release.py install-tools --lock "$RUNNER_TEMP/lock.json" --tools crane registry
-+      - name: Start the anonymous loopback candidate registry
-+        run: |
-+          set -euo pipefail
-+          registry -port=0 > "$RUNNER_TEMP/cnb-noble-registry.log" 2>&1 &
-+          echo "$!" > "$RUNNER_TEMP/cnb-noble-registry.pid"
-+          python3 - <<'PY'
-+          import os, re, time, urllib.request
-+          from pathlib import Path
-+          log = Path(os.environ['RUNNER_TEMP'], 'cnb-noble-registry.log')
-+          for _ in range(100):
-+              match = re.search(r'serving on port ([0-9]+)', log.read_text())
-+              if match:
-+                  port = int(match.group(1))
-+                  if not 1 <= port <= 65535: raise SystemExit('invalid loopback registry port')
-+                  address = '127.0.0.1:' + str(port)
-+                  with urllib.request.urlopen('http://' + address + '/v2/', timeout=10) as response:
-+                      if response.status != 200: raise SystemExit('registry protocol failed')
-+                  with open(os.environ['GITHUB_ENV'], 'a') as output: output.write('CNB_NOBLE_REGISTRY=' + address + '\n')
-+                  break
-+              time.sleep(0.1)
-+          else: raise SystemExit('loopback registry failed to start')
-+          PY
-+      - name: Rebuild and strictly scan every native Noble buildpack before registry authentication
-+        env:
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+        run: |
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, noble_repair, buildkit_proof
-+          from smoke import scan_image
-+          root = Path(os.environ['RUNNER_TEMP'])
-+          lock = json.loads((root / 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          arch = os.environ['ARCHITECTURE']
-+          inputs = release.resolve_noble_repair(lock['buildpacks'])
-+          if inputs is None:
-+              release.write_json(root / 'cnb-noble-evidence.json', {'complete': True, 'images': {}})
-+              images = {}
-+          else:
-+              if lock.get('noble_repair') != inputs: raise SystemExit('native Noble recipe differs from lock')
-+              evidence = noble_repair.build(lock, arch, root / 'cnb-noble-repair', os.environ['CNB_NOBLE_REGISTRY'] + '/rainbond/noble')
-+              images = evidence['images']
-+              release.write_jso
-```
-
-**File**: `.github/workflows/cnb-package.yml` (modified, +5/-8)
-```diff
-@@ -58,14 +58,11 @@ jobs:
-       - name: Authenticate OCI archive reads
-         if: inputs.kind == 'images'
-         env:
--          REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME || secrets.DOCKER_USERNAME }}
--          REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD || secrets.DOCKER_PASSWORD }}
--        run: |
--          set -euo pipefail
--          if [ -n "$REGISTRY_USERNAME" ] && [ -n "$REGISTRY_PASSWORD" ]; then
--            host=$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/lock.json"))["registry"].split("/")[0])')
--            printf '%s' "$REGISTRY_PASSWORD" | skopeo login --authfile "$REGISTRY_AUTH_FILE" "$host" --username "$REGISTRY_USERNAME" --password-stdin
--          fi
-+          CNB_REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME }}
-+          CNB_REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD }}
-+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-+        run: python3 hack/cnb-release/registry_auth.py --lock "$RUNNER_TEMP/lock.json" --clients skopeo --authfile "$REGISTRY_AUTH_FILE" --optional
-       - name: Install checksum-pinned TOS client
-         env:
-           TOSUTIL_URL: ${{ vars.TOSUTIL_URL }}
-```
-
-**File**: `.github/workflows/cnb-smoke.yml` (modified, +40/-21)
-```diff
-@@ -52,6 +52,7 @@ jobs:
-           CNB_PAYLOAD="$LOCK" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/lock.json"
-           CNB_PAYLOAD="$MANIFEST" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/manifest.json"
-           echo "DOCKER_CONFIG=$RUNNER_TEMP/cnb-smoke-docker" >> "$GITHUB_ENV"
-+          echo "CNB_SCAN_EVIDENCE_DIR=$RUNNER_TEMP/cnb-scan-evidence" >> "$GITHUB_ENV"
-           python3 - <<'PY'
-           import json, os
-           lock = json.load(open(os.environ['RUNNER_TEMP']+'/lock.json'))
-@@ -63,32 +64,35 @@ jobs:
-           go-version: ${{ steps.lock.outputs.go }}
-       - name: Install locked build and inspection tools
-         run: |
--          python3 - <<'PY'
--          import json, os, subprocess
--          lock = json.load(open(os.environ['RUNNER_TEMP']+'/lock.json'))
--          for name in ('pack', 'crane'):
--              tool = lock['tools'][name]
--              subprocess.run(['go','install',tool['module']+'@'+tool['version']],check=True)
--          PY
--      - name: Authenticate candidate registry reads
-+          python3 hack/cnb-release/release.py install-tools --lock "$RUNNER_TEMP/lock.json" --tools pack crane registry kind
-+      - name: Verify the native BuildKit engine and Kubernetes compatibility
-         env:
--          REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME || secrets.DOCKER_USERNAME }}
--          REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD || secrets.DOCKER_PASSWORD }}
-+          ARCHITECTURE: ${{ inputs.architecture }}
-         run: |
-           set -euo pipefail
--          if [ -n "$REGISTRY_USERNAME" ] && [ -n "$REGISTRY_PASSWORD" ]; then
--            host=$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/lock.json"))["registry"].split("/")[0])')
--            printf '%s' "$REGISTRY_PASSWORD" | docker login "$host" --username "$REGISTRY_USERNAME" --password-stdin
--          fi
-+          command -v kubectl
-+          python3 hack/cnb-release/buildkit_smoke.py --lock "$RUNNER_TEMP/lock.json" \
-+            --manifest "$RUNNER_TEMP/manifest.json" --architecture "$ARCHITECTURE" \
-+            --work-dir "$RUNNER_TEMP/cnb-buildkit-engine"
-+      - name: Authenticate candidate registry reads
-+        env:
-+          CNB_REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME }}
-+          CNB_REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD }}
-+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-+        run: python3 hack/cnb-release/registry_auth.py --lock "$RUNNER_TEMP/lock.json" --optional
-       - name: Scan environment images and build/run/scan the native applications
-         env:
-           ARCHITECTURE: ${{ inputs.architecture }}
-         run: |
-           set -euo pipefail
-           python3 - <<'PY'
--          import json, os, subprocess
--          lock = json.load(open(os.environ['RUNNER_TEMP']+'/lock.json'))
--          manifest = json.load(open(os.environ['RUNNER_TEMP']+'/manifest.json'))
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          from smoke import scan_image
-+          lock = json.loads(Path(os.environ['RUNNER_TEMP'], 'lock.json').read_text())
-+          manifest = json.loads(Path(os.environ['RUNNER_TEMP'], 'manifest.json').read_text())
-           architectures = manifest['image_architectures']
-           if set(architectures) != set(manifest['images']):
-               raise SystemExit('every scanned image needs actual architecture inventory')
-@@ -99,16 +103,31 @@ jobs:
-                   with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-                       summary.write(message + '\n')
-                   continue
--              subprocess.run(['docker','run','--rm','-v','/var/run/docker.sock:/var/run/docker.sock',
--                  '-v',os.environ['DOCKER_CONFIG']+':/root/.docker:ro',lock['scanner'],
--                  'image','--platform','linux/'+os.environ['ARCHITECTURE'],'--exit-code','1',
--                  '--ignore-unfixed','--severity','HIGH,CRITICAL',image],check=True)
-+              if role == 'builder':
-+                  scan_image(lock['scanner'], image, os.environ['ARCHITECTURE'], header_profile='noble',
-+                             header_evidence_dir=Path(os.environ['CNB_SCAN_EVIDENCE_DIR']) / ('environment-builder-' + os.environ['ARCHITECTURE']))
-+              elif role in ('php_builder', 'php_run'):
-+                  scan_image(lock['scanner'], image, os.environ['ARCHITECTURE'],
-+                             header_evidence_dir=Path(os.environ['CNB_SCAN_EVIDENCE_DIR']) / ('environment-' + role + '-' + os.environ['ARCHITECTURE']))
-+              else:
-+                  scan_image(lock['scanner'], image, os.environ['ARCHITECTURE'])
-           PY
-           scanner=$(python3 -c 'import json,os;print(json.load(open(os.environ["RUNNER_TEMP"]+"/lock.json"))["scanner"])')
-           python3 hack/c
-```
-
-**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +70/-17)
-```diff
-@@ -117,8 +117,44 @@ jobs:
-         id: payload
-         run: python3 hack/cnb-release/payload.py emit --file hack/cnb-release/lock.json --log-lock
+@@ -37,6 +37,9 @@ var ErrVMDeliveryDiskCount = errors.New("vm_delivery_single_disk_required")
  
--  images:
-+  buildkit-amd64:
-+    needs: lock
-+    uses: ./.github/workflows/cnb-buildkit-image.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: amd64
-+      runner: ubuntu-24.04
-+    secrets: inherit
+ // ErrVMDeliveryDiskInUse rejects a disk with readers outside this capture.
+ var ErrVMDeliveryDiskInUse = errors.New("vm_delivery_disk_in_use")
 +
-+  buildkit-arm64:
-+    needs: lock
-+    uses: ./.github/workflows/cnb-buildkit-image.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: arm64
-+      runner: ubuntu-24.04-arm
-+    secrets: inherit
-+
-+  noble-amd64:
-+    needs: lock
-+    uses: ./.github/workflows/cnb-noble-buildpacks.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: amd64
-+      runner: ubuntu-24.04
-+    secrets: inherit
-+
-+  noble-arm64:
-     needs: lock
-+    uses: ./.github/workflows/cnb-noble-buildpacks.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: arm64
-+      runner: ubuntu-24.04-arm
-+    secrets: inherit
-+
-+  images:
-+    needs: [lock, buildkit-amd64, buildkit-arm64, noble-amd64, noble-arm64]
-     environment: release-v6
-     runs-on: ubuntu-24.04
-     timeout-minutes: 180
-@@ -149,29 +185,46 @@ jobs:
-         run: |
-           set -euo pipefail
-           python3 -m unittest discover -s hack/cnb-release -p '*_test.py'
--          python3 - <<'PY'
--          import json, subprocess
--          lock = json.load(open('hack/cnb-release/lock.json'))
--          for tool in lock['tools'].values():
--              subprocess.run(['go', 'install', tool['module'] + '@' + tool['version']], check=True)
--          PY
-+          python3 hack/cnb-release/release.py install-tools --lock hack/cnb-release/lock.json
-           sudo apt-get update -qq
-           sudo apt-get install -y skopeo
--      - name: Authenticate the candidate registry
-+      - name: Restore the two exact native BuildKit results
-         env:
--          REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME || secrets.DOCKER_USERNAME }}
--          REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD || secrets.DOCKER_PASSWORD }}
-+          AMD64: ${{ needs.buildkit-amd64.outputs.payload }}
-+          ARM64: ${{ needs.buildkit-arm64.outputs.payload }}
-         run: |
--          set -euo pipefail
--          : "${REGISTRY_USERNAME:?configure CNB_REGISTRY_USERNAME or DOCKER_USERNAME}"
--          : "${REGISTRY_PASSWORD:?configure CNB_REGISTRY_PASSWORD or DOCKER_PASSWORD}"
--          host=$(python3 -c 'import json; print(json.load(open("hack/cnb-release/lock.json"))["registry"].split("/")[0])')
--          printf '%s' "$REGISTRY_PASSWORD" | docker login "$host" --username "$REGISTRY_USERNAME" --password-stdin
--          printf '%s' "$REGISTRY_PASSWORD" | skopeo login --authfile "$REGISTRY_AUTH_FILE" "$host" --username "$REGISTRY_USERNAME" --password-stdin
-+          CNB_PAYLOAD="$AMD64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/amd64.json"
-+          CNB_PAYLOAD="$ARM64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/arm64.json"
-+      - name: Rebuild and strictly scan the audited PHP source candidate without registry credentials
-+        run: python3 hack/cnb-release/php_candidate.py prepare --lock hack/cnb-release/lock.json --work-dir "$RUNNER_TEMP/cnb-php-source" --output "$RUNNER_TEMP/php-prepared.json"
-+      - name: Restore the two exact native Noble source repair results
-+        env:
-+          AMD64: ${{ needs.noble-amd64.outputs.payload }}
-+          ARM64: ${{ needs.noble-arm64.outputs.payload }}
-+        run: |
-+          CNB_PAYLOAD="$AMD64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/noble-results/amd64.json"
-+          CNB_PAYLOAD="$ARM64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/noble-results/arm64.json"
-+      - name: Authenticate the candidate registry
-+        env:
-+          CNB_REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME }}
-+          CNB_REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD }}
-+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-+        run: python3 hack/cnb-release/registry_auth.py --lock hack/cnb-release/lock.json --clients docker skopeo --authfile "$REGISTRY_AUTH_FILE"
-       - name: Build immutable images and inventory only
-         env:
-           BUILD_ID: ${{ github.run_id }}.${{ github.run_attempt }}
--        run: python3 hack/cnb-release/release.py build --images-only --lock hack/cnb-release/lock.json --build-id "$BUILD_ID" --work-dir "$CNB_WORK_DIR" --output "$RUNNER_TEMP/base-manifest.json"
-+        run: |
-+          set -euo pipefail
-+          php_target=$(python3 - <<'PY'
-+          import json, os
-+          lock = json.load(open('hack/cnb-release/lock.json'))
-+          tag = lock['release'].removeprefix('v').removesuffix('-release') + '-cnb.' + lock['snapshot'] + '.' + os.environ
-```
-
-**File**: `builder/build/dockerfile_build.go` (modified, +2/-1)
-```diff
-@@ -30,6 +30,7 @@ import (
++// ErrVMDeliveryDiskBus rejects capture when the source controller cannot be preserved.
++var ErrVMDeliveryDiskBus = errors.New("vm_delivery_disk_bus_unavailable")
+ var deliveryVMGVR = kv.SchemeGroupVersion.WithResource("virtualmachines")
+ var deliveryVMIGVR = kv.SchemeGroupVersion.WithResource("virtualmachineinstances")
  
- 	"github.com/eapache/channels"
- 	"github.com/goodrain/rainbond/builder"
-+	"github.com/goodrain/rainbond/builder/buildkit"
- 	jobc "github.com/goodrain/rainbond/builder/job"
- 	"github.com/goodrain/rainbond/builder/sources"
- 	"github.com/goodrain/rainbond/db"
-@@ -166,7 +167,7 @@ func (d *dockerfileBuild) runBuildJob(re *Request, buildImageName string) error
- 		Image:     re.BuildKitImage,
- 		Stdin:     true,
- 		StdinOnce: true,
--		Command:   []string{"buildctl-daemonless.sh"},
-+		Command:   buildkit.DaemonlessCommand(),
- 		Env: []corev1.EnvVar{
- 			{
- 				Name:  "BUILDCTL_CONNECT_RETRIES_MAX",
+@@ -60,6 +63,7 @@ type VMDeliveryStatus struct {
+ 	ShareID     string `json:"share_id,omitempty"`
+ 	EventID     string `json:"event_id,omitempty"`
+ 	BootMode    string `json:"boot_mode,omitempty"`
++	DiskBus     string `json:"disk_bus,omitempty"`
+ 	RequestSize string `json:"request_size,omitempty"`
+ 	CapacityGiB int64  `json:"capacity_gib,omitempty"`
+ }
+@@ -146,6 +150,26 @@ func resolveVMDeliveryRootPVC(vm *kv.VirtualMachine) (string, error) {
+ 	return names[0], nil
+ }
+ 
++func resolveVMDeliveryDiskBus(vm *kv.VirtualMachine, pvcName string) (string, error) {
++	for _, volume := range vm.Spec.Template.Spec.Volumes {
++		matches := volume.DataVolume != nil && volume.DataVolume.Name == pvcName ||
++			volume.PersistentVolumeClaim != nil && !volume.PersistentVolumeClaim.ReadOnly && volume.PersistentVolumeClaim.ClaimName == pvcName
++		if !matches {
++			continue
++		}
++		for _, disk := range vm.Spec.Template.Spec.Domain.Devices.Disks {
++			if disk.Name != volume.Name || disk.Disk == nil {
++				continue
++			}
++			switch disk.Disk.Bus {
++			case kv.DiskBusVirtio, kv.DiskBusSATA, kv.DiskBusSCSI:
++				return string(disk.Disk.Bus), nil
++			}
++		}
++	}
++	return "", ErrVMDeliveryDiskBus
++}
++
+ func (c *vmDeliveryCapture) owned(obj metav1.Object, name string) bool {
+ 	return obj.GetLabels()["service_id"] == c.scope.ServiceID && obj.GetLabels()[deliveryCaptureLabel] == name
+ }
+@@ -222,6 +246,10 @@ func (c *vmDeliveryCapture) prepare(ctx context.Context, name string) (*VMDelive
+ 	if pvc.Labels["service_id"] != c.scope.ServiceID {
+ 		return nil, vmrestore.ErrConflict
+ 	}
++	diskBus, err := resolveVMDeliveryDiskBus(vm, pvcName)
++	if err != nil {
++		return nil, err
++	}
+ 	if err := c.readers(ctx, pvcName, ""); err != nil {
+ 		return nil, err
+ 	}
+@@ -242,7 +270,7 @@ func (c *vmDeliveryCapture) prepare(ctx context.Context, name string) (*VMDelive
+ 	if vm.Spec.Template.Spec.Domain.Firmware != nil && vm.Spec.Template.Spec.Domain.Firmware.Bootloader != nil && vm.Spec.Template.Spec.Domain.Firmware.Bootloader.EFI != nil {
+ 		boot = "uefi"
+ 	}
+-	export.SetAnnotations(map[string]string{deliveryCapturePrefix + "vm-uid": string(vm.UID), deliveryCapturePrefix + "pvc-uid": string(pvc.UID), deliveryCapturePrefix + "boot-mode": boot})
++	export.SetAnnotations(map[string]string{deliveryCapturePrefix + "vm-uid": string(vm.UID), deliveryCapturePrefix + "pvc-uid": string(pvc.UID), deliveryCapturePrefix + "boot-mode": boot, deliveryCapturePrefix + "disk-bus": diskBus})
+ 	a := export.GetAnnotations()
+ 	size := pvc.Spec.Resources.Requests[corev1.ResourceStorage]
+ 	if capacity := pvc.Status.Capacity[corev1.ResourceStorage]; capacity.Cmp(size) > 0 {
+@@ -278,6 +306,7 @@ func (c *vmDeliveryCapture) status(ctx context.Context, name string) (*VMDeliver
+ 	}
+ 	a := export.GetAnnotations()
+ 	result := &VMDeliveryStatus{CaptureID: name, Phase: "exporting", BootMode: a[deliveryCapturePrefix+"boot-mode"], ShareID: a[deliveryCapturePrefix+"share-id"], EventID: a[deliveryCapturePrefix+"event-id"], ImageName: a[deliveryCapturePrefix+"image"]}
++	result.DiskBus = a[deliveryCapturePrefix+"disk-bus"]
+ 	result.RequestSize = a[deliveryCapturePrefix+"disk-size"]
+ 	fmt.Sscan(a[deliveryCapturePrefix+"disk-gib"], &result.CapacityGiB)
+ 	if result.ImageName == "" {
 ```
 
-**File**: `builder/buildkit/command.go` (added, +33/-0)
+**File**: `api/handler/vm_delivery_boot_test.go` (added, +118/-0)
 ```diff
-@@ -0,0 +1,33 @@
-+// RAINBOND, Application Management Platform
-+// Copyright (C) 2014-2026 Goodrain Co., Ltd.
+@@ -0,0 +1,118 @@
++package handler
 +
-+// This program is free software: you can redistribute it and/or modify
-+// it under the terms of the GNU General Public License as published by
-+// the Free Software Foundation, either version 3 of the License, or
-+// (at your option) any later version. For any non-GPL usage of Rainbond,
-+// one or multiple Commercial Licenses authorized by Goodrain Co., Ltd.
-+// must be obtained first.
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"testing"
 +
-+// This program is distributed in the hope that it will be useful,
-+// but WITHOUT ANY WARRANTY; without even the implied warranty of
-+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-+// GNU General Public License for more details.
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
++	kv "kubevirt.io/api/core/v1"
++)
 +
-+// You should have received a copy of the GNU General Public License
-+// along with this program. If not, see <http://www.gnu.org/licenses/>.
++// capability_id: rainbond.vm-delivery.boot-hardware
++func TestVMDeliveryFreezesSourceDiskBusWithArtifact(t *testing.T) {
++	c, f, name := deliveryCaptureFixture(t)
++	ctx := context.Background()
++	vm, err := f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Get(ctx, "source", metav1.GetOptions{})
++	if err != nil {
++		t.Fatal(err)
++	}
++	disks, _, err := unstructured.NestedSlice(vm.Object, "spec", "template", "spec", "domain", "devices", "disks")
++	if err != nil {
++		t.Fatal(err)
++	}
++	disks[0].(map[string]interface{})["disk"].(map[string]interface{})["bus"] = "virtio"
++	if err = unstructured.SetNestedSlice(vm.Object, disks, "spec", "template", "spec", "domain", "devices", "disks"); err != nil {
++		t.Fatal(err)
++	}
++	if _, err = f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Update(ctx, vm, metav1.UpdateOptions{}); err != nil {
++		t.Fatal(err)
++	}
++	if _, err = c.prepare(ctx, name); err != nil {
++		t.Fatal(err)
++	}
++	// Source configuration may later change; the captured artifact must retain its own bus.
++	disks[0].(map[string]interface{})["disk"].(map[string]interface{})["bus"] = "sata"
++	if err = unstructured.SetNestedSlice(vm.Object, disks, "spec", "template", "spec", "domain", "devices", "disks"); err != nil {
++		t.Fatal(err)
++	}
++	if _, err = f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Update(ctx, vm, metav1.UpdateOptions{}); err != nil {
++		t.Fatal(err)
++	}
++	status, err := c.status(ctx, name)
++	if err != nil {
++		t.Fatal(err)
++	}
++	raw, err := json.Marshal(status)
++	if err != nil {
++		t.Fatal(err)
++	}
++	var fields map[string]interface{}
++	if err = json.Unmarshal(raw, &fields); err != nil {
++		t.Fatal(err)
++	}
++	if fields["disk_bus"] != "virtio" {
++		t.Fatalf("captured disk bus missing or taken from changed VM: %s", raw)
++	}
++}
 +
-+package buildkit
-+
-+// DaemonlessCommand preserves buildctl arguments as positional parameters while
-+// allowing official images to initialize the daemon's cgroup namespace. Older
-+// images without that entrypoint and an explicit BUILDKITD keep their behavior.
-+func DaemonlessCommand() []string {
-+	return []string{
-+		"/bin/sh", "-ec",
-+		`if [ "${BUILDKITD+x}" != x ] && command -v buildkitd-entrypoint >/dev/null 2>&1; then
-+    export BUILDKITD=buildkitd-entrypoint
-+fi
-+exec buildctl-daemonless.sh "$@"`,
-+		"rainbond-buildkit",
++// capability_id: rainbond.vm-delivery.boot-hardware
++func TestVMDeliveryCapturePreservesSupportedControllersAndRejectsUnknownHardware(t *testing.T) {
++	for _, dataVolume := range []bool{false, true} {
++		for _, bus := range []string{"virtio", "sata", "scsi", "", "unsupported"} {
++			t.Run(bus+fmt.Sprint(dataVolume), func(t *testing.T) {
++				c, f, name := deliveryCaptureFixture(t)
++				ctx := context.Background()
++				object, err := f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Get(ctx, "source", metav1.GetOptions{})
++				if err != nil {
++					t.Fatal(err)
++				}
++				var vm kv.VirtualMachine
++				if err := runtime.DefaultUnstructuredConverter.FromUnstructured(object.Object, &vm); err != nil {
++					t.Fatal(err)
++				}
++				vm.Spec.Template.Spec.Domain.Devices.Disks[0].Disk.Bus = kv.DiskBus(bus)
++				if dataVolume {
++					vm.Spec.Template.Spec.Volumes[0].PersistentVolumeClaim = nil
++					vm.Spec.Template.Spec.Volumes[0].DataVolume = &kv.DataVolumeSource{Name: "active-a"}
++				}
++				vm.Spec.Template.Spec.Volumes = append([]kv.Volume{
++					{Name: "seed", VolumeSource: kv.VolumeSource{ConfigMap: &kv.ConfigMapVolumeSource{LocalObjectReference: corev1.LocalObjectReference{Name: "seed"}}}},
++					{Name: "readonly", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: "active-a", ReadOnly: true}}}},
++				}, vm.Spec.Template.Spec.Volumes...)
++				vm.Spec.Template.Spec.Domain.Devices.Disks = append([]kv.Disk{
++					{Name: "seed", DiskDevice: kv.DiskDevice{CDRom: &kv.CDRomTarget{Bus: kv.DiskBusSATA}}},
++					{Name: "readonly", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{Bus: kv.DiskBusSCSI}}},
++				}, vm.Spec.Template.Spec.Domain.Devices.Disks...)
++				object.Object, err = runtime.DefaultUnstructuredConverter.ToUnstructured(&vm)
++				if err != nil {
++					t.Fatal(err)
++				}
++				if _, err = f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Update(ctx, object, metav1.UpdateOptions{}); err != nil {
++					t.Fatal(err)
++				}
++				status, err := c.prepare(ctx, name)
++				if bus == "" || bus == "unsupported" {
++					if !errors.Is(err, ErrVMDeliveryDiskBus) {
++						t.Fatalf("unsupported controller must block capture: %v", err)
++					}
++					if _, err := c.release(ctx, name); err != nil {
++						t.Fatal("failed capture could not release admission", err)
++					}
++					return
++				}
++				if err != nil {
++					t.Fatal(err)
++				}
++				if status.DiskBus != bus {
++					t.Fatalf("controller = %q, want %q", status.DiskBus, bus)
++				}
++			})
++		}
 +	}
 +}
 ```
 
-**File**: `builder/buildkit/command_test.go` (added, +123/-0)
+**File**: `api/handler/vm_delivery_lifecycle_test.go` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ func deliveryCaptureFixture(t *testing.T) (*vmDeliveryCapture, bindingConsumerFi
+ 	f := newBindingConsumerFixture(t)
+ 	name := "delivery-" + strings.Repeat("a", 32)
+ 	off := false
+-	vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: f.scope.Namespace, UID: "vm-source", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{Running: &off, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Domain: kv.DomainSpec{Devices: kv.Devices{Disks: []kv.Disk{{Name: "root", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{}}}}}}, Volumes: []kv.Volume{{Name: "root", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: "active-a"}}}}}}}}}
++	vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: f.scope.Namespace, UID: "vm-source", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{Running: &off, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Domain: kv.DomainSpec{Devices: kv.Devices{Disks: []kv.Disk{{Name: "root", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{Bus: kv.DiskBusSATA}}}}}}, Volumes: []kv.Volume{{Name: "root", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: "active-a"}}}}}}}}}
+ 	object, err := runtime.DefaultUnstructuredConverter.ToUnstructured(vm)
+ 	if err != nil {
+ 		t.Fatal(err)
+```
+
+**File**: `test-manifest.json` (modified, +22/-0)
+```diff
+@@ -12792,6 +12792,28 @@
+       "test_type": "regression",
+       "status": "active"
+     },
++    {
++      "id": "rainbond.vm-delivery.boot-hardware",
++      "title": "Preserve captured VM boot controllers and initialize cloned Linux instances",
++      "title_zh": "\u4fdd\u7559\u4ea4\u4ed8\u865a\u62df\u673a\u7684\u7cfb\u7edf\u76d8\u63a7\u5236\u5668\u5e76\u521d\u59cb\u5316\u514b\u9686\u5b9e\u4f8b",
++      "interface_type": "workflow",
++      "interface": "VMDeliveryCaptureCommand -> buildVMRuntimeConfig",
++      "code_paths": [
++        "api/handler/vm_delivery.go",
++        "api/controller/vm_delivery.go",
++        "worker/appm/conversion/vm_runtime.go"
++      ],
++      "tests": [
++        {
++          "path": "api/handler/vm_delivery_boot_test.go"
++        },
++        {
++          "path": "worker/appm/conversion/vm_delivery_boot_test.go"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
+     {
+       "id": "rainbond.vm-delivery.capture-admission",
+       "title": "VM delivery capture serializes power and storage mutations",
+```
+
+**File**: `test-manifest.md` (modified, +11/-0)
+```diff
+@@ -649,6 +649,7 @@
+ | rainbond.vm-build.vmdk-self-contained | 校验自包含VMDK并保留原始字节交由CDI导入 | active | regression | VMBuildItem.vmBuild | builder/sourceutil/vmdk_test.go::TestInspectVMDKAcceptsOnlyBoundedSelfContainedSparseImages<br>builder/sourceutil/vmdk_test.go::TestInspectVMDKRejectsDescriptorLegacyAndWrongExtensionPayload<br>builder/sourceutil/vmdk_name_test.go::TestVMDKInputNamesAllowDefaultVMwareNamesWithoutRelaxingDockerNames<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperCannotHideVMDKFromPreflight<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperRetainsExistingRawAndQCOWArchives<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperBoundsNamesTypesAndXZDictionary<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperRejectsBzipAndZstdIncludingSkippableFrames<br>builder/parser/vm_service_compat_test.go::TestVMServiceParseAcceptsSingleVMDKURLAndLocalUpload<br>builder/exector/build_from_vm_test.go::TestRenderVMDKValidatesWithoutConvertingDisk<br>builder/exector/build_from_vm_content_test.go::TestVMDKValidationPreservesBytesForRawImport<br>builder/exector/build_from_vm_content_test.go::TestVMDKValidationRejectsParentsAndExternalFilesBeforeQEMU |
+ | rainbond.vm-capabilities.password-bootstrap-env-gate | Gate VM password bootstrap capability by environment | active | regression | api.handler.BuildVMCapabilities | api/handler/vm_capability_test.go::TestBuildVMCapabilitiesPasswordBootstrapEnvGate<br>api/controller/vm_capability_test.go::TestVMCapabilityControllerReturnsPasswordBootstrapGate |
+ | rainbond.vm-config-file-injected-as-configmap-volume | 将 VM 配置文件卷注入为 guest 可见的 ConfigMap 配置盘 | active | regression | worker/appm/volume.ConfigFileVolume.CreateVolume | worker/appm/volume/share_file_vm_test.go::TestConfigFileVolumeCreateVolumeForVMBuildsGuestVisibleConfigDisk |
++| rainbond.vm-delivery.boot-hardware | 保留交付虚拟机的系统盘控制器并初始化克隆实例 | active | regression | VMDeliveryCaptureCommand -> buildVMRuntimeConfig | api/handler/vm_delivery_boot_test.go<br>worker/appm/conversion/vm_delivery_boot_test.go |
+ | rainbond.vm-delivery.capture-admission | VM delivery capture serializes power and storage mutations | active | regression | pkg/vmrestore.Store.ClaimDeliveryCapture | pkg/vmrestore/delivery_admission_test.go::TestDeliveryCaptureOwnsMutationUntilReleased<br>pkg/vmrestore/delivery_admission_test.go::TestDeliveryCaptureRejectsInvalidIdentityAndUnavailableStore |
+ | rainbond.vm-delivery.current-system-disk | VM delivery captures the installed system disk and cleans readers before release | active | integration | api/handler.VMDeliveryCaptureCommand | api/handler/vm_delivery_test.go::TestVMDeliverySelectsInstalledDiskAndRejectsAdditionalDisks<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryCaptureIsIdempotentAndReleasesOnlyAfterReadersGone<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryRejectsReplacedPVCAndCanCleanRejectedAdmission<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryFacadeRejectsForeignTenantAndReturnsOnlyOwnedProgress<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryRejectsExternalDiskReaders<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryInvalidSourcesNeverPublish<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryBuildRequiresReadyCompressedExport<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryRejectsAlteredExportOwnership<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryWaitsForExportDeletionBeforeReleasingAdmission |
+ | rainbond.vm-delivery.isolated-image | VM delivery artifacts preserve compressed disks and never mutate source builds | active | regression | builder/exector.ImageShareItem.vmDeliveryBuild | builder/exector/vm_delivery_test.go::TestVMDeliveryBuildNeverReusesSourceVersionOrWritesIt<br>builder/exector/vm_delivery_test.go::TestVMDeliveryDownloadPreservesCompressedHTTPBytes<br>builder/exector/vm_delivery_test.go::TestVMDeliveryCopyChecksGzipIntegrityAndFreeSpace |
+@@ -7335,6 +7336,16 @@
+ - 代码路径: `worker/appm/volume/config-file.go`, `worker/appm/volume/volume.go`
+ - 测试路径: `worker/appm/volume/share_file_vm_test.go::TestConfigFileVolumeCreateVolumeForVMBuildsGuestVisibleConfigDisk`
+ 
++### 保留交付虚拟机的系统盘控制器并初始化克隆实例
++
++- Capability ID: `rainbond.vm-delivery.boot-hardware`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `workflow`
++- 业务入口: `VMDeliveryCaptureCommand -> buildVMRuntimeConfig`
++- 代码路径: `api/handler/vm_delivery.go`, `api/controller/vm_delivery.go`, `worker/appm/conversion/vm_runtime.go`
++- 测试路径: `api/handler/vm_delivery_boot_test.go`, `worker/appm/conversion/vm_delivery_boot_test.go`
++
+ ### VM delivery capture serializes power and storage mutations
+ 
+ - Capability ID: `rainbond.vm-delivery.capture-admission`
+```
+
+**File**: `worker/appm/conversion/vm_delivery_boot_test.go` (added, +123/-0)
 ```diff
 @@ -0,0 +1,123 @@
-+package buildkit
++package conversion
 +
 +import (
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"reflect"
 +	"strings"
 +	"testing"
++
++	"github.com/goodrain/rainbond/worker/appm/volume"
++	kv "kubevirt.io/api/core/v1"
 +)
 +
-+func TestDaemonlessCommandPreservesArgumentsAndDaemonSelection(t *testing.T) {
-+	tests := []struct {
-+		name       string
-+		wrapper    bool
-+		relative   bool
-+		currentDir bool
-+		explicit   bool
-+		buildkitd  string
-+	}{
-+		{name: "official wrapper", wrapper: true},
-+		{name: "legacy image without wrapper"},
-+		{name: "explicit daemon takes precedence", wrapper: true, explicit: true, buildkitd: "/configured/buildkitd"},
-+		{name: "explicit empty daemon remains explicit", wrapper: true, explicit: true},
-+		{name: "relative PATH uses the selected wrapper", wrapper: true, relative: true},
-+		{name: "current directory PATH uses the selected wrapper", wrapper: true, currentDir: true},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			root, err := filepath.EvalSymlinks(t.TempDir())
++// capability_id: rainbond.vm-delivery.boot-hardware
++func TestCapturedDiskPreservesBootBusWithoutLoginCredentials(t *testing.T) {
++	for _, bus := range []kv.DiskBus{kv.DiskBusVirtio, kv.DiskBusSATA, kv.DiskBusSCSI} {
++		t.Run(string(bus), func(t *testing.T) {
++			cfg, err := buildVMRuntimeConfig(map[string]string{
++				vmOSNameKey: "Ubuntu 24.04", vmBootSourceFormatKey: "raw.gz",
++				vmDiskLayoutKey: `[{"disk_key":"disk","disk_role":"root","device_type":"disk","bus":"` + string(bus) + `","captured_system_disk":true}]`,
++			}, nil, nil, nil)
 +			if err != nil {
 +				t.Fatal(err)
 +			}
-+			tools := filepath.Join(root, "tool dir")
-+			if err := os.Mkdir(tools, 0700); err != nil {
-+				t.Fatal(err)
++			if cfg.RootDiskBus != bus {
++				t.Fatalf("captured boot bus %q became %q after login data was removed", bus, cfg.RootDiskBus)
 +			}
-+			capture := `#!/bin/sh
-+if [ "${RUN_WRAPPER:-}" = 1 ]; then
-+    $BUILDKITD --daemon-check || exit $?
-+fi
-+if [ "${BUILDKITD+x}" = x ]; then
-+    printf '%s\000%s\000' set "$BUILDKITD"
-+else
-+    printf '%s\000%s\000' unset ""
-+fi
-+printf '%s\000' "$(pwd -P)"
-+for value in "$@"; do
-+    printf '%s\000' "$value"
-+done
-+`
-+			if err := os.WriteFile(filepath.Join(tools, "buildctl-daemonless.sh"), []byte(capture), 0700); err != nil {
-+				t.Fatal(err)
++			original := []kv.Disk{{Name: "root", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{Bus: kv.DiskBusSATA}}}}
++			meta := map[string]volume.VMDiskMeta{"disk": {DiskKey: "disk", DiskName: "root", DeviceType: "disk"}}
++			result := applyVMLoginRootDiskBus(original, meta, vmBootPathImportedRootDisk, cfg.RootDiskBus)
++			if result[0].Disk.Bus != bus {
++				t.Fatalf("rendered bus = %q, want captured %q", result[0].Disk.Bus, bus)
 +			}
-+			wrapper := filepath.Join(tools, "buildkitd-entrypoint")
-+			if test.wrapper {
-+				// The launch adapter selects the daemon for daemonless; it must not
-+				// execute the daemon wrapper directly or append a buildkitd argument.
-+				wrapperScript := "#!/bin/sh\n[ \"$#\" -eq 1 ] && [ \"$1\" = --daemon-check ] || exit 97\nprintf selected > \"$WRAPPER_RESULT\"\n"
-+				if err := os.WriteFile(wrapper, []byte(wrapperScript), 0700); err != nil {
-+					t.Fatal(err)
-+				}
-+			}
-+			args := []string{
-+				"build", "--frontend", "dockerfile.v0",
-+				"--local", "context=/workspace/source with spaces",
-+				"--opt", "build-arg:VALUE=$(printf substituted); `printf backtick` $HOME ' \" * ? [x]",
-+				"--output", "type=image,name=registry.example/app:1,push=true,compression=uncompressed",
-+				"--export-cache", "type=local,dest=/cache directory",
-+				"--import-cache", "type=registry,ref=registry.example/app:cache",
-+				"value\nwith newline", "",
-+			}
-+			path := tools
-+			directory := root
-+			if test.relative {
-+				path = "tool dir"
-+			}
-+			if test.currentDir {
-+				path = "."
-+				directory = tools
-+			}
-+			command := DaemonlessCommand()
-+			cmd := exec.Command(command[0], append(command[1:], args...)...)
-+			cmd.Dir = directory
-+			cmd.Env = []string{"PATH=" + path, "LC_ALL=C"}
-+			if test.wrapper && !test.explicit {
-+				cmd.Env = append(cmd.Env, "RUN_WRAPPER=1", "WRAPPER_RESULT="+filepath.Join(root, "wrapper-result"))
-+			}
-+			if test.explicit {
-+				cmd.Env = append(cmd.Env, "BUILDKITD="+test.buildkitd)
-+			}
-+			output, err := cmd.CombinedOutput()
-+			if err != nil {
-+				t.Fatalf("daemonless command failed: %v\n%s", err, output)
-+			}
-+			fields := strings.Split(strings.TrimSuffix(string(output), "\x00"), "\x00")
-+			if len(fields) < 3 {
-+				t.Fatalf("missing daemonless capture: %q", output)
-+			}
-+			wantState, wantDaemon := "unset", ""
-+			if test.wrapper {
-+				wantState, wantDaemon = "set", "buildkitd-entrypoint"
-+			}
-+			if test.explicit {
-+				wantState, wantDaemon = "set", test.buildkitd
-+			}
-+			if fields[0] != wantState || fields[1] != wantDaemon {
-+				t.Fatalf("daemon selection = (%q, %q), want (%q, %q)", fields[0], fields[1], wantState, wantDaemon)
-+			}
-+			if fields[2] != directory {
-+				t.Fatalf("working directory changed: got %q, want %q", fields[2], directory)
-+			}
-+			if !reflect.DeepEqual(fields[3:], args) {
-+				t.Fatalf("build arguments changed:\n got: %#v\nwant: %#v", fields[3:], args)
-+			}
-+			if test.wrapper && !test.explicit {
-+				if data, err := os.ReadFile(filepath.Join(root, "wrapper-result")); err != nil || string(data) != "selected" {
-+					t.Fatalf("daemonless did not execute the selected wrapper: %q, %v", data, err)
-+				}
++			if original[0].Disk.Bus != kv.DiskBusSATA {
++				t.Fatal("source disk definition was mutated")
 +			}
 +		})
 +	}
 +}
++
++// capability_id: rainbond.vm-delivery.boot-hardware
++func TestCapturedLinuxDiskGetsNewInstanceBootstrapWithoutLogin(t *testing.T) {
++	cfg, err := buildVMRuntimeConfig(map[string]string{
++		vmOSNameKey: "Ubuntu 24.04", vmBootSourceFormatKey: "raw.gz",
++		vmDiskLayoutKey: `[{"disk_key":"disk","disk_role":"root","device_type":"disk","bus":"virtio","captured_system_disk":true}]`,
++	}, nil, nil, nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(cfg.Volumes) != 1 || cfg.Volumes[0].CloudInitNoCloud == nil {
++		t.Fatal("captured Linux disk must receive fresh instance metadata to regenerate old MAC matching")
++	}
++	if cfg.Volumes[0].Name != vmGuestSyncVolume {
++		t.Fatal("unexpected bootstrap volume")
++	}
++	if len(cfg.Disks) != 1 || cfg.Disks[0].Disk == nil || cfg.Disks[0].Disk.Bus != kv.DiskBusVirtio {
++		t.Fatal("bootstrap disk must use the imported root disk controller")
++	}
++	userData := cfg.Volumes[0].CloudInitNoCloud.UserData
++	if !strings.HasPrefix(userData, "#cloud-config\n") || strings.Contains(userData, "ssh_authorized_keys") || strings.Contains(userData, "passwd") {
++		t.Fatal("clone initialization must not inject login credentials")
++	}
++	for _, tc := range []struct{ name, os, layout string }{
++		{"Windows", "Windows Server 2022", `[{"disk_role":"root","bus":"virtio","captured_system_disk":true}]`},
++		{"unknown OS", "", `[{"disk_role":"root","bus":"virtio","captured_system_disk":true}]`},
++		{"ordinary Linux image", "Ubuntu 24.04", `[{"disk_role":"root","bus":"virtio"}]`},
++		{"data disk", "Ubuntu 24.04", `[{"disk_role":"data","bus":"virtio","captured_system_disk":true}]`},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			other, err := buildVMRuntimeConfig(map[string]string{vmOSNameKey: tc.os, vmDiskLayoutKey: tc.layout}, nil, nil, nil)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(other.Volumes) != 0 {
++				t.Fatal("clone initialization escaped the captured Linux root disk scope")
++			}
++		})
++	}
++}
++
++// capability_id: rainbond.vm-delivery.boot-hardware
++func TestCapturedBootBusRejectsUnknownController(t *testing.T) {
++	for _, layout := range []string{
++		`[{"disk_key":"disk","disk_role":"root","bus":"unsupported"}]`,
++		`[{"disk_key":"disk","disk_role":"root","captured_system_disk":true}]`,
++	} {
++		_, err := buildVMRuntimeConfig(map[string]string{vmDiskLayoutKey: layout}, nil, nil, nil)
++		if err == nil {
++			t.Fatal("missing or unknown captured disk bus must not silently fall back to SATA")
++		}
++	}
++}
++
++// capability_id: rainbond.vm-delivery.boot-hardware
++func TestCapturedBootMetadataIsScopedAndRejectsAmbiguousRoots(t *testing.T) {
++	for _, raw := range []string{
++		"[",
++		`[{"disk_role":"root","bus":"virtio","captured_system_disk":true},{"disk_role":"root","bus":"sata"}]`,
++		`[{"disk_role":"root","device_type":"cdrom","bus":"sata","captured_system_disk":true}]`,
++	} {
++		if _, err := buildVMRuntimeConfig(map[string]string{vmDiskLayoutKey: raw}, nil, nil, nil); err == nil {
++			t.Fatal("invalid or ambiguous captured root metadata must fail")
++		}
++	}
++	for _, tc := range []struct {
++		name, os, layout string
++		bus              kv.DiskBus
++	}{
++		{"Windows captured root", "Windows 11", `[{"disk_role":"root","bus":"scsi","captured_system_disk":true}]`, kv.DiskBusSCSI},
++		{"ordinary Linux root", "Ubuntu 24.04", `[{"disk_role":"root","bus":"virtio"}]`, kv.DiskBusSATA},
++		{"captured Linux data disk", "Ubuntu 24.04", `[{"disk_role":"data","bus":"virtio","captured_system_disk":true}]`, kv.DiskBusSATA},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			cfg, err :=
 ```
 
----
-
-### Incident Patch 2: `7319e8d0` (2026-12-04)
-**Commit Message**: fix: remove recycle recovery and restrict service cleanup (#2780)
-
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
-
-**File**: `api/api/api_interface.go` (modified, +0/-1)
+**File**: `worker/appm/conversion/vm_runtime.go` (modified, +69/-19)
 ```diff
-@@ -159,7 +159,6 @@ type ServiceInterface interface {
- 	SetVMFixedPodIP(w http.ResponseWriter, r *http.Request)
- 	VMLiveUpdateCapability(w http.ResponseWriter, r *http.Request)
- 	ExistingVMSnapshotCapability(w http.ResponseWriter, r *http.Request)
--	VMRecycleRecovery(w http.ResponseWriter, r *http.Request)
+@@ -74,7 +74,7 @@ type vmLoginBootstrap struct {
  }
  
- // TenantInterfaceWithV1 funcs for both v2 and v1
-```
-
-**File**: `api/api_routers/version2/v2Routers.go` (modified, +0/-1)
-```diff
-@@ -666,7 +666,6 @@ func (v2 *V2) serviceRouter() chi.Router {
- 	r.Put("/vm-network/fixed-ip", middleware.WrapEL(controller.GetManager().SetVMFixedPodIP, dbmodel.TargetTypeService, "vm-fixed-ip", dbmodel.SYNEVENTTYPE, true))
- 	r.Get("/vm-live-update-capability", controller.GetManager().VMLiveUpdateCapability)
- 	r.Get("/vm-snapshot-capability", controller.GetManager().ExistingVMSnapshotCapability)
--	r.Get("/vm-recycle-recovery", controller.GetManager().VMRecycleRecovery)
- 
- 	//设置应用语言(act)
- 	r.Post("/language", middleware.WrapEL(controller.GetManager().SetLanguage, dbmodel.TargetTypeService, "set-language", dbmodel.SYNEVENTTYPE, false))
-```
-
-**File**: `api/controller/vm_recycle.go` (removed, +0/-21)
-```diff
-@@ -1,21 +0,0 @@
--package controller
--
--import (
--	"net/http"
--
--	"github.com/goodrain/rainbond/api/handler"
--	httputil "github.com/goodrain/rainbond/util/http"
--)
--
--func (t *TenantStruct) VMRecycleRecovery(w http.ResponseWriter, r *http.Request) {
--	id, ok := snapshotServiceID(w, r)
--	if !ok {
--		return
--	}
--	result, err := handler.GetServiceManager().GetVMRecycleRecovery(r.Context(), id)
--	if err != nil {
--		restoreHTTPError(w, r, err)
--		return
--	}
--	httputil.ReturnSuccess(r, w, result)
--}
-```
-
-**File**: `api/handler/service_handler.go` (modified, +0/-1)
-```diff
-@@ -60,7 +60,6 @@ type ServiceHandler interface {
- 	VMRestoreCommand(context.Context, string, string, string, vmrestore.RestoreCommand) (vmrestore.RestoreOperationDTO, error)
- 	GetExistingVMSnapshotCapability(context.Context, string, string) (*ExistingVMSnapshotCapability, error)
- 	GetVMLiveUpdateCapability(serviceID string) VMLiveUpdateCapability
--	GetVMRecycleRecovery(context.Context, string) (*VMRecycleRecovery, error)
- 	SetVMFixedPodIP(ctx context.Context, serviceID string, enabled bool) (*VMFixedPodIPResult, error)
- 	ServiceVertical(ctx context.Context, v *model.VerticalScalingTaskBody) error
- 	ServiceHorizontal(h *model.HorizontalScalingTaskBody) error
-```
-
-**File**: `api/handler/service_vm_recycle.go` (removed, +0/-109)
-```diff
-@@ -1,109 +0,0 @@
--package handler
--
--import (
--	"context"
--
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	apierrors "k8s.io/apimachinery/pkg/api/errors"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	kv "kubevirt.io/api/core/v1"
--)
--
--// VMRecycleRecovery is a read-only proof that recovery can retain original disks.
--type VMRecycleRecovery struct {
--	ServiceID        string          `json:"service_id"`
--	VMUID            string          `json:"vm_uid"`
--	VMName           string          `json:"vm_name"`
--	K8sComponentName string          `json:"k8s_component_name"`
--	StorageReady     bool            `json:"storage_ready"`
--	Disks            []VMRecycleDisk `json:"disks"`
--}
--
--type VMRecycleDisk struct {
--	DiskKey string `json:"disk_key"`
--	PVCUID  string `json:"pvc_uid"`
--}
--
--func (s *ServiceAction) GetVMRecycleRecovery(ctx context.Context, serviceID string) (*VMRecycleRecovery, error) {
--	scope, err := s.snapshotScope(ctx, serviceID)
--	if err != nil {
--		return nil, err
--	}
--	service, err := s.getDBManager().TenantServiceDao().GetServiceByID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	consumer, err := s.vmVolumes(service)
--	if err != nil {
--		return nil, err
--	}
--	current, err := consumer.store.Read(scope, "")
--	if err != nil {
--		return nil, err
--	}
--	if current.State.Fence != nil || current.State.Admission != nil {
--		return nil, vmrestore.ErrBusy
--	}
--	vm, err := s.getVirtualMachineByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	if vm == nil || vm.UID == "" || vm.Namespace != scope.Namespace || vm.Spec.Template == nil || vm.Labels["service_id"] != serviceID {
--		return nil, vmrestore.ErrConflict
--	}
--	if vm.Spec.Running == nil && vm.Spec.RunStrategy == nil || vm.Spec.Running != nil && *vm.Spec.Running ||
--		vm.Spec.RunStrategy != nil && *vm.Spec.RunStrategy != kv.RunStrategyHalted {
--		return nil, vmrestore.ErrBusy
--	}
--	client := vmHotplugDynamicClient()
--	if client == nil {
--		return nil, vmrestore.ErrReferenceUnavailable
--	}
--	if _, err := client.Resource(vmDiskVMIGVR).Namespace(scope.Namespace).Get(ctx, vm.Name, metav1.GetOptions{}); !apierrors.IsNotFound(err) {
--		if err != nil {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		return nil, vmrestore.ErrBusy
--	}
--	volumes, err := s.getDBManager().TenantServiceVolumeDao().GetTenantServiceVolumesByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	result := &VMRecycleRecovery{ServiceID: serviceID, VMUID: string(vm.UID), VMName: vm.Name, K8sComponentName: service.K8sComponentName, Disks: []VMRecycleDisk{}}
--	roots := 0
--	for _, volume := range volumes {
--		if volume.VolumeType == dbmodel.ConfigFileVolumeType.String() || volume.IsReadOnly {
--			continue
--		}
--		resolved, err := consumer.resolver.ResolveVolume(ctx, scope, volume.ID)
--		if err != nil {
--			return nil, err
--		}
--		if !resolved.Attached {
--			continue
--		}
--		if resolved.Provisioning != "bound" || resolved.ActivePVC == nil || resolved.ActivePVC.UID == "" {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		matched := false
--		for _, device := range vm.Spec.Template.Spec.Volumes {
--			if device.PersistentVolumeClaim != nil && device.PersistentVolumeClaim.ClaimName == resolved.ActivePVC.Name ||
--				device.DataVolume != nil && resolved.ActiveDV != nil && device.DataVolume.Name == resolved.ActiveDV.Name {
--				matched = true
--			}
--		}
--		if !matched {
--			return nil, vmrestore.ErrConflict
--		}
--		if resolved.Role == "root" {
--			roots++
--		}
--		result.Disks = append(result.Disks, VMRecycleDisk{DiskKey: resolved.DiskKey, PVCUID: resolved.ActivePVC.UID})
--	}
--	if roots != 1 {
--		return nil, vmrestore.ErrConflict
--	}
--	result.StorageReady = true
--	return result, nil
--}
-```
-
-**File**: `api/handler/service_vm_recycle_test.go` (removed, +0/-82)
-```diff
-@@ -1,82 +0,0 @@
--package handler
--
--import (
--	"context"
--	"testing"
--
--	ctxutil "github.com/goodrain/rainbond/api/util/ctx"
--	dbdao "github.com/goodrain/rainbond/db/dao"
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	mysqldao "github.com/goodrain/rainbond/db/mysql/dao"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	corev1 "k8s.io/api/core/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
--	kv "kubevirt.io/api/core/v1"
--)
--
--type recycleRecoveryDB struct{ bindingConsumerDB }
--
--func (m recycleRecoveryDB) TenantDao() dbdao.TenantDao {
--	return &mysqldao.TenantDaoImpl{DB: m.database}
--}
--func (m recycleRecoveryDB) TenantServiceVolumeDao() dbdao.TenantServiceVolumeDao {
--	return &mysqldao.TenantServiceVolumeDaoImpl{DB: m.database}
--}
--
--// capability_id: rainbond.vm-recycle.original-disk-preflight
--func TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks(t *testing.T) {
--	for _, mode := range []string{"ready", "missing-disk", "wrong-tenant", "running", "wrong-runtime-disk", "unconfirmed-power"} {
--		t.Run(mode, func(t *testing.T) {
--			f := newBindingConsumerFixture(t)
--			f.action.dbmanager = recycleRecoveryDB{bindingConsumerDB{database: f.database}}
--			if err := f.database.Model(&dbmodel.TenantServiceVolume{}).Where("ID = ?", 42).UpdateColumn("volume_name", "disk").Error; err != nil {
--				t.Fatal(err)
--			}
--			current, _ := f.store.Read(f.scope, "")
--			if _, err := f.store.Mutate(f.scope, vmrestore.Expectation{ControlRevision: current.State.ControlRevision, BindingGeneration: current.State.BindingGeneration}, func(c vmrestore.Current) (vmrestore.Mutation, error) {
--				binding := c.State.Bindings["42"]
--				binding.DiskKey, binding.Role = "disk", "root"
--				c.State.Bindings["42"] = binding
--				c.State.BindingGeneration++
--				return vmrestore.Mutation{State: c.State}, nil
--			}); err != nil {
--				t.Fatal(err)
--			}
--			strategy := kv.RunStrategyHalted
--			claim := "active-a"
--			if mode == "wrong-runtime-disk" {
--				claim = "manual42"
--			}
--			vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "original-vm", Namespace: f.scope.Namespace, UID: "original-vm-uid", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{RunStrategy: &strategy, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Volumes: []kv.Volume{{Name: "manual42", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: claim}}}}}}}}}
--			if mode == "unconfirmed-power" {
--				vm.Spec.RunStrategy = nil
--			}
--			f.action.getVirtualMachineByServiceIDHook = func(string) (*kv.VirtualMachine, error) { return vm, nil }
--			if mode == "missing-disk" {
--				if err := f.core.CoreV1().PersistentVolumeClaims(f.scope.Namespace).Delete(context.Background(), "active-a", metav1.DeleteOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			if mode == "running" {
--				vmi := &unstructured.Unstructured{Object: map[string]interface{}{"apiVersion": "kubevirt.io/v1", "kind": "VirtualMachineInstance", "metadata": map[string]interface{}{"name": vm.Name, "namespace": vm.Namespace, "uid": "running-vmi"}}}
--				if _, err := f.dynamic.Resource(vmDiskVMIGVR).Namespace(vm.Namespace).Create(context.Background(), vmi, metav1.CreateOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			tenant := f.scope.TenantID
--			if mode == "wrong-tenant" {
--				tenant = "foreign-tenant"
--			}
--			ctx := context.WithValue(context.Background(), ctxutil.ContextKey("tenant_id"), tenant)
--			result, err := f.action.GetVMRecycleRecovery(ctx, f.scope.ServiceID)
--			if mode == "ready" {
--				if err != nil || result.VMUID != "original-vm-uid" || !result.StorageReady || len(result.Disks) != 1 || result.Disks[0].PVCUID != "a-uid" {
--					t.Fatal("original disk identity was not preserved", result, err)
--				}
--			} else if err == nil {
--				t.Fatal("unverified VM could be recovered", mode, result)
--			}
--		})
--	}
--}
-```
-
-**File**: `test-manifest.json` (modified, +19/-19)
-```diff
-@@ -13950,25 +13950,6 @@
-       "test_type": "regression",
-       "status": "active"
-     },
--    {
--      "id": "rainbond.vm-recycle.original-disk-preflight",
--      "title": "Original VM recycle recovery preflight",
--      "title_zh": "\u56de\u6536\u6062\u590d\u6838\u9a8c\u539f\u865a\u62df\u673a\u4e0e\u78c1\u76d8",
--      "interface_type": "handler_method",
--      "interface": "ServiceAction.GetVMRecycleRecovery",
--      "code_paths": [
--        "api/handler/service_vm_recycle.go",
--        "api/controller/vm_recycle.go"
--      ],
--      "tests": [
--        {
--          "path": "api/handler/service_vm_recycle_test.go",
--          "selector": "TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks"
--        }
--      ],
--      "test_type": "integration",
--      "status": "active"
--    },
-     {
-       "id": "rainbond.vm-restore.accepted-ack-readback",
-       "title": "Read back accepted restore and rollback ACK documents after uncertain responses",
-@@ -18306,6 +18287,25 @@
-       "test_type": "regression",
-       "status": "active"
-     },
-+    {
-+      "id": "rainbond.worker.service-gc-target-only",
-+      "title": "Service garbage collection preserves unrelated shells and resources",
-+      "title_zh": "\u7ec4\u4ef6\u6e05\u7406\u4ec5\u5220\u9664\u81ea\u8eab\u8d44\u6e90\u4e14\u4fdd\u7559\u65e0\u5173Shell",
-+      "interface_type": "workflow",
-+      "interface": "Manager.ExecServiceGCTask",
-+      "code_paths": [
-+        "worker/handle/manager.go",
-+        "worker/gc/gc.go"
-+      ],
-+      "tests": [
-+        {
-+          "path": "worker/handle/service_gc_test.go",
-+          "selector": "TestServiceGCDeletesTargetResourcesWithoutTouchingForeignShells"
-+        }
-+      ],
-+      "test_type": "regression",
-+      "status": "active"
-+    },
-     {
-       "id": "rainbond.worker.status.daemonset",
-       "title": "DaemonSet runtime status",
-```
-
-**File**: `test-manifest.md` (modified, +11/-11)
-```diff
-@@ -699,7 +699,6 @@
- | rainbond.vm-probe-change-syncs-spec | VM probe changes sync VirtualMachine spec | active | regression | api/handler.ServiceAction.ServiceProbe | api/handler/service_vm_resource_sync_test.go::TestServiceProbeSyncsVirtualMachineSpecWhenVMProbeChanges |
- | rainbond.vm-publish.http-artifact-image-build | 将导出的虚拟机磁盘构建为 HTTP 制品镜像 | active | regression | builder/exector.BuildFromVM | api/handler/share/service_share_test.go::TestServiceShareVMImageSourceSkipsDeliveredPathReferenceValidation<br>builder/exector/build_from_vm_test.go::TestRenderVMDockerfileUsesHTTPArtifactForGzipRawExport<br>builder/exector/build_from_vm_test.go::TestDownloadFileUsesVMExportTokenHeader<br>builder/exector/build_from_vm_test.go::TestDownloadFileOverwritesExistingPartialFile<br>builder/exector/build_from_vm_test.go::TestVMRemoteImageSourceDirUsesEventID<br>builder/exector/build_from_vm_test.go::TestMyDownloaderLogsUnknownSizeProgress<br>builder/exector/share_image_test.go::TestNewImageShareItemCapturesVMImageSource<br>builder/sources/image_test.go::TestBuildKitImageOutputUsesUncompressedLayersForVMBuild<br>builder/sourceutil/remote_http_client_test.go::TestNewRemotePackageHTTPClientSkipsTLSVerifyForVMExportService |
- | rainbond.vm-publish.stage-timing-logs | Trace VM publish stage timing logs | active | regression | builder/exector.VMBuildItem.RunVMBuild | builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsSuccess<br>builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsError<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsFields<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsError |
--| rainbond.vm-recycle.original-disk-preflight | 回收恢复核验原虚拟机与磁盘 | active | integration | ServiceAction.GetVMRecycleRecovery | api/handler/service_vm_recycle_test.go::TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks |
- | rainbond.vm-restore.accepted-ack-readback | 不确定响应后读回已接受的恢复与回滚 ACK 文档 | active | regression | RestoreEngine.Status and VMRestoreController GET/POST | api/controller/vm_restore_ack_readback_test.go |
- | rainbond.vm-restore.atomic-config-bindings | Atomically commit all disks and selected Region configuration | active | regression | Store.CommitRestoreDB | pkg/vmrestore/restore_commit_test.go |
- | rainbond.vm-restore.atomic-state-store | VM restore atomic state and idempotent receipts | active | regression | pkg/vmrestore.Store.Mutate | pkg/vmrestore/store_test.go::TestStoreCASReplayAndRequestIdentity<br>pkg/vmrestore/store_test.go::TestStoreRejectsDuplicateAndCrossTenantRows<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnpairedFenceBeforeCommit<br>pkg/vmrestore/store_test.go::TestStoreRejectsOrdinaryMutationOfAnotherOperationsFence<br>pkg/vmrestore/store_test.go::TestStoreFenceOwnerCanFinishAndOldStepsReplayDuringNextOperation<br>pkg/vmrestore/store_test.go::TestStoreDuplicateRowsWithValidCommittedBaseline<br>pkg/vmrestore/store_test.go::TestMutateTxRollsBackStateAndReceiptTogether<br>pkg/vmrestore/store_test.go::TestMissingServiceNeverRecreatesLedger<br>pkg/vmrestore/store_test.go::TestStoreRejectsManufacturedFutureStep<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnappliedPersistedStepReplay<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedState<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingCurrentWithRemainingReceipt<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingReceiptForActiveFence<br>pkg/vmrestore/store_test.go::TestStorePersistedStateRequiresStructuralFields<br>pkg/vmrestore/store_test.go::TestStoreNeverRestoredIgnoresUnrelatedAndLiteralLookalikeRows<br>pkg/vmrestore/store_test.go::TestStoreValidatesActiveFenceReceiptOnUnqualifiedReads<br>pkg/vmrestore/store_test.go::TestStoreRejectsImpossiblePersistedStepResults<br>pkg/vmrestore/store_test.go::TestStoreReplaysSuccessfulEarlierStepAfterLaterProgress<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedReceipt<br>pkg/vmrestore/store_mysql_test.go::TestMySQLUsesCurrentLockingReadsBeforeMutation |
-@@ -876,6 +875,7 @@
- | rainbond.worker.patch.daemonset-upgrade | DaemonSet 升级补丁生成 | active | regression | worker.appm.types.v1.AppService.SetUpgradePatch | worker/appm/types/v1/patch_test.go::TestSetUpgradePatchCreatesDaemonSetPatch |
- | rainbond.worker.patch.deployment-upgrade-strategy | Deployment upgrade patches apply strategy transitions safely | active | regression | v1.getDeploymentModifiedConfiguration | worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchAppliesStrategyTransitions<br>worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchKeepsRollingDefaults |
- | rainbond.worker.pod-status.describe | 根据条件容器状态与事件归类 Pod 状态 | active | regression | worker/util.DescribePodStatus | worker/util/pod_test.go::TestDescribePodStatus |
-+| rainbond.worker.service-gc-target-only | 组件清理仅删除自身资源且保留无关Shell | active | regression | Manager.ExecServiceGCTask | worker/handle/service_gc_test.go::TestServiceGCDeletes
-```
-
----
-
-### Incident Patch 3: `ccce80ee` (2026-12-03)
-**Commit Message**: fix: remove recycle recovery and restrict service cleanup
-
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
-
-**File**: `api/api/api_interface.go` (modified, +0/-1)
-```diff
-@@ -159,7 +159,6 @@ type ServiceInterface interface {
- 	SetVMFixedPodIP(w http.ResponseWriter, r *http.Request)
- 	VMLiveUpdateCapability(w http.ResponseWriter, r *http.Request)
- 	ExistingVMSnapshotCapability(w http.ResponseWriter, r *http.Request)
--	VMRecycleRecovery(w http.ResponseWriter, r *http.Request)
+ type vmRuntimeConfig struct {
+-	// RootDiskBus stays SATA unless login bootstrap was validated for a Linux disk image.
++	// RootDiskBus preserves captured hardware; ordinary images retain their existing defaults.
+ 	RootDiskBus kubevirtv1.DiskBus
+ 	Networks    []kubevirtv1.Network
+ 	Interfaces  []kubevirtv1.Interface
+@@ -86,14 +86,16 @@ type vmRuntimeConfig struct {
  }
  
- // TenantInterfaceWithV1 funcs for both v2 and v1
-```
-
-**File**: `api/api_routers/version2/v2Routers.go` (modified, +0/-1)
-```diff
-@@ -666,7 +666,6 @@ func (v2 *V2) serviceRouter() chi.Router {
- 	r.Put("/vm-network/fixed-ip", middleware.WrapEL(controller.GetManager().SetVMFixedPodIP, dbmodel.TargetTypeService, "vm-fixed-ip", dbmodel.SYNEVENTTYPE, true))
- 	r.Get("/vm-live-update-capability", controller.GetManager().VMLiveUpdateCapability)
- 	r.Get("/vm-snapshot-capability", controller.GetManager().ExistingVMSnapshotCapability)
--	r.Get("/vm-recycle-recovery", controller.GetManager().VMRecycleRecovery)
+ type vmDiskLayoutItem struct {
+-	DiskKey    string `json:"disk_key"`
+-	DiskName   string `json:"disk_name"`
+-	DiskRole   string `json:"disk_role"`
+-	DeviceType string `json:"device_type"`
+-	SourceKind string `json:"source_kind"`
+-	Image      string `json:"image"`
+-	OrderIndex int    `json:"order_index"`
+-	Boot       bool   `json:"boot"`
++	DiskKey            string             `json:"disk_key"`
++	DiskName           string             `json:"disk_name"`
++	DiskRole           string             `json:"disk_role"`
++	DeviceType         string             `json:"device_type"`
++	SourceKind         string             `json:"source_kind"`
++	Image              string             `json:"image"`
++	OrderIndex         int                `json:"order_index"`
++	Boot               bool               `json:"boot"`
++	Bus                kubevirtv1.DiskBus `json:"bus,omitempty"`
++	CapturedSystemDisk bool               `json:"captured_system_disk,omitempty"`
+ }
  
- 	//设置应用语言(act)
- 	r.Post("/language", middleware.WrapEL(controller.GetManager().SetLanguage, dbmodel.TargetTypeService, "set-language", dbmodel.SYNEVENTTYPE, false))
-```
-
-**File**: `api/controller/vm_recycle.go` (removed, +0/-21)
-```diff
-@@ -1,21 +0,0 @@
--package controller
--
--import (
--	"net/http"
--
--	"github.com/goodrain/rainbond/api/handler"
--	httputil "github.com/goodrain/rainbond/util/http"
--)
--
--func (t *TenantStruct) VMRecycleRecovery(w http.ResponseWriter, r *http.Request) {
--	id, ok := snapshotServiceID(w, r)
--	if !ok {
--		return
--	}
--	result, err := handler.GetServiceManager().GetVMRecycleRecovery(r.Context(), id)
--	if err != nil {
--		restoreHTTPError(w, r, err)
--		return
--	}
--	httputil.ReturnSuccess(r, w, result)
--}
-```
-
-**File**: `api/handler/service_handler.go` (modified, +0/-1)
-```diff
-@@ -60,7 +60,6 @@ type ServiceHandler interface {
- 	VMRestoreCommand(context.Context, string, string, string, vmrestore.RestoreCommand) (vmrestore.RestoreOperationDTO, error)
- 	GetExistingVMSnapshotCapability(context.Context, string, string) (*ExistingVMSnapshotCapability, error)
- 	GetVMLiveUpdateCapability(serviceID string) VMLiveUpdateCapability
--	GetVMRecycleRecovery(context.Context, string) (*VMRecycleRecovery, error)
- 	SetVMFixedPodIP(ctx context.Context, serviceID string, enabled bool) (*VMFixedPodIPResult, error)
- 	ServiceVertical(ctx context.Context, v *model.VerticalScalingTaskBody) error
- 	ServiceHorizontal(h *model.HorizontalScalingTaskBody) error
-```
-
-**File**: `api/handler/service_vm_recycle.go` (removed, +0/-109)
-```diff
-@@ -1,109 +0,0 @@
--package handler
--
--import (
--	"context"
--
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	apierrors "k8s.io/apimachinery/pkg/api/errors"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	kv "kubevirt.io/api/core/v1"
--)
--
--// VMRecycleRecovery is a read-only proof that recovery can retain original disks.
--type VMRecycleRecovery struct {
--	ServiceID        string          `json:"service_id"`
--	VMUID            string          `json:"vm_uid"`
--	VMName           string          `json:"vm_name"`
--	K8sComponentName string          `json:"k8s_component_name"`
--	StorageReady     bool            `json:"storage_ready"`
--	Disks            []VMRecycleDisk `json:"disks"`
--}
--
--type VMRecycleDisk struct {
--	DiskKey string `json:"disk_key"`
--	PVCUID  string `json:"pvc_uid"`
--}
--
--func (s *ServiceAction) GetVMRecycleRecovery(ctx context.Context, serviceID string) (*VMRecycleRecovery, error) {
--	scope, err := s.snapshotScope(ctx, serviceID)
--	if err != nil {
--		return nil, err
--	}
--	service, err := s.getDBManager().TenantServiceDao().GetServiceByID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	consumer, err := s.vmVolumes(service)
--	if err != nil {
--		return nil, err
--	}
--	current, err := consumer.store.Read(scope, "")
--	if err != nil {
--		return nil, err
--	}
--	if current.State.Fence != nil || current.State.Admission != nil {
--		return nil, vmrestore.ErrBusy
--	}
--	vm, err := s.getVirtualMachineByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	if vm == nil || vm.UID == "" || vm.Namespace != scope.Namespace || vm.Spec.Template == nil || vm.Labels["service_id"] != serviceID {
--		return nil, vmrestore.ErrConflict
--	}
--	if vm.Spec.Running == nil && vm.Spec.RunStrategy == nil || vm.Spec.Running != nil && *vm.Spec.Running ||
--		vm.Spec.RunStrategy != nil && *vm.Spec.RunStrategy != kv.RunStrategyHalted {
--		return nil, vmrestore.ErrBusy
--	}
--	client := vmHotplugDynamicClient()
--	if client == nil {
--		return nil, vmrestore.ErrReferenceUnavailable
--	}
--	if _, err := client.Resource(vmDiskVMIGVR).Namespace(scope.Namespace).Get(ctx, vm.Name, metav1.GetOptions{}); !apierrors.IsNotFound(err) {
--		if err != nil {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		return nil, vmrestore.ErrBusy
--	}
--	volumes, err := s.getDBManager().TenantServiceVolumeDao().GetTenantServiceVolumesByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	result := &VMRecycleRecovery{ServiceID: serviceID, VMUID: string(vm.UID), VMName: vm.Name, K8sComponentName: service.K8sComponentName, Disks: []VMRecycleDisk{}}
--	roots := 0
--	for _, volume := range volumes {
--		if volume.VolumeType == dbmodel.ConfigFileVolumeType.String() || volume.IsReadOnly {
--			continue
--		}
--		resolved, err := consumer.resolver.ResolveVolume(ctx, scope, volume.ID)
--		if err != nil {
--			return nil, err
--		}
--		if !resolved.Attached {
--			continue
--		}
--		if resolved.Provisioning != "bound" || resolved.ActivePVC == nil || resolved.ActivePVC.UID == "" {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		matched := false
--		for _, device := range vm.Spec.Template.Spec.Volumes {
--			if device.PersistentVolumeClaim != nil && device.PersistentVolumeClaim.ClaimName == resolved.ActivePVC.Name ||
--				device.DataVolume != nil && resolved.ActiveDV != nil && device.DataVolume.Name == resolved.ActiveDV.Name {
--				matched = true
--			}
--		}
--		if !matched {
--			return nil, vmrestore.ErrConflict
--		}
--		if resolved.Role == "root" {
--			roots++
--		}
--		result.Disks = append(result.Disks, VMRecycleDisk{DiskKey: resolved.DiskKey, PVCUID: resolved.ActivePVC.UID})
--	}
--	if roots != 1 {
--		return nil, vmrestore.ErrConflict
--	}
--	result.StorageReady = true
--	return result, nil
--}
-```
-
-**File**: `api/handler/service_vm_recycle_test.go` (removed, +0/-82)
-```diff
-@@ -1,82 +0,0 @@
--package handler
--
--import (
--	"context"
--	"testing"
--
--	ctxutil "github.com/goodrain/rainbond/api/util/ctx"
--	dbdao "github.com/goodrain/rainbond/db/dao"
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	mysqldao "github.com/goodrain/rainbond/db/mysql/dao"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	corev1 "k8s.io/api/core/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
--	kv "kubevirt.io/api/core/v1"
--)
--
--type recycleRecoveryDB struct{ bindingConsumerDB }
--
--func (m recycleRecoveryDB) TenantDao() dbdao.TenantDao {
--	return &mysqldao.TenantDaoImpl{DB: m.database}
--}
--func (m recycleRecoveryDB) TenantServiceVolumeDao() dbdao.TenantServiceVolumeDao {
--	return &mysqldao.TenantServiceVolumeDaoImpl{DB: m.database}
--}
--
--// capability_id: rainbond.vm-recycle.original-disk-preflight
--func TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks(t *testing.T) {
--	for _, mode := range []string{"ready", "missing-disk", "wrong-tenant", "running", "wrong-runtime-disk", "unconfirmed-power"} {
--		t.Run(mode, func(t *testing.T) {
--			f := newBindingConsumerFixture(t)
--			f.action.dbmanager = recycleRecoveryDB{bindingConsumerDB{database: f.database}}
--			if err := f.database.Model(&dbmodel.TenantServiceVolume{}).Where("ID = ?", 42).UpdateColumn("volume_name", "disk").Error; err != nil {
--				t.Fatal(err)
--			}
--			current, _ := f.store.Read(f.scope, "")
--			if _, err := f.store.Mutate(f.scope, vmrestore.Expectation{ControlRevision: current.State.ControlRevision, BindingGeneration: current.State.BindingGeneration}, func(c vmrestore.Current) (vmrestore.Mutation, error) {
--				binding := c.State.Bindings["42"]
--				binding.DiskKey, binding.Role = "disk", "root"
--				c.State.Bindings["42"] = binding
--				c.State.BindingGeneration++
--				return vmrestore.Mutation{State: c.State}, nil
--			}); err != nil {
--				t.Fatal(err)
--			}
--			strategy := kv.RunStrategyHalted
--			claim := "active-a"
--			if mode == "wrong-runtime-disk" {
--				claim = "manual42"
--			}
--			vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "original-vm", Namespace: f.scope.Namespace, UID: "original-vm-uid", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{RunStrategy: &strategy, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Volumes: []kv.Volume{{Name: "manual42", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: claim}}}}}}}}}
--			if mode == "unconfirmed-power" {
--				vm.Spec.RunStrategy = nil
--			}
--			f.action.getVirtualMachineByServiceIDHook = func(string) (*kv.VirtualMachine, error) { return vm, nil }
--			if mode == "missing-disk" {
--				if err := f.core.CoreV1().PersistentVolumeClaims(f.scope.Namespace).Delete(context.Background(), "active-a", metav1.DeleteOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			if mode == "running" {
--				vmi := &unstructured.Unstructured{Object: map[string]interface{}{"apiVersion": "kubevirt.io/v1", "kind": "VirtualMachineInstance", "metadata": map[string]interface{}{"name": vm.Name, "namespace": vm.Namespace, "uid": "running-vmi"}}}
--				if _, err := f.dynamic.Resource(vmDiskVMIGVR).Namespace(vm.Namespace).Create(context.Background(), vmi, metav1.CreateOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			tenant := f.scope.TenantID
--			if mode == "wrong-tenant" {
--				tenant = "foreign-tenant"
--			}
--			ctx := context.WithValue(context.Background(), ctxutil.ContextKey("tenant_id"), tenant)
--			result, err := f.action.GetVMRecycleRecovery(ctx, f.scope.ServiceID)
--			if mode == "ready" {
--				if err != nil || result.VMUID != "original-vm-uid" || !result.StorageReady || len(result.Disks) != 1 || result.Disks[0].PVCUID != "a-uid" {
--					t.Fatal("original disk identity was not preserved", result, err)
--				}
--			} else if err == nil {
--				t.Fatal("unverified VM could be recovered", mode, result)
--			}
--		})
--	}
--}
-```
-
-**File**: `test-manifest.json` (modified, +19/-19)
-```diff
-@@ -13950,25 +13950,6 @@
-       "test_type": "regression",
-       "status": "active"
-     },
--    {
--      "id": "rainbond.vm-recycle.original-disk-preflight",
--      "title": "Original VM recycle recovery preflight",
--      "title_zh": "\u56de\u6536\u6062\u590d\u6838\u9a8c\u539f\u865a\u62df\u673a\u4e0e\u78c1\u76d8",
--      "interface_type": "handler_method",
--      "interface": "ServiceAction.GetVMRecycleRecovery",
--      "code_paths": [
--        "api/handler/service_vm_recycle.go",
--        "api/controller/vm_recycle.go"
--      ],
--      "tests": [
--        {
--          "path": "api/handler/service_vm_recycle_test.go",
--          "selector": "TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks"
--        }
--      ],
--      "test_type": "integration",
--      "status": "active"
--    },
-     {
-       "id": "rainbond.vm-restore.accepted-ack-readback",
-       "title": "Read back accepted restore and rollback ACK documents after uncertain responses",
-@@ -18306,6 +18287,25 @@
-       "test_type": "regression",
-       "status": "active"
-     },
-+    {
-+      "id": "rainbond.worker.service-gc-target-only",
-+      "title": "Service garbage collection preserves unrelated shells and resources",
-+      "title_zh": "\u7ec4\u4ef6\u6e05\u7406\u4ec5\u5220\u9664\u81ea\u8eab\u8d44\u6e90\u4e14\u4fdd\u7559\u65e0\u5173Shell",
-+      "interface_type": "workflow",
-+      "interface": "Manager.ExecServiceGCTask",
-+      "code_paths": [
-+        "worker/handle/manager.go",
-+        "worker/gc/gc.go"
-+      ],
-+      "tests": [
-+        {
-+          "path": "worker/handle/service_gc_test.go",
-+          "selector": "TestServiceGCDeletesTargetResourcesWithoutTouchingForeignShells"
-+        }
-+      ],
-+      "test_type": "regression",
-+      "status": "active"
-+    },
-     {
-       "id": "rainbond.worker.status.daemonset",
-       "title": "DaemonSet runtime status",
-```
-
-**File**: `test-manifest.md` (modified, +11/-11)
-```diff
-@@ -699,7 +699,6 @@
- | rainbond.vm-probe-change-syncs-spec | VM probe changes sync VirtualMachine spec | active | regression | api/handler.ServiceAction.ServiceProbe | api/handler/service_vm_resource_sync_test.go::TestServiceProbeSyncsVirtualMachineSpecWhenVMProbeChanges |
- | rainbond.vm-publish.http-artifact-image-build | 将导出的虚拟机磁盘构建为 HTTP 制品镜像 | active | regression | builder/exector.BuildFromVM | api/handler/share/service_share_test.go::TestServiceShareVMImageSourceSkipsDeliveredPathReferenceValidation<br>builder/exector/build_from_vm_test.go::TestRenderVMDockerfileUsesHTTPArtifactForGzipRawExport<br>builder/exector/build_from_vm_test.go::TestDownloadFileUsesVMExportTokenHeader<br>builder/exector/build_from_vm_test.go::TestDownloadFileOverwritesExistingPartialFile<br>builder/exector/build_from_vm_test.go::TestVMRemoteImageSourceDirUsesEventID<br>builder/exector/build_from_vm_test.go::TestMyDownloaderLogsUnknownSizeProgress<br>builder/exector/share_image_test.go::TestNewImageShareItemCapturesVMImageSource<br>builder/sources/image_test.go::TestBuildKitImageOutputUsesUncompressedLayersForVMBuild<br>builder/sourceutil/remote_http_client_test.go::TestNewRemotePackageHTTPClientSkipsTLSVerifyForVMExportService |
- | rainbond.vm-publish.stage-timing-logs | Trace VM publish stage timing logs | active | regression | builder/exector.VMBuildItem.RunVMBuild | builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsSuccess<br>builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsError<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsFields<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsError |
--| rainbond.vm-recycle.original-disk-preflight | 回收恢复核验原虚拟机与磁盘 | active | integration | ServiceAction.GetVMRecycleRecovery | api/handler/service_vm_recycle_test.go::TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks |
- | rainbond.vm-restore.accepted-ack-readback | 不确定响应后读回已接受的恢复与回滚 ACK 文档 | active | regression | RestoreEngine.Status and VMRestoreController GET/POST | api/controller/vm_restore_ack_readback_test.go |
- | rainbond.vm-restore.atomic-config-bindings | Atomically commit all disks and selected Region configuration | active | regression | Store.CommitRestoreDB | pkg/vmrestore/restore_commit_test.go |
- | rainbond.vm-restore.atomic-state-store | VM restore atomic state and idempotent receipts | active | regression | pkg/vmrestore.Store.Mutate | pkg/vmrestore/store_test.go::TestStoreCASReplayAndRequestIdentity<br>pkg/vmrestore/store_test.go::TestStoreRejectsDuplicateAndCrossTenantRows<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnpairedFenceBeforeCommit<br>pkg/vmrestore/store_test.go::TestStoreRejectsOrdinaryMutationOfAnotherOperationsFence<br>pkg/vmrestore/store_test.go::TestStoreFenceOwnerCanFinishAndOldStepsReplayDuringNextOperation<br>pkg/vmrestore/store_test.go::TestStoreDuplicateRowsWithValidCommittedBaseline<br>pkg/vmrestore/store_test.go::TestMutateTxRollsBackStateAndReceiptTogether<br>pkg/vmrestore/store_test.go::TestMissingServiceNeverRecreatesLedger<br>pkg/vmrestore/store_test.go::TestStoreRejectsManufacturedFutureStep<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnappliedPersistedStepReplay<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedState<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingCurrentWithRemainingReceipt<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingReceiptForActiveFence<br>pkg/vmrestore/store_test.go::TestStorePersistedStateRequiresStructuralFields<br>pkg/vmrestore/store_test.go::TestStoreNeverRestoredIgnoresUnrelatedAndLiteralLookalikeRows<br>pkg/vmrestore/store_test.go::TestStoreValidatesActiveFenceReceiptOnUnqualifiedReads<br>pkg/vmrestore/store_test.go::TestStoreRejectsImpossiblePersistedStepResults<br>pkg/vmrestore/store_test.go::TestStoreReplaysSuccessfulEarlierStepAfterLaterProgress<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedReceipt<br>pkg/vmrestore/store_mysql_test.go::TestMySQLUsesCurrentLockingReadsBeforeMutation |
-@@ -876,6 +875,7 @@
- | rainbond.worker.patch.daemonset-upgrade | DaemonSet 升级补丁生成 | active | regression | worker.appm.types.v1.AppService.SetUpgradePatch | worker/appm/types/v1/patch_test.go::TestSetUpgradePatchCreatesDaemonSetPatch |
- | rainbond.worker.patch.deployment-upgrade-strategy | Deployment upgrade patches apply strategy transitions safely | active | regression | v1.getDeploymentModifiedConfiguration | worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchAppliesStrategyTransitions<br>worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchKeepsRollingDefaults |
- | rainbond.worker.pod-status.describe | 根据条件容器状态与事件归类 Pod 状态 | active | regression | worker/util.DescribePodStatus | worker/util/pod_test.go::TestDescribePodStatus |
-+| rainbond.worker.service-gc-target-only | 组件清理仅删除自身资源且保留无关Shell | active | regression | Manager.ExecServiceGCTask | worker/handle/service_gc_test.go::TestServiceGCDeletes
+ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar, envVarSecrets []*corev1.Secret,
+@@ -105,6 +107,11 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
+ 	if login.Mode != vmLoginModeNone && (!looksLikeLinuxGuestHint(extensionSet[vmOSNameKey]) || vmBootSourceUsesCDRom(extensionSet)) {
+ 		return vmRuntimeConfig{}, errors.New("VM login bootstrap requires a Linux disk image")
+ 	}
++	capturedBus, captured, err := capturedVMRootDiskBus(extensionSet)
++	if err != nil {
++		return vmRuntimeConfig{}, err
++	}
++	initializeCaptured := captured && looksLikeLinuxGuestHint(extensionSet[vmOSNameKey]) && !vmBootSourceUsesCDRom(extensionSet)
+ 	interfaceModel := resolveVMInterfaceModel()
+ 	cfg := vmRuntimeConfig{
+ 		RootDiskBus: kubevirtv1.DiskBusSATA,
+@@ -135,6 +142,9 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
+ 	if login.Mode != vmLoginModeNone {
+ 		cfg.RootDiskBus = kubevirtv1.DiskBusVirtio
+ 	}
++	if captured {
++		cfg.RootDiskBus = capturedBus
++	}
+ 	if envConfigMap := buildVMEnvConfigMap(extensionSet, envs, envVarSecrets); envConfigMap != nil {
+ 		cfg.ConfigMaps = append(cfg.ConfigMaps, envConfigMap)
+ 		cfg.Volumes = append(cfg.Volumes, kubevirtv1.Volume{
+@@ -155,7 +165,7 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
+ 			},
+ 		})
+ 	}
+-	syncVolume, err := buildVMGuestSyncVolume(extensionSet, guestFiles, login)
++	syncVolume, err := buildVMGuestSyncVolume(extensionSet, guestFiles, login, initializeCaptured)
+ 	if err != nil {
+ 		return vmRuntimeConfig{}, err
+ 	}
+@@ -166,7 +176,7 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
+ 				Bus: kubevirtv1.DiskBusSATA,
+ 			},
+ 		}
+-		if login.Mode != vmLoginModeNone {
++		if login.Mode != vmLoginModeNone || initializeCaptured {
+ 			syncDiskDevice = kubevirtv1.DiskDevice{
+ 				Disk: &kubevirtv1.DiskTarget{Bus: cfg.RootDiskBus},
+ 			}
+@@ -179,9 +189,44 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
+ 	return cfg, nil
+ }
+ 
++func capturedVMRootDiskBus(extensionSet map[string]string) (kubevirtv1.DiskBus, bool, error) {
++	layout, err := buildVMDiskLayout(extensionSet)
++	if err != nil {
++		return "", false, err
++	}
++	var capturedBus kubevirtv1.DiskBus
++	rootCount := 0
++	for _, item := range layout {
++		if item.DiskRole != vmDiskRoleRoot {
++			continue
++		}
++		if item.DeviceType != "" && item.DeviceType != vmDiskDeviceDisk {
++			if item.CapturedSystemDisk {
++				return "", false, errors.New("captured VM root must be a disk device")
++			}
++			continue
++		}
++		rootCount++
++		if item.Bus != "" && item.Bus != kubevirtv1.DiskBusVirtio && item.Bus != kubevirtv1.DiskBusSATA && item.Bus != kubevirtv1.DiskBusSCSI {
++			return "", false, errors.New("invalid VM root disk controller")
++		}
++		if item.CapturedSystemDisk {
++			if item.Bus == "" {
++				return "", false, errors.New("captured VM root disk controller is missing")
++			}
++			capturedBus = item.Bus
++		}
++	}
++	if capturedBus != "" && rootCount != 1 {
++		return "", false, errors.New("captured VM root disk is ambiguous")
++	}
++	return capturedBus, capturedBus != "", nil
++}
++
+ func applyVMLoginRootDiskBus(disks []kubevirtv1.Disk, diskMeta map[string]volume.VMDiskMeta,
+ 	bootPath vmBootPath, rootDiskBus kubevirtv1.DiskBus) []kubevirtv1.Disk {
+-	if bootPath != vmBootPathImportedRootDisk || rootDiskBus != kubevirtv1.DiskBusVirtio {
++	if bootPath != vmBootPathImportedRootDisk || (rootDiskBus != kubevirtv1.DiskBusVirtio &&
++		rootDiskBus != kubevirtv1.DiskBusSATA && rootDiskBus != kubevirtv1.DiskBusSCS
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2787** (2026-12-07): fix: preserve captured VM boot hardware (@ZhangSetSail)
+- **PR #2786** (2026-12-07): feat: prepare native CNB release and verified upgrade workflow (@ZhangSetSail)
 - **PR #2780** (2026-12-04): fix: remove recycle recovery and restrict service cleanup (@ZhangSetSail)
 - **PR #2779** (2026-12-03): feat: add scoped component file management (@ZhangSetSail)
 - **PR #2778** (2026-12-03): fix: preserve VM build provenance and existing disk identities (@ZhangSetSail)
 - **PR #2777** (2026-12-02): fix: integrate recovery admission and runtime reliability safeguards (@ZhangSetSail)
-- **PR #2776** (2026-12-03): fix: verify secure CNB dependencies on native architectures (@ZhangSetSail)
-- **PR #2775** (2026-12-02): feat: automate locked CNB dependencies with hosted Actions (@ZhangSetSail)
 
 ---
 
@@ -2669,77 +1872,31 @@ Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. verify secure CNB dependencies on native architectures
+## X. preserve captured VM boot hardware
 
 **RULE**:
-When implementing operations in `.github/workflows/cnb-buildkit-image.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/controller/vm_delivery.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `855448ec`: verify secure CNB dependencies on native architectures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `39ba0382`: preserve captured VM boot hardware. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cnb-buildkit-image.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/controller/vm_delivery.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-name: cnb-buildkit-image
-
-on:
-  workflow_call:
-    inputs:
-      lock:
-        required: true
-        type: string
-      architecture:
-        required: true
-        type: string
-      runner:
-        required: true
-        type: string
-    outputs:
-      payload:
-        description: The immutable native BuildKit candidate and repair provenance
-        value: ${{ jobs.image.outputs.payload }}
-
-permissions:
-  contents: read
-
-jobs:
-  image:
-    environment: release-v6
-    runs-on: ${{ inputs.runner }}
-    timeout-minutes: 90
-    outputs:
-      payload: ${{ steps.payload.outputs.payload }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Free unused hosted-runner SDKs
-        run: bash hack/cnb-release/free-space.sh
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Restore the exact lock and native runner contract
-        id: lock
-        env:
-          CNB_PAYLOAD: ${{ inputs.lock }}
-          ARCHITECTURE: ${{ inputs.architecture }}
-          RUNNER_LABEL: ${{ inputs.runner }}
-        run: |
-          set -euo pipefail
-          case "$ARCHITECTURE/$RUNNER_LABEL/$(uname -m)
+		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse, handler.ErrVMDeliveryDiskBus} {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse} {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `855448ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `39ba0382` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

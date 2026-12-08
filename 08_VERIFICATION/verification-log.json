@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-VF86",
-    "timestamp": "2026-12-05T16:35:06.582Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-D7ZE",
-    "timestamp": "2026-12-05T16:48:57.002Z",
-    "repository": "amazon/chronos-2",
-    "learningId": "learn-huggingface-amazon-chronos-2",
-    "contentHash": "58173c50f14390dd59023946cb8c3c0e8fdd1116a9fb3639ee26b4e85b892472",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-D92E",
-    "timestamp": "2026-12-05T16:48:58.406Z",
-    "repository": "nezhahq/nezha",
-    "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "09d5e2a02cef98117925c21365c0ff3613e363f325d3f761e339d2d814c7b7dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-DDFG",
     "timestamp": "2026-12-05T16:49:04.060Z",
     "repository": "0xCUB3/wBlock",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-GE0N",
+    "timestamp": "2026-12-08T01:18:38.327Z",
+    "repository": "fastify/fastify",
+    "learningId": "learn-github-fastify-fastify",
+    "contentHash": "c66769eb02c80d468a673e9f9fb4b631de21939b8a60e7188ca5213b35c8f257",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-GHGW",
+    "timestamp": "2026-12-08T01:18:42.800Z",
+    "repository": "goodrain/rainbond",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "7f8edbaec7de4b8d922b57f433adbe56a53564e7dae69985ae1fab5304ce71a9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-GN0B",
+    "timestamp": "2026-12-08T01:18:49.979Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

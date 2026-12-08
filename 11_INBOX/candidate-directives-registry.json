@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T01:09:03.294Z",
+  "last_updated": "2026-12-08T01:18:57.741Z",
   "directives": [
     {
       "id": "CD-001",
@@ -120672,6 +120672,68 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C3AE41-draft-nuc-198-definite-descriptions.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-GE8L",
+      "directive_title": "require return reply in async hooks unconditionally",
+      "source_repo": "fastify/fastify",
+      "source_commit": "45a7975d",
+      "staged_file": "11_INBOX/candidate-directives/CD-GE8L-require-return-reply-in-async-hooks-unconditionally.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GR8D",
+      "directive_title": "preserve captured VM boot hardware",
+      "source_repo": "goodrain-rainbond-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GR8D-preserve-captured-vm-boot-hardware.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-GSZQ",
+      "directive_title": "[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GSZQ-40506-ysql-fix-pganalyzereadbufferlimittest-analyzewithbigrequest-hangs-from.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-GQBX",
+      "directive_title": "docs: require return reply in async hooks unconditionally",
+      "source_repo": "fastify-fastify-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GQBX-docs-require-return-reply-in-async-hooks-unconditionally.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-81E7D7",
+      "directive_title": "preserve captured VM boot hardware",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goodrain-rainbond",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-81E7D7-preserve-captured-vm-boot-hardware.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-E788B0",
+      "directive_title": "[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E788B0--40506-ysql-fix-pganalyzereadbufferlimit.md",
       "staged_date": "2026-12-08"
     }
   ]

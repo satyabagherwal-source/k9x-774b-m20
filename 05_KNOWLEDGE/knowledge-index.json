@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T01:09:04.014Z",
+  "last_updated": "2026-12-08T01:18:58.217Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32202,
+  "total_items": 32210,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241503,8 +241503,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "074fb5d6",
-      "content_hash": "7f3b9cb022d393e5ea360525599b352260e4c1fd60711010250899e0bb06fc2a",
+      "source_version": "ee11d26c",
+      "content_hash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -241612,6 +241612,11 @@
           "number": 12658,
           "title": "[#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12856,
+          "title": "[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241619,7 +241624,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T20:26:09.236Z",
+      "verified_at": "2026-12-08T01:18:49.659Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241685,10 +241690,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "074fb5d6",
-      "content_hash": "7a1aaabcfb7ae587b579aeef1598688d4e4353f21f1960c1da888fa8411eef36",
+      "source_version": "ee11d26c",
+      "content_hash": "76d378528f62c76243667cdd8cddb2df52b39948450f10957b26151a1f5a4185",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:26:10.354Z"
+      "persisted_at": "2026-12-08T01:18:50.737Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -241758,9 +241763,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "db0eaf97948a93912375ae867d2875870700f3ee1cef451ecbb9ea49427cb31e",
+      "content_hash": "284d7f67b9f471a53a40ba26b3588d1fe6357af3edc13fa03070d4b49cc61408",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:26:17.403Z"
+      "persisted_at": "2026-12-08T01:18:58.217Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -259485,8 +259490,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "7319e8d0",
-      "content_hash": "2b9864f3e10170ba3c63c51f2ed63f6630730cd4c563fb83ea4a2c6b4af7a41d",
+      "source_version": "a9808565",
+      "content_hash": "7f8edbaec7de4b8d922b57f433adbe56a53564e7dae69985ae1fab5304ce71a9",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -259539,6 +259544,11 @@
           "number": 12144,
           "title": "verify secure CNB dependencies on native architectures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12855,
+          "title": "preserve captured VM boot hardware",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259546,7 +259556,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T01:06:54.744Z",
+      "verified_at": "2026-12-08T01:18:42.543Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259600,10 +259610,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "7319e8d0",
-      "content_hash": "b462e095e13de00f4db61206549a495ca3a55f6aeb8fdb497675daf0aacad4ca",
+      "source_version": "a9808565",
+      "content_hash": "3fd56585cf84742783bb728cdd3a4183f7a5e92788d1bb83dcb2e47f73b867ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:06:55.811Z"
+      "persisted_at": "2026-12-08T01:18:43.740Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -259723,9 +259733,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0545c489c078dfad07a898f12be298e76f6755fb6058994791e462bb71bd2b8",
+      "content_hash": "b0b6378c7b588711da115ed837f2d70c841240df24ee89b12fa78cefff3b9d3b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:07:00.236Z"
+      "persisted_at": "2026-12-08T01:18:55.935Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -286645,8 +286655,8 @@
       "slug": "fastify-fastify",
       "platform": "github",
       "source_url": "https://github.com/fastify/fastify",
-      "source_version": "a319fa2d",
-      "content_hash": "c7cbcd5d11485242b40764b76cae28e3585e823a5b201541fbc00b397b463497",
+      "source_version": "45a7975d",
+      "content_hash": "c66769eb02c80d468a673e9f9fb4b631de21939b8a60e7188ca5213b35c8f257",
       "dossier_path": "07_PROJECT_LEARNING/fastify-fastify-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fastify-fastify-learnings.md",
       "promoted_rules": [
@@ -286674,6 +286684,11 @@
           "number": 12017,
           "title": "mention @fastify/autoload in Getting Started",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12854,
+          "title": "require return reply in async hooks unconditionally",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286681,7 +286696,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T14:10:11.105Z",
+      "verified_at": "2026-12-08T01:18:38.003Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286723,10 +286738,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fastify-fastify-technical-construction-intelligence-fastify-fastify-core-invaria.md",
       "title": "Technical Construction Intelligence: fastify/fastify Core Invariants",
       "repository": "fastify/fastify",
-      "source_version": "a319fa2d",
-      "content_hash": "e2bb35f0d1125df09762c47d45131b7c97aa910baa87c84584ab08af4b9f5876",
+      "source_version": "45a7975d",
+      "content_hash": "d206f010ad249d63a75d97577c69424a09487b9d044229818c2b8ba48a670685",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:10:11.916Z"
+      "persisted_at": "2026-12-08T01:18:38.915Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify",
@@ -286735,10 +286750,10 @@
       "relative_path": "08_VERIFICATION/fastify-fastify-verification-protocol-empirical-defect-shield-for-fastify-fastif.md",
       "title": "Verification Protocol: Empirical Defect Shield for fastify/fastify",
       "repository": "fastify/fastify",
-      "source_version": "a319fa2d",
-      "content_hash": "6c91387b434fb63450f97cf2b2ea89220e7030701d59c4c339c96fab05f10dbb",
+      "source_version": "45a7975d",
+      "content_hash": "9b5bd23e1e39b1f55b4b3236a0858e29b9577f7b3ab291ee75d96f79fdfb4c03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:10:12.153Z"
+      "persisted_at": "2026-12-08T01:18:39.130Z"
     },
     "rule-8966": {
       "learning_id": "rule-8966",
@@ -286774,9 +286789,9 @@
       "title": "Technical Construction Intelligence: fastify-fastify-learnings Core Invariants",
       "repository": "fastify-fastify-learnings",
       "source_version": "HEAD",
-      "content_hash": "60bae2d2f3ad31ce133db4af1a496fdb1ee91271b1abdb7d4457fc746f3879c4",
+      "content_hash": "6fb6374e5a03c28d35ed341f75b67032b1e1a84cf8822659c7e3efc8e5327c4d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:10:26.890Z"
+      "persisted_at": "2026-12-08T01:18:54.501Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify-learnings",
@@ -286786,9 +286801,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fastify-fastify-learnings",
       "repository": "fastify-fastify-learnings",
       "source_version": "HEAD",
-      "content_hash": "2284c5f366e5891397752fc69b36acbe10237b23d6ce49099de9a739d0db265f",
+      "content_hash": "11221debf20d2bf6eeb60dfb1fbc7f7f62b305997c6a8c8e660ff2cbea74780f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:10:27.140Z"
+      "persisted_at": "2026-12-08T01:18:54.723Z"
     },
     "rule-8967": {
       "learning_id": "rule-8967",
@@ -349513,10 +349528,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "f161acfb",
-      "content_hash": "26fa84a31d34be20dff4bd775a38b00c27e837eedddb3f4f68e3fa94a8e7a8a0",
+      "source_version": "ee11d26c",
+      "content_hash": "c2c51cf520ef56bb3c159d88de55c1aaea6f0d85b71c06fea335ecebceb85332",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:47:40.331Z"
+      "persisted_at": "2026-12-08T01:18:50.531Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -349526,9 +349541,9 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "38bd8f29a77064478414c2069c1950a78257dabce0f23dcbd3b3b8eb0ce0baf5",
+      "content_hash": "c94c1108ae8701563e61633642d345314f15ad28c7ae6f54151cd6a8fd15bf92",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:47:47.156Z"
+      "persisted_at": "2026-12-08T01:18:57.998Z"
     },
     "rule-10291": {
       "learning_id": "rule-10291",
@@ -351008,10 +351023,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-goodrain-rainbond-product-intelligence-goodrain-rainbond-core-invariants.md",
       "title": "Product Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "99c65654",
-      "content_hash": "fd69248d4a853f35917d5e8f1a6ced756c494d558072105a71395f872e033fb2",
+      "source_version": "a9808565",
+      "content_hash": "e15d824acf7d5388e0f762cacd0209c88fc83d7126e12d92f9ce05b818fca515",
       "domain_letter": "B",
-      "persisted_at": "2026-11-24T18:09:11.777Z"
+      "persisted_at": "2026-12-08T01:18:43.368Z"
     },
     "rule-10328": {
       "learning_id": "rule-10328",
@@ -447820,6 +447835,108 @@
       "content_hash": "5e37a9d89a361594dfd101e7f5b1df03425f7ba4f2ed3b59977a7be4d11c5be9",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T01:09:03.294Z"
+    },
+    "rule-12854": {
+      "learning_id": "rule-12854",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12854,
+      "title": "require return reply in async hooks unconditionally",
+      "source_url": "https://github.com/fastify/fastify",
+      "source_version": "45a7975d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:18:38.003Z"
+    },
+    "candidate_directive-require-return-reply-in-async-hooks-unconditionally": {
+      "item_id": "candidate_directive-require-return-reply-in-async-hooks-unconditionally",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GE8L-require-return-reply-in-async-hooks-unconditionally.md",
+      "title": "require return reply in async hooks unconditionally",
+      "repository": "fastify/fastify",
+      "source_version": "45a7975d",
+      "content_hash": "658597d0cb73512579a2e95868754706026602c7082a7c70b4c3f3b9e00c9ba1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:18:38.613Z"
+    },
+    "rule-12855": {
+      "learning_id": "rule-12855",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12855,
+      "title": "preserve captured VM boot hardware",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "a9808565",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:18:42.543Z"
+    },
+    "candidate_directive-preserve-captured-vm-boot-hardware": {
+      "item_id": "candidate_directive-preserve-captured-vm-boot-hardware",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GR8D-preserve-captured-vm-boot-hardware.md",
+      "title": "preserve captured VM boot hardware",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2994b83a738df5cfebb9b36a17eba89ed897c93297fc20a71d421430254d6db",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T01:18:55.459Z"
+    },
+    "rule-12856": {
+      "learning_id": "rule-12856",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12856,
+      "title": "[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "ee11d26c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:18:49.659Z"
+    },
+    "candidate_directive-40506-ysql-fix-pganalyzereadbufferlimittest-analyzewithbigrequest-hangs-from": {
+      "item_id": "candidate_directive-40506-ysql-fix-pganalyzereadbufferlimittest-analyzewithbigrequest-hangs-from",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GSZQ-40506-ysql-fix-pganalyzereadbufferlimittest-analyzewithbigrequest-hangs-from.md",
+      "title": "[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3add4147926762e56688e45b679de6346b2f5e4e105d3115e3b8cb104c78b9ca",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T01:18:57.741Z"
+    },
+    "candidate_directive-docs-require-return-reply-in-async-hooks-unconditionally": {
+      "item_id": "candidate_directive-docs-require-return-reply-in-async-hooks-unconditionally",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GQBX-docs-require-return-reply-in-async-hooks-unconditionally.md",
+      "title": "docs: require return reply in async hooks unconditionally",
+      "repository": "fastify-fastify-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f6e7e1862ac927b4a64034c7e716ff3d9e03e86da3fc76d996e1ff6d840c769",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:18:54.286Z"
+    },
+    "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-goodrain-rainbond-learnings-product-intelligence-goodrain-rainbond-learnings-cor.md",
+      "title": "Product Intelligence: goodrain-rainbond-learnings Core Invariants",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69668539ec62e4c7ab1bc969b872eb6f0ffb753867485a9e755bfe443175eb8b",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T01:18:55.709Z"
     }
   },
   "ai-builder-brain": {

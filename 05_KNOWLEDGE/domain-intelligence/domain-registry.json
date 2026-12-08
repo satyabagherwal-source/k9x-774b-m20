@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T01:09:03.655Z",
-  "total_records": 3606,
+  "last_updated": "2026-12-08T01:18:57.998Z",
+  "total_records": 3607,
   "domains": {
     "A": {
       "total": 34,
@@ -44,7 +44,7 @@
       ]
     },
     "B": {
-      "total": 44,
+      "total": 45,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -89,7 +89,8 @@
         "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant",
         "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants",
         "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
-        "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
+        "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants"
       ]
     },
     "C": {
@@ -29007,8 +29008,8 @@
       "title": "Technical Construction Intelligence: fastify/fastify Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fastify-fastify-technical-construction-intelligence-fastify-fastify-core-invaria.md",
       "repository": "fastify/fastify",
-      "content_hash": "e2bb35f0d1125df09762c47d45131b7c97aa910baa87c84584ab08af4b9f5876",
-      "created_at": "2026-12-03T14:10:11.916Z"
+      "content_hash": "d206f010ad249d63a75d97577c69424a09487b9d044229818c2b8ba48a670685",
+      "created_at": "2026-12-08T01:18:38.915Z"
     },
     "domain_intelligence-technical-construction-intelligence-fastify-fastify-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fastify-fastify-learnings-core-invariants",
@@ -29016,8 +29017,8 @@
       "title": "Technical Construction Intelligence: fastify-fastify-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fastify-fastify-learnings-technical-construction-intelligence-fastify-fastify-le.md",
       "repository": "fastify-fastify-learnings",
-      "content_hash": "60bae2d2f3ad31ce133db4af1a496fdb1ee91271b1abdb7d4457fc746f3879c4",
-      "created_at": "2026-12-03T14:10:26.890Z"
+      "content_hash": "6fb6374e5a03c28d35ed341f75b67032b1e1a84cf8822659c7e3efc8e5327c4d",
+      "created_at": "2026-12-08T01:18:54.501Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-core-invariants",
@@ -43727,8 +43728,8 @@
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "26fa84a31d34be20dff4bd775a38b00c27e837eedddb3f4f68e3fa94a8e7a8a0",
-      "created_at": "2026-12-03T18:47:40.331Z"
+      "content_hash": "c2c51cf520ef56bb3c159d88de55c1aaea6f0d85b71c06fea335ecebceb85332",
+      "created_at": "2026-12-08T01:18:50.531Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -43736,8 +43737,8 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-learnings-architecture-intelligence-yugabyte-yugabyte-db-le.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "38bd8f29a77064478414c2069c1950a78257dabce0f23dcbd3b3b8eb0ce0baf5",
-      "created_at": "2026-12-03T18:47:47.156Z"
+      "content_hash": "c94c1108ae8701563e61633642d345314f15ad28c7ae6f54151cd6a8fd15bf92",
+      "created_at": "2026-12-08T01:18:57.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants",
@@ -44039,8 +44040,8 @@
       "title": "Product Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-goodrain-rainbond-product-intelligence-goodrain-rainbond-core-invariants.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "fd69248d4a853f35917d5e8f1a6ced756c494d558072105a71395f872e033fb2",
-      "created_at": "2026-11-24T18:09:11.777Z"
+      "content_hash": "e15d824acf7d5388e0f762cacd0209c88fc83d7126e12d92f9ce05b818fca515",
+      "created_at": "2026-12-08T01:18:43.368Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-inkling-2-mini-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-inkling-2-mini-gguf-core-invariants",
@@ -62881,6 +62882,15 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T01:08:57.020Z"
+    },
+    "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: goodrain-rainbond-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-goodrain-rainbond-learnings-product-intelligence-goodrain-rainbond-learnings-cor.md",
+      "repository": "goodrain-rainbond-learnings",
+      "content_hash": "69668539ec62e4c7ab1bc969b872eb6f0ffb753867485a9e755bfe443175eb8b",
+      "created_at": "2026-12-08T01:18:55.709Z"
     }
   }
 }

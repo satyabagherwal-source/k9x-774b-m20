@@ -2003,10 +2003,10 @@
     "repository": "fastify/fastify",
     "platform": "github",
     "sourceUrl": "https://github.com/fastify/fastify",
-    "sourceVersion": "a319fa2d",
+    "sourceVersion": "45a7975d",
     "license": "MIT",
-    "contentHash": "c7cbcd5d11485242b40764b76cae28e3585e823a5b201541fbc00b397b463497",
-    "lastHarvestedAt": "2026-12-03T14:10:11.394Z",
+    "contentHash": "c66769eb02c80d468a673e9f9fb4b631de21939b8a60e7188ca5213b35c8f257",
+    "lastHarvestedAt": "2026-12-08T01:18:38.330Z",
     "learningId": "learn-github-fastify-fastify"
   },
   "expressjs-express": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "7319e8d0",
+    "sourceVersion": "a9808565",
     "license": "NOASSERTION",
-    "contentHash": "2b9864f3e10170ba3c63c51f2ed63f6630730cd4c563fb83ea4a2c6b4af7a41d",
-    "lastHarvestedAt": "2026-12-04T01:06:55.037Z",
+    "contentHash": "7f8edbaec7de4b8d922b57f433adbe56a53564e7dae69985ae1fab5304ce71a9",
+    "lastHarvestedAt": "2026-12-08T01:18:42.804Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "074fb5d6",
+    "sourceVersion": "ee11d26c",
     "license": "NOASSERTION",
-    "contentHash": "7f3b9cb022d393e5ea360525599b352260e4c1fd60711010250899e0bb06fc2a",
-    "lastHarvestedAt": "2026-12-06T20:26:09.536Z",
+    "contentHash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
+    "lastHarvestedAt": "2026-12-08T01:18:49.983Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

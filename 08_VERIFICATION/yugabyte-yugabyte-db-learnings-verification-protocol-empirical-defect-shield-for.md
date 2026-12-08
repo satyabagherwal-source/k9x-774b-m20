@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T20:26:16.728Z",
+  "timestamp": "2026-12-08T01:18:57.614Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T20:26:16.728Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T01:18:57.614Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `074fb5d6`  
+> **Source Version**: `ee11d26c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T20:26:08.095Z  
+> **Timestamp**: 2026-12-08T01:18:48.728Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T20:26:08.088Z  
+> **Harvest Timestamp**: 2026-12-08T01:18:48.724Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10686 stars
+- **Stars / Engagement**: 10688 stars
 
 ---
 
@@ -2268,11 +2268,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40430** (2026-12-06): **[#40429] DocDB: Skip DocumentDBTest.DropCollectionAndDatabase while documentdb is not built on PG19**
-  *Symptoms*: ## Summary  The PG19 build no longer builds documentdb (it is commented out of `external_extension_subdirs` in `build_postgres.py`, pending #37181), but `CMakeLists.txt` still defined `YB_ENABLE_YSQL_DOCUMENTDB_EXT` on Linux x86_64. Because of that, the `ysql_enable_documentdb` validator accepted the flag and postgres was told to preload `pg_documentdb_core`, so the postmaster kept restarting on `could not access file "pg_documentdb_core"` and `Connect()` in `SetUp` timed out, both in CI and in local runs. This change comments out the block that sets the define, with a `TODO(#37181)` to restore it in the port. With the define gone, both `documentdb_test` cases skip through their existing build-availability guard, and enabling `ysql_enable_documentdb` now fails flag validation instead of sending postgres into a crash loop.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh release --clang21 --cxx-test documentdb_test --gtest-filter DocumentDBTest.DropCollectionAndDatabase -n 100 --stop-at-failure -- -p 6 ./yb_build.sh fastdebug --gcc15 --cxx-test documentdb_test --gtest-filter DocumentDBTest.DropCollectionAndDatabase -n 100 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test documentdb_test --gtest-filter DocumentDBTest.DropCollectionAndDatabase -n 100 --stop-at-failure -- -p 6 ./yb
+- **Issue #40548** (2026-12-07): **[#40461] docdb: Uncap retry limit when entering quick retry loop for tserver with expired lease**
+  *Symptoms*: ## Summary 3d664c00be20e5997e327b3ce9c3f3e3c106aaac added logic to retry quickly (every second) when a tserver's lease has expired, but master has not yet marked it as lost. This causes frequent retries that can quickly cause retry count to hit the max retry count (default unresponsive_ts_rpc_retry_limit = 20). The lock and associated DDL then fail, when it could have just waited for the lease to be marked lost and proceed successfully.  This changes the max retry count to be effectively unbounded (2^31-1) once we enter this retry loop.  ## Test Plan `./yb_build.sh --cxx-test object_lock-test --gtest_filter 'ObjectLockTest.AcquireSkipsDeadTServerSoonAfterLeaseLoss'`
 
-- **Issue #40422** (2026-12-06): **[#40408] DocDB: Add an in-process tserver read benchmark that bypasses Postgres and RPC**
-  *Symptoms*: ## Summary  Per-read shared state in the tserver read path (locks and counters that every read of a tablet touches) costs a few percent of CPU per item on large hosts, below what an end-to-end `ysql_bench` run can resolve. Lock contention there also shows up as threads sleeping rather than as CPU, so a profile understates it.  `PgSingleTServerTest.DirectReadBenchmark` captures the point read issued by a real `SELECT` and replays it with a random key per read, calling `TabletServiceImpl::Read` directly from the benchmark threads, without Postgres, the RPC layer or thread pools. It reports reads per second. Test flags set the thread count (`TEST_direct_read_threads`), CPU pinning (`TEST_direct_read_cpus`) and duration (`TEST_direct_read_seconds`). `TEST_direct_read_retention_pause_us` adds a thread that calls `GetRetentionDirective` on the tablet in a loop, to measure reads while the history cutoff is computed.  To capture the request, `TabletServiceImpl::Read` gets a sync point, and `TabletServer` exposes `TEST_GetTabletServerService()`.  Compare builds in balanced order (A B B A): on a 112-vCPU AMD EPYC Milan host the second of two back-to-back runs was 2-3% faster. With this benchmark, single-tablet point reads on that host peak at 14 threads and fall beyond; #40413 (PR #40421) fixes the main cause.  ## Test plan  The benchmark is the test. It runs 4 threads for 10 seconds by default, on 100000 rows in release builds and fewer in debug and sanitizer builds.  ``` ./yb_build.s
+- **Issue #40507** (2026-12-07): **[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow**
+  *Symptoms*: ## Summary  The `PgAnalyzeReadBufferLimitTest` fixture limits the tserver read buffer with `--read_buffer_memory_limit=5000000`. At cluster start, the master's LISTEN/NOTIFY bootstrap creates `yb_system`, and that runs a ~4.4MB relcache preload on the same tserver. When the preload overlapped the test's connect or `ANALYZE test`, the two together went over the limit, so the tserver dropped a call without replying (`Call will be ignored`) and the caller hung until it timed out. The fixture now starts the master with `--ysql_yb_enable_listen_notify=false`, so the bootstrap never runs alongside the test. The setup `INSERT` in `AnalyzeWithBigRequest` also sets `ysql_session_max_batch_size = 512`, as `AnalyzeWithBigResponse` does, because two of its default ~2.5MB write batches in flight could go over the same limit; local verification hit this hang, while CSI's logs only show the connect and `ANALYZE` hangs.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh fastdebug --gcc15 --cxx-test pg_auto_analyze-test --gtest-filter PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest -n 180 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 ./yb_build.sh fastdebug --gcc15 --cxx-test pg_auto_analyze-test --gtest-filter PgAnalyzeReadBufferLimitTest.AnalyzeWithBigResponse -n 20 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2289,768 +2289,399 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `074fb5d6` (2026-12-06)
-**Commit Message**: [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade (#39664)
+### Incident Patch 1: `9c8e3048` (2026-12-07)
+**Commit Message**: [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow (#40507)
 
 ## Summary
-After a colocated database is restored without tablespaces, tables live
-in
-`colocation_restore_<oid>` implicit tablegroups. On YSQL major upgrade
-the
-catalog is rebuilt by `pg_upgrade` without preserving those OIDs, while
-`DocDB` still reports the old tablegroup OIDs, so a later
-`ysql_dump --include-yb-metadata` fails (`query returned 0 rows`).
 
-Root cause: dump emits `binary_upgrade_set_next_tablegroup_oid` for both
-backup
-restore and major upgrade, but `CREATE TABLE` / `CREATE INDEX` only
-honored the
-pin under `yb_binary_restore`, not under `IsBinaryUpgrade`. Inline
-`PRIMARY KEY`
-then fell through to `default` and tried to create a new `DocDB`
-colocation
-parent, which major upgrade forbids.
+The `PgAnalyzeReadBufferLimitTest` fixture limits the tserver read buffer with `--read_buffer_memory_limit=5000000`. At cluster start, the master's LISTEN/NOTIFY bootstrap creates `yb_system`, and that runs a ~4.4MB relcache preload on the same tserver. When the preload overlapped the test's connect or `ANALYZE test`, the two together went over the limit, so the tserver dropped a call without replying (`Call will be ignored`) and the caller hung until it timed out. The fixture now starts the master with `--ysql_yb_enable_listen_notify=false`, so the bootstrap never runs alongside the test. The setup `INSERT` in `AnalyzeWithBigRequest` also sets `ysql_session_max_batch_size = 512`, as `AnalyzeWithBigResponse` does, because two of its default ~2.5MB write batches in flight could go over the same limit; local verification hit this hang, while CSI's logs only show the connect and `ANALYZE` hangs.
 
-## Changes
-- `yb_tablegroup.c` / `.h`: add `YbResolveNextTablegroup` (map
-`binary_upgrade_set_next_tablegroup_oid` to a name/OID for `CREATE
-TABLE`/`INDEX`).
-- `yb_cmds.c`, `indexcmds.c`: call the helper when
-`yb_binary_restore || IsBinaryUpgrade`. `PRIMARY KEY` always follows the
-indexed table's tablegroup. The no-`set_next` follow-parent fallback for
-secondary indexes stays `yb_binary_restore`-only (parti
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
-**File**: `src/postgres/src/backend/commands/indexcmds.c` (modified, +18/-36)
+## Test plan
+
+./yb_build.sh fa
+
+**File**: `src/yb/yql/pgwrapper/pg_auto_analyze-test.cc` (modified, +9/-3)
 ```diff
-@@ -1224,49 +1224,31 @@ DefineIndex(ParseState *pstate,
- 					get_implicit_tablegroup_name(grp_tablespace_id);
- 
- 			}
--			else if (yb_binary_restore && OidIsValid(binary_upgrade_next_tablegroup_oid))
-+			else if ((yb_binary_restore || IsBinaryUpgrade) &&
-+					 OidIsValid(binary_upgrade_next_tablegroup_oid))
-+			{
-+				/* Same preserved-OID path as CREATE TABLE (yb_cmds.c). */
-+				tablegroupId = YbResolveNextTablegroup(&tablegroup_name);
-+			}
-+			else if (stmt->primary && OidIsValid(tablegroupId))
- 			{
--				Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
--				bool		is_default = binary_upgrade_next_tablegroup_default;
--
--				binary_upgrade_next_tablegroup_default = false;
--
- 				/*
--				 * In yb_binary_restore if tablespaceId is not valid but
--				 * binary_upgrade_next_tablegroup_oid is valid, that implies
--				 * either:
--				 * 1. it is a default tablespace.
--				 * 2. we are restoring without tablespace information.
--				 * In this case all tables are restored to default tablespace,
--				 * while maintaining the colocation properties, and tablegroup's
--				 * name will be colocation_restore_tablegroupId, while default
--				 * tablegroup's name would still be default.
--				 *
--				 * The implicit tablegroup may already exist from an earlier
--				 * restore step (e.g. the indexed table was restored with
--				 * --use_tablespaces using the colocation_<tablespace_oid>
--				 * name). Look up by OID before falling back to the restore
--				 * name.
-+				 * PRIMARY KEY always shares the indexed table's tablegroup
-+				 * (tablespace was already forced to the table's above).  Do
-+				 * not fall through to default: during IsBinaryUpgrade the
-+				 * default group may not exist in the restored catalog yet,
-+				 * and creating it would allocate a new DocDB colocation
-+				 * parent which major upgrade forbids.
- 				 */
--				tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
--				if (tablegroup_name != NULL)
--				{
--					tablegroupId = preserved_tablegroup_oid;
--					binary_upgrade_next_tablegroup_oid = InvalidOid;
--				}
--				else
--				{
--					tablegroup_name = (is_default ?
--									   DEFAULT_TABLEGROUP_NAME :
--									   get_restore_tablegroup_name(preserved_tablegroup_oid));
--					tablegroupId = get_tablegroup_oid(tablegroup_name, true);
--				}
-+				tablegroup_name = get_tablegroup_name(tablegroupId);
- 			}
- 			else if (yb_binary_restore && OidIsValid(tablegroupId))
- 			{
- 				/*
--				 * This case handles Primary Key's tablegroup id. The variable
--				 * tablegroupId stores the tablegroupId of the parent table.
-+				 * Backup-restore fallback when no set_next_tablegroup_oid
-+				 * preamble: tablegroupId is already the indexed table's
-+				 * group. Keep off IsBinaryUpgrade (source indexes without a
-+				 * tablespace land in default; upgrade must match that).
- 				 */
- 				tablegroup_name = get_tablegroup_name(tablegroupId);
- 			}
-```
-
-**File**: `src/postgres/src/backend/commands/yb_cmds.c` (modified, +5/-31)
-```diff
-@@ -789,42 +789,16 @@ YBCCreateTable(CreateStmt *stmt, char *tableName, char relkind, TupleDesc desc,
- 							   get_tablegroup_name(tablegroupId) :
- 							   get_implicit_tablegroup_name(tablespaceId));
- 		}
--		else if (yb_binary_restore &&
-+		else if ((yb_binary_restore || IsBinaryUpgrade) &&
- 				 is_colocated_tables_with_tablespace_enabled &&
- 				 OidIsValid(binary_upgrade_next_tablegroup_oid))
- 		{
--			Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
--			bool		is_default = binary_upgrade_next_tablegroup_default;
--
--			binary_upgrade_next_tablegroup_default = false;
--
- 			/*
--			 * In yb_binary_restore if tablespaceId is not valid but
--			 * binary_upgrade_next_tablegroup_oid is valid, that implies either:
--			 * 1. it is a default tablespace.
--			 * 2. we are restoring without tablespace information.
--			 * In this case all tables are restored to default tablespace,
--			 * while maintaining the colocation properties, and tablegroup's name
--			 * will be colocation_restore_tablegroupId, while default tablegroup's
--			 * name would still be default.
--			 *
--			 * The implicit tablegroup may already exist from an earlier restore
--			 * step using the colocation_<tablespace_oid> name. Look up by OID
--			 * before falling back to the restore name.
-+			 * tablespaceId is invalid but a preserved tablegroup OID is set:
-+			 * default tablespace, or restore/upgrade without tablespace info.
-+			 * Keep colocation via colocation_restore_<oid> (or default).
- 			 */
--			tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
--			if (tablegroup_name != NULL)
--			{
--				tablegroupId = preserved_tablegroup_oid;
--				binary_upgrade_next_tablegroup_oid = InvalidOid;
--			}
--			else
--			{
--				tablegroup_name = (is_default ?
--								 DEFAULT_TABLEGROUP_NAME :
--								 get_restore_tablegroup_name(preserved_tablegroup_oid));
--				tablegroupId = get_tablegroup_oid(tablegroup_name, true);
--			}
-+			tablegroupId = YbResolveNextTablegroup(&tablegroup_name);
- 		}
- 		else
- 		{
-```
-
-**File**: `src/postgres/src/backend/commands/yb_tablegroup.c` (modified, +40/-0)
-```diff
-@@ -627,6 +627,46 @@ get_restore_tablegroup_name(Oid oidSuffix)
- 	return restore_tablegroup_name;
- }
- 
-+/*
-+ * Map binary_upgrade_next_tablegroup_oid to a name/OID for CREATE TABLE
-+ * or CREATE INDEX.  Runs for upgrade (IsBinaryUpgrade) and backup restore
-+ * (yb_binary_restore).
-+ *
-+ * Consumes binary_upgrade_next_tablegroup_default.  Clears
-+ * binary_upgrade_next_tablegroup_oid only when the group is found by OID;
-+ * name-lookup hits leave it set for the callers to reset.
-+ * Returns the existing OID, or InvalidOid if the caller must create
-+ * it under *tablegroup_name.
-+ */
-+Oid
-+YbResolveNextTablegroup(char **tablegroup_name)
-+{
-+	Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
-+	bool		is_default = binary_upgrade_next_tablegroup_default;
-+	char	   *preserved_tablegroup_name = NULL;
-+
-+	Assert(OidIsValid(preserved_tablegroup_oid));
-+	Assert(tablegroup_name != NULL);
-+	binary_upgrade_next_tablegroup_default = false;
-+
-+	/*
-+	 * The group may already exist from an earlier restore step under
-+	 * colocation_<tablespace_oid>.  Look up by OID before the restore name.
-+	 */
-+	preserved_tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
-+	if (preserved_tablegroup_name != NULL)
-+	{
-+		*tablegroup_name = preserved_tablegroup_name;
-+		binary_upgrade_next_tablegroup_oid = InvalidOid;
-+		return preserved_tablegroup_oid;
-+	}
-+
-+	*tablegroup_name = (is_default ?
-+						DEFAULT_TABLEGROUP_NAME :
-+						get_restore_tablegroup_name(preserved_tablegroup_oid));
-+	return get_tablegroup_oid(*tablegroup_name, true /* missing_ok */ );
-+}
-+
- /*
-  * Rename tablegroup
-  */
-```
-
-**File**: `src/postgres/src/bin/pg_dump/pg_dump.c` (modified, +35/-18)
-```diff
-@@ -6412,8 +6412,15 @@ binary_upgrade_set_next_attribute_versions(PQExpBuffer upgrade_buffer,
- 
- /*
-  * For YB colocated databases with tablespaces, preserve the tablegroup OID
-- * for an index's implicit tablegroup during binary upgrade. This ensures that
-+ * for an index's implicit tablegroup during binary upgrade (IsBinaryUpgrade)
-+ * and backup restore (yb_binary_restore). This ensures that
-  * the index and its data are correctly restored to the same tablegroup.
-+ *
-+ * When emit_colocation_id is true (partitioned UNIQUE path, where CREATE
-+ * INDEX is not dumped separately), also emit set_next_colocation_id so the
-+ * implicitly created index keeps its colocation id. Tablegroup OID is still
-+ * emitted first so DefineIndex takes the preserved-OID path rather than
-+ * guessing default or following the parent partition's group.
-  */
- static void
- yb_binary_upgrade_preserve_index_tablegroup_oid(Archive *fout,
-@@ -6441,15 +6448,12 @@ yb_binary_upgrade_preserve_index_tablegroup_oid(Archive *fout,
- 
- 	if (yb_properties && yb_properties->is_colocated)
- 	{
--		if (emit_colocation_id)
--		{
--			appendPQExpBufferStr(buffer,
--								 "\n-- For YB colocation backup, must preserve implicit colocation id\n");
--			appendPQExpBuffer(buffer,
--							  "SELECT pg_catalog.yb_binary_upgrade_set_next_colocation_id('%u'::pg_catalog.oid);\n",
--							  yb_properties->colocation_id);
--		}
--		else if (yb_properties->tablegroup_oid != 0)
-+		/*
-+		 * Tablegroup OID before colocation id: DefineIndex resolves the group
-+		 * from set_next_tablegroup_oid first; the colocation id is applied when
-+		 * the index storage is created in that group.
-+		 */
-+		if (yb_properties->tablegroup_oid != 0)
- 		{
- 			appendPQExpBufferStr(buffer,
- 								 "\n-- For YB colocation backup, must preserve implicit tablegroup pg_yb_tablegroup oid\n");
-@@ -6464,6 +6468,15 @@ yb_binary_upgrade_preserve_index_tablegroup_oid(Archive *fout,
- 								  "SELECT pg_catalog.binary_upgrade_set_next_tablegroup_default(true);\n");
- 			}
- 		}
-+
-+		if (emit_colocation_id)
-+		{
-+			appendPQExpBufferStr(buffer,
-+								 "\n-- For YB colocation backup, must preserve implicit colocation id\n");
-+			appendPQExpBuffer(buffer,
-+							  "SELECT pg_catalog.yb_binary_upgrade_set_next_colocation_id('%u'::pg_catalog.oid);\n",
-+							  yb_properties->colocation_id);
-+		}
- 	}
- 
- 	destroyPQExpBuffer(yb_reloptions);
-@@ -18044,9 +18057,10 @@ dumpTablegroup(Archive *fout, const YbTablegroupInfo *tginfo)
- 		return;
- 
- 	/*
--	 * Set the next tablegroup oid to be used in yb_binary_restore mode.
--	 * It's necessary to reuse the old tablegroup oid during the backup
--	 * restoring to match tablegroup parent table.
-+	 * Set the next tablegroup oid to be used during binary upgrade
-+	 * (IsBinaryUpgrade) and backup restore (yb_binary_restore).
-+	 * It's necessary to reuse the old tablegroup oid to match the
-+	 * tablegroup parent table.
- 	 */
- 	appendPQExpBufferStr(q,
- 						 "\n-- For YB tablegroup backup, must preserve pg_yb_tablegroup oid\n");
-@@ -18303,7 +18317,8 @@ dumpTableSchema(Archive *fout, const TableInfo *tbinfo)
- 										  tbinfo->reloptions);
- 
- 		/*
--		 * YB: Colocation backup: preserve implicit tablegroup oid.
-+		 * YB: Preserve implicit tablegroup oid for colocated tables during
-+		 * binary upgrade (IsBinaryUpgrade) and backup restore (yb_binary_restore).
- 		 * Legacy colocated databases skip this step.
- 		 */
- 		if (is_colocated_database && !is_legacy_colocated_database
-@@ -18313,8 +18328,9 @@ dumpTableSchema(Archive *fout, const TableInfo *tbinfo)
- 		{
- 			/*
- 			 * Set the next implicit tablegroup oid in a colocated database.
--			 * It's mandatory to reuse the old tablegroup oid to match tablegroup parent table
--			 * in import_snapshot step during restoring a backup.
-+			 * Reuse the old oid during binary upgrade (IsBinaryUpgrade) and
-+			 * backup restore (yb_binary_restore) to match the tablegroup parent
-+			 * table.  On backup restore this is the import_snapshot step.
- 			 */
- 			appendPQExpBufferStr(q,
- 								 "\n-- For YB colocation backup, must preserve implicit tablegroup pg_yb_tablegroup oid\n");
-@@ -20222,8 +20238,9 @@ dumpConstraint(Archive *fout, const ConstraintInfo *coninfo)
- 		 * To preserve this in a dump, YB emits the CREATE INDEX separately.
- 		 * However, this causes an issue for partitioned tables, because
- 		 * they do not support ALTER TABLE / ADD CONSTRAINT / USING INDEX,
--		 * so we do not emit this in that case. Instead we emit colocation_id
--		 * that the implicitly created unique index will preserve.
-+		 * so we do not emit this in that case. Instead we emit the
-+		 * tablegroup OID and colocation_id that the implicitly created
-+		 * unique index will preserve.
- 		 *
- 		 * If the constraint type is unique and index definition (indexdef)
- 		 * exists, it means a constraint exists for this table which is
-```
-
-**File**: `src/postgres/src/include/commands/yb_tablegroup.h` (modified, +1/-0)
-```diff
-@@ -42,6 +42,7 @@ extern bool YbLockImplicitTablegroupForMove(Oid grp_oid,
- extern void RemoveTablegroupById(Oid grp_oid, bool remove_implicit);
- extern char *get_implicit_tablegroup_name(Oid oidSuffix);
- extern char *get_restore_tablegroup_name(Oid oidSuffix);
-+extern Oid YbResolveNextTablegroup(char **tablegroup_name);
- extern ObjectAddress RenameTablegroup(const char *oldname, const char *newname);
- extern ObjectAddress AlterTablegroupOwner(const char *grpname, Oid newOwnerId);
- extern void ybAlterTablespaceForTablegroup(const char *grpname,
-```
-
-**File**: `src/yb/integration-tests/upgrade-tests/ysql_major_upgrade-test.cc` (modified, +177/-0)
-```diff
-@@ -1130,6 +1130,183 @@ TEST_F(YsqlMajorUpgradeTest, Tablegroup) {
+@@ -2198,6 +2198,9 @@ class PgAnalyzeReadBufferLimitTest : public LibPqTestBase {
+     // connection (the relcache preload, ~4.5MB) and the ~7.2MB ANALYZE payload each test below
+     // generates; a connection cannot be established at all if it is under the former.
+     options->extra_tserver_flags.push_back("--read_buffer_memory_limit=5000000");
++    // The LISTEN/NOTIFY bootstrap's yb_system relcache preload (~4.4MB) can run concurrently with
++    // the test's connect or ANALYZE, and together they exceed the limit, so one call is dropped.
++    options->extra_master_flags.push_back("--ysql_yb_enable_listen_notify=false");
    }
+ };
+ 
+@@ -2210,9 +2213,9 @@ TEST_F(PgAnalyzeReadBufferLimitTest, AnalyzeWithBigResponse) {
+       .port = ts1->ysql_port(),
+     }).Connect());
+     ASSERT_OK(conn1.Execute("CREATE TABLE test (k INT PRIMARY KEY, v TEXT)"));
+-    // With the default batch size the setup INSERT sends ~2.5MB write requests, which the 4MB read
+-    // buffer limit can reject. A rejected call gets no response, so the backend would block on it
+-    // until the RPC timeout.
++    // With the default batch size the setup INSERT sends ~2.5MB write requests; two in flight
++    // exceed the 5MB read buffer limit. A rejected call gets no response, so the backend would
++    // block on it until the RPC timeout.
+     ASSERT_OK(conn1.Execute("SET ysql_session_max_batch_size = 512"));
+     ASSERT_OK(conn1.Execute("INSERT INTO test SELECT s, repeat('abcdefg', 100) || '-' || s::TEXT "
+                             "FROM generate_series(1, 10000) AS s"));
+@@ -2229,8 +2232,11 @@ TEST_F(PgAnalyzeReadBufferLimitTest, AnalyzeWithBigRequest) {
+       .port = ts1->ysql_port(),
+     }).Connect());
+     ASSERT_OK(conn1.Execute("CREATE TABLE test (k TEXT PRIMARY KEY)"));
++    // Two default-sized ~2.5MB write batches in flight exceed the 5MB read buffer limit.
++    ASSERT_OK(conn1.Execute("SET ysql_session_max_batch_size = 512"));
+     ASSERT_OK(conn1.Execute("INSERT INTO test SELECT repeat('abcdefg', 100) || '-' || s::TEXT "
+                             "FROM generate_series(1, 10000) AS s"));
++    ASSERT_OK(conn1.Execute("RESET ysql_session_max_batch_size"));
+     ASSERT_OK(conn1.Execute("ANALYZE test"));
  }
  
-+namespace {
-+
-+Result<std::string> TablegroupNameForRel(pgwrapper::PGConn& conn, const std::string& relname) {
-+  return conn.FetchRow<std::string>(Format(
-+      "SELECT grpname FROM pg_yb_tablegroup WHERE oid = "
-+      "(SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass))",
-+      relname));
-+}
-+
-+Result<PgOid> TablegroupOidForRel(pgwrapper::PGConn& conn, const std::string& relname) {
-+  return conn.FetchRow<pgwrapper::PGOid>(
-+      Format("SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass)", relname));
-+}
-+
-+}  // namespace
-+
-+// Colocated tables-with-tablespaces (and restore naming) need the feature on old and new binaries.
-+class YsqlMajorUpgradeColocatedTablespacesTest : public YsqlMajorUpgradeTest {
-+ public:
-+  void SetUpOptions(ExternalMiniClusterOptions& opts) override {
-+    // Old name on 2024.2; undef-ok across versions.
-+    AddUnDefOkAndSetFlag(
-+        opts.extra_master_flags, "ysql_enable_colocated_tables_with_tablespaces", "true");
-+    AddUnDefOkAndSetFlag(
-+        opts.extra_master_flags, "ysql_yb_enable_colocated_tables_with_tablespaces", "true");
-+
-+    // Old name on 2024.2; undef-ok across versions.
-+    AddUnDefOkAndSetFlag(
-+        opts.extra_tserver_flags, "ysql_enable_colocated_tables_with_tablespaces", "true");
-+    AddUnDefOkAndSetFlag(
-+        opts.extra_tserver_flags, "ysql_yb_enable_colocated_tables_with_tablespaces", "true");
-+    YsqlMajorUpgradeTest::SetUpOptions(opts);
-+  }
-+};
-+
-+// Colocated DB whose tables live in colocation_restore_* (as after restore without tablespaces)
-+// must keep those tablegroups and OIDs across YSQL major upgrade.
-+TEST_F(YsqlMajorUpgradeColocatedTablespacesTest, ColocatedRestoreTablegroups) {
-+  constexpr auto kDbName = "restore_colocated_db";
-+  // OIDs above FirstNormalObjectId; distinct from whatever default already has.
-+  constexpr uint32_t kTgOid1 = 21001;
-+  constexpr uint32_t kTgOid2 = 21002;
-+  constexpr uint32_t kDefaultTgOid = 21003;
-+
-+  ASSERT_OK(ExecuteStatement(Format("CREATE DATABASE $0 WITH COLOCATION = true", kDbName)));
-+  {
-+    auto conn = ASSERT_RESULT(cluster_->ConnectToDB(kDbName));
-+    // Emulate restore-without-tablespaces: only that path creates colocation_restore_* groups
-+    // (via set_next below). The upgrade under test then must keep them.
-+    ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
-+
-+    // Under yb_binary_restore, CREATE TABLE needs next pg_type + array OIDs.
-+    uint32_t next_type_oid = 23000;
-+    auto set_next_table_type_oids = [&]() -> Status {
-+      RETURN_NOT_OK(conn.FetchFormat(
-+          "SELECT binary_upgrade_set_next_pg_type_oid($0)", next_type_oid++));
-+      RETURN_NOT_OK(conn.FetchFormat(
-+          "SELECT binary_upgrade_set_next_array_pg_type_oid($0)", next_type_oid++));
-+      return Status::OK();
-+    };
-+
-+    // Non-default restore group + secondary index pinned to the same OID.
-+    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kTgOid1));
-+    ASSERT_OK(set_next_table_type_oids());
-+    ASSERT_OK(conn.Execute("CREATE TABLE t1 (k int PRIMARY KEY, v int)"));
-+    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kTgOid1));
-+    ASSERT_OK(conn.Execute("CREATE INDEX t1_v_idx ON t1 (v)"));
-+
-+    // Second restore group.
-+    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kTgOid2));
-+    ASSERT_OK(set_next_table_type_oids());
-+    ASSERT_OK(conn.Execute("CREATE TABLE t2 (k int PRIMARY KEY, v int)"));
-+
-+    // Default with preserved OID.
-+    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kDefaultTgOid));
-+    ASSERT_OK(conn.Fetch("SELECT binary_upgrade_set_next_tablegroup_default(true)"));
-+    ASSERT_OK(set_next_table_type_oids());
-+    ASSERT_OK(conn.Execute("CREATE TABLE t_def (k int PRIMARY KEY, v int)"));
-+
-+    ASSERT_OK(conn.Execute("INSERT INTO t1 VALUES (1, 10), (2, 20)"));
-+  }
-+
-+  ASSERT_OK(UpgradeClusterToCurrentVersion(kNoDelayBetweenNodes));
-+
-+  {
-+    auto conn = ASSERT_RESULT(cluster_->ConnectToDB(kDbName));
-+
-+    // Catalog still has default + colocation_restore_* with the same OIDs.
-+    auto groups = ASSERT_RESULT(conn.FetchAllAsString(
-+        "SELECT oid, grpname FROM pg_yb_tablegroup ORDER BY oid"));
-+    ASSERT_STR_CONTAINS(groups, Format("$0, colocation_restore_$0", kTgOid1));
-+    ASSERT_STR_CONTAINS(groups, Format("$0, colocation_restore_$0", kTgOid2));
-+    ASSERT_STR_CONTAINS(groups, Format("$0, default", kDefaultTgOid));
-+
-+    // Relation -> OID mapping: default pin and secondary index.
-+    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t1")), kTgOid1);
-+    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t2")), kTgOid2);
-+    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t_def")), kDefaultTgOid);
-+    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t1_v_idx")), kTgOid1);
-+
-+    // Read
-```
-
-**File**: `src/yb/tools/yb-backup/yb-backup-cross-feature-test.cc` (modified, +66/-6)
-```diff
-@@ -1182,8 +1182,8 @@ TEST_F_EX(YBBackupTest,
- TEST_F(
-     YBBackupTestColocatedTablesWithTablespaces,
-     YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedTablesWithTablespaces)) {
--  const string& backup_db_name = "backup_db";
--  const string& restore_db_name = "restore_db";
-+  const string backup_db_name = "backup_db";
-+  const string restore_db_name = "restore_db";
- 
-   const std::string placement_info_1 = R"#(
-     '{
-@@ -1262,8 +1262,8 @@ TEST_F(
- TEST_F(
-     YBBackupTestColocatedTablesWithTablespaces,
-     YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedTablesWithoutTablespaces)) {
--  const string& backup_db_name = "backup_db";
--  const string& restore_db_name = "restore_db";
-+  const string backup_db_name = "backup_db";
-+  const string restore_db_name = "restore_db";
- 
-   SetupTablespaces();
- 
-@@ -1365,13 +1365,73 @@ TEST_F(
-   )#");
- }
- 
-+// Backup/restore without --use_tablespaces: preserved default OID and secondary index in
-+// colocation_restore_*.
-+TEST_F(YBBackupTestColocatedTablesWithTablespaces,
-+       YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedRestoreOidsAndIndexes)) {
-+  const string backup_db_name = "backup_oids_db";
-+  const string restore_db_name = "restore_oids_db";
-+
-+  SetupTablespaces();
-+
-+  ASSERT_NO_FATALS(RunPsqlCommand(
-+      Format("CREATE DATABASE $0 WITH COLOCATION=TRUE", backup_db_name), "CREATE DATABASE"));
-+  SetDbName(backup_db_name);
-+
-+  ASSERT_NO_FATALS(CreateTable("CREATE TABLE t1 (a INT PRIMARY KEY, b INT) TABLESPACE tsp1"));
-+  ASSERT_NO_FATALS(CreateTable("CREATE TABLE t_default (a INT PRIMARY KEY)"));
-+  // Same tablespace as t1 so the index shares t1's implicit tablegroup on the source.
-+  ASSERT_NO_FATALS(CreateIndex("CREATE INDEX t1_b_idx ON t1 (b) TABLESPACE tsp1"));
-+
-+  // TuplesOnly: compare OID values without headers.
-+  const auto src_default_oid = ASSERT_RESULT(RunPsqlCommand(
-+      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
-+      "WHERE c.relname = 't_default';",
-+      TuplesOnly::kTrue));
-+  const auto src_t1_tg_oid = ASSERT_RESULT(RunPsqlCommand(
-+      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
-+      "WHERE c.relname = 't1';",
-+      TuplesOnly::kTrue));
-+
-+  const string backup_dir = GetTempDir("backup_oids");
-+  ASSERT_OK(RunBackupCommand({"--backup_location", backup_dir,
-+      "--keyspace", Format("ysql.$0", backup_db_name), "create"}));
-+  ASSERT_OK(RunBackupCommand({"--backup_location", backup_dir,
-+      "--keyspace", Format("ysql.$0", restore_db_name), "restore"}));
-+
-+  SetDbName(restore_db_name);
-+
-+  // t_default keeps the source default tablegroup OID.
-+  ASSERT_NO_FATALS(RunPsqlCommand(
-+      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
-+      "WHERE c.relname = 't_default';",
-+      src_default_oid, /* tuples_only */ true));
-+
-+  // Parent table lands in colocation_restore_<source TG OID>.
-+  ASSERT_NO_FATALS(RunPsqlCommand(
-+      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
-+      "WHERE c.relname = 't1';",
-+      src_t1_tg_oid, /* tuples_only */ true));
-+  ASSERT_NO_FATALS(RunPsqlCommand(
-+      "SELECT count(*) FROM pg_yb_tablegroup WHERE oid = ("
-+      "  SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
-+      "  WHERE c.relname = 't1') AND grpname LIKE 'colocation_restore_%';",
-+      "1", /* tuples_only */ true));
-+
-+  // Secondary index shares the restored tablegroup.
-+  ASSERT_NO_FATALS(RunPsqlCommand(
-+      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
-+      "WHERE c.relname = 't1_b_idx';",
-+      src_t1_tg_oid, /* tuples_only */ true));
-+}
-+
- // Test backup/restore on a colocated database with tables having unique constraints.
- // Verify that unique indexes are properly restored and contain the expected data.
- TEST_F(
-     YBBackupTestColocatedTablesWithTablespaces,
-     YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedTablesWithUniqueConstraints)) {
--  const string& backup_db_name = "backup_db_unique";
--  const string& restore_db_name = "restore_db_unique";
-+  const string backup_db_name = "backup_db_unique";
-+  const string restore_db_name = "restore_db_unique";
- 
-   SetupTablespaces();
- 
-```
-
-**File**: `src/yb/yql/pgwrapper/colocation-test.cc` (modified, +243/-0)
-```diff
-@@ -21,10 +21,12 @@
- #include "yb/master/master_ddl.pb.h"
- #include "yb/master/master_ddl.proxy.h"
- #include "yb/util/backoff_waiter.h"
-+#include "yb/util/env.h"
- #include "yb/util/scope_exit.h"
- #include "yb/util/status_format.h"
- #include "yb/util/test_macros.h"
- #include "yb/util/test_thread_holder.h"
-+#include "yb/util/test_util.h"
- #include "yb/yql/pgwrapper/libpq_test_base.h"
- #include "yb/yql/pgwrapper/libpq_utils.h"
- #include "yb/yql/pgwrapper/pg_test_utils.h"
-@@ -406,6 +408,247 @@ TEST_F(ColocatedTablesWithTablespacesTest, ColocatedPartitionedTableWithTablespa
-   AssertLocation("p2", "colodb", placement_rack2);
- }
- 
-+// Colocated + tablespaces feature on; no geo placement setup needed.
-+class ImplicitTablegroupOidTest : public ColocatedDBTest {
-+  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* options) override {
-+    ColocatedDBTest::UpdateMiniClusterOptions(options);
-+    options->extra_master_flags.push_back(
-+        "--ysql_yb_enable_colocated_tables_with_tablespaces=true");
-+    options->extra_tserver_flags.push_back(
-+        "--ysql_yb_enable_colocated_tables_with_tablespaces=true");
-+  }
-+};
-+
-+// Exercise YbResolveNextTablegroup via yb_binary_restore + set_next_*.
-+TEST_F(ImplicitTablegroupOidTest, ImplicitTablegroupOidPreserve) {
-+  constexpr auto kDbName = "implicit_tg_db";
-+  constexpr uint32_t kRestoreOid = 22001;
-+  constexpr uint32_t kDefaultOid = 22002;
-+
-+  auto conn = ASSERT_RESULT(CreateColocatedDB(kDbName));
-+  // YbResolveNextTablegroup (colocation_restore_* / preserved OID) runs only under
-+  // yb_binary_restore or IsBinaryUpgrade; this unit test uses the backup-restore path.
-+  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
-+
-+  // Under yb_binary_restore, CREATE TABLE consumes next pg_type + array OIDs
-+  // (yb_ignore_pg_class_oids defaults to true, so heap/index OIDs are optional).
-+  uint32_t next_type_oid = 23000;
-+  auto set_next_table_type_oids = [&]() -> Status {
-+    RETURN_NOT_OK(conn.FetchFormat(
-+        "SELECT binary_upgrade_set_next_pg_type_oid($0)", next_type_oid++));
-+    RETURN_NOT_OK(conn.FetchFormat(
-+        "SELECT binary_upgrade_set_next_array_pg_type_oid($0)", next_type_oid++));
-+    return Status::OK();
-+  };
-+
-+  auto grpname = [&conn](const std::string& rel) -> Result<std::string> {
-+    return conn.FetchRow<std::string>(Format(
-+        "SELECT grpname FROM pg_yb_tablegroup WHERE oid = "
-+        "(SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass))",
-+        rel));
-+  };
-+  auto grpoid = [&conn](const std::string& rel) -> Result<PgOid> {
-+    return conn.FetchRow<PGOid>(
-+        Format("SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass)", rel));
-+  };
-+
-+  // No tablespace + set_next(N) non-default -> colocation_restore_N.
-+  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kRestoreOid));
-+  ASSERT_OK(set_next_table_type_oids());
-+  ASSERT_OK(conn.Execute("CREATE TABLE t1 (k int PRIMARY KEY, v int)"));
-+  ASSERT_EQ(ASSERT_RESULT(grpname("t1")), Format("colocation_restore_$0", kRestoreOid));
-+  ASSERT_EQ(ASSERT_RESULT(grpoid("t1")), kRestoreOid);
-+
-+  // Group N already exists -> reuse.
-+  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kRestoreOid));
-+  ASSERT_OK(set_next_table_type_oids());
-+  ASSERT_OK(conn.Execute("CREATE TABLE t1b (k int PRIMARY KEY)"));
-+  ASSERT_EQ(ASSERT_RESULT(grpoid("t1b")), kRestoreOid);
-+
-+  // CREATE INDEX + set_next -> same group.
-+  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kRestoreOid));
-+  ASSERT_OK(conn.Execute("CREATE INDEX t1_v_idx ON t1 (v)"));
-+  ASSERT_EQ(ASSERT_RESULT(grpoid("t1_v_idx")), kRestoreOid);
-+
-+  // Index without set_next, parent in colocation_restore_* -> follows parent.
-+  ASSERT_OK(conn.Execute("CREATE INDEX t1_k_idx ON t1 (k)"));
-+  ASSERT_EQ(ASSERT_RESULT(grpoid("t1_k_idx")), kRestoreOid);
-+
-+  // set_next + default(true) -> default with OID N.
-+  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kDefaultOid));
-+  ASSERT_OK(conn.Fetch("SELECT binary_upgrade_set_next_tablegroup_default(true)"));
-+  ASSERT_OK(set_next_table_type_oids());
-+  ASSERT_OK(conn.Execute("CREATE TABLE t_def (k int PRIMARY KEY)"));
-+  ASSERT_EQ(ASSERT_RESULT(grpname("t_def")), "default");
-+  ASSERT_EQ(ASSERT_RESULT(grpoid("t_def")), kDefaultOid);
-+
-+  // Tablespace set -> colocation_<ts> (not restore name).
-+  ASSERT_OK(conn.Execute("CREATE TABLESPACE tsp_implicit LOCATION '/dne_implicit_tg'"));
-+  ASSERT_OK(set_next_table_type_oids());
-+  ASSERT_OK(conn.Execute("CREATE TABLE t_ts (k int PRIMARY KEY) TABLESPACE tsp_implicit"));
-+  auto ts_grp = ASSERT_RESULT(grpname("t_ts"));
-+  ASSERT_TRUE(ts_grp.starts_with("colocation_")) << ts_grp;
-+  ASSERT_FALSE(ts_grp.starts_with("colocation_restore_")) << ts_grp;
-+
-+  // No set_next / backup-restore off -> default fallthrough.
-+  ASSERT_OK(conn.Execute("SET yb_binary_restore = false"));
-+  ASSERT_OK(co
 ```
 
 ---
 
-### Incident Patch 2: `e07cb32a` (2026-12-05)
-**Commit Message**: [#40196] DocDB: Check leader backfill state in PgDistributedVectorIndexTest.AutoSplitDuringBackfill/YbHnswHnswlib (#40197)
+### Incident Patch 2: `52b92a45` (2026-12-07)
+**Commit Message**: [#36577] DocDB: Fix PgAshTest.WritePipeliningWaitAttributedToStatement by attributing APPLYING resends in ASH (#40451)
 
 ## Summary
 
-The master holds off a split only while the tablet leader reports `has_active_vector_index_backfill`. The test instead asserted `backfill_done`, which is set only when `CREATE INDEX` returns. That is seconds after the tablet backfill ends, and the gap is wider under ASAN. So a correct split in that gap failed with "Tablet split started before the vector index backfill finished".
+`TransactionRpc` retries run on reactor threads that have no wait state, so a retried `UpdateTransaction` reached the tablet with no ASH metadata. All three CSI failures had the same cause: the load balancer moved a status tablet's leader during the workload, and the client's retried transaction RPCs reached the new leader with no metadata. The new leader replicated them as `Raft_WaitingForReplication` with `query_id` 0, which the test rejects. The coordinator's `APPLYING` sends had the same gap. Only the leader that applied the commit sent them under the statement's metadata. A leader elected later sent its background `Poll()` resends with none.
 
-Before the backfill starts, the test waits for the parent tablet to have a leader and records that leader's Raft term. Once the watcher thread sees the split, it reads the parent leader and its backfill state. Backfill state only goes from active to done, so a replica still backfilling at that point was also backfilling when the master decided. If the parent is still in the recorded term, the same replica led throughout. That replica must have a non-empty vector index list and report `HasActiveBackfill()` false. If the term changed or there is no leader, the test can't tell which replica the master consulted. It then asserts only that at least one parent replica has finish
+What changed:
+- **Transaction RPCs:** `TransactionRpcBase` keeps the issuer's wait state and adopts it again on every `SendRpc()`, as `AsyncRpc` does. Retries keep the statement's metadata, and tablet lookups during a send are attributed to the statement.
+- **Coordinator:** the committing RPC's ASH metadata, without the per-RPC `rpc_request_id`, is written into the COMMITTED or SEALED request in `Impl::Handle
 
-**File**: `src/yb/yql/pgwrapper/pg_vector_index_split-test.cc` (modified, +74/-7)
+**File**: `src/yb/client/transaction_rpc.cc` (modified, +3/-0)
 ```diff
-@@ -15,6 +15,8 @@
- #include "yb/client/snapshot_test_util.h"
- #include "yb/client/table.h"
+@@ -59,6 +59,8 @@ class TransactionRpcBase : public rpc::Rpc, public internal::TabletRpc {
+   virtual ~TransactionRpcBase() {}
  
-+#include "yb/consensus/consensus.h"
+   void SendRpc() override {
++    // Retries run on threads without a wait state, so re-adopt the issuer's, as AsyncRpc does.
++    ADOPT_WAIT_STATE(wait_state_);
+     invoker_.Execute(tablet_id());
+   }
+ 
+@@ -95,6 +97,7 @@ class TransactionRpcBase : public rpc::Rpc, public internal::TabletRpc {
+                            rpc::ResponseCallback callback) = 0;
+ 
+   internal::TabletInvoker invoker_;
++  const ash::WaitStateInfoPtr wait_state_ = ash::WaitStateInfo::CurrentWaitState();
+ };
+ 
+ // UpdateTransactionRpc is used to call UpdateTransaction remote method of appropriate tablet.
+```
+
+**File**: `src/yb/tablet/operations.proto` (modified, +4/-0)
+```diff
+@@ -86,6 +86,10 @@ message TransactionStatePB {
+   // tablet's leader clears it once the persistence gate has passed the commit, so it never reaches
+   // the WAL or any follower.
+   optional OriginationInfoPB origination_info = 17;
 +
- #include "yb/docdb/doc_vector_index.h"
- #include "yb/docdb/docdb_util.h"
++  // Relevant only in COMMITTED and SEALED status. ASH metadata of the committing request, so that
++  // every replica, including a later leader, attributes the APPLYING requests it sends.
++  optional AshMetadataPB ash_metadata = 18;
+ }
  
-@@ -41,6 +43,8 @@
- #include "yb/yql/pgwrapper/pg_test_utils.h"
- #include "yb/yql/pgwrapper/pg_vector_index_test_base.h"
+ message TruncatePB {
+```
+
+**File**: `src/yb/tablet/transaction_coordinator.cc` (modified, +40/-3)
+```diff
+@@ -25,6 +25,8 @@
+ #include <boost/multi_index/ordered_index.hpp>
+ #include <boost/multi_index_container.hpp>
  
-+DECLARE_bool(TEST_skip_deleting_split_tablets);
-+DECLARE_bool(enable_load_balancing);
- DECLARE_bool(TEST_stuck_add_tablet_to_table_task_enabled);
- DECLARE_bool(enable_automatic_tablet_splitting);
- DECLARE_int32(tasks_tracker_keep_time_multiplier);
-@@ -406,6 +410,11 @@ TEST_P(PgDistributedVectorIndexTest, AutoSplitDuringBackfill) {
-   // the vector index backfill starts writing reverse mapping records.
-   ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_automatic_tablet_splitting) = false;
- 
-+  // Keep the split parent, and keep its leader from being moved, so the backfill state of the
-+  // leader the master gates the split on can be checked once the split is seen.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_skip_deleting_split_tablets) = true;
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_load_balancing) = false;
++#include "yb/ash/wait_state.h"
 +
-   // Backfill the index in many small chunks and slow each chunk down, so the reverse mapping
-   // records accumulate and the backfill stays in progress long enough for the master to trigger
-   // the split.
-@@ -436,6 +445,23 @@ TEST_P(PgDistributedVectorIndexTest, AutoSplitDuringBackfill) {
-   auto peers = ASSERT_RESULT(
-       ListTabletPeersForTableName(cluster_.get(), "test", ListPeersFilter::kLeaders));
-   ASSERT_EQ(peers.size(), 1);
-+  const auto parent_id = peers.front()->tablet_id();
-+  // The parent's leader in the highest term, and that term; a null peer when no replica leads.
-+  // Replicas without consensus (not ready or shutting down) are skipped.
-+  auto parent_leader = [this, &parent_id]() -> Result<std::pair<tablet::TabletPeerPtr, int64_t>> {
-+    std::pair<tablet::TabletPeerPtr, int64_t> result(nullptr, -1);
-+    for (const auto& peer : VERIFY_RESULT(ListTabletPeers(cluster_.get(), parent_id))) {
-+      auto peer_consensus = peer->GetConsensus();
-+      if (!peer_consensus.ok()) {
-+        continue;
-+      }
-+      auto state = (*peer_consensus)->ConsensusState(consensus::CONSENSUS_CONFIG_COMMITTED);
-+      if (state.leader_uuid() == peer->permanent_uuid() && state.current_term() > result.second) {
-+        result = {peer, state.current_term()};
-+      }
-+    }
-+    return result;
-+  };
-   const auto base_size =
-       ASSERT_RESULT(peers.front()->shared_tablet())->GetCurrentVersionSstFilesSize();
-   LOG(INFO) << "Base table SST size: " << base_size;
-@@ -454,16 +480,57 @@ TEST_P(PgDistributedVectorIndexTest, AutoSplitDuringBackfill) {
-       std::this_thread::sleep_for(100ms * kTimeMultiplier);
+ #include "yb/client/client.h"
+ #include "yb/client/transaction_rpc.h"
+ 
+@@ -166,6 +168,7 @@ struct NotifyApplyingData {
+   SubtxnSetPB aborted;
+   HybridTime commit_time;
+   bool sealed;
++  ash::WaitStateInfoPtr wait_state;
+   uint32_t xrepl_origin_id = 0;
+   // Only for external/xcluster transactions. How long to wait before retrying a failed apply
+   // transaction.
+@@ -484,6 +487,10 @@ class TransactionState {
+     return aborted_subtxn_info_;
+   }
+ 
++  void SetCommitWaitState(ash::WaitStateInfoPtr wait_state) {
++    commit_wait_state_ = std::move(wait_state);
++  }
++
+   Result<TransactionStatusResult> GetStatus(
+       std::vector<ExpectedTabletBatches>* expected_tablet_batches) const {
+     switch (status_) {
+@@ -620,6 +627,7 @@ class TransactionState {
+                  .aborted = GetAbortedSubtxnInfo()->pb(),
+                  .commit_time = commit_time_,
+                  .sealed = status_ == TransactionStatus::SEALED,
++                 .wait_state = commit_wait_state_,
+                  .xrepl_origin_id = xrepl_origin_id_});
+           }
+         }
+@@ -1075,6 +1083,7 @@ class TransactionState {
+             .aborted = GetAbortedSubtxnInfo()->pb(),
+             .commit_time = commit_time_,
+             .sealed = status_ == TransactionStatus::SEALED,
++            .wait_state = commit_wait_state_,
+             .xrepl_origin_id = xrepl_origin_id_,
+         });
+       }
+@@ -1142,6 +1151,8 @@ class TransactionState {
+   size_t tablets_with_not_applied_intents_ = 0;
+   // Don't resend applying until this time.
+   MonoTime resend_applying_time_;
++  // Carries the replicated ASH metadata of the commit, for APPLYING sends.
++  ash::WaitStateInfoPtr commit_wait_state_;
+   int64_t first_entry_raft_index_ = std::numeric_limits<int64_t>::max();
+ 
+   // Metadata tracking aborted subtransaction IDs in this transaction.
+@@ -1503,6 +1514,14 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+       return std::move(id.status());
      }
-   });
--  // Watch for the tablet split. When it happens, the vector index backfill must already be done:
--  // the split has to wait until the backfill completes.
--  threads.AddThreadFunctor([&backfill_done, &num_tablets, &stop = threads.stop_flag()] {
-+  // While the parent stays in this term, its leader is the replica the master consults.
-+  int64_t initial_term = -1;
-+  ASSERT_OK(WaitFor([&parent_leader, &initial_term]() -> Result<bool> {
-+    initial_term = VERIFY_RESULT(parent_leader()).second;
-+    return initial_term >= 0;
-+  }, 30s * kTimeMultiplier, "Parent tablet leader"));
-+  // Whether the replica has a vector index and no active backfill.
-+  auto backfill_done_on = [](const tablet::TabletPeerPtr& peer) {
-+    auto tablet = peer ? peer->shared_tablet_maybe_null() : nullptr;
-+    if (!tablet) {
-+      return false;
-+    }
-+    auto list = tablet->vector_indexes().List();
-+    return list && !list->empty() && !tablet->vector_indexes().HasActiveBackfill();
-+  };
-+  // Watch for the tablet split: the master must hold it off until the leader it consults reports
-+  // the backfill done. Backfill state only goes from active to done, so a replica still backfilling
-+  // once the split is visible was backfilling when the master decided. Followers may legitimately
-+  // still be backfilling.
-+  threads.AddThreadFunctor(
-+      [this, &parent_id, &parent_leader, backfill_done_on, &num_tablets, initial_term,
-+       &stop = threads.stop_flag()] {
-     while (!stop.load(std::memory_order_acquire)) {
--      if (ASSERT_RESULT(num_tablets()) > 1) {
--        ASSERT_TRUE(backfill_done.load(std::memory_order_acquire))
-+      if (ASSERT_RESULT(num_tablets()) <= 1) {
-+        std::this_thread::sleep_for(50ms * kTimeMultiplier);
-+        continue;
+ 
++    ash::WaitStateInfoPtr commit_wait_state;
++    if (data.state.has_ash_metadata()) {
++      commit_wait_state = ash::WaitStateInfo::CreateIfAshIsEnabled<ash::WaitStateInfo>();
++      if (commit_wait_state) {
++        commit_wait_state->UpdateMetadataFromPB(data.state.ash_metadata().ToGoogleProtobuf());
 +      }
-+      const auto leader = ASSERT_RESULT(parent_leader());
-+      if (leader.second == initial_term) {
-+        // One leader per term, so this replica led when the master decided.
-+        ASSERT_TRUE(backfill_done_on(leader.first))
-             << "Tablet split started before the vector index backfill finished";
--        break;
-+      } else {
-+        // The consulted leader is unknown, but it reported done, so some replica
++    }
++
+     bool last_transaction = false;
+     Status result;
+     {
+@@ -1511,9 +1530,13 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+       if (it == managed_transactions_.end()) {
+         return Status::OK();
+       }
+-      managed_transactions_.modify(it, [&result, &data](TransactionState& state) {
+-        result = state.ProcessReplicated(data);
+-      });
++      managed_transactions_.modify(
++          it, [&result, &data, &commit_wait_state](TransactionState& state) {
++            if (commit_wait_state) {
++              state.SetCommitWaitState(std::move(commit_wait_state));
++            }
++            result = state.ProcessReplicated(data);
++          });
+       CheckCompleted(it);
+       last_transaction = managed_transactions_.empty();
+     }
+@@ -1575,6 +1598,17 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+       return;
+     }
+ 
++    // Taken on the committing RPC's thread: a queued commit is submitted under another request's
++    // wait state.
++    if (state.status() == TransactionStatus::COMMITTED ||
++        state.status() == TransactionStatus::SEALED) {
++      if (const auto& wait_state = ash::WaitStateInfo::CurrentWaitState()) {
++        auto& metadata = *request->mutable_request()->mutable_ash_metadata();
++        wait_state->MetadataToPB(&metadata);
++        metadata.clear_rpc_request_id();
++      }
++    }
++
+     std::optional<tserver::UpdateTransactionWaitingForStatusRequestPB> opt_probe = std::nullopt;
+     {
+       Lock lock(this, term);
+@@ -1730,6 +1764,9 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+     }
+     *state.mutable_aborted() = action.aborted;
+ 
++    // Without replicated metadata, keep the caller's, e.g. the applying operation's.
++    ADOPT_WAIT_STATE(
++        action.wait_state ? action.wait_state : ash::WaitStateInfo::CurrentWaitState());
+     auto handle = rpcs_.Prepare();
+     if (handle != rpcs_.InvalidHandle()) {
+       *handle = UpdateTransaction(
+```
+
+---
+
+### Incident Patch 3: `63f018d5` (2026-12-07)
+**Commit Message**: [DB-27360] Build: Update thirdparty to pick up OpenSSL 3.5.10 (#40398)
+
+## Summary
+
+Jira: DB-27360
+
+Moves the thirdparty pin to commit `7890b3fbb2`, which picks up
+yugabyte/yugabyte-db-thirdparty#388: OpenSSL 3.5.9 to 3.5.10. OpenSSL
+3.5.10 fixes CVE-2026-95691, CVE-2026-107493, CVE-2026-107494,
+CVE-2026-107496, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786,
+CVE-2026-88823 and CVE-2026-95692.
+
+`build-support/thirdparty_archives.yml` was regenerated with
+`build-support/thirdparty_tool --update`. The FIPS provider is
+unchanged.
+
+The new thirdparty commit also carries
+yugabyte/yugabyte-db-thirdparty#386 and
+yugabyte/yugabyte-db-thirdparty#387, merged since the current pin
+(`2e9e2b4d55`).
+
+## Test Plan
+
+- `build-support/thirdparty_tool --update` found a valid release for
+each of the 20 configurations.
+- CI build and tests on this PR.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Mythos 5.2 <[REDACTED_EMAIL]>
+
+**File**: `build-support/thirdparty_archives.yml` (modified, +21/-21)
+```diff
+@@ -1,107 +1,107 @@
+-sha: 2e9e2b4d550a01aeb0233b8e8a7044f8da5f1da1
++sha: 7890b3fbb2dc11596df82cf443aeac6fe94e4b97
+ archives:
+ 
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang19
+-    tag: v20261102085028-2e9e2b4d55-almalinux8-aarch64-clang19
++    tag: v20261204151401-7890b3fbb2-almalinux8-aarch64-clang19
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang19
+     lto_type: full
+-    tag: v20261102085003-2e9e2b4d55-almalinux8-aarch64-clang19-full-lto
++    tag: v20261204151410-7890b3fbb2-almalinux8-aarch64-clang19-full-lto
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang21
+-    tag: v20261102084948-2e9e2b4d55-almalinux8-aarch64-clang21
++    tag: v20261204151415-7890b3fbb2-almalinux8-aarch64-clang21
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang21
+     lto_type: full
+-    tag: v20261102084955-2e9e2b4d55-almalinux8-aarch64-clang21-full-lto
++    tag: v20261204151430-7890b3fbb2-almalinux8-aarch64-clang21-full-lto
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102085017-2e9e2b4d55-almalinux8-x86_64-clang19
++    tag: v20261204151349-7890b3fbb2-almalinux8-x86_64-clang19
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang19
+     lto_type: full
+-    tag: v20261102084955-2e9e2b4d55-almalinux8-x86_64-clang19-full-lto
++    tag: v20261204151435-7890b3fbb2-almalinux8-x86_64-clang19-full-lto
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102085013-2e9e2b4d55-almalinux8-x86_64-clang21
++    tag: v20261204151325-7890b3fbb2-almalinux8-x86_64-clang21
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang21
+     lto_type: full
+-    tag: v20261102084952-2e9e2b4d55-almalinux8-x86_64-clang21-full-lto
++    tag: v20261204151410-7890b3fbb2-almalinux8-x86_64-clang21-full-lto
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102084946-2e9e2b4d55-almalinux8-x86_64-gcc15
++    tag: v20261204151410-7890b3fbb2-almalinux8-x86_64-gcc15
+ 
+   - os_type: almalinux9
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102084932-2e9e2b4d55-almalinux9-x86_64-clang19
++    tag: v20261204151429-7890b3fbb2-almalinux9-x86_64-clang19
+ 
+   - os_type: almalinux9
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102085011-2e9e2b4d55-almalinux9-x86_64-clang21
++    tag: v20261204151449-7890b3fbb2-almalinux9-x86_64-clang21
+ 
+   - os_type: almalinux9
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102085017-2e9e2b4d55-almalinux9-x86_64-gcc15
++    tag: v20261204151407-7890b3fbb2-almalinux9-x86_64-gcc15
+ 
+   - os_type: macos
+     architecture: arm64
+     compiler_type: clang21
+-    tag: v20261102084739-2e9e2b4d55-macos-arm64-clang21
++    tag: v20261204151139-7890b3fbb2-macos-arm64-clang21
+ 
+   - os_type: macos
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102084843-2e9e2b4d55-macos-x86_64-clang21
++    tag: v20261204151333-7890b3fbb2-macos-x86_64-clang21
+ 
+   - os_type: ubuntu22.04
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102084936-2e9e2b4d55-ubuntu2204-x86_64-clang19
++    tag: v20261204151409-7890b3fbb2-ubuntu2204-x86_64-clang19
+ 
+   - os_type: ubuntu22.04
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102084902-2e9e2b4d55-ubuntu2204-x86_64-clang21
++    tag: v20261204151352-7890b3fbb2-ubuntu2204-x86_64-clang21
+ 
+   - os_type: ubuntu22.04
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102084948-2e9e2b4d55-ubuntu2204-x86_64-gcc15
++    tag: v20261204151424-7890b3fbb2-ubuntu2204-x86_64-gcc15
+ 
+   - os_type: ubuntu24.04
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102084957-2e9e2b4d55-ubuntu2404-x86_64-clang19
++    tag: v20261204151349-7890b3fbb2-ubuntu2404-x86_64-clang19
+ 
+   - os_type: ubuntu24.04
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102084904-2e9e2b4d55-ubuntu2404-x86_64-clang21
++    tag: v20261204151426-7890b3fbb2-ubuntu2404-x86_64-clang21
+ 
+   - os_type: ubuntu24.04
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102085037-2e9e2b4d55-ubuntu2404-x86_64-gcc15
++    tag: v20261204151508-7890b3fbb2-ubuntu2404-x86_64-gcc15
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40430** (closed): [#40429] DocDB: Skip DocumentDBTest.DropCollectionAndDatabase while documentdb is not built on PG19 (@csi-fix)
-- **PR #40422** (closed): [#40408] DocDB: Add an in-process tserver read benchmark that bypasses Postgres and RPC (@spolitov)
-- **PR #40411** (2026-12-06): [BACKPORT 2026.1][#40091] YSQL: Pin admin session to one backend in org.yb.pgsql.TestPgPasswordValidity#testConfigFileReload (@csi-fix)
-- **PR #40401** (2026-12-05): [BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
-- **PR #40400** (2026-12-05): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
-- **PR #40399** (closed): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40548** (closed): [#40461] docdb: Uncap retry limit when entering quick retry loop for tserver with expired lease (@es1024)
+- **PR #40507** (2026-12-07): [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow (@csi-fix)
+- **PR #40496** (2026-12-07): [BACKPORT 2026.2][PLAT-23431] YBA: K8s disk resize also resizes the RR to the primary's size (@yorq)
+- **PR #40494** (2026-12-07): [BACKPORT 2026.1][#33309] CDC: Supporting proper retaining of dynamically added tables for publication bound CDC streams (@devansh5398)
+- **PR #40475** (2026-12-07): [BACKPORT 2026.2.0][PLAT-24040] YBA: Keep YBC enabled in the master phase of a K8s edit (#38785) (@Arpit-yb)
+- **PR #40473** (2026-12-07): [BACKPORT 2026.2.0][PLAT-24362] ui: 'Find out More' points to wrong link under onboarding tooltip (#40467) (@Lingeshwar)
 
 ---
 
@@ -3070,73 +2701,41 @@ Before the backfill starts, the test waits for the parent tablet to have a leade
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade
+## X. [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/commands/indexcmds.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/yql/pgwrapper/pg_auto_analyze-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `074fb5d6`: [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9c8e3048`: [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/commands/indexcmds.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/yql/pgwrapper/pg_auto_analyze-test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-			else if ((yb_binary_restore || IsBinaryUpgrade) &&
-					 OidIsValid(binary_upgrade_next_tablegroup_oid))
-			{
-				/* Same preserved-OID path as CREATE TABLE (yb_cmds.c). */
-				tablegroupId = YbResolveNextTablegroup(&tablegroup_name);
-			}
-			else if (stmt->primary && OidIsValid(tablegroupId))
-				 * PRIMARY KEY always shares the indexed table's tablegroup
-				 * (tablespace was already forced to the table's above).  Do
-				 * not fall through to default: during IsBinaryUpgrade the
-				 * default group may not exist in the restored catalog yet,
-				 * and creating it would allocate a new DocDB colocation
-				 * parent which major upgrade forbids.
-				tablegroup_name = get_tablegroup_name(tablegroupId);
-				 * Backup-restore fallback when no set_next_tablegroup_oid
-				 * preamble: tablegroupId is already the indexed table's
-				 * group. Keep off IsBinaryUpgrade (source indexes without a
-				 * tablespace land in default; upgrade must match that).
+    // The LISTEN/NOTIFY bootstrap's yb_system relcache preload (~4.4MB) can run concurrently with
+    // the test's connect or ANALYZE, and together they exceed the limit, so one call is dropped.
+    options->extra_master_flags.push_back("--ysql_yb_enable_listen_notify=false");
+    // With the default batch size the setup INSERT sends ~2.5MB write requests; two in flight
+    // exceed the 5MB read buffer limit. A rejected call gets no response, so the backend would
+    // block on it until the RPC timeout.
+    // Two default-sized ~2.5MB write batches in flight exceed the 5MB read buffer limit.
+    ASSERT_OK(conn1.Execute("SET ysql_session_max_batch_size = 512"));
+    ASSERT_OK(conn1.Execute("RESET ysql_session_max_batch_size"));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-			else if (yb_binary_restore && OidIsValid(binary_upgrade_next_tablegroup_oid))
-				Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
-				bool		is_default = binary_upgrade_next_tablegroup_default;
-
-				binary_upgrade_next_tablegroup_default = false;
-
-				 * In yb_binary_restore if tablespaceId is not valid but
-				 * binary_upgrade_next_tablegroup_oid is valid, that implies
-				 * either:
-				 * 1. it is a default tablespace.
-				 * 2. we are restoring without tablespace information.
-				 * In this case all tables are restored to default tablespace,
-				 * while maintaining the colocation properties, and tablegroup's
-				 * name will be colocation_restore_tablegroupId, while default
-				 * tablegroup's name would still be default.
-				 *
-				 * The implicit tablegroup may already exist from an earlier
-				 * restore step (e.g. the indexed table was restored with
-				 * --use_tablespaces using the colocation_<tablespace_oid>
-				 * name). Look up by OID before falling back to the restore
-				 * name.
-				tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
-				if (tablegroup_name != NULL)
-				{
-					tablegroupId = preserved_tablegroup_oid;
-					binary
+    // With the default batch size the setup INSERT sends ~2.5MB write requests, which the 4MB read
+    // buffer limit can reject. A rejected call gets no response, so the backend would block on it
+    // until the RPC timeout.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `074fb5d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9c8e3048` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,24 +4,24 @@
 {
   "source_repository": "fastify/fastify",
   "source_url": "https://github.com/fastify/fastify",
-  "source_version": "a319fa2d",
+  "source_version": "45a7975d",
   "license": "MIT",
-  "timestamp": "2026-12-03T14:10:11.673Z",
+  "timestamp": "2026-12-08T01:18:38.613Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fastify-fastify",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fastify/fastify](https://github.com/fastify/fastify) (Revision: `a319fa2d`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T14:10:11.673Z`  
+> **Provenance**: Harvested from [fastify/fastify](https://github.com/fastify/fastify) (Revision: `45a7975d`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T01:18:38.613Z`  
 > **Learning ID**: `learn-github-fastify-fastify`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fastify/fastify:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fastify-fastify-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fastify/fastify](https://github.com/fastify/fastify))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:10:09.986Z  
+> **Harvest Timestamp**: 2026-12-08T01:18:36.855Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and low overhead web framework, for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 37490 stars
+- **Stars / Engagement**: 37512 stars
 
 ---
 
@@ -1318,66 +1318,315 @@ fastify.listen({ port: 3000 }, (err, address) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a319fa2d` (2026-11-30)
-**Commit Message**: docs: mention @fastify/autoload in Getting Started (#7077)
+### Incident Patch 1: `9af89077` (2026-12-06)
+**Commit Message**: docs: require return reply in async hooks unconditionally (#7271)
 
-**File**: `docs/Guides/Getting-Started.md` (modified, +5/-0)
+The section said `reply.send()` must be called before the async
+function returns, and introduced `return reply` only for sends from
+outside the promise chain. A bare `reply.send()` inside an async hook
+satisfies that reading and still fails: the hook settles on the next
+microtask tick, while the onSend chain is still running, so
+`reply.sent` is still false when the hook chain checks it and the
+route handler runs.
+
+With zero or one async onSend hooks the bare form happens to work, so
+it can break later when an unrelated hook is added.
+
+Make `return reply` (or `await`) unconditional for async hooks and
+explain why the bare form is not equivalent.
+
+Refs: #7090
+Refs: #7129
+
+Co-authored-by: Antonio Tripodi <[REDACTED_EMAIL]>
+
+**File**: `docs/Reference/Hooks.md` (modified, +19/-5)
 ```diff
-@@ -445,6 +445,11 @@ above structure.
-           └── your services
- ```
- 
-+You can load every plugin in a directory with
-+[`@fastify/autoload`](https://github.com/fastify/fastify-autoload).
-+Register that plugin after the plugins it depends on, so the loading
-+order above still applies.
+@@ -343,11 +343,25 @@ example when implementing an authentication hook. Replying from a hook implies
+ that the hook chain is __stopped__ and the rest of the hooks and handlers are
+ not executed. If the hook is using the callback approach, i.e. it is not an
+ `async` function or it returns a `Promise`, it is as simple as calling
+-`reply.send()` and avoiding calling the callback. If the hook is `async`,
+-`reply.send()` __must__ be called _before_ the function returns or the promise
+-resolves, otherwise, the request will proceed. When `reply.send()` is called
+-outside of the promise chain, it is important to `return reply` otherwise the
+-request will be executed twice.
++`reply.send()` and avoiding calling the callback. If the hook is `async`, you
++__must__ `return reply`, or `await` the `send()` call, every time. This is
++required whether or not the response is sent from inside the promise chain:
 +
- ### Validate your data
- <a id="validate-data"></a>
++```js
++fastify.addHook('preHandler', async (request, reply) => {
++  return reply.code(401).send({ error: 'unauthorized' })
++})
++```
++
++Calling `reply.send()` and letting the `async` function return on its own is
++__not__ sufficient. `Reply` is a thenable that settles when the response has
++finished being written, so returning or awaiting it is what makes the hook wait
++for that; a bare `reply.send()` lets the hook settle on the next microtask tick
++instead, while the `onSend` chain is still running. The hook chain then sees a
++response that has not ended yet and continues into the route handler. Whether
++this happens depends on how many other `async` hooks are registered, so the
++bare form can appear to work and then stop working when an unrelated hook is
++added elsewhere.
  
+ It is important to __not mix callbacks and `async`/`Promise`__, otherwise the
+ hook chain will be executed twice.
 ```
 
 ---
 
-### Incident Patch 2: `804b8d60` (2026-11-29)
-**Commit Message**: docs: explain favicon route matching pitfall with dynamic routes (#7106)
+### Incident Patch 2: `34402707` (2026-12-04)
+**Commit Message**: fix: key the serialization cache by httpStatus and contentType (#6990)
 
-Document that root-level parametric (`/:param`) and wildcard (`/*`)
-routes also match the automatic `/favicon.ico` request sent by
-browsers, which can trigger unexpected validation errors
-(`FST_ERR_VALIDATION`) or handler execution.
+`compileSerializationSchema` forwards `httpStatus` and `contentType` to
+the serializer compiler, but the cache was keyed on the schema object
+alone, so a second call with the same schema and different metadata
+returned the serializer built for the first call.
 
-Mention two mitigations: registering an explicit static route
-(e.g. returning 204) or using `fastify-no-icon`.
+With a custom serializer compiler, the WeakMap now holds a per-schema
+toad-cache `FifoMap` keyed by the `httpStatus`/`contentType` pair, so
+each pair gets its own serializer and repeated calls with the same pair
+still hit the cache. The default compiler ignores both values, so it
+still compiles each schema once and every pair shares that function.
+`getSerializationFunction(schema)` has no metadata argument to look up
+with, so it keeps returning the function compiled first for that schema,
+which is what it returned before; the docs now say so.
 
-Fixes #6278
+Closes #6987
 
-**File**: `docs/Reference/Routes.md` (modified, +8/-0)
+**File**: `docs/Reference/Reply.md` (modified, +7/-0)
 ```diff
-@@ -258,6 +258,14 @@ To register a **parametric** path, use a *colon* before the parameter name. For
- **wildcard**, use a *star*. Static routes are always checked before parametric
- and wildcard routes.
+@@ -939,6 +939,10 @@ By calling this function using a provided `schema` or `httpStatus`,
+ and the optional `contentType`, it will return a `serialization` function
+ that can be used to serialize diverse inputs. It returns `undefined` if no
+ serialization function was found using either of the provided inputs.
++When a `schema` is given, the oldest function still cached for that schema is
++returned, regardless of the `httpStatus` and `contentType` it was compiled with.
++The cache holds 100 functions per schema, so after that the oldest ones are
++evicted and a later one is returned.
  
-+Because non-static requests fall through to dynamic routes when no static route
-+matches, root-level parametric routes (such as `/:param`) or wildcard routes
-+(such as `/*`) will match automatic browser requests like `/favicon.ico`. When
-+unhandled, this can trigger route validation or application handlers
-+unexpectedly. To prevent this, register an explicit static route (such as
-+returning a `204` status code), or use a plugin such as
-+[`fastify-no-icon`](https://github.com/jsumners/fastify-no-icon).
+ This heavily depends of the `schema#responses` attached to the route, or
+ the serialization functions compiled by using `compileSerializationSchema`.
+@@ -983,6 +987,9 @@ a `WeakMap` for reducing compilation calls.
+ The optional parameters `httpStatus` and `contentType`, if provided,
+ are forwarded directly to the `SerializerCompiler`, so it can be used
+ to compile the serialization function if a custom `SerializerCompiler` is used.
++With a custom `SerializerCompiler` they are part of the cache key too, so the
++same `schema` compiled with different values gets its own serialization
++function. The default compiler ignores them and compiles each `schema` once.
+ 
+ This heavily depends of the `schema#responses` attached to the route, or
+ the serialization functions compiled by using `compileSerializationSchema`.
+```
+
+**File**: `lib/reply.js` (modified, +23/-10)
+```diff
+@@ -59,6 +59,7 @@ const {
+ } = require('./errors')
+ const decorators = require('./decorate')
+ const ContentType = require('./content-type.js')
++const { FifoMap: Fifo } = require('toad-cache')
+ 
+ const toString = Object.prototype.toString
+ const HTTP2_WRITE_CHUNK_SIZE = 64 * 1024
+@@ -369,7 +370,7 @@ Reply.prototype.getSerializationFunction = function (schemaOrStatus, contentType
+       serialize = this[kRouteContext][kSchemaResponse]?.[schemaOrStatus]
+     }
+   } else if (typeof schemaOrStatus === 'object') {
+-    serialize = this[kRouteContext][kReplyCacheSerializeFns]?.get(schemaOrStatus)
++    serialize = this[kRouteContext][kReplyCacheSerializeFns]?.get(schemaOrStatus)?.first.value
+   }
+ 
+   return serialize
+@@ -379,9 +380,20 @@ Reply.prototype.compileSerializationSchema = function (schema, httpStatus, conte
+   const { request } = this
+   const { method, url } = request
+ 
++  // The default compiler ignores httpStatus and contentType, so one fn per
++  // schema is enough. A custom compiler may use them, so they join the key.
++  const cacheKey = this[kRouteContext].serializerCompiler != null ||
++    this.server[kSchemaController].isCustomSerializerCompiler
++    ? `${httpStatus}:${contentType}`
++    : ''
 +
- ```js
- // parametric
- fastify.get('/example/:userId', function (request, reply) {
+   // Check if serialize function already compiled
+-  if (this[kRouteContext][kReplyCacheSerializeFns]?.has(schema)) {
+-    return this[kRouteContext][kReplyCacheSerializeFns].get(schema)
++  let cachedFns = this[kRouteContext][kReplyCacheSerializeFns]?.get(schema)
++  if (cachedFns != null) {
++    const cachedFn = cachedFns.get(cacheKey)
++    if (cachedFn != null) {
++      return cachedFn
++    }
+   }
+ 
+   const serializerCompiler = this[kRouteContext].serializerCompiler ||
+@@ -410,7 +422,13 @@ Reply.prototype.compileSerializationSchema = function (schema, httpStatus, conte
+     this[kRouteContext][kReplyCacheSerializeFns] = new WeakMap()
+   }
+ 
+-  this[kRouteContext][kReplyCacheSerializeFns].set(schema, serializeFn)
++  cachedFns = this[kRouteContext][kReplyCacheSerializeFns].get(schema)
++  if (cachedFns == null) {
++    cachedFns = new Fifo(100)
++    this[kRouteContext][kReplyCacheSerializeFns].set(schema, cachedFns)
++  }
++
++  cachedFns.set(cacheKey, serializeFn)
+ 
+   return serializeFn
+ }
+@@ -438,12 +456,7 @@ Reply.prototype.serializeInput = function (input, schema, httpStatus, contentTyp
+       throw new FST_ERR_MISSING_SERIALIZATION_FN(httpStatus)
+     }
+   } else {
+-    // Check if serialize function already compiled
+-    if (this[kRouteContext][kReplyCacheSerializeFns]?.has(schema)) {
+-      serialize = this[kRouteContext][kReplyCacheSerializeFns].get(schema)
+-    } else {
+-      serialize = this.compileSerializationSchema(schema, httpStatus, contentType)
+-    }
++    serialize = this.compileSerializationSchema(schema, httpStatus, contentType)
+   }
+ 
+   return serialize(input)
+```
+
+**File**: `test/internals/reply-serialize.test.js` (modified, +107/-1)
+```diff
+@@ -63,7 +63,7 @@ function getResponseSchema () {
+ }
+ 
+ test('Reply#compileSerializationSchema', async t => {
+-  t.plan(4)
++  t.plan(7)
+ 
+   await t.test('Should return a serialization function', async t => {
+     const fastify = Fastify()
+@@ -202,6 +202,112 @@ test('Reply#compileSerializationSchema', async t => {
+     }
+   )
+ 
++  await t.test('Should compile a new serialize fn when the metadata changes', async t => {
++    const fastify = Fastify()
++    const compiled = []
++    let first, fromCache
++
++    t.plan(7)
++
++    const schemaObj = getDefaultSchema()
++
++    const custom = ({ httpStatus, contentType }) => {
++      compiled.push({ httpStatus, contentType })
++      return input => JSON.stringify({ httpStatus, contentType, ...input })
++    }
++
++    fastify.get('/', { serializerCompiler: custom }, (req, reply) => {
++      first = reply.compileSerializationSchema(schemaObj, '200', 'application/json')
++      const second = reply.compileSerializationSchema(schemaObj, '201', 'application/json')
++      const third = reply.compileSerializationSchema(schemaObj, '200', 'application/vnd.example+json')
++
++      t.assert.notStrictEqual(first, second)
++      t.assert.notStrictEqual(first, third)
++      t.assert.strictEqual(
++        second({ hello: 'world' }),
++        JSON.stringify({ httpStatus: '201', contentType: 'application/json', hello: 'world' })
++      )
++      t.assert.strictEqual(
++        third({ hello: 'world' }),
++        JSON.stringify({ httpStatus: '200', contentType: 'application/vnd.example+json', hello: 'world' })
++      )
++      t.assert.deepStrictEqual(compiled, [
++        { httpStatus: '200', contentType: 'application/json' },
++        { httpStatus: '201', contentType: 'application/json' },
++        { httpStatus: '200', contentType: 'application/vnd.example+json' }
++      ])
++
++      t.assert.strictEqual(reply.compileSerializationSchema(schemaObj, '200', 'application/json'), first)
++
++      fromCache = reply.getSerializationFunction(schemaObj)
++
++      reply.send({ hello: 'world' })
++    })
++
++    await fastify.inject({
++      path: '/',
++      method: 'GET'
++    })
++
++    t.assert.strictEqual(fromCache, first)
++  })
++
++  await t.test('Should return the oldest remaining serialize fn once the cache evicts', async t => {
++    const fastify = Fastify()
++    const fns = []
++    let fromCache
++
++    t.plan(1)
++
++    const schemaObj = getDefaultSchema()
++
++    const custom = ({ httpStatus }) => {
++      return input => JSON.stringify({ httpStatus, ...input })
++    }
++
++    fastify.get('/', { serializerCompiler: custom }, (req, reply) => {
++      for (let i = 0; i < 101; i++) {
++        fns.push(reply.compileSerializationSchema(schemaObj, String(i), 'application/json'))
++      }
++
++      fromCache = reply.getSerializationFunction(schemaObj)
++
++      reply.send({ hello: 'world' })
++    })
++
++    await fastify.inject({
++      path: '/',
++      method: 'GET'
++    })
++
++    t.assert.strictEqual(fromCache, fns[1])
++  })
++
++  await t.test('Should compile the schema once with the default compiler', async t => {
++    const fastify = Fastify()
++
++    t.plan(3)
++
++    const schemaObj = getDefaultSchema()
++
++    fastify.get('/', (req, reply) => {
++      const first = reply.compileSerializationSchema(schemaObj, '200', 'application/json')
++      const second = reply.compileSerializationSchema(schemaObj, '201', 'application/json')
++      const third = reply.compileSerializationSchema(schemaObj, '200', 'application/vnd.example+json')
++
++      t.assert.strictEqual(first, second)
++      t.assert.strictEqual(first, third)
++      t.assert.strictEqual(reply.getSerializationFunction(schemaObj), first)
++
++      reply.send({ hello: 'world' })
++    })
++
++    await fastify.inject({
++      path: '/',
++      method: 'GET'
++    })
++  })
++
+   await t.test('Should build a WeakMap for cache when called', async t => {
+     const fastify = Fastify()
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7302** (2026-12-07): [Backport 5.x] docs: require return reply in async hooks unconditionally (backport #7271) (@Tony133)
+- **PR #7301** (2026-12-07): docs(ecosystem): remove archived and deleted plugins, update moved repo links (@goonerlabs)
+- **PR #7300** (closed): docs: add Fastify Security team section (@UlisesGascon)
+- **PR #7297** (2026-12-04): [Backport 5.x] fix: key the serialization cache by httpStatus and contentType (backport #6990) (@mcollina)
 - **PR #7283** (2026-11-30): [Backport 5.x] docs: mention @fastify/autoload in Getting Started (@github-actions[bot])
 - **PR #7282** (2026-11-29): [Backport 5.x] docs: explain favicon route matching pitfall with dynamic routes (@github-actions[bot])
-- **PR #7277** (2026-11-28): [Backport 5.x] fix(server): do not crash when the interface list cannot be enumerated (@github-actions[bot])
-- **PR #7276** (2026-11-28): [Backport 5.x] docs(ecosystem): add validonce (backport #7272) (@Tony133)
-- **PR #7272** (2026-11-28): docs(ecosystem): add validonce (@nhunsaker)
-- **PR #7270** (2026-11-28): fix(server): do not crash when the interface list cannot be enumerated (@defaultuser233)
 
 ---
 
@@ -1397,35 +1646,53 @@ Fixes #6278
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: mention @fastify/autoload in Getting Started
+## X. docs: require return reply in async hooks unconditionally
 
 **RULE**:
-When implementing operations in `docs/Guides/Getting-Started.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/Reference/Hooks.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a319fa2d`: docs: mention @fastify/autoload in Getting Started. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9af89077`: docs: require return reply in async hooks unconditionally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/Guides/Getting-Started.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/Reference/Hooks.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-You can load every plugin in a directory with
-[`@fastify/autoload`](https://github.com/fastify/fastify-autoload).
-Register that plugin after the plugins it depends on, so the loading
-order above still applies.
+`reply.send()` and avoiding calling the callback. If the hook is `async`, you
+__must__ `return reply`, or `await` the `send()` call, every time. This is
+required whether or not the response is sent from inside the promise chain:
 
+```js
+fastify.addHook('preHandler', async (request, reply) => {
+  return reply.code(401).send({ error: 'unauthorized' })
+})
+```
+
+Calling `reply.send()` and letting the `async` function return on its own is
+__not__ sufficient. `Reply` is a thenable that settles when the response has
+finished being written, so returning or awaiting it is what makes the hook wait
+for that; a bare `reply.send()` lets the hook settle on the next microtask tick
+instead, while the `onSend` chain is still running. The hook chain then sees a
+response that has not ended yet and continues into the route handler. Whether
+this happens depends on how many other `async` hooks are registered, so the
+bare form can appear to work and then stop working when an unrelated hook is
+added elsewhere.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`reply.send()` and avoiding calling the callback. If the hook is `async`,
+`reply.send()` __must__ be called _before_ the function returns or the promise
+resolves, otherwise, the request will proceed. When `reply.send()` is called
+outside of the promise chain, it is important to `return reply` otherwise the
+request will be executed twice.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a319fa2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9af89077` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "f161acfb",
+  "source_version": "ee11d26c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T18:47:40.035Z",
+  "timestamp": "2026-12-08T01:18:50.250Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `f161acfb`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T18:47:40.035Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `ee11d26c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T01:18:50.250Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:47:38.168Z  
+> **Harvest Timestamp**: 2026-12-08T01:18:48.724Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10683 stars
+- **Stars / Engagement**: 10688 stars
 
 ---
 
@@ -2257,16 +2257,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40148** (2026-12-03): **[BACKPORT 2024.2][#32931] docdb: Evict from removal queue after status location move**
-  *Symptoms*: ## Summary When we promote a transaction, we first send UpdateTransaction(PROMOTING) to every participant tablet indicating status tablet location has move. Once this has replicated to a majority for each participant, we then abort the transaction on the old status tablet.  Consider a peer of a participant in the minority that has not yet processed the status location move, which happened at hybrid time t1. It is possible for this peer to process this status location move after the transaction abort has been processed by the old transaction coordinator. Then, if it queries transaction status in this window, it is told that the transaction is aborted, and we add the transaction to the removal queue with the current time t2 > t1.  Once the safe time reaches t2, the peer has processed the status location move. We then clean up the transaction when processing the removal queue. But the transaction may still be running under the new status tablet, causing the peer to lose the data of this transaction.  This change adds status tablet to the removal queue entry, and evicts transactions from the queue whose current status tablet differs from the status tablet at the time it was added to the removal queue. Some changes were also made to move the local transaction state back to PENDING.  It is still possible to run into a similar issue if compaction runs in this window. This is left for a separate change.  ## Test Plan `ybd --cxx-test client_transaction_pr
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40148) <!-- Reviewable:end --> 
-  > I guess we can just give up on this. Though almost all of the non-trivial adaptations are required for 2025.2 as well.
+- **Issue #40548** (2026-12-07): **[#40461] docdb: Uncap retry limit when entering quick retry loop for tserver with expired lease**
+  *Symptoms*: ## Summary 3d664c00be20e5997e327b3ce9c3f3e3c106aaac added logic to retry quickly (every second) when a tserver's lease has expired, but master has not yet marked it as lost. This causes frequent retries that can quickly cause retry count to hit the max retry count (default unresponsive_ts_rpc_retry_limit = 20). The lock and associated DDL then fail, when it could have just waited for the lease to be marked lost and proceed successfully.  This changes the max retry count to be effectively unbounded (2^31-1) once we enter this retry loop.  ## Test Plan `./yb_build.sh --cxx-test object_lock-test --gtest_filter 'ObjectLockTest.AcquireSkipsDeadTServerSoonAfterLeaseLoss'`
 
-- **Issue #40137** (2026-12-03): **[YSQL] YSQL shared-memory exhaustion crashes all four TServers on YugabyteDB 2026.1.3.2-b1**
-  *Symptoms*: Jira Link: [DB-27361](https://yugabyte.atlassian.net/browse/DB-27361) ### Description  **Environment** Production Kubernetes cluster main, namespace yugabyte-system, with 3 masters and 4 TServers. TServer image yugabytedb/yugabyte:2026.1.3.2-b1.  **Incident** On 3 December 2026, starting around 13:43 UTC, all four TServers segfaulted and restarted, some repeatedly. The three masters stayed up. YSQL was intermittent. Clients saw dropped or refused connections and FATAL: sorry, too many clients already.  Each TServer had a 64 MiB /dev/shm mount from the container runtime. The effective flags were pg_client_use_shared_memory=true, big_shared_memory_allocated_limit=134217728 (128 MiB), and ysql_max_connections=500. During the incident, we observed roughly 390–400 PostgreSQL backends per sampled TServer, many idle.  **Evidence** On yb-tserver-2, /dev/shm reached 0 KiB free at 13:54:20.732 UTC. The TServer logged the following crash at 13:54:21 UTC. The same stack appeared on all four TServers.  ``` SIGSEGV (@0x4c) yb::tserver::PgSessionSharedMemoryManager::Impl::~Impl() yb::tserver::PgSessionSharedMemoryManager::Make() yb::tserver::PgClientServiceImpl::Heartbeat() ```   **Mitigation applied** We mounted a 256 MiB memory-backed emptyDir at /dev/shm on all four TServers and replaced the pods one at a time. After the rollout, each TServer answered a YSQL health query, all four were Ready, and the master reported zero dead nodes and zero under-replicated tablets. /dev/shm usage was 1
-  **Post-Mortem & Fix Analysis**:
-  > Closing as duplicate of #37312
+- **Issue #40507** (2026-12-07): **[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow**
+  *Symptoms*: ## Summary  The `PgAnalyzeReadBufferLimitTest` fixture limits the tserver read buffer with `--read_buffer_memory_limit=5000000`. At cluster start, the master's LISTEN/NOTIFY bootstrap creates `yb_system`, and that runs a ~4.4MB relcache preload on the same tserver. When the preload overlapped the test's connect or `ANALYZE test`, the two together went over the limit, so the tserver dropped a call without replying (`Call will be ignored`) and the caller hung until it timed out. The fixture now starts the master with `--ysql_yb_enable_listen_notify=false`, so the bootstrap never runs alongside the test. The setup `INSERT` in `AnalyzeWithBigRequest` also sets `ysql_session_max_batch_size = 512`, as `AnalyzeWithBigResponse` does, because two of its default ~2.5MB write batches in flight could go over the same limit; local verification hit this hang, while CSI's logs only show the connect and `ANALYZE` hangs.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh fastdebug --gcc15 --cxx-test pg_auto_analyze-test --gtest-filter PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest -n 180 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 ./yb_build.sh fastdebug --gcc15 --cxx-test pg_auto_analyze-test --gtest-filter PgAnalyzeReadBufferLimitTest.AnalyzeWithBigResponse -n 20 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2283,490 +2278,399 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd4419c1` (2026-12-03)
-**Commit Message**: [#37160] DocDB: Normalize cosine vectors and build new vector index chunks with inner product (#39601)
+### Incident Patch 1: `9c8e3048` (2026-12-07)
+**Commit Message**: [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow (#40507)
 
 ## Summary
 
-A single vector with coordinates around 1e20 or 1e-23 makes a cosine `ybhnsw` index return wrong results for the other rows.
-The SimSIMD f32 cosine kernels used by hnswlib and yb_hnsw accumulate in f32, so a squared length outside the float range gives NaN distances, and NaN breaks the HNSW heaps and neighbor selection.
-
-For cosine indexes `VectorLSM` now scales float vectors to unit length before inserting them, summing the squared length in double.
-New chunks are built with inner product, which equals cosine distance for unit vectors, and are marked with the new `VectorLSMChunkPB::vectors_normalized` manifest field.
-Chunks without the field were written before this change: they are still opened with cosine, and compactions normalize their vectors.
-Queries, and both vectors of `VectorLSM::Distance` used for uncommitted rows, are always normalized, since any chunk of a cosine index can use inner product.
-Through the new `DocVectorIndex::VectorMatches`, the vector index check of a cosine index accepts the normalized row vector as well as the row vector itself.
-
-`DocVec
-
-**File**: `src/yb/ann_methods/vector_lsm-test.cc` (modified, +151/-7)
-```diff
-@@ -12,6 +12,7 @@
- //
- 
- #include <map>
-+#include <optional>
- #include <set>
- 
- #include <google/protobuf/any.pb.h>
-@@ -33,6 +34,7 @@
- #include "yb/util/scope_exit.h"
- #include "yb/util/size_literals.h"
- #include "yb/util/status_format.h"
-+#include "yb/util/strongly_typed_bool.h"
- #include "yb/util/sync_point.h"
- #include "yb/util/tcmalloc_util.h"
- #include "yb/util/test_thread_holder.h"
-@@ -77,6 +79,8 @@ extern MonoDelta TEST_sleep_on_merged_chunk_populated;
- 
- namespace yb::ann_methods {
- 
-+YB_STRONGLY_TYPED_BOOL(NormalizeVectors);
-+
- namespace {
- 
- using ParamType = vector_index::StoreVectorPayload;
-@@ -101,6 +105,19 @@ Result<std::vector<vector_index::VectorLSMChunkPB>> LoadAliveManifestChunks(
-   return std::move(chunks);
- }
- 
-+Result<size_t> NumChunks(const std::string& storage_dir) {
-+  return VERIFY_RESULT(LoadAliveManifestChunks(Env::Default(), storage_dir)).size();
-+}
-+
-+// The number of chunks with VectorLSMChunkPB::vectors_normalized.
-+Result<size_t> NumNormalizedChunks(const std::string& storage_dir) {
-+  size_t result = 0;
-+  for (const auto& chunk : VERIFY_RESULT(LoadAliveManifestChunks(Env::Default(), storage_dir))) {
-+    result += chunk.vectors_normalized();
-+  }
-+  return result;
-+}
-+
- } // namespace
- 
- using vector_index::TEST_GetCompactionChunkMaxMemStoreBytes;
-@@ -255,6 +272,9 @@ class VectorLSMTestBase : public hnsw::VectorIndexTestBase {
-       size_t block_size = std::numeric_limits<size_t>::max(),
-       size_t min_entry_idx = 0);
- 
-+  // Inserts inserted_entries_[begin, end) in blocks of block_size.
-+  Status InsertEntryRange(FloatVectorLSM& lsm, size_t begin, size_t end, size_t block_size);
-+
-   Status InsertRandom(
-       FloatVectorLSM& lsm, size_t dimensions, size_t num_entries,
-       size_t block_size = std::numeric_limits<size_t>::max());
-@@ -269,10 +289,11 @@ class VectorLSMTestBase : public hnsw::VectorIndexTestBase {
-   Status WaitForCompactionsDone(
-       const FloatVectorLSM& lsm, MonoDelta timeout = MonoDelta::FromSeconds(60));
- 
--  void VerifyVectorLSM(FloatVectorLSM& lsm, size_t dimensions);
-+  void VerifyVectorLSM(FloatVectorLSM& lsm, size_t dimensions, float distance_tolerance = 0);
- 
-   void CheckQueryVector(
--      FloatVectorLSM& lsm, const FloatVectorLSM::Vector& query_vector, size_t max_num_results);
-+      FloatVectorLSM& lsm, const FloatVectorLSM::Vector& query_vector, size_t max_num_results,
-+      float distance_tolerance = 0);
- 
-   Result<std::vector<std::string>> GetFiles(FloatVectorLSM& lsm);
- 
-@@ -358,6 +379,9 @@ class VectorLSMTestBase : public hnsw::VectorIndexTestBase {
-   MergeFilterPtr merge_filter_;
-   // Passed to the indexes opened by OpenVectorLSM.
-   vector_index::VectorTenantExtractor tenant_extractor_;
-+  // Passed by OpenVectorLSM as VectorLSMOptions::normalize_vectors, with the inner product traits
-+  // as DocDB does for cosine. Without a value, the LSM gets no such traits, like an older binary.
-+  std::optional<NormalizeVectors> normalize_vectors_;
- 
-   MetricEntityPtr vector_index_metric_entity_ =
-       METRIC_ENTITY_table.Instantiate(metric_registry_.get(), "test_table");
-@@ -476,6 +500,20 @@ Status VectorLSMTestBase::InsertCube(
-   return Status::OK();
- }
- 
-+Status VectorLSMTestBase::InsertEntryRange(
-+    FloatVectorLSM& lsm, size_t begin, size_t end, size_t block_size) {
-+  for (auto i = begin; i < end; i += block_size) {
-+    FloatVectorLSM::InsertEntries block_entries(
-+        inserted_entries_.begin() + i, inserted_entries_.begin() + std::min(i + block_size, end));
-+    TestFrontiers frontiers(block_entries);
-+    for (size_t j = 0; j != block_entries.size(); ++j) {
-+      key_value_storage_.StoreVector(block_entries[j].vector_id, i + j + 1);
-+    }
-+    RETURN_NOT_OK(lsm.Insert(block_entries, { .frontiers = &frontiers }));
-+  }
-+  return Status::OK();
-+}
-+
- Status VectorLSMTestBase::InsertRandom(
-     FloatVectorLSM& lsm, size_t dimensions, size_t num_entries, size_t batch_size) {
-   inserted_entries_ = RandomEntries(dimensions, num_entries, store_vector_payload());
-@@ -536,6 +574,14 @@ Status VectorLSMTestBase::OpenVectorLSM(
-     .dimensions = dimensions,
-     .distance_kind = distance_kind,
-   };
-+  FloatVectorLSM::VectorIndexTraits normalized_traits;
-+  if (normalize_vectors_) {
-+    SCHECK_EQ(distance_kind, vector_index::DistanceKind::kCosine, InvalidArgument, "Not cosine");
-+    auto normalized_options = hnsw_options;
-+    normalized_options.distance_kind = vector_index::DistanceKind::kInnerProduct;
-+    normalized_traits = VERIFY_RESULT((CreateHnswlibIndexTraits<std::vector<float>, float>(
-+        block_cache_, normalized_options, mem_tracker, tenant_extractor_)));
-+  }
-   FloatVectorLSM::Options options = {
-     .log_prefix = "Test: ",
-     .storage_dir = dir,
-@@ -551,6 +597,8 @@ Status VectorLSMTestBase::OpenVectorLSM(
-     .metric_entity = vector_index_metric_entity_,
-     .block_cache_capacity = block_cache_->capacity(),
-     .store_vector_payload = store_vector_payload(),
-+    .normalized_vector_index_traits = 
-```
-
-**File**: `src/yb/docdb/doc_vector_index.cc` (modified, +44/-8)
-```diff
-@@ -45,6 +45,7 @@
- #include "yb/util/status_format.h"
- #include "yb/util/sync_point.h"
- 
-+#include "yb/vector_index/distance.h"
- #include "yb/vector_index/vectorann_util.h"
- #include "yb/vector_index/vector_lsm.h"
- #include "yb/vector_index/vector_lsm_metadata.h"
-@@ -104,6 +105,14 @@ DEFINE_test_flag(bool, vector_index_skip_reverse_mapping_write, false,
- DEFINE_test_flag(bool, vector_index_duplicate_inserted_vectors, false,
-     "Insert every vector into vector indexes twice, into different chunks.");
- 
-+// An AutoFlag because chunks store normalized vectors in place of the row vectors, which the vector
-+// index check of an older binary reports as mismatches. Hidden because turning it off brings back
-+// the NaN distances of #37160 for the vectors inserted after that.
-+DEFINE_RUNTIME_AUTO_bool(vector_index_normalize_cosine_vectors, kLocalPersisted, false, true,
-+    "Normalize the vectors of cosine vector indexes and build their new chunks with inner "
-+    "product. Applies to the indexes opened after it is set.");
-+TAG_FLAG(vector_index_normalize_cosine_vectors, hidden);
-+
- DECLARE_bool(vector_index_dump_stats);
- DECLARE_bool(vector_index_skip_filter_check);
- 
-@@ -139,22 +148,23 @@ vector_index::DistanceKind ConvertDistanceKind(PgVectorDistanceType dist_type) {
-   FATAL_INVALID_ENUM_VALUE(PgVectorDistanceType, dist_type);
- }
- 
--vector_index::HNSWOptions ConvertToHnswOptions(const PgVectorIdxOptionsPB& options) {
-+vector_index::HNSWOptions ConvertToHnswOptions(
-+    const PgVectorIdxOptionsPB& options, vector_index::DistanceKind distance_kind) {
-   return {
-     .dimensions = options.dimensions(),
-     .num_neighbors_per_vertex = options.hnsw().m(),
-     .num_neighbors_per_vertex_base = options.hnsw().m0(),
-     .ef_construction = options.hnsw().ef_construction(),
--    .distance_kind = ConvertDistanceKind(options.dist_type()),
-+    .distance_kind = distance_kind,
-   };
- }
- 
- template<vector_index::IndexableVectorType Vector,
-          vector_index::ValidDistanceResultType DistanceResult>
- Result<vector_index::VectorIndexTraitsPtr<Vector, DistanceResult>> HnswTraits(
-     const hnsw::BlockCachePtr& block_cache, const PgVectorIdxOptionsPB& options,
--    const MemTrackerPtr& mem_tracker) {
--  auto hnsw_options = ConvertToHnswOptions(options);
-+    vector_index::DistanceKind distance_kind, const MemTrackerPtr& mem_tracker) {
-+  auto hnsw_options = ConvertToHnswOptions(options, distance_kind);
-   auto backend = options.hnsw().backend();
-   switch (backend) {
-     case HnswBackend::YB_HNSW_USEARCH:
-@@ -185,11 +195,11 @@ template<vector_index::IndexableVectorType Vector,
-          vector_index::ValidDistanceResultType DistanceResult>
- auto GetVectorLSMTraits(
-     const hnsw::BlockCachePtr& block_cache, const PgVectorIdxOptionsPB& options,
--    const MemTrackerPtr& mem_tracker)
-+    vector_index::DistanceKind distance_kind, const MemTrackerPtr& mem_tracker)
-     -> Result<vector_index::VectorIndexTraitsPtr<Vector, DistanceResult>> {
-   switch (options.idx_type()) {
-     case PgVectorIndexType::HNSW:
--      return HnswTraits<Vector, DistanceResult>(block_cache, options, mem_tracker);
-+      return HnswTraits<Vector, DistanceResult>(block_cache, options, distance_kind, mem_tracker);
-     case PgVectorIndexType::DEPRECATED_DUMMY: [[fallthrough]];
-     case PgVectorIndexType::IVFFLAT: [[fallthrough]];
-     case PgVectorIndexType::UNKNOWN_IDX:
-@@ -205,7 +215,7 @@ Result<Vector> VectorFromYSQL(Slice slice) {
-   Slice original_slice = slice;
-   size_t size = VERIFY_RESULT((CheckedRead<uint16_t, LittleEndian>(slice)));
-   slice.RemovePrefix(2);
--  RSTATUS_DCHECK_EQ(
-+  SCHECK_EQ(
-       slice.size(), size * sizeof(typename Vector::value_type), Corruption,
-       Format("Wrong vector value size, vector: $0", original_slice.ToDebugHexString()));
-   Vector result;
-@@ -482,11 +492,19 @@ class DocVectorIndexImpl : public DocVectorIndex {
- 
-     name_ = RemoveLogPrefixColon(log_prefix);
-     auto thread_pools = thread_pool_provider();
-+    const auto distance_kind = ConvertDistanceKind(options_.dist_type());
-+    // Normalize cosine vectors, since cosine float kernels return NaN when the squared length
-+    // leaves the float range, see #37160.
-+    typename LSM::VectorIndexTraits normalized_traits;
-+    if (distance_kind == vector_index::DistanceKind::kCosine) {
-+      normalized_traits = VERIFY_RESULT((GetVectorLSMTraits<Vector, DistanceResult>(
-+          block_cache_, options_, vector_index::DistanceKind::kInnerProduct, mem_tracker_)));
-+    }
-     typename LSM::Options lsm_options = {
-       .log_prefix = log_prefix,
-       .storage_dir = storage_dir,
-       .vector_index_traits = VERIFY_RESULT((GetVectorLSMTraits<Vector, DistanceResult>(
--          block_cache_, options_, mem_tracker_))),
-+          block_cache_, options_, distance_kind, mem_tracker_))),
-       .thread_pool = thread_pools.thread_pool,
-       .insert_thread_pool = thread_pools.insert_thread_pool,
-       .compaction_token = thread_pools.compaction_token,
-```
-
-**File**: `src/yb/docdb/doc_vector_index.h` (modified, +5/-1)
-```diff
-@@ -84,7 +84,7 @@ using DocVectorIndexSearchResultEntries = std::vector<DocVectorIndexSearchResult
- struct DocVectorIndexEntry {
-   vector_index::VectorId vector_id;
- 
--  // The vector in the YSQL encoding, the same as EncodedDocVectorValue::data of the row.
-+  // The vector in the YSQL encoding, as stored by the index, see DocVectorIndex::VectorMatches.
-   Slice vector;
- 
-   // Empty when the index stores no payloads, see DocVectorIndex::StoresPayload.
-@@ -222,6 +222,10 @@ class DocVectorIndex {
-       Slice vector, const vector_index::SearchOptions& options, bool could_have_missing_entries,
-       DocVectorIndexReverseMappingReader& reverse_mapping_reader) = 0;
-   virtual Result<EncodedDistance> Distance(Slice lhs, Slice rhs) = 0;
-+
-+  // Whether index_vector, from DocVectorIndexEntry::vector, is what the index stores for
-+  // row_vector, EncodedDocVectorValue::data of the row.
-+  virtual Result<bool> VectorMatches(Slice row_vector, Slice index_vector) const = 0;
-   virtual void EnableAutoCompactions() = 0;
-   virtual Status Compact() = 0;
-   virtual Status WaitForCompaction() = 0;
-```
-
-**File**: `src/yb/docdb/non_transactional_batch_writer-test.cc` (modified, +1/-0)
-```diff
-@@ -80,6 +80,7 @@ class CountingVectorIndex : public DocVectorIndex {
-     LOG(FATAL) << "Unexpected call";
-   }
-   Result<EncodedDistance> Distance(Slice, Slice) override { LOG(FATAL) << "Unexpected call"; }
-+  Result<bool> VectorMatches(Slice, Slice) const override { LOG(FATAL) << "Unexpected call"; }
-   void EnableAutoCompactions() override { LOG(FATAL) << "Unexpected call"; }
-   Status Compact() override { LOG(FATAL) << "Unexpected call"; }
-   Status WaitForCompaction() override { LOG(FATAL) << "Unexpected call"; }
-```
-
-**File**: `src/yb/tablet/vector_index_checker.cc` (modified, +5/-2)
-```diff
-@@ -239,8 +239,11 @@ class VectorIndexChecker {
-       return Status::OK();
-     }
-     buckets_[BucketIndex(entry.vector_id)].live_vectors_sum += ToInt(entry.vector_id);
--    if (row_value.data != entry.vector) {
--      Add(VectorIndexInconsistencyKind::VECTOR_MISMATCH, entry.vector_id, ybctid, ybctid, "");
-+    // A row vector that fails to decode is a mismatch of that row, not a failure of the check.
-+    auto matches = vector_index_.VectorMatches(row_value.data, entry.vector);
-+    if (!matches.ok() || !*matches) {
-+      Add(VectorIndexInconsistencyKind::VECTOR_MISMATCH, entry.vector_id, ybctid, ybctid,
-+          matches.ok() ? std::string() : matches.status().ToString());
-     }
-     return Status::OK();
-   }
-```
-
-**File**: `src/yb/tools/hnsw_tool.cc` (modified, +1/-5)
-```diff
-@@ -1202,12 +1202,8 @@ class BenchmarkTool {
-       if (args_.hnsw_options.distance_kind != DistanceKind::kInnerProduct) {
-         return;
-       }
--      double sum_sq = 0;
--      for (auto x : v) {
--        sum_sq += static_cast<double>(x) * x;
--      }
-       constexpr double kTolerance = 1e-3;
--      const auto norm = std::sqrt(sum_sq);
-+      const auto norm = std::sqrt(SquaredLength(v));
-       if (std::abs(norm - 1) > kTolerance &&
-           num_unnormalized_vectors_.fetch_add(1, std::memory_order_relaxed) == 0) {
-         LOG(WARNING) << "Inner product distance with base vectors that are not L2-normalized: "
-```
-
-**File**: `src/yb/tserver/pg_client_session.cc` (modified, +3/-1)
-```diff
-@@ -678,7 +678,9 @@ class VectorIndexQuery {
-       // may find rows the earlier one missed, so a skipped row may be returned again. Keep only
-       // the rows farther than all fetched before. Rows the re-run newly finds within that distance
-       // are lost, as approximate search allows, and so are ties past
--      // vector_index_max_extra_tied_results.
-+      // vector_index_max_extra_tied_results. A compaction that moves a cosine vector between
-+      // chunks with and without VectorLSMChunkPB::vectors_normalized can change its distance in
-+      // the last bits, so a row at the page boundary may be returned twice.
-       const auto skip_distances_up_to = partition_state.max_fetched_distance;
-       const auto dropped_before = partition_state.number_of_vectors_dropped;
-       size_t sidecar_offset = 8;
-```
-
-**File**: `src/yb/vector_index/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -59,5 +59,6 @@ add_dependencies(
- set(YB_TEST_LINK_LIBS
-     vector_index yb_common_test_util ${YB_MIN_TEST_LIBS})
- 
-+ADD_YB_TEST(distance-test)
- ADD_YB_TEST(hnsw_util-test)
- ADD_YB_TEST(vector_lsm_deletions-test)
-```
-
----
-
-### Incident Patch 2: `2d0f7b69` (2026-12-03)
-**Commit Message**: [#39835] distributedtracing: Make PgAdvisoryLockTest.SessionLockDeadlockWithRowLocks reliably abort conn2 as the deadlock victim (#40062)
-
-## Summary
-
-The deadlock detector aborts the regular transaction with the latest start time in a cycle, and the test began conn1's transaction after conn2's, so conn1's `UPDATE foo SET v=v+1 where k=1` was the intended victim's opposite: each retry started an even newer transaction that was aborted again, until `yb_max_query_layer_retries` (5) ran out with "deadlock detected", as in CSI's failures. The test only passed when the detector ran before conn1's start time had reached the coordinator through heartbeats, because an unknown start time counts as oldest. The test now starts conn1's transaction first, updating the unrelated row `k=2`, so conn2's transaction is the newer one. Before conn2 blocks on `pg_advisory_lock(10)`, the test uses `WaitFor` to poll until `pg_locks` lists conn2's transaction (taken from `yb_get_current_transaction()`), which shows its coordinator knows the start time, so conn2 is always the one aborted.
-
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and ve
-
-**File**: `src/yb/yql/pgwrapper/pg_advisory_lock-test.cc` (modified, +27/-3)
-```diff
-@@ -16,6 +16,7 @@
- #include "yb/tablet/tablet.h"
- #include "yb/tablet/tablet_peer.h"
- #include "yb/tserver/ysql_advisory_lock_table.h"
-+#include "yb/util/backoff_waiter.h"
- #include "yb/util/countdown_latch.h"
- #include "yb/util/sync_point.h"
- #include "yb/util/test_thread_holder.h"
-@@ -264,18 +265,41 @@ TEST_F(PgAdvisoryLockTest, SessionLockDeadlockWithRowLocks) {
-   ASSERT_OK(conn1.Execute("INSERT INTO foo SELECT generate_series(0, 11), 0"));
- 
-   ASSERT_OK(conn1.Fetch("select pg_advisory_lock(10)"));
-+  // The deadlock detector aborts the regular transaction with the latest start time in the cycle,
-+  // so begin conn1's transaction before conn2's to make conn2 the victim.
-+  ASSERT_OK(conn1.StartTransaction(IsolationLevel::READ_COMMITTED));
-+  ASSERT_OK(conn1.Execute("UPDATE foo SET v=v+1 WHERE k=2"));
- 
-   auto conn2 = ASSERT_RESULT(Connect());
-   ASSERT_OK(conn2.StartTransaction(IsolationLevel::READ_COMMITTED));
-   ASSERT_OK(conn2.Execute("UPDATE foo SET v=v+1 WHERE k=1"));
-+  const auto conn2_txn_id =
-+      ASSERT_RESULT(conn2.FetchRow<std::string>("SELECT yb_get_current_transaction()::text"));
-+
-+  // The coordinator learns a transaction's start time from its heartbeats and treats it as oldest
-+  // until then. pg_locks lists a transaction only once its coordinator knows the start time.
-+  // Wait before conn2 blocks, so a timeout cannot leave conn2's request waiting forever.
-+  auto conn3 = ASSERT_RESULT(Connect());
-+  ASSERT_OK(conn3.Execute("SET yb_locks_min_txn_age='0ms'"));
-+  Status last_error;
-+  const auto wait_status = WaitFor([&]() -> Result<bool> {
-+    auto count = conn3.FetchRow<int64_t>(Format(
-+        "SELECT COUNT(*) FROM pg_locks WHERE ybdetails->>'transactionid' = '$0'", conn2_txn_id));
-+    if (!count.ok()) {
-+      // Keep polling past a transient pg_locks error, but report it if the wait times out.
-+      last_error = count.status();
-+      return false;
-+    }
-+    return *count > 0;
-+  }, 10s * kTimeMultiplier, "conn2's transaction start time known to its coordinator");
-+  ASSERT_TRUE(wait_status.ok()) << wait_status << ", last pg_locks error: " << last_error;
- 
-   auto status_future = std::async(std::launch::async, [&]() -> Status {
-     RETURN_NOT_OK(conn2.Fetch("select pg_advisory_lock(10)"));
-     return Status::OK();
-   });
--  // Introduce a deadlock with session lock and row lock. Eventually conn1 will go through
--  // because of retries. conn2 cannot be retried since it is not the first statement.
--  ASSERT_OK(conn1.StartTransaction(IsolationLevel::READ_COMMITTED));
-+  // Introduce a deadlock with session lock and row lock. conn1's UPDATE is not the first statement
-+  // of its transaction, so it cannot be retried. Neither can conn2's advisory lock request.
-   ASSERT_OK(conn1.Execute("UPDATE foo SET v=v+1 where k=1"));
-   ASSERT_TRUE(status_future.wait_for(2s * kTimeMultiplier) == std::future_status::ready);
-   ASSERT_NOK(status_future.get());
-```
-
----
-
-### Incident Patch 3: `b315ef43` (2026-12-03)
-**Commit Message**: [#40064] DocDB: Pause the master bg loop around DROP TABLE in PgMiniTest.TabletMetadataStateColumn (#40065)
-
-## Summary
-
-The `DeleteTablet` callback (`CheckTableDeleted`) marks the table DELETED, and `DeleteTableInternal` calls `background_tasks_->Wake()`, so the next `CleanUpDeletedTables` cycle runs at once and erases the tablet from `tablet_map_`. That cycle can finish before the test's poll sees the DELETED state, which is the timeout CSI recorded at "Wait for DELETED tablet state after DROP TABLE". The earlier stretch of `catalog_manager_bg_task_wait_ms` did not help because `Wake()` skips that sleep. The test now sets `TEST_pause_catalog_manager_bg_loop_end` and waits with a `StringWaiterLogSink` for the loop's pause log line before the DROP, then unpauses for the REPLACED phase; a `ScopeExit` also unpauses on early exit so a parked loop cannot hang master shutdown.
+The `PgAnalyzeReadBufferLimitTest` fixture limits the tserver read buffer with `--read_buffer_memory_limit=5000000`. At cluster start, the master's LISTEN/NOTIFY bootstrap creates `yb_system`, and that runs a ~4.4MB relcache preload on the same tserver. When the preload overlapped the test's connect or `ANALYZE test`, the two together went over the limit, so the tserver dropped a call without replying (`Call will be ignored`) and the caller hung until it timed out. The fixture now starts the master with `--ysql_yb_enable_listen_notify=false`, so the bootstrap never runs alongside the test. The setup `INSERT` in `AnalyzeWithBigRequest` also sets `ysql_session_max_batch_size = 512`, as `AnalyzeWithBigResponse` does, because two of its default ~2.5MB write batches in flight could go over the same limit; local verification hit this hang, while CSI's logs only show the connect and `ANALYZE` hangs.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh release --clang21 --cxx-test pg_mini-test --gtest-filter PgMiniTest.TabletMetadataStateColumn -n 180 --stop-at-failure -- -p 6
-Ran the above locall
+./yb_build.sh fa
 
-**File**: `src/yb/yql/pgwrapper/pg_mini-test.cc` (modified, +14/-8)
+**File**: `src/yb/yql/pgwrapper/pg_auto_analyze-test.cc` (modified, +9/-3)
 ```diff
-@@ -106,6 +106,7 @@ DECLARE_bool(TEST_enable_pg_client_mock);
- DECLARE_bool(TEST_fail_batcher_rpc);
- DECLARE_bool(TEST_force_master_leader_resolution);
- DECLARE_bool(TEST_no_schedule_remove_intents);
-+DECLARE_bool(TEST_pause_catalog_manager_bg_loop_end);
- DECLARE_bool(TEST_request_unknown_tables_during_perform);
- DECLARE_bool(TEST_skip_process_apply);
- DECLARE_bool(TEST_tablet_pause_apply_write_ops);
-@@ -135,7 +136,6 @@ DECLARE_double(auto_compact_percent_obsolete);
- DECLARE_int32(TEST_inject_mvcc_delay_add_leader_pending_ms);
- DECLARE_int32(TEST_txn_participant_inject_latency_on_apply_update_txn_ms);
- DECLARE_int32(auto_compact_check_interval_sec);
--DECLARE_int32(catalog_manager_bg_task_wait_ms);
- DECLARE_int32(gzip_stream_compression_level);
- DECLARE_int32(heartbeat_interval_ms);
- DECLARE_int32(history_cutoff_propagation_interval_ms);
-@@ -5162,11 +5162,17 @@ TEST_F(PgMiniTest, TabletMetadataStateColumn) {
-   ASSERT_EQ(peers.size(), 1);
-   auto deleted_tablet_id = peers[0]->tablet_id();
+@@ -2198,6 +2198,9 @@ class PgAnalyzeReadBufferLimitTest : public LibPqTestBase {
+     // connection (the relcache preload, ~4.5MB) and the ~7.2MB ANALYZE payload each test below
+     // generates; a connection cannot be established at all if it is under the former.
+     options->extra_tserver_flags.push_back("--read_buffer_memory_limit=5000000");
++    // The LISTEN/NOTIFY bootstrap's yb_system relcache preload (~4.4MB) can run concurrently with
++    // the test's connect or ANALYZE, and together they exceed the limit, so one call is dropped.
++    options->extra_master_flags.push_back("--ysql_yb_enable_listen_notify=false");
+   }
+ };
  
--  // CleanUpDeletedTables marks the table DELETED on one cycle and erases it from tablet_map_ on
--  // the next, so DELETED is observable for a single cycle only. Stretch the cycle so that window
--  // outlives DROP, whose PG-side commit work is slow under sanitizers.
--  const auto bg_task_wait_ms = FLAGS_catalog_manager_bg_task_wait_ms;
--  ANNOTATE_UNPROTECTED_WRITE(FLAGS_catalog_manager_bg_task_wait_ms) = 5000 * kTimeMultiplier;
-+  // The DeleteTablet callback marks the table DELETED and the next bg task cycle, which DROP
-+  // wakes right away, erases it from tablet_map_. Park the bg loop so DELETED stays observable.
-+  // TEST_PAUSE_IF_FLAG logs this only once the loop has parked.
-+  StringWaiterLogSink bg_loop_parked(
-+      "Pausing due to flag TEST_pause_catalog_manager_bg_loop_end");
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_pause_catalog_manager_bg_loop_end) = true;
-+  // Unpause on any exit, as a paused bg loop would hang master shutdown.
-+  auto unpause_bg_loop = ScopeExit([] {
-+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_pause_catalog_manager_bg_loop_end) = false;
-+  });
-+  ASSERT_OK(bg_loop_parked.WaitFor(10s * kTimeMultiplier));
+@@ -2210,9 +2213,9 @@ TEST_F(PgAnalyzeReadBufferLimitTest, AnalyzeWithBigResponse) {
+       .port = ts1->ysql_port(),
+     }).Connect());
+     ASSERT_OK(conn1.Execute("CREATE TABLE test (k INT PRIMARY KEY, v TEXT)"));
+-    // With the default batch size the setup INSERT sends ~2.5MB write requests, which the 4MB read
+-    // buffer limit can reject. A rejected call gets no response, so the backend would block on it
+-    // until the RPC timeout.
++    // With the default batch size the setup INSERT sends ~2.5MB write requests; two in flight
++    // exceed the 5MB read buffer limit. A rejected call gets no response, so the backend would
++    // block on it until the RPC timeout.
+     ASSERT_OK(conn1.Execute("SET ysql_session_max_batch_size = 512"));
+     ASSERT_OK(conn1.Execute("INSERT INTO test SELECT s, repeat('abcdefg', 100) || '-' || s::TEXT "
+                             "FROM generate_series(1, 10000) AS s"));
+@@ -2229,8 +2232,11 @@ TEST_F(PgAnalyzeReadBufferLimitTest, AnalyzeWithBigRequest) {
+       .port = ts1->ysql_port(),
+     }).Connect());
+     ASSERT_OK(conn1.Execute("CREATE TABLE test (k TEXT PRIMARY KEY)"));
++    // Two default-sized ~2.5MB write batches in flight exceed the 5MB read buffer limit.
++    ASSERT_OK(conn1.Execute("SET ysql_session_max_batch_size = 512"));
+     ASSERT_OK(conn1.Execute("INSERT INTO test SELECT repeat('abcdefg', 100) || '-' || s::TEXT "
+                             "FROM generate_series(1, 10000) AS s"));
++    ASSERT_OK(conn1.Execute("RESET ysql_session_max_batch_size"));
+     ASSERT_OK(conn1.Execute("ANALYZE test"));
+ }
  
-   ASSERT_OK(pg_conn.Execute("DROP TABLE delete_test"));
+```
+
+---
+
+### Incident Patch 2: `52b92a45` (2026-12-07)
+**Commit Message**: [#36577] DocDB: Fix PgAshTest.WritePipeliningWaitAttributedToStatement by attributing APPLYING resends in ASH (#40451)
+
+## Summary
+
+`TransactionRpc` retries run on reactor threads that have no wait state, so a retried `UpdateTransaction` reached the tablet with no ASH metadata. All three CSI failures had the same cause: the load balancer moved a status tablet's leader during the workload, and the client's retried transaction RPCs reached the new leader with no metadata. The new leader replicated them as `Raft_WaitingForReplication` with `query_id` 0, which the test rejects. The coordinator's `APPLYING` sends had the same gap. Only the leader that applied the commit sent them under the statement's metadata. A leader elected later sent its background `Poll()` resends with none.
+
+What changed:
+- **Transaction RPCs:** `TransactionRpcBase` keeps the issuer's wait state and adopts it again on every `SendRpc()`, as `AsyncRpc` does. Retries keep the statement's metadata, and tablet lookups during a send are attributed to the statement.
+- **Coordinator:** the committing RPC's ASH metadata, without the per-RPC `rpc_request_id`, is written into the COMMITTED or SEALED request in `Impl::Handle
+
+**File**: `src/yb/client/transaction_rpc.cc` (modified, +3/-0)
+```diff
+@@ -59,6 +59,8 @@ class TransactionRpcBase : public rpc::Rpc, public internal::TabletRpc {
+   virtual ~TransactionRpcBase() {}
  
-@@ -5179,8 +5185,8 @@ TEST_F(PgMiniTest, TabletMetadataStateColumn) {
-       },
-       30s * kTimeMultiplier, "Wait for DELETED tablet state after DROP TABLE"));
-   LOG(INFO) << "DELETED state verified for tablet " << deleted_tablet_id;
--  // The REPLACED phase below needs the background task back at its normal cadence.
--  ANNOTATE_UNPROTECTED_WRITE(FLAGS_catalog_manager_bg_task_wait_ms) = bg_task_wait_ms;
-+  // The REPLACED phase below needs the background task running.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_pause_catalog_manager_bg_loop_end) = false;
+   void SendRpc() override {
++    // Retries run on threads without a wait state, so re-adopt the issuer's, as AsyncRpc does.
++    ADOPT_WAIT_STATE(wait_state_);
+     invoker_.Execute(tablet_id());
+   }
  
-   // ======== REPLACED via creation timeout ========
-   // Set a very low creation timeout, shut down 2 of 3 tservers so new tablets can't
+@@ -95,6 +97,7 @@ class TransactionRpcBase : public rpc::Rpc, public internal::TabletRpc {
+                            rpc::ResponseCallback callback) = 0;
+ 
+   internal::TabletInvoker invoker_;
++  const ash::WaitStateInfoPtr wait_state_ = ash::WaitStateInfo::CurrentWaitState();
+ };
+ 
+ // UpdateTransactionRpc is used to call UpdateTransaction remote method of appropriate tablet.
+```
+
+**File**: `src/yb/tablet/operations.proto` (modified, +4/-0)
+```diff
+@@ -86,6 +86,10 @@ message TransactionStatePB {
+   // tablet's leader clears it once the persistence gate has passed the commit, so it never reaches
+   // the WAL or any follower.
+   optional OriginationInfoPB origination_info = 17;
++
++  // Relevant only in COMMITTED and SEALED status. ASH metadata of the committing request, so that
++  // every replica, including a later leader, attributes the APPLYING requests it sends.
++  optional AshMetadataPB ash_metadata = 18;
+ }
+ 
+ message TruncatePB {
+```
+
+**File**: `src/yb/tablet/transaction_coordinator.cc` (modified, +40/-3)
+```diff
+@@ -25,6 +25,8 @@
+ #include <boost/multi_index/ordered_index.hpp>
+ #include <boost/multi_index_container.hpp>
+ 
++#include "yb/ash/wait_state.h"
++
+ #include "yb/client/client.h"
+ #include "yb/client/transaction_rpc.h"
+ 
+@@ -166,6 +168,7 @@ struct NotifyApplyingData {
+   SubtxnSetPB aborted;
+   HybridTime commit_time;
+   bool sealed;
++  ash::WaitStateInfoPtr wait_state;
+   uint32_t xrepl_origin_id = 0;
+   // Only for external/xcluster transactions. How long to wait before retrying a failed apply
+   // transaction.
+@@ -484,6 +487,10 @@ class TransactionState {
+     return aborted_subtxn_info_;
+   }
+ 
++  void SetCommitWaitState(ash::WaitStateInfoPtr wait_state) {
++    commit_wait_state_ = std::move(wait_state);
++  }
++
+   Result<TransactionStatusResult> GetStatus(
+       std::vector<ExpectedTabletBatches>* expected_tablet_batches) const {
+     switch (status_) {
+@@ -620,6 +627,7 @@ class TransactionState {
+                  .aborted = GetAbortedSubtxnInfo()->pb(),
+                  .commit_time = commit_time_,
+                  .sealed = status_ == TransactionStatus::SEALED,
++                 .wait_state = commit_wait_state_,
+                  .xrepl_origin_id = xrepl_origin_id_});
+           }
+         }
+@@ -1075,6 +1083,7 @@ class TransactionState {
+             .aborted = GetAbortedSubtxnInfo()->pb(),
+             .commit_time = commit_time_,
+             .sealed = status_ == TransactionStatus::SEALED,
++            .wait_state = commit_wait_state_,
+             .xrepl_origin_id = xrepl_origin_id_,
+         });
+       }
+@@ -1142,6 +1151,8 @@ class TransactionState {
+   size_t tablets_with_not_applied_intents_ = 0;
+   // Don't resend applying until this time.
+   MonoTime resend_applying_time_;
++  // Carries the replicated ASH metadata of the commit, for APPLYING sends.
++  ash::WaitStateInfoPtr commit_wait_state_;
+   int64_t first_entry_raft_index_ = std::numeric_limits<int64_t>::max();
+ 
+   // Metadata tracking aborted subtransaction IDs in this transaction.
+@@ -1503,6 +1514,14 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+       return std::move(id.status());
+     }
+ 
++    ash::WaitStateInfoPtr commit_wait_state;
++    if (data.state.has_ash_metadata()) {
++      commit_wait_state = ash::WaitStateInfo::CreateIfAshIsEnabled<ash::WaitStateInfo>();
++      if (commit_wait_state) {
++        commit_wait_state->UpdateMetadataFromPB(data.state.ash_metadata().ToGoogleProtobuf());
++      }
++    }
++
+     bool last_transaction = false;
+     Status result;
+     {
+@@ -1511,9 +1530,13 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+       if (it == managed_transactions_.end()) {
+         return Status::OK();
+       }
+-      managed_transactions_.modify(it, [&result, &data](TransactionState& state) {
+-        result = state.ProcessReplicated(data);
+-      });
++      managed_transactions_.modify(
++          it, [&result, &data, &commit_wait_state](TransactionState& state) {
++            if (commit_wait_state) {
++              state.SetCommitWaitState(std::move(commit_wait_state));
++            }
++            result = state.ProcessReplicated(data);
++          });
+       CheckCompleted(it);
+       last_transaction = managed_transactions_.empty();
+     }
+@@ -1575,6 +1598,17 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+       return;
+     }
+ 
++    // Taken on the committing RPC's thread: a queued commit is submitted under another request's
++    // wait state.
++    if (state.status() == TransactionStatus::COMMITTED ||
++        state.status() == TransactionStatus::SEALED) {
++      if (const auto& wait_state = ash::WaitStateInfo::CurrentWaitState()) {
++        auto& metadata = *request->mutable_request()->mutable_ash_metadata();
++        wait_state->MetadataToPB(&metadata);
++        metadata.clear_rpc_request_id();
++      }
++    }
++
+     std::optional<tserver::UpdateTransactionWaitingForStatusRequestPB> opt_probe = std::nullopt;
+     {
+       Lock lock(this, term);
+@@ -1730,6 +1764,9 @@ class TransactionCoordinator::Impl : public TransactionStateContext,
+     }
+     *state.mutable_aborted() = action.aborted;
+ 
++    // Without replicated metadata, keep the caller's, e.g. the applying operation's.
++    ADOPT_WAIT_STATE(
++        action.wait_state ? action.wait_state : ash::WaitStateInfo::CurrentWaitState());
+     auto handle = rpcs_.Prepare();
+     if (handle != rpcs_.InvalidHandle()) {
+       *handle = UpdateTransaction(
+```
+
+---
+
+### Incident Patch 3: `63f018d5` (2026-12-07)
+**Commit Message**: [DB-27360] Build: Update thirdparty to pick up OpenSSL 3.5.10 (#40398)
+
+## Summary
+
+Jira: DB-27360
+
+Moves the thirdparty pin to commit `7890b3fbb2`, which picks up
+yugabyte/yugabyte-db-thirdparty#388: OpenSSL 3.5.9 to 3.5.10. OpenSSL
+3.5.10 fixes CVE-2026-95691, CVE-2026-107493, CVE-2026-107494,
+CVE-2026-107496, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786,
+CVE-2026-88823 and CVE-2026-95692.
+
+`build-support/thirdparty_archives.yml` was regenerated with
+`build-support/thirdparty_tool --update`. The FIPS provider is
+unchanged.
+
+The new thirdparty commit also carries
+yugabyte/yugabyte-db-thirdparty#386 and
+yugabyte/yugabyte-db-thirdparty#387, merged since the current pin
+(`2e9e2b4d55`).
+
+## Test Plan
+
+- `build-support/thirdparty_tool --update` found a valid release for
+each of the 20 configurations.
+- CI build and tests on this PR.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Mythos 5.2 <[REDACTED_EMAIL]>
+
+**File**: `build-support/thirdparty_archives.yml` (modified, +21/-21)
+```diff
+@@ -1,107 +1,107 @@
+-sha: 2e9e2b4d550a01aeb0233b8e8a7044f8da5f1da1
++sha: 7890b3fbb2dc11596df82cf443aeac6fe94e4b97
+ archives:
+ 
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang19
+-    tag: v20261102085028-2e9e2b4d55-almalinux8-aarch64-clang19
++    tag: v20261204151401-7890b3fbb2-almalinux8-aarch64-clang19
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang19
+     lto_type: full
+-    tag: v20261102085003-2e9e2b4d55-almalinux8-aarch64-clang19-full-lto
++    tag: v20261204151410-7890b3fbb2-almalinux8-aarch64-clang19-full-lto
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang21
+-    tag: v20261102084948-2e9e2b4d55-almalinux8-aarch64-clang21
++    tag: v20261204151415-7890b3fbb2-almalinux8-aarch64-clang21
+ 
+   - os_type: almalinux8
+     architecture: aarch64
+     compiler_type: clang21
+     lto_type: full
+-    tag: v20261102084955-2e9e2b4d55-almalinux8-aarch64-clang21-full-lto
++    tag: v20261204151430-7890b3fbb2-almalinux8-aarch64-clang21-full-lto
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102085017-2e9e2b4d55-almalinux8-x86_64-clang19
++    tag: v20261204151349-7890b3fbb2-almalinux8-x86_64-clang19
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang19
+     lto_type: full
+-    tag: v20261102084955-2e9e2b4d55-almalinux8-x86_64-clang19-full-lto
++    tag: v20261204151435-7890b3fbb2-almalinux8-x86_64-clang19-full-lto
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102085013-2e9e2b4d55-almalinux8-x86_64-clang21
++    tag: v20261204151325-7890b3fbb2-almalinux8-x86_64-clang21
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: clang21
+     lto_type: full
+-    tag: v20261102084952-2e9e2b4d55-almalinux8-x86_64-clang21-full-lto
++    tag: v20261204151410-7890b3fbb2-almalinux8-x86_64-clang21-full-lto
+ 
+   - os_type: almalinux8
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102084946-2e9e2b4d55-almalinux8-x86_64-gcc15
++    tag: v20261204151410-7890b3fbb2-almalinux8-x86_64-gcc15
+ 
+   - os_type: almalinux9
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102084932-2e9e2b4d55-almalinux9-x86_64-clang19
++    tag: v20261204151429-7890b3fbb2-almalinux9-x86_64-clang19
+ 
+   - os_type: almalinux9
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102085011-2e9e2b4d55-almalinux9-x86_64-clang21
++    tag: v20261204151449-7890b3fbb2-almalinux9-x86_64-clang21
+ 
+   - os_type: almalinux9
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102085017-2e9e2b4d55-almalinux9-x86_64-gcc15
++    tag: v20261204151407-7890b3fbb2-almalinux9-x86_64-gcc15
+ 
+   - os_type: macos
+     architecture: arm64
+     compiler_type: clang21
+-    tag: v20261102084739-2e9e2b4d55-macos-arm64-clang21
++    tag: v20261204151139-7890b3fbb2-macos-arm64-clang21
+ 
+   - os_type: macos
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102084843-2e9e2b4d55-macos-x86_64-clang21
++    tag: v20261204151333-7890b3fbb2-macos-x86_64-clang21
+ 
+   - os_type: ubuntu22.04
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102084936-2e9e2b4d55-ubuntu2204-x86_64-clang19
++    tag: v20261204151409-7890b3fbb2-ubuntu2204-x86_64-clang19
+ 
+   - os_type: ubuntu22.04
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102084902-2e9e2b4d55-ubuntu2204-x86_64-clang21
++    tag: v20261204151352-7890b3fbb2-ubuntu2204-x86_64-clang21
+ 
+   - os_type: ubuntu22.04
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102084948-2e9e2b4d55-ubuntu2204-x86_64-gcc15
++    tag: v20261204151424-7890b3fbb2-ubuntu2204-x86_64-gcc15
+ 
+   - os_type: ubuntu24.04
+     architecture: x86_64
+     compiler_type: clang19
+-    tag: v20261102084957-2e9e2b4d55-ubuntu2404-x86_64-clang19
++    tag: v20261204151349-7890b3fbb2-ubuntu2404-x86_64-clang19
+ 
+   - os_type: ubuntu24.04
+     architecture: x86_64
+     compiler_type: clang21
+-    tag: v20261102084904-2e9e2b4d55-ubuntu2404-x86_64-clang21
++    tag: v20261204151426-7890b3fbb2-ubuntu2404-x86_64-clang21
+ 
+   - os_type: ubuntu24.04
+     architecture: x86_64
+     compiler_type: gcc15
+-    tag: v20261102085037-2e9e2b4d55-ubuntu2404-x86_64-gcc15
++    tag: v20261204151508-7890b3fbb2-ubuntu2404-x86_64-gcc15
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40148** (closed): [BACKPORT 2024.2][#32931] docdb: Evict from removal queue after status location move (@es1024)
-- **PR #40114** (2026-12-03): [#40091] YSQL: Pin admin session to one backend in org.yb.pgsql.TestPgPasswordValidity#testConfigFileReload (@csi-fix)
-- **PR #40108** (closed): [#36118] YSQL: Add citext_ops operator class for lsm access method (@mangalaman93)
-- **PR #40096** (2026-12-03): [PLAT-19234] YBA: Fix the pull secret tests for applySecret's labels parameter (@Arpit-yb)
-- **PR #40081** (closed): [#38473] DocDB: Local catalog copy: bootstrap without frontier verification (@egladysh)
-- **PR #40073** (2026-12-03): [#14558] YSQL: Fix org.yb.pgsql.TestPgRegressPgStat#testPgStat by not printing backend slot ids (@csi-fix)
+- **PR #40548** (closed): [#40461] docdb: Uncap retry limit when entering quick retry loop for tserver with expired lease (@es1024)
+- **PR #40507** (2026-12-07): [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow (@csi-fix)
+- **PR #40496** (2026-12-07): [BACKPORT 2026.2][PLAT-23431] YBA: K8s disk resize also resizes the RR to the primary's size (@yorq)
+- **PR #40494** (2026-12-07): [BACKPORT 2026.1][#33309] CDC: Supporting proper retaining of dynamically added tables for publication bound CDC streams (@devansh5398)
+- **PR #40475** (2026-12-07): [BACKPORT 2026.2.0][PLAT-24040] YBA: Keep YBC enabled in the master phase of a K8s edit (#38785) (@Arpit-yb)
+- **PR #40473** (2026-12-07): [BACKPORT 2026.2.0][PLAT-24362] ui: 'Find out More' points to wrong link under onboarding tooltip (#40467) (@Lingeshwar)
 
 ---
 
@@ -2786,57 +2690,41 @@ Ran the above locall
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#37160] DocDB: Normalize cosine vectors and build new vector index chunks with 
+## X. [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from
 
 **RULE**:
-When implementing operations in `src/yb/ann_methods/vector_lsm-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/yql/pgwrapper/pg_auto_analyze-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd4419c1`: [#37160] DocDB: Normalize cosine vectors and build new vector index chunks with inner product. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9c8e3048`: [#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from read buffer overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/ann_methods/vector_lsm-test.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/yql/pgwrapper/pg_auto_analyze-test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-#include <optional>
-#include "yb/util/strongly_typed_bool.h"
-YB_STRONGLY_TYPED_BOOL(NormalizeVectors);
-
-Result<size_t> NumChunks(const std::string& storage_dir) {
-  return VERIFY_RESULT(LoadAliveManifestChunks(Env::Default(), storage_dir)).size();
-}
-
-// The number of chunks with VectorLSMChunkPB::vectors_normalized.
-Result<size_t> NumNormalizedChunks(const std::string& storage_dir) {
-  size_t result = 0;
-  for (const auto& chunk : VERIFY_RESULT(LoadAliveManifestChunks(Env::Default(), storage_dir))) {
-    result += chunk.vectors_normalized();
-  }
-  return result;
-}
-
-  // Inserts inserted_entries_[begin, end) in blocks of block_size.
-  Status InsertEntryRange(FloatVectorLSM& lsm, size_t begin, size_t end, size_t block_size);
-
-  void VerifyVectorLSM(FloatVectorLSM& lsm, size_t dimensions, float distance_tolerance = 0);
-      FloatVectorLSM& lsm, const FloatVectorLSM::Vector& query_vector, size_t max_num_results,
-      float distance_tolerance = 0);
-  // Passed by OpenVectorLSM as VectorLSMOptions::normalize_vectors, with the inner product traits
-  // as DocDB does for cosine. Without a value, the LSM gets no such traits, like an older binary.
-  std::optional<NormalizeVectors> normaliz
+    // The LISTEN/NOTIFY bootstrap's yb_system relcache preload (~4.4MB) can run concurrently with
+    // the test's connect or ANALYZE, and together they exceed the limit, so one call is dropped.
+    options->extra_master_flags.push_back("--ysql_yb_enable_listen_notify=false");
+    // With the default batch size the setup INSERT sends ~2.5MB write requests; two in flight
+    // exceed the 5MB read buffer limit. A rejected call gets no response, so the backend would
+    // block on it until the RPC timeout.
+    // Two default-sized ~2.5MB write batches in flight exceed the 5MB read buffer limit.
+    ASSERT_OK(conn1.Execute("SET ysql_session_max_batch_size = 512"));
+    ASSERT_OK(conn1.Execute("RESET ysql_session_max_batch_size"));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-  void VerifyVectorLSM(FloatVectorLSM& lsm, size_t dimensions);
-      FloatVectorLSM& lsm, const FloatVectorLSM::Vector& query_vector, size_t max_num_results);
+    // With the default batch size the setup INSERT sends ~2.5MB write requests, which the 4MB read
+    // buffer limit can reject. A rejected call gets no response, so the backend would block on it
+    // until the RPC timeout.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd4419c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9c8e3048` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
