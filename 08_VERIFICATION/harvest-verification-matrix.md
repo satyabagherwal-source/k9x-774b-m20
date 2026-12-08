@@ -17148,3 +17148,4 @@
 | `CYCLE-20261208-56V3` | `2026-12-08T13:45:45.471Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12934` | Yes (`b2bcbfdc...`) |
 | `CYCLE-20261208-IUWG` | `2026-12-08T13:56:23.152Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`66b152c4...`) |
 | `CYCLE-20261208-J6CR` | `2026-12-08T13:56:37.995Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12935` | Yes (`80f7f734...`) |
+| `CYCLE-20261208-3VVZ` | `2026-12-08T14:12:44.207Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`201e4b23...`) |
