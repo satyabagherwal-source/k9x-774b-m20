@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T14:23:26.305Z",
+  "last_updated": "2026-12-08T14:35:24.656Z",
   "total_records": 3633,
   "domains": {
     "A": {
@@ -12361,8 +12361,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "6a5499312ab84e75a49884f648ae46d28d8ef56c47728a077299c77b55d2e673",
-      "created_at": "2026-12-06T23:44:03.917Z"
+      "content_hash": "50304e8d110b4d8efaf5eb5af2c77d47897ba61523f4b7d20da82b44e818b699",
+      "created_at": "2026-12-08T14:35:12.991Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -12397,8 +12397,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "ba91848607fd03402627be2a2cbbe1decc81135ef5641bbc591fdadb07009499",
-      "created_at": "2026-12-06T23:44:13.425Z"
+      "content_hash": "3d914c2dba8a986fc66b4ca8be1201a1f1c4cbf5b51806efdd1b94688fe5260d",
+      "created_at": "2026-12-08T14:35:21.994Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -16424,8 +16424,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "d4d630683b5300cb19e715e8969b03831d156a1b969fd207f1ecc475871a226d",
-      "created_at": "2026-12-08T14:12:50.958Z"
+      "content_hash": "5f5c4d4ff896ef531c9975d5269e8d5b9f4fc550212e417a1f1e194da0c6055a",
+      "created_at": "2026-12-08T14:35:24.656Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -25741,8 +25741,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-research-knowledge-intelligence-liquidai-lfm3-audio-2b.md",
       "repository": "LiquidAI/LFM3-Audio-2B",
-      "content_hash": "687aa86b15df82edaddccaeebb3281c927bdd15134cb8bddf65e0cf74975de9d",
-      "created_at": "2026-12-03T23:29:44.258Z"
+      "content_hash": "1e63e8026a7eb31fcf0ac3821a791bd21919d72ddb6532dd0098c60ac160a94c",
+      "created_at": "2026-12-08T14:35:09.628Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants",
@@ -25768,8 +25768,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-learnings-research-knowledge-intelligence-hf-liquidai-.md",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
-      "content_hash": "770e4f8515390b60b690a4884fa19e04685c012ddfb73c459052a8b00349e2b1",
-      "created_at": "2026-12-03T23:30:04.509Z"
+      "content_hash": "e1926490224e7aa0e11b1aa4e460237c9de29b15e081bbd65a5a5f26599e3906",
+      "created_at": "2026-12-08T14:35:23.111Z"
     },
     "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants",

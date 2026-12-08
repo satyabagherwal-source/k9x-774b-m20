@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T23:44:13.024Z",
+  "timestamp": "2026-12-08T14:35:21.439Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nvidia-cuda-rust-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia-cuda-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T23:44:13.024Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T14:35:21.439Z`  
 > **Learning ID**: `LEARN-EVO-nvidia-cuda-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 90%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `31fdcbcd`  
+> **Source Version**: `4f3dfdba`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T23:44:01.964Z  
+> **Timestamp**: 2026-12-08T14:35:10.333Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T23:44:01.959Z  
+> **Harvest Timestamp**: 2026-12-08T14:35:10.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4162 stars
+- **Stars / Engagement**: 4168 stars
 
 ---
 
@@ -2283,13 +2283,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1946** (2026-12-08): **fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts**
+  *Symptoms*: ## What This PR Does  Fixes a `1h+` verification hang in `CudaOxide/Proofs/Program/Tactic.lean` on 2D kernels that combine `% 2^64` coordinate wraparound with `%` / `/` guards (such as Red-Black `(row + col) % 2 == 0` indexing):  ```text BEFORE (`main`):   1. `mir_mul_mono` ran BEFORE `mir_word_mod`, handing unstripped `(bx * 32 + tx) % 2^64`      alongside `((row + col) % 2^64) % 2 = 0` into scratch `omega` probes (`> 1h` inner-loop hang).   2. `catch _ =>` blocks swallowed `maxHeartbeats` errors instead of aborting, and      `tryMulOrderSplit` had no split-depth cap (`orderFuel`).  AFTER:   1. `mir_word_mod` strips `% 2^32` / `% 2^64` on 32-bit GPU coordinates FIRST, and      `pruneScratchOmegaGoal` drops `%`- and `/`-bearing equalities from scratch `omega` probes.   2. `rethrowIfAbort` propagates `maxHeartbeats` / interrupt exceptions across all `catch`      blocks, and `orderFuel = 1` bounds `Nat.lt_trichotomy` stride-order splits. ```  ## Verification  - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check.py` (`0 sorryAx`, including new `Rejected2DParitySwappedBounds.lean` failing closed in `~9s` instead of hanging `> 1h`) - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-exporter.py` (all 10 stages pass) - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-sync-bugs.py` (`41` caught, `0` missed, `9/9` broken probes caught) - [x] `CUDA_OXIDE_REQUIRE_LEAN=1 CUDA_OXIDE_NO_LEAN_CACHE=1 cargo test -p lean-exporter --all-targe
+
 - **Issue #1933** (2026-12-04): **fix(cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop**
   *Symptoms*: ## What This PR Does  Automatically provisions and caches the shared `cute-rs-preview/.venv` Python environment across all `cute-rs` CuTeDSL comparison examples, adds `python3` (`3.12`) + `uv` + manylinux wheel runtime libraries to `nix develop`, and aligns CuTeDSL version/AST checks with `4.8.1`:  | Area | Change | |:-----|:-------| | `cute-rs-preview/setup_venv.py` | Lock-serialized (`fcntl.flock`), SHA-256-stamped `.venv` bootstrapper (`uv` or `venv` + `pip`) with CPU-only import/CUDA probe | | Comparison examples (6 binaries) | Auto-provisions `cute-rs-preview/.venv` on first run in `sm100_qkv_epilogue_cute`, `sm100_mla_decode_fp16_cute`, `sm100_fmha_prefill_cute`, `fmha_prefill_sm120a_cute`, `fmha_decode_sm120a_cute`, and repairs interrupted setups in `fp16_gemm_256x352_cute` | | `nix develop` (`flake.nix`) | Adds `pkgs.python312`, `pkgs.uv`, and `stdenv.cc.cc.lib` / `zlib` on `LD_LIBRARY_PATH` so PyPI `torch` / `nvidia-cutlass-dsl` wheels load cleanly | | CuTeDSL `4.8.1` guards | Accepts `4.8.1` alongside `4.7.0` in reference harnesses and scans `cutlass.memory` (where `TmemAllocator` moved in `4.8.1`) in `check-cute-layout-algebra.sh` |  ### Before vs. After  1. **Out-of-the-box CuTeDSL comparison runs (`cute-rs-preview/examples/*`)**    ```text    BEFORE (fresh checkout, no `cute-rs-preview/.venv` yet):      cargo oxide run sm100_qkv_epilogue_cute --arch sm_100a        ──► falls back to bare host `python3`        ──► fails with `ModuleNotFoundError: No module named 'c
   **Post-Mortem & Fix Analysis**:
   > This pull request requires additional validation before any workflows can run on NVIDIA's runners.  Pull request vetters can view their responsibilities [here](https://docs.gha-runners.nvidia.com/cpr/vetters).  Contributors can view more details about this message [here](https://docs.gha-runners.nvidia.com/cpr/contributors). 
-
-- **Issue #1927** (2026-12-03): **fix(cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge shapes**
-  *Symptoms*: ## What This PR Does  Closes an async TMA `S2G` FIFO-group soundness gap in `#[verify]` (`CudaOxide.Mir.ControlFlow`) and fixes four edge-shape bugs across `safe_gemm_sol_final` and `safe_gemm_views`:  ```text 1. TMA S2G FIFO Wait Soundness (`validTmaS2GGroups` + `safe_gemm_sol_final` short-K):    BEFORE: `wait_group_read(1)` retired `.inFlight` even with 0 newer groups committed,            letting a 3-chunk N192 tail tile reuse Stage 0 while Stage 0 was still draining.    AFTER:  `validTmaS2GGroups` simulates the leader thread's S2G FIFO queue across single-            and 2-stage shared rings (`wait_group_read(N)` retires only groups older than            the `N` newest committed groups); 3-chunk N192 tails drain cleanly via `wait_group_read(0)`.  2. Wave-Tail Height Guard (`safe_gemm_sol_final` at 2048^3 & 12288^3):    BEFORE: Re-cut demanded more row strips than `tiles_m` held (`10 > 8` at 2048^3,            `64 > 48` at 12288^3), underflowing `u32` (`full_tiles - head_tiles`).    AFTER:  Re-cut runs only when `num_convert <= available_strips`; otherwise normal            `N256` tiles run and surplus CTA pairs exit cleanly.  3. Row/Col Bounds on Oversized Output (`safe_gemm_views`):    BEFORE: `sgemm_tiled_views` and `sgemm_tiled_raw` ignored `m` (`let _ = m;`),            writing `beta * C` past `m * n` when `c.len() > m * n` with extra grid_y blocks.    AFTER:  Both tiled kernels guard staging and output writes with `row < m && col < n`. ```  #### Test plan - [x] `pyth
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2306,174 +2306,699 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31fdcbcd` (2026-12-06)
-**Commit Message**: fix(cutile): serialize and isolate the tile library persistence test from cache eviction (#1876)
+### Incident Patch 1: `d3fdb2e2` (2026-12-08)
+**Commit Message**: fix(cutile-ir): serialize omitted overflow modes as none (#1804)
 
 ## Summary
 
-Fix intermittent failures in
-`static_tilelib::global_accesses_after_a_foreign_call_execute`. The test
-expects a module-global value written by the first kernel launch to
-persist into the second launch. A concurrent test can clear the
-process-wide L1 kernel cache between those launches, causing the second
-launch to reload the module and read the initial value `0` instead of
-the expected `2`.
+Fixes #1370: explicit `addi`, `subi`, `muli`, `shli`, and `trunci` calls
+with `overflow::None` now serialize successfully. Omitted flags encode
+as zero, matching `negi`; explicit no-wrap flags are preserved.
 
 ## Changes
 
-- Acquire the existing `common::cache_test_lock()` for both launches and
-their assertions. This prevents tests that clear the shared cache from
-interrupting the persistence check.
-- Preserve the existing launches and assertions.
+- Add serializer regressions for omitted and explicit overflow modes
+across supported bytecode versions.
+- Add a DSL-to-bytecode regression to the existing CPU `integer_ops`
+suite and document the fix in the changelog.
+
+Thanks @ZzEeKkAa for the reproduction and proposed fix, and
+@ThilakShekharShriyan for the regression-test proposal.
 
 ## Testing
 
-- A controlled L1 clear between launches reproduced the `0` versus `2`
-failure on the base commit. With the patch, the shared lock prevented
-the same clear and the original assertions passed.
-- Without the probe, the target test passed on its own and in both
-concurrent pairings, five runs per pairing. The full `cutile` GPU test
-binary passed three times. Each run reported 132 passed and 2 ignored.
+Both new regressions failed with the original writer and passed with the
+fix. From `cutile-rs/`:
 
-- [ ] `just -f cuda-oxide/Justfile chec
+- `cargo test -p cutile-ir --locked`: 320 passed, 3 existing ignores.
+- `cargo test -p cutile --locked --test integer_ops`: 8 passed, no
+ignores; built with CUDA 13.2 headers. No GPU execution.
+- `cargo clippy -p cutile-ir --tests -p cutile --test integer_ops
+--locked -- -D warnings`: passed.
+- `cargo fmt -p cutile-ir -p cutile -- --check`: passed.
 
-**File**: `cutile-rs/cutile/tests/common/mod.rs` (modified, +4/-0)
+## Checklist
+
+- [x] Commit signed off and cryptographically signed.
+- [x] Existing SPDX headers preser
+
+**File**: `cutile-rs/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -44,6 +44,10 @@ pub fn supports_tile_ir(features: &[cutile_ir::requirements::Feature]) -> bool {
- /// cache" must hold this lock for the whole measured window so no other test's
- /// concurrent compile can move the counter between snapshots. All cache-state
- /// tests (in `warmup.rs` and `warmup_bench.rs`) share this single lock.
-+///
-+/// Tests whose assertions depend on module-level state persisting across
-+/// launches take it too: a cache clear or a default-tile-library change would
-+/// otherwise reload the module and reset that state.
- #[allow(dead_code)]
- pub fn cache_test_lock() -> MutexGuard<'static, ()> {
-     static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
-```
-
-**File**: `cutile-rs/cutile/tests/gpu.rs` (modified, +3/-3)
-```diff
-@@ -47,9 +47,6 @@ mod const_pointers;
- #[path = "gpu/program_id.rs"]
- mod program_id;
+@@ -76,6 +76,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
  
--#[path = "gpu/launch_site.rs"]
--mod launch_site;
--
- #[path = "gpu/add_refs.rs"]
- mod add_refs;
+ ### Fixed
  
-@@ -113,6 +110,9 @@ mod tensor_token;
- // its stream Gates deadlock with any context-wide synchronize elsewhere in the
- // same process (first-use module loads, eviction unloads), so it must not share
- // a process with the rest of the suite. See that file's header.
-+// `gpu/launch_site.rs` has its own binary (`tests/launch_site_suite.rs`): it
-+// clears the process-global kernel cache, whose quiescence contract cannot hold
-+// while other tests in the same process launch without the cache lock.
- // 2026-08 codegen audit regressions, one module per fix; `audit_common`
- // holds the shared compile/transfer/subprocess helpers.
- // ---------------------------------------------------------------------------
++- Serialize `overflow::None` in explicit `addi`, `subi`, `muli`, `shli`, and
++  `trunci` calls instead of reporting a missing overflow attribute (#1370).
+ - Keep FP16 operands in the experimental FP16-output GEMM instead of widening
+   them before MMA; retain FP32 accumulation and a final FP16 conversion.
+ - Fix scalar padding broadcasts for multidimensional masked pointer loads.
 ```
 
-**File**: `cutile-rs/cutile/tests/gpu/audit_short_circuit.rs` (modified, +3/-0)
+**File**: `cutile-rs/cutile-ir/src/bytecode/op_writer.rs` (modified, +2/-2)
 ```diff
-@@ -97,6 +97,9 @@ fn logical_operators_lower_to_conditional_regions() {
- #[test]
- fn logical_operators_short_circuit_on_the_device() {
-     common::with_test_stack(|| {
-+        // HITS lives in the loaded module; keep it from reloading between
-+        // these launches.
-+        let _lock = common::cache_test_lock();
-         let and_launch = |flag: i32| {
-             let (out, _flag) = short_circuit_module::short_circuit_and(
-                 api::zeros::<i32>(&[1]).partition([1]),
-```
-
-**File**: `cutile-rs/cutile/tests/gpu/global_counter.rs` (modified, +6/-0)
-```diff
-@@ -44,6 +44,9 @@ mod atomic_counter_kernels {
- #[test]
- fn atomic_global_increments_are_unique_across_tile_programs() {
-     common::with_test_stack(|| {
-+        // COUNTER lives in the loaded module; keep it from reloading between
-+        // the two launches.
-+        let _lock = common::cache_test_lock();
-         const N: usize = 1024;
-         let device = cuda_core::Context::new(0).expect("device");
-         let stream = device.new_stream().expect("stream");
-@@ -66,6 +69,9 @@ use global_kernels::update_counter_ordered;
- #[test]
- fn smoke_global_counter_ordered() {
-     common::with_test_stack(|| {
-+        // COUNTER lives in the loaded module; keep it from reloading between
-+        // the two launches.
-+        let _lock = common::cache_test_lock();
-         let device = cuda_core::Context::new(0).expect("device");
-         let stream = device.new_stream().expect("stream");
+@@ -154,10 +154,10 @@ pub(super) fn write_op_body(
+             write_result_types(op, w, ctx)?;
+         }
  
+-        // ----- Required attributes only -----
++        // An omitted overflow mode means NONE, as for NegI.
+         AddI | MulI | SubI | ShLI | TruncI => {
+             write_result_types(op, w, ctx)?;
+-            write_inline_attr(op, "overflow", w, ctx)?;
++            write_inline_attr_or_default(op, "overflow", 0, w, ctx)?;
+             write_operands(op, w, ctx, false)?;
+         }
+         ShRI | ExtI => {
 ```
 
-**File**: `cutile-rs/cutile/tests/gpu/static_tilelib.rs` (modified, +3/-0)
+**File**: `cutile-rs/cutile-ir/tests/per_op_roundtrip.rs` (modified, +49/-0)
 ```diff
-@@ -1153,6 +1153,9 @@ fn global_accesses_after_a_foreign_call_execute() -> Result<(), Error> {
-     if !test_tilelib_available() {
-         return Ok(());
+@@ -228,6 +228,55 @@ fn roundtrip_simple_binary_ops() {
+ // Ops with required attributes
+ // =========================================================================
+ 
++#[test]
++fn omitted_overflow_matches_explicit_none() {
++    use cutile_ir::bytecode::{write_bytecode_version, BytecodeVersion};
++
++    for opcode in [
++        Opcode::AddI,
++        Opcode::MulI,
++        Opcode::SubI,
++        Opcode::ShLI,
++        Opcode::TruncI,
++        Opcode::NegI,
++    ] {
++        let build = |overflow: Option<i64>| {
++            build_kernel("overflow", &[tile_i32(), tile_i32()], |m, b, args| {
++                let result_type = if opcode == Opcode::TruncI {
++                    Type::Tile(TileType {
++                        shape: vec![128],
++                        element_type: TileElementType::Scalar(ScalarType::I8),
++                    })
++                } else {
++                    tile_i32()
++                };
++                let mut builder = OpBuilder::new(opcode, Location::Unknown)
++                    .operand(args[0])
++                    .result(result_type);
++                if !matches!(opcode, Opcode::TruncI | Opcode::NegI) {
++                    builder = builder.operand(args[1]);
++                }
++                if let Some(mode) = overflow {
++                    builder = builder.attr("overflow", Attribute::i32(mode));
++                }
++                let (op, _) = builder.build(m);
++                append_op(m, b, op);
++            })
++        };
++        for version in BytecodeVersion::SUPPORTED {
++            let implicit = write_bytecode_version(&build(None), version)
++                .unwrap_or_else(|e| panic!("{opcode:?} at {version}: {e}"));
++            let explicit = write_bytecode_version(&build(Some(0)), version).unwrap();
++            assert_eq!(implicit, explicit, "{opcode:?} at {version}");
++            cutile_ir::decode_bytecode(&implicit).unwrap();
++            for mode in 1..=3 {
++                let flagged = write_bytecode_version(&build(Some(mode)), version).unwrap();
++                assert_ne!(implicit, flagged, "{opcode:?} mode {mode} at {version}");
++            }
++        }
++    }
++}
++
+ #[test]
+ fn roundtrip_overflow_ops() {
+     for opcode in [
+```
+
+**File**: `cutile-rs/cutile/tests/integer_ops.rs` (modified, +41/-0)
+```diff
+@@ -61,6 +61,20 @@ mod integer_ops_module {
+         output.store(result);
      }
-+    // The counter lives in the loaded module. Keep other tests from evicting
-+    // that module between launches.
-+    let _guard = crate::common::cache_test_lock();
-     for launch in 0..2i32 {
-         let x = api::copy_host_vec_to_device(&Arc::new(iota()))
-             .sync()?
+ 
++    #[cutile::entry()]
++    fn overflow_none_kernel<const S: [i32; 1]>(output: &mut Tensor<i64, S>) {
++        let x: Tile<i64, S> = output.load();
++        let one: Tile<i64, S> = constant(1i64, output.shape());
++        let sum = addi(x, one, overflow::None);
++        let diff = subi(sum, one, overflow::None);
++        let product = muli(diff, x, overflow::None);
++        let shifted = shli(product, one, overflow::None);
++        let negated = negi(shifted, overflow::None);
++        let narrowed: Tile<i32, S> = trunci(negated, overflow::None);
++        let result: Tile<i64, S> = exti(narrowed);
++        output.store(result);
++    }
++
+     #[cutile::entry()]
+     fn cmpi_kernel<const S: [i32; 1]>(output: &mut Tensor<i64, S>) {
+         let x: Tile<i64, S> = load_tile_mut(output);
+@@ -203,6 +217,33 @@ fn named_integer_arithmetic_serializes_bytecode() {
+     assert!(!bytecode.is_empty());
+ }
+ 
++#[test]
++fn overflow_none_serializes_bytecode() {
++    common::with_test_stack(|| {
++        for version in cutile_ir::bytecode::BytecodeVersion::SUPPORTED {
++            let artifacts = KernelCompiler::new(
++                __module_ast_self,
++                "integer_ops_module",
++                "overflow_none_kernel",
++            )
++            .target("sm_120")
++            .generics(vec!["128".to_owned()])
++            .strides(&[("output", &[1])])
++            .bytecode_version(version)
++            .compile()
++            .expect("overflow::None calls should compile");
++            let ir = artifacts.ir_text();
++            for op in ["addi", "subi", "muli", "shli", "negi", "trunci"] {
++                assert!(ir.contains(&format!("= {op}")), "missing {op}: {ir}");
++            }
++            let bytecode = artifacts
++                .bytecode()
++                .expect("overflow::None calls should serialize, not just print IR");
++            cutile_ir::decode_bytecode(&bytecode).expect("valid bytecode");
++        }
++    });
++}
++
+ #[test]
+ fn compile_cmpi() {
+     common::with_test_stack(|| {
 ```
 
-**File**: `cutile-rs/cutile/tests/launch_site_suite.rs` (added, +19/-0)
+---
+
+### Incident Patch 2: `4f3dfdba` (2026-12-08)
+**Commit Message**: fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts (#1946)
+
+## What This PR Does
+
+Fixes a `1h+` verification hang in `CudaOxide/Proofs/Program/Tactic.lean` on 2D kernels that combine `% 2^64` coordinate wraparound with `%` / `/` guards (such as Red-Black `(row + col) % 2 == 0` indexing):
+
+```text
+BEFORE (`main`):
+  1. `mir_mul_mono` ran BEFORE `mir_word_mod`, handing unstripped `(bx * 32 + tx) % 2^64`
+     alongside `((row + col) % 2^64) % 2 = 0` into scratch `omega` probes (`> 1h` inner-loop hang).
+  2. `catch _ =>` blocks swallowed `maxHeartbeats` errors instead of aborting, and
+     `tryMulOrderSplit` had no split-depth cap (`orderFuel`).
+
+AFTER:
+  1. `mir_word_mod` strips `% 2^32` / `% 2^64` on 32-bit GPU coordinates FIRST, and
+     `pruneScratchOmegaGoal` drops `%`- and `/`-bearing equalities from scratch `omega` probes.
+  2. `rethrowIfAbort` propagates `maxHeartbeats` / interrupt exceptions across all `catch`
+     blocks, and `orderFuel = 1` bounds `Nat.lt_trichotomy` stride-order splits.
+```
+
+## Verification
+
+- [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check.py` (`0 sorryAx`, including new `Rejected2DParitySwappedBounds
+
+**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Tactic.lean` (modified, +108/-64)
 ```diff
-@@ -0,0 +1,19 @@
+@@ -327,6 +327,36 @@ theorem mul_row_gap_comm_of_lt {r₁ r₂ width : Nat} (h : r₁ < r₂) :
+   simpa only [Nat.mul_comm width r₁, Nat.mul_comm width r₂] using
+     (mul_row_gap_of_lt h : r₁ * width + width ≤ r₂ * width)
+ 
++open Lean Elab Tactic Meta in
++/-- Re-raise deterministic `maxHeartbeats` and interrupt exceptions so speculative
++    `try ... catch` blocks never swallow step-limit timeouts. -/
++private def rethrowIfAbort (e : Lean.Exception) : TacticM Unit := do
++  if e.isMaxHeartbeat || e.isInterrupt then               -- Preserve deterministic step limits and Ctrl-C interrupts
++    throw e
++
++open Lean Elab Tactic Meta in
++/-- Prune hypotheses that blow up speculative scratch `omega` probes (`ite` and `Or`;
++    all `Eq`/`Not` on the fast pass when `dropEq` is `true`, and `/`- or `%`-bearing
++    `Eq`/`Not` hypotheses on the comparison fallback when `dropEq` is `false`). -/
++private def pruneScratchOmegaGoal (mvid : MVarId) (dropEq : Bool) : MetaM MVarId := do
++  let mut dropIds : Array FVarId := #[]
++  for decl in (← mvid.getDecl).lctx do
++    if !decl.isImplementationDetail then
++      let dTy ← instantiateMVars decl.type
++      let isEqOrNot := dTy.isAppOfArity ``Eq 3 || dTy.isAppOfArity ``Not 1
++      let mut heavy := dTy.isAppOfArity ``Or 2 || (dropEq && isEqOrNot)
++      if !heavy then
++        let r ← IO.mkRef false
++        dTy.forEach fun sub => do
++          if sub.isAppOfArity ``ite 5 then r.set true     -- Drop branchy `if/then/else` terms
++          if isEqOrNot && (sub.isAppOfArity ``HMod.hMod 6 || sub.isAppOfArity ``Nat.mod 2
++              || sub.isAppOfArity ``HDiv.hDiv 6 || sub.isAppOfArity ``Nat.div 2) then
++            r.set true                                    -- Never feed `%`/`/` equalities into scratch `omega`
++        heavy ← r.get
++      if heavy then
++        dropIds := dropIds.push decl.fvarId
++  if dropIds.isEmpty then pure mvid else mvid.tryClearMany dropIds
++
+ open Lean Elab Tactic Meta in
+ /-- Injects `Nat.mul_le_mul_right` / `Nat.mul_le_mul_left` monotonicity facts, 32x32->64
+     non-overflow bounds (`mul_lt_u64_of_u32`), `Nat.and_le_left`/`right` bounds on residual
+@@ -375,30 +405,19 @@ elab "mir_mul_mono" : tactic => withMainContext do
+   let orTerms  ← orRef.get
+   let xorTerms ← xorRef.get
+   let proveByOmega (prop : Expr) : TacticM (Option Expr) := do -- Helper: speculatively try proving `prop` with `omega`
++    Lean.Core.checkSystem "mir_mul_mono"
+     let saved ← getGoals
+     try
+       let sg ← mkFreshExprMVar prop
+-      let mut mvid := sg.mvarId!
+-      let mut dropIds : Array FVarId := #[]
+-      for decl in (← mvid.getDecl).lctx do
+-        if !decl.isImplementationDetail then
+-          let dTy ← instantiateMVars decl.type
+-          let mut heavy := dTy.isAppOfArity ``Eq 3 || dTy.isAppOfArity ``Or 2
+-          if !heavy then
+-            let r ← IO.mkRef false
+-            dTy.forEach fun sub => do
+-              if sub.isAppOfArity ``ite 5 then r.set true
+-            heavy ← r.get
+-          if heavy then
+-            dropIds := dropIds.push decl.fvarId
+-      mvid ← mvid.tryClearMany dropIds
++      let mvid ← pruneScratchOmegaGoal sg.mvarId! true
+       setGoals [mvid]
+       evalTactic (← `(tactic| omega))
+       let solved := (← getGoals).isEmpty
+       setGoals saved
+       if solved then pure (some (← instantiateMVars sg)) else pure none
+-    catch _ =>
++    catch e =>
+       setGoals saved
++      rethrowIfAbort e
+       pure none
+   let proveByOmegaCmp (prop : Expr) : TacticM (Option Expr) := do
+     match ← proveByOmega prop with
+@@ -407,13 +426,15 @@ elab "mir_mul_mono" : tactic => withMainContext do
+         let saved ← getGoals
+         try
+           let sg ← mkFreshExprMVar prop
+-          setGoals [sg.mvarId!]
++          let mvid ← pruneScratchOmegaGoal sg.mvarId! false
++          setGoals [mvid]
+           evalTactic (← `(tactic| omega))
+           let solved := (← getGoals).isEmpty
+           setGoals saved
+           if solved then pure (some (← instantiateMVars sg)) else pure none
+-        catch _ =>
++        catch e =>
+           setGoals saved
++          rethrowIfAbort e
+           pure none
+   let mut k := 0
+   for i in [:andTerms.size] do                            -- Pass 1 (`a &&& b`): add `a &&& b ≤ a` and `a &&& b ≤ b`
+@@ -428,16 +449,19 @@ elab "mir_mul_mono" : tactic => withMainContext do
+     replaceMainGoal [g2']
+   let zeroNat := toExpr (0 : Nat)
+   let proveReduced (pr : Expr) : TacticM (Option Expr) := do
++    Lean.Core.checkSystem "mir_mul_mono"
+     let saved ← getGoals
+     try
+       let sg ← mkFreshExprMVar pr
+-      setGoals [sg.mvarId!]
++      let mvid ← pruneScratchOmegaGoal sg.mvarId! false
++      setGoals [mvid]
+       evalTactic (← `(tactic| (simp only [Nat.reducePow]; omega)))
+       let solved := (← getGoals).isEmpty
+       setGoals saved
+       if solved then pure (some (← instantiateMVars sg)) else pure none
+-    catch _ =>
++    catch e =>
+       setGoals saved
++      rethrowIfAbort e
+       pure none
+  
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/check.py` (modified, +1/-0)
+```diff
+@@ -32,6 +32,7 @@
+     ("tests/program/RejectedCrossWarpSyncMaskRace.lean", "cross-warp shared-memory race across sync_mask alone"),
+     ("tests/program/Rejected2DNon32RowSyncMaskRace.lean", "2D non-multiple-of-32 row cross-warp sync_mask race"),
+     ("tests/program/Rejected2DRuntimeStrideSwappedBounds.lean", "2D runtime-stride write collision under swapped coordinate bounds"),
++    ("tests/program/Rejected2DParitySwappedBounds.lean", "2D parity-guarded half-stride write collision under swapped coordinate bounds"),
+ )
+ # Refused by the CTA state machine: `decide` evaluates `checkUniformBarriersWith` to `false`.
+ REJECTED_BARRIERS = (
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/tests/program/OrSplitAfterIteFuel.lean` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ namespace OrSplitAfterIteFuelTests
+ open CudaOxide.Proofs.Program
+ 
+ open Lean Elab Tactic in
+-local elab "mir_solve_vc_ite0" : tactic => solveVcGoals 512 0
++local elab "mir_solve_vc_ite0" : tactic => solveVcGoals 512 0 1
+ 
+ /-- Disjunction hypothesis splitting still fires when `iteFuel = 0` on a nonlinear goal
+     that plain `omega` and `mir_mul_mono; omega` without `Or`-splitting cannot solve. -/
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/tests/program/Rejected2DParitySwappedBounds.lean` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++-- SPDX-License-Identifier: Apache-2.0
++
++import CudaOxide
++
++/-!
++Negative test for 2D parity-guarded checkerboard indexing with 64-bit word wraparound:
++Indexing `(col * (dim_x + 1)) / 2 + row / 2` under `(row + col) % 2 == 0` with swapped
++coordinate bounds `row < dim_y && col < dim_x` allows distinct even-parity threads
++`(row=3, col=1)` and `(row=4, col=0)` under `dim_x=2, dim_y=5` to collide at index `2`.
++
++Also serves as a non-hang regression test: `Tactic.lean` must strip `% 2^64` on 32-bit
++coordinates before product comparison so Lean's integer solver never enters an unbounded
++branch-and-bound search over `% 2^64` mixed with `% 2 = 0`.
++-/
++
++namespace Swapped2DParityBounds
++
++/-- Buggy 2D parity-guarded kernel with swapped `row < dim_y && col < dim_x` bounds. -/
++def swappedParity2DMirFunc : CudaOxide.Mir.Program.MirFunc :=
++  { domain := 2
++  , blockDimX := 32
++  , blockDimY := 16
++  , params := [(.slice true), (.scalar 64), (.scalar 64)]
++  , requires := [
++      { cmp := .ge
++      , lhs := .sliceLen 0
++      , rhs := .mul (.scalar 1) (.scalar 2) } ]
++  , blocks := [
++      { args := [⟨0, 0⟩, ⟨1, 64⟩, ⟨2, 64⟩], stmts := [
++          (.assign 3 (.sreg .ctaidY)),
++          (.assign 4 (.intCast 64 3)),
++          (.assign 5 (.constInt 64 16)),
++          (.assign 6 (.binOp .mul 64 4 5)),
++          (.assign 7 (.sreg .tidY)),
++          (.assign 8 (.intCast 64 7)),
++          (.assign 9 (.binOp .add 64 6 8)),
++          (.assign 10 (.sreg .ctaidX)),
++          (.assign 11 (.intCast 64 10)),
++          (.assign 12 (.constInt 64 32)),
++          (.assign 13 (.binOp .mul 64 11 12)),
++          (.assign 14 (.sreg .tidX)),
++          (.assign 15 (.intCast 64 14)),
++          (.assign 16 (.binOp .add 64 13 15)),
++          -- Swapped bounds: `row < dim_y` (param 2) and `col < dim_x` (param 1)
++          (.assign 17 (.cmpOp .lt 9 2)),
++          (.assign 18 (.cmpOp .lt 16 1))
++        ], term := (.condBr 17 1 [] 4 []) },
++      { stmts := [], term := (.condBr 18 2 [] 4 []) },
++      { stmts := [
++          -- Even parity guard: `(row + col) % 2 == 0`
++          (.assign 19 (.binOp .add 64 9 16)),
++          (.assign 20 (.constInt 64 2)),
++          (.assign 21 (.binOp .rem 64 19 20)),
++          (.assign 22 (.constInt 64 0)),
++          (.assign 23 (.cmpOp .eq 21 22))
++        ], term := (.condBr 23 3 [] 4 []) },
++      { stmts := [
++          -- Checkerboard half-stride index: `(col * (dim_x + 1)) / 2 + row / 2`
++          (.assign 24 (.constInt 64 1)),
++          (.assign 25 (.binOp .add 64 1 24)),
++          (.assign 26 (.binOp .mul 64 16 25)),
++          (.assign 27 (.constInt 64 2)),
++          (.assign 28 (.binOp .div 64 26 27)),
++          (.assign 29 (.binOp .div 64 9 27)),
++          (.assign 30 (.binOp .add 64 28 29)),
++          (.assign 31 (.slicePtr 0)),
++          (.assign 32 (.ptrOffset 31 30)),
++          (.assign 33 .opaqueVal),
++          (.store 32 33)
++        ], term := (.goto 4 []) },
++      { stmts := [], term := .ret }
++    ] }
++
++mir_def_sym_table swappedParity2DMirFunc
++
++/-- Symbolic invariant table for `swappedParity2DMirFunc`. -/
++theorem swappedParity2D_valid :
++    CudaOxide.Proofs.Program.validSymFunc swappedParity2DMirFunc symTable = true := rfl
++
++/-- Memory-event extraction on `swappedParity2DMirFunc`. -/
++theorem swappedParity2D_events :
++    CudaOxide.Proofs.Program.collectSymMemEvents swappedParity2DMirFunc symTable = symMemEvents := rfl
++
++/-- False claim: swapped coordinate guards do NOT ensure disjoint writes on even-parity cells. -/
++theorem false_swappedParity2D_disjoint_writes :
++    CudaOxide.Contracts.Program.MirDisjointWrites swappedParity2DMirFunc 0 := by
++  apply CudaOxide.Proofs.Program.vcDisjointWrites_of_table swappedParity2D_valid swappedParity2D_events (by mir_bind_pairs)
++  mir_vc swappedParity2DMirFunc
++
++end Swapped2DParityBounds
+```
+
+---
+
+### Incident Patch 3: `ac762f78` (2026-12-08)
+**Commit Message**: fix(cutile): forward-port rank-zero folding and the serde_json minimum (#1954)
+
+Carry two cuTile fixes from #1950 to `main`.
+
+- Preserve the Rust type of a rank-zero tile when constant arithmetic
+crosses helper calls. The regression covers a result of 37 from two
+helper calls, a runtime input, rank-one and vector tiles, and an
+ordinary Rust scalar.
+- Require `serde_json` 1.0.157 or later in the manifest inherited by
+`cutile`. #1953 updated the repository lockfiles. The manifest minimum
+also protects consumers that resolve against their own lockfiles.
+
+The integer overflow bytecode fix from the same release is tracked in
+#1804.
+
+## Validation
+
+- Ran the compiler unit tests and the rank-zero, inlining, and binary
+arithmetic integration suites.
+- Reproduced the rank-zero failure before the fix. On an RTX 5090 with
+CUDA 13.5 Update 1, a downstream program executed the folded kernel and
+read back 37.
+- Confirmed Cargo rejects a consumer that pins `serde_json` to 1.0.149
+and resolves the same project with 1.0.157.
+
+---------
+
+Signed-off-by: Trent Nelson <[REDACTED_EMAIL]>
+Signed-off-by: Melih Elibol <[REDACTED_EMAIL]>
+Co-authored-by: Trent Nelson <[REDACTED_EMAIL]>
+Co-authored-by: Melih 
+
+**File**: `cutile-rs/CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -81,6 +81,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
+ - Keep FP16 operands in the experimental FP16-output GEMM instead of widening
+   them before MMA; retain FP32 accumulation and a final FP16 conversion.
+ - Fix scalar padding broadcasts for multidimensional masked pointer loads.
++- Preserve rank-zero tile types when folding constant arithmetic across helper
++  calls.
++- Require `serde_json` 1.0.157 or later to pick up the fixes for raw JSON
++  validation and stack overflow on untrusted input.
+ 
+ - Keep masked QKV tail-row slot pointers in bounds, retaining the original
+   M=67 fixture and numerical checks under compiler-instrumented memcheck.
+```
+
+**File**: `cutile-rs/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ stacker = "0.1"
+ libloading = "0.8"
+ thiserror = "1"
+ serde = { version = "1", features = ["derive"] }
+-serde_json = "1"
++serde_json = "1.0.157"
+ tokio = { version = "1", features = ["full"] }
+ futures = "0.3"
+ candle-core = { version = "0.11.1", features = [] }
+```
+
+**File**: `cutile-rs/cutile-compiler/src/compiler/_function.rs` (modified, +10/-16)
+```diff
+@@ -13,11 +13,10 @@ use super::launch_checks::LaunchChecks;
+ use crate::ast::{SourceLocation, SpanBase};
+ use crate::bounds::Bounds;
+ use crate::error::{JITError, SpannedJITError};
+-use crate::generics::{GenericVars, TypeInstance};
++use crate::generics::GenericVars;
+ use crate::kernel_entry_generator::generate_entry_point;
+ use crate::kernel_naming::KernelNaming;
+ use crate::syn_utils::*;
+-use crate::types::get_cuda_tile_element_type_from_rust_primitive_str;
+ use crate::types::get_sig_param_mutability;
+ use cuda_async::device_context::Validator;
+ 
+@@ -1419,22 +1418,17 @@ impl<'m> CUDATileFunctionCompiler<'m> {
+             );
+         }
+         let const_value = bounds.start;
+-        let TypeInstance::ElementType(type_inst) = &tr_ty.type_instance else {
+-            return self.jit_error_result(span, "expected a scalar element type");
++        // Rust scalars and rank-zero Tiles share a scalar Tile IR type.
++        // Emit the constant using that type and retain the Rust result type.
++        let Some(Type::Tile(tile)) = &tr_ty.tile_ir_ty else {
++            return self.jit_error_result(span, "expected a scalar or rank-zero Tile");
+         };
+-        let Some(const_ty_str) = get_cuda_tile_element_type_from_rust_primitive_str(
+-            &type_inst.rust_element_instance_ty,
+-            self.modules.primitives(),
+-        ) else {
+-            return self.jit_error_result(span, "failed to compile constant value");
++        let TileElementType::Scalar(scalar) = tile.element_type else {
++            return self.jit_error_result(span, "expected a scalar Tile element type");
+         };
+-
+-        // Build tile-ir Constant op directly (replaces operation_parse).
+-        let scalar = super::_type::scalar_from_name(&const_ty_str).ok_or_else(|| {
+-            JITError::Generic(format!(
+-                "unsupported scalar type for constant: {const_ty_str}"
+-            ))
+-        })?;
++        if !tile.shape.is_empty() {
++            return self.jit_error_result(span, "expected a rank-zero Tile");
++        }
+         let result_ty = Type::Tile(TileType {
+             shape: vec![],
+             element_type: TileElementType::Scalar(scalar),
+```
+
+**File**: `cutile-rs/cutile-compiler/src/compiler/compile_binary_op.rs` (modified, +9/-6)
+```diff
+@@ -643,16 +643,19 @@ impl<'m> CUDATileFunctionCompiler<'m> {
+         };
+ 
+         // Value-fact transfer (interval + symbolic), gathered in `value_facts`.
+-        // Interval facts require primitive operands; the symbolic term still
++        // Interval facts require scalar IR operands; Rust rank-zero Tiles
++        // retain those facts too. The symbolic term still
+         // propagates when only one side has a range (e.g. an affine index).
+         let facts = if lhs.bounds.is_some() && rhs.bounds.is_some() {
+-            if !(lhs.kind == Kind::PrimitiveType && rhs.kind == Kind::PrimitiveType) {
++            let scalar_ir = |value| {
++                matches!(module.value_type(value),
++                Type::Tile(tile) if tile.shape.is_empty()
++                    && matches!(tile.element_type, TileElementType::Scalar(_)))
++            };
++            if !scalar_ir(lhs_value) || !scalar_ir(rhs_value) {
+                 return self.jit_error_result(
+                     span,
+-                    &format!(
+-                        "Expected PrimitiveType for binary op bounds, got lhs={:#?}, rhs={:#?}",
+-                        lhs.kind, rhs.kind
+-                    ),
++                    "expected rank-zero scalar operands for binary op bounds",
+                 );
+             }
+             let result_domain = return_type
+```
+
+**File**: `cutile-rs/cutile/tests/rank_zero_arithmetic.rs` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
 +/*
 + * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 + * SPDX-License-Identifier: Apache-2.0
 + */
-+
-+//! Per-launch-site resolution tests, isolated in their own test binary.
-+//!
-+//! `cache_eviction_invalidates_hot_launch_sites` clears the process-global
-+//! kernel cache, and the `unsafe` clear contract requires every stream that may
-+//! run a cached kernel to be quiesced first. `cache_test_lock` only serializes
-+//! cache-state tests, so while this module shared the `gpu` binary, a test that
-+//! launched without the lock could have its module unloaded once the cleared
-+//! site re-resolved. A separate integration-test target gives these tests their
-+//! own process, where no other test can be launching.
-+
 +mod common;
-+
-+#[path = "gpu/launch_site.rs"]
-+mod launch_site;
++#[cutile::module]
++mod arithmetic {
++    use cutile::core::*;
++    fn add_capacity(input: Tile<i32, { [] }>) -> Tile<i32, { [] }> {
++        let capacity: Tile<i32, { [] }> = scalar_to_tile(4i32);
++        input + capacity
++    }
++    #[cutile::entry]
++    fn folded(output: &mut Tensor<i32, { [1] }>) {
++        let begin: Tile<i32, { [] }> = scalar_to_tile(29i32);
++        let first = add_capacity(begin);
++        let result = add_capacity(first);
++        output.store(result.reshape(const_shape![1]));
++    }
++    #[cutile::entry]
++    fn singleton(output: &mut Tensor<i32, { [1] }>) {
++        let a: Tile<i32, { [] }> = scalar_to_tile(29i32);
++        let b: Tile<i32, { [] }> = scalar_to_tile(4i32);
++        let a = a.reshape(const_shape![1]);
++        let b = b.reshape(const_shape![1]);
++        output.store(a + b);
++    }
++    #[cutile::entry]
++    fn vector(output: &mut Tensor<i32, { [2] }>) {
++        let a = constant(29i32, const_shape![2]);
++        let b = constant(4i32, const_shape![2]);
++        output.store(a + b);
++    }
++    #[cutile::entry]
++    fn scalar(output: &mut Tensor<i64, { [1] }>) {
++        let a = -37i64;
++        let b = 4i64;
++        let result: Tile<i64, { [] }> = scalar_to_tile(a + b);
++        output.store(result.reshape(const_shape![1]));
++    }
++    #[cutile::entry]
++    fn dynamic(output: &mut Tensor<i32, { [1] }>, value: i32) {
++        let begin: Tile<i32, { [] }> = scalar_to_tile(value);
++        let result = add_capacity(begin);
++        output.store(result.reshape(const_shape![1]));
++    }
++}
++#[test]
++fn folded_and_runtime_rank_zero_arithmetic_preserve_tile_type() {
++    common::with_test_stack(|| {
++        for entry in ["folded", "dynamic", "singleton", "vector", "scalar"] {
++            let ir = common::compile_to_ir(
++                arithmetic::__module_ast_self,
++                "arithmetic",
++                entry,
++                &[],
++                &[("output", &[1])],
++                &[],
++                &[],
++                None,
++                &Default::default(),
++            )
++            .unwrap();
++            match entry {
++                "folded" => assert!(ir.contains("constant <i32: 37>"), "{ir}"),
++                "dynamic" => assert!(ir.contains(" = addi "), "{ir}"),
++                "singleton" => assert!(ir.contains("tile<1xi32>"), "{ir}"),
++                "vector" => assert!(ir.contains("tile<2xi32>"), "{ir}"),
++                "scalar" => assert!(
++                    ir.contains("constant <i64: -37>")
++                        && ir.contains(" = addi ")
++                        && ir.contains("tile<1xi64>"),
++                    "{ir}"
++                ),
++                _ => unreachable!(),
++            }
++        }
++    });
++}
 ```
 
-**File**: `cutile-rs/scripts/run_gpu_tests.sh` (modified, +4/-0)
+**File**: `cutile-rs/scripts/run_cpu_tests.sh` (modified, +1/-0)
 ```diff
-@@ -194,6 +194,10 @@ run_gpu_step \
-     "cutile GPU warmup and disk-cache tests" \
-     gpu_test tile cutile warmup_suite
+@@ -59,6 +59,7 @@ run_step \
  
-+run_gpu_step \
-+    "cutile GPU launch-site cache tests" \
-+    gpu_test tile cutile launch_site_suite
-+
- run_gpu_step \
-     "reusable split-prefill and persistent RMSNorm kernels" \
-     gpu_test tile cutile-kernels gpu --ignored --serial
+ for test_target in \
+     basics_and_inlining \
++    rank_zero_arithmetic \
+     binary_math_ops \
+     bitwise_and_bitcast_ops \
+     compile_error_quality \
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1936** (closed): ci: guard Pliron version lockstep (@grantjr1842)
-- **PR #1935** (closed): ci: guard Pliron version lockstep (@grantjr1842)
-- **PR #1933** (2026-12-04): fix(cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop (@nihalpasham)
-- **PR #1929** (2026-12-03): feat(cute-rs): add safe zero-unsafe DisjointSlice output stores on TensorMut (@nihalpasham)
-- **PR #1928** (2026-12-03): feat(cuda-oxide): add TCB note, plain verifier failure hints, and loop-invariant stabilization (@nihalpasham)
-- **PR #1927** (2026-12-03): fix(cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge shapes (@nihalpasham)
+- **PR #1955** (2026-12-08): test(cutile): backport AArch64 snapshot and autotune fixes to 0.5.1 (@elibol)
+- **PR #1954** (2026-12-08): fix(cutile): forward-port rank-zero folding and the serde_json minimum (@elibol)
+- **PR #1953** (2026-12-08): chore(deps): bump serde_json to 1.0.157 and pin-project-lite to 0.2.19 (@nihalpasham)
+- **PR #1950** (2026-12-08): release(cutile): prepare cuTile Rust and shared host crates for 0.5.1 (@elibol)
+- **PR #1946** (2026-12-08): fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts (@nihalpasham)
+- **PR #1937** (2026-12-08): feat(cutile): organize reusable kernels and add FP16 split-K GEMM (@elibol)
 
 ---
 
@@ -2493,24 +3018,22 @@ binary passed three times. Each run reported 132 passed and 2 ignored.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cutile): serialize and isolate the tile library persistence test from cache evic
+## X. cutile-ir): serialize omitted overflow modes as none
 
 **RULE**:
-When implementing operations in `cutile-rs/cutile/tests/common/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cutile-rs/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31fdcbcd`: cutile): serialize and isolate the tile library persistence test from cache eviction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3fdb2e2`: cutile-ir): serialize omitted overflow modes as none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cutile-rs/cutile/tests/common/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cutile-rs/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-///
-/// Tests whose assertions depend on module-level state persisting across
-/// launches take it too: a cache clear or a default-tile-library change would
-/// otherwise reload the module and reset that state.
+- Serialize `overflow::None` in explicit `addi`, `subi`, `muli`, `shli`, and
+  `trunci` calls instead of reporting a missing overflow attribute (#1370).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2520,7 +3043,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31fdcbcd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3fdb2e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

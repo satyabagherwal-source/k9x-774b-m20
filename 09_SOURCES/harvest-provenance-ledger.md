@@ -17184,3 +17184,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-08T14:12:44.212Z |
 | `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-12-08T14:23:03.640Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `6a19ad65` | Multi-dimensional audit evidence | 2026-12-08T14:23:18.257Z |
+| `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T14:35:09.203Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `4f3dfdba` | Multi-dimensional audit evidence | 2026-12-08T14:35:12.175Z |

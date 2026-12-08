@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-T70J",
-    "timestamp": "2026-12-06T04:41:12.643Z",
-    "repository": "wquguru/cicada",
-    "learningId": "learn-github-wquguru-cicada",
-    "contentHash": "5df4deb7a703e43fefb7074c3d33894019ab82fa2e16bda8d0d219af60325b5f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-5VV4",
-    "timestamp": "2026-12-06T04:51:04.720Z",
-    "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-    "contentHash": "ede3d3e605f643868c7d6895d303acf09cd1dd217c2902a398b90fd491410a99",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-61ZU",
     "timestamp": "2026-12-06T04:51:12.666Z",
     "repository": "sceneview/sceneview",
@@ -7490,6 +7460,36 @@
     "repository": "lancedb/lancedb",
     "learningId": "learn-github-lancedb-lancedb",
     "contentHash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-WPOT",
+    "timestamp": "2026-12-08T14:35:09.197Z",
+    "repository": "LiquidAI/LFM3-Audio-2B",
+    "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
+    "contentHash": "452d86fa83adb6ef94b2c7fd8a4c84a33672553820ebb59614ecf7823afc525d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-WRZD",
+    "timestamp": "2026-12-08T14:35:12.169Z",
+    "repository": "NVIDIA/cuda-rust",
+    "learningId": "learn-github-nvidia-cuda-rust",
+    "contentHash": "eb4aca31a019160ce0efe8a87d5696b6260577910a08392a630ba12a150fd25c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

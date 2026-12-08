@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T14:23:18.263Z",
-  "total_cycles_completed": 16207,
-  "total_learnings_persisted": 16207,
-  "total_rules_promoted": 14010,
+  "last_updated": "2026-12-08T14:35:12.182Z",
+  "total_cycles_completed": 16209,
+  "total_learnings_persisted": 16209,
+  "total_rules_promoted": 14011,
   "history": [
-    {
-      "timestamp": "2026-12-07T18:01:54.890Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T18:01:55.885Z",
-      "repository": "mswjs/msw",
-      "learningId": "learn-github-mswjs-msw",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T18:02:03.274Z",
       "repository": "pingcap/tidb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T14:23:18.263Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T14:35:09.217Z",
+      "repository": "LiquidAI/LFM3-Audio-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T14:35:12.182Z",
+      "repository": "NVIDIA/cuda-rust",
+      "learningId": "learn-github-nvidia-cuda-rust",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

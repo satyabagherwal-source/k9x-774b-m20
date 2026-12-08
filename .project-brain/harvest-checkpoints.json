@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T14:23:18.267Z",
+  "last_updated": "2026-12-08T14:35:12.187Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "3375014c5c09e5028bd1c5d4e638fa1f63d5ca0dd1220ac38a6a010e250d591e",
-      "verified_at": "2026-12-06T23:44:03.405Z",
+      "content_hash": "eb4aca31a019160ce0efe8a87d5696b6260577910a08392a630ba12a150fd25c",
+      "verified_at": "2026-12-08T14:35:12.186Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T23:44:03.405Z"
+      "last_updated": "2026-12-08T14:35:12.186Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",
@@ -17391,14 +17391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-audio-2b",
-      "content_hash": "15d6315b047d1bbedd08b2e79df9cefcd6d373b75a909163e5d1c218aa15987d",
-      "verified_at": "2026-12-03T23:29:43.990Z",
+      "content_hash": "452d86fa83adb6ef94b2c7fd8a4c84a33672553820ebb59614ecf7823afc525d",
+      "verified_at": "2026-12-08T14:35:09.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:29:43.990Z"
+      "last_updated": "2026-12-08T14:35:09.221Z"
     },
     "mobile-next/mobile-mcp": {
       "repository": "mobile-next/mobile-mcp",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T14:23:26.305Z",
+  "last_updated": "2026-12-08T14:35:24.992Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32448,
+  "total_items": 32451,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218148,8 +218148,8 @@
       "slug": "nvidia-cuda-rust",
       "platform": "github",
       "source_url": "https://github.com/NVIDIA/cuda-rust",
-      "source_version": "31fdcbcd",
-      "content_hash": "3375014c5c09e5028bd1c5d4e638fa1f63d5ca0dd1220ac38a6a010e250d591e",
+      "source_version": "4f3dfdba",
+      "content_hash": "eb4aca31a019160ce0efe8a87d5696b6260577910a08392a630ba12a150fd25c",
       "dossier_path": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "promoted_rules": [
@@ -218232,6 +218232,11 @@
           "number": 12672,
           "title": "serialize and isolate the tile library persistence test from cache evic",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12937,
+          "title": "serialize omitted overflow modes as none",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218239,7 +218244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T23:44:03.111Z",
+      "verified_at": "2026-12-08T14:35:11.777Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218281,10 +218286,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "31fdcbcd",
-      "content_hash": "6a5499312ab84e75a49884f648ae46d28d8ef56c47728a077299c77b55d2e673",
+      "source_version": "4f3dfdba",
+      "content_hash": "50304e8d110b4d8efaf5eb5af2c77d47897ba61523f4b7d20da82b44e818b699",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:44:03.917Z"
+      "persisted_at": "2026-12-08T14:35:12.991Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust",
@@ -218293,10 +218298,10 @@
       "relative_path": "08_VERIFICATION/nvidia-cuda-rust-verification-protocol-empirical-defect-shield-for-nvidia-cuda-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for NVIDIA/cuda-rust",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "31fdcbcd",
-      "content_hash": "8cd14768cc9e2e3290d2e9e6a38aa49aea642d76aa7dcc5eee079518b7c61760",
+      "source_version": "4f3dfdba",
+      "content_hash": "d15557821768ff6a00126750f7a8a8c0d36f6dfc39a85d8878ec99db803b039d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:44:04.138Z"
+      "persisted_at": "2026-12-08T14:35:13.337Z"
     },
     "learn-github-infinitered-reactotron": {
       "learning_id": "learn-github-infinitered-reactotron",
@@ -218775,9 +218780,9 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba91848607fd03402627be2a2cbbe1decc81135ef5641bbc591fdadb07009499",
+      "content_hash": "3d914c2dba8a986fc66b4ca8be1201a1f1c4cbf5b51806efdd1b94688fe5260d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:44:13.425Z"
+      "persisted_at": "2026-12-08T14:35:21.994Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings",
@@ -218787,9 +218792,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia-cuda-rust-learnings",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "764ebc03443e46df71d05f501ac7fa3a0222c79aaa7dd1752fd7b5347f2823f1",
+      "content_hash": "e550f44bb9b0618b224b6a1ad86e5a246b02dc43f8c021afb451a7a8abe7d69c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:44:13.645Z"
+      "persisted_at": "2026-12-08T14:35:22.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants",
@@ -233528,9 +233533,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4d630683b5300cb19e715e8969b03831d156a1b969fd207f1ecc475871a226d",
+      "content_hash": "5f5c4d4ff896ef531c9975d5269e8d5b9f4fc550212e417a1f1e194da0c6055a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T14:12:50.958Z"
+      "persisted_at": "2026-12-08T14:35:24.656Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233540,9 +233545,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cdf6ebac1f2616808bc358c9a1067b29211bc682c3e46fdd1c6b3a4d5c111ec",
+      "content_hash": "283c69760e11fe35797f7d1129572be28b470a8814eb07086dece7bfe0f40ca8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T14:12:51.206Z"
+      "persisted_at": "2026-12-08T14:35:24.992Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -270812,7 +270817,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "15d6315b047d1bbedd08b2e79df9cefcd6d373b75a909163e5d1c218aa15987d",
+      "content_hash": "452d86fa83adb6ef94b2c7fd8a4c84a33672553820ebb59614ecf7823afc525d",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "promoted_rules": [],
@@ -270821,7 +270826,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:29:43.650Z",
+      "verified_at": "2026-12-08T14:35:08.775Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270838,9 +270843,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "687aa86b15df82edaddccaeebb3281c927bdd15134cb8bddf65e0cf74975de9d",
+      "content_hash": "1e63e8026a7eb31fcf0ac3821a791bd21919d72ddb6532dd0098c60ac160a94c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:29:44.258Z"
+      "persisted_at": "2026-12-08T14:35:09.628Z"
     },
     "learn-github-rtk-ai-rtk": {
       "learning_id": "learn-github-rtk-ai-rtk",
@@ -271063,9 +271068,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "770e4f8515390b60b690a4884fa19e04685c012ddfb73c459052a8b00349e2b1",
+      "content_hash": "e1926490224e7aa0e11b1aa4e460237c9de29b15e081bbd65a5a5f26599e3906",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:30:04.509Z"
+      "persisted_at": "2026-12-08T14:35:23.111Z"
     },
     "candidate_directive-nuc-108-list-and-population-partitions": {
       "item_id": "candidate_directive-nuc-108-list-and-population-partitions",
@@ -450025,13 +450030,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-40VJ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X1C5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cb6bd5dce4ce327f06a83d1bb9b1cedf4129f6ed6ee4f79bd6bb81ac5b09f87",
+      "content_hash": "2720fb4224e9c46c4f9feb7b94ecd54227c7a9edb93ec444488ebf78e75ecc61",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:12:50.671Z"
+      "persisted_at": "2026-12-08T14:35:24.294Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -451467,6 +451472,44 @@
       "content_hash": "252e67fb1519129dd2c8bc8f2a05d8e6fb10a940a35d0f0e931d22cee3d16f4d",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T14:23:23.784Z"
+    },
+    "rule-12937": {
+      "learning_id": "rule-12937",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12937,
+      "title": "serialize omitted overflow modes as none",
+      "source_url": "https://github.com/NVIDIA/cuda-rust",
+      "source_version": "4f3dfdba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T14:35:11.777Z"
+    },
+    "candidate_directive-serialize-omitted-overflow-modes-as-none": {
+      "item_id": "candidate_directive-serialize-omitted-overflow-modes-as-none",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WSBM-serialize-omitted-overflow-modes-as-none.md",
+      "title": "serialize omitted overflow modes as none",
+      "repository": "NVIDIA/cuda-rust",
+      "source_version": "4f3dfdba",
+      "content_hash": "999c59c387d2813be4a9038fc6e124cbf42805b978d802def4e22e3a8e70a0f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T14:35:12.618Z"
+    },
+    "candidate_directive-cutile-ir-serialize-omitted-overflow-modes-as-none": {
+      "item_id": "candidate_directive-cutile-ir-serialize-omitted-overflow-modes-as-none",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZA3-cutile-ir-serialize-omitted-overflow-modes-as-none.md",
+      "title": "cutile-ir): serialize omitted overflow modes as none",
+      "repository": "nvidia-cuda-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f35a52c3e6fd0f310429cb0be7c6927885c924685fe5c485d01148c4fde69b3d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T14:35:21.636Z"
     }
   },
   "ai-builder-brain": {

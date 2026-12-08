@@ -17151,3 +17151,5 @@
 | `CYCLE-20261208-3VVZ` | `2026-12-08T14:12:44.207Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`201e4b23...`) |
 | `CYCLE-20261208-H5UA` | `2026-12-08T14:23:03.634Z` | `Pika-Labs/Pika-H3-Flex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md` | Yes (`5207098b...`) |
 | `CYCLE-20261208-HH4B` | `2026-12-08T14:23:18.251Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12936` | Yes (`9d6a6976...`) |
+| `CYCLE-20261208-WPOT` | `2026-12-08T14:35:09.197Z` | `LiquidAI/LFM3-Audio-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md` | Yes (`452d86fa...`) |
+| `CYCLE-20261208-WRZD` | `2026-12-08T14:35:12.169Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12937` | Yes (`eb4aca31...`) |
