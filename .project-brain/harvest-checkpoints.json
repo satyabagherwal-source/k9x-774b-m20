@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T01:29:21.999Z",
+  "last_updated": "2026-12-08T01:41:19.569Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3171,14 +3171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nitrojs-nitro",
-      "content_hash": "642345fbbbb032581df81a75c12c2dbd1fc6f99a7cd86f4463b59321afc58df5",
-      "verified_at": "2026-12-03T14:29:25.025Z",
+      "content_hash": "0f52f4c8a37d48a3c51edf76df0cc611667e4887fc071d19af7e0029f7c838be",
+      "verified_at": "2026-12-08T01:41:07.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:29:25.025Z"
+      "last_updated": "2026-12-08T01:41:07.077Z"
     },
     "h3js/h3": {
       "repository": "h3js/h3",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "980d1fcf81eb8e14c98c4d94bc8c42e8280cedb0baa0750ef51d191cf21bd385",
-      "verified_at": "2026-12-03T17:01:30.594Z",
+      "content_hash": "625d329f4242095bbab40636f0803c161dc19cd2e854685fd980c4bc4dc84bfb",
+      "verified_at": "2026-12-08T01:41:12.875Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:01:30.594Z"
+      "last_updated": "2026-12-08T01:41:12.875Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
-      "verified_at": "2026-12-06T09:58:57.408Z",
+      "content_hash": "48e0a7ab09372cf5361e83822ebd39ff37a4736d8f9ada259909a3a6b7680fc8",
+      "verified_at": "2026-12-08T01:41:03.002Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T09:58:57.408Z"
+      "last_updated": "2026-12-08T01:41:03.002Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "a4c4434f9a9f61fa8960e2458ab973764b04c9d71153547747c59dd0c75b9532",
-      "verified_at": "2026-12-06T20:53:06.693Z",
+      "content_hash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
+      "verified_at": "2026-12-08T01:41:19.568Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T20:53:06.693Z"
+      "last_updated": "2026-12-08T01:41:19.568Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -12336,14 +12336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "content_hash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
-      "verified_at": "2026-12-05T03:25:08.852Z",
+      "content_hash": "765cbce74ca0de7e97e567f19d9f788ff3faca82b2b5192b4d1634ba90e0b2f0",
+      "verified_at": "2026-12-08T01:41:07.851Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:25:08.852Z"
+      "last_updated": "2026-12-08T01:41:07.851Z"
     },
     "ivanvorobei/SwiftUI": {
       "repository": "ivanvorobei/SwiftUI",

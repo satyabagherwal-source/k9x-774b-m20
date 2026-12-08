@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T01:29:30.836Z",
+  "last_updated": "2026-12-08T01:41:30.193Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T01:29:29.677Z",
@@ -503,9 +503,9 @@
       "staged_for_review": 1
     },
     "zeronsh-zeron-learnings.md": {
-      "processed_at": "2026-12-06T10:00:07.272Z",
-      "promoted_canonical": 2,
-      "staged_for_review": 0
+      "processed_at": "2026-12-08T01:41:23.849Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md": {
       "processed_at": "2026-12-04T02:33:22.183Z",
@@ -948,7 +948,7 @@
       "staged_for_review": 1
     },
     "modelcontextprotocol-kotlin-sdk-learnings.md": {
-      "processed_at": "2026-12-05T03:25:14.118Z",
+      "processed_at": "2026-12-08T01:41:28.585Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1383,7 +1383,7 @@
       "staged_for_review": 1
     },
     "unjs-nitro-learnings.md": {
-      "processed_at": "2026-12-03T14:29:37.212Z",
+      "processed_at": "2026-12-08T01:41:25.742Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4583,7 +4583,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8757,
+  "total_dossiers_evaluated": 8760,
   "total_canonical_promoted": 812,
-  "total_staged_for_review": 6604
+  "total_staged_for_review": 6607
 }

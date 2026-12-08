@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-TCR6",
-    "timestamp": "2026-12-05T17:01:29.682Z",
-    "repository": "Comfy-Org/MiniMax-H3",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-TH56",
-    "timestamp": "2026-12-05T17:01:35.370Z",
-    "repository": "Louis-CFM/coucou",
-    "learningId": "learn-github-louis-cfm-coucou",
-    "contentHash": "bf3f51588dc7fc795a2059bb579da5f576982b24cd2ee0e00e21b6c53421c1b2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-65GI",
-    "timestamp": "2026-12-05T17:11:26.754Z",
-    "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-    "contentHash": "80d515fbb4232d295832bf7edcee4d8c280696d9080dd490d4335f4c3e6b3620",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-J1TT",
-    "timestamp": "2026-12-05T17:21:28.577Z",
-    "repository": "CompVis/stable-diffusion-v1-4",
-    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "9493eed425e4648d425dc60cb63735086b8dd02d22173594e6f3b07ab46d42aa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-J3NM",
-    "timestamp": "2026-12-05T17:21:30.946Z",
-    "repository": "Dicklesworthstone/destructive_command_guard",
-    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "4d96f78a104730c28adcee3b31fbb8c6128ec429a4e624f6ccabf9d4176721f9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-J9Y1",
     "timestamp": "2026-12-05T17:21:39.097Z",
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
@@ -7490,6 +7415,81 @@
     "repository": "GreptimeTeam/greptimedb",
     "learningId": "learn-github-greptimeteam-greptimedb",
     "contentHash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-97K8",
+    "timestamp": "2026-12-08T01:41:02.984Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "48e0a7ab09372cf5361e83822ebd39ff37a4736d8f9ada259909a3a6b7680fc8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-9AP9",
+    "timestamp": "2026-12-08T01:41:07.053Z",
+    "repository": "nitrojs/nitro",
+    "learningId": "learn-github-nitrojs-nitro",
+    "contentHash": "0f52f4c8a37d48a3c51edf76df0cc611667e4887fc071d19af7e0029f7c838be",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-9BAX",
+    "timestamp": "2026-12-08T01:41:07.833Z",
+    "repository": "modelcontextprotocol/kotlin-sdk",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "765cbce74ca0de7e97e567f19d9f788ff3faca82b2b5192b4d1634ba90e0b2f0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-9F6E",
+    "timestamp": "2026-12-08T01:41:12.854Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "625d329f4242095bbab40636f0803c161dc19cd2e854685fd980c4bc4dc84bfb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-9KCF",
+    "timestamp": "2026-12-08T01:41:19.551Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

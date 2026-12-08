@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T01:29:30.633Z",
+  "last_updated": "2026-12-08T01:41:29.900Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32213,
+  "total_items": 32223,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113774,10 +113774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "ceb5c80b",
-      "content_hash": "586966c003d79744143e7af727c258721315232b1857c89b0c5431120e576e4a",
+      "source_version": "e36593a8",
+      "content_hash": "9930a257e8ae8b572b0f9db76982cafab48e4ba7464932c7f0f3b1b9e14edf7e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:01:31.386Z"
+      "persisted_at": "2026-12-08T01:41:13.639Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113786,10 +113786,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "ceb5c80b",
-      "content_hash": "819a46afaf659d8315a0305bfc89d1575f35bfb524aaf0cace4b12a470bb6dbc",
+      "source_version": "e36593a8",
+      "content_hash": "2bd277f297835f672e5f1065592c5a17cffe4a888411c3f4244bbbb7db3ed4ae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:01:31.700Z"
+      "persisted_at": "2026-12-08T01:41:13.974Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113798,10 +113798,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "4e72d480",
-      "content_hash": "e25f38b271c9d53a1fc29c030ea9366a480055e6bfee7a484d75a762ca15e988",
+      "source_version": "e36593a8",
+      "content_hash": "12b523d8b2277ac8bd0859ae4bcc59fadf6f285834c6d5957f8df7af566f7121",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:29:44.340Z"
+      "persisted_at": "2026-12-08T01:41:14.277Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -242507,8 +242507,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "d682343a",
-      "content_hash": "a4c4434f9a9f61fa8960e2458ab973764b04c9d71153547747c59dd0c75b9532",
+      "source_version": "f51c106c",
+      "content_hash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -242611,6 +242611,11 @@
           "number": 12660,
           "title": "parser test fixture initialization order",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12862,
+          "title": "exception on empty system-view scans and preserve access checks.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242618,7 +242623,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T20:53:06.384Z",
+      "verified_at": "2026-12-08T01:41:19.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242660,10 +242665,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "d682343a",
-      "content_hash": "10fe48c7fdb18c2889b21b3a27fb93e18b9e83acf92316f139788d6a40061f25",
+      "source_version": "f51c106c",
+      "content_hash": "b5f086fd72e00df056361f54a8504a3a0a2f196bc70faa00b6edf76b3b441460",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T20:53:07.262Z"
+      "persisted_at": "2026-12-08T01:41:20.332Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -242672,10 +242677,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "d682343a",
-      "content_hash": "21dbeb5bbff344787a7e9e093868da6e00124f239589341c764e9c8d90965011",
+      "source_version": "f51c106c",
+      "content_hash": "87854a20330ff0f75fa5a7cf881447b87e04f69f3ee1ff6188f2324b798c7f5c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:53:07.501Z"
+      "persisted_at": "2026-12-08T01:41:20.667Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -248563,8 +248568,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "ceb5c80b",
-      "content_hash": "980d1fcf81eb8e14c98c4d94bc8c42e8280cedb0baa0750ef51d191cf21bd385",
+      "source_version": "e36593a8",
+      "content_hash": "625d329f4242095bbab40636f0803c161dc19cd2e854685fd980c4bc4dc84bfb",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -248662,6 +248667,11 @@
           "number": 12047,
           "title": "update prebuilt hashes for v0.83.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12861,
+          "title": "update serde_json and pin-project-lite",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248669,7 +248679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:01:30.192Z",
+      "verified_at": "2026-12-08T01:41:12.454Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252278,8 +252288,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "7447166b",
-      "content_hash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
+      "source_version": "3c858810",
+      "content_hash": "48e0a7ab09372cf5361e83822ebd39ff37a4736d8f9ada259909a3a6b7680fc8",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -252367,6 +252377,11 @@
           "number": 12601,
           "title": "Allocator RSS Retain Profile Pinning Rule",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12858,
+          "title": "engine,preview,sync): harden shutdown, chat2 outbox/row cap, fff-search lifecycl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252374,7 +252389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T09:58:57.101Z",
+      "verified_at": "2026-12-08T01:41:02.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252428,10 +252443,10 @@
       "relative_path": "08_VERIFICATION/zeronsh-zeron-verification-protocol-empirical-defect-shield-for-zeronsh-zeron.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh/zeron",
       "repository": "zeronsh/zeron",
-      "source_version": "7447166b",
-      "content_hash": "d3633d66ddfc304bd95480452b8dc1146301b386e17a2f1e4a4cc739625a9ea3",
+      "source_version": "3c858810",
+      "content_hash": "492c2c72dd62d01d1e28fef576e5874c05703715bdaaf10364ae45cdcae1bb4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T09:58:58.859Z"
+      "persisted_at": "2026-12-08T01:41:04.130Z"
     },
     "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -252599,9 +252614,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh-zeron-learnings",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5e14c51f8e40cb1bd1deb5844b24b1f41772cbf5dbecc2884e633196586e70c",
+      "content_hash": "b49780f3057b383a3fed472043bd910258e478eb21df17269f0ca1aabd804dfa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T10:00:09.266Z"
+      "persisted_at": "2026-12-08T01:41:25.399Z"
     },
     "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning": {
       "item_id": "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning",
@@ -260546,10 +260561,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "source_version": "9e3a4eed",
-      "content_hash": "e7be3ba25686abcaeb17c565cf464fb60147922ae26d4c8533592fd2af79809e",
+      "source_version": "74c9bec3",
+      "content_hash": "45868339849d1618fb769626a97b38d4785e2d62fbdbd308ee1d578ff5b7884f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T03:25:09.376Z"
+      "persisted_at": "2026-12-08T01:41:08.641Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd",
@@ -260559,9 +260574,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for modelcontextprotocol-kotlin-sdk-learnings",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc68acdd82d142011a9cc2758a584895077f8493eca2b1c4f2c5c23d53e8cb7e",
+      "content_hash": "5dbb6b665db9719cede7f076e52d7d1e0909b4aa43ca1807c66ed1efedba499b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:25:15.049Z"
+      "persisted_at": "2026-12-08T01:41:29.900Z"
     },
     "rule-8647": {
       "learning_id": "rule-8647",
@@ -260621,9 +260636,9 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "8548e68495127d121b0a69bc8dcc1e83063e61c469b88d2f40b181b01b83e29d",
+      "content_hash": "ecc57cb8b146952c1d7aad4da98f90aef4a656579d6caf144e0f7c79eea886a9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T03:25:14.795Z"
+      "persisted_at": "2026-12-08T01:41:29.549Z"
     },
     "candidate_directive-ci-nightly-fixes-2026-11-13": {
       "item_id": "candidate_directive-ci-nightly-fixes-2026-11-13",
@@ -275894,10 +275909,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "repository": "zeronsh/zeron",
-      "source_version": "7447166b",
-      "content_hash": "77a2b07f103d2c4f7427f907e778707126e519d4919111a296d06e26b73dfe89",
+      "source_version": "3c858810",
+      "content_hash": "dc41a3855b948a7304d9a2efa9e20c922f815fed93dd09e41021f6dcb2b36987",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T09:58:58.415Z"
+      "persisted_at": "2026-12-08T01:41:03.786Z"
     },
     "rule-8821": {
       "learning_id": "rule-8821",
@@ -276010,9 +276025,9 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b7061a275dafc6f83b5de8c59bb4463e41c7055fa17e65a45b0fa6953d0fc08",
+      "content_hash": "4e77201949765b4c79970fe7f7cc851ef49060048aa06b6f80e7f238f3ee7cbf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T10:00:08.712Z"
+      "persisted_at": "2026-12-08T01:41:25.070Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -286990,8 +287005,8 @@
       "slug": "unjs-nitro",
       "platform": "github",
       "source_url": "https://github.com/unjs/nitro",
-      "source_version": "ccba20b7",
-      "content_hash": "642345fbbbb032581df81a75c12c2dbd1fc6f99a7cd86f4463b59321afc58df5",
+      "source_version": "a8929855",
+      "content_hash": "0f52f4c8a37d48a3c51edf76df0cc611667e4887fc071d19af7e0029f7c838be",
       "dossier_path": "07_PROJECT_LEARNING/unjs-nitro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unjs-nitro-learnings.md",
       "promoted_rules": [
@@ -287014,6 +287029,11 @@
           "number": 12021,
           "title": "report failed routes in prerender error",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12859,
+          "title": "only rewrite ISR requests to a same-origin pathname",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287021,7 +287041,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T14:29:24.698Z",
+      "verified_at": "2026-12-08T01:41:06.575Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287063,10 +287083,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-technical-construction-intelligence-nitrojs-nitro-core-invariants.md",
       "title": "Technical Construction Intelligence: nitrojs/nitro Core Invariants",
       "repository": "nitrojs/nitro",
-      "source_version": "ccba20b7",
-      "content_hash": "0bd0463d40cc98d2027c44bec5add7b9d27e1c1c4c67dc791438073f8147814e",
+      "source_version": "a8929855",
+      "content_hash": "2856ee426c446603a622f2f0e07bc3d852183c8df829e5449cbbed9135529128",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:29:25.647Z"
+      "persisted_at": "2026-12-08T01:41:07.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nitrojs-nitro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nitrojs-nitro",
@@ -287075,10 +287095,10 @@
       "relative_path": "08_VERIFICATION/unjs-nitro-verification-protocol-empirical-defect-shield-for-nitrojs-nitro.md",
       "title": "Verification Protocol: Empirical Defect Shield for nitrojs/nitro",
       "repository": "nitrojs/nitro",
-      "source_version": "ccba20b7",
-      "content_hash": "eb7c31985b5a5a53654af3dbc0a2231b6e247ae9bcc2c0a3c84fcffa8c977e79",
+      "source_version": "a8929855",
+      "content_hash": "3f22d277688b3623c307a46e4d9ecb57bce4370c878fd162db500188eb02f4be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:29:25.911Z"
+      "persisted_at": "2026-12-08T01:41:08.321Z"
     },
     "rule-8970": {
       "learning_id": "rule-8970",
@@ -287138,9 +287158,9 @@
       "title": "Technical Construction Intelligence: unjs-nitro-learnings Core Invariants",
       "repository": "unjs-nitro-learnings",
       "source_version": "HEAD",
-      "content_hash": "3497f3d457abd841759f363932966d9fad173099d5540575ced038671fee23f0",
+      "content_hash": "13c47d11c91565e8a879549bb3011760842fc582c12d7b56fed249b6fbca9a6a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:29:38.138Z"
+      "persisted_at": "2026-12-08T01:41:27.898Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unjs-nitro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unjs-nitro-learnings",
@@ -287150,9 +287170,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unjs-nitro-learnings",
       "repository": "unjs-nitro-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbd519ddf18c2cb9a5b5bd6d8d47897e79d3fd8641297eecb800f6c199fc7b9a",
+      "content_hash": "ddb6e1f70f747a4b068695892fa5c8fa16dfe8406b0c61fbae44d82ce877f330",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:29:38.414Z"
+      "persisted_at": "2026-12-08T01:41:28.237Z"
     },
     "rule-8971": {
       "learning_id": "rule-8971",
@@ -447980,6 +448000,134 @@
       "content_hash": "f13c0aac5818156bda753b9b579668a33059d7c15e903b48ef6b8250ce753d89",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T01:29:27.697Z"
+    },
+    "rule-12858": {
+      "learning_id": "rule-12858",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12858,
+      "title": "engine,preview,sync): harden shutdown, chat2 outbox/row cap, fff-search lifecycl",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "3c858810",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:41:02.582Z"
+    },
+    "candidate_directive-engine-preview-sync-harden-shutdown-chat2-outbox-row-cap-fff-search-lifecycl": {
+      "item_id": "candidate_directive-engine-preview-sync-harden-shutdown-chat2-outbox-row-cap-fff-search-lifecycl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9OAY-engine-preview-sync-harden-shutdown-chat2-outbox-row-cap-fff-search-lifecycl.md",
+      "title": "engine,preview,sync): harden shutdown, chat2 outbox/row cap, fff-search lifecycl",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c983f146534b0a045edd881d6956c6e02455971a393cccda6caaf534409f2794",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:41:24.691Z"
+    },
+    "rule-12859": {
+      "learning_id": "rule-12859",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12859,
+      "title": "only rewrite ISR requests to a same-origin pathname",
+      "source_url": "https://github.com/unjs/nitro",
+      "source_version": "a8929855",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:41:06.575Z"
+    },
+    "candidate_directive-only-rewrite-isr-requests-to-a-same-origin-pathname": {
+      "item_id": "candidate_directive-only-rewrite-isr-requests-to-a-same-origin-pathname",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9B3U-only-rewrite-isr-requests-to-a-same-origin-pathname.md",
+      "title": "only rewrite ISR requests to a same-origin pathname",
+      "repository": "nitrojs/nitro",
+      "source_version": "a8929855",
+      "content_hash": "d472b4fa34c036f63113c3aaa34d5793ab74b51814996bbc89ee94c77c2c1a18",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:41:07.579Z"
+    },
+    "rule-12861": {
+      "learning_id": "rule-12861",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12861,
+      "title": "update serde_json and pin-project-lite",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "e36593a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:41:12.454Z"
+    },
+    "candidate_directive-update-serde_json-and-pin-project-lite": {
+      "item_id": "candidate_directive-update-serde_json-and-pin-project-lite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9FI8-update-serde_json-and-pin-project-lite.md",
+      "title": "update serde_json and pin-project-lite",
+      "repository": "nolabs-ai/nono",
+      "source_version": "e36593a8",
+      "content_hash": "b9fbedfb006dbbef8418682c15f0645a7820a9bc3f5582a2148518446a3c07d9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T01:41:13.288Z"
+    },
+    "rule-12862": {
+      "learning_id": "rule-12862",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12862,
+      "title": "exception on empty system-view scans and preserve access checks.",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "f51c106c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:41:19.156Z"
+    },
+    "candidate_directive-exception-on-empty-system-view-scans-and-preserve-access-checks": {
+      "item_id": "candidate_directive-exception-on-empty-system-view-scans-and-preserve-access-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9KO9-exception-on-empty-system-view-scans-and-preserve-access-checks.md",
+      "title": "exception on empty system-view scans and preserve access checks.",
+      "repository": "ydb-platform/ydb",
+      "source_version": "f51c106c",
+      "content_hash": "4b0c6e1b0e07e031de1f42ca1a5561bcf613c530b6d8fdc176d7933b4cd2edc0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:41:19.985Z"
+    },
+    "candidate_directive-vercel-only-rewrite-isr-requests-to-a-same-origin-pathname": {
+      "item_id": "candidate_directive-vercel-only-rewrite-isr-requests-to-a-same-origin-pathname",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9QI4-vercel-only-rewrite-isr-requests-to-a-same-origin-pathname.md",
+      "title": "vercel): only rewrite ISR requests to a same-origin pathname",
+      "repository": "unjs-nitro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a9b93473813534e0ba99267f6dc16a4608685a241e60afdcb5ed8f4e80d1691",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T01:41:27.533Z"
+    },
+    "candidate_directive-docs-document-tool-result-content-types-and-error-handling": {
+      "item_id": "candidate_directive-docs-document-tool-result-content-types-and-error-handling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9RSB-docs-document-tool-result-content-types-and-error-handling.md",
+      "title": "docs: document tool result content types and error handling",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8616ebd12e77c97824abb3d312ffc732e8db393337be35e4d9691179f0a6b964",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T01:41:29.196Z"
     }
   },
   "ai-builder-brain": {

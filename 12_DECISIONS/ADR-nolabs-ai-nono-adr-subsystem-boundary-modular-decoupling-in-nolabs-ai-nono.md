@@ -4,17 +4,17 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "ceb5c80b",
+  "source_version": "e36593a8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T17:01:31.017Z",
+  "timestamp": "2026-12-08T01:41:13.287Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `ceb5c80b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T17:01:31.017Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `e36593a8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T01:41:13.287Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
@@ -30,7 +30,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:01:28.705Z  
+> **Harvest Timestamp**: 2026-12-08T01:41:10.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5201 stars
+- **Stars / Engagement**: 5260 stars
 
 ---
 
@@ -2997,35 +2997,59 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ceb5c80b` (2026-12-03)
-**Commit Message**: chore(nix): update prebuilt hashes for v0.83.0 (#2400)
+### Incident Patch 1: `ebcac655` (2026-12-07)
+**Commit Message**: fix(deps): update serde_json and pin-project-lite (#2419)
 
-Co-authored-by: SequeI <[REDACTED_EMAIL]>
+Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
-**File**: `flake.nix` (modified, +3/-3)
+**File**: `Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -47,9 +47,9 @@
-     # Auto-updated by the `update-nix-hashes` job in release.yml
-     # after each release — no manual maintenance needed.
-     prebuiltHashes = {
--      "x86_64-linux" = "sha256-gdelYWYi3PaMoO0rfms68IwSFvsMQtxtfs+9K78tP1A=";
--      "aarch64-linux" = "sha256-3ha2Y/GUG0/4UA91800QpJfvHRk0KBVziI+56AjatT4=";
--      "aarch64-darwin" = "sha256-oRdgsdXpRxUtH9xkl7KrouQYUGGlY5Cy8RN8g87ztaQ=";
-+      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
-+      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
-+      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
-     };
+@@ -3179,9 +3179,9 @@ dependencies = [
  
-     prebuiltFor = system: let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.stdenv.mkDerivation {
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.17"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+ 
+ [[package]]
+ name = "piper"
+@@ -3983,9 +3983,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "foldhash",
+  "indexmap",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ thiserror = "2"
+ 
+ # Serialization
+ serde = { version = "1", features = ["derive"] }
+-serde_json = { version = "1", features = ["preserve_order"] }
++serde_json = { version = "1.0.157", features = ["preserve_order"] }
+ toml = "1.0"
+ 
+ # Logging
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2400** (2026-12-03): chore(nix): update prebuilt hashes for v0.83.0 (@github-actions[bot])
-- **PR #2398** (2026-12-03): chore: release v0.83.0 (@SequeI)
-- **PR #2395** (2026-12-02): feat(oauth): forward listed non-token paths on capture hosts (@lukehinds)
-- **PR #2393** (2026-12-02): fix(cli): keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles (@lukehinds)
-- **PR #2392** (2026-12-02): feat(cli): make the remote approval view configurable (@SequeI)
-- **PR #2390** (2026-12-01): fix(proxy): raise single header line limit to 32 KiB (@panga)
+- **PR #2426** (2026-12-07): chore(deps): bump the routine-rust group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #2424** (2026-12-07): chore(deps): bump jsonschema from 0.63.2 to 0.64.1 (@dependabot[bot])
+- **PR #2423** (closed): chore(deps): bump the routine-rust group across 1 directory with 4 updates (@dependabot[bot])
+- **PR #2422** (2026-12-07): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 in the routine-actions group (@dependabot[bot])
+- **PR #2421** (2026-12-07): chore(deps): bump the sigstore group with 2 updates (@dependabot[bot])
+- **PR #2419** (2026-12-07): Update serde_json and pin-project-lite (@SequeI)
 
 ---
 
@@ -3045,35 +3069,37 @@ Co-authored-by: SequeI <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nix): update prebuilt hashes for v0.83.0
+## X. deps): update serde_json and pin-project-lite
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ceb5c80b`: nix): update prebuilt hashes for v0.83.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebcac655`: deps): update serde_json and pin-project-lite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
-      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
-      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "x86_64-linux" = "sha256-gdelYWYi3PaMoO0rfms68IwSFvsMQtxtfs+9K78tP1A=";
-      "aarch64-linux" = "sha256-3ha2Y/GUG0/4UA91800QpJfvHRk0KBVziI+56AjatT4=";
-      "aarch64-darwin" = "sha256-oRdgsdXpRxUtH9xkl7KrouQYUGGlY5Cy8RN8g87ztaQ=";
+version = "0.2.17"
+checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+version = "1.0.154"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ceb5c80b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebcac655` are properly handled with clean fallback behavior.
 
 
 ## Consequences

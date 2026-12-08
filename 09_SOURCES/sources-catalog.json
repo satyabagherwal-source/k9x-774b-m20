@@ -2023,10 +2023,10 @@
     "repository": "nitrojs/nitro",
     "platform": "github",
     "sourceUrl": "https://github.com/unjs/nitro",
-    "sourceVersion": "ccba20b7",
+    "sourceVersion": "a8929855",
     "license": "NOASSERTION",
-    "contentHash": "642345fbbbb032581df81a75c12c2dbd1fc6f99a7cd86f4463b59321afc58df5",
-    "lastHarvestedAt": "2026-12-03T14:29:25.015Z",
+    "contentHash": "0f52f4c8a37d48a3c51edf76df0cc611667e4887fc071d19af7e0029f7c838be",
+    "lastHarvestedAt": "2026-12-08T01:41:07.060Z",
     "learningId": "learn-github-nitrojs-nitro"
   },
   "unjs-h3": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "ceb5c80b",
+    "sourceVersion": "e36593a8",
     "license": "Apache-2.0",
-    "contentHash": "980d1fcf81eb8e14c98c4d94bc8c42e8280cedb0baa0750ef51d191cf21bd385",
-    "lastHarvestedAt": "2026-12-03T17:01:30.582Z",
+    "contentHash": "625d329f4242095bbab40636f0803c161dc19cd2e854685fd980c4bc4dc84bfb",
+    "lastHarvestedAt": "2026-12-08T01:41:12.860Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "7447166b",
+    "sourceVersion": "3c858810",
     "license": "MIT",
-    "contentHash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
-    "lastHarvestedAt": "2026-12-06T09:58:57.399Z",
+    "contentHash": "48e0a7ab09372cf5361e83822ebd39ff37a4736d8f9ada259909a3a6b7680fc8",
+    "lastHarvestedAt": "2026-12-08T01:41:02.990Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "d682343a",
+    "sourceVersion": "f51c106c",
     "license": "Apache-2.0",
-    "contentHash": "a4c4434f9a9f61fa8960e2458ab973764b04c9d71153547747c59dd0c75b9532",
-    "lastHarvestedAt": "2026-12-06T20:53:06.680Z",
+    "contentHash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
+    "lastHarvestedAt": "2026-12-08T01:41:19.556Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "9e3a4eed",
+    "sourceVersion": "74c9bec3",
     "license": "NOASSERTION",
-    "contentHash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
-    "lastHarvestedAt": "2026-12-05T03:25:08.844Z",
+    "contentHash": "765cbce74ca0de7e97e567f19d9f788ff3faca82b2b5192b4d1634ba90e0b2f0",
+    "lastHarvestedAt": "2026-12-08T01:41:07.839Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {

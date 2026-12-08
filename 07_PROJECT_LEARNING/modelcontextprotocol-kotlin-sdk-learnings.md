@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source**: github ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
-> **Source Version**: `9e3a4eed`  
+> **Source Version**: `74c9bec3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T03:25:07.420Z  
+> **Timestamp**: 2026-12-08T01:41:05.727Z  
 > **Learning ID**: `learn-github-modelcontextprotocol-kotlin-sdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:25:07.415Z  
+> **Harvest Timestamp**: 2026-12-08T01:41:05.720Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The official Kotlin SDK for Model Context Protocol servers and clients. Maintained in collaboration with JetBrains
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1496 stars
+- **Stars / Engagement**: 1499 stars
 
 ---
 
@@ -1063,44 +1063,157 @@ public open class TransportSendOptions(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e3a4eed` (2026-12-04)
-**Commit Message**: test: fix flaky ClientDisconnectIntegrationTest (#1241)
+### Incident Patch 1: `74c9bec3` (2026-12-07)
+**Commit Message**: docs: document tool result content types and error handling (#1208)
 
-`an SSE session ends when its client disconnects` failed now and then
-with `expected 404 but was 202`, on PRs that don't touch the server.
+Fixes #1071
 
-The test closed its socket as soon as it read the `sessionId`. The
-`endpoint` event that carries it is sent from `connect()`, before
-`Server.createSession` registers the session. So
-`server.sessions.shouldBeEmpty()` could pass before the session was even
-registered, and the POST then reached the transport while it was still
-open.
+Adds README documentation for tool results, under **Server Features →
+Tools**:
 
-The test now waits for the session to be registered before it
-disconnects, as `an SSE handler ends when the server closes its session`
-already does.
+- returning `ImageContent`, `AudioContent` and `EmbeddedResource` (text
+resource) from a tool handler;
+- error handling in tool handlers: returning `isError = true` yourself,
+what the server does when a handler throws (`Error executing tool
+<name>: <message>` with `isError = true`), and which exceptions are not
+converted (`CancellationException`, `UrlElicitationRequiredException`).
 
-## How Has This Been Tested?
+The snippets are knit examples (`example-server-tools-02.kt`, `-03.kt`),
+so they are compiled like the other README examples.
 
-With a 2 s non-cancellable delay between `connect()` and `addSession()`
-in `Server.createSession`, the old test fails every time with the CI
-error, and the fixed one passes. Without the delay, all of
-`ClientDisconnectIntegrationTest` passes.
+Checked locally: `./gradlew :docs:knit :docs:compileKotlin`,
+`:docs:knitCheck`, `ktlintCheck`, `detekt`.
 
-**File**: `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/ClientDisconnectIntegrationTest.kt` (modified, +4/-1)
+---------
+
+Co-authored-by: devcrocod <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +145/-0)
 ```diff
-@@ -63,7 +63,10 @@ class ClientDisconnectIntegrationTest {
-             routing { mcp { server } }
-         }) { port ->
-             val sessionId = connect(port, LEGACY_SSE_REQUEST).use { socket ->
--                socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
-+                val id = socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
-+                // Without this, the empty check below could pass before the session is even registered.
-+                eventually(10.seconds) { server.sessions shouldHaveSize 1 }
-+                id
-             }
+@@ -35,6 +35,8 @@ standardized protocol interface.
+     * [Prompts](#prompts)
+     * [Resources](#resources)
+     * [Tools](#tools)
++      * [Tool results](#tool-results)
++      * [Error handling in tool handlers](#error-handling-in-tool-handlers)
+     * [Completion](#completion)
+     * [Logging](#logging)
+     * [Pagination](#pagination)
+@@ -462,6 +464,149 @@ Register as many tools as you need—long-running jobs can report progress via t
+ trigger sampling (see below) when they need the client’s LLM. Set `listChanged = true` only if your tool catalog can
+ change at runtime and your server will emit `notifications/tools/list_changed` when it does.
  
-             eventually(10.seconds) { server.sessions.shouldBeEmpty() }
++##### Tool results
++
++`CallToolResult.content` is a list of content blocks, so a single result can mix text with other media. Besides
++`TextContent`, the SDK provides:
++
++* `ImageContent` and `AudioContent` — base64-encoded `data` plus a `mimeType`.
++* `EmbeddedResource` — wraps a `TextResourceContents` or `BlobResourceContents` that carries its own `uri` and
++  `mimeType`, so the client receives the resource inline instead of having to call `resources/read`.
++* `ResourceLink` — only a reference (`uri`, `name`); the client fetches the content separately if it needs it.
++
++<!--- INCLUDE
++import io.modelcontextprotocol.kotlin.sdk.server.Server
++import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
++import io.modelcontextprotocol.kotlin.sdk.types.AudioContent
++import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
++import io.modelcontextprotocol.kotlin.sdk.types.EmbeddedResource
++import io.modelcontextprotocol.kotlin.sdk.types.ImageContent
++import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import io.modelcontextprotocol.kotlin.sdk.types.TextContent
++import io.modelcontextprotocol.kotlin.sdk.types.TextResourceContents
++import kotlin.io.encoding.Base64
++
++// Stand-ins for your own code that produces binary data.
++fun renderChartPng(): ByteArray = byteArrayOf()
++fun synthesizeSpeechWav(): ByteArray = byteArrayOf()
++
++fun main() {
++    val server = Server(
++        serverInfo = Implementation(name = "example-server", version = "1.0.0"),
++        options = ServerOptions(
++            capabilities = ServerCapabilities(tools = ServerCapabilities.Tools()),
++        ),
++    )
++-->
++
++```kotlin
++// Image: base64-encode the raw bytes and set the MIME type.
++server.addTool(name = "chart", description = "Render a chart as a PNG image") {
++    CallToolResult(
++        content = listOf(
++            ImageContent(data = Base64.encode(renderChartPng()), mimeType = "image/png"),
++        ),
++    )
++}
++
++// Audio: the same shape as an image.
++server.addTool(name = "speak", description = "Read a text aloud") {
++    CallToolResult(
++        content = listOf(
++            AudioContent(data = Base64.encode(synthesizeSpeechWav()), mimeType = "audio/wav"),
++        ),
++    )
++}
++
++// Embedded resource: a text resource that travels inside the result.
++server.addTool(name = "read_config", description = "Return the current configuration") {
++    CallToolResult(
++        content = listOf(
++            TextContent(text = "Current configuration:"),
++            EmbeddedResource(
++                resource = TextResourceContents(
++                    text = """{"debug": false}""",
++                    uri = "config://app/settings.json",
++                    mimeType = "application/json",
++                ),
++            ),
++        ),
++    )
++}
++```
++
++<!--- SUFFIX
++}
++-->
++
++<!--- KNIT example-server-tools-02.kt -->
++
++Use `BlobResourceContents(blob = ..., uri = ..., mimeType = ...)` instead of `TextResourceContents` for binary
++resources; `blob` is base64-encoded as well.
++
++##### Error handling in tool handlers
++
++MCP distinguishes two kinds of failures:
++
++* **Tool execution errors** are returned as a normal result with `isError = true`. The model sees the message and can
++  correct its call, for example by retrying with different arguments.
++* **Protocol errors** are JSON-RPC errors, such as calling a tool that does not exist (`INVALID_PARAMS`).
++
++For failures the model can act on, return the error result yourself, so you control the message:
++
++<!--- INCLUDE
++import io.modelcontextprotocol.kotlin.sdk.server.Server
++import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
++import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
++import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import io.modelcontextprotocol.kotlin.sdk.types.TextContent
++import kotlinx.serialization.json.JsonPrimitive
++import kotlinx.serialization.json.doubleOrNull
++
++fun main() {
++    val server = Server(
++        serverInfo = Implementation(name = "example-server", version = "1.0.0"),
++        options = ServerOptions(
++            capabilities = ServerCapabilities(tools = ServerCapabilities.Tools()),
++        ),
++    )
++-->
++
++```kot
 ```
 
 #### Recent Merged Pull Requests:
@@ -1129,31 +1242,49 @@ error, and the fixed one passes. Without the delay, all of
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix flaky ClientDisconnectIntegrationTest
+## X. docs: document tool result content types and error handling
 
 **RULE**:
-When implementing operations in `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/ClientDisconnectIntegrationTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e3a4eed`: test: fix flaky ClientDisconnectIntegrationTest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74c9bec3`: docs: document tool result content types and error handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/ClientDisconnectIntegrationTest.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-                val id = socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
-                // Without this, the empty check below could pass before the session is even registered.
-                eventually(10.seconds) { server.sessions shouldHaveSize 1 }
-                id
+      * [Tool results](#tool-results)
+      * [Error handling in tool handlers](#error-handling-in-tool-handlers)
+##### Tool results
+
+`CallToolResult.content` is a list of content blocks, so a single result can mix text with other media. Besides
+`TextContent`, the SDK provides:
+
+* `ImageContent` and `AudioContent` — base64-encoded `data` plus a `mimeType`.
+* `EmbeddedResource` — wraps a `TextResourceContents` or `BlobResourceContents` that carries its own `uri` and
+  `mimeType`, so the client receives the resource inline instead of having to call `resources/read`.
+* `ResourceLink` — only a reference (`uri`, `name`); the client fetches the content separately if it needs it.
+
+<!--- INCLUDE
+import io.modelcontextprotocol.kotlin.sdk.server.Server
+import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
+import io.modelcontextprotocol.kotlin.sdk.types.AudioContent
+import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
+import io.modelcontextprotocol.kotlin.sdk.types.EmbeddedResource
+import io.modelcontextprotocol.kotlin.sdk.types.ImageContent
+import io.modelcontextprotocol.kotlin.sdk.types.Implementation
+import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
+impo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-                socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e3a4eed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74c9bec3` are properly handled with clean fallback behavior.

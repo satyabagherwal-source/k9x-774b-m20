@@ -17028,3 +17028,8 @@ Every entry in this ledger must capture:
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `a9808565` | Multi-dimensional audit evidence | 2026-12-08T01:18:42.804Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `ee11d26c` | Multi-dimensional audit evidence | 2026-12-08T01:18:49.983Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `e0c4f53c` | Multi-dimensional audit evidence | 2026-12-08T01:29:21.989Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `3c858810` | Multi-dimensional audit evidence | 2026-12-08T01:41:02.990Z |
+| `learn-github-nitrojs-nitro` | `https://github.com/unjs/nitro` | `a8929855` | Multi-dimensional audit evidence | 2026-12-08T01:41:07.060Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `74c9bec3` | Multi-dimensional audit evidence | 2026-12-08T01:41:07.839Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `e36593a8` | Multi-dimensional audit evidence | 2026-12-08T01:41:12.860Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `f51c106c` | Multi-dimensional audit evidence | 2026-12-08T01:41:19.556Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T01:29:30.389Z",
+  "last_updated": "2026-12-08T01:41:29.549Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -10358,8 +10358,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "586966c003d79744143e7af727c258721315232b1857c89b0c5431120e576e4a",
-      "created_at": "2026-12-03T17:01:31.386Z"
+      "content_hash": "9930a257e8ae8b572b0f9db76982cafab48e4ba7464932c7f0f3b1b9e14edf7e",
+      "created_at": "2026-12-08T01:41:13.639Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -18699,8 +18699,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "10fe48c7fdb18c2889b21b3a27fb93e18b9e83acf92316f139788d6a40061f25",
-      "created_at": "2026-12-06T20:53:07.262Z"
+      "content_hash": "b5f086fd72e00df056361f54a8504a3a0a2f196bc70faa00b6edf76b3b441460",
+      "created_at": "2026-12-08T01:41:20.332Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -23639,8 +23639,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "content_hash": "e7be3ba25686abcaeb17c565cf464fb60147922ae26d4c8533592fd2af79809e",
-      "created_at": "2026-12-05T03:25:09.376Z"
+      "content_hash": "45868339849d1618fb769626a97b38d4785e2d62fbdbd308ee1d578ff5b7884f",
+      "created_at": "2026-12-08T01:41:08.641Z"
     },
     "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria",
@@ -23648,8 +23648,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-learnings-architecture-intelligence-modelcontext.md",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
-      "content_hash": "8548e68495127d121b0a69bc8dcc1e83063e61c469b88d2f40b181b01b83e29d",
-      "created_at": "2026-12-05T03:25:14.795Z"
+      "content_hash": "ecc57cb8b146952c1d7aad4da98f90aef4a656579d6caf144e0f7c79eea886a9",
+      "created_at": "2026-12-08T01:41:29.549Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants",
@@ -26510,8 +26510,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "77a2b07f103d2c4f7427f907e778707126e519d4919111a296d06e26b73dfe89",
-      "created_at": "2026-12-06T09:58:58.415Z"
+      "content_hash": "dc41a3855b948a7304d9a2efa9e20c922f815fed93dd09e41021f6dcb2b36987",
+      "created_at": "2026-12-08T01:41:03.786Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -26537,8 +26537,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "9b7061a275dafc6f83b5de8c59bb4463e41c7055fa17e65a45b0fa6953d0fc08",
-      "created_at": "2026-12-06T10:00:08.712Z"
+      "content_hash": "4e77201949765b4c79970fe7f7cc851ef49060048aa06b6f80e7f238f3ee7cbf",
+      "created_at": "2026-12-08T01:41:25.070Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -29044,8 +29044,8 @@
       "title": "Technical Construction Intelligence: nitrojs/nitro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-technical-construction-intelligence-nitrojs-nitro-core-invariants.md",
       "repository": "nitrojs/nitro",
-      "content_hash": "0bd0463d40cc98d2027c44bec5add7b9d27e1c1c4c67dc791438073f8147814e",
-      "created_at": "2026-12-03T14:29:25.647Z"
+      "content_hash": "2856ee426c446603a622f2f0e07bc3d852183c8df829e5449cbbed9135529128",
+      "created_at": "2026-12-08T01:41:07.964Z"
     },
     "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants",
@@ -29053,8 +29053,8 @@
       "title": "Technical Construction Intelligence: unjs-nitro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-learnings-technical-construction-intelligence-unjs-nitro-learnings-co.md",
       "repository": "unjs-nitro-learnings",
-      "content_hash": "3497f3d457abd841759f363932966d9fad173099d5540575ced038671fee23f0",
-      "created_at": "2026-12-03T14:29:38.138Z"
+      "content_hash": "13c47d11c91565e8a879549bb3011760842fc582c12d7b56fed249b6fbca9a6a",
+      "created_at": "2026-12-08T01:41:27.898Z"
     },
     "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants",
