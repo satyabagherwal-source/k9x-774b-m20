@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-GSQU",
-    "timestamp": "2026-12-06T03:35:35.046Z",
-    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-    "contentHash": "16e5bbd1b0d325c4e9ed8559969990d75b19eff8035ed00288d3d7f9f29516b8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-GTYH",
-    "timestamp": "2026-12-06T03:35:36.617Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-VJYS",
-    "timestamp": "2026-12-06T03:47:03.508Z",
-    "repository": "LiquidAI/d1-3B",
-    "learningId": "learn-huggingface-liquidai-d1-3b",
-    "contentHash": "2ca0a4a13a457b2f1401f7c5259f66c0879557a5bea6237441a7623d22bf693b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-VMB4",
-    "timestamp": "2026-12-06T03:47:06.544Z",
-    "repository": "apache/maka",
-    "learningId": "learn-github-apache-maka",
-    "contentHash": "00dc4eafa58364127eb5505dd57fef9200602a45ab5579d4e2a94b54a823521f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-VQLQ",
-    "timestamp": "2026-12-06T03:47:12.110Z",
-    "repository": "kirillzyusko/react-native-keyboard-controller",
-    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-    "contentHash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-8F04",
     "timestamp": "2026-12-06T03:57:03.604Z",
     "repository": "Cactus-Compute/whistle",
@@ -7490,6 +7415,81 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "27d50784e0f946ebe086fba8af155197a234e1045a5636dd3d5621385ae487e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-QYFK",
+    "timestamp": "2026-12-08T13:06:41.744Z",
+    "repository": "LiquidAI/LFM3-Omni-2B",
+    "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
+    "contentHash": "e9b6b7c4971a5bd64c7eaa151694bb5e6f82e4674ca634425b0fc20a03c4716e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R1FK",
+    "timestamp": "2026-12-08T13:06:45.632Z",
+    "repository": "webrtc-rs/webrtc",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "02b78c202e12f38cc2f55f6b25da943c77c956d32418298c33d0a9e869dcbfa5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R5LZ",
+    "timestamp": "2026-12-08T13:06:51.047Z",
+    "repository": "joreilly/Confetti",
+    "learningId": "learn-github-joreilly-confetti",
+    "contentHash": "55498c67c178198ebb659e105092683cd771d644c9837c7ebd4df831105e2723",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R7TP",
+    "timestamp": "2026-12-08T13:06:53.917Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "50870bcf36c22a57925a32139058f0e19661a55d56886cec58bb0a535cb9df7a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-RCC8",
+    "timestamp": "2026-12-08T13:06:59.768Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "7a192b614e06e56af4938b9b2794f961a3affe9411ffec58913fe522159601be",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

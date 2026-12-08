@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T12:45:03.156Z",
+  "last_updated": "2026-12-08T13:07:07.822Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32421,
+  "total_items": 32430,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "f4ab5c84",
-      "content_hash": "ff8a126194ee79b96db0c05a427cce606154dc1e429980fe3eb85334a4bb0941",
+      "source_version": "eda85dc0",
+      "content_hash": "b768069e5859a1779415a3234146628f68b8ded0e6376df2b5d812280318a033",
       "domain_letter": "B",
-      "persisted_at": "2026-12-07T23:33:41.756Z"
+      "persisted_at": "2026-12-08T13:07:00.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "f4ab5c84",
-      "content_hash": "18a0d768e75c4aa7cff409d8f0a7fa6400f3393ec4810ff5e0970e6e81a151f0",
+      "source_version": "eda85dc0",
+      "content_hash": "c64d5e041a2cf4e64c0fb59b2d215682894ef314bd1f71784308c38db46cd01b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T23:33:41.991Z"
+      "persisted_at": "2026-12-08T13:07:00.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "96c8744a",
-      "content_hash": "0db46379bec399bad3c080b28ea642152f934c71bdc6386c5f3519ae71b64df1",
+      "source_version": "89bde418",
+      "content_hash": "a6a9cdebd15ab4480858e520e3a6a5f84f12953469c5085d471eaaa03e42a386",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:50:45.634Z"
+      "persisted_at": "2026-12-08T13:06:54.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "96c8744a",
-      "content_hash": "63767a59dc13afd3bd7a200eb90bff3bfff165805557fe5929f8cf53e8f8324b",
+      "source_version": "89bde418",
+      "content_hash": "e3c61015d8a97a0658ff54712ffc5257805bc1f154f68a78d0ae14d36beb0f44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:50:45.968Z"
+      "persisted_at": "2026-12-08T13:06:54.981Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -214938,8 +214938,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "f4ab5c84",
-      "content_hash": "8b273334e8b832ea1583546e62533c11a672f9cdbfaacca5eaeb2c07e9570fdc",
+      "source_version": "eda85dc0",
+      "content_hash": "7a192b614e06e56af4938b9b2794f961a3affe9411ffec58913fe522159601be",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215212,6 +215212,11 @@
           "number": 12831,
           "title": "policy/k8s: add kCNP conformance test suite",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12930,
+          "title": "Fix error matching in unit test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215219,7 +215224,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T23:33:40.891Z",
+      "verified_at": "2026-12-08T13:06:59.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246653,8 +246658,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "96c8744a",
-      "content_hash": "9ee0f631a953b7429699c1221f829a0f4a0e1458df842e5dcf5a08c473592e57",
+      "source_version": "89bde418",
+      "content_hash": "50870bcf36c22a57925a32139058f0e19661a55d56886cec58bb0a535cb9df7a",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -246777,6 +246782,11 @@
           "number": 12722,
           "title": "build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12929,
+          "title": "stop `href=\"#\"` links from navigating alongside their click handlers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246784,7 +246794,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T07:50:44.506Z",
+      "verified_at": "2026-12-08T13:06:53.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253773,7 +253783,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "1b95ce1d7c0411a2b228cbee3aafc20ae090b27084d6f2d037f2024178df7ab3",
+      "content_hash": "e9b6b7c4971a5bd64c7eaa151694bb5e6f82e4674ca634425b0fc20a03c4716e",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "promoted_rules": [],
@@ -253782,7 +253792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T22:17:50.430Z",
+      "verified_at": "2026-12-08T13:06:41.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253799,9 +253809,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "0af175fbdc2a9d8356f7ba9b2315d9506ee4be0d1a32fef10818b2dac9f47c2e",
+      "content_hash": "426824e6ce481f3b9cece35ee2f07e76997cf9cadfb8c9a10f1fec864088762b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:17:51.026Z"
+      "persisted_at": "2026-12-08T13:06:42.122Z"
     },
     "learn-github-orange-opensource-hurl": {
       "learning_id": "learn-github-orange-opensource-hurl",
@@ -253993,9 +254003,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b1acbaefae74d5162ec124826d3b381d48a40e53e3e714236010dcae3e15a31",
+      "content_hash": "3aa71bc0677278189d75b686818831e804b7b08e8b4861d34577dffe699c9ee0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:18:13.342Z"
+      "persisted_at": "2026-12-08T13:07:06.337Z"
     },
     "learn-huggingface-datalab-to-indra-ocr": {
       "learning_id": "learn-huggingface-datalab-to-indra-ocr",
@@ -267595,8 +267605,8 @@
       "slug": "joreilly-confetti",
       "platform": "github",
       "source_url": "https://github.com/joreilly/Confetti",
-      "source_version": "8a8ff6b9",
-      "content_hash": "b11091615d577bfd114dd405733273ca17095dc1dff3e9bf21d17508f2fd1dbe",
+      "source_version": "5ddbb39b",
+      "content_hash": "55498c67c178198ebb659e105092683cd771d644c9837c7ebd4df831105e2723",
       "dossier_path": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "promoted_rules": [
@@ -267619,6 +267629,11 @@
           "number": 11855,
           "title": "DevFest Lyon 2026 importer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12928,
+          "title": "sync phone sign-in/sign-out with Wear and add Wear Google sign-in fallback",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267626,7 +267641,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T23:18:23.611Z",
+      "verified_at": "2026-12-08T13:06:50.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267680,10 +267695,10 @@
       "relative_path": "08_VERIFICATION/joreilly-confetti-verification-protocol-empirical-defect-shield-for-joreilly-con.md",
       "title": "Verification Protocol: Empirical Defect Shield for joreilly/Confetti",
       "repository": "joreilly/Confetti",
-      "source_version": "8a8ff6b9",
-      "content_hash": "36bfcd80be88d682ba230a0dc8e9df8e2c3b236c45d5cefd78515facbee49d2a",
+      "source_version": "5ddbb39b",
+      "content_hash": "ad8eab6093eac8b623b7d20a28e81eee0f8956c2687fbee7d7e76a3cfa8b4c43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:18:24.888Z"
+      "persisted_at": "2026-12-08T13:06:52.078Z"
     },
     "rule-8720": {
       "learning_id": "rule-8720",
@@ -267743,9 +267758,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for joreilly-confetti-learnings",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "93be663712a260b121115cbb8045ecf995a9487b8cf449390b154f7144284955",
+      "content_hash": "a4e433fa24334a4668f0e807a08af5d7968f9b9adface22c9bb49c625df2afa1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:18:32.316Z"
+      "persisted_at": "2026-12-08T13:07:07.822Z"
     },
     "candidate_directive-listpack-update-size-before-shrinking-allocation": {
       "item_id": "candidate_directive-listpack-update-size-before-shrinking-allocation",
@@ -318257,10 +318272,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "repository": "joreilly/Confetti",
-      "source_version": "8a8ff6b9",
-      "content_hash": "17e28f024e8a1bc78749f7bf0a55f957cfceae496286210c9cd34cc3066ad090",
+      "source_version": "5ddbb39b",
+      "content_hash": "f31574f60b3347023aef78796ad13fbbff36b11c5c6116c50ce04eb1517c8d1d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:18:24.640Z"
+      "persisted_at": "2026-12-08T13:06:51.778Z"
     },
     "rule-9557": {
       "learning_id": "rule-9557",
@@ -318358,9 +318373,9 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "48d86c5e5408c5def7b82bdce8b841b74c88b98899210c1564271c141c621f1e",
+      "content_hash": "7b9cf7ec6f32f147bbe1929b6aa96b635ae287630711718f6f3dbcaa61aa1700",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:18:32.069Z"
+      "persisted_at": "2026-12-08T13:07:07.524Z"
     },
     "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table": {
       "item_id": "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table",
@@ -391783,8 +391798,8 @@
       "slug": "webrtc-rs-webrtc",
       "platform": "github",
       "source_url": "https://github.com/webrtc-rs/webrtc",
-      "source_version": "f2550d46",
-      "content_hash": "4f682d252f2a81cfcae9c41ee55dc121249fdc25043db3442ab3e0a550d5d144",
+      "source_version": "20928618",
+      "content_hash": "02b78c202e12f38cc2f55f6b25da943c77c956d32418298c33d0a9e869dcbfa5",
       "dossier_path": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "promoted_rules": [
@@ -391797,6 +391812,11 @@
           "number": 12664,
           "title": "update rtc pointer and fix fmt/clippy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12927,
+          "title": "resilient ICE server gathering: bounded concurrent DNS, per-entry TURN",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -391804,7 +391824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T22:17:18.663Z",
+      "verified_at": "2026-12-08T13:06:45.269Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -391846,10 +391866,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "f2550d46",
-      "content_hash": "57bd904dd25fcf6c16c39cd08661ac53a5f14c6f05184a2fb437ab23a3324292",
+      "source_version": "20928618",
+      "content_hash": "db7038cbd7272106f2e303b552953663ad5e51a0a62f995059dc7d33036c8e26",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:17:19.568Z"
+      "persisted_at": "2026-12-08T13:06:46.406Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc",
@@ -391858,10 +391878,10 @@
       "relative_path": "08_VERIFICATION/webrtc-rs-webrtc-verification-protocol-empirical-defect-shield-for-webrtc-rs-web.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs/webrtc",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "f2550d46",
-      "content_hash": "00b9ce3ab18bd23404f4035f7f3c9fd8d3932f443d5bd34cbaed9169ef765ebc",
+      "source_version": "20928618",
+      "content_hash": "424b605de609ee35ee6d74f315c3ad9e09443d2451f768a626a4ef2371ee1f54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:17:19.815Z"
+      "persisted_at": "2026-12-08T13:06:46.709Z"
     },
     "rule-11369": {
       "learning_id": "rule-11369",
@@ -391935,9 +391955,9 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "7228526605bc1e648718f18377dff72791ba342536848113bac4149b3ddb86be",
+      "content_hash": "7b6c742e14f6c8f4460e77166d262945247dab520ef31653187d9cf6060d9567",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:17:30.148Z"
+      "persisted_at": "2026-12-08T13:07:05.236Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings",
@@ -391947,9 +391967,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs-webrtc-learnings",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "e10008024b2f37c7ec2425d5dd62d84b5e2e4e7d1e2a382be4ea7f6bcea573c4",
+      "content_hash": "bafab449da78cb4fa5df0ecffcf7037ee8a3f6d231d736a6358b2c1e0c961f1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:17:30.405Z"
+      "persisted_at": "2026-12-08T13:07:05.545Z"
     },
     "rule-11371": {
       "learning_id": "rule-11371",
@@ -451073,6 +451093,122 @@
       "content_hash": "00f3ad2b97c349cf180803dfac822e4bd9d8a33c484ae6f389d5a431ce0b0a52",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T12:45:02.624Z"
+    },
+    "rule-12927": {
+      "learning_id": "rule-12927",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12927,
+      "title": "resilient ICE server gathering: bounded concurrent DNS, per-entry TURN",
+      "source_url": "https://github.com/webrtc-rs/webrtc",
+      "source_version": "20928618",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T13:06:45.269Z"
+    },
+    "candidate_directive-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn": {
+      "item_id": "candidate_directive-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R1R7-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn.md",
+      "title": "resilient ICE server gathering: bounded concurrent DNS, per-entry TURN",
+      "repository": "webrtc-rs/webrtc",
+      "source_version": "20928618",
+      "content_hash": "78526f01eca1f8bd95ce0e335510afa7647c4168424924fe70335da382b06ae6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T13:06:46.059Z"
+    },
+    "rule-12928": {
+      "learning_id": "rule-12928",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12928,
+      "title": "sync phone sign-in/sign-out with Wear and add Wear Google sign-in fallback",
+      "source_url": "https://github.com/joreilly/Confetti",
+      "source_version": "5ddbb39b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T13:06:50.662Z"
+    },
+    "candidate_directive-sync-phone-sign-in-sign-out-with-wear-and-add-wear-google-sign-in-fallback": {
+      "item_id": "candidate_directive-sync-phone-sign-in-sign-out-with-wear-and-add-wear-google-sign-in-fallback",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RI1S-sync-phone-sign-in-sign-out-with-wear-and-add-wear-google-sign-in-fallback.md",
+      "title": "sync phone sign-in/sign-out with Wear and add Wear Google sign-in fallback",
+      "repository": "joreilly-confetti-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50e39fff41f8e3608939071670e9325d4bea3859af3f723f9fdec26736e58291",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T13:07:07.168Z"
+    },
+    "rule-12929": {
+      "learning_id": "rule-12929",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12929,
+      "title": "stop `href=\"#\"` links from navigating alongside their click handlers",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "89bde418",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T13:06:53.484Z"
+    },
+    "candidate_directive-stop-href-links-from-navigating-alongside-their-click-handlers": {
+      "item_id": "candidate_directive-stop-href-links-from-navigating-alongside-their-click-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R84Q-stop-href-links-from-navigating-alongside-their-click-handlers.md",
+      "title": "stop `href=\"#\"` links from navigating alongside their click handlers",
+      "repository": "gocd/gocd",
+      "source_version": "89bde418",
+      "content_hash": "b4cf44048292f7704b8063582bb6ddc203f96439eb47cb6f4a9ad7a5446fafa5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T13:06:54.315Z"
+    },
+    "rule-12930": {
+      "learning_id": "rule-12930",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12930,
+      "title": "Fix error matching in unit test",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "eda85dc0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T13:06:59.338Z"
+    },
+    "candidate_directive-fix-error-matching-in-unit-test": {
+      "item_id": "candidate_directive-fix-error-matching-in-unit-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RCMS-fix-error-matching-in-unit-test.md",
+      "title": "Fix error matching in unit test",
+      "repository": "cilium/cilium",
+      "source_version": "eda85dc0",
+      "content_hash": "23e92ab1d4373f24376efe86a02054a72c38694a85fc291b48de8672fa823e64",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T13:07:00.149Z"
+    },
+    "candidate_directive-webrtc-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn": {
+      "item_id": "candidate_directive-webrtc-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RG9Q-webrtc-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn.md",
+      "title": "webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0398999d5e52cf24b14ddf89993c6b0bbddf84845c837951667cf02bd2028244",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T13:07:04.870Z"
     }
   },
   "ai-builder-brain": {

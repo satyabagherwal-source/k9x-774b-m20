@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T12:44:56.489Z",
+  "last_updated": "2026-12-08T13:06:59.785Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "8b273334e8b832ea1583546e62533c11a672f9cdbfaacca5eaeb2c07e9570fdc",
-      "verified_at": "2026-12-07T23:33:41.205Z",
+      "content_hash": "7a192b614e06e56af4938b9b2794f961a3affe9411ffec58913fe522159601be",
+      "verified_at": "2026-12-08T13:06:59.784Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T23:33:41.205Z"
+      "last_updated": "2026-12-08T13:06:59.784Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -7686,14 +7686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrtc-rs-webrtc",
-      "content_hash": "4f682d252f2a81cfcae9c41ee55dc121249fdc25043db3442ab3e0a550d5d144",
-      "verified_at": "2026-12-06T22:17:18.979Z",
+      "content_hash": "02b78c202e12f38cc2f55f6b25da943c77c956d32418298c33d0a9e869dcbfa5",
+      "verified_at": "2026-12-08T13:06:45.648Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T22:17:18.979Z"
+      "last_updated": "2026-12-08T13:06:45.648Z"
     },
     "midudev/preguntas-entrevista-react": {
       "repository": "midudev/preguntas-entrevista-react",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "9ee0f631a953b7429699c1221f829a0f4a0e1458df842e5dcf5a08c473592e57",
-      "verified_at": "2026-12-07T07:50:44.900Z",
+      "content_hash": "50870bcf36c22a57925a32139058f0e19661a55d56886cec58bb0a535cb9df7a",
+      "verified_at": "2026-12-08T13:06:53.933Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:50:44.900Z"
+      "last_updated": "2026-12-08T13:06:53.933Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -13371,14 +13371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-confetti",
-      "content_hash": "b11091615d577bfd114dd405733273ca17095dc1dff3e9bf21d17508f2fd1dbe",
-      "verified_at": "2026-12-02T23:18:23.983Z",
+      "content_hash": "55498c67c178198ebb659e105092683cd771d644c9837c7ebd4df831105e2723",
+      "verified_at": "2026-12-08T13:06:51.063Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:18:23.983Z"
+      "last_updated": "2026-12-08T13:06:51.063Z"
     },
     "m0ntydad0n/pseo-engine-oss": {
       "repository": "m0ntydad0n/pseo-engine-oss",
@@ -17196,14 +17196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
-      "content_hash": "1b95ce1d7c0411a2b228cbee3aafc20ae090b27084d6f2d037f2024178df7ab3",
-      "verified_at": "2026-12-03T22:17:50.766Z",
+      "content_hash": "e9b6b7c4971a5bd64c7eaa151694bb5e6f82e4674ca634425b0fc20a03c4716e",
+      "verified_at": "2026-12-08T13:06:41.760Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:17:50.766Z"
+      "last_updated": "2026-12-08T13:06:41.760Z"
     },
     "fabio-rovai/open-ontologies": {
       "repository": "fabio-rovai/open-ontologies",

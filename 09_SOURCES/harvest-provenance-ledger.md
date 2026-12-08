@@ -17164,3 +17164,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T12:44:43.896Z |
 | `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `0593252c` | Multi-dimensional audit evidence | 2026-12-08T12:44:47.555Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `ca805bb9` | Multi-dimensional audit evidence | 2026-12-08T12:44:56.480Z |
+| `learn-huggingface-liquidai-lfm3-omni-2b` | `https://huggingface.co/LiquidAI/LFM3-Omni-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T13:06:41.749Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `20928618` | Multi-dimensional audit evidence | 2026-12-08T13:06:45.638Z |
+| `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `5ddbb39b` | Multi-dimensional audit evidence | 2026-12-08T13:06:51.052Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `89bde418` | Multi-dimensional audit evidence | 2026-12-08T13:06:53.922Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `eda85dc0` | Multi-dimensional audit evidence | 2026-12-08T13:06:59.773Z |

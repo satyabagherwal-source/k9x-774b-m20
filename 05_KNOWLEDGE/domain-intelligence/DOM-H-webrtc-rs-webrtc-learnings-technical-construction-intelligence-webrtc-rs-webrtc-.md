@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T22:17:29.707Z",
+  "timestamp": "2026-12-08T13:07:04.687Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-webrtc-rs-webrtc-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [webrtc-rs-webrtc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T22:17:29.707Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T13:07:04.687Z`  
 > **Learning ID**: `LEARN-EVO-webrtc-rs-webrtc-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source**: github ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
-> **Source Version**: `f2550d46`  
+> **Source Version**: `20928618`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T22:17:17.483Z  
+> **Timestamp**: 2026-12-08T13:06:43.916Z  
 > **Learning ID**: `learn-github-webrtc-rs-webrtc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T22:17:17.364Z  
+> **Harvest Timestamp**: 2026-12-08T13:06:43.909Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Async-friendly WebRTC implementation in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5195 stars
+- **Stars / Engagement**: 5196 stars
 
 ---
 
@@ -2410,14 +2410,806 @@ async fn async_main(cli: Cli) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f2550d46` (2026-12-06)
-**Commit Message**: update rtc pointer and fix fmt/clippy
+### Incident Patch 1: `0006d5fd` (2026-12-07)
+**Commit Message**: fix(webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN URL isolation (#939)
+
+* fix(webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN URL isolation
+
+Surfaced by a production deployment report (binbat/live777#499).
+
+- Both gatherers resolved server hostnames one at a time with no
+  timeout, inline in the driver loop: a slow or black-holed resolver
+  stalled gathering — and with it the peer — unboundedly, and N slow
+  servers cost N times the delay. Resolutions now run concurrently and
+  each is capped at a 5s DNS_RESOLUTION_TIMEOUT; literal addresses still
+  resolve inline so no timer is built outside a reactor context. A
+  server that never answers is skipped with a warning while the rest
+  gather normally.
+- RTCTurnRelayer::gather propagated RTCIceServer::urls() errors, so one
+  entry failing validation — a turn: URL without credentials, a
+  malformed URL — aborted gathering for every entry and produced no
+  relay candidates at all. The entry is skipped instead, matching the
+  STUN gatherer's per-URL behavior.
+
+MockRuntime grows DNS hooks (delayed and never-answering resolutions)
+and a clock-driving block_on helper, so both
+
+**File**: `CHANGELOG.md` (modified, +15/-0)
+```diff
+@@ -59,6 +59,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- **ICE server hostnames resolve concurrently, off the driver loop, with a per-server timeout,
++  and one invalid TURN server entry no longer aborts the gather** (surfaced by
++  [live777#499](https://github.com/binbat/live777/issues/499)). Both gatherers resolved server
++  hostnames one at a time with no bound, inside the driver's event loop, so a slow or
++  black-holed resolver froze the whole peer — candidate delivery, media, consent checks —
++  unboundedly, and N slow servers cost N times the delay. Resolutions now run concurrently in a
++  task of their own, each capped at a 5 s `DNS_RESOLUTION_TIMEOUT`, and report back to the
++  driver when done; literal addresses still resolve inline. Host candidates go out at once,
++  and a STUN or TURN server that never answers is skipped with a warning while the rest gather
++  normally.
++  Separately, `RTCTurnRelayer::gather` propagated `RTCIceServer::urls()` validation errors, so
++  one entry that fails validation — a `turn:` URL without credentials, a malformed URL — cost
++  the relay candidates of *every* entry; the entry is now skipped, matching the STUN
++  gatherer's per-URL behavior. Crate-internal DNS hooks on `MockRuntime` (delayed and
++  never-answering resolutions) test this on virtual time; they are not public API.
+ - STUN Binding requests sent while gathering server-reflexive candidates now use a random
+   transaction ID instead of an all-zero one, as RFC 8489 section 5 requires
+   ([rtc#283](https://github.com/webrtc-rs/rtc/issues/283)).
+```
 
 **File**: `rtc` (modified, +1/-1)
 ```diff
 @@ -1 +1 @@
--Subproject commit 651e30a9db0d72d59cf68d2226b3802303b3f844
-+Subproject commit db11a5ea1afde29b273fdc386fbba1d3231428cc
+-Subproject commit db11a5ea1afde29b273fdc386fbba1d3231428cc
++Subproject commit 4b5b47fabd74291fce6da7d79ea2621b712ad1ab
+```
+
+**File**: `src/peer_connection/driver.rs` (modified, +84/-8)
+```diff
+@@ -6,6 +6,7 @@ use super::transport::stun_gatherer::{
+     RTCStunGatherEventIn, RTCStunGatherEventOut, RTCStunGatherer,
+ };
+ use super::transport::turn_relayer::{RTCTurnRelayEventIn, RTCTurnRelayEventOut, RTCTurnRelayer};
++use super::transport::{Resolution, ResolutionRequest, resolve_ice_servers};
+ use crate::data_channel::{DataChannelEvent, DataChannelImpl, RTCDataChannelId};
+ use crate::media_stream::track_local::TrackLocalEvent;
+ use crate::media_stream::track_remote::static_rtp::TrackRemoteStaticRTP;
+@@ -500,6 +501,14 @@ pub(crate) enum PeerConnectionDriverEvent {
+         generation: u64,
+         stream: Option<(FourTuple, Arc<dyn AsyncTcpStream>)>,
+     },
++    /// The outcomes of resolving the ICE servers in a gatherer's `ResolutionRequest` `id`, in
++    /// request order. Resolution runs in a task of its own so a slow resolver never holds up
++    /// this loop, which also carries the peer's media and keepalives.
++    IceServersResolved {
++        gatherer: IceServerGatherer,
++        id: u64,
++        resolutions: Vec<Resolution>,
++    },
+     WriteNotify,
+     UpdateIceConfiguration {
+         ice_servers: Vec<RTCIceServer>,
+@@ -509,6 +518,13 @@ pub(crate) enum PeerConnectionDriverEvent {
+     Close,
+ }
+ 
++/// Which gatherer an [`IceServersResolved`](PeerConnectionDriverEvent::IceServersResolved) is for.
++#[derive(Debug, Clone, Copy)]
++pub(crate) enum IceServerGatherer {
++    Stun,
++    Turn,
++}
++
+ /// The driver for a peer connection
+ ///
+ /// Runs the event loop following rtc's EventLoop pattern with select!
+@@ -1778,17 +1794,33 @@ where
+                     }
+                 }
+ 
+-                if self.stun_gatherer.state() != RTCIceGatheringState::Gathering
+-                    && let Err(err) = self.stun_gatherer.gather().await
+-                {
+-                    error!("Failed to gather ice gathering: {}", err);
++                // Server hostnames are resolved off this loop; see `resolve_ice_servers`.
++                if self.stun_gatherer.state() != RTCIceGatheringState::Gathering {
++                    match self.stun_gatherer.begin_gather() {
++                        Ok(Some(request)) => {
++                            self.resolve_ice_servers(IceServerGatherer::Stun, request)
++                        }
++                        Ok(None) => {}
++                        Err(err) => error!("Failed to gather ice gathering: {}", err),
++                    }
+                 }
+-                if self.turn_relayer.state() != RTCIceGatheringState::Gathering
+-                    && let Err(err) = self.turn_relayer.gather().await
+-                {
+-                    error!("Failed to gather relay candidates: {}", err);
++                if self.turn_relayer.state() != RTCIceGatheringState::Gathering {
++                    match self.turn_relayer.begin_gather() {
++                        Ok(Some(request)) => {
++                            self.resolve_ice_servers(IceServerGatherer::Turn, request)
++                        }
++                        Ok(None) => {}
++                        Err(err) => error!("Failed to gather relay candidates: {}", err),
++                    }
+                 }
+             }
++            PeerConnectionDriverEvent::IceServersResolved {
++                gatherer,
++                id,
++                resolutions,
++            } => {
++                self.finish_ice_server_resolution(gatherer, id, resolutions);
++            }
+             PeerConnectionDriverEvent::RemoteIceTcpPassiveCandidates {
+                 candidates,
+                 remote_restarted,
+@@ -1823,6 +1855,50 @@ where
+         false
+     }
+ 
++    /// Resolve a gatherer's ICE servers and hand the outcomes back to it.
++    ///
++    /// Literal addresses are answered on the spot. Anything that needs DNS goes to a task of its
++    /// own, which reports back with `IceServersResolved`: lookups are bounded by
++    /// `DNS_RESOLUTION_TIMEOUT`, but even that long a stall here would hold up the media,
++    /// consent checks and DTLS/SCTP timers this loop drives. A gatherer reset or rebuilt before
++    /// the answer arrives has moved on to a different request id and ignores it.
++    fn resolve_ice_servers(&mut self, gatherer: IceServerGatherer, request: ResolutionRequest) {
++        if let Some(resolutions) = request.resolve_literals() {
++            self.finish_ice_server_resolution(gatherer, request.id, resolutions);
++            return;
++        }
++        let runtime = self.inner.runtime.clone();
++        let tx = self.inner.driver_event_tx.clone();
++        self.inner.runtime.spawn(Box::pin(async move {
++            let resolutions = resolve_ice_servers(&runtime, &request.server_addrs).await;
++            // overflow: detached — this is a per-gather task whose only remaining job is to hand
++            // the outcomes over. A full channel parks this task alone; the driver is unaffected.
++            let _ = tx
++                .send(PeerConnectionDriverEvent::IceServersResolved {
++           
+```
+
+**File**: `src/peer_connection/transport/mod.rs` (modified, +93/-0)
+```diff
+@@ -57,6 +57,99 @@ pub(crate) mod turn_relayer;
+ /// Plain single-datagram UDP receive buffer size (no GRO coalescing).
+ pub(crate) const UDP_RECV_BUF_LEN: usize = 2000;
+ 
++/// Upper bound on one ICE server hostname resolution during gathering.
++///
++/// Gathering resolves every STUN/TURN server before it can start the
++/// transactions, and the resolver itself is unbounded (a black-holed resolver
++/// answers never). Capping each lookup keeps the whole phase bounded: all
++/// servers resolve concurrently, so a stuck server costs this once — not once
++/// per server — and the remaining servers gather normally.
++pub(crate) const DNS_RESOLUTION_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
++
++/// The outcome of one ICE server hostname resolution.
++#[derive(Debug)]
++pub(crate) enum Resolution {
++    Resolved(Vec<SocketAddr>),
++    Failed(io::Error),
++    TimedOut,
++}
++
++/// Resolve one ICE server `host:port`, bounded by [`DNS_RESOLUTION_TIMEOUT`].
++///
++/// Literal addresses are answered inline without the timer: they never reach
++/// DNS, and building the timer would need a reactor context that mock-driven
++/// tests deliberately do not have.
++pub(crate) async fn resolve_ice_server(
++    runtime: &std::sync::Arc<dyn crate::runtime::Runtime>,
++    server_addr: &str,
++) -> Resolution {
++    if let Ok(addr) = server_addr.parse::<SocketAddr>() {
++        return Resolution::Resolved(vec![addr]);
++    }
++    match crate::runtime::timeout(
++        &**runtime,
++        DNS_RESOLUTION_TIMEOUT,
++        runtime.resolve_host(server_addr),
++    )
++    .await
++    {
++        Ok(Ok(addrs)) => Resolution::Resolved(addrs),
++        Ok(Err(err)) => Resolution::Failed(err),
++        Err(_) => Resolution::TimedOut,
++    }
++}
++
++/// The ICE server addresses a gatherer needs resolved before it can start its transactions.
++///
++/// Gathering is split in two so the lookups never run inside the driver's event loop: the
++/// gatherer's `begin_gather` hands out this request, the driver resolves it off-loop (see
++/// [`resolve_ice_servers`]) and passes the outcomes, in the same order, to `finish_gather`.
++/// `id` ties the outcomes to the request; a gatherer reset or replaced in the meantime holds a
++/// different id, or none, and ignores them.
++#[derive(Debug)]
++pub(crate) struct ResolutionRequest {
++    pub(crate) id: u64,
++    pub(crate) server_addrs: Vec<String>,
++}
++
++impl ResolutionRequest {
++    /// A request with an id unique across every gatherer in the process, so outcomes meant for
++    /// a gatherer that has since been rebuilt can never match its replacement.
++    pub(crate) fn new(server_addrs: Vec<String>) -> Self {
++        static NEXT_ID: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
++        Self {
++            id: NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
++            server_addrs,
++        }
++    }
++
++    /// The outcomes, if every address is a literal: those need no DNS, so the caller can finish
++    /// gathering inline instead of handing an instant answer to a task.
++    pub(crate) fn resolve_literals(&self) -> Option<Vec<Resolution>> {
++        self.server_addrs
++            .iter()
++            .map(|addr| {
++                addr.parse::<SocketAddr>()
++                    .ok()
++                    .map(|addr| Resolution::Resolved(vec![addr]))
++            })
++            .collect()
++    }
++}
++
++/// Resolve every address concurrently, each bounded by [`DNS_RESOLUTION_TIMEOUT`], returning
++/// the outcomes in the same order. A stuck server costs the timeout once, not once per server.
++pub(crate) async fn resolve_ice_servers(
++    runtime: &std::sync::Arc<dyn crate::runtime::Runtime>,
++    server_addrs: &[String],
++) -> Vec<Resolution> {
++    futures::future::join_all(server_addrs.iter().map(|server_addr| {
++        log::debug!("Resolving ICE server: {}", server_addr);
++        resolve_ice_server(runtime, server_addr)
++    }))
++    .await
++}
++
+ /// Upper bound on the number of datagrams the kernel may coalesce into one UDP GRO
+ /// receive (`UDP_SEGMENT`/GRO cap is 64 per buffer).
+ pub(crate) const MAX_GRO_SEGMENTS: usize = 64;
+```
+
+**File**: `src/peer_connection/transport/stun_gatherer.rs` (modified, +236/-40)
+```diff
+@@ -4,6 +4,7 @@
+ //! Unlike the old async version, this gatherer is a configuration object that holds
+ //! the ICE servers and state.
+ 
++use super::{Resolution, ResolutionRequest};
+ use crate::runtime::Runtime;
+ use rtc::ice::candidate::CandidateConfig;
+ use rtc::ice::url::{SchemeType, Url as IceUrl};
+@@ -56,6 +57,9 @@ pub(crate) struct RTCStunGatherer {
+     runtime: Arc<dyn Runtime>,
+ 
+     stun_clients: HashMap<FourTuple, StunClient>,
++    /// The resolution `begin_gather` handed out and `finish_gather` has yet to receive, with
++    /// the server addresses it covers.
++    pending_resolution: Option<(u64, Vec<String>)>,
+ 
+     wouts: VecDeque<TaggedBytesMut>,
+     events: VecDeque<RTCStunGatherEventOut>,
+@@ -77,6 +81,7 @@ impl RTCStunGatherer {
+             runtime,
+ 
+             stun_clients: HashMap::new(),
++            pending_resolution: None,
+ 
+             wouts: VecDeque::new(),
+             events: VecDeque::new(),
+@@ -95,6 +100,7 @@ impl RTCStunGatherer {
+         for (_, mut stun_client) in self.stun_clients.drain() {
+             let _ = stun_client.close();
+         }
++        self.pending_resolution = None;
+         self.wouts.clear();
+         self.events.clear();
+         self.ice_servers = ice_servers;
+@@ -114,18 +120,61 @@ impl RTCStunGatherer {
+         false
+     }
+ 
+-    pub(crate) async fn gather(&mut self) -> Result<(), Error> {
++    /// Start gathering: emit the host candidates and return the STUN servers that must be
++    /// resolved before any server-reflexive candidate can be gathered, if there are any.
++    ///
++    /// Performs no I/O. The caller resolves the request (off the driver loop) and hands the
++    /// outcomes to [`finish_gather`](Self::finish_gather); until then the gatherer stays in
++    /// `Gathering`.
++    pub(crate) fn begin_gather(&mut self) -> Result<Option<ResolutionRequest>, Error> {
+         self.state = RTCIceGatheringState::Gathering;
++        self.pending_resolution = None;
+         if self.ice_gather_policy != RTCIceTransportPolicy::Relay {
+             self.gather_host_candidates()?;
+-            self.gather_srflx_candidates().await?;
++            let server_addrs = self.stun_server_addrs();
++            if !server_addrs.is_empty() {
++                let request = ResolutionRequest::new(server_addrs);
++                self.pending_resolution = Some((request.id, request.server_addrs.clone()));
++                return Ok(Some(request));
++            }
+         }
++        self.complete_if_idle();
++        Ok(None)
++    }
++
++    /// Finish gathering with the outcomes of the request `begin_gather` returned, in its order:
++    /// start a Binding transaction to every server that resolved. Outcomes for any other request
++    /// — one made before a reset — are ignored.
++    pub(crate) fn finish_gather(&mut self, id: u64, resolutions: Vec<Resolution>) {
++        let server_addrs = match self.pending_resolution.take() {
++            Some((pending_id, server_addrs)) if pending_id == id => server_addrs,
++            other => {
++                debug!("Ignoring a stale STUN server resolution");
++                self.pending_resolution = other;
++                return;
++            }
++        };
++        self.gather_srflx_candidates(&server_addrs, resolutions);
++        self.complete_if_idle();
++    }
++
++    /// Run a whole gather, resolving inline. For tests, which drive a gatherer on its own.
++    #[cfg(test)]
++    pub(crate) async fn gather(&mut self) -> Result<(), Error> {
++        if let Some(request) = self.begin_gather()? {
++            let resolutions =
++                super::resolve_ice_servers(&self.runtime, &request.server_addrs).await;
++            self.finish_gather(request.id, resolutions);
++        }
++        Ok(())
++    }
++
++    fn complete_if_idle(&mut self) {
+         if self.stun_clients.is_empty() && self.state != RTCIceGatheringState::Complete {
+             self.state = RTCIceGatheringState::Complete;
+             self.events
+                 .push_back(RTCStunGatherEventOut::StunGatheringComplete);
+         }
+-        Ok(())
+     }
+ 
+     /// Gather host ICE candidates from a local socket address
+@@ -153,13 +202,11 @@ impl RTCStunGatherer {
+         Ok(())
+     }
+ 
+-    /// Gather server reflexive (srflx) ICE candidates via STUN
+-    ///
+-    /// This performs actual I/O to query STUN servers and should be called
+-    /// in an async context.
+-    async fn gather_srflx_candidates(&mut self) -> Result<(), Error> {
+-        // Clone the handle up front so the per-server borrows below stay disjoint.
+-        let runtime = Arc::clone(&self.runtime);
++    /// The `host:port` of every usable `stun:` server, to be resolved before gathering
++    /// server-reflexive candidates. All of them are resolved together, so one slow or hung
++    /// resolver bounds the phase by DNS_RESOLUTION_TIMEOUT once instead of once per server.
++    fn stun_server_addrs(&self) -> Vec<String> {
++        let mut server_addrs = Vec::new();
+         for ice_server in &se
+```
+
+**File**: `src/peer_connection/transport/turn_relayer.rs` (modified, +230/-66)
+```diff
+@@ -1,9 +1,10 @@
+ //! TURN relayer for async peer connections.
+ 
++use super::{Resolution, ResolutionRequest};
+ use crate::runtime::Runtime;
+ use log::{debug, error, trace, warn};
+ use rtc::crypto::RTCCryptoProvider;
+-use rtc::ice::url::SchemeType;
++use rtc::ice::url::{SchemeType, Url as IceUrl};
+ use rtc::peer_connection::configuration::{RTCIceServer, RTCIceTransportPolicy};
+ use rtc::peer_connection::state::RTCIceGatheringState;
+ use rtc::peer_connection::transport::{
+@@ -76,6 +77,9 @@ pub(crate) struct RTCTurnRelayer {
+     wouts: VecDeque<TaggedBytesMut>,
+     routs: VecDeque<TaggedBytesMut>,
+     events: VecDeque<RTCTurnRelayEventOut>,
++    /// The resolution `begin_gather` handed out and `finish_gather` has yet to receive, with
++    /// the TURN URLs it covers, in the same order.
++    pending_resolution: Option<(u64, Vec<(IceUrl, String)>)>,
+ }
+ 
+ impl RTCTurnRelayer {
+@@ -104,6 +108,7 @@ impl RTCTurnRelayer {
+             wouts: VecDeque::new(),
+             routs: VecDeque::new(),
+             events: VecDeque::new(),
++            pending_resolution: None,
+         }
+     }
+ 
+@@ -135,6 +140,7 @@ impl RTCTurnRelayer {
+         self.wouts.clear();
+         self.routs.clear();
+         self.events.clear();
++        self.pending_resolution = None;
+         self.ice_servers = ice_servers;
+         self.ice_gather_policy = ice_gather_policy;
+         self.state = RTCIceGatheringState::New;
+@@ -190,25 +196,44 @@ impl RTCTurnRelayer {
+         self.relay_addrs.contains_key(&local_addr)
+     }
+ 
+-    pub(crate) async fn gather(&mut self) -> Result<()> {
++    /// Start gathering and return the TURN servers that must be resolved before any
++    /// allocation can start, if there are any.
++    ///
++    /// Performs no I/O. The caller resolves the request (off the driver loop) and hands the
++    /// outcomes to [`finish_gather`](Self::finish_gather); until then the relayer stays in
++    /// `Gathering`.
++    pub(crate) fn begin_gather(&mut self) -> Result<Option<ResolutionRequest>> {
+         if self.state == RTCIceGatheringState::Gathering {
+-            return Ok(());
++            return Ok(None);
+         }
+ 
+         if self.state == RTCIceGatheringState::Complete {
+             self.emit_existing_candidates()?;
+             self.events
+                 .push_back(RTCTurnRelayEventOut::TurnGatheringComplete);
+-            return Ok(());
++            return Ok(None);
+         }
+ 
+         self.state = RTCIceGatheringState::Gathering;
+-
+-        // Clone the handle up front so the per-server borrows below stay disjoint.
+-        let runtime = Arc::clone(&self.runtime);
+-
++        self.pending_resolution = None;
++
++        // Parse and filter every TURN URL before resolving anything, so the lookups run
++        // concurrently: one slow or hung resolver bounds the phase by DNS_RESOLUTION_TIMEOUT
++        // once instead of stalling it per server. A server entry whose URLs do not validate
++        // (e.g. a `turn:` URL without credentials) skips that entry — it must not abort
++        // gathering for the remaining servers.
++        let mut servers: Vec<(IceUrl, String)> = vec![];
+         for ice_server in &self.ice_servers {
+-            let urls = ice_server.urls()?;
++            let urls = match ice_server.urls() {
++                Ok(urls) => urls,
++                Err(err) => {
++                    warn!(
++                        "Skipping ICE server with invalid urls {:?}: {}",
++                        ice_server.urls, err
++                    );
++                    continue;
++                }
++            };
+ 
+             for url in urls {
+                 if !matches!(url.scheme, SchemeType::Turn | SchemeType::Turns) {
+@@ -225,79 +250,133 @@ impl RTCTurnRelayer {
+                     continue;
+                 }
+ 
+-                let turn_server_addr = format!("{}:{}", url.host, url.port);
+-                let resolved_addrs = match runtime.resolve_host(&turn_server_addr).await {
+-                    Ok(addrs) => addrs,
+-                    Err(err) => {
+-                        error!(
+-                            "Failed to resolve TURN server {}: {}",
+-                            turn_server_addr, err
+-                        );
+-                        continue;
+-                    }
+-                };
++                let server_addr = format!("{}:{}", url.host, url.port);
++                servers.push((url, server_addr));
++            }
++        }
+ 
+-                for local_addr in &self.local_addrs {
+-                    let Some(peer_addr) = resolved_addrs
+-                        .iter()
+-                        .copied()
+-                        .find(|addr| addr.is_ipv4() == local_addr.is_ipv4())
+-                    else {
+-                        continue;
+-                    };
++        if servers.is_empty() {
++            self.complete_if_idle();
++            return Ok(None);
++        }
++        let request =
++            ResolutionRequest::new(servers.iter().map(|(_, addr)| addr
+```
+
+**File**: `src/runtime/mock.rs` (modified, +85/-5)
+```diff
+@@ -142,6 +142,22 @@ impl VirtualClock {
+         self.state.lock().expect("clock poisoned").timers.len()
+     }
+ 
++    /// Spawn a thread that advances this clock in small steps until `stop` is
++    /// set, for tests whose body blocks on a future gated by virtual timers
++    /// (e.g. a DNS resolution bounded by a runtime timeout). The thread paces
++    /// itself with a short real sleep per step so woken tasks can re-poll and
++    /// register their next timer between advances.
++    pub(crate) fn drive(self: &Arc<Self>, stop: Arc<AtomicBool>) -> std::thread::JoinHandle<()> {
++        let clock = Arc::clone(self);
++        std::thread::spawn(move || {
++            let step = Duration::from_millis(50);
++            while !stop.load(Ordering::Relaxed) {
++                clock.advance(step);
++                std::thread::sleep(Duration::from_millis(1));
++            }
++        })
++    }
++
+     /// Register a timer `delay` from the current time, returning its id. A `delay` of zero
+     /// is already due and yields `None`.
+     fn register(&self, delay: Duration) -> Option<u64> {
+@@ -411,13 +427,26 @@ impl AsyncUdpSocket for MockUdpSocket {
+     }
+ }
+ 
++/// What `resolve_host` should do for a registered hostname.
++#[derive(Debug, Clone)]
++enum MockDnsEntry {
++    /// Answer with these addresses after `delay` of virtual time — a slow resolver.
++    Answer {
++        delay: Duration,
++        addrs: Vec<SocketAddr>,
++    },
++    /// Never answer, for exercising the caller's resolution timeout.
++    Pending,
++}
++
+ /// A deterministic [`Runtime`] backed by a [`VirtualClock`].
+ ///
+ /// See the [module docs](self) for usage and scope.
+ #[derive(Debug, Default)]
+ pub struct MockRuntime {
+     clock: Arc<VirtualClock>,
+     udp_network: Arc<MockUDPNetwork>,
++    dns: Arc<Mutex<HashMap<String, MockDnsEntry>>>,
+ }
+ 
+ impl MockRuntime {
+@@ -436,6 +465,7 @@ impl MockRuntime {
+         Self {
+             clock: Arc::new(VirtualClock::new()),
+             udp_network: network,
++            dns: Arc::new(Mutex::new(HashMap::new())),
+         }
+     }
+ 
+@@ -448,6 +478,46 @@ impl MockRuntime {
+     pub fn network(&self) -> Arc<MockUDPNetwork> {
+         Arc::clone(&self.udp_network)
+     }
++
++    /// Make `resolve_host(host)` answer with `addrs` after `delay` of virtual
++    /// time. The delay is clock-driven, so it elapses only when the clock is
++    /// advanced — a test blocks on the resolution while another thread (or the
++    /// test body, between polls) advances time.
++    pub(crate) fn register_dns_answer(&self, host: &str, delay: Duration, addrs: Vec<SocketAddr>) {
++        self.dns
++            .lock()
++            .expect("dns poisoned")
++            .insert(host.to_owned(), MockDnsEntry::Answer { delay, addrs });
++    }
++
++    /// Make `resolve_host(host)` never answer, for exercising the caller's
++    /// resolution timeout.
++    pub(crate) fn register_dns_pending(&self, host: &str) {
++        self.dns
++            .lock()
++            .expect("dns poisoned")
++            .insert(host.to_owned(), MockDnsEntry::Pending);
++    }
++
++    /// Block on `future` while a background thread advances the clock,
++    /// returning its output and the virtual time it took.
++    ///
++    /// For tests whose future waits on virtual timers — a bounded DNS
++    /// resolution, say — which would otherwise need every caller to wire the
++    /// clock-driving thread by hand.
++    pub(crate) fn block_on_driving_clock<T>(
++        &self,
++        future: impl Future<Output = T>,
++    ) -> (T, Duration) {
++        let stop = Arc::new(AtomicBool::new(false));
++        let driver = self.clock().drive(stop.clone());
++        let start = self.clock.elapsed();
++        let value = futures::executor::block_on(future);
++        let elapsed = self.clock.elapsed() - start;
++        stop.store(true, Ordering::Relaxed);
++        driver.join().expect("clock driver thread");
++        (value, elapsed)
++    }
+ }
+ 
+ impl Runtime for MockRuntime {
+@@ -505,12 +575,22 @@ impl Runtime for MockRuntime {
+         host: &'a str,
+     ) -> Pin<Box<dyn Future<Output = io::Result<Vec<SocketAddr>>> + Send + 'a>> {
+         // Accept literal addresses so tests can exercise ICE paths without DNS.
+-        Box::pin(async move {
+-            match host.parse::<SocketAddr>() {
+-                Ok(addr) => Ok(vec![addr]),
+-                Err(_) => Err(unsupported("resolve_host (non-literal address)")),
++        if let Ok(addr) = host.parse::<SocketAddr>() {
++            return Box::pin(async move { Ok(vec![addr]) });
++        }
++
++        let entry = self.dns.lock().expect("dns poisoned").get(host).cloned();
++        match entry {
++            Some(MockDnsEntry::Answer { delay, addrs }) => {
++                let sleep = self.sleep(delay);
++                Box::pin(async move {
++                    sleep.await;
++                    Ok(addrs)
++                })
+             }
+-        })
++            Some(MockDnsEntry::Pending) => Box::pin(futures::future::pending()
+```
+
+**File**: `tests/ice_server_dns_off_loop.rs` (added, +189/-0)
+```diff
+@@ -0,0 +1,189 @@
++//! An ICE server whose hostname never resolves must not hold up the peer connection.
++//!
++//! Gathering resolves every STUN/TURN hostname before it can start the server transactions.
++//! Each lookup is bounded by a 5 s timeout, but it used to be awaited inside the driver's event
++//! loop, the same loop that delivers candidates, media, consent checks and DTLS/SCTP timers. A
++//! black-holed resolver therefore froze the whole peer for the timeout: once for the STUN
++//! servers, then again for the TURN servers. Even the host candidates, which need no network at
++//! all, came out only after it.
++//!
++//! The offerer here runs on a runtime that never answers for `blackhole.test` and is configured
++//! with both a STUN and a TURN server there. Its host candidate has to arrive at once, and its
++//! gathering still has to complete when the timeout ends the stuck lookups, once rather than
++//! once per gatherer.
++
++use anyhow::Result;
++use std::future::Future;
++use std::io;
++use std::net::SocketAddr;
++use std::pin::Pin;
++use std::sync::Arc;
++use std::time::{Duration, Instant};
++
++use webrtc::peer_connection::{
++    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCConfigurationBuilder,
++    RTCIceCandidateType, RTCIceGatheringState, RTCIceServer, RTCPeerConnectionIceEvent,
++};
++use webrtc::runtime::{
++    AsyncInterval, AsyncTcpListener, AsyncTcpStream, AsyncUdpSocket, JoinHandle, Runtime, Sender,
++    channel,
++};
++
++mod common;
++use common::{block_on, runtime, timeout};
++
++const BLACKHOLE: &str = "blackhole.test";
++
++/// The runtime under test, except that lookups of [`BLACKHOLE`] never answer.
++#[derive(Debug)]
++struct StuckDnsRuntime(Arc<dyn Runtime>);
++
++impl Runtime for StuckDnsRuntime {
++    fn spawn(&self, future: Pin<Box<dyn Future<Output = ()> + Send>>) -> Box<dyn JoinHandle> {
++        self.0.spawn(future)
++    }
++
++    fn spawn_reactor(
++        &self,
++        reactor_pool_size: usize,
++        future: Pin<Box<dyn Future<Output = ()> + Send>>,
++    ) -> Box<dyn JoinHandle> {
++        self.0.spawn_reactor(reactor_pool_size, future)
++    }
++
++    fn wrap_udp_socket(&self, socket: std::net::UdpSocket) -> io::Result<Arc<dyn AsyncUdpSocket>> {
++        self.0.wrap_udp_socket(socket)
++    }
++
++    fn wrap_tcp_listener(
++        &self,
++        listener: std::net::TcpListener,
++    ) -> io::Result<Arc<dyn AsyncTcpListener>> {
++        self.0.wrap_tcp_listener(listener)
++    }
++
++    fn connect_tcp<'a>(
++        &'a self,
++        remote_addr: SocketAddr,
++    ) -> Pin<Box<dyn Future<Output = io::Result<Arc<dyn AsyncTcpStream>>> + Send + 'a>> {
++        self.0.connect_tcp(remote_addr)
++    }
++
++    fn resolve_host<'a>(
++        &'a self,
++        host: &'a str,
++    ) -> Pin<Box<dyn Future<Output = io::Result<Vec<SocketAddr>>> + Send + 'a>> {
++        if host.starts_with(BLACKHOLE) {
++            Box::pin(futures::future::pending())
++        } else {
++            self.0.resolve_host(host)
++        }
++    }
++
++    fn now(&self) -> Instant {
++        self.0.now()
++    }
++
++    fn sleep(&self, duration: Duration) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>> {
++        self.0.sleep(duration)
++    }
++
++    fn interval(&self, period: Duration) -> Box<dyn AsyncInterval> {
++        self.0.interval(period)
++    }
++
++    fn block_on(&self, future: Pin<Box<dyn Future<Output = ()> + '_>>) {
++        self.0.block_on(future)
++    }
++
++    fn yield_now(&self) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>> {
++        self.0.yield_now()
++    }
++
++    fn name(&self) -> &'static str {
++        "stuck-dns"
++    }
++}
++
++struct Handler {
++    host_candidate_tx: Sender<Instant>,
++    gathering_complete_tx: Sender<Instant>,
++}
++
++#[async_trait::async_trait]
++impl PeerConnectionEventHandler for Handler {
++    async fn on_ice_candidate(&self, event: RTCPeerConnectionIceEvent) {
++        if event.candidate.typ == RTCIceCandidateType::Host {
++            let _ = self.host_candidate_tx.try_send(Instant::now());
++        }
++    }
++
++    async fn on_ice_gathering_state_change(&self, state: RTCIceGatheringState) {
++        if state == RTCIceGatheringState::Complete {
++            let _ = self.gathering_complete_tx.try_send(Instant::now());
++        }
++    }
++}
++
++#[test]
++fn an_unresolvable_ice_server_does_not_stall_the_peer() {
++    block_on(run()).unwrap();
++}
++
++async fn run() -> Result<()> {
++    let (host_candidate_tx, mut host_candidate_rx) = channel::<Instant>(8);
++    let (gathering_complete_tx, mut gathering_complete_rx) = channel::<Instant>(1);
++
++    let config = RTCConfigurationBuilder::new()
++        .with_ice_servers(vec![
++            RTCIceServer {
++                urls: vec![format!("stun:{BLACKHOLE}:3478")],
++                ..Default::default()
++            },
++            RTCIceServer {
++                urls: vec![format!("turn:{BLACKHOLE}:3478?transport=udp")],
++                username: "user".to_owned(),
++                credential: "pass".to_owned(),
++       
 ```
 
 #### Recent Merged Pull Requests:
@@ -2446,31 +3238,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update rtc pointer and fix fmt/clippy
+## X. webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN 
 
 **RULE**:
-When implementing operations in `rtc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f2550d46`: update rtc pointer and fix fmt/clippy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0006d5fd`: webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN URL isolation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rtc`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Subproject commit db11a5ea1afde29b273fdc386fbba1d3231428cc
+- **ICE server hostnames resolve concurrently, off the driver loop, with a per-server timeout,
+  and one invalid TURN server entry no longer aborts the gather** (surfaced by
+  [live777#499](https://github.com/binbat/live777/issues/499)). Both gatherers resolved server
+  hostnames one at a time with no bound, inside the driver's event loop, so a slow or
+  black-holed resolver froze the whole peer — candidate delivery, media, consent checks —
+  unboundedly, and N slow servers cost N times the delay. Resolutions now run concurrently in a
+  task of their own, each capped at a 5 s `DNS_RESOLUTION_TIMEOUT`, and report back to the
+  driver when done; literal addresses still resolve inline. Host candidates go out at once,
+  and a STUN or TURN server that never answers is skipped with a warning while the rest gather
+  normally.
+  Separately, `RTCTurnRelayer::gather` propagated `RTCIceServer::urls()` validation errors, so
+  one entry that fails validation — a `turn:` URL without credentials, a malformed URL — cost
+  the relay candidates of *every* entry; the entry is now skipped, matching the STUN
+  gatherer's per-URL behavior. Crate-internal DNS hooks on `MockRuntime` (delayed and
+  never-a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Subproject commit 651e30a9db0d72d59cf68d2226b3802303b3f844
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f2550d46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0006d5fd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

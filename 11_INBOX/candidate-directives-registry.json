@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T12:45:02.624Z",
+  "last_updated": "2026-12-08T13:07:07.168Z",
   "directives": [
     {
       "id": "CD-001",
@@ -122494,6 +122494,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-R1R7",
+      "directive_title": "resilient ICE server gathering: bounded concurrent DNS, per-entry TURN",
+      "source_repo": "webrtc-rs/webrtc",
+      "source_commit": "20928618",
+      "staged_file": "11_INBOX/candidate-directives/CD-R1R7-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RI1S",
+      "directive_title": "sync phone sign-in/sign-out with Wear and add Wear Google sign-in fallback",
+      "source_repo": "joreilly-confetti-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RI1S-sync-phone-sign-in-sign-out-with-wear-and-add-wear-google-sign-in-fallback.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-R84Q",
+      "directive_title": "stop `href=\"#\"` links from navigating alongside their click handlers",
+      "source_repo": "gocd/gocd",
+      "source_commit": "89bde418",
+      "staged_file": "11_INBOX/candidate-directives/CD-R84Q-stop-href-links-from-navigating-alongside-their-click-handlers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RCMS",
+      "directive_title": "Fix error matching in unit test",
+      "source_repo": "cilium/cilium",
+      "source_commit": "eda85dc0",
+      "staged_file": "11_INBOX/candidate-directives/CD-RCMS-fix-error-matching-in-unit-test.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-RG9Q",
+      "directive_title": "webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN",
+      "source_repo": "webrtc-rs-webrtc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RG9Q-webrtc-resilient-ice-server-gathering-bounded-concurrent-dns-per-entry-turn.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0045EC",
+      "directive_title": "sync phone sign-in/sign-out with Wear and add Wear Google sign-in fallback",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "joreilly-confetti",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0045EC-sync-phone-sign-in-sign-out-with-wear-an.md",
+      "staged_date": "2026-12-08"
     }
   ]
 }

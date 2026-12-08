@@ -17131,3 +17131,8 @@
 | `CYCLE-20261208-YPKI` | `2026-12-08T12:44:43.890Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`9cc3cc15...`) |
 | `CYCLE-20261208-YSE5` | `2026-12-08T12:44:47.549Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2780` | Yes (`d1e0b537...`) |
 | `CYCLE-20261208-YZA2` | `2026-12-08T12:44:56.474Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12926` | Yes (`27d50784...`) |
+| `CYCLE-20261208-QYFK` | `2026-12-08T13:06:41.744Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`e9b6b7c4...`) |
+| `CYCLE-20261208-R1FK` | `2026-12-08T13:06:45.632Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12927` | Yes (`02b78c20...`) |
+| `CYCLE-20261208-R5LZ` | `2026-12-08T13:06:51.047Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12928` | Yes (`55498c67...`) |
+| `CYCLE-20261208-R7TP` | `2026-12-08T13:06:53.917Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12929` | Yes (`50870bcf...`) |
+| `CYCLE-20261208-RCC8` | `2026-12-08T13:06:59.768Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12930` | Yes (`7a192b61...`) |

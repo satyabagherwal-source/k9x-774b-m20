@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "f4ab5c84",
+  "source_version": "eda85dc0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T23:33:41.507Z",
+  "timestamp": "2026-12-08T13:07:00.148Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `f4ab5c84`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T23:33:41.507Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `eda85dc0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T13:07:00.148Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `f4ab5c84`)
+- **Target Repository**: `cilium/cilium` (Commit: `eda85dc0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T23:33:39.755Z  
+> **Harvest Timestamp**: 2026-12-08T13:06:58.014Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25969 stars
+- **Stars / Engagement**: 25966 stars
 
 ---
 
@@ -1268,16 +1268,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50545** (2026-12-07): **cilium-cli: minor fixes**
-  *Symptoms*: Apply some minor fixes in the cilium-cli code.
+- **Issue #50563** (2026-12-08): **envoy: Fix error matching in unit test**
+  *Symptoms*: Fix error matching to use the new `xds.ErrNackReceived` so that test pass again. 
   **Post-Mortem & Fix Analysis**:
   > /test
+  > needed a rebase on top of `main` to to include formatter go tool changes (https://github.com/cilium/cilium/pull/50555)
 
-- **Issue #50541** (2026-12-07): **ci: check the source IP of skip-masquerade pods in ci-multi-pool**
-  *Symptoms*: Currently, nothing checks end to end that a pod with IPs coming from a pool with `ipam.cilium.io/skip-masquerade` annotation keeps its IPs towards the outside and that the other pods do not. In addition, a pod gets its IPv4 and its IPv6 from two separate allocations, and the two can come from different pools and are handled by different code paths.  This PR adds `skip-masq-pool` to the pools that the operator creates, next to the other ones. The operator cannot annotate a pool, so after the connectivity test, the patch annotates it with `ipam.cilium.io/skip-masquerade` and starts three pods:  - `skip-masq-pod`, with both IPs from `skip-masq-pool` - `skip-v4-pod`, with its IPv4 from `skip-masq-pool` and its IPv6 from `cilium-test-pool` - `skip-v6-pod`, with the pools the other way around  Moreover, the PR adds a route on the runner for each pod IP through the node of the pod, as BGP would in a real cluster, so that the replies of the external target find their way back. Then we curl the `webserver` target from every pod over IPv4 and IPv6 and read the source address that it logged. Finally, the code checks that it is the pod IP for a family that comes from `skip-masq-pool` and the IP of the node for the other one.  AIL: 0
-  **Post-Mortem & Fix Analysis**:
-  > /test
-  > /test
+- **Issue #50561** (2026-12-08): **bpf: allow to prune disabled overlay VTEP state**
+  *Symptoms*: Guard the ARP tail handler with CONFIG(enable_vtep). When disabled, the loader can prune the unreachable handler and its cilium_vtep_map reference.  While at it, also move the fake remote_endpoint_info declaration to the branch it is used.  AIL: 1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1294,365 +1292,78 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aba28b85` (2026-11-17)
-**Commit Message**: policy/k8s: add kCNP conformance test suite
+### Incident Patch 1: `eda85dc0` (2026-12-08)
+**Commit Message**: envoy: Fix error matching in unit test
 
-Add the upstream sigs.k8s.io/network-policy-api conformance test runner
-under pkg/policy/k8s/conformance, and the Makefile targets
-kcnp-conformance and kcnp-conformance-report.
+Fix error matching to use the new 'xds.ErrNackReceived' so that test pass
+again.
 
-The PodSelector conformance tests select pods by the
-statefulset.kubernetes.io/pod-name label. Cilium's default identity
-label filter excludes that label, so such selectors never match. Skip
-CNPAdminTierPodSelector and CNPBaselineTierPodSelector by default via
-KCNP_SKIP_TESTS.
+Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
 
-Tests that change pod labels also depend on how quickly the new identity
-is enforced. With the default 5s identity-change-grace-period plus
-identity allocation jitter, this regularly exceeds the suite's 10s
-connectivity check timeout. Disable the grace period in the kCNP kind
-values, and add a --poke-timeout flag to the test runner
-(KCNP_POKE_TIMEOUT, default 20s).
-
-Signed-off-by: Blaz Zupan <[REDACTED_EMAIL]>
-
-**File**: `Makefile` (modified, +39/-1)
+**File**: `pkg/envoy/grpcnew_test.go` (modified, +1/-2)
 ```diff
-@@ -625,7 +625,7 @@ help: ## Display help for the Makefile, from https://www.thapaliya.com/en/writin
- 	$(call print_help_line,"docker-*-image-unstripped","Build unstripped version of above docker images(cilium, hubble-relay, operator etc.)")
- 	$(call print_help_line,"docker-standalone-dns-proxy-image","Build standalone DNS proxy docker image")
+@@ -365,8 +365,7 @@ func TestADSLateWaiterReceivesNACK(t *testing.T) {
  
--.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance
-+.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance kcnp-conformance kcnp-conformance-report
- force :;
- 
- KIND_NET_CIDR ?= $(shell docker network inspect kind-cilium -f '{{json .IPAM.Config}}' | jq -r '.[] | select(.Subnet | test("^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+")) | .Subnet')
-@@ -697,6 +697,44 @@ mcs-api-conformance: ## Run MCS-API conformance tests.
- 		-test.run $(MCS_API_CONFORMANCE_TEST_NAME) \
- 	| $(GOTEST_FORMATTER)
- 
-+KCNP_CONFORMANCE_TEST_NAME ?= TestConformance
-+KCNP_EXPERIMENTAL ?= false
-+# The PodSelector tests select pods by the statefulset.kubernetes.io/pod-name
-+# label, which Cilium excludes from security identities by default.
-+KCNP_SKIP_TESTS ?= CNPAdminTierPodSelector,CNPBaselineTierPodSelector
-+# Allow for identity allocation and policy regeneration after label changes.
-+KCNP_POKE_TIMEOUT ?= 20s
-+KCNP_TEST_FLAGS ?= $(if $(filter true,$(KCNP_EXPERIMENTAL)),--experimental-features) \
-+	$(if $(KCNP_SKIP_TESTS),--skip-tests=$(KCNP_SKIP_TESTS)) \
-+	$(if $(KCNP_POKE_TIMEOUT),--poke-timeout=$(KCNP_POKE_TIMEOUT))
-+kcnp-conformance: ## Run kCNP conformance tests.
-+	@$(ECHO_CHECK) running kCNP conformance tests...
-+	KCNP_CONFORMANCE_TESTS=1 \
-+	$(GO_TEST) $(GO_TEST_FLAGS) -p 4 -v ./pkg/policy/k8s/conformance \
-+		$(KCNP_TEST_FLAGS) \
-+		-test.run $(KCNP_CONFORMANCE_TEST_NAME) \
-+		-test.timeout=29m \
-+		--cleanup-base-resources=false \
-+	| $(GOTEST_FORMATTER)
-+
-+kcnp-conformance-report: ## Run kCNP conformance tests with a conformance report.
-+	@$(ECHO_CHECK) running kCNP conformance tests with conformance report...
-+	KCNP_CONFORMANCE_TESTS=1 \
-+	$(GO_TEST) $(GO_TEST_FLAGS) -p 4 -v ./pkg/policy/k8s/conformance \
-+		$(KCNP_TEST_FLAGS) \
-+		-test.run $(KCNP_CONFORMANCE_TEST_NAME) \
-+		-test.timeout=29m \
-+		--cleanup-base-resources=true \
-+		--organization cilium \
-+		--project cilium \
-+		--url github.com/cilium/cilium \
-+		--version $(CILIUM_VERSION) \
-+		--contact https://github.com/cilium/community/blob/main/roles/Maintainers.md \
-+		--additional-info https://github.com/cilium/cilium/blob/main/.github/workflows/conformance-kcnp.yaml \
-+		--conformance-profiles ClusterNetworkPolicy \
-+		--report-output=$(CURDIR)/kcnp-conformance-report.yaml \
-+	| $(GOTEST_FORMATTER)
-+
- BPF_TEST ?=
- BPF_TEST_DUMP_CTX ?=
- BPF_TEST_FLAGS ?=
-```
-
-**File**: `contrib/testing/kind-kcnp.yaml` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+sctp:
-+  enabled: true
-+nodeSelectorLabels: true
-+policyCIDRMatchMode: pods
-+identityChangeGracePeriod: "0s"
-+extraConfig:
-+  identity-max-jitter: "2s"
-```
-
-**File**: `pkg/policy/k8s/conformance/conformance_test.go` (added, +200/-0)
-```diff
-@@ -0,0 +1,200 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// Copyright Authors of Cilium
-+
-+package conformance
-+
-+import (
-+	"flag"
-+	"os"
-+	"strings"
-+	"testing"
-+
-+	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/util/sets"
-+	"k8s.io/client-go/kubernetes"
-+	_ "k8s.io/client-go/plugin/pkg/client/auth"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/client/config"
-+	"sigs.k8s.io/yaml"
-+
-+	api "sigs.k8s.io/network-policy-api/apis/v1beta1"
-+	confv1a1 "sigs.k8s.io/network-policy-api/conformance/apis/v1alpha1"
-+	"sigs.k8s.io/network-policy-api/conformance/tests"
-+	confutils "sigs.k8s.io/network-policy-api/conformance/utils/config"
-+	"sigs.k8s.io/network-policy-api/conformance/utils/flags"
-+	"sigs.k8s.io/network-policy-api/conformance/utils/suite"
-+
-+	"github.com/cilium/cilium/pkg/testutils"
-+)
-+
-+var (
-+	skipTestsFlag            = flag.String("skip-tests", "", "Comma-separated list of tests to skip")
-+	experimentalFeaturesFlag = flag.Bool("experimental-features", false, "Whether to enable experimental features for conformance tests")
-+	pokeTimeoutFlag          = flag.Duration("poke-timeout", 0, "Maximum time to wait for a connectivity check to report the expected result (0 uses the upstream default)")
-+)
-+
-+func preflightCheck(t *testing.T, clientSet kubernetes.Interface, supportedFeatures sets.Set[suite.SupportedFeature]) {
-+	t.Helper()
-+
-+	cm, err := clientSet.CoreV1().ConfigMaps("kube-system").Get(t.Context(), "cilium-config", metav1.GetOptions{})
-+	if err != nil {
-+		t.Fatalf("Preflight check failed: unable to get kube-system/cilium-config ConfigMap: %v", err)
-+	}
-+
-+	var missing []string
-+	if cm.Data["enable-k8s-cluster-network-policy"] != "true" {
-+		missing = append(missing, "enable-k8s-cluster-network-policy=true (Helm: k8sClusterNetworkPolicy.enabled=true)")
-+	}
-+	if cm.Data["enable-sctp"] != "true" {
-+		missing = append(missing, "enable-sctp=true (Helm: sctp.enabled=true)")
-+	}
-+	if !strings.Contains(cm.Data["policy-cidr-match-mode"], "pods") {
-+		missing = append(missing, "policy-cidr-match-mode=pods (Helm: policyCIDRMatchMode=pods)")
-+	}
-+	// Cilium's default 30s identity allocation jitter exceeds the upstream
-+	// conformance suite's readiness timeout when creating new test namespaces.
-+	if cm.Data["identity-max-jitter"] == "" {
-+		missing = append(missing, "identity-max-jitter=2s (Helm: extraConfig.identity-max-jitter=2s)")
-+	}
-+	if (supportedFeatures.Has(suite.SupportClusterNetworkPolicyEgressNodePeers) || *flags.EnableAllSupportedFeatures) &&
-+		cm.Data["enable-node-selector-labels"] != "true" {
-+		missing = append(missing, "enable-node-selector-labels=true (Helm: nodeSelectorLabels=true)")
-+	}
-+
-+	if len(missing) > 0 {
-+		t.Fatalf("Preflight check failed: Cilium is missing required configuration for kCNP conformance tests:\n  - %s\n\nWhen using Kind, install Cilium with:\n  make kind-install-cilium ADDITIONAL_KIND_VALUES_FILE=contrib/testing/kind-kcnp.yaml",
-+			strings.Join(missing, "\n  - "))
-+	}
-+}
-+
-+// TestConformance runs the upstream conformance tests for kCNP (sigs.k8s.io/network-policy-api).
-+//
-+// The below command can be used to run the standard conformance tests locally against a cluster with Cilium installed:
-+//
-+//	KCNP_CONFORMANCE_TESTS=1 go test -v ./pkg/policy/k8s/conformance \
-+//		--cleanup-base-resources=false
-+//
-+// To include experimental features:
-+//
-+//	KCNP_CONFORMANCE_TESTS=1 go test -v ./pkg/policy/k8s/conformance \
-+//		--experimental-features --cleanup-base-resources=false
-+//
-+// To generate a conformance profile report:
-+//
-+//	KCNP_CONFORMANCE_TESTS=1 go test -v ./pkg/policy/k8s/conformance \
-+//		--conformance-profiles ClusterNetworkPolicy \
-+//		--organization cilium --project cilium \
-+//		--url github.com/cilium/cilium --version main \
-+//		--contact https://github.com/cilium/community/blob/main/roles/Maintainers.md \
-+//		--additional-info https://github.com/cilium/cilium/blob/main/.github/workflows/conformance-kcnp.yaml \
-+//		--report-output kcnp-conformance-report.yaml
-+func TestConformance(t *testing.T) {
-+	testutils.KCNPConformanceTest(t)
-+
-+	cfg, err := config.GetConfig()
-+	if err != nil {
-+		t.Fatalf("Error loading Kubernetes config: %v", err)
-+	}
-+	c, err := client.New(cfg, client.Options{})
-+	if err != nil {
-+		t.Fatalf("Error initializing Kubernetes client: %v", err)
-+	}
-+
-+	clientSet, err := kubernetes.NewForConfig(cfg)
-+	if err != nil {
-+		t.Fatalf("Error creating Kubernetes ClientSet: %v", err)
-+	}
-+
-+	if err := api.Install(c.Scheme()); err != nil {
-+		t.Fatalf("Error installing api scheme: %v", err)
-+	}
-+	if err := apiextensionsv1.AddToScheme(c.Scheme()); err != nil {
-+		t.Fatalf("Error installing apiextensions scheme: %v", err)
-+	}
-+
-+	supportedFeatures := suite.ParseSupportedFeatures(*flags.SupportedFeatures)
-+	if *experimentalFeaturesFlag {
-+		if supportedFeatures == nil {
-+			supportedFeatures = set
-```
-
-**File**: `pkg/testutils/privileged.go` (modified, +9/-0)
-```diff
-@@ -15,6 +15,7 @@ const (
- 	gatewayAPIConformanceEnv = "GATEWAY_API_CONFORMANCE_TESTS"
- 	gieConformanceEnv        = "GIE_CONFORMANCE_TESTS"
- 	mcsAPIConformanceEnv     = "MCS_API_CONFORMANCE_TESTS"
-+	kcnpConformanceEnv       = "KCNP_CONFORMANCE_TESTS"
- 
- 	requiredTestPrefix      = "TestPrivileged"
- 	requiredBenchmarkPrefix = "BenchmarkPrivileged"
-@@ -101,3 +102,11 @@ func MCSAPIConformanceTest(tb testing.TB) {
- 		tb.Skipf("Set %s to run this test", mcsAPIConformanceEnv)
+ 				wg := completion.NewWaitGroup(scenario.ctx)
+ 				require.NoError(t, scenario.server.UpdateEnvoyResources(scenario.ctx, scenario.resources, scenario.resources, wg))
+-				require.EqualError(t, wg.Wait(), fmt.Sprintf("NACK from %s for %s version %s: %s",
+-					localNodeID, ListenerTypeURL, rejected.GetVersionInfo(), tt.detail))
++				require.ErrorIs(t, wg.Wait(), xds.ErrNackReceived)
+ 			})
+ 		})
  	}
- }
-+
-+func KCNPConformanceTest(tb testing.TB) {
-+	tb.Helper()
-+
-+	if os.Getenv(kcnpConformanceEnv) == "" {
-+		tb.Skipf("Set %s to run this test", kcnpConformanceEnv)
-+	}
-+}
 ```
 
 ---
 
-### Incident Patch 2: `28e68976` (2026-12-07)
-**Commit Message**: cli: fix various log statements in deployment.go
+### Incident Patch 2: `26a31832` (2026-12-04)
+**Commit Message**: bpf_host: fix enable-extended-ip-protocols not being used.
 
-1. fix argument order for hostNetNSDeploymentName, the ClusterName should
-   be at the front.
-2. for LRP, report the failing resource's name (instead of the whole
-   resource).
-3. fix a copy&paste bug for ConnDisruptL7Traffic
+Unlike every other program config the bpf-host one does not
+override the runtime config for enable-extended-ip-protocols.
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+Despite being set in netdev config, this would still cause
+problems with a user intending to user the extended protocols
+feature as bpf_host hostfw checks would not allow these protos
+through.
 
-**File**: `cilium-cli/connectivity/check/deployment.go` (modified, +7/-7)
+Therefore we set this correctly and add test coverage.
+
+AIL: 3
+
+Signed-off-by: Tom Hadlaw <[REDACTED_EMAIL]>
+
+**File**: `pkg/datapath/config/config_test.go` (modified, +1/-0)
 ```diff
-@@ -1629,7 +1629,7 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
- 			for _, client := range ct.clients.clients() {
- 				_, err = client.GetDaemonSet(ctx, ct.params.TestNamespace, hostNetNSDeploymentName, metav1.GetOptions{})
- 				if err != nil {
--					ct.Logf("✨ [%s] Deploying %s daemonset...", hostNetNSDeploymentName, client.ClusterName())
-+					ct.Logf("✨ [%s] Deploying %s daemonset...", client.ClusterName(), hostNetNSDeploymentName)
- 					ds := newDaemonSet(daemonSetParameters{
- 						Name:         hostNetNSDeploymentName,
- 						Kind:         kindHostNetNS,
-@@ -1653,7 +1653,7 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
- 	if ct.Features[features.NodeWithoutCilium].Enabled {
- 		_, err = ct.clients.src.GetDaemonSet(ctx, ct.params.TestNamespace, hostNetNSDeploymentNameNonCilium, metav1.GetOptions{})
- 		if err != nil {
--			ct.Logf("✨ [%s] Deploying %s daemonset...", hostNetNSDeploymentNameNonCilium, ct.clients.src.ClusterName())
-+			ct.Logf("✨ [%s] Deploying %s daemonset...", ct.clients.src.ClusterName(), hostNetNSDeploymentNameNonCilium)
- 			ds := newDaemonSet(daemonSetParameters{
- 				Name:        hostNetNSDeploymentNameNonCilium,
- 				Kind:        kindHostNetNS,
-@@ -1758,15 +1758,15 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
- 		if err != nil {
- 			_, err = ct.clients.src.CreateServiceAccount(ctx, ct.params.TestNamespace, k8s.NewServiceAccount(lrpClientDeploymentName), metav1.CreateOptions{})
- 			if err != nil {
--				return fmt.Errorf("unable to create service account %s: %w", lrpClientDeployment, err)
-+				return fmt.Errorf("unable to create service account %s: %w", lrpClientDeploymentName, err)
- 			}
- 		}
+@@ -129,6 +129,7 @@ func TestCiliumHostConfig(t *testing.T) {
  
- 		_, err = ct.clients.src.GetDeployment(ctx, ct.params.TestNamespace, lrpClientDeploymentName, metav1.GetOptions{})
- 		if err != nil {
- 			_, err = ct.clients.src.CreateDeployment(ctx, ct.params.TestNamespace, lrpClientDeployment, metav1.CreateOptions{})
- 			if err != nil {
--				return fmt.Errorf("unable to create deployment %s: %w", lrpClientDeployment, err)
-+				return fmt.Errorf("unable to create deployment %s: %w", lrpClientDeploymentName, err)
- 			}
- 		}
- 
-@@ -1803,15 +1803,15 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
- 		if err != nil {
- 			_, err = ct.clients.src.CreateServiceAccount(ctx, ct.params.TestNamespace, k8s.NewServiceAccount(lrpBackendDeploymentName), metav1.CreateOptions{})
- 			if err != nil {
--				return fmt.Errorf("unable to create service account %s: %w", lrpBackendDeployment, err)
-+				return fmt.Errorf("unable to create service account %s: %w", lrpBackendDeploymentName, err)
- 			}
- 		}
- 
- 		_, err = ct.clients.src.GetDeployment(ctx, ct.params.TestNamespace, lrpBackendDeploymentName, metav1.GetOptions{})
- 		if err != nil {
- 			_, err = ct.clients.src.CreateDeployment(ctx, ct.params.TestNamespace, lrpBackendDeployment, metav1.CreateOptions{})
- 			if err != nil {
--				return fmt.Errorf("unable to create deployment %s: %w", lrpBackendDeployment, err)
-+				return fmt.Errorf("unable to create deployment %s: %w", lrpBackendDeploymentName, err)
- 			}
- 		}
- 	}
-@@ -2803,7 +2803,7 @@ func (ct *ConnectivityTest) DeleteConnDisruptTestDeployment(ctx context.Context,
- 
- 	deployList, err = client.ListDeployment(ctx, ct.params.TestNamespace, metav1.ListOptions{LabelSelector: "kind=" + KindTestConnDisruptL7Traffic})
- 	if err != nil {
--		ct.Warnf("failed to list deployments: %s %v", KindTestConnDisruptNSTraffic, err)
-+		ct.Warnf("failed to list deployments: %s %v", KindTestConnDisruptL7Traffic, err)
- 	}
- 	for _, deploy := range deployList.Items {
- 		_ = client.DeleteDeployment(ctx, ct.params.TestNamespace, deploy.Name, metav1.DeleteOptions{})
+ 	assert.Equal(t, uint16(9000), hc.DeviceMTU)
+ 	assert.Equal(t, uint16(4242), hc.HostEPID)
++	assert.True(t, hc.EnableExtendedIPProtocols)
+ 	assert.True(t, hc.EnableNetkit)
+ 	assert.True(t, hc.EnableNodeEncryption)
+ 	assert.Equal(t, uint16(1024), hc.EphemeralMin)
 ```
 
----
-
-### Incident Patch 3: `ec226539` (2026-12-07)
-**Commit Message**: cli: remove duplicated loop in createTestConnDisruptServerDeployAndSvc()
-
-This code is already executed inside a loop over ct.Clients().
-
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
-
-**File**: `cilium-cli/connectivity/check/deployment.go` (modified, +5/-7)
+**File**: `pkg/datapath/config/host.go` (modified, +1/-0)
 ```diff
-@@ -2088,13 +2088,11 @@ func (ct *ConnectivityTest) createTestConnDisruptServerDeployAndSvc(ctx context.
- 		}
+@@ -34,6 +34,7 @@ func CiliumHost(ep endpoint.Config, lnc *Config) any {
  
- 		if enabled, _ := ct.Features.MatchRequirements(features.RequireEnabled(features.CNP)); enabled {
--			for _, client := range ct.Clients() {
--				cnp := cnpFunc(ct.params.TestNamespace)
--				ct.Logf("✨ [%s] Deploying %s CiliumNetworkPolicy...", client.ClusterName(), cnp.Name)
--				_, err = client.ApplyGeneric(ctx, cnp)
--				if err != nil {
--					return fmt.Errorf("unable to create CiliumNetworkPolicy %s: %w", cnp.Name, err)
--				}
-+			cnp := cnpFunc(ct.params.TestNamespace)
-+			ct.Logf("✨ [%s] Deploying %s CiliumNetworkPolicy...", client.ClusterName(), cnp.Name)
-+			_, err = client.ApplyGeneric(ctx, cnp)
-+			if err != nil {
-+				return fmt.Errorf("unable to create CiliumNetworkPolicy %s: %w", cnp.Name, err)
- 			}
- 		}
- 	}
+ 	cfg.HostEPID = uint16(lnc.HostEndpointID)
+ 	cfg.EnableServiceNoBackendResponse = option.Config.ServiceNoBackendResponseEnabled()
++	cfg.EnableExtendedIPProtocols = option.Config.EnableExtendedIPProtocols
+ 	cfg.EnableNetkit = lnc.DatapathIsNetkit
+ 	cfg.EnableNAT46X64 = option.Config.NodePortNat46X64 && lnc.KPRConfig.KubeProxyReplacement
+ 	cfg.EnableNAT46X64Gateway = option.Config.EnableNat46X64Gateway && lnc.KPRConfig.KubeProxyReplacement
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50545** (2026-12-07): cilium-cli: minor fixes (@julianwiedmann)
-- **PR #50541** (2026-12-07): ci: check the source IP of skip-masquerade pods in ci-multi-pool (@ekoops)
-- **PR #50539** (closed): Test/pr/bkrasko/ubuntu 2404 runners v1 18 (@viktor-kurchenko)
-- **PR #50536** (2026-12-07): v1.18: ci: expand use of versioned runner variables (@bogdankrasko)
-- **PR #50535** (2026-12-07): ci: Retry pulls of the pinned builder image (@mhofstetter)
-- **PR #50533** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3 (main) (@cilium-renovate[bot])
+- **PR #50563** (2026-12-08): envoy: Fix error matching in unit test (@jrajahalme)
+- **PR #50561** (closed): bpf: allow to prune disabled overlay VTEP state (@tklauser)
+- **PR #50560** (closed): [draft] gateway api ingestion extensions (@asauber)
+- **PR #50555** (2026-12-08): ci: Run test formatters as Go tools (@mhofstetter)
+- **PR #50552** (closed): ci: Update Go test formatters and track their pins in Renovate (@mhofstetter)
+- **PR #50549** (closed): ci: retry reporting tool installs for privileged runtime tests (@mhofstetter)
 
 ---
 
@@ -1672,49 +1383,32 @@ Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. policy/k8s: add kCNP conformance test suite
+## X. envoy: Fix error matching in unit test
 
 **RULE**:
-When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/envoy/grpcnew_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aba28b85`: policy/k8s: add kCNP conformance test suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eda85dc0`: envoy: Fix error matching in unit test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/envoy/grpcnew_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance kcnp-conformance kcnp-conformance-report
-KCNP_CONFORMANCE_TEST_NAME ?= TestConformance
-KCNP_EXPERIMENTAL ?= false
-# The PodSelector tests select pods by the statefulset.kubernetes.io/pod-name
-# label, which Cilium excludes from security identities by default.
-KCNP_SKIP_TESTS ?= CNPAdminTierPodSelector,CNPBaselineTierPodSelector
-# Allow for identity allocation and policy regeneration after label changes.
-KCNP_POKE_TIMEOUT ?= 20s
-KCNP_TEST_FLAGS ?= $(if $(filter true,$(KCNP_EXPERIMENTAL)),--experimental-features) \
-	$(if $(KCNP_SKIP_TESTS),--skip-tests=$(KCNP_SKIP_TESTS)) \
-	$(if $(KCNP_POKE_TIMEOUT),--poke-timeout=$(KCNP_POKE_TIMEOUT))
-kcnp-conformance: ## Run kCNP conformance tests.
-	@$(ECHO_CHECK) running kCNP conformance tests...
-	KCNP_CONFORMANCE_TESTS=1 \
-	$(GO_TEST) $(GO_TEST_FLAGS) -p 4 -v ./pkg/policy/k8s/conformance \
-		$(KCNP_TEST_FLAGS) \
-		-test.run $(KCNP_CONFORMANCE_TEST_NAME) \
-		-test.timeout=29m \
-		-
+				require.ErrorIs(t, wg.Wait(), xds.ErrNackReceived)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance
+				require.EqualError(t, wg.Wait(), fmt.Sprintf("NACK from %s for %s version %s: %s",
+					localNodeID, ListenerTypeURL, rejected.GetVersionInfo(), tt.detail))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aba28b85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eda85dc0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

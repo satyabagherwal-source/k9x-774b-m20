@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T12:45:02.887Z",
+  "last_updated": "2026-12-08T13:07:07.524Z",
   "total_records": 3632,
   "domains": {
     "A": {
@@ -9375,8 +9375,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "ff8a126194ee79b96db0c05a427cce606154dc1e429980fe3eb85334a4bb0941",
-      "created_at": "2026-12-07T23:33:41.756Z"
+      "content_hash": "b768069e5859a1779415a3234146628f68b8ded0e6376df2b5d812280318a033",
+      "created_at": "2026-12-08T13:07:00.456Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10026,8 +10026,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "0db46379bec399bad3c080b28ea642152f934c71bdc6386c5f3519ae71b64df1",
-      "created_at": "2026-12-07T07:50:45.634Z"
+      "content_hash": "a6a9cdebd15ab4480858e520e3a6a5f84f12953469c5085d471eaaa03e42a386",
+      "created_at": "2026-12-08T13:06:54.678Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -21539,8 +21539,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-research-knowledge-intelligence-liquidai-lfm3-omni-2b-c.md",
       "repository": "LiquidAI/LFM3-Omni-2B",
-      "content_hash": "0af175fbdc2a9d8356f7ba9b2315d9506ee4be0d1a32fef10818b2dac9f47c2e",
-      "created_at": "2026-12-03T22:17:51.026Z"
+      "content_hash": "426824e6ce481f3b9cece35ee2f07e76997cf9cadfb8c9a10f1fec864088762b",
+      "created_at": "2026-12-08T13:06:42.122Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants",
@@ -21608,8 +21608,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-learnings-research-knowledge-intelligence-hf-liquidai-l.md",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
-      "content_hash": "4b1acbaefae74d5162ec124826d3b381d48a40e53e3e714236010dcae3e15a31",
-      "created_at": "2026-12-03T22:18:13.342Z"
+      "content_hash": "3aa71bc0677278189d75b686818831e804b7b08e8b4861d34577dffe699c9ee0",
+      "created_at": "2026-12-08T13:07:06.337Z"
     },
     "DOM-D-7DB1294C": {
       "record_id": "DOM-D-7DB1294C",
@@ -37134,8 +37134,8 @@
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "repository": "joreilly/Confetti",
-      "content_hash": "17e28f024e8a1bc78749f7bf0a55f957cfceae496286210c9cd34cc3066ad090",
-      "created_at": "2026-12-02T23:18:24.640Z"
+      "content_hash": "f31574f60b3347023aef78796ad13fbbff36b11c5c6116c50ce04eb1517c8d1d",
+      "created_at": "2026-12-08T13:06:51.778Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants",
@@ -37152,8 +37152,8 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-learnings-architecture-intelligence-joreilly-confetti-learning.md",
       "repository": "joreilly-confetti-learnings",
-      "content_hash": "48d86c5e5408c5def7b82bdce8b841b74c88b98899210c1564271c141c621f1e",
-      "created_at": "2026-12-02T23:18:32.069Z"
+      "content_hash": "7b9cf7ec6f32f147bbe1929b6aa96b635ae287630711718f6f3dbcaa61aa1700",
+      "created_at": "2026-12-08T13:07:07.524Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants",
@@ -51985,8 +51985,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "repository": "webrtc-rs/webrtc",
-      "content_hash": "57bd904dd25fcf6c16c39cd08661ac53a5f14c6f05184a2fb437ab23a3324292",
-      "created_at": "2026-12-06T22:17:19.568Z"
+      "content_hash": "db7038cbd7272106f2e303b552953663ad5e51a0a62f995059dc7d33036c8e26",
+      "created_at": "2026-12-08T13:06:46.406Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
@@ -51994,8 +51994,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-learnings-technical-construction-intelligence-webrtc-rs-webrtc-.md",
       "repository": "webrtc-rs-webrtc-learnings",
-      "content_hash": "7228526605bc1e648718f18377dff72791ba342536848113bac4149b3ddb86be",
-      "created_at": "2026-12-06T22:17:30.148Z"
+      "content_hash": "7b6c742e14f6c8f4460e77166d262945247dab520ef31653187d9cf6060d9567",
+      "created_at": "2026-12-08T13:07:05.236Z"
     },
     "DOM-D-D07C6E5F": {
       "record_id": "DOM-D-D07C6E5F",
