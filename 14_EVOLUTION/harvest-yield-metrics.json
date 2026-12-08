@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T07:12:29.095Z",
-  "total_cycles_completed": 16142,
-  "total_learnings_persisted": 16142,
-  "total_rules_promoted": 13972,
+  "last_updated": "2026-12-08T07:28:25.339Z",
+  "total_cycles_completed": 16144,
+  "total_learnings_persisted": 16144,
+  "total_rules_promoted": 13973,
   "history": [
-    {
-      "timestamp": "2026-12-07T12:55:36.183Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T13:20:17.651Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T13:29:43.737Z",
       "repository": "msasikanth/twine",
@@ -1403,6 +1389,20 @@
       "repository": "HuggingFaceBio/Carbon-X",
       "learningId": "learn-huggingface-huggingfacebio-carbon-x",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T07:28:16.501Z",
+      "repository": "Nanbeige/Nanbeige4.3-33B",
+      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T07:28:25.339Z",
+      "repository": "ShiftHackZ/SDAI-KMP",
+      "learningId": "learn-github-shifthackz-sdai-kmp",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

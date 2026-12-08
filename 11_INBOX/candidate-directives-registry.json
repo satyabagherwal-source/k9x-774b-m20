@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T07:12:43.396Z",
+  "last_updated": "2026-12-08T07:28:31.630Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112626,14 +112626,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-EE2N",
+      "id": "CD-O1JQ",
       "directive_title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
-      "source_repo": "shifthackz-sdai-kmp-learnings",
+      "source_repo": "shifthackz-stable-diffusion-kmp-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-EE2N-announce-sdai-1-4-0-unfolding-upscaling.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-O1JQ-announce-sdai-1-4-0-unfolding-upscaling.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-06",
+      "date_staged": "2026-12-08",
       "domain_letter": "G"
     },
     {
@@ -121748,11 +121748,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-ZJTB",
+      "id": "CD-O2HA",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZJTB-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-O2HA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -121983,6 +121983,24 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-350EB7-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-FCCF85",
+      "directive_title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "shifthackz-stable-diffusion-kmp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FCCF85-announce-sdai-1-4-0-unfolding-upscaling.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-E5E319",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E5E319-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-08"
     }
   ]

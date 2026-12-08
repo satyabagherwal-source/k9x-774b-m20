@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T07:12:45.135Z",
+  "last_updated": "2026-12-08T07:28:31.913Z",
   "total_records": 3621,
   "domains": {
     "A": {
@@ -13012,8 +13012,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "937ecf77f1086d4002c3285b85b63bd9afe86a9dba9093a0a3c5fc93882e8874",
-      "created_at": "2026-12-08T06:08:27.712Z"
+      "content_hash": "541ba4d5b65ce4f5428d0264da54c7123285f9c830e39b005a41bd11a9fc1394",
+      "created_at": "2026-12-08T07:28:31.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -20182,10 +20182,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-sdai-kmp-architecture-intelligence-shifthackz-sdai-kmp-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-architecture-intelligence-shifthackz-sdai-kmp-co.md",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "content_hash": "55c8d01c04fa121f492644cfdeb17ee04184dda80f9d2a0f79fb71dfcc40e058",
-      "created_at": "2026-12-06T04:29:31.695Z"
+      "content_hash": "e40c443f11a4a89826b87ba2516bcd5a9f692061efd54c9a6df3173489bd0377",
+      "created_at": "2026-12-08T07:28:25.900Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants",
@@ -36706,8 +36706,8 @@
       "title": "Architecture Intelligence: shifthackz-stable-diffusion-kmp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-learnings-architecture-intelligence-shifthackz-s.md",
       "repository": "shifthackz-stable-diffusion-kmp-learnings",
-      "content_hash": "82d140b14b3be5d5b0bdbb8ae1654405f4f98e2e929973d974728c69f9699839",
-      "created_at": "2026-12-05T09:28:39.866Z"
+      "content_hash": "af023dec7f8bc70ff256df9767ce39b91a01f8091661f6ff1e96486b5d02c8e3",
+      "created_at": "2026-12-08T07:28:30.678Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants",
@@ -39300,8 +39300,8 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-research-knowledge-intelligence-nanbeige-nanbeige4-3.md",
       "repository": "Nanbeige/Nanbeige4.3-33B",
-      "content_hash": "99af8434a0db8c2ac834071ed610995233752937d154d28683770667b5232fbe",
-      "created_at": "2026-12-03T20:03:15.489Z"
+      "content_hash": "948b9369d902af2c765bfafdb2fb559e3e0671ab6ca39f9bb9bc21e40783c043",
+      "created_at": "2026-12-08T07:28:16.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar",
@@ -39309,8 +39309,8 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-learnings-research-knowledge-intelligence-hf-nanbeig.md",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
-      "content_hash": "3b111ec52e8ba1f9cb80e41042930bbc7014f64b046eec3020e238a91b71836e",
-      "created_at": "2026-12-03T20:03:29.325Z"
+      "content_hash": "ccfe29403ab9aea3d4e8354c920978c09f57674a98ba85aaf0930282668ca562",
+      "created_at": "2026-12-08T07:28:29.417Z"
     },
     "DOM-H-D7B01097": {
       "record_id": "DOM-H-D7B01097",

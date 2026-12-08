@@ -8593,10 +8593,10 @@
     "repository": "ShiftHackZ/SDAI-KMP",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-    "sourceVersion": "2267ea3c",
+    "sourceVersion": "83f38992",
     "license": "AGPL-3.0",
-    "contentHash": "665b2a6e2ea41c17c1b51088e07875a50434d644827295297a75fa4bba715798",
-    "lastHarvestedAt": "2026-12-05T09:27:12.853Z",
+    "contentHash": "ce989414aed84bfcd368cce1de81963734bb5c33709cbd12ac1bed7e6be3e047",
+    "lastHarvestedAt": "2026-12-08T07:28:25.332Z",
     "learningId": "learn-github-shifthackz-sdai-kmp"
   },
   "android-kotlin-multiplatform-samples": {
@@ -10705,8 +10705,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-33b",
     "license": "Open-Source",
-    "contentHash": "bbf1d5d7aa6c651470d01deaa506deef760537929a92489dea3cea85d9d3ea5c",
-    "lastHarvestedAt": "2026-12-03T20:03:15.118Z",
+    "contentHash": "7d214c35ef32a0972ac2f3136e881a9729c080a18a8d075d1a772716607d61c0",
+    "lastHarvestedAt": "2026-12-08T07:28:16.495Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b"
   },
   "kajisho5-ffmpeg-skill": {

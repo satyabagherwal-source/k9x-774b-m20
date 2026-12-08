@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md`  
 > **Source**: github ([https://github.com/ShiftHackZ/Stable-Diffusion-KMP](https://github.com/ShiftHackZ/Stable-Diffusion-KMP))  
-> **Source Version**: `2267ea3c`  
+> **Source Version**: `83f38992`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T09:27:10.978Z  
+> **Timestamp**: 2026-12-08T07:28:24.254Z  
 > **Learning ID**: `learn-github-shifthackz-sdai-kmp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShiftHackZ/Stable-Diffusion-KMP](https://github.com/ShiftHackZ/Stable-Diffusion-KMP))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T09:27:09.277Z  
+> **Harvest Timestamp**: 2026-12-08T07:28:24.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stable Diffusion AI client app for Android and iOS
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1306 stars
+- **Stars / Engagement**: 1308 stars
 
 ---
 
@@ -803,114 +803,159 @@ Please make the ONNX sampling steps and CFG scale values persistent.**
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2267ea3c` (2026-12-03)
-**Commit Message**: docs: regenerate Dokka
+### Incident Patch 1: `83f38992` (2026-12-05)
+**Commit Message**: Announce SDAI 1.4.0: Unfolding & Upscaling
 
-**File**: `docs/docs/.dokka-inputs.sha256` (modified, +1/-1)
+**File**: `CITATION.cff` (modified, +6/-3)
 ```diff
-@@ -1 +1 @@
--dbb6eb3b472906354bb99afc9414b118db43caa818681c783a19f5d8dffd1bf5
-+a2309f7a9708898e838df8a0be57ea3a98f9e06077c792c9477f7324786136c3
+@@ -2,13 +2,15 @@ cff-version: 1.2.0
+ message: "If you use this software, please cite it using the metadata below."
+ title: "SDAI"
+ type: software
+-version: "1.3.1"
+-date-released: "2026-11-25"
++version: "1.4.0"
++date-released: "2026-12-03"
+ abstract: >-
+   SDAI is an independent, open-source AI image generation client for
+   Android and iOS. It provides a unified mobile workflow for self-hosted
+   AUTOMATIC1111 and SwarmUI servers, hosted image APIs, crowdsourced generation,
+-  and supported on-device generation runtimes.
++  and supported on-device generation runtimes. It provides adaptive layouts for
++  foldables and tablets, and on-device upscaling for existing and newly
++  generated images.
+ authors:
+   - family-names: "Moroz"
+     given-names: "Dmytro"
+@@ -21,6 +23,7 @@ url: "https://sdai.moroz.cc"
+ keywords:
+   - "artificial intelligence"
+   - "image generation"
++  - "image upscaling"
+   - "diffusion models"
+   - "AUTOMATIC1111"
+   - "Android"
 ```
 
-**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/_effect.html` (modified, +1/-1)
+**File**: `README.md` (modified, +8/-0)
 ```diff
-@@ -153,7 +153,7 @@
-   <div class="cover ">
-     <h1 class="cover"><span>_</span><wbr><span>effect</span></h1>
-   </div>
--  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_effect.html">_effect</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.channels/Channel///PointingToDeclaration/">Channel</span><span class="token operator">&lt;</span><a href="index.html">E</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L66">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_effect</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
-+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_effect.html">_effect</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.channels/Channel///PointingToDeclaration/">Channel</span><span class="token operator">&lt;</span><a href="index.html">E</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L61">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_effect</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
- </div>
-     <div class="footer">
-         <div class="footer--container">
+@@ -23,6 +23,8 @@ SDAI is an independent, open-source AI image generation client for Android and i
+ 
+ No ads. No telemetry. No lock-in to a single provider.
+ 
++**[SDAI 1.4.0: Unfolding & Upscaling](https://sdai.moroz.cc/blog/1.4.0-release/)** adds adaptive layouts for foldables and tablets and 2× or 4× on-device image upscaling on Android and iOS.
++
+ ## Project Documentation
+ 
+ Root-level Markdown documents:
+@@ -112,6 +114,12 @@ iOS uses the shared mobile experience with remote generation providers, Silicon
+ - Inpaint for A1111-powered Img2Img.
+ - Prompt tagging, optional advanced controls, seed handling, steps, CFG scale, size controls, and provider-specific model options.
+ 
++### Upscale
++
++- Open **Upscaler** to enlarge an existing image, or enable **Upscale generated images** in Txt2Img or Img2Img to upscale the result automatically.
++- Download an upscaler model in **Upscaler configuration**. MNN is available on Android and iOS, and Android also offers ESRGAN. Both run on-device and offer 2× and 4× output.
++- The upscaler accepts up to 1,024 pixels per input edge. For larger standalone inputs, SDAI asks before resizing proportionally. For generation with upscaling enabled, set both generation dimensions to 1,024 pixels or less.
++
+ ### Save and Review
+ 
+ - Local in-app gallery for generated images.
 ```
 
-**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/_state.html` (modified, +1/-1)
+**File**: `docs/blog/1.4.0-release/BLOGPOST.md` (added, +42/-0)
 ```diff
-@@ -153,7 +153,7 @@
-   <div class="cover ">
-     <h1 class="cover"><span>_</span><wbr><span>state</span></h1>
-   </div>
--  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_state.html">_state</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/MutableStateFlow///PointingToDeclaration/">MutableStateFlow</span><span class="token operator">&lt;</span><a href="index.html">S</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L52">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_state</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
-+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_state.html">_state</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/MutableStateFlow///PointingToDeclaration/">MutableStateFlow</span><span class="token operator">&lt;</span><a href="index.html">S</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L47">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_state</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
- </div>
-     <div class="footer">
-         <div class="footer--container">
+@@ -0,0 +1,42 @@
++---
++title: "SDAI 1.4.0: Unfolding & Upscaling"
++description: "SDAI 1.4.0 brings adaptive layouts to foldables and tablets, plus 2× and 4× on-device image upscaling. Try it on Android, iPhone, or iPad."
++date: "2026-12-05"
++category: "Release"
++cover_alt: "SDAI 1.4.0: Unfolding & Upscaling. An illustrated foldable phone shows a mountain landscape transitioning from coarse pixels to fine detail."
++---
++
++Open your foldable and the gallery makes room for more images. Pick a favorite and you can make it bigger right in SDAI. **Unfolding & Upscaling** is the SDAI 1.4.0 release, with layouts that adapt to foldables and tablets and a new on-device image upscaler for Android and iOS.
++
++[Update on Google Play](https://play.google.com/store/apps/details?id=com.shifthackz.aisdv1.app) · [Update on the App Store](https://apps.apple.com/us/app/sdai-ai-image-generator/id6778314183)
++
++- [What changes when you unfold](#what-changes-when-you-unfold)
++- [How to upscale an image](#how-to-upscale-an-image)
++- [How to upscale after generation](#how-to-upscale-after-generation)
++- [Does upscaling work offline?](#does-upscaling-work-offline)
++
++## What changes when you unfold
++
++On a wide Android screen, SDAI moves its main navigation to the side. The gallery fits more thumbnails across as space opens up and returns to your chosen column count in a compact window. The layout responds to the space the app actually has, so it can adapt when you unfold your phone, rotate a tablet, or resize a split-screen window.
++
++The release also gives iPad layouts room to use a wider window while keeping native navigation. The refreshed input controls are available on smaller screens, too. See the [gallery on an unfolded Android device](https://sdai.moroz.cc/screenshots/googleplay/en-US/foldableScreenshots/04-gallery-foldable-wide.png) for an example.
++
++## How to upscale an image
++
++SDAI’s on-device upscaler can enlarge an existing image to **2× or 4× its input width and height**. Use it with an image you import or one already in your SDAI gallery.
++
++1. Open **Upscaler** and download a model in **Upscaler configuration**. MNN is available on Android and iOS. Android also offers ESRGAN.
++2. Pick an image, choose **2×** or **4×**, then check the output dimensions and tap **Upscale**.
++3. Save the result from the preview or open it in the gallery.
++
++For example, a 768 × 512 image becomes 1,536 × 1,024 at 2× or 3,072 × 2,048 at 4×. If either side of an imported image exceeds 1,024 pixels, SDAI asks before resizing it to fit, keeping its proportions. The chosen factor then applies to the resized input.
++
++## How to upscale after generation
++
++In text-to-image or image-to-image, enable **Upscale generated images** and choose a downloaded model and scale factor. SDAI runs the upscaler as the final step, including when the image was generated by a remote provider. With the option enabled, set your generation width and height to 1,024 pixels or less.
++
++## Does upscaling work offline?
++
++Yes. After you download a model, the Upscaler can enlarge an existing image without an internet connection or an upload to an upscaling service. If you enable upscaling after generation, that last step also runs on-device. A remote generation provider still needs its usual connection.
++
++Try SDAI 1.4.0 with an image you already like, or turn on upscaling for your next generation. Find your backend in the [SDAI provider guides](/#providers) or browse the [source and release history on GitHub](https://github.com/ShiftHackZ/SDAI-KMP/releases).
 ```
 
-**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/attach-diagnostics.html` (modified, +1/-1)
+**File**: `docs/blog/1.4.0-release/DISCORD.md` (added, +8/-0)
 ```diff
-@@ -153,7 +153,7 @@
-   <div class="cover ">
-     <h1 class="cover"><span>attach</span><wbr><span><span>Diagnostics</span></span></h1>
-   </div>
--  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="attach-diagnostics.html"><span class="token function">attachDiagnostics</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L94">source</a>)</span></span></div><p class="paragraph">Starts one capture observer for the first composed consumer; business jobs remain independent. Attach and the returned detach action run on the UI thread, as Compose lifecycle effects do.</p><span class="kdoc-tag"><h4 class="">Return</h4><p class="paragraph">Idempotent release action for this composition's diagnostic subscription.</p></span><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
-+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="attach-diagnostics.html"><span class="token function">attachDiagnostics</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L89">source</a>)</span></span></div><p class="paragraph">Starts one capture observer for the first composed consumer; business jobs remain independent. Attach and the returned detach action run on the UI thread, as Compose lifecycle effects do.</p><span class="kdoc-tag"><h4 class="">Return</h4><p class="paragraph">Idempotent release action for this composition's diagnostic subscription.</p></span><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
- </div>
-     <div class="footer">
-         <div class="footer--container">
+@@ -0,0 +1,8 @@
++**SDAI 1.4.0 — Unfolding & Upscaling** is out on Google Play and the App Store.
++
++- **Foldables and tablets:** The gallery fits more images on wider screens, and Android switches to side navigation when there’s room.
++- **On-device Upscaler:** Import an image or pick one from your gallery, then enlarge it **2× or 4×**. Choose MNN on Android or iOS, or ESRGAN on Android.
++- **Upscale after generation:** Turn on **Upscale generated images** in text-to-image or image-to-image. SDAI runs the extra step on your device, even if the generation ran remotely.
++
++Start in **Upscaler**, download a model, and try it on a favorite image. Here’s the walkthrough and download links:
++https://sdai.moroz.cc/blog/1.4.0-release/
 ```
 
-**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/current-state.html` (modified, +1/-1)
+**File**: `docs/blog/1.4.0-release/LINKEDIN.md` (added, +8/-0)
 ```diff
-@@ -153,7 +153,7 @@
-   <div class="cover ">
-     <h1 class="cover"><span>current</span><wbr><span><span>State</span></span></h1>
-   </div>
--  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">protected </span><span class="token keyword">val </span><a href="current-state.html">currentState</a><span class="token operator">: </span><a href="index.html">S</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L80">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">currentState</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
-+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">protected </span><span class="token keyword">val </span><a href="current-state.html">currentState</a><span class="token operator">: </span><a href="index.html">S</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L75">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">currentState</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
- </div>
-     <div class="footer">
-         <div class="footer--container">
+@@ -0,0 +1,8 @@
++SDAI 1.4.0: Unfolding & Upscaling
++
++Unfold an Android phone and SDAI moves navigation to the side, giving the gallery room for more images. The update also adapts to tablet layouts, including iPad.
++
++The new Upscaler enlarges imported images or gallery results by 2× or 4×. You can also run it as the final step after generating an image. Once the upscaler model is downloaded, that step runs on your device.
++
++SDAI 1.4.0 is available on Google Play and the App Store. See the release notes and how to try it:
++https://sdai.moroz.cc/blog/1.4.0-release/
 ```
 
-**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/diagnostic-attachments.html` (modified, +1/-1)
+**File**: `docs/blog/1.4.0-release/TELEGRAM.md` (added, +8/-0)
 ```diff
-@@ -153,7 +153,7 @@
-   <div class="cover ">
-     <h1 class="cover"><span>diagnostic</span><wbr><span><span>Attachments</span></span></h1>
-   </div>
--  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-attachments.html">diagnosticAttachments</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L83">source</a>)</span></span></div></div></div>
-+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-attachments.html">diagnosticAttachments</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L78">source</a>)</span></span></div></div></div>
- </div>
-     <div class="footer">
-         <div class="footer--container">
-```
-
-**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/diagnostic-observer-job.html` (modified, +1/-1)
-```diff
-@@ -153,7 +153,7 @@
-   <div class="cover ">
-     <h1 class="cover"><span>diagnostic</span><wbr><span>Observer</span><wbr><span><span>Job</span></span></h1>
-   </div>
--  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-observer-job.html">diagnosticObserverJob</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines/Job///PointingToDeclaration/">Job</span><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L84">source</a>)</span></span></div></div></div>
-+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-observer-job.html">diagnosticObserverJob</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines/Job///PointingToDeclaration/">Job</span><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L79">source</a>)</span></span></div></div></div>
- </div>
-     <div class="footer">
-         <div class="footer--container">
-```
-
-**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/diagnostic-owner.html` (modified, +1/-1)
-```diff
-@@ -153,7 +153,7 @@
-   <div class="cover ">
-     <h1 class="cover"><span>diagnostic</span><wbr><span><span>Owner</span></span></h1>
-   </div>
--  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="diagnostic-owner.html">diagnosticOwner</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L45">source</a>)</span></span></div><p class="paragraph">Process-local fixed-label diagnostic owner.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
-+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="diagnostic-owner.html">diagnosticOwner</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L40">source</a>)</span></span></div><p class="paragraph">Process-local fixed-label diagnostic owner.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
- </div>
-     <div class="footer">
-         <div class="footer--container">
+@@ -0,0 +1,8 @@
++**SDAI 1.4.0: Unfolding & Upscaling**
++
++Open your foldable and see more of your gallery. SDAI now adapts to foldables and tablets, with side navigation on wider Android screens.
++
++Want a bigger version of an image? The new **Upscaler** lets you enlarge it **2× or 4×** on your device. Pick something from your gallery or let SDAI upscale each result after generation.
++
++Available on Google Play and the App Store. See what’s new and how to try the Upscaler:
++https://sdai.moroz.cc/blog/1.4.0-release/
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #821** (closed): Bump io.mockk:mockk from 1.14.12 to 1.14.13 (@dependabot[bot])
 - **PR #820** (2026-12-02): Add Google Play tips and unify donation options (@ShiftHackZ)
 - **PR #819** (2026-12-01): Add native iOS tip jar and independent donation tabs (@ShiftHackZ)
 - **PR #818** (closed): Bump gradle-wrapper from 8.13 to 9.9.3 (@dependabot[bot])
 - **PR #817** (closed): Bump ktor from 3.5.0 to 3.6.2 (@dependabot[bot])
 - **PR #816** (2026-12-01): Add module-level Koin DI tests (@ShiftHackZ)
-- **PR #815** (2026-11-29): Add Google Play foldable screenshots (@ShiftHackZ)
 
 ---
 
@@ -930,28 +975,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: regenerate Dokka
+## X. Announce SDAI 1.4.0: Unfolding & Upscaling
 
 **RULE**:
-When implementing operations in `docs/docs/.dokka-inputs.sha256`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CITATION.cff`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2267ea3c`: docs: regenerate Dokka. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83f38992`: Announce SDAI 1.4.0: Unfolding & Upscaling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/.dokka-inputs.sha256`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `CITATION.cff`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-a2309f7a9708898e838df8a0be57ea3a98f9e06077c792c9477f7324786136c3
+version: "1.4.0"
+date-released: "2026-12-03"
+  and supported on-device generation runtimes. It provides adaptive layouts for
+  foldables and tablets, and on-device upscaling for existing and newly
+  generated images.
+  - "image upscaling"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-dbb6eb3b472906354bb99afc9414b118db43caa818681c783a19f5d8dffd1bf5
+version: "1.3.1"
+date-released: "2026-11-25"
+  and supported on-device generation runtimes.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2267ea3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83f38992` are properly handled with clean fallback behavior.

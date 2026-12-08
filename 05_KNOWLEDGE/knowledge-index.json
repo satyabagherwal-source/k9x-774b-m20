@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T07:12:45.135Z",
+  "last_updated": "2026-12-08T07:28:32.171Z",
   "total_verified_learnings": 9260,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -221123,9 +221123,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "937ecf77f1086d4002c3285b85b63bd9afe86a9dba9093a0a3c5fc93882e8874",
+      "content_hash": "541ba4d5b65ce4f5428d0264da54c7123285f9c830e39b005a41bd11a9fc1394",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T06:08:27.712Z"
+      "persisted_at": "2026-12-08T07:28:31.913Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221135,9 +221135,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf5968b73576f5d643609886908066457503c0aa03e4ebc2f007b611858eb5d1",
+      "content_hash": "252d8609924dca0c84ea3054d2624c604f8d4e5383235ca8b7cd29f51948fee1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:08:27.962Z"
+      "persisted_at": "2026-12-08T07:28:32.171Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -248527,13 +248527,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "ShiftHackZ/SDAI-KMP",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "slug": "shifthackz-sdai-kmp",
+      "slug": "shifthackz-stable-diffusion-kmp",
       "platform": "github",
-      "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
+      "source_url": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
       "source_version": "83f38992",
-      "content_hash": "9821f0f120619078d2dd99db16fa72431e9d7098bd43771cd6831497968fc0bc",
-      "dossier_path": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+      "content_hash": "ce989414aed84bfcd368cce1de81963734bb5c33709cbd12ac1bed7e6be3e047",
+      "dossier_path": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
       "promoted_rules": [
         {
           "number": 8552,
@@ -248578,7 +248578,7 @@
         {
           "number": 12530,
           "title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248586,7 +248586,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:29:30.436Z",
+      "verified_at": "2026-12-08T07:28:25.003Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248625,25 +248625,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-sdai-kmp-architecture-intelligence-shifthackz-sdai-kmp-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-architecture-intelligence-shifthackz-sdai-kmp-co.md",
       "title": "Architecture Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
       "repository": "ShiftHackZ/SDAI-KMP",
       "source_version": "83f38992",
-      "content_hash": "55c8d01c04fa121f492644cfdeb17ee04184dda80f9d2a0f79fb71dfcc40e058",
+      "content_hash": "e40c443f11a4a89826b87ba2516bcd5a9f692061efd54c9a6df3173489bd0377",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T04:29:31.695Z"
+      "persisted_at": "2026-12-08T07:28:25.900Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-sdai-kmp": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-sdai-kmp",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/shifthackz-sdai-kmp-verification-protocol-empirical-defect-shield-for-shifthackz.md",
+      "relative_path": "08_VERIFICATION/shifthackz-stable-diffusion-kmp-verification-protocol-empirical-defect-shield-fo.md",
       "title": "Verification Protocol: Empirical Defect Shield for ShiftHackZ/SDAI-KMP",
       "repository": "ShiftHackZ/SDAI-KMP",
       "source_version": "83f38992",
-      "content_hash": "5b65e80454f0f9cd9aec2a6b83821419cc09210ac8fb1389f94192a85cc8b45a",
+      "content_hash": "f50677f281f948ab3c1552bd66122e4a7891449e51775e40370206def1e381fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:29:32.058Z"
+      "persisted_at": "2026-12-08T07:28:26.145Z"
     },
     "learn-github-nolabs-ai-nono": {
       "learning_id": "learn-github-nolabs-ai-nono",
@@ -265218,9 +265218,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shifthackz-stable-diffusion-kmp-learnings",
       "repository": "shifthackz-stable-diffusion-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "47810abdbc4ed7b1bc3e3c60b240a3c639242f9c0aad210658da0841e0bb3b27",
+      "content_hash": "f729bbca5eed3cd24d29dc0e5076f4e64d5e27ef10556a823e637b0016415f88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:28:40.237Z"
+      "persisted_at": "2026-12-08T07:28:30.935Z"
     },
     "domain_intelligence-architecture-intelligence-saltstack-salt-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-saltstack-salt-learnings-core-invariants",
@@ -291863,7 +291863,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "bbf1d5d7aa6c651470d01deaa506deef760537929a92489dea3cea85d9d3ea5c",
+      "content_hash": "7d214c35ef32a0972ac2f3136e881a9729c080a18a8d075d1a772716607d61c0",
       "dossier_path": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "promoted_rules": [
@@ -291888,7 +291888,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:03:14.724Z",
+      "verified_at": "2026-12-08T07:28:16.143Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316495,9 +316495,9 @@
       "title": "Architecture Intelligence: shifthackz-stable-diffusion-kmp-learnings Core Invariants",
       "repository": "shifthackz-stable-diffusion-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "82d140b14b3be5d5b0bdbb8ae1654405f4f98e2e929973d974728c69f9699839",
+      "content_hash": "af023dec7f8bc70ff256df9767ce39b91a01f8091661f6ff1e96486b5d02c8e3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T09:28:39.866Z"
+      "persisted_at": "2026-12-08T07:28:30.678Z"
     },
     "rule-9526": {
       "learning_id": "rule-9526",
@@ -329177,9 +329177,9 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "repository": "Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "99af8434a0db8c2ac834071ed610995233752937d154d28683770667b5232fbe",
+      "content_hash": "948b9369d902af2c765bfafdb2fb559e3e0671ab6ca39f9bb9bc21e40783c043",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:03:15.489Z"
+      "persisted_at": "2026-12-08T07:28:16.803Z"
     },
     "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks": {
       "item_id": "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks",
@@ -329201,9 +329201,9 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b111ec52e8ba1f9cb80e41042930bbc7014f64b046eec3020e238a91b71836e",
+      "content_hash": "ccfe29403ab9aea3d4e8354c920978c09f57674a98ba85aaf0930282668ca562",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:03:29.325Z"
+      "persisted_at": "2026-12-08T07:28:29.417Z"
     },
     "rule-9808": {
       "learning_id": "rule-9808",
@@ -435254,26 +435254,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12530,
       "title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
-      "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
+      "source_url": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
       "source_version": "83f38992",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-06T04:29:30.436Z"
+      "verified_at": "2026-12-08T07:28:25.003Z"
     },
     "candidate_directive-announce-sdai-1-4-0-unfolding-upscaling": {
       "item_id": "candidate_directive-announce-sdai-1-4-0-unfolding-upscaling",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EE2N-announce-sdai-1-4-0-unfolding-upscaling.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-O1JQ-announce-sdai-1-4-0-unfolding-upscaling.md",
       "title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
-      "repository": "shifthackz-sdai-kmp-learnings",
+      "repository": "shifthackz-stable-diffusion-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa993d21d85418cbcb93cc08a94a4f6f465a0aab37a23fbe0ac3ad299678f8e5",
+      "content_hash": "26765e7af464cc61a54349a62a29f0b8822617e85cefa563682ca94d79f47939",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T04:29:41.951Z"
+      "persisted_at": "2026-12-08T07:28:30.422Z"
     },
     "rule-12531": {
       "learning_id": "rule-12531",
@@ -449850,13 +449850,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZJTB-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-O2HA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c486e09fd88774be6e84112f8968aadde79168cd00c2510cf2e0c194df9a360",
+      "content_hash": "c89c0509aadc98946dc6bdd8a711a25d5518a016c6b10b2e1efc9b699d152a50",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:41:28.079Z"
+      "persisted_at": "2026-12-08T07:28:31.630Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T07:12:29.098Z",
+  "last_updated": "2026-12-08T07:28:25.343Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -16086,14 +16086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-      "content_hash": "bbf1d5d7aa6c651470d01deaa506deef760537929a92489dea3cea85d9d3ea5c",
-      "verified_at": "2026-12-03T20:03:15.129Z",
+      "content_hash": "7d214c35ef32a0972ac2f3136e881a9729c080a18a8d075d1a772716607d61c0",
+      "verified_at": "2026-12-08T07:28:16.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:03:15.129Z"
+      "last_updated": "2026-12-08T07:28:16.504Z"
     },
     "kajisho5/ffmpeg-skill": {
       "repository": "kajisho5/ffmpeg-skill",
@@ -18306,14 +18306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shifthackz-sdai-kmp",
-      "content_hash": "9821f0f120619078d2dd99db16fa72431e9d7098bd43771cd6831497968fc0bc",
-      "verified_at": "2026-12-06T04:29:30.871Z",
+      "content_hash": "ce989414aed84bfcd368cce1de81963734bb5c33709cbd12ac1bed7e6be3e047",
+      "verified_at": "2026-12-08T07:28:25.342Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:29:30.871Z"
+      "last_updated": "2026-12-08T07:28:25.342Z"
     },
     "qybaihe/bla": {
       "repository": "qybaihe/bla",

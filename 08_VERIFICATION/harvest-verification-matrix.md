@@ -17082,3 +17082,5 @@
 | `CYCLE-20261208-Q06H` | `2026-12-08T07:02:02.345Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`d4668000...`) |
 | `CYCLE-20261208-QB2M` | `2026-12-08T07:02:16.462Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12904` | Yes (`6974e854...`) |
 | `CYCLE-20261208-3FRV` | `2026-12-08T07:12:29.083Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`8cfe0306...`) |
+| `CYCLE-20261208-NQSQ` | `2026-12-08T07:28:16.490Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | Yes (`7d214c35...`) |
+| `CYCLE-20261208-NXM6` | `2026-12-08T07:28:25.326Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12530` | Yes (`ce989414...`) |
