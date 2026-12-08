@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "94929cc1",
+    "sourceVersion": "0ac3634d",
     "license": "Apache-2.0",
-    "contentHash": "188613534d17a683c86041d001db35e125aa9edb5bb9d86868724e9120ddaa28",
-    "lastHarvestedAt": "2026-12-05T05:15:06.017Z",
+    "contentHash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
+    "lastHarvestedAt": "2026-12-08T13:56:38.001Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -11505,8 +11505,8 @@
     "sourceUrl": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
     "sourceVersion": "hf-diffuspace-clover-35b-a3b-preview",
     "license": "Open-Source",
-    "contentHash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
-    "lastHarvestedAt": "2026-12-03T22:58:02.576Z",
+    "contentHash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
+    "lastHarvestedAt": "2026-12-08T13:56:23.158Z",
     "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview"
   },
   "cherryhq-cherry-studio": {

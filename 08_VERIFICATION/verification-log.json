@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-DZVH",
-    "timestamp": "2026-12-06T04:29:23.549Z",
-    "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-    "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-    "contentHash": "0be115aadde16613d1e2948facc9a5dcecf0d50845575af9a3531d6c1e0c2831",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-E192",
-    "timestamp": "2026-12-06T04:29:25.334Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "7f58e0d4cefd957beb7fa071844c9921cd3b26ca9cc28b90f66fc7d0b01c0933",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-E5ID",
     "timestamp": "2026-12-06T04:29:30.853Z",
     "repository": "ShiftHackZ/SDAI-KMP",
@@ -7490,6 +7460,36 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "b2bcbfdc3105d69ef9eee6c9d693857b60f77fb1b2e7854d8958d855b55a21c6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-IUWG",
+    "timestamp": "2026-12-08T13:56:23.152Z",
+    "repository": "Diffuspace/Clover-35B-A3B-Preview",
+    "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
+    "contentHash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-J6CR",
+    "timestamp": "2026-12-08T13:56:37.995Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

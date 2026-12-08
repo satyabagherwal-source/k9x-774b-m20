@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T13:45:49.029Z",
-    "lastVerified": "2026-12-08T13:45:49.029Z",
+    "lastChecked": "2026-12-08T13:56:41.657Z",
+    "lastVerified": "2026-12-08T13:56:41.657Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T13:06:53.285Z",
-    "lastVerified": "2026-12-08T13:06:53.285Z",
+    "lastChecked": "2026-12-08T13:56:34.497Z",
+    "lastVerified": "2026-12-08T13:56:34.497Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1876,22 +1876,21 @@
     "revisionIdentifier": "7e6aad1e"
   },
   "langchain4j-langchain4j": {
-    "name": "langchain4j",
+    "name": "langchain4j/langchain4j",
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-07T06:51:36.317Z",
-    "lastVerified": "2026-12-07T06:51:36.318Z",
+    "lastChecked": "2026-12-08T13:56:36.434Z",
+    "lastVerified": "2026-12-08T13:56:36.434Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "188613534d17a683c86041d001db35e125aa9edb5bb9d86868724e9120ddaa28",
+    "contentHash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "94929cc1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -2272,12 +2271,12 @@
     "lastVerified": "2026-12-08T00:32:43.178Z"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-08T05:33:28.267Z",
-    "lastVerified": "2026-12-08T05:33:28.267Z",
+    "lastChecked": "2026-12-08T13:56:29.610Z",
+    "lastVerified": "2026-12-08T13:56:29.610Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2286,7 +2285,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ea511942"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -5493,9 +5493,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-06T23:13:22.650Z",
+    "lastChecked": "2026-12-08T13:56:19.521Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-06T23:13:22.650Z"
+    "lastVerified": "2026-12-08T13:56:19.521Z"
   },
   "hf-fermionresearch-phonon-2": {
     "name": "FermionResearch/Phonon-2",
@@ -5864,9 +5864,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-07T09:28:19.521Z",
+    "lastChecked": "2026-12-08T13:56:26.969Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-07T09:28:19.521Z"
+    "lastVerified": "2026-12-08T13:56:26.969Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -10607,9 +10607,9 @@
   "aakira-napier": {
     "name": "Napier",
     "officialUrl": "https://github.com/AAkira/Napier",
-    "lastChecked": "2026-12-05T13:02:05.577Z",
+    "lastChecked": "2026-12-08T13:56:24.745Z",
     "revisionIdentifier": "50835e2e",
-    "lastVerified": "2026-12-05T13:02:05.577Z"
+    "lastVerified": "2026-12-08T13:56:24.745Z"
   },
   "agamm-pseo-next": {
     "name": "pseo-next",
@@ -13596,12 +13596,12 @@
     "officialUrl": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T22:58:01.739Z",
-    "lastVerified": "2026-12-03T22:58:01.739Z",
+    "lastChecked": "2026-12-08T13:56:22.283Z",
+    "lastVerified": "2026-12-08T13:56:22.283Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-    "contentHash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
+    "contentHash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

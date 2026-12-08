@@ -17179,3 +17179,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-08T13:45:30.512Z |
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `2fd19ddf` | Multi-dimensional audit evidence | 2026-12-08T13:45:33.114Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `af852205` | Multi-dimensional audit evidence | 2026-12-08T13:45:45.476Z |
+| `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-12-08T13:56:23.158Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `0ac3634d` | Multi-dimensional audit evidence | 2026-12-08T13:56:38.001Z |

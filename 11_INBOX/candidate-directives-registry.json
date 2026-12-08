@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T13:45:52.727Z",
+  "last_updated": "2026-12-08T13:56:44.880Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121748,11 +121748,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-O2HA",
+      "id": "CD-JBO0",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-O2HA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JBO0-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -122675,6 +122675,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-JAIT",
+      "directive_title": "BlockHound Unsafe#park flakes caused by short JDK-internal locks",
+      "source_repo": "langchain4j-langchain4j-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JAIT-blockhound-unsafe-park-flakes-caused-by-short-jdk-internal-locks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EE0A31",
+      "directive_title": "BlockHound Unsafe#park flakes caused by short JDK-internal locks",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "langchain4j-langchain4j",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EE0A31-blockhound-unsafe-park-flakes-caused-by-.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-8ABD56",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8ABD56-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-08"
     }
   ]
 }

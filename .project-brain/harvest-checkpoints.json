@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T13:45:45.485Z",
+  "last_updated": "2026-12-08T13:56:38.011Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "188613534d17a683c86041d001db35e125aa9edb5bb9d86868724e9120ddaa28",
-      "verified_at": "2026-12-05T05:15:06.025Z",
+      "content_hash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
+      "verified_at": "2026-12-08T13:56:38.010Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:15:06.025Z"
+      "last_updated": "2026-12-08T13:56:38.011Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -17301,14 +17301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
-      "verified_at": "2026-12-03T22:58:02.585Z",
+      "content_hash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
+      "verified_at": "2026-12-08T13:56:23.167Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:58:02.585Z"
+      "last_updated": "2026-12-08T13:56:23.167Z"
     },
     "CherryHQ/cherry-studio": {
       "repository": "CherryHQ/cherry-studio",

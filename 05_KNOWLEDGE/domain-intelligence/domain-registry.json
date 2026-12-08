@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T13:45:52.987Z",
+  "last_updated": "2026-12-08T13:56:45.175Z",
   "total_records": 3633,
   "domains": {
     "A": {
@@ -12094,8 +12094,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "1380761c090b2037be97927fae9b70c8ab10b722795e16520d666810e90c91e5",
-      "created_at": "2026-12-05T05:15:06.547Z"
+      "content_hash": "c59c23ef9c3409e2d06ca2bae925596598cf5143eeba56e30b82ed123bb36b75",
+      "created_at": "2026-12-08T13:56:38.609Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -16424,8 +16424,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "df0ebda8d2483b723d919580d121c897e6fb0e53915836c3ae14924a5c2706e2",
-      "created_at": "2026-12-08T06:41:28.345Z"
+      "content_hash": "9cc588396f93d72009d7d9bdc3dd8197e4aafe721fa76fb315b9459c061f4825",
+      "created_at": "2026-12-08T13:56:45.175Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -23422,8 +23422,8 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-research-knowledge-intelligence-diffuspace-.md",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "content_hash": "7fb8b3842ed776391e5f2a2687ee0d9b5132a869d7e95587863033a0821329cf",
-      "created_at": "2026-12-03T22:58:02.847Z"
+      "content_hash": "c0584a369ae5b129e899458053e0d5e08232f206b445a2bb5e5e707b92fd3d59",
+      "created_at": "2026-12-08T13:56:23.466Z"
     },
     "DOM-D-CBBB279C": {
       "record_id": "DOM-D-CBBB279C",
@@ -23473,8 +23473,8 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
-      "content_hash": "cbfd4107f63e2cc6357f42e03307d98a83d14375413844987d7a1b03c35ca8d5",
-      "created_at": "2026-12-03T22:58:23.294Z"
+      "content_hash": "4f19d6842a683c62004a981951f37d18d1238c9b83ecc06689528233f0005820",
+      "created_at": "2026-12-08T13:56:42.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants",
@@ -30175,8 +30175,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "57fadcd8950299207e8d50c31094d622152ddc2e89276df3ce5c7db46d86db75",
-      "created_at": "2026-12-05T05:15:11.535Z"
+      "content_hash": "3afccd8d1db95957659de391ed8c4ac35d51b70b98d14255eb1b29fcf0c1a28d",
+      "created_at": "2026-12-08T13:56:43.692Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",

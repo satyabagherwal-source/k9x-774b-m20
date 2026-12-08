@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T13:45:53.239Z",
+  "last_updated": "2026-12-08T13:56:45.443Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32443,
+  "total_items": 32445,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217491,8 +217491,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "94929cc1",
-      "content_hash": "188613534d17a683c86041d001db35e125aa9edb5bb9d86868724e9120ddaa28",
+      "source_version": "0ac3634d",
+      "content_hash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -217580,6 +217580,11 @@
           "number": 12361,
           "title": "Build(deps): bump dompurify from 3.4.16 to 3.5.1 in /docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12935,
+          "title": "BlockHound Unsafe#park flakes caused by short JDK-internal locks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217587,7 +217592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T05:15:05.722Z",
+      "verified_at": "2026-12-08T13:56:37.656Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217629,10 +217634,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "94929cc1",
-      "content_hash": "1380761c090b2037be97927fae9b70c8ab10b722795e16520d666810e90c91e5",
+      "source_version": "0ac3634d",
+      "content_hash": "c59c23ef9c3409e2d06ca2bae925596598cf5143eeba56e30b82ed123bb36b75",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:15:06.547Z"
+      "persisted_at": "2026-12-08T13:56:38.609Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -217641,10 +217646,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "94929cc1",
-      "content_hash": "a26a9e8df1f7bd647d812ebafa27c0998e210fd14f9158b3d66e5ded0bc2a117",
+      "source_version": "0ac3634d",
+      "content_hash": "373f6cc0066d01328008f1cc289267a759e88c48f67cad42a3c2e19fd15bf632",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T05:15:06.773Z"
+      "persisted_at": "2026-12-08T13:56:38.875Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -233518,9 +233523,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "df0ebda8d2483b723d919580d121c897e6fb0e53915836c3ae14924a5c2706e2",
+      "content_hash": "9cc588396f93d72009d7d9bdc3dd8197e4aafe721fa76fb315b9459c061f4825",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T06:41:28.345Z"
+      "persisted_at": "2026-12-08T13:56:45.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233530,9 +233535,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d911b711e66250799502f41a9373eabaaea45b98b1db525c89a4e9970af29e0",
+      "content_hash": "0c0d52bcbcb6efa809caa97db56833099207249570053da0986363338e04ba33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:41:28.576Z"
+      "persisted_at": "2026-12-08T13:56:45.443Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -260214,7 +260219,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
+      "content_hash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
       "dossier_path": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "promoted_rules": [
@@ -260239,7 +260244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T22:58:02.266Z",
+      "verified_at": "2026-12-08T13:56:22.797Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260256,9 +260261,9 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "7fb8b3842ed776391e5f2a2687ee0d9b5132a869d7e95587863033a0821329cf",
+      "content_hash": "c0584a369ae5b129e899458053e0d5e08232f206b445a2bb5e5e707b92fd3d59",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:58:02.847Z"
+      "persisted_at": "2026-12-08T13:56:23.466Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c",
@@ -260268,9 +260273,9 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbfd4107f63e2cc6357f42e03307d98a83d14375413844987d7a1b03c35ca8d5",
+      "content_hash": "4f19d6842a683c62004a981951f37d18d1238c9b83ecc06689528233f0005820",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:58:23.294Z"
+      "persisted_at": "2026-12-08T13:56:42.212Z"
     },
     "learn-huggingface-pyannote-speaker-diarization-3-1": {
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
@@ -292465,9 +292470,9 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "57fadcd8950299207e8d50c31094d622152ddc2e89276df3ce5c7db46d86db75",
+      "content_hash": "3afccd8d1db95957659de391ed8c4ac35d51b70b98d14255eb1b29fcf0c1a28d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:15:11.535Z"
+      "persisted_at": "2026-12-08T13:56:43.692Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni",
@@ -292477,9 +292482,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j-langchain4j-learnings",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "55484af9cce7197681728bd612b177df2b643198c0612e942fa565078a1c413d",
+      "content_hash": "680cd669f3b215ace34032eac37af1f31da4bbddff558510e6c505ad152105c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T05:15:11.770Z"
+      "persisted_at": "2026-12-08T13:56:43.957Z"
     },
     "learn-huggingface-fastvideo-fasth3-omni-comfy": {
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
@@ -450015,13 +450020,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-O2HA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JBO0-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c89c0509aadc98946dc6bdd8a711a25d5518a016c6b10b2e1efc9b699d152a50",
+      "content_hash": "a0d36102a22059f3dae0f87537dccee3fbaa784d367c6bacb2ee8bf20aa9c5c2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:28:31.630Z"
+      "persisted_at": "2026-12-08T13:56:44.880Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -451393,6 +451398,32 @@
       "content_hash": "5fac5a06664002684af7afb7f95a0e67a3e1125e445c84010c35208050da2eda",
       "domain_letter": "I",
       "persisted_at": "2026-12-08T13:45:52.727Z"
+    },
+    "rule-12935": {
+      "learning_id": "rule-12935",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12935,
+      "title": "BlockHound Unsafe#park flakes caused by short JDK-internal locks",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "0ac3634d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T13:56:37.656Z"
+    },
+    "candidate_directive-blockhound-unsafe-park-flakes-caused-by-short-jdk-internal-locks": {
+      "item_id": "candidate_directive-blockhound-unsafe-park-flakes-caused-by-short-jdk-internal-locks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JAIT-blockhound-unsafe-park-flakes-caused-by-short-jdk-internal-locks.md",
+      "title": "BlockHound Unsafe#park flakes caused by short JDK-internal locks",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42713e734c82068ac8830b305dad55e8c8765d5ddf6a9273865e2dd36d4bab56",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T13:56:43.397Z"
     }
   },
   "ai-builder-brain": {

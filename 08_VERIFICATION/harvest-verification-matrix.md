@@ -17146,3 +17146,5 @@
 | `CYCLE-20261208-4VBE` | `2026-12-08T13:45:30.506Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`0f143a06...`) |
 | `CYCLE-20261208-4XBP` | `2026-12-08T13:45:33.109Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | Yes (`eb36fc98...`) |
 | `CYCLE-20261208-56V3` | `2026-12-08T13:45:45.471Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12934` | Yes (`b2bcbfdc...`) |
+| `CYCLE-20261208-IUWG` | `2026-12-08T13:56:23.152Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`66b152c4...`) |
+| `CYCLE-20261208-J6CR` | `2026-12-08T13:56:37.995Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12935` | Yes (`80f7f734...`) |
