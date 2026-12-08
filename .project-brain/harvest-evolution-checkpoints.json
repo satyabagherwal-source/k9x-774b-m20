@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T03:57:10.734Z",
+  "last_updated": "2026-12-08T04:08:05.729Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T03:34:06.319Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-08T03:23:38.603Z",
+      "processed_at": "2026-12-08T04:08:03.709Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1493,7 +1493,7 @@
       "staged_for_review": 0
     },
     "hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md": {
-      "processed_at": "2026-12-03T16:49:06.780Z",
+      "processed_at": "2026-12-08T04:08:01.345Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1903,7 +1903,7 @@
       "staged_for_review": 1
     },
     "dragonflydb-dragonfly-learnings.md": {
-      "processed_at": "2026-12-05T21:30:14.246Z",
+      "processed_at": "2026-12-08T04:08:02.078Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4583,7 +4583,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8796,
+  "total_dossiers_evaluated": 8799,
   "total_canonical_promoted": 813,
-  "total_staged_for_review": 6634
+  "total_staged_for_review": 6636
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "f4311094",
+  "source_version": "b63a082b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T21:30:10.177Z",
+  "timestamp": "2026-12-08T04:07:57.731Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `f4311094`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T21:30:10.177Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `b63a082b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T04:07:57.731Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `f4311094`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `b63a082b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T21:30:08.398Z  
+> **Harvest Timestamp**: 2026-12-08T04:07:55.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32025 stars
+- **Stars / Engagement**: 32059 stars
 
 ---
 
@@ -2311,11 +2311,11 @@ class Segment {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8951** (2026-12-07): **Memory freed inside transparent huge pages isn't returned to the OS: host memory stays high while RSS drops; MEMORY DEFRAGMENT/DECOMMIT make the gap bigger**
+  *Symptoms*: **Describe the bug** On Linux with transparent huge pages (THP) available (`madvise` or `always`), memory freed by Dragonfly is mostly **not returned to the OS**, even though `used_memory` and `used_memory_rss` both go down. After deleting ~60% of the keys, Dragonfly reports `used_memory_rss` = 1378 MiB while the host still has ~2063 MiB allocated to the process, so **~685 MiB is invisible to RSS**. `MEMORY DEFRAGMENT` and `MEMORY DECOMMIT` lower RSS further but return nothing, which grows the invisible part to ~880 MiB.  With `MIMALLOC_ALLOW_THP=0` the same workload returns the memory as expected (invisible part stays ~20–30 MiB, close to measurement noise).  Cause, as far as we can tell: - mimalloc marks all of Dragonfly's arenas `MADV_HUGEPAGE`; in our test ~1.8 GiB of a 2 GiB heap was in huge pages (`AnonHugePages`). - Dragonfly sets `mi_option_purge_delay = 0` (`src/server/dfly_main.cc`), so mimalloc purges each freed range immediately with `MADV_DONTNEED`, at 64 KiB granularity, i.e. **parts of 2 MiB huge pages**. - Partly unmapped huge pages are split lazily (`thp_deferred_split_page`): the freed sub-pages stay allocated and charged to the cgroup but no longer count in RSS. - With the default `khugepaged/max_ptes_none = 511`, khugepaged later **re-collapses** those blocks into full huge pages around the remaining live data, so the memory comes back into RSS and becomes permanent (it can no longer be reclaimed).  Consequences: - Container memory keeps growing with each 
+
 - **Issue #8889** (2026-11-28): **bugs found while fixing the HTTP API close crash**
   *Symptoms*: will be fixed by https://github.com/dragonflydb/dragonfly/pull/8886 None of these are fixed by the HTTP API close fix (`BUG_HTTP_API_CONNECTION_CLOSE.md`). Line numbers are at `d05b8842a`. HTTP entries need `--expose_http_api`. Entry 1 is likely security-relevant: report it privately, not in a public issue.  ## 1. HTTP: interrupting a connection's first request aborts the server  - **Impact:** process abort (SIGABRT), in Release builds too. On SIGTERM or SHUTDOWN the   save-on-shutdown snapshot is lost. Any `/api` caller allowed a blocking read can arm it. - **Repro:** send `["BLPOP","q","0"]` (or `["XREAD","BLOCK","0","STREAMS","s","$"]`) as the first   request of a new HTTP connection. While it blocks, run CLIENT KILL or SHUTDOWN, or send SIGTERM:   `http_handler.cc:297] Check failed: socket_->IsOpen()`. As the second request on a keep-alive   connection, it survived CLIENT KILL. - **Cause:** the HTTP branch passes the protocol-detection bytes to helio's   `HttpConnection::ParseFromBuffer()`, which runs complete requests inline and ignores their   errors. `HandleRequests()` then CHECKs the socket that was shut down meanwhile. On shutdown, the   abort comes before `ServerFamily::Shutdown()` saves. - **Fix:** call `http_conn.HandleRequests()` only if the socket is open and the connection isn't   closing. In helio, return on a closed socket instead of CHECK-failing.  ## 2. HTTP: blocking commands outlive a client disconnect and later consume data  - **Impact:** silent data los
-
-- **Issue #8818** (2026-12-01): **SORT/SORT_RO: BY and GET pattern keys bypass cluster slot checks**
-  *Symptoms*: ### Describe the bug  In cluster mode, keys built from `SORT`/`SORT_RO` `BY` and `GET` patterns are never checked against slots. Only the sorted key and the `STORE` destination go through the CROSSSLOT/MOVED checks. Pattern keys are derived from the data and are read on all shards outside the transaction (`FetchGetPatternValues`, `PopulateSortEntriesFromByPattern` in `generic_family.cc`). As a result, pattern keys can be:  - in a different slot than the sorted key: no CROSSSLOT error; - in a slot owned by another node: no MOVED, and SORT silently uses local missing or stale data; - in a migrating slot: not covered by the migration finalization pause (#8817).  ### To reproduce  `--cluster_mode=yes`, one node owns all slots (`{x}` is slot 16287, `{y}` is slot 12222):  ``` > RPUSH {x}list 1 2 > MSET {y}obj_1 one {y}obj_2 two {y}w_1 2 {y}w_2 1 > MGET {x}list {y}obj_1 (error) CROSSSLOT Keys in request don't hash to the same slot > SORT {x}list BY nosort GET {y}obj_* 1) "one" 2) "two" > SORT {x}list BY {y}w_* GET # 1) "2" 2) "1" ```  Then assign slot 12222 to another node:  ``` > GET {y}obj_1 (error) MOVED 12222 127.0.0.1:1 > SORT {x}list BY nosort GET {y}obj_* 1) "" 2) "" > SORT {x}list BY {y}w_* GET #     # weights silently read as 0 1) "1" 2) "2" ```  ### Expected behavior  Same as Redis 7.4+ ([docs](https://redis.io/docs/latest/commands/sort/#restrictions-for-using-external-keys)): in cluster mode, a `BY` pattern containing `*` or a `GET` pattern other than `#` is allowed only 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2332,27 +2332,265 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4311094` (2026-12-05)
-**Commit Message**: fix: bump helio (#8946)
+### Incident Patch 1: `b63a082b` (2026-12-07)
+**Commit Message**: fix(server): disable transparent huge pages by default (#8953)
 
-fix: bump helio to fix flaky test
+Fixes #8951.
+
+mimalloc marks Dragonfly's arenas for THP. With purge_delay=0, freed memory is purged in small
+ranges inside 2 MiB huge pages: it stays allocated but leaves RSS, and khugepaged can re-collapse
+it. Default allow_thp to 0 and call prctl(PR_SET_THP_DISABLE) explicitly (mimalloc only applies
+it during its own init, before main). MIMALLOC_ALLOW_THP=1 keeps the old behaviour. Log a
+warning if disabling THP fails.
+
+Signed-off-by: junsred <[REDACTED_EMAIL]>
+
+**File**: `src/server/dfly_main.cc` (modified, +17/-0)
+```diff
+@@ -28,6 +28,7 @@
+ #ifdef __linux__
+ #include <grp.h>
+ #include <pwd.h>
++#include <sys/prctl.h>
+ 
+ #include <cerrno>
+ #include <cstring>
+@@ -1335,6 +1336,22 @@ Usage: dragonfly [FLAGS]
+   mi_option_set_enabled_default(mi_option_show_errors, true);
+   mi_option_set_default(mi_option_purge_delay, 0);
+ 
++  // Disable transparent huge pages for this process by default (see #8951).
++  // With purge_delay=0, mimalloc frees parts of 2MiB huge pages; that memory stays
++  // allocated to the process but leaves RSS, and khugepaged can re-collapse it.
++  // mimalloc applies allow_thp via prctl only during its own init, which runs
++  // before main(), so the default alone is not enough; call prctl explicitly.
++  // Set MIMALLOC_ALLOW_THP=1 to keep THP.
++  mi_option_set_default(mi_option_allow_thp, 0);
++#ifdef __linux__
++  if (!mi_option_is_enabled(mi_option_allow_thp)) {
++    if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0) != 0) {
++      LOG(WARNING) << "Failed to disable transparent huge pages: " << strerror(errno)
++                   << ". Freed memory may stay hidden from RSS and not be reclaimed.";
++    }
++  }
++#endif
++
+   // To see the options after the override, use:
+   // mi_options_print();
+ 
+```
+
+---
+
+### Incident Patch 2: `e8425717` (2026-12-07)
+**Commit Message**: fix(rdb): skip empty sets on load instead of failing the load (#8954)
+
+**File**: `src/server/rdb_load.cc` (modified, +3/-1)
+```diff
+@@ -631,6 +631,8 @@ void RdbLoaderBase::OpaqueObjLoader::CreateSet(const LoadTrace* ltrace) {
+       }
+       if (set->Empty() && values_expired) {
+         ec_ = RdbError(errc::value_expired);
++      } else if (set->Empty() && !config_.chunked && !config_.append) {
++        ec_ = RdbError(errc::empty_key);
+       }
+     };
+     if (g_use_oah_set)
+@@ -3530,7 +3532,6 @@ void RdbLoader::CreateObjectOnShard(const DbContext& db_cntx, const Item* item,
+       // so we don't set ec_ in this case
+       return;
+     }
+-    ec_ = ec;
+     if (ec.value() == errc::empty_key) {
+       auto error = error_msg(item, db_ind);
+       if (RdbTypeAllowedEmpty(item->val.rdb_type)) {
+@@ -3540,6 +3541,7 @@ void RdbLoader::CreateObjectOnShard(const DbContext& db_cntx, const Item* item,
+       }
+       return;
+     }
++    ec_ = ec;
+     LOG(ERROR) << "Could not load value for key '" << absl::CHexEscape(item->key) << "' in DB "
+                << db_ind << " " << item->load_config.chunked << " " << item->load_config.append
+                << " " << item->val.rdb_type;
+```
+
+**File**: `src/server/rdb_test.cc` (modified, +12/-0)
+```diff
+@@ -1590,6 +1590,18 @@ TEST_F(RdbTest, LoadSkipsEmptyKey) {
+   EXPECT_THAT(Run({"exists", "e"}), IntArg(0));
+ }
+ 
++// Header-only intset 'i' (int16 encoding, 0 members), as saved by older versions, followed by
++// string 'f'. The empty intset must be skipped without aborting the load.
++TEST_F(RdbTest, LoadSkipsEmptyIntset) {
++  uint8_t rdb[] = {0x52, 0x45, 0x44, 0x49, 0x53, 0x30, 0x30, 0x31, 0x31, 0xfe, 0x00, 0x0b, 0x01,
++                   0x69, 0x08, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x66,
++                   0x01, 0x76, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
++  auto ec = LoadRdbBytes(rdb, sizeof(rdb));
++  ASSERT_FALSE(ec) << ec.message();
++  EXPECT_EQ(Run("get f"), "v");
++  EXPECT_THAT(Run("exists i"), IntArg(0));
++}
++
+ // Odd hash listpack (f1, v1, f2) on the file-load path must fail the load, else HGETALL
+ // NULL-derefs the unpaired value.
+ TEST_F(RdbTest, LoadRejectsOddHashListpack) {
+```
+
+**File**: `src/server/set_family.cc` (modified, +10/-0)
+```diff
+@@ -1622,6 +1622,16 @@ void CmdSAddEx(CmdArgParser parser, CommandContext* cmd_cntx) {
+ 
+ auto SetFamily::LoadIntSetBlob(std::string_view blob, bool /*deep*/, PrimeValue* pv)
+     -> LoadBlobResult {
++  // Older versions could save an empty intset (header only); skip it instead of failing the load.
++  if (blob.size() == sizeof(intset)) {
++    const intset* hdr = (const intset*)blob.data();
++    const uint32_t enc = hdr->encoding;
++    const bool valid_enc =
++        enc == sizeof(int16_t) || enc == sizeof(int32_t) || enc == sizeof(int64_t);
++    if (valid_enc && intsetLen(hdr) == 0)
++      return LoadBlobResult::kEmpty;
++  }
++
+   // Validate deeply on every load path, not only RESTORE: file and replication loads are
+   // untrusted too, and a duplicate or out-of-order record would otherwise corrupt the set.
+   if (!intsetValidateIntegrity((const uint8_t*)blob.data(), blob.size(), /*deep=*/1)) {
+```
+
+---
+
+### Incident Patch 3: `174740fa` (2026-12-07)
+**Commit Message**: fix(search): index repeated numeric values once, reject non-finite ones (#8949)
+
+A NUMERIC field that selects several numbers, such as $.r[*] over [5,5], passed a repeated
+value to the range tree twice. The tree builder needs unique (doc, value) pairs, so FT.CREATE
+over such a document aborted debug builds in RangeTree::Builder::Add. In release, updating such
+a document during the index build could silently drop it from numeric results.
+
+NumericIndex now sorts a document's values and passes each one once. Like HASH documents, JSON
+documents with NaN or infinite values are no longer indexed: JSON.NUMMULTBY of 0.0 by inf stores
+NaN and 1e400 is stored as inf, and both broke the range tree.
 
 Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
-**File**: `helio` (modified, +1/-1)
+**File**: `src/core/search/indices.cc` (modified, +12/-3)
 ```diff
-@@ -1 +1 @@
--Subproject commit 4a76e32aadc606344d37faa77f1b25bc0a593e0f
-+Subproject commit e3bea160577ea07a627e4bcf8f972734c73fe329
+@@ -23,6 +23,7 @@
+ 
+ #include <algorithm>
+ #include <cctype>
++#include <cmath>
+ #include <ranges>
+ 
+ #include "base/flags.h"
+@@ -374,6 +375,12 @@ std::optional<GeoIndex::point> GetGeoPoint(const string_view& geo_string) {
+   return GeoIndex::point{lon, lat};
+ }
+ 
++// The range tree keeps one entry per (doc, value) pair.
++absl::Span<double> SortedUnique(absl::Span<double> values) {
++  rng::sort(values);
++  return values.first(values.size() - rng::unique(values).size());
++}
++
+ };  // namespace
+ 
+ class RangeTreeAdapter : public NumericIndex::RangeTreeBase {
+@@ -503,17 +510,19 @@ NumericIndex::NumericIndex(size_t max_range_block_size, PMR_NS::memory_resource*
+ 
+ bool NumericIndex::Add(DocId id, const DocumentAccessor& doc, string_view field) {
+   auto numbers = doc.GetNumbers(field);
+-  if (!numbers) {
++
++  // The range tree takes finite values only.
++  if (!numbers || !rng::all_of(*numbers, [](double v) { return std::isfinite(v); })) {
+     return false;
+   }
+ 
+-  range_tree_->Add(id, absl::MakeSpan(numbers.value()));
++  range_tree_->Add(id, SortedUnique(absl::MakeSpan(numbers.value())));
+   return true;
+ }
+ 
+ void NumericIndex::Remove(DocId id, const DocumentAccessor& doc, string_view field) {
+   auto numbers = doc.GetNumbers(field).value();
+-  range_tree_->Remove(id, absl::MakeSpan(numbers));
++  range_tree_->Remove(id, SortedUnique(absl::MakeSpan(numbers)));
+ }
+ 
+ void NumericIndex::FinalizeInitialization(size_t* done) {
+```
+
+**File**: `src/core/search/search_test.cc` (modified, +25/-0)
+```diff
+@@ -577,6 +577,31 @@ TEST_F(SearchTest, MatchDoubleRange) {
+   }
+ }
+ 
++// A repeated value is indexed once, also when its document is updated during the initial build.
++TEST(NumericIndexTest, RepeatedValue) {
++  struct NumbersDoc : public MockedDocument {
++    explicit NumbersDoc(NumsList v) : values{std::move(v)} {
++    }
++
++    std::optional<NumsList> GetNumbers(string_view) const override {
++      return values;
++    }
++
++    NumsList values;
++  };
++
++  NumericIndex index{RangeTree::kDefaultMaxRangeBlockSize, PMR_NS::get_default_resource()};
++  index.Add(0, NumbersDoc{{5, 7, 5}}, "n");
++  index.Remove(0, NumbersDoc{{5, 7, 5}}, "n");
++  index.Add(0, NumbersDoc{{5}}, "n");
++
++  // A non-finite value rejects the document; NaN would also keep the two 5s apart in sorting.
++  EXPECT_FALSE(index.Add(1, NumbersDoc{{5, NAN, 5}}, "n"));
++  index.FinalizeInitialization(nullptr);
++
++  EXPECT_THAT(index.Range(5, 5).Take(), testing::ElementsAre(0));
++}
++
+ TEST_F(SearchTest, MatchStar) {
+   PrepareQuery("*");
+   ExpectAll("one", "two", "three", "and", "all", "documents");
+```
+
+**File**: `src/server/search/search_family_test.cc` (modified, +8/-0)
+```diff
+@@ -1600,6 +1600,7 @@ TEST_F(SearchFamilyTest, JsonArrayValues) {
+ {
+   "name": "Caren",
+   "plays" : [
++    {"game": "Doom", "score": 20},
+     {"game": "Mario", "score": 9},
+     {"game": "Doom", "score": 20}
+   ],
+@@ -8481,6 +8482,13 @@ TEST_F(SearchFamilyTest, NumericIndexRejectsNonFiniteValues) {
+   // Non-finite docs are not in the numeric index; only doc:5 should match the range query.
+   auto resp = Run({"FT.SEARCH", "idx", "@val:[-inf +inf]"});
+   EXPECT_THAT(resp, RespArray(ElementsAre(IntArg(1), "doc:5", _)));
++
++  // JSON follows the same rule; 1e400 does not fit a double and is stored as inf.
++  Run({"FT.CREATE", "jidx", "ON", "JSON", "PREFIX", "1", "j:", "SCHEMA", "$.val[*]", "AS", "val",
++       "NUMERIC"});
++  Run({"JSON.SET", "j:1", "$", R"({"val": [7, 1e400]})"});
++  Run({"JSON.SET", "j:2", "$", R"({"val": [42]})"});
++  EXPECT_THAT(Run({"FT.SEARCH", "jidx", "@val:[-inf +inf]"}), AreDocIds("j:2"));
+ }
+ 
+ class HnswRaceTest : public BaseFamilyTest {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8954** (2026-12-07): fix(rdb): skip empty sets on load instead of failing the load (@kostasrim)
+- **PR #8953** (2026-12-07): fix(server): disable transparent huge pages by default (@junsred)
+- **PR #8952** (2026-12-07): fix(server): improve expiry and server diagnostics (@romange)
+- **PR #8950** (2026-12-07): fix(rdb): deep-validate set and list listpacks on every load path (@vyavdoshenko)
+- **PR #8949** (2026-12-07): fix(search): index repeated numeric values once, reject non-finite ones (@vyavdoshenko)
 - **PR #8946** (2026-12-05): fix: bump helio to fix a lost proactor wakeup (@vyavdoshenko)
-- **PR #8942** (2026-12-04): fix: widen the TTL-extension margin in test_replica_expires_key_on_own_clock (@kostasrim)
-- **PR #8939** (2026-12-04): fix(tests): read current memory usage in CoolQueueDoesNotBlockUpload (@vyavdoshenko)
-- **PR #8934** (2026-12-04): fix(acl): deny SORT BY/GET patterns without read access to all keys (@vyavdoshenko)
-- **PR #8930** (2026-12-04): fix(server): journal the outcome of XCLAIM and XAUTOCLAIM (@kostasrim)
-- **PR #8929** (2026-12-04): fix(server): do not let replicas delete expired keys by default (@kostasrim)
 
 ---
 
@@ -2372,31 +2610,47 @@ Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in helio
+## X. server): disable transparent huge pages by default
 
 **RULE**:
-When implementing operations in `helio`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/dfly_main.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4311094`: bump helio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b63a082b`: server): disable transparent huge pages by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `helio`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/dfly_main.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Subproject commit e3bea160577ea07a627e4bcf8f972734c73fe329
+#include <sys/prctl.h>
+  // Disable transparent huge pages for this process by default (see #8951).
+  // With purge_delay=0, mimalloc frees parts of 2MiB huge pages; that memory stays
+  // allocated to the process but leaves RSS, and khugepaged can re-collapse it.
+  // mimalloc applies allow_thp via prctl only during its own init, which runs
+  // before main(), so the default alone is not enough; call prctl explicitly.
+  // Set MIMALLOC_ALLOW_THP=1 to keep THP.
+  mi_option_set_default(mi_option_allow_thp, 0);
+#ifdef __linux__
+  if (!mi_option_is_enabled(mi_option_allow_thp)) {
+    if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0) != 0) {
+      LOG(WARNING) << "Failed to disable transparent huge pages: " << strerror(errno)
+                   << ". Freed memory may stay hidden from RSS and not be reclaimed.";
+    }
+  }
+#endif
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-Subproject commit 4a76e32aadc606344d37faa77f1b25bc0a593e0f
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4311094` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b63a082b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

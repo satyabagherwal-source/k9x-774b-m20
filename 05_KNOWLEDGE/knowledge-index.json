@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T03:57:10.382Z",
+  "last_updated": "2026-12-08T04:08:05.481Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32270,
+  "total_items": 32273,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "989003ccbacdb2716f79818e73684545ac6f09db89239f65b2644224303da537",
+      "content_hash": "7898201a91b09c5a3245ab614151887703c961a6068f35645649b4a3b5f1202d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:23:40.322Z"
+      "persisted_at": "2026-12-08T04:08:05.231Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "01bfee4136d02104ef9c3415ff76c2e86f8ab369c77b12437ed97e9ab00bb6b7",
+      "content_hash": "c995f6ef28a9540bfec25b33457eb0223fbd83fe13175f2646f4bf5bc23b9438",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:23:40.612Z"
+      "persisted_at": "2026-12-08T04:08:05.481Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "f4311094",
-      "content_hash": "21da901c9d1d69339bdfb16236d3d77055908d2cbe35449e34cf33b9c6dd9c87",
+      "source_version": "b63a082b",
+      "content_hash": "8102c3d11703c4f4bf8183655d7d70b22313b7f41696d44ac6c9b93ab7434a3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T21:30:10.432Z"
+      "persisted_at": "2026-12-08T04:07:58.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "f4311094",
-      "content_hash": "be1906b2dfa9abd7aa9095dd5e88fbd2f31ba927fa695120426413bdc6bc7c5a",
+      "source_version": "b63a082b",
+      "content_hash": "48631997490164f2365aa062ccdb01ddd3f0617010085474c21633d42590a3ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:30:10.671Z"
+      "persisted_at": "2026-12-08T04:07:58.369Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112287,9 +112287,9 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "c786ebc7777cfea1e2653454e99590cfb8daf8081a73b7b513a9b71114c76e42",
+      "content_hash": "6c0f9d37675b7ce521ef1f33d32e5d239fd9bb8d4200f2cdecea6cd8421f88d1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T21:30:15.097Z"
+      "persisted_at": "2026-12-08T04:08:03.083Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning",
@@ -112299,9 +112299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb-dragonfly-learnings",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "30df39ca36813336cc6e0c12bbb964a5c596d028f1cfff763cd2375edd532cbe",
+      "content_hash": "1b97803ce6e1cf2120d512f1e54622a5698a9145676b4fb90792685a3a1dd9e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:30:15.343Z"
+      "persisted_at": "2026-12-08T04:08:03.418Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -246732,8 +246732,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "f4311094",
-      "content_hash": "879660058811cb99f30ba28e9dc99512117a7ee753cdf8c326b9b8a55c2e9987",
+      "source_version": "b63a082b",
+      "content_hash": "bf8e982f440ea52a6af5500cdc833d7185a3e3718a49e2cb15622cc91e11e6cb",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -246826,6 +246826,11 @@
           "number": 12481,
           "title": "Empirical Invariant Guard in helio",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12879,
+          "title": "disable transparent huge pages by default",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246833,7 +246838,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:30:09.571Z",
+      "verified_at": "2026-12-08T04:07:56.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288876,7 +288881,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
       "source_version": "hf-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "1db39879b6189329eec64ad5f6d2d4219d997c17221973e36d1dc0421dd79c86",
+      "content_hash": "b0152eea0b376857d93127e415c1cc9b560d0f3fdf02509beccebede6bfff6f9",
       "dossier_path": "07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md",
       "promoted_rules": [],
@@ -288885,7 +288890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T16:48:20.454Z",
+      "verified_at": "2026-12-08T04:07:42.816Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288902,9 +288907,9 @@
       "title": "Research & Knowledge Intelligence: lodestones/MOSS-Image-SFT-8-steps-dmd Core Invariants",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
       "source_version": "hf-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "776bb22838771867b3e2c8aff95ec45fc20b6b51ea9616bb0e880d243857886e",
+      "content_hash": "387b0f47fcfeaee90e7d52d4bd2daaa2a5be586af76ca3bc8d6502143ac4060e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T16:48:21.167Z"
+      "persisted_at": "2026-12-08T04:07:43.626Z"
     },
     "rule-8991": {
       "learning_id": "rule-8991",
@@ -288990,9 +288995,9 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-moss-image-sft-8-steps-dmd-learnings Core Invariants",
       "repository": "hf-lodestones-moss-image-sft-8-steps-dmd-learnings",
       "source_version": "HEAD",
-      "content_hash": "61b7314a04ed840abf67cdf5fe6c8baa3d53cf783b8853c642c15660a4594cf1",
+      "content_hash": "e308a9127ab02e8eac60183570e8c30c0ab8b21ee855c1e451b9a48e8a0d0068",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T16:49:07.186Z"
+      "persisted_at": "2026-12-08T04:08:01.754Z"
     },
     "agent_contract-agent-contract-freenet-freenet-core-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-freenet-freenet-core-learnings-autonomous-specialist-persona",
@@ -309788,9 +309793,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca01fc27acc5b7702517154a48e92a826ebdb75c5b94ebb32e078c6313559353",
+      "content_hash": "016f405613300bed2ed74c9a5708092dae02ff19212f81bd27336ab7d3dd6ccd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:23:39.977Z"
+      "persisted_at": "2026-12-08T04:08:04.936Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -442134,13 +442139,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X627-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IACU-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "98ef7b80747d5c227ad3f296ab302d5ec42f4bf58914cfe8fa623bd596bc437b",
+      "content_hash": "9a2130174d1562a692d136adf57fe2276eafebb803428520efd79ad27d15c262",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:23:39.631Z"
+      "persisted_at": "2026-12-08T04:08:04.590Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -448814,6 +448819,44 @@
       "content_hash": "4a6cfc651a2485dced459ea2f5166b21e6a903e862109c2c982ca53a947b1afc",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T03:56:30.914Z"
+    },
+    "rule-12879": {
+      "learning_id": "rule-12879",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12879,
+      "title": "disable transparent huge pages by default",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "b63a082b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T04:07:56.951Z"
+    },
+    "candidate_directive-disable-transparent-huge-pages-by-default": {
+      "item_id": "candidate_directive-disable-transparent-huge-pages-by-default",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I525-disable-transparent-huge-pages-by-default.md",
+      "title": "disable transparent huge pages by default",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "b63a082b",
+      "content_hash": "4b8bfd1cf7b04e91b2465c3452df2969f5f3e90f344d7968caad837a4a43f98e",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T04:07:57.732Z"
+    },
+    "candidate_directive-server-disable-transparent-huge-pages-by-default": {
+      "item_id": "candidate_directive-server-disable-transparent-huge-pages-by-default",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I8WS-server-disable-transparent-huge-pages-by-default.md",
+      "title": "server): disable transparent huge pages by default",
+      "repository": "dragonflydb-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e55d41541b63bd32821d12b50a9674644d06bf4adadde5ba73891504b79c312c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T04:08:02.722Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T03:56:25.726Z",
-  "total_cycles_completed": 16091,
-  "total_learnings_persisted": 16091,
-  "total_rules_promoted": 13943,
+  "last_updated": "2026-12-08T04:07:57.377Z",
+  "total_cycles_completed": 16093,
+  "total_learnings_persisted": 16093,
+  "total_rules_promoted": 13944,
   "history": [
-    {
-      "timestamp": "2026-12-07T07:01:46.358Z",
-      "repository": "lxml/lxml",
-      "learningId": "learn-github-lxml-lxml",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T07:01:49.737Z",
-      "repository": "onejs/one",
-      "learningId": "learn-github-onejs-one",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T07:15:23.506Z",
       "repository": "meshery/meshery",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T03:56:25.726Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:07:43.280Z",
+      "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+      "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:07:57.377Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

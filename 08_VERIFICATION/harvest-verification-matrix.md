@@ -17030,3 +17030,5 @@
 | `CYCLE-20261208-358B` | `2026-12-08T03:56:18.107Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`4f05ce65...`) |
 | `CYCLE-20261208-3B3M` | `2026-12-08T03:56:25.714Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12878` | Yes (`6a59c104...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T03:57:08.979Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-27271614` [Domain D] | Yes (`89c550e1...`) |
+| `CYCLE-20261208-HTWK` | `2026-12-08T04:07:43.268Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`b0152eea...`) |
+| `CYCLE-20261208-I4S6` | `2026-12-08T04:07:57.366Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12879` | Yes (`bf8e982f...`) |

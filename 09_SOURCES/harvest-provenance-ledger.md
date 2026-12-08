@@ -17063,3 +17063,5 @@ Every entry in this ledger must capture:
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `0436e420` | Multi-dimensional audit evidence | 2026-12-08T03:56:18.113Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `01014085` | Multi-dimensional audit evidence | 2026-12-08T03:56:25.719Z |
 | `learn-dom-d-27271614` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-08T03:57:08.979Z |
+| `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-08T04:07:43.273Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `b63a082b` | Multi-dimensional audit evidence | 2026-12-08T04:07:57.371Z |
