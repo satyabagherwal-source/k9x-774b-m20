@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-RK6G",
-    "timestamp": "2026-12-06T08:23:53.320Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "ffd9485cfcf9c80b0ce1599d3d14d9b85053644b9461783a6b9ad3dec7374d90",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-T50R",
-    "timestamp": "2026-12-06T08:25:06.987Z",
-    "repository": "black-forest-labs/flux-3-image-klein",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-    "contentHash": "07c3be1b661612f0d895f54a31ab6cbbacc453b4d436caba0f8e4cc2338c7803",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-TSGP",
     "timestamp": "2026-12-06T08:25:37.369Z",
     "repository": "matrixorigin/matrixone",
@@ -7490,6 +7460,36 @@
     "repository": "envoyproxy/envoy",
     "learningId": "learn-github-envoyproxy-envoy",
     "contentHash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-SJDF",
+    "timestamp": "2026-12-08T18:15:51.315Z",
+    "repository": "Qwen/Qwen4-35B-A3B",
+    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
+    "contentHash": "17a0b28273f7cd8907d29c5d1f752890a535dc596d4129453e11ce0df33f9dab",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-SRV1",
+    "timestamp": "2026-12-08T18:16:02.317Z",
+    "repository": "k3s-io/k3s",
+    "learningId": "learn-github-k3s-io-k3s",
+    "contentHash": "92e195c403a6e5c1c65a1b9877f7dca9aa01df0b2390096f88875e6a06d6ab78",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T18:05:10.630Z",
+  "last_updated": "2026-12-08T18:16:02.333Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9591,14 +9591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-k3s-io-k3s",
-      "content_hash": "f163dcbcc4be28d64e2b6e12a63f64eaa1fcae786e8bade8a65f42847fb12f0e",
-      "verified_at": "2026-12-04T17:52:21.481Z",
+      "content_hash": "92e195c403a6e5c1c65a1b9877f7dca9aa01df0b2390096f88875e6a06d6ab78",
+      "verified_at": "2026-12-08T18:16:02.332Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:52:21.481Z"
+      "last_updated": "2026-12-08T18:16:02.332Z"
     },
     "Ataraxy-Labs/sem": {
       "repository": "Ataraxy-Labs/sem",
@@ -21291,14 +21291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b",
-      "content_hash": "a397edc8542f0476b21792f6b2d3fe8bbf7e6c962beff909a0791ae104425580",
-      "verified_at": "2026-12-04T02:32:30.324Z",
+      "content_hash": "17a0b28273f7cd8907d29c5d1f752890a535dc596d4129453e11ce0df33f9dab",
+      "verified_at": "2026-12-08T18:15:51.331Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T02:32:30.324Z"
+      "last_updated": "2026-12-08T18:15:51.331Z"
     },
     "unsloth/Qwen4-35B-A3B-GGUF": {
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",

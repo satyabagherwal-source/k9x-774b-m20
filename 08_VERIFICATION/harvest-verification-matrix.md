@@ -17207,3 +17207,5 @@
 | `CYCLE-20261208-EJ8X` | `2026-12-08T18:04:57.969Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`e3f236a4...`) |
 | `CYCLE-20261208-EOW7` | `2026-12-08T18:05:05.287Z` | `hmlongco/Factory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hmlongco-factory-learnings.md` | Yes (`2b10d18b...`) |
 | `CYCLE-20261208-ET07` | `2026-12-08T18:05:10.615Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12962` | Yes (`a24af8db...`) |
+| `CYCLE-20261208-SJDF` | `2026-12-08T18:15:51.315Z` | `Qwen/Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | Yes (`17a0b282...`) |
+| `CYCLE-20261208-SRV1` | `2026-12-08T18:16:02.317Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12963` | Yes (`92e195c4...`) |

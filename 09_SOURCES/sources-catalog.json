@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "85fd9255",
+    "sourceVersion": "80ae3092",
     "license": "Apache-2.0",
-    "contentHash": "f163dcbcc4be28d64e2b6e12a63f64eaa1fcae786e8bade8a65f42847fb12f0e",
-    "lastHarvestedAt": "2026-12-04T17:52:21.473Z",
+    "contentHash": "92e195c403a6e5c1c65a1b9877f7dca9aa01df0b2390096f88875e6a06d6ab78",
+    "lastHarvestedAt": "2026-12-08T18:16:02.322Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {
@@ -14085,8 +14085,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     "sourceVersion": "hf-qwen-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "a397edc8542f0476b21792f6b2d3fe8bbf7e6c962beff909a0791ae104425580",
-    "lastHarvestedAt": "2026-12-04T02:32:30.315Z",
+    "contentHash": "17a0b28273f7cd8907d29c5d1f752890a535dc596d4129453e11ce0df33f9dab",
+    "lastHarvestedAt": "2026-12-08T18:15:51.320Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b"
   },
   "hf-unsloth-qwen4-35b-a3b-gguf": {

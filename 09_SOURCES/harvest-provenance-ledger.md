@@ -17240,3 +17240,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-08T18:04:57.975Z |
 | `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `6c84f8fd` | Multi-dimensional audit evidence | 2026-12-08T18:05:05.293Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `fd6e8821` | Multi-dimensional audit evidence | 2026-12-08T18:05:10.621Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b` | `https://huggingface.co/Qwen/Qwen4-35B-A3B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T18:15:51.320Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `80ae3092` | Multi-dimensional audit evidence | 2026-12-08T18:16:02.322Z |

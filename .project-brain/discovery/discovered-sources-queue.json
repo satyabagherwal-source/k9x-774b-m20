@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T18:05:16.695Z",
+  "updated_at": "2026-12-08T18:16:07.394Z",
   "stats": {
-    "total_discovered": 15906,
-    "approved_pending_harvest": 15127,
+    "total_discovered": 15907,
+    "approved_pending_harvest": 15128,
     "harvested_count": 0,
     "rejected_count": 779,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15123,
+      "COMMUNITY_AND_EXPERT": 15124,
       "OFFICIAL_DOCUMENTATION": 446,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -344509,6 +344509,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
         "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-9D8B581602BC": {
+      "id": "SRC-9D8B581602BC",
+      "url": "https://github.com/k3s-io/k3s/issues/14838",
+      "title": "https://github.com/k3s-io/k3s/issues/14838",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T18:16:07.394Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
       }
     }
   }
