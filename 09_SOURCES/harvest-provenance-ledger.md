@@ -17092,3 +17092,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T05:33:17.039Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `ea511942` | Multi-dimensional audit evidence | 2026-12-08T05:33:29.917Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `efaf7442` | Multi-dimensional audit evidence | 2026-12-08T05:33:32.483Z |
+| `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-08T05:45:29.350Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `7623594a` | Multi-dimensional audit evidence | 2026-12-08T05:45:37.126Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d7b0d8a1` | Multi-dimensional audit evidence | 2026-12-08T05:45:40.713Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `f8b9a8ac` | Multi-dimensional audit evidence | 2026-12-08T05:45:45.807Z |

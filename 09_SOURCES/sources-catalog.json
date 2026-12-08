@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "621155b9",
+    "sourceVersion": "d7b0d8a1",
     "license": "Apache-2.0",
-    "contentHash": "887a2fcf38c2175d3495106f49cb6dac8cf2d9e28364d92b329896c330b8ca17",
-    "lastHarvestedAt": "2026-12-08T00:32:50.967Z",
+    "contentHash": "323a5fa2108fbad9ee515893222ccdbf89420463a5a934638e843884be3f0aa9",
+    "lastHarvestedAt": "2026-12-08T05:45:40.713Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "e5ee9401",
+    "sourceVersion": "7623594a",
     "license": "GPL-3.0",
-    "contentHash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
-    "lastHarvestedAt": "2026-12-05T07:35:48.994Z",
+    "contentHash": "b1c253c4706707fb1c6e27c208b7311d426296b13cfabc4159152c1ed6aab0e3",
+    "lastHarvestedAt": "2026-12-08T05:45:37.126Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {
@@ -10545,8 +10545,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
     "sourceVersion": "hf-comfy-org-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "b9a45346f4a99e7862643bf89dabc4bc081ab2f11df6845ae3ac57574b77ae1e",
-    "lastHarvestedAt": "2026-12-03T18:26:40.113Z",
+    "contentHash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
+    "lastHarvestedAt": "2026-12-08T05:45:29.350Z",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo"
   },
   "hf-unsloth-flint-gguf": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "94cd9fbb",
+    "sourceVersion": "f8b9a8ac",
     "license": "Apache-2.0",
-    "contentHash": "27953b6b996e50e26749572037e03579ef72ca0f758805c835c0d83313a24693",
-    "lastHarvestedAt": "2026-12-05T23:07:45.091Z",
+    "contentHash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
+    "lastHarvestedAt": "2026-12-08T05:45:45.807Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

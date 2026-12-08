@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T05:33:40.520Z",
+  "last_updated": "2026-12-08T05:45:54.372Z",
   "total_records": 3616,
   "domains": {
     "A": {
@@ -9720,10 +9720,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "2180c432f12f5af3d01796b1700234ede6f1cc862ec957924a989cfc1be72465",
-      "created_at": "2026-12-08T02:59:16.785Z"
+      "content_hash": "896bab1507a68fa9dae6d33acc98e35630a1324ab4da0d0b31210710466bb860",
+      "created_at": "2026-12-08T05:45:41.538Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -24520,8 +24520,8 @@
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "repository": "rainbow-me/rainbow",
-      "content_hash": "6ddaf655ad131db060fbea4fede8d1491bbcf3fa27514490e112fa40880d110e",
-      "created_at": "2026-12-05T07:35:49.767Z"
+      "content_hash": "7bb4e7752c9cef6a30f7d982fa86eff01199e9da6662647faf2954c2cd5aee51",
+      "created_at": "2026-12-08T05:45:37.951Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants",
@@ -24529,8 +24529,8 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-learnings-architecture-intelligence-rainbow-me-rainbow-learni.md",
       "repository": "rainbow-me-rainbow-learnings",
-      "content_hash": "e8037de940163e59ff6e61f6692e37d5855317a35c60612a9478358c1d9ffa58",
-      "created_at": "2026-12-05T07:35:55.118Z"
+      "content_hash": "2552dc00ac110570e3a8072e6fc7f2d904493477603ddfb5b6a8a322e419a77f",
+      "created_at": "2026-12-08T05:45:51.946Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants",
@@ -25138,8 +25138,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "700722721aa06292eb27410627f17c28a0eeb7f73199572dac286a41e978ccc9",
-      "created_at": "2026-12-08T00:32:55.769Z"
+      "content_hash": "f78727c1d318a54074f18411087da28d1cecba17a706bea726dbe65b322dfdf6",
+      "created_at": "2026-12-08T05:45:54.372Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -29228,10 +29228,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "9d737686beec2cbaa7ad5dde1eba76f07b20747f00e53d517ac925ba6dcbbdba",
-      "created_at": "2026-12-08T02:58:59.187Z"
+      "content_hash": "49fee0c740995119d6bc9f6561364c8071bc55fa77997cc31965e3d069d8c050",
+      "created_at": "2026-12-08T05:45:29.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -29239,8 +29239,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "8ac7b76955c0de9bc55949ee9d4d6c12229c08a94bca7c0dad0476e245911e3d",
-      "created_at": "2026-12-08T02:59:20.683Z"
+      "content_hash": "05efb6eee0b6011fbbeb5c8081b3692acec3c97e8af53a0ad2cb2a5d12de028a",
+      "created_at": "2026-12-08T05:45:50.619Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -41204,8 +41204,8 @@
       "title": "Architecture Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-pinot-architecture-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "0f0192a2a8bec0d8a1e26a4e755ab671bebc4e68b42e9935d0438e5f787ddf09",
-      "created_at": "2026-11-22T20:27:45.495Z"
+      "content_hash": "f3a09e6910df2f3e2c3fbbfcb102cd84e308e65c63f7e869be6821ae07d3a733",
+      "created_at": "2026-12-08T05:45:46.622Z"
     },
     "domain_intelligence-architecture-intelligence-twostraws-controlroom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-twostraws-controlroom-learnings-core-invariants",

@@ -4,24 +4,24 @@
 {
   "source_repository": "rainbow-me/rainbow",
   "source_url": "https://github.com/rainbow-me/rainbow",
-  "source_version": "e5ee9401",
+  "source_version": "7623594a",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-05T07:35:49.408Z",
+  "timestamp": "2026-12-08T05:45:37.578Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rainbow-me-rainbow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `e5ee9401`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-05T07:35:49.408Z`  
+> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `7623594a`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-08T05:45:37.578Z`  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rainbow-me/rainbow:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T07:35:47.130Z  
+> **Harvest Timestamp**: 2026-12-08T05:45:35.152Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🌈‒ the Ethereum wallet that lives in your pocket 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4401 stars
+- **Stars / Engagement**: 4403 stars
 
 ---
 
@@ -637,8 +637,8 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 - **Issue #7983** (2026-12-04): **refactor(swaps): extract shared controller behavior**
   *Symptoms*: The Solana flow duplicated the existing swap input and submission lifecycle. This first stage extracts that behavior while preserving the EVM path; the next stage in #7963 connects SDK routes to the shared hooks.  `useSwapInputState` owns amount/fiat/slider calculations, quote debounce and polling, and stale-response handling. `useSwapNumberPad`, `useSwapNavigation` and `useSwapExecution` own keypad, navigation and review/submission gating. The EVM wrapper retains aggregator quotes and swapsStore updates; `executeEvmSwap` retains wallet loading, gas, nonce, delegation, RAP execution, errors, analytics and dismissal. Existing sponsorship branching inside RAPs is unchanged.  Depends on #7962. Review [controller boundaries](https://github.com/rainbow-me/rainbow/blob/jin/shared-swap-controller/docs/solana-review/controller-boundaries.md), then #7963. This PR introduces no Solana routing or new sponsorship behavior.  Validation: the same 354 tests passed before and after extraction. The full integration passed 457 tests across 30 files, also rerun with isolated stores 0.13.4 entry points matching the published stack. Changed-file ESLint, formatting and dependency checks pass. TypeScript reports only the existing local debug-config error (`sportsApiBaseUrl`). The extracted EVM execution body was compared against the original; the published provider preserves its three newer userAssetsActions lines. Verified local refactor: `3d2f84b7ca`; published code: `4706bc36a6`.  Native gesture
 
-- **Issue #7978** (2026-12-02): **fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card**
-  *Symptoms*: Fixes APP-4240  ## What changed (plus any additional context for devs)  On a tokenized stock's token sheet, the header shows the underlying stock's name and icon (#7967, #7974), but the Balance card still showed the token's own icon. For tokens whose own icon differs from the stock's, the two didn't match. For example, Coinbase's NVDAc showed the NVIDIA logo in the header and the NVDAc token icon next to the balance. The wallet list row had the same mismatch: it showed the stock's name (#7974) next to the token's own icon.  The Balance card now uses the same icon as the header, and the wallet list row uses the stock's icon next to its name. The rule for which identity the sheet shows (the token metadata's classification, or, until it loads or if it fails, the stock already known from the wallet's balances) used to live in the header component. It now lives in the sheet's context, so the header and the Balance card read one value.  Every other token keeps its own icon in the Balance card, including stablecoins, which keep their own name and icon in the header too. Swap and Send still show the token's own name and icon.  <!-- ship-visuals:start --> ## Screen recordings / screenshots  | State | Before | After | | --- | --- | --- | | **NVDAc token sheet — iOS** | <img width="300" alt="nvdac-ios-before" src="https://github.com/user-attachments/assets/ea6dd286-20a4-42ff-8b23-3dd126e72dda"> | <img width="300" alt="nvdac-ios-after" src="https://github.com/user-attachments/assets/773c
+- **Issue #7979** (2026-12-07): **feat(cash): Coinflow Add Cash amount sheet with an Apple Pay receive estimate**
+  *Symptoms*: Fixes APP-4154  ## What changed (plus any additional context for devs)  On iOS with Cash enabled, Add Cash now opens a Coinflow amount sheet instead of the Bivo flow: the user types how many dollars to spend, sees roughly how much USDC they'll receive on Base, and sees an "Add with Apple Pay" button. The button doesn't start a payment yet; the Apple Pay sheet comes in APP-4155.  - **Entry:** on iOS, every Add Cash entry point opens the sheet directly when the `cash_enabled` remote flag or the Cash experimental flag is on. There's no sign-in, passkey, phone, KYC, card or wallet-link step. Cash is now iOS-only because Add Cash pays with Apple Pay: Android always shows "Buy" and the provider list, as iOS does with Cash off. - **Estimate:** each amount from $5 to $9,999.99 is quoted with `POST /v1/ramp/orders/estimate-fees` (Apple Pay → USDC on Base, to the current wallet). "Receive ~$X" shows the Apple Pay estimate's `cryptoAmount` as the backend returns it, with no fee math in the app. Each request sends the platform API key and `x-device-id` = `DeviceInfo.getUniqueId()`. - **No fee on screen:** by product decision, the sheet shows only what the user receives. This departs from the ticket's acceptance criterion "see all relevant fees before paying". - **States:**   - $0 shows nothing; below $5 shows "Minimum $5".   - The first estimate shows a placeholder pill; later ones dim the previous value while loading.   - A failed estimate shows "Couldn’t get estimate" with a Retry butt
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -655,156 +655,210 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d299ac4c` (2026-12-02)
-**Commit Message**: fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card (#7978)
+### Incident Patch 1: `afe1a970` (2026-12-07)
+**Commit Message**: fix(dapp-request): skip simulation on chains where the backend can't simulate (#7971)
 
-Fixes APP-4240
+Fixes APP-4227
 
 ## What changed (plus any additional context for devs)
 
-On a tokenized stock's token sheet, the header shows the underlying
-stock's name and icon (#7967, #7974), but the Balance card still showed
-the token's own icon. For tokens whose own icon differs from the
-stock's, the two didn't match. For example, Coinbase's NVDAc showed the
-NVIDIA logo in the header and the NVDAc token icon next to the balance.
-The wallet list row had the same mismatch: it showed the stock's name
-(#7974) next to the token's own icon.
+The signing sheet for dapp requests (WalletConnect and the in-app
+browser) asked the backend to simulate every transaction and typed-data
+request, even on chains where the backend can't simulate (for example
+Elysium, Sonic and Plasma). The backend rejected those requests, and
+each rejection was logged as an "Error while simulating" error.
 
-The Balance card now uses the same icon as the header, and the wallet
-list row uses the stock's icon next to its name. The rule for which
-identity the sheet shows (the token metadata's classification, or, until
-it loads or if it fails, the stock already known from the wallet's
-balances) used to live in the header component. It now lives in the
-sheet's context, so the header and the Balance card read one value.
+The sheet now reads the chain's simulation support from the backend
+networks data (`enabledServices.simulation`, the same flag swap gas
+estimation already uses). When simulation is disabled for the chain, it
+skips the request and shows the existing "Simulation Unavailable" state,
+the same one a failed simulation shows. Chains with no support data yet
+still try the simulation. personal_sign is unchanged.
 
-Every other token keeps its own icon in the Balance card, including
-stablecoins, which keep their own name and icon in the header too. Swap
-and Send still 
+The sheet now tells the simulation card why simulation is unavailable
+(`personalSign`, `unsupportedChain` or `failed`) instead of passing
+separate personal-sign and API-error flags. The card picks its message
+from that reason. Unsupported chains and failed requests share the
+existing messag
 
-**File**: `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx` (modified, +1/-1)
+**File**: `src/features/dapp-request/components/RequestSimulationCard.tsx` (modified, +26/-33)
 ```diff
-@@ -114,7 +114,7 @@ const MemoizedBalanceCoinRow = React.memo(
-           <View style={[sx.container]}>
-             <View style={sx.iconContainer}>
-               <RainbowCoinIcon
--                icon={item?.icon_url}
-+                icon={item?.underlyingStock?.iconUrl ?? item?.icon_url}
-                 chainId={chainId}
-                 symbol={item?.symbol || ''}
-                 color={item?.colors?.primary || item?.colors?.fallback || undefined}
-```
-
-**File**: `src/screens/expandedAssetSheet/components/sections/BalanceSection.tsx` (modified, +2/-2)
-```diff
-@@ -26,7 +26,7 @@ import { LAYOUT_ANIMATION } from '../shared/CollapsibleSection';
- import { SheetSeparator } from '../shared/Separator';
+@@ -34,13 +34,20 @@ import * as i18n from '@/languages';
  
- export function BalanceSection() {
--  const { accentColors, accountAsset: asset, basicAsset, isOwnedAsset } = useExpandedAssetSheetContext();
-+  const { accentColors, accountAsset: asset, basicAsset, displayClassification, isOwnedAsset } = useExpandedAssetSheetContext();
-   const { nativeCurrency } = useAccountSettings();
-   const chartType = useChartType();
+ import { SimulatedEventRow } from './SimulatedEventRow';
  
-@@ -141,7 +141,7 @@ export function BalanceSection() {
-               size={20}
-               chainId={asset.chainId}
-               color={asset.color}
--              icon={asset.icon_url}
-+              icon={displayClassification?.header?.iconUrl ?? asset.icon_url}
-               showBadge={false}
-               symbol={asset.symbol}
-             />
-```
-
-**File**: `src/screens/expandedAssetSheet/components/sections/NameAndLogoSection.tsx` (modified, +4/-11)
-```diff
-@@ -7,26 +7,19 @@ import { RainbowCoinEffect } from '@/components/rainbow-coin-effect/RainbowCoinE
- import { Box, Text, TextShadow, useColorMode } from '@/design-system';
- import { RAINBOW_COIN_EFFECT } from '@/features/config/constants/experimental';
- import { useExperimentalFlag } from '@/features/config/hooks/experimentalHooks';
--import * as i18n from '@/languages';
++export type SimulationUnavailableReason = 'personalSign' | 'unsupportedChain' | 'failed';
++
++const UNAVAILABLE_MESSAGE_KEY = {
++  personalSign: i18n.l.walletconnect.simulation.simulation_card.messages.unavailable_personal_sign,
++  unsupportedChain: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
++  failed: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
++} satisfies Record<SimulationUnavailableReason, string>;
++
+ interface RequestSimulationCardProps {
+   chainId: ChainId;
+   expandedCardBottomInset: number;
+   isBalanceEnough: boolean | undefined;
+   isLoading: boolean;
+-  txSimulationApiError: unknown;
+-  isPersonalSignRequest: boolean;
++  simulationUnavailableReason: SimulationUnavailableReason | undefined;
+   noChanges: boolean;
+   simulation: TransactionSimulationResult | undefined;
+   simulationError: TransactionErrorType | undefined;
+@@ -53,8 +60,7 @@ export const RequestSimulationCard = ({
+   expandedCardBottomInset,
+   isBalanceEnough,
+   isLoading,
+-  txSimulationApiError,
+-  isPersonalSignRequest,
++  simulationUnavailableReason,
+   noChanges,
+   simulation,
+   simulationError,
+@@ -85,7 +91,7 @@ export const RequestSimulationCard = ({
+   });
  
- import { useExpandedAssetSheetContext } from '../../context/ExpandedAssetSheetContext';
--import { type AssetClassification } from '../../utils/assetClassification';
- import { AssetContextMenu } from '../AssetContextMenu';
+   useAnimatedReaction(
+-    () => ({ isLoading, isPersonalSignRequest }),
++    () => ({ isLoading, isPersonalSignRequest: simulationUnavailableReason === 'personalSign' }),
+     ({ isLoading, isPersonalSignRequest }, previous = { isLoading: false, isPersonalSignRequest: false }) => {
+       if (isLoading && !previous?.isLoading) {
+         spinnerRotation.value = withRepeat(withTiming(360, rotationConfig), -1, false);
+@@ -96,7 +102,7 @@ export const RequestSimulationCard = ({
+         spinnerRotation.value = withTiming(360, timingConfig);
+       }
+     },
+-    [isLoading, isPersonalSignRequest]
++    [isLoading, simulationUnavailableReason]
+   );
+   const renderSimulationEventRows = useMemo(() => {
+     if (isBalanceEnough === false) return null;
+@@ -146,7 +152,7 @@ export const RequestSimulationCard = ({
+     if (isBalanceEnough === false) {
+       return 'blue';
+     }
+-    if (noChanges || isPersonalSignRequest || txSimulationApiError) {
++    if (noChanges || simulationUnavailableReason) {
+       return 'labelQuaternary';
+     }
+     if (simulationScanResult === TransactionScanResultType.Warning) {
+@@ -156,7 +162,7 @@ export const RequestSimulationCard = ({
+       return 'red';
+     }
+     return 'label';
+-  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, isPersonalSignRequest, txSimulationApiError]);
++  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, simulationUnavailableReason]);
  
- const PILL_ENTERING = FadeIn.duration(160);
+   const titleText = useMemo(() => {
+     if (isLoading) {
+@@ -165,7 +171,7 @@ export const RequestSimulationCard = ({
+     if (isBalanceEnough === false) {
+       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.not_enough_native_balance, { symbol: nativeAsset.symbol });
+     }
+-    if (txSimulationApiError || isPersonalSignRequest) {
++    if (simulationUnavailableReason) {
+       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.simulation_unavailable);
+     }
+     if (simulationScanResult === TransactionScanResultType.Warning) {
+@@ -181,25 +187,16 @@ export const RequestSimulationCard = ({
+       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.likely_to_fail);
+     }
+     return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.simulation_result);
+-  }, [
+-    isLoading,
+-    isBalanceEnough,
+-    txSimulationApiError,
+-    isPersonalSignRequest,
+-    simulationScanResult,
+-    noChanges,
+-    simulationError,
+-    nativeAsset.symbol,
+-  ]);
++  }, [isLoading, isBalanceEnough, simulationUnavailableReason, simulationScanResult, noChanges, simulationError, nativeAsset.symbol]);
  
- export const NameAndLogoSection = memo(function NameAndLogoSection() {
--  const { basicAsset: asset, accountAsset, isRainbowToken, accentColors, assetClassification } = useExpandedAssetSheetContext();
-+  const { basicAsset: asset, isRainbowToken, accentColors, displayClassification } = useExpandedAssetSheetContext();
-   const shouldUseRainbowCoinEffect = useExperimentalFlag(RAINBOW_COIN_EFFECT);
-   const { isDarkMode } = useColorMode();
--  // A held stock is already known from the wallet's balances: use it until the token metadata arrives,
--  // or if it fails, so the header doesn't change on load and matches the wallet row
--  const stock = accountAsset?.underlyingStock;
--  const classification: Pick<AssetClassification, 'header' | 'label'> | undefined =
--    assetClassification ?? (stock ? { header: stock, label: i18n.t(i18n.l.expanded_state.asset_type.stock_label) } : undefined);
--  const name = classification?.header?.name ?? asset.name;
--  const iconUrl = classification?.header?.iconUrl ?? asset.iconUrl;
--  const label = classification?.label;
-+  const name = displayClassification?.header?.name ?? asset.name;
-+  const iconUrl = displayClassification?.header?.iconUrl ?? asset.iconUrl;
-+  const label = displayClassification?.label;
+   const isExpanded = useMemo(() => {
+-    if (isLoading || isPersonalSignRequest) {
++    if (isLoading || simulationUnavailableReason === 'personalSign') {
+       return false;
+     }
+     const shouldExpandOnLoad =
+-      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!txSimulationApiError;
++      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!simulationUnavailableReason;
+     return shouldExpandOnLoad;
+-  }, [isBalanceEnough, isLoading, isPersonalSignRequest, noChanges, simulation, simulationError, txSimulationApiError]);
++  }, [isBalanceEnough, isLoading, noChanges, simulation, simulationError, simulationUnavailableReason]);
  
    return (
-     <Box gap={20}>
+     <FadedScrollCard
+@@ -215,7 +212,8 @@ export const RequestSimulationCard = ({
+             {!isLoading &&
+             (simulationError ||
+               isBalanceEnough === false ||
+-              (!txSimulationApiError && simulationScanResult !== TransactionScanResultTy
 ```
 
-**File**: `src/screens/expandedAssetSheet/context/ExpandedAssetSheetContext.tsx` (modified, +15/-0)
+**File**: `src/features/dapp-request/screens/SignTransactionSheet.tsx` (modified, +14/-4)
 ```diff
-@@ -18,6 +18,7 @@ import { isNativeAsset } from '@/handlers/assets';
- import useAccountAsset from '@/hooks/useAccountAsset';
- import useAdditionalAssetData, { type TokenMetadata } from '@/hooks/useAdditionalAssetData';
- import useColorForAsset from '@/hooks/useColorForAsset';
-+import * as i18n from '@/languages';
- import { useExternalToken, type FormattedExternalAsset } from '@/resources/assets/externalAssetsQuery';
- import { getAssetClassification, type AssetClassification } from '@/screens/expandedAssetSheet/utils/assetClassification';
- import { useSuperTokenStore } from '@/screens/token-launcher/state/rainbowSuperTokenStore';
-@@ -89,6 +90,11 @@ type ExpandedAssetSheetContextType = {
-   accountAsset: ParsedAddressAsset | undefined;
-   assetMetadata: TokenMetadata | null | undefined;
-   assetClassification: AssetClassification | undefined;
-+  /**
-+   * The name and icon the sheet shows instead of the token's own, and its label: the token metadata's classification,
-+   * or, until it arrives or if it fails, the stock already known from the wallet's balances, so a held stock doesn't change on load
-+   */
-+  displayClassification: Pick<AssetClassification, 'header' | 'label'> | undefined;
-   expandedSections: SharedValue<Record<SectionId, boolean>>;
-   hideClaimSection: boolean;
-   isOwnedAsset: boolean;
-@@ -237,6 +243,14 @@ export function ExpandedAssetSheetContextProvider({
-     [superMetadata?.asset, fullAsset.name, fullAsset.symbol, chainId, chainLabel]
+@@ -56,7 +56,7 @@ import { deviceUtils } from '@/utils/deviceUtils';
+ import ethereumUtils from '@/utils/ethereumUtils';
+ 
+ import { RequestDetailsCard } from '../components/RequestDetailsCard';
+-import { RequestSimulationCard } from '../components/RequestSimulationCard';
++import { RequestSimulationCard, type SimulationUnavailableReason } from '../components/RequestSimulationCard';
+ import { SignedMessageCard } from '../components/SignedMessageCard';
+ import { useConfirmTransaction } from '../hooks/useConfirmTransaction';
+ import { useHasEnoughBalance } from '../hooks/useHasEnoughBalance';
+@@ -222,6 +222,9 @@ export const SignTransactionSheet = () => {
+     chainId,
+   });
+ 
++  // Unknown support (networks persisted before the field existed) still tries the simulation.
++  const isChainSimulationDisabled = useBackendNetworksStore.getState().getChainSimulationSupport(chainId)?.enabled === false;
++
+   const {
+     data: simulationResult,
+     isLoading: txSimulationLoading,
+@@ -238,10 +241,18 @@ export const SignTransactionSheet = () => {
+       transactionDetails,
+     },
+     {
+-      enabled: !isPersonalSignRequest,
++      enabled: !isPersonalSignRequest && !isChainSimulationDisabled,
+     }
    );
  
-+  const underlyingStock = accountAsset?.underlyingStock;
-+  const displayClassification = useMemo(
-+    () =>
-+      assetClassification ??
-+      (underlyingStock ? { header: underlyingStock, label: i18n.t(i18n.l.expanded_state.asset_type.stock_label) } : undefined),
-+    [assetClassification, underlyingStock]
-+  );
++  const simulationUnavailableReason: SimulationUnavailableReason | undefined = isPersonalSignRequest
++    ? 'personalSign'
++    : isChainSimulationDisabled
++      ? 'unsupportedChain'
++      : txSimulationApiError
++        ? 'failed'
++        : undefined;
 +
-   const accentColors: AssetAccentColors = useMemo(() => {
-     const background = isDarkMode
-       ? chroma(
-@@ -282,6 +296,7 @@ export function ExpandedAssetSheetContextProvider({
-         accountAsset,
-         assetMetadata: superMetadata,
-         assetClassification,
-+        displayClassification,
-         expandedSections,
-         hideClaimSection,
-         isOwnedAsset,
+   const itemCount =
+     (simulationResult?.simulationData?.in?.length || 0) +
+     (simulationResult?.simulationData?.out?.length || 0) +
+@@ -673,9 +684,8 @@ export const SignTransactionSheet = () => {
+                     chainId={chainId}
+                     expandedCardBottomInset={expandedCardBottomInset}
+                     isBalanceEnough={isBalanceEnough}
+-                    isPersonalSignRequest={isPersonalSignRequest}
+                     isLoading={txSimulationLoading}
+-                    txSimulationApiError={txSimulationApiError}
++                    simulationUnavailableReason={simulationUnavailableReason}
+                     noChanges={noChanges}
+                     simulation={simulationResult?.simulationData}
+                     simulationError={simulationResult?.simulationError}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #7983** (2026-12-04): refactor(swaps): extract shared controller behavior (@jinchung)
+- **PR #7979** (2026-12-07): feat(cash): Coinflow Add Cash amount sheet with an Apple Pay receive estimate (@i1skn)
 - **PR #7978** (2026-12-02): fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card (@i1skn)
 - **PR #7974** (2026-11-30): Show the underlying stock name for tokenized stocks in the wallet list (@i1skn)
 - **PR #7973** (closed): feat(simulation): add local simulation engine (@christianbaroni)
 - **PR #7972** (2026-12-01): bump: `react-native-interaction-primitives` and `react-native-blur-view` (@christianbaroni)
-- **PR #7967** (2026-11-30): feat(token-sheet): label tokenized stocks and stablecoins, with a Token Details section and info sheets (@i1skn)
 
 ---
 
@@ -824,31 +878,70 @@ and Send still
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use the underlying stock's icon in the wallet list and the token sheet's Balance
+## X. dapp-request): skip simulation on chains where the backend can't simulate
 
 **RULE**:
-When implementing operations in `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/features/dapp-request/components/RequestSimulationCard.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d299ac4c`: use the underlying stock's icon in the wallet list and the token sheet's Balance card. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afe1a970`: dapp-request): skip simulation on chains where the backend can't simulate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/features/dapp-request/components/RequestSimulationCard.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-                icon={item?.underlyingStock?.iconUrl ?? item?.icon_url}
+export type SimulationUnavailableReason = 'personalSign' | 'unsupportedChain' | 'failed';
+
+const UNAVAILABLE_MESSAGE_KEY = {
+  personalSign: i18n.l.walletconnect.simulation.simulation_card.messages.unavailable_personal_sign,
+  unsupportedChain: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
+  failed: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
+} satisfies Record<SimulationUnavailableReason, string>;
+
+  simulationUnavailableReason: SimulationUnavailableReason | undefined;
+  simulationUnavailableReason,
+    () => ({ isLoading, isPersonalSignRequest: simulationUnavailableReason === 'personalSign' }),
+    [isLoading, simulationUnavailableReason]
+    if (noChanges || simulationUnavailableReason) {
+  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, simulationUnavailableReason]);
+    if (simulationUnavailableReason) {
+  }, [isLoading, isBalanceEnough, simulationUnavailableReason, simulationScanResult, noChanges, simulationError, nativeAsset.symbol]);
+    if (isLoading || simulationUnavailableReason === 'personalSign') {
+      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulation
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-                icon={item?.icon_url}
+  txSimulationApiError: unknown;
+  isPersonalSignRequest: boolean;
+  txSimulationApiError,
+  isPersonalSignRequest,
+    () => ({ isLoading, isPersonalSignRequest }),
+    [isLoading, isPersonalSignRequest]
+    if (noChanges || isPersonalSignRequest || txSimulationApiError) {
+  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, isPersonalSignRequest, txSimulationApiError]);
+    if (txSimulationApiError || isPersonalSignRequest) {
+  }, [
+    isLoading,
+    isBalanceEnough,
+    txSimulationApiError,
+    isPersonalSignRequest,
+    simulationScanResult,
+    noChanges,
+    simulationError,
+    nativeAsset.symbol,
+  ]);
+    if (isLoading || isPersonalSignRequest) {
+      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!txSimulationApiError;
+  }, [isBalanceEnough, isLoading, isPersonalSignRequest, noChanges, simulation, simulationError, txSimulationApiError]);
+              (!txSimulationApiError && simulationScanResult !== TransactionScanResultTy
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d299ac4c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afe1a970` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

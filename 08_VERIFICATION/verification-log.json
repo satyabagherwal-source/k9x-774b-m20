@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-9X8K",
-    "timestamp": "2026-12-05T22:22:18.500Z",
-    "repository": "Open-Source-Legal/OpenContracts",
-    "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "4b7f56aacd2750f1f42c69c47cbd8631bf58bc399b2ec15bfa5d7b4ce584b8f9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-MMHV",
-    "timestamp": "2026-12-05T22:32:11.107Z",
-    "repository": "openai/clip-vit-base-patch32",
-    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-    "contentHash": "0c5631cb0ca672d617104456f322a68ab32def1f5cbe5a7d0f037bd65a4ef988",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-MWX1",
-    "timestamp": "2026-12-05T22:32:24.613Z",
-    "repository": "tickernelz/opencode-mem",
-    "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "cb5d4e31d629d6109965d9dc3a9c839943a06de8daa202516d6c5fc3520b5856",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-ZP6K",
-    "timestamp": "2026-12-05T22:42:21.116Z",
-    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-    "contentHash": "8b7447832875077d6db729fcef2cedbbeb7a10d20e43ad85438c11d803ba410b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-ZWWP",
     "timestamp": "2026-12-05T22:42:31.129Z",
     "repository": "kgateway-dev/kgateway",
@@ -7490,6 +7430,66 @@
     "repository": "volcengine/OpenViking",
     "learningId": "learn-github-volcengine-openviking",
     "contentHash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZK74",
+    "timestamp": "2026-12-08T05:45:29.344Z",
+    "repository": "Comfy-Org/Z-Image-Turbo",
+    "learningId": "learn-huggingface-comfy-org-z-image-turbo",
+    "contentHash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZQ74",
+    "timestamp": "2026-12-08T05:45:37.120Z",
+    "repository": "rainbow-me/rainbow",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "b1c253c4706707fb1c6e27c208b7311d426296b13cfabc4159152c1ed6aab0e3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZSYS",
+    "timestamp": "2026-12-08T05:45:40.708Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "323a5fa2108fbad9ee515893222ccdbf89420463a5a934638e843884be3f0aa9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZWW9",
+    "timestamp": "2026-12-08T05:45:45.801Z",
+    "repository": "apache/pinot",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

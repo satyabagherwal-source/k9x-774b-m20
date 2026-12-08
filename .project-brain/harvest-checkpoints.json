@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T05:33:32.493Z",
+  "last_updated": "2026-12-08T05:45:45.820Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "46c9c6f84948aa9c3cc0a4148df82f432f30c17838c3e7d4ab1d8f9feeaac57f",
-      "verified_at": "2026-12-08T02:59:16.045Z",
+      "content_hash": "323a5fa2108fbad9ee515893222ccdbf89420463a5a934638e843884be3f0aa9",
+      "verified_at": "2026-12-08T05:45:40.725Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:59:16.045Z"
+      "last_updated": "2026-12-08T05:45:40.725Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -12801,14 +12801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rainbow-me-rainbow",
-      "content_hash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
-      "verified_at": "2026-12-05T07:35:49.010Z",
+      "content_hash": "b1c253c4706707fb1c6e27c208b7311d426296b13cfabc4159152c1ed6aab0e3",
+      "verified_at": "2026-12-08T05:45:37.137Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T07:35:49.010Z"
+      "last_updated": "2026-12-08T05:45:37.138Z"
     },
     "zoontek/react-native-permissions": {
       "repository": "zoontek/react-native-permissions",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
-      "content_hash": "5e9637691ebb9356a9165aaef01232f666928d7f01bf118d942653519be0cc42",
-      "verified_at": "2026-12-08T02:58:58.783Z",
+      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
+      "content_hash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
+      "verified_at": "2026-12-08T05:45:29.363Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:58:58.783Z"
+      "last_updated": "2026-12-08T05:45:29.363Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "27953b6b996e50e26749572037e03579ef72ca0f758805c835c0d83313a24693",
-      "verified_at": "2026-12-05T23:07:45.102Z",
+      "content_hash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
+      "verified_at": "2026-12-08T05:45:45.819Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T23:07:45.102Z"
+      "last_updated": "2026-12-08T05:45:45.819Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

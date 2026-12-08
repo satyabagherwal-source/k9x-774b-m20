@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T05:33:40.866Z",
+  "last_updated": "2026-12-08T05:45:54.708Z",
   "total_verified_learnings": 9259,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32323,
+  "total_items": 32328,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "d7b0d8a1",
-      "content_hash": "2180c432f12f5af3d01796b1700234ede6f1cc862ec957924a989cfc1be72465",
+      "content_hash": "896bab1507a68fa9dae6d33acc98e35630a1324ab4da0d0b31210710466bb860",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T02:59:16.785Z"
+      "persisted_at": "2026-12-08T05:45:41.538Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "d7b0d8a1",
-      "content_hash": "b21fdc7d7c7ff04899f8f575fa97cdf3eb7f6a2bb2e1a19054b524b52cdb72ca",
+      "content_hash": "46bdeeaf694496b03b22a4115fab5c1bccd15728866596eb58db2cafcd9985b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:59:17.104Z"
+      "persisted_at": "2026-12-08T05:45:41.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -217194,13 +217194,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "d7b0d8a1",
-      "content_hash": "46c9c6f84948aa9c3cc0a4148df82f432f30c17838c3e7d4ab1d8f9feeaac57f",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "323a5fa2108fbad9ee515893222ccdbf89420463a5a934638e843884be3f0aa9",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217408,7 +217408,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T02:59:15.626Z",
+      "verified_at": "2026-12-08T05:45:40.300Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217422,26 +217422,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "d7b0d8a1",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T02:59:15.626Z"
+      "verified_at": "2026-12-08T05:45:40.300Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1XRC-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-037U-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "104c8eceab708eb1fd3420f0c7a76dc975a967c7410088e9f127a3cd4c792783",
+      "content_hash": "94f82823fb07e4e4c3a91bd47c6f2cc59301c3ae0225eaf5280fbd7b3061ed47",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T02:59:22.540Z"
+      "persisted_at": "2026-12-08T05:45:54.002Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -241104,8 +241104,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "94cd9fbb",
-      "content_hash": "27953b6b996e50e26749572037e03579ef72ca0f758805c835c0d83313a24693",
+      "source_version": "f8b9a8ac",
+      "content_hash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -241198,6 +241198,11 @@
           "number": 12491,
           "title": "Bound archive extraction for controller segment uploads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12896,
+          "title": "IN subqueries that return a NULL in the multi-stage engine",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241205,7 +241210,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T23:07:44.688Z",
+      "verified_at": "2026-12-08T05:45:45.392Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241259,10 +241264,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "94cd9fbb",
-      "content_hash": "8a7be79b092ab96d5d919589e786c5db0988897d8a54fe61b13facdd44d6cfd8",
+      "source_version": "f8b9a8ac",
+      "content_hash": "56acd6f50b8b7afdc3246b8c14da49ca50287bb96a309418d11e55cc53c90d91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:07:46.132Z"
+      "persisted_at": "2026-12-08T05:45:46.961Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -263713,8 +263718,8 @@
       "slug": "rainbow-me-rainbow",
       "platform": "github",
       "source_url": "https://github.com/rainbow-me/rainbow",
-      "source_version": "e5ee9401",
-      "content_hash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
+      "source_version": "7623594a",
+      "content_hash": "b1c253c4706707fb1c6e27c208b7311d426296b13cfabc4159152c1ed6aab0e3",
       "dossier_path": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "promoted_rules": [
@@ -263742,6 +263747,11 @@
           "number": 12377,
           "title": "use the underlying stock's icon in the wallet list and the token sheet's Balance",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12895,
+          "title": "skip simulation on chains where the backend can't simulate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263749,7 +263759,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:35:48.605Z",
+      "verified_at": "2026-12-08T05:45:36.711Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263791,10 +263801,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "repository": "rainbow-me/rainbow",
-      "source_version": "e5ee9401",
-      "content_hash": "6ddaf655ad131db060fbea4fede8d1491bbcf3fa27514490e112fa40880d110e",
+      "source_version": "7623594a",
+      "content_hash": "7bb4e7752c9cef6a30f7d982fa86eff01199e9da6662647faf2954c2cd5aee51",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T07:35:49.767Z"
+      "persisted_at": "2026-12-08T05:45:37.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow",
@@ -263803,10 +263813,10 @@
       "relative_path": "08_VERIFICATION/rainbow-me-rainbow-verification-protocol-empirical-defect-shield-for-rainbow-me-.md",
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me/rainbow",
       "repository": "rainbow-me/rainbow",
-      "source_version": "e5ee9401",
-      "content_hash": "b82848291901757de2dfdb104a804c8c56cf6b80b48f27d29142991a4b0e7e90",
+      "source_version": "7623594a",
+      "content_hash": "568d9f883cf07769839943c614afb3559f60833f4c3b3e798815ca97771fa88f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:35:50.072Z"
+      "persisted_at": "2026-12-08T05:45:38.315Z"
     },
     "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store": {
       "item_id": "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store",
@@ -263828,9 +263838,9 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8037de940163e59ff6e61f6692e37d5855317a35c60612a9478358c1d9ffa58",
+      "content_hash": "2552dc00ac110570e3a8072e6fc7f2d904493477603ddfb5b6a8a322e419a77f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T07:35:55.118Z"
+      "persisted_at": "2026-12-08T05:45:51.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings",
@@ -263840,9 +263850,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me-rainbow-learnings",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e67a17afb3b89a0e1d621f29bd593162876048c395b0d377efcd24c69731d65",
+      "content_hash": "40b10b6df1b51d5c98185aa753f3c5339990297e53ae6e1a344c9cd6316dff45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:35:55.425Z"
+      "persisted_at": "2026-12-08T05:45:52.309Z"
     },
     "rule-8678": {
       "learning_id": "rule-8678",
@@ -266974,9 +266984,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "700722721aa06292eb27410627f17c28a0eeb7f73199572dac286a41e978ccc9",
+      "content_hash": "f78727c1d318a54074f18411087da28d1cecba17a706bea726dbe65b322dfdf6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:32:55.769Z"
+      "persisted_at": "2026-12-08T05:45:54.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -266986,9 +266996,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "69d6785672c8e5812556eed8ce2de4ea81284a52ecc187e22e935209af7f96b3",
+      "content_hash": "069e8db93a69036c7f4e4e04e07e723b36f7ce265ea17454ef4a5a5a46615a0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:32:56.008Z"
+      "persisted_at": "2026-12-08T05:45:54.708Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -287897,13 +287907,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "9d737686beec2cbaa7ad5dde1eba76f07b20747f00e53d517ac925ba6dcbbdba",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "49fee0c740995119d6bc9f6561364c8071bc55fa77997cc31965e3d069d8c050",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T02:58:59.187Z"
+      "persisted_at": "2026-12-08T05:45:29.792Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -287965,9 +287975,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ac7b76955c0de9bc55949ee9d4d6c12229c08a94bca7c0dad0476e245911e3d",
+      "content_hash": "05efb6eee0b6011fbbeb5c8081b3692acec3c97e8af53a0ad2cb2a5d12de028a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T02:59:20.683Z"
+      "persisted_at": "2026-12-08T05:45:50.619Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -290399,7 +290409,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "b9a45346f4a99e7862643bf89dabc4bc081ab2f11df6845ae3ac57574b77ae1e",
+      "content_hash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -290408,7 +290418,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:26:39.849Z",
+      "verified_at": "2026-12-08T05:45:28.903Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -337194,10 +337204,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-pinot-architecture-intelligence-apache-pinot-core-invariants.md",
       "title": "Architecture Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "1b1094b3",
-      "content_hash": "0f0192a2a8bec0d8a1e26a4e755ab671bebc4e68b42e9935d0438e5f787ddf09",
+      "source_version": "f8b9a8ac",
+      "content_hash": "f3a09e6910df2f3e2c3fbbfcb102cd84e308e65c63f7e869be6821ae07d3a733",
       "domain_letter": "G",
-      "persisted_at": "2026-11-22T20:27:45.495Z"
+      "persisted_at": "2026-12-08T05:45:46.622Z"
     },
     "domain_intelligence-architecture-intelligence-twostraws-controlroom-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-twostraws-controlroom-learnings-core-invariants",
@@ -449586,6 +449596,70 @@
       "content_hash": "1bdbba6c1eb71a42709a6c613cf863574c4594686da86df51305ec8b14d448ea",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T05:33:40.239Z"
+    },
+    "rule-12895": {
+      "learning_id": "rule-12895",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12895,
+      "title": "skip simulation on chains where the backend can't simulate",
+      "source_url": "https://github.com/rainbow-me/rainbow",
+      "source_version": "7623594a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:45:36.711Z"
+    },
+    "candidate_directive-skip-simulation-on-chains-where-the-backend-can-t-simulate": {
+      "item_id": "candidate_directive-skip-simulation-on-chains-where-the-backend-can-t-simulate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZQJU-skip-simulation-on-chains-where-the-backend-can-t-simulate.md",
+      "title": "skip simulation on chains where the backend can't simulate",
+      "repository": "rainbow-me/rainbow",
+      "source_version": "7623594a",
+      "content_hash": "7ba79d9113b68a0b378a10a359ec55c279ddac3dceb051ecd493938da8a217ff",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:45:37.579Z"
+    },
+    "rule-12896": {
+      "learning_id": "rule-12896",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12896,
+      "title": "IN subqueries that return a NULL in the multi-stage engine",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "f8b9a8ac",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:45:45.392Z"
+    },
+    "candidate_directive-in-subqueries-that-return-a-null-in-the-multi-stage-engine": {
+      "item_id": "candidate_directive-in-subqueries-that-return-a-null-in-the-multi-stage-engine",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZX94-in-subqueries-that-return-a-null-in-the-multi-stage-engine.md",
+      "title": "IN subqueries that return a NULL in the multi-stage engine",
+      "repository": "apache/pinot",
+      "source_version": "f8b9a8ac",
+      "content_hash": "25cf203faf9874cbe9e36953efa2ed6141feace245e6c317f2776e54b38b8b5e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:45:46.272Z"
+    },
+    "candidate_directive-dapp-request-skip-simulation-on-chains-where-the-backend-can-t-simulate": {
+      "item_id": "candidate_directive-dapp-request-skip-simulation-on-chains-where-the-backend-can-t-simulate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-01D2-dapp-request-skip-simulation-on-chains-where-the-backend-can-t-simulate.md",
+      "title": "dapp-request): skip simulation on chains where the backend can't simulate",
+      "repository": "rainbow-me-rainbow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b086bbdca03a34b534b012afef7b301f6fb12bd344cafd86e3e22c552f295b33",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:45:51.591Z"
     }
   },
   "ai-builder-brain": {

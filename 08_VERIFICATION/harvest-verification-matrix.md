@@ -17059,3 +17059,7 @@
 | `CYCLE-20261208-JV56` | `2026-12-08T05:33:17.034Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | Yes (`1edc9199...`) |
 | `CYCLE-20261208-K52W` | `2026-12-08T05:33:29.912Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12893` | Yes (`f059c19c...`) |
 | `CYCLE-20261208-K726` | `2026-12-08T05:33:32.478Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12894` | Yes (`b13cafb9...`) |
+| `CYCLE-20261208-ZK74` | `2026-12-08T05:45:29.344Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md` | Yes (`aec86df6...`) |
+| `CYCLE-20261208-ZQ74` | `2026-12-08T05:45:37.120Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12895` | Yes (`b1c253c4...`) |
+| `CYCLE-20261208-ZSYS` | `2026-12-08T05:45:40.708Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`323a5fa2...`) |
+| `CYCLE-20261208-ZWW9` | `2026-12-08T05:45:45.801Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12896` | Yes (`8efd19a3...`) |

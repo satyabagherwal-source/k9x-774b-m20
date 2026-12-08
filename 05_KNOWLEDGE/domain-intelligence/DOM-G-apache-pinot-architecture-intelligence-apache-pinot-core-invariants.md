@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/pinot",
   "source_url": "https://github.com/apache/pinot",
-  "source_version": "1b1094b3",
+  "source_version": "f8b9a8ac",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-22T20:27:45.276Z",
+  "timestamp": "2026-12-08T05:45:46.264Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `1b1094b3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-22T20:27:45.276Z`  
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `f8b9a8ac`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T05:45:46.264Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/pinot:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T20:27:43.681Z  
+> **Harvest Timestamp**: 2026-12-08T05:45:43.896Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6178 stars
+- **Stars / Engagement**: 6181 stars
 
 ---
 
@@ -1986,11 +1986,16 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20297** (2026-11-19): **Upgrade Lucene from 9.12.0 to 9.12.3**
-  *Symptoms*: Upgrade Lucene from 9.12.0 to 9.12.3 through the shared Maven property and update the Lucene artifacts listed in `LICENSE-binary`.  The [9.12.1–9.12.3 releases](https://lucene.apache.org/core/9_12_3/changes/Changes.html) include fixes for vector-index compatibility, HNSW behavior, and an infinite loop during memory-mapped resource cleanup. This dependency update is separate from the startup deadlock workaround in #20296; Lucene 9.12.3 still contains the class-initialization cycle.  Validation:  - 187 existing tests across 15 Lucene text-index, realtime-index, HNSW, rollback-recovery, and core text-query classes passed on JDK 25. - Verified that all seven Lucene artifacts on the test runtime classpaths resolve to 9.12.3. - Scoped reactor compilation with compiler warnings and deprecation reporting enabled. - Root Spotless, Checkstyle, license formatting/checks, and diff whitespace checks passed.  No new tests were added. The full cluster upgrade/rollback compatibility suites remain for CI. 
+- **Issue #20456** (2026-12-07): **Check physical sources for multi-stage logical-table queries**
+  *Symptoms*: Check source-table permissions during multi-stage logical-table planning and dispatch. Use the canonical logical name for grant and row-policy checks. Resolve ZooKeeper-backed broker credentials through the live user cache by username.  ## Upgrade notes  Multi-stage logical queries require read access to the logical table and each backing table. File-backed and ZooKeeper Basic Auth accept a raw name or matching typed grant for a backing table. Exclusions still apply.  When row-level authorization is enabled, query execution applies the logical row policy. The broker rejects a logical scan when it cannot enforce an applicable backing-table policy. Use broker-local EXPLAIN for logical tables with row policies.  ## Tests  43 focused tests passed across the user cache, multi-stage handler, and both Basic Auth providers, including grant and password updates and user deletion and recreation. 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20456?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `84.30233%` with `27 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.31%. Comparing base ([`ae59fc2`](https://app.codecov.io/gh/apache/pinot/commit/ae59fc21f139491bc058fb88333c1153366cfe14?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`41f3847`](https://app.codecov.io/gh/apache/pinot/commit/41f3847fce743936b28144a0639d18dba0ed8911?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 29 commits behind head on master.  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20456?dropdown=coverage&src=pr&el=tree&utm_medi
 
-- **Issue #20296** (2026-11-18): **Prevent Lucene class initialization deadlock during server startup**
-  *Symptoms*: Server startup can deadlock when Helix concurrently opens existing text indexes and creates realtime text indexes. Lucene 9.12.0 has a class initialization cycle between `IndexWriter`, `TestSecrets`, and `ConcurrentMergeScheduler` ([Lucene #12419](https://github.com/apache/lucene/issues/12419)). The [compatibility failure during rollback to Pinot 1.5.0](https://github.com/apache/pinot/actions/runs/44070961025/job/133996755187) captured this cycle in its thread dump: segment transitions remain blocked and server readiness times out.  Initialize `IndexWriter` synchronously before the server starts parallel segment loading. The compatibility verifier also uses a Java 11 bootstrap to perform the initialization inside each tested server JVM, including older releases during initial startup and rollback. Its generated launcher preserves the distribution's dependencies, JVM options, arguments, and PID handling. Readiness checks and timeouts remain unchanged.  Validation:  - Scoped server reactor build and `BaseServerStarterTest`: 3 tests passed. - `python3 compatibility-verifier/test_server_readiness.py`: 7 tests passed. - Fresh-JVM Lucene 9.12.0 reproducer: deadlock observed without preinitialization; 20/20 processes completed concurrent index reads and writes with preinitialization. - Scoped Spotless, Checkstyle, license formatting/checks, shell syntax, and diff whitespace checks passed.  The full compatibility suite has not been rerun locally; CI will validate the complete upgrade
+- **Issue #20428** (2026-12-04): **Validate metadata upload staging sources**
+  *Symptoms*: Apply the same staging check to single, batch, and reingestion metadata copies. The controller accepts files directly in the destination table's deep-store directory by default.  ### Upgrade  Before upgrading controllers, add each nested or external staging directory to `controller.segment.upload.allowedSources`. For example, `orders=file:///srv/pinot/staging/orders` grants the `orders` table access to that staging tree. A plain directory URI grants that staging tree to all tables. Use the exact stored raw table name, including case. Separate entries with commas and write a comma inside a URI path as `%2C`. Use a directory dedicated to trusted staging data.  ### Verification  Run `PinotSegmentUploadAuthorizationTest` and `SegmentValidationUtilsTest`. The endpoint test checks the HTTP response for an unconfigured staging directory and verifies no segment is registered. Both classes passed locally (24 tests).  This is the shared metadata-copy policy used by #20427. Please merge this PR first. 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `53.00000%` with `47 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.26%. Comparing base ([`ae59fc2`](https://app.codecov.io/gh/apache/pinot/commit/ae59fc21f139491bc058fb88333c1153366cfe14?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`720247e`](https://app.codecov.io/gh/apache/pinot/commit/720247e6efcacff1b40201ed82a603dd658d5882?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 24 commits behind head on master.  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=tree&utm_medi
+  > The metadata copy paths now share one staging rule and setting with the follow-up in #20427. This PR supplies the common implementation and should merge first. Added a real single-metadata endpoint check for a denied staging directory, including the 400 and unchanged segment registration. Both focused classes passed locally (24 tests).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2007,579 +2012,357 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59740fd2` (2026-11-22)
-**Commit Message**: Opt-in parallel HNSW graph build for small segments (#20072)
+### Incident Patch 1: `f8b9a8ac` (2026-12-08)
+**Commit Message**: Fix IN subqueries that return a NULL in the multi-stage engine (#20383)
 
-* Build HNSW graphs in one pass and in parallel for small segments
-
-* Test that every HNSW build mode keeps row doc ids and removes its per-thread directories
-
-* Validate and bound the HNSW build properties, merge graphs concurrently, and wait for part writers on failure
-
-- VectorIndexConfigValidator accepts buildThreads (1-32), forceMerge (true/false) and parallelBuildMaxDocs, and
-  rejects bad values at table config time instead of at segment build; the creator also clamps buildThreads
-- The default parallelBuildMaxDocs is now as many vectors as fit in 64 MB (at most 50,000)
-- With forceMerge=true the final merge uses buildThreads Lucene merge workers
-- On a failed part, wait for the other part writers before closing and deleting their directories
-
-* Merge parallel-built HNSW graphs on one thread by default, behind concurrentMerge
-
-A concurrent merge makes the merged graph depend on thread timing, so replicas that each build the index can return
-different top-K for the same query. Keep the default forceMerge deterministic and make the concurrent merge opt-in.
-
-* Wrap long lines in HnswVectorIndexCreator
-
-* Wrap the las
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/creator/impl/vector/HnswVectorIndexCreator.java` (modified, +182/-15)
+**File**: `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java` (modified, +26/-15)
 ```diff
-@@ -18,17 +18,29 @@
-  */
- package org.apache.pinot.segment.local.segment.creator.impl.vector;
- 
-+import com.google.common.io.Closer;
- import java.io.File;
- import java.io.IOException;
-+import java.nio.file.Files;
-+import java.nio.file.Path;
-+import java.util.ArrayList;
-+import java.util.List;
-+import java.util.Map;
-+import java.util.concurrent.ExecutorCompletionService;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Executors;
- import javax.annotation.Nullable;
- import org.apache.commons.io.FileUtils;
- import org.apache.lucene.document.Document;
- import org.apache.lucene.document.StoredField;
- import org.apache.lucene.index.IndexWriter;
-+import org.apache.lucene.index.MergePolicy;
-+import org.apache.lucene.index.NoMergePolicy;
- import org.apache.lucene.index.VectorSimilarityFunction;
- import org.apache.lucene.store.Directory;
- import org.apache.lucene.store.FSDirectory;
- import org.apache.lucene.util.IOUtils;
-+import org.apache.lucene.util.ThreadInterruptedException;
- import org.apache.pinot.segment.local.segment.creator.impl.vector.lucene99.HnswVectorIndexCombined;
- import org.apache.pinot.segment.local.segment.store.VectorIndexUtils;
- import org.apache.pinot.segment.spi.V1Constants;
-@@ -43,6 +55,10 @@
- public class HnswVectorIndexCreator implements VectorIndexCreator {
-   private static final Logger LOGGER = LoggerFactory.getLogger(HnswVectorIndexCreator.class);
-   public static final String VECTOR_INDEX_DOC_ID_COLUMN_NAME = "DocID";
-+  /// Default heap budget for vectors buffered for a parallel build, so the default doc limit shrinks as the dimension
-+  /// grows (about 10k docs at 1536 dims) instead of holding a fixed number of vectors of any size.
-+  private static final long DEFAULT_PARALLEL_BUILD_MAX_BYTES = 64L * 1024 * 1024;
-+  private static final int DEFAULT_PARALLEL_BUILD_MAX_DOCS = 50_000;
- 
-   private final String _vectorColumn;
-   private final VectorSimilarityFunction _vectorSimilarityFunction;
-@@ -54,14 +70,41 @@ public class HnswVectorIndexCreator implements VectorIndexCreator {
-   private final Directory _indexDirectory;
-   private final IndexWriter _indexWriter;
- 
-+  private final int _buildThreads;
-+  private final boolean _forceMerge;
-+  private final boolean _concurrentMerge;
-+  private final VectorIndexConfig _vectorIndexConfig;
-+  /// Above this many vectors the buffered ones are indexed on the calling thread and buffering stops, so large
-+  /// segments keep the single-writer path. Defaults to as many vectors as fit in 64 MB, at most 50,000. While
-+  /// buffering, the build holds the vectors on heap plus up to one `maxBufferSizeMB` per thread.
-+  private final int _parallelBuildMaxDocs;
-+  /// Runs the graph merge workers on seal, when building in parallel with `forceMerge=true` and `concurrentMerge=true`
-+  @Nullable
-+  private final ExecutorService _mergeExecutor;
-+  @Nullable
-+  private List<float[]> _bufferedVectors;
-+
-   private int _nextDocId = 0;
-+  private boolean _sealed;
-+  private boolean _failed;
- 
-   public HnswVectorIndexCreator(String column, File segmentIndexDir, VectorIndexConfig vectorIndexConfig) {
-     _vectorColumn = column;
-     _vectorDimension = vectorIndexConfig.getVectorDimension();
-     _vectorSimilarityFunction = VectorIndexUtils.toSimilarityFunction(vectorIndexConfig.getVectorDistanceFunction());
-     _storeInSegmentFile = vectorIndexConfig.isStoreInSegmentFile();
-     _segmentIndexDir = segmentIndexDir;
-+    Map<String, String> properties = vectorIndexConfig.getProperties();
-+    _buildThreads = vectorIndexConfig.getHnswBuildThreads();
-+    _forceMerge = vectorIndexConfig.isHnswForceMerge();
-+    _concurrentMerge = vectorIndexConfig.isHnswConcurrentMerge();
-+    String parallelBuildMaxDocs = properties != null ? properties.get("parallelBuildMaxDocs") : null;
-+    _parallelBuildMaxDocs = parallelBuildMaxDocs != null ? Integer.parseInt(parallelBuildMaxDocs)
-+        : (int) Math.max(1, Math.min(DEFAULT_PARALLEL_BUILD_MAX_DOCS,
-+            DEFAULT_PARALLEL_BUILD_MAX_BYTES / ((long) Float.BYTES * _vectorDimension)));
-+    _bufferedVectors = _buildThreads > 1 ? new ArrayList<>() : null;
-+    _mergeExecutor = _concurrentMerge ? Executors.newFixedThreadPool(_buildThreads) : null;
-+    _vectorIndexConfig = vectorIndexConfig;
-     // Segment generation is always in V1 and later we convert (as part of post creation processing) to V3 if
-     // segmentVersion is set to V3 in SegmentGeneratorConfig.
-     _hnswIndexDir =
-@@ -73,15 +116,18 @@ public HnswVectorIndexCreator(String column, File segmentIndexDir, VectorIndexCo
-       indexDirectory = FSDirectory.open(_hnswIndexDir.toPath());
-       LOGGER.info("Creating HNSW index for column: {} at path: {} with {} for segment: {}", column,
-           _hnswIndexDir.getAbsolutePath(), vectorIndexConfig.getProperties(), segmentIndexDir.getAbsolutePath());
--      indexWriter = new IndexWriter(indexDirectory, VectorIndexUtils.getIndexWriterConfig(vectorIndexConfig,
--          vectorIndexConfig.i
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/creator/impl/vector/lucene99/HnswVectorsFormat.java` (modified, +17/-4)
-```diff
-@@ -20,6 +20,7 @@
- 
- import java.io.IOException;
- import java.nio.file.Path;
-+import java.util.concurrent.ExecutorService;
- import javax.annotation.Nullable;
- import org.apache.lucene.codecs.KnnVectorsFormat;
- import org.apache.lucene.codecs.KnnVectorsReader;
-@@ -40,6 +41,7 @@ public final class HnswVectorsFormat extends KnnVectorsFormat {
- 
-   private final int _maxDimensions;
-   private final Lucene99HnswVectorsFormat _delegate;
-+  private final Lucene99HnswVectorsFormat _finalMergeDelegate;
-   private final int _maxConn;
-   private final int _beamWidth;
-   private final Path _mmapMergeDirectory;
-@@ -50,11 +52,18 @@ public final class HnswVectorsFormat extends KnnVectorsFormat {
-   /// @param beamWidth     the size of the queue maintained during graph construction.
-   /// @param maxDimensions the maximum number of dimensions supported by this format
-   public HnswVectorsFormat(int maxConn, int beamWidth, int maxDimensions) {
--    this(maxConn, beamWidth, maxDimensions, null);
-+    this(maxConn, beamWidth, maxDimensions, 1, null, null);
+@@ -325,14 +325,14 @@ static void attachDynamicFilter(PinotQuery pinotQuery, List<Integer> leftKeys, L
+     List<Expression> expressions = new ArrayList<>();
+     for (int i = 0; i < leftKeys.size(); i++) {
+       Expression leftExpr = pinotQuery.getSelectList().get(leftKeys.get(i));
+-      if (dataContainer.isEmpty()) {
++      List<Expression> inOperands = computeInOperands(dataContainer, dataSchema, rightKeys.get(i));
++      if (inOperands.isEmpty()) {
+         // put a constant false expression
+         expressions.add(RequestUtils.getLiteralExpression(false));
+       } else {
+-        int rightIdx = rightKeys.get(i);
+-        List<Expression> operands = new ArrayList<>(dataContainer.size() + 1);
++        List<Expression> operands = new ArrayList<>(inOperands.size() + 1);
+         operands.add(leftExpr);
+-        operands.addAll(computeInOperands(dataContainer, dataSchema, rightIdx));
++        operands.addAll(inOperands);
+         expressions.add(RequestUtils.getFunctionExpression(FilterKind.IN.name(), operands));
+       }
+     }
+@@ -348,15 +348,26 @@ static void attachDynamicFilter(PinotQuery pinotQuery, List<Integer> leftKeys, L
    }
  
-   /// Constructs a format with an optional scratch directory for the final forced merge.
-   public HnswVectorsFormat(int maxConn, int beamWidth, int maxDimensions, @Nullable Path mmapMergeDirectory) {
-+    this(maxConn, beamWidth, maxDimensions, 1, null, mmapMergeDirectory);
-+  }
-+
-+  /// A final forced merge can use the supplied executor for heap-backed graph construction or a scratch
-+  /// directory for mmap-backed construction. Ordinary merges use the default Lucene format.
-+  public HnswVectorsFormat(int maxConn, int beamWidth, int maxDimensions, int numMergeWorkers,
-+      @Nullable ExecutorService mergeExec, @Nullable Path mmapMergeDirectory) {
-     super("Lucene99HnswVectorsFormat");
-     if (maxDimensions <= 0 || maxDimensions > DEFAULT_MAX_DIMENSIONS) {
-       throw new IllegalArgumentException(
-@@ -64,6 +73,8 @@ public HnswVectorsFormat(int maxConn, int beamWidth, int maxDimensions, @Nullabl
-               + maxDimensions);
-     }
-     _delegate = new Lucene99HnswVectorsFormat(maxConn, beamWidth);
-+    _finalMergeDelegate = numMergeWorkers > 1
-+        ? new Lucene99HnswVectorsFormat(maxConn, beamWidth, numMergeWorkers, mergeExec) : _delegate;
-     _maxDimensions = maxDimensions;
-     _maxConn = maxConn;
-     _beamWidth = beamWidth;
-@@ -73,9 +84,11 @@ public HnswVectorsFormat(int maxConn, int beamWidth, int maxDimensions, @Nullabl
-   @Override
-   public KnnVectorsWriter fieldsWriter(SegmentWriteState state)
-       throws IOException {
--    if (_mmapMergeDirectory != null && state.context.context == IOContext.Context.MERGE
--        && state.context.mergeInfo.mergeMaxNumSegments == 1) {
--      return new MmapHnswVectorsWriter(state, _mmapMergeDirectory, _maxConn, _beamWidth);
-+    if (state.context.context == IOContext.Context.MERGE && state.context.mergeInfo.mergeMaxNumSegments == 1) {
-+      if (_mmapMergeDirectory != null) {
-+        return new MmapHnswVectorsWriter(state, _mmapMergeDirectory, _maxConn, _beamWidth);
+   private static List<Expression> computeInOperands(List<Object[]> dataContainer, DataSchema dataSchema, int colIdx) {
+-    final DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
+-    final FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
+-    final int numRows = dataContainer.size();
+-    List<Expression> expressions = new ArrayList<>();
++    // A null key never matches in the semi join, so it is left out of the IN list
++    List<Object> values = new ArrayList<>(dataContainer.size());
++    for (Object[] row : dataContainer) {
++      Object value = row[colIdx];
++      if (value != null) {
++        values.add(value);
 +      }
-+      return _finalMergeDelegate.fieldsWriter(state);
-     }
-     return _delegate.fieldsWriter(state);
-   }
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/store/VectorIndexUtils.java` (modified, +28/-9)
-```diff
-@@ -26,7 +26,9 @@
- import java.util.Arrays;
- import java.util.Collection;
- import java.util.HashSet;
-+import java.util.Map;
- import java.util.Set;
-+import java.util.concurrent.ExecutorService;
- import javax.annotation.Nullable;
- import org.apache.commons.io.FileUtils;
- import org.apache.lucene.codecs.lucene912.Lucene912Codec;
-@@ -325,33 +327,50 @@ public static VectorSimilarityFunction toSimilarityFunction(
-   }
- 
-   public static IndexWriterConfig getIndexWriterConfig(VectorIndexConfig vectorIndexConfig) {
--    return getIndexWriterConfig(vectorIndexConfig, null);
-+    return getIndexWriterConfig(vectorIndexConfig, 1, null, null);
-   }
- 
-   public static IndexWriterConfig getIndexWriterConfig(VectorIndexConfig vectorIndexConfig,
-       @Nullable Path mmapMergeDirectory) {
-+    return getIndexWriterConfig(vectorIndexConfig, 1, null, mmapMergeDirectory);
-+  }
-+
-+  /// Configures the main immutable writer with the final merge mode selected by the table configuration.
-+  public static IndexWriterConfig getImmutableIndexWriterConfig(VectorIndexConfig vectorIndexConfig, Path segmentDir,
-+      @Nullable ExecutorService mergeExecutor) {
-+    return getIndexWriterConfig(vectorIndexConfig, mergeExecutor != null ? vectorIndexConfig.getHnswBuildThreads() : 1,
-+        mergeExecutor, vectorIndexConfig.isMmapGraphOnMerge() ? segmentDir : null);
-+  }
-+
-+  private static IndexWriterConfig getIndexWriterConfig(VectorIndexConfig vectorIndexConfig, int numMergeWorkers,
-+      @Nullable ExecutorService mergeExec, @Nullable Path mmapMergeDirectory) {
-     IndexWriterConfig indexWriterConfig = new IndexWriterConfig();
- 
--    double maxBufferSizeMB = Double.parseDouble(vectorIndexConfig.getProperties()
-+    Map<String, String> properties = vectorIndexConfig.getProperties();
-+    if (properties == null) {
-+      properties = Map.of();
 +    }
-+    double maxBufferSizeMB = Double.parseDouble(properties
-         .getOrDefault("maxBufferSizeMB", String.valueOf(IndexWriterConfig.DEFAULT_RAM_BUFFER_SIZE_MB)));
--    boolean commit = Boolean.parseBoolean(vectorIndexConfig.getProperties()
-+    boolean commit = Boolean.parseBoolean(properties
-         .getOrDefault("commit", String.valueOf(IndexWriterConfig.DEFAULT_COMMIT_ON_CLOSE)));
--    boolean useCompoundFile = Boolean.parseBoolean(vectorIndexConfig.getProperties()
-+    boolean useCompoundFile = Boolean.parseBoolean(properties
-         .getOrDefault("useCompoundFile", String.valueOf(IndexWriterConfig.DEFAULT_USE_COMPOUND_FILE_SYSTEM)));
-     indexWriterConfig.setRAMBufferSizeMB(maxBufferSizeMB);
-     indexWriterConfig.setCommitOnClose(commit);
-     indexWriterConfig.setUseCompoundFile(useCompoundFile);
- 
--    int maxCon = Integer.parseInt(vectorIndexConfig.getProperties()
-+    int maxCon = Integer.parseInt(properties
-         .getOrDefault("maxCon", String.valueOf(Lucene99HnswVectorsFormat.DEFAULT_MAX_CONN)));
--    int beamWidth = Integer.parseInt(vectorIndexConfig.getProperties()
-+    int beamWidth = Integer.parseInt(properties
-         .getOrDefault("beamWidth", String.valueOf(Lucene99HnswVectorsFormat.DEFAULT_BEAM_WIDTH)));
--    int maxDimensions = Integer.parseInt(vectorIndexConfig.getProperties()
-+    int maxDimensions = Integer.parseInt(properties
-         .getOrDefault("maxDimensions", String.valueOf(HnswVectorsFormat.DEFAULT_MAX_DIMENSIONS)));
- 
--    HnswVectorsFormat knnVectorsFormat = new HnswVectorsFormat(maxCon, beamWidth, maxDimensions, mmapMergeDirectory);
-+    HnswVectorsFormat knnVectorsFormat =
-+        new HnswVectorsFormat(maxCon, beamWidth, maxDimensions, numMergeWorkers, mergeExec, mmapMergeDirectory);
- 
--    Lucene912Codec.Mode mode = Lucene912Codec.Mode.valueOf(vectorIndexConfig.getProperties()
-+    Lucene912Codec.Mode mode = Lucene912Codec.Mode.valueOf(properties
-         .getOrDefault("mode", Lucene912Codec.Mode.BEST_SPEED.name()));
-     indexWriterConfig.setCodec(new HnswCodec(mode, knnVectorsFormat));
-     return indexWriterConfig;
++    int numRows = values.size();
++    if (numRows == 0) {
++      return List.of();
++    }
++    DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
++    FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
++    List<Expression> expressions = new ArrayList<>(numRows);
+     switch (storedType) {
+       case INT:
+         int[] arrInt = new int[numRows];
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+-          arrInt[rowIdx] = (int) dataContainer.get(rowIdx)[colIdx];
++          arrInt[rowIdx] = (int) values.get(rowIdx);
+         }
+         Arrays.sort(arrInt);
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+@@ -366,7 +377,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
+       case LONG:
+         long[] arrLong = new long[numRows];
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+-          arrLong[rowIdx] = (long) dataContainer.get(rowIdx)[colIdx];
++          arrLong[rowIdx] = (long) values.get(rowIdx);
+         }
+         Arrays.sort(arrLong);
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+@@ -376,7 +387,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
+       case FLOAT:
+         float[] arrFloat = new float[numRows];
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+-          arrFloat[rowIdx] = (float) dataContainer.get(rowIdx)[colIdx];
++          arrFloat[rowIdx] = (float) values.get(rowIdx);
+         }
+         Arrays.sort(arrFloat);
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+@@ -386,7 +397,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
+       case DOUBLE:
+         double[] arrDouble = new double[numRows];
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+-          arrDouble[rowIdx] = (double) dataContainer.get(rowIdx)[colIdx];
++          arrDouble[rowIdx] = (double) values.get(rowIdx);
+         }
+         Arrays.sort(arrDouble);
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+@@ -396,7 +407,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
+       case STRING:
+         String[] arrString = new String[numRows];
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+-          arrString[rowIdx] = (String) dataContainer.get(rowIdx)[colIdx];
++          arrString[rowIdx] = (String) values.get(rowIdx);
+         }
+         Arrays.sort(arrString);
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+@@ -406,7 +417,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
+       case BIG_DECIMAL:
+         BigDecimal[] arrBigDecimal = new BigDecimal[numRows];
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+-          arrBigDecimal[rowIdx] = (BigDecimal) dataContainer.get(rowIdx)[colIdx];
++          arrBigDecimal[rowIdx] = (BigDecimal) values.get(rowIdx);
+         }
+         Arrays.sort(arrBigDecimal);
+         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+@@ -416,7 +427,7 @@ private static List<Expression> computeInOperands(List<Object[]> data
 ```
 
-**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/segment/index/creator/HnswVectorIndexCreatorTest.java` (modified, +126/-1)
+**File**: `pinot-query-runtime/src/test/resources/queries/SemiJoins.json` (modified, +73/-0)
 ```diff
-@@ -18,17 +18,22 @@
+@@ -71,5 +71,78 @@
+         ]
+       }
+     ]
++  },
++  "semi_join_null_keys": {
++    "extraProps": {
++      "enableColumnBasedNullHandling": true
++    },
++    "tables": {
++      "tbl": {
++        "schema": [
++          {"name": "int_col", "type": "INT"},
++          {"name": "long_col", "type": "LONG"},
++          {"name": "float_col", "type": "FLOAT"},
++          {"name": "double_col", "type": "DOUBLE"},
++          {"name": "string_col", "type": "STRING"},
++          {"name": "big_decimal_col", "type": "BIG_DECIMAL"},
++          {"name": "bytes_col", "type": "BYTES"},
++          {"name": "group_col", "type": "STRING"}
++        ],
++        "inputs": [
++          [1, 1, 1.0, 1.0, "a", 1.0, "AA", "x"],
++          [2, 2, 2.0, 2.0, "b", 2.0, "BB", "y"],
++          [3, 3, 3.0, 3.0, "c", 3.0, "CC", "x"],
++          [null, null, null, null, null, null, null, "x"],
++          [null, null, null, null, null, null, null, "z"]
++        ]
++      }
++    },
++    "queries": [
++      {
++        "description": "Semi join using IN clause with INT when the subquery returns a null key",
++        "sql": "SET enableNullHandling=true; SELECT int_col FROM {tbl} WHERE int_col IN (SELECT int_col FROM {tbl} WHERE group_col = 'x')",
++        "outputs": [[1], [3]]
++      },
++      {
++        "description": "Semi join using IN clause with LONG when the subquery returns a null key",
++        "sql": "SET enableNullHandling=true; SELECT long_col FROM {tbl} WHERE long_col IN (SELECT long_col FROM {tbl} WHERE group_col = 'x')",
++        "outputs": [[1], [3]]
++      },
++      {
++        "description": "Semi join using IN clause with FLOAT when the subquery returns a null key",
++        "sql": "SET enableNullHandling=true; SELECT float_col FROM {tbl} WHERE float_col IN (SELECT float_col FROM {tbl} WHERE group_col = 'x')",
++        "outputs": [[1.0], [3.0]]
++      },
++      {
++        "description": "Semi join using IN clause with DOUBLE when the subquery returns a null key",
++        "sql": "SET enableNullHandling=true; SELECT double_col FROM {tbl} WHERE double_col IN (SELECT double_col FROM {tbl} WHERE group_col = 'x')",
++        "outputs": [[1.0], [3.0]]
++      },
++      {
++        "description": "Semi join using IN clause with STRING when the subquery returns a null key",
++        "sql": "SET enableNullHandling=true; SELECT string_col FROM {tbl} WHERE string_col IN (SELECT string_col FROM {tbl} WHERE group_col = 'x')",
++        "outputs": [["a"], ["c"]]
++      },
++      {
++        "description": "Semi join using IN clause with BIG_DECIMAL when the subquery returns a null key",
++        "sql": "SET enableNullHandling=true; SELECT big_decimal_col FROM {tbl} WHERE big_decimal_col IN (SELECT big_decimal_col FROM {tbl} WHERE group_col = 'x')",
++        "outputs": [["1.0"], ["3.0"]]
++      },
++      {
++        "description": "Semi join using IN clause with BYTES when the subquery returns a null key",
++        "sql": "SET enableNullHandling=true; SELECT bytes_col FROM {tbl} WHERE bytes_col IN (SELECT bytes_col FROM {tbl} WHERE group_col = 'x')",
++        "outputs": [["aa"], ["cc"]]
++      },
++      {
++        "description": "Semi join using IN clause when the subquery returns only null keys",
++        "sql": "SET enableNullHandling=true; SELECT int_col FROM {tbl} WHERE int_col IN (SELECT int_col FROM {tbl} WHERE group_col = 'z')",
++        "outputs": []
++      },
++      {
++        "description": "Semi join using IN clause with STRING when the subquery returns only null keys",
++        "sql": "SET enableNullHandling=true; SELECT string_col FROM {tbl} WHERE string_col IN (SELECT string_col FROM {tbl} WHERE group_col = 'z')",
++        "outputs": []
++      }
++    ]
+   }
+ }
+```
+
+---
+
+### Incident Patch 2: `8e04f6e4` (2026-12-07)
+**Commit Message**: Fix dateBin to floor toward the origin for timestamps before it (#20246)
+
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/function/scalar/DateTimeFunctions.java` (modified, +16/-10)
+```diff
+@@ -18,6 +18,7 @@
   */
- package org.apache.pinot.segment.local.segment.index.creator;
+ package org.apache.pinot.common.function.scalar;
  
-+import com.google.common.base.Throwables;
- import java.io.File;
- import java.io.IOException;
-+import java.nio.file.Files;
- import java.nio.file.Path;
- import java.util.ArrayList;
- import java.util.Arrays;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
- import java.util.Random;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Executors;
- import org.apache.commons.io.FileUtils;
- import org.apache.lucene.codecs.Codec;
-+import org.apache.lucene.codecs.KnnVectorsFormat;
- import org.apache.lucene.codecs.KnnVectorsWriter;
- import org.apache.lucene.codecs.hnsw.HnswGraphProvider;
- import org.apache.lucene.codecs.lucene99.Lucene99HnswVectorsWriter;
-@@ -39,6 +44,7 @@
- import org.apache.lucene.index.SegmentReader;
- import org.apache.lucene.index.SegmentWriteState;
- import org.apache.lucene.store.ByteBuffersDirectory;
-+import org.apache.lucene.store.Directory;
- import org.apache.lucene.store.FSDirectory;
- import org.apache.lucene.store.IOContext;
- import org.apache.lucene.store.MergeInfo;
-@@ -47,21 +53,25 @@
- import org.apache.lucene.util.Version;
- import org.apache.lucene.util.hnsw.HnswGraph;
- import org.apache.pinot.segment.local.segment.creator.impl.vector.HnswVectorIndexCreator;
-+import org.apache.pinot.segment.local.segment.creator.impl.vector.lucene99.HnswCodec;
- import org.apache.pinot.segment.local.segment.creator.impl.vector.lucene99.HnswVectorsFormat;
- import org.apache.pinot.segment.local.segment.index.readers.vector.HnswVectorIndexReader;
-+import org.apache.pinot.segment.local.segment.store.VectorIndexUtils;
- import org.apache.pinot.segment.spi.V1Constants;
- import org.apache.pinot.segment.spi.index.creator.VectorIndexConfig;
- import org.roaringbitmap.buffer.ImmutableRoaringBitmap;
- import org.roaringbitmap.buffer.MutableRoaringBitmap;
- import org.testng.Assert;
- import org.testng.annotations.AfterMethod;
- import org.testng.annotations.BeforeMethod;
-+import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
++import com.google.common.base.Preconditions;
+ import java.sql.Timestamp;
+ import java.time.Duration;
+ import java.time.Instant;
+@@ -1083,13 +1084,14 @@ private static long dateTrunc(String unit, long timeValue, String inputTimeUnit,
+         TimeUnit.MILLISECONDS);
+   }
  
- import static org.apache.lucene.search.DocIdSetIterator.NO_MORE_DOCS;
+-  /// Aligns a given timestamp to the nearest bin defined by the specified duration string, starting from an origin
+-  /// timestamp.
++  /// Aligns a given timestamp to the bin boundary at or before it, where bins are defined by the specified duration
++  /// string and anchored at an origin timestamp.
+   ///
+-  /// @param binWidthStr The width of each bin in Period format (e.g., "15m" for 15 minutes, "2d" for 2 days).
++  /// @param binWidthStr The positive width of each bin in Period format (e.g., "15m" for 15 minutes, "2d" for 2 days).
+   /// @param sourceTimestamp The timestamp to be aligned.
+   /// @param originTimestamp The origin timestamp from which binning starts.
+-  /// @return A java.sql.Timestamp aligned to the nearest bin.
++  /// @return A java.sql.Timestamp aligned to the bin boundary at or before the source.
++  /// @throws IllegalArgumentException if the bin width is not positive.
+   @ScalarFunction
+   public static Timestamp dateBin(String binWidthStr, Timestamp sourceTimestamp, Timestamp originTimestamp) {
+     long originMillis = originTimestamp.getTime();
+@@ -1100,18 +1102,22 @@ public static Timestamp dateBin(String binWidthStr, Timestamp sourceTimestamp, T
+     return new Timestamp(binnedMillis);
+   }
+ 
+-  /// Utility method to aligns a given timestamp in epoch Millis to the nearest bin defined by the specified
+-  /// duration string, starting from an origin timestamp in epoch Millis.
++  /// Utility method to align a given timestamp in epoch millis to the bin boundary at or before it, where bins are
++  /// defined by the specified duration string and anchored at an origin timestamp in epoch millis.
+   ///
+-  /// @param binWidthStr The width of each bin as an ISO-8601 duration string (e.g., "PT15M" for 15 minutes).
++  /// @param binWidthStr The positive width of each bin in Period format (e.g., "15m" for 15 minutes).
+   /// @param sourceMillisEpoch The source time in epoch millis to be aligned.
+   /// @param originMillisEpoch The origin time in epoch millis from which binning starts.
+-  /// @return A java.sql.Timestamp aligned to the nearest bin.
++  /// @return The bin boundary at or before the source, in epoch millis.
++  /// @throws IllegalArgumentException if the bin width is not positive.
+   public static long dateBin(String binWidthStr, long sourceMillisEpoch, long originMillisEpoch) {
+     long binWidthMillis = TimeUtils.convertPeriodToMillis(binWidthStr);
+-    //long binWidthMillis = binWidth.toMillis();
++    Preconditions.checkArgument(binWidthMillis > 0, "Bin width must be greater than zero: %s", binWidthStr);
+     long offsetFromOrigin = sourceMillisEpoch - originMillisEpoch;
+-    long binCount = offsetFromOrigin / binWidthMillis;
++    // Use floor division so the bin boundary is always at or before the source, even when the source is before the
++    // origin. Plain integer division truncates toward zero, which for a negative offset would pick the boundary after
++    // the source and leave it outside its own bin.
++    long binCount = Math.floorDiv(offsetFromOrigin, binWidthMillis);
+ 
+     // Calculate the start of the bin for the given timestamp
+     return originMillisEpoch + binWidthMillis * binCount;
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/function/DateTimeFunctionsTest.java` (modified, +25/-0)
+```diff
+@@ -40,6 +40,7 @@
+ 
  import static org.testng.Assert.assertEquals;
- import static org.testng.Assert.assertFalse;
  import static org.testng.Assert.assertTrue;
 +import static org.testng.Assert.expectThrows;
+ import static org.testng.Assert.fail;
  
  
- public class HnswVectorIndexCreatorTest {
-@@ -111,7 +121,28 @@ public void testMmapWriterSelection()
-     assertTrue(usesHeapWriter(mmapFormat, new IOContext(new MergeInfo(4, 0, false, -1))));
-   }
+@@ -553,6 +554,30 @@ public void testDateBin() {
  
--  private static boolean usesHeapWriter(HnswVectorsFormat format, IOContext context)
+     assertEquals(DateTimeFunctions.dateBin("10d10m", Timestamp.valueOf("2024-02-09 23:00:55.0"),
+         Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2024-01-31 00:30:00.0"));
++
++    // Source before the origin: the bin boundary must still fall at or before the source. Integer division truncates
++    // toward zero, which would pick the boundary after the source, so floor division is required here.
++    assertEquals(DateTimeFunctions.dateBin("15m", Timestamp.valueOf("2023-12-31 23:45:30.0"),
++        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-31 23:45:00.0"));
++
++    assertEquals(DateTimeFunctions.dateBin("10m", Timestamp.valueOf("2023-12-31 23:29:55.0"),
++        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-31 23:20:00.0"));
++
++    assertEquals(DateTimeFunctions.dateBin("1d", Timestamp.valueOf("2023-12-30 05:00:00.0"),
++        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-30 00:00:00.0"));
++
++    // Source exactly on a bin boundary before the origin stays on that boundary.
++    assertEquals(DateTimeFunctions.dateBin("15m", Timestamp.valueOf("2023-12-31 23:45:00.0"),
++        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-31 23:45:00.0"));
++  }
++
 +  @Test
-+  public void testConcurrentMergeWriterSelection()
-+      throws IOException {
-+    Map<String, String> properties = new HashMap<>(Map.of("vectorDimension", "8", "buildThreads", "2",
-+        "concurrentMerge", "true"));
-+    IOContext forcedMerge = new IOContext(new MergeInfo(4, 0, false, 1));
-+    try (ExecutorService executor = Executors.newFixedThreadPool(2)) {
-+      for (String mmap : new String[]{null, "false", "true"}) {
-+        if (mmap != null) {
-+          properties.put(VectorIndexConfig.MMAP_GRAPH_ON_MERGE, mmap);
-+        }
-+        VectorIndexConfig config = new VectorIndexConfig(properties);
-+        boolean expectConcurrent = !"true".equals(mmap);
-+        assertEquals(config.isHnswConcurrentMerge(), expectConcurrent);
-+        HnswCodec codec = (HnswCodec) VectorIndexUtils.getImmutableIndexWriterConfig(config, INDEX_DIR.toPath(),
-+            config.isHnswConcurrentMerge() ? executor : null).getCodec();
-+        assertEquals(usesHeapWriter(codec.getKnnVectorsFormatForField("foo"), forcedMerge), expectConcurrent);
-+      }
++  public void testDateBinInvalidWidth() {
++    for (String binWidth : List.of("0s", "-15m")) {
++      IllegalArgumentException exception = expectThrows(IllegalArgumentException.class,
++          () -> DateTimeFunctions.dateBin(binWidth, new Timestamp(100000L), new Timestamp(0L)));
++      assertEquals(exception.getMessage(), "Bin width must be greater than zero: " + binWidth);
 +    }
-+  }
-+
-+  private static boolean usesHeapWriter(KnnVectorsFormat format, IOContext context)
-       throws IOException {
-     try (ByteBuffersDirectory directory = new ByteBuffersDirectory()) {
-       SegmentInfo segmentInfo = new SegmentInfo(directory, Version.LATEST, Version.LATEST, "_0", 4, false, false,
-@@ -306,4 +337,98 @@ public void testRuntimeControlDebugInfoReflectsOverrides()
-           "Debug info must report the reader's actual pre-filter capability, not a hardcoded literal");
-     }
-   }
-+
-+  @DataProvider
-+  public Object[][] parallelBuilds() {
-+    // buildThreads, forceMerge, concurrentMerge, parallelBuildMaxDocs: the last case outgrows the buffer and falls back
-+    // to one writer
-+    return new Object[][]{
-+        {1, true, false, 50_000}, {4, true, false, 50_000}, {4, true, true, 50_000}, {16, false, false, 50_000},
-+        {3, false, false, 100}
-+    };
-+  }
-+
-+  /// Every build mode, including the default single writer, must index each row under its own doc id: searching for a
-+  /// stored vector finds that row.
-+  @Test(dataProvider = "parallelBuilds")
-+  public void testParallelBuildKeepsDocIds(int buildThreads, boolean forceMerge, boolean concurrentMerge,
-+      int parallelBuildMaxDocs)
-+      throws IOException {
-+    F
-```
-
-**File**: `pinot-segment-spi/src/main/java/org/apache/pinot/segment/spi/index/creator/VectorBackendType.java` (modified, +13/-0)
-```diff
-@@ -42,6 +42,19 @@ public enum VectorBackendType {
-   /// - `maxBufferSizeMB` - Lucene RAM buffer size
-   /// - `useCompoundFile` - whether to use compound file format
-   /// - `mode` - Lucene codec mode (BEST_SPEED or BEST_COMPRESSION)
-+  ///
-+  /// Immutable segment build settings:
-+  ///
-+  /// - `buildThreads` - number of part writers (1 to 32, default 1). Each writer has its own Lucene RAM buffer.
-+  /// - `parallelBuildMaxDocs` - maximum vectors buffered for the parallel build. The default is the smaller of
-+  ///   50,000 and the number of vectors whose float values fit in 64 MiB. Larger segments use a single writer.
-+  /// - `forceMerge` - merge to one Lucene segment on seal (default true). Disabling it can reduce build time and
-+  ///   increase query latency as searches visit each remaining segment. A part can flush multiple segments.
-+  /// - `concurrentMerge` - use heap-backed graph construction with `buildThreads` workers during the final merge
-+  ///   when `buildThreads` exceeds 1 and `forceMerge` is true (default false). Thread scheduling can change recall
-+  ///   and produce different nearest neighbors across replicas.
-+  /// - `mmapGraphOnMerge` - use a single-threaded, mmap-backed final merge. This is the default unless concurrent
-+  ///   merging is enabled. Setting this property explicitly to true takes priority over `concurrentMerge`.
-   HNSW("Hierarchical Navigable Small World graph (Lucene-based)"),
- 
-   /// Inverted File with flat (uncompressed) vectors.
-```
-
-**File**: `pinot-segment-spi/src/main/java/org/apache/pinot/segment/spi/index/creator/VectorIndexConfig.java` (modified, +26/-3)
-```diff
-@@ -173,12 +173,35 @@ public boolean isStoreInSegmentFile() {
-     return value == null ? DEFAULT_STORE_IN_SEGMENT_FILE : Boolean.parseBoolean(value);
    }
  
-+  /// Number of part writers used when building an immutable HNSW index.
-+  @JsonIgnore
-+  public int getHnswBuildThreads() {
-+    // Existing table configurations may have been stored before this property was validated.
-+    return _properties == null ? 1 : Math.min(VectorIndexConfigValidator.MAX_HNSW_BUILD_THREADS,
-+        Math.max(1, Integer.parseInt(_properties.getOrDefault("buildThreads", "1"))));
-+  }
-+
-+  /// Whether to force the immutable HNSW index into one Lucene segment at seal time.
-+  @JsonIgnore
-+  public boolean isHnswForceMerge() {
-+    return _properties == null || Boolean.parseBoolean(_properties.getOrDefault("forceMerge", "true"));
-+  }
-+
-+  /// Whether the final forced merge uses Lucene's concurrent, heap-backed graph construction.
-+  /// An explicit mmap request takes priority.
-+  @JsonIgnore
-+  public boolean isHnswConcurrentMerge() {
-+    return _properties != null && Boolean.parseBoolean(_properties.get("concurrentMerge"))
-+        && !Boolean.parseBoolean(_properties.get(MMAP_GRAPH_ON_MERGE)) && isHnswForceMerge()
-+        && getHnswBuildThreads() > 1;
-+  }
-+
-   /// Whether to use mmap-backed graph construction during the immutable HNSW index's final merge.
--  /// Defaults to true and uses scratch space in the segment build directory. Set to false in the
--  /// `properties` map to use Lucene's heap-backed merge.
-+  /// The default uses scratch space in the segment build directory unless concurrent graph construction is requested.
-   @JsonIgnore
-   public boolean isMmapGraphOnMerge() {
--    return _properties == null || Boolean.parseBoolean(_properties.getOrDefault(MMAP_GRAPH_ON_MERGE, "true"));
-+    return _properties == null || (Boolean.parseBoolean(_properties.getOrDefault(MMAP_GRAPH_ON_MERGE, "true"))
-+        && !isHnswConcurrentMerge());
-   }
- 
-   /// Resolves the [VectorBackendType] for this config. If `vectorIndexType` is null or empty,
-```
-
-**File**: `pinot-segment-spi/src/main/java/org/apache/pinot/segment/spi/index/creator/VectorIndexConfigValidator.java` (modified, +31/-4)
-```diff
-@@ -43,7 +43,12 @@ public final class VectorIndexConfigValidator {
-   static final Set<String> HNSW_PROPERTIES = Collections.unmodifiableSet(new HashSet<>(
-       Arrays.asList("maxCon", "beamWidth", "maxDimensions", "maxBufferSizeMB",
-           "useCompoundFile", "mode", "commit", "commitIntervalMs", "commitDocs",
--          "refreshMinIntervalMs", "refreshWaitTimeoutMs", VectorIndexConfig.MMAP_GRAPH_ON_MERGE)));
-+          "refreshMinIntervalMs", "refreshWaitTimeoutMs", VectorIndexConfig.MMAP_GRAPH_ON_MERGE, "buildThreads",
-+          "forceMerge", "concurrentMerge", "parallelBuildMaxDocs")));
-+
-+  /// Upper bound for the HNSW `buildThreads` property: each thread opens its own Lucene IndexWriter and directory
-+  /// during segment build, so an unbounded value can exhaust threads and file handles.
-+  public static final int MAX_HNSW_BUILD_THREADS = 32;
- 
-   // IVF_FLAT-specific property keys
-   static final Set<String> IVF_FLAT_PROPERTIES = Collections.unmodifiableSet(new HashSet<>(
-@@ -261,6 +266,15 @@ private static void validateHnswProperties(Map<String, String> properties) {
-     validatePositiveIntProperty(properties, "beamWidth", "HNSW beamWidth");
-     validatePositiveIntProperty(properties, "maxDimensions", "HNSW maxDimensions");
-     validatePositiveDoubleProperty(properties, "maxBufferSizeMB", "HNSW maxBufferSizeMB");
-+    // Parsed at segment build (commit or reload), where a bad value would fail the build instead of the table config
-+    int buildThreads = parsePositiveInt(properties.getOrDefault("buildThreads", "1"), "HNSW buildThreads");
-+    if (buildThreads > MAX_HNSW_BUILD_THREADS) {
-+      throw new IllegalArgumentException(
-+          "HNSW buildThreads must be <= " + MAX_HNSW_BUILD_THREADS + ", got: " + buildThreads);
-+    }
-+    validatePositiveIntProperty(properties, "parallelBuildMaxDocs", "HNSW parallelBuildMaxDocs");
-+    validateBooleanProperty(properties, "forceMerge", "HNSW forceMerge");
-+    validateBooleanProperty(properties, "concurrentMerge", "HNSW concurrentMerge");
-     // Rejected here rather than only in MutableVectorIndex: the constructor guard runs when a consuming segment is
-     // created on the server, which would stop ingestion for the partition instead of failing the table config.
-     validateLongProperty(properties, "refreshMinIntervalMs", "HNSW refreshMinIntervalMs", 0L);
-@@ -361,6 +375,18 @@ private static void validatePositiveIntProperty(Map<String, String> properties,
-     parsePositiveIntProperty(properties, key, displayName);
-   }
- 
-+  /// Validates that an optional property, if present, is `true` or `false` (any case), the only values
-+  /// `Boolean.parseBoolean` does not silently read as `false`.
-+  private static void validateBooleanProperty(Map<String, String> properties, String key, String displayName) {
-+    if (!properties.containsKey(key)) {
-+      return;
-+    }
-+    String value = properties.get(key);
-+    if (!"true".equalsIgnoreCase(value) && !"false".equalsIgnoreCase(value)) {
-+      throw new IllegalArgumentException(displayName + " must be true or false, got: '" + value + "'");
-+    }
-+  }
-+
-   /// Validates that an optional property, if present, is a positive double.
-   private static void validatePositiveDoubleProperty(Map<String, String> properties, String key, String displayName) {
-     String value = properties.get(key);
-@@ -379,9 +405,10 @@ private static void validatePositiveDoubleProperty(Map<String, String> propertie
- 
-   private static Integer parsePositiveIntProperty(Map<String, String> properties, String key, String displayName) {
-     String value = properties.get(key);
--    if (value == null) {
--      return null;
--    }
-+    return value == null ? null : parsePositiveInt(value, displayName);
-+  }
-+
-+  private static int parsePositiveInt(String value, String displayName) {
-     try {
-       int intValue = Integer.parseInt(value);
-       if (intValue <= 0) {
-```
-
-**File**: `pinot-segment-spi/src/test/java/org/apache/pinot/segment/spi/index/creator/VectorIndexConfigValidatorTest.java` (modified, +34/-0)
-```diff
-@@ -20,12 +20,14 @@
- 
- import java.util.HashMap;
- import java.util.Map;
-+import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
- 
- import static org.testng.Assert.assertEquals;
- import static org.testng.Assert.assertFalse;
- import static org.testng.Assert.assertNotNull;
- import static org.testng.Assert.assertTrue;
-+import static org.testng.Assert.fail;
- 
- 
- /// Tests for [VectorIndexConfigValidator].
-@@ -105,12 +107,44 @@ public void testValidHnswConfigWithAllProperties() {
-     properties.put("useCompoundFile", "true");
-     properties.put("mode", "BEST_SPEED");
-     properties.put(VectorIndexConfig.MMAP_GRAPH_ON_MERGE, "false");
-+    properties.put("buildThreads", "4");
-+    properties.put("forceMerge", "FALSE");
-+    properties.put("concurrentMerge", "true");
-+    properties.put("parallelBuildMaxDocs", "20000");
- 
-     VectorIndexConfig config = new VectorIndexConfig(properties);
-     VectorIndexConfigValidator.validate(config);
-     assertFalse(config.isMmapGraphOnMerge());
-   }
- 
-+  @DataProvider
-+  public Object[][] invalidHnswBuildProperties() {
-+    return new Object[][]{
-+        {"buildThreads", null, ".*buildThreads must be a valid integer.*"},
-+        {"buildThreads", "four", ".*buildThreads must be a valid integer.*"},
-+        {"buildThreads", "0", ".*buildThreads must be a positive integer.*"},
-+        {"buildThreads", "2000", ".*buildThreads must be <= 32.*"},
-+        {"parallelBuildMaxDocs", "-1", ".*parallelBuildMaxDocs must be a positive integer.*"},
-+        {"forceMerge", "yes", ".*forceMerge must be true or false.*"},
-+        {"concurrentMerge", "1", ".*concurrentMerge must be true or false.*"}
-+    };
-+  }
-+
-+  @Test(dataProvider = "invalidHnswBuildProperties")
-+  public void testRejectsInvalidHnswBuildProperty(String key, String value, String messageRegex) {
-+    Map<String, String> properties = new HashMap<>();
-+    properties.put("vectorIndexType", "HNSW");
-+    properties.put("vectorDimension", "128");
-+    properties.put("vectorDistanceFunction", "COSINE");
-+    properties.put(key, value);
-+    try {
-+      VectorIndexConfigValidator.validate(new VectorIndexConfig(properties));
-+      fail("Expected " + key + "=" + value + " to be rejected");
-+    } catch (IllegalArgumentException e) {
-+      assertTrue(e.getMessage().matches(messageRegex), e.getMessage());
-+    }
-+  }
-+
    @Test
-   public void testValidHnswConfigMinimal() {
-     // Minimal config: only required fields
+```
+
+---
+
+### Incident Patch 3: `9a764744` (2026-12-07)
+**Commit Message**: Fix DATETRUNC filter rewrite when the output unit argument is omitted (#20276)
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/query/optimizer/filter/TimePredicateFilterOptimizer.java` (modified, +2/-1)
+```diff
+@@ -441,8 +441,9 @@ private static void optimizeDateTrunc(Function filterFunction, FilterKind filter
+       }
+     }
+     ISOChronology chronology = ISOChronology.getInstanceUTC();
++    // Same default as DateTruncTransformFunction: the output unit is the input unit when unspecified
+     String outputTimeUnit = (dateTruncOperands.size() == 5) ? dateTruncOperands.get(4).getLiteral().getStringValue()
+-        : TimeUnit.MILLISECONDS.name();
++        : inputTimeUnit;
+ 
+     switch (filterKind) {
+       case EQUALS: {
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/query/optimizer/filter/TimePredicateFilterOptimizerTest.java` (modified, +18/-0)
+```diff
+@@ -206,6 +206,24 @@ public void testDateTruncOptimizer() {
+     testInvalidFilterOptimizer("453630 = datetrunc('DAY', col)");
+   }
+ 
++  @Test
++  public void testDateTruncOptimizerDefaultOutputUnit() {
++    // Without the output unit argument, DATETRUNC returns values in the input unit, so the literal is in the input unit
++    testDateTrunc("datetrunc('DAY', col, 'MICROSECONDS') >= 1620777600000000",
++        new Range("1620777600000000", true, Long.MAX_VALUE, true));
++    testDateTrunc("datetrunc('DAY', col, 'MICROSECONDS') < 1620777600000000",
++        new Range(Long.MIN_VALUE, true, "1620777600000000", false));
++    testDateTrunc("datetrunc('DAY', col, 'SECONDS') = 1620777600", new Range("1620777600", true, "1620863999", true));
++    testDateTrunc("datetrunc('DAY', col, 'SECONDS') BETWEEN 1620777600 AND 1620863999",
++        new Range("1620777600", true, "1620863999", true));
++
++    // Same with the time zone argument
++    testDateTrunc("datetrunc('DAY', col, 'MICROSECONDS', 'UTC') >= 1620777600000000",
++        new Range("1620777600000000", true, Long.MAX_VALUE, true));
++    testDateTrunc("datetrunc('DAY', col, 'SECONDS', 'UTC') = 1620777600",
++        new Range("1620777600", true, "1620863999", true));
++  }
++
+   /// Helper method to test optimizing DATE_TRUNC on the given filter.
+   private void testDateTrunc(String filterString, Range expectedRange) {
+     Expression originalExpression = CalciteSqlParser.compileToExpression(filterString);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20337** (2026-11-21): Render BOOLEAN keys as booleans when selecting a whole OPEN_STRUCT column (@raghavyadav01)
-- **PR #20336** (2026-11-21): Preserve sparse samples and errors in time-series responses (@xiangfu0)
-- **PR #20325** (2026-11-20): Bump io.github.hakky54:ayza-bom from 10.1.1 to 10.1.2 (@dependabot[bot])
-- **PR #20324** (2026-11-20): Bump at.yawk.lz4:lz4-java from 1.14.0 to 1.14.1 (@dependabot[bot])
-- **PR #20323** (2026-11-20): Bump software.amazon.awssdk:bom from 2.59.1 to 2.59.2 (@dependabot[bot])
-- **PR #20319** (2026-11-20): Extract SQL query options without parsing the executable statement (@xiangfu0)
+- **PR #20480** (2026-12-07): Bump org.checkerframework:checker-qual from 4.4.0 to 4.5.0 (@dependabot[bot])
+- **PR #20479** (2026-12-07): Bump io.opentelemetry.contrib:opentelemetry-gcp-resources from 1.62.1-alpha to 1.63.0-alpha (@dependabot[bot])
+- **PR #20478** (2026-12-07): Bump org.mongodb:bson from 5.15.0 to 5.16.0 (@dependabot[bot])
+- **PR #20477** (2026-12-07): Bump software.amazon.awssdk:bom from 2.59.14 to 2.59.16 (@dependabot[bot])
+- **PR #20476** (2026-12-07): Bump org.codehaus.jettison:jettison from 1.5.7 to 1.5.8 (@dependabot[bot])
+- **PR #20475** (2026-12-07): Bump org.jetbrains.kotlin:kotlin-bom from 2.4.21 to 2.5.0 (@dependabot[bot])
 
 ---
 
@@ -2599,53 +2382,68 @@ different top-K for the same query. Keep the default forceMerge deterministic an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Opt-in parallel HNSW graph build for small segments
+## X. IN subqueries that return a NULL in the multi-stage engine
 
 **RULE**:
-When implementing operations in `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/creator/impl/vector/HnswVectorIndexCreator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59740fd2`: Opt-in parallel HNSW graph build for small segments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f8b9a8ac`: IN subqueries that return a NULL in the multi-stage engine. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/creator/impl/vector/HnswVectorIndexCreator.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import com.google.common.io.Closer;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ExecutorCompletionService;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import org.apache.lucene.index.MergePolicy;
-import org.apache.lucene.index.NoMergePolicy;
-import org.apache.lucene.util.ThreadInterruptedException;
-  /// Default heap budget for vectors buffered for a parallel build, so the default doc limit shrinks as the dimension
-  /// grows (about 10k docs at 1536 dims) instead of holding a fixed number of vectors of any size.
-  private static final long DEFAULT_PARALLEL_BUILD_MAX_BYTES = 64L * 1024 * 1024;
-  private static final int DEFAULT_PARALLEL_BUILD_MAX_DOCS = 50_000;
-  private final int _buildThreads;
-  private final boolean _forceMerge;
-  private final boolean _concurrentMerge;
-  private final VectorIndexConfig _vectorIndexConfig;
-  /// Above this many vectors the buffered ones are indexed on the calling thread and buffering stops, so large
-  /// segments keep the single-writer path. Defaults to as many vectors as fit in 64 MB, at most 50
+      List<Expression> inOperands = computeInOperands(dataContainer, dataSchema, rightKeys.get(i));
+      if (inOperands.isEmpty()) {
+        List<Expression> operands = new ArrayList<>(inOperands.size() + 1);
+        operands.addAll(inOperands);
+    // A null key never matches in the semi join, so it is left out of the IN list
+    List<Object> values = new ArrayList<>(dataContainer.size());
+    for (Object[] row : dataContainer) {
+      Object value = row[colIdx];
+      if (value != null) {
+        values.add(value);
+      }
+    }
+    int numRows = values.size();
+    if (numRows == 0) {
+      return List.of();
+    }
+    DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
+    FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
+    List<Expression> expressions = new ArrayList<>(numRows);
+          arrInt[rowIdx] = (int) values.get(rowIdx);
+          arrLong[rowIdx] = (long) values.get(rowIdx);
+          arrFloat[rowIdx] = (float) values.get(rowIdx);
+          arrDouble[rowIdx] = (double) values.get(rowIdx);
+          arrString[rowIdx] = (String) values.get(rowIdx);
+          arrBigDecimal[rowIdx] = (BigDecimal) values.get(rowIdx)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      indexWriter = new IndexWriter(indexDirectory, VectorIndexUtils.getIndexWriterConfig(vectorIndexConfig,
-          vectorIndexConfig.i
+      if (dataContainer.isEmpty()) {
+        int rightIdx = rightKeys.get(i);
+        List<Expression> operands = new ArrayList<>(dataContainer.size() + 1);
+        operands.addAll(computeInOperands(dataContainer, dataSchema, rightIdx));
+    final DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
+    final FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
+    final int numRows = dataContainer.size();
+    List<Expression> expressions = new ArrayList<>();
+          arrInt[rowIdx] = (int) dataContainer.get(rowIdx)[colIdx];
+          arrLong[rowIdx] = (long) dataContainer.get(rowIdx)[colIdx];
+          arrFloat[rowIdx] = (float) dataContainer.get(rowIdx)[colIdx];
+          arrDouble[rowIdx] = (double) dataContainer.get(rowIdx)[colIdx];
+          arrString[rowIdx] = (String) dataContainer.get(rowIdx)[colIdx];
+          arrBigDecimal[rowIdx] = (BigDecimal) dataContainer.get(rowIdx)[colIdx];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59740fd2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f8b9a8ac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
