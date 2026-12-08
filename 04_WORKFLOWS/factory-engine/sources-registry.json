@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T01:18:41.658Z",
+    "lastChecked": "2026-12-08T02:02:01.487Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T01:18:41.658Z"
+    "lastVerified": "2026-12-08T02:02:01.487Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T01:51:45.209Z",
-    "lastVerified": "2026-12-08T01:51:45.209Z",
+    "lastChecked": "2026-12-08T02:02:02.289Z",
+    "lastVerified": "2026-12-08T02:02:02.289Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -754,8 +754,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T16:32:18.331Z",
-    "lastVerified": "2026-12-07T16:32:18.331Z",
+    "lastChecked": "2026-12-08T02:01:56.376Z",
+    "lastVerified": "2026-12-08T02:01:56.376Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2735,11 +2735,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ratatui-ratatui": {
-    "name": "ratatui",
+    "name": "ratatui/ratatui",
     "officialUrl": "https://github.com/ratatui/ratatui",
-    "lastChecked": "2026-12-06T10:41:43.991Z",
-    "revisionIdentifier": "9ecdde77",
-    "lastVerified": "2026-12-06T10:41:43.991Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-08T02:01:50.167Z",
+    "lastVerified": "2026-12-08T02:01:50.167Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "e5e8e6e097cb5996e18cef9c76302864cbe1cf64840a5516d980109bcc601d6d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
     "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -2841,22 +2851,21 @@
     "lastVerified": "2026-12-06T17:42:47.841Z"
   },
   "kgateway-dev-kgateway": {
-    "name": "kgateway",
+    "name": "kgateway-dev/kgateway",
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T23:23:35.299Z",
-    "lastVerified": "2026-12-06T23:23:35.299Z",
+    "lastChecked": "2026-12-08T02:01:57.379Z",
+    "lastVerified": "2026-12-08T02:01:57.379Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "b9611e0866a987b3fe6b70a732d35630c1729eac3a9eaddaf2765dca20cbf262",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "db142a842a5e0fc3b7b25dba81967fc473a931c28794aa8bf4dad5f13df1eeb3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "48f44ce9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-attu": {
     "name": "attu",
@@ -6376,8 +6385,8 @@
     "officialUrl": "https://github.com/olric-data/olric",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T21:19:45.329Z",
-    "lastVerified": "2026-12-06T21:19:45.329Z",
+    "lastChecked": "2026-12-08T02:01:58.848Z",
+    "lastVerified": "2026-12-08T02:01:58.848Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-olric-data-olric",
@@ -9749,9 +9758,9 @@
   "jinxiansen-swiftui": {
     "name": "SwiftUI",
     "officialUrl": "https://github.com/Jinxiansen/SwiftUI",
-    "lastChecked": "2026-12-05T03:45:56.252Z",
+    "lastChecked": "2026-12-08T02:01:51.334Z",
     "revisionIdentifier": "d8192c12",
-    "lastVerified": "2026-12-05T03:45:56.252Z"
+    "lastVerified": "2026-12-08T02:01:51.334Z"
   },
   "iaincollins-structured-data-testing-tool": {
     "name": "structured-data-testing-tool",
@@ -12594,9 +12603,9 @@
   "unjs-ofetch": {
     "name": "ofetch",
     "officialUrl": "https://github.com/unjs/ofetch",
-    "lastChecked": "2026-12-03T14:50:40.115Z",
+    "lastChecked": "2026-12-08T02:01:48.858Z",
     "revisionIdentifier": "1dbc37fd",
-    "lastVerified": "2026-12-03T14:50:40.115Z"
+    "lastVerified": "2026-12-08T02:01:48.858Z"
   },
   "lingyired-status-trio": {
     "name": "lingyired/status-trio",

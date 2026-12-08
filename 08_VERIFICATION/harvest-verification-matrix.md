@@ -17001,3 +17001,5 @@
 | `CYCLE-20261208-9F6E` | `2026-12-08T01:41:12.854Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12861` | Yes (`625d329f...`) |
 | `CYCLE-20261208-9KCF` | `2026-12-08T01:41:19.551Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12862` | Yes (`24d16918...`) |
 | `CYCLE-20261208-MW96` | `2026-12-08T01:51:41.514Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12132` | Yes (`0adac5ed...`) |
+| `CYCLE-20261208-ZZ32` | `2026-12-08T02:01:51.710Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12863` | Yes (`e5e8e6e0...`) |
+| `CYCLE-20261208-04K2` | `2026-12-08T02:01:58.802Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12864` | Yes (`db142a84...`) |

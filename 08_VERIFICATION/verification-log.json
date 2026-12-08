@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-JE1A",
-    "timestamp": "2026-12-05T17:21:44.398Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-Y84B",
-    "timestamp": "2026-12-05T17:33:16.572Z",
-    "repository": "hexgrad/Kokoro-82M",
-    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-    "contentHash": "92bfc631ec6d9c8774f0edc10f1a47bb4d90fd266b833b4b20fc3076220d640a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-YE32",
     "timestamp": "2026-12-05T17:33:24.302Z",
     "repository": "hmlongco/Factory",
@@ -7490,6 +7460,36 @@
     "repository": "karmada-io/karmada",
     "learningId": "learn-github-karmada-io-karmada",
     "contentHash": "0adac5ed48446e76fe34b36414998c8200dc7e4164aae062ae5d89abaee37d24",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZZ32",
+    "timestamp": "2026-12-08T02:01:51.710Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "e5e8e6e097cb5996e18cef9c76302864cbe1cf64840a5516d980109bcc601d6d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-04K2",
+    "timestamp": "2026-12-08T02:01:58.802Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "db142a842a5e0fc3b7b25dba81967fc473a931c28794aa8bf4dad5f13df1eeb3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

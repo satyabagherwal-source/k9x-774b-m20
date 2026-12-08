@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T01:51:41.528Z",
+  "last_updated": "2026-12-08T02:01:58.816Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "b9611e0866a987b3fe6b70a732d35630c1729eac3a9eaddaf2765dca20cbf262",
-      "verified_at": "2026-12-05T22:42:31.143Z",
+      "content_hash": "db142a842a5e0fc3b7b25dba81967fc473a931c28794aa8bf4dad5f13df1eeb3",
+      "verified_at": "2026-12-08T02:01:58.815Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:42:31.143Z"
+      "last_updated": "2026-12-08T02:01:58.815Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "80c343b9e5541aa330281e257e605039c88c69160fff192aa1f694c210cc3770",
-      "verified_at": "2026-12-01T08:16:07.700Z",
+      "content_hash": "e5e8e6e097cb5996e18cef9c76302864cbe1cf64840a5516d980109bcc601d6d",
+      "verified_at": "2026-12-08T02:01:51.724Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T08:16:07.700Z"
+      "last_updated": "2026-12-08T02:01:51.724Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",

@@ -17034,3 +17034,5 @@ Every entry in this ledger must capture:
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `e36593a8` | Multi-dimensional audit evidence | 2026-12-08T01:41:12.860Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `f51c106c` | Multi-dimensional audit evidence | 2026-12-08T01:41:19.556Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `4b0ebdbe` | Multi-dimensional audit evidence | 2026-12-08T01:51:41.519Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `236efccd` | Multi-dimensional audit evidence | 2026-12-08T02:01:51.715Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `41d832c1` | Multi-dimensional audit evidence | 2026-12-08T02:01:58.807Z |

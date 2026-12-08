@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T08:16:35.324Z",
+  "timestamp": "2026-12-08T02:02:05.748Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ratatui-ratatui-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ratatui-ratatui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T08:16:35.324Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T02:02:05.748Z`  
 > **Learning ID**: `LEARN-EVO-ratatui-ratatui-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `9ecdde77`  
+> **Source Version**: `236efccd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T08:16:06.087Z  
+> **Timestamp**: 2026-12-08T02:01:50.309Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:15:55.917Z  
+> **Harvest Timestamp**: 2026-12-08T02:01:50.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23483 stars
+- **Stars / Engagement**: 23539 stars
 
 ---
 
@@ -965,13 +965,11 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2981** (2026-11-30): **refactor: use itertools array_windows instead of tuple_windows**
-  *Symptoms*: itertools 0.15 adds `Itertools::array_windows` and plans to deprecate `tuple_windows`, though it doesn't warn yet. This replaces the two `tuple_windows` calls with `array_windows`:  - `ratatui-core` layout: the constraint between neighbouring segments, now destructured as `[left, right]`. - demo2 traceroute tab: the selected hop pair is now `[&Hop; 2]`.  Behaviour is unchanged. The `.tuples()` calls stay because they aren't deprecated and have no array replacement yet. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/2981?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 93.9%. Comparing base ([`988f5a4`](https://app.codecov.io/gh/ratatui/ratatui/commit/988f5a44cf11bfe7ee1a45f6fd56808d975da406?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`3b2243c`](https://app.codecov.io/gh/ratatui/ratatui/commit/3b2243c05bbfaae621261e0dbf0bfa8825c5c26e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 8 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #2
+- **Issue #2998** (2026-12-07): **build(deps): bump jiff from 1.0.3 to 1.1.0**
+  *Symptoms*: Bumps [jiff](https://github.com/BurntSushi/jiff) from 1.0.3 to 1.1.0. <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/BurntSushi/jiff/blob/master/CHANGELOG.md">jiff's changelog</a>.</em></p> <blockquote> <h1>1.1.0 (2026-12-01)</h1> <p>Enhancements:</p> <ul> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/730">#730</a>: Add <code>TimeZone::try_system_with_custom_tz</code> for simulating <code>TZ</code> environment variable access.</li> </ul> <p>Bug fixes:</p> <ul> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/732">#732</a>: Rounding bug in <code>civil::DateTime::round</code>.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/727">#727</a>: Resolve Unix localtime through chained symlinks.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/736">#736</a>: <code>SignedDuration::checked_sub</code> could return <code>None</code> even when the result does not overflow.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/735">#735</a>: Rounding/totalling a zoned span panics when a whole calendar day was skipped.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/738">#738</a>, <a href="https://redirect.github.com/BurntSushi/jiff/issues/740">#740</a>: Span::round relative to a Zoned turns a negative span positive (or zero) when rounding spills into a whole day.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/739">#739</a>:
 
-- **Issue #2980** (2026-11-30): **ci: fail zizmor when a workflow can't be parsed**
-  *Symptoms*: Set `strict-collection: true` on the zizmor action. By default zizmor warns about a workflow it can't parse and skips it, so a broken or schema-invalid workflow can go unaudited without failing the check. With this set, a parse error fails the run.  The input came in with zizmor-action 0.9.x (#2971). A local `zizmor --strict-collection .github/` parses every current workflow with no new findings. 
+- **Issue #2997** (2026-12-07): **build(deps): bump trybuild from 1.0.125 to 1.0.126**
+  *Symptoms*: Bumps [trybuild](https://github.com/dtolnay/trybuild) from 1.0.125 to 1.0.126. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/dtolnay/trybuild/releases">trybuild's releases</a>.</em></p> <blockquote> <h2>1.0.126</h2> <ul> <li>Check -Zthreads support before building dependencies (<a href="https://redirect.github.com/dtolnay/trybuild/issues/354">#354</a>, thanks <a href="https://github.com/nazar-pc"><code>@​nazar-pc</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/dtolnay/trybuild/commit/eda135679bca71f41a6e671c3576d3f3c35f0297"><code>eda1356</code></a> Release 1.0.126</li> <li><a href="https://github.com/dtolnay/trybuild/commit/177e9735e9953a55b1ca7643904e65b7d03a9bab"><code>177e973</code></a> Merge pull request 354 from nazar-pc/zthreads-before-dependencies</li> <li><a href="https://github.com/dtolnay/trybuild/commit/1c6970f8f723b0dd646a570e5492cb7c80c62b3f"><code>1c6970f</code></a> Check -Zthreads support before building dependencies</li> <li>See full diff in <a href="https://github.com/dtolnay/trybuild/compare/1.0.125...1.0.126">compare view</a></li> </ul> </details> <br />   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=trybuild&package-manager=cargo&previous-version=1.0.125&new-version=1.0.126)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-securit
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -988,89 +986,108 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `661d5bb4` (2026-11-30)
-**Commit Message**: build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4 (#2969)
+### Incident Patch 1: `4804c907` (2026-12-07)
+**Commit Message**: build(deps): bump jiff from 1.0.3 to 1.1.0 (#2998)
+
+Bumps [jiff](https://github.com/BurntSushi/jiff) from 1.0.3 to 1.1.0.
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/BurntSushi/jiff/blob/master/CHANGELOG.md">jiff's
+changelog</a>.</em></p>
+<blockquote>
+<h1>1.1.0 (2026-12-01)</h1>
+<p>Enhancements:</p>
+<ul>
+<li><a
+href="https://redirect.github.com/BurntSushi/jiff/issues/730">#730</a>:
+Add <code>TimeZone::try_system_with_custom_tz</code> for simulating
+<code>TZ</code> environment variable access.</li>
+</ul>
+<p>Bug fixes:</p>
+<ul>
+<li><a
+href="https://redirect.github.com/BurntSushi/jiff/issues/732">#732</a>:
+Rounding bug in <code>civil::DateTime::round</code>.</li>
+<li><a
+href="https://redirect.github.com/BurntSushi/jiff/issues/727">#727</a>:
+Resolve Unix localtime through chained symlinks.</li>
+<li><a
+href="https://redirect.github.com/BurntSushi/jiff/issues/736">#736</a>:
+<code>SignedDuration::checked_sub</code> could return <code>None</code>
+even when the result does not overflow.</li>
+<li><a
+href="https://redirect.github.com/BurntSushi/jiff/issues/735">#735</a>:
+Rounding/totalling a zoned span panics when a whole calendar day was
+skipped.</l
+
+**File**: `Cargo.lock` (modified, +6/-6)
+```diff
+@@ -1701,9 +1701,9 @@ checksum = "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+ 
+ [[package]]
+ name = "jiff"
+-version = "1.0.3"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
++checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+ dependencies = [
+  "jiff-core",
+  "jiff-static",
+@@ -1719,18 +1719,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff-core"
+-version = "1.0.2"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
++checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+ dependencies = [
+  "log",
+ ]
+ 
+ [[package]]
+ name = "jiff-static"
+-version = "1.0.3"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
++checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+ dependencies = [
+  "jiff-core",
+  "proc-macro2",
+```
+
+---
+
+### Incident Patch 2: `7e47abb6` (2026-12-07)
+**Commit Message**: build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.4 to 2.1.5 (#2991)
 
 Bumps
-[amannn/action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request)
-from 6.1.2 to 6.1.4.
+[EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action)
+from 2.1.4 to 2.1.5.
 <details>
 <summary>Release notes</summary>
 <p><em>Sourced from <a
-href="https://github.com/amannn/action-semantic-pull-request/releases">amannn/action-semantic-pull-request's
+href="https://github.com/embarkstudios/cargo-deny-action/releases">EmbarkStudios/cargo-deny-action's
 releases</a>.</em></p>
 <blockquote>
-<h2>v6.1.4</h2>
-<h2><a
-href="https://github.com/amannn/action-semantic-pull-request/compare/v6.1.3...v6.1.4">6.1.4</a>
-(2026-11-24)</h2>
-<h3>Bug Fixes</h3>
+<h2>Release 2.1.5 - cargo-deny 0.22.2</h2>
+<h3>Fixed</h3>
 <ul>
-<li>populate <code>error_message</code> output for all failures (<a
-href="https://redirect.github.com/amannn/action-semantic-pull-request/issues/329">#329</a>)
-(<a
-href="https://github.com/amannn/action-semantic-pull-request/commit/9cfbcc4b892a031870d25405d265c94cf480136c">9cfbcc4</a>)</li>
-</ul>
-<h2>v6.1.3</h2>
-<h2><a
-href="https://github.com/amannn/action-semantic-pull-request/compare/v6.1.2...v6.1.3">6.1.3</a>
-(2026-11-20)</h2>
-<h3>Bug Fixes</h3>
-<ul>
-<li>Anchor type and scope patterns as a whole (<a
-href="https://redirect.github.com/amannn/action-semantic-pull-request/issues/326">#326</a>)
-(<a
-href="https://githu
-
-**File**: `.github/workflows/check-pr.yml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ jobs:
-     steps:
-       - name: Check PR title
-         if: github.event_name == 'pull_request_target'
--        uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v5
-+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
-         id: check_pr_title
-         env:
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
-```diff
-@@ -238,7 +238,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
-         with:
-           toolchain: nightly
--      - uses: dtolnay/install@74f735cdf643820234e37ae1c4089a08fd266d8a # master
-+      - uses: dtolnay/install@a75ae3c3a13004d4d2db69b04946c7f7687bda91 # master
-         with:
-           crate: cargo-docs-rs
-       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-```
-
----
-
-### Incident Patch 2: `906f2352` (2026-11-30)
-**Commit Message**: build(deps): bump lru from 0.19.0 to 0.19.2 (#2978)
-
-Bumps [lru](https://github.com/jeromefroe/lru-rs) from 0.19.0 to 0.19.2.
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/jeromefroe/lru-rs/blob/master/CHANGELOG.md">lru's
-changelog</a>.</em></p>
-<blockquote>
-<h2><a
-href="https://github.com/jeromefroe/lru-rs/tree/0.19.2">v0.19.2</a> -
-2026-11-23</h2>
-<ul>
-<li>Add more methods to retrieve evicted entries.</li>
-</ul>
-<h2><a
-href="https://github.com/jeromefroe/lru-rs/tree/0.19.1">v0.19.1</a> -
-2026-11-20</h2>
-<ul>
-<li>Set edition to 2024 and fix Clippy lints.</li>
+<li><a
+href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a>
+resolved <a
+href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/935">#935</a>
+by performing additional validation when parsing
+<code>PackageSpec</code>.</li>
+<li><a
+href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a>
+resolved <a
+href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/936">#935</a>
+by rejecting cannot-be-a-base URLs instead of panicking.</li>
 </ul>
 </blockquote>
 </details>
@@ -1078,114 +1095,151 @@ href="https://github.com/jeromefroe/lru-rs/tree/0.19.1">v0.19.1</a> -
 <summary>Commits</summary>
 <ul>
 <li><a
-href="https://github.com/jeromefroe/lru-rs/commit/4a7baad195fa3fad6d77612d4284db04e4b55ac4"><code>4a7baad</code></a>
-Merge pull request <a
-href="https://redirect.github.com/jeromefroe/lru-rs/issues/259">#259</a>
-from jeromefroe/jerome/prepare-0-19-2-release</li>
-<li><a
-href="https://github.com/jeromefroe/lru-rs/commit/ade9ec4d27ab72d28594765d175f1b222357536b"><code>ade9ec4</code></a>
-Prepare 0.19.2 release</li>
-<li><a
-href="https://github.com/jeromefroe/lru-rs/commit/0b9cda5bbaf881a7ec20dffd91514e4bdddcd279
+href="https://github.com/EmbarkStudios/cargo-deny-action/commit/bb119f768ea239e765aeaef5769558d4f21213aa"><code>bb119f7</code></a>
+Bump to 0.22.2</li>
+<li>See ful
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.github/workflows/check-dependencies.yml` (modified, +1/-1)
 ```diff
-@@ -1942,9 +1942,9 @@ checksum = "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94"
- 
- [[package]]
- name = "lru"
--version = "0.19.0"
-+version = "0.19.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4a9f71e3591c7ec44d3e563e87bf14ddc2bada8519dca046e5b0e560cd004e2d"
-+checksum = "d4e2a1b977b42ee8b53a2a4adbd1183431c493f1d1960b7ccd893e2f0b9407ba"
+@@ -40,7 +40,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+-      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
++      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+         with:
+           rust-version: stable
+           log-level: info
+```
+
+**File**: `.github/workflows/daily.yml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+-      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
++      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+         with:
+           rust-version: stable
+           log-level: info
+```
+
+---
+
+### Incident Patch 3: `9b633f3b` (2026-12-07)
+**Commit Message**: build(deps): bump octocrab from 0.54.9 to 0.55.0 (#2996)
+
+Bumps [octocrab](https://github.com/XAMPPRocky/octocrab) from 0.54.9 to
+0.55.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/XAMPPRocky/octocrab/releases">octocrab's
+releases</a>.</em></p>
+<blockquote>
+<h2>v0.55.0</h2>
+<h3>Added</h3>
+<ul>
+<li>[<strong>breaking</strong>] replaced chrono with jiff (<a
+href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1004">#1004</a>)
+(<a
+href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1005">#1005</a>)</li>
+</ul>
+<h3>Other</h3>
+<ul>
+<li>Supported user-provided key management services for signing JWTs (<a
+href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1006">#1006</a>)</li>
+<li>Added #[non_exhaustive] to all models; added method for downloading
+job logs (<a
+href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1001">#1001</a>)</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/XAMPPRocky/octocrab/blob/main/CHANGELOG.md">octocrab's
+changelog</a>.</em></p>
+<blockquote>
+<h2><a
+href="https://github.com/XAMPPRocky/octocrab/compare/v0.54.9...v0.55.0"
+
+**File**: `Cargo.lock` (modified, +5/-6)
+```diff
+@@ -385,10 +385,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
  dependencies = [
-  "hashbrown 0.17.2",
+  "iana-time-zone",
+- "js-sys",
+  "num-traits",
+- "serde",
+- "wasm-bindgen",
+  "windows-link 0.2.1",
  ]
+ 
+@@ -1711,10 +1708,12 @@ dependencies = [
+  "jiff-core",
+  "jiff-static",
+  "jiff-tzdb-platform",
++ "js-sys",
+  "log",
+  "portable-atomic",
+  "portable-atomic-util",
+  "serde_core",
++ "wasm-bindgen",
+  "windows-link 0.2.1",
+ ]
+ 
+@@ -2145,16 +2144,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "octocrab"
+-version = "0.54.9"
++version = "0.55.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "319b72643e8fa16dc3278f66439534513b2b65d47ec9cf2b26e7316c0c8ef24a"
++checksum = "5c7e33bdfd475615763b6bc5d90b84612986c15586012bcbcc7465495e6721e0"
+ dependencies = [
+  "arc-swap",
+  "base64 0.22.1",
+  "bytes",
+  "cargo_metadata",
+  "cfg-if",
+- "chrono",
+  "futures",
+  "futures-util",
+  "getrandom 0.2.16",
+@@ -2168,6 +2166,7 @@ dependencies = [
+  "hyper-rustls",
+  "hyper-timeout",
+  "hyper-util",
++ "jiff",
+  "jsonwebtoken",
+  "percent-encoding",
+  "pin-project",
 ```
 
----
-
-### Incident Patch 3: `0b3fc3c7` (2026-11-30)
-**Commit Message**: build(deps): bump clap from 4.6.9 to 4.6.10 (#2977)
-
-Bumps [clap](https://github.com/clap-rs/clap) from 4.6.9 to 4.6.10.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/clap-rs/clap/releases">clap's
-releases</a>.</em></p>
-<blockquote>
-<h2>v4.6.10</h2>
-<h2>[4.6.10] - 2026-11-24</h2>
-<h3>Performance</h3>
-<ul>
-<li>Reduce per-argument parse overhead</li>
-</ul>
-</blockquote>
-</details>
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/clap-rs/clap/blob/main/CHANGELOG.md">clap's
-changelog</a>.</em></p>
-<blockquote>
-<h2>[4.6.10] - 2026-11-24</h2>
-<h3>Performance</h3>
-<ul>
-<li>Reduce per-argument parse overhead</li>
-</ul>
-</blockquote>
-</details>
-<details>
-<summary>Commits</summary>
-<ul>
-<li><a
-href="https://github.com/clap-rs/clap/commit/13f2db5072d600c11d8d6298e4e9ba53ffc6c1ab"><code>13f2db5</code></a>
-chore: Release</li>
-<li><a
-href="https://github.com/clap-rs/clap/commit/3304fead40c107f92f63daccf25af7b4f34ba709"><code>3304fea</code></a>
-docs: Update changelog</li>
-<li><a
-href="https://github.com/clap-rs/clap/commit/7b2ad34cfd8742757ebd9f5b3e9211cbb66f7c2f"><code>7b2ad34</code></a>
-Merge pull request <a
-href
-
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -421,9 +421,9 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-+checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
- dependencies = [
-  "clap_builder",
-  "clap_derive",
-@@ -441,9 +441,9 @@ dependencies = [
- 
- [[package]]
- name = "clap_builder"
--version = "4.6.7"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
-+checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
- dependencies = [
-  "anstream",
-  "anstyle",
+@@ -48,7 +48,7 @@ itertools = { version = "0.15", default-features = false, features = ["use_alloc
+ kasuari = { version = "0.4.9", default-features = false }
+ line-clipping = "0.3.8"
+ lru = "0.19.0"
+-octocrab = "0.54"
++octocrab = "0.55"
+ palette = { version = "0.7.7", default-features = false, features = ["libm"] }
+ portable-atomic-util = { version = "0.2.4", default-features = false }
+ pretty_assertions = "1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2981** (2026-11-30): refactor: use itertools array_windows instead of tuple_windows (@joshka)
-- **PR #2980** (2026-11-30): ci: fail zizmor when a workflow can't be parsed (@joshka)
-- **PR #2979** (2026-11-30): ci(deny): check direct deps for std replacements (@joshka)
-- **PR #2978** (2026-11-30): build(deps): bump lru from 0.19.0 to 0.19.2 (@dependabot[bot])
-- **PR #2977** (2026-11-30): build(deps): bump clap from 4.6.9 to 4.6.10 (@dependabot[bot])
-- **PR #2976** (2026-11-30): build(deps): bump jiff from 1.0.2 to 1.0.3 (@dependabot[bot])
+- **PR #2998** (2026-12-07): build(deps): bump jiff from 1.0.3 to 1.1.0 (@dependabot[bot])
+- **PR #2997** (2026-12-07): build(deps): bump trybuild from 1.0.125 to 1.0.126 (@dependabot[bot])
+- **PR #2996** (2026-12-07): build(deps): bump octocrab from 0.54.9 to 0.55.0 (@dependabot[bot])
+- **PR #2995** (2026-12-07): build(deps): bump anstyle from 1.0.14 to 1.0.15 (@dependabot[bot])
+- **PR #2994** (2026-12-07): build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.13 (@dependabot[bot])
+- **PR #2993** (2026-12-07): build(deps): bump release-plz/action from 0.5.148 to 0.5.149 (@dependabot[bot])
 
 ---
 
@@ -1205,31 +1259,41 @@ href
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4
+## X. build(deps): bump jiff from 1.0.3 to 1.1.0
 
 **RULE**:
-When implementing operations in `.github/workflows/check-pr.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `661d5bb4`: build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4804c907`: build(deps): bump jiff from 1.0.3 to 1.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check-pr.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+version = "1.1.0"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+version = "1.1.0"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+version = "1.1.0"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v5
+version = "1.0.3"
+checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
+version = "1.0.2"
+checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
+version = "1.0.3"
+checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `661d5bb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4804c907` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

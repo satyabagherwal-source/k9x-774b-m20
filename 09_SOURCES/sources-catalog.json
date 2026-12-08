@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "48f44ce9",
+    "sourceVersion": "41d832c1",
     "license": "Apache-2.0",
-    "contentHash": "b9611e0866a987b3fe6b70a732d35630c1729eac3a9eaddaf2765dca20cbf262",
-    "lastHarvestedAt": "2026-12-05T22:42:31.134Z",
+    "contentHash": "db142a842a5e0fc3b7b25dba81967fc473a931c28794aa8bf4dad5f13df1eeb3",
+    "lastHarvestedAt": "2026-12-08T02:01:58.807Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "9ecdde77",
+    "sourceVersion": "236efccd",
     "license": "MIT",
-    "contentHash": "80c343b9e5541aa330281e257e605039c88c69160fff192aa1f694c210cc3770",
-    "lastHarvestedAt": "2026-12-01T08:16:07.689Z",
+    "contentHash": "e5e8e6e097cb5996e18cef9c76302864cbe1cf64840a5516d980109bcc601d6d",
+    "lastHarvestedAt": "2026-12-08T02:01:51.715Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
