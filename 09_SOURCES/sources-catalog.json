@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "621155b9",
+    "sourceVersion": "d7b0d8a1",
     "license": "Apache-2.0",
-    "contentHash": "ce247327a4f972c7f9354c3647c48710076d02f8e6ee0950ba631abdfb886e07",
-    "lastHarvestedAt": "2026-12-07T17:29:14.324Z",
+    "contentHash": "46c9c6f84948aa9c3cc0a4148df82f432f30c17838c3e7d4ab1d8f9feeaac57f",
+    "lastHarvestedAt": "2026-12-08T02:59:16.031Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -7005,8 +7005,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/z_image_turbo",
     "sourceVersion": "hf-comfy-org-z_image_turbo",
     "license": "Open-Source",
-    "contentHash": "221b37bedcd7d08ae617bddb3f4fe3c660e0ad59ffe5b3f3a01bc4fbd3d98289",
-    "lastHarvestedAt": "2026-12-03T15:46:43.233Z",
+    "contentHash": "5e9637691ebb9356a9165aaef01232f666928d7f01bf118d942653519be0cc42",
+    "lastHarvestedAt": "2026-12-08T02:58:58.772Z",
     "learningId": "learn-huggingface-comfy-org-z_image_turbo"
   },
   "jhspetersson-fselect": {

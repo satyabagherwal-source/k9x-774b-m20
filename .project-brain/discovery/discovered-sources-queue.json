@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T02:45:49.435Z",
+  "updated_at": "2026-12-08T02:59:22.002Z",
   "stats": {
-    "total_discovered": 15632,
-    "approved_pending_harvest": 14864,
+    "total_discovered": 15634,
+    "approved_pending_harvest": 14866,
     "harvested_count": 0,
     "rejected_count": 768,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14859,
+      "COMMUNITY_AND_EXPERT": 14861,
       "OFFICIAL_DOCUMENTATION": 439,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -338558,6 +338558,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
         "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-53C6E7327B8B": {
+      "id": "SRC-53C6E7327B8B",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:59:21.748Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-FE5908581633": {
+      "id": "SRC-FE5908581633",
+      "url": "https://claude.ai/code/session_01KWovUeC1DPCpYtNfy3Sbag",
+      "title": "https://claude.ai/code/session_01KWovUeC1DPCpYtNfy3Sbag",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:59:22.002Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
       }
     }
   }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-LODU",
-    "timestamp": "2026-12-05T18:19:30.354Z",
-    "repository": "MiniMaxAI/MiniMax-H3",
-    "learningId": "learn-huggingface-minimaxai-minimax-h3",
-    "contentHash": "3127f07aeda47258259f73ef2163fc017be0fadc82b690aa784346ab61c1f338",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-M0K3",
-    "timestamp": "2026-12-05T18:19:46.131Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "c6dd346c922a378ce73b56bc28112f98ec6a22eebe1b3ba9ba2c2517e86a77e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-YPJA",
     "timestamp": "2026-12-05T18:29:38.374Z",
     "repository": "Qwen/Qwen3.8-Flash-Next",
@@ -7490,6 +7460,36 @@
     "repository": "StarTrail-org/LEANN",
     "learningId": "learn-github-startrail-org-leann",
     "contentHash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-1FF2",
+    "timestamp": "2026-12-08T02:58:58.766Z",
+    "repository": "Comfy-Org/Z-Image-Turbo",
+    "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+    "contentHash": "5e9637691ebb9356a9165aaef01232f666928d7f01bf118d942653519be0cc42",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-1SQH",
+    "timestamp": "2026-12-08T02:59:16.025Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "46c9c6f84948aa9c3cc0a4148df82f432f30c17838c3e7d4ab1d8f9feeaac57f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -17045,3 +17045,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-08T02:45:29.957Z |
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `4aa2f2d5` | Multi-dimensional audit evidence | 2026-12-08T02:45:32.269Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `fd4265c6` | Multi-dimensional audit evidence | 2026-12-08T02:45:44.290Z |
+| `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-08T02:58:58.772Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `d7b0d8a1` | Multi-dimensional audit evidence | 2026-12-08T02:59:16.031Z |

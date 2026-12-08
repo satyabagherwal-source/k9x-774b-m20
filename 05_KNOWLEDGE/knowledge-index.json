@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T02:45:53.726Z",
+  "last_updated": "2026-12-08T02:59:23.976Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "621155b9",
-      "content_hash": "202dab2fab3fe40b983e4285b874c647f8024151945c067e233470d8b80d5d26",
+      "source_version": "d7b0d8a1",
+      "content_hash": "2180c432f12f5af3d01796b1700234ede6f1cc862ec957924a989cfc1be72465",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:32:51.529Z"
+      "persisted_at": "2026-12-08T02:59:16.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "621155b9",
-      "content_hash": "ce48643a2fb00c02cdde4b6c6408dca8ecdb25275dd2df58bcdb56463c2b67cd",
+      "source_version": "d7b0d8a1",
+      "content_hash": "b21fdc7d7c7ff04899f8f575fa97cdf3eb7f6a2bb2e1a19054b524b52cdb72ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:32:51.766Z"
+      "persisted_at": "2026-12-08T02:59:17.104Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b2822e39d404bad895bb00ece9a1a49e00905096cba32e850071f6b45b8d861",
+      "content_hash": "028024a0e32c8de77c6264e3a66ac3248ce659c1a75a613af43c9a4b54f2d116",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T17:29:24.295Z"
+      "persisted_at": "2026-12-08T02:59:22.878Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -217189,13 +217189,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "621155b9",
-      "content_hash": "887a2fcf38c2175d3495106f49cb6dac8cf2d9e28364d92b329896c330b8ca17",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "d7b0d8a1",
+      "content_hash": "46c9c6f84948aa9c3cc0a4148df82f432f30c17838c3e7d4ab1d8f9feeaac57f",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217403,7 +217403,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:32:50.662Z",
+      "verified_at": "2026-12-08T02:59:15.626Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217418,25 +217418,25 @@
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
       "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "bfb1eeb3",
+      "source_version": "d7b0d8a1",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T12:03:28.279Z"
+      "verified_at": "2026-12-08T02:59:15.626Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1ZNV-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XRC-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cff2595e1dad4ff12f4ce7c0a040effdf7a17e119b1bf966c82a9f0057394d3",
+      "content_hash": "104c8eceab708eb1fd3420f0c7a76dc975a967c7410088e9f127a3cd4c792783",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T12:03:37.296Z"
+      "persisted_at": "2026-12-08T02:59:22.540Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -222783,9 +222783,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "222bffde5cf77c5ce911800ee60e2f5928dd56b6f49866b04a14db1bd35cf176",
+      "content_hash": "730dee3578b9116cbd4a2fb78f80c4d10f6165f079a32372a330cfb11dc22356",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:29:24.679Z"
+      "persisted_at": "2026-12-08T02:59:23.222Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -287785,7 +287785,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
       "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "221b37bedcd7d08ae617bddb3f4fe3c660e0ad59ffe5b3f3a01bc4fbd3d98289",
+      "content_hash": "5e9637691ebb9356a9165aaef01232f666928d7f01bf118d942653519be0cc42",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "promoted_rules": [],
@@ -287794,7 +287794,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:46:42.833Z",
+      "verified_at": "2026-12-08T02:58:58.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287807,13 +287807,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "44e22f23786b145ff05483fb713d04c65a30cbbcb5ea933bcd039537a0c046ce",
+      "source_version": "hf-comfy-org-z_image_turbo",
+      "content_hash": "9d737686beec2cbaa7ad5dde1eba76f07b20747f00e53d517ac925ba6dcbbdba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:26:40.385Z"
+      "persisted_at": "2026-12-08T02:58:59.187Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -287875,9 +287875,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "99fd901002bd432e3b2534177e9443fc84232ae017510bb03f40c38e61b0e6b9",
+      "content_hash": "8ac7b76955c0de9bc55949ee9d4d6c12229c08a94bca7c0dad0476e245911e3d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:27:03.198Z"
+      "persisted_at": "2026-12-08T02:59:20.683Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -356790,9 +356790,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z_image_turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z_image_turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e8562158d88019affa201cebdf155dc6a73efdc3eafea3dfb228239705a57bc",
+      "content_hash": "f7dbc9a72b2e67518b4450e59e87df0309bcb18690e417e8a6960f348362c5c0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T19:13:27.972Z"
+      "persisted_at": "2026-12-08T02:59:23.976Z"
     },
     "rule-10463": {
       "learning_id": "rule-10463",

@@ -17012,3 +17012,5 @@
 | `CYCLE-20261208-K3BY` | `2026-12-08T02:45:29.950Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`89d88e1c...`) |
 | `CYCLE-20261208-K546` | `2026-12-08T02:45:32.262Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12868` | Yes (`90be7a75...`) |
 | `CYCLE-20261208-KEE4` | `2026-12-08T02:45:44.284Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12869` | Yes (`22659da4...`) |
+| `CYCLE-20261208-1FF2` | `2026-12-08T02:58:58.766Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md` | Yes (`5e963769...`) |
+| `CYCLE-20261208-1SQH` | `2026-12-08T02:59:16.025Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`46c9c6f8...`) |

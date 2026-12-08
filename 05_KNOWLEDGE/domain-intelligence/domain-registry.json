@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T02:45:53.361Z",
+  "last_updated": "2026-12-08T02:59:23.976Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -9711,10 +9711,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "202dab2fab3fe40b983e4285b874c647f8024151945c067e233470d8b80d5d26",
-      "created_at": "2026-12-08T00:32:51.529Z"
+      "content_hash": "2180c432f12f5af3d01796b1700234ede6f1cc862ec957924a989cfc1be72465",
+      "created_at": "2026-12-08T02:59:16.785Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10946,8 +10946,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "0b2822e39d404bad895bb00ece9a1a49e00905096cba32e850071f6b45b8d861",
-      "created_at": "2026-12-07T17:29:24.295Z"
+      "content_hash": "028024a0e32c8de77c6264e3a66ac3248ce659c1a75a613af43c9a4b54f2d116",
+      "created_at": "2026-12-08T02:59:22.878Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -29219,10 +29219,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "44e22f23786b145ff05483fb713d04c65a30cbbcb5ea933bcd039537a0c046ce",
-      "created_at": "2026-12-03T18:26:40.385Z"
+      "content_hash": "9d737686beec2cbaa7ad5dde1eba76f07b20747f00e53d517ac925ba6dcbbdba",
+      "created_at": "2026-12-08T02:58:59.187Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -29230,8 +29230,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "99fd901002bd432e3b2534177e9443fc84232ae017510bb03f40c38e61b0e6b9",
-      "created_at": "2026-12-03T18:27:03.198Z"
+      "content_hash": "8ac7b76955c0de9bc55949ee9d4d6c12229c08a94bca7c0dad0476e245911e3d",
+      "created_at": "2026-12-08T02:59:20.683Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -45253,8 +45253,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z_image_turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z_image_turbo-learnings",
-      "content_hash": "6e8562158d88019affa201cebdf155dc6a73efdc3eafea3dfb228239705a57bc",
-      "created_at": "2026-11-28T19:13:27.972Z"
+      "content_hash": "f7dbc9a72b2e67518b4450e59e87df0309bcb18690e417e8a6960f348362c5c0",
+      "created_at": "2026-12-08T02:59:23.976Z"
     },
     "DOM-D-C25EA6D9": {
       "record_id": "DOM-D-C25EA6D9",

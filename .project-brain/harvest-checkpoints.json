@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T02:45:44.303Z",
+  "last_updated": "2026-12-08T02:59:16.045Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "887a2fcf38c2175d3495106f49cb6dac8cf2d9e28364d92b329896c330b8ca17",
-      "verified_at": "2026-12-08T00:32:50.975Z",
+      "content_hash": "46c9c6f84948aa9c3cc0a4148df82f432f30c17838c3e7d4ab1d8f9feeaac57f",
+      "verified_at": "2026-12-08T02:59:16.045Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:32:50.975Z"
+      "last_updated": "2026-12-08T02:59:16.045Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
-      "content_hash": "b9a45346f4a99e7862643bf89dabc4bc081ab2f11df6845ae3ac57574b77ae1e",
-      "verified_at": "2026-12-03T18:26:40.120Z",
+      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
+      "content_hash": "5e9637691ebb9356a9165aaef01232f666928d7f01bf118d942653519be0cc42",
+      "verified_at": "2026-12-08T02:58:58.783Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:26:40.120Z"
+      "last_updated": "2026-12-08T02:58:58.783Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",
