@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "6081a920",
+    "sourceVersion": "1780eabb",
     "license": "BSD-3-Clause",
-    "contentHash": "8316673354c3e30867829fdab3ade10a824b99932418e751ff30e669a5f2f5bc",
-    "lastHarvestedAt": "2026-12-08T00:11:38.536Z",
+    "contentHash": "3a36bc0324a28daa456fb9b9606b640e50568086d669f4a6fd5aeea3a917c2f9",
+    "lastHarvestedAt": "2026-12-08T05:22:45.186Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -10505,8 +10505,8 @@
     "sourceUrl": "https://huggingface.co/InternScience/Sage-A1.5",
     "sourceVersion": "hf-internscience-sage-a1.5",
     "license": "Open-Source",
-    "contentHash": "e60653c3ce669c5fc922991979ca66eb2ab1019236ecbdf0741463baeffebe03",
-    "lastHarvestedAt": "2026-12-03T18:05:02.492Z",
+    "contentHash": "4c89ae13f63e9f26bbdee9f448bb7cbc25d45afdbb4c52df92d5a9d3f0c40dd3",
+    "lastHarvestedAt": "2026-12-08T05:22:34.158Z",
     "learningId": "learn-huggingface-internscience-sage-a1-5"
   },
   "hf-recursivesi-flint": {

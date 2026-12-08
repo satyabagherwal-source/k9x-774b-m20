@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T05:12:16.077Z",
+  "last_updated": "2026-12-08T05:22:52.880Z",
   "total_records": 3616,
   "domains": {
     "A": {
@@ -13007,8 +13007,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "368d202f4ad59992163501a3bf509eb14e23a49cb7ab39c2b68d2bb6fcdf73a1",
-      "created_at": "2026-12-07T23:54:35.559Z"
+      "content_hash": "7acd8549b6af01cc706c5fd7c3f05fcbd2c795f68024e0fd73865194d461292d",
+      "created_at": "2026-12-08T05:22:52.880Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -29650,8 +29650,8 @@
       "title": "Research & Knowledge Intelligence: InternScience/Sage-A1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-research-knowledge-intelligence-internscience-sage-a1.md",
       "repository": "InternScience/Sage-A1.5",
-      "content_hash": "f8370ebcb106905e7671fddec9e54cefff6b6247d52817cb5e8796cd4b614e4c",
-      "created_at": "2026-12-03T18:05:02.875Z"
+      "content_hash": "91ef296469dc827ff4a2bc80b5cc72dc2b899de82f1e7301e8144a4a6745e411",
+      "created_at": "2026-12-08T05:22:34.496Z"
     },
     "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants",
@@ -29719,8 +29719,8 @@
       "title": "Research & Knowledge Intelligence: hf-internscience-sage-a1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-learnings-research-knowledge-intelligence-hf-internsc.md",
       "repository": "hf-internscience-sage-a1.5-learnings",
-      "content_hash": "4c1c4ffaffcef759cc1cfa3ccd17bb74de31c7c1365515ea61a2ceb50a0a57bc",
-      "created_at": "2026-12-03T18:05:18.273Z"
+      "content_hash": "d7a8d5cfae20095e673647f7475ef9202dd8ad6fd09d37801869d84d34d04a4d",
+      "created_at": "2026-12-08T05:22:49.689Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants",
@@ -33258,8 +33258,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "d64ffcca075d56885e5dd09167e83430622bb39f704db8a5b8cb16024f59e89e",
-      "created_at": "2026-12-07T14:39:56.621Z"
+      "content_hash": "f70eb3d868163486720697f592a48ebe747276319bf017eac352d942a672ad8d",
+      "created_at": "2026-12-08T05:22:45.922Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33309,8 +33309,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "3e3994fc4639ad8e89ebbfd839007f6b41b841b9b9a87c3616111dffec741859",
-      "created_at": "2026-12-07T14:40:02.704Z"
+      "content_hash": "f45cb696d25f237dce3157003f6cea880c9be47729c6f04977be22c767b04772",
+      "created_at": "2026-12-08T05:22:51.320Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",

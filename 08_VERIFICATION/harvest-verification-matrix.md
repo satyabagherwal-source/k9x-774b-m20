@@ -17054,3 +17054,5 @@
 | `CYCLE-20261208-SEL0` | `2026-12-08T05:11:55.860Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12889` | Yes (`4abf7229...`) |
 | `CYCLE-20261208-SI00` | `2026-12-08T05:12:00.288Z` | `EhPanda-Team/EhPanda` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12890` | Yes (`be575717...`) |
 | `CYCLE-20261208-SO3S` | `2026-12-08T05:12:08.200Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12891` | Yes (`23cccea9...`) |
+| `CYCLE-20261208-633D` | `2026-12-08T05:22:34.153Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`4c89ae13...`) |
+| `CYCLE-20261208-6BLO` | `2026-12-08T05:22:45.180Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12892` | Yes (`3a36bc03...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T05:12:08.217Z",
+  "last_updated": "2026-12-08T05:22:45.199Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "8316673354c3e30867829fdab3ade10a824b99932418e751ff30e669a5f2f5bc",
-      "verified_at": "2026-12-08T00:11:38.548Z",
+      "content_hash": "3a36bc0324a28daa456fb9b9606b640e50568086d669f4a6fd5aeea3a917c2f9",
+      "verified_at": "2026-12-08T05:22:45.198Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:11:38.548Z"
+      "last_updated": "2026-12-08T05:22:45.198Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -15786,14 +15786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internscience-sage-a1-5",
-      "content_hash": "e60653c3ce669c5fc922991979ca66eb2ab1019236ecbdf0741463baeffebe03",
-      "verified_at": "2026-12-03T18:05:02.503Z",
+      "content_hash": "4c89ae13f63e9f26bbdee9f448bb7cbc25d45afdbb4c52df92d5a9d3f0c40dd3",
+      "verified_at": "2026-12-08T05:22:34.168Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:05:02.503Z"
+      "last_updated": "2026-12-08T05:22:34.168Z"
     },
     "RecursiveSI/flint": {
       "repository": "RecursiveSI/flint",

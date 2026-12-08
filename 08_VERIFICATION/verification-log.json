@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-J3WJ",
-    "timestamp": "2026-12-05T22:01:27.427Z",
-    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-    "contentHash": "af1c6eeaf154bfb95b3583293ea8c3216ce0dffee684b156d28f457635df1e63",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-VSK6",
-    "timestamp": "2026-12-05T22:11:19.254Z",
-    "repository": "Ekam/Libra-TTS",
-    "learningId": "learn-huggingface-ekam-libra-tts",
-    "contentHash": "6a223df761ab8a41b1e692b54e2800c8acf7ce44c3c21ef849b53661dd9aa038",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-W48T",
     "timestamp": "2026-12-05T22:11:34.397Z",
     "repository": "tursodatabase/turso",
@@ -7490,6 +7460,36 @@
     "repository": "tickernelz/opencode-mem",
     "learningId": "learn-github-tickernelz-opencode-mem",
     "contentHash": "23cccea9c93fc14ddd6cf0ec9021aee60cfc18072ba4cd4d237cef1861ffbe61",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-633D",
+    "timestamp": "2026-12-08T05:22:34.153Z",
+    "repository": "InternScience/Sage-A1.5",
+    "learningId": "learn-huggingface-internscience-sage-a1-5",
+    "contentHash": "4c89ae13f63e9f26bbdee9f448bb7cbc25d45afdbb4c52df92d5a9d3f0c40dd3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-6BLO",
+    "timestamp": "2026-12-08T05:22:45.180Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "3a36bc0324a28daa456fb9b9606b640e50568086d669f4a6fd5aeea3a917c2f9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

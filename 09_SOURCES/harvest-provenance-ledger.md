@@ -17087,3 +17087,5 @@ Every entry in this ledger must capture:
 | `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `c6dab796` | Multi-dimensional audit evidence | 2026-12-08T05:11:55.865Z |
 | `learn-github-ehpanda-team-ehpanda` | `https://github.com/EhPanda-Team/EhPanda` | `61312719` | Multi-dimensional audit evidence | 2026-12-08T05:12:00.294Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9679605c` | Multi-dimensional audit evidence | 2026-12-08T05:12:08.205Z |
+| `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-08T05:22:34.158Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `1780eabb` | Multi-dimensional audit evidence | 2026-12-08T05:22:45.186Z |
