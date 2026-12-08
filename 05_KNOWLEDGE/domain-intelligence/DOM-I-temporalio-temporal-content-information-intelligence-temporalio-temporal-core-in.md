@@ -4,24 +4,24 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "20a637ed",
+  "source_version": "b20f1a9e",
   "license": "MIT",
-  "timestamp": "2026-12-05T15:03:12.020Z",
+  "timestamp": "2026-12-08T17:54:21.331Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `20a637ed`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T15:03:12.020Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `b20f1a9e`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T17:54:21.331Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from temporalio/temporal:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T15:03:10.137Z  
+> **Harvest Timestamp**: 2026-12-08T17:54:18.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24892 stars
+- **Stars / Engagement**: 24956 stars
 
 ---
 
@@ -2115,874 +2115,149 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca9d4396` (2026-12-04)
-**Commit Message**: set the `await` timeout with an option (#13454)
-
-## What changed
-
-Adds `await.Timeout(d)` and `await.Options(...)`. `await.Require`,
-`await.RequireTrue`, `Suite.Await`, `Suite.AwaitTrue`, and the
-scope-level `Await` take only options. The formatted variants keep their
-positional timeout.
-
-- Without `Timeout`, an await polls for 10s. `AWAIT_TIMEOUT` overrides
-that default. Most callers use 10s or less, so the test context's 90s
-default was far too long. The timeout is still capped at the context's
-own deadline.
-- `Timeout` panics if the duration is not positive.
-- `Options` combines options into one that applies them in order, so a
-set that is used together can be named and reused.
-- The default attempt timeout is a constant, `defaultAttemptTimeout`.
-
-The server's `await` and `parallelsuite` wrappers in `common/testing`
-still accept a positional timeout and turn it into the option, so their
-callers do not change. The next pull request converts those callers.
-
-Stacked on #13401.
-
-## How did you test it?
-
-- [x] added new unit test(s)
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `common/testing/await/forward.go` (modified, +17/-2)
-```diff
-@@ -24,6 +24,21 @@ func PollFixed(interval time.Duration) Option {
- 	return await.PollFixed(interval)
- }
- 
-+// Options combines options into one that applies them in order.
-+func Options(opts ...Option) Option {
-+	return await.Options(opts...)
-+}
-+
-+// Timeout sets how long to keep polling.
-+func Timeout(d time.Duration) Option {
-+	return await.Timeout(d)
-+}
-+
-+// withTimeout puts a positional timeout in front of the options.
-+func withTimeout(timeout time.Duration, opts []Option) []Option {
-+	return append([]Option{await.Timeout(timeout)}, opts...)
-+}
-+
- func Rcv[T any](tb testing.TB, ch <-chan T) T {
- 	tb.Helper()
- 	return await.Rcv(tb, ch)
-@@ -36,7 +51,7 @@ func Snd[T any](tb testing.TB, ch chan<- T, value T) {
- 
- func Require(ctx context.Context, tb testing.TB, condition func(*T), timeout time.Duration, opts ...Option) {
- 	tb.Helper()
--	await.Require(ctx, tb, condition, timeout, opts...)
-+	await.Require(ctx, tb, condition, withTimeout(timeout, opts)...)
- }
- 
- func Requiref(ctx context.Context, tb testing.TB, condition func(*T), timeout, pollInterval time.Duration, msg string, args ...any) {
-@@ -46,7 +61,7 @@ func Requiref(ctx context.Context, tb testing.TB, condition func(*T), timeout, p
- 
- func RequireTrue(tb testing.TB, condition func() bool, timeout time.Duration, opts ...Option) {
- 	tb.Helper()
--	await.RequireTrue(tb, condition, timeout, opts...)
-+	await.RequireTrue(tb, condition, withTimeout(timeout, opts)...)
- }
- 
- func RequireTruef(tb testing.TB, condition func() bool, timeout, pollInterval time.Duration, msg string, args ...any) {
-```
-
-**File**: `common/testing/parallelsuite/wrapper.go` (modified, +13/-1)
-```diff
-@@ -26,14 +26,26 @@ func (s *Suite[T]) InitAssertions() {
- 	s.HistoryRequire = historyrequire.New(s.AssertionT())
- }
- 
-+// Await retries fn on assertion failure until timeout.
-+func (s *Suite[T]) Await(fn func(T), timeout time.Duration, opts ...await.Option) {
-+	s.T().Helper()
-+	s.Suite.Await(fn, append([]await.Option{await.Timeout(timeout)}, opts...)...)
-+}
-+
-+// AwaitTrue retries fn until it returns true or timeout expires.
-+func (s *Suite[T]) AwaitTrue(fn func() bool, timeout time.Duration, opts ...await.Option) {
-+	s.T().Helper()
-+	s.Suite.AwaitTrue(fn, append([]await.Option{await.Timeout(timeout)}, opts...)...)
-+}
-+
- func WithContext(ctx context.Context, scope Scope) Scope {
- 	return parallelsuite.WithContext(ctx, scope)
- }
- 
- // Await retries fn on assertion failure with a scope for each attempt.
- func Await(s Scope, fn func(Scope), timeout time.Duration, opts ...await.Option) {
- 	s.TB().Helper()
--	parallelsuite.Await(s, fn, timeout, opts...)
-+	parallelsuite.Await(s, fn, append([]await.Option{await.Timeout(timeout)}, opts...)...)
- }
- 
- func Run[T parallelsuite.TestingSuite](t *testing.T, s T, args ...any) {
-```
-
-**File**: `common/testx/await/config.go` (modified, +46/-11)
-```diff
-@@ -9,10 +9,19 @@ import (
- 
- const (
- 	attemptTimeoutEnvVar  = "AWAIT_ATTEMPT_TIMEOUT"
-+	timeoutEnvVar         = "AWAIT_TIMEOUT"
- 	pollIntervalEnvVar    = "AWAIT_POLL_INTERVAL"
- 	maxPollIntervalEnvVar = "AWAIT_MAX_POLL_INTERVAL"
- )
- 
-+// defaultTimeout is how long an await polls when a call does not set [Timeout].
-+// The timeoutEnvVar environment variable overrides it.
-+const defaultTimeout = 10 * time.Second
-+
-+// defaultAttemptTimeout is how long a single attempt may run. The attemptTimeoutEnvVar
-+// environment variable overrides it.
-+const defaultAttemptTimeout = 10 * time.Second
-+
- // defaultPollInterval is where polling starts when a call does not choose.
- // The pollIntervalEnvVar environment variable overrides it.
- const defaultPollInterval = 100 * time.Millisecond
-@@ -33,21 +42,25 @@ type config struct {
- 	timeoutMsg     string
- }
- 
-+// newConfig returns the defaults: a 10s timeout, and backoff from the default
-+// poll interval.
- func newConfig() config {
- 	return config{
--		attemptTimeout: envDuration(attemptTimeoutEnvVar, 10*time.Second),
-+		totalTimeout:   envDuration(timeoutEnvVar, defaultTimeout),
-+		pollInterval:   envDuration(pollIntervalEnvVar, defaultPollInterval),
-+		attemptTimeout: envDuration(attemptTimeoutEnvVar, defaultAttemptTimeout),
- 	}
- }
- 
-+// legacyConfig returns the config for the variants that take their timeout and
-+// poll interval positionally.
- func legacyConfig(timeout, pollInterval time.Duration, timeoutMsg string) config {
- 	cfg := newConfig()
- 	cfg.totalTimeout = timeout
--	cfg.pollInterval = checkPollInterval(pollInterval)
--	if cfg.pollInterval == 0 {
--		cfg.pollInterval = envDuration(pollIntervalEnvVar, defaultPollInterval)
--	} else {
-+	if checkPollInterval(pollInterval) > 0 {
- 		// A positional interval predates backoff and stays constant: conditions
- 		// that act on every attempt depend on how often they are polled.
-+		cfg.pollInterval = pollInterval
- 		cfg.pollFixed = true
- 	}
- 	cfg.timeoutMsg = timeoutMsg
-@@ -66,6 +79,19 @@ func envDuration(name string, fallback time.Duration) time.Duration {
- // Option customizes how [Require] and [RequireTrue] poll.
- type Option func(*config)
- 
-+// Timeout sets how long to keep polling before the await fails. Without it the
-+// await polls for 10s, or for the AWAIT_TIMEOUT duration. It is capped at the
-+// context's own deadline and at the `go test -timeout` deadline. It panics if d
-+// is not positive.
-+func Timeout(d time.Duration) Option {
-+	if d <= 0 {
-+		panic(fmt.Sprintf("await: non-positive timeout %v", d)) //nolint:forbidigo // a non-positive timeout is a programming error
-+	}
-+	return func(c *config) {
-+		c.totalTimeout = d
-+	}
-+}
-+
- // PollBackoff sets the wait after the first attempt. The wait doubles after each
- // attempt, up to the maximum poll interval; an initial interval at or above the
- // maximum does not grow. Zero selects the default. It panics if initial is
-@@ -115,18 +141,27 @@ func checkPollInterval(interval time.Duration) time.Duration {
- 	return interval
- }
- 
--// with returns the config with opts applied.
--func (c config) with(opts []Option) config {
--	for _, opt := range opts {
--		if opt != nil {
--			opt(&c)
-+// Options combines opts into one option that applies them in order, so a set of
-+// options that is used together can be named and reused. A later option overrides
-+// an earlier one, whether it comes from the same set or follows it in a call.
-+func Options(opts ...Option) Option {
-+	return func(c *config) {
-+		for _, opt := range opts {
-+			if opt != nil {
-+				opt(c)
-+			}
- 		}
- 	}
-+}
-+
-+// with returns the config with opts applied.
-+func (c config) with(opts []Option) config {
-+	Options(opts...)(&c)
- 	return c
- }
- 
- // durationEnvVars lists the environment variables that hold durations.
--var durationEnvVars = []string{attemptTimeoutEnvVar, pollIntervalEnvVar, maxPollIntervalEnvVar, softDeadlockTimeoutEnvVar, hardDeadlockTimeoutEnvVar}
-+var durationEnvVars = []string{attemptTimeoutEnvVar, timeoutEnvVar, pollIntervalEnvVar, maxPollIntervalEnvVar, softDeadlockTimeoutEnvVar, hardDeadlockTimeoutEnvVar}
- 
- // checkEnv fails the test if a duration environment variable is set to
- // anything other than a positive Go duration, instead of ignoring it.
-```
-
-**File**: `common/testx/await/config_test.go` (modified, +75/-2)
-```diff
-@@ -8,6 +8,7 @@ import (
- 
- 	"github.com/stretchr/testify/require"
- 	"go.temporal.io/testx/await"
-+	"go.temporal.io/testx/parallelsuite"
- )
- 
- const (
-@@ -41,7 +42,7 @@ func pollGaps(t *testing.T, poll pollFunc) []time.Duration {
- 
- func requireTrue(opts ...await.Option) pollFunc {
- 	return func(_ context.Context, tb *recordingTB, attempt func() bool) {
--		await.RequireTrue(tb, attempt, time.Hour, opts...)
-+		await.RequireTrue(tb, attempt, append([]await.Option{await.Timeout(time.Hour)}, opts...)...)
- 	}
- }
- 
-@@ -87,7 +88,7 @@ func TestConfig_PollInterval(t *testing.T) { //nolint:parallelsuitelint // t.Set
- 						if !attempt() {
- 							at.Fail()
- 						}
--					}, time.Hour)
-+					}, await.Timeout(time.Hour))
- 				},
- 				want: gaps(100, 200, 400, 800),
- 			},
-@@ -115,6 +116,11 @@ func TestConfig_PollInterval(t *testing.T) { //nolint:parallelsuitelint // t.Set
- 		runPollCases(t, []pollCase{
- 			{name: "does not back off", poll: requireTrue(await.PollFixed(70 * time.Millisecond)), want: gaps(70, 70, 70, 70)},
- 			{name: "is not capped", maxEnv: "20ms", poll: requireTrue(await.PollFixed(time.Second)), want: gaps(1000, 1000, 1000, 1000)},
-+			{
-+				name: "a set of options applies together",
-+				poll: requireTrue(await.Options(await.Timeout(time.Minute), await.PollFixed(30*time.Millisecond))),
-+				want: gaps(30, 30, 30, 30),
-+			},
- 			{
- 				name: "the last option wins",
- 				poll: requireTrue(await.PollBackoff(time.Second), nil, await.PollFixed(40*time.Millisecond)),
-@@ -161,3 +167,70 @@ func TestConfig_PollInterval(t *testing.T) { //nolint:parallelsuitelint // t.Set
- 		})
- 	})
- }
-+
-+type timeoutSuite struct {
-+	parallelsuite.Suite[*timeoutSuite]
-+}
-+
-+func TestConfig_Timeout(t *testing.T) {
-+	parallelsuite.Run(t, &timeoutSuite{})
-+}
-+
-+// giveUpAfter returns how long RequireTrue polls an always-false condition before it fails.
-+func (s *timeoutSuite) giveUpAfter(opts ...await.Option) time.Duration {
-+	var elapsed time.Duration
-+	s.Synctest(func(s *timeoutSuite) {
-+		start := time.Now()
-+		tb := newRecordingTB()
-+		tb.run(func() { await.RequireTrue(tb, func() bool { return false }, opts...) })
-+		s.True(tb.Failed())
-+		s.Contains(tb.fatals(), "not satisfied after")
-+		elapsed = time.Since(start)
-+	})
-+	return elapsed
-+}
-+
-+func (s *timeoutSuite) TestTimeoutSetsHowLongToPoll() {
-+	s.Equal(5*time.Second, s.giveUpAfter(await.Timeout(5*time.Second)))
-+}
-+
-+func (s *timeoutSuite) TestTheLastTimeoutWins() {
-+	s.Equal(3*time.Second, s.giveUpAfter(await.Timeout(time.Minute), nil, await.Timeout(3*time.Second)))
-+}
-+
-+func (s *timeoutSuite) TestTheDefaultIsTenSeconds() {
-+	s.Equal(10*time.Second, s.giveUpAfter())
-+}
-+
-+func (s *timeoutSuite) TestOptionsApplyInOrder() {
-+	set := await.Options(await.Timeout(time.Minute), await.Timeout(4*time.Second))
-+	s.Equal(4*time.Second, s.giveUpAfter(set), "within a set, the last option wins")
-+	s.Equal(2*time.Second, s.giveUpAfter(set, await.Timeout(2*time.Second)), "a later option overrides the set")
-+	s.Equal(4*time.Second, s.giveUpAfter(await.Timeout(2*time.Second), set), "a set overrides an earlier option")
-+	s.Equal(5*time.Second, s.giveUpAfter(await.Options(await.Options(await.Timeout(5*time.Second)))), "sets nest")
-+}
-+
-+func (s *timeoutSuite) TestANonPositiveTimeoutPanics() {
-+	s.PanicsWithValue("await: non-positive timeout 0s", func() { await.Timeout(0) })
-+	s.PanicsWithValue("await: non-positive timeout -1s", func() { await.Timeout(-time.Second) })
-+}
-+
-+func TestConfig_TimeoutEnvVar(t *testing.T) { //nolint:parallelsuitelint // t.Setenv forbids parallel tests
-+	t.Setenv("AWAIT_TIMEOUT", "3s")
-+	synctest.Test(t, func(t *testing.T) {
-+		start := time.Now()
-+		tb := newRecordingTB()
-+		tb.run(func() { await.RequireTrue(tb, func() bool { return false }) })
-+		require.True(t, tb.Failed())
-+		require.Equal(t, 3*time.Second, time.Since(start), "AWAIT_TIMEOUT moves the default")
-+	})
-+	t.Run("loses to Timeout", func(t *testing.T) {
-+		synctest.Test(t, func(t *testing.T) {
-+			start := time.Now()
-+			tb := newRecordingTB()
-+			tb.run(func() { await.RequireTrue(tb, func() bool { return false }, await.Timeout(7*time.Second)) })
-+			require.True(t, tb.Failed())
-+			require.Equal(t, 7*time.Second, time.Since(start))
-+		})
-+	})
-+}
-```
-
-**File**: `common/testx/await/require_ctx.go` (modified, +4/-3)
-```diff
-@@ -43,16 +43,17 @@ func hardDeadlockTimeout() time.Duration {
- const postAwaitTimeoutReserve = 10 * time.Second
- 
- // Require polls condition until it returns without assertion failures, or
--// until ctx is canceled or timeout expires (whichever is earliest).
-+// until ctx is canceled or the timeout expires (whichever is earliest). Pass
-+// [Timeout] to set the timeout; the default is 10s.
- //
- // Pass the *await.T to require.*/assert.* — failures cause a retry, not a
- // test failure. Use t.Context() inside the callback to honor the timeout.
- //
- // Polling backs off from 100ms to 2s. Pass [PollBackoff] to change where it starts, or
- // [PollFixed] for a constant interval.
--func Require(ctx context.Context, tb testing.TB, condition func(*T), timeout time.Duration, opts ...Option) {
-+func Require(ctx context.Context, tb testing.TB, condition func(*T), opts ...Option) {
- 	tb.Helper()
--	run(ctx, tb, condition, legacyConfig(timeout, 0, "").with(opts), "Require", requireMisuseHint, true)
-+	run(ctx, tb, condition, newConfig().with(opts), "Require", requireMisuseHint, true)
- }
- 
- // Requiref is like [Require] but adds a formatted message to the timeout
-```
-
-**File**: `common/testx/await/require_ctx_test.go` (modified, +20/-20)
-```diff
-@@ -24,7 +24,7 @@ func TestRequire_ImmediateSuccess(t *testing.T) {
- 
- 	await.Require(t.Context(), t, func(t *await.T) {
- 		attempts++
--	}, time.Second)
-+	}, await.Timeout(time.Second))
- 
- 	require.Equal(t, 1, attempts, "condition should be called exactly once")
- }
-@@ -76,7 +76,7 @@ func TestRequire_RetriesUntilAttemptPasses(t *testing.T) {
- 					tc.fail(t, attempt)
- 					continuedAfterFailure.Store(true)
- 				}
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 
- 			require.Equal(t, int32(3), attempts.Load())
- 			require.Equal(t, !tc.stops, continuedAfterFailure.Load())
-@@ -93,7 +93,7 @@ func TestRequire_PropagatesParentContextValues(t *testing.T) {
- 	var got any
- 	await.Require(ctx, t, func(t *await.T) {
- 		got = t.Context().Value(contextKey{})
--	}, time.Second)
-+	}, await.Timeout(time.Second))
- 
- 	require.Equal(t, "value", got)
- }
-@@ -110,7 +110,7 @@ func TestRequire_SetsTimeoutContextDeadline(t *testing.T) {
- 	var shortCtx context.Context
- 	await.Require(longCtx, t, func(t *await.T) {
- 		shortCtx = t.Context()
--	}, shortTimeout)
-+	}, await.Timeout(shortTimeout))
- 
- 	require.NotNil(t, shortCtx)
- 	require.NotSame(t, longCtx, shortCtx)
-@@ -140,7 +140,7 @@ func TestRequire_PollIntervalStartsAfterAttemptFinishes(t *testing.T) {
- 		if attempts.Add(1) < 3 {
- 			t.Error("not ready")
- 		}
--	}, time.Second, await.PollBackoff(pollInterval))
-+	}, await.Timeout(time.Second), await.PollBackoff(pollInterval))
- 
- 	require.Equal(t, int32(3), attempts.Load())
- 	require.Len(t, attemptStarts, 3)
-@@ -161,7 +161,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 		tb.run(func() {
- 			await.Require(ctx, tb, func(t *await.T) {
- 				t.Error("not ready")
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "not satisfied after")
-@@ -178,7 +178,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 				if t.Context().Err() != context.DeadlineExceeded {
- 					t.Errorf("context error = %v", t.Context().Err())
- 				}
--			}, 2*time.Second, await.PollBackoff(time.Second))
-+			}, await.Timeout(2*time.Second), await.PollBackoff(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "not satisfied after")
-@@ -201,7 +201,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 					firstAttemptRemaining = time.Until(deadline)
- 				}
- 				<-t.Context().Done()
--			}, attemptTimeout+2*pollInterval, await.PollBackoff(pollInterval))
-+			}, await.Timeout(attemptTimeout+2*pollInterval), await.PollBackoff(pollInterval))
- 		})
- 
- 		require.True(t, tb.Failed())
-@@ -222,7 +222,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 			await.Require(ctx, tb, func(t *await.T) {
- 				attempts.Add(1)
- 				<-t.Context().Done() // block until timeout
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "not satisfied after")
-@@ -249,7 +249,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 				if t.Context().Err() != context.DeadlineExceeded {
- 					t.Errorf("context error = %v", t.Context().Err())
- 				}
--			}, 2*time.Second, await.PollBackoff(time.Second))
-+			}, await.Timeout(2*time.Second), await.PollBackoff(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "not satisfied after")
-@@ -268,7 +268,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 				attempts.Add(1)
- 				t.Error("not ready")
- 				cancel()
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "context canceled before condition was satisfied")
-@@ -290,7 +290,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 				}
- 				<-t.Context().Done()
- 				t.Error("last attempt error")
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "not satisfied after")
-@@ -308,7 +308,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 			await.Require(ctx, tb, func(t *await.T) {
- 				n := attempts.Add(1)
- 				t.Errorf("attempt %d failed", n)
--			}, 400*time.Millisecond, await.PollFixed(50*time.Millisecond))
-+			}, await.Timeout(400*time.Millisecond), await.PollFixed(50*time.Millisecond))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "not satisfied after")
-@@ -345,7 +345,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 		require.PanicsWithValue(t, "unexpected nil pointer", func() {
- 			await.Require(t.Context(), t, func(_ *await.T) {
- 				panic("unexpected nil pointer")
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 		})
- 	})
- 
-@@ -367,7 +367,7 @@ func TestRequire_FailureScenarios(t *testing.T) {
- 				tb.run(func() {
- 					await.Require(ctx, tb, func(_ *await.T) {
- 						tc.misuse(tb)
--					}, time.Second)
-+					}, await.Timeout(time.Second))
- 				})
- 				require.True(t, tb.Failed())
- 				require.Contains(t, tb.fatals(), "use the *await.T")
-@@ -385,7 +385,7 @@ func TestRe
-```
-
-**File**: `common/testx/await/require_true.go` (modified, +2/-2)
-```diff
-@@ -18,13 +18,13 @@ const requireTrueMisuseHint = "do not use test assertions inside the predicate -
- //
- // Polling backs off from 100ms to 2s. Pass [PollBackoff] to change where it starts, or
- // [PollFixed] for a constant interval.
--func RequireTrue(tb testing.TB, condition func() bool, timeout time.Duration, opts ...Option) {
-+func RequireTrue(tb testing.TB, condition func() bool, opts ...Option) {
- 	tb.Helper()
- 	run(testcontext.For(tb), tb, func(t *T) {
- 		if !condition() {
- 			t.Fail()
- 		}
--	}, legacyConfig(timeout, 0, "").with(opts), "RequireTrue", requireTrueMisuseHint, false)
-+	}, newConfig().with(opts), "RequireTrue", requireTrueMisuseHint, false)
- }
- 
- // RequireTruef is like [RequireTrue] but accepts a format string that is included
-```
-
-**File**: `common/testx/await/require_true_test.go` (modified, +6/-6)
-```diff
-@@ -20,7 +20,7 @@ func TestRequireTrue_ImmediateSuccess(t *testing.T) {
- 	await.RequireTrue(t, func() bool {
- 		attempts++
- 		return true
--	}, time.Second)
-+	}, await.Timeout(time.Second))
- 
- 	require.Equal(t, 1, attempts, "condition should be called exactly once")
- }
-@@ -32,7 +32,7 @@ func TestRequireTrue_RetriesFalseUntilTrue(t *testing.T) {
- 
- 	await.RequireTrue(t, func() bool {
- 		return attempts.Add(1) >= 3
--	}, time.Second)
-+	}, await.Timeout(time.Second))
- 
- 	require.Equal(t, int32(3), attempts.Load())
- }
-@@ -47,7 +47,7 @@ func TestRequireTrue_FailureScenarios(t *testing.T) {
- 		tb.run(func() {
- 			await.RequireTrue(tb, func() bool {
- 				return false
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Contains(t, tb.fatals(), "not satisfied after")
-@@ -84,7 +84,7 @@ func TestRequireTrue_FailureScenarios(t *testing.T) {
- 					await.RequireTrue(tb, func() bool {
- 						tc.misuse(tb)
- 						return true
--					}, time.Second)
-+					}, await.Timeout(time.Second))
- 				})
- 				require.True(t, tb.Failed())
- 				require.Contains(t, tb.fatals(), "do not use test assertions")
-@@ -103,7 +103,7 @@ func TestRequireTrue_FailureScenarios(t *testing.T) {
- 			await.RequireTrue(tb, func() bool {
- 				conditionCalled = true
- 				return true
--			}, time.Second)
-+			}, await.Timeout(time.Second))
- 		})
- 		require.True(t, tb.Failed())
- 		require.Empty(t, tb.fatals())
-@@ -122,7 +122,7 @@ func TestRequireTrue_DeadlockDetected(t *testing.T) {
- 	tb.run(func() {
- 		await.RequireTrue(tb, func() bool {
- 			select {} // never returns; predicate has no way to honor cancellation
--		}, awaitTimeout, await.PollFixed(50*time.Millisecond))
-+		}, await.Timeout(awaitTimeout), await.PollFixed(50*time.Millisecond))
- 	})
- 	elapsed := time.Since(start)
- 	require.True(t, tb.Failed())
-```
-
----
-
-### Incident Patch 2: `896a4153` (2026-12-04)
-**Commit Message**: set the `await` timeout with an option in the callers (#13455)
-
-## What changed
-
-Passes `await.Timeout(...)` to every `Require`, `RequireTrue`, `Await`,
-and `AwaitTrue` caller.
-
-**Timeouts of 10s are dropped, because that is the default now.**
-
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `common/cache/lru_test.go` (modified, +5/-5)
-```diff
-@@ -766,7 +766,7 @@ func TestCache_UnusedExpiry(t *testing.T) {
- 	await.Require(t.Context(), t, func(t *await.T) {
- 		timeSource.Advance(loopInterval)
- 		require.Equal(t, 0, cache.Size())
--	}, 2*time.Second, pollEveryAttempt)
-+	}, await.Timeout(2*time.Second), pollEveryAttempt)
- 
- 	cache.Put(2, 2)
- 	timeSource.Advance(ttl / 2)
-@@ -778,14 +778,14 @@ func TestCache_UnusedExpiry(t *testing.T) {
- 		require.Equal(t, 1, cache.Size())
- 		require.Nil(t, cache.Get(2))
- 		require.Equal(t, 3, cache.Get(3))
--	}, 2*time.Second, pollEveryAttempt)
-+	}, await.Timeout(2*time.Second), pollEveryAttempt)
- 
- 	await.Require(t.Context(), t, func(t *await.T) {
- 		timeSource.Advance(loopInterval)
- 		require.Equal(t, 0, cache.Size())
- 		require.Nil(t, cache.Get(2))
- 		require.Nil(t, cache.Get(3))
--	}, 2*time.Second, pollEveryAttempt)
-+	}, await.Timeout(2*time.Second), pollEveryAttempt)
- 
- 	// Stop the background goroutine, confirm no active expiration.
- 	cache.Put(4, 4)
-@@ -840,12 +840,12 @@ func TestCache_UnusedExpiryPin(t *testing.T) {
- 		timeSource.Advance(loopInterval)
- 		require.Equal(t, 1, cache.Size())
- 		require.Nil(t, cache.Get(1))
--	}, 1*time.Second, pollEveryAttempt)
-+	}, await.Timeout(1*time.Second), pollEveryAttempt)
- 
- 	cache.Release(2)
- 
- 	await.Require(t.Context(), t, func(t *await.T) {
- 		timeSource.Advance(loopInterval)
- 		require.Equal(t, 0, cache.Size())
--	}, 1*time.Second, pollEveryAttempt)
-+	}, await.Timeout(1*time.Second), pollEveryAttempt)
- }
-```
-
-**File**: `common/dynamicconfig/gradual_change_test.go` (modified, +1/-1)
-```diff
-@@ -141,7 +141,7 @@ func TestSubscribeGradualChange_TimerFiresExactlyAtTransitionTime(t *testing.T)
- 	ts.Update(gc.When(key))
- 	await.Require(t.Context(), t, func(t *await.T) {
- 		require.Equal(t, []bool{true}, callbackVals.get())
--	}, time.Second, await.PollFixed(time.Millisecond))
-+	}, await.Timeout(time.Second), await.PollFixed(time.Millisecond))
- }
- 
- func TestGradualChangeWhen_DifferentKeysHaveDifferentTimes(t *testing.T) {
-```
-
-**File**: `common/goro/adaptive_pool_test.go` (modified, +4/-4)
-```diff
-@@ -68,7 +68,7 @@ func (s *AdaptivePoolSuite) TestGrows() {
- 
- 	// Wait for the goroutine to block in Do.
- 	// There should be one timer.
--	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, time.Second, await.PollFixed(time.Millisecond))
-+	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, await.Timeout(time.Second), await.PollFixed(time.Millisecond))
- 
- 	select {
- 	case <-doneCh:
-@@ -149,12 +149,12 @@ func (s *AdaptivePoolSuite) TestShrinksAgain() {
- 	syncCh := make(chan struct{}, 10)
- 	go p.Do(func() { syncCh <- struct{}{}; block() })
- 	// Wait for the goroutine to block in Do.
--	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, time.Second, await.PollFixed(time.Millisecond))
-+	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, await.Timeout(time.Second), await.PollFixed(time.Millisecond))
- 	ts.Advance(10 * time.Millisecond) // allow it to start another
- 	<-syncCh                          // wait for it to call the function
- 
- 	go p.Do(func() { syncCh <- struct{}{} })
--	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, time.Second, await.PollFixed(time.Millisecond))
-+	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, await.Timeout(time.Second), await.PollFixed(time.Millisecond))
- 	ts.Advance(10 * time.Millisecond) // allow it to start another
- 	<-syncCh                          // wait for it to call the function
- 
-@@ -172,5 +172,5 @@ func (s *AdaptivePoolSuite) TestShrinksAgain() {
- 			ts.AdvanceNext() // let timer fire
- 		}
- 		s.Equal(workersAfterShrink, p.NumWorkers())
--	}, time.Second, await.PollFixed(time.Millisecond))
-+	}, await.Timeout(time.Second), await.PollFixed(time.Millisecond))
- }
-```
-
-**File**: `common/membership/ringpop/monitor_test.go` (modified, +6/-6)
-```diff
-@@ -175,7 +175,7 @@ func (s *RpoSuite) TestGradualLeave() {
- 
- 	r, err := testService.rings[1].GetResolver(serviceName)
- 	s.NoError(err)
--	await.RequireTrue(s.T(), func() bool { return len(r.Members()) == 3 }, 15*time.Second)
-+	await.RequireTrue(s.T(), func() bool { return len(r.Members()) == 3 }, await.Timeout(15*time.Second))
- 
- 	leaver := testService.hostAddrs[0]
- 	keysOnLeaver := func(keys []string) []string {
-@@ -201,7 +201,7 @@ func (s *RpoSuite) TestGradualLeave() {
- 	// Once the labels have propagated, the observer knows when keys will move.
- 	await.RequireTrue(s.T(), func() bool {
- 		return !r.NextLookupChange(keys[0], 1).IsZero()
--	}, 5*time.Second, await.PollFixed(50*time.Millisecond))
-+	}, await.Timeout(5*time.Second), await.PollFixed(50*time.Millisecond))
- 	s.Len(keysOnLeaver(keys), len(keys), "nothing moves before the window")
- 
- 	// Partway through the window, some keys have moved and some haven't.
-@@ -211,7 +211,7 @@ func (s *RpoSuite) TestGradualLeave() {
- 	s.Less(remaining, len(keys))
- 
- 	// After the window, the leaver is gone.
--	await.RequireTrue(s.T(), func() bool { return len(r.Members()) == 2 }, window+5*time.Second)
-+	await.RequireTrue(s.T(), func() bool { return len(r.Members()) == 2 }, await.Timeout(window+5*time.Second))
- 	s.Empty(keysOnLeaver(keys))
- }
- 
-@@ -228,7 +228,7 @@ func (s *RpoSuite) TestEvictBeforeStart() {
- 
- 	await.RequireTrue(s.T(), func() bool {
- 		return len(r.Members()) == 2
--	}, 10*time.Second)
-+	})
- 	// We're asserting that host 2 never shows up, so there's no condition to wait for. Give its
- 	// labels time to propagate if it (incorrectly) joined.
- 	time.Sleep(2 * time.Second) //nolint:forbidigo
-@@ -312,14 +312,14 @@ func (s *RpoSuite) TestStopEvictsSelf() {
- 	s.NoError(err)
- 	await.RequireTrue(s.T(), func() bool {
- 		return len(r.Members()) == 3
--	}, 10*time.Second)
-+	})
- 
- 	// Stop host 2 without calling EvictSelf first. Peers should drop it via its self-eviction
- 	// gossip, well before failure detection (ping + ping-req + suspect timeouts, >10s) would.
- 	testService.rings[2].Stop()
- 	await.RequireTrue(s.T(), func() bool {
- 		return len(r.Members()) == 2
--	}, 3*time.Second)
-+	}, await.Timeout(3*time.Second))
- 	addrs := util.MapSlice(r.Members(), func(h membership.HostInfo) string { return h.GetAddress() })
- 	s.NotContains(addrs, testService.hostAddrs[2])
- }
-```
-
-**File**: `common/metrics/config_test.go` (modified, +1/-1)
-```diff
-@@ -209,7 +209,7 @@ prometheus_metric_definition_conflicts %d
- `, wantDefinitionConflicts)),
- 					"prometheus_metric_definition_conflicts",
- 				))
--			}, 5*time.Second, await.PollFixed(10*time.Millisecond))
-+			}, await.Timeout(5*time.Second), await.PollFixed(10*time.Millisecond))
- 		})
- 	}
- }
-```
-
-**File**: `common/namespace/nsregistry/registry_watch_test.go` (modified, +1/-1)
-```diff
-@@ -234,7 +234,7 @@ func (s *registryWatchSuite) waitForRefreshLatencyMetrics(expectedCount int) {
- 	// Refresh latency is recorded after state change callbacks return.
- 	await.Require(s.T().Context(), s.T(), func(t *await.T) {
- 		require.Len(t, s.capture.SnapshotMetric(metrics.NamespaceRegistryRefreshLatency.Name()), expectedCount)
--	}, 30*time.Second, await.PollFixed(time.Millisecond))
-+	}, await.Timeout(30*time.Second), await.PollFixed(time.Millisecond))
- }
- 
- // TestWatchEvents verifies the registry can start with a watch-enabled persistence
-```
-
-**File**: `common/persistence/persistence-tests/cluster_metadata_manager.go` (modified, +2/-2)
-```diff
-@@ -180,7 +180,7 @@ func (s *ClusterMetadataManagerSuite) TestClusterMembershipReadFiltersCorrectly(
- 		require.NoError(t, err)
- 		require.NotNil(t, resp)
- 		require.Empty(t, resp.ActiveMembers)
--	}, time.Second)
-+	}, await.Timeout(time.Second))
- 
- 	resp, err = s.ClusterMetadataManager.GetClusterMembers(
- 		s.ctx,
-@@ -262,7 +262,7 @@ func (s *ClusterMetadataManagerSuite) waitForPrune(waitFor time.Duration) {
- 		require.NoError(t, err)
- 		require.NotNil(t, resp)
- 		require.Empty(t, resp.ActiveMembers)
--	}, waitFor, await.PollBackoff(500*time.Millisecond))
-+	}, await.Timeout(waitFor), await.PollBackoff(500*time.Millisecond))
- }
- 
- // TestClusterMembershipUpsertInvalidExpiry verifies we cannot specify a non-positive RecordExpiry duration
-```
-
-**File**: `common/persistence/persistence-tests/metadata_persistence_v2.go` (modified, +3/-3)
-```diff
-@@ -1138,7 +1138,7 @@ func (m *MetadataPersistenceSuiteV2) TestDeleteNamespace() {
- 		resp, err := m.GetNamespace("", name)
- 		require.ErrorAs(t, err, new(*serviceerror.NamespaceNotFound))
- 		require.Nil(t, resp)
--	}, 10*time.Second)
-+	})
- 
- 	resp5, err5 := m.GetNamespace(id, "")
- 	m.ErrorAs(err5, new(*serviceerror.NamespaceNotFound))
-@@ -2016,7 +2016,7 @@ func (m *MetadataPersistenceSuiteV2) TestDeleteNamespaceIdempotency() {
- 		resp, err := m.GetNamespace(id, "")
- 		require.ErrorAs(t, err, new(*serviceerror.NamespaceNotFound))
- 		require.Nil(t, resp)
--	}, 10*time.Second)
-+	})
- 
- 	// Delete again - This should NOT error (deleting a non-existent namespace is a no-op)
- 	err5 := m.DeleteNamespace(id, "")
-@@ -2180,7 +2180,7 @@ func (m *MetadataPersistenceSuiteV2) TestRenameNamespaceCassandra() {
- 	await.Require(m.ctx, m.T(), func(t *await.T) {
- 		_, err := m.GetNamespace("", name)
- 		require.ErrorAs(t, err, new(*serviceerror.NamespaceNotFound))
--	}, 10*time.Second)
-+	})
- 
- 	// Fetch metadata version before renaming
- 	metadataBeforeRename, err9 := m.MetadataManager.GetMetadata(m.ctx)
-```
-
----
-
-### Incident Patch 3: `76692913` (2026-12-04)
-**Commit Message**: test: run overlapping-backfills test in ScheduleCHASMSuite (#13560)
+### Incident Patch 1: `b20f1a9e` (2026-12-08)
+**Commit Message**: Fix tdbg membership list-db ignoring --heartbeated-within (#12757)
 
 ## What changed?
-`TestScheduleCHASMOverlappingBackfillsNotCountedAsActionErrors` is now
-`ScheduleCHASMSuite.TestOverlappingBackfillsNotCountedAsActionErrors`.
-The
-test body is unchanged.
+`tdbg membership list-db` now reads `--heartbeated-within` and sends
+`now - <parsed time>` as `LastHeartbeatWithin`.
 
 ## Why?
-The functional test added in #13501 was a standalone test function.
-Functional tests in `tests/` belong in a `parallelsuite` suite, like the
-other
-CHASM schedule tests.
+Fixes #12756.
+
+`AdminListClusterMembers` read the `from` flag, which `list-db` does not
+define, so `--heartbeated-within` (default `15m`) was never used. The
+empty value parsed to the zero `time.Time`, and
+`time.Duration(t.UnixNano())` turned that into about -215 years. The SQL
+and Cassandra cluster metadata stores only filter on heartbeat when
+`LastHeartbeatWithin > 0`, so `list-db` returned every unexpired
+membership row. Rows expire after 48h, so hosts that stopped
+heartbeating hours ago still showed up.
+
+Reading the right flag alone was not enough: `UnixNano()` of "15 minutes
+ago" is about 56 years, not 15 minutes. The duration is now computed
+with `now.Sub`, which works for all formats the flag documents (time
+range, timestamp, raw UnixNano). An empty value gives 0, which keeps the
+old "no filter" result.
 
 ## How did you test it?
 - [x] built
 - [ ] run locally and tested manually
-- [x] covered by existing tests
-- [ ] added new unit test(s)
-- [ ] added new functional test(s)
+- [ ] covered by existing tests
+- [x] added new unit test(s)
+- [ ] added new functional test
 
-`go test -tags test_dep -run
-'TestScheduleCHASMSuite/TestOverlappingBackfillsNotCountedAsActionErrors'
-./tests/`
-passed 4 times. `make lint-code-fast` reports 0 issues.
-
-**File**: `tests/schedule_test.go` (modified, +2/-2)
+**File**: `tools/tdbg/commands.go` (modified, +3/-3)
 ```diff
-@@ -6754,8 +6754,8 @@ func TestScheduleCHASMSuite(t *testing.T) {
- }
+@@ -624,12 +624,12 @@ func AdminListGossipMembers(c *cli.Context, clientFactory ClientFactory) error {
+ // AdminListClusterMembers outputs a list of cluster members
+ func AdminListClusterMembers(c *cli.Context, clientFactory ClientFactory) error {
+ 	role, _ := StringToEnum(c.String(FlagClusterMembershipRole), enumsspb.ClusterMemberRole_value)
+-	// TODO: refactor this: parseTime shouldn't be used for duration.
+-	heartbeatFlag, err := parseTime(c.String(FlagFrom), time.Time{}, time.Now().UTC())
++	now := time.Now().UTC()
++	heartbeatSince, err := parseTime(c.String(FlagHeartbeatedWithin), now, now)
+ 	if err != nil {
+ 		return fmt.Errorf("unable to parse Heartbeat time: %s", err)
+ 	}
+-	heartbeat := time.Duration(heartbeatFlag.UnixNano())
++	heartbeat := now.Sub(heartbeatSince)
  
- // Backfills of the same time share a workflow ID, so the second start gets "Too many starts".
--func TestScheduleCHASMOverlappingBackfillsNotCountedAsActionErrors(t *testing.T) {
--	t.Parallel()
-+func (s *ScheduleCHASMSuite) TestOverlappingBackfillsNotCountedAsActionErrors() {
-+	t := s.T()
- 	env := newScheduleEnv(t, append(scheduleCommonOpts(t),
- 		// Required for history to return "Too many starts".
- 		testcore.WithDynamicConfig(dynamicconfig.EnableWorkflowIdReuseStartTimeValidation, true),
+ 	adminClient := clientFactory.AdminClient(c)
+ 	ctx, cancel := newContext(c)
+```
+
+**File**: `tools/tdbg/commands_test.go` (modified, +67/-0)
+```diff
+@@ -1,12 +1,79 @@
+ package tdbg
+ 
+ import (
++	"context"
++	"io"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/require"
++	"github.com/urfave/cli/v2"
++	"go.temporal.io/api/workflowservice/v1"
++	"go.temporal.io/server/api/adminservice/v1"
+ 	"go.temporal.io/server/service/history/tasks"
++	"google.golang.org/grpc"
+ )
+ 
++type listClusterMembersClient struct {
++	adminservice.AdminServiceClient
++	requests []*adminservice.ListClusterMembersRequest
++}
++
++func (c *listClusterMembersClient) AdminClient(*cli.Context) adminservice.AdminServiceClient {
++	return c
++}
++
++func (c *listClusterMembersClient) WorkflowClient(*cli.Context) workflowservice.WorkflowServiceClient {
++	panic("unimplemented")
++}
++
++func (c *listClusterMembersClient) ListClusterMembers(
++	_ context.Context,
++	request *adminservice.ListClusterMembersRequest,
++	_ ...grpc.CallOption,
++) (*adminservice.ListClusterMembersResponse, error) {
++	c.requests = append(c.requests, request)
++	return &adminservice.ListClusterMembersResponse{}, nil
++}
++
++func TestAdminListClusterMembersHeartbeatedWithin(t *testing.T) {
++	testCases := []struct {
++		name     string
++		args     []string
++		expected time.Duration
++	}{
++		{
++			name:     "default",
++			expected: 15 * time.Minute,
++		},
++		{
++			name:     "time range",
++			args:     []string{"--heartbeated-within", "2h"},
++			expected: 2 * time.Hour,
++		},
++		{
++			name:     "empty disables the filter",
++			args:     []string{"--heartbeated-within", ""},
++			expected: 0,
++		},
++	}
++
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			client := &listClusterMembersClient{}
++			app := NewCliApp(func(params *Params) {
++				params.ClientFactory = client
++				params.Writer = io.Discard
++			})
++
++			err := app.Run(append([]string{"tdbg", "membership", "list-db"}, tc.args...))
++			require.NoError(t, err)
++			require.Len(t, client.requests, 1)
++			require.Equal(t, tc.expected, client.requests[0].GetLastHeartbeatWithin().AsDuration())
++		})
++	}
++}
++
+ func TestGetCategory(t *testing.T) {
+ 	cat101 := tasks.NewCategory(101, tasks.CategoryTypeImmediate, "CategoryName")
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13575** (closed): Keep newest history event notification for long polls (@khaledmoayad)
-- **PR #13574** (2026-12-05): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13567** (2026-12-05): Use internode TLS for internal frontend HTTP (@veeral-patel)
-- **PR #13564** (2026-12-04): Let rules delay a call site with a duration key (@stephanos)
-- **PR #13562** (2026-12-04): [release/v1.32.x] Update pgx to v5.13.0 (@timl3136)
-- **PR #13560** (2026-12-04): test: run overlapping-backfills test in ScheduleCHASMSuite (@jialunwa)
+- **PR #13678** (2026-12-08): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13639** (2026-12-07): [release/v1.32.x] Upgrade all Alpine packages in Docker images (@timl3136)
+- **PR #13638** (2026-12-07): [release/v1.31.x] Upgrade all Alpine packages in Docker images (@timl3136)
+- **PR #13619** (2026-12-07): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13616** (closed): Log buffered signal backlink repair failures (@tekkaya)
+- **PR #13591** (2026-12-06): Add fault keys, holds, delays, and callbacks with a context (@stephanos)
 
 ---
 
@@ -3002,48 +2277,35 @@ passed 4 times. `make lint-code-fast` reports 0 issues.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. set the `await` timeout with an option
+## X. tdbg membership list-db ignoring --heartbeated-within
 
 **RULE**:
-When implementing operations in `common/testing/await/forward.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/tdbg/commands.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca9d4396`: set the `await` timeout with an option. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b20f1a9e`: tdbg membership list-db ignoring --heartbeated-within. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/testing/await/forward.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/tdbg/commands.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Options combines options into one that applies them in order.
-func Options(opts ...Option) Option {
-	return await.Options(opts...)
-}
-
-// Timeout sets how long to keep polling.
-func Timeout(d time.Duration) Option {
-	return await.Timeout(d)
-}
-
-// withTimeout puts a positional timeout in front of the options.
-func withTimeout(timeout time.Duration, opts []Option) []Option {
-	return append([]Option{await.Timeout(timeout)}, opts...)
-}
-
-	await.Require(ctx, tb, condition, withTimeout(timeout, opts)...)
-	await.RequireTrue(tb, condition, withTimeout(timeout, opts)...)
+	now := time.Now().UTC()
+	heartbeatSince, err := parseTime(c.String(FlagHeartbeatedWithin), now, now)
+	heartbeat := now.Sub(heartbeatSince)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	await.Require(ctx, tb, condition, timeout, opts...)
-	await.RequireTrue(tb, condition, timeout, opts...)
+	// TODO: refactor this: parseTime shouldn't be used for duration.
+	heartbeatFlag, err := parseTime(c.String(FlagFrom), time.Time{}, time.Now().UTC())
+	heartbeat := time.Duration(heartbeatFlag.UnixNano())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca9d4396` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b20f1a9e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T17:42:13.176Z",
-    "lastVerified": "2026-12-08T17:42:13.176Z",
+    "lastChecked": "2026-12-08T17:54:33.210Z",
+    "lastVerified": "2026-12-08T17:54:33.210Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T17:06:28.486Z",
+    "lastChecked": "2026-12-08T17:54:21.925Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T17:06:28.486Z"
+    "lastVerified": "2026-12-08T17:54:21.925Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1524,9 +1524,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-08T11:13:25.809Z",
+    "lastChecked": "2026-12-08T17:54:16.801Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-08T11:13:25.809Z"
+    "lastVerified": "2026-12-08T17:54:16.801Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3247,14 +3247,14 @@
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-07T12:27:50.056Z",
-    "lastVerified": "2026-12-07T12:27:50.056Z",
+    "lastChecked": "2026-12-08T17:54:27.214Z",
+    "lastVerified": "2026-12-08T17:54:27.214Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "a4d3660f8b99d115d182a2e06d1519f1c6f38f13f2fec4be9e03af5b9be345b9",
+    "contentHash": "4a74a0161ad792af1887cc13d2ad60b69874fa2cc7213e63b7b763b288b2e78b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6847,9 +6847,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-07T02:51:21.737Z",
+    "lastChecked": "2026-12-08T17:54:06.711Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-07T02:51:21.737Z"
+    "lastVerified": "2026-12-08T17:54:06.711Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -7072,22 +7072,21 @@
     "lastVerified": "2026-12-07T07:15:11.988Z"
   },
   "temporalio-temporal": {
-    "name": "temporal",
+    "name": "temporalio/temporal",
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T14:18:47.591Z",
-    "lastVerified": "2026-12-07T14:18:47.591Z",
+    "lastChecked": "2026-12-08T17:54:18.925Z",
+    "lastVerified": "2026-12-08T17:54:18.925Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "be391f4758632399d491c6a8d92ccc60bc51bd922b841c07deb3f865bd987772",
+    "contentHash": "1a31915096c9c6ebb7619390e95554b0beefb398deace3349d100255c279476f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c973d3f2"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "dragonflydb-dragonfly": {
     "name": "dragonflydb/dragonfly",
@@ -11073,9 +11072,9 @@
   "relatedcode-progresshud": {
     "name": "ProgressHUD",
     "officialUrl": "https://github.com/relatedcode/ProgressHUD",
-    "lastChecked": "2026-12-05T17:21:29.985Z",
+    "lastChecked": "2026-12-08T17:54:11.846Z",
     "revisionIdentifier": "25471d6e",
-    "lastVerified": "2026-12-05T17:21:29.985Z"
+    "lastVerified": "2026-12-08T17:54:11.846Z"
   },
   "unifiedjs-unified": {
     "name": "unified",
@@ -13939,12 +13938,12 @@
     "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T02:14:05.388Z",
-    "lastVerified": "2026-12-04T02:14:05.388Z",
+    "lastChecked": "2026-12-08T17:54:09.311Z",
+    "lastVerified": "2026-12-08T17:54:09.311Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
-    "contentHash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
+    "contentHash": "8bb5679eec6a60a254c18968e23f852d55189a4071c1239f9ad25256a68cb683",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

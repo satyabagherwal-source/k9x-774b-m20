@@ -17201,3 +17201,6 @@
 | `CYCLE-20261208-KXFP` | `2026-12-08T17:41:56.677Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`fc785a50...`) |
 | `CYCLE-20261208-L5A9` | `2026-12-08T17:42:06.849Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12958` | Yes (`1f44e184...`) |
 | `CYCLE-20261208-L7GF` | `2026-12-08T17:42:09.663Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12959` | Yes (`8cc2ce6d...`) |
+| `CYCLE-20261208-0NM4` | `2026-12-08T17:54:10.444Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`8bb5679e...`) |
+| `CYCLE-20261208-0VNM` | `2026-12-08T17:54:20.866Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12960` | Yes (`1a319150...`) |
+| `CYCLE-20261208-121P` | `2026-12-08T17:54:29.149Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12961` | Yes (`4a74a016...`) |

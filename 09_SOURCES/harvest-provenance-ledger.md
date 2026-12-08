@@ -17234,3 +17234,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-08T17:41:56.681Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `8976c20b` | Multi-dimensional audit evidence | 2026-12-08T17:42:06.853Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `d6673bcf` | Multi-dimensional audit evidence | 2026-12-08T17:42:09.667Z |
+| `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-08T17:54:10.450Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `b20f1a9e` | Multi-dimensional audit evidence | 2026-12-08T17:54:20.872Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `83a83e45` | Multi-dimensional audit evidence | 2026-12-08T17:54:29.155Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "0a7c3cb2",
+  "source_version": "83a83e45",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T08:58:32.137Z",
+  "timestamp": "2026-12-08T17:54:29.601Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `0a7c3cb2`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T08:58:32.137Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `83a83e45`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T17:54:29.601Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T08:58:30.724Z  
+> **Harvest Timestamp**: 2026-12-08T17:54:27.214Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2471 stars
+- **Stars / Engagement**: 2478 stars
 
 ---
 
@@ -1799,11 +1799,13 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #689** (2026-12-04): **[Bug] vexusColdKnowledge 测试在真实 config.env 下失败：TextChunker 导入时加载 cwd 相对 config.env，CLI 用例环境未隔离**
-  *Symptoms*: ## 现象  在有正常 `config.env` 的部署目录中，从仓库根目录运行：  ```bash node --test tests/vexusColdKnowledge.test.js ```  `CLI main loads upstream credentials from local trust vault for --allow-embed` 失败：  ``` Error: Cold active generation or embedding identity does not match configuration.     at Object.active (modules/coldKnowledgeStore.js:51:15)     at TestContext.<anonymous> (tests/vexusColdKnowledge.test.js:360:28) ```  该用例单独运行（`--test-name-pattern`）可以通过；没有 `config.env` 的纯净 worktree 也能 8/8 通过。  ## 根因  1. `TextChunker.js:2` 在模块加载时执行 `require('dotenv').config({ path: './config.env' })`。路径是 **cwd 相对**，测试进程从仓库根目录启动时会加载真实 `config.env`。 2. `vexusColdKnowledge.test.js` 的 “native notify …” 用例会经 `NativeColdKnowledge` → `store.splitText()` 间接 `require('../TextChunker')`，于是把 `WhitelistEmbeddingModel`、`EmbeddingModelSig`、`TDB_KNOWLEDGE_MODEL`、`EMBEDDING_API_URL` 等真实配置注入 `process.env`。 3. 后续 CLI 用例构造 `cleanEnv` 时只删除 9 个键，漏掉 `TDB_KNOWLEDGE_MODEL`、`TDB_KNOWLEDGE_MODEL_SIG`、`TDB_KNOWLEDGE_LEGACY_MODEL_SIG` 等；子进程继承这些值后，CLI 按真实模型签名写入 active 指针，而测试期望 `modelSig='fixture'`，`store.active(config)` 因签名不一致抛错。 4. 若 `EMBEDDING_API_URL` 也被继承，CLI 还会请求真实嵌入端点，而不是测试里的本地 HTTP server。  实测环境变化：测试进程启动时 `WhitelistEmbeddingModel/EmbeddingModelSig/TDB_KNOWLEDGE_MODEL` 均为空；跑完 “native notify …” 后变成真实配置值。  ## 影响  - 在真实部署目录跑全文件测试会稳定出现 1 项假红，容易被误判为冷库回归。 - 其他间接 import `TextChunker` 的测试也可能被真实模型、端点、向量库路径污染，存在请求真实 API 或写入真实目录的风险。  ## 建议  **生产侧（更彻底）**：不要把 dotenv 加载放在库模块顶层；收敛到 `server.js` 等入口，或至少改为 `path.join(__dirname, 'config.env')` 并加一次性
+- **Issue #709** (2026-12-08): **fix(retry): 402 余额耗尽在存在候选时进入重试**
+  *Symptoms*: ## 问题  上游返回 `402 Payment Required` 表示账户余额耗尽（如 MiniMax 的 `insufficient balance 1008`、部分渠道的 `quota exceeded`），这类失败**换一张候选通道就能绕过**。  但当前重试码只含 500 / 502 / 503 / 504 / 429：  ```js let shouldRetryStatus = response.status === 500 || response.status === 502   || response.status === 503 || response.status === 504 || response.status === 429; ```  402 不在此列，会被直接抛给调用方。后果是：默认模型余额用光后，**整条容灾链直接硬失败**，即使后排候选还有充足额度也不会被尝试。  ## 修改  把 402 纳入重试条件，但要求确实存在可切换的候选：  ```js const balanceExhaustedWithFallback = response.status === 402   && Array.isArray(modelFallbackCandidates)   && modelFallbackCandidates.length > 1; let shouldRetryStatus = ...原有条件... || balanceExhaustedWithFallback; ```  ### 为什么需要 `length > 1` 这个保护  `maxAttempts` 的取值是 `Math.max(retries, modelFallbackCandidates.length)`，而 `retries` 默认为 3。  直连单模型（没有备胎）时，重试只会得到同样的 402——402 是**账号级状态**，同一模型重试多少次都不会变，只会：  - 浪费 `maxAttempts - 1` 次上游请求 - 把错误反馈拖慢数倍（每次重试之间还有递增 delay）  这个保护与既有的 400 拒图分支逻辑一致：  ```js if (response.status === 400 && Array.isArray(modelFallbackCandidates) && modelFallbackCandidates.length > 1) { ```  ### 为什么用独立变量而非直接追加  ```js // 不这样写： let shouldRetryStatus = ... || response.status === 402; ```  用独立变量可以让「需要备胎保护的 402」与「无条件重试的 5xx / 429」在代码里可区分，后续维护者不会误以为 402 与 500 同级，从而在重构时顺手去掉保护。  ## 验证  新增 `tests/retryOnBalanceExhausted.test.js`，6 个用例：  | 场景 | 期望 | |---|---| | 402 + 多候选 | 重试 | | 402 + 单候选 / 空数组 / `null` / `undefined` | 不重试 | | 500 / 502 / 503 / 504 / 429（含单模型） | 行为不变，照常重试 | | 200 / 400 / 401 / 403 / 404 / 413 / 422 / 501 | 不因本次改动进入重试 |
 
-- **Issue #688** (2026-12-02): **[建议] VarUser 的语义在模板注释与 17 处 Agent 提示词之间不一致：如果只是要用户名，VarUserName 更准确**
-  *Symptoms*: ## 背景  `config.env.example` 里定义了四个用户相关的 `Var*` 变量，但它们的命名与注释、以及项目中实际使用它们的地方，三者对不上。这会直接影响用户怎么填这几个变量——填短了提示词读起来别扭，填长了提示词语义错位。  先把三处事实摆出来，再请作者明确意图。  ## 事实一：模板注释把 `VarUser` 定义为「用户描述」，`VarUserName` 才是「名称」  `config.env.example`（`origin/main`）第 726–729 行：  ``` 726: VarUser='YOUR_USER_DESCRIPTION_SUCH_AS_Jack' 727: VarUserName='YOUR Name' 728: VarUserInfo="YOUR_USER_INFO_SUCH_AS_A_developer_who_loves_AI" 729: #VarUserDetailedInfo="A_more_detailed_description_of_the_user" ```  按命名与注释的层级看，设计意图似乎是一条「从粗到细」的链条：  | 变量 | 注释语义 | 预期内容 | |---|---|---| | `VarUser` | `USER_DESCRIPTION` | 整段用户描述 | | `VarUserName` | `YOUR Name` | 用户名（短） | | `VarUserInfo` | `USER_INFO` | 用户画像（开发者、爱好等） | | `VarUserDetailedInfo` | `detailed_description` | 更细的补充描述（模板中默认注释） |  如果这个理解成立，那么「用户叫什么」应当由 `VarUserName` 承载。  ## 事实二：`Agent/*.txt` 里 17 处 `{{VarUser}}` 全部用在「称呼」位置  `git grep -n "{{VarUser}}" origin/main -- 'Agent/*.txt'` 的完整结果（17 处，分布在 10 个 Agent 文件）：  ``` Agent/DeepSeekOfficial.txt:20:  用户是{{VarUser}}，你的主人。 Agent/Hornet.txt:52:            我是{{VarUser}}。……称呼我{{VarUser}}先生。 Agent/Hornet.txt:53:            {{VarUser}}。 Agent/Metis.txt:93:             ……保留给{{VarUser}}主人或更高层的系统协调者。 Agent/ThemeMaidCoco.txt:10:     我是你的主人{{VarUser}}。 Agent/NovaV2.txt:5:             这里是{{VarUser}}家[公共的日常]和[公共的知识]日记本:…… Agent/NovaV2.txt:6:             这里是{{VarUser}}家[公共的逻辑学与哲学]日记本:…… Agent/Weiming.txt:6:            这里是{{VarUser}}家[公共的日常]和[公共的知识]日记本:…… Agent/Weiming.txt:7:            这里是{{VarUser}}家[公共的逻辑学与哲学]日记本:…… Agent/Weiming.txt:12:   
+- **Issue #708** (2026-12-08): **fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试**
+  *Symptoms*: ## 问题  ### 1. 带图请求按文本语义路由，会落到看不到图的模型  `semanticModelRouter` 选择候选链时只看消息文本的语义相似度，不区分是否带图。当一个带图请求的文本内容匹配到某个纯文本模型的语义组时，请求会被发到一个不支持视觉的模型上，上游直接 400：  ``` ModelArts.81001 unsupported content type: 'image_url' ```  更麻烦的是整条 `preset.fallbackModels` 里大半是纯文本模型，第一张挂了后面还会连着挂，候选链等于空转。  另外 `membership` 里的 `supportsImage` 字段**不可信**——实测 13 条标 `true` 的模型全都看不到图。按该字段筛选同样会失败。  ### 2. 400 拒图不进入重试，整链原地空转  `fetchWithRetry` 的重试码里没有 400。带图请求被拒时不会尝试下一个候选模型，用户最终只看到一段 `[UPSTREAM_ERROR]` 加原始 JSON，对「为什么失败、该怎么办」没有任何解释力。  还有一个边界：cline 等渠道会把上游的 400 拒图**包成 500** 再返回，只看状态码会漏掉这类。  ## 修改  ### `modules/semanticModelRouter.js`  新增视觉分支：请求里只要出现 `image_url` / `image` / `input_image` 任一类型的 content part，就走独立的视觉候选链，不再按文本语义落点。  该链只放**实测能看图**的模型（用纯绿 64×64 PNG 逐个询问颜色验证得出），不读不可信的 `supportsImage` 字段。  ### `modules/chatCompletionHandler.js`  1. **400 拒图纳入重试**：用错误指纹判断，而不是放宽整个 400。  ``` unsupported content type | image_url | input_image | invalid image | invalid base64 | image format is illegal | cannot read image | image is not supported | 没有收到图片 | 没有附加图片 | 未收到图片 | 图片.*不支持 | 不支持.*图片 ```  指纹取自真实上游返回：ModelArts 的 `unsupported content type: 'image_url'`、魔搭的 `invalid image format`、workbuddy 的「您似乎没有附加图片」等。  只认指纹是为了避免参数非法、上下文超长也被当成可重试——那会把整条候选链白跑一遍，还掩盖真正需要看的报错。  判定同时要求 `modelFallbackCandidates.length > 1`：直连单模型时没有备胎，重试只会得到同样的 400。  2. **整链失败给可读文案**：候选链全部拒图时，不再把上游原始 JSON 直接甩给用户，改为说明可能原因（图片体积/尺寸超限、编码损坏、上游临时限制多模态）并给出可执行建议（压缩后重发或改纯文本描述）。  判定**不限状态码**，因为 `VISION_REJECTION_PATTERN` 对错误体的匹配同样准确，可覆盖 400 被包装成 500 的渠道。  ### `modules/handlers/str
+  **Post-Mortem & Fix Analysis**:
+  > 这个建议在多模态模型中设置。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,225 +1822,263 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb1e7d21` (2026-12-05)
-**Commit Message**: fix(memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错
+### Incident Patch 1: `d7bb1cd9` (2026-12-08)
+**Commit Message**: Merge pull request #705 from 934842025/fix/agent-map-watch-debounce
 
-**File**: `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js` (modified, +6/-1)
+fix(agentManager): debounce agent_map watch and skip reloads when content unchanged
+
+**File**: `modules/agentManager.js` (modified, +46/-4)
 ```diff
-@@ -765,7 +765,12 @@ class DirectDiaryTextProcessor {
-         let recentFiles = null;
-         const loadRecentFiles = async () => {
-             if (!recentFiles) {
--                recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
+@@ -69,11 +69,53 @@ class AgentManager {
+         try {
+             // 检查文件是否存在，如果不存在则不监视
+             if (fsSync.existsSync(MAP_FILE)) {
+-                fsSync.watch(MAP_FILE, (eventType, filename) => {
+-                    if (filename && (eventType === 'change' || eventType === 'rename')) {
+-                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
+-                        this.loadMap();
++                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
++                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
++                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
++                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
++                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
++                const MAP_WATCH_DEBOUNCE_MS = 500;
++                let mapWatchTimer = null;
++                let lastMapHash = null;
++                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
++                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
 +                try {
-+                    recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
-+                } catch (charDirError) {
-+                    if (charDirError?.code !== 'ENOENT') throw charDirError;
-+                    recentFiles = [];
++                    lastMapHash = require('crypto')
++                        .createHash('sha256')
++                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
++                        .digest('hex');
++                } catch (error) {
++                    // 读不到就保持 null，等第一次真实变化时再建立基线。
++                    lastMapHash = null;
 +                }
-             }
-             return recentFiles;
-         };
-```
-
-**File**: `modules/memoryThread.js` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- const { askNouls, probabilityOf } = require('./jevScorer');
- const { screenProbe, redundantCenter, cluster } = require('./memoryThreadFrontier');
- 
--const isThreadIndex = name => typeof name === 'string' && !name.endsWith('簇') && !name.toLowerCase().endsWith('timeline');
-+const isThreadIndex = name => typeof name === 'string' && name !== 'Root' && !name.endsWith('簇') && !name.toLowerCase().endsWith('timeline');
- 
- // A slot remains occupied until the actual decision settles, including abort.
- function createReviewPool(limit) {
-```
-
-**File**: `tests/memoryThread.test.js` (modified, +25/-4)
-```diff
-@@ -133,18 +133,18 @@ test('unknown representative offers one distinct follower, without retrying orig
-     assert.equal(result.diagnostics.counts.unknown,1);
- });
- 
--test('LightMemo investigation skips hard-excluded suffixes in all and selected scopes', async () => {
-+test('LightMemo investigation skips hard-excluded suffixes and Root in all and selected scopes', async () => {
-     const { investigate } = require('../modules/lightMemoInvestigation');
--    const catalog = async () => ['日记', '希夷星池簇', '工程_Timeline', 'timeline草稿', '插件排除'];
-+    const catalog = async () => ['日记', 'Root', '希夷星池簇', '工程_Timeline', 'timeline草稿', '插件排除'];
-     const seen = [];
-     const run = async ({ diaries }, { scope }) => {
-         assert.deepEqual([...scope], ['日记', 'timeline草稿']);
-         seen.push(diaries);
-     };
-     const invoke = args => investigate({ query: 'q', ...args }, catalog, ['插件排除'], run);
-     await invoke({ search_all_knowledge_bases: true });
--    await invoke({ folder: '日记|希夷星池簇|工程_Timeline' });
--    await assert.rejects(invoke({ folder: '希夷星池簇|工程_Timeline' }), /没有可检索的索引/);
-+    await invoke({ folder: '日记|Root|希夷星池簇|工程_Timeline' });
-+    await assert.rejects(invoke({ folder: 'Root|希夷星池簇|工程_Timeline' }), /没有可检索的索引/);
-     await assert.rejects(invoke({ folder: '日记|插件排除' }), /不存在或已排除/);
-     assert.deepEqual(seen, [['日记', 'timeline草稿'], ['日记']]);
- });
-@@ -181,3 +181,24 @@ test('seed probe without parent computes finite quality and prioritizes high-qua
-     assert.equal(calls[0], 16);
-     assert.deepEqual(result.chunks.map(c => c.id), [16]);
- });
-+
-+test('getBM25DiaryCandidates tolerates missing diary directories while propagating non-ENOENT errors', async () => {
-+    const DirectDiaryTextProcessor = require('../Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor');
-+    const processor = new DirectDiaryTextProcessor({ dailyNoteRootPath: __dirname, logger: { log() {}, warn() {}, error() {} } });
-+    processor.tryDailyNoteSearcherKeywordPrefilterViaHttp = async () => null;
-+
-+    const missing = await processor.getBM25DiaryCandidates('__missing_virtual_root__', '测试脉络查询', 4, 'body');
-+    assert.equal(missing.matched, false);
-+    assert.deepEqual(missing.entries, []);
-+    assert.equal(missing.reason, 'empty');
-+
-+    processor.getRecentDiaryFileMetas = async () => {
-+        const err = new Error('permission denied');
-+        err.code = 'EACCES';
-+        throw err;
-+    };
-+    await assert.rejects(
-+        processor.getBM25DiaryCandidates('__denied_dir__', '测试脉络查询', 4, 'body'),
-+        { code: 'EACCES' }
-+    );
-+});
-```
-
-**File**: `tests/memoryThreadsRoute.test.js` (modified, +3/-3)
-```diff
-@@ -14,7 +14,7 @@ test('admin can query all or selected indices, with per-account job replay', asy
-     const expected = Array.from({ length: 70 }, (_, i) => `notes-${String(i).padStart(2, '0')}`);
-     mountMemoryThreads(app, {
-         base: '/admin_api/memory/threads',
--        listDiaries: async () => ['希夷星池簇', '工程_Timeline', ...expected].reverse(),
-+        listDiaries: async () => ['Root', '希夷星池簇', '工程_Timeline', ...expected].reverse(),
-         authorize(req) {
-             const owner = req.get('authorization');
-             return ['one', 'two'].includes(owner) ? { owner } : null;
-@@ -39,9 +39,9 @@ test('admin can query all or selected indices, with per-account job replay', asy
-     const invalid = await post({ scope: 'all', diaries: [expected[0]] });
-     assert.equal(invalid.status, 400);
-     assert.equal((await invalid.json()).code, 'INVALID_THREAD_INPUT');
--    assert.equal((await post({ diaries: ['希夷星池簇', '工程_Timeline'] })).status, 409);
-+    assert.equal((await post({ diaries: ['Root', '希夷星池簇', '工程_Timeline'] })).status, 409);
-     assert.deepEqual(seen, []);
--    assert.equal((await post({ scope: 'selected', diaries: [expected[2], '希夷星池簇', expected[0], '工程_Timeline'] })).status, 202);
-+    assert.equal((await post({ scope: 'selected', diaries: [expected[2], 'Root', '希夷星池簇', expected[0], '工程_Timeline'] })).status, 202);
-     const response = await post({ scope: 'all' });
-     assert.equal(response.status, 202);
-     const { jobId } = await response.json();
++                const reloadMapIfChanged = async () => {
++                    try {
++                        const raw = await fs.readFile(MAP_FILE, 'utf8');
++                        const nextHash = require('crypto').createHash('sha256').update(raw).digest('hex');
++                        if (nextHash === lastMapHash) {
++                            // 内容未变：仅元数据抖动，静默忽略，不碰 promptCache。
++                            return;
++                        }
++                        lastMapHash = nextHash;
++                        console.log('[AgentManager] agent_map.json content changed. Reloading agent map...');
++                        await this.loadMap();
++                    } catch (error) {
++                        if (error.code === 'ENOENT') {
++                            console.warn('[AgentManager] agent_map.json disappeared while reloading.');
++                        } else {
++                            console.error('[AgentManager] Error reloading agent map on change:', error.message);
++                        }
+                     }
++                };
++                fsSync.watch(MAP_FILE, (eventType, filename) => {
++                    if (!filename || (eventType !== 'change' && eventType !== 'rename')) return;
++                    // 成簇事件在 500ms 内合并成一次检查
++                    if (mapWatchTimer) clearTimeout(mapWatchTimer);
++                    mapWatchTimer = setTimeout(() => {
++                        mapWatchTimer = null;
++                        reloadMapIfChanged();
++                    }, MAP_WATCH_DEBOUNCE_MS);
++                    mapWatchTimer.unref?.();
+                 });
+             } else {
+                 console.log(`[AgentManager] agent_map.json not found, not watching for changes.`);
 ```
 
 ---
 
-### Incident Patch 2: `49f00d8f` (2026-12-05)
-**Commit Message**: fix(memory-thread): 修复种子探测未传 parent 时 continuity 为 undefined 导致 quality 坍缩为 NaN 的排序缺陷
+### Incident Patch 2: `a4ebc30b` (2026-12-08)
+**Commit Message**: fix(agentManager): debounce agent_map watch and skip reloads when content unchanged
 
-**File**: `modules/memoryThreadFrontier.js` (modified, +3/-3)
-```diff
-@@ -40,15 +40,15 @@ function screenProbe(entries, query, seedText, parent) {
-             const rare = bodyTerms.filter(t => bodyDf.get(t) <= rareLimit && !/[的了]/u.test(t));
-             const bodyAnchor = rare[0];
-             const tag = tags.find(t => tagDf.get(t) <= rareLimit);
--            const adjacent = parent && parent.documentId === row.documentId && parent.index === row.index && parent.revision === row.revision && Number.isInteger(parent.ordinal) && Number.isInteger(row.ordinal) && Math.abs(parent.ordinal-row.ordinal) === 1;
-+            const adjacent = Boolean(parent && parent.documentId === row.documentId && parent.index === row.index && parent.revision === row.revision && Number.isInteger(parent.ordinal) && Number.isInteger(row.ordinal) && Math.abs(parent.ordinal-row.ordinal) === 1);
-             const semantic = (edge.baseScore ?? edge.score) > mid + 2 * mad && scores.length >= 12;
-             const fileHit = edge.fileSource === 'bm25_body';
-             const raw = edge.baseScore ?? edge.score;
-             const z = Math.min(4, Math.max(0, (raw-mid) / Math.max(.03, 1.4826*mad)));
-             const coverage = rare.length / Math.max(1, anchors.size);
--            const continuity = adjacent && edge.band === 'strong' && raw >= mid;
-+            const continuity = Boolean(adjacent && edge.band === 'strong' && raw >= mid);
-             edge.quality = raw + 1 / (1 + Math.max(1, edge.rank || 1)) + z + 2*coverage + Math.min(3, rare.length)*.6 + Number(Boolean(tag)) + Number(continuity);
--            edge.evidence = { bodyAnchor, rareCount: rare.length, coverage, tag, fileHit, adjacent: !!adjacent, semantic, quality: edge.quality };
-+            edge.evidence = { bodyAnchor, rareCount: rare.length, coverage, tag, fileHit, adjacent, semantic, quality: edge.quality };
-             if ((rare.length >= 2 && coverage >= .18) || (bodyAnchor && (tag || semantic)) || continuity || (tag && semantic)) edge.band = 'strong';
-             else if (parent || entries.length >= 12) {
-                 if (semantic) { edge.band = 'strong'; return; }
-```
+Windows 下 fs.watch 底层是 ReadDirectoryChangesW，目录级元数据变化
+（杀毒扫描、备份工具持有句柄、atime 更新、同目录其它文件增删）都会
+产生 change 事件，即使 agent_map.json 内容一个字节都没改。
 
-**File**: `tests/memoryThread.test.js` (modified, +33/-0)
+实测环境：agent_map.json 自 2026-10-27 起从未被修改，
+toolbox_map.json 自 2026-03-21 起从未被修改，但两者累计触发了
+828 / 819 次重载，其中 647 次成对出现。每次重载都会执行
+promptCache.clear()，使长系统提示词在下一轮请求中重新读盘拼装。
+
+本次修改：
+
+1. 防抖：同一 500ms 窗口内的成簇事件合并为一次检查，避免密集抖动
+   触发上千次独立重载。
+2. 内容哈希比对：重载前计算 SHA-256，与上次记录对比，内容未变则
+   静默返回，不触碰 promptCache。
+3. 启动时用 readFileSync 建立哈希基线（仅一次，文件约 410 字节），
+   使启动后的首次误报也不会触发多余重载。
+4. loadMap 的异步调用补上 try/catch（原先未接 catch，异常会变成
+   unhandled rejection），ENOENT 单独处理。
+5. 日志文案从 'Detected change in ...' 改为 'content changed'，
+   便于区分真实变更与元数据抖动。
+
+验证：
+- 仅改 mtime、内容不变：连续 10 次 + 真实 fs.watch 集成测试，重载 0 次
+- 真实写入内容变化：重载 1 次，loadMap 正常工作
+- agent_map.json 内容完整性校验通过
+
+**File**: `modules/agentManager.js` (modified, +46/-4)
 ```diff
-@@ -148,3 +148,36 @@ test('LightMemo investigation skips hard-excluded suffixes in all and selected s
-     await assert.rejects(invoke({ folder: '日记|插件排除' }), /不存在或已排除/);
-     assert.deepEqual(seen, [['日记', 'timeline草稿'], ['日记']]);
- });
-+
-+test('seed probe without parent computes finite quality and prioritizes high-quality newer chunk IDs before reject early-stop', async () => {
-+    const { screenProbe } = require('../modules/memoryThreadFrontier');
-+    const sample = [
-+        { row: row(10, '泛谈日志记录', 0), edge: { mode: 'query:river', band: 'strong', score: 0.85, rank: 2 } },
-+        { row: row(999, 'ProjectForge 读写双账本解耦与流式搜索实现', 0), edge: { mode: 'query:river', band: 'strong', score: 0.86, rank: 1, tags: ['双账本'] } }
-+    ];
-+    screenProbe(sample, 'ProjectForge 双账本解耦');
-+    assert.ok(Number.isFinite(sample[0].edge.quality));
-+    assert.ok(Number.isFinite(sample[1].edge.quality));
-+    assert.ok(sample[1].edge.quality > sample[0].edge.quality);
-+
-+    const rows = Array.from({ length: 16 }, (_, i) => ({
-+        ...row(i + 1, i === 15 ? 'ProjectForge 读写双账本解耦核心记录' : `无关旧日记 ${i}`, 0),
-+        documentId: i + 1,
-+        vector: Array.from({ length: 16 }, (_, j) => Number(j === i))
-+    }));
-+    const calls = [];
-+    const engine = createMemoryThread({
-+        gate,
-+        concurrency: 3,
-+        embed: async () => [[1]],
-+        search: async () => rows.map((r, i) => ({ id: r.id, score: i === 15 ? 0.91 : 0.81, rank: i === 15 ? 1 : i + 2, engine: 'river' })),
-+        hydrate: async ids => rows.filter(r => ids.includes(r.id)),
-+        review: async ({ target }) => {
-+            calls.push(target.id);
-+            return { include: target.id === 16 ? 0.95 : 0.1, expand: 0 };
-+        }
-+    });
-+    const result = await engine.run({ query: 'ProjectForge 双账本解耦', diaries: ['allowed'] });
-+    assert.equal(calls[0], 16);
-+    assert.deepEqual(result.chunks.map(c => c.id), [16]);
-+});
+@@ -69,11 +69,53 @@ class AgentManager {
+         try {
+             // 检查文件是否存在，如果不存在则不监视
+             if (fsSync.existsSync(MAP_FILE)) {
+-                fsSync.watch(MAP_FILE, (eventType, filename) => {
+-                    if (filename && (eventType === 'change' || eventType === 'rename')) {
+-                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
+-                        this.loadMap();
++                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
++                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
++                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
++                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
++                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
++                const MAP_WATCH_DEBOUNCE_MS = 500;
++                let mapWatchTimer = null;
++                let lastMapHash = null;
++                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
++                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
++                try {
++                    lastMapHash = require('crypto')
++                        .createHash('sha256')
++                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
++                        .digest('hex');
++                } catch (error) {
++                    // 读不到就保持 null，等第一次真实变化时再建立基线。
++                    lastMapHash = null;
++                }
++                const reloadMapIfChanged = async () => {
++                    try {
++                        const raw = await fs.readFile(MAP_FILE, 'utf8');
++                        const nextHash = require('crypto').createHash('sha256').update(raw).digest('hex');
++                        if (nextHash === lastMapHash) {
++                            // 内容未变：仅元数据抖动，静默忽略，不碰 promptCache。
++                            return;
++                        }
++                        lastMapHash = nextHash;
++                        console.log('[AgentManager] agent_map.json content changed. Reloading agent map...');
++                        await this.loadMap();
++                    } catch (error) {
++                        if (error.code === 'ENOENT') {
++                            console.warn('[AgentManager] agent_map.json disappeared while reloading.');
++                        } else {
++                            console.error('[AgentManager] Error reloading agent map on change:', error.message);
++                        }
+                     }
++                };
++                fsSync.watch(MAP_FILE, (eventType, filename) => {
++                    if (!filename || (eventType !== 'change' && eventType !== 'rename')) return;
++                    // 成簇事件在 500ms 内合并成一次检查
++                    if (mapWatchTimer) clearTimeout(mapWatchTimer);
++                    mapWatchTimer = setTimeout(() => {
++                        mapWatchTimer = null;
++                        reloadMapIfChanged();
++                    }, MAP_WATCH_DEBOUNCE_MS);
++                    mapWatchTimer.unref?.();
+                 });
+             } else {
+                 console.log(`[AgentManager] agent_map.json not found, not watching for changes.`);
 ```
 
 ---
 
-### Incident Patch 3: `8f7fa298` (2026-12-04)
-**Commit Message**: fix1
+### Incident Patch 3: `83a83e45` (2026-12-08)
+**Commit Message**: Merge pull request #709 from 934842025/fix/retry-on-402-balance-exhausted
 
-**File**: `tests/vexusColdKnowledge.test.js` (modified, +5/-4)
+fix(retry): 402 余额耗尽在存在候选时进入重试
+
+**File**: `modules/chatCompletionHandler.js` (modified, +9/-1)
 ```diff
-@@ -342,9 +342,10 @@ test('CLI main loads upstream credentials from local trust vault for --allow-emb
+@@ -517,7 +517,15 @@ async function fetchWithRetry(
+         timelineTrace.emit('upstream_headers_received', { attempt, status: response.status });
+       }
  
-         const scriptPath = path.resolve(__dirname, '../scripts/migrate-vexus-cold.js');
-         const runner = `require(${JSON.stringify(scriptPath)}).main(process.argv.slice(1), process.env.TEST_VCP_ROOT).catch(e => { console.error(e.message); process.exitCode = 1; });`;
--        const cleanEnv = { ...process.env, TEST_VCP_ROOT: appRoot };
--        for (const k of ['API_URL', 'API_Key', 'VCP_LOCAL_TRUST_DIR', 'TDB_KNOWLEDGE_ROOT_PATH', 'TDB_KNOWLEDGE_STORE_PATH', 'TDB_KNOWLEDGE_DIMENSION', 'VECTORDB_DIMENSION', 'WhitelistEmbeddingModel', 'EmbeddingModelSig']) {
--            delete cleanEnv[k];
-+        // CLI configuration must come from the fixture, not the parent process.
-+        const cleanEnv = { TEST_VCP_ROOT: appRoot };
-+        for (const key of ['SystemRoot', 'TEMP', 'TMP', 'TMPDIR']) {
-+            if (process.env[key] !== undefined) cleanEnv[key] = process.env[key];
-         }
+-      let shouldRetryStatus = response.status === 500 || response.status === 502 || response.status === 503 || response.status === 504 || response.status === 429;
++      // 402 Payment Required：上游余额耗尽（如 MiniMax 的 insufficient balance 1008、
++      // 部分渠道的 quota exceeded）。这类失败换一张候选就能绕过，不进重试码会让默认模型
++      // 余额用光后整条链路直接硬失败。
++      // 但与 400 拒图同理：直连单模型时没有备胎，重试只会得到同样的 402，
++      // 所以要求确实存在可切换的候选，避免无谓重试与错误反馈被拖慢。
++      const balanceExhaustedWithFallback = response.status === 402
++        && Array.isArray(modelFallbackCandidates)
++        && modelFallbackCandidates.length > 1;
++      let shouldRetryStatus = response.status === 500 || response.status === 502 || response.status === 503 || response.status === 504 || response.status === 429 || balanceExhaustedWithFallback;
+       let retryMessage = response.statusText;
  
-         const { stdout, stderr } = await promisify(execFile)(process.execPath, [
-@@ -353,7 +354,7 @@ test('CLI main loads upstream credentials from local trust vault for --allow-emb
-             '--apply', '--confirm-missing', '--allow-embed',
-             '--legacy-model-sig', 'fixture',
-             '--aliases', aliasesFile,
--        ], { env: cleanEnv, timeout: 15000 });
-+        ], { cwd: appRoot, env: cleanEnv, timeout: 15000 });
- 
-         assert.equal(stderr, '');
-         assert.match(stdout, /"generation":\s*"native-/);
+       // Gemini / NewAPI 偶发特殊空回：上游可能以 401 返回包含 token 的错误文本
+```
+
+**File**: `tests/retryOnBalanceExhausted.test.js` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++const { test } = require('node:test');
++const assert = require('node:assert');
++
++// 只读源码做静态断言，不构造 ChatCompletionHandler（需要完整 config 与插件管理器）。
++// 与 visionRejectionRetry.test.js 保持同一范式。
++const fs = require('node:fs');
++const path = require('node:path');
++const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'chatCompletionHandler.js'), 'utf8');
++
++// 复刻 fetchWithRetry 内的判定条件，用于验证语义边界。
++// 若实现改动而本函数未同步，下面「与源码一致」的断言会失败。
++function retriesOnStatus(status, candidates) {
++  const balanceExhaustedWithFallback = status === 402
++    && Array.isArray(candidates)
++    && candidates.length > 1;
++  return status === 500 || status === 502 || status === 503 || status === 504
++    || status === 429 || balanceExhaustedWithFallback;
++}
++
++test('402 在有可切换候选时进入重试', () => {
++  assert.equal(retriesOnStatus(402, ['model-a', 'model-b']), true);
++  assert.equal(retriesOnStatus(402, ['a', 'b', 'c']), true);
++});
++
++test('402 在无备胎时不重试，避免重试同一张已欠费的模型', () => {
++  assert.equal(retriesOnStatus(402, ['only-model']), false);
++  assert.equal(retriesOnStatus(402, []), false);
++  assert.equal(retriesOnStatus(402, null), false);
++  assert.equal(retriesOnStatus(402, undefined), false);
++});
++
++test('既有重试码行为不变', () => {
++  for (const status of [500, 502, 503, 504, 429]) {
++    assert.equal(retriesOnStatus(status, null), true, `${status} 应仍然重试`);
++    assert.equal(retriesOnStatus(status, ['only']), true, `${status} 单模型也应重试`);
++  }
++});
++
++test('其它状态码不因本次改动进入重试', () => {
++  for (const status of [200, 400, 401, 403, 404, 413, 418, 422, 501]) {
++    assert.equal(retriesOnStatus(status, ['a', 'b']), false, `${status} 不应重试`);
++  }
++});
++
++test('源码中 402 判定确实带备胎保护', () => {
++  // 防止有人把 candidates.length > 1 的保护去掉，退回「单模型也盲目重试」
++  assert.match(
++    src,
++    /response\.status === 402\s*\n?\s*&&\s*Array\.isArray\(modelFallbackCandidates\)\s*\n?\s*&&\s*modelFallbackCandidates\.length > 1/,
++  );
++});
++
++test('源码中 402 经变量并入 shouldRetryStatus，不是直接硬编码', () => {
++  assert.match(src, /const balanceExhaustedWithFallback = response\.status === 402/);
++  assert.match(src, /let shouldRetryStatus = [\s\S]*?balanceExhaustedWithFallback;/);
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #687** (2026-12-02): fix(UrlFetch): decompress HTTP responses, decode charset, and guard against garbled binary text (@liukk222)
-- **PR #686** (2026-12-02): feat(ToolCallRecordQuery): 支持 id 参数单条与多条批量记录查询 (@InSciTech)
-- **PR #685** (2026-12-02): feat(keenable): 为 KeenableSearch 补充分布式 JEV 路由声明与 SearchToolBox 指南 (@Skmt617)
-- **PR #684** (2026-12-02): fix(onering,agent): OneRing 默认用户名优先继承全局 VarUser 并参数化内置 Agent 提示词 (@Skmt617)
-- **PR #683** (2026-12-02): fix(rag): 消除 ::AIMemo 与动态 K 倍率解析碰撞并补齐 rag_tags.json 新增热监听 (@Skmt617)
-- **PR #682** (2026-12-02): feat(vcpLoop): 增加工具调用极简协议纠错（原生 FC 拒收重发与文本调用校验） (@InSciTech)
+- **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
+- **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
+- **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
+- **PR #706** (closed): feat(vcpLoop): 适配 DeepSeek DSML 与 <tool_call> 两类工具调用格式漂移 (@934842025)
+- **PR #705** (2026-12-08): fix(agentManager): debounce agent_map watch and skip reloads when content unchanged (@934842025)
+- **PR #703** (2026-12-08): feat(distributed): add thin router extension point and zero-hook ShadowDistributedRouter plugin (@Tallyclone)
 
 ---
 
@@ -2058,36 +2098,56 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错
+## X. Empirical Invariant Guard in agentManager.js
 
 **RULE**:
-When implementing operations in `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `modules/agentManager.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb1e7d21`: memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7bb1cd9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/agentManager.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
+                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
+                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
+                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
+                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
+                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
+                const MAP_WATCH_DEBOUNCE_MS = 500;
+                let mapWatchTimer = null;
+                let lastMapHash = null;
+                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
+                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
                 try {
-                    recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
-                } catch (charDirError) {
-                    if (charDirError?.code !== 'ENOENT') throw charDirError;
-                    recentFiles = [];
+                    lastMapHash = require('crypto')
+                        .createHash('sha256')
+                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
+                        .digest('hex');
+                } catch (error) {
+                    // 读不到就保持 null，等第一次真实变化时再建立基线。
+                    lastMapHash = null;
                 }
+                const reloadMapIfChanged = async () => {
+                    try {
+                        const raw = await fs.readFile(MAP_FILE, 'utf8');
+                        const nextHash = require('crypto').createHash('sha256').update(ra
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-                recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
+                fsSync.watch(MAP_FILE, (eventType, filename) => {
+                    if (filename && (eventType === 'change' || eventType === 'rename')) {
+                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
+                        this.loadMap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb1e7d21` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7bb1cd9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

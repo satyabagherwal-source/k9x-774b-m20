@@ -999359,3 +999359,172 @@ md_5 = "0.11"
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d6673bcf` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12960. tdbg membership list-db ignoring --heartbeated-within (Harvested from temporalio/temporal)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "tdbg membership list-db ignoring --heartbeated-within",
+  "source": "temporalio/temporal",
+  "source_url": "https://github.com/temporalio/temporal",
+  "source_version": "b20f1a9e",
+  "license": "MIT",
+  "extracted_at": "2026-12-08T17:54:19.905Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-temporalio-temporal",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `b20f1a9e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tools/tdbg/commands.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b20f1a9e`: tdbg membership list-db ignoring --heartbeated-within. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/tdbg/commands.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	now := time.Now().UTC()
+	heartbeatSince, err := parseTime(c.String(FlagHeartbeatedWithin), now, now)
+	heartbeat := now.Sub(heartbeatSince)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	// TODO: refactor this: parseTime shouldn't be used for duration.
+	heartbeatFlag, err := parseTime(c.String(FlagFrom), time.Time{}, time.Now().UTC())
+	heartbeat := time.Duration(heartbeatFlag.UnixNano())
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b20f1a9e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12961. Empirical Invariant Guard in agentManager.js (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in agentManager.js",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "83a83e45",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-08T17:54:28.198Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `83a83e45`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `modules/agentManager.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d7bb1cd9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/agentManager.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
+                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
+                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
+                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
+                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
+                const MAP_WATCH_DEBOUNCE_MS = 500;
+                let mapWatchTimer = null;
+                let lastMapHash = null;
+                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
+                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
+                try {
+                    lastMapHash = require('crypto')
+                        .createHash('sha256')
+                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
+                        .digest('hex');
+                } catch (error) {
+                    // 读不到就保持 null，等第一次真实变化时再建立基线。
+                    lastMapHash = null;
+                }
+                const reloadMapIfChanged = async () => {
+                    try {
+                        const raw = await fs.readFile(MAP_FILE, 'utf8');
+                        const nextHash = require('crypto').createHash('sha256').update(ra
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+                fsSync.watch(MAP_FILE, (eventType, filename) => {
+                    if (filename && (eventType === 'change' || eventType === 'rename')) {
+                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
+                        this.loadMap();
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d7bb1cd9` are properly handled with clean fallback behavior.

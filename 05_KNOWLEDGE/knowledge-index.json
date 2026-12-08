@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T17:42:16.337Z",
+  "last_updated": "2026-12-08T17:54:37.487Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32503,
+  "total_items": 32507,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216534,8 +216534,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "c973d3f2",
-      "content_hash": "be391f4758632399d491c6a8d92ccc60bc51bd922b841c07deb3f865bd987772",
+      "source_version": "b20f1a9e",
+      "content_hash": "1a31915096c9c6ebb7619390e95554b0beefb398deace3349d100255c279476f",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -216633,6 +216633,11 @@
           "number": 12626,
           "title": "Enable time skipping for CHASM Nexus retry backoff",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12960,
+          "title": "tdbg membership list-db ignoring --heartbeated-within",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216640,7 +216645,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T13:26:23.197Z",
+      "verified_at": "2026-12-08T17:54:20.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216682,10 +216687,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "20a637ed",
-      "content_hash": "ca212b18120ef8464390eb70f743b42a54eb368e19e335e359212aad1c56d085",
+      "source_version": "b20f1a9e",
+      "content_hash": "add70374a9139c5535c65a1459b104f1c24594a36cf77866bb92bca6d283e6df",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T15:03:12.302Z"
+      "persisted_at": "2026-12-08T17:54:21.705Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal",
@@ -216694,10 +216699,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "c973d3f2",
-      "content_hash": "3181b5581ead7834903facffc489871a450f084a31da11672b440c71b6bd386c",
+      "source_version": "b20f1a9e",
+      "content_hash": "c1d5d61b09444e7bc9cba5e25e735898f96e00538093f59fa66665ab830d6097",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:26:24.238Z"
+      "persisted_at": "2026-12-08T17:54:22.050Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -216867,9 +216872,9 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c2cc66e769c8f6b6b0d4b33161c858129f37184918af12c10646c29391511ed",
+      "content_hash": "e970639c8fa080cf37de7add32128974761c6848348086b5f408a2a6664ccb1d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T15:03:53.459Z"
+      "persisted_at": "2026-12-08T17:54:35.529Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal-learnings",
@@ -216879,9 +216884,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb62fb216efda57342965a5948c63340ff5ec4cea4e855a040a2b1451043bf7a",
+      "content_hash": "dcc7965c9720bdc19055ca65a5f71f96002305dcf06fa6682e42126e0b98efd7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:27:00.609Z"
+      "persisted_at": "2026-12-08T17:54:35.898Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -225010,8 +225015,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "b2d1a6af",
-      "content_hash": "a4d3660f8b99d115d182a2e06d1519f1c6f38f13f2fec4be9e03af5b9be345b9",
+      "source_version": "83a83e45",
+      "content_hash": "4a74a0161ad792af1887cc13d2ad60b69874fa2cc7213e63b7b763b288b2e78b",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -225114,6 +225119,11 @@
           "number": 12395,
           "title": "memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12961,
+          "title": "Empirical Invariant Guard in agentManager.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225121,7 +225131,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:27:50.944Z",
+      "verified_at": "2026-12-08T17:54:28.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225163,10 +225173,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "0a7c3cb2",
-      "content_hash": "5347bad16bfd9d3ca127873fd701122ff3bd01c3ee48b5b989406489cafbf952",
+      "source_version": "83a83e45",
+      "content_hash": "70ea4cfcaedc65d95998322c21da62901e89d19694b9ef1a60e0f80d3cd34eee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T08:58:32.349Z"
+      "persisted_at": "2026-12-08T17:54:29.960Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -225175,10 +225185,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "b2d1a6af",
-      "content_hash": "54a50436e528a014e6ebb96047e31c6ac6f5f5f14ea9c0bce4ddc5c21c34cb03",
+      "source_version": "83a83e45",
+      "content_hash": "705818af2592a773dabfbf37ff5768665313f2a1cd953af7030e738ef7558ec0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:27:52.514Z"
+      "persisted_at": "2026-12-08T17:54:30.302Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -258448,9 +258458,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7195c2d50dd1438768a85fc9d5189ff9260f1b688ec3e75e9dd0176fd519942",
+      "content_hash": "c1a9b46173d906b95c60438b33044c2c81d83d20e2cb2174fe3a50fdf66fae10",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T08:59:14.026Z"
+      "persisted_at": "2026-12-08T17:54:37.113Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -258460,9 +258470,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5348b25fa01691dc6514afa29df3e25fee46db884ccb6885e8e6187c5abac47",
+      "content_hash": "7c942f84a582790a47b4e781307c42074ed67938c4902544acb5dc5ad370f8d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T08:59:14.228Z"
+      "persisted_at": "2026-12-08T17:54:37.487Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -260376,7 +260386,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
       "source_version": "hf-pyannote-speaker-diarization-3.1",
-      "content_hash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
+      "content_hash": "8bb5679eec6a60a254c18968e23f852d55189a4071c1239f9ad25256a68cb683",
       "dossier_path": "07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md",
       "promoted_rules": [],
@@ -260385,7 +260395,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T02:14:05.834Z",
+      "verified_at": "2026-12-08T17:54:10.008Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260402,9 +260412,9 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-3.1 Core Invariants",
       "repository": "pyannote/speaker-diarization-3.1",
       "source_version": "hf-pyannote-speaker-diarization-3.1",
-      "content_hash": "7fadf42231b374f0aef716888080c545004ca8ec6390abaf2c3854eae9d1b53c",
+      "content_hash": "d113e8486e1c2575de4b28cc6666d1e74cdb543eba8a6f897ec7331c5d9fc282",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T02:14:06.375Z"
+      "persisted_at": "2026-12-08T17:54:10.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-3-1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-3-1-learnings-co",
@@ -260414,9 +260424,9 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-3.1-learnings Core Invariants",
       "repository": "hf-pyannote-speaker-diarization-3.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "12bed5196ac0a21456eee98770aed85b47c32f786de7fc367b51ea4f34f1a004",
+      "content_hash": "c69cfad2860cfada8d628ffabc7ed86d9915bee8316a9dc4e0d46b8e4b88e073",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T02:14:17.934Z"
+      "persisted_at": "2026-12-08T17:54:34.020Z"
     },
     "rule-8642": {
       "learning_id": "rule-8642",
@@ -452288,6 +452298,58 @@
       "content_hash": "b8e13e8907181864ce458d74e50c89e33cd936a22b770a214eadcf76dedcbe25",
       "domain_letter": "I",
       "persisted_at": "2026-12-08T17:42:15.807Z"
+    },
+    "rule-12960": {
+      "learning_id": "rule-12960",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12960,
+      "title": "tdbg membership list-db ignoring --heartbeated-within",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "b20f1a9e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T17:54:20.457Z"
+    },
+    "candidate_directive-tdbg-membership-list-db-ignoring-heartbeated-within": {
+      "item_id": "candidate_directive-tdbg-membership-list-db-ignoring-heartbeated-within",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-16OT-tdbg-membership-list-db-ignoring-heartbeated-within.md",
+      "title": "tdbg membership list-db ignoring --heartbeated-within",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1600cbbc266dd68e3a00bcfc0fce09f1ec32588ea6e0b40423c6b681ad2189c6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T17:54:35.173Z"
+    },
+    "rule-12961": {
+      "learning_id": "rule-12961",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12961,
+      "title": "Empirical Invariant Guard in agentManager.js",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "83a83e45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T17:54:28.741Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-agentmanager-js": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-agentmanager-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-17WY-empirical-invariant-guard-in-agentmanager-js.md",
+      "title": "Empirical Invariant Guard in agentManager.js",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "518b97dea85e439eba1c6ec5ea449e8acf5841398318b2f544972c12ca1adde2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T17:54:36.762Z"
     }
   },
   "ai-builder-brain": {

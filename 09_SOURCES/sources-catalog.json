@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "b2d1a6af",
+    "sourceVersion": "83a83e45",
     "license": "NOASSERTION",
-    "contentHash": "a4d3660f8b99d115d182a2e06d1519f1c6f38f13f2fec4be9e03af5b9be345b9",
-    "lastHarvestedAt": "2026-12-07T12:27:51.400Z",
+    "contentHash": "4a74a0161ad792af1887cc13d2ad60b69874fa2cc7213e63b7b763b288b2e78b",
+    "lastHarvestedAt": "2026-12-08T17:54:29.155Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "c973d3f2",
+    "sourceVersion": "b20f1a9e",
     "license": "MIT",
-    "contentHash": "be391f4758632399d491c6a8d92ccc60bc51bd922b841c07deb3f865bd987772",
-    "lastHarvestedAt": "2026-12-06T13:26:23.457Z",
+    "contentHash": "1a31915096c9c6ebb7619390e95554b0beefb398deace3349d100255c279476f",
+    "lastHarvestedAt": "2026-12-08T17:54:20.872Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -11755,8 +11755,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
     "sourceVersion": "hf-pyannote-speaker-diarization-3.1",
     "license": "Open-Source",
-    "contentHash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
-    "lastHarvestedAt": "2026-12-04T02:14:06.123Z",
+    "contentHash": "8bb5679eec6a60a254c18968e23f852d55189a4071c1239f9ad25256a68cb683",
+    "lastHarvestedAt": "2026-12-08T17:54:10.450Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {
