@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "d7b0d8a1",
+    "sourceVersion": "5ae00f47",
     "license": "Apache-2.0",
-    "contentHash": "323a5fa2108fbad9ee515893222ccdbf89420463a5a934638e843884be3f0aa9",
-    "lastHarvestedAt": "2026-12-08T05:45:40.713Z",
+    "contentHash": "c523ae9426e4ef6228123015e32a99e213750e134e0dbccd04280f216c19f7be",
+    "lastHarvestedAt": "2026-12-08T20:02:00.506Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "8f5b2c4b",
+    "sourceVersion": "b6cb934d",
     "license": "Apache-2.0",
-    "contentHash": "6aa0d2f14f48e1d04c2d213a9f192d765270a1cb53f71b6fc63519a7c8bbeea3",
-    "lastHarvestedAt": "2026-12-07T16:10:56.236Z",
+    "contentHash": "fa34543272eafbbdc4585a756c12b9f5c20e5b9d635b852ec9010d8aaf950c6a",
+    "lastHarvestedAt": "2026-12-08T20:01:58.369Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
@@ -6913,10 +6913,10 @@
     "repository": "medialab/xan",
     "platform": "github",
     "sourceUrl": "https://github.com/medialab/xan",
-    "sourceVersion": "ff61d3d4",
+    "sourceVersion": "bba45dca",
     "license": "Unlicense",
-    "contentHash": "fc422632b238af3c1888eafc29e6215d31a38cee432cc0a2d6eb1ce9fe24ba71",
-    "lastHarvestedAt": "2026-12-03T07:06:19.821Z",
+    "contentHash": "6d1df3aa09c0a1f4cf0ec930b9033c3cb4dcfee31a48609eadf2353853c0fc97",
+    "lastHarvestedAt": "2026-12-08T20:01:50.181Z",
     "learningId": "learn-github-medialab-xan"
   },
   "onejs-one": {
@@ -11885,8 +11885,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
     "sourceVersion": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
     "license": "Open-Source",
-    "contentHash": "f7885b1ea76dc65a8363ebd31b37432f14dbf128dbd46dc03423109d25fca89d",
-    "lastHarvestedAt": "2026-12-04T03:33:10.195Z",
+    "contentHash": "b8b9e1ff74912a21a75aa05535a3e320e3444dc2200d15806de3cccbda1f2ad9",
+    "lastHarvestedAt": "2026-12-08T20:01:48.536Z",
     "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4"
   },
   "hf-moonshotai-kimi-k3.1-pro": {

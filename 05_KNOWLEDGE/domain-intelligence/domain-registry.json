@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T19:51:37.056Z",
-  "total_records": 3644,
+  "last_updated": "2026-12-08T20:02:37.250Z",
+  "total_records": 3645,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1278,
+      "total": 1279,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1382,7 +1382,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-nano-learnin",
         "DOM-D-6D63C97B",
         "DOM-D-C920EAF6",
-        "DOM-D-58DB82EE"
+        "DOM-D-58DB82EE",
+        "DOM-D-C062E52C"
       ]
     },
     "E": {
@@ -9748,10 +9749,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "feda87df6c0cf2545ef3d73a2e35d6b29bc26d644ea0dcfc6fa567028bc61d98",
-      "created_at": "2026-12-08T16:54:28.865Z"
+      "content_hash": "202e5ca10a48842cccb3076e77572ffd7df7ed8e22bf3fdee5cdd288e9817d21",
+      "created_at": "2026-12-08T20:02:01.070Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -25893,8 +25894,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "24c5b221b00ed87db029e96a164b54ebb1e4b4704edb27d4543bdcc8418bcc62",
-      "created_at": "2026-12-07T16:10:56.962Z"
+      "content_hash": "7c1ca9279cd06fed77b750ccd14c8a7176a13abf3b1f2bffdd3ba7b6d744bef9",
+      "created_at": "2026-12-08T20:01:58.684Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -25911,8 +25912,8 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-learnings-architecture-intelligence-nginx-kubernetes-in.md",
       "repository": "nginx-kubernetes-ingress-learnings",
-      "content_hash": "44bcb3f44b503343e75a19c0486ce969ac537f6c098dbd1fc41bb5e65e2f9e85",
-      "created_at": "2026-12-07T16:11:06.558Z"
+      "content_hash": "4b0bd63c0216806dc2bf40dc841e4890ce205285799bd50ee01b3c31c6817f4b",
+      "created_at": "2026-12-08T20:02:37.250Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -29390,8 +29391,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/DeepSeek-V4.1-Flash-1017-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-research-knowledge-intelligence-nvidia-.md",
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-      "content_hash": "66c435532b4208a9bb5d3b5913422539b8bceedb4f55963a644d223d408b8cbd",
-      "created_at": "2026-12-04T03:33:10.466Z"
+      "content_hash": "353d779e37c911a392636b872ebc59deb1815b4f0be2cfb830549ca029319347",
+      "created_at": "2026-12-08T20:01:48.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin",
@@ -29399,8 +29400,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnings-research-knowledge-intelligen.md",
       "repository": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings",
-      "content_hash": "154d161fa79be0271d82d569b66d780ab0059bf2a128a27c3208107e7638961f",
-      "created_at": "2026-12-04T03:33:28.784Z"
+      "content_hash": "0a3cc9a2ae2f933a49a5828c4de7cba23a23a4d2700f8bce13ce00ad6e474dc6",
+      "created_at": "2026-12-08T20:02:06.021Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core",
@@ -44450,8 +44451,8 @@
       "title": "Architecture Intelligence: medialab/xan Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-medialab-xan-architecture-intelligence-medialab-xan-core-invariants.md",
       "repository": "medialab/xan",
-      "content_hash": "41d571da99ba56a7a809a0e9cf5174b08cc13675cc28fb871699ffdfe4dab850",
-      "created_at": "2026-12-03T07:06:20.513Z"
+      "content_hash": "bd0184490e6a4e9572a7152fd1d1ac91512d224cbfbe96c2c9c4b7d904a18ac2",
+      "created_at": "2026-12-08T20:01:50.828Z"
     },
     "domain_intelligence-architecture-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kotest-kotest-core-invariants",
@@ -44468,8 +44469,8 @@
       "title": "Architecture Intelligence: medialab-xan-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-medialab-xan-learnings-architecture-intelligence-medialab-xan-learnings-core-inv.md",
       "repository": "medialab-xan-learnings",
-      "content_hash": "53e522701536f1cdeea614a619d942aa5198600e7051454c118f7a1ca49dd812",
-      "created_at": "2026-12-03T07:06:24.594Z"
+      "content_hash": "ea44ec2ec863d7ad8f1097a95d07229e6d4f7568213a8ce7eb7737dea7374851",
+      "created_at": "2026-12-08T20:02:05.175Z"
     },
     "domain_intelligence-architecture-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kotest-kotest-learnings-core-invariants",
@@ -63616,6 +63617,48 @@
       "repository": "stikdebug-stikdebug-learnings",
       "content_hash": "61207b71b2b1091313ba2914e79769eaa4cde0a1fe2e24b25eee173ad72b0222",
       "created_at": "2026-12-08T19:41:00.764Z"
+    },
+    "DOM-D-C062E52C": {
+      "record_id": "DOM-D-C062E52C",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): nginx/kubernetes-ingress",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  \n> **Source**: github ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  \n> **Source Version**: `b6cb934d`  \n> **License**: Apache-2.0  \n> **Synthesized By**: ze",
+      "content_hash": "0f74cd1e4de825988c0a656e4a97037a531fcdcc8ab1bd5827606e342f995cee",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  \n> **Source**: github ([https://github.com/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  \n> **Source**: github ([https://github.com/n",
+      "provenance": {
+        "source_uri": "project://nginx-kubernetes-ingress/nginx-kubernetes-ingress-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T20:02:06.281Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nginx-kubernetes-ingress)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nginx-kubernetes-ingress"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T20:02:35.468Z"
     }
   }
 }

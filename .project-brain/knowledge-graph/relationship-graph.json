@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-08T19:41:00.047Z",
+  "updated_at": "2026-12-08T20:02:35.507Z",
   "statistics": {
-    "total_nodes": 827,
+    "total_nodes": 828,
     "total_edges": 307,
     "domain_distribution": {
-      "D": 457,
+      "D": 458,
       "M": 1,
       "H": 181,
       "J": 27,
@@ -18447,6 +18447,28 @@
       ],
       "created_at": "2026-12-08T19:41:00.047Z",
       "updated_at": "2026-12-08T19:41:00.047Z"
+    },
+    "DOM-D-C062E52C": {
+      "id": "DOM-D-C062E52C",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): nginx/kubernetes-ingress",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  \n> **Source**: github ([https://github.com/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  \n> **Source**: github ([https://github.com/n",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nginx-kubernetes-ingress/nginx-kubernetes-ingress-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T20:02:06.281Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nginx-kubernetes-ingress)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-08T20:02:35.507Z",
+      "updated_at": "2026-12-08T20:02:35.507Z"
     }
   },
   "edges": [

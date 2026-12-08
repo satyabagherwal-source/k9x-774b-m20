@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T19:51:37.302Z",
+  "last_updated": "2026-12-08T20:02:37.518Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -1258,7 +1258,7 @@
       "staged_for_review": 1
     },
     "medialab-xan-learnings.md": {
-      "processed_at": "2026-12-03T07:06:23.799Z",
+      "processed_at": "2026-12-08T20:02:04.286Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1363,9 +1363,9 @@
       "staged_for_review": 1
     },
     "nginx-kubernetes-ingress-learnings.md": {
-      "processed_at": "2026-12-07T16:11:05.492Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-08T20:02:35.511Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "kubernetes-sigs-aws-load-balancer-controller-learnings.md": {
       "processed_at": "2026-12-05T17:21:48.652Z",
@@ -1463,7 +1463,7 @@
       "staged_for_review": 1
     },
     "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md": {
-      "processed_at": "2026-12-04T03:33:28.473Z",
+      "processed_at": "2026-12-08T20:02:05.677Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4628,7 +4628,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8991,
-  "total_canonical_promoted": 823,
-  "total_staged_for_review": 6761
+  "total_dossiers_evaluated": 8994,
+  "total_canonical_promoted": 824,
+  "total_staged_for_review": 6762
 }

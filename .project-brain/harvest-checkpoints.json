@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T19:51:23.254Z",
+  "last_updated": "2026-12-08T20:02:00.515Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "e806a3cd1d27a2f02ce00eaf033ea227f25d85cd8f2e2a82818ee7fdaca467d5",
-      "verified_at": "2026-12-08T16:54:28.280Z",
+      "content_hash": "c523ae9426e4ef6228123015e32a99e213750e134e0dbccd04280f216c19f7be",
+      "verified_at": "2026-12-08T20:02:00.514Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:54:28.280Z"
+      "last_updated": "2026-12-08T20:02:00.514Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "6aa0d2f14f48e1d04c2d213a9f192d765270a1cb53f71b6fc63519a7c8bbeea3",
-      "verified_at": "2026-12-07T16:10:56.247Z",
+      "content_hash": "fa34543272eafbbdc4585a756c12b9f5c20e5b9d635b852ec9010d8aaf950c6a",
+      "verified_at": "2026-12-08T20:01:58.377Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T16:10:56.247Z"
+      "last_updated": "2026-12-08T20:01:58.377Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",
@@ -10431,14 +10431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-medialab-xan",
-      "content_hash": "fc422632b238af3c1888eafc29e6215d31a38cee432cc0a2d6eb1ce9fe24ba71",
-      "verified_at": "2026-12-03T07:06:19.829Z",
+      "content_hash": "6d1df3aa09c0a1f4cf0ec930b9033c3cb4dcfee31a48609eadf2353853c0fc97",
+      "verified_at": "2026-12-08T20:01:50.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:06:19.829Z"
+      "last_updated": "2026-12-08T20:01:50.259Z"
     },
     "onejs/one": {
       "repository": "onejs/one",
@@ -17886,14 +17886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-      "content_hash": "f7885b1ea76dc65a8363ebd31b37432f14dbf128dbd46dc03423109d25fca89d",
-      "verified_at": "2026-12-04T03:33:10.204Z",
+      "content_hash": "b8b9e1ff74912a21a75aa05535a3e320e3444dc2200d15806de3cccbda1f2ad9",
+      "verified_at": "2026-12-08T20:01:48.545Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:33:10.204Z"
+      "last_updated": "2026-12-08T20:01:48.545Z"
     },
     "moonshotai/Kimi-K3.1-Pro": {
       "repository": "moonshotai/Kimi-K3.1-Pro",

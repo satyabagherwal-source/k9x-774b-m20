@@ -17231,3 +17231,8 @@
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T19:41:00.051Z` | `stikdebug-stikdebug` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-58DB82EE` [Domain D] | Yes (`d012bec8...`) |
 | `CYCLE-20261208-7CSB` | `2026-12-08T19:51:21.467Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`c4e76ae8...`) |
 | `CYCLE-20261208-7E5K` | `2026-12-08T19:51:23.240Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`0c0fea4a...`) |
+| `CYCLE-20261208-KSMQ` | `2026-12-08T20:01:48.530Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`b8b9e1ff...`) |
+| `CYCLE-20261208-KTWG` | `2026-12-08T20:01:50.176Z` | `medialab/xan` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/medialab-xan-learnings.md` | Yes (`6d1df3aa...`) |
+| `CYCLE-20261208-L07V` | `2026-12-08T20:01:58.363Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md` | Yes (`fa345432...`) |
+| `CYCLE-20261208-L1V8` | `2026-12-08T20:02:00.500Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`c523ae94...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T20:02:35.511Z` | `nginx-kubernetes-ingress` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C062E52C` [Domain D] | Yes (`0f74cd1e...`) |
