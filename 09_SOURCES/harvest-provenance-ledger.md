@@ -17250,3 +17250,6 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `282a1186` | Multi-dimensional audit evidence | 2026-12-08T19:03:27.626Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `29c7cc2c` | Multi-dimensional audit evidence | 2026-12-08T19:03:30.262Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `abbfa029` | Multi-dimensional audit evidence | 2026-12-08T19:03:31.850Z |
+| `learn-huggingface-unsloth-qwen4-35b-a3b-gguf` | `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T19:13:58.186Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `f6ed5718` | Multi-dimensional audit evidence | 2026-12-08T19:14:08.649Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `ab8bc7fc` | Multi-dimensional audit evidence | 2026-12-08T19:14:11.228Z |

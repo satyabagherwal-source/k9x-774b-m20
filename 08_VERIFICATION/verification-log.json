@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-2PRN",
-    "timestamp": "2026-12-06T09:56:32.627Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "2c2724520cc05d6c981b0fe804c178ab85f13d06f442ff735aa1480860d40afc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-4TI5",
-    "timestamp": "2026-12-06T09:58:10.781Z",
-    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-    "contentHash": "34b9cc4da0f15ef7c4b9b935da6958c5c72791c84e3f9a975a65ed8ed1406387",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-5TGY",
-    "timestamp": "2026-12-06T09:58:57.394Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-5L6I",
     "timestamp": "2026-12-06T10:26:46.266Z",
     "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "1d73728f59c9873fe02b6af72b4f67dd733e24bf2f0e6e2d0a192dfff747d821",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-V9US",
+    "timestamp": "2026-12-08T19:13:58.180Z",
+    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+    "contentHash": "6c76863b70fd5870b331e4ee159cdf8bdbf66322690fd645ad97c0ad24029a35",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-VHXH",
+    "timestamp": "2026-12-08T19:14:08.645Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-VJX3",
+    "timestamp": "2026-12-08T19:14:11.223Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

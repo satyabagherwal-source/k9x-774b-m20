@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T18:16:02.387Z",
+    "lastChecked": "2026-12-08T19:14:09.770Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T18:16:02.387Z"
+    "lastVerified": "2026-12-08T19:14:09.770Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T19:03:35.669Z",
-    "lastVerified": "2026-12-08T19:03:35.669Z",
+    "lastChecked": "2026-12-08T19:14:14.807Z",
+    "lastVerified": "2026-12-08T19:14:14.807Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2054,14 +2054,14 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T13:21:59.184Z",
-    "lastVerified": "2026-12-08T13:21:59.184Z",
+    "lastChecked": "2026-12-08T19:14:09.684Z",
+    "lastVerified": "2026-12-08T19:14:09.684Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "3a134c4d06fc4badb820a8ca44804d80c664dabe1b4174487a5a4cd9334f674e",
+    "contentHash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3648,9 +3648,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-07T13:41:53.195Z",
+    "lastChecked": "2026-12-08T19:14:07.058Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-07T13:41:53.195Z"
+    "lastVerified": "2026-12-08T19:14:07.058Z"
   },
   "hf-amazon-fmr-ergo": {
     "name": "Amazon-FMR/Ergo",
@@ -7247,9 +7247,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-07T04:11:30.356Z",
+    "lastChecked": "2026-12-08T19:13:54.570Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-07T04:11:30.356Z"
+    "lastVerified": "2026-12-08T19:13:54.570Z"
   },
   "hf-jialinyyzz-humanizer": {
     "name": "jialinyyzz/humanizer",
@@ -7530,14 +7530,14 @@
     "officialUrl": "https://github.com/dosco/deeporg",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T15:24:22.889Z",
-    "lastVerified": "2026-12-07T15:24:22.889Z",
+    "lastChecked": "2026-12-08T19:14:07.130Z",
+    "lastVerified": "2026-12-08T19:14:07.130Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "acd3f80339601205d08bb259e8719af7ca00360192d76ea902871c78a1140b0b",
+    "contentHash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11177,9 +11177,9 @@
   "nalexn-viewinspector": {
     "name": "ViewInspector",
     "officialUrl": "https://github.com/nalexn/ViewInspector",
-    "lastChecked": "2026-12-05T18:29:40.143Z",
+    "lastChecked": "2026-12-08T19:13:59.582Z",
     "revisionIdentifier": "4d5e732c",
-    "lastVerified": "2026-12-05T18:29:40.143Z"
+    "lastVerified": "2026-12-08T19:13:59.582Z"
   },
   "sindresorhus-got": {
     "name": "got",
@@ -14041,12 +14041,12 @@
     "officialUrl": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T03:02:53.857Z",
-    "lastVerified": "2026-12-04T03:02:53.857Z",
+    "lastChecked": "2026-12-08T19:13:57.295Z",
+    "lastVerified": "2026-12-08T19:13:57.295Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-    "contentHash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
+    "contentHash": "6c76863b70fd5870b331e4ee159cdf8bdbf66322690fd645ad97c0ad24029a35",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

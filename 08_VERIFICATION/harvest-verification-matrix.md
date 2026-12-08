@@ -17217,3 +17217,6 @@
 | `CYCLE-20261208-HRBA` | `2026-12-08T19:03:27.622Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12966` | Yes (`04244d8b...`) |
 | `CYCLE-20261208-HTCH` | `2026-12-08T19:03:30.257Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12967` | Yes (`8fb44ec3...`) |
 | `CYCLE-20261208-HUKL` | `2026-12-08T19:03:31.845Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12968` | Yes (`1d73728f...`) |
+| `CYCLE-20261208-V9US` | `2026-12-08T19:13:58.180Z` | `unsloth/Qwen4-35B-A3B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | Yes (`6c76863b...`) |
+| `CYCLE-20261208-VHXH` | `2026-12-08T19:14:08.645Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12969` | Yes (`9832de5e...`) |
+| `CYCLE-20261208-VJX3` | `2026-12-08T19:14:11.223Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12970` | Yes (`537d3311...`) |

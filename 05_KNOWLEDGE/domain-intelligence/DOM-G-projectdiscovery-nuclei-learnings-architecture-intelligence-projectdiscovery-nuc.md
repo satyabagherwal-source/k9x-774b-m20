@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T13:22:30.195Z",
+  "timestamp": "2026-12-08T19:14:17.762Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T13:22:30.195Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T19:14:17.762Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `c4b32bdb`  
+> **Source Version**: `ab8bc7fc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:21:59.188Z  
+> **Timestamp**: 2026-12-08T19:14:09.690Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:21:59.184Z  
+> **Harvest Timestamp**: 2026-12-08T19:14:09.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33630 stars
+- **Stars / Engagement**: 33635 stars
 
 ---
 
@@ -229,6 +229,13 @@ func (c *Config) ReadTemplatesConfig() error {
 // directory is ignored.
 func (c *Config) ReloadTemplateVersion() error {
 	statePath := c.getTemplatesConfigFilePath()
+	// The read happens under the config lock: the write path replaces the
+	// state file with a rename, and an unlocked reader holding the old file
+	// open makes that rename fail on Windows. The lock also closes the
+	// read-then-apply window in which a concurrent write could be overwritten
+	// with the older state.
+	c.m.Lock()
+	defer c.m.Unlock()
 	data, err := os.ReadFile(statePath)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil
@@ -241,8 +248,6 @@ func (c *Config) ReloadTemplateVersion() error {
 		return fmt.Errorf("decode templates state %q: %w", statePath, err)
 	}
 
-	c.m.Lock()
-	defer c.m.Unlock()
 	// compare the resolved directory, so state written through a symlink is
 	// visible to a process using the real path, and the other way around
 	if CanonicalTemplatesPath(state.TemplatesDirectory) == CanonicalTemplatesPath(c.TemplatesDirectory) {
@@ -251,11 +256,33 @@ func (c *Config) ReloadTemplateVersion() error {
 	return nil
 }
 
+// GetTemplateVersion returns the installed templates version, safe for
+// concurrent use with ReloadTemplateVersion and SetTemplatesVersion.
+func (c *Config) GetTemplateVersion() string {
+	c.m.Lock()
+	defer c.m.Unlock()
+
+	return c.TemplateVersion
+}
+
 // WriteTemplatesConfig atomically writes restart-persistent templates state.
 func (c *Config) WriteTemplatesConfig() error {
+	c.m.Lock()
+	defer c.m.Unlock()
+
+	return c.writeTemplatesConfigLocked(c.TemplateVersion)
+}
+
+// writeTemplatesConfigLocked persists the templates state with the given
+// installed version. The caller must hold c.m: the lock keeps the snapshot
+// consistent with concurrent ReloadTemplateVersion, SetTemplatesVersion and
+// GetTemplateVersion callers, and it serializes the replace-rename against
+// state-file readers, which Windows requires (a rename over a file another
+// goroutine holds open fails with a sharing violation).
+func (c *Config) writeTemplatesConfigLocked(version string) error {
 	state := templatesState{
 		TemplatesDirectory:           c.TemplatesDirectory,
-		TemplateVersion:              c.TemplateVersion,
+		TemplateVersion:              version,
 		LatestNucleiVersion:          c.LatestNucleiVersion,
 		LatestNucleiTemplatesVersion: c.LatestNucleiTemplatesVersion,
 	}
@@ -1951,525 +1978,455 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c4b32bdb` (2026-12-08)
-**Commit Message**: fix: strip UTF-8 BOM and raise the line cap in SDK target reader and payload files (#8496)
+### Incident Patch 1: `244880cb` (2026-12-08)
+**Commit Message**: offlinehttp panic
 
-* fix(sdk): load every target in LoadTargetsFromReader
-
-Two reader handling gaps dropped targets from a list passed to
-LoadTargetsFromReader:
-
-- A list saved as UTF-8 with BOM makes the first target unusable: it
-  fails to parse with "invalid scheme input=\ufeffhttp://..." when
-  matcher status is enabled, and is silently dropped otherwise. Strip
-  the mark from every scanned line, mirroring the list input provider,
-  so concatenated lists carrying one mark per file load fully.
-- A line over bufio's default 64KiB token limit ended the scan
-  silently, dropping the over-long line and every target after it.
-  Raise the limit to 1MiB.
-
-Fixes #8471.
-
-Signed-off-by: hakarrr <[REDACTED_EMAIL]>
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix(generators): strip a UTF-8 byte order mark from payload file lines
-
-A payload file saved as UTF-8 with BOM makes the first payload carry
-the mark, so it never matches what the template author listed, the same
-gap fixed for target lists in #8429. Strip it from every scanned line.
-
-Signed-off-by: hakarrr <[REDACTED_EMAIL]>
-Co-authored-by: GeneralTony007 
-
-**File**: `lib/load_targets_reader_test.go` (added, +42/-0)
+**File**: `pkg/protocols/offlinehttp/request.go` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,42 @@
-+package nuclei
+@@ -145,7 +145,8 @@ func (request *Request) executeRawInput(data, inputString string, input *context
+ 		return errors.Wrap(err, "could not read raw http response body")
+ 	}
+ 	reqURL := inputString
+-	if inputString == "" {
++	if inputString == "" && resp.Request != nil {
++		// a bare response has no request to take the url from
+ 		reqURL = getURLFromRequest(resp.Request)
+ 	}
+ 
+```
+
+**File**: `pkg/protocols/offlinehttp/request_rawinput_test.go` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++package offlinehttp //nolint:testpackage // it builds the unexported Request
 +
 +import (
-+	"context"
-+	"strings"
 +	"testing"
 +
 +	"github.com/stretchr/testify/require"
 +
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
 +)
 +
-+func loadedTargets(t *testing.T, e *NucleiEngine) []string {
-+	t.Helper()
-+	var got []string
-+	e.inputProvider.Iterate(func(m *contextargs.MetaInput) bool {
-+		got = append(got, m.Input)
-+		return true
++// In raw input mode an SDK caller can hand over a bare response, which has no
++// request. Deriving the URL from it must not panic on the nil request.
++//
++//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
++func TestExecuteRawInputBareResponseHasNoRequest(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID:   "offline-raw-bare",
++		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "offline-raw-bare"},
 +	})
-+	return got
-+}
-+
-+// A list saved by a Windows editor starts with a UTF-8 byte order mark. It
-+// must not become part of the first target.
-+func TestLoadTargetsFromReaderStripsByteOrderMark(t *testing.T) {
-+	ne, err := NewNucleiEngineCtx(context.Background())
-+	require.NoError(t, err)
-+	defer ne.Close()
-+
-+	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\nhttp://second.example.test\nhttp://third.example.test\n"), false)
-+	require.ElementsMatch(t, []string{"http://first.example.test", "http://second.example.test", "http://third.example.test"}, loadedTargets(t, ne))
-+}
-+
-+// Only the first line may lose a BOM; one on a later line is data.
-+func TestLoadTargetsFromReaderKeepsLaterByteOrderMark(t *testing.T) {
-+	ne, err := NewNucleiEngineCtx(context.Background())
-+	require.NoError(t, err)
-+	defer ne.Close()
-+
-+	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\n\ufeffhttp://second.example.test\n"), false)
-+	require.ElementsMatch(t, []string{"http://first.example.test", "\ufeffhttp://second.example.test"}, loadedTargets(t, ne))
-+}
-```
-
-**File**: `lib/sdk.go` (modified, +12/-2)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"errors"
- 	"io"
- 	"os"
-+	"strings"
- 	"sync"
- 
- 	"github.com/projectdiscovery/gologger"
-@@ -188,11 +189,20 @@ func (e *NucleiEngine) LoadTargets(targets []string, probeNonHttp bool) {
- // LoadTargetsFromReader adds targets(urls/domains/ips only) from reader to the nuclei engine
- func (e *NucleiEngine) LoadTargetsFromReader(reader io.Reader, probeNonHttp bool) {
- 	buff := bufio.NewScanner(reader)
-+	firstLine := true
- 	for buff.Scan() {
-+		line := buff.Text()
-+		// A UTF-8 byte order mark (written by Windows editors) only appears
-+		// at the start of the stream. Strip it from the first line alone: a
-+		// U+FEFF on a later line is data and must be preserved.
-+		if firstLine {
-+			line = strings.TrimPrefix(line, "\ufeff")
-+			firstLine = false
-+		}
- 		if probeNonHttp {
--			_ = e.inputProvider.SetWithProbe(e.opts.ExecutionId, buff.Text(), e.httpxClient)
-+			_ = e.inputProvider.SetWithProbe(e.opts.ExecutionId, line, e.httpxClient)
- 		} else {
--			e.inputProvider.Set(e.opts.ExecutionId, buff.Text())
-+			e.inputProvider.Set(e.opts.ExecutionId, line)
- 		}
- 	}
- }
-```
-
-**File**: `pkg/protocols/common/generators/load.go` (modified, +8/-0)
-```diff
-@@ -61,8 +61,16 @@ func (generator *PayloadGenerator) loadPayloadsFromFile(file io.ReadCloser) ([]s
- 	}()
- 
- 	scanner := bufio.NewScanner(file)
-+	firstLine := true
- 	for scanner.Scan() {
- 		text := scanner.Text()
-+		// A UTF-8 byte order mark (written by Windows editors) only appears
-+		// at the start of the file. Strip it from the first line alone: a
-+		// U+FEFF on a later line is payload data and must be preserved.
-+		if firstLine {
-+			text = strings.TrimPrefix(text, "\ufeff")
-+			firstLine = false
-+		}
- 		if text == "" {
- 			continue
- 		}
-```
-
-**File**: `pkg/protocols/common/generators/load_test.go` (modified, +24/-0)
-```diff
-@@ -99,6 +99,30 @@ func TestLoadPayloadsFromFile_SkipsEmpty(t *testing.T) {
- 	}
- }
- 
-+func TestLoadPayloadsFromFile_StripsByteOrderMark(t *testing.T) {
-+	g := newTestGenerator()
-+	rc := io.NopCloser(strings.NewReader("\ufeffone\ntwo\n"))
-+	lines, err := g.loadPayloadsFromFile(rc)
-+	if err != nil {
-+		t.Fatalf("err: %v", err)
++	ops := &operators.Operators{
++		Matchers: []*matchers.Matcher{{
++			Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
++			Words: []string{"hello"},
++		}},
 +	}
-+	if len(lines) != 2 || lines[0] != "one" || lines[1] != "two" {
-+		t.Fatalf("unexpected: %#v", lines)
-+	}
-+}
++	require.NoError(t, ops.Compile())
++	executerOpts.Operators = []*operators.Operators{ops}
 +
-+func TestLoadPayloadsFromFile_KeepsLaterByteOrderMark(t *testing.T) {
-+	g := newTestGenerator()
-+	rc := io.NopCloser(strings.NewReader("\ufeffone\n\ufefftwo\nthree\n"))
-+	lines, err := g.loadPayloadsFromFile(rc)
-+	if err != nil {
-+		t.Fatalf("err: %v", err)
-+	}
-+	if len(lines) != 3 || lines[0] != "one" || lines[1] != "\ufefftwo" || lines[2] != "three" {
-+		t.Fatalf("unexpected: %#v", lines)
-+	}
-+}
++	request := &Request{}
++	require.NoError(t, request.Compile(executerOpts))
 +
- func TestValidate_AllowsInlineMultiline(t *testing.T) {
- 	g := newTestGenerator()
- 	inline := "x\ny\n"
++	bareResponse := "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello"
++	input := contextargs.NewWithInput(t.Context(), "raw-input")
++
++	var matched int
++	require.NotPanics(t, func() {
++		err := request.executeRawInput(bareResponse, "", input, func(event *output.InternalWrappedEvent) {
++			matched += len(event.Results)
++		})
++		require.NoError(t, err)
++	})
++	require.Equal(t, 1, matched)
++}
 ```
 
 ---
 
-### Incident Patch 2: `f63a8bec` (2026-12-08)
-**Commit Message**: fix(fuzz): preserve JSON and GraphQL number precision (#8348) (#8427)
+### Incident Patch 2: `85310912` (2026-12-08)
+**Commit Message**: dns trace
 
-* fix(fuzz): preserve JSON and GraphQL number precision (#8348)
-
-* fix(fuzz): address PR review feedback (#8348)
-
-**File**: `pkg/fuzz/component/body_test.go` (modified, +74/-0)
+**File**: `pkg/protocols/dns/request.go` (modified, +1/-1)
 ```diff
-@@ -9,6 +9,7 @@ import (
- 	"sync"
- 	"testing"
- 
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/httpbody"
- 	"github.com/projectdiscovery/retryablehttp-go"
- 	urlutil "github.com/projectdiscovery/utils/url"
-@@ -352,6 +353,79 @@ func TestBodyRegularJSONNotForcedToGraphql(t *testing.T) {
- 	require.Equal(t, `{"foo":"baz"}`, string(newBody))
- }
- 
-+func TestBodyComponentKeepsLargeJSONIntegers(t *testing.T) {
-+	raw := `{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345,"name":"alice"}`
-+	req, err := retryablehttp.NewRequest("POST", "https://example.com", strings.NewReader(raw))
-+	require.NoError(t, err)
-+	req.Header.Set("Content-Type", "application/json")
-+
-+	body := New(RequestBodyComponent)
-+	parsed, err := body.Parse(req)
-+	require.NoError(t, err)
-+	require.True(t, parsed)
-+
-+	seen := map[string]string{}
-+	_ = body.Iterate(func(key string, value interface{}) error {
-+		seen[key] = types.ToString(value)
-+		return nil
-+	})
-+	require.Equal(t, "9007199254740993", seen["id"])
-+	require.Equal(t, "1.10", seen["price"])
-+	require.Equal(t, "1795243533176012345", seen["snowflake"])
-+	require.Equal(t, "alice", seen["name"])
-+
-+	// Fuzzing an unrelated field leaves untouched numbers exact.
-+	require.NoError(t, body.SetValue("name", "bob"))
-+	rebuilt, err := body.Rebuild()
-+	require.NoError(t, err)
-+	newBody, err := io.ReadAll(rebuilt.Body)
-+	require.NoError(t, err)
-+	require.Equal(t, `{"id":9007199254740993,"name":"bob","price":1.10,"snowflake":1795243533176012345}`, string(newBody))
-+
-+	// Non-numeric fuzz payloads on numeric fields are still rejected, while valid
-+	// numbers (including large integers and decimals) can be set and restored.
-+	require.ErrorIs(t, body.SetValue("id", "9007199254740993'"), ErrSetValue)
-+	require.ErrorIs(t, body.SetValue("price", "01"), ErrSetValue)
-+	require.NoError(t, body.SetValue("id", "9007199254740994"))
-+	require.NoError(t, body.SetValue("price", "2.50"))
-+	rebuilt, err = body.Rebuild()
-+	require.NoError(t, err)
-+	newBody, err = io.ReadAll(rebuilt.Body)
-+	require.NoError(t, err)
-+	require.Equal(t, `{"id":9007199254740994,"name":"bob","price":2.50,"snowflake":1795243533176012345}`, string(newBody))
-+
-+	require.NoError(t, body.SetValue("price", seen["price"]))
-+}
-+
-+func TestBodyComponentKeepsGraphqlVariableNumbers(t *testing.T) {
-+	raw := `{"query":"mutation ($id: ID!, $price: Float!, $name: String!) { update(id: $id, price: $price, name: $name) { ok } }","variables":{"id":9007199254740993,"price":1.10,"name":"alice"}}`
-+	req, err := retryablehttp.NewRequest("POST", "https://example.com/graphql", strings.NewReader(raw))
-+	require.NoError(t, err)
-+	req.Header.Set("Content-Type", "application/json")
-+
-+	body := New(RequestBodyComponent)
-+	parsed, err := body.Parse(req)
-+	require.NoError(t, err)
-+	require.True(t, parsed)
-+
-+	seen := map[string]string{}
-+	_ = body.Iterate(func(key string, value interface{}) error {
-+		seen[key] = types.ToString(value)
-+		return nil
-+	})
-+	require.Equal(t, "9007199254740993", seen["id"])
-+	require.Equal(t, "1.10", seen["price"])
-+
-+	require.NoError(t, body.SetValue("name", "bob"))
-+	rebuilt, err := body.Rebuild()
-+	require.NoError(t, err)
-+	newBody, err := io.ReadAll(rebuilt.Body)
-+	require.NoError(t, err)
-+	require.Contains(t, string(newBody), `"id":9007199254740993`)
-+	require.Contains(t, string(newBody), `"price":1.10`)
-+	require.Contains(t, string(newBody), `"name":"bob"`)
-+}
-+
- func TestBodyFormComponentKeepsParametersNamedLikeDuplicateAliases(t *testing.T) {
- 	req, err := retryablehttp.NewRequest("POST", "https://example.com", strings.NewReader("address=home&address_1=keep"))
- 	require.NoError(t, err)
-```
-
-**File**: `pkg/fuzz/component/value.go` (modified, +18/-0)
-```diff
-@@ -1,13 +1,15 @@
- package component
- 
- import (
-+	stdjson "encoding/json"
- 	"reflect"
- 	"strconv"
- 
- 	"github.com/leslie-qiwa/flat"
- 	"github.com/logrusorgru/aurora/v4"
- 	"github.com/projectdiscovery/gologger"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/dataformat"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
- )
- 
- // Value is a value component containing a single
-@@ -102,6 +104,11 @@ func (v *Value) SetParsedValue(key, value string) bool {
- 		origValue = v
- 	case string:
- 		origValue = value
-+	case json.Number:
-+		if !isValidJSONNumber(value) {
-+			return false
-+		}
-+		origValue = json.Number(value)
- 	case int, int32, int64, float32, float64:
- 		parsed, err := strconv.ParseInt(value, 10, 64)
+@@ -195,7 +195,7 @@ func (request *Request) execute(input *contextargs.Context, domain string, metad
+ 	// perform trace if necessary (excluded from duration — only the query RTT is measured)
+ 	var traceData *retryabledns.TraceData
+ 	if request.Trace {
+-		traceData, err = trace(request.options.Options.ExecutionId, request.dnsClient, domain, request.question, request.TraceMaxRecursion)
++		traceData, err = trace(input.Context(), request.options.Options.ExecutionId, request.dnsClient, domain, request.question, request.TraceMaxRecursion)
  		if err != nil {
-@@ -186,3 +193,14 @@ func IsTypedSlice(v interface{}) ([]interface{}, bool) {
- 	}
- 	return nil, false
- }
-+
-+// isValidJSONNumber reports whether s matches the RFC 8259 JSON number grammar.
-+func isValidJSONNumber(s string) bool {
-+	if s == "" {
-+		return false
-+	}
-+	first, last := s[0], s[len(s)-1]
-+	startsLikeNumber := first == '-' || ('0' <= first && first <= '9')
-+	endsWithDigit := '0' <= last && last <= '9'
-+	return startsLikeNumber && endsWithDigit && stdjson.Valid([]byte(s))
-+}
-```
-
-**File**: `pkg/fuzz/dataformat/dataformat_test.go` (modified, +14/-0)
-```diff
-@@ -2,6 +2,8 @@ package dataformat
- 
- import (
- 	"testing"
-+
-+	"github.com/stretchr/testify/require"
- )
- 
- func TestDataformatDecodeEncode_JSON(t *testing.T) {
-@@ -60,3 +62,15 @@ func TestDataformatDecodeEncode_XML(t *testing.T) {
- 		t.Fatal("unexpected data")
- 	}
- }
-+
-+func TestDataformatDecodeEncode_JSONKeepsLargeIntegers(t *testing.T) {
-+	obj := `{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345}`
-+
-+	decoded, err := Decode(obj)
-+	require.NoError(t, err)
-+	require.Equal(t, JSONDataFormat, decoded.DataFormat)
-+
-+	encoded, err := Encode(decoded.Data, decoded.DataFormat)
-+	require.NoError(t, err)
-+	require.Equal(t, obj, encoded)
-+}
-```
-
-**File**: `pkg/fuzz/dataformat/graphql.go` (modified, +2/-2)
-```diff
-@@ -60,7 +60,7 @@ func parseGraphQLHTTPBody(data string, validateQuery bool) (graphQLHTTPBody, boo
- 	}
- 
- 	var body graphQLHTTPBody
--	if err := json.Unmarshal([]byte(trimmed), &body); err != nil {
-+	if err := json.UnmarshalUseNumber([]byte(trimmed), &body); err != nil {
- 		return graphQLHTTPBody{}, false
- 	}
- 	if strings.TrimSpace(body.Query) == "" {
-@@ -419,7 +419,7 @@ func goValueToAST(value any, original ast.Value) ast.Value {
- 	case float32:
- 		return &ast.FloatValue{Kind: kinds.FloatValue, Value: fmt.Sprintf("%v", v)}
- 	case float64:
--		// JSON numbers decode as float64; keep integers looking like ints when possible.
-+		// Keep whole float64 values formatted as integers when possible.
- 		if v == float64(int64(v)) {
- 			return &ast.IntValue{Kind: kinds.IntValue, Value: fmt.Sprintf("%d", int64(v))}
+ 			request.options.Output.Request(request.options.TemplatePath, domain, "dns", err)
  		}
 ```
 
-**File**: `pkg/fuzz/dataformat/graphql_test.go` (modified, +21/-1)
+**File**: `pkg/protocols/dns/trace.go` (modified, +13/-6)
 ```diff
-@@ -66,7 +66,7 @@ func TestGraphqlDecodeEncodeVariables(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Equal(t, map[string]any{
- 		"host":   "example.com",
--		"port":   float64(80),
-+		"port":   json.Number("80"),
- 		"path":   "/robots.txt",
- 		"scheme": "http",
- 	}, fuzzableKV(t, decoded))
-@@ -290,3 +290,23 @@ func TestGraphqlEncodeRoundTripPreservesQueryWhenFuzzingVariables(t *testing.T)
- 	require.Equal(t, originalQuery, again.Get(graphqlMetaQuery))
- 	require.Equal(t, "evil.example", again.Get("host"))
- }
-+
-+func TestGraphqlDecodeEncode_KeepsVariableNumbers(t *testing.T) {
-+	g := NewGraphql()
-+	body := `{"query":"mutation ($id: ID!, $price: Float!, $note: String!) { update(id: $id, price: $price, note: $note) { ok } }","variables":{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345,"nested":{"count":9007199254740995},"note":"hello"}}`
-+
-+	decoded, err := g.Decode(body)
-+	require.NoError(t, err)
-+	require.Equal(t, json.Number("9007199254740993"), decoded.Get("id"))
-+	require.Equal(t, json.Number("1.10"), decoded.Get("price"))
-+	require.Equal(t, json.Number("1795243533176012345"), decoded.Get("snowflake"))
-+
-+	decoded.Set("note", "fuzzed")
-+	encoded, err := g.Encode(decoded)
-+	require.NoError(t, err)
-+	require.Contains(t, encoded, `"id":9007199254740993`)
-+	require.Contains(t, encoded, `"price":1.10`)
-+	require.Contains(t, encoded, `"snowflake":1795243533176012345`)
-+	require.Contains(t, encoded, `"count":9007199254740995`)
-+	require.Contains(t, encoded, `"note":"fuzzed"`)
-+}
-```
-
-**File**: `pkg/fuzz/dataformat/json.go` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ func (j *JSON) Encode(data KV) (string, error) {
- // Decode decodes the data from JSON format
- func (j *JSON) Decode(data string) (KV, error) {
- 	var decoded map[string]interface{}
--	err := json.Unmarshal([]byte(data), &decoded)
-+	err := json.UnmarshalUseNumber([]byte(data), &decoded)
- 	return KVMap(decoded), err
- }
- 
-```
-
-**File**: `pkg/utils/json/json.go` (modified, +25/-7)
-```diff
-@@ -7,17 +7,35 @@
- 
- package json
- 
--import "github.com/bytedance/sonic"
-+import (
-+	stdjson "encoding/json"
- 
--var api = sonic.ConfigStd
-+	"github.com/bytedance/sonic"
-+)
-+
-+var (
-+	api          = sonic.ConfigStd
-+	apiUseNumber = sonic.Config{
-+		EscapeHTML:       true,
-+		SortMapKeys:      true,
-+		CompactMarshaler: true,
-+		CopyString:       true,
-+		ValidateString:   true,
-+		UseNumber:        true,
-+	}.Froze()
-+)
-+
-+// Number represents a JSON number literal.
-+type Number = stdjson.Number
- 
- // Exported functions from the [sonic.API].
- var (
--	Marshal       = api.Marshal
--	Unmarshal     = api.Unmarshal
--	MarshalIndent = api.MarshalIndent
--	NewDecoder    = api.NewDecoder
--	NewEncoder    = api.NewEncoder
-+	Marshal            = api.Marshal
-+	Unmarshal          = api.Unmarshal
-+	UnmarshalUseNumber = apiUseNumber.Unmarshal
-+	MarshalIndent      = api.MarshalIndent
-+	NewDecoder         = api.NewDecoder
-+	NewEncoder         = api.NewEncoder
- )
- 
- // Encoder is a JSON encoder.
-```
-
-**File**: `pkg/utils/json/json_fallback.go` (modified, +28/-1)
-```diff
-@@ -2,7 +2,17 @@
- 
- package json
- 
--import "github.com/goccy/go-json"
-+import (
-+	"bytes"
-+	stdjson "encoding/json"
-+	"fmt"
-+	"io"
-+
-+	"github.com/goccy/go-json"
-+)
-+
-+// Number represents a JSON number literal.
-+type Number = stdjson.Number
- 
- // Exported functions from the [json] package.
- var (
-@@ -13,6 +23,23 @@ var (
- 	NewEncoder    = json.NewEncoder
- )
- 
-+// UnmarshalUseNumber parses JSON-encoded data while decoding numbers into
-+// Number instead of float64, and rejects trailing tokens after the value.
-+func UnmarshalUseNumber(data []byte, v interface{}) error {
-+	dec := stdjson.NewDecoder(bytes.NewReader(data))
-+	dec.UseNumber()
-+	if err := dec.Decode(v); err != nil {
-+		return err
-+	}
-+	if tok, err := dec.Token(); !(tok == nil && err == io.EOF) {
-+		if err != nil && err != io.EOF {
-+			return err
+@@ -20,13 +20,16 @@ var traceNameServerPort = "53"
+ // as retryabledns.Client.Trace, but it skips name server addresses that the
+ // network policy denies. The name servers come from the answers, so the owner
+ // of a zone could otherwise send the queries of a trace to internal addresses.
+-func trace(executionID string, client *dnsclientpool.Client, host string, requestType uint16, maxRecursion int) (*retryabledns.TraceData, error) {
++func trace(ctx context.Context, executionID string, client *dnsclientpool.Client, host string, requestType uint16, maxRecursion int) (*retryabledns.TraceData, error) {
+ 	var traceData retryabledns.TraceData
+ 	host = dns.CanonicalName(host)
+ 	servers := retryabledns.RootDNSServersIPv4
+ 	seenNS := make(map[string]struct{})
+ 	seenCName := make(map[string]int)
+ 	for i := 1; i < maxRecursion; i++ {
++		if err := ctx.Err(); err != nil {
++			return nil, err
 +		}
-+		return fmt.Errorf("unexpected trailing JSON token %v", tok)
-+	}
-+	return nil
+ 		responses, err := client.QueryParallel(host, requestType, servers)
+ 		if err != nil {
+ 			return nil, err
+@@ -50,15 +53,19 @@ func trace(executionID string, client *dnsclientpool.Client, host string, reques
+ 				continue
+ 			}
+ 			for _, ns := range dnsData.NS {
+-				ips, err := net.DefaultResolver.LookupIP(context.Background(), "ip4", ns)
+-				if err != nil {
++				if ctx.Err() != nil {
++					return nil, ctx.Err()
++				}
++				// resolve through the scan resolvers (-r), not the system resolver
++				nsData, err := client.A(ns)
++				if err != nil || nsData == nil {
+ 					continue
+ 				}
+-				for _, ip := range ips {
+-					if !protocolstate.IsHostAllowed(executionID, ip.String()) {
++				for _, ip := range nsData.A {
++					if !protocolstate.IsHostAllowed(executionID, ip) {
+ 						continue
+ 					}
+-					nameServers = append(nameServers, net.JoinHostPort(ip.String(), traceNameServerPort))
++					nameServers = append(nameServers, net.JoinHostPort(ip, traceNameServerPort))
+ 				}
+ 			}
+ 			if nextCname == "" && len(dnsData.CNAME) > 0 {
+```
+
+**File**: `pkg/protocols/dns/trace_test.go` (modified, +33/-3)
+```diff
+@@ -2,6 +2,7 @@ package dns
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"net"
+ 	"sync/atomic"
+ 	"testing"
+@@ -14,6 +15,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/dns/dnsclientpool"
+ 	"github.com/projectdiscovery/retryabledns"
+ )
+ 
+@@ -33,14 +35,14 @@ func TestDNSTraceObeysNetworkPolicy(t *testing.T) {
+ 	// test can see a trace that ignores the policy, and must skip it when the
+ 	// policy denies the address.
+ 	t.Run("allowed", func(t *testing.T) {
+-		require.NotZero(t, runTraceAgainstLoopbackNameServer(t, nil), "trace did not query the allowed name server")
++		require.NotZero(t, runTraceAgainstLoopbackNameServer(t, nil, false), "trace did not query the allowed name server")
+ 	})
+ 	t.Run("denied", func(t *testing.T) {
+-		require.Zero(t, runTraceAgainstLoopbackNameServer(t, []string{"127.0.0.1"}), "trace queried a denied name server")
++		require.Zero(t, runTraceAgainstLoopbackNameServer(t, []string{"127.0.0.1"}, false), "trace queried a denied name server")
+ 	})
+ }
+ 
+-func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string) int32 {
++func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string, brokenSystemResolver bool) int32 {
+ 	t.Helper()
+ 	var internalHits atomic.Int32
+ 	internal := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
+@@ -84,6 +86,9 @@ func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string) in
+ 	net.DefaultResolver = &net.Resolver{
+ 		PreferGo: true,
+ 		Dial: func(ctx context.Context, network, _ string) (net.Conn, error) {
++			if brokenSystemResolver {
++				return nil, errors.New("system resolver must not be used by a trace")
++			}
+ 			var d net.Dialer
+ 			return d.DialContext(ctx, "udp", public)
+ 		},
+@@ -122,3 +127,28 @@ func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string) in
+ 	require.Contains(t, event["trace"], "ns.nuclei-test", "trace did not query the root servers")
+ 	return internalHits.Load()
+ }
++
++// The name servers of a trace are looked up through the scan resolvers, so a
++// trace works when the system resolver is unusable or not the one in -r.
++func TestDNSTraceResolvesNameServersThroughScanResolvers(t *testing.T) {
++	require.NotZero(t, runTraceAgainstLoopbackNameServer(t, nil, true), "trace did not query the name server resolved by the scan resolvers")
 +}
 +
- // Encoder is a JSON encoder.
- type Encoder = json.Encoder
++func TestDNSTraceStopsWhenContextIsDone(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	var hits atomic.Int32
++	server := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		hits.Add(1)
++		_ = w.WriteMsg(new(dns.Msg).SetReply(q))
++	})
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{server}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++	client, err := retryabledns.New([]string{server}, 1)
++	require.NoError(t, err)
++
++	_, err = trace(ctx, t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 5)
++	require.ErrorIs(t, err, context.Canceled)
++	require.Zero(t, hits.Load(), "a canceled trace still queried name servers")
++}
+```
+
+---
+
+### Incident Patch 3: `e58fc51f` (2026-12-08)
+**Commit Message**: fuzz rebuilds
+
+**File**: `pkg/fuzz/component/headers.go` (modified, +6/-2)
+```diff
+@@ -2,6 +2,7 @@ package component
  
+ import (
+ 	"context"
++	"fmt"
+ 	"net/http"
+ 	"strings"
+ 
+@@ -95,12 +96,15 @@ func (q *Header) Rebuild() (*retryablehttp.Request, error) {
+ 			value = vx
+ 		}
+ 		if v, ok := value.([]interface{}); ok {
++			// the clone already carries the original values, drop them
++			// first so Add does not duplicate every value
++			cloned.Header.Del(key)
+ 			for _, vv := range v {
+-				cloned.Header.Add(key, vv.(string))
++				cloned.Header.Add(key, fmt.Sprint(vv))
+ 			}
+ 			return true
+ 		}
+-		cloned.Header.Set(key, value.(string))
++		cloned.Header.Set(key, fmt.Sprint(value))
+ 		return true
+ 	})
+ 	return cloned, nil
+```
+
+**File**: `pkg/fuzz/component/headers_test.go` (modified, +36/-0)
+```diff
+@@ -69,3 +69,39 @@ func TestHeaderComponentSkipsIgnored(t *testing.T) {
+ 	})
+ 	require.ElementsMatch(t, []string{"User-Agent", "X-Custom"}, keys)
+ }
++
++func TestHeaderRebuildMultiValue(t *testing.T) {
++	newReq := func(t *testing.T) *retryablehttp.Request {
++		req, err := retryablehttp.NewRequest(http.MethodGet, "https://example.com", nil)
++		require.NoError(t, err)
++		req.Header.Add("X-Multi", "1")
++		req.Header.Add("X-Multi", "2")
++		req.Header.Set("X-Single", "s")
++		return req
++	}
++
++	t.Run("fuzzing another header keeps multi values once", func(t *testing.T) {
++		req := newReq(t)
++		h := NewHeader()
++		_, err := h.Parse(req)
++		require.NoError(t, err)
++		require.NoError(t, h.SetValue("X-Single", "payload"))
++
++		rebuilt, err := h.Rebuild()
++		require.NoError(t, err)
++		require.Equal(t, []string{"1", "2"}, rebuilt.Header.Values("X-Multi"))
++		require.Equal(t, []string{"payload"}, rebuilt.Header.Values("X-Single"))
++		require.Equal(t, []string{"1", "2"}, req.Header.Values("X-Multi"), "original request must not change")
++	})
++
++	t.Run("fuzzing the multi value header replaces only the last value", func(t *testing.T) {
++		h := NewHeader()
++		_, err := h.Parse(newReq(t))
++		require.NoError(t, err)
++		require.NoError(t, h.SetValue("X-Multi", "payload"))
++
++		rebuilt, err := h.Rebuild()
++		require.NoError(t, err)
++		require.Equal(t, []string{"1", "payload"}, rebuilt.Header.Values("X-Multi"))
++	})
++}
+```
+
+**File**: `pkg/fuzz/component/path.go` (modified, +3/-1)
+```diff
+@@ -105,7 +105,9 @@ func (q *Path) Rebuild() (*retryablehttp.Request, error) {
+ 	for i := 1; i < len(originalSplit); i++ {
+ 		originalSegment := originalSplit[i]
+ 		if originalSegment == "" {
+-			// Skip empty segments
++			// Keep empty segments (trailing slash, "//") so the fuzzed
++			// path has the same shape as the original one.
++			rebuiltSegments = append(rebuiltSegments, "")
+ 			continue
+ 		}
+ 
+```
+
+**File**: `pkg/fuzz/component/path_test.go` (modified, +30/-0)
+```diff
+@@ -170,3 +170,33 @@ func TestPathComponent_SQLInjection(t *testing.T) {
+ 	// Let's also test what the actual URL looks like
+ 	t.Logf("Full URL: %s", newReq.String())
+ }
++
++func TestPathRebuildPreservesShape(t *testing.T) {
++	tests := []struct {
++		name, in, key, payload, want string
++	}{
++		{"trailing slash", "http://example.com/api/users/?q=1", "2", "zzz", "/api/zzz/"},
++		{"trailing slash first segment", "http://example.com/api/users/", "1", "zzz", "/zzz/users/"},
++		{"double slash", "http://example.com/a//b", "2", "zzz", "/a//zzz"},
++		{"no trailing slash", "http://example.com/a/b", "2", "zzz", "/a/zzz"},
++		{"root", "http://example.com/", "", "", "/"},
++		{"encoded payload keeps trailing slash", "http://example.com/a/b/", "2", "x y", "/a/x y/"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			req, err := retryablehttp.NewRequest(http.MethodGet, tt.in, nil)
++			require.NoError(t, err)
++
++			c := NewPath()
++			_, err = c.Parse(req)
++			require.NoError(t, err)
++			if tt.key != "" {
++				require.NoError(t, c.SetValue(tt.key, tt.payload))
++			}
++			rebuilt, err := c.Rebuild()
++			require.NoError(t, err)
++			require.Equal(t, tt.want, rebuilt.Path)
++			require.Equal(t, req.RawQuery, rebuilt.RawQuery)
++		})
++	}
++}
+```
+
+**File**: `pkg/fuzz/component/value.go` (modified, +4/-1)
+```diff
+@@ -3,6 +3,7 @@ package component
+ import (
+ 	stdjson "encoding/json"
+ 	"reflect"
++	"slices"
+ 	"strconv"
+ 
+ 	"github.com/leslie-qiwa/flat"
+@@ -97,7 +98,9 @@ func (v *Value) SetParsedValue(key, value string) bool {
+ 	// otherwise replace it
+ 	switch v := origValue.(type) {
+ 	case []interface{}:
+-		// update last value
++		// update last value on a copy, the slice is shared with every
++		// clone of this value and with the request it was parsed from
++		v = slices.Clone(v)
+ 		if len(v) > 0 {
+ 			v[len(v)-1] = value
+ 		}
+```
+
+**File**: `pkg/fuzz/component/value_clone_test.go` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++package component
++
++import (
++	"net/http"
++	"strings"
++	"testing"
++
++	"github.com/projectdiscovery/retryablehttp-go"
++	"github.com/stretchr/testify/require"
++)
++
++func parseMultipartBody(t *testing.T) *Body {
++	t.Helper()
++	body := "--XB\r\nContent-Disposition: form-data; name=\"f\"; filename=\"a.txt\"\r\nContent-Type: text/plain\r\n\r\nAAA\r\n" +
++		"--XB\r\nContent-Disposition: form-data; name=\"name\"\r\n\r\nbob\r\n--XB--\r\n"
++	req, err := retryablehttp.NewRequest(http.MethodPost, "http://example.com/upload", strings.NewReader(body))
++	require.NoError(t, err)
++	req.Header.Set("Content-Type", "multipart/form-data; boundary=XB")
++
++	b := NewBody()
++	ok, err := b.Parse(req)
++	require.NoError(t, err)
++	require.True(t, ok)
++	return b
++}
++
++func fieldValue(t *testing.T, c Component, field string) any {
++	t.Helper()
++	var got any
++	require.NoError(t, c.Iterate(func(key string, value interface{}) error {
++		if key == field {
++			got = value
++		}
++		return nil
++	}))
++	return got
++}
++
++func TestCloneSetValueDoesNotLeakIntoOriginalList(t *testing.T) {
++	original := parseMultipartBody(t)
++
++	first := original.Clone()
++	second := original.Clone()
++	require.NoError(t, first.SetValue("f", "payload-1"))
++	require.NoError(t, second.SetValue("f", "payload-2"))
++
++	require.Equal(t, []interface{}{"AAA"}, fieldValue(t, original, "f"))
++	require.Equal(t, []interface{}{"payload-1"}, fieldValue(t, first, "f"))
++	require.Equal(t, []interface{}{"payload-2"}, fieldValue(t, second, "f"))
++
++	rebuilt, err := original.Rebuild()
++	require.NoError(t, err)
++	got := make([]byte, 4096)
++	n, _ := rebuilt.Body.Read(got)
++	require.Contains(t, string(got[:n]), "AAA")
++	require.NotContains(t, string(got[:n]), "payload")
++}
++
++func TestSetValueOnPlainFieldStillWorks(t *testing.T) {
++	b := parseMultipartBody(t)
++	c := b.Clone()
++	require.NoError(t, c.SetValue("name", "alice"))
++	require.Equal(t, "alice", fieldValue(t, c, "name"))
++	require.Equal(t, "bob", fieldValue(t, b, "name"))
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8611** (2026-12-08): fix(reporting): keep issue tracker report text valid and stable (@hakarrr)
+- **PR #8609** (2026-12-08): fix(tmplexec): honor stop-at-first-match per target in all template engines (@hakarrr)
+- **PR #8604** (2026-12-08): fix(headless): honor credentials, default ports and TLS of upstream proxies (@hakarrr)
 - **PR #8595** (2026-12-07): chore(deps): bump projectdiscovery/actions/goreleaser from 1.30.0 to 1.31.0 (@dependabot[bot])
 - **PR #8593** (2026-12-07): chore(deps): bump crate-ci/typos from 1.52.2 to 1.53.0 in the workflows group (@dependabot[bot])
 - **PR #8592** (2026-12-07): chore(deps): bump the modules group with 5 updates (@dependabot[bot])
-- **PR #8591** (2026-12-07): fix(headless): merge target query parameters ahead of the template’s (@hakarrr)
-- **PR #8589** (2026-12-07): fix(headless): keep response fields from action outputs and payloads (@hakarrr)
-- **PR #8585** (closed): fix(templates): require id, name and author in JSON templates too (@hakarrr)
 
 ---
 
@@ -2489,68 +2446,32 @@ Co-authored-by: GeneralTony007
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. strip UTF-8 BOM and raise the line cap in SDK target reader and payload files
+## X. offlinehttp panic
 
 **RULE**:
-When implementing operations in `lib/load_targets_reader_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/offlinehttp/request.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c4b32bdb`: strip UTF-8 BOM and raise the line cap in SDK target reader and payload files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `244880cb`: offlinehttp panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/load_targets_reader_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/offlinehttp/request.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package nuclei
-
-import (
-	"context"
-	"strings"
-	"testing"
-
-	"github.com/stretchr/testify/require"
-
-	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-)
-
-func loadedTargets(t *testing.T, e *NucleiEngine) []string {
-	t.Helper()
-	var got []string
-	e.inputProvider.Iterate(func(m *contextargs.MetaInput) bool {
-		got = append(got, m.Input)
-		return true
-	})
-	return got
-}
-
-// A list saved by a Windows editor starts with a UTF-8 byte order mark. It
-// must not become part of the first target.
-func TestLoadTargetsFromReaderStripsByteOrderMark(t *testing.T) {
-	ne, err := NewNucleiEngineCtx(context.Background())
-	require.NoError(t, err)
-	defer ne.Close()
-
-	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\nhttp://second.example.test\nhttp://third.example.test\n"), false)
-	require.ElementsMatch(t, []string{"http://first.example.test", "http://second.example.test", "http://third.example.test"}, loadedTargets(t, ne))
-}
-
-// Only the first line may lose a BOM; one on a later line is data.
-func TestLoadTargetsFromReaderKeepsLaterByteOrderMark(t *testing.T) {
-	ne, err := NewNucleiEngineCtx(context.Background())
-	require.NoError(t, err)
-	defer ne.Close
+	if inputString == "" && resp.Request != nil {
+		// a bare response has no request to take the url from
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	if inputString == "" {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c4b32bdb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `244880cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

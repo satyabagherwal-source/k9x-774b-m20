@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T19:03:39.314Z",
+  "last_updated": "2026-12-08T19:14:18.191Z",
   "total_records": 3639,
   "domains": {
     "A": {
@@ -16988,8 +16988,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "b323621fd6fea626615841a0336189582fb9e451f8b1ccd5a02a0ac5fd6bd482",
-      "created_at": "2026-12-08T13:22:00.957Z"
+      "content_hash": "7296ee74db5412534ea548aee901108ec767d2889b9056e024084a362e5d6247",
+      "created_at": "2026-12-08T19:14:11.794Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21537,8 +21537,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "5630e1f3d5ea8bec777a096dc1e8398470b800c685828681ea174e87e1399252",
-      "created_at": "2026-12-08T13:22:30.583Z"
+      "content_hash": "c717888c42dcdb73265ab856502a92ed636df10a8a83edef4721d2dd4717f33b",
+      "created_at": "2026-12-08T19:14:18.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -40341,10 +40341,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "ab8138b0eee9fd760d527424703c4e3be15b8247fdf6f797288b31b3f8f2dfe0",
-      "created_at": "2026-12-08T04:38:33.856Z"
+      "content_hash": "2b16c6f720c6370a0c8c7885d199ca7824125dfd3b3cba3d5d1c47c11f8e1b9c",
+      "created_at": "2026-12-08T19:14:09.249Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -40569,8 +40569,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "2bbca7769f4301b7056454fea3e73bbe458252b70d93315989ef1fa284fd505e",
-      "created_at": "2026-12-07T15:25:06.277Z"
+      "content_hash": "1e0efb0c947b5cd2fddc24f638393da9157b61da92be3d8563438cc58c92427b",
+      "created_at": "2026-12-08T19:14:16.297Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -56861,8 +56861,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen4-35B-A3B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-research-knowledge-intelligence-unsloth-qwen4-35b-.md",
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",
-      "content_hash": "b93dedda3e03a3efa3540d6cdd49d8e91613930499f07332289d82314f931487",
-      "created_at": "2026-12-04T03:02:54.940Z"
+      "content_hash": "524357d1668a3018dfa9e7d8b147bd4e937f49f5e39ac8e34ea88df65ba1bc22",
+      "created_at": "2026-12-08T19:13:58.493Z"
     },
     "DOM-D-38037C28": {
       "record_id": "DOM-D-38037C28",
@@ -56912,8 +56912,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen4-35b-a3b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-learnings-research-knowledge-intelligence-hf-unslo.md",
       "repository": "hf-unsloth-qwen4-35b-a3b-gguf-learnings",
-      "content_hash": "6c9ef496c11e2f056112ab0d703a6b40dfccc5d0a6641864385d88ff84c7456e",
-      "created_at": "2026-12-04T03:03:41.325Z"
+      "content_hash": "f2eb4d5706f9e3f668c46c03cf20147ae350c697b132db8c60b39f9b5c71d52d",
+      "created_at": "2026-12-08T19:14:15.334Z"
     },
     "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants",

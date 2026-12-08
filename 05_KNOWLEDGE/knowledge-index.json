@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T19:03:39.872Z",
+  "last_updated": "2026-12-08T19:14:18.459Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32526,
+  "total_items": 32531,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236428,8 +236428,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "c4b32bdb",
-      "content_hash": "3a134c4d06fc4badb820a8ca44804d80c664dabe1b4174487a5a4cd9334f674e",
+      "source_version": "ab8bc7fc",
+      "content_hash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -236592,6 +236592,11 @@
           "number": 12932,
           "title": "strip UTF-8 BOM and raise the line cap in SDK target reader and payload files",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12970,
+          "title": "offlinehttp panic",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236599,7 +236604,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:22:00.108Z",
+      "verified_at": "2026-12-08T19:14:10.917Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236641,10 +236646,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "c4b32bdb",
-      "content_hash": "b323621fd6fea626615841a0336189582fb9e451f8b1ccd5a02a0ac5fd6bd482",
+      "source_version": "ab8bc7fc",
+      "content_hash": "7296ee74db5412534ea548aee901108ec767d2889b9056e024084a362e5d6247",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T13:22:00.957Z"
+      "persisted_at": "2026-12-08T19:14:11.794Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -236653,10 +236658,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "c4b32bdb",
-      "content_hash": "228cd41c7108f040c794e305957c5cf553e70c04f76490b3186b7783bf5dc439",
+      "source_version": "ab8bc7fc",
+      "content_hash": "da049b6339e78ebea2fd4479c5d8b18d1f9a9bf8189e4ef1da35c55c337c2571",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:22:01.161Z"
+      "persisted_at": "2026-12-08T19:14:12.048Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -253903,9 +253908,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "5630e1f3d5ea8bec777a096dc1e8398470b800c685828681ea174e87e1399252",
+      "content_hash": "c717888c42dcdb73265ab856502a92ed636df10a8a83edef4721d2dd4717f33b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T13:22:30.583Z"
+      "persisted_at": "2026-12-08T19:14:18.191Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -253915,9 +253920,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "96f0f53446014c78f018156aad132087e12688d8c07542e0426a082c682a2161",
+      "content_hash": "158eef59952fe21cdaa8f968338df3194da8eeec13f07839660d37b5aab5db1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:22:30.824Z"
+      "persisted_at": "2026-12-08T19:14:18.459Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -324686,13 +324691,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "a5f86643",
-      "content_hash": "6b07119da8e100291046b7eb0bc469d27776d774aebd18fc72cce11b83ede748",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "f6ed5718",
+      "content_hash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -324803,6 +324808,11 @@
           "number": 12884,
           "title": "accept a number rounded to the digits it shows (reward v8)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12969,
+          "title": "only an admin changes configuration, never the agent",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -324810,7 +324820,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:38:32.984Z",
+      "verified_at": "2026-12-08T19:14:08.328Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324835,13 +324845,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "a5f86643",
-      "content_hash": "e2b8d76246f9e3450c278278f35d80c2fd6cfbe5f55973eebfdac2f33cc15e31",
+      "source_version": "f6ed5718",
+      "content_hash": "0557a01b3fa222dd68179039326209d9059aaeff2c88a011b0c517f35ce95282",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:38:34.088Z"
+      "persisted_at": "2026-12-08T19:14:09.513Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -324915,9 +324925,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fd3443297ab7f8c0faf61e0899d166d7ef8295f8f74d8cd329dc233dc9a1779",
+      "content_hash": "970ddf8a8590143da3705701bbdd5d1a98f6c673738f4f3833aecd7d3e60281f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:25:06.556Z"
+      "persisted_at": "2026-12-08T19:14:16.556Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -332761,13 +332771,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "a5f86643",
-      "content_hash": "ab8138b0eee9fd760d527424703c4e3be15b8247fdf6f797288b31b3f8f2dfe0",
+      "source_version": "f6ed5718",
+      "content_hash": "2b16c6f720c6370a0c8c7885d199ca7824125dfd3b3cba3d5d1c47c11f8e1b9c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T04:38:33.856Z"
+      "persisted_at": "2026-12-08T19:14:09.249Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -333531,9 +333541,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bbca7769f4301b7056454fea3e73bbe458252b70d93315989ef1fa284fd505e",
+      "content_hash": "1e0efb0c947b5cd2fddc24f638393da9157b61da92be3d8563438cc58c92427b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T15:25:06.277Z"
+      "persisted_at": "2026-12-08T19:14:16.297Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -421411,7 +421421,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "source_version": "hf-unsloth-qwen4-35b-a3b-gguf",
-      "content_hash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
+      "content_hash": "6c76863b70fd5870b331e4ee159cdf8bdbf66322690fd645ad97c0ad24029a35",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
       "promoted_rules": [],
@@ -421420,7 +421430,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T03:02:54.341Z",
+      "verified_at": "2026-12-08T19:13:57.827Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -421437,9 +421447,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen4-35B-A3B-GGUF Core Invariants",
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",
       "source_version": "hf-unsloth-qwen4-35b-a3b-gguf",
-      "content_hash": "b93dedda3e03a3efa3540d6cdd49d8e91613930499f07332289d82314f931487",
+      "content_hash": "524357d1668a3018dfa9e7d8b147bd4e937f49f5e39ac8e34ea88df65ba1bc22",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:02:54.940Z"
+      "persisted_at": "2026-12-08T19:13:58.493Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv",
@@ -421449,9 +421459,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen4-35b-a3b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen4-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c9ef496c11e2f056112ab0d703a6b40dfccc5d0a6641864385d88ff84c7456e",
+      "content_hash": "f2eb4d5706f9e3f668c46c03cf20147ae350c697b132db8c60b39f9b5c71d52d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:03:41.325Z"
+      "persisted_at": "2026-12-08T19:14:15.334Z"
     },
     "rule-12159": {
       "learning_id": "rule-12159",
@@ -452620,6 +452630,70 @@
       "content_hash": "4240d3e69b82c2c25c2bec61e86d5a8ef589bb53bd4fa121d0891976116aec53",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T19:03:38.960Z"
+    },
+    "rule-12969": {
+      "learning_id": "rule-12969",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12969,
+      "title": "only an admin changes configuration, never the agent",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "f6ed5718",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:14:08.328Z"
+    },
+    "candidate_directive-only-an-admin-changes-configuration-never-the-agent": {
+      "item_id": "candidate_directive-only-an-admin-changes-configuration-never-the-agent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VI6F-only-an-admin-changes-configuration-never-the-agent.md",
+      "title": "only an admin changes configuration, never the agent",
+      "repository": "dosco/deeporg",
+      "source_version": "f6ed5718",
+      "content_hash": "f32b68dd9efd146682c4b64ad945e67cb00eb852f0cc28d71fdd24c04f80184e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T19:14:08.971Z"
+    },
+    "rule-12970": {
+      "learning_id": "rule-12970",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12970,
+      "title": "offlinehttp panic",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "ab8bc7fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:14:10.917Z"
+    },
+    "candidate_directive-offlinehttp-panic": {
+      "item_id": "candidate_directive-offlinehttp-panic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VP3A-offlinehttp-panic.md",
+      "title": "offlinehttp panic",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8e0ae24ca000edbc94e8c78cffac0c41e39b0c5537cca9cb0c268d12555c5bd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T19:14:17.930Z"
+    },
+    "candidate_directive-agent-only-an-admin-changes-configuration-never-the-agent": {
+      "item_id": "candidate_directive-agent-only-an-admin-changes-configuration-never-the-agent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VNMR-agent-only-an-admin-changes-configuration-never-the-agent.md",
+      "title": "agent): only an admin changes configuration, never the agent",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96df4a4d6ffc2ae292ddf0ac8c8d2412416bf7900908a040b503affb66b6a585",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T19:14:16.039Z"
     }
   },
   "ai-builder-brain": {

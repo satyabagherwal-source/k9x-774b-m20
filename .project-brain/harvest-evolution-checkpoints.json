@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T19:03:40.127Z",
+  "last_updated": "2026-12-08T19:14:18.683Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -88,7 +88,7 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-08T13:22:29.188Z",
+      "processed_at": "2026-12-08T19:14:16.811Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3648,7 +3648,7 @@
       "staged_for_review": 1
     },
     "dosco-deeporg-learnings.md": {
-      "processed_at": "2026-12-07T15:25:05.535Z",
+      "processed_at": "2026-12-08T19:14:15.647Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4358,8 +4358,8 @@
       "staged_for_review": 1
     },
     "hf-unsloth-qwen4-35b-a3b-gguf-learnings.md": {
-      "processed_at": "2026-12-04T03:03:40.871Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-08T19:14:14.999Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "ink-q-agy-fast-learnings.md": {
@@ -4623,7 +4623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8979,
+  "total_dossiers_evaluated": 8982,
   "total_canonical_promoted": 822,
-  "total_staged_for_review": 6754
+  "total_staged_for_review": 6756
 }

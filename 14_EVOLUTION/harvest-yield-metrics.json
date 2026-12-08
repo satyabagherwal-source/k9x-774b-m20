@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T19:03:31.857Z",
-  "total_cycles_completed": 16269,
-  "total_learnings_persisted": 16269,
-  "total_rules_promoted": 14045,
+  "last_updated": "2026-12-08T19:14:11.234Z",
+  "total_cycles_completed": 16272,
+  "total_learnings_persisted": 16272,
+  "total_rules_promoted": 14047,
   "history": [
-    {
-      "timestamp": "2026-12-08T02:33:20.420Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T02:33:29.538Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T02:45:29.965Z",
-      "repository": "Comfy-Org/MOSS-Image",
-      "learningId": "learn-huggingface-comfy-org-moss-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T02:45:32.277Z",
       "repository": "NeuralNomadsAI/CodeNomad",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T19:03:31.857Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T19:13:58.193Z",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T19:14:08.656Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T19:14:11.234Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

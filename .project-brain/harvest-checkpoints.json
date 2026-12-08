@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T19:03:31.861Z",
+  "last_updated": "2026-12-08T19:14:11.237Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "3a134c4d06fc4badb820a8ca44804d80c664dabe1b4174487a5a4cd9334f674e",
-      "verified_at": "2026-12-08T13:22:00.423Z",
+      "content_hash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
+      "verified_at": "2026-12-08T19:14:11.236Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:22:00.423Z"
+      "last_updated": "2026-12-08T19:14:11.236Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "6b07119da8e100291046b7eb0bc469d27776d774aebd18fc72cce11b83ede748",
-      "verified_at": "2026-12-08T04:38:33.274Z",
+      "content_hash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
+      "verified_at": "2026-12-08T19:14:08.659Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:38:33.274Z"
+      "last_updated": "2026-12-08T19:14:08.659Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -21306,14 +21306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-      "content_hash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
-      "verified_at": "2026-12-04T03:02:54.677Z",
+      "content_hash": "6c76863b70fd5870b331e4ee159cdf8bdbf66322690fd645ad97c0ad24029a35",
+      "verified_at": "2026-12-08T19:13:58.195Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:02:54.677Z"
+      "last_updated": "2026-12-08T19:13:58.195Z"
     },
     "INK-Q/agy-fast": {
       "repository": "INK-Q/agy-fast",
