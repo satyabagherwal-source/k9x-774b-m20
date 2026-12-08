@@ -17136,3 +17136,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `14199c90` | Multi-dimensional audit evidence | 2026-12-08T09:09:29.021Z |
 | `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-08T09:14:30.204Z |
 | `learn-dom-d-0885c5a0` | `project://hf-alibaba-nlp-gte-multilingual-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md` | 2026-12-08T09:15:05.930Z |
+| `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-08T09:50:55.873Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `c204e85c` | Multi-dimensional audit evidence | 2026-12-08T09:50:58.912Z |
+| `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `ae46864e` | Multi-dimensional audit evidence | 2026-12-08T09:51:06.693Z |

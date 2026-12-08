@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T09:14:30.213Z",
+  "last_updated": "2026-12-08T09:51:06.703Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7266,14 +7266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saltstack-salt",
-      "content_hash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
-      "verified_at": "2026-12-07T06:21:57.481Z",
+      "content_hash": "f1536700e8d5c71c65fbd59ee358cbf1e5a801ca086530945b33d8d951a2e8e0",
+      "verified_at": "2026-12-08T09:51:06.703Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T06:21:57.481Z"
+      "last_updated": "2026-12-08T09:51:06.703Z"
     },
     "etcd-io/etcd": {
       "repository": "etcd-io/etcd",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "b17d82e5174d491f983df3f57c64ca2c090d296a11512e7b257aa4ab0596e300",
-      "verified_at": "2026-12-05T12:08:36.002Z",
+      "content_hash": "4a44164239cedc4b8b8e73cfff8764edd85a8f0f4bcebb985a9a07a13178668e",
+      "verified_at": "2026-12-08T09:50:58.921Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:08:36.002Z"
+      "last_updated": "2026-12-08T09:50:58.921Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -16401,14 +16401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
-      "content_hash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
-      "verified_at": "2026-12-03T21:01:40.595Z",
+      "content_hash": "26217527f325956ea8886905a9200952ff2b24a74c84e2ffc0fbe83febbaafb9",
+      "verified_at": "2026-12-08T09:50:55.882Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:01:40.595Z"
+      "last_updated": "2026-12-08T09:50:55.882Z"
     },
     "Joooook/12306-mcp": {
       "repository": "Joooook/12306-mcp",

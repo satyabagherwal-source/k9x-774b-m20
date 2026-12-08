@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-D1X8",
-    "timestamp": "2026-12-06T01:40:41.852Z",
-    "repository": "software-mansion/react-native-screens",
-    "learningId": "learn-github-software-mansion-react-native-screens",
-    "contentHash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-PVY1",
-    "timestamp": "2026-12-06T01:50:40.633Z",
-    "repository": "lilylilith/QI_2.1_AnyAngle",
-    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-    "contentHash": "12d50e2e11c1e16b8d9d504c19cf0702fde0b18fa927022eeebed569341a792e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-PXRZ",
-    "timestamp": "2026-12-06T01:50:43.007Z",
-    "repository": "google/tcmalloc",
-    "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "a5abb97c5dfe478c5d89a87aa3d08628a612333232d6158137a051eb6b1a038a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-Q1XB",
     "timestamp": "2026-12-06T01:50:48.383Z",
     "repository": "tauri-apps/tauri",
@@ -7492,6 +7447,51 @@
     "contentHash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R797",
+    "timestamp": "2026-12-08T09:50:55.867Z",
+    "repository": "baidu/Unlimited-OCR-2",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+    "contentHash": "26217527f325956ea8886905a9200952ff2b24a74c84e2ffc0fbe83febbaafb9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R9LM",
+    "timestamp": "2026-12-08T09:50:58.906Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "4a44164239cedc4b8b8e73cfff8764edd85a8f0f4bcebb985a9a07a13178668e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-RFLR",
+    "timestamp": "2026-12-08T09:51:06.687Z",
+    "repository": "saltstack/salt",
+    "learningId": "learn-github-saltstack-salt",
+    "contentHash": "f1536700e8d5c71c65fbd59ee358cbf1e5a801ca086530945b33d8d951a2e8e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

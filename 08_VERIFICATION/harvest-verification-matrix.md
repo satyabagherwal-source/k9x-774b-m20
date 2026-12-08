@@ -17103,3 +17103,6 @@
 | `CYCLE-20261208-9WE0` | `2026-12-08T09:09:29.016Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12913` | Yes (`ed65edf0...`) |
 | `CYCLE-20261208-GCS6` | `2026-12-08T09:14:30.198Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`f9895ea9...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T09:15:05.930Z` | `hf-alibaba-nlp-gte-multilingual-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0885C5A0` [Domain D] | Yes (`663ae15c...`) |
+| `CYCLE-20261208-R797` | `2026-12-08T09:50:55.867Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`26217527...`) |
+| `CYCLE-20261208-R9LM` | `2026-12-08T09:50:58.906Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12914` | Yes (`4a441642...`) |
+| `CYCLE-20261208-RFLR` | `2026-12-08T09:51:06.687Z` | `saltstack/salt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12915` | Yes (`f1536700...`) |

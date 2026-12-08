@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T06:22:05.294Z",
+  "timestamp": "2026-12-08T09:51:13.473Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-saltstack-salt-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [saltstack-salt-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T06:22:05.294Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T09:51:13.473Z`  
 > **Learning ID**: `LEARN-EVO-saltstack-salt-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from saltstack-salt-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/saltstack-salt-learnings.md`  
 > **Source**: github ([https://github.com/saltstack/salt](https://github.com/saltstack/salt))  
-> **Source Version**: `271df719`  
+> **Source Version**: `ae46864e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T06:21:55.557Z  
+> **Timestamp**: 2026-12-08T09:51:05.133Z  
 > **Learning ID**: `learn-github-saltstack-salt`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/saltstack-salt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/saltstack/salt](https://github.com/saltstack/salt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:21:55.549Z  
+> **Harvest Timestamp**: 2026-12-08T09:51:05.127Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Software to automate the management and configuration of infrastructure and applications at scale.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 15792 stars
+- **Stars / Engagement**: 15794 stars
 
 ---
 
@@ -2335,11 +2335,14 @@ def start(cmd, output="json", interval=1, onchange=False):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #70891** (2026-11-24): **Downgrade "Skipping req for other master" from log.error to log.debug (minion.py)**
-  *Symptoms*: ### Description  `salt/minion.py` at v3008.5 lines 4581-4587 logs at ERROR level when the minion receives a request event for a master OTHER than the one that originally dispatched the job. This path is reached by DESIGN on every multi-master / failover topology and syndic setup — it is not an error state.  Permalink: https://github.com/saltstack/salt/blame/v3008.5/salt/minion.py#L4581-L4587  ```python             else:                 log.error(                     "Skipping req for other master: cmd=%s master=%s id=%s",                     data["cmd"],                     job_master,                     request_id,                 ) ```  ### Context  Operators hit this noise regularly in multi-master setups — see the user discussion at #70698 ("Multi Master error") for a representative report.  ### Impact  Any multi-master or failover deployment has these lines firing at ERROR level for benign skip decisions. Real error-level messages from the minion get buried. Operators tuning alerting on "error" severity get false positives.  ### Requested change  Change `log.error(...)` to `log.debug(...)`. No other code change needed; the branch is doing the correct thing (skipping the req for the non-originating master). It is only the severity classification that is wrong.  ### Branches affected  Reproduces on current `3008.x`, `master`, and likely 3007.x too. Confirm before porting.  ### Affects  - Multi-master minions (`master:` configured as a list) - `master_type: failover` - Any
+- **Issue #71012** (2026-12-08): **[Bug]: High CPU usage in 3008.x from localfs_key.list_all making a lot of realpath calls**
+  *Symptoms*: ### What happened?  After moving to 3008, we see salt-master performing slowly and in top, the master's MWorker processes are using 100% CPU each.  This is what py-spy top saw: ``` Collecting samples from '/opt/saltstack/salt/bin/python3.14 /usr/bin/salt-master RequestServer MWorker-default-37' (python v3.14.7) Total Samples 1000 GIL: 73.00%, Active: 100.00%, Threads: 1    %Own   %Total  OwnTime  TotalTime  Function (filename)                                                                                                                                                                                       65.00%  65.00%    6.78s     6.78s   realpath (<frozen posixpath>)   8.00%   8.00%   0.580s    0.580s   commonpath (<frozen posixpath>)   2.00%  92.00%   0.360s     9.41s   list_all (salt/cache/localfs_key.py)   5.00%   5.00%   0.350s    0.350s   real_memoize.<locals>._wrapper (salt/utils/platform.py)   1.00%  84.00%   0.340s     8.66s   clean_path (salt/utils/verify.py)   2.00%  72.00%   0.260s     7.39s   _realpath (salt/utils/verify.py)   2.00%   5.00%   0.240s    0.350s   OptsDict.__getitem__ (salt/utils/optsdict.py)   1.00%  41.00%   0.170s     4.50s   valid_id (salt/utils/verify.py)   2.00%   2.00%   0.110s    0.160s   isabs (<frozen posixpath>)   0.00%   0.00%   0.090s    0.100s   join (<frozen posixpath>)   1.00%   1.00%   0.090s    0.090s   dirname (<frozen posixpath>) ```  Every request with a target expression (`mine_get`, any `salt '*'` publish, etc.) calls:  ``` 
+  **Post-Mortem & Fix Analysis**:
+  > Hi there! Welcome to the Salt Community! Thank you for making your first contribution. We have a lengthy process for issues and PRs. Someone from the Core Team will follow up as soon as possible. In the meantime, here's some information that may help as you continue your Salt journey. Please be sure to review our [Code of Conduct](https://github.com/saltstack/salt/blob/master/CODE_OF_CONDUCT.md). Also, check out some of our community resources including:    - [Salt's Contributor Guide](https://docs.saltproject.io/en/master/topics/development/contributing.html)   - [Join our Community Discord](https://discord.com/invite/J7b7EscrAs)   - [Salt Project YouTube channel](https://www.youtube.com/channel/UCpveTIucFx9ljGelW63-BWg)   - [GitHub Discussions](https://github.com/saltstack/salt/discussions)  There are lots of ways to get involved in our community. Every month, there are around a dozen opportunities to meet with other contributors and the Salt Core team and collaborate in real time. T
+  > #71013 is related to #68178.  #70991 removes the clean_path realpath for #68178, but leaves the valid_id realpath call, which is half of the CPU usage problem. This PR addresses both. Happy to rebase onto whichever lands first - probably best to merge theirs first and rebase because theirs changes more files.
 
-- **Issue #70860** (2026-11-25): **[Bug]: Several execution modules dispatch __salt__[user_arg] and bypass whitelist_modules**
-  *Symptoms*: ### What happened?  #70795 added `whitelist_modules: [module.func]` granular syntax, `__wire_salt__` (the wire-filtered outer loader packed on every execution module), and a `test.cross_test_safe` sibling that routes through it.  The parent `test.cross_test` was left dispatching via `__salt__` (the unfiltered inner loader) per the "cross_test is reflective by design" discussion.  Follow-up: several other execution module functions follow the same `__salt__[user_supplied_name](*args)` shape and have the same bypass property.  Operators who whitelist any of them grant full reflective access through the inner loader.  Tier 1 -- kwarg -> any `module.func` (direct bypass):  - `mine.send` -- salt/modules/mine.py:253 -- `mine_function` kwarg; wire-callable - `mine.update` -- salt/modules/mine.py:186 -- pillar-driven `function_name` - `test.cross_test` -- salt/modules/test.py:256 -- `func` kwarg; a `cross_test_safe` sibling was added in #70795 but should be folded back in - `test.try_` -- salt/modules/test.py:626 -- `module` kwarg - `snapper.run` -- salt/modules/snapper.py:627 -- `function` kwarg; wraps in btrfs pre/post snapshots  ### Expected  For each Tier 1 function, dispatch via `__wire_salt__` (packed by `salt.loader.minion_mods` since #70795) instead of `__salt__` so `whitelist_modules` applies to the target function as well as to the dispatcher itself.  Update each function's docstring to state that whitelisting is honoured.  Drop the `test.cross_test_safe` wrapper and fold t
+- **Issue #70996** (2026-12-08): **[Bug]: Spurious calls to "get_diff" in file.managed when show_changes: False**
+  *Symptoms*: ### What happened?  In a dry run (`test=True`), the file.managed state does a full diff of files where the source file and destination file checksums differ, even when `show_changes: False`. For large files this consumes excessive amounts of CPU and memory. A real run (`test=False`) with `show_changes: False` does not generate the diff.  `file.check_file_meta` calls `get_diff` whenever the checksums differ. `file.managed` then discards the result and reports `<show_changes=False>`.  A dry run of a state managing an 826 MB LDIF file ran for over 7 hours and reached 9.6 GB of memory.  To reproduce, with two large text files that differ:  ``` salt-call --local state.single file.managed name=/tmp/target source=/tmp/big_new show_changes=False test=True ```  With two 8.9 MB files of 150000 lines where every line differs, the dry run takes 1.9 s and 196 MB peak RSS. With the diff skipped it takes 0.8 s and 83 MB.  Expected: a diff is not generated if nothing is going to consume it (`show_changes: False`). I have a patch for this and will open a PR against 3006.x.  ### Type of salt install  Official rpm  ### Major version  3006.x  ### What supported OS are you seeing the problem on? Can select multiple. (If bug appears on an unsupported OS, please open a GitHub Discussion instead)  rockylinux-9  ### salt --versions-report output  ```shell Salt Version:           Salt: 3006.27  Python Version:         Python: 3.11.15 (main, Jun 29 2026, 22:21:49) [GCC 11.2.0]  Dependency Versions:    
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2356,441 +2359,800 @@ def start(cmd, output="json", interval=1, onchange=False):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `271df719` (2026-12-06)
-**Commit Message**: salt.sqlalchemy base implementation (+ returner & cache) (#68068)
+### Incident Patch 1: `ff85d7e1` (2026-12-07)
+**Commit Message**: CVE-2026-123944: Fix master-topology publish-injection via lazy inbound session (#70845)
 
-* Add shared SQLAlchemy engines and queryable storage models
+* tests: regression coverage for topology publish-injection invariant
 
-Provide shared engines, sessions, schema runners, and models for cache,
-job loads, returns, and events across PostgreSQL, MySQL, MariaDB, and SQLite.
-Support explicit named-engine selection without an unused default engine,
-and explain the default connection required by built-in consumers.
+Pins the "unauthenticated frame cannot reach _publish_to_local_minions"
+invariant at three stack layers:
 
-Allow separate read connections to inherit PostgreSQL SSL settings with
-explicit overrides. Reject libpq-specific options for other dialects.
+* unit (tests/pytests/unit/topology/test_link_manager.py, 3 tests):
+  _handle_inbound / _verify_session / _maybe_lazy_register_inbound
+  direct-call coverage with a minimal opts dict.
+* functional (tests/pytests/functional/topology/test_link_manager.py,
+  3 tests): full module started with a real router, _handle_inbound
+  driven against the dispatch table.
+* integration (tests/pytests/scenarios/topology/test_publish_injection.py,
+  new file, 2 tests): real ReqServerChannel.handle_message built with
+  the exact opts transform _open_inbound_listener applies to the
+  topology port -- covers both the version-gate override and the
+  session-verify leg of the chain simultaneously.
 
-Preserve ordinary JSON paths for database queries while reversibly encoding
-Salt values that JSON cannot represent. Normalize timestamps to UTC and
-retain microsecond precision on MySQL and MariaDB. Store function metadata
-as text with MySQL index prefixes so long compound jobs can be saved.
+Tests currently fail on master; they document the invariant any valid
+fix must restore.  The code-under-test change lands in a sibling PR so
+the regression surface is in place before the fix moves.
 
-Give job loads a partition-compatible identity tied to the JID timestamp.
-Support native partitions with pg_partman 4.7.x and 5.x and register schema
-callbacks per table so configuring another engine does not duplicate them.
-Explicitly type interval arguments to avoid psycopg 3 parameter ambiguity.
+* tests: pin session-verify invariant for ret/evt
 
-* refactor functional database fixture
-
-t
-
-**File**: `changelog/68068.added.md` (added, +4/-0)
+**File**: `changelog/CVE-2026-123944.security.md` (added, +10/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+new: sqlalchemy base implementation for shared database access
-+new: sqlalchemy returner implementation
-+new: sqlalchemy cache implementation
-+new: sqlalchemy schema migrations through Alembic and the sqlalchemy runner
+@@ -0,0 +1,10 @@
++Fix CVE-2026-123944: a publish-injection vulnerability in the master-topology
++inbound dispatch where an unauthenticated version=0 cleartext frame naming any
++accepted peer's ``cluster_id`` could inject a self-matching session into
++``_INBOUND`` and dispatch forged ``topology/pub`` (plus ``topology/ret``,
++``topology/evt``, ``topology/sum``) frames.  Non-handshake frames now require
++an ``_INBOUND[origin]`` record established by a real ``_master_auth`` handshake
++with a non-None session AES; the lazy-register bootstrap that produced the
++bypass is removed.  Peers that lose session state (server restart) now receive
++a ``session_expired`` sentinel and re-handshake inline so the first send after
++a peer restart still completes end-to-end.
 ```
 
-**File**: `doc/ref/cache/all/index.rst` (modified, +1/-0)
+**File**: `salt/topology/link.py` (modified, +74/-0)
 ```diff
-@@ -21,3 +21,4 @@ For understanding and usage of the cache modules see the :ref:`cache` topic.
-     mmap_key
-     mysql_cache
-     redis_cache
-+    sqlalchemy
+@@ -499,6 +499,15 @@ async def _send_with_fault_handling(self, payload, tag):
+         bounded-timeout boundaries, so re-raising preserves their
+         error path.
+ 
++        On a ``{"session_expired": True}`` reply (the receiver's
++        :func:`salt.topology.link_manager._handle_inbound` signalled
++        that it has no inbound record for this sender's session), the
++        link's session state is cleared and the link is marked
++        DISCONNECTED so :func:`salt.topology.link_manager._reconnect_loop`
++        picks it up and re-handshakes within one sweep interval.  This
++        is the recovery path for the ZMQ-silent-reconnect case where
++        the peer restarted but our outbound socket survived.
++
+         On success, records ``_last_send_success_at`` for ops
+         visibility.
+         """
+@@ -514,6 +523,71 @@ async def _send_with_fault_handling(self, payload, tag):
+         except Exception as exc:  # pylint: disable=broad-except
+             self._handle_send_fault(tag, exc)
+             raise
++        if isinstance(result, dict) and result.get("session_expired"):
++            log.info(
++                "topology link to %s: peer dropped our session; "
++                "re-handshaking inline and re-sending (tag=%r, stale gen=%r)",
++                self._peer_cluster_id,
++                tag,
++                self._session_generation,
++            )
++            # Clear outbound session state and re-handshake inline so the
++            # caller's single send completes end-to-end after a peer
++            # restart.  Without the inline retry the first send after a
++            # peer process replacement is silently lost: the reconnect
++            # sweeper fires every ``_RECONNECT_INTERVAL`` seconds but the
++            # publish call already returned.
++            self._session_aes = None
++            try:
++                await self.connect()
++            except Exception as exc:  # pylint: disable=broad-except
++                self._handle_send_fault(tag, exc)
++                raise LinkUnavailable(
++                    f"peer {self._peer_cluster_id!r} session expired and "
++                    f"re-handshake failed: {exc}"
++                ) from exc
++            if self._session_aes is None:
++                # Handshake did not establish a session (e.g. peer still
++                # replies ``retry`` -- key not yet accepted on peer).
++                self._handle_send_fault(
++                    tag,
++                    LinkUnavailable(
++                        f"re-handshake to {self._peer_cluster_id!r} "
++                        "completed without establishing a session"
++                    ),
++                )
++                raise LinkUnavailable(
++                    f"peer {self._peer_cluster_id!r} session expired; "
++                    "re-handshake did not restore the session"
++                )
++            # Rebuild ``session_generation`` on the payload with the
++            # freshly-handshaked value and retry the send once.  The
++            # payload envelope shape is stable across generations; only
++            # ``session_generation`` and the implicit AES key change.
++            if isinstance(payload, dict):
++                payload["session_generation"] = self._session_generation
++            try:
++                result = await self._req_channel.send(payload, tries=1)
++            except SaltReqTimeoutError as exc:
++                self._handle_send_fault(tag, exc)
++                raise
++            except Exception as exc:  # pylint: disable=broad-except
++                self._handle_send_fault(tag, exc)
++                raise
++            if isinstance(result, dict) and result.get("session_expired"):
++                # Peer rejected the fresh session too -- give up on this
++                # send; the sweeper will keep trying to recover the link.
++                self._handle_send_fault(
++                    tag,
++                    LinkUnavailable(
++                        f"peer {self._peer_cluster_id!r} rejected the "
++                        "re-handshaked session"
++                    ),
++                )
++                raise LinkUnavailable(
++                    f"peer {self._peer_cluster_id!r} rejected re-handshaked "
++                    "session; link marked for sweeper recovery"
++                )
+         self._last_send_success_at = time.time()
+         # Snapshot each success is a lot of disk churn; the summary
+         # emit loop fires every ``topology_summary_interval`` and
 ```
 
-**File**: `doc/ref/cache/all/salt.cache.sqlalchemy.rst` (added, +39/-0)
+**File**: `salt/topology/link_manager.py` (modified, +39/-22)
 ```diff
-@@ -0,0 +1,39 @@
-+salt.cache.sqlalchemy
-+======================
+@@ -2696,12 +2696,12 @@ def _verify_session(payload):
+ 
+     An ``_master_auth`` tag is permitted without a session (it is
+     the handshake itself).  Every other tag must carry an
+-    ``origin_cluster_id`` whose server-side inbound record's
+-    ``session_generation`` matches the payload's.
++    ``origin_cluster_id`` whose server-side inbound record was
++    established by a real ``_master_auth`` handshake (``session_aes``
++    non-None) AND whose ``session_generation`` matches the payload's.
+ 
+     Match against :data:`_INBOUND[origin]` (the server-side record
+-    established at ``_master_auth`` handshake time and kept current
+-    by :func:`_maybe_lazy_register_inbound`), NEVER
++    established at ``_master_auth`` handshake time), NEVER
+     :data:`_LINKS[origin]`.  The two counters are independent:
+ 
+     * ``_INBOUND[origin].session_generation`` -- *origin's* own
+@@ -2722,6 +2722,12 @@ def _verify_session(payload):
+     ``{"failed": True}`` for every minion more than one hop out --
+     LocalClient's "no return within timeout" marker, because the
+     transit's forwarded publishes never ran.
 +
-+.. automodule:: salt.cache.sqlalchemy
-+    :members:
-+
-+``cache: sqlalchemy`` uses the default connection configured with
-+``sqlalchemy.dsn`` or ``sqlalchemy.drivername`` and its connection attributes.
-+Named connections do not automatically become the default. Python callers may
-+select one explicitly with ``salt.cache.Cache(opts, engine_name="jobs")``.
-+
-+Writes use atomic upserts on PostgreSQL, SQLite, MySQL and MariaDB. Overwrites
-+replace the value and expiry and refresh the cache timestamp; writing without
-+an expiry clears a previous expiry. Other dialects use a checked update/insert
-+fallback with at most three attempts for concurrent key creation. Failed writes
-+raise rather than report success after updating no rows.
-+
-+Read replicas
-+-------------
-+
-+When ``sqlalchemy.ro_*`` configures a replica, only banks rooted at ``grains``,
-+``pillar`` or ``mine`` use it. All other banks, including keys, tokens, cluster
-+consensus state and unknown banks, read from the primary. This avoids replica
-+lag hiding committed authentication or consensus updates. Root-bank listings
-+also use the primary.
-+
-+``list_all(bank)`` returns decoded data for live entries in the exact bank,
-+isolated by cluster. Both values of ``include_data`` return the full data.
-+Standalone masters use the reserved cluster identity ``__standalone__``;
-+the valid cluster name ``null`` remains separate.
-+
-+JSON storage
-+------------
-+
-+Ordinary string-key dictionaries, lists and scalar values retain their JSON
-+structure, so fields such as grains remain queryable through SQL JSON operators.
-+Values JSON cannot represent directly, including bytes, sets, dates, non-string
-+dictionary keys and strings containing NUL, use reversible tagged objects.
-+Dictionaries containing the reserved ``__salt_sqlalchemy__`` key are escaped.
++    The ``session_aes is not None`` requirement is a defense-in-depth
++    guard: a record without a handshake-established AES must never
++    verify, so any future reintroduction of a lazy-register-style
++    bootstrap path cannot establish a verify-passing session from an
++    attacker-supplied frame alone.
+     """
+     if not isinstance(payload, dict):
+         return False
+@@ -2739,6 +2745,9 @@ def _verify_session(payload):
+     inbound = _INBOUND.get(origin)
+     if inbound is None:
+         return False
++    if getattr(inbound, "session_aes", None) is None:
++        # Record was not established by a real handshake -- reject.
++        return False
+     expected = getattr(inbound, "session_generation", None)
+     if expected is None:
+         return False
+@@ -2797,32 +2806,40 @@ async def _handle_inbound(payload):
+     if handler is None:
+         log.debug("topology inbound: unknown tag %r dropped", tag)
+         return None
+-    # Lazy inbound registration: when a frame arrives from a peer whose
+-    # key is accepted on disk but ``_INBOUND[origin]`` is empty in this
+-    # process, auto-register.  Covers the common zmq REQ-REP survival
+-    # pattern where the client's socket silently reconnects after the
+-    # server restarts -- the client never learns the session is dead
+-    # (zmq delivers the queued send to the fresh server), so the server
+-    # must bootstrap state from the authenticated key on disk rather
+-    # than wait for a re-handshake that will not come.
++    # Lazy inbound registration was previously performed here with the
++    # rationale that a peer whose ``masters/<origin>.pub`` sits on disk
++    # should be able to bootstrap an ``_INBOUND`` record without an
++    # explicit ``_master_auth`` round trip -- "the on-disk key is the
++    # authentication boundary."  That reasoning is wrong: the on-disk
++    # key is an identity anchor (whose public half we have), not proof
++    # that THIS sender holds the matching private half for THIS frame.
++    # An attacker with network reach to ``topology_link_port`` and
++    # knowledge of any one accepted peer's ``cluster_id`` string could
++    # therefore inject a self-signed session into ``_INBOUND`` by
++    # choosing their own ``session_generation`` and letting the lazy
++    # path write it.  The injected record then satisfied
++    # :func:`_verify_session`, which compared against the record the
++    # attacker just created.
+     #
+-    # The accepted-key check is the authentication boundary.  The
+-    # frame's self-reported ``origin_cluster_id`` is only trusted
+-    # because the peer could not have reached us on
+-    # ``topology_link_port`` without previously completing a
+-    # ``_master_auth`` whose cluster_id key is now in
+-    # ``masters/<cluster_id>.pub`` -- a stranger with no accepted key
+-    # cannot forge an entry here.
+-    if tag not in ("_master_auth", "topology/_master_auth"):
+-        _maybe_lazy_register_inbound(inner)
++    # The gate is now: every non-handshake frame requires a prior
++    # ``_master_auth``-established ``_INBOUND[origin]`` record.  If a
++    # peer loses the server-side session (server restart, process
++    # replacement) its frames are dropped here with WARNING, and the
++    # drop reply carries a ``session_expired`` sentinel that the
++    # sender's :meth:`PeerMasterLink._send_with_fault_handling` picks
++    # up to mark its outbound link DISCONNECTED; the
++    # :func:`_reconnect_loop` sweeper then re-handshakes within one
++    # interval.  Without the sentinel the sender's ZMQ socket survives
++    # the server restart silently (REQ-REP reconnect semantics) and
++    # the sender has no signal that its session is dead.
+     if not _verify_session(inner):
+         log.warning(
+             "topology inbound: dropping %r with bad/missing session (origin=%r, gen=%r)",
+             tag,
+             inner
 ```
 
-**File**: `doc/ref/returners/all/index.rst` (modified, +1/-0)
+**File**: `tests/pytests/functional/topology/test_link_manager.py` (modified, +321/-2)
 ```diff
-@@ -20,4 +20,5 @@ returner modules
-     postgres_local_cache
-     rawfile_json
-     salt_cache
-+    sqlalchemy
-     syslog_return
+@@ -468,14 +468,21 @@ def ingest_summary(self, summary, inbound_link):
+ 
+ 
+ def _install_fake_inbound_link(cluster_id, session_generation=1):
+-    """Pre-populate _INBOUND with a stub link so session verification passes."""
++    """Pre-populate _INBOUND with a stub link so session verification passes.
++
++    Sets ``session_aes`` to a non-None sentinel; :func:`_verify_session`
++    rejects records whose ``session_aes`` is None as a defense-in-depth
++    guard against a lazy-register bypass, so the stub must present a
++    handshake-established shape to stand in for an authenticated peer.
++    """
+ 
+     class _Stub:
+         pass
+ 
+     stub = _Stub()
+     stub.peer_cluster_id = cluster_id
+     stub.session_generation = session_generation
++    stub.session_aes = b"stub-aes-32-bytes-session-sentinel"
+     stub.health = LinkHealth.CONNECTED
+     link_manager._INBOUND[cluster_id] = stub  # pylint: disable=protected-access
+     return stub
+@@ -575,7 +582,10 @@ def test_handle_inbound_bad_session_dropped(opts, clean_state, caplog, monkeypat
+             result = loop.run_until_complete(
+                 link_manager._handle_inbound(payload)
+             )  # pylint: disable=protected-access
+-        assert result is None
++        # Verify-fail returns the ``session_expired`` sentinel so the
++        # sender's :meth:`PeerMasterLink._send_with_fault_handling`
++        # picks up the signal to re-handshake.
++        assert result == {"session_expired": True}
+         assert (
+             not fake.forward_publish_calls
+         ), "stale-session payload should NOT dispatch"
+@@ -846,3 +856,312 @@ def test_two_master_handshake_e2e(two_cluster_fixture, clean_state):
+     finally:
+         loop.run_until_complete(link_manager.stop())
+         loop.close()
++
++
++# ---------------------------------------------------------------------------
++# Unauthenticated-frame rejection (publish-injection regression)
++# ---------------------------------------------------------------------------
++#
++# These exercise the same invariant as the three sibling unit tests in
++# ``tests/pytests/unit/topology/test_link_manager.py``
++# (``test_handle_inbound_rejects_forged_pub_*``) but drive it through
++# the started module with a real :mod:`salt.topology.router`.  The
++# unit tests pin behaviour at the ``_handle_inbound`` / ``_verify_session``
++# / ``_maybe_lazy_register_inbound`` boundary; these pin the same end
++# invariant with the full module in play (router wired, dispatch table
++# live), so a fix that moves the check into the router layer or the
++# dispatcher chain also satisfies the guard.
++#
++# Invariant: a non-handshake frame whose ``origin_cluster_id`` has no
++# in-process ``_INBOUND`` record must not reach the router's publish
++# or local-minion path, even when a ``masters/<origin>.pub`` key sits
++# on disk.  The on-disk key is an identity anchor for a future
++# handshake, not proof that the current sender holds the matching
++# private key.
++
++
++def test_handle_inbound_forged_pub_without_prior_handshake_does_not_forward(
++    opts, clean_state, caplog, monkeypatch, tmp_path
++):
++    """
++    End-to-end regression for the unauthenticated publish-injection
++    chain.  With the router wired and ``masters/east.pub`` on disk but
++    no prior ``_INBOUND["east"]``, a forged ``topology/pub`` must not
++    reach :meth:`TopologyRouter.forward_publish`.  Observed via the
++    :class:`_FakeRouter` installed at ``router_mod._ROUTER``; the
++    router boundary is the next hop on the chain to
++    :func:`_publish_to_local_minions`, so blocking there is sufficient
++    to prove the publish-injection payoff is unreachable.
++    """
++    loop = asyncio.new_event_loop()
++    try:
++        loop.run_until_complete(link_manager.start(opts, loop))
++        fake = _FakeRouter()
++        monkeypatch.setattr(router_mod, "_ROUTER", fake)
++
++        # Attacker precondition: the peer's public key is on disk (any
++        # previously-accepted peer or a stolen/leaked key file suffices
++        # to seed this), but no in-process session was established by
++        # a real handshake.
++        accepted = tmp_path / "pki" / "masters" / "east.pub"
++        accepted.parent.mkdir(parents=True, exist_ok=True)
++        accepted.write_bytes(
++            b"-----BEGIN PUBLIC KEY-----\nstub\n-----END PUBLIC KEY-----\n"
++        )
++        assert (
++            "east" not in link_manager._INBOUND  # pylint: disable=protected-access
++        ), "test precondition: no in-process inbound session for east"
++
++        forged = {
++            "tag": "topology/pub",
++            "origin_cluster_id": "east",
++            "session_generation": 424242,  # attacker-chosen
++            "load": {
++                "jid": "20260101000000000000",
++                "tgt": "C@self and *",
++                "tgt_type": "compound",
++                "fun": "cmd.run",
++                "arg": ["id"],
++            },
++        }
++        with caplog.at_level(logging.WARNING, logger="salt.topology.l
 ```
 
-**File**: `doc/ref/returners/all/salt.returners.sqlalchemy.rst` (added, +36/-0)
+**File**: `tests/pytests/functional/topology/test_pub_ack.py` (modified, +8/-1)
 ```diff
-@@ -0,0 +1,36 @@
-+salt.returners.sqlalchemy
-+==========================
+@@ -76,14 +76,21 @@ def clean_state(monkeypatch):
+ 
+ 
+ def _install_fake_inbound_link(cluster_id, session_generation=1):
+-    """Pre-populate _INBOUND so :func:`_verify_session` passes."""
++    """Pre-populate _INBOUND so :func:`_verify_session` passes.
 +
-+.. automodule:: salt.returners.sqlalchemy
-+    :members:
-+
-+The returner uses the default connection configured with ``sqlalchemy.dsn`` or
-+``sqlalchemy.drivername`` and its connection attributes. Configuring only named
-+connections does not provide a default for ``master_job_cache: sqlalchemy``.
-+
-+Job identity and retention
-+--------------------------
-+
-+Each JID has one load per cluster. Repeated saves preserve the first load and
-+published minion list. ``save_minions`` adds forwarded and syndic minions to
-+``jid_minions`` with duplicate identities ignored. ``get_load`` merges those
-+IDs with the published list, without duplicates. Additions may arrive before
-+the load. Job loads and returns are read from the primary even when a replica
-+is configured.
-+
-+``jids.created_at`` and ``jid_minions.created_at`` use the UTC timestamp encoded
-+in the JID, including when ``unique_jid`` appends a process ID. Jobs already older than
-+``keep_jobs_seconds`` are not saved; setting it to zero disables this cutoff.
-+Returns and events retain their own timestamps.
-+
-+Database JID generation uses microsecond UTC timestamps and advisory locks to
-+reduce simultaneous collisions. It does not reserve JIDs after releasing a lock.
-+
-+PostgreSQL partitioning supports pg_partman 4.7.x and 5.x using native range
-+partitions. Legacy interval names such as ``weekly`` are accepted; weekly
-+partitions start on Monday at midnight UTC. Install the extension in the configured
-+``sqlalchemy.partman.schema`` before creating tables. Configure pg_partman
-+maintenance separately and run its maintenance sessions in UTC.
-+The ``jid_minions`` table uses the same partition interval and retention.
-+Its primary key includes ``created_at``, as required for uniqueness across
-+range partitions. No foreign key couples its partition lifecycle to ``jids``.
++    Sets ``session_aes`` to a non-None sentinel; :func:`_verify_session`
++    rejects records whose ``session_aes`` is None as a defense-in-depth
++    guard against a lazy-register bypass, so the stub must present a
++    handshake-established shape to stand in for an authenticated peer.
++    """
+ 
+     class _Stub:
+         pass
+ 
+     stub = _Stub()
+     stub.peer_cluster_id = cluster_id
+     stub.session_generation = session_generation
++    stub.session_aes = b"stub-aes-32-bytes-session-sentinel"
+     stub.health = LinkHealth.CONNECTED
+     link_manager._INBOUND[cluster_id] = stub  # pylint: disable=protected-access
+     return stub
 ```
 
-**File**: `doc/ref/runners/all/index.rst` (modified, +1/-0)
+**File**: `tests/pytests/scenarios/topology/test_publish_injection.py` (added, +618/-0)
 ```diff
-@@ -36,6 +36,7 @@ runner modules
-     salt
-     saltutil
-     sdb
-+    sqlalchemy
-     ssh
-     state
-     survey
+@@ -0,0 +1,618 @@
++"""
++End-to-end integration regression for the master-topology
++publish-injection chain.
++
++The attack
++----------
++
++An adversary with network reach to ``topology_link_port`` plus knowledge
++of any one accepted peer's ``cluster_id`` (an identity string present
++on every peer handshake and routinely logged) can inject an arbitrary
++``topology/pub`` frame that this master will dispatch to its own local
++minions.
++
++The wire chain is:
++
++1. msgpack envelope ``{"enc": "clear", "load": <inner>, "version": 0}``
++   reaches :meth:`salt.channel.server.ReqServerChannel.handle_message`;
++2. the version gate in ``handle_message`` is bypassed because the
++   topology listener overrides ``minimum_auth_version`` to ``0``
++   (:mod:`salt.topology.link_manager` ``_open_inbound_listener``);
++3. :func:`salt.topology.link_manager._handle_inbound` runs
++   :func:`_maybe_lazy_register_inbound`, which writes
++   ``_INBOUND[origin]`` from the frame's self-reported
++   ``session_generation`` with ``session_aes=None``;
++4. :func:`_verify_session` then compares the frame's gen against the
++   record it just created and returns True;
++5. :func:`_dispatch_pub` consults the router and, on a local match,
++   calls :func:`_publish_to_local_minions` -- running the attacker's
++   function on this master's minions.
++
++What this test covers that the sibling unit/functional tests do not
++--------------------------------------------------------------------
++
++The sibling tests in
++``tests/pytests/unit/topology/test_link_manager.py`` and
++``tests/pytests/functional/topology/test_link_manager.py`` pin the
++invariant at :func:`_handle_inbound` and at its helpers (``_verify_session``
+++ ``_maybe_lazy_register_inbound``) directly, which is sufficient to
++guard the session-forgery leg of the chain.  This scenario goes one
++layer up and exercises the real wire envelope, so a fix that moves
++the check into :meth:`ReqServerChannel.handle_message` (e.g. a
++tag-scoped ``minimum_auth_version`` carve-out or a tag-scoped
++authentication envelope) also satisfies this guard --- and a fix at
++``_handle_inbound`` alone that regresses the ``minimum_auth_version=0``
++override still gets caught here.
++"""
++
++import asyncio
++import logging
++import pathlib
++
++import pytest
++
++import salt.channel.server
++import salt.config
++import salt.crypt
++import salt.master
++import salt.payload
++import salt.topology.link_manager as link_manager
++import salt.topology.router as router_mod
++import salt.utils.stringutils
++
++pytestmark = [
++    pytest.mark.slow_test,
++    pytest.mark.windows_whitelisted,
++    # Builds a real ReqServerChannel + MasterKeys + Crypticle under the
++    # test body; FIPS CI shards need headroom over the 90s project
++    # default (RSA 4096 generation + cluster-peer ready gate).
++    pytest.mark.timeout(300),
++]
++
++
++log = logging.getLogger(__name__)
++
++
++def _make_master_opts(tmp_path, topology_link_port):
++    """
++    Minimal but real master opts sufficient to construct a
++    :class:`salt.channel.server.ReqServerChannel` that answers
++    ``handle_message`` without a bound ZMQ socket.
++
++    ``ReqServerChannel.__init__`` reads ``sock_dir``, ``cachedir``,
++    ``pki_dir``, ``keys.cache_driver`` and instantiates
++    :class:`salt.crypt.MasterKeys` (which writes ``master.pem`` /
++    ``master.pub`` on first construction).  Mirrors the opts transform
++    :func:`salt.topology.link_manager._open_inbound_listener` applies
++    to produce the listener channel the attacker's frame actually hits
++    in production.
++    """
++    opts = salt.config.DEFAULT_MASTER_OPTS.copy()
++
++    pki = tmp_path / "pki"
++    (pki / "master").mkdir(parents=True, exist_ok=True)
++    for sub in ("masters", "masters_pre", "masters_rejected", "masters_denied"):
++        (pki / sub).mkdir(parents=True, exist_ok=True)
++    (pki / "minions").mkdir(exist_ok=True)
++    cachedir = tmp_path / "cache"
++    cachedir.mkdir(exist_ok=True)
++    sockdir = tmp_path / "sock"
++    sockdir.mkdir(exist_ok=True)
++
++    opts.update(
++        {
++            "interface": "127.0.0.1",
++            "pki_dir": str(pki),
++            "cluster_pki_dir": str(pki),
++            "cachedir": str(cachedir),
++            "sock_dir": str(sockdir),
++            "id": "topology-victim",
++            "__role": "master",
++            "transport": "zeromq",
++            "ret_port": 44506,
++            "master_uri": "tcp://127.0.0.1:44506",
++            "topology_enabled": True,
++            "topology_link_port": topology_link_port,
++            "topology_peers": [],
++            "topology_registry_cache_size": 512,
++            "topology_registry_cache_key_size": 64,
++            "topology_breadcrumb_cache_size": 1024,
++            "topology_breadcrumb_cache_key_size": 64,
++            "topology_breadcrumb_grace": 2,
++            "topology_breadcrumb_max_age": 60,
++            "topology_detach_quiesce": 0,
++            "cluster_id": "self",
++            # Opts that _open_inbound_listener applies when bu
 ```
 
-**File**: `doc/ref/runners/all/salt.runners.sqlalchemy.rst` (added, +65/-0)
+**File**: `tests/pytests/unit/topology/test_link_manager.py` (modified, +313/-1)
 ```diff
-@@ -0,0 +1,65 @@
-+salt.runners.sqlalchemy
-+=======================
+@@ -10,6 +10,7 @@
+ 
+ import asyncio
+ import os
++import pathlib
+ import socket
+ 
+ import pytest
+@@ -242,12 +243,19 @@ def _wrapped_needs(opts_in):
+ 
+ 
+ class _StubLink:
+-    """Minimal link stand-in for dedup tests."""
++    """Minimal link stand-in for dedup tests.
 +
-+.. automodule:: salt.runners.sqlalchemy
-+    :members:
++    Defaults to a non-None ``session_aes`` so records installed in
++    ``_INBOUND`` by the stub represent a handshake-established peer;
++    :func:`_verify_session` rejects records whose ``session_aes`` is
++    None as a defense-in-depth guard against a lazy-register bypass.
++    """
+ 
+     def __init__(self, cluster_id, health=LinkHealth.CONNECTED):
+         self.peer_cluster_id = cluster_id
+         self.health = health
+         self.session_generation = 1
++        self.session_aes = b"stub-aes-32-bytes-session-sentinel"
+         self.endpoints = (PeerRef(host="127.0.0.1", port=1234, finger=None),)
+ 
+     async def disconnect(self):
+@@ -1145,6 +1153,310 @@ def test_verify_session_master_auth_bypass_preserved(clean_state):
+         ), f"{tag} must bypass session check"
+ 
+ 
++# ---------------------------------------------------------------------------
++# Unauthenticated-frame rejection (publish-injection regression)
++# ---------------------------------------------------------------------------
++#
++# A peer that has not completed an ``_master_auth`` handshake in THIS
++# process lifetime must not be able to inject a ``topology/pub`` (or
++# any other non-handshake frame) just because a public key file exists
++# on disk at ``masters/<origin>.pub``.  The on-disk key is the identity
++# anchor for a future handshake; it is not by itself proof that the
++# peer holds the matching private key.
++#
++# The vulnerable arrangement is:
++#   - ``_maybe_lazy_register_inbound`` writes ``_INBOUND[origin]`` from
++#     the frame's self-reported ``session_generation``, with
++#     ``session_aes=None``, whenever ``masters/<origin>.pub`` exists;
++#   - ``_verify_session`` then compares the frame's gen against that
++#     record it just created and returns True.
++# The end invariant that any valid fix must preserve: a frame arriving
++# with no prior in-process ``_INBOUND[origin]`` must not dispatch, even
++# when the on-disk key exists.  The tests below pin that invariant at
++# both the ``_handle_inbound`` boundary and at the two helper
++# boundaries that make up its session check.
 +
-+Schema migrations
-+-----------------
 +
-+The schema is versioned with Alembic, which must be installed on the master
-+running these commands. Create or upgrade the schema explicitly; masters never
-+migrate it at startup::
++def test_handle_inbound_rejects_forged_pub_with_no_prior_inbound(
++    opts, clean_state, caplog, monkeypatch, tmp_path
++):
++    """A ``topology/pub`` arriving with no prior ``_INBOUND[origin]``
++    must be dropped, even when ``masters/<origin>.pub`` is on disk.
 +
-+    salt-run sqlalchemy.upgrade
-+    salt-run sqlalchemy.current
-+    salt-run sqlalchemy.history
++    Reproduces the publish-injection chain: version-gate-bypassed
++    frame -> lazy-register creates ``_INBOUND[east]`` with
++    ``session_aes=None`` -> self-matching gen passes verify -> dispatch
++    fires.  Post-fix the dispatch must not fire; the drop path is the
++    ``bad/missing session`` WARNING already used by stale-gen rejects.
++    """
++    import logging as _logging
 +
-+``sqlalchemy.create_all`` is equivalent to ``sqlalchemy.upgrade`` and
-+``sqlalchemy.drop_all`` to ``sqlalchemy.downgrade base``.
++    # Pre-stage the attacker's precondition: ``masters/east.pub`` present
++    # on disk but no in-process ``_INBOUND`` for east.
++    monkeypatch.setattr(link_manager, "_OPTS", opts)
++    accepted = pathlib.Path(opts["pki_dir"]) / "masters" / "east.pub"
++    accepted.parent.mkdir(parents=True, exist_ok=True)
++    accepted.write_bytes(
++        b"-----BEGIN PUBLIC KEY-----\nstub\n-----END PUBLIC KEY-----\n"
++    )
++    assert "east" not in link_manager._INBOUND  # pylint: disable=protected-access
 +
-+Online upgrades hold a database lock (an advisory lock on PostgreSQL, a named
-+lock on MySQL and MariaDB), so masters running an upgrade at the same time
-+apply each revision once. SQLite relies on its own file locking.
++    # Spy the dispatcher that would receive a validated frame.  The
++    # router level is a more robust observation point than
++    # ``_publish_to_local_minions`` because any valid fix must stop
++    # the chain BEFORE the handler runs, regardless of whether it
++    # would have progressed to local-publish.
++    dispatched = []
 +
-+To review SQL before applying it, generate it without connecting::
++    async def _spy_dispatch(payload):
++        dispatched.append(payload)
++        return None
 +
-+    salt-run sqlalchemy.upgrade sql=True
-+    salt-run sqlalchemy.downgrade 0001:base sql=True
++    monkeypatch.setitem(
++        link_manager._DISPATCH_TABLE,  # pylint: disable=protected-access
++        "topology/pub",
++        _spy_dispatch,
++    )
 +
-+Offline SQL is not available when ``sqlalchemy.partman.enabled`` is set,
-+because pg_partman setup queries the installed extension.
-+
-+The schema records structural settings when it is created. Upgrades refuse to
-+run if ``sqlalchemy.partman.enabled`` has since changed on PostgreSQL, because
-+converting tables to or from partitions requires a manual data migration.
-+
-+``sqlalchemy.stamp`` records a revision as applied without running it, for
-+databases whose schema was created or repaired by hand.
-+
-+Named connections can be managed without configuring a default connection::
-+
-+    salt-run sqlalchemy.create_all target_engine=jobs
-+
-+This selects the connection configured under ``sqlalchemy.jobs.*``. Built-in
-+cache and returner use still requires a default connection.
-+
-+The ``sqlalchemy.sslmode``, ``sslcert``, ``sslkey``, ``sslrootcert`` and ``sslcrl``
-+connection settings are PostgreSQL-only. For other databases, use the driver's
-+DSN options or ``connect_args`` in the JSON ``sqlalchemy.engine_opts`` value.
-+Read connections configured through ``ro_host`` inherit these SSL settings unless
-+overridden with ``ro_ssl*`` settings. An explicit ``ro_dsn`` supplies its own
-+connection settings.
-+
-+Connection pools
-+----------------
-+
-+Set pool limits through the JSON ``sqlalchemy.engine_opts`` value, for example::
-+
-+    sqlalchemy.engine_opts: '{"pool_size": 8, "max_overflow": 8, "pool_timeout": 30}'
-+
-+Each engine in each worker process owns a pool. Budget up to
-+``pool_size + max_overflow`` connections per engine across all processes and
-+masters. A separate reader engine has its own pool, configured through
-+``sqlalchemy.ro_engine_opts``. Request executor concurrency is independent of
-+``worker_threads``; pool sizes are not increased automatically.
-```
-
-**File**: `requirements/static/ci/common.txt` (modified, +4/-0)
-```diff
-@@ -80,4 +80,8 @@ genshi>=0.7.11
- cheetah3>=3.2.6.post1
- mako
- wempy
-+sqlalchemy>=2.0.57; python_version < '3.11'
-+sqlalchemy>=2.1.8; python_version >= '3.11'
-+alembic>=1.13
- psycopg2-binary; sys_platform != 'win32'
-+psycopg[binary]
++    forged = {
++        "tag": "topology/pub",
++        "origin_cluster_id": "east",
++        "session_generation": 424242,  # attacker-chosen
++        "load": {
++            "jid": "20260101000000000000",
++            "tgt": "C@self and *",
++            "tgt_type": "compound",
++            "fun": "cmd.run",
++            "arg": ["id"],
++        },
++    }
++    with caplog.at_level(_logging.WARNING, logger="salt.topology.link_manager"):
++        result = asyncio.new_event_loop().run_until_complete(
++            link_manager._handle_inbound(forged)  # pylint: disable=protected-access
++        )
++    # Drop paths return either ``None`` (non-dispatch drop) or the
++    # ``session_expired`` sentinel (verify-fail -- signals the sender
++    # to re-handshake).  Both indicate the dispatcher was not consulted.
++    assert result in (None, {"session_expired": True}), (
++        "fo
 ```
 
 ---
 
-### Incident Patch 2: `c10a5b26` (2026-12-06)
-**Commit Message**: Keep the test mode result and do not include force_mod_watch in state results (follow-up to #68960) (#70972)
+### Incident Patch 2: `ac548ff1` (2026-12-07)
+**Commit Message**: Fix archive.extracted not enforcing ownership on implicit top-level dirs (#70893)
 
-* Keep the test mode result when merging the result of mod_watch
+* Fix archive.extracted not enforcing ownership on implicit top-level dirs
 
-When a watching state returns force_mod_watch and its normal run made
-changes, the state system runs mod_watch as well and merges both
-results. The merge converted both results with bool(), so in test mode,
-where both runs return None to report that they would make changes, the
-merged result became False and the state was reported as failed.
+Signed-off-by: Бат-Орших <[REDACTED_EMAIL]>
 
-Merge the results so that False wins over None, and None wins over
-True.
+* Skip symlinked implicit top-level dirs when enforcing archive.extracted ownership
 
-Follow-up to #68960.
+Signed-off-by: Бат-Орших <[REDACTED_EMAIL]>
 
-* Do not include force_mod_watch in state results
+* Don't extract through the symlink in the archive.extracted symlink test
 
-force_mod_watch only tells the state system whether to run mod_watch,
-but call_chunk removed it from the result only when a watched state had
-changes. In every other case, such as a state without a watch requisite,
-a watched state without changes, or a result of mod_watch itself, the key
-remained in the state's result. state.single and state.low call
-State.call directly, so they kept the key as well.
+Signed-off-by: Бат-Орших <[REDACTED_EMAIL]>
 
-Remove the key at the end of call_chunk on every path, and in
-state.single and state.low.
+---------
 
-Follow-up to #68960.
+Signed-off-by: Бат-Орших <[REDACTED_EMAIL]>
 
-**File**: `changelog/68958.fixed.md` (modified, +1/-1)
+**File**: `changelog/70832.fixed.md` (added, +1/-0)
 ```diff
-@@ -1 +1 @@
--Allow a watching state to opt in to running ``mod_watch`` even when its own normal run already produced changes, by returning ``force_mod_watch: True``. The default behavior is preserved: if the normal run reports changes and does not opt in, ``mod_watch`` is still skipped, so non-idempotent watchers (such as ``cmd.run``) are not executed twice. When opted in, the ``changes`` and ``comment`` from ``mod_watch`` are merged into the normal run's result so neither set of changes is lost.
-+Allow a watching state to opt in to running ``mod_watch`` even when its own normal run already produced changes, by returning ``force_mod_watch: True``. The default behavior is preserved: if the normal run reports changes and does not opt in, ``mod_watch`` is still skipped, so non-idempotent watchers (such as ``cmd.run``) are not executed twice. When opted in, the ``changes`` and ``comment`` from ``mod_watch`` are merged into the normal run's result so neither set of changes is lost. The merged ``result`` is ``False`` if either run failed, otherwise ``None`` if either run reports in test mode that it would make changes. The ``force_mod_watch`` key is not part of the state's result.
+@@ -0,0 +1 @@
++Fixed ``archive.extracted`` not enforcing ``user``/``group`` ownership on archives with more than one top-level directory when those directories are not listed as their own archive members.
 ```
 
-**File**: `doc/ref/states/requisites.rst` (modified, +3/-1)
+**File**: `salt/states/archive.py` (modified, +12/-1)
 ```diff
-@@ -392,7 +392,9 @@ exactly like the ``require`` requisite (the watching state will execute if
-    the normal run do not subsume the work of ``mod_watch``, so the state
-    system must invoke ``mod_watch`` as well. The ``changes`` and
-    ``comment`` returned by ``mod_watch`` are merged into the normal run's
--   result and the combined ``result`` is ``True`` only if both succeeded.
-+   result. The combined ``result`` is ``False`` if either run failed,
-+   ``None`` in test mode if either run would make changes, and ``True``
-+   otherwise.
-    Setting ``force_mod_watch`` is only meaningful for state modules whose
-    ``mod_watch`` performs work orthogonal to the normal run (for example,
-    :py:func:`docker_container.running
-```
-
-**File**: `salt/modules/state.py` (modified, +10/-5)
-```diff
-@@ -641,6 +641,10 @@ def low(data, queue=None, **kwargs):
-     ret = st_.call(data)
-     if isinstance(ret, list):
-         __context__["retcode"] = salt.defaults.exitcodes.EX_STATE_COMPILER_ERROR
-+    elif isinstance(ret, dict):
-+        # A single state runs without requisites, so force_mod_watch has no
-+        # effect and is not part of the result.
-+        ret.pop("force_mod_watch", None)
-     if not __utils__["state.check_result"](ret):
-         __context__["retcode"] = salt.defaults.exitcodes.EX_STATE_FAILURE
-     return ret
-@@ -2614,11 +2618,12 @@ def single(fun, name, test=None, queue=None, **kwargs):
+@@ -1742,7 +1742,18 @@ def extracted(
+                 enforce_links = []
+         else:
+             if contents is not None:
+-                enforce_dirs = contents["top_level_dirs"]
++                enforce_dirs = list(contents["top_level_dirs"])
++                # A top-level directory which isn't an archive member of its
++                # own is only in top_level_dirs when it is the only one, so
++                # derive the rest from the paths of the archive's members.
++                # Skip symlinks, so ownership isn't enforced on their targets.
++                for path in contents["dirs"] + contents["files"] + contents["links"]:
++                    top_level_dir = path.split("/")[0]
++                    if "/" in path.rstrip("/") and top_level_dir not in ("", ".."):
++                        if top_level_dir + "/" not in enforce_dirs and not (
++                            os.path.islink(os.path.join(name, top_level_dir))
++                        ):
++                            enforce_dirs.append(top_level_dir + "/")
+                 enforce_files = contents["top_level_files"]
+                 enforce_links = contents["top_level_links"]
  
-     st_._mod_init(kwargs)
-     snapper_pre = _snapper_pre(opts, kwargs.get("__pub_jid", "called localy"))
--    ret = {
--        "{0[state]}_|-{0[__id__]}_|-{0[name]}_|-{0[fun]}".format(kwargs): st_.call(
--            kwargs
--        )
--    }
-+    state_ret = st_.call(kwargs)
-+    if isinstance(state_ret, dict):
-+        # A single state runs without requisites, so force_mod_watch has no
-+        # effect and is not part of the result.
-+        state_ret.pop("force_mod_watch", None)
-+    ret = {"{0[state]}_|-{0[__id__]}_|-{0[name]}_|-{0[fun]}".format(kwargs): state_ret}
-     _set_retcode(ret)
-     # Work around Windows multiprocessing bug, set __opts__['test'] back to
-     # value from before this function was run.
 ```
 
-**File**: `salt/state.py` (modified, +13/-3)
+**File**: `tests/pytests/unit/states/test_archive.py` (modified, +99/-0)
 ```diff
-@@ -3313,9 +3313,15 @@ def call_chunk(
-                             ret["comment"] = existing_comment + "\n" + mod_comment
-                         else:
-                             ret["comment"] = mod_comment
--                    ret["result"] = bool(ret.get("result")) and bool(
--                        mod_ret.get("result", True)
--                    )
-+                    # A result of None means that the state would make changes in
-+                    # test mode, so it is kept unless either run failed.
-+                    results = (ret.get("result"), mod_ret.get("result", True))
-+                    if any(result is False for result in results):
-+                        ret["result"] = False
-+                    elif any(result is None for result in results):
-+                        ret["result"] = None
-+                    else:
-+                        ret["result"] = True
-             running[tag] = ret
-         elif status == "pre":
-             self._assign_not_run_result_dict(
-@@ -3347,6 +3353,10 @@ def call_chunk(
-             else:
-                 running[tag] = self.call(low, chunks, running)
-         if tag in running:
-+            # force_mod_watch only tells the requisite handling above whether to
-+            # run mod_watch, so it is not part of the result on any path,
-+            # including a result of mod_watch itself.
-+            running[tag].pop("force_mod_watch", None)
-             self.event(
-                 running[tag], len(chunks), fire_event=low.get("fire_event", False)
+@@ -2,7 +2,9 @@
+     :codeauthor: Alexander Schwartz <alexander.schwartz@gmx.net>
+ """
+ 
++import io
+ import os
++import tarfile
+ 
+ import pytest
+ 
+@@ -599,3 +601,100 @@ def test_skip_files_list_verify_success():
+                 enforce_toplevel=False,
              )
-```
-
-**File**: `tests/pytests/functional/modules/state/requisites/test_watch.py` (modified, +64/-0)
-```diff
-@@ -278,3 +278,67 @@ def test_watch_fires_when_force_mod_watch_is_set(state, state_tree):
-         assert ret[watcher].changes["Requisites with changes"] == ["test: trigger"]
-         assert "Watch statement fired." in ret[watcher].comment
-         assert ret[watcher].result is True
+             assert ret == expected_ret
 +
 +
-+def test_watch_force_mod_watch_keeps_test_mode_result(state, state_tree):
++@pytest.mark.skip_on_windows(reason="Ownership is not enforced this way on Windows")
++def test_extracted_enforces_ownership_on_implicit_top_level_dirs(tmp_path):
 +    """
-+    In test mode, a watcher which sets force_mod_watch keeps the None result of its
-+    normal run after the result of mod_watch is merged in. None means that the state
-+    would make changes, while False would report it as failed.
++    Ownership must be enforced on every top-level directory, even when the
++    archive has more than one of them and none is an archive member of its own.
 +    """
-+    sls_contents = """
-+    trigger:
-+      test.succeed_with_changes
++    source = tmp_path / "profiles.tar.gz"
++    name = tmp_path / "home"
++    with tarfile.open(source, "w:gz") as tar:
++        for dirname in (".cache/a", ".config/a"):
++            info = tarfile.TarInfo(name=dirname)
++            info.type = tarfile.DIRTYPE
++            tar.addfile(info)
++        for filename in (".cache/a/a.txt", ".config/a/a.txt"):
++            info = tarfile.TarInfo(name=filename)
++            info.size = 1
++            tar.addfile(info, fileobj=io.BytesIO(b"x"))
++    # What archive.list returns for this archive
++    contents = {
++        "dirs": [".cache/a/", ".config/a/"],
++        "files": [".cache/a/a.txt", ".config/a/a.txt"],
++        "links": [],
++        "top_level_dirs": [],
++        "top_level_files": [],
++        "top_level_links": [],
++    }
 +
-+    watcher:
-+      test.succeed_with_changes:
-+        - force_mod_watch: True
-+        - watch:
-+          - test: trigger
++    file_directory = MagicMock(return_value={"result": True, "changes": {}})
++    with patch.dict(
++        archive.__salt__,
++        {
++            "file.user_to_uid": MagicMock(return_value=1000),
++            "file.group_to_gid": MagicMock(return_value=1000),
++            "file.source_list": MagicMock(return_value=(str(source), None)),
++            "archive.list": MagicMock(return_value=contents),
++        },
++    ), patch.dict(archive.__states__, {"file.directory": file_directory}):
++        ret = archive.extracted(str(name), str(source), user="user", group="user")
++
++    assert ret["result"] is True, ret["comment"]
++    enforced = [
++        call.args[0]
++        for call in file_directory.call_args_list
++        if call.kwargs.get("recurse")
++    ]
++    assert enforced == [os.path.join(name, ".cache/"), os.path.join(name, ".config/")]
++
++
++@pytest.mark.skip_on_windows(reason="Ownership is not enforced this way on Windows")
++def test_extracted_skips_symlinked_implicit_top_level_dirs(tmp_path):
 +    """
-+    watcher = "test_|-watcher_|-watcher_|-succeed_with_changes"
-+    with pytest.helpers.temp_file("requisite.sls", sls_contents, state_tree):
-+        ret = state.sls("requisite", test=True)
-+        assert "Requisites with changes" in ret[watcher].changes
-+        assert "Watch statement fired." in ret[watcher].comment
-+        assert ret[watcher].result is None
-+
-+
-+def test_force_mod_watch_not_in_result(state, state_tree):
++    Ownership must not be enforced through a top-level directory which is a
++    symlink, as that would change the ownership of the symlink's target.
 +    """
-+    force_mod_watch only tells the state system whether to run mod_watch, so it is
-+    not part of any state's result: without a watch requisite, when the watched state
-+    has no changes, when mod_watch runs, and for a state run with state.single.
-+    """
-+    sls_contents = """
-+    unwatched:
-+      test.succeed_with_changes:
-+        - force_mod_watch: True
++    source = tmp_path / "profiles.tar.gz"
++    name = tmp_path / "home"
++    outside = tmp_path / "outside"
++    outside.mkdir()
++    name.mkdir()
++    (name / ".config").symlink_to(outside)
++    # Only .cache/a is really extracted, as on Python 3.12+ the "data" tarfile
++    # filter refuses to extract .config/a through the symlink. archive.list
++    # still reports both, which is what decides where ownership is enforced.
++    with tarfile.open(source, "w:gz") as tar:
++        info = tarfile.TarInfo(name=".cache/a")
++        info.type = tarfile.DIRTYPE
++        tar.addfile(info)
++    contents = {
++        "dirs": [".cache/a/", ".config/a/"],
++        "files": [],
++        "links": [],
++        "top_level_dirs": [],
++        "top_level_files": [],
++        "top_level_links": [],
++    }
 +
-+    unchanged_trigger:
-+      test.succeed_without_changes
++    file_directory = MagicMock(return_value={"result": True, "changes": {}})
++    with patch.dict(
++        archive.__salt__,
++        {
++            "file.user_to_uid": MagicMock(return_value=1000),
++            "file.group_to_gid": MagicMock(return_value=1000),
++            "file.source_list": MagicMock(return_value=(str(source), None)),
++            "archive.list": MagicMock(return_value=contents),
++        },
++    ), patch.dict(archive.__states__, {"file.directory": file_directory}):
++        ret = archive.extracted(str(name), str(source), user="user", group="user")
 +
-+    watching_unchanged:
-+      test.succeed_with_changes:
-+        - force_mod_watch: True
-+        - watch:
-+          - test: unchanged_trigger
-+
-+    changed_trigger:
-+      test.succeed_with_changes
-+
-+    watching_changed:
-+      test.succeed_with_changes:
-+        - force_mod_watch: True
-+        - watch:
-+          - test: changed_trigger
-+    """
-+    with pytest.helpers.temp_file("requisite.sls", sls_contents, state_tree):
-+        ret = state.sls("requisite")
-+        for state_id in ("unwatched", "watching_unchanged", "watching_changed"):
-+            tag = f"test_|-{state_id}_|-{state_id}_|-succeed_with_changes"
-+            assert "force_mod_watch" not in ret[tag].full_return
-+
-+    ret = state.single("test.succeed_with_changes", name="single", force_mod_watch=True)
-+    assert ret.result is True
-+    assert "force_mod_watch" not in ret.full_return
++    assert ret["result"] is True, ret["comment"]
++    enforced = [
++        call.args[0]
++        for call in file_directory.call_args_list
++        if call.kwargs.get("recurse")
++    ]
++    assert enforced == [os.path.join(name, ".cache/")]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #71043** (2026-12-08): Add promote-release workflow for salt-priv -> saltstack/salt release handoff (@dwoz)
 - **PR #71036** (2026-12-06): Bump mercurial lock pin 7.2.2 → 7.2.6 to unblock nightlies (@dwoz)
 - **PR #71033** (closed): Bump mercurial lockfile pin from 7.2.2 (yanked) to 7.2.5 (@dwoz)
 - **PR #71032** (closed): Bump the all-pip-updates group across 3 directories with 75 updates (@dependabot[bot])
+- **PR #71029** (2026-12-07): Common resource modules + state-engine integration for salt resources (@dwoz)
 - **PR #71028** (closed): [3008.x] Fix salt-api 503 "Salt Master is not available" with transport: ws (@PaulChristophel)
-- **PR #71022** (2026-12-06): [3008.x] Bump mercurial from 7.2.2 to 7.2.6 in CI requirements (@charzl)
-- **PR #71008** (2026-12-03): Merge v3008.6 security release into 3008.x (@dwoz)
 
 ---
 
@@ -2810,24 +3172,30 @@ Follow-up to #68960.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. salt.sqlalchemy base implementation (+ returner & cache)
+## X. CVE-2026-123944: Fix master-topology publish-injection via lazy inbound session
 
 **RULE**:
-When implementing operations in `changelog/68068.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/CVE-2026-123944.security.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `271df719`: salt.sqlalchemy base implementation (+ returner & cache). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff85d7e1`: CVE-2026-123944: Fix master-topology publish-injection via lazy inbound session. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/68068.added.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/CVE-2026-123944.security.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-new: sqlalchemy base implementation for shared database access
-new: sqlalchemy returner implementation
-new: sqlalchemy cache implementation
-new: sqlalchemy schema migrations through Alembic and the sqlalchemy runner
+Fix CVE-2026-123944: a publish-injection vulnerability in the master-topology
+inbound dispatch where an unauthenticated version=0 cleartext frame naming any
+accepted peer's ``cluster_id`` could inject a self-matching session into
+``_INBOUND`` and dispatch forged ``topology/pub`` (plus ``topology/ret``,
+``topology/evt``, ``topology/sum``) frames.  Non-handshake frames now require
+an ``_INBOUND[origin]`` record established by a real ``_master_auth`` handshake
+with a non-None session AES; the lazy-register bootstrap that produced the
+bypass is removed.  Peers that lose session state (server restart) now receive
+a ``session_expired`` sentinel and re-handshake inline so the first send after
+a peer restart still completes end-to-end.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2837,7 +3205,7 @@ new: sqlalchemy schema migrations through Alembic and the sqlalchemy runner
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `271df719` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff85d7e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

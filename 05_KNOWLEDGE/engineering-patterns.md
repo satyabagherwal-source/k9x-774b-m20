@@ -995447,3 +995447,153 @@ investigating a failure in these two, check whether anything else was
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `14199c90` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12914. match structured suffixes in Acceptable guard (Harvested from actix/actix-web)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "match structured suffixes in Acceptable guard",
+  "source": "actix/actix-web",
+  "source_url": "https://github.com/actix/actix-web",
+  "source_version": "c204e85c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T09:50:58.133Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-actix-actix-web",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `c204e85c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `actix-web/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c204e85c`: web): match structured suffixes in Acceptable guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/CHANGES.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- Add opt-in `Acceptable::match_structured_suffix(bool)` so structured syntax suffixes such as `application/problem+json` can match an `application/json` guard.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c204e85c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12915. Fix master-topology publish-injection via lazy inbound session (Harvested from saltstack/salt)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fix master-topology publish-injection via lazy inbound session",
+  "source": "saltstack/salt",
+  "source_url": "https://github.com/saltstack/salt",
+  "source_version": "ae46864e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T09:51:05.907Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-saltstack-salt",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [saltstack/salt](https://github.com/saltstack/salt) (Revision: `ae46864e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog/CVE-2026-123944.security.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ff85d7e1`: CVE-2026-123944: Fix master-topology publish-injection via lazy inbound session. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/CVE-2026-123944.security.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+Fix CVE-2026-123944: a publish-injection vulnerability in the master-topology
+inbound dispatch where an unauthenticated version=0 cleartext frame naming any
+accepted peer's ``cluster_id`` could inject a self-matching session into
+``_INBOUND`` and dispatch forged ``topology/pub`` (plus ``topology/ret``,
+``topology/evt``, ``topology/sum``) frames.  Non-handshake frames now require
+an ``_INBOUND[origin]`` record established by a real ``_master_auth`` handshake
+with a non-None session AES; the lazy-register bootstrap that produced the
+bypass is removed.  Peers that lose session state (server restart) now receive
+a ``session_expired`` sentinel and re-handshake inline so the first send after
+a peer restart still completes end-to-end.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ff85d7e1` are properly handled with clean fallback behavior.

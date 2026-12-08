@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T09:14:33.272Z",
-    "lastVerified": "2026-12-08T09:14:33.272Z",
+    "lastChecked": "2026-12-08T09:51:10.358Z",
+    "lastVerified": "2026-12-08T09:51:10.358Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -324,8 +324,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T07:48:28.608Z",
-    "lastVerified": "2026-12-08T07:48:28.608Z",
+    "lastChecked": "2026-12-08T09:51:07.341Z",
+    "lastVerified": "2026-12-08T09:51:07.341Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -864,9 +864,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-07T04:21:55.504Z",
+    "lastChecked": "2026-12-08T09:51:04.661Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-07T04:21:55.504Z"
+    "lastVerified": "2026-12-08T09:51:04.661Z"
   },
   "max-sixty-worktrunk": {
     "name": "max-sixty/worktrunk",
@@ -1354,9 +1354,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-08T03:23:22.714Z",
+    "lastChecked": "2026-12-08T09:51:02.340Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-08T03:23:22.714Z"
+    "lastVerified": "2026-12-08T09:51:02.340Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4696,22 +4696,21 @@
     "lastVerified": "2026-12-07T16:57:27.109Z"
   },
   "actix-actix-web": {
-    "name": "actix-web",
+    "name": "actix/actix-web",
     "officialUrl": "https://github.com/actix/actix-web",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T20:52:46.743Z",
-    "lastVerified": "2026-12-06T20:52:46.743Z",
+    "lastChecked": "2026-12-08T09:50:57.318Z",
+    "lastVerified": "2026-12-08T09:50:57.318Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actix-actix-web",
-    "contentHash": "b17d82e5174d491f983df3f57c64ca2c090d296a11512e7b257aa4ab0596e300",
+    "contentHash": "4a44164239cedc4b8b8e73cfff8764edd85a8f0f4bcebb985a9a07a13178668e",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7cc312d6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openai-gpt-oss-120b": {
     "name": "openai/gpt-oss-120b",
@@ -5050,14 +5049,14 @@
     "officialUrl": "https://github.com/saltstack/salt",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-07T06:21:55.549Z",
-    "lastVerified": "2026-12-07T06:21:55.549Z",
+    "lastChecked": "2026-12-08T09:51:05.127Z",
+    "lastVerified": "2026-12-08T09:51:05.127Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-saltstack-salt",
-    "contentHash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
+    "contentHash": "f1536700e8d5c71c65fbd59ee358cbf1e5a801ca086530945b33d8d951a2e8e0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10408,9 +10407,9 @@
   "seabdulbasit-musicapp-kmp": {
     "name": "MusicApp-KMP",
     "officialUrl": "https://github.com/SEAbdulbasit/MusicApp-KMP",
-    "lastChecked": "2026-12-05T10:46:30.629Z",
+    "lastChecked": "2026-12-08T09:50:57.390Z",
     "revisionIdentifier": "3048f024",
-    "lastVerified": "2026-12-05T10:46:30.629Z"
+    "lastVerified": "2026-12-08T09:50:57.390Z"
   },
   "giuucmp-seoaudit": {
     "name": "seoaudit",
@@ -13399,12 +13398,12 @@
     "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T21:01:39.423Z",
-    "lastVerified": "2026-12-03T21:01:39.423Z",
+    "lastChecked": "2026-12-08T09:50:54.980Z",
+    "lastVerified": "2026-12-08T09:50:54.980Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-    "contentHash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
+    "contentHash": "26217527f325956ea8886905a9200952ff2b24a74c84e2ffc0fbe83febbaafb9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

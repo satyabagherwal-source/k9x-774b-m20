@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T09:15:11.139Z",
+  "last_updated": "2026-12-08T09:51:14.453Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T03:34:06.319Z",
@@ -868,7 +868,7 @@
       "staged_for_review": 1
     },
     "actix-actix-web-learnings.md": {
-      "processed_at": "2026-12-05T12:08:53.201Z",
+      "processed_at": "2026-12-08T09:51:10.580Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1668,7 +1668,7 @@
       "staged_for_review": 0
     },
     "hf-baidu-unlimited-ocr-2-learnings.md": {
-      "processed_at": "2026-12-03T21:02:00.279Z",
+      "processed_at": "2026-12-08T09:51:12.240Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3133,7 +3133,7 @@
       "staged_for_review": 1
     },
     "saltstack-salt-learnings.md": {
-      "processed_at": "2026-12-07T06:22:04.948Z",
+      "processed_at": "2026-12-08T09:51:12.890Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4613,7 +4613,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8868,
+  "total_dossiers_evaluated": 8871,
   "total_canonical_promoted": 815,
-  "total_staged_for_review": 6683
+  "total_staged_for_review": 6685
 }

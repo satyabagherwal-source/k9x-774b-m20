@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T09:14:30.209Z",
-  "total_cycles_completed": 16162,
-  "total_learnings_persisted": 16162,
-  "total_rules_promoted": 13984,
+  "last_updated": "2026-12-08T09:51:06.700Z",
+  "total_cycles_completed": 16165,
+  "total_learnings_persisted": 16165,
+  "total_rules_promoted": 13986,
   "history": [
-    {
-      "timestamp": "2026-12-07T15:01:53.937Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:01:56.001Z",
-      "repository": "google/closure-compiler",
-      "learningId": "learn-github-google-closure-compiler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:01:59.186Z",
-      "repository": "meshtastic/Meshtastic-Android",
-      "learningId": "learn-github-meshtastic-meshtastic-android",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T15:02:00.880Z",
       "repository": "fabio-rovai/open-ontologies",
@@ -1403,6 +1382,27 @@
       "repository": "FastVideo/FastH3-Omni-Comfy",
       "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T09:50:55.879Z",
+      "repository": "baidu/Unlimited-OCR-2",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T09:50:58.918Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T09:51:06.700Z",
+      "repository": "saltstack/salt",
+      "learningId": "learn-github-saltstack-salt",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

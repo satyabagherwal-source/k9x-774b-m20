@@ -4763,10 +4763,10 @@
     "repository": "saltstack/salt",
     "platform": "github",
     "sourceUrl": "https://github.com/saltstack/salt",
-    "sourceVersion": "271df719",
+    "sourceVersion": "ae46864e",
     "license": "Apache-2.0",
-    "contentHash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
-    "lastHarvestedAt": "2026-12-07T06:21:57.468Z",
+    "contentHash": "f1536700e8d5c71c65fbd59ee358cbf1e5a801ca086530945b33d8d951a2e8e0",
+    "lastHarvestedAt": "2026-12-08T09:51:06.693Z",
     "learningId": "learn-github-saltstack-salt"
   },
   "etcd-io-etcd": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "7cc312d6",
+    "sourceVersion": "c204e85c",
     "license": "Apache-2.0",
-    "contentHash": "b17d82e5174d491f983df3f57c64ca2c090d296a11512e7b257aa4ab0596e300",
-    "lastHarvestedAt": "2026-12-05T12:08:35.995Z",
+    "contentHash": "4a44164239cedc4b8b8e73cfff8764edd85a8f0f4bcebb985a9a07a13178668e",
+    "lastHarvestedAt": "2026-12-08T09:50:58.912Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -10915,8 +10915,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceVersion": "hf-baidu-unlimited-ocr-2",
     "license": "Open-Source",
-    "contentHash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
-    "lastHarvestedAt": "2026-12-03T21:01:40.583Z",
+    "contentHash": "26217527f325956ea8886905a9200952ff2b24a74c84e2ffc0fbe83febbaafb9",
+    "lastHarvestedAt": "2026-12-08T09:50:55.873Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2"
   },
   "joooook-12306-mcp": {

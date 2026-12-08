@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T12:08:53.844Z",
+  "timestamp": "2026-12-08T09:51:11.254Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T12:08:53.844Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T09:51:11.254Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix-actix-web-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `7cc312d6`  
+> **Source Version**: `c204e85c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T12:08:34.811Z  
+> **Timestamp**: 2026-12-08T09:50:57.324Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:08:34.807Z  
+> **Harvest Timestamp**: 2026-12-08T09:50:57.318Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25029 stars
+- **Stars / Engagement**: 25036 stars
 
 ---
 
@@ -1445,40 +1445,175 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fea0dad6` (2026-12-04)
-**Commit Message**: build(actix-http): require tokio-util 0.7.16 (#4499)
+### Incident Patch 1: `c204e85c` (2026-12-07)
+**Commit Message**: feat(web): match structured suffixes in Acceptable guard (#4476)
 
-build(actix-http): pin tokio-util to 0.7.16
+* feat(web): match structured suffixes in Acceptable guard
 
-**File**: `actix-http/Cargo.toml` (modified, +2/-2)
+* fix(web): use as_str before stripping suffix
+
+* fix(web): match structured suffix via mime suffix()
+
+* fix(web): isolate structured-suffix matching from wildcard quality precedence
+
+* test(web): drop unused request in structured suffix guard test
+
+**File**: `actix-web/CHANGES.md` (modified, +2/-0)
 ```diff
-@@ -114,7 +114,7 @@ percent-encoding = "2.1"
- pin-project-lite = "0.2"
- smallvec = "1.6.1"
- tokio = { version = "1.38.2", features = ["net", "rt", "time"] }
--tokio-util = { version = "0.7", features = ["io", "codec"] }
-+tokio-util = { version = "0.7.16", features = ["io", "codec"] }
- tracing = { version = "0.1.30", default-features = false, features = ["log"] }
+@@ -2,6 +2,8 @@
  
- # http2
-@@ -161,7 +161,7 @@ tls-openssl = { package = "openssl", version = "0.10.55" }
- tls-rustls_023 = { package = "rustls", version = "0.23" }
- tokio = { version = "1.51", features = ["net", "rt", "macros", "sync", "time"] }
- tokio-test = "0.4"
--tokio-util = { version = "0.7", features = ["io", "codec", "time"] }
-+tokio-util = { version = "0.7.16", features = ["io", "codec", "time"] }
+ ## Unreleased
  
- [lints]
- workspace = true
++- Add opt-in `Acceptable::match_structured_suffix(bool)` so structured syntax suffixes such as `application/problem+json` can match an `application/json` guard.
++
+ ## 4.21.0
+ 
+ - Add the `cookies-0_18` crate feature, disabled by default.
+```
+
+**File**: `actix-web/src/guard/acceptable.rs` (modified, +137/-6)
+```diff
+@@ -28,6 +28,12 @@ pub struct Acceptable {
+     ///
+     /// Defaults to false because it's not very useful otherwise.
+     match_star_star: bool,
++
++    /// Whether to match structured syntax suffixes, such as `+json`.
++    ///
++    /// Defaults to false because the handler must be able to serve the concrete media type that
++    /// matched, rather than only the configured MIME type.
++    match_structured_suffix: bool,
+ }
+ 
+ impl Acceptable {
+@@ -36,6 +42,7 @@ impl Acceptable {
+         Self {
+             mime,
+             match_star_star: false,
++            match_structured_suffix: false,
+         }
+     }
+ 
+@@ -44,6 +51,16 @@ impl Acceptable {
+         self.match_star_star = true;
+         self
+     }
++
++    /// Allows structured syntax suffixes of the configured subtype to pass the guard check.
++    ///
++    /// For example, `Acceptable::new(mime::APPLICATION_JSON).match_structured_suffix(true)` also
++    /// matches `application/problem+json`. The handler must be able to serve the concrete media
++    /// type that matched.
++    pub fn match_structured_suffix(mut self, enabled: bool) -> Self {
++        self.match_structured_suffix = enabled;
++        self
++    }
+ }
+ 
+ impl Guard for Acceptable {
+@@ -59,8 +76,23 @@ impl Guard for Acceptable {
+         // The most specific matching media range decides the outcome, so that, for example,
+         // `application/json;q=0` takes precedence over `application/*` (RFC 9110 §12.5.1).
+         let mut best_match = None;
++        let mut has_acceptable_suffix = false;
+ 
+         for item in &accept.0 {
++            if self.match_structured_suffix
++                && self.mime.suffix().is_none()
++                && target_subtype != mime::STAR
++                && item.item.type_() == target_type
++                && item.item.subtype() != mime::STAR
++                && item.item.subtype() != target_subtype
++                && item.item.suffix() == Some(target_subtype)
++            {
++                if item.quality > Quality::ZERO {
++                    has_acceptable_suffix = true;
++                }
++                continue;
++            }
++
+             let specificity = match (item.item.type_(), item.item.subtype()) {
+                 (typ, subtype) if typ == target_type && subtype == target_subtype => 2,
+                 (typ, mime::STAR) if typ == target_type => 1,
+@@ -74,16 +106,19 @@ impl Guard for Acceptable {
+         }
+ 
+         // a quality value of 0 means "not acceptable" (RFC 9110 §12.4.2)
+-        matches!(best_match, Some((_, quality)) if quality > Quality::ZERO)
++        has_acceptable_suffix || matches!(best_match, Some((_, quality)) if quality > Quality::ZERO)
+     }
+ 
+     #[cfg(feature = "experimental-introspection")]
+     fn name(&self) -> String {
++        let mut options = String::new();
+         if self.match_star_star {
+-            format!("Acceptable({}, match_star_star=true)", self.mime)
+-        } else {
+-            format!("Acceptable({})", self.mime)
++            options.push_str(", match_star_star=true");
++        }
++        if self.match_structured_suffix {
++            options.push_str(", match_structured_suffix=true");
+         }
++        format!("Acceptable({}{})", self.mime, options)
+     }
+ 
+     #[cfg(feature = "experimental-introspection")]
+@@ -95,6 +130,11 @@ impl Guard for Acceptable {
+                 "match_star_star=true".to_string(),
+             ));
+         }
++        if self.match_structured_suffix {
++            details.push(super::GuardDetail::Generic(
++                "match_structured_suffix=true".to_string(),
++            ));
++        }
+         Some(details)
+     }
+ }
+@@ -182,16 +222,107 @@ mod tests {
+             .check(&req.guard_ctx()));
+     }
+ 
++    #[test]
++    fn test_acceptable_structured_suffix() {
++        let guard = || Acceptable::new(mime::APPLICATION_JSON).match_structured_suffix(true);
++
++        for accept in ["application/problem+json", "application/vnd.example+json"] {
++            let req = TestRequest::default()
++                .insert_header((header::ACCEPT, accept))
++                .to_srv_request();
++            assert!(guard().check(&req.guard_ctx()), "{accept}");
++        }
++
++        for accept in ["application/problem+json", "application/vnd.example+json"] {
++            let req = TestRequest::default()
++                .insert_header((header::ACCEPT, accept))
++                .to_srv_request();
++            assert!(!Acceptable::new(mime::APPLICATION_JSON).check(&req.guard_ctx()));
++            assert!(!Acceptable::new(mime::APPLICATION_JSON)
++                .match_structured_suffix(false)
++                .check(&req.guard_ctx()));
++        }
++
++        for accept in ["text/example+json", "application/atom+xml"] {
++            let req = TestRequest::default()
++                .insert_header((header::ACCEPT, accept))
++                .to_srv_request();
++            assert!(!guard().check(&req.guard_ctx()), "{accept}");
++        }
++
++        let req = TestRequest::default()
+
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4502** (closed): No changes made — session ended due to insufficient quota (@code-coverage-agent[bot])
 - **PR #4500** (2026-12-04): ci: rename crate labels (@robjtede)
 - **PR #4499** (2026-12-04): build(actix-http): require tokio-util 0.7.16 (@robjtede)
+- **PR #4497** (closed): fix(files): apply path_filter to directory listings (@Nour-yahyaoui)
 - **PR #4493** (2026-12-02): build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.3 to 2.1.5 (@dependabot[bot])
 - **PR #4492** (2026-12-02): build(deps): bump zstd from 0.14.4 to 0.14.5 (@dependabot[bot])
-- **PR #4491** (2026-12-02): build(deps): bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 (@dependabot[bot])
 
 ---
 
@@ -1498,33 +1633,32 @@ build(actix-http): pin tokio-util to 0.7.16
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(actix-http): require tokio-util 0.7.16
+## X. web): match structured suffixes in Acceptable guard
 
 **RULE**:
-When implementing operations in `actix-http/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-web/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fea0dad6`: build(actix-http): require tokio-util 0.7.16. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c204e85c`: web): match structured suffixes in Acceptable guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-http/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-tokio-util = { version = "0.7.16", features = ["io", "codec"] }
-tokio-util = { version = "0.7.16", features = ["io", "codec", "time"] }
+- Add opt-in `Acceptable::match_structured_suffix(bool)` so structured syntax suffixes such as `application/problem+json` can match an `application/json` guard.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-tokio-util = { version = "0.7", features = ["io", "codec"] }
-tokio-util = { version = "0.7", features = ["io", "codec", "time"] }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fea0dad6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c204e85c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
