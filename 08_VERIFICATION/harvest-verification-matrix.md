@@ -17128,3 +17128,6 @@
 | `CYCLE-20261208-I3GU` | `2026-12-08T12:31:48.750Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12923` | Yes (`d5783006...`) |
 | `CYCLE-20261208-I73A` | `2026-12-08T12:31:53.446Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12924` | Yes (`56d9b65a...`) |
 | `CYCLE-20261208-IAQP` | `2026-12-08T12:31:58.177Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12925` | Yes (`a2c096dd...`) |
+| `CYCLE-20261208-YPKI` | `2026-12-08T12:44:43.890Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`9cc3cc15...`) |
+| `CYCLE-20261208-YSE5` | `2026-12-08T12:44:47.549Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2780` | Yes (`d1e0b537...`) |
+| `CYCLE-20261208-YZA2` | `2026-12-08T12:44:56.474Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12926` | Yes (`27d50784...`) |

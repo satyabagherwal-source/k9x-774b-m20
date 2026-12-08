@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T12:31:58.190Z",
-  "total_cycles_completed": 16185,
-  "total_learnings_persisted": 16185,
-  "total_rules_promoted": 13998,
+  "last_updated": "2026-12-08T12:44:56.486Z",
+  "total_cycles_completed": 16188,
+  "total_learnings_persisted": 16188,
+  "total_rules_promoted": 14000,
   "history": [
-    {
-      "timestamp": "2026-12-07T16:10:56.244Z",
-      "repository": "nginx/kubernetes-ingress",
-      "learningId": "learn-github-nginx-kubernetes-ingress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T16:11:01.070Z",
-      "repository": "HelixDB/helix-db",
-      "learningId": "learn-github-helixdb-helix-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T16:32:16.355Z",
-      "repository": "TanStack/router",
-      "learningId": "learn-github-tanstack-router",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T16:45:25.420Z",
       "repository": "iii-hq/iii",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T12:31:58.190Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T12:44:43.903Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T12:44:47.561Z",
+      "repository": "kamgurgul/cpu-info",
+      "learningId": "learn-github-kamgurgul-cpu-info",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T12:44:56.486Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

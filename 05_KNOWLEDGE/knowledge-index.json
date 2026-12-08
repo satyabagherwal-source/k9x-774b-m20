@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T12:32:06.745Z",
+  "last_updated": "2026-12-08T12:45:03.156Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32418,
+  "total_items": 32421,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -49253,13 +49253,13 @@
       "rule_number": 2780,
       "title": "[SHARED] Update libs",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "436166f7",
+      "source_version": "0593252c",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T01:45:23.720Z"
+      "verified_at": "2026-12-08T12:44:47.224Z"
     },
     "rule-2781": {
       "learning_id": "rule-2781",
@@ -215262,8 +215262,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "b8239997",
-      "content_hash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
+      "source_version": "ca805bb9",
+      "content_hash": "27d50784e0f946ebe086fba8af155197a234e1045a5636dd3d5621385ae487e1",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215396,6 +215396,11 @@
           "number": 12703,
           "title": "keep the new-query action slot independent of overflow state",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12926,
+          "title": "focus the save action in the unsaved-changes confirm",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215403,7 +215408,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T05:54:44.072Z",
+      "verified_at": "2026-12-08T12:44:56.155Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215445,10 +215450,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "b8239997",
-      "content_hash": "8c5bc3060d5705e8a151cb9b2e2988493d52de8e5b642a9bc09ec39dd50607f7",
+      "source_version": "ca805bb9",
+      "content_hash": "d30dbcecea89a17f622a0b18e67c54a7e27e31990bdea58d1f81901edd09d07b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:54:45.230Z"
+      "persisted_at": "2026-12-08T12:44:57.065Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215457,10 +215462,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "b8239997",
-      "content_hash": "057ef2e05b2c33582caf63b0bcd3f8d71280d35d962a81f29eed01a7d9ed871f",
+      "source_version": "ca805bb9",
+      "content_hash": "e32eaf6160c17c6bc493f5b40f77d6cc5798d1119d1b70c3525a759fb8c649c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:54:45.554Z"
+      "persisted_at": "2026-12-08T12:44:57.321Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -244737,7 +244742,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "e9dccba284512732b5567bdf1f97a8bfa60aaef829d92bc11f1894a987817776",
+      "content_hash": "9cc3cc154e421d94e8ff09611b3a30858eaa453bd996ff94230c485cd4211b62",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "promoted_rules": [],
@@ -244746,7 +244751,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T22:07:57.038Z",
+      "verified_at": "2026-12-08T12:44:43.564Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244763,9 +244768,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "359da68c826fe33fedc9f0e8ec6b689afc80b70940c24acd964737cea71fb768",
+      "content_hash": "cf182181fb88ace0658cbf319a99aa789bb3730b9b616eb2554f2d2568708553",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:07:57.755Z"
+      "persisted_at": "2026-12-08T12:44:44.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -244775,9 +244780,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac13837a9e046dd4b5f14f921c9a024812d69427ee46e0ba27822d724881bb0c",
+      "content_hash": "4f262e8f9ed5fc4078a2c827f281cfefcb620b30bf8fe46f9883b1cc0e16aada",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:08:10.213Z"
+      "persisted_at": "2026-12-08T12:45:00.633Z"
     },
     "learn-github-sqldelight-sqldelight": {
       "learning_id": "learn-github-sqldelight-sqldelight",
@@ -254115,9 +254120,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "0195fb3cc76d939031934095d008f3464d219fb7a4f06c0719d29e9a7738f4c4",
+      "content_hash": "3ca2857fda749a59e482ceaebb0a793a29b3d64eac042eda72df51ddee3a5645",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:54:52.159Z"
+      "persisted_at": "2026-12-08T12:45:02.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -254127,9 +254132,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "05f0e52224451e9bb011fad94e4d0caa172f7d5b123156f999486d458009c847",
+      "content_hash": "5274e622c5c116ca081cae61503c71d7405376a374bf7351be4cc76ad7a86942",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:54:52.506Z"
+      "persisted_at": "2026-12-08T12:45:03.156Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -267288,8 +267293,8 @@
       "slug": "kamgurgul-cpu-info",
       "platform": "github",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "750ff240",
-      "content_hash": "53b66651c47314ca3a30bee6f2e45324c94ea760c6dd22ca637d23ddcb27c44c",
+      "source_version": "0593252c",
+      "content_hash": "d1e0b537aa003188cf71cca6a0ff0fd525fe970b4afb92692e4f3462b111b544",
       "dossier_path": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "promoted_rules": [
@@ -267319,7 +267324,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T23:08:18.256Z",
+      "verified_at": "2026-12-08T12:44:47.224Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267373,10 +267378,10 @@
       "relative_path": "08_VERIFICATION/kamgurgul-cpu-info-verification-protocol-empirical-defect-shield-for-kamgurgul-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul/cpu-info",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "750ff240",
-      "content_hash": "8a906abee3796dbd04ef3f10368accaf1eb5bb0f6d791fcca9f13f7170e6b70e",
+      "source_version": "0593252c",
+      "content_hash": "5035a02afa929849731173cce6d1f229c21de0299ec7dc15395b0214b17e3f76",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:08:19.654Z"
+      "persisted_at": "2026-12-08T12:44:48.387Z"
     },
     "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases",
@@ -267554,9 +267559,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul-cpu-info-learnings",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff0908552a2772fc2032dd2f14f492091ad99cb2852722a8f806f0ddb0b3038e",
+      "content_hash": "9836db95f32fdad4fb49a1f8b6ae8701b1275a75fec55486efd87874673cb2e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:08:32.653Z"
+      "persisted_at": "2026-12-08T12:45:01.965Z"
     },
     "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases",
@@ -317960,10 +317965,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-architecture-intelligence-kamgurgul-cpu-info-core-invariants.md",
       "title": "Architecture Intelligence: kamgurgul/cpu-info Core Invariants",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "436166f7",
-      "content_hash": "0fd17a01b4b0280cd7948244e3d4f488c7082c5752cddeb02f8e56385b75c8c9",
+      "source_version": "0593252c",
+      "content_hash": "4527f53fe2d2932fbd9e99dc9e39156862e06f96b7356cb14a2f872db8c75528",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T01:45:24.718Z"
+      "persisted_at": "2026-12-08T12:44:48.133Z"
     },
     "rule-9553": {
       "learning_id": "rule-9553",
@@ -318105,9 +318110,9 @@
       "title": "Architecture Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f254833c0856b256bbdd89f65368f3e69adf566fa32215c719133a6f5ac0657",
+      "content_hash": "55fa6093cfb2f6ffadbf3f40ebe59586e2580b0ef259b1c5dc82ee7f94a243fa",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T01:45:29.877Z"
+      "persisted_at": "2026-12-08T12:45:01.715Z"
     },
     "learn-github-kianuni-erosion-cn": {
       "learning_id": "learn-github-kianuni-erosion-cn",
@@ -340301,13 +340306,13 @@
       "item_id": "candidate_directive-shared-update-libs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0ELT-shared-update-libs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z33Z-shared-update-libs.md",
       "title": "[SHARED] Update libs",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "e55a1e71ad688e5a72da12afff1125c48cded81f1dd194141870a37d7cf9163c",
+      "content_hash": "a6638ed978b8a52e0bbdd957322cdfd9f944fa1728cc71078d2a3b1ce2d2d724",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T01:45:29.585Z"
+      "persisted_at": "2026-12-08T12:45:01.440Z"
     },
     "domain_intelligence-technical-construction-intelligence-fei-craft-ds-bot-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fei-craft-ds-bot-learnings-core-invariants",
@@ -451030,6 +451035,44 @@
       "content_hash": "70b574ded4ce7a155f4b5bc238e8ee0e46acc18707e4cf86856ed02ce6f06848",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T12:32:03.047Z"
+    },
+    "rule-12926": {
+      "learning_id": "rule-12926",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12926,
+      "title": "focus the save action in the unsaved-changes confirm",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "ca805bb9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T12:44:56.155Z"
+    },
+    "candidate_directive-focus-the-save-action-in-the-unsaved-changes-confirm": {
+      "item_id": "candidate_directive-focus-the-save-action-in-the-unsaved-changes-confirm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YZIZ-focus-the-save-action-in-the-unsaved-changes-confirm.md",
+      "title": "focus the save action in the unsaved-changes confirm",
+      "repository": "t8y2/dbx",
+      "source_version": "ca805bb9",
+      "content_hash": "bf8208dcae73ae4a1c4e462ed6f4256d278f6acec045ba91a7abc177d495db37",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T12:44:56.799Z"
+    },
+    "candidate_directive-tabs-focus-the-save-action-in-the-unsaved-changes-confirm": {
+      "item_id": "candidate_directive-tabs-focus-the-save-action-in-the-unsaved-changes-confirm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z40S-tabs-focus-the-save-action-in-the-unsaved-changes-confirm.md",
+      "title": "tabs): focus the save action in the unsaved-changes confirm",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00f3ad2b97c349cf180803dfac822e4bd9d8a33c484ae6f389d5a431ce0b0a52",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T12:45:02.624Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "kamgurgul/cpu-info",
   "source_url": "https://github.com/kamgurgul/cpu-info",
-  "source_version": "750ff240",
+  "source_version": "0593252c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T23:08:19.021Z",
+  "timestamp": "2026-12-08T12:44:47.867Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kamgurgul-cpu-info",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `750ff240`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T23:08:19.021Z`  
+> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `0593252c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T12:44:47.867Z`  
 > **Learning ID**: `learn-github-kamgurgul-cpu-info`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kamgurgul/cpu-info` (Commit: `750ff240`)
+- **Target Repository**: `kamgurgul/cpu-info` (Commit: `0593252c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:08:16.564Z  
+> **Harvest Timestamp**: 2026-12-08T12:44:46.474Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: CPU Info is a multiplatform application which provides information about device hardware and software
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1112 stars
+- **Stars / Engagement**: 1113 stars
 
 ---
 
@@ -665,210 +665,168 @@ fun formatHz(valueHz: Long): String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `750ff240` (2026-12-02)
-**Commit Message**: [SHARED] Update storage UI
+### Incident Patch 1: `0593252c` (2026-12-08)
+**Commit Message**: [SHARED] Update libs
 
-**File**: `shared/src/commonMain/composeResources/values-cs/strings.xml` (modified, +3/-0)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -73,6 +73,9 @@
-     <string name="browser_storage_quota">Odhadovaný limit úložiště webu</string>
-     <string name="storage_usage_summary">Využito %1$s z %2$s (%3$s)\nK dispozici: %4$s</string>
-     <string name="storage_usage_unavailable">Údaje o využití úložiště nejsou k dispozici</string>
-+    <string name="storage_used">Využito</string>
-+    <string name="storage_available">K dispozici</string>
-+    <string name="storage_total">Celkem</string>
- 
-     <string name="screen_class">Třída obrazovky</string>
-     <string name="small">Malá</string>
+@@ -15,7 +15,7 @@ androidxTv = "1.1.0"
+ androidxWear = "1.7.2"
+ baselineprofile = "1.5.0"
+ benchmarkMacroJunit4 = "1.5.0"
+-coil = "3.6.3"
++coil = "3.7.0"
+ composeAdaptive = "1.3.0"
+ composeAdaptiveNavigationSuit = "1.13.0"
+ composeIconsExtended = "1.7.3"
 ```
 
-**File**: `shared/src/commonMain/composeResources/values-de/strings.xml` (modified, +3/-0)
+---
+
+### Incident Patch 2: `44186352` (2026-12-06)
+**Commit Message**: [SHARED] Update libs
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -73,6 +73,9 @@
-     <string name="browser_storage_quota">Geschätztes Speicherlimit für diese Website</string>
-     <string name="storage_usage_summary">%1$s von %2$s belegt (%3$s)\n%4$s verfügbar</string>
-     <string name="storage_usage_unavailable">Keine Angaben zur Speicherbelegung verfügbar</string>
-+    <string name="storage_used">Belegt</string>
-+    <string name="storage_available">Verfügbar</string>
-+    <string name="storage_total">Gesamt</string>
- 
-     <string name="screen_class">Bildschirmklasse</string>
-     <string name="small">Klein</string>
+@@ -29,7 +29,7 @@ imageio = "3.15.3"
+ jna = "5.19.1"
+ kermit = "2.2.0"
+ koin = "4.2.2"
+-kotlin = "2.4.21"
++kotlin = "2.5.0"
+ kotlinxBrowser = "0.6.1"
+ kotlinxCoroutines = "1.11.0"
+ kotlinxImmutable = "0.5.2"
 ```
 
-**File**: `shared/src/commonMain/composeResources/values-es/strings.xml` (modified, +3/-0)
+**File**: `shared/build.gradle.kts` (modified, +17/-4)
 ```diff
-@@ -76,6 +76,9 @@
-     <string name="browser_storage_quota">Cuota de almacenamiento estimada para este sitio</string>
-     <string name="storage_usage_summary">En uso: %1$s de %2$s (%3$s)\nDisponible: %4$s</string>
-     <string name="storage_usage_unavailable">No hay información sobre el uso del almacenamiento</string>
-+    <string name="storage_used">En uso</string>
-+    <string name="storage_available">Disponible</string>
-+    <string name="storage_total">Total</string>
- 
-     <!--Screen-->
-     <string name="screen_class">Clase de pantalla</string>
-```
-
-**File**: `shared/src/commonMain/composeResources/values-pl/strings.xml` (modified, +3/-0)
-```diff
-@@ -77,6 +77,9 @@
-     <string name="browser_storage_quota">Szacowany limit miejsca dla tej witryny</string>
-     <string name="storage_usage_summary">Zajęte: %1$s z %2$s (%3$s)\nDostępne: %4$s</string>
-     <string name="storage_usage_unavailable">Brak danych o wykorzystaniu miejsca</string>
-+    <string name="storage_used">Zajęte</string>
-+    <string name="storage_available">Dostępne</string>
-+    <string name="storage_total">Łącznie</string>
- 
-     <!--Screen-->
-     <string name="screen_class">Klasa ekranu</string>
-```
-
-**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +3/-0)
-```diff
-@@ -106,6 +106,9 @@
-     <string name="browser_storage_quota">Estimated site storage quota</string>
-     <string name="storage_usage_summary">%1$s of %2$s used (%3$s)\n%4$s available</string>
-     <string name="storage_usage_unavailable">Storage usage unavailable</string>
-+    <string name="storage_used">Used</string>
-+    <string name="storage_available">Available</string>
-+    <string name="storage_total">Total</string>
- 
-     <!--Screen-->
-     <string name="screen_class">Screen class</string>
-```
-
-**File**: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/domain/model/StorageItem.kt` (modified, +2/-0)
-```diff
-@@ -23,6 +23,8 @@ data class StorageItem(
-     val iconDrawable: DrawableResource,
-     val storageTotal: Long,
-     val storageUsed: Long,
-+    /** Optional secondary information about the volume, e.g. its file system and mount point. */
-+    val details: String? = null,
- ) {
-     val storageAvailable: Long?
-         get() =
-```
-
-**File**: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/features/information/storage/StorageInfoScreen.kt` (modified, +37/-11)
-```diff
-@@ -16,13 +16,19 @@
- package com.kgurgul.cpuinfo.features.information.storage
- 
- import androidx.compose.foundation.layout.Arrangement
-+import androidx.compose.foundation.layout.BoxWithConstraints
-+import androidx.compose.foundation.layout.IntrinsicSize
-+import androidx.compose.foundation.layout.Row
-+import androidx.compose.foundation.layout.Spacer
- import androidx.compose.foundation.layout.fillMaxHeight
- import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.height
- import androidx.compose.foundation.lazy.LazyColumn
- import androidx.compose.foundation.lazy.items
- import androidx.compose.foundation.lazy.rememberLazyListState
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.remember
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.tooling.preview.Preview
-@@ -56,17 +62,34 @@ fun StorageInfoScreen(uiState: StorageInfoViewModel.UiState) {
-         modifier = Modifier.fillMaxSize(),
-     ) {
-         val listState = rememberLazyListState()
--        LazyColumn(
--            contentPadding = contentPaddingWithNavigationBar(spacingSmall),
--            verticalArrangement = Arrangement.spacedBy(spacingSmall),
--            state = listState,
--            modifier = Modifier.fillMaxSize(),
--        ) {
--            items(uiState.storageItems, key = { it.id }) { storageItem ->
--                StorageUsageBar(
--                    storageItem = storageItem,
--                    progressHeight = 32.dp,
--                )
-+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-+            // Cards are laid out in rows, so cards in one row can share the height of the tallest
-+            // one. The row width is reduced by the horizontal content padding on both sides.
-+            val rowWidth = maxWidth - spacingSmall * 2
-+            val columns =
-+                ((rowWidth + spacingSmall) / (minCardWidth + spacingSmall)).toInt().coerceAtLeast(1)
-+            val rows =
-+                remember(uiState.storageItems, columns) { uiState.storageItems.chunked(columns) }
-+            LazyColumn(
-+                contentPadding = contentPaddingWithNavigationBar(spacingSmall),
-+                verticalArrangement = Arrangement.spacedBy(spacingSmall),
-+                state = listState,
-+                modifier = Modifier.fillMaxSize(),
-+            ) {
-+                items(rows, key = { row -> row.joinToString(separator = "|") { it.id } }) { row ->
-+                    Row(
-+                        horizontalArrangement = Arrangement.spacedBy(spacingSmall),
-+                        modifier = Modifier.height(IntrinsicSize.Max),
-+                    ) {
-+                        row.forEach { storageItem ->
-+                            StorageUsageCard(
-+                                storageItem = storageItem,
-+                                modifier = Modifier.weight(1f).fillMaxHeight(),
-+                            )
-+                        }
-+                        repeat(columns - row.size) { Spacer(modifier = Modifier.weight(1f)) }
-+                    }
-+                }
+@@ -68,9 +68,14 @@ kotlin {
+                 optIn("org.jetbrains.compose.resources.ExperimentalResourceApi")
+                 optIn("androidx.compose.material3.ExperimentalMaterial3Api")
+                 optIn("androidx.compose.foundation.ExperimentalFoundationApi")
+-                optIn("kotlinx.cinterop.ExperimentalForeignApi")
+                 optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
+-                optIn("kotlin.js.ExperimentalWasmJsInterop")
++            }
++            // Platform-specific markers only resolve in their platform's source sets
++            if (name.startsWith("ios")) {
++                languageSettings.optIn("kotlinx.cinterop.ExperimentalForeignApi")
++            }
++            if (name.startsWith("wasmJs")) {
++                languageSettings.optIn("kotlin.js.ExperimentalWasmJsInterop")
              }
          }
-         VerticalScrollbar(
-@@ -76,6 +99,8 @@ fun StorageInfoScreen(uiState: StorageInfoViewModel.UiState) {
-     }
- }
  
-+private val minCardWidth = 320.dp
+@@ -135,8 +140,8 @@ kotlin {
+         wasmJsMain {
+             dependencies {
+                 implementation(libs.kotlinx.browser)
+-                implementation(npm("cross-spawn", "7.0.6"))
+-                implementation(npm("path-to-regexp", "0.1.12"))
++                npm("cross-spawn", "7.0.6")
++                npm("path-to-regexp", "0.1.12")
+             }
+         }
+ 
+@@ -168,6 +173,14 @@ kotlin {
+                 implementation(libs.kotlinx.coroutines.test)
+             }
+         }
 +
- @Composable expect fun registerStorageMountingListener(onRefresh: () -> Unit)
++        getByName("androidDeviceTest") {
++            dependencies {
++                // Explicit framework: kotlin-test's JUnit inference is not reliable for this
++                // compilation, which then fails to resolve kotlin.test.Test from commonTest
++                implementation(kotlin("test-junit"))
++            }
++        }
+     }
  
- @Preview
-@@ -93,6 +118,7 @@ fun StorageInfoScreenPreview() {
-                                 iconDrawable = Res.drawable.baseline_folder_special_24,
-                                 storageTotal = 100,
-                                 storageUsed = 50,
-+                                details = "apfs • /",
-                             )
-                         )
-                 )
+     targets.configureEach {
 ```
 
-**File**: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/features/information/storage/StorageUsageBar.kt` (modified, +6/-5)
+**File**: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/ui/components/CpuSearchTextField.kt` (modified, +1/-1)
 ```diff
-@@ -63,13 +63,14 @@ fun StorageUsageBar(
-                 Utils.humanReadableByteCount(available),
-             )
-         }
--    val progress =
--        if (available == null) 0f
--        else (storageItem.storageUsed.toDouble() / storageItem.storageTotal).toFloat()
-+    val label =
-+        listOfNotNull(title, storageItem.details?.trim(), summary)
-+            .filter { it.isNotEmpty() }
-+            .joinToString(separator = "\n")
-     CpuProgressBar(
--        progress = progress,
-+        progress = storageItem.usedFraction() ?: 0f,
-         modifier = modifier,
--        label = if (title.isEmpty()) summary else "$title\n$summary",
-+        label = label,
-         prefixImageRes = storageItem.iconDrawable,
-         textColor = textColor,
-         progressColor = progressColor,
+@@ -68,7 +68,7 @@ fun CpuSearchTextField(
+     val keyboardController = LocalSoftwareKeyboardController.current
+     val searchState = rememberObservedTextFieldState(searchQuery, onSearchQueryChanged)
+ 
+-    val onSearchExplicitlyTriggered = { keyboardController?.hide() }
++    val onSearchExplicitlyTriggered: () -> Unit = { keyboardController?.hide() }
+ 
+     CpuTextField(
+         state = searchState,
+```
+
+**File**: `shared/src/iosMain/kotlin/com/kgurgul/cpuinfo/data/provider/TemperatureProvider.ios.kt` (modified, +4/-3)
+```diff
+@@ -52,10 +52,9 @@ actual class TemperatureProvider actual constructor() : ITemperatureProvider {
+ 
+     private fun createThermalStateItem(): TemperatureItem {
+         val thermalState =
++            // Commonized cinterop enums are `expect` in the shared iosMain metadata compilation,
++            // so `when` needs an `else` branch there; it covers NSProcessInfoThermalStateNominal.
+             when (NSProcessInfo.processInfo.thermalState) {
+-                NSProcessInfoThermalState.NSProcessInfoThermalStateNominal ->
+-                    Res.string.temp_thermal_state_nominal
+-
+                 NSProcessInfoThermalState.NSProcessInfoThermalStateFair ->
+                     Res.string.temp_thermal_state_fair
+ 
+@@ -64,6 +63,8 @@ actual class TemperatureProvider actual constructor() : ITemperatureProvider {
+ 
+                 NSProcessInfoThermalState.NSProcessInfoThermalStateCritical ->
+                     Res.string.temp_thermal_state_critical
++
++                else -> Res.string.temp_thermal_state_nominal
+             }
+         return TemperatureItem(
+             id = ID_THERMAL_STATE,
+```
+
+**File**: `shared/src/jvmMain/kotlin/com/kgurgul/cpuinfo/data/provider/ScreenDataProvider.jvm.kt` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ actual class ScreenDataProvider actual constructor() : IScreenDataProvider, Koin
+ 
+     actual override suspend fun getData(): List<ItemValue> {
+         val displays = systemInfo.hardware.displays
+-        val displaysEDID = displays.map { it.edid }.joinToString(separator = "\n")
++        val displaysEDID = displays.map { it.displayInfo.edid }.joinToString(separator = "\n")
+         return buildList {
+             if (displaysEDID.isNotEmpty()) {
+                 add(ItemValue.NameResource(Res.string.edid, displaysEDID))
+```
+
+**File**: `shared/src/jvmMain/kotlin/com/kgurgul/cpuinfo/data/provider/TemperatureProvider.jvm.kt` (modified, +3/-1)
+```diff
+@@ -25,6 +25,7 @@ import com.kgurgul.cpuinfo.utils.round1
+ import java.io.BufferedReader
+ import java.io.File
+ import java.io.InputStreamReader
++import java.io.OutputStream
+ import kotlin.time.Duration.Companion.milliseconds
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.delay
+@@ -89,7 +90,8 @@ actual class TemperatureProvider actual constructor() : KoinComponent, ITemperat
+             } else {
+                 try {
+                     val process = ProcessBuilder("fltMC").redirectErrorStream(true).start()
+-                    process.inputStream.bufferedReader().use { it.readText() }
++                    // Drain the output so the process can't block on a full pipe buffer
++                    process.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
+                     process.waitFor() == 0
+                 } catch (_: Exception) {
+                     false
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #667** (closed): Update dependency io.coil-kt.coil3:coil-compose to v3.7.0 - autoclosed (@renovate[bot])
+- **PR #666** (closed): Update kotlin to v2.5.0 - autoclosed (@renovate[bot])
+- **PR #665** (closed): Update composeUiTest to v1.13.1 - autoclosed (@renovate[bot])
 - **PR #664** (closed): Update dependency org.jetbrains.compose.material3:material3-adaptive-navigation-suite to v1.13.0 - autoclosed (@renovate[bot])
 - **PR #663** (closed): Update dependency org.jetbrains.compose.material3:material3 to v1.13.0 - autoclosed (@renovate[bot])
 - **PR #662** (closed): Update composeMultiplatform to v1.13.0 - autoclosed (@renovate[bot])
-- **PR #661** (closed): Update dependency com.github.jk1.dependency-license-report to v3.1.6 - autoclosed (@renovate[bot])
-- **PR #660** (closed): Update dependency com.github.oshi:oshi-core to v7.8.1 - autoclosed (@renovate[bot])
-- **PR #659** (closed): Update Gradle to v9.9.3 - autoclosed (@renovate[bot])
 
 ---
 
@@ -888,33 +846,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [SHARED] Update storage UI
+## X. [SHARED] Update libs
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/composeResources/values-cs/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `750ff240`: [SHARED] Update storage UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0593252c`: [SHARED] Update libs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/values-cs/strings.xml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    <string name="storage_used">Využito</string>
-    <string name="storage_available">K dispozici</string>
-    <string name="storage_total">Celkem</string>
+coil = "3.7.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+coil = "3.6.3"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `750ff240` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0593252c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `b8239997`  
+> **Source Version**: `ca805bb9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T05:54:42.682Z  
+> **Timestamp**: 2026-12-08T12:44:54.971Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T05:54:42.674Z  
+> **Harvest Timestamp**: 2026-12-08T12:44:54.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32564 stars
+- **Stars / Engagement**: 32696 stars
 
 ---
 
@@ -2025,14 +2025,16 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16368** (2026-12-06): **[Bug] MySQL 批量执行多条 INSERT 时报错，同一脚本在 DataGrip 中执行正常**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.0  ### 问题描述 / Problem description  在 DBX 中执行包含多条 INSERT 的 SQL 脚本时报错；相同脚本在 DataGrip 中可以正常执行。 DBX 显示的错误信息为：MySQL batch returned fewer results than expected (expected 5, received 1).  <img width="1111" height="902" alt="e7f611fbac2bc5b6a5aaf5b66cb2fb59" src="https://github.com/user-attachments/assets/c3a012e2-f751-454a-b306-316a0abde70f" /> 1.复现步骤 在 DBX 中连接 MySQL 数据库并打开 SQL 编辑器。 放入包含多条 INSERT 的 SQL 脚本，各语句之间使用分号分隔。 批量执行这些语句。 DBX 显示上述错误。 在 DataGrip 中连接同一数据库，执行相同脚本，可以正常执行。 2.预期结果 DBX 能正常执行包含多条 INSERT 的脚本，并正确展示各条语句的执行结果或受影响行数。  ### 支持信息 / Support information  DBX 版本: v0.6.77 (0.6.77-beta.20261201.1) 运行环境: 桌面端 操作系统: macOS 27.2 系统架构: aarch64 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) 数据库类型: mysql, plugin, redis, sqlserver  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
-
-- **Issue #16357** (2026-12-06): **[Bug] v0.6.77 开启侧边栏附加信息后树中不显示**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### AI 摘要 在 v0.6.77 中开启导航侧边栏的附加信息（注释和对象大小）后，树结构没有显示这些信息。  ### 原始描述 v0.6.77 开启导航里的侧边栏附加信息（注释+对象大小）后树中不显示 (=^・ω・^=)
+- **Issue #16581** (2026-12-08): **[Bug] 数据比对同步 SQL 生成错误：DEFAULT '' 的闭合引号丢失，导致生成的 ALTER TABLE 语法错误**
+  *Symptoms*: ## 环境 - dbx 版本：0.6.78 - 操作：使用「数据比对 / Schema 比对」功能生成同步 SQL - 数据库版本：未提供 - 日志/错误堆栈：未提供  ## 问题描述 使用数据比对功能生成同步 SQL 时，对于默认值为空字符串（`DEFAULT ''`）的列，生成的 `ALTER TABLE ... MODIFY COLUMN` 语句中闭合单引号丢失，产出非法 SQL，无法执行。  ## 实际生成（错误） ```sql ALTER TABLE `ycfywms`.`erp_auto_outbound`   MODIFY COLUMN `product_name` varchar(255) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_unicode_ci` NOT NULL DEFAULT ' COMMENT '产品名称'; ``` `DEFAULT '` 后缺少闭合的 `'`，语句语法不合法。  ## 期望生成 ```sql ALTER TABLE `ycfywms`.`erp_auto_outbound`   MODIFY COLUMN `product_name` varchar(255) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_unicode_ci` NOT NULL DEFAULT '' COMMENT '产品名称'; ``` 即 `DEFAULT ''` 应为两个成对的单引号，且后续 `COMMENT` 子句完整。  ## 原因分析（描述中的推测） 原列表定义应为 `NOT NULL DEFAULT '' COMMENT '产品名称'`。生成器在拼接列定义时，处理字符串默认值 `''` 的转义/引号逻辑可能存在缺陷： - 空字符串默认值被序列化为单个 `'`，而不是成对的 `''`； - 结果把紧随其后的 ` COMMENT ` 一并吞进字符串字面量，最终输出 `DEFAULT ' COMMENT '产品名称'`，既丢失了空串默认值，又破坏了 `COMMENT` 子句。  推测问题出在「默认值序列化」与「列定义拼接」两个环节的引号处理上（空串未按 `''` 输出，或对含引号的默认值做了错误的 trim/转义）。  ## 影响 - 生成的同步 SQL 直接报 `You have an error in your SQL syntax`，无法执行； - 对含 `DEFAULT ''` 列的表，数据比对 → 同步流程整体不可用； - 用户若不仔细检查，容易误把错误 SQL 执行失败误判为数据库问题。  ## 建议修复 1. 默认值序列化时，字符串一律输出为成对的单引号包裹，空串输出 `''`（不是 `'`）； 2. 内部单引号需转义为 `''`（MySQL 风格）； 3. 生成 SQL 前做一次语法自校验（如用 `sqlparser` / 驱动 `Prepare` 只解析不执行）或对列定义做单测覆盖：    - `DEFAULT ''`    - `DEFAULT 'abc'`    - `DEFAULT 'a''b'`    - `DEFAULT NULL`    - 含 `COMMENT` 的组合 4. 建议补一个端到端用例：源/目标两表列定义仅默认值不同，断言生成的 SQL 可被 MySQL 成功执行。  ## 最小复现表结构 ```sql CREATE TABLE `t_repro` (   `product_name` varchar(
   **Post-Mortem & Fix Analysis**:
-  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16325  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
-  > 重新安装软件已解决，关闭lssues
+  > 已在 `970f4b5f9` 中修复，将包含在 v0.6.79 中，本 Issue 将关闭。  根因：结构对比生成列定义时，把任何以单引号开头的默认值都当作“已带引号的字面量”原样输出。空字符串默认值在部分 MySQL 兼容服务端的元数据中会表现为一个未闭合的单引号（`'`），于是生成的 `DEFAULT '` 与随后的 ` COMMENT '产品名称'` 拼接到一起，产出非法 SQL。  修复：默认值渲染先校验是否为完整的 SQL 字符串字面量；未闭合的引号按“结束引号在元数据中丢失”恢复，`DEFAULT ''`、`DEFAULT 'abc'` 等完整字面量保持原样。schema 对比与结构传输两条路径共用同一实现，并补充了 `'`、空串、`''`、完整字面量、截断字面量的单测。  请在 v0.6.79 发布并升级后再次验证。如果问题仍然存在，请新建 Issue，不要在本 Issue 继续留言。新 Issue 中请注明当前版本号、复现步骤和相关日志，并引用本 Issue。 
+
+- **Issue #16430** (2026-12-07): **[Bug] 隐藏工具栏更新入口后设置页手动检测被跳过**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：　  ### AI 摘要 顶部右侧工具栏的更新入口被隐藏时，设置页中的手动检测更新功能也会被跳过，导致无法手动检查更新。  ### 原始描述 顶部右侧工具栏的更新入口被隐藏时，设置页的手动检测也会被跳过
+  **Post-Mortem & Fix Analysis**:
+  > /claim  已定位根因：设置页 checkAllUpdates 传入 silent: true 避免弹窗，但 useAppUpdater 将 silent 同时视为后台检查，在隐藏工具栏更新入口时直接短路。准备拆分 openDialog 选项并补齐回归测试。
+  > ✅ @Evvvvvvvan 已认领 #16430，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2049,698 +2051,578 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55c3ac2c` (2026-12-07)
-**Commit Message**: fix(tabs): keep the new-query action slot independent of overflow state (#16063)
+### Incident Patch 1: `659d3951` (2026-12-08)
+**Commit Message**: fix(tabs): focus the save action in the unsaved-changes confirm (#16574)
 
-* fix(tabs): keep the new-query action slot independent of overflow state
+Closing tabs with unsaved changes opened a dialog whose initial focus came
+from the focus scope: the first tabbable node, which is the dirty-tab list
+trigger for a batch close and Cancel for a single tab. The caret therefore
+looked lost and Enter dismissed the close instead of saving.
 
-* fix(tabs): keep new-query and tab-list slots apart in wrap layouts
+- Focus the action that resolves the close (batch save, else save) through
+  Reka's open-auto-focus hook, falling back to its own order while a tab
+  still needs type recovery.
+- Give the footer a single primary action: batch save stays filled, the
+  current-tab save drops to outline when both are shown.
+- Move Cancel to the leading edge, tone the discard actions as
+  destructive, and separate the current-tab pair from the batch pair.
 
-* Keep pinned tab action controls aligned to the first row
-
----------
-
-Co-authored-by: zipg <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/components/layout/EditorGroupTabBar.vue` (modified, +8/-6)
+**File**: `apps/desktop/src/components/layout/AppTabBar.vue` (modified, +38/-7)
 ```diff
-@@ -236,6 +236,11 @@ const closeTabsAfterLabel = computed(() => t(isVerticalLayout.value ? "contextMe
- const isTwoRowLayout = computed(() => !isVerticalLayout.value && settingsStore.editorSettings.tabGroupRows === "two-row" && settingsStore.editorSettings.tabGroupMode !== "none");
- const isWrapLayout = computed(() => !isVerticalLayout.value && settingsStore.editorSettings.tabLayout === "wrap");
- const hasWrapRowLimit = computed(() => isWrapLayout.value && settingsStore.editorSettings.tabWrapMaxRows > 0);
-+// The new-query button may only join the flex flow when nothing overlays the
-+// row's right edge. Two-row mode keeps its tab-list arrow visible even with
-+// wrap enabled, so there the button must stay in the reserved overlay slot
-+// (arrow at right-0, button at right-7) instead of being covered by it.
-+const isNewQueryActionOverlay = computed(() => !isWrapLayout.value || isTwoRowLayout.value);
- // The icon-only collapse only exists in the vertical toolbar; horizontal
- // placements must ignore the persisted collapse state entirely.
- const isTabBarCollapsed = computed(() => isVerticalLayout.value && !!props.tabBarCollapsed);
-@@ -2771,7 +2776,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
-     </div>
-     <div
-       class="relative flex w-full min-w-0 shrink-0 overflow-hidden"
--      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': showOverflowControl && canNewQuery }]"
-+      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': canNewQuery && !isVerticalLayout && isNewQueryActionOverlay }]"
-     >
-       <LightDropdown
-         v-if="!isVerticalLayout && !isTwoRowLayout"
-@@ -2815,10 +2820,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
-           <template v-for="section in stripSections" :key="section.key">
-             <div
-               class="tab-section-frame"
--              :class="[
--                isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''],
--                { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && section.key === stripSections[0]?.key && showOverflowControl },
--              ]"
-+              :class="[isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''], { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && !isWrapLayout && section.key === stripSections[0]?.key }]"
-             >
-               <div
-                 v-if="!isWrapLayout && hasHorizontalFixedRows && (tabSectionScroll(section.key).hasTabOverflow.value || tabSectionHasOverflow(section.key))"
-@@ -3068,7 +3070,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
-             type="button"
-             data-new-query-tab
-             class="tab-bar-action-button inline-flex shrink-0 self-center items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
--            :class="showOverflowControl ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
-+            :class="isNewQueryActionOverlay ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
-             :aria-label="t('toolbar.newQuery')"
-             @click="toolbar?.newQuery(groupId)"
-           >
+@@ -198,6 +198,32 @@ function handleSaveAndClose() {
+   }
+ }
+ 
++// Enter activates whatever holds focus, and Reka focuses the first tabbable node
++// on mount - here the dirty-list trigger or Cancel - so Enter used to dismiss the
++// confirm. Focus the action that resolves the close instead.
++const closeConfirmSaveRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
++const closeConfirmSaveAllRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
++
++function closeConfirmButtonElement(button: HTMLElement | { $el?: HTMLElement } | null): HTMLElement | null {
++  if (button instanceof HTMLElement) return button;
++  return button?.$el instanceof HTMLElement ? button.$el : null;
++}
++
++function closeConfirmPrimaryAction(): HTMLElement | null {
++  if (showCloseConfirmBulkActions.value && !closeHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveAllRef.value);
++  if (!closeCurrentHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveRef.value);
++  // Saving is unavailable while a tab still needs type recovery; fall back to
++  // Reka's own focus order.
++  return null;
++}
++
++function handleCloseConfirmOpenAutoFocus(event: Event) {
++  const target = closeConfirmPrimaryAction();
++  if (!target) return;
++  event.preventDefault();
++  target.focus({ preventScroll: true });
++}
++
+ function handleDiscardAndClose() {
+   queryStore.forceClosePendingTab();
+   emit("discard-tab-close");
+@@ -246,7 +272,7 @@ function handleCancelClose() {
+       }
+     "
+   >
+-    <DialogContent class="min-w-0 sm:max-w-md">
++    <DialogContent class="min-w-0 sm:max-w-md" @open-auto-focus="handleCloseConfirmOpenAutoFocus">
+       <DialogHeader>
+         <DialogTitle class="flex items-center gap-2">
+           <AlertTriangle class="h-5 w-5 text-amber-500" />
+@@ -284,12 +310,17 @@ function handleCancelClose() {
+           </PopoverContent>
+         </Popover>
+       </div>
+-      <DialogFooter class="min-w-0 sm:flex-wrap">
+-        <Button variant="outline" @click="handleCancelClose">{{ t("common.cancel") }}</Button>
+-        <Button v-if="showCloseConfirmBulkActions" variant="secondary" class="border-border" @click="handleDiscardAllAndClose">{{ t("editor.discardAllChanges") }}</Button>
+-        <Button v-if="showCloseConfirmBulkActions && !closeHasTypeRecovery" @click="handleSaveAllAndClose">{{ t("editor.saveAllChanges") }}</Button>
+-        <Button variant="secondary" class="border-border" @click="handleDiscardAndClose">{{ t(closeCurrentHasTypeRecovery ? "objects.typeManagementDiscardClose" : "editor.discardChanges") }}</Button>
+-        <Button v-if="!closeCurrentHasTypeRecovery" @click="handleSaveAndClose">{{ t("savedSql.save") }}</Button>
++      <!-- Escape sits apart on the left, then the current-tab actions, a hairline
++           divider, and the batch actions. Only the action that resolves the whole
++           pending close keeps primary emphasis, so the two save buttons never
++           look alike and Enter always matches the emphasised action. -->
++      <DialogFooter class="min-w-0 gap-2 sm:flex-wrap sm:items-center">
++        <Button variant="ghost" class="min-w-0 text-muted-foreground sm:mr-auto" data-close-confirm-action="cancel" @click="handleCancelClose">{{ t("common.cancel") }}</Button>
++        <Button variant="destructive" class="min-w-0" data-close-confirm-action="discard" @click="handleDiscardAndClose">{{ t(closeCurrentHasTypeRecovery ? "objects.typeManagementDiscardClose" : "editor.discardChanges") }}</Button>
++        <Button v-if="!closeCurrentHasTypeRecovery" :variant="showCloseConfirmBulkActions ? 'outline' : 'default'" class="min-w-0" data-close-confirm-action="save" @click="handleSaveAndClose" ref="closeConfirmSaveRef">{{ t("savedSql.save") }}</Button>
++        <span v-if="showCloseConfirmBulkActions" aria-hidden="true" data-close-confirm-group-divider class="hidden h-6 w-px shrink-0 bg-foreground/20 sm:block" />
++        <Button v-if="showCloseConfirmBulkActions" variant="destructive" class="min-w-0" data-close-confirm-action="discard-all" @click="handleDiscardAllAndClose">{{ t("editor.discardAllChanges") }}</Button>
++        <Button v-if="showCloseConfirmBulkActions && !closeHasTypeRecovery" class="min-w-0" data-close-confirm-action="save-all" @click="handleSaveAllAndClose" ref="closeConfirmSaveAllRef">{{ t("editor.saveAllChanges") }}</Button>
+       </DialogFooter>
+     </DialogContent>
+   </Dialog>
 ```
 
-**File**: `apps/desktop/src/components/layout/__tests__/EditorGroupTabBar.behavior.spec.ts` (modified, +145/-0)
+**File**: `apps/desktop/src/components/layout/__tests__/AppTabBar.closeConfirmFocus.spec.ts` (added, +107/-0)
 ```diff
-@@ -325,6 +325,151 @@ describe("EditorGroupTabBar behavior", () => {
-     host.remove();
+@@ -0,0 +1,107 @@
++// @vitest-environment happy-dom
++import { createApp, h, nextTick, type App as VueApp } from "vue";
++import { createPinia, setActivePinia } from "pinia";
++import { afterEach, describe, expect, it } from "vitest";
++import i18n from "@/i18n";
++import AppTabBar from "../AppTabBar.vue";
++import { useQueryStore } from "@/stores/queryStore";
++import { useSettingsStore } from "@/stores/settingsStore";
++import type { QueryTab } from "@/types/database";
++
++function queryTab(id: string, sql: string, originalSql: string): QueryTab {
++  return { id, title: id, sql, originalSql, mode: "query", connectionId: "mysql-local", database: "app", isExecuting: false } as QueryTab;
++}
++
++const mounted: Array<{ app: VueApp; host: HTMLDivElement }> = [];
++
++function mountTabBar() {
++  const pinia = createPinia();
++  setActivePinia(pinia);
++  const store = useQueryStore();
++  const settings = useSettingsStore();
++  settings.editorSettings.confirmUnsavedSqlClose = true;
++  settings.editorSettings.tabGroupMode = "connection";
++  const host = document.createElement("div");
++  document.body.appendChild(host);
++  const app = createApp({ render: () => h(AppTabBar) });
++  app.use(pinia);
++  app.use(i18n);
++  app.mount(host);
++  mounted.push({ app, host });
++  return { store };
++}
++
++async function settle() {
++  await nextTick();
++  await nextTick();
++  await nextTick();
++  await new Promise((resolve) => setTimeout(resolve, 0));
++  await nextTick();
++}
++
++/** User-visible reading order of the confirm's footer actions. */
++function renderedActions(): string[] {
++  return [...document.querySelectorAll<HTMLElement>("[data-close-confirm-action]")].map((element) => element.dataset.closeConfirmAction ?? "");
++}
++
++function focusedAction(): string | undefined {
++  return document.activeElement?.getAttribute("data-close-confirm-action") ?? undefined;
++}
++
++async function openBulkCloseConfirm() {
++  const mountedBar = mountTabBar();
++  const { store } = mountedBar;
++  store.tabs = [queryTab("Query alpha", "SELECT 1", "SELECT 0"), queryTab("Query beta", "SELECT 2", "SELECT 0")];
++  store.groups = [{ id: "main", tabIds: store.tabs.map((tab) => tab.id), activeTabId: "Query alpha" }];
++  store.activeTabId = "Query alpha";
++  store.focusedGroupId = "main";
++  store.closeTabsByIds(["Query alpha", "Query beta"]);
++  await settle();
++  return mountedBar;
++}
++
++async function openSingleCloseConfirm() {
++  const mountedBar = mountTabBar();
++  const { store } = mountedBar;
++  store.tabs = [queryTab("Query alpha", "SELECT 1", "SELECT 0")];
++  store.groups = [{ id: "main", tabIds: ["Query alpha"], activeTabId: "Query alpha" }];
++  store.activeTabId = "Query alpha";
++  store.focusedGroupId = "main";
++  store.closeTab("Query alpha");
++  await settle();
++  return mountedBar;
++}
++
++afterEach(() => {
++  for (const { app, host } of mounted.splice(0)) {
++    app.unmount();
++    host.remove();
++  }
++});
++
++// Enter activates whatever holds focus, so the regression is "which action owns
++// focus when the confirm opens" rather than any key handling of our own.
++describe("AppTabBar unsaved-changes confirm default action", () => {
++  it("focuses the batch save for a batch close, with current-tab actions first", async () => {
++    const { store } = await openBulkCloseConfirm();
++
++    expect(store.showCloseConfirm).toBe(true);
++    // Reading order: escape, current-tab pair, batch pair (batch save last).
++    expect(renderedActions()).toEqual(["cancel", "discard", "save", "discard-all", "save-all"]);
++    expect(focusedAction()).toBe("save-all");
++  });
++
++  it("focuses Save for a single dirty tab", async () => {
++    const { store } = await openSingleCloseConfirm();
++
++    expect(store.showCloseConfirm).toBe(true);
++    expect(renderedActions()).toEqual(["cancel", "discard", "save"]);
++    expect(focusedAction()).toBe("save");
++  });
++
++  it("never leaves focus on the dismiss action, which is what Enter used to do", async () => {
++    await openBulkCloseConfirm();
++
++    expect(focusedAction()).not.toBe("cancel");
++  });
++});
+```
+
+---
+
+### Incident Patch 2: `41c31386` (2026-12-07)
+**Commit Message**: fix(storage): report the failing stage of secret-store migration
+
+**File**: `apps/desktop/src/lib/backend/migration.ts` (modified, +1/-0)
+```diff
+@@ -23,6 +23,7 @@ export interface MigrationPreflight {
+   errorMessage?: string | null;
+   errorCode?: string | null;
+   errorDetail?: string | null;
++  failedStage?: string | null;
+   dataDir?: string;
+   backupDir?: string;
+   keyFileConfigured?: boolean;
+```
+
+**File**: `apps/desktop/src/stores/migrationStore.spec.ts` (modified, +2/-1)
+```diff
+@@ -257,12 +257,13 @@ describe("migration store", () => {
+     expect(store.blocking.value).toBe(false);
    });
- 
-+  it("keeps the new query slot out of flow before any overflow is measured", async () => {
-+    const store = useQueryStore();
-+    const settings = useSettingsStore();
-+    settings.editorSettings.appLayout = "separated";
-+    settings.editorSettings.tabGroupMode = "connection";
-+    settings.editorSettings.tabGroupRows = "single";
-+    settings.editorSettings.tabLayout = "scroll";
-+    settings.editorSettings.tabPlacement = "top";
-+    const id = store.createTab("pg-1", "app", "users", "data", "public");
-+    const actions = createNoopEditorToolbarActions();
-+    actions.canNewQuery = ref(true);
-+    const { app, host } = mountBar(store.groups[0].id, [id], id, pinia, undefined, undefined, actions);
-+    await settle();
-+
-+    // happy-dom cannot report overflow, so this is the "fits" branch. The button
-+    // must already occupy its reserved slot: letting it enter/leave flow changed
-+    // the measured strip width by 16px, which flipped showOverflowControl every
-+    // frame and made the icon flicker at a nearly full row (#16019).
-+    const actionControls = host.querySelector<HTMLElement>(".has-tab-action-controls");
-+    const button = host.querySelector<HTMLButtonElement>("[data-new-query-tab]")!;
-+    expect(actionControls, "the action slot must be reserved for as long as the button exists").not.toBeNull();
-+    expect(button.classList.contains("absolute"), "the button must stay an overlay, never in flow").toBe(true);
-+    expect(button.classList.contains("right-7")).toBe(true);
-+    expect(button.classList.contains("mx-0.5")).toBe(false);
-+
-+    app.unmount();
-+    host.remove();
-+  });
-+
-+  it("keeps the pinned row's overflow gutter independent of the overflow state", async () => {
-+    const store = useQueryStore();
-+    const settings = useSettingsStore();
-+    settings.editorSettings.appLayout = "separated";
-+    settings.editorSettings.tabGroupMode = "none";
-+    settings.editorSettings.tabGroupRows = "single";
-+    settings.editorSettings.tabLayout = "scroll";
-+    settings.editorSettings.tabPlacement = "top";
-+    const pinnedId = store.createTab("pg-1", "app", "Pinned", "query");
-+    const regularId = store.createTab("pg-1", "app", "Regular", "query");
-+    store.tabs.find((tab) => tab.id === pinnedId)!.pinned = true;
-+    const actions = createNoopEditorToolbarActions();
-+    actions.canNewQuery = ref(true);
-+    const { app, host } = mountBar(store.groups[0].id, [pinnedId, regularId], regularId, pinia, undefined, undefined, actions);
-+    await settle();
-+
-+    // The first row shares its right edge with the action controls. Its
-+    // reservation changes the row's measured width, so it must not follow
-+    // showOverflowControl (#16019).
-+    const frames = Array.from(host.querySelectorAll<HTMLElement>(".tab-section-frame"));
-+    expect(frames).toHaveLength(2);
-+    expect(frames[0]!.classList.contains("tab-section-frame--with-overflow-control")).toBe(true);
-+    expect(frames[1]!.classList.contains("tab-section-frame--with-overflow-control")).toBe(false);
-+
-+    app.unmount();
-+    host.remove();
-+  });
-+
-+  it("keeps the new query button in flow in wrap layout", async () => {
-+    const store = useQueryStore();
-+    const settings = useSettingsStore();
-+    settings.editorSettings.appLayout = "separated";
-+    settings.editorSettings.tabGroupMode = "connection";
-+    settings.editorSettings.tabGroupRows = "single";
-+    settings.editorSettings.tabLayout = "wrap";
-+    settings.editorSettings.tabPlacement = "top";
-+    const id = store.createTab("pg-1", "app", "users", "data", "public");
-+    const actions = createNoopEditorToolbarActions();
-+    actions.canNewQuery = ref(true);
-+    const { app, host } = mountBar(store.groups[0].id, [id], id, pinia, undefined, undefined, actions);
-+    await settle();
-+
-+    // Wrap layout has no overflow arrow, so nothing needs a reserved overlay
-+    // slot; the button keeps trailing the multi-row strip in flow.
-+    const button = host.querySelector<HTMLButtonElement>("[data-new-query-tab]")!;
-+    expect(button.classList.contains("absolute")).toBe(false);
-+    expect(button.classList.contains("mx-0.5")).toBe(true);
-+    expect(host.querySelector(".has-tab-action-controls")).toBeNull();
-+
-+    app.unmount();
-+    host.remove();
-+  });
-+
-+  it("keeps the new query and tab-list controls in separate slots in two-row wrap", async () => {
-+    const store = useQueryStore();
-+    const settings = useSettingsStore();
-+    settings.editorSettings.appLayout = "separated";
-+    settings.editorSettings.tabGroupMode = "connection";
-+    settings.editorSettings.tabGroupRows = "two-row";
-+    settings.editorSettings.tabLayout = "wrap";
-+    settings.editorSettings.tabPlacement = "top";
-+    const id = store.createTab("pg-1", "app", "users", "data", "public");
-+    const actions = createNoopEditorToolbarActions();
-+    actions.canNewQuery = ref(true);
-+    acti
+   it("retries a failed migration and completes without losing the error report", async () => {
+-    const failed = { ...pending(), state: "failed" as const, errorCode: "BACKUP_FAILED", errorMessage: "Cannot create backup" };
++    const failed = { ...pending(), state: "failed" as const, errorCode: "BACKUP_FAILED", errorMessage: "Cannot create backup", failedStage: "backup" };
+     const retry = vi.fn().mockResolvedValue(report);
+     const store = useMigrationStore({ migrationStatus: vi.fn().mockResolvedValueOnce(failed).mockResolvedValue(done()), migrationStart: vi.fn().mockRejectedValue(new Error("failure")), migrationRetry: retry, migrationCleanupBackups: vi.fn() });
+     await store.start();
+     expect(store.state.errorCode).toBe("BACKUP_FAILED");
+     expect(store.diagnostic().actionError).toBe("migrationFailed");
++    expect(store.diagnostic().failedStage).toBe("backup");
+     await store.retry();
+     expect(retry).toHaveBeenCalledOnce();
+     expect(store.state.step).toBe(3);
 ```
 
-**File**: `apps/desktop/src/components/layout/appTabBar.css` (modified, +20/-11)
+**File**: `apps/desktop/src/stores/migrationStore.ts` (modified, +1/-0)
 ```diff
-@@ -75,6 +75,7 @@
-   height: 100% !important;
-   min-height: 0;
-   align-items: stretch;
-+  padding-inline-end: 0;
- }
- 
- .horizontal-fixed-tabs-scroll:not(.wrap-mode) {
-@@ -195,8 +196,13 @@
-  * the strip re-widened — an endless per-frame flicker. A constant reservation
-  * keeps hasTabOverflow stable, so the arrow becomes a pure overlay that never
-  * alters the layout it is measured from. The overflow control stays at the far
-- * right; when the new-query button is also visible, the strip reserves both
-- * adjacent 28px action slots. */
-+ * right; the new-query action slot is reserved for as long as the button exists
-+ * (canNewQuery), NOT only while the arrow shows. Gating the action slot on
-+ * showOverflowControl made the button jump between flow and an absolute
-+ * overlay, which changed the strip width by 16px and rebuilt the same loop for
-+ * any tab row whose content landed in that band (#16019). Two-row mode keeps
-+ * the arrow visible even with wrap enabled, so the action slot also stays
-+ * reserved there — the button would otherwise sit in flow under the arrow. */
- .app-tab-bar:not(.horizontal-fixed-tabs):not(.vertical-tab-layout):is(:not(.tab-wrap-mode), .tab-two-row-groups) .app-tab-strip {
-   padding-inline-end: 2.5rem;
- }
-@@ -236,15 +242,13 @@
- }
- 
- /* In the fixed-row layout, only the first row shares its right edge with the
-- * action controls. The fixed row must retain the full width of its own strip. */
--.horizontal-fixed-tabs .has-tab-overflow-control .app-tab-strip {
--  padding-inline-end: 0;
--}
--
--.horizontal-fixed-tabs > .has-tab-overflow-control {
--  padding-inline-end: 0;
--}
--
-+ * action controls. The fixed row must retain the full width of its own strip.
-+ * The frame's reservation is applied unconditionally to that first row (not
-+ * only while the arrow is visible) for the same reason as the single-row
-+ * reservation above — a state-dependent frame padding is itself a measurement
-+ * feedback loop (#16019). Wrap mode renders neither the arrow nor the overlay
-+ * button, so it never carries this class: the gutter would only steal width
-+ * from the row. */
- .horizontal-fixed-tabs-scroll .tab-section-frame--with-overflow-control {
-   padding-inline-end: 35px;
- }
-@@ -265,6 +269,11 @@
-   inset-inline-end: 0;
- }
- 
-+/* Align the new-query overlay with the center of the 2.25rem first row. */
-+.horizontal-fixed-tabs:not(.tab-wrap-mode) [data-new-query-tab] {
-+  top: 1.125rem;
-+}
-+
- .horizontal-fixed-tabs .tab-overflow-control {
-   box-sizing: border-box;
-   width: 28px;
+@@ -185,6 +185,7 @@ export function useMigrationStore(backend: MigrationApi = api) {
+       backupPath: s?.backupPath,
+       errorCode: state.errorCode,
+       errorDetail: s?.errorDetail,
++      failedStage: s?.failedStage,
+     };
+   }
+   function enter() {
 ```
 
----
-
-### Incident Patch 2: `b5f442a6` (2026-12-06)
-**Commit Message**: fix(tunnel): surface HTTP tunnel connection failures (#16349)
-
-* fix(tunnel): surface HTTP tunnel connection failures
-
-* fix(tunnel): preserve SQL errors on normal session closure
-
----------
-
-Co-authored-by: changqing.li <[REDACTED_EMAIL]>
-
-**File**: `crates/dbx-core/src/connection/mod.rs` (modified, +31/-24)
+**File**: `crates/dbx-core/src/persistence/storage.rs` (modified, +26/-2)
 ```diff
-@@ -2661,18 +2661,21 @@ impl AppState {
-         }
- 
-         // A static tunnel has already chosen the TCP port, even if it is 1433.
--        db::sqlserver::connect_with_port_explicit_and_init_script(
--            host,
--            port,
--            config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
--            &config.username,
--            &config.password,
--            config.database.as_deref(),
--            config.url_params.as_deref(),
--            config.init_script.as_deref(),
--            connect_timeout,
--        )
--        .await?;
-+        self.http_tunnels
-+            .with_connection_errors(host, port, |port| {
-+                db::sqlserver::connect_with_port_explicit_and_init_script(
-+                    host,
-+                    port,
-+                    config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
-+                    &config.username,
-+                    &config.password,
-+                    config.database.as_deref(),
-+                    config.url_params.as_deref(),
-+                    config.init_script.as_deref(),
-+                    connect_timeout,
-+                )
-+            })
-+            .await?;
-         Ok(ConnectionTestResult::success("Connection successful"))
-     }
- 
-@@ -2704,18 +2707,22 @@ impl AppState {
-             return Ok(PoolKind::agent(client));
-         }
- 
--        let client = db::sqlserver::connect_with_port_explicit_and_init_script(
--            host,
--            port,
--            config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
--            &config.username,
--            &config.password,
--            config.database.as_deref(),
--            config.url_params.as_deref(),
--            config.init_script.as_deref(),
--            connect_timeout,
--        )
--        .await?;
-+        let client = self
-+            .http_tunnels
-+            .with_connection_errors(host, port, |port| {
-+                db::sqlserver::connect_with_port_explicit_and_init_script(
-+                    host,
-+                    port,
-+                    config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
-+                    &config.username,
-+                    &config.password,
-+                    config.database.as_deref(),
-+                    config.url_params.as_deref(),
-+                    config.init_script.as_deref(),
-+                    connect_timeout,
-+                )
-+            })
-+            .await?;
-         Ok(PoolKind::SqlServer(Arc::new(tokio::sync::Mutex::new(client))))
-     }
- 
-```
-
-**File**: `crates/dbx-driver-support/src/http_tunnel.rs` (modified, +354/-67)
-```diff
-@@ -2,22 +2,31 @@ use bytes::Bytes;
- use reqwest::header::{HeaderValue, AUTHORIZATION, CONTENT_TYPE};
- use reqwest::{Client, StatusCode, Url};
- use std::collections::HashMap;
-+use std::future::Future;
- use std::sync::Arc;
- use tokio::io::{AsyncReadExt, AsyncWriteExt};
- use tokio::net::{TcpListener, TcpStream};
--use tokio::sync::Mutex;
-+use tokio::sync::{mpsc, Mutex};
- use tokio::task::JoinHandle;
- use tokio::time::{timeout, Duration};
-+use tokio_util::task::AbortOnDropHandle;
- use uuid::Uuid;
- 
- const DEFAULT_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
- const TCP_READ_BUFFER_SIZE: usize = 16 * 1024;
- const HTTP_READ_WAIT_MS: u64 = 1_000;
- const HTTP_REQUEST_TIMEOUT: Duration = Duration::from_secs(15);
-+const MAX_ERROR_BODY_BYTES: usize = 1024;
- 
- #[derive(Default)]
- pub struct HttpTunnelManager {
--    tunnels: Mutex<HashMap<String, (JoinHandle<()>, u16)>>,
-+    tunnels: Mutex<HashMap<String, HttpTunnel>>,
-+}
-+
-+struct HttpTunnel {
-+    handle: JoinHandle<()>,
-+    local_port: u16,
-+    script_endpoint: Option<Arc<HttpTunnelEndpoint>>,
- }
- 
- impl HttpTunnelManager {
-@@ -37,7 +46,13 @@ impl HttpTunnelManager {
-         if let Some(local_port) = self.local_port(connection_id).await {
-             return Ok(local_port);
-         }
--        let local_port = portpicker::pick_unused_port().ok_or("No available port")?;
-+        let listener = TcpListener::bind(("127.0.0.1", 0))
-+            .await
-+            .map_err(|error| format!("Failed to bind HTTP tunnel local port: {error}"))?;
-+        let local_port = listener
-+            .local_addr()
-+            .map_err(|error| format!("Failed to read HTTP tunnel listener address: {error}"))?
-+            .port();
-         log::info!(
-             "[http-tunnel] starting dbx_tcp connection_id={} local_port={} url={} target={}:{} timeout_secs={}",
-             connection_id,
-@@ -47,21 +62,17 @@ impl HttpTunnelManager {
-             remote_port,
-             connect_timeout_secs
-         );
--        let listener = TcpListener::bind(("127.0.0.1", local_port))
--            .await
--            .map_err(|e| format!("Failed to bind HTTP tunnel local port: {e}"))?;
--
-         let endpoint =
-             Arc::new(HttpTunnelEndpoint::new(tunnel_url, token, connect_timeout_secs, remote_host, remote_port)?);
--        let handle = tokio::spawn(http_tunnel_forward_loop(listener, endpoint));
-+        let handle = tokio::spawn(http_tunnel_forward_loop(listener, endpoint.clone(), None));
- 
-         let mut tunnels = self.tunnels.lock().await;
--        if let Some((_, existing_port)) = tunnels.get(connection_id) {
-+        if let Some(existing) = tunnels.get(connection_id) {
-             handle.abort();
--            return Ok(*existing_port);
-+            return Ok(existing.local_port);
-         }
- 
--        tunnels.insert(connection_id.to_string(), (handle, local_port));
-+        tunnels.insert(connection_id.to_string(), HttpTunnel { handle, local_port, script_endpoint: Some(endpoint) });
-         Ok(local_port)
-     }
- 
-@@ -103,11 +114,11 @@ impl HttpTunnelManager {
-         )?;
-         let handle = tokio::spawn(crate::navicat_mysql_tunnel::serve(listener, endpoint));
-         let mut tunnels = self.tunnels.lock().await;
--        if let Some((_, existing_port)) = tunnels.get(connection_id) {
-+        if let Some(existing) = tunnels.get(connection_id) {
-             handle.abort();
--            return Ok(*existing_port);
-+            return Ok(existing.local_port);
-         }
--        tunnels.insert(connection_id.to_string(), (handle, local_port));
-+        tunnels.insert(connection_id.to_string(), HttpTunnel { handle, local_port, script_endpoint: None });
-         Ok(local_port)
-     }
- 
-@@ -149,38 +160,81 @@ impl HttpTunnelManager {
-         )?;
-         let handle = tokio::spawn(crate::sqlyog_mysql_tunnel::serve(listener, endpoint));
-         let mut tunnels = self.tunnels.lock().await;
--        if let Some((_, existing_port)) = tunnels.get(connection_id) {
-+        if let Some(existing) = tunnels.get(connection_id) {
-             handle.abort();
--            return Ok(*existing_port);
-+            return Ok(existing.local_port);
-         }
--        tunnels.insert(connection_id.to_string(), (handle, local_port));
-+        tunnels.insert(connection_id.to_string(), HttpTunnel { handle, local_port, script_endpoint: None });
-         Ok(local_port)
-     }
- 
-     pub async fn local_port(&self, connection_id: &str) -> Option<u16> {
--        self.tunnels.lock().await.get(connection_id).map(|(_, port)| *port)
-+        self.tunnels.lock().await.get(connection_id).map(|tunnel| tunnel.local_port)
-+    }
-+
-+    /// Report the first HTTP script failure from this dial attempt, including its retries.
-+    pub async fn with_connection_errors<T, F>(
-+        &self,
-+        host: &str,
-+        port: u16,
-+        connect: impl FnOnce(u16) -> F,
-+    ) -> Result<T, String>
-+    where
-+        F: Future<Output = Result<T, String>>,
-+    {
-+        if host != "127.0.0.1" {
-+            re
-```
-
-**File**: `deploy/dbx_tunnel.php` (modified, +39/-6)
-```diff
-@@ -89,16 +89,15 @@ function handle_open(): void
-     touch($dir . DIRECTORY_SEPARATOR . 'out.queue');
- 
-     if ($workerStartMethod === 'fastcgi') {
--        respond_json(['ok' => true], false);
--        fastcgi_finish_request();
--        run_worker($dir, $host, $port, $connectTimeout);
-+        run_worker($dir, $host, $port, $connectTimeout, true);
-         exit;
-     }
- 
-     if (spawn_worker($dir, $host, $port, $connectTimeout)) {
-         if (wait_for_worker_start($dir, 2000)) {
--            respond_json(['ok' => true]);
-+            wait_for_worker_connection($dir, $connectTimeout);
-         }
-+        touch($dir . DIRECTORY_SEPARATOR . 'close');
-         respond_error(500, 'PHP tunnel worker did not start');
-     }
- 
-@@ -165,7 +164,7 @@ function handle_close(): void
-     respond_json(['ok' => true]);
- }
- 
--function run_worker(string $dir, string $host, int $port, int $connectTimeout): void
-+function run_worker(string $dir, string $host, int $port, int $connectTimeout, bool $finishFastcgiOnConnect = false): void
- {
-     global $DBX_TUNNEL_MAX_SESSION_SECONDS;
- 
-@@ -185,12 +184,23 @@ function run_worker(string $dir, string $host, int $port, int $connectTimeout):
-         STREAM_CLIENT_CONNECT
-     );
-     if (!$socket) {
--        write_error($dir, 'Failed to connect target database: ' . $errstr);
-+        $message = 'Failed to connect target database: ' . $errstr;
-+        write_error($dir, $message);
-         mark_closed($dir);
-+        if ($finishFastcgiOnConnect) {
-+            respond_error(502, $message);
-+        }
-         return;
-     }
- 
-     stream_set_blocking($socket, false);
-+    if ($finishFastcgiOnConnect) {
-+        respond_json(['ok' => true], false);
-+        fastcgi_finish_request();
-+    } else {
-+        touch($dir . DIRECTORY_SEPARATOR . 'worker.connected');
-+    }
-+
-     $expiresAt = time() + $DBX_TUNNEL_MAX_SESSION_SECONDS;
-     $lastActivity = time();
-     $idlePolls = 0;
-@@ -320,6 +330,29 @@ function wait_for_worker_start(string $dir, int $timeoutMs): bool
-     return false;
- }
- 
-+function wait_for_worker_connection(string $dir, int $connectTimeout): void
-+{
-+    $executionLimit = (int) ini_get('max_execution_time');
-+    $workerWaitBudget = $connectTimeout + 15;
-+    if ($executionLimit > 0 && $executionLimit < $workerWaitBudget && function_exists('set_time_limit')) {
-+        @set_time_limit($workerWaitBudget);
-+    }
-+
-+    $deadline = microtime(true) + $connectTimeout + 1;
-+    do {
-+        if (is_file($dir . DIRECTORY_SEPARATOR . 'worker.connected')) {
-+            respond_json(['ok' => true]);
-+        }
-+        if (is_file($dir . DIRECTORY_SEPARATOR . 'closed')) {
-+            ensure_session_alive($dir);
-+        }
-+        usleep(20000);
-+    } while (microtime(true) < $deadline);
-+
-+    touch($dir . DIRECTORY_SEPARATOR . 'close');
-+    respond_error(504, 'Timed out waiting for the tunnel worker to connect to the target database');
-+}
-+
- function append_chunk(string $dir, string $name, string $data): void
- {
-     if ($data === '') {
-```
-
-**File**: `deploy/tests/http_tunnel_worker_test.php` (modified, +85/-0)
-```diff
-@@ -37,6 +37,10 @@
-     $address = stream_socket_get_name($server, false);
-     $port = (int) substr((string) strrchr($address, ':'), 1);
- 
-+    if (PHP_OS_FAMILY !== 'Windows') {
-+        assert_http_open_waits_for_target($baseDir, $server, $port);
-+    }
-+
-     $script = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'dbx_tunnel.php';
-     $command = escapeshellarg(PHP_BINARY)
-         . ' ' . escapeshellarg($script)
-@@ -110,6 +114,87 @@
-     }
- }
- 
-+function assert_http_open_waits_for_target(string $baseDir, $target, int $targetPort): void
-+{
-+    $portProbe = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
-+    if ($portProbe === false) {
-+        throw new RuntimeException('Failed to reserve local HTTP test port: ' . $errstr);
-+    }
-+    $address = stream_socket_get_name($portProbe, false);
-+    fclose($portProbe);
-+
-+    $stateDir = $baseDir . DIRECTORY_SEPARATOR . 'http';
-+    $httpLog = $baseDir . DIRECTORY_SEPARATOR . 'php-http.log';
-+    $token = bin2hex(random_bytes(16));
-+    $http = proc_open(
-+        [PHP_BINARY, '-S', $address, '-t', dirname(__DIR__)],
-+        [1 => ['file', $httpLog, 'a'], 2 => ['file', $httpLog, 'a']],
-+        $pipes,
-+        null,
-+        [
-+            'DBX_TUNNEL_TOKEN' => $token,
-+            'DBX_TUNNEL_DIR' => $stateDir,
-+        ]
-+    );
-+    if (!is_resource($http)) {
-+        throw new RuntimeException('Failed to start PHP HTTP tunnel test server');
-+    }
-+
-+    try {
-+        $deadline = microtime(true) + 3;
-+        do {
-+            $socket = @stream_socket_client('tcp://' . $address, $errno, $errstr, 0.1);
-+            if ($socket !== false) {
-+                fclose($socket);
-+                break;
-+            }
-+            if (microtime(true) >= $deadline) {
-+                throw new RuntimeException('PHP HTTP tunnel test server did not start: ' . $errstr);
-+            }
-+            usleep(10000);
-+        } while (true);
-+
-+        // Reserve a separate TCP port without listening.
-+        $closedTarget = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr, STREAM_SERVER_BIND);
-+        if ($closedTarget === false) {
-+            throw new RuntimeException('Failed to reserve closed target port: ' . $errstr);
-+        }
-+        try {
-+            $closedAddress = stream_socket_get_name($closedTarget, false);
-+            $closedPort = (int) substr((string) strrchr($closedAddress, ':'), 1);
-+            $context = stream_context_create(['http' => [
-+                'method' => 'POST',
-+                'header' => "X-DBX-Tunnel-Token: $token\r\n",
-+                'ignore_errors' => true,
-+                'timeout' => 4,
-+            ]]);
-+            $script = 'http://' . $address . '/dbx_tunnel.php?';
-+            $open = 'dbx_action=open&dbx_target_host=127.0.0.1&dbx_connect_timeout=1&dbx_target_port=';
-+            $body = file_get_contents($script . $open . $closedPort . '&dbx_session=closed123', false, $context);
-+            assert_same(true, str_contains($http_response_header[0] ?? '', ' 502 '), 'open reports a refused target');
-+            assert_same(true, str_contains((string) $body, 'Failed to connect target database'), 'open retains the target error');
-+
-+            $body = file_get_contents($script . $open . $targetPort . '&dbx_session=ready123', false, $context);
-+            assert_same(true, str_contains($http_response_header[0] ?? '', ' 200 '), 'open succeeds for a reachable target');
-+            assert_same('{"ok":true}', $body, 'open preserves the success response');
-+            $peer = stream_socket_accept($target, 1);
-+            assert_same(true, is_resource($peer), 'worker connects to the target');
-+            fclose($peer);
-+            file_get_contents($script . 'dbx_action=close&dbx_session=ready123', false, $context);
-+            wait_for_path($stateDir . '/ready123/closed', 2);
-+        } finally {
-+            fclose($closedTarget);
-+        }
-+    } finally {
-+        proc_terminate($http);
-+        proc_close($http);
-+        foreach (glob($stateDir . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
-+            remove_dir($dir);
-+        }
-+        @rmdir($stateDir);
-+    }
-+}
-+
- function read_exact_with_timeout($socket, int $length, float $timeoutSeconds): string
- {
-     $data = '';
-```
-
----
-
-### Incident Patch 3: `b8239997` (2026-12-07)
-**Commit Message**: fix(storage): log the failing stage of secret-store migration
-
-**File**: `crates/dbx-core/src/persistence/storage.rs` (modified, +12/-0)
-```diff
-@@ -2279,6 +2279,7 @@ impl Storage {
-         self.invalidate_secret_codec();
-         let mut backup_path: Option<String> = None;
-         let mut data_started = false;
-+        let mut stage = "preflight";
-         let result = async {
-             let preflight = self.inspect_data_migration().await?;
-             if preflight.is_ready() {
-@@ -2296,6 +2297,7 @@ impl Storage {
-             if !preflight.key_provider_available && !preflight.key_creation_allowed {
-                 return Err(preflight.error_code.unwrap_or_else(|| "KEY_PROVIDER_UNAVAILABLE".to_string()));
-             }
-+            stage = "mark-running";
-             self.set_migration_state(
-                 MigrationState::Running,
-                 None,
-@@ -2304,15 +2306,22 @@ impl Storage {
-                 Some(&migration_counts_json(&preflight)),
+@@ -415,6 +415,11 @@ pub struct MigrationPreflight {
+     /// signature failures apart.
+     #[serde(default)]
+     pub error_detail: Option<String>,
++    /// Stage inside the migration that produced the persisted failure code.
++    /// A fixed stage name only, never error text or configuration values, so
++    /// it can join the redacted diagnostic export.
++    #[serde(default)]
++    pub failed_stage: Option<String>,
+     pub data_dir: String,
+     pub backup_dir: String,
+     pub key_file_configured: bool,
+@@ -2134,6 +2139,13 @@ impl Storage {
+         } else {
+             stored.state.clone()
+         };
++        let failed_stage = if state == MigrationState::Failed {
++            serde_json::from_str::<serde_json::Value>(&stored.counts_json)
++                .ok()
++                .and_then(|counts| counts.get("failedStage").and_then(serde_json::Value::as_str).map(str::to_string))
++        } else {
++            None
++        };
+         let needs_migration = matches!(state, MigrationState::Failed | MigrationState::Running)
+             || (has_legacy_data && !matches!(state, MigrationState::Succeeded | MigrationState::NotRequired));
+         let key_recovery_required =
+@@ -2203,6 +2215,7 @@ impl Storage {
+             error_message,
+             error_code,
+             error_detail: key_probe.as_ref().err().and_then(|error| keyring_error_detail(error)),
++            failed_stage,
+             data_dir: self.data_dir().to_string_lossy().to_string(),
+             backup_dir: self.data_dir().to_string_lossy().to_string(),
+             key_file_configured: std::env::var_os("DBX_SECRET_KEY_FILE").is_some(),
+@@ -2339,6 +2352,7 @@ impl Storage {
+                         );
+                     }
+                     counts["legacyBakFiles"] = serde_json::Value::Object(files);
++                    counts["failedStage"] = serde_json::Value::Null;
+                     counts.to_string()
+                 }),
              )
-             .await?;
-+            stage = "backup";
-             backup_path = Some(self.create_migration_backup().await.map_err(|_| "BACKUP_FAILED".to_string())?);
-             let backup_path = backup_path.as_deref().unwrap();
-             self.set_migration_state(MigrationState::Running, Some(backup_path), None, None, None).await?;
-             data_started = true;
-+            stage = "secret-codec";
-             let codec = self.secret_codec(preflight.key_creation_allowed)?;
-+            stage = "database-legacy-migrations";
-             self.run_database_legacy_migrations(&codec).await?;
-+            stage = "legacy-json-import";
-             self.migrate_from_json_staged(self.data_dir()).await?;
-+            stage = "verify";
-             let verified = self.verify_migration().await?;
-+            stage = "finalize-legacy-json";
-             let renamed = self.finalize_legacy_json_files().await?;
-+            stage = "mark-succeeded";
-             self.set_migration_state(
-                 MigrationState::Succeeded,
-                 Some(backup_path),
-@@ -2351,6 +2360,9 @@ impl Storage {
-             Err(error) => {
-                 self.invalidate_secret_codec();
-                 let mut code = migration_error_code(&error).to_string();
-+                // The status record only keeps a sanitized message, so the raw
-+                // failure must reach the log or it cannot be diagnosed later.
-+                log::error!("secret-store migration failed at stage '{stage}' (code {code}): {error}");
-                 if data_started {
-                     if let Some(path) = backup_path.as_deref() {
-                         if self.restore_database_backup(path).await.is_err() {
+@@ -2370,8 +2384,15 @@ impl Storage {
+                         }
+                     }
+                 }
++                let stage_counts = serde_json::json!({ "failedStage": stage }).to_string();
+                 if self
+-                    .set_migration_state(MigrationState::Failed, backup_path.as_deref(), Some(&code), Some(&code), None)
++                    .set_migration_state(
++                        MigrationState::Failed,
++                        backup_path.as_deref(),
++                        Some(&code),
++                        Some(&code),
++                        Some(&stage_counts),
++                    )
+                     .await
+                     .is_err()
+                 {
+@@ -11597,6 +11618,7 @@ mod tests {
+         let record = storage.load_migration_state().await.unwrap();
+         assert_eq!(record.state, super::MigrationState::Failed);
+         assert!(std::path::Path::new(record.backup_path.as_ref().unwrap()).join("dbx.db").is_file());
++        assert_eq!(storage.inspect_data_migration().await.unwrap().failed_stage.as_deref(), Some("legacy-json-import"));
+         storage
+             .with_conn(|conn| {
+                 let row: (String, Option<String>) = conn
+@@ -11623,7 +11645,9 @@ mod tests {
+         assert_eq!(reopened.get_secret("legacy", "password").await.unwrap().as_deref(), Some("old-secret"));
+         assert!(!legacy_path.exists());
+         assert!(directory.path().join("connections.json.bak").exists());
+-        assert!(reopened.inspect_data_migration().await.unwrap().is_ready());
++        let status = reopened.inspect_data_migration().await.unwrap();
++        assert!(status.is_ready());
++        assert_eq!(status.failed_stage, None);
+     }
+ 
+     #[tokio::test]
+```
+
+**File**: `docs/data-security-migration.md` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@ For Windows portable builds, keep `data/.dbx/secret.key` beside `dbx.db`. When u
+ 
+ ### Migration failed
+ 
+-The source data is retained. Fix the issue shown by the wizard and choose **Retry migration**. Export only the redacted diagnostic; do not upload `dbx.db`, WAL files, or migration backup directories.
++The source data is retained. Fix the issue shown by the wizard and choose **Retry migration**. Export only the redacted diagnostic; do not upload `dbx.db`, WAL files, or migration backup directories. When the export reports `state: failed`, `failedStage` names the step that failed (`preflight`, `backup`, `secret-codec`, `database-legacy-migrations`, `legacy-json-import`, `verify`, `finalize-legacy-json`, or `mark-succeeded`); it carries a stage name only, never data or configuration values.
+ 
+ ## Implementation map
+ 
+```
+
+**File**: `docs/data-security-migration.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -182,7 +182,7 @@ Windows 到 Mac 的流程是：
+ 
+ ### 迁移失败
+ 
+-原始数据不会被直接删除。修复向导提示的问题后点击 **重试迁移**。如果需要提交问题报告，只导出向导提供的脱敏诊断，不要上传 `dbx.db`、WAL 文件或迁移备份目录。
++原始数据不会被直接删除。修复向导提示的问题后点击 **重试迁移**。如果需要提交问题报告，只导出向导提供的脱敏诊断，不要上传 `dbx.db`、WAL 文件或迁移备份目录。导出内容中 `state` 为 `failed` 时，`failedStage` 会给出失败的步骤（`preflight`、`backup`、`secret-codec`、`database-legacy-migrations`、`legacy-json-import`、`verify`、`finalize-legacy-json` 或 `mark-succeeded`）；它只是步骤名，不包含数据或配置值。
+ 
+ ## 10. 实现位置
+ 
+```
+
+---
+
+### Incident Patch 3: `ca805bb9` (2026-12-08)
+**Commit Message**: fix(sqlserver): apply session options on every connection
+
+Closes #15955
+
+**File**: `crates/dbx-core/src/connection/mod.rs` (modified, +19/-0)
+```diff
+@@ -1569,6 +1569,9 @@ pub fn sqlserver_legacy_agent_config(config: &ConnectionConfig) -> ConnectionCon
+     let mut legacy_config = config.clone();
+     legacy_config.driver_profile = Some(db::sqlserver::SQLSERVER_LEGACY_DRIVER_PROFILE.to_string());
+     legacy_config.driver_label = Some(db::sqlserver::SQLSERVER_LEGACY_DRIVER_LABEL.to_string());
++    // The agent only runs the init batches carried by this config, so it needs
++    // the same session options the native driver applies (error 1934 on 2008).
++    legacy_config.init_script = Some(db::sqlserver::sqlserver_session_init_script(config.init_script.as_deref()));
+     legacy_config
+ }
+ 
+@@ -10533,6 +10536,22 @@ mod tests {
+         assert!(sqlserver_uses_legacy_driver(&legacy));
+     }
+ 
++    #[test]
++    fn sqlserver_legacy_agent_config_carries_session_options_before_user_script() {
++        let mut config = mysql_config(Some("master"));
++        config.db_type = DatabaseType::SqlServer;
++        config.init_script = Some("SET LANGUAGE us_english;".to_string());
++
++        let legacy = sqlserver_legacy_agent_config(&config);
++        let script = legacy.init_script.as_deref().unwrap_or_default();
++
++        assert!(script.contains("SET ARITHABORT ON;"), "{script}");
++        assert!(script.contains("SET CONCAT_NULL_YIELDS_NULL ON;"), "{script}");
++        assert!(script.ends_with("SET LANGUAGE us_english;"), "user script must run last: {script}");
++        // The user's own connection config is not mutated.
++        assert_eq!(config.init_script.as_deref(), Some("SET LANGUAGE us_english;"));
++    }
++
+     #[test]
+     fn legacy_sqlserver_metadata_reuses_connection_pool_across_databases() {
+         let mut config = mysql_config(Some("master"));
+```
+
+**File**: `crates/dbx-driver-sqlserver/src/sqlserver.rs` (modified, +71/-2)
+```diff
+@@ -363,6 +363,32 @@ fn query_result_row_limit(max_rows: Option<usize>) -> usize {
+     max_rows.unwrap_or(MAX_ROWS).max(1)
+ }
+ 
++/// Session options every DBX SQL Server connection sends before any statement.
++///
++/// SQL Server inherits these from the database, and most databases (including
++/// the defaults on 2008/2008 R2) leave `ARITHABORT` off. Catalog queries that
++/// touch filtered indexes, computed columns, or indexed views then fail with
++/// error 1934. These are the values SSMS and the JDBC driver set, so sending
++/// them makes DBX behave like the tools the server was configured for.
++pub const SQLSERVER_SESSION_OPTIONS: &str = "SET ANSI_NULLS ON;\n\
++     SET ANSI_PADDING ON;\n\
++     SET ANSI_WARNINGS ON;\n\
++     SET ARITHABORT ON;\n\
++     SET CONCAT_NULL_YIELDS_NULL ON;\n\
++     SET QUOTED_IDENTIFIER ON;\n\
++     SET NUMERIC_ROUNDABORT OFF;";
++
++/// The session options plus the user's connection init script, in that order.
++///
++/// The user script runs last so an explicit override (for example
++/// `SET ARITHABORT OFF`) still wins.
++pub fn sqlserver_session_init_script(user_script: Option<&str>) -> String {
++    match user_script.map(str::trim).filter(|script| !script.is_empty()) {
++        Some(user) => format!("{SQLSERVER_SESSION_OPTIONS}\n{user}"),
++        None => SQLSERVER_SESSION_OPTIONS.to_string(),
++    }
++}
++
+ /// Splits a connection init script into the batches DBX executes on a new session.
+ ///
+ /// SQL Server executes `GO`-separated chunks as independent batches; a module body
+@@ -416,7 +442,7 @@ pub async fn connect(
+ /// certificate verification by default (unless `trustServerCertificate=true` is explicitly
+ /// set to accept a self-signed certificate over TLS), and never falls back to `Off` or
+ /// `NotSupported`.
+-pub async fn connect_with_port_explicit(
++async fn connect_with_port_explicit_raw(
+     host: &str,
+     port: u16,
+     port_explicit: bool,
+@@ -474,6 +500,25 @@ pub async fn connect_with_port_explicit(
+     }
+ }
+ 
++/// Connect and apply [`SQLSERVER_SESSION_OPTIONS`] to the new session.
++pub async fn connect_with_port_explicit(
++    host: &str,
++    port: u16,
++    port_explicit: bool,
++    user: &str,
++    pass: &str,
++    database: Option<&str>,
++    url_params: Option<&str>,
++    timeout: Duration,
++) -> Result<SqlServerClient, String> {
++    let mut client =
++        connect_with_port_explicit_raw(host, port, port_explicit, user, pass, database, url_params, timeout).await?;
++    run_init_script(&mut client, SQLSERVER_SESSION_OPTIONS).await.map_err(|error| {
++        format!("Failed to apply the SQL Server session options required by catalog queries: {error}")
++    })?;
++    Ok(client)
++}
++
+ /// Connect and run the connection-level init script on the new session.
+ ///
+ /// SQL Server inherits SET options from the database unless the client sends them
+@@ -5001,6 +5046,28 @@ mod tests {
+         assert_eq!(batches[1], "SET ARITHABORT ON");
+     }
+ 
++    #[test]
++    fn session_options_cover_the_1934_set_and_run_before_the_user_script() {
++        let script = super::sqlserver_session_init_script(None);
++        for option in [
++            "SET ANSI_NULLS ON;",
++            "SET ANSI_PADDING ON;",
++            "SET ANSI_WARNINGS ON;",
++            "SET ARITHABORT ON;",
++            "SET CONCAT_NULL_YIELDS_NULL ON;",
++            "SET QUOTED_IDENTIFIER ON;",
++            "SET NUMERIC_ROUNDABORT OFF;",
++        ] {
++            assert!(script.contains(option), "missing {option} in {script}");
++        }
++
++        // The user script runs last so an explicit override still wins.
++        let merged = super::sqlserver_session_init_script(Some("SET ARITHABORT OFF;"));
++        assert!(merged.ends_with("SET ARITHABORT OFF;"), "{merged}");
++        assert!(merged.starts_with("SET ANSI_NULLS ON;"), "{merged}");
++        assert_eq!(super::sqlserver_session_init_script(Some("   ")), script);
++    }
++
+     #[test]
+     fn init_script_skips_blank_and_comment_only_input() {
+         let batches = super::sqlserver_init_script_batches("-- session options\n;\n\n");
+@@ -5714,7 +5781,9 @@ mod tests {
+     #[test]
+     fn sqlserver_verified_connections_do_not_fall_back() {
+         let source = include_str!("sqlserver.rs");
+-        let connect = source.split("pub async fn connect_with_port_explicit(").nth(1).unwrap();
++        // The `connect_with_port_explicit` wrapper only applies session options;
++        // the TLS policy lives in the raw connector below it.
++        let connect = source.split("async fn connect_with_port_explicit_raw(").nth(1).unwrap();
+         let connect = connect.split("const SQLSERVER_LEGACY_TLS_HINT").next().unwrap();
+         let guarded = connect.split("match tls_policy {").nth(1).unwrap();
+         let guarded = guarded.split("if sqlserver_native_encryption_disabled").next().unwrap();
+```
+
+**File**: `crates/dbx-driver-sqlserver/tests/live_sqlserver_init_script.rs` (modified, +47/-0)
+```diff
+@@ -70,3 +70,50 @@ async fn init_script_failure_rejects_the_connection() {
+ 
+     assert!(error.starts_with("Connection init script batch 1 failed:"), "{error}");
+ }
++
++/// #15955: SQL Server 2008/2008 R2 defaults leave ARITHABORT off, so catalog
++/// queries over filtered indexes fail with error 1934 unless the client sends
++/// the options itself. Every connection must carry them even with no user
++/// init script configured.
++#[tokio::test]
++#[ignore = "requires DBX_LIVE_SQLSERVER_HOST/PORT/USER/PASSWORD pointing at SQL Server"]
++async fn session_options_apply_without_a_user_init_script() {
++    let host = std::env::var("DBX_LIVE_SQLSERVER_HOST").unwrap_or_else(|_| "127.0.0.1".to_string());
++    let port = std::env::var("DBX_LIVE_SQLSERVER_PORT").ok().and_then(|value| value.parse().ok()).unwrap_or(1433);
++    let user = std::env::var("DBX_LIVE_SQLSERVER_USER").unwrap_or_else(|_| "sa".to_string());
++    let password = std::env::var("DBX_LIVE_SQLSERVER_PASSWORD").expect("DBX_LIVE_SQLSERVER_PASSWORD");
++    let database = std::env::var("DBX_LIVE_SQLSERVER_DATABASE").unwrap_or_else(|_| "master".to_string());
++
++    let mut client = native::connect_with_port_explicit(
++        &host,
++        port,
++        true,
++        &user,
++        &password,
++        Some(&database),
++        None,
++        Duration::from_secs(15),
++    )
++    .await
++    .expect("connect without a user init script");
++
++    let results = native::execute_simple_batch_with_max_rows(&mut client, "DBCC USEROPTIONS", None)
++        .await
++        .expect("DBCC USEROPTIONS");
++    let options = results.first().expect("DBCC USEROPTIONS returns a result set");
++    let value_of = |name: &str| {
++        options.rows.iter().find_map(|row| {
++            (row.first()
++                .and_then(|value| value.as_str())
++                .is_some_and(|option| option.trim().eq_ignore_ascii_case(name)))
++            .then(|| row.get(1).and_then(|value| value.as_str()).map(str::to_string))
++            .flatten()
++        })
++    };
++
++    for option in ["arithabort", "ansi_nulls", "ansi_padding", "ansi_warnings", "concat_null_yields_null"] {
++        assert_eq!(value_of(option).as_deref(), Some("SET"), "{option}");
++    }
++    assert_eq!(value_of("quoted_identifier").as_deref(), Some("SET"));
++    assert_eq!(value_of("numeric_roundabort").as_deref(), Some("OFF"));
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16412** (closed): Restore Thai Oracle privilege-management translations (@efeire)
-- **PR #16411** (closed): Restore session and transaction monitoring translations (@efeire)
-- **PR #16409** (closed): Preserve desktop export files and stream completed web downloads (@efeire)
-- **PR #16408** (closed): Add per-export settings for table data (@efeire)
-- **PR #16407** (closed): Restore translations in the table import dialog (@efeire)
-- **PR #16406** (closed): Honor explicit SQL Server native encryption requirements (@efeire)
+- **PR #16574** (2026-12-08): fix(tabs): 未保存更改确认框默认聚焦保存动作，回车不再误取消关闭 (@zipg)
+- **PR #16564** (2026-12-08): fix(sundb): 恢复侧边栏「新建表」入口 (@zipg)
+- **PR #16561** (2026-12-08): fix(schema-diff): 修掉 clippy 1.97 告警，恢复 rust-fmt-clippy (@zipg)
+- **PR #16489** (closed): fix(grid): clarify TSV formula protection and add calculated columns (@liusf1993)
+- **PR #16467** (2026-12-07): fix(connection): 保留 TDengine 保存的 6030 端口 (@zipg)
+- **PR #16463** (2026-12-07): fix(sundb): 恢复默认库表结构编辑并补读 DDL 注释 (@zipg)
 
 ---
 
@@ -2760,40 +2642,56 @@ Co-authored-by: changqing.li <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tabs): keep the new-query action slot independent of overflow state
+## X. tabs): focus the save action in the unsaved-changes confirm
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/layout/EditorGroupTabBar.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/layout/AppTabBar.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55c3ac2c`: tabs): keep the new-query action slot independent of overflow state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `659d3951`: tabs): focus the save action in the unsaved-changes confirm. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/layout/EditorGroupTabBar.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/layout/AppTabBar.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// The new-query button may only join the flex flow when nothing overlays the
-// row's right edge. Two-row mode keeps its tab-list arrow visible even with
-// wrap enabled, so there the button must stay in the reserved overlay slot
-// (arrow at right-0, button at right-7) instead of being covered by it.
-const isNewQueryActionOverlay = computed(() => !isWrapLayout.value || isTwoRowLayout.value);
-      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': canNewQuery && !isVerticalLayout && isNewQueryActionOverlay }]"
-              :class="[isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''], { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && !isWrapLayout && section.key === stripSections[0]?.key }]"
-            :class="isNewQueryActionOverlay ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
+// Enter activates whatever holds focus, and Reka focuses the first tabbable node
+// on mount - here the dirty-list trigger or Cancel - so Enter used to dismiss the
+// confirm. Focus the action that resolves the close instead.
+const closeConfirmSaveRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
+const closeConfirmSaveAllRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
+
+function closeConfirmButtonElement(button: HTMLElement | { $el?: HTMLElement } | null): HTMLElement | null {
+  if (button instanceof HTMLElement) return button;
+  return button?.$el instanceof HTMLElement ? button.$el : null;
+}
+
+function closeConfirmPrimaryAction(): HTMLElement | null {
+  if (showCloseConfirmBulkActions.value && !closeHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveAllRef.value);
+  if (!closeCurrentHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveRef.value);
+  // Saving is unavailable while a tab still needs type recovery; fall back to
+  // Reka's own focus order.
+  return null;
+}
+
+function handleCloseConfirmOpenAutoFocus(event: Event) {
+  const target = closeConfirmPrimaryAction();
+  if (!target) return;
+  event.preventDefault()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': showOverflowControl && canNewQuery }]"
-              :class="[
-                isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''],
-                { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && section.key === stripSections[0]?.key && showOverflowControl },
-              ]"
-            :class="showOverflowControl ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
+    <DialogContent class="min-w-0 sm:max-w-md">
+      <DialogFooter class="min-w-0 sm:flex-wrap">
+        <Button variant="outline" @click="handleCancelClose">{{ t("common.cancel") }}</Button>
+        <Button v-if="showCloseConfirmBulkActions" variant="secondary" class="border-border" @click="handleDiscardAllAndClose">{{ t("editor.discardAllChanges") }}</Button>
+        <Button v-if="showCloseConfirmBulkActions && !closeHasTypeRecovery" @click="handleSaveAllAndClose">{{ t("editor.saveAllChanges") }}</Button>
+        <Button variant="secondary" class="border-border" @click="handleDiscardAndClose">{{ t(closeCurrentHasTypeRecovery ? "objects.typeManagementDiscardClose" : "editor.discardChanges") }}</Button>
+        <Button v-if="!closeCurrentHasTypeRecovery" @click="handleSaveAndClose">{{ t("savedSql.save") }}</Button>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55c3ac2c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `659d3951` are properly handled with clean fallback behavior.

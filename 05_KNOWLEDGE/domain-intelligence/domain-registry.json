@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T12:32:06.411Z",
+  "last_updated": "2026-12-08T12:45:02.887Z",
   "total_records": 3632,
   "domains": {
     "A": {
@@ -11673,8 +11673,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "8c5bc3060d5705e8a151cb9b2e2988493d52de8e5b642a9bc09ec39dd50607f7",
-      "created_at": "2026-12-07T05:54:45.230Z"
+      "content_hash": "d30dbcecea89a17f622a0b18e67c54a7e27e31990bdea58d1f81901edd09d07b",
+      "created_at": "2026-12-08T12:44:57.065Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -19291,8 +19291,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-research-knowledge-intelligence.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-      "content_hash": "359da68c826fe33fedc9f0e8ec6b689afc80b70940c24acd964737cea71fb768",
-      "created_at": "2026-12-03T22:07:57.755Z"
+      "content_hash": "cf182181fb88ace0658cbf319a99aa789bb3730b9b616eb2554f2d2568708553",
+      "created_at": "2026-12-08T12:44:44.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -19300,8 +19300,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-learnings-research-knowledge-in.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
-      "content_hash": "ac13837a9e046dd4b5f14f921c9a024812d69427ee46e0ba27822d724881bb0c",
-      "created_at": "2026-12-03T22:08:10.213Z"
+      "content_hash": "4f262e8f9ed5fc4078a2c827f281cfefcb620b30bf8fe46f9883b1cc0e16aada",
+      "created_at": "2026-12-08T12:45:00.633Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants",
@@ -21719,8 +21719,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "0195fb3cc76d939031934095d008f3464d219fb7a4f06c0719d29e9a7738f4c4",
-      "created_at": "2026-12-07T05:54:52.159Z"
+      "content_hash": "3ca2857fda749a59e482ceaebb0a793a29b3d64eac042eda72df51ddee3a5645",
+      "created_at": "2026-12-08T12:45:02.887Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -37107,8 +37107,8 @@
       "title": "Architecture Intelligence: kamgurgul/cpu-info Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-architecture-intelligence-kamgurgul-cpu-info-core-invariants.md",
       "repository": "kamgurgul/cpu-info",
-      "content_hash": "0fd17a01b4b0280cd7948244e3d4f488c7082c5752cddeb02f8e56385b75c8c9",
-      "created_at": "2026-11-28T01:45:24.718Z"
+      "content_hash": "4527f53fe2d2932fbd9e99dc9e39156862e06f96b7356cb14a2f872db8c75528",
+      "created_at": "2026-12-08T12:44:48.133Z"
     },
     "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-learnings-core-invariants",
@@ -37116,8 +37116,8 @@
       "title": "Architecture Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-learnings-architecture-intelligence-kamgurgul-cpu-info-learni.md",
       "repository": "kamgurgul-cpu-info-learnings",
-      "content_hash": "7f254833c0856b256bbdd89f65368f3e69adf566fa32215c719133a6f5ac0657",
-      "created_at": "2026-11-28T01:45:29.877Z"
+      "content_hash": "55fa6093cfb2f6ffadbf3f40ebe59586e2580b0ef259b1c5dc82ee7f94a243fa",
+      "created_at": "2026-12-08T12:45:01.715Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-core-invariants",

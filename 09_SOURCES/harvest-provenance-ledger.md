@@ -17161,3 +17161,6 @@ Every entry in this ledger must capture:
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `ebe05927` | Multi-dimensional audit evidence | 2026-12-08T12:31:48.755Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `e469122b` | Multi-dimensional audit evidence | 2026-12-08T12:31:53.452Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e03d08f0` | Multi-dimensional audit evidence | 2026-12-08T12:31:58.182Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T12:44:43.896Z |
+| `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `0593252c` | Multi-dimensional audit evidence | 2026-12-08T12:44:47.555Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `ca805bb9` | Multi-dimensional audit evidence | 2026-12-08T12:44:56.480Z |

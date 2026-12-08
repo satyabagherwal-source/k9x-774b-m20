@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T12:31:58.194Z",
+  "last_updated": "2026-12-08T12:44:56.489Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
-      "verified_at": "2026-12-07T05:54:44.472Z",
+      "content_hash": "27d50784e0f946ebe086fba8af155197a234e1045a5636dd3d5621385ae487e1",
+      "verified_at": "2026-12-08T12:44:56.489Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T05:54:44.472Z"
+      "last_updated": "2026-12-08T12:44:56.489Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -13311,14 +13311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kamgurgul-cpu-info",
-      "content_hash": "53b66651c47314ca3a30bee6f2e45324c94ea760c6dd22ca637d23ddcb27c44c",
-      "verified_at": "2026-12-02T23:08:18.639Z",
+      "content_hash": "d1e0b537aa003188cf71cca6a0ff0fd525fe970b4afb92692e4f3462b111b544",
+      "verified_at": "2026-12-08T12:44:47.563Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:08:18.639Z"
+      "last_updated": "2026-12-08T12:44:47.563Z"
     },
     "ugolbck/seofordev": {
       "repository": "ugolbck/seofordev",
@@ -17166,14 +17166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-      "content_hash": "e9dccba284512732b5567bdf1f97a8bfa60aaef829d92bc11f1894a987817776",
-      "verified_at": "2026-12-03T22:07:57.437Z",
+      "content_hash": "9cc3cc154e421d94e8ff09611b3a30858eaa453bd996ff94230c485cd4211b62",
+      "verified_at": "2026-12-08T12:44:43.906Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:07:57.437Z"
+      "last_updated": "2026-12-08T12:44:43.906Z"
     },
     "meta/folly": {
       "repository": "meta/folly",
