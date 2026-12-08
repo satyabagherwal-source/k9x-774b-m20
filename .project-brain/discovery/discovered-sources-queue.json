@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T07:39:00.118Z",
+  "updated_at": "2026-12-08T07:48:36.672Z",
   "stats": {
-    "total_discovered": 15770,
-    "approved_pending_harvest": 14997,
+    "total_discovered": 15772,
+    "approved_pending_harvest": 14999,
     "harvested_count": 0,
     "rejected_count": 773,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14993,
+      "COMMUNITY_AND_EXPERT": 14995,
       "OFFICIAL_DOCUMENTATION": 441,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -341559,6 +341559,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
         "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-6BA5DCE16345": {
+      "id": "SRC-6BA5DCE16345",
+      "url": "https://github.com/jonnyoo/glance",
+      "title": "https://github.com/jonnyoo/glance",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T07:48:36.528Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jonnyoo-glance-learnings.md",
+        "fileName": "jonnyoo-glance-learnings.md"
+      }
+    },
+    "SRC-1DADAD1EC3D3": {
+      "id": "SRC-1DADAD1EC3D3",
+      "url": "https://github.com/perryles/glance",
+      "title": "https://github.com/perryles/glance",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T07:48:36.672Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jonnyoo-glance-learnings.md",
+        "fileName": "jonnyoo-glance-learnings.md"
       }
     }
   }

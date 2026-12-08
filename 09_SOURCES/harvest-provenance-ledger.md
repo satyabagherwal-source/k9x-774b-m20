@@ -17119,3 +17119,6 @@ Every entry in this ledger must capture:
 | `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/Stable-Diffusion-KMP` | `83f38992` | Multi-dimensional audit evidence | 2026-12-08T07:28:25.332Z |
 | `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-08T07:38:38.814Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `0432522f` | Multi-dimensional audit evidence | 2026-12-08T07:38:55.107Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-08T07:48:17.068Z |
+| `learn-github-jonnyoo-glance` | `https://github.com/jonnyoo/glance` | `2e85c532` | Multi-dimensional audit evidence | 2026-12-08T07:48:19.832Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `778d97b5` | Multi-dimensional audit evidence | 2026-12-08T07:48:32.585Z |

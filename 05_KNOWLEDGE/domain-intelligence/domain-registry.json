@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T07:39:01.966Z",
-  "total_records": 3621,
+  "last_updated": "2026-12-08T07:48:39.098Z",
+  "total_records": 3623,
   "domains": {
     "A": {
       "total": 34,
@@ -2128,7 +2128,7 @@
       ]
     },
     "H": {
-      "total": 921,
+      "total": 923,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3050,7 +3050,9 @@
         "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian",
         "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor",
         "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-learnings-core-invariants"
       ]
     },
     "I": {
@@ -20811,8 +20813,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "0663adc1bd6ecf2996912b7870c62fbf12e9935e62022afa0124cca7a924faad",
-      "created_at": "2026-12-07T03:35:24.036Z"
+      "content_hash": "cced4fdaa8e3742062c14de8048637f1d2fc44963f13727ed6b959d34b714824",
+      "created_at": "2026-12-08T07:48:33.171Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -30109,8 +30111,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-research-knowledge-intelligence-xhtoken-spark-x2-6.md",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "content_hash": "6f5c51ee55d102ef880d5ffac014ecd5922544784be12ba9df80b69ca0fa3c8c",
-      "created_at": "2026-12-03T20:25:52.680Z"
+      "content_hash": "214826bf7e4f8dff674ff599655c25f7c2a29ca47d616c3b6984d54154fc07b5",
+      "created_at": "2026-12-08T07:48:17.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar",
@@ -30136,8 +30138,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-learnings-research-knowledge-intelligence-hf-xhtok.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
-      "content_hash": "330033b069d39c5e1b0c222f79dc5ddc5cf6149017717b683464e955e6ac32e7",
-      "created_at": "2026-12-03T20:26:11.238Z"
+      "content_hash": "dd75412c9b19744f07fbe16f914e0078cd5d276327142148a9e0c65b17107709",
+      "created_at": "2026-12-08T07:48:38.110Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv",
@@ -34838,8 +34840,8 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-learnings-technical-construction-intelligence-vectifyai-page.md",
       "repository": "vectifyai-pageindex-learnings",
-      "content_hash": "16f1f19a5f944c24a7e126ece3214256fb255eb23d72d7e096dd996c515fbba1",
-      "created_at": "2026-12-07T03:35:29.084Z"
+      "content_hash": "a36a6ec7dce3b677ec45f07c4058cc9368f0aeb56d60ebc2ece4cf3624eb8ca1",
+      "created_at": "2026-12-08T07:48:39.098Z"
     },
     "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants",
@@ -63097,6 +63099,24 @@
       "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
       "content_hash": "e403616386abadaf9fddae74c7909c6fa8931b0697f794a1156e98fe7e5f547b",
       "created_at": "2026-12-08T06:31:07.387Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jonnyoo/glance Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jonnyoo-glance-technical-construction-intelligence-jonnyoo-glance-core-invariant.md",
+      "repository": "jonnyoo/glance",
+      "content_hash": "486f472b2212f092b984553dbac9dadcfd0deb6e291cd122cbcbbbdcbe7dbc85",
+      "created_at": "2026-12-08T07:48:20.446Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jonnyoo-glance-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jonnyoo-glance-learnings-technical-construction-intelligence-jonnyoo-glance-lear.md",
+      "repository": "jonnyoo-glance-learnings",
+      "content_hash": "45b3287119cb27e616a4a6aaa88bad5b82aed8bb855a1eb29b923384b06ac16a",
+      "created_at": "2026-12-08T07:48:37.331Z"
     }
   }
 }

@@ -5792,3 +5792,7 @@ https://github.com/BoardUI/boardui
 # --- Automatically Discovered by AI Scout Engine [2026-12-08T05:57:32.383Z] ---
 # [AI-AGENTS] PKU-DAIR/AutoSci (1188 score) - AutoSci: Your Personal Research Agent — an AI partner that remembers all of your
 https://github.com/PKU-DAIR/AutoSci
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-08T07:48:07.946Z] ---
+# [MOBILE-CROSS-PLATFORM] jonnyoo/glance (1458 score) - Glance: Face Unlock for Mac
+https://github.com/jonnyoo/glance

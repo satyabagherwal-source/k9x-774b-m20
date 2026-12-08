@@ -23599,5 +23599,20 @@
     "qualityScore": 1188,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-08T05:53:53.580Z"
+  },
+  {
+    "name": "glance",
+    "fullName": "jonnyoo/glance",
+    "url": "https://github.com/jonnyoo/glance",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "Glance: Face Unlock for Mac",
+    "stars": 2085,
+    "forks": 204,
+    "openIssues": 52,
+    "language": "Swift",
+    "qualityScore": 1458,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-08T07:46:02.033Z"
   }
 ]

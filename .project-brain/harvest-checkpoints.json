@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T07:38:55.116Z",
+  "last_updated": "2026-12-08T07:48:32.594Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "9858fafffce2a1b88565556a2b7cb415ea073a77fb51f3c7a2fb0918c7486ce1",
-      "verified_at": "2026-12-07T03:35:23.549Z",
+      "content_hash": "b82c87339c566d5459294db9765c060b8a753e09a03761ceef23eabaad82a97d",
+      "verified_at": "2026-12-08T07:48:32.593Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T03:35:23.549Z"
+      "last_updated": "2026-12-08T07:48:32.593Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -16251,14 +16251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "content_hash": "23b1e84247f17817572520e2ec8d5d2a74f8121395c4c330937d5eddb08de9cc",
-      "verified_at": "2026-12-03T20:25:52.376Z",
+      "content_hash": "7b988781c98b90a5237c2c23b639fc7e89e1f0187abbc10d2f887a31becffd4f",
+      "verified_at": "2026-12-08T07:48:17.076Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:25:52.376Z"
+      "last_updated": "2026-12-08T07:48:17.076Z"
     },
     "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB": {
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -21854,6 +21854,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T05:57:39.050Z"
+    },
+    "jonnyoo/glance": {
+      "repository": "jonnyoo/glance",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-jonnyoo-glance",
+      "content_hash": "e34405967e765d3400667cf52d2fed5bc54b9ae090b999f68ef55890b3e4f42f",
+      "verified_at": "2026-12-08T07:48:19.840Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T07:48:19.840Z"
     }
   },
   "repos": {
