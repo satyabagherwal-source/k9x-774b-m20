@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T17:29:36.568Z",
+  "last_updated": "2026-12-08T17:42:16.337Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32497,
+  "total_items": 32503,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216282,8 +216282,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "4a1f1d88",
-      "content_hash": "de33cde945103e90b336867f21131d5f39781a873ee494cd86f02409ccf75cab",
+      "source_version": "8976c20b",
+      "content_hash": "1f44e184b613d2b819d8f7e95519427beae716117da50dd2fcb8bee4f0294452",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -216356,6 +216356,11 @@
           "number": 12765,
           "title": "Skip locals for overridden modules in LocalTransformer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12958,
+          "title": "reset overrides in files, too",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216363,7 +216368,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:08:04.922Z",
+      "verified_at": "2026-12-08T17:42:06.585Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216405,10 +216410,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "4a1f1d88",
-      "content_hash": "2d4930fad6fc8085fabd9a7e6db7a96b3719d1f82e5c5d6cbb9e290750965918",
+      "source_version": "8976c20b",
+      "content_hash": "6069745f9a5da80a63a299b6559da2739a7b62b2b6d1488dfbb7c2afd05cd8aa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:08:05.858Z"
+      "persisted_at": "2026-12-08T17:42:07.434Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -216417,10 +216422,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "4a1f1d88",
-      "content_hash": "d6d284423eb0d16e9054d71b529ab9ecfd43ebaae39b571a500f642757446150",
+      "source_version": "8976c20b",
+      "content_hash": "b5bb9a13c1310c9a38bf940d37dd7a29ed0ebae1b33d6c3321815270dcc09f60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:08:06.127Z"
+      "persisted_at": "2026-12-08T17:42:07.687Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -257289,7 +257294,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
       "source_version": "hf-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "c646086a40938ba9dd07687ac28e20a13f4026c77e45590e9b0b7f3d9ff3040e",
+      "content_hash": "fc785a502e6bf05c8440866e67844e0292ae57c36b0aed024a120afa874f75b9",
       "dossier_path": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md",
       "promoted_rules": [],
@@ -257298,7 +257303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T02:04:09.123Z",
+      "verified_at": "2026-12-08T17:41:56.321Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257315,9 +257320,9 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
       "source_version": "hf-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "03ba0dfa6e20d9e7e423e1076b4a1b9be2e642255b8e918dea4096e963d1a0c3",
+      "content_hash": "2f73b6e3406bad803a8bee24b2a276fc300645556e2a6f91f7f984a01e9a29d6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T02:04:09.722Z"
+      "persisted_at": "2026-12-08T17:41:56.974Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -257351,9 +257356,9 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfd3e978d674ea66ade8132a35c4170dae97523d5c330fbf027d969b83a80baa",
+      "content_hash": "7f5cef5986cb052bbed689c2d133142b8abb474c2812b22d87fd9941efe0f8dd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T02:04:30.592Z"
+      "persisted_at": "2026-12-08T17:42:13.633Z"
     },
     "learn-github-mochidiffusion-mochidiffusion": {
       "learning_id": "learn-github-mochidiffusion-mochidiffusion",
@@ -289575,9 +289580,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f960cad94c981b492a97204dea3def14df0d0bbe96c36bcc4ff271d0bddf9bb",
+      "content_hash": "160e4fb7ded0e31dae8da8000b6ffa69ef71172f24349ca4fe272bb9d349f1f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:08:14.994Z"
+      "persisted_at": "2026-12-08T17:42:14.763Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -289587,9 +289592,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "372c03701d62cf93ae862efdd9357b755728465ef679c19d73ee1328a47ec023",
+      "content_hash": "91ae4918b06a2d391b0996736d0abcb3ac4fb3ac5a0538a1a80e58c88bef895b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:08:15.251Z"
+      "persisted_at": "2026-12-08T17:42:14.997Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -304866,8 +304871,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "5f186a8d",
-      "content_hash": "7d40eb4f7bcef88b00f905f7c31645d3e0401a7cdadd99741c51c899d8ecb1a0",
+      "source_version": "d6673bcf",
+      "content_hash": "8cc2ce6d33eb52744b62e821380b86792c49b818cf76a582ba56dea32e5b56c7",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -304910,6 +304915,11 @@
           "number": 12422,
           "title": "Endian-Safe Wire/State Boundary Translation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12959,
+          "title": "fix dependency declaration in README",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -304917,7 +304927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:48:36.951Z",
+      "verified_at": "2026-12-08T17:42:09.337Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304959,10 +304969,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "28aaa3f3",
-      "content_hash": "b721f0eed16bc101cccc1bb028f6f97863d39ea2adcfe48aa4ec5d05077161b3",
+      "source_version": "d6673bcf",
+      "content_hash": "541195d8a33a2110f7b1533325c8bc10caae9f922c2d243ae73f78dd89bc5d22",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T12:55:31.137Z"
+      "persisted_at": "2026-12-08T17:42:10.164Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -304971,10 +304981,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "28aaa3f3",
-      "content_hash": "99b02b0a88d7a29a1ac4036dc0d7cfa7671682fafe4de4343d8510db8eeacb45",
+      "source_version": "d6673bcf",
+      "content_hash": "3c77b311fb2d5c8fdf0048e65a2a1125c1a8fe4ee36533e9e98d0bfd7399074c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:55:31.434Z"
+      "persisted_at": "2026-12-08T17:42:10.394Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -305008,9 +305018,9 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "repository": "rustcrypto-hashes-learnings",
       "source_version": "HEAD",
-      "content_hash": "92e2979b5aa952adecfeb762fe304f299585f80d1c504747292b7953c75da136",
+      "content_hash": "ef92d68d52d5f08888e2405b5f2844f31ac23bfb3bc692a6664e02896cf2fabf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T10:49:18.153Z"
+      "persisted_at": "2026-12-08T17:42:16.114Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings",
@@ -305020,9 +305030,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustcrypto-hashes-learnings",
       "repository": "rustcrypto-hashes-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae64a005fe25f3684127628f20ae8f0109babc5b3a6e9230d1704f4d8199f4e9",
+      "content_hash": "9612fc3d5fc35c148b88b54cb94d5b0b01e0720308b088dbbaec6d7d60acc7d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:49:18.401Z"
+      "persisted_at": "2026-12-08T17:42:16.337Z"
     },
     "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct": {
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
@@ -452202,6 +452212,82 @@
       "content_hash": "2817d3bf0ee2093d5f80a66e8375db2ace271b95a350c874cccc8eac78fd2faa",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T17:29:36.031Z"
+    },
+    "rule-12958": {
+      "learning_id": "rule-12958",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12958,
+      "title": "reset overrides in files, too",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "8976c20b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T17:42:06.585Z"
+    },
+    "candidate_directive-reset-overrides-in-files-too": {
+      "item_id": "candidate_directive-reset-overrides-in-files-too",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L5IN-reset-overrides-in-files-too.md",
+      "title": "reset overrides in files, too",
+      "repository": "opentofu/opentofu",
+      "source_version": "8976c20b",
+      "content_hash": "93c939df0095a5fc0bd1fa4d3ca5b6d6d85aab79bb24243d8a9c58676b7df22c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T17:42:07.158Z"
+    },
+    "rule-12959": {
+      "learning_id": "rule-12959",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12959,
+      "title": "fix dependency declaration in README",
+      "source_url": "https://github.com/RustCrypto/hashes",
+      "source_version": "d6673bcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T17:42:09.337Z"
+    },
+    "candidate_directive-fix-dependency-declaration-in-readme": {
+      "item_id": "candidate_directive-fix-dependency-declaration-in-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L7O3-fix-dependency-declaration-in-readme.md",
+      "title": "fix dependency declaration in README",
+      "repository": "RustCrypto/hashes",
+      "source_version": "d6673bcf",
+      "content_hash": "704eadbb368d0dce960a1a195ff64241fdc1f62dfee7c8e63081a79650fe2388",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T17:42:09.940Z"
+    },
+    "candidate_directive-test-reset-overrides-in-files-too": {
+      "item_id": "candidate_directive-test-reset-overrides-in-files-too",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LB6F-test-reset-overrides-in-files-too.md",
+      "title": "test: reset overrides in files, too",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3b31c06da8b84b5a658f632b85c7df0df67f70a4489a14dfe0a7de59eedb02cf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T17:42:14.494Z"
+    },
+    "candidate_directive-md5-fix-dependency-declaration-in-readme": {
+      "item_id": "candidate_directive-md5-fix-dependency-declaration-in-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LC72-md5-fix-dependency-declaration-in-readme.md",
+      "title": "md5: fix dependency declaration in README",
+      "repository": "rustcrypto-hashes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8e13e8907181864ce458d74e50c89e33cd936a22b770a214eadcf76dedcbe25",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T17:42:15.807Z"
     }
   },
   "ai-builder-brain": {

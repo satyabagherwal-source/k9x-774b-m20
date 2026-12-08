@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T17:29:36.298Z",
+  "last_updated": "2026-12-08T17:42:16.114Z",
   "total_records": 3637,
   "domains": {
     "A": {
@@ -11948,8 +11948,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "2d4930fad6fc8085fabd9a7e6db7a96b3719d1f82e5c5d6cbb9e290750965918",
-      "created_at": "2026-12-07T14:08:05.858Z"
+      "content_hash": "6069745f9a5da80a63a299b6559da2739a7b62b2b6d1488dfbb7c2afd05cd8aa",
+      "created_at": "2026-12-08T17:42:07.434Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -22642,8 +22642,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-research-knowledge-intelligence-sensenova.md",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
-      "content_hash": "03ba0dfa6e20d9e7e423e1076b4a1b9be2e642255b8e918dea4096e963d1a0c3",
-      "created_at": "2026-12-04T02:04:09.722Z"
+      "content_hash": "2f73b6e3406bad803a8bee24b2a276fc300645556e2a6f91f7f984a01e9a29d6",
+      "created_at": "2026-12-08T17:41:56.974Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -22702,8 +22702,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-learnings-research-knowledge-intelligence.md",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
-      "content_hash": "bfd3e978d674ea66ade8132a35c4170dae97523d5c330fbf027d969b83a80baa",
-      "created_at": "2026-12-04T02:04:30.592Z"
+      "content_hash": "7f5cef5986cb052bbed689c2d133142b8abb474c2812b22d87fd9941efe0f8dd",
+      "created_at": "2026-12-08T17:42:13.633Z"
     },
     "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant",
@@ -29554,8 +29554,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "1f960cad94c981b492a97204dea3def14df0d0bbe96c36bcc4ff271d0bddf9bb",
-      "created_at": "2026-12-07T14:08:14.994Z"
+      "content_hash": "160e4fb7ded0e31dae8da8000b6ffa69ef71172f24349ca4fe272bb9d349f1f4",
+      "created_at": "2026-12-08T17:42:14.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -33201,8 +33201,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "b721f0eed16bc101cccc1bb028f6f97863d39ea2adcfe48aa4ec5d05077161b3",
-      "created_at": "2026-12-07T12:55:31.137Z"
+      "content_hash": "541195d8a33a2110f7b1533325c8bc10caae9f922c2d243ae73f78dd89bc5d22",
+      "created_at": "2026-12-08T17:42:10.164Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -33210,8 +33210,8 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-learnings-architecture-intelligence-rustcrypto-hashes-learning.md",
       "repository": "rustcrypto-hashes-learnings",
-      "content_hash": "92e2979b5aa952adecfeb762fe304f299585f80d1c504747292b7953c75da136",
-      "created_at": "2026-12-05T10:49:18.153Z"
+      "content_hash": "ef92d68d52d5f08888e2405b5f2844f31ac23bfb3bc692a6664e02896cf2fabf",
+      "created_at": "2026-12-08T17:42:16.114Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-",

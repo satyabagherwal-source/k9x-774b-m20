@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T17:29:27.560Z",
-  "total_cycles_completed": 16250,
-  "total_learnings_persisted": 16250,
-  "total_rules_promoted": 14034,
+  "last_updated": "2026-12-08T17:42:09.672Z",
+  "total_cycles_completed": 16253,
+  "total_learnings_persisted": 16253,
+  "total_rules_promoted": 14036,
   "history": [
-    {
-      "timestamp": "2026-12-08T01:08:00.846Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T01:08:09.780Z",
-      "repository": "nats-io/nats.go",
-      "learningId": "learn-github-nats-io-nats-go",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T01:08:17.040Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T01:18:38.335Z",
       "repository": "fastify/fastify",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T17:29:27.560Z",
       "repository": "linkerd/linkerd2",
       "learningId": "learn-github-linkerd-linkerd2",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T17:41:56.686Z",
+      "repository": "sensenova/SenseNova-Loop-9B-Preview",
+      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T17:42:06.858Z",
+      "repository": "opentofu/opentofu",
+      "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T17:42:09.672Z",
+      "repository": "RustCrypto/hashes",
+      "learningId": "learn-github-rustcrypto-hashes",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

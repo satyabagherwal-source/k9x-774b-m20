@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "28aaa3f3",
+    "sourceVersion": "d6673bcf",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "510ed7a2f2805fa09e47277f1bb9e4e8d55d21cbb51a94587cea298171c4741c",
-    "lastHarvestedAt": "2026-12-07T12:55:30.387Z",
+    "contentHash": "8cc2ce6d33eb52744b62e821380b86792c49b818cf76a582ba56dea32e5b56c7",
+    "lastHarvestedAt": "2026-12-08T17:42:09.667Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "4a1f1d88",
+    "sourceVersion": "8976c20b",
     "license": "MPL-2.0",
-    "contentHash": "de33cde945103e90b336867f21131d5f39781a873ee494cd86f02409ccf75cab",
-    "lastHarvestedAt": "2026-12-07T14:08:05.258Z",
+    "contentHash": "1f44e184b613d2b819d8f7e95519427beae716117da50dd2fcb8bee4f0294452",
+    "lastHarvestedAt": "2026-12-08T17:42:06.853Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -11745,8 +11745,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b-preview",
     "license": "Open-Source",
-    "contentHash": "c646086a40938ba9dd07687ac28e20a13f4026c77e45590e9b0b7f3d9ff3040e",
-    "lastHarvestedAt": "2026-12-04T02:04:09.446Z",
+    "contentHash": "fc785a502e6bf05c8440866e67844e0292ae57c36b0aed024a120afa874f75b9",
+    "lastHarvestedAt": "2026-12-08T17:41:56.681Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview"
   },
   "hf-pyannote-speaker-diarization-3.1": {

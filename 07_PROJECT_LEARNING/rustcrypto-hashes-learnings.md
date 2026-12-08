@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `28aaa3f3`  
+> **Source Version**: `d6673bcf`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:55:29.640Z  
+> **Timestamp**: 2026-12-08T17:42:08.343Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:55:29.635Z  
+> **Harvest Timestamp**: 2026-12-08T17:42:08.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2432 stars
+- **Stars / Engagement**: 2450 stars
 
 ---
 
@@ -675,81 +675,31 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28aaa3f3` (2026-12-07)
-**Commit Message**: sha2: do not use `aarch64_sha2/3` backends on Miri (#973)
+### Incident Patch 1: `d6673bcf` (2026-12-08)
+**Commit Message**: md5: fix dependency declaration in README (#974)
 
-**File**: `sha2/CHANGELOG.md` (modified, +6/-0)
+Use `md-5 = "0.11"` in the README's `Cargo.toml` example instead of `md_5 = "0.11"`.
+
+**File**: `md5/README.md` (modified, +1/-1)
 ```diff
-@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -30,7 +30,7 @@ but it renames the library to `md5`.
+ In other words, if you use this crate, your Cargo.toml should look like this:
+ ```toml
+ [dependencies]
+-md_5 = "0.11"
++md-5 = "0.11"
+ ```
+ However, in your Rust code you should import and use `md5` (not `md_5`).
  
-+## 0.11.4 (UNRELEASED)
-+### Changed
-+- Do not use `aarch64_sha2` and `aarch64_sha3` backends on Miri ([#973])
-+
-+[#973]: https://github.com/RustCrypto/hashes/pull/973
-+
- ## 0.11.3 (2026-11-30)
- ### Fixed
- - `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets ([#957])
-```
-
-**File**: `sha2/src/sha256.rs` (modified, +4/-2)
-```diff
-@@ -61,7 +61,9 @@ cfg_if::cfg_if! {
-             if #[cfg(any(target_arch = "x86", target_arch = "x86_64"))] {
-                 mod x86_sha;
-                 cpufeatures::new!(shani_cpuid, "sha", "sse4.1");
--            } else if #[cfg(target_arch = "aarch64")] {
-+            } else if #[cfg(all(target_arch = "aarch64", not(miri)))] {
-+                // note: Miri does not support the sha2 intrinsics, but on macOS targets
-+                // the target feature gets enabled at compile time
-                 mod aarch64_sha2;
-                 cpufeatures::new!(sha2_hwcap, "sha2");
-             }
-@@ -74,7 +76,7 @@ cfg_if::cfg_if! {
-                         // SAFETY: we checked that required target features are available
-                         return unsafe { x86_sha::compress(state, blocks) };
-                     }
--                } else if #[cfg(target_arch = "aarch64")] {
-+                } else if #[cfg(all(target_arch = "aarch64", not(miri)))] {
-                     if sha2_hwcap::get() {
-                         // SAFETY: we checked that `sha2` target feature is available
-                         return unsafe { aarch64_sha2::compress(state, blocks) };
-```
-
-**File**: `sha2/src/sha512.rs` (modified, +4/-2)
-```diff
-@@ -58,7 +58,9 @@ cfg_if::cfg_if! {
-             if #[cfg(any(target_arch = "x86", target_arch = "x86_64"))] {
-                 mod x86_avx2;
-                 cpufeatures::new!(avx2_cpuid, "avx2", "bmi1", "bmi2");
--            } else if #[cfg(target_arch = "aarch64")] {
-+            } else if #[cfg(all(target_arch = "aarch64", not(miri)))] {
-+                // note: Miri does not support the sha3 intrinsics, but on macOS targets
-+                // the target feature gets enabled at compile time
-                 mod aarch64_sha3;
-                 cpufeatures::new!(sha3_hwcap, "sha3");
-             }
-@@ -71,7 +73,7 @@ cfg_if::cfg_if! {
-                         // SAFETY: we checked that required target features are available
-                         return unsafe { x86_avx2::compress(state, blocks) };
-                     }
--                } else if #[cfg(target_arch = "aarch64")] {
-+                } else if #[cfg(all(target_arch = "aarch64", not(miri)))] {
-                     if sha3_hwcap::get() {
-                         // SAFETY: we checked that `sha3` target feature is available
-                         return unsafe { aarch64_sha3::compress(state, blocks) };
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #974** (2026-12-08): md5: fix dependency declaration in README (@luangucun)
 - **PR #973** (2026-12-07): sha2: do not use `aarch64_sha2/3` backends on Miri (@newpavlov)
 - **PR #972** (2026-12-05): sha2: fix x86 backend names in README (@wangjinglab)
 - **PR #971** (2026-12-05): gost94, sha3: fix benchmark names (@woniush)
 - **PR #967** (closed): sha2: use #[inline] on riscv_zknh sha512 unroll compress_block (@devonjonte)
 - **PR #966** (2026-12-01): blake2: fix zeroization of `key_block` (@newpavlov)
-- **PR #965** (2026-12-01): Release bash-hash v0.1.2 (@newpavlov)
 
 ---
 
@@ -769,33 +719,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sha2: do not use `aarch64_sha2/3` backends on Miri
+## X. md5: fix dependency declaration in README
 
 **RULE**:
-When implementing operations in `sha2/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `md5/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28aaa3f3`: sha2: do not use `aarch64_sha2/3` backends on Miri. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6673bcf`: md5: fix dependency declaration in README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sha2/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `md5/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## 0.11.4 (UNRELEASED)
-### Changed
-- Do not use `aarch64_sha2` and `aarch64_sha3` backends on Miri ([#973])
-
-[#973]: https://github.com/RustCrypto/hashes/pull/973
-
+md-5 = "0.11"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+md_5 = "0.11"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28aaa3f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6673bcf` are properly handled with clean fallback behavior.

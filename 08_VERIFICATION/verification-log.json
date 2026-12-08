@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-5HHN",
-    "timestamp": "2026-12-06T07:38:43.787Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-IO31",
-    "timestamp": "2026-12-06T07:48:58.861Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-    "contentHash": "a70d5e5cc9aa98f96e9bcf0579d93e84f2100837390bc7f41ebe7670780b3cbc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-IP1Z",
-    "timestamp": "2026-12-06T07:49:00.119Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "6f7e692c4567b82dc90814e3987cb85e914fb40c204e5ed7767a828e71af16be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-IX5G",
     "timestamp": "2026-12-06T07:49:10.612Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7445,51 @@
     "repository": "linkerd/linkerd2",
     "learningId": "learn-github-linkerd-linkerd2",
     "contentHash": "efb48d4fea18dad32be7bd7f8b32126552fd69c5af46cc6f002192e300fcd488",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-KXFP",
+    "timestamp": "2026-12-08T17:41:56.677Z",
+    "repository": "sensenova/SenseNova-Loop-9B-Preview",
+    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
+    "contentHash": "fc785a502e6bf05c8440866e67844e0292ae57c36b0aed024a120afa874f75b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-L5A9",
+    "timestamp": "2026-12-08T17:42:06.849Z",
+    "repository": "opentofu/opentofu",
+    "learningId": "learn-github-opentofu-opentofu",
+    "contentHash": "1f44e184b613d2b819d8f7e95519427beae716117da50dd2fcb8bee4f0294452",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-L7GF",
+    "timestamp": "2026-12-08T17:42:09.663Z",
+    "repository": "RustCrypto/hashes",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "8cc2ce6d33eb52744b62e821380b86792c49b818cf76a582ba56dea32e5b56c7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

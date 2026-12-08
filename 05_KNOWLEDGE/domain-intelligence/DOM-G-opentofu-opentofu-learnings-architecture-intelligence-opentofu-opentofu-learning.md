@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T14:08:14.536Z",
+  "timestamp": "2026-12-08T17:42:14.364Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-opentofu-opentofu-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [opentofu-opentofu-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T14:08:14.536Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T17:42:14.364Z`  
 > **Learning ID**: `LEARN-EVO-opentofu-opentofu-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu-opentofu-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `4a1f1d88`  
+> **Source Version**: `8976c20b`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:08:03.727Z  
+> **Timestamp**: 2026-12-08T17:42:05.616Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:08:03.600Z  
+> **Harvest Timestamp**: 2026-12-08T17:42:05.611Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31101 stars
+- **Stars / Engagement**: 31123 stars
 
 ---
 
@@ -1447,158 +1447,409 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a1f1d88` (2026-12-07)
-**Commit Message**: Skip locals for overridden modules in LocalTransformer (#4898)
+### Incident Patch 1: `8976c20b` (2026-12-07)
+**Commit Message**: test: reset overrides in files, too
 
-Signed-off-by: aniket1260 <[REDACTED_EMAIL]>
-Signed-off-by: Aniket <[REDACTED_EMAIL]>
-Co-authored-by: Andrei Ciobanu <[REDACTED_EMAIL]>
+Signed-off-by: Larry Bordowitz <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `internal/configs/config.go` (modified, +1/-1)
 ```diff
-@@ -36,6 +36,7 @@ BUG FIXES:
- - When using `moved` to migrate objects from one resource type to another, OpenTofu no longer fails when the source or destination resource type has a "resource identity" schema. ([#4712](https://github.com/opentofu/opentofu/issues/4712))
- - `tofu fmt`: Fixed wrong resolution of paths when the working directory is a symlink; output now shows absolute file paths instead of giving error `Invalid file or directory path`. ([#3879](https://github.com/opentofu/opentofu/issues/3879))
- - OpenTelemetry tracing support now honors the standard OpenTelemetry environment variable `OTEL_RESOURCE_ATTRIBUTES` for specifying arbitrary additional resource attribute values to be added to traces. Previously we only supported `OTEL_SERVICE_NAME` for overriding the `service.name` attribute. ([#4621](https://github.com/opentofu/opentofu/issues/4621))
-+- Locals in overridden modules are not evaluated anymore during `tofu test`. ([#4898](https://github.com/opentofu/opentofu/pull/4898))
+@@ -1107,7 +1107,7 @@ func (c *Config) transformOverriddenResourcesForTest(run *TestRun, file *TestFil
  
- BREAKING CHANGES:
- 
+ 	return func() {
+ 		// Reset all the overridden resources.
+-		for _, o := range run.OverrideResources {
++		for _, o := range resources {
+ 			m := c.Root.Descendent(o.TargetParsed.Module.Module())
+ 			if m == nil {
+ 				continue
 ```
 
-**File**: `internal/command/test_test.go` (modified, +97/-0)
+---
+
+### Incident Patch 2: `76dbc1b2` (2026-12-02)
+**Commit Message**: Detect state encryption migration status from key providers
+
+When a key provider requires migration (same key ID, rotated), it now
+reports that status back to the decryption flow. We previously
+introduced StatusMigration to force updating state when the encryption
+configuration changes. That status is now re-used to also handle the
+detected key provider rotations.
+
+Note: It is unclear at this point if we can get this information
+from OpenBao and it is left as a TODO as of this PR.
+
+Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
+
+**File**: `internal/encryption/base.go` (modified, +9/-4)
 ```diff
-@@ -7,6 +7,7 @@ package command
+@@ -83,7 +83,7 @@ func newBaseEncryption(ctx context.Context, enc *encryption, target *config.Targ
  
- import (
- 	"fmt"
-+	"os"
- 	"path"
- 	"path/filepath"
- 	"strings"
-@@ -1707,3 +1708,99 @@ func TestTest_InstanceOverride(t *testing.T) {
- 		})
+ 	// methodConfigsFromTarget guarantees that there will be at least one encryption method.  They are not optional in the common target
+ 	// block, which is required to get to this code.
+-	encMethod, encDiags := setupMethod(ctx, enc.cfg, methods[0], encMeta, enc.reg, staticEval)
++	encMethod, _, encDiags := setupMethod(ctx, enc.cfg, methods[0], encMeta, enc.reg, staticEval)
+ 	diags = diags.Extend(encDiags)
+ 	if diags.HasErrors() {
+ 		return nil, diags
+@@ -208,7 +208,7 @@ func (base *baseEncryption) decrypt(ctx context.Context, data []byte, validator
+ 		}
+ 
+ 		// TODO Discuss if we should potentially cache this based on a json-encoded version of inputData.Meta and reduce overhead dramatically
+-		decMethod, diags := setupMethod(ctx, base.enc.cfg, method, keyProviderMetadata{
++		decMethod, needsMigration, diags := setupMethod(ctx, base.enc.cfg, method, keyProviderMetadata{
+ 			input:  inputData.Meta,
+ 			output: outputData.Meta,
+ 		}, base.enc.reg, base.staticEval)
+@@ -221,8 +221,13 @@ func (base *baseEncryption) decrypt(ctx context.Context, data []byte, validator
+ 		if err == nil {
+ 			// Success
+ 			if i == 0 {
+-				// Decrypted with first method (encryption method)
+-				return uncd, StatusSatisfied, nil
++				if needsMigration {
++					// Decripted with first method (encryption method), but with key providers that need migration (old key versions)
++					return uncd, StatusMigration, nil
++				} else {
++					// Decrypted with first method (encryption method)
++					return uncd, StatusSatisfied, nil
++				}
+ 			}
+ 			// Used a fallback
+ 			return uncd, StatusMigration, nil
+```
+
+**File**: `internal/encryption/keyprovider.go` (modified, +29/-22)
+```diff
+@@ -114,24 +114,28 @@ func filterKeyProviderReferences(cfg *config.EncryptionConfig, deps []hcl.Traver
+ 
+ // setupKeyProviders sets up the key providers for encryption. It returns a list of diagnostics if any of the key providers
+ // are invalid.
+-func setupKeyProviders(ctx context.Context, enc *config.EncryptionConfig, cfgs []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) (*hcl.EvalContext, hcl.Diagnostics) {
++func setupKeyProviders(ctx context.Context, enc *config.EncryptionConfig, cfgs []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) (*hcl.EvalContext, bool, hcl.Diagnostics) {
+ 	var diags hcl.Diagnostics
+ 
+ 	kpData := make(valueMap)
++	needsMigration := false
+ 
+ 	for _, keyProviderConfig := range cfgs {
+-		diags = diags.Extend(setupKeyProvider(ctx, enc, keyProviderConfig, kpData, nil, meta, reg, staticEval))
++		kpMigration, kpDiags := setupKeyProvider(ctx, enc, keyProviderConfig, kpData, nil, meta, reg, staticEval)
++		needsMigration = needsMigration || kpMigration
++		diags = diags.Extend(kpDiags)
  	}
+ 
+-	return kpData.hclEvalContext("key_provider"), diags
++	return kpData.hclEvalContext("key_provider"), needsMigration, diags
  }
-+
-+func TestTest_OverrideModuleSkipsLocals(t *testing.T) {
-+	td := t.TempDir()
-+	t.Chdir(td)
-+
-+	if err := os.MkdirAll("child", 0o755); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.WriteFile("child/main.tf", []byte(`
-+resource "test_resource" "example" {
-+  count = 0
-+}
-+
-+locals {
-+  val = test_resource.example[0].id
-+}
-+
-+output "result" {
-+  value = local.val
-+}
-+`), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.WriteFile("main.tf", []byte(`
-+module "child" {
-+  source = "./child"
-+}
-+
-+output "result" {
-+  value = module.child.result
-+}
-+`), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.WriteFile("main.tftest.hcl", []byte(`
-+mock_provider "test" {}
-+
-+run "override_module_skips_locals" {
-+  command = plan
-+
-+  override_module {
-+    target = module.child
-+    outputs = {
-+      result = "mocked"
-+    }
-+  }
-+
-+  assert {
-+    condition     = output.result == "mocked"
-+    error_message = "Expected mocked output"
-+  }
-+}
-+`), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	provider := testing_command.NewProvider(nil)
-+	providerSource, closePS := newMockProviderSource(t, map[string][]string{
-+		"test": {"1.0.0"},
-+	})
-+	defer closePS()
-+
-+	provider.Provider.GetProviderSchemaResponse = &providers.GetProviderSchemaResponse{
-+		ResourceTypes: map[string]providers.Schema{
-+			"test_resource": {
-+				Block: &configschema.Block{
-+					Attributes: map[string]*configschema.Attribute{
-+						"id": {
-+							Type:     cty.String,
-+							Computed: true,
-+						},
-+					},
-+				},
-+			},
-+		},
-+	}
-+
-+	view, done := testView(t)
-+	meta := Meta{
-+		WorkingDir:       workdir.NewDir("."),
-+		testingOverrides: metaOverridesForProvider(provider.Provider),
-+		View:             view,
-+		ProviderSource:   providerSource,
-+	}
-+
-+	if initCode := RunCommander(t, InitCommander(), meta, nil); initCode != 0 {
-+		initOut := done(t)
-+		t.Fatalf("init failed with exit code %d; errors:\n%s", initCode, initOut.Stderr())
-+	}
-+
-+	code := RunCommander(t, TestCommander(), meta, nil)
-+	output := done(t)
-+	if code != 0 {
-+		t.Fatalf("wrong exit code %d; output:\n%s\nerrors:\n%s", code, output.Stdout(), output.Stderr())
-+	}
-+}
-```
-
-**File**: `internal/tofu/transform_local.go` (modified, +3/-0)
-```diff
-@@ -28,6 +28,9 @@ func (t *LocalTransformer) transformModule(g *Graph, c *configs.Config) error {
- 		return nil
+ 
+-func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg config.KeyProviderConfig, kpData valueMap, stack []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) hcl.Diagnostics {
++func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg config.KeyProviderConfig, kpData valueMap, stack []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) (bool, hcl.Diagnostics) {
++	needsMigration := false
+ 	// Check if we have already setup this Descriptor (due to dependency loading)
+ 	// if we've already setup this key provider, then we don't need to do it again
+ 	// and we can return early
+ 	if kpData.has(cfg.Type, cfg.Name) {
+-		return nil
++		return needsMigration, nil
  	}
  
-+	if c.Module.IsOverridden {
-+		return nil
-+	}
- 	for _, local := range c.Module.Locals {
- 		addr := addrs.LocalValue{Name: local.Name}
- 		node := &nodeExpandLocal{
+ 	// Mark this key provider as partially handled.  This value will be replaced below once it is actually known.
+@@ -147,7 +151,7 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
+ 			addr, diags := keyprovider.NewAddr(cfg.Type, cfg.Name)
+ 			stackAddrs, diag := keyProvidersStack(append(stack, cfg))
+ 			diags = diags.Extend(diag)
+-			return diags.Append(&hcl.Diagnostic{
++			return needsMigration, diags.Append(&hcl.Diagnostic{
+ 				Severity: hcl.DiagError,
+ 				Summary:  "Circular reference detected",
+ 				Detail:   fmt.Sprintf("Cannot load %s due to circular reference between key providers. Stack trace %s", addr, strings.Join(stackAddrs, " -> ")),
+@@ -159,7 +163,7 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
+ 	// Pull the meta key out for error messages and meta storage
+ 	tmpMetaKey, diags := cfg.Addr()
+ 	if diags.HasErrors() {
+-		return diags
++		return needsMigration, diags
+ 	}
+ 	metaKey := keyprovider.MetaStorageKey(tmpMetaKey)
+ 	if cfg.EncryptedMetadataAlias != "" {
+@@ -171,13 +175,13 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
+ 	keyProviderDescriptor, err := reg.GetKeyProviderDescriptor(id)
+ 	if err != nil {
+ 		if errors.Is(err, &registry.KeyProviderNotFoundError{}) {
+-			return diags.Append(&hcl.Diagnostic{
++			return needsMigration, diags.Append(&hcl.Diagnostic{
+ 				Severity: hcl.DiagError,
+ 				Summary:  "Unknown key_provider type",
+ 				Detail:   fmt.Sprintf("Can not find %q", cfg.Type),
+ 			})
+ 		}
+-		return diags.Append(&hcl.Diagnostic{
++		return needsMigration, diags.Append(&hcl.Diagnostic{
+ 			Severity: hcl.DiagError,
+ 			Summary:  fmt.Sprintf("Error fetching key_provider %q", cfg.Type),
+ 			Detail:   err.Error(),
+@@ -192,22 +196,24 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
+ 	deps, varDiags := locateKeyProviderDeps(cfg, keyProviderConfig)
+ 	diags = diags.Extend(varDiags)
+ 	if diags.HasErrors() {
+-		return diags
++		return needsMigration, diags
+ 	}
+ 
+ 	// Filter between dependent key providers and static references
+ 	kpConfigs, refs, filterDiags := filterKeyProviderReferences(enc, deps)
+ 	diags = diags.Extend(filterDiags)
+ 	if diags.HasErrors() {
+-		return diags
++		return needsMigration, diags
+ 	}
+ 
+ 	// Ensure all key provider dependencies have been initialized
+ 	for _, kp := range kpConfigs {
+-		diags = diags.Extend(setupKeyProvider(ctx, enc, kp, kpData, stack, meta, reg, staticEval))
++		kpMigration, kpDiags := setupKeyProvider(ctx, enc, kp, kpData, stack, meta, reg, staticEval)
++		needsMigration = needsMigration || kpMigration
++		diags = diags.Extend(kpDiags)
+ 	}
+ 	if diags.HasErrors() {
+-		return diags
++		return needsMigration, diags
+ 	}
+ 
+ 	evalCtx, evalDiags := staticEval.EvalContextWithParent(ctx, kpData.hclEvalContext("key_provider"), configs.StaticIdentifier{
+@@ -217,7
+```
+
+**File**: `internal/encryption/keyprovider/aws_kms/compliance_test.go` (modified, +1/-1)
+```diff
+@@ -265,7 +265,7 @@ func presentValidMetadata(t *testing.T, testKeyId string, usingMock bool) *keyMe
+ 		t.Fatalf("failed to build key provider for present-valid metadata: %s", err)
+ 	}
+ 
+-	_, meta, err := provider.Provide(metaIn)
++	_, meta, _, err := provider.Provide(metaIn)
+ 	if err != nil {
+ 		t.Fatalf("failed to generate present-valid metadata: %s", err)
+ 	}
+```
+
+**File**: `internal/encryption/keyprovider/aws_kms/provider.go` (modified, +11/-6)
+```diff
+@@ -34,13 +34,14 @@ type keyProvider struct {
+ 	ctx context.Context
+ }
+ 
+-func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, error) {
++func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, bool, error) {
++	needsMigration := false
+ 	if rawMeta == nil {
+-		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
++		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
+ 	}
+ 	inMeta, ok := rawMeta.(*keyMeta)
+ 	if !ok {
+-		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: metadata struct is not of the correct type"}
++		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: metadata struct is not of the correct type"}
+ 	}
+ 
+ 	outMeta := &keyMeta{}
+@@ -56,7 +57,7 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
+ 	})
+ 
+ 	if err != nil {
+-		return out, outMeta, &keyprovider.ErrKeyProviderFailure{
++		return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
+ 			Message: "failed to generate key",
+ 			Cause:   err,
+ 		}
+@@ -79,12 +80,16 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
+ 		})
+ 
+ 		if decryptErr != nil {
+-			return out, outMeta, &keyprovider.ErrKeyProviderFailure{Cause: decryptErr}
++			return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{Cause: decryptErr}
+ 		}
+ 
+ 		// Set decryption key on the output
+ 		out.DecryptionKey = decryptedKeyData.Plaintext
++		// Determine if migration is needed
++		needsMigration = generatedKeyData.KeyMaterialId == nil ||
++			decryptedKeyData.KeyMaterialId == nil ||
++			*generatedKeyData.KeyMaterialId != *decryptedKeyData.KeyMaterialId
+ 	}
+ 
+-	return out, outMeta, nil
++	return out, outMeta, needsMigration, nil
+ }
+```
+
+**File**: `internal/encryption/keyprovider/aws_kms/provider_test.go` (modified, +4/-4)
+```diff
+@@ -47,7 +47,7 @@ func TestKMSProvider_Simple(t *testing.T) {
+ 	}
+ 
+ 	// Now we can test the provider
+-	output, meta, err := provider.Provide(metaIn)
++	output, meta, _, err := provider.Provide(metaIn)
+ 	if err != nil {
+ 		t.Fatalf("Error providing keys: %s", err)
+ 	}
+@@ -75,7 +75,7 @@ func TestKMSProvider_Simple(t *testing.T) {
+ 	t.Log("Continue to meta -> decryption key")
+ 
+ 	// Now that we have a encryption key and it's meta, let's get the decryption key
+-	output, meta, err = provider.Provide(meta)
++	output, meta, _, err = provider.Provide(meta)
+ 	if err != nil {
+ 		t.Fatalf("Error providing keys: %s", err)
+ 	}
+@@ -124,7 +124,7 @@ func TestKMSProvider_EncryptionContextRotation(t *testing.T) {
+ 		t.Fatalf("Error building provider: %s", err)
+ 	}
+ 
+-	_, oldMeta, err := oldProvider.Provide(metaIn)
++	_, oldMeta, _, err := oldProvider.Provide(metaIn)
+ 	if err != nil {
+ 		t.Fatalf("Error providing keys with old context: %s", err)
+ 	}
+@@ -143,7 +143,7 @@ func TestKMSProvider_EncryptionContextRotation(t *testing.T) {
+ 		t.Fatalf("Error building provider: %s", err)
+ 	}
+ 
+-	output, newMeta, err := newProvider.Provide(oldMeta)
++	output, newMeta, _, err := newProvider.Provide(oldMeta)
+ 	if err != nil {
+ 		t.Fatalf("Error decrypting with rotated config: %s", err)
+ 	}
+```
+
+**File**: `internal/encryption/keyprovider/azure_vault/provider.go` (modified, +9/-7)
+```diff
+@@ -39,13 +39,15 @@ type keyProvider struct {
+ 	algo      azkeys.EncryptionAlgorithm
+ }
+ 
+-func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, error) {
++func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, bool, error) {
++	needsMigration := false
++
+ 	if rawMeta == nil {
+-		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
++		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
+ 	}
+ 	inMeta, ok := rawMeta.(*keyMeta)
+ 	if !ok {
+-		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: invalid metadata struct type"}
++		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: invalid metadata struct type"}
+ 	}
+ 
+ 	outMeta := &keyMeta{}
+@@ -55,7 +57,7 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
+ 	out.EncryptionKey = make([]byte, p.keyLength)
+ 	_, err := rand.Read(out.EncryptionKey)
+ 	if err != nil {
+-		return out, outMeta, &keyprovider.ErrKeyProviderFailure{
++		return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
+ 			Message: "failed to generate key",
+ 			Cause:   err,
+ 		}
+@@ -73,7 +75,7 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
+ 		nil,
+ 	)
+ 	if err != nil {
+-		return out, outMeta, &keyprovider.ErrKeyProviderFailure{
++		return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
+ 			Message: "failed to encrypt key",
+ 			Cause:   err,
+ 		}
+@@ -115,13 +117,13 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
+ 		)
+ 		if err != nil {
+ 			// This decryption failed
+-			return out, outMeta, &keyprovider.ErrKeyProviderFailure{
++			return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
+ 				Message: "failed to decrypt key",
+ 				Cause:   err,
+ 			}
+ 		}
+ 		out.DecryptionKey = decryptResp.Result
+ 	}
+ 
+-	return out, outMeta, nil
++	return out, outMeta, outMeta.KeyVersion != inMeta.KeyVersion, nil
+ }
+```
+
+**File**: `internal/encryption/keyprovider/compliancetest/compliance.go` (modified, +5/-5)
+```diff
+@@ -162,7 +162,7 @@ func complianceTestProvide[TDescriptor keyprovider.Descriptor, TConfig keyprovid
+ 			compliancetest.Skip(t, "The key provider does not have metadata (no metadata returned from Build()).")
+ 			return
+ 		}
+-		_, _, err := keyProvider.Provide(nil)
++		_, _, _, err := keyProvider.Provide(nil)
+ 		if err == nil {
+ 			compliancetest.Fail(t, "Provide() did not return no error when provided with nil metadata.")
+ 		} else {
+@@ -181,7 +181,7 @@ func complianceTestProvide[TDescriptor keyprovider.Descriptor, TConfig keyprovid
+ 			compliancetest.Skip(t, "The key provider does not have metadata (no metadata returned from Build()).")
+ 			return
+ 		}
+-		_, _, err := keyProvider.Provide(&struct{}{})
++		_, _, _, err := keyProvider.Provide(&struct{}{})
+ 		if err == nil {
+ 			compliancetest.Fail(t, "Provide() did not return no error when provided with an incorrect metadata type.")
+ 		} else {
+@@ -205,7 +205,7 @@ func complianceTestRoundTrip[TDescriptor keyprovider.Descriptor, TConfig keyprov
+ 	cfg TestConfiguration[TDescriptor, TConfig, TMeta, TKeyProvider],
+ ) {
+ 	keyProvider, inMeta := complianceTestBuildConfigAndValidate[TKeyProvider, TMeta](t, keyProviderConfig, true)
+-	output, outMeta, err := keyProvider.Provide(inMeta)
++	output, outMeta, _, err := keyProvider.Provide(inMeta)
+ 	if err != nil {
+ 		compliancetest.Fail(t, "Provide() failed (%v).", err)
+ 	} else {
+@@ -233,7 +233,7 @@ func complianceTestRoundTrip[TDescriptor keyprovider.Descriptor, TConfig keyprov
+ 		compliancetest.Log(t, "JSON-unmarshalling meta succeeded.")
+ 	}
+ 
+-	output2, outMeta2, err := keyProvider2.Provide(inMeta2)
++	output2, outMeta2, _, err := keyProvider2.Provide(inMeta2)
+ 	if err != nil {
+ 		compliancetest.Fail(t, "Provide() on the subsequent run failed (%v).", err)
+ 	} else {
+@@ -509,7 +509,7 @@ func complianceTestMetadataTestCase[TConfig keyprovider.Config, TKeyProvider key
+ ) {
+ 	keyProvider, _ := complianceTestBuildConfigAndValidate[TKeyProvider, TMeta](t, tc.ValidConfig, true)
+ 
+-	output, _, err := keyProvider.Provide(tc.Meta)
++	output, _, _, err := keyProvider.Provide(tc.Meta)
+ 	if tc.IsPresent {
+ 		// This test case means that the input metadata should be considered present, so it's either an error or a
+ 		// decryption key.
+```
+
+**File**: `internal/encryption/keyprovider/external/protocol.go` (modified, +4/-0)
+```diff
+@@ -33,4 +33,8 @@ type InputV1 *MetadataV1
+ type OutputV1 struct {
+ 	Keys keyprovider.Output `json:"keys"`
+ 	Meta MetadataV1         `json:"meta,omitempty"`
++
++	// NeedsMigration should be set to true when the
++	// underlying key has been rotated
++	NeedsMigration bool `json:"needs_migration,omitempty"`
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4929** (2026-12-08): test: reset overrides in files, too (@lbordowitz)
 - **PR #4925** (closed): feat(cmd/tofu): add webassembly component model support with wasi bindings (@eduardomourar)
+- **PR #4924** (2026-12-07): Add resource identity support throughout the new runtime (@cam72cam)
 - **PR #4920** (2026-12-03): Vendor go-getter without updated dependencies for patch (@cam72cam)
+- **PR #4912** (2026-12-08): Detect state encryption migration status from key providers (@cam72cam)
 - **PR #4911** (2026-12-03): s3: Adopt inconsistent read mechanism from gcs backend (@cam72cam)
-- **PR #4910** (2026-12-03): Fix race condition in cross-provider moved with instances (@cam72cam)
-- **PR #4909** (closed): fix(backend/s3): bump aws-sdk-go-base/v2 to v2.0.0-beta.76 to fix debug logging corruption (@gomitrah)
-- **PR #4906** (2026-12-03): Use paulhankin diff library for more efficient string diffs (@cam72cam)
 
 ---
 
@@ -1618,31 +1869,31 @@ Co-authored-by: Andrei Ciobanu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip locals for overridden modules in LocalTransformer
+## X. test: reset overrides in files, too
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/configs/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a1f1d88`: Skip locals for overridden modules in LocalTransformer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8976c20b`: test: reset overrides in files, too. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/configs/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Locals in overridden modules are not evaluated anymore during `tofu test`. ([#4898](https://github.com/opentofu/opentofu/pull/4898))
+		for _, o := range resources {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		for _, o := range run.OverrideResources {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a1f1d88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8976c20b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
   "source_version": "hf-sensenova-sensenova-loop-9b-preview",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T02:04:09.721Z",
+  "timestamp": "2026-12-08T17:41:56.973Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sensenova/SenseNova-Loop-9B-Preview](https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview) (Revision: `hf-senseno`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T02:04:09.721Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T17:41:56.973Z`  
 > **Learning ID**: `learn-huggingface-sensenova-sensenova-loop-9b-preview`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview](https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:04:08.579Z  
+> **Harvest Timestamp**: 2026-12-08T17:41:55.715Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4434 downloads | 315 likes
+- **Stars / Engagement**: 4036 downloads | 315 likes
 
 ---
 

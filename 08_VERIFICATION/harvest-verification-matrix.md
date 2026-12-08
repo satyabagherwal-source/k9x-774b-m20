@@ -17198,3 +17198,6 @@
 | `CYCLE-20261208-4N8P` | `2026-12-08T17:29:16.969Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`397e246b...`) |
 | `CYCLE-20261208-4TEM` | `2026-12-08T17:29:24.958Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12956` | Yes (`1d934edb...`) |
 | `CYCLE-20261208-4VEK` | `2026-12-08T17:29:27.548Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12957` | Yes (`efb48d4f...`) |
+| `CYCLE-20261208-KXFP` | `2026-12-08T17:41:56.677Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`fc785a50...`) |
+| `CYCLE-20261208-L5A9` | `2026-12-08T17:42:06.849Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12958` | Yes (`1f44e184...`) |
+| `CYCLE-20261208-L7GF` | `2026-12-08T17:42:09.663Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12959` | Yes (`8cc2ce6d...`) |
