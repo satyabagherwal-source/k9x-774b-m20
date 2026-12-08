@@ -4,24 +4,24 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "e36593a8",
+  "source_version": "ce723252",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T01:41:13.280Z",
+  "timestamp": "2026-12-08T15:19:31.814Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `e36593a8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T01:41:13.280Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `ce723252`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T15:19:31.814Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nolabs-ai/nono:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:41:10.943Z  
+> **Harvest Timestamp**: 2026-12-08T15:19:30.081Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5260 stars
+- **Stars / Engagement**: 5270 stars
 
 ---
 
@@ -2998,59 +2998,418 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebcac655` (2026-12-07)
-**Commit Message**: fix(deps): update serde_json and pin-project-lite (#2419)
+### Incident Patch 1: `e947b378` (2026-12-08)
+**Commit Message**: fix(proxy): warn once when the network audit buffer overflows (#2416)
+
+Once a long session filled the 4096-event network audit buffer, every
+further proxied request logged a "Network audit buffer full" WARN, which
+flooded the terminal for the rest of the session.
+
+Report the first overflowed event of each kind (recorded live but omitted
+from the summary, or dropped outright) at WARN and log later ones at
+DEBUG. Draining the buffer re-arms the warning, since the buffer has room
+again.
+
+Fixes #2273
+
+Signed-off-by: Manoj Kumar <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-proxy/src/audit.rs` (modified, +104/-6)
+```diff
+@@ -7,9 +7,10 @@ use nono::undo::{
+     NetworkAuditAuthMechanism, NetworkAuditAuthOutcome, NetworkAuditDecision,
+     NetworkAuditDenialCategory, NetworkAuditEvent, NetworkAuditInjectionMode, NetworkAuditMode,
+ };
++use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, Mutex, PoisonError, RwLock};
+ use std::time::{SystemTime, UNIX_EPOCH};
+-use tracing::{info, warn};
++use tracing::{debug, info, warn};
+ 
+ /// `tracing` target for proxy audit events.
+ ///
+@@ -45,10 +46,16 @@ pub struct BufferedAuditEvent {
+ /// buffered, and [`AuditLog::detach_sink`] takes the write lock. Once detach
+ /// returns, no delivery is in flight, so a finalizer that detaches before
+ /// draining sees every delivered event in the buffer.
++///
++/// Once the buffer is full, the first overflowed event of each kind (recorded
++/// live, or dropped) is reported at WARN; later ones are logged at DEBUG so a
++/// long session does not print a warning for every request.
+ #[derive(Default)]
+ pub struct AuditLog {
+     events: Mutex<Vec<BufferedAuditEvent>>,
+     sink: RwLock<Option<AuditSink>>,
++    overflow_live_warned: AtomicBool,
++    overflow_dropped_warned: AtomicBool,
+ }
+ 
+ impl AuditLog {
+@@ -167,7 +174,16 @@ pub fn drain_audit_events(audit_log: &SharedAuditLog) -> Vec<NetworkAuditEvent>
+ #[must_use]
+ pub fn drain_buffered_audit_events(audit_log: &SharedAuditLog) -> Vec<BufferedAuditEvent> {
+     match audit_log.events.lock() {
+-        Ok(mut events) => events.drain(..).collect(),
++        Ok(mut events) => {
++            // The buffer has room again, so the next overflow warns once more.
++            audit_log
++                .overflow_live_warned
++                .store(false, Ordering::Relaxed);
++            audit_log
++                .overflow_dropped_warned
++                .store(false, Ordering::Relaxed);
++            events.drain(..).collect()
++        }
+         Err(e) => {
+             warn!(
+                 "Network audit log mutex poisoned while draining events: {}",
+@@ -288,14 +304,31 @@ fn push_event(audit_log: Option<&SharedAuditLog>, event: NetworkAuditEvent) {
+                     live_recorded,
+                 });
+             } else if live_recorded {
+-                warn!(
+-                    "Network audit buffer full ({} events); event recorded live but omitted \
+-                     from the session summary",
++                if audit_log.overflow_live_warned.swap(true, Ordering::Relaxed) {
++                    debug!(
++                        "Network audit buffer full ({} events); event recorded live but omitted \
++                         from the session summary",
++                        MAX_AUDIT_EVENTS
++                    );
++                } else {
++                    warn!(
++                        "Network audit buffer full ({} events); event recorded live but omitted \
++                         from the session summary (further occurrences are logged at debug level)",
++                        MAX_AUDIT_EVENTS
++                    );
++                }
++            } else if audit_log
++                .overflow_dropped_warned
++                .swap(true, Ordering::Relaxed)
++            {
++                debug!(
++                    "Network audit buffer full ({} events); dropping event",
+                     MAX_AUDIT_EVENTS
+                 );
+             } else {
+                 warn!(
+-                    "Network audit buffer full ({} events); dropping event",
++                    "Network audit buffer full ({} events); dropping event (further occurrences \
++                     are logged at debug level)",
+                     MAX_AUDIT_EVENTS
+                 );
+             }
+@@ -989,6 +1022,71 @@ mod tests {
+         );
+     }
+ 
++    fn buffer_full_warnings(warns: &[String]) -> usize {
++        warns
++            .iter()
++            .filter(|message| message.contains("Network audit buffer full"))
++            .count()
++    }
++
++    #[test]
++    fn repeated_overflow_warns_once_until_drained() {
++        let log = new_audit_log();
++        let overflow = |log: &SharedAuditLog| {
++            capture_warns(|| {
++                for _ in 0..MAX_AUDIT_EVENTS + 50 {
++                    log_connect(log, "api.example.com");
++                }
++            })
++        };
++
++        let warns = overflow(&log);
++        assert_eq!(
++            buffer_full_warnings(&warns),
++            1,
++            "every overflowed event after the first must log below WARN, got {warns:?}"
++        );
++        assert_eq!(drain_audit_events(&log).len(), MAX_AUDIT_EVENTS);
++
++        // Draining makes room again, so the next overflow is reported afresh.
++        let warns = overflow(&log);
++        assert_eq!(buffer_full_warnings(&warns), 1, "got {warns:?}");
++    }
++
++    #[test]
++    fn overflow_warns_once_per_kind() {
++        let log = new_audit_log();
++        let sink_ok = Arc::new(AtomicBool::new(true));
++        let sink_state = Arc::clone(&sink_ok);
++        log.attach_sink(Arc::new(mo
+```
+
+---
+
+### Incident Patch 2: `63a0b298` (2026-12-08)
+**Commit Message**: fix(cli): record --profile for nono wrap so the registry hint stays quiet (#2417)
+
+`nono wrap --profile nolabs-ai/claude -- claude` printed the registry
+profile hint even though that profile was in use. The hint is shown when
+the launch session carries no profile name; `nono run` and `nono shell`
+set it from `--profile`, but `run_wrap` left the session options at
+their default.
+
+Set the session profile name from `--profile` under wrap too. Wrap still
+starts no session (no id, no policy session); only the profile name is
+carried.
+
+Fixes #2412
+
+Signed-off-by: Manoj Kumar <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-cli/src/command_runtime.rs` (modified, +31/-0)
+```diff
+@@ -380,6 +380,18 @@ fn reject_network_approvals_under_wrap(
+     Ok(())
+ }
+ 
++/// Session options for `nono wrap`.
++///
++/// Wrap has no supervisor, so it starts no session; it only records the
++/// requested profile, as `nono run` does, so that launch output (such as the
++/// registry profile hint) knows a profile was given.
++fn wrap_session_options(args: &SandboxArgs) -> SessionLaunchOptions {
++    SessionLaunchOptions {
++        profile_name: args.profile.clone(),
++        ..SessionLaunchOptions::default()
++    }
++}
++
+ pub(crate) fn run_wrap(wrap_args: WrapArgs, silent: bool) -> Result<()> {
+     let mut args: SandboxArgs = wrap_args.sandbox.into();
+     crate::platform_policy::prepare_start(&mut args, silent)?;
+@@ -492,6 +504,7 @@ pub(crate) fn run_wrap(wrap_args: WrapArgs, silent: bool) -> Result<()> {
+         strategy: exec_strategy::ExecStrategy::Direct,
+         workdir: resolve_requested_workdir(args.workdir.as_ref()),
+         no_diagnostics,
++        session: wrap_session_options(&args),
+         ..ExecutionFlags::from_prepared(&prepared, silent)?
+     };
+     execute_sandboxed(LaunchPlan {
+@@ -508,6 +521,7 @@ pub(crate) fn run_wrap(wrap_args: WrapArgs, silent: bool) -> Result<()> {
+ mod tests {
+     use super::{
+         reject_network_approvals_under_wrap, reject_resource_limits_under_wrap, run_shell,
++        wrap_session_options,
+     };
+     use crate::cli::{SandboxArgs, ShellArgs};
+     use nono::{CapabilitySet, ResourceLimits};
+@@ -544,6 +558,23 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn wrap_session_records_requested_profile() {
++        // The registry profile hint is suppressed only when the session
++        // carries a profile name, so wrap must record `--profile` like run.
++        let args = SandboxArgs {
++            profile: Some("nolabs-ai/claude".to_string()),
++            ..SandboxArgs::default()
++        };
++        let session = wrap_session_options(&args);
++        assert_eq!(session.profile_name.as_deref(), Some("nolabs-ai/claude"));
++        assert!(session.session_id.is_none());
++        assert!(session.policy.is_none());
++
++        let session = wrap_session_options(&SandboxArgs::default());
++        assert!(session.profile_name.is_none());
++    }
++
+     #[test]
+     fn wrap_rejects_network_approvals_unless_explicitly_disabled() {
+         let backends = std::collections::BTreeMap::from([(
+```
+
+---
+
+### Incident Patch 3: `a0c50b2b` (2026-12-08)
+**Commit Message**: fix(cli): wait for platform confirmation before showing approval view (#2418)
 
 Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +107/-31)
 ```diff
-@@ -3179,9 +3179,9 @@ dependencies = [
+@@ -324,6 +324,7 @@ const BACKEND_NOTICE_PAUSE_WAIT: Duration = Duration::from_secs(1);
+ /// Header carrying the client's remaining patience so the server-side hold and
+ /// deadline match this backend's `timeout_secs`.
+ const HEADER_TIMEOUT_SECS: &str = "X-Nono-Timeout-Secs";
++const HEADER_APPROVAL_RESPONSE: &str = "X-Nono-Approval-Response";
  
- [[package]]
- name = "pin-project-lite"
--version = "0.2.17"
-+version = "0.2.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
-+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+ #[derive(Clone)]
+ struct WebhookApproval {
+@@ -588,9 +589,16 @@ impl WebhookApproval {
+         request_id: &str,
+         body: &[u8],
+         started: Instant,
++        on_pending: impl FnOnce(Duration),
+         send: impl FnMut(PlatformStep<'_>, Duration) -> Result<HttpReply>,
+     ) -> Result<ApprovalDecision> {
+-        self.drive_platform_approval_with_elapsed(request_id, body, || started.elapsed(), send)
++        self.drive_platform_approval_with_elapsed(
++            request_id,
++            body,
++            || started.elapsed(),
++            on_pending,
++            send,
++        )
+     }
  
- [[package]]
- name = "piper"
-@@ -3983,9 +3983,9 @@ dependencies = [
+     /// The poll-loop state machine with an injected monotonic elapsed-time
+@@ -601,9 +609,11 @@ impl WebhookApproval {
+         request_id: &str,
+         body: &[u8],
+         mut elapsed: impl FnMut() -> Duration,
++        on_pending: impl FnOnce(Duration),
+         mut send: impl FnMut(PlatformStep<'_>, Duration) -> Result<HttpReply>,
+     ) -> Result<ApprovalDecision> {
+         let mut submitted = false;
++        let mut on_pending = Some(on_pending);
+         loop {
+             if let Some(cancelled) = cancelled_decision() {
+                 return Ok(cancelled);
+@@ -637,6 +647,10 @@ impl WebhookApproval {
+                 })?;
+             match status.state.as_str() {
+                 "pending" => {
++                    let remaining = self.timeout - elapsed_after_reply;
++                    if let Some(notify) = on_pending.take() {
++                        notify(remaining);
++                    }
+                     submitted = true;
+                     if !self.poll_backoff.is_zero() {
+                         std::thread::sleep(self.poll_backoff.min(remaining));
+@@ -661,7 +675,7 @@ impl WebhookApproval {
+         }
+     }
  
- [[package]]
- name = "serde_json"
--version = "1.0.154"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "foldhash",
-  "indexmap",
+-    /// Stamp the six `nono-request-v1` headers plus the timeout hint for one
++    /// Stamp the six `nono-request-v1` headers and transport hints for one
+     /// platform request. `path` is the URL path as the server will see it.
+     fn platform_headers(
+         state: &crate::platform_client::PlatformState,
+@@ -677,7 +691,7 @@ impl WebhookApproval {
+             uuid::Uuid::now_v7(),
+             body,
+         )?;
+-        Ok(vec![
++        let mut headers = vec![
+             (
+                 "X-Nono-Protocol-Version",
+                 crate::platform_client::REQUEST_PROTOCOL_V1.to_string(),
+@@ -688,7 +702,11 @@ impl WebhookApproval {
+             ("X-Nono-Content-SHA256", signed.body_digest),
+             ("X-Nono-Signature", signed.signature),
+             (HEADER_TIMEOUT_SECS, remaining.as_secs().max(1).to_string()),
+-        ])
++        ];
++        if method == "POST" {
++            headers.push((HEADER_APPROVAL_RESPONSE, "immediate".to_string()));
++        }
++        Ok(headers)
+     }
+ 
+     fn send_platform(
+@@ -793,15 +811,18 @@ impl ApprovalBackend for WebhookApproval {
+         })?;
+         let started = Instant::now();
+         let deadline = started.checked_add(self.timeout).unwrap_or(started);
+-        let progress = crate::relay_prompt_gate::relay_active().then(|| {
++        let relay_active = crate::relay_prompt_gate::relay_active();
++        let start_notice = |remaining| {
+             crate::approval_status::PendingNotice::start(
+                 &self.name,
+                 request,
+-                self.timeout,
++                remaining,
+                 self.platform.is_some(),
+             )
+-        });
+-        let announced = progress.is_none()
++        };
++        let mut progress =
++            (relay_active && self.platform.is_none()).then(|| start_notice(self.timeout));
++        let announced = !relay_active
+             && Self::show_notice(deadline, || {
+                 crate::terminal_approval::announce_backend_query(&self.name, request, self.timeout)
+             });
+@@ -811,9 +832,15 @@ impl ApprovalBackend for WebhookApproval {
+                 request.request_id(),
+                 &body,
+                 started,
++                |remaining| {
++                    if relay_active {
++                        progress = Some(start_notice(remaining));
++                    }
++                },
+                 |step, remaining| self.send_platform(state, step, remaining),
+             ),
+         };
++        drop(progress);
+         if announced {
+             let now = Instant::now();
+             let deadline = now.checked_add(BACKEND_NOTICE_PAUSE_WAIT).unwrap_or(now);
+@@ -1591,8 +1618,9 @@ mod tests {
+     fn platform_poll_loop_submits_then_polls_until_granted() {
+         let backend = test_webhook(Duration::from_secs(30));
+         let mut steps = Vec::new();
++        let mut pe
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `docs/protocols/approval-webhook-v1.md` (modified, +14/-8)
 ```diff
-@@ -21,7 +21,7 @@ thiserror = "2"
+@@ -122,9 +122,10 @@ remain denied, so forwarded destinations need static allowlist grants.
  
- # Serialization
- serde = { version = "1", features = ["derive"] }
--serde_json = { version = "1", features = ["preserve_order"] }
-+serde_json = { version = "1.0.157", features = ["preserve_order"] }
- toml = "1.0"
+ ### Remote approval display
  
- # Logging
+-With a PTY session, a remote approval pending for at least 300 ms opens a
+-supervisor-owned approval view using the usual platform summary format. Agent
+-output continues updating the captured screen while the view is visible.
++With a PTY session, nono opens the approval view after a 300 ms delay. For
++signed platform approvals, the delay starts when the platform confirms the
++request is pending. Agent output continues updating the captured screen while
++the view is visible.
+ Approval, denial, timeout or backend failure restores the current agent screen.
+ Esc returns to the agent without cancelling or deciding the request. Concurrent
+ requests remain tracked independently; a new request can reopen the view.
+@@ -349,13 +350,18 @@ POST /api/v1/approvals
+ ```
+ 
+ The server verifies the signature, derives the tenant from the enrolled
+-subject, records the request, and holds the connection for up to
+-`min(X-Nono-Timeout-Secs - margin, its own cap)` waiting for a decision. It
+-answers:
++subject, evaluates the assigned policy, and records the request. A client
++can send `X-Nono-Approval-Response: immediate` to receive the recorded
++status without holding the submit connection open. Requests without the
++hint can wait for up to `min(X-Nono-Timeout-Secs - margin, its own cap)`.
+ 
+ - `200` with a final status when a decision exists, including an immediate
+-  decision from a standing grant;
+-- `202` with `state: "pending"` when the hold expires without a decision.
++  decision from a standing grant.
++- `202` with `state: "pending"` when a reviewer decision is still needed.
++
++nono starts its terminal approval view only after receiving a pending
++status. Older servers may ignore the hint, delaying the view until the
++submit hold expires.
+ 
+ ### Poll
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2428** (2026-12-08): feat(cli): support signed remote session stops (@SequeI)
 - **PR #2426** (2026-12-07): chore(deps): bump the routine-rust group across 1 directory with 6 updates (@dependabot[bot])
 - **PR #2424** (2026-12-07): chore(deps): bump jsonschema from 0.63.2 to 0.64.1 (@dependabot[bot])
 - **PR #2423** (closed): chore(deps): bump the routine-rust group across 1 directory with 4 updates (@dependabot[bot])
 - **PR #2422** (2026-12-07): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 in the routine-actions group (@dependabot[bot])
 - **PR #2421** (2026-12-07): chore(deps): bump the sigstore group with 2 updates (@dependabot[bot])
-- **PR #2419** (2026-12-07): Update serde_json and pin-project-lite (@SequeI)
 
 ---
 
@@ -3070,37 +3429,62 @@ Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update serde_json and pin-project-lite
+## X. proxy): warn once when the network audit buffer overflows
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-proxy/src/audit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebcac655`: deps): update serde_json and pin-project-lite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e947b378`: proxy): warn once when the network audit buffer overflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-proxy/src/audit.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.2.19"
-checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
-version = "1.0.157"
-checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+use std::sync::atomic::{AtomicBool, Ordering};
+use tracing::{debug, info, warn};
+///
+/// Once the buffer is full, the first overflowed event of each kind (recorded
+/// live, or dropped) is reported at WARN; later ones are logged at DEBUG so a
+/// long session does not print a warning for every request.
+    overflow_live_warned: AtomicBool,
+    overflow_dropped_warned: AtomicBool,
+        Ok(mut events) => {
+            // The buffer has room again, so the next overflow warns once more.
+            audit_log
+                .overflow_live_warned
+                .store(false, Ordering::Relaxed);
+            audit_log
+                .overflow_dropped_warned
+                .store(false, Ordering::Relaxed);
+            events.drain(..).collect()
+        }
+                if audit_log.overflow_live_warned.swap(true, Ordering::Relaxed) {
+                    debug!(
+                        "Network audit buffer full ({} events); event recorded live but omitted \
+                         from the session summary",
+                        MAX_AUDIT_EVENTS
+                    );
+                } else {
+                    warn!(
+                        "Network audit buffer full ({} events
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.2.17"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
-version = "1.0.154"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+use tracing::{info, warn};
+        Ok(mut events) => events.drain(..).collect(),
+                warn!(
+                    "Network audit buffer full ({} events); event recorded live but omitted \
+                     from the session summary",
+                    "Network audit buffer full ({} events); dropping event",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebcac655` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e947b378` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

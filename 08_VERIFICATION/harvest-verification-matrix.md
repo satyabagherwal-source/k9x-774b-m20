@@ -17161,3 +17161,8 @@
 | `CYCLE-20261208-3TKW` | `2026-12-08T15:08:40.448Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`b158fba8...`) |
 | `CYCLE-20261208-3WG3` | `2026-12-08T15:08:44.163Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12939` | Yes (`4b4b32b6...`) |
 | `CYCLE-20261208-3Z5M` | `2026-12-08T15:08:47.674Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12940` | Yes (`511dc8f4...`) |
+| `CYCLE-20261208-HHP7` | `2026-12-08T15:19:18.235Z` | `Comfy-Org/Wan-2.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md` | Yes (`dbca4238...`) |
+| `CYCLE-20261208-HJUF` | `2026-12-08T15:19:21.015Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12941` | Yes (`59bfeeee...`) |
+| `CYCLE-20261208-HQ18` | `2026-12-08T15:19:29.036Z` | `kcl-lang/kcl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12942` | Yes (`259fd391...`) |
+| `CYCLE-20261208-HRXZ` | `2026-12-08T15:19:31.511Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12943` | Yes (`292c0ac9...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T15:20:05.259Z` | `kcl-lang-kcl` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-FD9DF955` [Domain I] | Yes (`c12db73c...`) |

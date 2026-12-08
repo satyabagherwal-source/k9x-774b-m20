@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T15:08:47.689Z",
+  "last_updated": "2026-12-08T15:19:31.525Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "625d329f4242095bbab40636f0803c161dc19cd2e854685fd980c4bc4dc84bfb",
-      "verified_at": "2026-12-08T01:41:12.875Z",
+      "content_hash": "292c0ac95f5deccaa08e8f6d0bde5f0e8c3de537fb7b05409b682f8f95b0096b",
+      "verified_at": "2026-12-08T15:19:31.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:41:12.875Z"
+      "last_updated": "2026-12-08T15:19:31.524Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -8691,14 +8691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kcl-lang-kcl",
-      "content_hash": "7e31a30c435ada1c078210936c0041e3fe9be14eb681df5a9333deea0c92bf67",
-      "verified_at": "2026-12-04T14:34:27.376Z",
+      "content_hash": "259fd39133b1f21870d1e9e0ee7e3c77269822ff767c31268b4a6b2c1a74181d",
+      "verified_at": "2026-12-08T15:19:29.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T14:34:27.376Z"
+      "last_updated": "2026-12-08T15:19:29.048Z"
     },
     "apache/incubator-pegasus": {
       "repository": "apache/incubator-pegasus",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "56b6afc81370ec7be2822d17ed9ae1e7c24b2859b9c91f7d4070c001e787f8f7",
-      "verified_at": "2026-12-04T06:45:54.778Z",
+      "content_hash": "59bfeeee127152d5e0101f5db14138d5bb2c7cb27f585357ada08ee789737896",
+      "verified_at": "2026-12-08T15:19:21.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:45:54.778Z"
+      "last_updated": "2026-12-08T15:19:21.028Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",
@@ -17496,14 +17496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
-      "content_hash": "545465858bdd65a3d7b7a02ff562defd3ac45652f033cc143ee470418bdd2ce7",
-      "verified_at": "2026-12-04T00:07:51.449Z",
+      "content_hash": "dbca4238d6ab758e41a9f69de2ecc1bd0ed65426ca38171cd93c5b44eba26d95",
+      "verified_at": "2026-12-08T15:19:18.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:07:51.449Z"
+      "last_updated": "2026-12-08T15:19:18.248Z"
     },
     "vercel-labs/agent-desktop": {
       "repository": "vercel-labs/agent-desktop",

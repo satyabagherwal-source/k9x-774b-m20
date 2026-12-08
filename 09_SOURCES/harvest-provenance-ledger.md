@@ -17194,3 +17194,8 @@ Every entry in this ledger must capture:
 | `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `8574a8a0` | Multi-dimensional audit evidence | 2026-12-08T15:08:40.454Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `56b5fee9` | Multi-dimensional audit evidence | 2026-12-08T15:08:44.168Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2820fab7` | Multi-dimensional audit evidence | 2026-12-08T15:08:47.680Z |
+| `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-08T15:19:18.239Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `9ce7e57f` | Multi-dimensional audit evidence | 2026-12-08T15:19:21.020Z |
+| `learn-github-kcl-lang-kcl` | `https://github.com/kcl-lang/kcl` | `ebd6893b` | Multi-dimensional audit evidence | 2026-12-08T15:19:29.040Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `ce723252` | Multi-dimensional audit evidence | 2026-12-08T15:19:31.516Z |
+| `learn-dom-i-fd9df955` | `project://kcl-lang-kcl` | `ebd6893b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md` | 2026-12-08T15:20:05.259Z |

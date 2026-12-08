@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T15:08:54.765Z",
+  "last_updated": "2026-12-08T15:20:06.161Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32459,
+  "total_items": 32466,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112311,9 +112311,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "repository": "Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "76b11c3e833358e480d15131924a946a8d7a01c6169481cb979f56ec802534de",
+      "content_hash": "fe36a6000686ff73464ab3783100a799087f0e3d224fe870724ee604ad583294",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:07:51.713Z"
+      "persisted_at": "2026-12-08T15:19:18.524Z"
     },
     "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745": {
       "item_id": "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745",
@@ -112479,9 +112479,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "repository": "hf-comfy-org-wan-2.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "585a219c8fc9de9fd83b902750ada5bba5e7b7b9b734a810275c7e0aa9b78967",
+      "content_hash": "9849461caa840d6fbdc90ded15fea8c24546308c0090f8b2497b755c51d33506",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:08:09.638Z"
+      "persisted_at": "2026-12-08T15:19:36.851Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -113774,10 +113774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "e36593a8",
-      "content_hash": "9930a257e8ae8b572b0f9db76982cafab48e4ba7464932c7f0f3b1b9e14edf7e",
+      "source_version": "ce723252",
+      "content_hash": "ec1129bc841e72297d925c2a4a5f8f8d533c155bad654fcf92616ac17c0f3d41",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:41:13.639Z"
+      "persisted_at": "2026-12-08T15:19:32.068Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113786,10 +113786,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "e36593a8",
-      "content_hash": "2bd277f297835f672e5f1065592c5a17cffe4a888411c3f4244bbbb7db3ed4ae",
+      "source_version": "ce723252",
+      "content_hash": "1730cb106cb3bf87a24a1cccf7057e24dc89049a983098d996702f7d879e3b6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:41:13.974Z"
+      "persisted_at": "2026-12-08T15:19:32.305Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113798,10 +113798,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "e36593a8",
-      "content_hash": "12b523d8b2277ac8bd0859ae4bcc59fadf6f285834c6d5957f8df7af566f7121",
+      "source_version": "ce723252",
+      "content_hash": "fe870eec8c5704fbfa243fcabe9fd4c11e9d2ba75fc034c1b1467740f7213b22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:41:14.277Z"
+      "persisted_at": "2026-12-08T15:19:32.509Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -219714,8 +219714,8 @@
       "slug": "xudong-huang-may",
       "platform": "github",
       "source_url": "https://github.com/Xudong-Huang/may",
-      "source_version": "a0525541",
-      "content_hash": "56b6afc81370ec7be2822d17ed9ae1e7c24b2859b9c91f7d4070c001e787f8f7",
+      "source_version": "9ce7e57f",
+      "content_hash": "59bfeeee127152d5e0101f5db14138d5bb2c7cb27f585357ada08ee789737896",
       "dossier_path": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "promoted_rules": [
@@ -219748,6 +219748,11 @@
           "number": 11902,
           "title": "soak worker event-loop panic restart",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12941,
+          "title": "drain released waiters when a timed wait ends",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219755,7 +219760,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:45:54.379Z",
+      "verified_at": "2026-12-08T15:19:20.722Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219797,10 +219802,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "repository": "Xudong-Huang/may",
-      "source_version": "a0525541",
-      "content_hash": "0ad5209d0a64ff1dc11293e80199771599771bb76a3154f279f187e9e68b92d9",
+      "source_version": "9ce7e57f",
+      "content_hash": "8d5deb2a8c4803975e9f3aeeaf216b7493bc9d1adb80047091676d3cbd42024f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T06:45:55.284Z"
+      "persisted_at": "2026-12-08T15:19:21.563Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may",
@@ -219809,10 +219814,10 @@
       "relative_path": "08_VERIFICATION/xudong-huang-may-verification-protocol-empirical-defect-shield-for-xudong-huang-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Xudong-Huang/may",
       "repository": "Xudong-Huang/may",
-      "source_version": "a0525541",
-      "content_hash": "75a466fc1d257331e65dcecf720dc5b004b8678303cb4bb872f107f8ec18b9b3",
+      "source_version": "9ce7e57f",
+      "content_hash": "12e520efdcc49a6b954db76cdabbf55a6221707298ffa45d1090ce0621b8fc93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:45:55.509Z"
+      "persisted_at": "2026-12-08T15:19:21.809Z"
     },
     "learn-github-faridsafi-react-native-gifted-chat": {
       "learning_id": "learn-github-faridsafi-react-native-gifted-chat",
@@ -220113,9 +220118,9 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bcc45815e805d9523f701c4a06249875d116ee52f46ded62744ac9c4387a206",
+      "content_hash": "20db3312591184a4b9c65021413f156c133e1a486f9086f33c76867fdfcc51ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T06:46:05.601Z"
+      "persisted_at": "2026-12-08T15:19:36.065Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings",
@@ -220125,9 +220130,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xudong-huang-may-learnings",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa632f6a0491c7fce131e779b871ac53684a85c62f6421b909492a32f66cc4a5",
+      "content_hash": "084f1a6717afdf491b1a74359cfe9db236b4940bf620952fb64fa3a11f238188",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:46:05.827Z"
+      "persisted_at": "2026-12-08T15:19:36.303Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants",
@@ -248768,8 +248773,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "e36593a8",
-      "content_hash": "625d329f4242095bbab40636f0803c161dc19cd2e854685fd980c4bc4dc84bfb",
+      "source_version": "ce723252",
+      "content_hash": "292c0ac95f5deccaa08e8f6d0bde5f0e8c3de537fb7b05409b682f8f95b0096b",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -248872,6 +248877,11 @@
           "number": 12861,
           "title": "update serde_json and pin-project-lite",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12943,
+          "title": "warn once when the network audit buffer overflows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248879,7 +248889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T01:41:12.454Z",
+      "verified_at": "2026-12-08T15:19:31.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250233,8 +250243,8 @@
       "slug": "kcl-lang-kcl",
       "platform": "github",
       "source_url": "https://github.com/kcl-lang/kcl",
-      "source_version": "58ff2a43",
-      "content_hash": "7e31a30c435ada1c078210936c0041e3fe9be14eb681df5a9333deea0c92bf67",
+      "source_version": "ebd6893b",
+      "content_hash": "259fd39133b1f21870d1e9e0ee7e3c77269822ff767c31268b4a6b2c1a74181d",
       "dossier_path": "07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md",
       "promoted_rules": [
@@ -250262,6 +250272,11 @@
           "number": 12232,
           "title": "share imported schema check expressions across type copies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12942,
+          "title": "deep copy schema attribute default values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250269,7 +250284,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T14:34:27.062Z",
+      "verified_at": "2026-12-08T15:19:28.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250311,10 +250326,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kcl-lang-kcl-content-information-intelligence-kcl-lang-kcl-core-invariants.md",
       "title": "Content & Information Intelligence: kcl-lang/kcl Core Invariants",
       "repository": "kcl-lang/kcl",
-      "source_version": "f8a29788",
-      "content_hash": "58f4b6cf932fab20745db12bd94587168bc0cbab9b0160265c88c12a7a28266f",
+      "source_version": "ebd6893b",
+      "content_hash": "9f7ad8bcecb67fe5be8b266581ca9620b4d9b5da1acbf8fb273f0a306fdfa5c0",
       "domain_letter": "I",
-      "persisted_at": "2026-11-15T01:46:47.023Z"
+      "persisted_at": "2026-12-08T15:19:29.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kcl-lang-kcl": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kcl-lang-kcl",
@@ -250323,10 +250338,10 @@
       "relative_path": "08_VERIFICATION/kcl-lang-kcl-verification-protocol-empirical-defect-shield-for-kcl-lang-kcl.md",
       "title": "Verification Protocol: Empirical Defect Shield for kcl-lang/kcl",
       "repository": "kcl-lang/kcl",
-      "source_version": "58ff2a43",
-      "content_hash": "897e64379c0edfc12869c219ee9b3166910b150f566a2979f86a8b84a1fffd57",
+      "source_version": "ebd6893b",
+      "content_hash": "5efe7fd58e645a8abb2cd55e6b9bbb0b45b6f2ff77968a4393370afb21e8c2cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T14:34:28.163Z"
+      "persisted_at": "2026-12-08T15:19:29.823Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-drama-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-drama-3-learnings-core-invariants",
@@ -250360,9 +250375,9 @@
       "title": "Content & Information Intelligence: kcl-lang-kcl-learnings Core Invariants",
       "repository": "kcl-lang-kcl-learnings",
       "source_version": "HEAD",
-      "content_hash": "54205badba354ed0f9a14fe5ff28930ad1db27a949f462af7727566aded5bf74",
+      "content_hash": "ff61329ff58b34fb59d5491ba52c3271b3daafb77a20c7276cbc7155351e80d0",
       "domain_letter": "I",
-      "persisted_at": "2026-11-15T01:47:18.857Z"
+      "persisted_at": "2026-12-08T15:20:05.897Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kcl-lang-kcl-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kcl-lang-kcl-learnings",
@@ -250372,9 +250387,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kcl-lang-kcl-learnings",
       "repository": "kcl-lang-kcl-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fc13ea8e796aee9ec39d90fa6ea12a433cb56a073c94eacc7cca9ea265a1abe",
+      "content_hash": "6f64c240fafeaeff1a491d371614b562595bb48c1ea3499672305c393c9ccb18",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T14:34:32.524Z"
+      "persisted_at": "2026-12-08T15:20:06.161Z"
     },
     "learn-github-metalbear-co-mirrord": {
       "learning_id": "learn-github-metalbear-co-mirrord",
@@ -296948,7 +296963,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "545465858bdd65a3d7b7a02ff562defd3ac45652f033cc143ee470418bdd2ce7",
+      "content_hash": "dbca4238d6ab758e41a9f69de2ecc1bd0ed65426ca38171cd93c5b44eba26d95",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "promoted_rules": [],
@@ -296957,7 +296972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:07:51.130Z",
+      "verified_at": "2026-12-08T15:19:17.924Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -451627,6 +451642,96 @@
       "content_hash": "3409898fb964f44cb7bc03f47052e0633524034ba5446744257061ddae357819",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T15:08:47.985Z"
+    },
+    "rule-12941": {
+      "learning_id": "rule-12941",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12941,
+      "title": "drain released waiters when a timed wait ends",
+      "source_url": "https://github.com/Xudong-Huang/may",
+      "source_version": "9ce7e57f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T15:19:20.722Z"
+    },
+    "candidate_directive-drain-released-waiters-when-a-timed-wait-ends": {
+      "item_id": "candidate_directive-drain-released-waiters-when-a-timed-wait-ends",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HV9B-drain-released-waiters-when-a-timed-wait-ends.md",
+      "title": "drain released waiters when a timed wait ends",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "095f7745924d09801a85542ff9f88d846871fce5594210c5ae0894b4ce3f0309",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T15:19:35.811Z"
+    },
+    "rule-12942": {
+      "learning_id": "rule-12942",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12942,
+      "title": "deep copy schema attribute default values",
+      "source_url": "https://github.com/kcl-lang/kcl",
+      "source_version": "ebd6893b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T15:19:28.749Z"
+    },
+    "candidate_directive-deep-copy-schema-attribute-default-values": {
+      "item_id": "candidate_directive-deep-copy-schema-attribute-default-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HQ9R-deep-copy-schema-attribute-default-values.md",
+      "title": "deep copy schema attribute default values",
+      "repository": "kcl-lang/kcl",
+      "source_version": "ebd6893b",
+      "content_hash": "a9974790e417cf7aa9fa27938a844a6b3e9980cf932c7c122f80adf6bb9158d6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T15:19:29.344Z"
+    },
+    "rule-12943": {
+      "learning_id": "rule-12943",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12943,
+      "title": "warn once when the network audit buffer overflows",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "ce723252",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T15:19:31.218Z"
+    },
+    "candidate_directive-warn-once-when-the-network-audit-buffer-overflows": {
+      "item_id": "candidate_directive-warn-once-when-the-network-audit-buffer-overflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HS6E-warn-once-when-the-network-audit-buffer-overflows.md",
+      "title": "warn once when the network audit buffer overflows",
+      "repository": "nolabs-ai/nono",
+      "source_version": "ce723252",
+      "content_hash": "ed5865daa0184fea31b75108ad694a8fe9dea5eb21ab1671c21af425e47995d4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T15:19:31.818Z"
+    },
+    "candidate_directive-evaluator-deep-copy-schema-attribute-default-values": {
+      "item_id": "candidate_directive-evaluator-deep-copy-schema-attribute-default-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-II9J-evaluator-deep-copy-schema-attribute-default-values.md",
+      "title": "evaluator): deep copy schema attribute default values",
+      "repository": "kcl-lang-kcl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8a0c4a315b411c3aaafa70b5576437d7dff6ec1bf6c453e383ed50437909d381",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T15:20:05.624Z"
     }
   },
   "ai-builder-brain": {

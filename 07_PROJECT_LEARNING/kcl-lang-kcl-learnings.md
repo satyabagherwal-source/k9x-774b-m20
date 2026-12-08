@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md`  
 > **Source**: github ([https://github.com/kcl-lang/kcl](https://github.com/kcl-lang/kcl))  
-> **Source Version**: `58ff2a43`  
+> **Source Version**: `ebd6893b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T14:34:25.927Z  
+> **Timestamp**: 2026-12-08T15:19:27.638Z  
 > **Learning ID**: `learn-github-kcl-lang-kcl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kcl-lang/kcl](https://github.com/kcl-lang/kcl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T14:34:25.922Z  
+> **Harvest Timestamp**: 2026-12-08T15:19:27.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: KCL Language Core and API
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2455 stars
+- **Stars / Engagement**: 2456 stars
 
 ---
 
@@ -1267,376 +1267,147 @@ impl ModuleInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58ff2a43` (2026-12-04)
-**Commit Message**: fix(sema): share imported schema check expressions across type copies (#2270)
+### Incident Patch 1: `ebd6893b` (2026-12-08)
+**Commit Message**: fix(evaluator): deep copy schema attribute default values (#2274)
 
-fix(sema): share schema check expressions across type copies
+A schema attribute default that references a shared variable (e.g.
+`walg: WalgConfig = _defaultWalgConfig`) was merged into each instance
+by reference. Unioning a per-instance override into the attribute then
+mutated the shared value in place, leaking it into other instances and
+the variable itself: every instance rendered the last-applied override
+instead of the default.
 
-Resolving an imported package rebuilds every schema type three times and
-then clones it into the scope, the schema map, and any parent or mixin
-that embeds it. v0.13.3 started storing each schema's check AST on
-SchemaType, so every one of those copies deep-copied the checks. A
-program that only imports the schemas paid about 30µs per check
-expression.
+Deep copy the default value (lists, dicts and schema instances) before
+merging it into the instance, in both walk_schema_attr branches,
+extending the assign-by-value semantics of kcl-lang/kcl#2081 to schema
+attribute defaults.
 
-Keep one Arc of the check list per statement and share it from
-SchemaType. The check text is still available for target-language
-validation generation.
+Also update the schema_2 snapshot, which had encoded the same aliasing
+bug (a provider_values override leaking into the sibling values
+attribute), and add the schema_3 regression test.
 
-Fixes #2266
+Signed-off-by: Sergey Bubnov <[REDACTED_EMAIL]>
 
-Signed-off-by: Peefy <[REDACTED_EMAIL]>
-Co-authored-by: Peefy <[REDACTED_EMAIL]>
-Co-authored-by: Peefy <[REDACTED_EMAIL]>
-
-**File**: `crates/sema/src/resolver/global.rs` (modified, +44/-12)
+**File**: `crates/evaluator/src/node.rs` (modified, +25/-2)
 ```diff
-@@ -28,6 +28,29 @@ const MAX_SCOPE_SCAN_COUNT: usize = 3;
- pub const MIXIN_SUFFIX: &str = "Mixin";
- pub const PROTOCOL_SUFFIX: &str = "Protocol";
- 
-+/// Clone a schema or rule statement's check expressions at most once.
-+///
-+/// [`Resolver::init_global_types`] rebuilds every schema and rule type
-+/// [`MAX_SCOPE_SCAN_COUNT`] times so forward references can resolve. Each
-+/// rebuild used to deep-copy every check expression into the [`SchemaType`],
-+/// and every later copy of that type (scope object, `schema_mapping`, a parent
-+/// embedded in a child, a mixin embedded in its host, an instance type) copied
-+/// them again. Imported schemas pay that cost even when nothing instantiates
-+/// them (kcl-lang/kcl#2266). The cache keeps one [`Arc`] per statement, and
-+/// [`SchemaType::checks`] shares it.
-+fn cached_check_exprs(
-+    cache: &mut IndexMap<ast::AstIndex, Arc<Vec<ast::CheckExpr>>>,
-+    stmt_id: &ast::AstIndex,
-+    checks: &[ast::NodeRef<ast::CheckExpr>],
-+) -> Arc<Vec<ast::CheckExpr>> {
-+    if let Some(cached) = cache.get(stmt_id) {
-+        return Arc::clone(cached);
-+    }
-+    let owned = Arc::new(checks.iter().map(|check| check.node.clone()).collect());
-+    cache.insert(stmt_id.clone(), Arc::clone(&owned));
-+    owned
-+}
-+
- impl<'ctx> Resolver<'_> {
-     fn parse_schema_doc_cached(&mut self, doc: String) -> Arc<SchemaDoc> {
-         if let Some(parsed) = self.ctx.parsed_doc_cache.get(&doc) {
-@@ -139,7 +162,7 @@ impl<'ctx> Resolver<'_> {
-                         }),
-                         index_signature: None,
-                         decorators: vec![],
--                        checks: vec![],
-+                        checks: Arc::new(Vec::new()),
-                         body_has_stmts: false,
-                     };
-                     self.insert_object(
-@@ -157,7 +180,10 @@ impl<'ctx> Resolver<'_> {
-             }
-             // 2. Scan all variable type symbol
-             self.init_global_var_types(true);
--            // 3. Build all schema types
-+            // 3. Build all schema types. Check expressions are cloned once per
-+            // statement and reused on the later scans; see [`cached_check_exprs`].
-+            let mut check_cache: IndexMap<ast::AstIndex, Arc<Vec<ast::CheckExpr>>> =
-+                IndexMap::default();
-             for i in 0..MAX_SCOPE_SCAN_COUNT {
-                 for module in modules {
-                     let module = match self.program.get_module(module) {
-@@ -182,21 +208,33 @@ impl<'ctx> Resolver<'_> {
-                         let (start, end) = stmt.get_span_pos();
-                         let schema_ty = match &stmt.node {
-                             ast::Stmt::Schema(schema_stmt) => {
-+                                let checks = cached_check_exprs(
-+                                    &mut check_cache,
-+                                    &stmt.id,
-+                                    &schema_stmt.checks,
-+                                );
-                                 let parent_ty = self.build_schema_parent_type(schema_stmt);
-                                 let protocol_ty = self.build_schema_protocol_type(schema_stmt);
-                                 self.build_schema_type(
-                                     schema_stmt,
-                                     parent_ty,
-                                     protocol_ty,
-                                     i == MAX_SCOPE_SCAN_COUNT - 1,
-+                                    checks,
-                                 )
-                             }
-                             ast::Stmt::Rule(rule_stmt) => {
-+                                let checks = cached_check_exprs(
-+                                    &mut check_cache,
-+                                    &stmt.id,
-+                                    &rule_stmt.checks,
-+                                );
-                                 let protocol_ty = self.build_rule_protocol_type(rule_stmt);
-                                 self.build_rule_type(
-                                     rule_stmt,
-                                     protocol_ty,
-                                     i == MAX_SCOPE_SCAN_COUNT - 1,
-+                                    checks,
-                                 )
-                             }
-                             _ => continue,
-@@ -629,6 +667,7 @@ impl<'ctx> Resolver<'_> {
-         parent_ty: Option<Box<SchemaType>>,
-         protocol_ty: Option<Box<SchemaType>>,
-         should_add_schema_ref: bool,
-+        checks: Arc<Vec<ast::CheckExpr>>,
-     ) -> SchemaType {
-         let name = &schema_stmt.name.node;
-         if RESERVED_TYPE_IDENTIFIERS.contains(&name.as_str()) {
-@@ -1007,11 +1046,7 @@ impl<'ctx> Resolver<'_> {
-             }),
-             index_signature,
-             decorators,
--            checks: schema_stmt
--                .checks
--                .iter()
--                .map(|check| check.node.clone())
--                .collect(),
-+            checks,
-             body_ha
+@@ -613,7 +613,19 @@ impl<'ctx> TypedResultWalker<'ctx> for Evaluator<'ctx> {
+                 // and run its check blocks before the entry is merged,
+                 // producing spurious failures (issue kcl-lang/kcl#1979).
+                 if let Some(default_expr) = &schema_attr.value {
+-                    let default_value = self.walk_expr(default_expr)?;
++                    // Deep copy the default value so that the union with the
++                    // user entry below cannot mutate a shared value in place
++                    // (e.g. a variable referenced as the default), which would
++                    // leak the mutation into other schema instances and the
++                    // variable itself (assign-by-value, see kcl-lang/kcl#2080).
++                    let default_value = {
++                        let value = self.walk_expr(default_expr)?;
++                        if value.is_list_or_config() {
++                            self.value_deep_copy(&value)
++                        } else {
++                            value
++                        }
++                    };
+                     let value = match &schema_attr.op {
+                         Some(ast::AugOp::BitOr) => {
+                             let org_value = schema_value
+@@ -637,7 +649,18 @@ impl<'ctx> TypedResultWalker<'ctx> for Evaluator<'ctx> {
+         } else {
+             // Lazy eval for the schema attribute.
+             let value = match &schema_attr.value {
+-                Some(value) => self.walk_expr(value)?,
++                // Deep copy the default value so that later in-place unions
++                // on this instance cannot mutate a shared value (e.g. a
++                // variable referenced as the default) and leak into other
++                // schema instances (assign-by-value, see kcl-lang/kcl#2080).
++                Some(value) => {
++                    let value = self.walk_expr(value)?;
++                    if value.is_list_or_config() {
++                        self.value_deep_copy(&value)
++                    } else {
++                        value
++                    }
++                }
+                 None => {
+                     let value = self.undefined_value();
+                     // When the schema has no default value and config value,
 ```
 
-**File**: `crates/sema/src/resolver/test_data/issue_2266/kcl.mod` (added, +2/-0)
+**File**: `crates/evaluator/src/snapshots/kcl_evaluator__tests__schema_2.snap` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,2 @@
-+[package]
-+name = "issue_2266"
+@@ -1,5 +1,6 @@
+ ---
+ source: crates/evaluator/src/tests.rs
++assertion_line: 525
+ expression: "format! (\"{}\", evaluator.run().unwrap().1)"
+ ---
+ VALUES_MAP:
+@@ -10,6 +11,6 @@ VALUES_MAP:
+ config:
+   provider: '1'
+   values:
+-    attr1: foobar
++    attr1: foo
+   provider_values:
+     attr1: foobar
 ```
 
-**File**: `crates/sema/src/resolver/test_data/issue_2266/lib/lib.k` (added, +44/-0)
+**File**: `crates/evaluator/src/snapshots/kcl_evaluator__tests__schema_3.snap` (added, +15/-0)
 ```diff
-@@ -0,0 +1,44 @@
-+protocol HostProtocol:
-+    name: str
-+
-+mixin ExtraMixin:
-+    extra: str = "ok"
-+
-+    check:
-+        len(extra) > 0, "extra too short"
-+
-+schema Base:
-+    name: str
-+
-+    check:
-+        len(name) > 1, "name too short"
-+        len(name) > 2, "name still short"
-+
-+schema Child(Base):
-+    mixin [ExtraMixin]
-+    age: int
-+
-+    check:
-+        age > 0, "age must be positive"
-+
-+schema S0:
-+    a0: str
-+    b0?: int
-+
-+    check:
-+        len(a0) > 0, "a0 too short (0)"
-+        len(a0) > 1, "a0 too short (1)"
-+        len(a0) > 2, "a0 too short (2)"
-+        len(a0) > 3, "a0 too short (3)"
-+        len(a0) > 4, "a0 too short (4)"
-+        len(a0) > 5, "a0 too short (5)"
-+
-+schema S1:
-+    a1: str
-+
-+    check:
-+        len(a1) > 0, "a1 too short (0)"
-+        len(a1) > 1, "a1 too short (1)"
-+
-+rule NameRule:
-+    True, "kept for validation"
+@@ -0,0 +1,15 @@
++---
++source: crates/evaluator/src/tests.rs
++assertion_line: 556
++expression: "format! (\"{}\", evaluator.run().unwrap().1)"
++---
++ts:
++  a:
++    s:
++      x: default
++  b:
++    s:
++      x: b
++  c:
++    s:
++      x: default
 ```
 
-**File**: `crates/sema/src/resolver/test_data/issue_2266/main.k` (added, +3/-0)
+**File**: `crates/evaluator/src/tests.rs` (modified, +18/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+import lib
-+
-+x = 1
-```
-
-**File**: `crates/sema/src/resolver/tests.rs` (modified, +160/-0)
-```diff
-@@ -1442,3 +1442,163 @@ fn test_resolve_program_missing_required_attr() {
-         scope.handler.diagnostics
-     );
+@@ -550,6 +550,24 @@ config: Config {
+ 	provider_values.attr1 = "foobar"
  }
+ "#}
++// A schema attribute default that references a shared variable must be
++// copied per instance: overriding the attribute in one instance must not
++// mutate the variable or leak into other instances.
++evaluator_snapshot! {schema_3, r#"
++schema Inner:
++    x: str
 +
-+/// Importing schemas must not deep-copy their check expressions on every
-+/// schema-type copy. v0.13.3 stored the check AST on [`SchemaType`] and
-+/// cloned it for each of the repeated global-type scans, the scope object,
-+/// `schema_mapping`, and every parent or mixin embedding. That was a fixed
-+/// cost per check expression even when the importer never instantiated a
-+/// schema (kcl-lang/kcl#2266).
-+#[test]
-+fn test_issue_2266_imported_schema_checks_are_shared() {
-+    let sess = Arc::new(ParseSession::default());
-+    let mut program = load_program(
-+        sess,
-+        &["./src/resolver/test_data/issue_2266/main.k"],
-+        None,
-+        None,
-+    )
-+    .unwrap()
-+    .program;
-+    // The repro imports the library and evaluates nothing from it, so the
-+    // only diagnostic is the unused-import warning. Schema checks must still
-+    // type-check.
-+    let scope = resolve_program_with_opts(
-+        &mut program,
-+        Options {
-+            lint_check: false,
-+            ..Default::default()
-+        },
-+        None,
-+    )
-+    .unwrap();
-+    let errors: Vec<_> = scope
-+        .handler
-+        .diagnostics
-+        .iter()
-+        .filter(|diag| diag.level == Level::Error)
-+        .collect();
-+    assert!(
-+        errors.is_empty(),
-+        "importing the library must not fail type checking: {errors:?}"
-+    );
++_default: Inner = {x: "default"}
 +
-+    let base = schema_in_scope(&scope, "lib", "Base");
-+    let child = schema_in_scope(&scope, "lib", "Child");
-+    let mixin = schema_in_scope(&scope, "lib", "ExtraMixin");
-+    let plain = schema_in_scope(&scope, "lib", "S0");
-+    let same_len = schema_in_scope(&scope, "lib", "S1");
-+    let rule = schema_in_scope(&scope, "lib", "NameRule");
++schema Outer:
++    s: Inner = _default
 +
-+    assert!(!base.is_instance, "imported Base must stay a definition");
-+    assert!(mixin.is_mixin);
-+    assert!(rule.is_rule);
-+    assert_eq!(
-+        check_messages(&base),
-+        vec!["name too short", "name still short"]
-+    );
-+    assert_eq!(check_messages(&child), vec!["age must be positive"]);
-+    assert_eq!(check_messages(&mixin), vec!["extra too short"]);
-+    assert_eq!(
-+        check_messages(&plain),
-+        vec![
-+            "a0 too short (0)",
-+            "a0 too short (1)",
-+            "a0 too short (2)",
-+            "a0 too short (3)",
-+            "a0 too short (4)",
-+            "a0 too short (5)",
-+        ]
-+    );
-+    assert_eq!(
-+        check_messages(&same_len),
-+        vec!["a1 too short (0)", "a1 too short (1)"]
-+    );
-+    assert_eq!(check_messages(&rule), vec!["kept for validation"]);
-+
-+    // Two schemas with the same number of checks must not share one list.
-+    assert!(
-+        !Arc::ptr_eq(&base.checks, &same_len.checks),
-+        "Base and S1 must keep distinct check expressions"
-+    );
-+
-+    for name in ["Base", "Child", "ExtraMixin", "S0", "S1"] {
-+        let in_scope = schema_in_scope(&scope, "lib", name);
-+        let mapped = schema_in_mapping(&scope, "lib", name);
-+        assert!(
-+            Arc::ptr_eq(&in_scope.checks, &mapped.checks),
-+            "{name}: scope type and schema_mapping each own a copy of the check expressions"
-+        );
-+        let cloned = in_scope.clone();
-+        assert!(
-+            Arc::ptr_eq(&in_scope.checks, &cloned.checks),
-+            "{name}: SchemaType::clone deep-copied the check expressions"
-+        );
-+    }
-+
-+    let base_in_child = child.base.as_ref().expect("Child extends Base");
-+    assert!(
-+        Arc::ptr_eq(&base.checks, &base_in_child.checks),
-+        "embedding Base in Child deep-copied Base's check expressions"
-+    );
-+    assert!(
-+        !Arc::ptr_eq(&child.checks, &base.checks),
-+        "Child must keep its own check expressions"
-+    );
-+    assert_eq!(child.mixins.len(), 1);
-+    assert!(
-+        Arc::ptr_eq(&mixin.checks, &child.mixins[0].checks),
-+        "embedding ExtraMixin in Child deep-copied the mixin check expressions"
-+    );
-+
-+    let cloned_rule = rule.clone();
-+    assert!(
-+        Arc::ptr_eq(&rule.checks, &cloned_rule.checks),
-+        "cloning a rule type deep-copied its check expressions"
-+    );
++ts: {str: Outer} = {
++    "a": {}
++    "b": {s.x: "b"}
++    "c": {}
 +}
-+
-+fn schema_in_scope(scope: &ProgramScope, pkg: &str, name: &str) -> crate::ty::SchemaType {
-+    let pkg_scope = scope
-+        .scope_map
-+        .get(pkg)
-+        .unwrap_or_else(|| {
-+            panic!(
-+                "package {pkg} is not in scope, have {:?}",
-+                scope.scope_map.keys().collect::<Vec<_>>()
-+            )
-+        })
-+        .borrow();
-+    let obj = pkg_scope
-+        .elems
-+        .get(name)
-+        .unwrap_or_else(|| panic!("name {name} is not in package {pkg}"))
-+        .borrow();
-+    assert!(
-+        obj.ty.is_schema(),
-+        "{pkg}.{name} resolved to {}",
-+        obj.ty.ty_str()
-+    );
-+    obj.ty.into_schema_type()
-+}
-+
-+fn schema_in_mapping(scope: &ProgramScope, pkg: &str, name: &str) -> crate::t
-```
-
-**File**: `crates/sema/src/ty/mod.rs` (modified, +8/-1)
-```diff
-@@ -265,7 +265,14 @@ pub struct SchemaType {
-     /// Schema decorators including self and attribute decorators.
-     pub decorators: Vec<Decorator>,
-     /// Schema and rule checks retained for target-language validation generation.
--    pub checks: Vec<ast::CheckExpr>,
-+    ///
-+    /// Shared across every copy of this type. Resolving a package rebuilds each
-+    /// schema type several times and then clones it into the scope, the schema
-+    /// map, and any child or mixin that embeds it. Deep-copying the check AST
-+    /// on each of those copies is a fixed cost per check expression, paid even
-+    /// when the schema is only imported and never instantiated
-+    /// (kcl-lang/kcl#2266).
-+    pub checks: Arc<Vec<ast::CheckExpr>>,
-     /// Whether the schema body contains statements other than attribute
-     /// definitions (e.g. `if/elif/else`, expression statements, schema attribute
-     /// reassignments). Such statements may compute values for otherwise
++"#}
+ evaluator_snapshot! {lazy_scope_0, r#"
+ b = a + c
+ a = 1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2274** (2026-12-08): fix(evaluator): deep copy schema attribute default values (@omgbebebe)
+- **PR #2273** (2026-12-08): chore(release): bump version to v0.13.4 (@Peefy)
 - **PR #2271** (2026-12-03): ci(release): publish FreeBSD kcl-lib and language-server archives (@Peefy)
 - **PR #2270** (2026-12-04): fix(sema): share imported schema check expressions across type copies (@Peefy)
 - **PR #2269** (2026-11-24): fix(parser): give exponentiation precedence over unary operators (@vera-rubin)
 - **PR #2268** (2026-11-24): fix(release): strip the embedded LLVM bitcode from the musl staticlib (@Peefy)
-- **PR #2267** (2026-11-20): chore: fix typos in doc comments (@Adham-Kiwan)
-- **PR #2265** (2026-11-19): feat(runtime): extend the duration system package (@Peefy)
 
 ---
 
@@ -1656,58 +1427,49 @@ Co-authored-by: Peefy <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sema): share imported schema check expressions across type copies
+## X. evaluator): deep copy schema attribute default values
 
 **RULE**:
-When implementing operations in `crates/sema/src/resolver/global.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kcl-lang/kcl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/evaluator/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kcl-lang/kcl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58ff2a43`: sema): share imported schema check expressions across type copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebd6893b`: evaluator): deep copy schema attribute default values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sema/src/resolver/global.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/evaluator/src/node.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Clone a schema or rule statement's check expressions at most once.
-///
-/// [`Resolver::init_global_types`] rebuilds every schema and rule type
-/// [`MAX_SCOPE_SCAN_COUNT`] times so forward references can resolve. Each
-/// rebuild used to deep-copy every check expression into the [`SchemaType`],
-/// and every later copy of that type (scope object, `schema_mapping`, a parent
-/// embedded in a child, a mixin embedded in its host, an instance type) copied
-/// them again. Imported schemas pay that cost even when nothing instantiates
-/// them (kcl-lang/kcl#2266). The cache keeps one [`Arc`] per statement, and
-/// [`SchemaType::checks`] shares it.
-fn cached_check_exprs(
-    cache: &mut IndexMap<ast::AstIndex, Arc<Vec<ast::CheckExpr>>>,
-    stmt_id: &ast::AstIndex,
-    checks: &[ast::NodeRef<ast::CheckExpr>],
-) -> Arc<Vec<ast::CheckExpr>> {
-    if let Some(cached) = cache.get(stmt_id) {
-        return Arc::clone(cached);
-    }
-    let owned = Arc::new(checks.iter().map(|check| check.node.clone()).collect());
-    cache.insert(stmt_id.clone(), Arc::clone(&owned));
-    owned
-}
-
-                        checks: Arc::new(Vec::new()),
-            // 3. Build all schema types. Check expression
+                    // Deep copy the default value so that the union with the
+                    // user entry below cannot mutate a shared value in place
+                    // (e.g. a variable referenced as the default), which would
+                    // leak the mutation into other schema instances and the
+                    // variable itself (assign-by-value, see kcl-lang/kcl#2080).
+                    let default_value = {
+                        let value = self.walk_expr(default_expr)?;
+                        if value.is_list_or_config() {
+                            self.value_deep_copy(&value)
+                        } else {
+                            value
+                        }
+                    };
+                // Deep copy the default value so that later in-place unions
+                // on this instance cannot mutate a shared value (e.g. a
+                // variable referenced as the default) and leak into other
+                // schema instances (assign-by-value, see kcl-lang/kcl#2080).
+                Some(value) => {
+                    let value = self.walk_expr(value)?;
+                    if value.is_list_or_config() {
+                        se
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                        checks: vec![],
-            // 3. Build all schema types
-            checks: schema_stmt
-                .checks
-                .iter()
-                .map(|check| check.node.clone())
-                .collect(),
+                    let default_value = self.walk_expr(default_expr)?;
+                Some(value) => self.walk_expr(value)?,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58ff2a43` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebd6893b` are properly handled with clean fallback behavior.

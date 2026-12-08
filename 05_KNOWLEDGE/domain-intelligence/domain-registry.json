@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T15:08:54.512Z",
-  "total_records": 3633,
+  "last_updated": "2026-12-08T15:20:05.897Z",
+  "total_records": 3634,
   "domains": {
     "A": {
       "total": 34,
@@ -3066,7 +3066,7 @@
       ]
     },
     "I": {
-      "total": 218,
+      "total": 219,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3285,7 +3285,8 @@
         "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants",
         "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings"
+        "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings",
+        "DOM-I-FD9DF955"
       ]
     },
     "J": {
@@ -9493,8 +9494,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-research-knowledge-intelligence-comfy-org-wan-2-2-core-inva.md",
       "repository": "Comfy-Org/Wan-2.2",
-      "content_hash": "76b11c3e833358e480d15131924a946a8d7a01c6169481cb979f56ec802534de",
-      "created_at": "2026-12-04T00:07:51.713Z"
+      "content_hash": "fe36a6000686ff73464ab3783100a799087f0e3d224fe870724ee604ad583294",
+      "created_at": "2026-12-08T15:19:18.524Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-core-invariants",
@@ -9580,8 +9581,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-learnings-research-knowledge-intelligence-hf-comfy-org-wan-.md",
       "repository": "hf-comfy-org-wan-2.2-learnings",
-      "content_hash": "585a219c8fc9de9fd83b902750ada5bba5e7b7b9b734a810275c7e0aa9b78967",
-      "created_at": "2026-12-04T00:08:09.638Z"
+      "content_hash": "9849461caa840d6fbdc90ded15fea8c24546308c0090f8b2497b755c51d33506",
+      "created_at": "2026-12-08T15:19:36.851Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -10384,8 +10385,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "9930a257e8ae8b572b0f9db76982cafab48e4ba7464932c7f0f3b1b9e14edf7e",
-      "created_at": "2026-12-08T01:41:13.639Z"
+      "content_hash": "ec1129bc841e72297d925c2a4a5f8f8d533c155bad654fcf92616ac17c0f3d41",
+      "created_at": "2026-12-08T15:19:32.068Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -12709,8 +12710,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "0ad5209d0a64ff1dc11293e80199771599771bb76a3154f279f187e9e68b92d9",
-      "created_at": "2026-12-04T06:45:55.284Z"
+      "content_hash": "8d5deb2a8c4803975e9f3aeeaf216b7493bc9d1adb80047091676d3cbd42024f",
+      "created_at": "2026-12-08T15:19:21.563Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -12745,8 +12746,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "8bcc45815e805d9523f701c4a06249875d116ee52f46ded62744ac9c4387a206",
-      "created_at": "2026-12-04T06:46:05.601Z"
+      "content_hash": "20db3312591184a4b9c65021413f156c133e1a486f9086f33c76867fdfcc51ea",
+      "created_at": "2026-12-08T15:19:36.065Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -20553,8 +20554,8 @@
       "title": "Content & Information Intelligence: kcl-lang/kcl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kcl-lang-kcl-content-information-intelligence-kcl-lang-kcl-core-invariants.md",
       "repository": "kcl-lang/kcl",
-      "content_hash": "58f4b6cf932fab20745db12bd94587168bc0cbab9b0160265c88c12a7a28266f",
-      "created_at": "2026-11-15T01:46:47.023Z"
+      "content_hash": "9f7ad8bcecb67fe5be8b266581ca9620b4d9b5da1acbf8fb273f0a306fdfa5c0",
+      "created_at": "2026-12-08T15:19:29.596Z"
     },
     "DOM-D-57D6CED2": {
       "record_id": "DOM-D-57D6CED2",
@@ -20613,8 +20614,8 @@
       "title": "Content & Information Intelligence: kcl-lang-kcl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kcl-lang-kcl-learnings-content-information-intelligence-kcl-lang-kcl-learnings-c.md",
       "repository": "kcl-lang-kcl-learnings",
-      "content_hash": "54205badba354ed0f9a14fe5ff28930ad1db27a949f462af7727566aded5bf74",
-      "created_at": "2026-11-15T01:47:18.857Z"
+      "content_hash": "ff61329ff58b34fb59d5491ba52c3271b3daafb77a20c7276cbc7155351e80d0",
+      "created_at": "2026-12-08T15:20:05.897Z"
     },
     "domain_intelligence-technical-construction-intelligence-metalbear-co-mirrord-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-metalbear-co-mirrord-core-invariants",
@@ -63349,6 +63350,48 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T13:22:27.300Z"
+    },
+    "DOM-I-FD9DF955": {
+      "record_id": "DOM-I-FD9DF955",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "I",
+          "id": "content_information",
+          "name": "Content & Information Intelligence"
+        }
+      ],
+      "title": "evaluator): deep copy schema attribute default values",
+      "content": "When implementing operations in `crates/evaluator/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kcl-lang/kcl. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "c12db73c8abaa6df9c8a7c285fd7ddc1a33a2c5ed5289aad12b851efe681cf0a",
+      "summary": "Prevents defects observed in production commit `ebd6893b`: evaluator): deep copy schema attribute default values. Unvalidated execution path -> When implementing operations in `crates/evaluator/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions,",
+      "provenance": {
+        "source_uri": "project://kcl-lang-kcl/kcl-lang-kcl-learnings.md",
+        "source_version": "ebd6893b",
+        "observed_at": "2026-12-08T15:19:27.638Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kcl-lang-kcl)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kcl-lang-kcl"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "I"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T15:20:05.218Z"
     }
   }
 }

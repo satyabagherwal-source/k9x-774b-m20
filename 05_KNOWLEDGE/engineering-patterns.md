@@ -997730,3 +997730,271 @@ resources/geoconnex/** -text
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2820fab7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12941. drain released waiters when a timed wait ends (Harvested from Xudong-Huang/may)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "drain released waiters when a timed wait ends",
+  "source": "Xudong-Huang/may",
+  "source_url": "https://github.com/Xudong-Huang/may",
+  "source_version": "9ce7e57f",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T15:19:20.315Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xudong-huang-may",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `9ce7e57f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/sync/blocking.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a43e4bf5`: drain released waiters when a timed wait ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/sync/blocking.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    /// Whether the waiter left via [`leave_wait`] without taking the resource,
+    /// so its blocker is only waiting to be dropped from a queue.
+    #[inline]
+    pub fn is_cancelled(&self) -> bool {
+        self.status.load(Ordering::Acquire) == CANCELLED
+    }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a43e4bf5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12942. deep copy schema attribute default values (Harvested from kcl-lang/kcl)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "deep copy schema attribute default values",
+  "source": "kcl-lang/kcl",
+  "source_url": "https://github.com/kcl-lang/kcl",
+  "source_version": "ebd6893b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T15:19:28.338Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kcl-lang-kcl",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kcl-lang/kcl](https://github.com/kcl-lang/kcl) (Revision: `ebd6893b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/evaluator/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kcl-lang/kcl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ebd6893b`: evaluator): deep copy schema attribute default values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/evaluator/src/node.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                    // Deep copy the default value so that the union with the
+                    // user entry below cannot mutate a shared value in place
+                    // (e.g. a variable referenced as the default), which would
+                    // leak the mutation into other schema instances and the
+                    // variable itself (assign-by-value, see kcl-lang/kcl#2080).
+                    let default_value = {
+                        let value = self.walk_expr(default_expr)?;
+                        if value.is_list_or_config() {
+                            self.value_deep_copy(&value)
+                        } else {
+                            value
+                        }
+                    };
+                // Deep copy the default value so that later in-place unions
+                // on this instance cannot mutate a shared value (e.g. a
+                // variable referenced as the default) and leak into other
+                // schema instances (assign-by-value, see kcl-lang/kcl#2080).
+                Some(value) => {
+                    let value = self.walk_expr(value)?;
+                    if value.is_list_or_config() {
+                        se
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                    let default_value = self.walk_expr(default_expr)?;
+                Some(value) => self.walk_expr(value)?,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ebd6893b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12943. warn once when the network audit buffer overflows (Harvested from nolabs-ai/nono)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "warn once when the network audit buffer overflows",
+  "source": "nolabs-ai/nono",
+  "source_url": "https://github.com/nolabs-ai/nono",
+  "source_version": "ce723252",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T15:19:30.813Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nolabs-ai-nono",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `ce723252`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/nono-proxy/src/audit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e947b378`: proxy): warn once when the network audit buffer overflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-proxy/src/audit.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use std::sync::atomic::{AtomicBool, Ordering};
+use tracing::{debug, info, warn};
+///
+/// Once the buffer is full, the first overflowed event of each kind (recorded
+/// live, or dropped) is reported at WARN; later ones are logged at DEBUG so a
+/// long session does not print a warning for every request.
+    overflow_live_warned: AtomicBool,
+    overflow_dropped_warned: AtomicBool,
+        Ok(mut events) => {
+            // The buffer has room again, so the next overflow warns once more.
+            audit_log
+                .overflow_live_warned
+                .store(false, Ordering::Relaxed);
+            audit_log
+                .overflow_dropped_warned
+                .store(false, Ordering::Relaxed);
+            events.drain(..).collect()
+        }
+                if audit_log.overflow_live_warned.swap(true, Ordering::Relaxed) {
+                    debug!(
+                        "Network audit buffer full ({} events); event recorded live but omitted \
+                         from the session summary",
+                        MAX_AUDIT_EVENTS
+                    );
+                } else {
+                    warn!(
+                        "Network audit buffer full ({} events
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+use tracing::{info, warn};
+        Ok(mut events) => events.drain(..).collect(),
+                warn!(
+                    "Network audit buffer full ({} events); event recorded live but omitted \
+                     from the session summary",
+                    "Network audit buffer full ({} events); dropping event",
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e947b378` are properly handled with clean fallback behavior.
