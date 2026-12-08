@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T12:08:24.868Z",
+    "lastChecked": "2026-12-08T13:21:59.016Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T12:08:24.868Z"
+    "lastVerified": "2026-12-08T13:21:59.016Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T13:07:03.630Z",
-    "lastVerified": "2026-12-08T13:07:03.630Z",
+    "lastChecked": "2026-12-08T13:22:03.874Z",
+    "lastVerified": "2026-12-08T13:22:03.874Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -75,14 +75,14 @@
     "officialUrl": "https://github.com/react/react-native",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-06T07:17:31.171Z",
-    "lastVerified": "2026-12-06T07:17:31.171Z",
+    "lastChecked": "2026-12-08T13:21:55.833Z",
+    "lastVerified": "2026-12-08T13:21:55.833Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-react-react-native",
-    "contentHash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
+    "contentHash": "e3f522d176a50994ce4674226def2576c861cb5f2ac99cb0f959c53aba1e464b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1611,8 +1611,8 @@
     "officialUrl": "https://github.com/SeaQL/sea-orm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T06:21:57.246Z",
-    "lastVerified": "2026-12-07T06:21:57.246Z",
+    "lastChecked": "2026-12-08T13:21:56.477Z",
+    "lastVerified": "2026-12-08T13:21:56.477Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seaql-sea-orm",
@@ -2045,22 +2045,21 @@
     "revisionIdentifier": "fb29bf5e"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T05:00:01.659Z",
-    "lastVerified": "2026-12-08T05:00:01.659Z",
+    "lastChecked": "2026-12-08T13:21:59.184Z",
+    "lastVerified": "2026-12-08T13:21:59.184Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "664727559648ae67142b37f9f1d6402ae233c1fad2e0ab2c878d794aecc078c8",
+    "contentHash": "3a134c4d06fc4badb820a8ca44804d80c664dabe1b4174487a5a4cd9334f674e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d108ccaf"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -5209,9 +5208,9 @@
   "smol-rs-smol": {
     "name": "smol",
     "officialUrl": "https://github.com/smol-rs/smol",
-    "lastChecked": "2026-12-06T22:32:30.179Z",
+    "lastChecked": "2026-12-08T13:21:43.914Z",
     "revisionIdentifier": "41579301",
-    "lastVerified": "2026-12-06T22:32:30.179Z"
+    "lastVerified": "2026-12-08T13:21:43.914Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -5646,9 +5645,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-07T08:17:16.880Z",
+    "lastChecked": "2026-12-08T13:21:51.490Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-07T08:17:16.880Z"
+    "lastVerified": "2026-12-08T13:21:51.490Z"
   },
   "apple-foundationdb": {
     "name": "foundationdb",
@@ -13545,12 +13544,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T22:27:55.412Z",
-    "lastVerified": "2026-12-03T22:27:55.412Z",
+    "lastChecked": "2026-12-08T13:21:46.518Z",
+    "lastVerified": "2026-12-08T13:21:46.518Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
-    "contentHash": "060127d8599ea62a50a1ab77013924425d8e3e527852ce50e31288ab19b594c3",
+    "contentHash": "be2257147338c6f004a27694157d109151ec081a9ff131dd22da3d65c7c837b8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

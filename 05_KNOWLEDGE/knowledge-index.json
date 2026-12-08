@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T13:07:07.822Z",
+  "last_updated": "2026-12-08T13:22:30.824Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32430,
+  "total_items": 32434,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114098,10 +114098,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "repository": "react/react-native",
-      "source_version": "40cead47",
-      "content_hash": "0dca36a0a0804cec8a16d5861e032575adc04c546ce187bd4685b433a7b32e3b",
+      "source_version": "441b7051",
+      "content_hash": "11d3c309eef5029e8ad3e41fbf6abf015f376378995718631bb0a53f4613755d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:17:33.667Z"
+      "persisted_at": "2026-12-08T13:21:57.555Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native",
@@ -114110,10 +114110,10 @@
       "relative_path": "08_VERIFICATION/react-react-native-verification-protocol-empirical-defect-shield-for-react-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native",
       "repository": "react/react-native",
-      "source_version": "40cead47",
-      "content_hash": "ebba394fecd324c841b28bd29f02463969bb39a65fd07ce4c441ea2ff5ee389b",
+      "source_version": "441b7051",
+      "content_hash": "fb10297df1ae5e456ae6738d57c1406fe06ee9fe2e96d19725f2698ff52e6951",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:17:33.990Z"
+      "persisted_at": "2026-12-08T13:21:57.761Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -236298,8 +236298,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "d108ccaf",
-      "content_hash": "664727559648ae67142b37f9f1d6402ae233c1fad2e0ab2c878d794aecc078c8",
+      "source_version": "c4b32bdb",
+      "content_hash": "3a134c4d06fc4badb820a8ca44804d80c664dabe1b4174487a5a4cd9334f674e",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -236457,6 +236457,11 @@
           "number": 12835,
           "title": "do not drop results when a chunk overflows and drain on close",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12932,
+          "title": "strip UTF-8 BOM and raise the line cap in SDK target reader and payload files",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236464,7 +236469,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T23:43:08.239Z",
+      "verified_at": "2026-12-08T13:22:00.108Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236506,10 +236511,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "d108ccaf",
-      "content_hash": "1ae6775f852f7306a8d55940f8cf471a74bf1a4fa0b69bb004877905771d2df3",
+      "source_version": "c4b32bdb",
+      "content_hash": "b323621fd6fea626615841a0336189582fb9e451f8b1ccd5a02a0ac5fd6bd482",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:43:09.070Z"
+      "persisted_at": "2026-12-08T13:22:00.957Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -236518,10 +236523,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "d108ccaf",
-      "content_hash": "55683dec81a01e75038e039d14bf3cbb699ec952b271b5d64468e0d1f8bb2240",
+      "source_version": "c4b32bdb",
+      "content_hash": "228cd41c7108f040c794e305957c5cf553e70c04f76490b3186b7783bf5dc439",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T23:43:09.321Z"
+      "persisted_at": "2026-12-08T13:22:01.161Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -253758,9 +253763,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "600775995ffe504f3569f8f03a0ce8fc0c8fdec88325a378de390a5806b88492",
+      "content_hash": "5630e1f3d5ea8bec777a096dc1e8398470b800c685828681ea174e87e1399252",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T06:51:46.543Z"
+      "persisted_at": "2026-12-08T13:22:30.583Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -253770,9 +253775,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "5212db2e463694575dcfe8b5e0326e7b53d0b6123262f878af50b29022bad26f",
+      "content_hash": "96f0f53446014c78f018156aad132087e12688d8c07542e0426a082c682a2161",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:51:46.780Z"
+      "persisted_at": "2026-12-08T13:22:30.824Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -257568,7 +257573,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
       "source_version": "hf-liquidai-lfm3-vl-2b",
-      "content_hash": "060127d8599ea62a50a1ab77013924425d8e3e527852ce50e31288ab19b594c3",
+      "content_hash": "be2257147338c6f004a27694157d109151ec081a9ff131dd22da3d65c7c837b8",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md",
       "promoted_rules": [],
@@ -257577,7 +257582,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T22:27:55.873Z",
+      "verified_at": "2026-12-08T13:21:47.551Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257594,9 +257599,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-VL-2B Core Invariants",
       "repository": "LiquidAI/LFM3-VL-2B",
       "source_version": "hf-liquidai-lfm3-vl-2b",
-      "content_hash": "35d67c31c648853283385ab08d27128c5e287578e08648ac4ac1fe2e44df60a2",
+      "content_hash": "3ecb86290c7bf4c3db0a3eceb12f5acde1929b42f5d53b1ba58a88367c99132c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:27:56.469Z"
+      "persisted_at": "2026-12-08T13:21:48.084Z"
     },
     "rule-8618": {
       "learning_id": "rule-8618",
@@ -257632,9 +257637,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-vl-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-vl-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b0190a1b5e962c9d0da2010e3d11a65f642953b97f9b74fcb36a3773dc5048c",
+      "content_hash": "89482c7b3999d4465a6e54f90d5e4b50b53db9e3c4b32c1fbbf01cc08b4d33d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T22:28:08.460Z"
+      "persisted_at": "2026-12-08T13:22:04.314Z"
     },
     "candidate_directive-deps-bump-go-mongodb-org-mongo-driver-v2-from-2-9-2-to-2-10-0": {
       "item_id": "candidate_directive-deps-bump-go-mongodb-org-mongo-driver-v2-from-2-9-2-to-2-10-0",
@@ -282440,8 +282445,8 @@
       "slug": "react-react-native",
       "platform": "github",
       "source_url": "https://github.com/react/react-native",
-      "source_version": "40cead47",
-      "content_hash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
+      "source_version": "441b7051",
+      "content_hash": "e3f522d176a50994ce4674226def2576c861cb5f2ac99cb0f959c53aba1e464b",
       "dossier_path": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "promoted_rules": [
@@ -282499,6 +282504,11 @@
           "number": 12558,
           "title": "Add overflow: clip, which keeps the automatic minimum size",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12931,
+          "title": "Preserve filter order and duplicates in SwiftUIContainerView",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282506,7 +282516,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:17:32.550Z",
+      "verified_at": "2026-12-08T13:21:56.759Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282597,9 +282607,9 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "45ed7dcead5d0d77e1e7e51e5a40e9a4013dd8a4fcbb9aaeb5b72979c5af0b5a",
+      "content_hash": "269d8903bef9b71d06b18fef49c220c4aadb21ea2bc20cfec2d03414dd3dd079",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:18:17.807Z"
+      "persisted_at": "2026-12-08T13:22:28.692Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings",
@@ -282609,9 +282619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-react-native-learnings",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "c99ef932a71d376b55dfa126c33770f88535177d6257a094185765790734fa27",
+      "content_hash": "b3d4ac6cf9f9ed25d581995cd6da7cff7128f3bc2a9bd72712d31049fef5b559",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:18:18.161Z"
+      "persisted_at": "2026-12-08T13:22:28.933Z"
     },
     "learn-github-mswjs-msw": {
       "learning_id": "learn-github-mswjs-msw",
@@ -451209,6 +451219,58 @@
       "content_hash": "0398999d5e52cf24b14ddf89993c6b0bbddf84845c837951667cf02bd2028244",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T13:07:04.870Z"
+    },
+    "rule-12931": {
+      "learning_id": "rule-12931",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12931,
+      "title": "Preserve filter order and duplicates in SwiftUIContainerView",
+      "source_url": "https://github.com/react/react-native",
+      "source_version": "441b7051",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T13:21:56.759Z"
+    },
+    "candidate_directive-preserve-filter-order-and-duplicates-in-swiftuicontainerview": {
+      "item_id": "candidate_directive-preserve-filter-order-and-duplicates-in-swiftuicontainerview",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B8WP-preserve-filter-order-and-duplicates-in-swiftuicontainerview.md",
+      "title": "Preserve filter order and duplicates in SwiftUIContainerView",
+      "repository": "react-react-native-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c92256276baca62747bfcda847bfe7f88d2e9ae445044b37144c6a59f89954b8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T13:22:28.441Z"
+    },
+    "rule-12932": {
+      "learning_id": "rule-12932",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12932,
+      "title": "strip UTF-8 BOM and raise the line cap in SDK target reader and payload files",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "c4b32bdb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T13:22:00.108Z"
+    },
+    "candidate_directive-strip-utf-8-bom-and-raise-the-line-cap-in-sdk-target-reader-and-payload-files": {
+      "item_id": "candidate_directive-strip-utf-8-bom-and-raise-the-line-cap-in-sdk-target-reader-and-payload-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BACQ-strip-utf-8-bom-and-raise-the-line-cap-in-sdk-target-reader-and-payload-files.md",
+      "title": "strip UTF-8 BOM and raise the line cap in SDK target reader and payload files",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "177dc5a8fdfbe90fa172c23390e785eeb0f3a12e29c7d9a1dc027b50d7a14804",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T13:22:30.330Z"
     }
   },
   "ai-builder-brain": {

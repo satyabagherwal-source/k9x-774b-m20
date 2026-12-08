@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T13:07:07.524Z",
-  "total_records": 3632,
+  "last_updated": "2026-12-08T13:22:30.583Z",
+  "total_records": 3633,
   "domains": {
     "A": {
       "total": 34,
@@ -2137,7 +2137,7 @@
       ]
     },
     "H": {
-      "total": 923,
+      "total": 924,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3061,7 +3061,8 @@
         "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants",
         "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-learnings-core-invariants",
+        "DOM-H-97D7F08E"
       ]
     },
     "I": {
@@ -10581,8 +10582,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "0dca36a0a0804cec8a16d5861e032575adc04c546ce187bd4685b433a7b32e3b",
-      "created_at": "2026-12-06T07:17:33.667Z"
+      "content_hash": "11d3c309eef5029e8ad3e41fbf6abf015f376378995718631bb0a53f4613755d",
+      "created_at": "2026-12-08T13:21:57.555Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -16981,8 +16982,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "1ae6775f852f7306a8d55940f8cf471a74bf1a4fa0b69bb004877905771d2df3",
-      "created_at": "2026-12-07T23:43:09.070Z"
+      "content_hash": "b323621fd6fea626615841a0336189582fb9e451f8b1ccd5a02a0ac5fd6bd482",
+      "created_at": "2026-12-08T13:22:00.957Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21530,8 +21531,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "600775995ffe504f3569f8f03a0ce8fc0c8fdec88325a378de390a5806b88492",
-      "created_at": "2026-12-07T06:51:46.543Z"
+      "content_hash": "5630e1f3d5ea8bec777a096dc1e8398470b800c685828681ea174e87e1399252",
+      "created_at": "2026-12-08T13:22:30.583Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -22742,8 +22743,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-VL-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-vl-2b-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-.md",
       "repository": "LiquidAI/LFM3-VL-2B",
-      "content_hash": "35d67c31c648853283385ab08d27128c5e287578e08648ac4ac1fe2e44df60a2",
-      "created_at": "2026-12-03T22:27:56.469Z"
+      "content_hash": "3ecb86290c7bf4c3db0a3eceb12f5acde1929b42f5d53b1ba58a88367c99132c",
+      "created_at": "2026-12-08T13:21:48.084Z"
     },
     "DOM-D-98B9F9F9": {
       "record_id": "DOM-D-98B9F9F9",
@@ -22793,8 +22794,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-vl-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-vl-2b-learnings-research-knowledge-intelligence-hf-liquidai-lfm.md",
       "repository": "hf-liquidai-lfm3-vl-2b-learnings",
-      "content_hash": "6b0190a1b5e962c9d0da2010e3d11a65f642953b97f9b74fcb36a3773dc5048c",
-      "created_at": "2026-12-03T22:28:08.460Z"
+      "content_hash": "89482c7b3999d4465a6e54f90d5e4b50b53db9e3c4b32c1fbbf01cc08b4d33d0",
+      "created_at": "2026-12-08T13:22:04.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-glb-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-glb-3d-coder-core-invariants",
@@ -27708,8 +27709,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "45ed7dcead5d0d77e1e7e51e5a40e9a4013dd8a4fcbb9aaeb5b72979c5af0b5a",
-      "created_at": "2026-12-06T07:18:17.807Z"
+      "content_hash": "269d8903bef9b71d06b18fef49c220c4aadb21ea2bc20cfec2d03414dd3dd079",
+      "created_at": "2026-12-08T13:22:28.692Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -63306,6 +63307,48 @@
       "repository": "hf-coherelabs-cohere-transcribe-2.0-nano-learnings",
       "content_hash": "255a228b62e9ece3d157b3cac002d5ff0af914de286aea3b29d2a24f3bf69101",
       "created_at": "2026-12-08T11:48:03.449Z"
+    },
+    "DOM-H-97D7F08E": {
+      "record_id": "DOM-H-97D7F08E",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Preserve filter order and duplicates in SwiftUIContainerView",
+      "content": "When implementing operations in `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a0a87be608189ac05bc76e8bf4c1e691fd5100a2c2c871a82f6b16c155df3189",
+      "summary": "Prevents defects observed in production commit `c6fc8f58`: Preserve filter order and duplicates in SwiftUIContainerView. Unvalidated executi -> When implementing operations in `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm`, engineers MUST en",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "441b7051",
+        "observed_at": "2026-12-08T13:21:55.837Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T13:22:27.300Z"
     }
   }
 }

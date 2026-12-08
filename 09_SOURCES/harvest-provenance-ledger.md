@@ -17169,3 +17169,7 @@ Every entry in this ledger must capture:
 | `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `5ddbb39b` | Multi-dimensional audit evidence | 2026-12-08T13:06:51.052Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `89bde418` | Multi-dimensional audit evidence | 2026-12-08T13:06:53.922Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `eda85dc0` | Multi-dimensional audit evidence | 2026-12-08T13:06:59.773Z |
+| `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T13:21:47.817Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `441b7051` | Multi-dimensional audit evidence | 2026-12-08T13:21:57.009Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `c4b32bdb` | Multi-dimensional audit evidence | 2026-12-08T13:22:00.416Z |
+| `learn-dom-h-97d7f08e` | `project://react-react-native` | `441b7051` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-08T13:22:27.342Z |

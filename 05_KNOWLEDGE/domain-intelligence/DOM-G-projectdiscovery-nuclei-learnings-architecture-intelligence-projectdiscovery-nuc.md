@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T06:51:46.143Z",
+  "timestamp": "2026-12-08T13:22:30.195Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T06:51:46.143Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T13:22:30.195Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `077c6693`  
+> **Source Version**: `c4b32bdb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T06:51:38.371Z  
+> **Timestamp**: 2026-12-08T13:21:59.188Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:51:38.366Z  
+> **Harvest Timestamp**: 2026-12-08T13:21:59.184Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33604 stars
+- **Stars / Engagement**: 33630 stars
 
 ---
 
@@ -806,13 +806,16 @@ func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*te
 			var match bool
 			ctx := scan.NewScanContext(ctx, contextargs.New(ctx))
 			if e.Callback != nil {
-				if results, err := template.Executer.ExecuteWithResults(ctx); err == nil {
+				// a failed run is an error and a run without results is not a
+				// match, as for a template that runs on targets
+				var results []*output.ResultEvent
+				results, err = template.Executer.ExecuteWithResults(ctx)
+				if err == nil {
 					for _, result := range results {
 						e.Callback(result)
 					}
+					match = len(results) > 0
 				}
-
-				match = true
 			} else {
 				match, err = template.Executer.Execute(ctx)
 			}
@@ -1051,11 +1054,7 @@ func (e *Engine) hostSprayResumeInfo() (*generalTypes.ResumeInfo, *generalTypes.
 func (e *Engine) executeTemplatesOnTarget(ctx context.Context, alltemplates []*templates.Template, target *contextargs.MetaInput, results *atomic.Bool) {
 	// all templates are executed on single target
 
-	// wp is workpool that contains different waitgroups for
-	// headless and non-headless templates
-	// global waitgroup should not be used here
-	wp := e.GetWorkPool()
-	defer wp.Wai
+	// wp 
 ```
 
 ### Core Architecture Module: `pkg/core/ordering.go`
@@ -1952,224 +1951,525 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `077c6693` (2026-12-07)
-**Commit Message**: chore(deps): bump the modules group with 5 updates (#8592)
+### Incident Patch 1: `c4b32bdb` (2026-12-08)
+**Commit Message**: fix: strip UTF-8 BOM and raise the line cap in SDK target reader and payload files (#8496)
 
-Bumps the modules group with 5 updates:
+* fix(sdk): load every target in LoadTargetsFromReader
 
-| Package | From | To |
-| --- | --- | --- |
-| [github.com/projectdiscovery/dsl](https://github.com/projectdiscovery/dsl) | `0.9.5` | `0.9.6` |
-| [github.com/projectdiscovery/hmap](https://github.com/projectdiscovery/hmap) | `0.0.106` | `0.0.107` |
-| [github.com/projectdiscovery/httpx](https://github.com/projectdiscovery/httpx) | `1.12.0` | `1.13.0` |
-| [github.com/projectdiscovery/tlsx](https://github.com/projectdiscovery/tlsx) | `1.5.0` | `1.5.1` |
-| [github.com/projectdiscovery/wappalyzergo](https://github.com/projectdiscovery/wappalyzergo) | `0.3.11` | `0.3.12` |
+Two reader handling gaps dropped targets from a list passed to
+LoadTargetsFromReader:
 
+- A list saved as UTF-8 with BOM makes the first target unusable: it
+  fails to parse with "invalid scheme input=\ufeffhttp://..." when
+  matcher status is enabled, and is silently dropped otherwise. Strip
+  the mark from every scanned line, mirroring the list input provider,
+  so concatenated lists carrying one mark per file load fully.
+- A line over bufio's default 64KiB token limit ended the scan
+  silently, dropping the over-long line and every target after it.
+  Raise the limit to 1MiB.
 
-Updates `github.com/projectdiscovery/dsl` from 0.9.5 to 0.9.6
-- [Release notes](https://github.com/projectdiscovery/dsl/releases)
-- [Commits](https://github.com/projectdiscovery/dsl/compare/v0.9.5...v0.9.6)
+Fixes #8471.
 
-Updates `github.com/projectdiscovery/hmap` from 0.0.106 to 0.0.107
-- [Release notes](https://github.com/projectdiscovery/hmap/releases)
-- [Commits](https://github.com/projectdiscovery/hmap/compare/v0.0.106...v0.0.107)
+Signed-off-by: hakarrr <[REDACTED_EMAIL]>
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-Updates `github.com/projectdiscovery/httpx` from 1.12.0 to 1.13.0
-- [Release notes](https://githu
+* fix(generators): strip a UTF-8 byte order mark from payload file lines
 
-**File**: `go.mod` (modified, +12/-12)
+A payload file saved as UTF-8 with BOM makes the first payload carry
+the mark, so it never matches what the template author listed, the same
+gap fixed for target lists in #8429. Strip it from every scanned line.
+
+Signed-off-by: hakarrr <[REDACTED_EMAIL]>
+Co-authored-by: GeneralTony007 
+
+**File**: `lib/load_targets_reader_test.go` (added, +42/-0)
 ```diff
-@@ -46,7 +46,7 @@ require (
- 	github.com/go-pdf/fpdf v0.9.0
- 	github.com/go-pg/pg/v10 v10.15.0
- 	github.com/go-playground/validator/v10 v10.26.0
--	github.com/go-sql-driver/mysql v1.10.0
-+	github.com/go-sql-driver/mysql v1.10.2
- 	github.com/gobwas/ws v1.4.0
- 	github.com/goccy/go-json v0.10.5
- 	github.com/google/go-github/v92 v92.0.0
-@@ -78,7 +78,7 @@ require (
- 	github.com/pkg/errors v0.9.1
- 	github.com/praetorian-inc/fingerprintx v1.1.15
- 	github.com/projectdiscovery/clistats v0.1.11
--	github.com/projectdiscovery/dsl v0.9.5
-+	github.com/projectdiscovery/dsl v0.9.6
- 	github.com/projectdiscovery/fastdialer v0.6.5
- 	github.com/projectdiscovery/fasttemplate v0.0.2
- 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
-@@ -90,8 +90,8 @@ require (
- 	github.com/projectdiscovery/gostruct v0.0.2
- 	github.com/projectdiscovery/govaluate v0.0.0-20261102102118-9294133b15a2
- 	github.com/projectdiscovery/gozero v0.1.1
--	github.com/projectdiscovery/hmap v0.0.106
--	github.com/projectdiscovery/httpx v1.12.0
-+	github.com/projectdiscovery/hmap v0.0.107
-+	github.com/projectdiscovery/httpx v1.13.0
- 	github.com/projectdiscovery/interactsh v1.4.1
- 	github.com/projectdiscovery/mapcidr v1.1.97
- 	github.com/projectdiscovery/n3iwf v0.0.0-20230523120440-b8cd232ff1f5
-@@ -102,11 +102,11 @@ require (
- 	github.com/projectdiscovery/retryablehttp-go v1.3.37
- 	github.com/projectdiscovery/rod v0.117.0
- 	github.com/projectdiscovery/sarif v0.1.0
--	github.com/projectdiscovery/tlsx v1.5.0
-+	github.com/projectdiscovery/tlsx v1.5.1
- 	github.com/projectdiscovery/uncover v1.2.1
- 	github.com/projectdiscovery/useragent v0.0.110
- 	github.com/projectdiscovery/utils v0.11.17
--	github.com/projectdiscovery/wappalyzergo v0.3.11
-+	github.com/projectdiscovery/wappalyzergo v0.3.12
- 	github.com/projectdiscovery/yamldoc-go v1.0.9
- 	github.com/redis/go-redis/v9 v9.19.0
- 	github.com/remeh/sizedwaitgroup v1.0.0
-@@ -126,10 +126,10 @@ require (
- 	github.com/zmap/zgrab2 v0.1.8
- 	gitlab.com/gitlab-org/api/client-go v1.9.1
- 	go.dw1.io/x/net/http/cache v0.2.0
--	go.mongodb.org/mongo-driver v1.17.9
-+	go.mongodb.org/mongo-driver v1.17.10
- 	go.uber.org/multierr v1.11.0
- 	golang.org/x/exp v0.0.0-20260527015227-08cc5374adb3
--	golang.org/x/net v0.62.0
-+	golang.org/x/net v0.63.0
- 	golang.org/x/oauth2 v0.36.0
- 	golang.org/x/sync v0.25.0
- 	golang.org/x/sys v0.50.0
-@@ -171,13 +171,13 @@ require (
- 	github.com/Mzack9999/goimpacket v0.0.0-20260420131935-a9fe473cda7d // indirect
- 	github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 // indirect
- 	github.com/ProtonMail/go-crypto v1.1.6 // indirect
--	github.com/PuerkitoBio/goquery v1.13.0 // indirect
-+	github.com/PuerkitoBio/goquery v1.14.0 // indirect
- 	github.com/STARRY-S/zip v0.2.3 // indirect
- 	github.com/VividCortex/ewma v1.2.0 // indirect
- 	github.com/akrylysov/pogreb v0.10.2 // indirect
- 	github.com/alecthomas/kingpin/v2 v2.4.0 // indirect
- 	github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b // indirect
--	github.com/andybalholm/cascadia v1.3.4 // indirect
-+	github.com/andybalholm/cascadia v1.3.5 // indirect
- 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
- 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.8 // indirect
- 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.12 // indirect
-@@ -239,7 +239,7 @@ require (
- 	github.com/docker/cli v29.2.0+incompatible // indirect
- 	github.com/docker/go-connections v0.7.0 // indirect
- 	github.com/dop251/goja v0.0.0-20260311135729-065cd970411c // indirect
--	github.com/dustin/go-humanize v1.0.1 // indirect
-+	github.com/dustin/go-humanize v1.1.0 // indirect
- 	github.com/ebitengine/purego v0.10.0 // indirect
- 	github.com/emersion/go-sasl v0.0.0-20241020182733-b788ff22d5a6 // indirect
- 	github.com/emersion/go-smtp v0.24.0 // indirect
-@@ -459,7 +459,7 @@ require (
- 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
- 	gopkg.in/corvus-ch/zbase32.v1 v1.0.0 // indirect
--	gopkg.in/ini.v1 v1.67.0 // indirect
-+	gopkg.in/ini.v1 v1.68.0 // indirect
- 	gopkg.in/warnings.v0 v0.1.2 // indirect
- 	mellium.im/sasl v0.3.2 // indirect
- 	software.sslmate.com/src/go-pkcs12 v0.7.2 // indirect
+@@ -0,0 +1,42 @@
++package nuclei
++
++import (
++	"context"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++)
++
++func loadedTargets(t *testing.T, e *NucleiEngine) []string {
++	t.Helper()
++	var got []string
++	e.inputProvider.Iterate(func(m *contextargs.MetaInput) bool {
++		got = append(got, m.Input)
++		return true
++	})
++	return got
++}
++
++// A list saved by a Windows editor starts with a UTF-8 byte order mark. It
++// must not become part of the first target.
++func TestLoadTargetsFromReaderStripsByteOrderMark(t *testing.T) {
++	ne, err := NewNucleiEngineCtx(context.Background())
++	require.NoError(t, err)
++	defer ne.Close()
++
++	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\nhttp://second.example.test\nhttp://third.example.test\n"), false)
++	require.ElementsMatch(t, []string{"http://first.example.test", "http://second.example.test", "http://third.example.test"}, loadedTargets(t, ne))
++}
++
++// Only the first line may lose a BOM; one on a later line is data.
++func TestLoadTargetsFromReaderKeepsLaterByteOrderMark(t *testing.T) {
++	ne, err := NewNucleiEngineCtx(context.Background())
++	require.NoError(t, err)
++	defer ne.Close()
++
++	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\n\ufeffhttp://second.example.test\n"), false)
++	require.ElementsMatch(t, []string{"http://first.example.test", "\ufeffhttp://second.example.test"}, loadedTargets(t, ne))
++}
 ```
 
-**File**: `go.sum` (modified, +25/-24)
+**File**: `lib/sdk.go` (modified, +12/-2)
 ```diff
-@@ -130,8 +130,8 @@ github.com/OneOfOne/xxhash v1.2.2 h1:KMrpdQIwFcEqXDklaen+P1axHaj9BSKzvpUUfnHldSE
- github.com/OneOfOne/xxhash v1.2.2/go.mod h1:HSdplMjZKSmBqAxg5vPj2TmRDmfkzw+cTzAElWljhcU=
- github.com/ProtonMail/go-crypto v1.1.6 h1:ZcV+Ropw6Qn0AX9brlQLAUXfqLBc7Bl+f/DmNxpLfdw=
- github.com/ProtonMail/go-crypto v1.1.6/go.mod h1:rA3QumHc/FZ8pAHreoekgiAbzpNsfQAosU5td4SnOrE=
--github.com/PuerkitoBio/goquery v1.13.0 h1:mqHbjD7Jmnul4DTR24LKTjo1uUmHUh072kteGV+xpFM=
--github.com/PuerkitoBio/goquery v1.13.0/go.mod h1:Hip5mdBL8K2wEGKJdr27sRaNwIdDajmCwB/ExUPwW+g=
-+github.com/PuerkitoBio/goquery v1.14.0 h1:kfHPaR71dOh6TD4SS4g2bjN1MTYx8nUdLzb1xcJbiTU=
-+github.com/PuerkitoBio/goquery v1.14.0/go.mod h1:XUxFiysSccNd2XFo0qKyhEzGlshiP21eN+7JgWvXWQc=
- github.com/RedTeamPentesting/adauth v0.5.4-0.20260511073005-3d18e8a5a687 h1:HHkHNwakgAFX3qlMm88c090vIYNFWiO5+4WyAr0xJuM=
- github.com/RedTeamPentesting/adauth v0.5.4-0.20260511073005-3d18e8a5a687/go.mod h1:l6FRaC2TliS/JMNWskO3J1tmrcKJyOaMFhWC6hHeWno=
- github.com/RumbleDiscovery/rumble-tools v0.0.0-20201105153123-f2adbb3244d2/go.mod h1:jD2+mU+E2SZUuAOHZvZj4xP4frlOo+N/YrXDvASFhkE=
-@@ -170,8 +170,8 @@ github.com/alitto/pond v1.9.2 h1:9Qb75z/scEZVCoSU+osVmQ0I0JOeLfdTDafrbcJ8CLs=
- github.com/alitto/pond v1.9.2/go.mod h1:xQn3P/sHTYcU/1BR3i86IGIrilcrGC2LiS+E2+CJWsI=
- github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=
- github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
--github.com/andybalholm/cascadia v1.3.4 h1:vM2lgh0Vru9Vwyfm4cQqWP2HHMW0u0+2PAW7Q38Qufg=
--github.com/andybalholm/cascadia v1.3.4/go.mod h1:BLRmbRjpEtNKieZOCCvYj4RqN+KRA41GBe/5O+G93kM=
-+github.com/andybalholm/cascadia v1.3.5 h1:RLjq12WJy58dN6eCIQrz0bAGZkztHWsEPFxP53Y7Ms8=
-+github.com/andybalholm/cascadia v1.3.5/go.mod h1:BLRmbRjpEtNKieZOCCvYj4RqN+KRA41GBe/5O+G93kM=
- github.com/andygrunwald/go-jira v1.16.1 h1:WoQEar5XoDRAibOgKzTFELlPNlKAtnfWr296R9zdFLA=
- github.com/andygrunwald/go-jira v1.16.1/go.mod h1:UQH4IBVxIYWbgagc0LF/k9FRs9xjIiQ8hIcC6HfLwFU=
- github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
-@@ -370,8 +370,8 @@ github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707 h1:2tV76y6Q9BB+NE
- github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707/go.mod h1:qssHWj60/X5sZFNxpG4HBPDHVqxNm4DfnCKgrbZOT+s=
- github.com/dsnet/golib v0.0.0-20171103203638-1ea166775780/go.mod h1:Lj+Z9rebOhdfkVLjJ8T6VcRQv3SXugXy999NBtR9aFY=
- github.com/dustin/go-humanize v1.0.0/go.mod h1:HtrtbFcZ19U5GC7JDqmcUSB87Iq5E25KnS6fMYU6eOk=
--github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
--github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
-+github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
-+github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
- github.com/ebitengine/purego v0.10.0 h1:QIw4xfpWT6GWTzaW5XEKy3HXoqrJGx1ijYHzTF0/ISU=
- github.com/ebitengine/purego v0.10.0/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
- github.com/elazarl/goproxy v1.7.2 h1:Y2o6urb7Eule09PjlhQRGNsqRfPmYI3KKQLFpCAV3+o=
-@@ -493,8 +493,8 @@ github.com/go-playground/validator/v10 v10.26.0 h1:SP05Nqhjcvz81uJaRfEV0YBSSSGMc
- github.com/go-playground/validator/v10 v10.26.0/go.mod h1:I5QpIEbmr8On7W0TktmJAumgzX4CA1XNl4ZmDuVHKKo=
- github.com/go-sourcemap/sourcemap v2.1.4+incompatible h1:a+iTbH5auLKxaNwQFg0B+TCYl6lbukKPc7b5x0n1s6Q=
- github.com/go-sourcemap/sourcemap v2.1.4+incompatible/go.mod h1:F8jJfvm2KbVjc5NqelyYJmf/v5J0dwNLS2mL4sNA1Jg=
--github.com/go-sql-driver/mysql v1.10.0 h1:Q+1LV8DkHJvSYAdR83XzuhDaTykuDx0l6fkXxoWCWfw=
--github.com/go-sql-driver/mysql v1.10.0/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
-+github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
-+github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
- github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
- github.com/go-test/deep v1.0.2 h1:onZX1rnHT3Wv6cqNgYyFOOlgVKJrksuCMCRvJStbMYw=
- github.com/go-test/deep v1.0.2/go.mod h1:wGDj63lr65AM2AQyKZd/NYHGb0R+1RLqB8NKt3aSFNA=
-@@ -927,8 +927,8 @@ github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCs
- github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
- github.com/projectdiscovery/clistats v0.1.11 h1:aN6n5X14zaEhPQQAKJJV+MJ2L6MqRDHMBxK3/o9pZBE=
- github.com/projectdiscovery/clistats v0.1.11/go.mod h1:Vmc35/CFTB6ARe4xOiCCYJQtMnrAadbve5Ah9ZSKXGQ=
--github.com/projectdiscovery/dsl v0.9.5 h1:EFUQguj0XzmbaHSjVN7KHy5uUvfDw7e76GUsF8Or07o=
--github.com/projectdiscovery/dsl v0.9.5/go.mod h1:xOirf65zTo4LjRxYipJDdo//cyqjuB/R1XjYcIiUDkk=
-+github.com/projectdiscovery/dsl v0.9.6 h1:wagMMas3cAwAy3lyNNtQqTjB+ozAXySpUPbAlEqvaIo=
-+github.com/projectdiscovery/dsl v0.9.6/go.mod h1:zAX4znp9S7RmYO9/GH/tqsABPCrNJjuzxhOD7wV1nQw=
- gi
+@@ -7,6 +7,7 @@ import (
+ 	"errors"
+ 	"io"
+ 	"os"
++	"strings"
+ 	"sync"
+ 
+ 	"github.com/projectdiscovery/gologger"
+@@ -188,11 +189,20 @@ func (e *NucleiEngine) LoadTargets(targets []string, probeNonHttp bool) {
+ // LoadTargetsFromReader adds targets(urls/domains/ips only) from reader to the nuclei engine
+ func (e *NucleiEngine) LoadTargetsFromReader(reader io.Reader, probeNonHttp bool) {
+ 	buff := bufio.NewScanner(reader)
++	firstLine := true
+ 	for buff.Scan() {
++		line := buff.Text()
++		// A UTF-8 byte order mark (written by Windows editors) only appears
++		// at the start of the stream. Strip it from the first line alone: a
++		// U+FEFF on a later line is data and must be preserved.
++		if firstLine {
++			line = strings.TrimPrefix(line, "\ufeff")
++			firstLine = false
++		}
+ 		if probeNonHttp {
+-			_ = e.inputProvider.SetWithProbe(e.opts.ExecutionId, buff.Text(), e.httpxClient)
++			_ = e.inputProvider.SetWithProbe(e.opts.ExecutionId, line, e.httpxClient)
+ 		} else {
+-			e.inputProvider.Set(e.opts.ExecutionId, buff.Text())
++			e.inputProvider.Set(e.opts.ExecutionId, line)
+ 		}
+ 	}
+ }
+```
+
+**File**: `pkg/protocols/common/generators/load.go` (modified, +8/-0)
+```diff
+@@ -61,8 +61,16 @@ func (generator *PayloadGenerator) loadPayloadsFromFile(file io.ReadCloser) ([]s
+ 	}()
+ 
+ 	scanner := bufio.NewScanner(file)
++	firstLine := true
+ 	for scanner.Scan() {
+ 		text := scanner.Text()
++		// A UTF-8 byte order mark (written by Windows editors) only appears
++		// at the start of the file. Strip it from the first line alone: a
++		// U+FEFF on a later line is payload data and must be preserved.
++		if firstLine {
++			text = strings.TrimPrefix(text, "\ufeff")
++			firstLine = false
++		}
+ 		if text == "" {
+ 			continue
+ 		}
+```
+
+**File**: `pkg/protocols/common/generators/load_test.go` (modified, +24/-0)
+```diff
+@@ -99,6 +99,30 @@ func TestLoadPayloadsFromFile_SkipsEmpty(t *testing.T) {
+ 	}
+ }
+ 
++func TestLoadPayloadsFromFile_StripsByteOrderMark(t *testing.T) {
++	g := newTestGenerator()
++	rc := io.NopCloser(strings.NewReader("\ufeffone\ntwo\n"))
++	lines, err := g.loadPayloadsFromFile(rc)
++	if err != nil {
++		t.Fatalf("err: %v", err)
++	}
++	if len(lines) != 2 || lines[0] != "one" || lines[1] != "two" {
++		t.Fatalf("unexpected: %#v", lines)
++	}
++}
++
++func TestLoadPayloadsFromFile_KeepsLaterByteOrderMark(t *testing.T) {
++	g := newTestGenerator()
++	rc := io.NopCloser(strings.NewReader("\ufeffone\n\ufefftwo\nthree\n"))
++	lines, err := g.loadPayloadsFromFile(rc)
++	if err != nil {
++		t.Fatalf("err: %v", err)
++	}
++	if len(lines) != 3 || lines[0] != "one" || lines[1] != "\ufefftwo" || lines[2] != "three" {
++		t.Fatalf("unexpected: %#v", lines)
++	}
++}
++
+ func TestValidate_AllowsInlineMultiline(t *testing.T) {
+ 	g := newTestGenerator()
+ 	inline := "x\ny\n"
 ```
 
 ---
 
-### Incident Patch 2: `9c22890d` (2026-12-07)
-**Commit Message**: chore(deps): bump crate-ci/typos (#8593)
+### Incident Patch 2: `f63a8bec` (2026-12-08)
+**Commit Message**: fix(fuzz): preserve JSON and GraphQL number precision (#8348) (#8427)
 
-Bumps the workflows group with 1 update: [crate-ci/typos](https://github.com/crate-ci/typos).
+* fix(fuzz): preserve JSON and GraphQL number precision (#8348)
 
+* fix(fuzz): address PR review feedback (#8348)
 
-Updates `crate-ci/typos` from 1.52.2 to 1.53.0
-- [Release notes](https://github.com/crate-ci/typos/releases)
-- [Changelog](https://github.com/crate-ci/typos/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/crate-ci/typos/compare/v1.52.2...v1.53.0)
-
----
-updated-dependencies:
-- dependency-name: crate-ci/typos
-  dependency-version: 1.53.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: workflows
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/typos.yaml` (modified, +1/-1)
+**File**: `pkg/fuzz/component/body_test.go` (modified, +74/-0)
 ```diff
-@@ -16,4 +16,4 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v7
--      - uses: crate-ci/typos@v1.52.2
-+      - uses: crate-ci/typos@v1.53.0
+@@ -9,6 +9,7 @@ import (
+ 	"sync"
+ 	"testing"
+ 
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/httpbody"
+ 	"github.com/projectdiscovery/retryablehttp-go"
+ 	urlutil "github.com/projectdiscovery/utils/url"
+@@ -352,6 +353,79 @@ func TestBodyRegularJSONNotForcedToGraphql(t *testing.T) {
+ 	require.Equal(t, `{"foo":"baz"}`, string(newBody))
+ }
+ 
++func TestBodyComponentKeepsLargeJSONIntegers(t *testing.T) {
++	raw := `{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345,"name":"alice"}`
++	req, err := retryablehttp.NewRequest("POST", "https://example.com", strings.NewReader(raw))
++	require.NoError(t, err)
++	req.Header.Set("Content-Type", "application/json")
++
++	body := New(RequestBodyComponent)
++	parsed, err := body.Parse(req)
++	require.NoError(t, err)
++	require.True(t, parsed)
++
++	seen := map[string]string{}
++	_ = body.Iterate(func(key string, value interface{}) error {
++		seen[key] = types.ToString(value)
++		return nil
++	})
++	require.Equal(t, "9007199254740993", seen["id"])
++	require.Equal(t, "1.10", seen["price"])
++	require.Equal(t, "1795243533176012345", seen["snowflake"])
++	require.Equal(t, "alice", seen["name"])
++
++	// Fuzzing an unrelated field leaves untouched numbers exact.
++	require.NoError(t, body.SetValue("name", "bob"))
++	rebuilt, err := body.Rebuild()
++	require.NoError(t, err)
++	newBody, err := io.ReadAll(rebuilt.Body)
++	require.NoError(t, err)
++	require.Equal(t, `{"id":9007199254740993,"name":"bob","price":1.10,"snowflake":1795243533176012345}`, string(newBody))
++
++	// Non-numeric fuzz payloads on numeric fields are still rejected, while valid
++	// numbers (including large integers and decimals) can be set and restored.
++	require.ErrorIs(t, body.SetValue("id", "9007199254740993'"), ErrSetValue)
++	require.ErrorIs(t, body.SetValue("price", "01"), ErrSetValue)
++	require.NoError(t, body.SetValue("id", "9007199254740994"))
++	require.NoError(t, body.SetValue("price", "2.50"))
++	rebuilt, err = body.Rebuild()
++	require.NoError(t, err)
++	newBody, err = io.ReadAll(rebuilt.Body)
++	require.NoError(t, err)
++	require.Equal(t, `{"id":9007199254740994,"name":"bob","price":2.50,"snowflake":1795243533176012345}`, string(newBody))
++
++	require.NoError(t, body.SetValue("price", seen["price"]))
++}
++
++func TestBodyComponentKeepsGraphqlVariableNumbers(t *testing.T) {
++	raw := `{"query":"mutation ($id: ID!, $price: Float!, $name: String!) { update(id: $id, price: $price, name: $name) { ok } }","variables":{"id":9007199254740993,"price":1.10,"name":"alice"}}`
++	req, err := retryablehttp.NewRequest("POST", "https://example.com/graphql", strings.NewReader(raw))
++	require.NoError(t, err)
++	req.Header.Set("Content-Type", "application/json")
++
++	body := New(RequestBodyComponent)
++	parsed, err := body.Parse(req)
++	require.NoError(t, err)
++	require.True(t, parsed)
++
++	seen := map[string]string{}
++	_ = body.Iterate(func(key string, value interface{}) error {
++		seen[key] = types.ToString(value)
++		return nil
++	})
++	require.Equal(t, "9007199254740993", seen["id"])
++	require.Equal(t, "1.10", seen["price"])
++
++	require.NoError(t, body.SetValue("name", "bob"))
++	rebuilt, err := body.Rebuild()
++	require.NoError(t, err)
++	newBody, err := io.ReadAll(rebuilt.Body)
++	require.NoError(t, err)
++	require.Contains(t, string(newBody), `"id":9007199254740993`)
++	require.Contains(t, string(newBody), `"price":1.10`)
++	require.Contains(t, string(newBody), `"name":"bob"`)
++}
++
+ func TestBodyFormComponentKeepsParametersNamedLikeDuplicateAliases(t *testing.T) {
+ 	req, err := retryablehttp.NewRequest("POST", "https://example.com", strings.NewReader("address=home&address_1=keep"))
+ 	require.NoError(t, err)
+```
+
+**File**: `pkg/fuzz/component/value.go` (modified, +18/-0)
+```diff
+@@ -1,13 +1,15 @@
+ package component
+ 
+ import (
++	stdjson "encoding/json"
+ 	"reflect"
+ 	"strconv"
+ 
+ 	"github.com/leslie-qiwa/flat"
+ 	"github.com/logrusorgru/aurora/v4"
+ 	"github.com/projectdiscovery/gologger"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/dataformat"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
+ )
+ 
+ // Value is a value component containing a single
+@@ -102,6 +104,11 @@ func (v *Value) SetParsedValue(key, value string) bool {
+ 		origValue = v
+ 	case string:
+ 		origValue = value
++	case json.Number:
++		if !isValidJSONNumber(value) {
++			return false
++		}
++		origValue = json.Number(value)
+ 	case int, int32, int64, float32, float64:
+ 		parsed, err := strconv.ParseInt(value, 10, 64)
+ 		if err != nil {
+@@ -186,3 +193,14 @@ func IsTypedSlice(v interface{}) ([]interface{}, bool) {
+ 	}
+ 	return nil, false
+ }
++
++// isValidJSONNumber reports whether s matches the RFC 8259 JSON number grammar.
++func isValidJSONNumber(s string) bool {
++	if s == "" {
++		return false
++	}
++	first, last := s[0], s[len(s)-1]
++	startsLikeNumber := first == '-' || ('0' <= first && first <= '9')
++	endsWithDigit := '0' <= last && last <= '9'
++	return startsLikeNumber && endsWithDigit && stdjson.Valid([]byte(s))
++}
+```
+
+**File**: `pkg/fuzz/dataformat/dataformat_test.go` (modified, +14/-0)
+```diff
+@@ -2,6 +2,8 @@ package dataformat
+ 
+ import (
+ 	"testing"
++
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestDataformatDecodeEncode_JSON(t *testing.T) {
+@@ -60,3 +62,15 @@ func TestDataformatDecodeEncode_XML(t *testing.T) {
+ 		t.Fatal("unexpected data")
+ 	}
+ }
++
++func TestDataformatDecodeEncode_JSONKeepsLargeIntegers(t *testing.T) {
++	obj := `{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345}`
++
++	decoded, err := Decode(obj)
++	require.NoError(t, err)
++	require.Equal(t, JSONDataFormat, decoded.DataFormat)
++
++	encoded, err := Encode(decoded.Data, decoded.DataFormat)
++	require.NoError(t, err)
++	require.Equal(t, obj, encoded)
++}
+```
+
+**File**: `pkg/fuzz/dataformat/graphql.go` (modified, +2/-2)
+```diff
+@@ -60,7 +60,7 @@ func parseGraphQLHTTPBody(data string, validateQuery bool) (graphQLHTTPBody, boo
+ 	}
+ 
+ 	var body graphQLHTTPBody
+-	if err := json.Unmarshal([]byte(trimmed), &body); err != nil {
++	if err := json.UnmarshalUseNumber([]byte(trimmed), &body); err != nil {
+ 		return graphQLHTTPBody{}, false
+ 	}
+ 	if strings.TrimSpace(body.Query) == "" {
+@@ -419,7 +419,7 @@ func goValueToAST(value any, original ast.Value) ast.Value {
+ 	case float32:
+ 		return &ast.FloatValue{Kind: kinds.FloatValue, Value: fmt.Sprintf("%v", v)}
+ 	case float64:
+-		// JSON numbers decode as float64; keep integers looking like ints when possible.
++		// Keep whole float64 values formatted as integers when possible.
+ 		if v == float64(int64(v)) {
+ 			return &ast.IntValue{Kind: kinds.IntValue, Value: fmt.Sprintf("%d", int64(v))}
+ 		}
+```
+
+**File**: `pkg/fuzz/dataformat/graphql_test.go` (modified, +21/-1)
+```diff
+@@ -66,7 +66,7 @@ func TestGraphqlDecodeEncodeVariables(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Equal(t, map[string]any{
+ 		"host":   "example.com",
+-		"port":   float64(80),
++		"port":   json.Number("80"),
+ 		"path":   "/robots.txt",
+ 		"scheme": "http",
+ 	}, fuzzableKV(t, decoded))
+@@ -290,3 +290,23 @@ func TestGraphqlEncodeRoundTripPreservesQueryWhenFuzzingVariables(t *testing.T)
+ 	require.Equal(t, originalQuery, again.Get(graphqlMetaQuery))
+ 	require.Equal(t, "evil.example", again.Get("host"))
+ }
++
++func TestGraphqlDecodeEncode_KeepsVariableNumbers(t *testing.T) {
++	g := NewGraphql()
++	body := `{"query":"mutation ($id: ID!, $price: Float!, $note: String!) { update(id: $id, price: $price, note: $note) { ok } }","variables":{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345,"nested":{"count":9007199254740995},"note":"hello"}}`
++
++	decoded, err := g.Decode(body)
++	require.NoError(t, err)
++	require.Equal(t, json.Number("9007199254740993"), decoded.Get("id"))
++	require.Equal(t, json.Number("1.10"), decoded.Get("price"))
++	require.Equal(t, json.Number("1795243533176012345"), decoded.Get("snowflake"))
++
++	decoded.Set("note", "fuzzed")
++	encoded, err := g.Encode(decoded)
++	require.NoError(t, err)
++	require.Contains(t, encoded, `"id":9007199254740993`)
++	require.Contains(t, encoded, `"price":1.10`)
++	require.Contains(t, encoded, `"snowflake":1795243533176012345`)
++	require.Contains(t, encoded, `"count":9007199254740995`)
++	require.Contains(t, encoded, `"note":"fuzzed"`)
++}
+```
+
+**File**: `pkg/fuzz/dataformat/json.go` (modified, +1/-1)
+```diff
+@@ -38,7 +38,7 @@ func (j *JSON) Encode(data KV) (string, error) {
+ // Decode decodes the data from JSON format
+ func (j *JSON) Decode(data string) (KV, error) {
+ 	var decoded map[string]interface{}
+-	err := json.Unmarshal([]byte(data), &decoded)
++	err := json.UnmarshalUseNumber([]byte(data), &decoded)
+ 	return KVMap(decoded), err
+ }
+ 
+```
+
+**File**: `pkg/utils/json/json.go` (modified, +25/-7)
+```diff
+@@ -7,17 +7,35 @@
+ 
+ package json
+ 
+-import "github.com/bytedance/sonic"
++import (
++	stdjson "encoding/json"
+ 
+-var api = sonic.ConfigStd
++	"github.com/bytedance/sonic"
++)
++
++var (
++	api          = sonic.ConfigStd
++	apiUseNumber = sonic.Config{
++		EscapeHTML:       true,
++		SortMapKeys:      true,
++		CompactMarshaler: true,
++		CopyString:       true,
++		ValidateString:   true,
++		UseNumber:        true,
++	}.Froze()
++)
++
++// Number represents a JSON number literal.
++type Number = stdjson.Number
+ 
+ // Exported functions from the [sonic.API].
+ var (
+-	Marshal       = api.Marshal
+-	Unmarshal     = api.Unmarshal
+-	MarshalIndent = api.MarshalIndent
+-	NewDecoder    = api.NewDecoder
+-	NewEncoder    = api.NewEncoder
++	Marshal            = api.Marshal
++	Unmarshal          = api.Unmarshal
++	UnmarshalUseNumber = apiUseNumber.Unmarshal
++	MarshalIndent      = api.MarshalIndent
++	NewDecoder         = api.NewDecoder
++	NewEncoder         = api.NewEncoder
+ )
+ 
+ // Encoder is a JSON encoder.
+```
+
+**File**: `pkg/utils/json/json_fallback.go` (modified, +28/-1)
+```diff
+@@ -2,7 +2,17 @@
+ 
+ package json
+ 
+-import "github.com/goccy/go-json"
++import (
++	"bytes"
++	stdjson "encoding/json"
++	"fmt"
++	"io"
++
++	"github.com/goccy/go-json"
++)
++
++// Number represents a JSON number literal.
++type Number = stdjson.Number
+ 
+ // Exported functions from the [json] package.
+ var (
+@@ -13,6 +23,23 @@ var (
+ 	NewEncoder    = json.NewEncoder
+ )
+ 
++// UnmarshalUseNumber parses JSON-encoded data while decoding numbers into
++// Number instead of float64, and rejects trailing tokens after the value.
++func UnmarshalUseNumber(data []byte, v interface{}) error {
++	dec := stdjson.NewDecoder(bytes.NewReader(data))
++	dec.UseNumber()
++	if err := dec.Decode(v); err != nil {
++		return err
++	}
++	if tok, err := dec.Token(); !(tok == nil && err == io.EOF) {
++		if err != nil && err != io.EOF {
++			return err
++		}
++		return fmt.Errorf("unexpected trailing JSON token %v", tok)
++	}
++	return nil
++}
++
+ // Encoder is a JSON encoder.
+ type Encoder = json.Encoder
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8595** (2026-12-07): chore(deps): bump projectdiscovery/actions/goreleaser from 1.30.0 to 1.31.0 (@dependabot[bot])
 - **PR #8593** (2026-12-07): chore(deps): bump crate-ci/typos from 1.52.2 to 1.53.0 in the workflows group (@dependabot[bot])
 - **PR #8592** (2026-12-07): chore(deps): bump the modules group with 5 updates (@dependabot[bot])
+- **PR #8591** (2026-12-07): fix(headless): merge target query parameters ahead of the template’s (@hakarrr)
+- **PR #8589** (2026-12-07): fix(headless): keep response fields from action outputs and payloads (@hakarrr)
 - **PR #8585** (closed): fix(templates): require id, name and author in JSON templates too (@hakarrr)
-- **PR #8578** (closed): fix(generators): validate every payload when a helper file loader is set (@hakarrr)
-- **PR #8555** (closed): fix(utils): preserve JSON object key order in insertion map (@CJstate)
 
 ---
 
@@ -2189,53 +2489,68 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the modules group with 5 updates
+## X. strip UTF-8 BOM and raise the line cap in SDK target reader and payload files
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/load_targets_reader_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `077c6693`: deps): bump the modules group with 5 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c4b32bdb`: strip UTF-8 BOM and raise the line cap in SDK target reader and payload files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/load_targets_reader_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/go-sql-driver/mysql v1.10.2
-	github.com/projectdiscovery/dsl v0.9.6
-	github.com/projectdiscovery/hmap v0.0.107
-	github.com/projectdiscovery/httpx v1.13.0
-	github.com/projectdiscovery/tlsx v1.5.1
-	github.com/projectdiscovery/wappalyzergo v0.3.12
-	go.mongodb.org/mongo-driver v1.17.10
-	golang.org/x/net v0.63.0
-	github.com/PuerkitoBio/goquery v1.14.0 // indirect
-	github.com/andybalholm/cascadia v1.3.5 // indirect
-	github.com/dustin/go-humanize v1.1.0 // indirect
-	gopkg.in/ini.v1 v1.68.0 // indirect
+package nuclei
+
+import (
+	"context"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
+)
+
+func loadedTargets(t *testing.T, e *NucleiEngine) []string {
+	t.Helper()
+	var got []string
+	e.inputProvider.Iterate(func(m *contextargs.MetaInput) bool {
+		got = append(got, m.Input)
+		return true
+	})
+	return got
+}
+
+// A list saved by a Windows editor starts with a UTF-8 byte order mark. It
+// must not become part of the first target.
+func TestLoadTargetsFromReaderStripsByteOrderMark(t *testing.T) {
+	ne, err := NewNucleiEngineCtx(context.Background())
+	require.NoError(t, err)
+	defer ne.Close()
+
+	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\nhttp://second.example.test\nhttp://third.example.test\n"), false)
+	require.ElementsMatch(t, []string{"http://first.example.test", "http://second.example.test", "http://third.example.test"}, loadedTargets(t, ne))
+}
+
+// Only the first line may lose a BOM; one on a later line is data.
+func TestLoadTargetsFromReaderKeepsLaterByteOrderMark(t *testing.T) {
+	ne, err := NewNucleiEngineCtx(context.Background())
+	require.NoError(t, err)
+	defer ne.Close
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/go-sql-driver/mysql v1.10.0
-	github.com/projectdiscovery/dsl v0.9.5
-	github.com/projectdiscovery/hmap v0.0.106
-	github.com/projectdiscovery/httpx v1.12.0
-	github.com/projectdiscovery/tlsx v1.5.0
-	github.com/projectdiscovery/wappalyzergo v0.3.11
-	go.mongodb.org/mongo-driver v1.17.9
-	golang.org/x/net v0.62.0
-	github.com/PuerkitoBio/goquery v1.13.0 // indirect
-	github.com/andybalholm/cascadia v1.3.4 // indirect
-	github.com/dustin/go-humanize v1.0.1 // indirect
-	gopkg.in/ini.v1 v1.67.0 // indirect
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `077c6693` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c4b32bdb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

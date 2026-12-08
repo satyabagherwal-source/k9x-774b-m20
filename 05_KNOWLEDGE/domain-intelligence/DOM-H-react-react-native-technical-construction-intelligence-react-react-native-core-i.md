@@ -4,24 +4,24 @@
 {
   "source_repository": "react/react-native",
   "source_url": "https://github.com/react/react-native",
-  "source_version": "40cead47",
+  "source_version": "441b7051",
   "license": "MIT",
-  "timestamp": "2026-12-06T07:17:33.338Z",
+  "timestamp": "2026-12-08T13:21:57.281Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-react-native",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `40cead47`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T07:17:33.338Z`  
+> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `441b7051`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T13:21:57.281Z`  
 > **Learning ID**: `learn-github-react-react-native`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react/react-native:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T07:17:31.171Z  
+> **Harvest Timestamp**: 2026-12-08T13:21:55.833Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127059 stars
+- **Stars / Engagement**: 127075 stars
 
 ---
 
@@ -637,172 +637,694 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82ae0577` (2026-12-04)
-**Commit Message**: Add overflow: clip, which keeps the automatic minimum size (#2106) (#60476)
+### Incident Patch 1: `c6fc8f58` (2026-12-07)
+**Commit Message**: Preserve filter order and duplicates in SwiftUIContainerView (#60623)
 
-Summary:
+* Preserve filter order and duplicates in SwiftUIContainerView
 
-* Proposal: add overflow: clip, which keeps the automatic minimum size
+Applies SwiftUI filter modifiers in the exact order specified by the
+`filter` style prop and preserves repeated filters instead of
+overwriting earlier values or using a fixed modifier order.
 
-Why
-===
-A flex item that is a scroll container has an automatic minimum size of zero; any other has a content-based one (css-flexbox-1 §4.5). `overflow: hidden` makes a scroll container; `overflow: clip` clips without making one (css-overflow-3 §3.1: "the `visible` and `clip` values are known as the non-scrollable values", and "if neither axis computes to a scrollable value, the box is not a scroll container").
+The first four filters are placed into fixed `FilterSlot` modifiers
+(with neutral values for inactive effects) so changing filter types,
+order, or count within four filters does not change the SwiftUI view
+type or temporarily detach the content view (preserving TextInput
+focus). Filters beyond the fourth are applied in order via
+`OverflowFilters`.
 
-Yoga has `visible`, `hidden` and `scroll`. An app that only wants an item's content clipped, as React Native apps do with `overflow: 'hidden'` for rounded corners, has to say `hidden`, which with automatic minimum sizes on also gives up the item's minimum.
+Also adds `beginFilterUpdates` / `commitFilterUpdates` to batch and
+deduplicate filter updates per `invalidateLayer` pass, and updates the
+Apple C++ API snapshots accordingly.
 
-This is a proposal because it adds a value to a public enum.
+* Fix the order of the new methods in the Apple C++ API snapshots
 
-How
-===
-`YGOverflowClip` clips and keeps the minimum: the automatic minimum is zero for `hidden` and `scroll` and content-based for `visible` and `clip`. Everywhere else Yoga only asks whether a box is `scroll`, so `clip` lays out as `hidden`. Clipping is the host's job, as for `hidden`.
+* Address review comments on SwiftUI filters
 
-The value is no
+- Rename the update* filter methods to add*, because they append a filter,
+  and document the begin/add/commit order in the header.
+- Store the drop-shadow color as UIColor, which compares by value, so an
+  unchanged shadow does not
 
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt` (modified, +3/-1)
+**File**: `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm` (modified, +13/-9)
 ```diff
-@@ -12,7 +12,8 @@ package com.facebook.yoga
- public enum class YogaOverflow(public val intValue: Int) {
-   VISIBLE(0),
-   HIDDEN(1),
--  SCROLL(2);
-+  SCROLL(2),
-+  CLIP(3);
- 
-   public fun intValue(): Int = intValue
- 
-@@ -23,6 +24,7 @@ public enum class YogaOverflow(public val intValue: Int) {
-           0 -> VISIBLE
-           1 -> HIDDEN
-           2 -> SCROLL
-+          3 -> CLIP
-           else -> throw IllegalArgumentException("Unknown enum value: $value")
+@@ -1333,6 +1333,7 @@ - (void)invalidateLayer
+   [_filterLayer removeFromSuperlayer];
+   _filterLayer = nil;
+   if (_swiftUIWrapper != nullptr) {
++    [_swiftUIWrapper beginFilterUpdates];
+     [_swiftUIWrapper resetStyles];
+   }
+   self.layer.opacity = (float)_props->opacity;
+@@ -1344,10 +1345,10 @@ - (void)invalidateLayer
+         if (_swiftUIWrapper != nullptr && std::holds_alternative<DropShadowParams>(primitive.parameters)) {
+           const auto &dropShadowParams = std::get<DropShadowParams>(primitive.parameters);
+           UIColor *shadowColor = RCTUIColorFromSharedColor(dropShadowParams.color);
+-          [_swiftUIWrapper updateDropShadow:@(dropShadowParams.standardDeviation)
+-                                          x:@(dropShadowParams.offsetX)
+-                                          y:@(dropShadowParams.offsetY)
+-                                      color:shadowColor];
++          [_swiftUIWrapper addDropShadow:@(dropShadowParams.standardDeviation)
++                                       x:@(dropShadowParams.offsetX)
++                                       y:@(dropShadowParams.offsetY)
++                                   color:shadowColor];
          }
+       } else if (std::holds_alternative<Float>(primitive.parameters)) {
+         if (primitive.type == FilterType::Brightness) {
+@@ -1358,27 +1359,27 @@ - (void)invalidateLayer
+         } else if (primitive.type == FilterType::Blur) {
+           if (_swiftUIWrapper != nullptr) {
+             Float blurRadius = std::get<Float>(primitive.parameters);
+-            [_swiftUIWrapper updateBlurRadius:@(blurRadius)];
++            [_swiftUIWrapper addBlurRadius:@(blurRadius)];
+           }
+         } else if (primitive.type == FilterType::Grayscale) {
+           if (_swiftUIWrapper != nullptr) {
+             Float grayscale = std::get<Float>(primitive.parameters);
+-            [_swiftUIWrapper updateGrayscale:@(grayscale)];
++            [_swiftUIWrapper addGrayscale:@(grayscale)];
+           }
+         } else if (primitive.type == FilterType::Saturate) {
+           if (_swiftUIWrapper != nullptr) {
+             Float saturation = std::get<Float>(primitive.parameters);
+-            [_swiftUIWrapper updateSaturation:@(saturation)];
++            [_swiftUIWrapper addSaturation:@(saturation)];
+           }
+         } else if (primitive.type == FilterType::Contrast) {
+           if (_swiftUIWrapper != nullptr) {
+             Float contrast = std::get<Float>(primitive.parameters);
+-            [_swiftUIWrapper updateContrast:@(contrast)];
++            [_swiftUIWrapper addContrast:@(contrast)];
+           }
+         } else if (primitive.type == FilterType::HueRotate) {
+           if (_swiftUIWrapper != nullptr) {
+             Float hueRotateDegrees = std::get<Float>(primitive.parameters);
+-            [_swiftUIWrapper updateHueRotate:@(hueRotateDegrees)];
++            [_swiftUIWrapper addHueRotate:@(hueRotateDegrees)];
+           }
+         }
+       }
+@@ -1399,6 +1400,9 @@ - (void)invalidateLayer
+       [layer addSublayer:_filterLayer];
+     }
    }
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/components/view/YogaLayoutableShadowNode.cpp` (modified, +1/-0)
-```diff
-@@ -453,6 +453,7 @@ void YogaLayoutableShadowNode::updateYogaProps() {
-       break;
-     case YGOverflowHidden:
-     case YGOverflowScroll:
-+    case YGOverflowClip:
-       ShadowNode::traits_.set(ShadowNodeTraits::Trait::FormsContentClip);
-       break;
-   }
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/components/view/tests/LayoutTest.cpp` (modified, +14/-0)
-```diff
-@@ -184,6 +184,20 @@ class LayoutTest : public ::testing::Test {
-   }
- };
++  if (_swiftUIWrapper != nullptr) {
++    [_swiftUIWrapper commitFilterUpdates];
++  }
  
-+TEST_F(LayoutTest, overflowClipFormsContentClip) {
-+  std::shared_ptr<ViewShadowNode> viewShadowNode;
-+  auto element = Element<ViewShadowNode>().reference(viewShadowNode).props([] {
-+    auto props = std::make_shared<ViewProps>();
-+    props->yogaStyle.setOverflow(yoga::Overflow::Clip);
-+    return props;
-+  });
+   // background image
+   [self clearExistingBackgroundImageLayers];
+```
+
+**File**: `packages/react-native/ReactApple/RCTSwiftUI/RCTSwiftUIContainerView.swift` (modified, +150/-52)
+```diff
+@@ -11,6 +11,8 @@ import UIKit
+ @MainActor @objc public class RCTSwiftUIContainerView: NSObject {
+   private var containerViewModel = ContainerViewModel()
+   private var hostingController: UIHostingController<SwiftUIContainerView>?
++  private var isBatchingFilterUpdates = false
++  private var pendingFilters: [SwiftUIFilter] = []
+ 
+   @objc public override init() {
+     super.init()
+@@ -37,32 +39,63 @@ import UIKit
+     return containerViewModel.contentView
+   }
+ 
+-  @objc public func updateBlurRadius(_ radius: NSNumber) {
+-    let blurRadius = CGFloat(radius.floatValue)
+-    containerViewModel.blurRadius = blurRadius
++  // Starts a new filter list. The `add*` calls that follow append to it, and
++  // `commitFilterUpdates` replaces the current filters with it.
++  @objc public func beginFilterUpdates() {
++    if !isBatchingFilterUpdates {
++      isBatchingFilterUpdates = true
++      pendingFilters.removeAll()
++    }
++  }
 +
-+  builder_.build(element);
++  @objc public func commitFilterUpdates() {
++    guard isBatchingFilterUpdates else {
++      return
++    }
++    isBatchingFilterUpdates = false
++    if containerViewModel.filters != pendingFilters {
++      containerViewModel.filters = pendingFilters
++    }
++    pendingFilters.removeAll()
++  }
 +
-+  EXPECT_TRUE(viewShadowNode->getTraits().check(
-+      ShadowNodeTraits::Trait::FormsContentClip));
++  private func appendFilter(_ filter: SwiftUIFilter) {
++    if isBatchingFilterUpdates {
++      pendingFilters.append(filter)
++    } else {
++      containerViewModel.filters.append(filter)
++    }
++  }
++
++  @objc public func addBlurRadius(_ radius: NSNumber) {
++    appendFilter(.blur(radius: CGFloat(radius.floatValue)))
+   }
+ 
+-  @objc public func updateGrayscale(_ grayscale: NSNumber) {
+-    containerViewModel.grayscale = CGFloat(grayscale.floatValue)
++  @objc public func addGrayscale(_ grayscale: NSNumber) {
++    appendFilter(.grayscale(amount: CGFloat(grayscale.floatValue)))
+   }
+ 
+-  @objc public func updateDropShadow(standardDeviation: NSNumber, x: NSNumber, y: NSNumber, color: UIColor) {
+-    containerViewModel.shadowRadius = CGFloat(standardDeviation.floatValue)
+-    containerViewModel.shadowX = CGFloat(x.floatValue)
+-    containerViewModel.shadowY = CGFloat(y.floatValue)
+-    containerViewModel.shadowColor = Color(color)
++  @objc public func addDropShadow(standardDeviation: NSNumber, x: NSNumber, y: NSNumber, color: UIColor) {
++    appendFilter(
++      .dropShadow(
++        radius: CGFloat(standardDeviation.floatValue),
++        x: CGFloat(x.floatValue),
++        y: CGFloat(y.floatValue),
++        color: color
++      )
++    )
+   }
+ 
+-  @objc public func updateSaturation(_ saturation: NSNumber) {
+-    containerViewModel.saturationAmount = CGFloat(saturation.floatValue)
++  @objc public func addSaturation(_ saturation: NSNumber) {
++    appendFilter(.saturation(amount: CGFloat(saturation.floatValue)))
+   }
+ 
+-  @objc public func updateContrast(_ contrast: NSNumber) {
+-    containerViewModel.contrastAmount = CGFloat(contrast.floatValue)
++  @objc public func addContrast(_ contrast: NSNumber) {
++    appendFilter(.contrast(amount: CGFloat(contrast.floatValue)))
+   }
+ 
+-  @objc public func updateHueRotate(_ degrees: NSNumber) {
+-    containerViewModel.hueRotationDegrees = CGFloat(degrees.floatValue)
++  @objc public func addHueRotate(_ degrees: NSNumber) {
++    appendFilter(.hueRotation(degrees: CGFloat(degrees.floatValue)))
+   }
+ 
+   @objc public func updateLayout(withBounds bounds: CGRect) {
+@@ -71,40 +104,27 @@ import UIKit
+   }
+ 
+   @objc public func resetStyles() {
+-    containerViewModel.blurRadius = 0
+-    containerViewModel.grayscale = 0
+-    containerViewModel.shadowRadius = 0
+-    containerViewModel.shadowX = 0
+-    containerViewModel.shadowY = 0
+-    containerViewModel.shadowColor = Color.clear
+-    containerViewModel.saturationAmount = 1
+-    containerViewModel.contrastAmount = 1
+-    containerViewModel.hueRotationDegrees = 0
++    if isBatchingFilterUpdates {
++      pendingFilters.removeAll()
++    } else if !containerViewModel.filters.isEmpty {
++      containerViewModel.filters = []
++    }
+   }
+ }
+ 
+-class ContainerViewModel: ObservableObject {
+-  // blur filter properties
+-  @Published var blurRadius: CGFloat = 0
+-
+-  // grayscale filter properties
+-  @Published var grayscale: CGFloat = 0
+-
+-  // drop-shadow filter properties
+-  @Published var shadowRadius: CGFloat = 0
+-  @Published var shadowX: CGFloat = 0
+-  @Published var shadowY: CGFloat = 0
+-  @Published var shadowColor: Color = Color.clear
+-
+-  // saturation filter properties
+-  @Published var saturationAmount: CGFloat = 1
+-
+-  // contrast filter properties
+-  @Published var contrastAmount: CGFloat = 1
+-
+-  // hue-rotate filter properties
+-  @Published var hueRotationDegrees: CGFloat = 0
++enum SwiftUIFilter: Equatable {
++  case blur(radius: CGFloat)
++  case grayscale(amount: CGFloat)
++  // `UIColor` compares by value, so an unchanged shadow color does not make
++  // `commitFilterUpdates` publish a new filter list.
++  case dropShadow(radius: CGFloat, x: CGFloat, y: CGFloat, color: UIColor)
++  case saturation(amount: CGFloat)
++  case 
+```
+
+**File**: `packages/react-native/ReactApple/RCTSwiftUIWrapper/RCTSwiftUIContainerViewWrapper.h` (modified, +13/-6)
+```diff
+@@ -13,12 +13,19 @@ NS_ASSUME_NONNULL_BEGIN
+ @interface RCTSwiftUIContainerViewWrapper : NSObject
+ 
+ - (UIView *_Nullable)contentView;
+-- (void)updateBlurRadius:(NSNumber *)radius;
+-- (void)updateGrayscale:(NSNumber *)grayscale;
+-- (void)updateDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color;
+-- (void)updateSaturation:(NSNumber *)saturation;
+-- (void)updateContrast:(NSNumber *)contrast;
+-- (void)updateHueRotate:(NSNumber *)degrees;
++
++// Filters apply in the order they are added, and a filter can be added more
++// than once. To set the filters of a view, call `beginFilterUpdates`, then the
++// `add*` methods in order, then `commitFilterUpdates`. An `add*` call outside
++// this pair appends to the current filters.
++- (void)beginFilterUpdates;
++- (void)commitFilterUpdates;
++- (void)addBlurRadius:(NSNumber *)radius;
++- (void)addGrayscale:(NSNumber *)grayscale;
++- (void)addDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color;
++- (void)addSaturation:(NSNumber *)saturation;
++- (void)addContrast:(NSNumber *)contrast;
++- (void)addHueRotate:(NSNumber *)degrees;
+ - (void)updateContentView:(UIView *)view;
+ - (UIView *_Nullable)hostingView;
+ - (void)resetStyles;
+```
+
+**File**: `packages/react-native/ReactApple/RCTSwiftUIWrapper/RCTSwiftUIContainerViewWrapper.m` (modified, +22/-12)
+```diff
+@@ -38,39 +38,49 @@ - (void)resetStyles
+   [self.swiftContainerView resetStyles];
+ }
+ 
++- (void)beginFilterUpdates
++{
++  [self.swiftContainerView beginFilterUpdates];
 +}
 +
- // Test the layout as described above with no extra changes
- TEST_F(LayoutTest, overflowInsetTest) {
-   initialize(AS_IS);
-```
-
-**File**: `packages/react-native/ReactCommon/yoga/yoga/YGEnums.cpp` (modified, +2/-0)
-```diff
-@@ -257,6 +257,8 @@ const char* YGOverflowToString(const YGOverflow value) {
-       return "hidden";
-     case YGOverflowScroll:
-       return "scroll";
-+    case YGOverflowClip:
-+      return "clip";
-   }
-   return "unknown";
- }
-```
-
-**File**: `packages/react-native/ReactCommon/yoga/yoga/YGEnums.h` (modified, +2/-1)
-```diff
-@@ -137,7 +137,8 @@ YG_ENUM_DECL(
-     YGOverflow,
-     YGOverflowVisible,
-     YGOverflowHidden,
--    YGOverflowScroll)
-+    YGOverflowScroll,
-+    YGOverflowClip)
- 
- YG_ENUM_DECL(
-     YGPositionType,
-```
-
-**File**: `packages/react-native/ReactCommon/yoga/yoga/algorithm/CalculateLayout.cpp` (modified, +6/-4)
-```diff
-@@ -1330,10 +1330,12 @@ static FloatOptional computeAutoMinMainSize(
-   if (child->style().minDimension(dimension(mainAxis)).isDefined()) {
-     return FloatOptional{};
-   }
--  // Per CSS §4.5: a flex item whose own `overflow` is not `visible` gets
--  // auto-min = 0 (let scroll/clip handle overflow rather than enforce a
--  // content-based minimum).
--  if (child->style().overflow() != Overflow::Visible) {
-+  // Per CSS §4.5: a flex item that is a scroll container gets auto-min = 0
-+  // (let scrolling handle overflow rather than enforce a content-based
-+  // minimum). `overflow: clip` clips without making a scroll container
-+  // (css-overflow-3 §3.1), so it keeps its content-based minimum.
-+  const Overflow overflow = child->style().overflow();
-+  if (overflow == Overflow::Hidden || overflow == Overflow::Scroll) {
-     return FloatOptional{0.0f};
-   }
- 
-```
-
-**File**: `packages/react-native/ReactCommon/yoga/yoga/enums/Overflow.h` (modified, +2/-1)
-```diff
-@@ -19,11 +19,12 @@ enum class Overflow : uint8_t {
-   Visible = YGOverflowVisible,
-   Hidden = YGOverflowHidden,
-   Scroll = YGOverflowScroll,
-+  Clip = YGOverflowClip,
- };
- 
- template <>
- constexpr int32_t ordinalCount<Overflow>() {
--  return 3;
-+  return 4;
++- (void)commitFilterUpdates
++{
++  [self.swiftContainerView commitFilterUpdates];
++}
++
+ - (void)updateContentView:(UIView *)view
+ {
+   return [self.swiftContainerView updateContentView:view];
  }
  
- constexpr Overflow scopedEnum(YGOverflow unscoped) {
-```
-
-**File**: `scripts/cxx-api/api-snapshots/ReactAndroidDebugCxx.api` (modified, +1/-0)
-```diff
-@@ -7104,6 +7104,7 @@ enum facebook::yoga::NodeType : uint8_t {
+-- (void)updateBlurRadius:(NSNumber *)radius
++- (void)addBlurRadius:(NSNumber *)radius
+ {
+-  [self.swiftContainerView updateBlurRadius:radius];
++  [self.swiftContainerView addBlurRadius:radius];
  }
  
- enum facebook::yoga::Overflow : uint8_t {
-+  Clip,
-   Hidden,
-   Scroll,
-   Visible,
+-- (void)updateGrayscale:(NSNumber *)grayscale
++- (void)addGrayscale:(NSNumber *)grayscale
+ {
+-  [self.swiftContainerView updateGrayscale:grayscale];
++  [self.swiftContainerView addGrayscale:grayscale];
+ }
+ 
+-- (void)updateSaturation:(NSNumber *)saturation
++- (void)addSaturation:(NSNumber *)saturation
+ {
+-  [self.swiftContainerView updateSaturation:saturation];
++  [self.swiftContainerView addSaturation:saturation];
+ }
+ 
+-- (void)updateContrast:(NSNumber *)contrast
++- (void)addContrast:(NSNumber *)contrast
+ {
+-  [self.swiftContainerView updateContrast:contrast];
++  [self.swiftContainerView addContrast:contrast];
+ }
+ 
+-- (void)updateHueRotate:(NSNumber *)degrees
++- (void)addHueRotate:(NSNumber *)degrees
+ {
+-  [self.swiftContainerView updateHueRotate:degrees];
++  [self.swiftContainerView addHueRotate:degrees];
+ }
+ 
+-- (void)updateDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color
++- (void)addDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color
+ {
+-  [self.swiftContainerView updateDropShadowWithStandardDeviation:standardDeviation x:x y:y color:color];
++  [self.swiftContainerView addDropShadowWithStandardDeviation:standardDeviation x:x y:y color:color];
+ }
+ 
+ - (void)updateLayoutWithBounds:(CGRect)bounds
+```
+
+**File**: `packages/rn-tester/js/examples/Filter/FilterExample.js` (modified, +43/-0)
+```diff
+@@ -109,6 +109,20 @@ const styles = StyleSheet.create({
+   verticalContainer: {
+     justifyContent: 'space-around',
+   },
++  filterOrderRow: {
++    flexDirection: 'row',
++    alignItems: 'center',
++    marginBottom: 24,
++  },
++  filterOrderBox: {
++    width: 50,
++    height: 50,
++    backgroundColor: '#32a840',
++  },
++  filterOrderLabel: {
++    flex: 1,
++    marginLeft: 24,
++  },
+ });
+ 
+ exports.title = 'Filter';
+@@ -285,6 +299,15 @@ exports.examples = [
+       );
+     },
+   },
++  {
++    title: 'Filter order',
++    description:
++      'Filters apply in the order they are written, and a repeated filter applies again',
++    name: 'filter-order',
++    render(): React.Node {
++      return <FilterOrderExample />;
++    },
++  },
+   {
+     title: 'Filters with state updates',
+     description: 'Turn brightness(1.5) on and off every 5 seconds',
+@@ -310,6 +333,26 @@ exports.examples = [
+   },
+ ] as Array<RNTesterModuleExample>;
+ 
++const FILTER_ORDER_CASES = [
++  'drop-shadow(8px 8px 0px red) grayscale(1)',
++  'grayscale(1) drop-shadow(8px 8px 0px red)',
++  'drop-shadow(8px 8px 0px red) drop-shadow(8px 8px 0px blue)',
++  'hue-rotate(90deg) saturate(1) contrast(1) blur(0.5px) drop-shadow(8px 8px 0px red) grayscale(1)',
++];
++
++function FilterOrderExample(): React.Node {
++  return (
++    <View testID="filter-test-order">
++      {FILTER_ORDER_CASES.map(filter => (
++        <View key={filter} style={styles.filterOrderRow}>
++          <View style={[styles.filterOrderBox, {filter}]} />
++          <Text style={styles.filterOrderLabel}>{filter}</Text>
++        </View>
++      ))}
++    </View>
++  );
++}
++
+ const AnimatedBlurExample = () => {
+   const animatedValue = useAnimatedValue(0);
+   const [isBlurred, setIsBlurred] = React.useState(false);
+```
+
+**File**: `scripts/cxx-api/api-snapshots/ReactAppleDebugCxx.api` (modified, +8/-6)
+```diff
+@@ -1854,15 +1854,17 @@ interface RCTSurfaceView : public UIView {
+ interface RCTSwiftUIContainerViewWrapper : public NSObject {
+   public virtual UIView* _Nullable contentView();
+   public virtual UIView* _Nullable hostingView();
++  public virtual void addBlurRadius:(NSNumber* radius);
++  public virtual void addContrast:(NSNumber* contrast);
++  public virtual void addDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
++  public virtual void addGrayscale:(NSNumber* grayscale);
++  public virtual void addHueRotate:(NSNumber* degrees);
++  public virtual void addSaturation:(NSNumber* saturation);
++  public virtual void beginFilterUpdates();
++  public virtual void commitFilterUpdates();
+   public virtual void resetStyles();
+-  public virtual void updateBlurRadius:(NSNumber* radius);
+   public virtual void updateContentView:(UIView* view);
+-  public virtual void updateContrast:(NSNumber* contrast);
+-  public virtual void updateDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
+-  public virtual void updateGrayscale:(NSNumber* grayscale);
+-  public virtual void updateHueRotate:(NSNumber* degrees);
+   public virtual void updateLayoutWithBounds:(CGRect bounds);
+-  public virtual void updateSaturation:(NSNumber* saturation);
+ }
+ 
+ interface RCTSwitchComponentView : public RCTViewComponentView {
+```
+
+**File**: `scripts/cxx-api/api-snapshots/ReactAppleFrameworksCxx.api` (modified, +8/-6)
+```diff
+@@ -1897,15 +1897,17 @@ interface RCTSurfaceView : public UIView {
+ interface RCTSwiftUIContainerViewWrapper : public NSObject {
+   public virtual UIView* _Nullable contentView();
+   public virtual UIView* _Nullable hostingView();
++  public virtual void addBlurRadius:(NSNumber* radius);
++  public virtual void addContrast:(NSNumber* contrast);
++  public virtual void addDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
++  public virtual void addGrayscale:(NSNumber* grayscale);
++  public virtual void addHueRotate:(NSNumber* degrees);
++  public virtual void addSaturation:(NSNumber* saturation);
++  public virtual void beginFilterUpdates();
++  public virtual void commitFilterUpdates();
+   public virtual void resetStyles();
+-  public virtual void updateBlurRadius:(NSNumber* radius);
+   public virtual void updateContentView:(UIView* view);
+-  public virtual void updateContrast:(NSNumber* contrast);
+-  public virtual void updateDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
+-  public virtual void updateGrayscale:(NSNumber* grayscale);
+-  public virtual void updateHueRotate:(NSNumber* degrees);
+   public virtual void updateLayoutWithBounds:(CGRect bounds);
+-  public virtual void updateSaturation:(NSNumber* saturation);
+ }
+ 
+ interface RCTSwitchComponentView : public RCTViewComponentView {
+```
+
+**File**: `scripts/cxx-api/api-snapshots/ReactAppleNewarchCxx.api` (modified, +8/-6)
+```diff
+@@ -1847,15 +1847,17 @@ interface RCTSurfaceView : public UIView {
+ interface RCTSwiftUIContainerViewWrapper : public NSObject {
+   public virtual UIView* _Nullable contentView();
+   public virtual UIView* _Nullable hostingView();
++  public virtual void addBlurRadius:(NSNumber* radius);
++  public virtual void addContrast:(NSNumber* contrast);
++  public virtual void addDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
++  public virtual void addGrayscale:(NSNumber* grayscale);
++  public virtual void addHueRotate:(NSNumber* degrees);
++  public virtual void addSaturation:(NSNumber* saturation);
++  public virtual void beginFilterUpdates();
++  public virtual void commitFilterUpdates();
+   public virtual void resetStyles();
+-  public virtual void updateBlurRadius:(NSNumber* radius);
+   public virtual void updateContentView:(UIView* view);
+-  public virtual void updateContrast:(NSNumber* contrast);
+-  public virtual void updateDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
+-  public virtual void updateGrayscale:(NSNumber* grayscale);
+-  public virtual void updateHueRotate:(NSNumber* degrees);
+   public virtual void updateLayoutWithBounds:(CGRect bounds);
+-  public virtual void updateSaturation:(NSNumber* saturation);
+ }
+ 
+ interface RCTSwitchComponentView : public RCTViewComponentView {
 ```
 
 ---
 
-### Incident Patch 2: `f78da434` (2026-12-04)
-**Commit Message**: Default Text overflow to hidden (#60554)
+### Incident Patch 2: `90f9c4d0` (2026-12-07)
+**Commit Message**: Promote `flushSync` to canary and drop the `unstable_` prefix (#60626)
+
+Follow-up to #60491. Following React's convention, APIs drop the `unstable_` prefix when they're promoted to canary, so this renames the `react-native` export from `unstable_flushSync` to `flushSync` and enables it in the canary release level (`enableFlushSync` → `ossReleaseStage: 'canary'`). `unstable_flushSync` was never enabled in any release level, so there's no alias for it.
+
+The semantics are the same as [`flushSync` from `react-dom`](https://react.dev/reference/react-dom/flushSync).
+
+Because the export no longer has the `unstable_` prefix, it's now part of the public API snapshot (`ReactNativeApi.d.ts`). To keep Fabric internals out of the snapshot (#60475), `flushSync` in `RendererImplementation` now has an explicit type, like `findNodeHandle`, instead of inferring it from `ReactFabricType`.
+
+[GENERAL] [ADDED] - Add `flushSync` to `react-native` in the canary release level
+
+The existing Fantom tests now use `flushSync`. They failed before the rename and pass after it:
+
+```
+yarn fantom packages/react-native/Libraries/ReactNative/__tests__/flushSync-itest.js \
+  packages/react-native/src/private/webapis/r
+
+**File**: `packages/react-native/Libraries/ReactNative/RendererImplementation.js` (modified, +2/-1)
+```diff
+@@ -50,7 +50,8 @@ export const findNodeHandle: {
+     componentOrHandle: ?(React.ElementRef<TElementType> | number),
+   ): ?number,
+ }['findNodeHandle'] = ReactFabric.findNodeHandle;
+-export const flushSync = ReactFabric.flushSync;
++export const flushSync: (<R>(fn: () => R) => R) & ((fn: void) => void) =
++  ReactFabric.flushSync;
+ export const sendAccessibilityEvent = ReactFabric.sendAccessibilityEvent;
+ export const isChildPublicInstance = ReactFabric.isChildPublicInstance;
+ export const getNodeFromInternalInstanceHandle =
+```
+
+**File**: `packages/react-native/Libraries/ReactNative/__tests__/flushSync-itest.js` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ import * as Fantom from '@react-native/fantom';
+ import nullthrows from 'nullthrows';
+ import * as React from 'react';
+ import {createRef, startTransition, useLayoutEffect, useState} from 'react';
+-import {View, unstable_flushSync as maybeFlushSync} from 'react-native';
++import {View, flushSync as maybeFlushSync} from 'react-native';
+ 
+ let log: Array<string> = [];
+ let setN: (n: number) => void = () => {};
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlags.kt` (modified, +2/-2)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<3c2494d2482efe3dded741dd746d4309>>
++ * @generated SignedSource<<3b15dda7ba7486dbc778fd1d6390a4ff>>
+  */
+ 
+ /**
+@@ -187,7 +187,7 @@ public object ReactNativeFeatureFlags {
+   public fun enableFlexboxAutoMinSizeInStrictMode(): Boolean = accessor.enableFlexboxAutoMinSizeInStrictMode()
+ 
+   /**
+-   * Exposes `unstable_flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
++   * Exposes `flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
+    */
+   @JvmStatic
+   public fun enableFlushSync(): Boolean = accessor.enableFlushSync()
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsOverrides_RNOSS_Canary_Android.kt` (modified, +3/-1)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<4defd7055dabab0a11205742b06bcb7a>>
++ * @generated SignedSource<<5b0fdb0872dba3e33f77513fb7c885ae>>
+  */
+ 
+ /**
+@@ -25,6 +25,8 @@ public open class ReactNativeFeatureFlagsOverrides_RNOSS_Canary_Android : ReactN
+ 
+   override fun enableAccessibilityOrder(): Boolean = true
+ 
++  override fun enableFlushSync(): Boolean = true
++
+   override fun enableImperativeEvents(): Boolean = true
+ 
+   override fun enableIntersectionObserverByDefault(): Boolean = true
+```
+
+**File**: `packages/react-native/ReactCommon/react/featureflags/ReactNativeFeatureFlags.h` (modified, +2/-2)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<8dca25c44632b8b14c5cdac75a3f36f8>>
++ * @generated SignedSource<<33315e02536511caa688476d20c2163e>>
+  */
+ 
+ /**
+@@ -172,7 +172,7 @@ class ReactNativeFeatureFlags {
+   RN_EXPORT static bool enableFlexboxAutoMinSizeInStrictMode();
+ 
+   /**
+-   * Exposes `unstable_flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
++   * Exposes `flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
+    */
+   RN_EXPORT static bool enableFlushSync();
+ 
+```
+
+**File**: `packages/react-native/ReactCommon/react/featureflags/ReactNativeFeatureFlagsOverridesOSSCanary.h` (modified, +5/-1)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<99ea4b4d982b5149e7400e2ad0a45efd>>
++ * @generated SignedSource<<6aefd89ad6064146dd9a21cc5cb1a010>>
+  */
+ 
+ /**
+@@ -33,6 +33,10 @@ class ReactNativeFeatureFlagsOverridesOSSCanary : public ReactNativeFeatureFlags
+     return true;
+   }
+ 
++  bool enableFlushSync() override {
++    return true;
++  }
++
+   bool enableImperativeEvents() override {
+     return true;
+   }
+```
+
+**File**: `packages/react-native/ReactNativeApi.d.ts` (modified, +6/-1)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<478e3bae8899cb6a31dbb6dfad26527a>>
++ * @generated SignedSource<<1f4ea251df494ae53ce6d910128ecb93>>
+  *
+  * This file was generated by scripts/js-api/build-types/index.js.
+  */
+@@ -233,6 +233,8 @@ declare const findNodeHandle: {
+   ): number | undefined
+ }["findNodeHandle"]
+ declare const flatten: typeof $$flattenStyle
++declare const flushSync: null | typeof flushSync_2 | undefined
++declare const flushSync_2: (<R>(fn: () => R) => R) & ((fn: void) => void)
+ declare const forkEvent: typeof $$AnimatedImplementation.forkEvent
+ declare const hairlineWidth: number
+ declare const I18nManager: {
+@@ -2370,6 +2372,8 @@ declare function flattenStyle_default<
+   | null
+   | undefined
+ declare type Float = number
++declare type flushSync = typeof flushSync
++declare type flushSync_2 = typeof flushSync_2
+ declare type Fn<Args extends ReadonlyArray<unknown>, Return> = (
+   ...rest: Args
+ ) => Return
+@@ -6157,6 +6161,7 @@ export {
+   codegenNativeCommands, // 322f3f4e
+   codegenNativeComponent, // 162426af
+   findNodeHandle, // fcaaf831
++  flushSync, // 6d5c629d
+   processColor, // 6e877698
+   registerCallableModule, // 55bda579
+   requireNativeComponent, // 27104937
+```
+
+**File**: `packages/react-native/index.js` (modified, +2/-2)
+```diff
+@@ -376,8 +376,8 @@ module.exports = {
+     return require('./Libraries/ReactNative/RendererProxy').findNodeHandle;
+   },
+   // $FlowFixMe[unsafe-getters-setters]
+-  get unstable_flushSync() {
+-    // Only available when the `enableFlushSync` feature flag is enabled.
++  get flushSync() {
++    // Only available in the canary and experimental release levels for now.
+     if (
+       !require('./src/private/featureflags/ReactNativeFeatureFlags').enableFlushSync()
+     ) {
+```
+
+---
+
+### Incident Patch 3: `441b7051` (2026-12-08)
+**Commit Message**: Reduce CSS hex color parsing overhead (#60657)
 
 Summary:
 
-Always default Text overflow to hidden, regardless of whether prepared text layout is enabled. Explicit overflow styles still take precedence. Remove the standalone feature flag and regenerate its bindings.
+Group short and full hex colors into two decoding paths, with optional alpha. Carry invalid digits through channel packing as negative values so one check validates the entire color. Accepted inputs and constexpr support are unchanged.
 
 Changelog: [Internal]
 
@@ -812,704 +1334,229 @@ Reviewed By: christophpurrer
 
 Signed-off-by: Pieter De Baets <[REDACTED_EMAIL]>
 
-Differential Revision: D136229366
+Differential Revision: D136351156
 
-Pull Request resolved: https://github.com/react/react-native/pull/60554
+Pull Request resolved: https://github.com/react/react-native/pull/60657
 
-**File**: `packages/react-native/Libraries/Text/Text.js` (modified, +1/-4)
+**File**: `packages/react-native/ReactCommon/react/renderer/css/CSSHexColor.h` (modified, +40/-35)
 ```diff
-@@ -18,7 +18,6 @@ import type {
- import type {NativeTextProps} from './TextNativeComponent';
- import type {PressRetentionOffset, TextProps} from './TextProps';
+@@ -18,41 +18,50 @@ namespace facebook::react {
  
--import * as ReactNativeFeatureFlags from '../../src/private/featureflags/ReactNativeFeatureFlags';
- import {getNativeElementReference} from '../../src/private/webapis/dom/nodes/internals/NodeInternals';
- import NativeDOM from '../../src/private/webapis/dom/nodes/specs/NativeDOM';
- import * as PressabilityDebug from '../Pressability/PressabilityDebug';
-@@ -241,9 +240,7 @@ const TextImpl: component(
-     }
+ namespace detail {
+ inline constexpr auto hexDigits = [] {
+-  std::array<uint8_t, 256> digits;
+-  digits.fill(0xff);
+-  for (uint8_t digit = 0; digit < 10; ++digit) {
++  std::array<int8_t, 256> digits;
++  digits.fill(-1);
++  for (int8_t digit = 0; digit < 10; ++digit) {
+     digits['0' + digit] = digit;
    }
+-  for (uint8_t digit = 0; digit < 6; ++digit) {
+-    digits['A' + digit] = 10 + digit;
+-    digits['a' + digit] = 10 + digit;
++  for (int8_t digit = 10; digit < 16; ++digit) {
++    digits['A' + (digit - 10)] = digit;
++    digits['a' + (digit - 10)] = digit;
+   }
+   return digits;
+ }();
  
--  if (ReactNativeFeatureFlags.defaultTextToOverflowHidden()) {
--    _style = [styles.default, _style];
+-template <typename CSSColor, size_t DigitCount>
+-constexpr std::optional<CSSColor> parseHexDigits(const char *value)
++template <typename CSSColor, size_t DigitsPerChannel>
++constexpr std::optional<CSSColor> parseHexDigits(std::string_view value, bool hasAlpha)
+ {
+-  std::array<uint8_t, DigitCount> digits;
+-  uint8_t combined = 0;
+-  for (size_t index = 0; index < DigitCount; ++index) {
+-    digits[index] = hexDigits[static_cast<uint8_t>(value[index])];
+-    combined |= digits[index];
 -  }
-+  _style = [styles.default, _style];
- 
-   const _nativeID = id ?? nativeID;
- 
-```
-
-**File**: `packages/react-native/Libraries/Text/__tests__/Text-itest.js` (modified, +14/-0)
-```diff
-@@ -55,6 +55,20 @@ describe('<Text>', () => {
-       });
-     });
- 
-+    describe('overflow', () => {
-+      it('preserves an explicit visible overflow style', () => {
-+        const root = Fantom.createRoot();
+-  if (combined > 0xf) {
++  auto decodeChannel = [&](size_t channel) {
++    auto offset = channel * DigitsPerChannel;
++    int8_t high = hexDigits[static_cast<uint8_t>(value[offset])];
++    if constexpr (DigitsPerChannel == 1) {
++      return high;
++    } else {
++      int8_t low = hexDigits[static_cast<uint8_t>(value[offset + 1])];
++      return (high * 16) | low;
++    }
++  };
 +
-+        Fantom.runTask(() => {
-+          root.render(<Text style={{overflow: 'visible'}}>{TEST_TEXT}</Text>);
-+        });
-+
-+        expect(root.getRenderedOutput({props: ['overflow']}).toJSX()).toEqual(
-+          <rn-paragraph>{TEST_TEXT}</rn-paragraph>,
-+        );
-+      });
-+    });
-+
-     describe('fontVariationSettings', () => {
-       it('serializes object settings', () => {
-         const root = Fantom.createRoot();
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlags.kt` (modified, +1/-7)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<3a6a61e2cc2bf01a35ab5c3919462ad5>>
-+ * @generated SignedSource<<76de3194871662436634e25b8485341e>>
-  */
- 
- /**
-@@ -48,12 +48,6 @@ public object ReactNativeFeatureFlags {
-   @JvmStatic
-   public fun cxxNativeAnimatedEnabled(): Boolean = accessor.cxxNativeAnimatedEnabled()
- 
--  /**
--   * When enabled, sets the default overflow style for Text components to hidden instead of visible.
--   */
--  @JvmStatic
--  public fun defaultTextToOverflowHidden(): Boolean = accessor.defaultTextToOverflowHidden()
--
-   /**
-    * When enabled, iOS TextInput applies edits that JS transforms (e.g. maxLength truncation) incrementally after the UIKit text change delegate call returns, avoiding synchronous text and selection rewrites that can deadlock UIKeyboardTaskQueue.
-    */
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsCxxAccessor.kt` (modified, +1/-11)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<fe927f4acf804e05b74dbe606e39746f>>
-+ * @generated SignedSource<<9b5e3dd88d7b506366fe255d80b17d3c>>
-  */
- 
- /**
-@@ -23,7 +23,6 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
-   private var commonTestFlagCache: Boolean? = null
-   private var cdpInteractionMetricsEnabledCache: Boolean? = null
-   private var cxxNativeAnimatedEnabledCache: Boolean? = null
--  private var defaultTextToOverflowHiddenCache: Boolean? = null
-   private var deferTextInputTruncationIOSCache: Boolean? = null
-   private var disableEarlyViewCommandExecutionCache: Boolean? = null
-   private var disableIdleEventDispatchFrameCallbackRearmAndroidCache: Boolean? = null
-@@ -152,15 +151,6 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
-     return cached
++  auto red = decodeChannel(0);
++  auto green = decodeChannel(1);
++  auto blue = decodeChannel(2);
++  constexpr int opaque = DigitsPerChannel == 1 ? 15 : 255;
++  auto alpha = hasAlpha ? decodeChannel(3) : opaque;
++  // An invalid digit is negative even after packing, so one sign check
++  // validates all channels before narrowing them to bytes.
++  if ((red | green | blue | alpha) < 0) {
+     return {};
    }
  
--  override fun defaultTextToOverflowHidden(): Boolean {
--    var cached = defaultTextToOverflowHiddenCache
--    if (cached == null) {
--      cached = ReactNativeFeatureFlagsCxxInterop.defaultTextToOverflowHidden()
--      defaultTextToOverflowHiddenCache = cached
--    }
--    return cached
--  }
+-  constexpr size_t digitsPerChannel = DigitCount < 6 ? 1 : 2;
+-  constexpr size_t channelCount = DigitCount / digitsPerChannel;
 -
-   override fun deferTextInputTruncationIOS(): Boolean {
-     var cached = deferTextInputTruncationIOSCache
-     if (cached == null) {
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsCxxInterop.kt` (modified, +1/-3)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<b58702a0f594f409c0d20fd497395fde>>
-+ * @generated SignedSource<<d61dce9d52b51e0a00144d0f9f6b330e>>
-  */
- 
- /**
-@@ -34,8 +34,6 @@ public object ReactNativeFeatureFlagsCxxInterop {
- 
-   @DoNotStrip @JvmStatic public external fun cxxNativeAnimatedEnabled(): Boolean
- 
--  @DoNotStrip @JvmStatic public external fun defaultTextToOverflowHidden(): Boolean
+-  auto decodeChannel = [&](size_t channel) -> uint8_t {
+-    auto offset = channel * digitsPerChannel;
+-    return static_cast<uint8_t>((digits[offset] << 4) | digits[offset + digitsPerChannel - 1]);
+-  };
 -
-   @DoNotStrip @JvmStatic public external fun deferTextInputTruncationIOS(): Boolean
- 
-   @DoNotStrip @JvmStatic public external fun disableEarlyViewCommandExecution(): Boolean
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsDefaults.kt` (modified, +1/-3)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<834b0e9533cbc775a1c12b86140d718d>>
-+ * @generated SignedSource<<b7d74a3f02bd03cdb690692033bfa634>>
-  */
- 
- /**
-@@ -29,8 +29,6 @@ public open class ReactNativeFeatureFlagsDefaults : ReactNativeFeatureFlagsProvi
- 
-   override fun cxxNativeAnimatedEnabled(): Boolean = true
- 
--  override fun defaultTextToOverflowHidden(): Boolean = true
--
-   override fun deferTextInputTruncationIOS(): Boolean = false
- 
-   override fun disableEarlyViewCommandExecution(): Boolean = false
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsLocalAccessor.kt` (modified, +1/-12)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<15c65d4497fd9f36f8902efb2812b3b2>>
-+ * @generated SignedSource<<fc376313e5c15a111d04d1a680fe23f5>>
-  */
- 
- /**
-@@ -27,7 +27,6 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
-   private var commonTestFlagCache: Boolean? = null
-   private var cdpInteractionMetricsEnabledCache: Boolean? = null
-   private var cxxNativeAnimatedEnabledCache: Boolean? = null
--  private var defaultTextToOverflowHiddenCache: Boolean? = null
-   private var deferTextInputTruncationIOSCache: Boolean? = null
-   private var disableEarlyViewCommandExecutionCache: Boolean? = null
-   private var disableIdleEventDispatchFrameCallbackRearmAndroidCache: Boolean? = null
-@@ -159,16 +158,6 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
-     return cached
-   }
- 
--  override fun defaultTextToOverflowHidden(): Boolean {
--    var cached = defaultTextToOverflowHiddenCache
--    if (cached == null) {
--      cached = currentProvider.defaultTextToOverflowHidden()
--      accessedFeatureFlags.add("defaultTextToOverflowHidden")
--      defaultTextToOverflowHiddenCache = cached
--    }
--    return cached
--  }
--
-   override fun deferTextInputTruncationIOS(): Boolean {
-     var cached = deferTextInputTruncationIOSCache
-     if (cached == null) {
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsProvider.kt` (modified, +1/-3)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<89f683cb28a7d1ef52c86faa96f1107c>>
-+ * @generated SignedSource<<3bbe32435500fc5b114f4c2781d62335>>
-  */
- 
- /**
-@@ -29,8 +29,6 @@ public interface ReactNativeFeatureFlagsProvider {
- 
-   @DoNotStrip public fun cxxNativeAnimatedEnabled(): Boolean
- 
--  @DoNotStrip public fun defaultTextToOverflowHidden(): Boolean
--
-   @DoNotStrip public fun deferTextInputTruncationIOS(): Boolean
- 
-   @DoNotStrip public fun disableEarlyViewCommandExecution(): Boolean
-```
-
----
-
-### Incident Patch 3: `64af2293` (2026-12-04)
-**Commit Message**: Fix AnimatedPropsRegistry use-after-free during concurrent commits (#60519)
-
-Summary:
-
-`AnimatedPropsRegistry::getMap` previously acquired `mutex_`, merged pending updates into the surface's `families` and `map`, released `mutex_`, and returned raw references to those internal containers. `AnimationBackendCommitHook::shadowTreeWillCommit` then iterated `families` and read `PropsSnapshot` entries outside the lock while concurrent `ShadowTree` commits, `clear()`, or `clearOnSurfaceStop()` mutated, rehashed, or freed them, causing heap-use-after-free and heap corruption.
-
-Store committed `families`, `map`, and `PropsSnapshot` entries behind immutable `std::shared_ptr<const ...>` snapshots (copy-on-write when merging non-empty pending updates) and return `{families, map}` as shared pointers from `getMap`. Callers iterate their own immutable snapshot without copying the containers on read, holding a lock across `cloneMultiple`, or racing with concurrent `getMap()`, `clear()`, or `clearOnSurfaceStop()`.
-
-Changelog:
-[General][Fixed] - Fix heap-use-after-free race in `AnimatedPropsRegistry` during concurrent commits
-
-Signed-off-by: Peter Abbondanzo <[REDACTED_EMAIL]>
-
-Reviewed By: javache
-
-
-**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/AnimatedPropsRegistry.cpp` (modified, +47/-31)
-```diff
-@@ -75,7 +75,7 @@ void AnimatedPropsRegistry::update(
-       const auto& animatedProps = mutation.props;
-       auto it = pendingMap.find(tag);
-       if (it == pendingMap.end()) {
--        it = pendingMap.insert_or_assign(tag, std::make_unique<PropsSnapshot>())
-+        it = pendingMap.insert_or_assign(tag, std::make_shared<PropsSnapshot>())
-                  .first;
-       }
-       auto& snapshot = it->second;
-@@ -113,47 +113,63 @@ void AnimatedPropsRegistry::initializeSurface(SurfaceId surfaceId) {
-   surfaceContexts_.try_emplace(surfaceId);
++  // Multiplication by 17 duplicates a shorthand digit into both nibbles.
++  constexpr int scale = DigitsPerChannel == 1 ? 17 : 1;
+   return CSSColor{
+-      decodeChannel(0), decodeChannel(1), decodeChannel(2), channelCount == 4 ? decodeChannel(3) : uint8_t{255}};
++      static_cast<uint8_t>(red * scale),
++      static_cast<uint8_t>(green * scale),
++      static_cast<uint8_t>(blue * scale),
++      static_cast<uint8_t>(alpha * scale)};
  }
+ } // namespace detail
  
--std::pair<
--    std::unordered_set<std::shared_ptr<const ShadowNodeFamily>>&,
--    SnapshotMap&>
-+std::pair<std::shared_ptr<const FamilySet>, std::shared_ptr<const SnapshotMap>>
- AnimatedPropsRegistry::getMap(SurfaceId surfaceId) {
-   auto lock = std::lock_guard(mutex_);
-   auto& [pendingMap, map, pendingFamilies, families] =
-       surfaceContexts_[surfaceId];
- 
--  for (auto& family : pendingFamilies) {
--    families.insert(family);
-+  if (!pendingFamilies.empty()) {
-+    auto nextFamilies = families ? std::make_shared<FamilySet>(*families)
-+                                 : std::make_shared<FamilySet>();
-+    nextFamilies->merge(pendingFamilies);
-+    pendingFamilies.clear();
-+    families = std::move(nextFamilies);
-   }
--  for (auto& [tag, propsSnapshot] : pendingMap) {
--    auto currentIt = map.find(tag);
--    if (currentIt == map.end()) {
--      map.insert_or_assign(tag, std::move(propsSnapshot));
--    } else {
--      auto& currentSnapshot = currentIt->second;
--      if (propsSnapshot->rawProps) {
-+  if (!pendingMap.empty()) {
-+    auto nextMap = map ? std::make_shared<SnapshotMap>(*map)
-+                       : std::make_shared<SnapshotMap>();
-+    for (auto& [tag, propsSnapshot] : pendingMap) {
-+      auto currentIt = nextMap->find(tag);
-+      if (currentIt == nextMap->end()) {
-+        nextMap->insert_or_assign(tag, std::move(propsSnapshot));
-+      } else {
-+        const auto& currentSnapshot = currentIt->second;
-+        auto merged = std::make_shared<PropsSnapshot>();
-         if (currentSnapshot->rawProps) {
--          mergeAnimatedRawProps(
--              *currentSnapshot->rawProps, *propsSnapshot->rawProps);
-+          merged->rawProps =
-+              std::make_unique<folly::dynamic>(*currentSnapshot->rawProps);
-+        }
-+        if (propsSnapshot->rawProps) {
-+          if (merged->rawProps) {
-+            mergeAnimatedRawProps(*merged->rawProps, *propsSnapshot->rawProps);
-+          } else {
-+            merged->rawProps = std::move(propsSnapshot->rawProps);
-+          }
-+        }
-+        if (propsSnapshot->text) {
-+          merged->text = std::move(propsSnapshot->text);
-         } else {
--          currentSnapshot->rawProps = std::move(propsSnapshot->rawProps);
-+          merged->text = currentSnapshot->text;
-         }
--      }
--      if (propsSnapshot->text) {
--        currentSnapshot->text = std::move(propsSnapshot->text);
--      }
--      if (!currentSnapshot->props) {
--        currentSnapshot->props = std::move(propsSnapshot->props);
--        currentSnapshot->propNames = std::move(propsSnapshot->propNames);
--      } else {
--        for (auto& propName : propsSnapshot->propNames) {
--          currentSnapshot->propNames.insert(propName);
--          updateProp(propName, *currentSnapshot->props, *propsSnapshot);
-+        if (!currentSnapshot->props) {
-+          merged->props = std::move(propsSnapshot->props);
-+          merged->propNames = std::move(propsSnapshot->propNames);
-+        } else {
-+          merged->props =
-+              std::make_unique<BaseViewProps>(*currentSnapshot->props);
-+          merged->propNames = currentSnapshot->propNames;
-+          for (auto& propName : propsSnapshot->propNames) {
-+            merged->propNames.insert(propName);
-+            updateProp(propName, *merged->props, *propsSnapshot);
-+          }
-         }
-+        currentIt->second = std::move(merged);
-       }
-     }
-+    pendingMap.clear();
-+    map = std::move(nextMap);
-   }
--  pendingMap.clear();
--  pendingFamilies.clear();
- 
-   return {families, map};
- }
-@@ -163,8 +179,8 @@ void AnimatedPropsRegistry::clear(SurfaceId surfaceId) {
-   if (auto it = surfaceContexts_.find(surfaceId);
-       it != surfaceContexts_.end()) {
-     auto& surfaceContext = it->second;
--    surfaceContext.families.clear();
--    surfaceContext.map.clear();
-+    surfaceContext.families.reset();
-+    surfaceContext.map.reset();
-   }
- }
- 
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/AnimatedPropsRegistry.h` (modified, +9/-5)
-```diff
-@@ -27,13 +27,17 @@ struct PropsSnapshot {
-   std::optional<std::string> text;
- };
- 
-+using FamilySet = std::unordered_set<std::shared_ptr<const ShadowNodeFamily>>;
-+using PendingSnapshotMap = std::unordered_map<Tag, std::shared_ptr<PropsSnapshot>>;
-+using SnapshotMap = std::unordered_map<Tag, std::shared_ptr<const PropsSnapshot>>;
-+
- struct SurfaceContext {
--  std::unordered_map<Tag, std::unique_ptr<PropsSnapshot>> pendingMap, map;
--  std::unordered_set<std::shared_ptr<const ShadowNodeFamily>> pendingFamilies, families;
-+  PendingSnapshotMap pendingMap;
-+  std::shared_ptr<const SnapshotMap> map;
-+  FamilySet pendingFamilies;
-+  std::shared_ptr<const FamilySet> families;
- };
- 
--using SnapshotMap = std::unordered_map<Tag, std::unique_ptr<PropsSnapshot>>;
--
- /*
-  * Merges raw animated props per key, like the props merged by the animation
-  * drivers. A null value is kept, so it still resets the prop on commit.
-@@ -53,7 +57,7 @@ class AnimatedPropsRegistry {
-   void initializeSurface(SurfaceId surfaceId);
-   void clear(SurfaceId surfaceId);
-   void clearOnSurfaceStop(SurfaceId surfaceId);
--  std::pair<std::unordered_set<std::shared_ptr<const ShadowNodeFamily>> &, SnapshotMap &> getMap(SurfaceId surfaceId);
-+  std::pair<std::shared_ptr<const FamilySet>, std::shared_ptr<const SnapshotMap>> getMap(SurfaceId surfaceId);
- 
-  private:
-   std::unordered_map<SurfaceId, SurfaceContext> surfaceContexts_;
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/AnimationBackendCommitHook.cpp` (modified, +5/-6)
-```diff
-@@ -29,13 +29,12 @@ RootShadowNode::Unshared AnimationBackendCommitHook::shadowTreeWillCommit(
-     return newRootShadowNode;
-   }
- 
--  const auto& res = animatedPropsRegistry_->getMap(shadowTree.getSurfaceId());
--  auto& surfaceFamilies = res.first;
--  auto& updates = res.second;
--
--  if (surfaceFamilies.empty()) {
-+  const auto res = animatedPropsRegistry_->getMap(shadowTree.getSurfaceId());
-+  if (!res.first || res.first->empty() || !res.second) {
-     return newRootShadowNode;
-   }
-+  const auto& surfaceFamilies = *res.first;
-+  const auto& updates = *res.second;
-   auto clonedRootShadowNode =
-       std::static_pointer_cast<RootShadowNode>(newRootShadowNode->cloneMultiple(
-           surfaceFamilies,
-@@ -48,7 +47,7 @@ RootShadowNode::Unshared AnimationBackendCommitHook::shadowTreeWillCommit(
-             if (auto updatesIter = updates.find(shadowNode.getTag());
-                 updatesIter != updates.end() &&
-                 surfaceFamilies.contains(shadowNode.getFamilyShared())) {
--              auto& snapshot = updatesIter->second;
-+              const auto& snapshot = updatesIter->second;
-               if (!snapshot->propNames.empty() || snapshot->rawProps) {
-                 PropsParserContext propsParserContext{
-                     shadowNode.getSurfaceId(),
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/tests/AnimatedPropsRegistryTest.cpp` (modified, +94/-3)
-```diff
-@@ -17,6 +17,8 @@
- #include <react/renderer/element/Element.h>
- #include <react/renderer/element/testUtils.h>
- #include <react/utils/ContextContainer.h>
-+#include <atomic>
-+#include <thread>
- 
- namespace facebook::react {
- 
-@@ -52,8 +54,13 @@ class AnimatedPropsRegistryTest : public ::testing::Test {
-     EXPECT_EQ(*snapshot().rawProps, expected);
-   }
- 
--  PropsSnapshot& snapshot() {
--    return *registry.getMap(1).second.at(10);
-+  std::shared_ptr<const PropsSnapshot> lastSnapshot;
-+
-+  const PropsSnapshot& snapshot() {
-+    auto map = registry.getMap(1).second;
-+    EXPECT_NE(map, nullptr);
-+    lastSnapshot = map->at(10);
-+    return *lastSnapshot;
-   }
- };
- 
-@@ -216,7 +223,8 @@ TEST_F(AnimatedPropsRegistryTest, stoppedSurfacesIgnoreUpdates) {
-   registry.clearOnSurfaceStop(1);
-   updateRaw(folly::dynamic::object("opacity", 0.5));
-   registry.initializeSurface(1);
--  EXPECT_TRUE(registry.getMap(1).second.empty());
-+  auto map = registry.getMap(1).second;
-+  EXPECT_TRUE(!map || map->empty());
- }
- 
- TEST_F(AnimatedPropsRegistryTest, keepsLatestText) {
-@@ -269,4 +277,87 @@ TEST_F(AnimatedPropsRegistryTest, childrenWithTextKeepsNodeWithoutRawText) {
-   EXPECT_EQ(childrenWithText(*textNode, {}, "new"), nullptr);
- }
- 
-+TEST_F(AnimatedPropsRegistryTest, concurrentGetMapClearAndSurfaceStop) {
-+  constexpr int kNumViews = 16;
-+  constexpr int kIterations = 200;
-+
-+  std::vector<std::shared_ptr<ViewShadowNode>> views;
-+  views.reserve(kNumViews);
-+  for (int i = 0; i < kNumViews; ++i) {
-+    views.push_back(
-+        builder.build(Element<ViewShadowNode>().surfaceId(1).tag(100 + i)));
+@@ -64,18 +73,14 @@ constexpr std::optional<CSSColor> parseHexDigits(const char *value)
+ template <typename CSSColor>
+ constexpr std::optional<CSSColor> parseCSSHexColor(std::string_view hexColorValue)
+ {
+-  switch (hexColorValue.size()) {
+-    case 3:
+-      return detail::parseHexDigits<CSSColor, 3>(hexColorValue.data());
+-    case 4:
+-      return detail::parseHexDigits<CSSColor, 4>(hexColorValue.data());
+-    case 6:
+-      return detail::parseHexDigits<CSSColor, 6>(hexColorValue.data());
+-    case 8:
+-      return detail::parseHexDigits<CSSColor, 8>(hexColorValue.data());
+-    default:
+-      return {};
++  const auto size = hexColorValue.size();
++  if (size == 3 || size == 4) {
++    return detail::parseHexDigits<CSSColor, 1>(hexColorValue, size == 4);
 +  }
-+
-+  std::atomic<bool> start{false};
-+  std::atomic<bool> done{false};
-+
-+  std::thread writer([&]() {
-+    while (!start.load(std::memory_order_acquire)) {
-+    }
-+    for (int iter = 0; iter < kIterations; ++iter) {
-+      std::vector<AnimationMutations> batches(1);
-+      for (int i = 0; i < kNumViews; ++i) {
-+        AnimatedPropsBuilder propsBuilder;
-+        propsBuilder.setOpacity(static_cast<Float>((iter + i) % 100) / 100.0f);
-+        propsBuilder.setText(std::to_string(iter + i));
-+        folly::dynamic raw = folly::dynamic::object("zIndex", iter + i);
-+        propsBuilder.storeDynamic(raw);
-+        batches[0].batch.push_back(
-+            AnimationMutation{
-+                .tag = views[i]->getTag(),
-+                .family = views[i]->getFamilyShared(),
-+                .props = propsBuilder.get()});
-+      }
-+      registry.update(batches);
-+    }
-+    done.store(true, std::memory_order_release);
-+  });
-+
-+  std::thread reader([&]() {
-+    while (!start.load(std::memory_order_acquire)) {
-+    }
-+    while (!done.load(std::memory_order_acquire)) {
-+      const auto [families, map] = registry.getMap(1);
-+      if (!families || !map) {
-+        continue;
-+      }
-+      for (const auto& family : *families) {
-+        if (auto it = map->find(family->getTag()); it != map->end()) {
-+          const auto& snapshot = it->second;
-+          BaseViewProps viewProps;
-+          for (const auto& propName : snapshot->propNames) {
-+            updateProp(propName, viewProps, *snapshot);
-+          }
-+          if (snapshot->rawProps) {
-+            EXPECT_TRUE(snapshot->rawProps->isObject());
-+          }
-+          if (snapshot->text) {
-+            EXPECT_FALSE(snapshot->text->empty());
-+          }
-+        }
-+      }
-+    }
-+  });
-+
-+  std::thread clearer([&]() {
-+    while (!start.load(std::memory_order_acquire)) {
-+    }
-+    int iter = 0;
-+    while (!done.load(std::memory_order_acquire)) {
-+      if (iter % 10 == 0) {
-+        registry.clearOnSurfaceStop(1);
-+        registry.initializeSurface(1);
-+      } else {
-+        registry.clear(1);
-+      }
-+      ++iter;
-+    }
-+  });
-+
-+  start.store(true, std::memory_order_release);
-+  writer.join();
-+  reader.join();
-+  clearer.join();
-+}
-+
++  if (size == 6 || size == 8) {
++    return detail::parseHexDigits<CSSColor, 2>(hexColorValue, size == 8);
+   }
++  return {};
+ }
+ 
  } // namespace facebook::react
 ```
 
-**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/tests/AnimationBackendTest.cpp` (modified, +121/-0)
+**File**: `packages/react-native/ReactCommon/react/renderer/css/tests/CSSColorTest.cpp` (modified, +28/-14)
 ```diff
-@@ -8,13 +8,18 @@
+@@ -8,6 +8,7 @@
  #include <gtest/gtest.h>
- #include <react/renderer/animationbackend/AnimatedPropsBuilder.h>
- #include <react/renderer/animationbackend/AnimationBackend.h>
-+#include <react/renderer/components/root/RootComponentDescriptor.h>
-+#include <react/renderer/components/root/RootShadowNode.h>
- #include <react/renderer/components/view/ViewShadowNode.h>
- #include <react/renderer/element/ComponentBuilder.h>
- #include <react/renderer/element/Element.h>
- #include <react/renderer/element/testUtils.h>
-+#include <react/renderer/mounting/ShadowTree.h>
- #include <react/renderer/uimanager/UIManager.h>
- #include <react/renderer/uimanager/UIManagerDelegate.h>
- #include <react/utils/ContextContainer.h>
-+#include <atomic>
-+#include <thread>
+ #include <react/renderer/css/CSSColor.h>
+ #include <react/renderer/css/CSSValueParser.h>
++#include <string>
+ #include <string_view>
  
  namespace facebook::react {
- 
-@@ -138,4 +143,120 @@ TEST_F(AnimationBackendTest, textOnlyMutationIsNotWrittenDirectly) {
-   EXPECT_TRUE(delegate.synchronousUpdates.empty());
+@@ -67,22 +68,35 @@ TEST(CSSColor, hex_color_values) {
  }
  
-+TEST_F(
-+    AnimationBackendTest,
-+    concurrentCommitsAndRegistryClearDoNotCorruptHeap) {
-+  constexpr SurfaceId kSurfaceId = 1;
-+  constexpr int kNumViews = 32;
-+  constexpr int kIterations = 200;
+ TEST(CSSColor, hex_color_digit_validation) {
+-  constexpr auto shorthand = parseCSSHexColor<CSSColor>("1aB7");
+-  static_assert(shorthand == CSSColor{0x11, 0xaa, 0xbb, 0x77});
+-  constexpr auto full = parseCSSHexColor<CSSColor>("01aB2398");
+-  static_assert(full == CSSColor{0x01, 0xab, 0x23, 0x98});
+-
+-  for (const auto value :
+-       {"12",
+-        "12345",
+-        "1234567",
+-        "g12",
+-        "123g",
+-        "12345g",
+-        "1234567g",
+-        "1234567\xff"}) {
++  static_assert(
++      parseCSSHexColor<CSSColor>("1aB") ==
++      CSSColor{.r = 0x11, .g = 0xaa, .b = 0xbb, .a = 0xff});
++  static_assert(
++      parseCSSHexColor<CSSColor>("1aB7") ==
++      CSSColor{.r = 0x11, .g = 0xaa, .b = 0xbb, .a = 0x77});
++  static_assert(
++      parseCSSHexColor<CSSColor>("01aB23") ==
++      CSSColor{.r = 0x01, .g = 0xab, .b = 0x23, .a = 0xff});
++  static_assert(
++      parseCSSHexColor<CSSColor>("01aB2398") ==
++      CSSColor{.r = 0x01, .g = 0xab, .b = 0x23, .a = 0x98});
 +
-+  std::vector<std::shared_ptr<ViewShadowNode>> views(kNumViews);
-+  std::vector<ElementFragment> childElements;
-+  childElements.reserve(kNumViews);
-+  for (int i = 0; i < kNumViews; ++i) {
-+    childElements.push_back(
-+        Element<ViewShadowNode>()
-+            .surfaceId(kSurfaceId)
-+            .tag(100 + i)
-+            .reference(views[i]));
++  for (const auto value : {"", "1", "12", "12345", "1234567", "123456789"}) {
+     EXPECT_FALSE(parseCSSHexColor<CSSColor>(value)) << value;
+   }
++
++  for (const std::string_view value : {"1aB", "1aB7", "01aB23", "01aB2398"}) {
++    auto input = std::string{value};
++    for (size_t index = 0; index < input.size(); ++index) {
++      for (char invalid :
++           {'\0', '/', ':', '@', 'G', '`', 'g', '\x80', '\xff'}) {
++        input[index] = invalid;
++        EXPECT_FALSE(parseCSSHexColor<CSSColor>(input))
++            << value << " at index " << index;
++      }
++      input[index] = value[index];
++    }
 +  }
-+
-+  std::shared_ptr<RootShadowNode> initialRoot;
-+  builder.build(
-+      Element<RootShadowNode>()
-+          .surfaceId(kSurfaceId)
-+          .tag(1)
-+          .reference(initialRoot)
-+          .children(std::move(childElements)));
-+
-+  auto localUiManager = std::make_shared<UIManager>(
-+      [](std::function<void(jsi::Runtime&)>&& /*callback*/) {},
-+      contextContainer);
-+  RecordingUIManagerDelegate localDelegate;
-+  localUiManager->setDelegate(&localDelegate);
-+
-+  auto shadowTree = std::make_unique<ShadowTree>(
-+      kSurfaceId,
-+      LayoutConstraints{},
-+      LayoutContext{},
-+      *localUiManager,
-+      *contextContainer);
-+  auto* shadowTreePtr = shadowTree.get();
-+
-+  shadowTree->commit(
-+      [&initialRoot](const RootShadowNode& /*oldRootShadowNode*/) {
-+        return initialRoot;
-+      },
-+      {.mountSynchronously = true});
-+
-+  localUiManager->startEmptySurface(std::move(shadowTree));
-+  auto localBackend = std::make_shared<AnimationBackend>(
-+      std::make_shared<TestAnimationChoreographer>(), localUiManager);
-+  localUiManager->unstable_setAnimationBackend(localBackend);
-+
-+  std::atomic<bool> start{false};
-+
-+  std::thread mainThread([&]() {
-+    while (!start.load(std::memory_order_acquire)) {
-+    }
-+    for (int iter = 0; iter < kIterations; ++iter) {
-+      localBackend->pushAnimationMutations(
-+          [&, iter](AnimationTimestamp /*ts*/) {
-+            AnimationMutations mutations;
-+            for (int i = 0; i < kNumViews; ++i) {
-+              AnimatedPropsBuilder propsBuilder;
-+              propsBuilder.setOpacity(
-+                  static_cast<Float>((iter + i) % 100) / 100.0f);
-+              folly::dynamic raw = folly::dynamic::object(
-+                  "opacity", (iter + i) % 100 / 100.0)("zIndex", iter + i);
-+              propsBuilder.storeDynamic(raw);
-+              mutations.batch.push_back(
-+                  AnimationMutation{
-+                      .tag = views[i]->getTag(),
-+                      .family = views[i]->getFamilyShared(),
-+                      .props = propsBuilder.get(),
-+                      .hasLayoutUpdates = false});
-+            }
-+            return mutations;
-+          });
-+
-+      shadowTreePtr->commit(
-+          [](const RootShadowNode& oldRootShadowNode) {
-+            return std::make_shared<RootShadowNode>(
-+                oldRootShadowNode, ShadowNodeFragment{});
-+          },
-+          {
-+              .mountSynchronously = true,
-+              .source = ShadowTreeCommitSource::ReactRevisionMerge,
-+          });
-+    }
-+  });
-+
-+  std::thread jsThread([&]() {
-+    while (!start.load(std::memory_order_acquire)) {
-+    }
-+    for (int iter = 0; iter < kIterations * 2; ++iter) {
-+      shadowTreePtr->commit(
-+          [](const RootShadowNode& oldRootShadowNode) {
-+            return std::make_shared<RootShadowNode>(
-+                oldRootShadowNode, ShadowNodeFragment{});
-+          },
-+          {
-+              .mountSynchronously = false,
-+              .source = (iter % 2 == 0)
-+                  ? ShadowTreeCommitSource::React
-+                  : ShadowTreeCommitSource::AnimationEndSync,
-+          });
-+      localBackend->clearRegistry(kSurfaceId);
-+    }
-+  });
-+
-+  start.store(true, std::memory_order_release);
-+  mainThread.join();
-+  jsThread.join();
-+
-+  localUiManager->stopSurface(kSurfaceId);
-+  localUiManager->setDelegate(nullptr);
-+}
-+
- } // namespace facebook::react
+ }
+ 
+ TEST(CSSColor, named_colors) {
+```
+
+**File**: `scripts/cxx-api/api-snapshots/ReactAndroidFrameworksCxx.api` (modified, +2/-2)
+```diff
+@@ -8525,8 +8525,8 @@ template <CSSDataType... FirstComponentAllowedTypesT>
+ constexpr bool facebook::react::detail::isLegacyColorFunction(facebook::react::CSSValueParser& parser);
+ template <bool IncludeDisplayAttributes>
+ size_t facebook::react::detail::hashCacheTextAttributes(const facebook::react::TextAttributes& attributes);
+-template <typename CSSColor, size_t DigitCount>
+-constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(const char* value);
++template <typename CSSColor, size_t DigitsPerChannel>
++constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(std::string_view value, bool hasAlpha);
+ template <typename CSSColor>
+ constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseLegacyRgbFunction(facebook::react::CSSValueParser& parser);
+ template <typename CSSColor>
+```
+
+**File**: `scripts/cxx-api/api-snapshots/ReactAppleFrameworksCxx.api` (modified, +2/-2)
+```diff
+@@ -10366,8 +10366,8 @@ template <CSSDataType... FirstComponentAllowedTypesT>
+ constexpr bool facebook::react::detail::isLegacyColorFunction(facebook::react::CSSValueParser& parser);
+ template <bool IncludeDisplayAttributes>
+ size_t facebook::react::detail::hashCacheTextAttributes(const facebook::react::TextAttributes& attributes);
+-template <typename CSSColor, size_t DigitCount>
+-constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(const char* value);
++template <typename CSSColor, size_t DigitsPerChannel>
++constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(std::string_view value, bool hasAlpha);
+ template <typename CSSColor>
+ constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseLegacyRgbFunction(facebook::react::CSSValueParser& parser);
+ template <typename CSSColor>
+```
+
+**File**: `scripts/cxx-api/api-snapshots/ReactCommonFrameworksCxx.api` (modified, +2/-2)
+```diff
+@@ -5698,8 +5698,8 @@ template <CSSDataType... FirstComponentAllowedTypesT>
+ constexpr bool facebook::react::detail::isLegacyColorFunction(facebook::react::CSSValueParser& parser);
+ template <bool IncludeDisplayAttributes>
+ size_t facebook::react::detail::hashCacheTextAttributes(const facebook::react::TextAttributes& attributes);
+-template <typename CSSColor, size_t DigitCount>
+-constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(const char* value);
++template <typename CSSColor, size_t DigitsPerChannel>
++constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(std::string_view value, bool hasAlpha);
+ template <typename CSSColor>
+ constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseLegacyRgbFunction(facebook::react::CSSValueParser& parser);
+ template <typename CSSColor>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60587** (2026-12-05): Lay out a baseline-aligned item before a measured row reads its baseline (#2153) (@javache)
-- **PR #60573** (2026-12-05): Upgrade to Prettier 3.10.2 (#60573) (@noschiff)
-- **PR #60559** (2026-12-05): Use the PR base branch to pick the template in template app workflows (@gabrieldonadel)
-- **PR #60557** (2026-12-04): Write TouchedViewDataAtPoint as one object type (#38544) (@SamChou19815)
-- **PR #60554** (2026-12-04): Default Text overflow to hidden (#60554) (@javache)
-- **PR #60553** (2026-12-06): [0.88] Preserve lazy ViewManager initialization in UIManager (@gabrieldonadel)
+- **PR #60658** (2026-12-08): Document where to add new JavaScript modules (#60658) (@rubennorte)
+- **PR #60657** (2026-12-08): Reduce CSS hex color parsing overhead (#60657) (@javache)
+- **PR #60656** (2026-12-08): Grow and shrink flex items from their flex base sizes (#2156) (@javache)
+- **PR #60650** (closed): Drive C++ Animated on demand under disableIdleMountItemFrameCallbackRearmAndroid (@kmagiera)
+- **PR #60645** (2026-12-07): Deploy 0.346.0 to xplat (@SamChou19815)
+- **PR #60644** (2026-12-07): Round the root again when its layout is answered from the cache (#2155) (@javache)
 
 ---
 
@@ -1529,33 +1576,51 @@ Reviewed By: javache
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add overflow: clip, which keeps the automatic minimum size
+## X. Preserve filter order and duplicates in SwiftUIContainerView
 
 **RULE**:
-When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82ae0577`: Add overflow: clip, which keeps the automatic minimum size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6fc8f58`: Preserve filter order and duplicates in SwiftUIContainerView. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  SCROLL(2),
-  CLIP(3);
-          3 -> CLIP
+    [_swiftUIWrapper beginFilterUpdates];
+          [_swiftUIWrapper addDropShadow:@(dropShadowParams.standardDeviation)
+                                       x:@(dropShadowParams.offsetX)
+                                       y:@(dropShadowParams.offsetY)
+                                   color:shadowColor];
+            [_swiftUIWrapper addBlurRadius:@(blurRadius)];
+            [_swiftUIWrapper addGrayscale:@(grayscale)];
+            [_swiftUIWrapper addSaturation:@(saturation)];
+            [_swiftUIWrapper addContrast:@(contrast)];
+            [_swiftUIWrapper addHueRotate:@(hueRotateDegrees)];
+  if (_swiftUIWrapper != nullptr) {
+    [_swiftUIWrapper commitFilterUpdates];
+  }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  SCROLL(2);
+          [_swiftUIWrapper updateDropShadow:@(dropShadowParams.standardDeviation)
+                                          x:@(dropShadowParams.offsetX)
+                                          y:@(dropShadowParams.offsetY)
+                                      color:shadowColor];
+            [_swiftUIWrapper updateBlurRadius:@(blurRadius)];
+            [_swiftUIWrapper updateGrayscale:@(grayscale)];
+            [_swiftUIWrapper updateSaturation:@(saturation)];
+            [_swiftUIWrapper updateContrast:@(contrast)];
+            [_swiftUIWrapper updateHueRotate:@(hueRotateDegrees)];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82ae0577` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6fc8f58` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

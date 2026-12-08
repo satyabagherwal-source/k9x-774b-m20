@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "d108ccaf",
+    "sourceVersion": "c4b32bdb",
     "license": "MIT",
-    "contentHash": "664727559648ae67142b37f9f1d6402ae233c1fad2e0ab2c878d794aecc078c8",
-    "lastHarvestedAt": "2026-12-07T23:43:08.557Z",
+    "contentHash": "3a134c4d06fc4badb820a8ca44804d80c664dabe1b4174487a5a4cd9334f674e",
+    "lastHarvestedAt": "2026-12-08T13:22:00.416Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "40cead47",
+    "sourceVersion": "441b7051",
     "license": "MIT",
-    "contentHash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
-    "lastHarvestedAt": "2026-12-06T07:17:32.932Z",
+    "contentHash": "e3f522d176a50994ce4674226def2576c861cb5f2ac99cb0f959c53aba1e464b",
+    "lastHarvestedAt": "2026-12-08T13:21:57.009Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
@@ -11455,8 +11455,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
     "sourceVersion": "hf-liquidai-lfm3-vl-2b",
     "license": "Open-Source",
-    "contentHash": "060127d8599ea62a50a1ab77013924425d8e3e527852ce50e31288ab19b594c3",
-    "lastHarvestedAt": "2026-12-03T22:27:56.195Z",
+    "contentHash": "be2257147338c6f004a27694157d109151ec081a9ff131dd22da3d65c7c837b8",
+    "lastHarvestedAt": "2026-12-08T13:21:47.817Z",
     "learningId": "learn-huggingface-liquidai-lfm3-vl-2b"
   },
   "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf": {

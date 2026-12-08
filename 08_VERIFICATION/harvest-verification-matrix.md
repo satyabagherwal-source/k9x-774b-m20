@@ -17136,3 +17136,7 @@
 | `CYCLE-20261208-R5LZ` | `2026-12-08T13:06:51.047Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12928` | Yes (`55498c67...`) |
 | `CYCLE-20261208-R7TP` | `2026-12-08T13:06:53.917Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12929` | Yes (`50870bcf...`) |
 | `CYCLE-20261208-RCC8` | `2026-12-08T13:06:59.768Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12930` | Yes (`7a192b61...`) |
+| `CYCLE-20261208-ADK5` | `2026-12-08T13:21:47.813Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`be225714...`) |
+| `CYCLE-20261208-AKNH` | `2026-12-08T13:21:57.005Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12931` | Yes (`e3f522d1...`) |
+| `CYCLE-20261208-ANA5` | `2026-12-08T13:22:00.413Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12932` | Yes (`3a134c4d...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T13:22:27.342Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-97D7F08E` [Domain H] | Yes (`a0a87be6...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `d108ccaf`  
+> **Source Version**: `c4b32bdb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T23:43:07.288Z  
+> **Timestamp**: 2026-12-08T13:21:59.188Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T23:43:07.282Z  
+> **Harvest Timestamp**: 2026-12-08T13:21:59.184Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33626 stars
+- **Stars / Engagement**: 33630 stars
 
 ---
 
@@ -1923,868 +1923,516 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `988e2548` (2026-12-07)
-**Commit Message**: fix(pdcp): do not drop results when a chunk overflows and drain on close (#8498)
+### Incident Patch 1: `c4b32bdb` (2026-12-08)
+**Commit Message**: fix: strip UTF-8 BOM and raise the line cap in SDK target reader and payload files (#8496)
 
-* fix(pdcp): do not drop results when a chunk overflows and drain on close
+* fix(sdk): load every target in LoadTargetsFromReader
 
-The cloud upload writer had four problems:
+Two reader handling gaps dropped targets from a list passed to
+LoadTargetsFromReader:
 
-- When a result line pushed the buffer past MaxChunkSize, the buffer was
-  flushed but the line itself was never added, so one result was lost per
-  chunk boundary. The line now starts the next chunk.
-- Close() cancelled the context before closing the output pipe, so the
-  uploader flushed only its local buffer. Results still queued in the
-  channel or the pipe were discarded. Close() now closes the pipe first
-  and waits until the uploader has read, uploaded and flushed everything.
-- After the context was cancelled, the pipe reader goroutine could block
-  forever on a full channel, which also blocked every writer of the
-  output pipe. It now keeps draining the pipe once the uploader is gone.
-- scanID was written by the upload goroutine and by SetScanID without
-  synchronization (reported by go test -race). It is now guarded by a
-  mutex.
+- A list saved as UTF-8 with BOM makes the first target unusable: it
+  fails to parse with "invalid scheme input=\ufeffhttp://..." when
+  matcher status is enabled, and is silently dropped otherwise. Strip
+  the mark from every scanned line, mirroring the list input provider,
+  so concatenated lists carrying one mark per file load fully.
+- A line over bufio's default 64KiB token limit ended the scan
+  silently, dropping the over-long line and every target after it.
+  Raise the limit to 1MiB.
 
-Tests cover chunk overflow (12 MB across three chunks), draining on
-close, writers after cancel, and concurrent SetScanID under -race.
+Fixes #8471.
 
-Co-authore
+Signed-off-by: hakarrr <[REDACTED_EMAIL]>
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-**File**: `internal/pdcp/writer.go` (modified, +80/-37)
+* fix(generators): strip a UTF-8 byte order mark from payload file lines
+
+A payload file saved as UTF-8 with BOM makes the first payload carry
+the mark, so it never matches what the template author listed, the same
+gap fixed for target lists in #8429. Strip it from every scanned line.
+
+Signed-off-by: hakarrr <[REDACTED_EMAIL]>
+Co-authored-by: GeneralTony007 
+
+**File**: `lib/load_targets_reader_test.go` (added, +42/-0)
 ```diff
-@@ -11,6 +11,7 @@ import (
- 	"net/http"
- 	"net/url"
- 	"regexp"
-+	"sync"
- 	"sync/atomic"
- 	"time"
- 
-@@ -53,6 +54,7 @@ type UploadWriter struct {
- 	client    *retryablehttp.Client
- 	cancel    context.CancelFunc
- 	done      chan struct{}
-+	mu        sync.Mutex
- 	scanID    string
- 	scanName  string
- 	counter   atomic.Int32
-@@ -130,16 +132,22 @@ func (u *UploadWriter) SetScanID(id string) error {
- 	if !xidRegex.MatchString(id) {
- 		u.Logger.Warning().Msgf("invalid asset id provided (unknown xid format): %s", id)
- 	}
-+	u.mu.Lock()
- 	u.scanID = id
-+	u.mu.Unlock()
- 	return nil
- }
- 
- // SetScanName sets the scan name for the upload writer
- func (u *UploadWriter) SetScanName(name string) {
-+	u.mu.Lock()
- 	u.scanName = name
-+	u.mu.Unlock()
- }
- 
- func (u *UploadWriter) SetTeamID(id string) {
-+	u.mu.Lock()
-+	defer u.mu.Unlock()
- 	if id == "" {
- 		u.TeamID = NoneTeamID
- 	} else {
-@@ -163,59 +171,69 @@ func (u *UploadWriter) autoCommit(ctx context.Context, r *io.PipeReader) {
- 				return
- 			}
- 			u.counter.Add(1)
--			ch <- data
-+			select {
-+			case ch <- data:
-+			case <-ctx.Done():
-+				// the uploader is gone. Keep reading so writers of the
-+				// pipe never block on a reader that stopped, and drop
-+				// what is left.
-+				_, _ = io.Copy(io.Discard, reader)
-+				return
-+			}
- 		}
- 	}()
- 
--	// wait for context to be done
-+	// done is signalled once, after the final flush
- 	defer func() {
- 		u.done <- struct{}{}
- 		close(u.done)
- 		// if no scanid is generated no results were uploaded
--		if u.scanID == "" {
-+		if scanID := u.getScanID(); scanID == "" {
- 			u.Logger.Verbose().Msgf("Scan results upload to cloud skipped, no results found to upload")
- 		} else {
--			u.Logger.Info().Msgf("%v Scan results uploaded to cloud, you can view scan results at %v", u.counter.Load(), getScanDashBoardURL(u.scanID, u.TeamID))
-+			u.Logger.Info().Msgf("%v Scan results uploaded to cloud, you can view scan results at %v", u.counter.Load(), getScanDashBoardURL(scanID, u.getTeamID()))
- 		}
- 	}()
- 	// temporary buffer to store the results
- 	buff := &bytes.Buffer{}
-+	// flush uploads the buffer. It reports whether the buffer is empty after.
-+	flush := func() bool {
-+		if buff.Len() == 0 {
-+			return true
-+		}
-+		if err := u.uploadChunk(buff); err != nil {
-+			u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
-+			return false
-+		}
-+		return true
-+	}
- 	ticker := time.NewTicker(flushTimer)
- 	defer ticker.Stop()
- 	for {
- 		select {
- 		case <-ctx.Done():
- 			// flush before exit
--			if buff.Len() > 0 {
--				if err := u.uploadChunk(buff); err != nil {
--					u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
--				}
--			}
-+			flush()
- 			return
- 		case <-ticker.C:
- 			// flush the buffer
--			if buff.Len() > 0 {
--				if err := u.uploadChunk(buff); err != nil {
--					u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
--				}
--			}
-+			flush()
- 		case line, ok := <-ch:
- 			if !ok {
--				if buff.Len() > 0 {
--					if err := u.uploadChunk(buff); err != nil {
--						u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
--					}
--				}
-+				flush()
- 				return
- 			}
--			if buff.Len()+len(line) > MaxChunkSize {
--				// flush existing buffer
--				if err := u.uploadChunk(buff); err != nil {
--					u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
-+			if buff.Len() > 0 && buff.Len()+len(line) > MaxChunkSize {
-+				// flush existing buffer, the line goes into the next chunk. The
-+				// upload client has already retried, so a chunk that still fails
-+				// is dropped: appending to it would grow it past MaxChunkSize
-+				// without bound while the server keeps refusing it.
-+				if !flush() {
-+					u.Logger.Error().Msgf("Dropping %d bytes of scan results that could not be uploaded", buff.Len())
-+					buff.Reset()
- 				}
--			} else {
--				buff.WriteString(line)
- 			}
-+			buff.WriteString(line)
- 		}
- 	}
- }
-@@ -228,7 +246,7 @@ func (u *UploadWriter) uploadChunk(buff *bytes.Buffer) error {
- 	// if successful, reset the buffer
- 	buff.Reset()
- 	// log in verbose mode
--	u.Logger.Warning().Msgf("Uploaded results chunk, you can view scan results at %v", getScanDashBoardURL(u.scanID, u.TeamID))
-+	u.Logger.Warning().Msgf("Uploaded results chunk, you can view scan results at %v", getScanDashBoardURL(u.getScanID(), u.getTeamID()))
- 	return nil
- }
- 
-@@ -255,24 +273,47 @@ func (u *UploadWriter) upload(data []byte) error {
- 	if err := json.Unmarshal(bin, &uploadResp); err != nil {
- 		return errkit.Wrap(err, fmt.Sprintf("could not unmarshal response got %v", string(bin)))
- 	}
--	if uploadResp.ID != "" && u.scanID == "" {
--		u.scanID = uploadResp.ID
-+	if uploadResp.ID != "" {
-+		u.mu.Lock()
-+		if u.scanID == "" {
-+			u.scanID = uploadResp.ID
-+		}
-+		u.mu.Unlock()
- 	}
- 	return nil
- }
- 
- // getRequest returns a new request for upload
- // if scanID is not provided create new scan by uploading the data
- // if scanID is provided append the data to existing scan
-+func (u *UploadWrite
-```
-
-**File**: `internal/pdcp/writer_flush_test.go` (added, +311/-0)
-```diff
-@@ -0,0 +1,311 @@
-+package pdcp
+@@ -0,0 +1,42 @@
++package nuclei
 +
 +import (
-+	"bytes"
 +	"context"
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"net/url"
 +	"strings"
-+	"sync"
-+	"sync/atomic"
 +	"testing"
-+	"time"
 +
-+	"github.com/projectdiscovery/gologger"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
 +	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
 +)
 +
-+// newPipeUploadWriter returns an UploadWriter wired to a plain HTTP server that
-+// records every uploaded body, plus the write end of the results pipe.
-+func newPipeUploadWriter(t *testing.T, ctx context.Context) (*UploadWriter, *io.PipeWriter, func() int) {
++func loadedTargets(t *testing.T, e *NucleiEngine) []string {
 +	t.Helper()
-+	var (
-+		mu    sync.Mutex
-+		total int
-+	)
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		body, _ := io.ReadAll(r.Body)
-+		mu.Lock()
-+		total += len(body)
-+		mu.Unlock()
-+		_, _ = w.Write([]byte(`{"id":"abcdefghij0123456789"}`))
-+	}))
-+	t.Cleanup(srv.Close)
-+	parsed, err := url.Parse(srv.URL)
-+	require.NoError(t, err)
-+
-+	u := &UploadWriter{
-+		creds:     &pdcpauth.PDCPCredentials{APIKey: "k", Server: srv.URL},
-+		uploadURL: parsed,
-+		client:    newUploadClient(),
-+		done:      make(chan struct{}, 1),
-+		TeamID:    NoneTeamID,
-+		Logger:    gologger.DefaultLogger,
-+	}
-+	reader, writer := io.Pipe()
-+	go u.autoCommit(ctx, reader)
-+	return u, writer, func() int {
-+		mu.Lock()
-+		defer mu.Unlock()
-+		return total
-+	}
-+}
-+
-+// TestAutoCommitKeepsLineThatOverflowsChunk checks that the line which pushes the
-+// buffer past MaxChunkSize is uploaded with the next chunk instead of dropped.
-+func TestAutoCommitKeepsLineThatOverflowsChunk(t *testing.T) {
-+	u, w, uploaded := newPipeUploadWriter(t, context.Background())
-+
-+	line := strings.Repeat("a", 1500*1024) + "\n"
-+	const lines = 8 // ~12 MB, three chunks
-+	for i := 0; i < lines; i++ {
-+		_, err := w.Write([]byte(line))
-+		require.NoError(t, err)
-+	}
-+	require.NoError(t, w.Close())
-+
-+	select {
-+	case <-u.done:
-+	case <-time.After(30 * time.Second):
-+		t.Fatal("uploader did not finish")
-+	}
-+	require.Equal(t, lines*len(line), uploaded(), "every written result must be uploaded")
-+}
-+
-+// TestAutoCommitDrainsBeforeDone checks that results still queued when the pipe
-+// is closed are uploaded before the uploader reports done.
-+func TestAutoCommitDrainsBeforeDone(t *testing.T) {
-+	u, w, uploaded := newPipeUploadWriter(t, context.Background())
-+
-+	var written int
-+	for i := 0; i < 50; i++ {
-+		line := `{"template-id":"t","i":` + strings.Repeat("1", i%7+1) + "}\n"
-+		_, err := w.Write([]byte(line))
-+		require.NoError(t, err)
-+		written += len(line)
-+	}
-+	require.NoError(t, w.Close())
-+	<-u.done
-+	require.Equal(t, written, uploaded())
-+	require.Equal(t, int32(50), u.counter.Load())
-+}
-+
-+// TestAutoCommitCancelDoesNotBlockWriters checks that cancelling the context
-+// does not leave writers of the results pipe blocked forever.
-+func TestAutoCommitCancelDoesNotBlockWriters(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	u, w, _ := newPipeUploadWriter(t, ctx)
-+	cancel()
-+	<-u.done
-+
-+	var finished atomic.Bool
-+	go func() {
-+		for i := 0; i < 100; i++ {
-+			if _, err := w.Write([]byte("{}\n")); err != nil {
-+				break
-+			}
-+		}
-+		finished.Store(true)
-+	}()
-+	require.Eventually(t, finished.Load, 5*time.Second, 10*time.Millisecond, "writers blocked after the uploader stopped")
-+	_ = w.Close()
-+}
-+
-+// TestSetScanIDConcurrentWithUpload runs under -race: the scan id is set by the
-+// caller while the uploader goroutine reads and assigns it.
-+func TestSetScanIDConcurrentWithUpload(t *testing.T) {
-+	u, w, _ := newPipeUploadWriter(t, context.Background())
-+	var wg sync.WaitGroup
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		for i := 0; i < 50; i++ {
-+			_ = u.SetScanID("abcdefghij0123456789")
-+		}
-+	}()
-+	for i := 0; i < 50; i++ {
-+		_, _ = w.Write([]byte("{}\n"))
-+	}
-+	_ = w.Close()
-+	wg.Wait()
-+	<-u.done
-+}
-+
-+// TestAutoCommitDoesNotGrowChunkAfterFailedUpload checks that a chunk whose
-+// upload failed is not extended past MaxChunkSize with the next lines.
-+func TestAutoCommitDoesNotGrowChunkAfterFailedUpload(t *testing.T) {
-+	var (
-+		mu      sync.Mutex
-+		sizes   []int
-+		reqSeen int
-+	)
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		body, _ := io.ReadAll(r.Body)
-+		mu.Lock()
-+		reqSeen++
-+		first := reqSeen == 1
-+		sizes = append(sizes, len(body))
-+		mu.Unlock()
-+		if first {
-+			// a 4xx is not retried by the client, the upload fails at once
-+			w.WriteHeader(http.StatusBadRequest)
-+			return
-+		}
-+		_, _ = w.Write([]byte(`{"id":"abcdefghij0123456789"}`))
-+	}))
-+	t.Cleanup(srv.Close)
-+	parsed, err := url.Parse(srv.URL)
-+	require.NoError(t, err)
-+	u := &UploadWriter{
-+		creds:     &pdcpauth.PDCPCredentials{APIKey: "k", Server: srv.URL},
-+		uploadURL: parsed,
-+		client:    newUploadClient(),
-+		done:      make(chan struct{}, 1),
-+		TeamID:    NoneTeamID,
-+		Logger:    gologger.DefaultLogger,
-+	}
-+	reade
-```
-
----
-
-### Incident Patch 2: `776ac067` (2026-12-07)
-**Commit Message**: fix(code): substitute env vars in debug dumps correctly and deterministically (#8571)
-
-* fix(code): substitute env vars in debug dumps correctly and deterministically
-
-interpretEnvVars, used when dumping the executed source in debug mode,
-replaced bash-style variables in random map order, so "$HOMEDRIVE" was
-corrupted to "<home>DRIVE" whenever "$HOME" was replaced first, and the
-python branch never matched: it formatted the whole submatch slice into
-the needle, so os.getenv('HOME') was never substituted. Substitute
-longer names first in a fixed order, and match the python call with its
-capture group.
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix(code): dump env substitutions in one pass and as valid python literals
-
-interpretEnvVars still replaced values one variable at a time, so a
-substituted value was rescanned by later replacements: a password of
-"$HOME" dumped as the expanded home directory, and a bash value holding
-an os.getenv() call was substituted again by the python pass. Substitute
-bash and python references in a single pass over the original source, so
-every match is replaced exactly once and inserted values stay verbatim.
-
-The python branch also wrapped val
-
-**File**: `pkg/protocols/code/code.go` (modified, +65/-13)
-```diff
-@@ -2,11 +2,14 @@ package code
- 
- import (
- 	"bytes"
-+	"cmp"
- 	"context"
- 	"fmt"
- 	"regexp"
-+	"slices"
- 	"strings"
- 	"time"
-+	"unicode/utf8"
- 
- 	"github.com/alecthomas/chroma/v2/quick"
- 	"github.com/ditashi/jsbeautifier-go/jsbeautifier"
-@@ -36,7 +39,10 @@ import (
- )
- 
- const (
--	pythonEnvRegex = `os\.getenv\(['"]([^'"]+)['"]\)`
-+	// The variable name excludes "$": a $-reference inside the call is a bash
-+	// reference substituted textually by the runtime, and must fall through to
-+	// the bash alternative below instead of being swallowed as a python name.
-+	pythonEnvRegex = `os\.getenv\(['"]([^'"$]+)['"]\)`
- )
- 
- var (
-@@ -457,23 +463,69 @@ func fmtStdout(data string) string {
- 
- // interpretEnvVars replaces environment variables in the input string
- func interpretEnvVars(source string, vars map[string]interface{}) string {
--	// bash mode
--	if strings.Contains(source, "$") {
--		for k, v := range vars {
--			source = strings.ReplaceAll(source, "$"+k, fmt.Sprintf("%s", v))
-+	if !strings.Contains(source, "$") && !strings.Contains(source, "os.getenv") {
-+		return source
-+	}
-+	names := make([]string, 0, len(vars))
-+	for k := range vars {
-+		// Environment variable names are arbitrary bytes on Unix; a name that
-+		// is not valid UTF-8 cannot appear in a regexp pattern (compilation
-+		// fails), so it can never be matched either and is skipped.
-+		if k != "" && utf8.ValidString(k) {
-+			names = append(names, k)
- 		}
- 	}
--	// python mode
--	if strings.Contains(source, "os.getenv") {
--		matches := pythonEnvRegexCompiled.FindAllStringSubmatch(source, -1)
--		for _, match := range matches {
--			if len(match) == 0 {
--				continue
-+	if len(names) == 0 {
-+		return source
-+	}
-+	// Longer names first in the alternation, so "$HOMEDRIVE" is not corrupted
-+	// by an earlier "$HOME" replacement, and in a fixed order, so repeated
-+	// dumps of the same source read the same.
-+	slices.SortFunc(names, func(a, b string) int { return cmp.Or(cmp.Compare(len(b), len(a)), strings.Compare(a, b)) })
-+	quoted := make([]string, 0, len(names))
-+	for _, k := range names {
-+		quoted = append(quoted, regexp.QuoteMeta(k))
-+	}
-+	// Both modes substitute in a single pass over the original source: a match
-+	// is replaced once and its replacement is never rescanned, so an env value
-+	// that itself looks like a variable reference stays verbatim in the dump
-+	// ("$HOME" as a password does not expand to the home directory).
-+	combinedEnvRegex := regexp.MustCompile(pythonEnvRegex + `|\$(` + strings.Join(quoted, "|") + `)`)
-+	return combinedEnvRegex.ReplaceAllStringFunc(source, func(match string) string {
-+		if sub := pythonEnvRegexCompiled.FindStringSubmatch(match); sub != nil {
-+			if value, ok := vars[sub[1]]; ok {
-+				return pythonStringLiteral(fmt.Sprintf("%s", value))
- 			}
--			source = strings.ReplaceAll(source, fmt.Sprintf("os.getenv('%s')", match), fmt.Sprintf("'%s'", vars[match[0]]))
-+			return match
-+		}
-+		return fmt.Sprintf("%s", vars[match[1:]])
++	var got []string
++	e.inputProvider.Iterate(func(m *contextargs.MetaInput) bool {
++		got = append(got, m.Input)
++		return true
 +	})
++	return got
 +}
 +
-+// pythonStringLiteral renders value as a single-quoted python string literal,
-+// so the dumped source stays valid python for values containing quotes,
-+// backslashes or line breaks.
-+func pythonStringLiteral(value string) string {
-+	var sb strings.Builder
-+	sb.WriteByte('\'')
-+	for _, r := range value {
-+		switch r {
-+		case '\\':
-+			sb.WriteString(`\\`)
-+		case '\'':
-+			sb.WriteString(`\'`)
-+		case '\n':
-+			sb.WriteString(`\n`)
-+		case '\r':
-+			sb.WriteString(`\r`)
-+		case '\t':
-+			sb.WriteString(`\t`)
-+		default:
-+			sb.WriteRune(r)
- 		}
- 	}
--	return source
-+	sb.WriteByte('\'')
-+	return sb.String()
- }
- 
- func beautifyJavascript(code string) string {
-```
-
-**File**: `pkg/protocols/code/code_test.go` (modified, +52/-0)
-```diff
-@@ -250,3 +250,55 @@ func executeCodeProtocolWithCallbackOverride(t *testing.T, configure func(*types
- 
- 	return gotEvent
- }
++// A list saved by a Windows editor starts with a UTF-8 byte order mark. It
++// must not become part of the first target.
++func TestLoadTargetsFromReaderStripsByteOrderMark(t *testing.T) {
++	ne, err := NewNucleiEngineCtx(context.Background())
++	require.NoError(t, err)
++	defer ne.Close()
 +
-+func TestInterpretEnvVarsLongestNameFirst(t *testing.T) {
-+	vars := map[string]interface{}{"HOME": "/home/a", "HOMEDRIVE": "/drv"}
-+	// map iteration order is random, so a name-prefix collision corrupts the
-+	// shorter name's replacement unless longer names are substituted first
-+	for i := 0; i < 20; i++ {
-+		require.Equal(t, "echo /drv then /home/a", interpretEnvVars("echo $HOMEDRIVE then $HOME", vars))
-+	}
++	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\nhttp://second.example.test\nhttp://third.example.test\n"), false)
++	require.ElementsMatch(t, []string{"http://first.example.test", "http://second.example.test", "http://third.example.test"}, loadedTargets(t, ne))
 +}
 +
-+func TestInterpretEnvVarsPythonGetenv(t *testing.T) {
-+	vars := map[string]interface{}{"HOME": "/home/a"}
-+	require.Equal(t, "x = '/home/a'", interpretEnvVars("x = os.getenv('HOME')", vars))
-+	require.Equal(t, `x = os.Getenv("HOME")`, interpretEnvVars(`x = os.Getenv("HOME")`, vars))
-+}
++// Only the first line may lose a BOM; one on a later line is data.
++func TestLoadTargetsFromReaderKeepsLaterByteOrderMark(t *testing.T) {
++	ne, err := NewNucleiEngineCtx(context.Background())
++	require.NoError(t, err)
++	defer ne.Close()
 +
-+func TestInterpretEnvVarsDoesNotRescanSubstitutedValues(t *testing.T) {
-+	// A value that itself looks like a variable reference must stay verbatim:
-+	// rescanning it would dump a different source than the one that ran.
-+	vars := map[string]interface{}{"HOME": "/home/a", "PASSWORD": "$HOME"}
-+	require.Equal(t, "echo $HOME", interpretEnvVars("echo $PASSWORD", vars))
-+
-+	// Same across the two substitution modes: a bash value holding a python
-+	// getenv call is a literal, not a second substitution.
-+	vars2 := map[string]interface{}{"HOME": "sekret", "PAYLOAD": "os.getenv('HOME')"}
-+	require.Equal(t, "echo os.getenv('HOME')", interpretEnvVars("echo $PAYLOAD", vars2))
-+}
-+
-+func TestInterpretEnvVarsPythonLiteralEscaping(t *testing.T) {
-+	vars := map[string]interface{}{"KEY": "it's a \\path\nline2"}
-+	require.Equal(t, `x = 'it\'s a \\path\nline2'`, interpretEnvVars("x = os.getenv('KEY')", vars))
-+}
-+
-+func TestInterpretEnvVarsNonUTF8NameDoesNotPanic(t *testing.T) {
-+	// Environment variable names are arbitrary bytes on Unix; a name that is
-+	// not valid UTF-8 must not take the debug dump down with it (regexp
-+	// patterns must be valid UTF-8, so such a name cannot be matched anyway).
-+	vars := map[string]interface{}{"\xffWEIRD": "x", "HOME": "/home/a"}
-+	require.NotPanics(t, func() {
-+		require.Equal(t, "echo /home/a", interpretEnvVars("echo $HOME", vars))
-+	})
-+}
-+
-+func TestInterpretEnvVarsBashRefInsidePythonGetenv(t *testing.T) {
-+	// A $-reference inside a python-shaped call is still a bash reference:
-+	// the runtime substitutes it textually, so the dump must too, keeping the
-+	// source's own quotes.
-+	vars := map[string]interface{}{"HOME": "/home/a"}
-+	require.Equal(t, "x = os.getenv('/home/a')", interpretEnvVars("x = os.getenv('$HOME')", vars))
-+	// An unknown name in a python call stays as written.
-+	require.Equal(t, "x = os.getenv('NO_SUCH_VAR')", interpretEnvVars("x = os.getenv('NO_SUCH_VAR')", vars))
++	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\n\ufeffhttp://second.example.test\n"), false)
++	require.ElementsMatch(t, []string{"http://first.example.test", "\ufeffhttp://second.example.test"}, loadedTargets(t, ne))
 +}
 ```
 
----
-
-### Incident Patch 3: `44ea8de9` (2026-12-07)
-**Commit Message**: fix(httpapi): stop the concurrency API races, own the mux, bound PUT bodies (#8508)
-
-* fix(js): stop racing the HTTP API on the pooled runtime limit
-
-The -http-api-endpoint handler assigned compiler.PoolingJsVmConcurrency
-while every pooled javascript execution read it, and sgResizeCheck read
-the wait group's Size field outside the group's lock while Resize wrote
-it. go test -race reports both.
-
-Guard the limit with a mutex behind Get/SetPoolingJsVmConcurrency (the
-exported variable stays for existing callers), have the HTTP API use
-them, and track the applied pool size in an atomic with a serialized
-resize so admissions no longer touch the wait group's Size.
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix(httpapi): serialize concurrency API requests, own the mux, bound the body
-
-Each request ran on its own goroutine and read or wrote the shared
-types.Options fields unguarded, so concurrent PUT and GET calls raced
-(go test -race reports it, test included). Serialize the handler with a
-mutex.
-
-Start registered on http.DefaultServeMux, which panics when a process
-starts a second server (SDK use) and would also serve any handler another
-package put on the default mux on this
-
-**File**: `internal/httpapi/apiendpoint.go` (modified, +18/-5)
-```diff
-@@ -2,6 +2,7 @@ package httpapi
- 
- import (
- 	"net/http"
-+	"sync"
- 	"time"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/js/compiler"
-@@ -23,8 +24,14 @@ type Concurrency struct {
- type Server struct {
- 	addr   string
- 	config *types.Options
-+	// mu serializes requests: they read and write the shared options, and the
-+	// server handles each request on its own goroutine.
-+	mu sync.Mutex
- }
- 
-+// maxSettingsBody bounds a PUT body; the settings are a few small fields.
-+const maxSettingsBody = 1 << 20
-+
- // New creates a new instance of Server.
- func New(addr string, config *types.Options) *Server {
- 	return &Server{
-@@ -35,15 +42,21 @@ func New(addr string, config *types.Options) *Server {
- 
- // Start initializes the server and its routes, then starts listening on the specified address.
- func (s *Server) Start() error {
--	http.HandleFunc("/api/concurrency", s.handleConcurrency)
--	if err := http.ListenAndServe(s.addr, nil); err != nil {
-+	// A server owns its mux. Registering on the default mux panics the second
-+	// time a process starts a server.
-+	mux := http.NewServeMux()
-+	mux.HandleFunc("/api/concurrency", s.handleConcurrency)
-+	if err := http.ListenAndServe(s.addr, mux); err != nil {
- 		return err
- 	}
- 	return nil
- }
- 
- // handleConcurrency routes the request based on its method to the appropriate handler.
- func (s *Server) handleConcurrency(w http.ResponseWriter, r *http.Request) {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+
- 	switch r.Method {
- 	case http.MethodGet:
- 		s.getSettings(w, r)
-@@ -63,7 +76,7 @@ func (s *Server) getSettings(w http.ResponseWriter, _ *http.Request) {
- 		RateLimitDuration:     s.config.RateLimitDuration.String(),
- 		PayloadConcurrency:    s.config.PayloadConcurrency,
- 		ProbeConcurrency:      s.config.ProbeConcurrency,
--		JavascriptConcurrency: compiler.PoolingJsVmConcurrency,
-+		JavascriptConcurrency: compiler.GetPoolingJsVmConcurrency(),
- 	}
- 	w.Header().Set("Content-Type", "application/json")
- 	if err := json.NewEncoder(w).Encode(concurrencySettings); err != nil {
-@@ -75,7 +88,7 @@ func (s *Server) getSettings(w http.ResponseWriter, _ *http.Request) {
- // UpdateSettings handles PUT requests to update the concurrency settings
- func (s *Server) updateSettings(w http.ResponseWriter, r *http.Request) {
- 	var newSettings Concurrency
--	if err := json.NewDecoder(r.Body).Decode(&newSettings); err != nil {
-+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxSettingsBody)).Decode(&newSettings); err != nil {
- 		http.Error(w, err.Error(), http.StatusBadRequest)
- 		return
- 	}
-@@ -104,7 +117,7 @@ func (s *Server) updateSettings(w http.ResponseWriter, r *http.Request) {
- 		s.config.ProbeConcurrency = newSettings.ProbeConcurrency
- 	}
- 	if newSettings.JavascriptConcurrency > 0 {
--		compiler.PoolingJsVmConcurrency = newSettings.JavascriptConcurrency
-+		compiler.SetPoolingJsVmConcurrency(newSettings.JavascriptConcurrency)
- 		s.config.JsConcurrency = newSettings.JavascriptConcurrency // no-op on speed change
- 	}
- 
-```
-
-**File**: `internal/httpapi/apiendpoint_test.go` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+package httpapi
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/js/compiler"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestConcurrentSettingsRequestsDoNotRace(t *testing.T) {
-+	orig := compiler.GetPoolingJsVmConcurrency()
-+	defer compiler.SetPoolingJsVmConcurrency(orig)
-+
-+	srv := New("", &types.Options{BulkSize: 25, TemplateThreads: 25, RateLimit: 150})
-+	var wg sync.WaitGroup
-+	for i := 0; i < 8; i++ {
-+		wg.Add(1)
-+		go func() {
-+			defer wg.Done()
-+			for j := 0; j < 50; j++ {
-+				put := httptest.NewRecorder()
-+				srv.handleConcurrency(put, httptest.NewRequest(http.MethodPut, "/api/concurrency",
-+					strings.NewReader(`{"bulk_size":30,"threads":31,"rate_limit":200,"rate_limit_duration":"2s","payload_concurrency":5,"probe_concurrency":6,"javascript_concurrency":120}`)))
-+				require.Equal(t, http.StatusOK, put.Code)
-+				get := httptest.NewRecorder()
-+				srv.handleConcurrency(get, httptest.NewRequest(http.MethodGet, "/api/concurrency", nil))
-+				require.Equal(t, http.StatusOK, get.Code)
-+			}
-+		}()
-+	}
-+	wg.Wait()
-+}
-+
-+func TestUpdateSettingsRejectsOversizedBody(t *testing.T) {
-+	srv := New("", &types.Options{})
-+	rec := httptest.NewRecorder()
-+	body := `{"bulk_size":1,"pad":"` + strings.Repeat("a", 2<<20) + `"}`
-+	srv.handleConcurrency(rec, httptest.NewRequest(http.MethodPut, "/api/concurrency", strings.NewReader(body)))
-+	require.Equal(t, http.StatusBadRequest, rec.Code)
-+}
-```
-
-**File**: `pkg/js/compiler/init.go` (modified, +19/-2)
-```diff
-@@ -12,8 +12,26 @@ var (
- 	PoolingJsVmConcurrency  = 100
- 	NonPoolingVMConcurrency = 20
- 	m                       sync.Mutex
-+	poolingMu               sync.RWMutex
- )
- 
-+// GetPoolingJsVmConcurrency returns the number of pooled javascript runtimes
-+// that may run at once. Use it, not PoolingJsVmConcurrency, whenever the value
-+// can change while scans run (the HTTP API changes it).
-+func GetPoolingJsVmConcurrency() int {
-+	poolingMu.RLock()
-+	defer poolingMu.RUnlock()
-+	return PoolingJsVmConcurrency
-+}
-+
-+// SetPoolingJsVmConcurrency changes the number of pooled javascript runtimes
-+// that may run at once; running scans pick it up on their next admission.
-+func SetPoolingJsVmConcurrency(n int) {
-+	poolingMu.Lock()
-+	defer poolingMu.Unlock()
-+	PoolingJsVmConcurrency = n
-+}
-+
- // Init initializes the javascript protocol
- func Init(opts *types.Options) error {
- 	m.Lock()
-@@ -23,7 +41,6 @@ func Init(opts *types.Options) error {
- 		// 100 is reasonable default
- 		opts.JsConcurrency = 100
- 	}
--	PoolingJsVmConcurrency = opts.JsConcurrency
--	PoolingJsVmConcurrency -= NonPoolingVMConcurrency
-+	SetPoolingJsVmConcurrency(opts.JsConcurrency - NonPoolingVMConcurrency)
- 	return nil
- }
-```
-
-**File**: `pkg/js/compiler/pool.go` (modified, +22/-5)
+**File**: `lib/sdk.go` (modified, +12/-2)
 ```diff
 @@ -7,6 +7,7 @@ import (
- 	"fmt"
- 	"reflect"
+ 	"errors"
+ 	"io"
+ 	"os"
++	"strings"
  	"sync"
-+	"sync/atomic"
  
- 	"github.com/projectdiscovery/goja"
- 	"github.com/projectdiscovery/goja_nodejs/console"
-@@ -80,15 +81,31 @@ var (
- 	})
- 	pooljsc    *syncutil.AdaptiveWaitGroup
- 	lazySgInit = sync.OnceFunc(func() {
--		pooljsc, _ = syncutil.New(syncutil.WithSize(PoolingJsVmConcurrency))
-+		size := GetPoolingJsVmConcurrency()
-+		pooljsc, _ = syncutil.New(syncutil.WithSize(size))
-+		pooljscSize.Store(int64(size))
- 	})
-+	// pooljscSize is the size the pool was last given. It is read on every
-+	// admission, while the wait group's own Size field is only safe to read
-+	// under its lock.
-+	pooljscSize   atomic.Int64
-+	resizeMu      sync.Mutex
- 	sgResizeCheck = func(ctx context.Context) {
- 		// resize check point
--		if pooljsc.Size != PoolingJsVmConcurrency {
--			if err := pooljsc.Resize(ctx, PoolingJsVmConcurrency); err != nil {
--				gologger.Warning().Msgf("Could not resize workpool: %s\n", err)
--			}
-+		target := GetPoolingJsVmConcurrency()
-+		if pooljscSize.Load() == int64(target) {
-+			return
+ 	"github.com/projectdiscovery/gologger"
+@@ -188,11 +189,20 @@ func (e *NucleiEngine) LoadTargets(targets []string, probeNonHttp bool) {
+ // LoadTargetsFromReader adds targets(urls/domains/ips only) from reader to the nuclei engine
+ func (e *NucleiEngine) LoadTargetsFromReader(reader io.Reader, probeNonHttp bool) {
+ 	buff := bufio.NewScanner(reader)
++	firstLine := true
+ 	for buff.Scan() {
++		line := buff.Text()
++		// A UTF-8 byte order mark (written by Windows editors) only appears
++		// at the start of the stream. Strip it from the first line alone: a
++		// U+FEFF on a later line is data and must be preserved.
++		if firstLine {
++			line = strings.TrimPrefix(line, "\ufeff")
++			firstLine = false
 +		}
-+		resizeMu.Lock()
-+		defer resizeMu.Unlock()
-+		if pooljscSize.Load() == int64(target) {
-+			return
-+		}
-+		if err := pooljsc.Resize(ctx, target); err != nil {
-+			gologger.Warning().Msgf("Could not resize workpool: %s\n", err)
-+			return
+ 		if probeNonHttp {
+-			_ = e.inputProvider.SetWithProbe(e.opts.ExecutionId, buff.Text(), e.httpxClient)
++			_ = e.inputProvider.SetWithProbe(e.opts.ExecutionId, line, e.httpxClient)
+ 		} else {
+-			e.inputProvider.Set(e.opts.ExecutionId, buff.Text())
++			e.inputProvider.Set(e.opts.ExecutionId, line)
  		}
-+		pooljscSize.Store(int64(target))
  	}
+ }
+```
+
+**File**: `pkg/protocols/common/generators/load.go` (modified, +8/-0)
+```diff
+@@ -61,8 +61,16 @@ func (generator *PayloadGenerator) loadPayloadsFromFile(file io.ReadCloser) ([]s
+ 	}()
+ 
+ 	scanner := bufio.NewScanner(file)
++	firstLine := true
+ 	for scanner.Scan() {
+ 		text := scanner.Text()
++		// A UTF-8 byte order mark (written by Windows editors) only appears
++		// at the start of the file. Strip it from the first line alone: a
++		// U+FEFF on a later line is payload data and must be preserved.
++		if firstLine {
++			text = strings.TrimPrefix(text, "\ufeff")
++			firstLine = false
++		}
+ 		if text == "" {
+ 			continue
+ 		}
+```
+
+**File**: `pkg/protocols/common/generators/load_test.go` (modified, +24/-0)
+```diff
+@@ -99,6 +99,30 @@ func TestLoadPayloadsFromFile_SkipsEmpty(t *testing.T) {
+ 	}
+ }
+ 
++func TestLoadPayloadsFromFile_StripsByteOrderMark(t *testing.T) {
++	g := newTestGenerator()
++	rc := io.NopCloser(strings.NewReader("\ufeffone\ntwo\n"))
++	lines, err := g.loadPayloadsFromFile(rc)
++	if err != nil {
++		t.Fatalf("err: %v", err)
++	}
++	if len(lines) != 2 || lines[0] != "one" || lines[1] != "two" {
++		t.Fatalf("unexpected: %#v", lines)
++	}
++}
++
++func TestLoadPayloadsFromFile_KeepsLaterByteOrderMark(t *testing.T) {
++	g := newTestGenerator()
++	rc := io.NopCloser(strings.NewReader("\ufeffone\n\ufefftwo\nthree\n"))
++	lines, err := g.loadPayloadsFromFile(rc)
++	if err != nil {
++		t.Fatalf("err: %v", err)
++	}
++	if len(lines) != 3 || lines[0] != "one" || lines[1] != "\ufefftwo" || lines[2] != "three" {
++		t.Fatalf("unexpected: %#v", lines)
++	}
++}
++
+ func TestValidate_AllowsInlineMultiline(t *testing.T) {
+ 	g := newTestGenerator()
+ 	inline := "x\ny\n"
+```
+
+---
+
+### Incident Patch 2: `f63a8bec` (2026-12-08)
+**Commit Message**: fix(fuzz): preserve JSON and GraphQL number precision (#8348) (#8427)
+
+* fix(fuzz): preserve JSON and GraphQL number precision (#8348)
+
+* fix(fuzz): address PR review feedback (#8348)
+
+**File**: `pkg/fuzz/component/body_test.go` (modified, +74/-0)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"sync"
+ 	"testing"
+ 
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/httpbody"
+ 	"github.com/projectdiscovery/retryablehttp-go"
+ 	urlutil "github.com/projectdiscovery/utils/url"
+@@ -352,6 +353,79 @@ func TestBodyRegularJSONNotForcedToGraphql(t *testing.T) {
+ 	require.Equal(t, `{"foo":"baz"}`, string(newBody))
+ }
+ 
++func TestBodyComponentKeepsLargeJSONIntegers(t *testing.T) {
++	raw := `{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345,"name":"alice"}`
++	req, err := retryablehttp.NewRequest("POST", "https://example.com", strings.NewReader(raw))
++	require.NoError(t, err)
++	req.Header.Set("Content-Type", "application/json")
++
++	body := New(RequestBodyComponent)
++	parsed, err := body.Parse(req)
++	require.NoError(t, err)
++	require.True(t, parsed)
++
++	seen := map[string]string{}
++	_ = body.Iterate(func(key string, value interface{}) error {
++		seen[key] = types.ToString(value)
++		return nil
++	})
++	require.Equal(t, "9007199254740993", seen["id"])
++	require.Equal(t, "1.10", seen["price"])
++	require.Equal(t, "1795243533176012345", seen["snowflake"])
++	require.Equal(t, "alice", seen["name"])
++
++	// Fuzzing an unrelated field leaves untouched numbers exact.
++	require.NoError(t, body.SetValue("name", "bob"))
++	rebuilt, err := body.Rebuild()
++	require.NoError(t, err)
++	newBody, err := io.ReadAll(rebuilt.Body)
++	require.NoError(t, err)
++	require.Equal(t, `{"id":9007199254740993,"name":"bob","price":1.10,"snowflake":1795243533176012345}`, string(newBody))
++
++	// Non-numeric fuzz payloads on numeric fields are still rejected, while valid
++	// numbers (including large integers and decimals) can be set and restored.
++	require.ErrorIs(t, body.SetValue("id", "9007199254740993'"), ErrSetValue)
++	require.ErrorIs(t, body.SetValue("price", "01"), ErrSetValue)
++	require.NoError(t, body.SetValue("id", "9007199254740994"))
++	require.NoError(t, body.SetValue("price", "2.50"))
++	rebuilt, err = body.Rebuild()
++	require.NoError(t, err)
++	newBody, err = io.ReadAll(rebuilt.Body)
++	require.NoError(t, err)
++	require.Equal(t, `{"id":9007199254740994,"name":"bob","price":2.50,"snowflake":1795243533176012345}`, string(newBody))
++
++	require.NoError(t, body.SetValue("price", seen["price"]))
++}
++
++func TestBodyComponentKeepsGraphqlVariableNumbers(t *testing.T) {
++	raw := `{"query":"mutation ($id: ID!, $price: Float!, $name: String!) { update(id: $id, price: $price, name: $name) { ok } }","variables":{"id":9007199254740993,"price":1.10,"name":"alice"}}`
++	req, err := retryablehttp.NewRequest("POST", "https://example.com/graphql", strings.NewReader(raw))
++	require.NoError(t, err)
++	req.Header.Set("Content-Type", "application/json")
++
++	body := New(RequestBodyComponent)
++	parsed, err := body.Parse(req)
++	require.NoError(t, err)
++	require.True(t, parsed)
++
++	seen := map[string]string{}
++	_ = body.Iterate(func(key string, value interface{}) error {
++		seen[key] = types.ToString(value)
++		return nil
++	})
++	require.Equal(t, "9007199254740993", seen["id"])
++	require.Equal(t, "1.10", seen["price"])
++
++	require.NoError(t, body.SetValue("name", "bob"))
++	rebuilt, err := body.Rebuild()
++	require.NoError(t, err)
++	newBody, err := io.ReadAll(rebuilt.Body)
++	require.NoError(t, err)
++	require.Contains(t, string(newBody), `"id":9007199254740993`)
++	require.Contains(t, string(newBody), `"price":1.10`)
++	require.Contains(t, string(newBody), `"name":"bob"`)
++}
++
+ func TestBodyFormComponentKeepsParametersNamedLikeDuplicateAliases(t *testing.T) {
+ 	req, err := retryablehttp.NewRequest("POST", "https://example.com", strings.NewReader("address=home&address_1=keep"))
+ 	require.NoError(t, err)
+```
+
+**File**: `pkg/fuzz/component/value.go` (modified, +18/-0)
+```diff
+@@ -1,13 +1,15 @@
+ package component
+ 
+ import (
++	stdjson "encoding/json"
+ 	"reflect"
+ 	"strconv"
+ 
+ 	"github.com/leslie-qiwa/flat"
+ 	"github.com/logrusorgru/aurora/v4"
+ 	"github.com/projectdiscovery/gologger"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/dataformat"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
  )
+ 
+ // Value is a value component containing a single
+@@ -102,6 +104,11 @@ func (v *Value) SetParsedValue(key, value string) bool {
+ 		origValue = v
+ 	case string:
+ 		origValue = value
++	case json.Number:
++		if !isValidJSONNumber(value) {
++			return false
++		}
++		origValue = json.Number(value)
+ 	case int, int32, int64, float32, float64:
+ 		parsed, err := strconv.ParseInt(value, 10, 64)
+ 		if err != nil {
+@@ -186,3 +193,14 @@ func IsTypedSlice(v interface{}) ([]interface{}, bool) {
+ 	}
+ 	return nil, false
+ }
++
++// isValidJSONNumber reports whether s matches the RFC 8259 JSON number grammar.
++func isValidJSONNumber(s string) bool {
++	if s == "" {
++		return false
++	}
++	first, last := s[0], s[len(s)-1]
++	startsLikeNumber := first == '-' || ('0' <= first && first <= '9')
++	endsWithDigit := '0' <= last && last <= '9'
++	return startsLikeNumber && endsWithDigit && stdjson.Valid([]byte(s))
++}
+```
+
+**File**: `pkg/fuzz/dataformat/dataformat_test.go` (modified, +14/-0)
+```diff
+@@ -2,6 +2,8 @@ package dataformat
+ 
+ import (
+ 	"testing"
++
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestDataformatDecodeEncode_JSON(t *testing.T) {
+@@ -60,3 +62,15 @@ func TestDataformatDecodeEncode_XML(t *testing.T) {
+ 		t.Fatal("unexpected data")
+ 	}
+ }
++
++func TestDataformatDecodeEncode_JSONKeepsLargeIntegers(t *testing.T) {
++	obj := `{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345}`
++
++	decoded, err := Decode(obj)
++	require.NoError(t, err)
++	require.Equal(t, JSONDataFormat, decoded.DataFormat)
++
++	encoded, err := Encode(decoded.Data, decoded.DataFormat)
++	require.NoError(t, err)
++	require.Equal(t, obj, encoded)
++}
+```
+
+**File**: `pkg/fuzz/dataformat/graphql.go` (modified, +2/-2)
+```diff
+@@ -60,7 +60,7 @@ func parseGraphQLHTTPBody(data string, validateQuery bool) (graphQLHTTPBody, boo
+ 	}
+ 
+ 	var body graphQLHTTPBody
+-	if err := json.Unmarshal([]byte(trimmed), &body); err != nil {
++	if err := json.UnmarshalUseNumber([]byte(trimmed), &body); err != nil {
+ 		return graphQLHTTPBody{}, false
+ 	}
+ 	if strings.TrimSpace(body.Query) == "" {
+@@ -419,7 +419,7 @@ func goValueToAST(value any, original ast.Value) ast.Value {
+ 	case float32:
+ 		return &ast.FloatValue{Kind: kinds.FloatValue, Value: fmt.Sprintf("%v", v)}
+ 	case float64:
+-		// JSON numbers decode as float64; keep integers looking like ints when possible.
++		// Keep whole float64 values formatted as integers when possible.
+ 		if v == float64(int64(v)) {
+ 			return &ast.IntValue{Kind: kinds.IntValue, Value: fmt.Sprintf("%d", int64(v))}
+ 		}
+```
+
+**File**: `pkg/fuzz/dataformat/graphql_test.go` (modified, +21/-1)
+```diff
+@@ -66,7 +66,7 @@ func TestGraphqlDecodeEncodeVariables(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Equal(t, map[string]any{
+ 		"host":   "example.com",
+-		"port":   float64(80),
++		"port":   json.Number("80"),
+ 		"path":   "/robots.txt",
+ 		"scheme": "http",
+ 	}, fuzzableKV(t, decoded))
+@@ -290,3 +290,23 @@ func TestGraphqlEncodeRoundTripPreservesQueryWhenFuzzingVariables(t *testing.T)
+ 	require.Equal(t, originalQuery, again.Get(graphqlMetaQuery))
+ 	require.Equal(t, "evil.example", again.Get("host"))
+ }
++
++func TestGraphqlDecodeEncode_KeepsVariableNumbers(t *testing.T) {
++	g := NewGraphql()
++	body := `{"query":"mutation ($id: ID!, $price: Float!, $note: String!) { update(id: $id, price: $price, note: $note) { ok } }","variables":{"id":9007199254740993,"price":1.10,"snowflake":1795243533176012345,"nested":{"count":9007199254740995},"note":"hello"}}`
++
++	decoded, err := g.Decode(body)
++	require.NoError(t, err)
++	require.Equal(t, json.Number("9007199254740993"), decoded.Get("id"))
++	require.Equal(t, json.Number("1.10"), decoded.Get("price"))
++	require.Equal(t, json.Number("1795243533176012345"), decoded.Get("snowflake"))
++
++	decoded.Set("note", "fuzzed")
++	encoded, err := g.Encode(decoded)
++	require.NoError(t, err)
++	require.Contains(t, encoded, `"id":9007199254740993`)
++	require.Contains(t, encoded, `"price":1.10`)
++	require.Contains(t, encoded, `"snowflake":1795243533176012345`)
++	require.Contains(t, encoded, `"count":9007199254740995`)
++	require.Contains(t, encoded, `"note":"fuzzed"`)
++}
+```
+
+**File**: `pkg/fuzz/dataformat/json.go` (modified, +1/-1)
+```diff
+@@ -38,7 +38,7 @@ func (j *JSON) Encode(data KV) (string, error) {
+ // Decode decodes the data from JSON format
+ func (j *JSON) Decode(data string) (KV, error) {
+ 	var decoded map[string]interface{}
+-	err := json.Unmarshal([]byte(data), &decoded)
++	err := json.UnmarshalUseNumber([]byte(data), &decoded)
+ 	return KVMap(decoded), err
+ }
  
 ```
 
-**File**: `pkg/js/compiler/pool_resize_race_test.go` (added, +41/-0)
+**File**: `pkg/utils/json/json.go` (modified, +25/-7)
 ```diff
-@@ -0,0 +1,41 @@
-+package compiler
-+
+@@ -7,17 +7,35 @@
+ 
+ package json
+ 
+-import "github.com/bytedance/sonic"
 +import (
-+	"context"
-+	"sync"
-+	"testing"
++	stdjson "encoding/json"
+ 
+-var api = sonic.ConfigStd
++	"github.com/bytedance/sonic"
 +)
 +
-+func TestPoolResizeIsRaceFree(t *testing.T) {
-+	lazySgInit()
-+	orig := GetPoolingJsVmConcurrency()
-+	defer SetPoolingJsVmConcurrency(orig)
-+	var wg sync.WaitGroup
-+	for i := 0; i < 4; i++ {
-+		wg.Add(1)
-+		go func() {
-+			defer wg.Done()
-+			for j := 0; j < 200; j++ {
-+				sgResizeCheck(context.Background())
-+			}
-+		}()
++var (
++	api          = sonic.ConfigStd
++	apiUseNumber = sonic.Config{
++		EscapeHTML:       true,
++		SortMapKeys:      true,
++		CompactMarshaler: true,
++		CopyString:       true,
++		ValidateString:   true,
++		UseNumber:        true,
++	}.Froze()
++)
++
++// Number represents a JSON number literal.
++type Number = stdjson.Number
+ 
+ // Exported functions from the [sonic.API].
+ var (
+-	Marshal       = api.Marshal
+-	Unmarshal     = api.Unmarshal
+-	MarshalIndent = api.MarshalIndent
+-	NewDecoder    = api.NewDecoder
+-	NewEncoder    = api.NewEncoder
++	Marshal            = api.Marshal
++	Unmarshal          = api.Unmarshal
++	UnmarshalUseNumber = apiUseNumber.Unmarshal
++	MarshalIndent      = api.MarshalIndent
++	NewDecoder         = api.NewDecoder
++	NewEncoder         = api.NewEncoder
+ )
+ 
+ // Encoder is a JSON encoder.
+```
+
+**File**: `pkg/utils/json/json_fallback.go` (modified, +28/-1)
+```diff
+@@ -2,7 +2,17 @@
+ 
+ package json
+ 
+-import "github.com/goccy/go-json"
++import (
++	"bytes"
++	stdjson "encoding/json"
++	"fmt"
++	"io"
++
++	"github.com/goccy/go-json"
++)
++
++// Number represents a JSON number literal.
++type Number = stdjson.Number
+ 
+ // Exported functions from the [json] package.
+ var (
+@@ -13,6 +23,23 @@ var (
+ 	NewEncoder    = json.NewEncoder
+ )
+ 
++// UnmarshalUseNumber parses JSON-encoded data while decoding numbers into
++// Number instead of float64, and rejects trailing tokens after the value.
++func UnmarshalUseNumber(data []byte, v interface{}) error {
++	dec := stdjson.NewDecoder(bytes.NewReader(data))
++	dec.UseNumber()
++	if err := dec.Decode(v); err != nil {
++		return err
 +	}
-+	for j := 0; j < 200; j++ {
-+		SetPoolingJsVmConcurrency(50 + j%7)
++	if tok, err := dec.Token(); !(tok == nil && err == io.EOF) {
++		if err != nil && err != io.EOF {
++			return err
++		}
++		return fmt.Errorf("unexpected trailing JSON token %v", tok)
 +	}
-+	wg.Wait()
++	return nil
 +}
 +
-+func TestPoolResizeFollowsSetting(t *testing.T) {
-+	lazySgInit()
-+	orig := GetPoolingJsVmConcurrency()
-+	defer func() {
-+		SetPoolingJsVmConcurrency(orig)
-+		sgResizeCheck(context.Background())
-+	}()
-+	SetPoolingJsVmConcurrency(orig + 3)
-+	sgResizeCheck(context.Background())
-+	if got := int(pooljscSize.Load()); got != orig+3 {
-+		t.Fatalf("pool size = %d, want %d", got, orig+3)
-+	}
-+}
+ // Encoder is a JSON encoder.
+ type Encoder = json.Encoder
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2813,92 +2461,65 @@ package put on the default mux on this
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pdcp): do not drop results when a chunk overflows and drain on close
+## X. strip UTF-8 BOM and raise the line cap in SDK target reader and payload files
 
 **RULE**:
-When implementing operations in `internal/pdcp/writer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/load_targets_reader_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `988e2548`: pdcp): do not drop results when a chunk overflows and drain on close. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c4b32bdb`: strip UTF-8 BOM and raise the line cap in SDK target reader and payload files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/pdcp/writer.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/load_targets_reader_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
-	mu        sync.Mutex
-	u.mu.Lock()
-	u.mu.Unlock()
-	u.mu.Lock()
-	u.mu.Unlock()
-	u.mu.Lock()
-	defer u.mu.Unlock()
-			select {
-			case ch <- data:
-			case <-ctx.Done():
-				// the uploader is gone. Keep reading so writers of the
-				// pipe never block on a reader that stopped, and drop
-				// what is left.
-				_, _ = io.Copy(io.Discard, reader)
-				return
-			}
-	// done is signalled once, after the final flush
-		if scanID := u.getScanID(); scanID == "" {
-			u.Logger.Info().Msgf("%v Scan results uploaded to cloud, you can view scan results at %v", u.counter.Load(), getScanDashBoardURL(scanID, u.getTeamID()))
-	// flush uploads the buffer. It reports whether the buffer is empty after.
-	flush := func() bool {
-		if buff.Len() == 0 {
-			return true
-		}
-		if err := u.uploadChunk(buff); err != nil {
-			u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
-			return false
-		}
+package nuclei
+
+import (
+	"context"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
+)
+
+func loadedTargets(t *testing.T, e *NucleiEngine) []string {
+	t.Helper()
+	var got []string
+	e.inputProvider.Iterate(func(m *contextargs.MetaInput) bool {
+		got = append(got, m.Input)
 		return true
-	}
-			flush()
-			flush()
-				flush()
-			if buff.Len() > 0 && buff.Len()+len(line) > MaxChunkSize {
-				// flush existing buffer, the line goes into the next chunk. The
-				// upload client has already retried, so a chunk that still fails
-				// is dropped: appending to it would gro
+	})
+	return got
+}
+
+// A list saved by a Windows editor starts with a UTF-8 byte order mark. It
+// must not become part of the first target.
+func TestLoadTargetsFromReaderStripsByteOrderMark(t *testing.T) {
+	ne, err := NewNucleiEngineCtx(context.Background())
+	require.NoError(t, err)
+	defer ne.Close()
+
+	ne.LoadTargetsFromReader(strings.NewReader("\ufeffhttp://first.example.test\nhttp://second.example.test\nhttp://third.example.test\n"), false)
+	require.ElementsMatch(t, []string{"http://first.example.test", "http://second.example.test", "http://third.example.test"}, loadedTargets(t, ne))
+}
+
+// Only the first line may lose a BOM; one on a later line is data.
+func TestLoadTargetsFromReaderKeepsLaterByteOrderMark(t *testing.T) {
+	ne, err := NewNucleiEngineCtx(context.Background())
+	require.NoError(t, err)
+	defer ne.Close
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			ch <- data
-	// wait for context to be done
-		if u.scanID == "" {
-			u.Logger.Info().Msgf("%v Scan results uploaded to cloud, you can view scan results at %v", u.counter.Load(), getScanDashBoardURL(u.scanID, u.TeamID))
-			if buff.Len() > 0 {
-				if err := u.uploadChunk(buff); err != nil {
-					u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
-				}
-			}
-			if buff.Len() > 0 {
-				if err := u.uploadChunk(buff); err != nil {
-					u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
-				}
-			}
-				if buff.Len() > 0 {
-					if err := u.uploadChunk(buff); err != nil {
-						u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
-					}
-				}
-			if buff.Len()+len(line) > MaxChunkSize {
-				// flush existing buffer
-				if err := u.uploadChunk(buff); err != nil {
-					u.Logger.Error().Msgf("Failed to upload scan results on cloud: %v", err)
-			} else {
-				buff.WriteString(line)
-	u.Logger.Warning().Msgf("Uploaded results chunk, you can view scan results at %v", getScanDashBoardURL(u.scanID, u.TeamID))
-	if uploadResp.ID != "" && u.scanID == "" {
-		u.scanID = uploadResp.ID
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `988e2548` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c4b32bdb` are properly handled with clean fallback behavior.
