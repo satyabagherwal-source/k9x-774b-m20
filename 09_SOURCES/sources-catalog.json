@@ -4313,10 +4313,10 @@
     "repository": "Agent-Field/agentfield",
     "platform": "github",
     "sourceUrl": "https://github.com/Agent-Field/agentfield",
-    "sourceVersion": "f8508a21",
+    "sourceVersion": "43ee81c5",
     "license": "Apache-2.0",
-    "contentHash": "937b2237ec657a348bf1e075efc2653d26f1692c87f3c84af6f0a063957aa763",
-    "lastHarvestedAt": "2026-12-04T05:35:31.173Z",
+    "contentHash": "ffd51ca86de6f610cb88b4c832dd1f1c75b778ce7c4e0bd1d7b19f2d08589644",
+    "lastHarvestedAt": "2026-12-08T06:08:21.296Z",
     "learningId": "learn-github-agent-field-agentfield"
   },
   "typedb-typedb": {
@@ -10575,8 +10575,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
     "sourceVersion": "hf-minimaxai-minimax-m3.1-flash",
     "license": "Open-Source",
-    "contentHash": "0aa9e08ed0645664ffd9d603dc5a2b761f1abb2aaf3c8aa8e06cfdd14ae3a55f",
-    "lastHarvestedAt": "2026-12-03T18:47:20.208Z",
+    "contentHash": "0605beaf5a74a60ab7a13617ed805e186ee9258ace6d58e0ff6b16bddefd2b0d",
+    "lastHarvestedAt": "2026-12-08T06:08:11.858Z",
     "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash"
   },
   "nomadamas-cozyclay": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T05:57:59.758Z",
-    "lastVerified": "2026-12-08T05:57:59.758Z",
+    "lastChecked": "2026-12-08T06:08:24.894Z",
+    "lastVerified": "2026-12-08T06:08:24.894Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -207,9 +207,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-08T00:55:38.259Z",
+    "lastChecked": "2026-12-08T06:08:18.430Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-08T00:55:38.259Z"
+    "lastVerified": "2026-12-08T06:08:18.430Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T05:22:45.747Z",
+    "lastChecked": "2026-12-08T06:08:23.616Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T05:22:45.747Z"
+    "lastVerified": "2026-12-08T06:08:23.616Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -4003,9 +4003,9 @@
   "fujiapple852-trippy": {
     "name": "trippy",
     "officialUrl": "https://github.com/fujiapple852/trippy",
-    "lastChecked": "2026-12-06T18:08:35.858Z",
+    "lastChecked": "2026-12-08T06:08:08.466Z",
     "revisionIdentifier": "938605ba",
-    "lastVerified": "2026-12-06T18:08:35.858Z"
+    "lastVerified": "2026-12-08T06:08:08.466Z"
   },
   "hf-comfy-org-minimax-h3": {
     "name": "Comfy-Org/MiniMax-H3",
@@ -4253,22 +4253,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "agent-field-agentfield": {
-    "name": "agentfield",
+    "name": "Agent-Field/agentfield",
     "officialUrl": "https://github.com/Agent-Field/agentfield",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T03:35:12.290Z",
-    "lastVerified": "2026-12-07T03:35:12.290Z",
+    "lastChecked": "2026-12-08T06:08:19.763Z",
+    "lastVerified": "2026-12-08T06:08:19.763Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-field-agentfield",
-    "contentHash": "937b2237ec657a348bf1e075efc2653d26f1692c87f3c84af6f0a063957aa763",
+    "contentHash": "ffd51ca86de6f610cb88b4c832dd1f1c75b778ce7c4e0bd1d7b19f2d08589644",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f8508a21"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "spacejam-sled": {
     "name": "sled",
@@ -7756,8 +7755,8 @@
     "officialUrl": "https://github.com/vcaesar/riot",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T01:53:03.223Z",
-    "lastVerified": "2026-12-07T01:53:03.223Z",
+    "lastChecked": "2026-12-08T06:08:20.951Z",
+    "lastVerified": "2026-12-08T06:08:20.951Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vcaesar-riot",
@@ -10140,9 +10139,9 @@
   "obytes-react-native-template-obytes": {
     "name": "react-native-template-obytes",
     "officialUrl": "https://github.com/obytes/react-native-template-obytes",
-    "lastChecked": "2026-12-05T07:55:56.451Z",
+    "lastChecked": "2026-12-08T06:08:13.594Z",
     "revisionIdentifier": "fd9b358e",
-    "lastVerified": "2026-12-05T07:55:56.451Z"
+    "lastVerified": "2026-12-08T06:08:13.594Z"
   },
   "hf-lumineresearch-lumine2": {
     "name": "LumineResearch/Lumine2",
@@ -13160,12 +13159,12 @@
     "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T18:47:19.210Z",
-    "lastVerified": "2026-12-03T18:47:19.210Z",
+    "lastChecked": "2026-12-08T06:08:11.000Z",
+    "lastVerified": "2026-12-08T06:08:11.000Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-    "contentHash": "0aa9e08ed0645664ffd9d603dc5a2b761f1abb2aaf3c8aa8e06cfdd14ae3a55f",
+    "contentHash": "0605beaf5a74a60ab7a13617ed805e186ee9258ace6d58e0ff6b16bddefd2b0d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

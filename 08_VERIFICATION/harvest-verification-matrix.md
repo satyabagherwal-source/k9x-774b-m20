@@ -17067,3 +17067,5 @@
 | `CYCLE-20261208-F9PB` | `2026-12-08T05:57:42.239Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | Yes (`73fc0495...`) |
 | `CYCLE-20261208-FF65` | `2026-12-08T05:57:49.325Z` | `zoontek/react-native-permissions` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12898` | Yes (`9b766f2b...`) |
 | `CYCLE-20261208-FKMO` | `2026-12-08T05:57:56.400Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/datalevin-datalevin-learnings.md` | Yes (`c5a70a8d...`) |
+| `CYCLE-20261208-SRIL` | `2026-12-08T06:08:11.853Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`0605beaf...`) |
+| `CYCLE-20261208-SYSR` | `2026-12-08T06:08:21.291Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12899` | Yes (`ffd51ca8...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source**: github ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
-> **Source Version**: `f8508a21`  
+> **Source Version**: `43ee81c5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T05:35:29.760Z  
+> **Timestamp**: 2026-12-08T06:08:19.769Z  
 > **Learning ID**: `learn-github-agent-field-agentfield`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:35:29.755Z  
+> **Harvest Timestamp**: 2026-12-08T06:08:19.763Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Build, run and scale AI agents like API and microservices
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2687 stars
+- **Stars / Engagement**: 2694 stars
 
 ---
 
@@ -1397,11 +1397,11 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1268** (2026-12-07): **TypeScript SDK: proxy environment variables leak between tests on Windows**
+  *Symptoms*: ## Describe the bug  While setting up the TypeScript SDK on Windows, I encountered six failures in `tests/memory_redirects.test.ts`.  The history tests pass when run independently but fail when executed after the memory tests.  I traced the issue to `vi.stubEnv()` and `vi.unstubAllEnvs()`. Stubbing both uppercase and lowercase versions of proxy environment variables leaves a temporary proxy value behind on Windows.  ## Steps to reproduce  1. Clone the repository on Windows. 2. Navigate to `sdk/typescript`. 3. Run `npm ci`. 4. Run `npx vitest run tests/memory_redirects.test.ts`. 5. Observe six failures in the history test group.  Running only the history group produces 10 passing tests.  ## Expected behavior  All 20 redirect tests should pass, and temporary proxy environment variables should be restored between tests.  ## Screenshots / Logs  Before the fix:  - Tests: 6 failed, 14 passed. - Expected: `Request failed with status code 307`. - Received: `ECONNRESET` or `ECONNREFUSED`.  After the fix:  - All six redirect test failures are resolved. - The full SDK suite passes six additional tests. - SDK build passes. - 33 pre-existing test failures remain outside the scope of this change.  ## Environment  - OS: Windows - Node.js: v24.18.0 - npm: 12.2.3 - SDK: TypeScript  ## Proposed fix  Avoid stubbing differently cased versions of the same environment variables on Windows while preserving the existing behavior on other platforms.  The patch only modifies the test file. It does not
+
 - **Issue #1094** (2026-10-03): **test(sdk): verify Windows batch probe end-to-end and harden cmd.exe branch**
   *Symptoms*: Real Windows verification for `batchProbeInvocation` plus batch-path hardening. This supersedes the never-merged Windows test prepared for PR #1075, whose fix branch was overtaken by the environment-token template that landed on main in a different change.  ## Real Windows verification  A new win32-only end-to-end test in `sdk/typescript/tests/harness_doctor.test.ts`:  - Creates a directory whose name contains a space under the OS temp dir and writes a real `probe.cmd` inside it that echoes a unique marker, its own path, and its arguments. - Resolves the shim through `PATH`/`PATHEXT` using the actual `findExecutable` (via a `codex.cmd` shim that forwards to `probe.cmd`). - Calls `harnessDoctor`, which invokes `defaultVersionProbe`, exercising the real `batchProbeInvocation` path with the actual `execFile` (mock passthrough to `vi.importActual`, restored after) — so `cmd.exe` genuinely executes with `/d /v:off /s /c` and the fixed `%AGENTFIELD_PROBE_ARG_*%` token template. - Asserts the marker, the full spaced path, and the `--version` argument come back, and the health result is `usable: true` with no `version_probe_failed` issue. - Skipped on non-Windows hosts, so Linux CI is unaffected.  A narrow `windows-latest` Node 20 job in `.github/workflows/sdk-typescript.yml` runs only `tests/harness_doctor.test.ts` and is wired into the existing required-checks aggregate.  ## Batch-path hardening  - `defaultVersionProbe` batch and non-batch paths now use explicit, separate `execFile
-
-- **Issue #1089** (2026-10-20): **Python SDK: remaining env flags with strict boolean parsing**
-  *Symptoms*: #1082 fixed `AsyncConfig.from_environment()` so the `AGENTFIELD_ASYNC_*` flags accept the same truthy/falsy vocabulary as the rest of the SDK (`1/true/yes/on`, `0/false/no/off`, unknown keeps the default). A few env flags still parse more strictly:  - `sdk/python/agentfield/logger.py` ~112/115/117: `AGENTFIELD_LOG_PAYLOADS`, `AGENTFIELD_LOG_TRACKING` and `AGENTFIELD_LOG_FIRE` use `== "true"`, so `=1` doesn't enable them. - `agent.py` ~183: the truthy set is `{"1","true","yes"}`, with no `"on"`. - `agent_server.py` ~757/792: `== "1"` and `== "true"`.  Also from the #1082 review: each `AsyncConfig` flag parser bakes in the field's built-in default, so a subclass that changes a default gets the wrong value for an unrecognised string. One parser that raises `ValueError` on unknown values, letting `get_env_var`'s existing fallback return the class's real default, would fix that. The #1082 author offered to follow up.  Small, low risk. Good first issue material. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1418,81 +1418,1250 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `857fa8d7` (2026-12-03)
-**Commit Message**: fix(sdk-ts): send the API key on every DID control-plane request (#1267)
+### Incident Patch 1: `6f51ec65` (2026-12-07)
+**Commit Message**: fix: control plane and UI fixes (#1171)
 
-Initiative by Gane
+* fix(web): send the API key on direct fetches; unwrap replayed playground input
 
-DidClient was constructed with config.defaultHeaders, which is never
-set by callers, instead of the apiKey-derived header MemoryClient
-already uses. Every /did/register call went out unauthenticated and
-the control plane returned 401.
+Several UI calls use fetch directly instead of the shared client and never send X-API-Key, so with API key auth on they fail with 401: the Integrations and Triggers pages, the trigger sheet, new-trigger dialog and event replay, step approval actions, the workflow graph's step details, execution retry, and the DID resolution bundle download. Two of them read the key from storage slots the app never writes (localStorage agentfield_api_key, sessionStorage apiKey). They now use one authHeaders() helper backed by the key the app signed in with.
 
-Reuses the same authHeaders object (with X-API-Key injected from
-apiKey) for MemoryClient, MemoryEventClient and DidClient, matching
-the fix already applied to the Go SDK's DID client in v0.1.118 (#858).
+Replaying a run in the Playground pre-filled the stored request body, which is the whole {"input": {...}} envelope; Execute wrapped it again, so the reasoner received input.input and rejected the call with missing required fields. The envelope is now removed when the box is filled from a replay or a recent run, and before execute.
 
-Co-authored-by: Claude Sonnet 5 <[REDACTED_EMAIL]>
+* fix(web): playground View run opens the run, not the execution id
 
-**File**: `sdk/typescript/src/agent/Agent.ts` (modified, +10/-8)
+The execute response carries both execution_id and run_id; the Playground preferred execution_id, so View run went to /runs/<ex
+
+**File**: `control-plane/internal/handlers/ui/did.go` (modified, +22/-0)
 ```diff
-@@ -186,20 +186,22 @@ export class Agent {
-       apiKey: this.config.apiKey,
-       headers: this.sanitizeDefaultHeaders(this.config.defaultHeaders)
-     });
--    const memoryHeaders = { ...this.config.defaultHeaders };
-+    const authHeaders = { ...this.config.defaultHeaders };
-     // Header names are case insensitive; explicit defaults retain precedence.
--    const hasMemoryHeader = (name: string) => Object.entries(memoryHeaders)
-+    const hasAuthHeader = (name: string) => Object.entries(authHeaders)
-       .some(([key, value]) => key.toLowerCase() === name.toLowerCase() && value != null);
--    if (this.config.apiKey && !hasMemoryHeader('X-API-Key')) {
--      memoryHeaders['X-API-Key'] = this.config.apiKey;
-+    if (this.config.apiKey && !hasAuthHeader('X-API-Key')) {
-+      authHeaders['X-API-Key'] = this.config.apiKey;
-     }
--    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, memoryHeaders);
--    const memoryEventHeaders = { ...memoryHeaders };
--    if (!hasMemoryHeader('X-Agent-Node-ID')) {
-+    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, authHeaders);
-+    const memoryEventHeaders = { ...authHeaders };
-+    if (!hasAuthHeader('X-Agent-Node-ID')) {
-       memoryEventHeaders['X-Agent-Node-ID'] = this.config.nodeId;
-     }
-     this.memoryEventClient = new MemoryEventClient(this.config.agentFieldUrl!, memoryEventHeaders);
--    this.didClient = new DidClient(this.config.agentFieldUrl!, this.config.defaultHeaders);
-+    // DidClient needs the same X-API-Key as MemoryClient — without it every
-+    // /did/register call goes out unauthenticated and the control plane 401s.
-+    this.didClient = new DidClient(this.config.agentFieldUrl!, authHeaders);
-     this.didManager = new DidManager(this.didClient, this.config.nodeId);
-     this.executionLogger = createExecutionLogger({
-       contextProvider: () => this.buildExecutionLogContext(),
+@@ -390,9 +390,31 @@ func (h *DIDHandler) GetWorkflowVCChainHandler(c *gin.Context) {
+ 	}
+ 
+ 	handlers.SetVCChainVerifiabilityHeader(c, response)
++	if c.Query("view") == "summary" {
++		c.JSON(http.StatusOK, summarizeWorkflowVCChain(response))
++		return
++	}
+ 	c.JSON(http.StatusOK, response)
+ }
+ 
++// summarizeWorkflowVCChain drops the per-step credentials, their documents and
++// the DID resolution bundle from a chain, keeping its status, step counts,
++// verifiability and the workflow credential's issuer. A run page shows only
++// those, and the full chain grows by a signed document per step — megabytes
++// for a run of a few thousand steps — so the page asks for this view and the
++// full chain is fetched only when someone downloads or verifies it.
++func summarizeWorkflowVCChain(chain *types.WorkflowVCChainResponse) *types.WorkflowVCChainResponse {
++	if chain == nil {
++		return nil
++	}
++	summary := *chain
++	summary.ComponentVCs = []types.ExecutionVC{}
++	summary.DIDResolutionBundle = nil
++	summary.WorkflowVC.ComponentVCs = []string{}
++	summary.WorkflowVC.VCDocument = nil
++	return &summary
++}
++
+ // DownloadVCHandler handles requests to download a VC document.
+ // GET /api/ui/v1/vc/:vc_id/download
+ func (h *DIDHandler) DownloadVCHandler(c *gin.Context) {
 ```
 
-**File**: `sdk/typescript/tests/agent.test.ts` (modified, +6/-0)
+**File**: `control-plane/internal/handlers/ui/did_vc_chain_verifiable_test.go` (modified, +45/-0)
 ```diff
-@@ -53,6 +53,12 @@ describe('Agent', () => {
-     expect(agent.config.agentFieldUrl).toBe('http://localhost:8080');
-   });
- 
-+  it('forwards apiKey to the DID client so /did/register authenticates', () => {
-+    const agent = new Agent({ nodeId: 'test-agent', apiKey: 'secret-key' });
+@@ -111,3 +111,48 @@ func TestC1F1HistoricalWorkflowChainRoutes(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+    expect((agent as any).didClient.defaultHeaders['X-API-Key']).toBe('secret-key');
++// The summary view a run page asks for carries the chain's status and
++// verifiability but none of the per-step credentials; the default view is
++// unchanged.
++func TestUIWorkflowVCChainSummaryViewOmitsPerStepCredentials(t *testing.T) {
++	gin.SetMode(gin.TestMode)
++
++	ls, registry, didService, vcService, didWebService, ctx := setupDIDHandlerServices(t)
++	seedDIDHandlerData(t, ls, registry, vcService, didWebService, ctx)
++
++	handler := NewDIDHandler(ls, didService, vcService, didWebService)
++	router := gin.New()
++	router.GET("/api/ui/v1/workflows/:workflowId/vc-chain", handler.GetWorkflowVCChainHandler)
++
++	full := performJSONRequest(router, http.MethodGet, "/api/ui/v1/workflows/wf-1/vc-chain", nil)
++	require.Equal(t, http.StatusOK, full.Code)
++	var fullChain types.WorkflowVCChainResponse
++	require.NoError(t, json.Unmarshal(full.Body.Bytes(), &fullChain))
++	require.NotEmpty(t, fullChain.ComponentVCs, "fixture should have per-step credentials")
++
++	rec := performJSONRequest(router, http.MethodGet, "/api/ui/v1/workflows/wf-1/vc-chain?view=summary", nil)
++	require.Equal(t, http.StatusOK, rec.Code)
++	require.Equal(t, full.Header().Get(handlers.VCChainVerifiableHeader), rec.Header().Get(handlers.VCChainVerifiableHeader))
++
++	body := decodeJSONResponse[map[string]any](t, rec)
++	require.Equal(t, []any{}, body["component_vcs"])
++	require.NotContains(t, body, "did_resolution_bundle")
++
++	var summary types.WorkflowVCChainResponse
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &summary))
++	require.Equal(t, fullChain.WorkflowID, summary.WorkflowID)
++	require.Equal(t, fullChain.Status, summary.Status)
++	require.Equal(t, fullChain.TotalSteps, summary.TotalSteps)
++	require.Equal(t, fullChain.Verifiable, summary.Verifiable)
++	require.Equal(t, fullChain.UnresolvedDIDs, summary.UnresolvedDIDs)
++	require.Equal(t, fullChain.WorkflowVC.IssuerDID, summary.WorkflowVC.IssuerDID)
++	require.Equal(t, fullChain.WorkflowVC.Status, summary.WorkflowVC.Status)
++	require.Empty(t, summary.WorkflowVC.VCDocument)
++	require.Less(t, rec.Body.Len(), full.Body.Len())
++}
++
++// A chain that was never built has no summary either.
++func TestSummarizeWorkflowVCChainOfNoChainIsNoChain(t *testing.T) {
++	require.Nil(t, summarizeWorkflowVCChain(nil))
++}
+```
+
+**File**: `control-plane/internal/storage/execution_records.go` (modified, +249/-23)
+```diff
+@@ -108,7 +108,10 @@ func (ls *LocalStorage) CreateExecutionRecord(ctx context.Context, exec *types.E
+ 		exec.ResultURI,
+ 		exec.SessionID,
+ 		exec.ActorID,
+-		exec.StartedAt,
++		// started_at is stored in UTC: SQLite compares it as stored text,
++		// so a row written in another zone would sort and filter by the
++		// wrong instant.
++		exec.StartedAt.UTC(),
+ 		exec.CompletedAt,
+ 		exec.DurationMS,
+ 		notesJSON,
+@@ -311,7 +314,7 @@ func (ls *LocalStorage) UpdateExecutionRecord(ctx context.Context, executionID s
+ 		updated.ResultURI,
+ 		updated.SessionID,
+ 		updated.ActorID,
+-		updated.StartedAt,
++		updated.StartedAt.UTC(),
+ 		updated.CompletedAt,
+ 		updated.DurationMS,
+ 		notesJSON,
+@@ -595,29 +598,73 @@ func (ls *LocalStorage) QueryRunSummaries(ctx context.Context, filter types.Exec
+ 	if offset < 0 {
+ 		offset = 0
+ 	}
++	// Offset comes from the caller's page number and is not clamped like
++	// limit. A page past the last run holds no rows, and answering it here
++	// keeps the offset out of every allocation below: the activity-index scan
++	// sizes its buffers from offset+limit, so a request for page 400000000
++	// would otherwise ask the allocator for terabytes (a fatal runtime error
++	// that no recover() catches) instead of returning an empty page.
++	if offset >= totalRuns {
++		return []*RunSummaryAggregation{}, totalRuns, nil
++	}
+ 
+ 	orderColumn := mapRunSummarySortColumn(filter.SortBy)
+ 	orderDirection := "DESC"
+ 	if !filter.SortDescending {
+ 		orderDirection = "ASC"
+ 	}
+ 
++	// Phase one picks the page: the run_ids of the requested slice, in order,
++	// computing only the sort key per run. Phase two aggregates every summary
++	// column for those runs alone. Aggregating all columns for every run and
++	// then keeping one page of them cost the whole table on every list
++	// request, which is most of what a polled Runs page paid for.
++	var pageRunIDs []string
++	var err error
++	// The activity walk stops once it has found offset+limit runs. A page that
++	// asks for more runs than exist (a short list, or its last page) would read
++	// the whole table through the walk's widening windows, so it takes the
++	// grouped query instead, which aggregates in the database and returns only
++	// the few run_ids there are.
++	if runSummaryFilterIsEmpty(filter) && orderColumn == "latest_activity" && orderDirection == "DESC" && offset+limit <= totalRuns {
++		pageRunIDs, err = ls.recentRunIDsByActivity(ctx, offset, limit)
++	} else {
++		pageRunIDs, err = ls.runSummaryPageRunIDs(ctx, whereClause, havingClause, args, orderColumn, orderDirection, limit, offset)
++	}
++	if err != nil {
++		return nil, 0, err
++	}
++	if len(pageRunIDs) == 0 {
++		return []*RunSummaryAggregation{}, totalRuns, nil
++	}
++
++	pagePlaceholders := strings.TrimSuffix(strings.Repeat("?,", len(pageRunIDs)), ",")
++	pageArgs := make([]interface{}, 0, len(pageRunIDs)+len(args))
++	for _, runID := range pageRunIDs {
++		pageArgs = append(pageArgs, runID)
++	}
++	pageArgs = append(pageArgs, args...)
++	pageWhere := " WHERE run_id IN (" + pagePlaceholders + ")"
++	if len(where) > 0 {
++		pageWhere += " AND " + strings.Join(where, " AND ")
++	}
++
+ 	query := fmt.Sprintf(`
+ 		SELECT
+ 			run_id,
+-			MIN(started_at) AS earliest_started,
+-			MAX(COALESCE(updated_at, started_at)) AS latest_activity,
+-			COUNT(*) AS total_executions,
++			%s AS earliest_started,
++			%s AS latest_activity,
++			%s AS total_executions,
+ 			SUM(CASE WHEN LOWER(status) = 'succeeded' THEN 1 ELSE 0 END) AS succeeded_count,
+-			SUM(CASE WHEN LOWER(status) = 'failed' THEN 1 ELSE 0 END) AS failed_count,
++			%s AS failed_count,
+ 			SUM(CASE WHEN LOWER(status) = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count,
+ 			SUM(CASE WHEN LOWER(status) = 'timeout' THEN 1 ELSE 0 END) AS timeout_count,
+ 			SUM(CASE WHEN LOWER(status) = 'running' THEN 1 ELSE 0 END) AS running_count,
+ 			SUM(CASE WHEN LOWER(status) = 'paused' THEN 1 ELSE 0 END) AS paused_count,
+ 			SUM(CASE WHEN LOWER(status) = 'pending' THEN 1 ELSE 0 END) AS pending_count,
+ 			SUM(CASE WHEN LOWER(status) = 'queued' THEN 1 ELSE 0 END) AS queued_count,
+ 			SUM(CASE WHEN LOWER(status) = 'waiting' THEN 1 ELSE 0 END) AS waiting_count,
+-			SUM(CASE WHEN LOWER(status) IN ('running','pending','queued','waiting') THEN 1 ELSE 0 END) AS active_executions,
++			%s AS active_executions,
+ 			MAX(CASE WHEN parent_execution_id IS NULL OR parent_execution_id = '' THEN execution_id END) AS root_execution_id,
+ 			MAX(CASE WHEN parent_execution_id IS NULL OR parent_execution_id = '' THEN status END) AS root_status,
+ 			MAX(CASE WHEN parent_execution_id IS NULL OR parent_execution_id = '' THEN status_reason END) AS root_error_category,
+@@ -626,25 +673,25 @@ func (ls *LocalStorage) QueryRunSummaries(ctx context.Context, filter types.Exec
+ 			MAX(CASE WHEN parent_execution_id IS NULL OR parent_execution_id = '' THEN reasoner_id END) AS root_reasoner_id,
+ 			MAX(session_id) AS session_id,
+ 			MAX(actor_id) AS actor_id,
+-			CASE
+-				WHEN SUM(CASE WHEN LOWER(status) IN ('failed','canc
+```
+
+**File**: `control-plane/internal/storage/execution_records_test.go` (modified, +75/-0)
+```diff
+@@ -2,6 +2,7 @@ package storage
+ 
+ import (
+ 	"encoding/json"
++	"fmt"
+ 	"math"
+ 	"strings"
+ 	"testing"
+@@ -622,6 +623,80 @@ func TestQueryRunSummariesClampsLimit(t *testing.T) {
+ 	require.Equal(t, "run-clamp", results[0].RunID)
+ }
+ 
++// Contract: a page past the last run is an empty page with the true total,
++// whatever the offset is, and answering it never sizes an allocation from the
++// offset. The runs API derives offset from an unbounded page number
++// ((page-1)*page_size), and an offset of 80 billion used to be a fatal
++// "runtime: out of memory" in the activity-index page path, which no
++// recover() catches, so one request took the control plane down.
++func TestQueryRunSummariesOffsetPastLastRunIsAnEmptyPage(t *testing.T) {
++	ls, ctx := setupLocalStorage(t)
++
++	base := time.Date(2024, 3, 1, 8, 0, 0, 0, time.UTC)
++	statuses := []types.ExecutionStatus{
++		types.ExecutionStatusSucceeded,
++		types.ExecutionStatusFailed,
++		types.ExecutionStatusRunning,
++	}
++	for i, status := range statuses {
++		at := base.Add(time.Duration(i) * time.Minute)
++		require.NoError(t, ls.CreateExecutionRecord(ctx, &types.Execution{
++			ExecutionID: fmt.Sprintf("exec-past-%d", i),
++			RunID:       fmt.Sprintf("run-past-%d", i),
++			AgentNodeID: "agent-x",
++			ReasonerID:  "review",
++			NodeID:      "node-x",
++			Status:      string(status),
++			StartedAt:   at,
++			CreatedAt:   at,
++			UpdatedAt:   at,
++		}))
++	}
++
++	succeeded := string(types.ExecutionStatusSucceeded)
++	filters := map[string]struct {
++		filter types.ExecutionFilter
++		total  int
++	}{
++		// Unfiltered newest-first: the activity-index path.
++		"newest-first": {types.ExecutionFilter{SortBy: "updated_at", SortDescending: true}, 3},
++		"default":      {types.ExecutionFilter{}, 3},
++		// Other orders and filtered lists take the grouped page query.
++		"oldest-first": {types.ExecutionFilter{SortBy: "updated_at"}, 3},
++		"by-status":    {types.ExecutionFilter{Status: &succeeded}, 1},
++		"active-only":  {types.ExecutionFilter{ActiveOnly: true}, 1},
++	}
++	offsets := []int{3, 4, 1000, math.MaxInt32, 80_000_000_000, math.MaxInt - 100, math.MaxInt}
++
++	for name, tc := range filters {
++		for _, offset := range offsets {
++			f := tc.filter
++			f.Limit = 200
++			f.Offset = offset
++			results, total, err := ls.QueryRunSummaries(ctx, f)
++			require.NoError(t, err, "%s offset %d", name, offset)
++			require.Equal(t, tc.total, total, "%s offset %d", name, offset)
++			require.Empty(t, results, "%s offset %d", name, offset)
++		}
++	}
++
++	// The last run is still reachable at the largest in-range offset, and one
++	// past it is empty.
++	last, total, err := ls.QueryRunSummaries(ctx, types.ExecutionFilter{
++		SortBy: "updated_at", SortDescending: true, Limit: 200, Offset: 2,
++	})
++	require.NoError(t, err)
++	require.Equal(t, 3, total)
++	require.Len(t, last, 1)
++	require.Equal(t, "run-past-0", last[0].RunID)
++
++	// The page scan is safe on its own too, for a caller that skips
++	// QueryRunSummaries' bound.
++	ids, err := ls.recentRunIDsByActivity(ctx, 80_000_000_000, 200)
++	require.NoError(t, err)
++	require.Empty(t, ids)
++}
++
+ func pointerTime(t time.Time) *time.Time {
+ 	return &t
+ }
+```
+
+**File**: `control-plane/internal/storage/execution_started_at_utc_test.go` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++package storage
++
++import (
++	"testing"
++	"time"
++
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++// SQLite compares started_at as the text the driver wrote, and the driver
++// writes a time in the zone it carries. An execution started in a zone west of
++// UTC therefore sorted, and filtered, as though it started hours earlier than
++// it did: a "since" bound given in UTC dropped it, and it fell behind runs
++// that really started before it. started_at is stored in UTC on insert and on
++// update so every row compares by instant.
++func TestExecutionStartedAtIsStoredInUTC(t *testing.T) {
++	ls, ctx := setupLocalStorage(t)
++
++	west := time.FixedZone("UTC-5", -5*60*60)
++	started := time.Date(2025, 6, 1, 10, 0, 0, 0, west) // 15:00 UTC
++	require.NoError(t, ls.CreateExecutionRecord(ctx, &types.Execution{
++		ExecutionID: "exec-west", RunID: "run-west", AgentNodeID: "agent", NodeID: "agent",
++		ReasonerID: "r", Status: string(types.ExecutionStatusRunning), StartedAt: started,
++	}))
++
++	since := time.Date(2025, 6, 1, 14, 30, 0, 0, time.UTC)
++	runs, total, err := ls.QueryRunSummaries(ctx, types.ExecutionFilter{StartTime: &since})
++	require.NoError(t, err)
++	require.Equal(t, 1, total, "an execution that started after the bound must pass it")
++	require.Len(t, runs, 1)
++	require.True(t, runs[0].EarliestStarted.Equal(started))
++
++	_, err = ls.UpdateExecutionRecord(ctx, "exec-west", func(current *types.Execution) (*types.Execution, error) {
++		current.Status = string(types.ExecutionStatusSucceeded)
++		current.StartedAt = current.StartedAt.In(west)
++		return current, nil
++	})
++	require.NoError(t, err)
++
++	var stored string
++	require.NoError(t, ls.requireSQLDB().QueryRowContext(ctx,
++		"SELECT CAST(started_at AS TEXT) FROM executions WHERE execution_id = ?", "exec-west").Scan(&stored))
++	require.Contains(t, stored, "15:00:00", "started_at should be written as its UTC instant, got %q", stored)
++
++	runs, total, err = ls.QueryRunSummaries(ctx, types.ExecutionFilter{StartTime: &since})
++	require.NoError(t, err)
++	require.Equal(t, 1, total)
++	require.Len(t, runs, 1)
++}
+```
+
+**File**: `control-plane/internal/storage/local.go` (modified, +48/-0)
+```diff
+@@ -608,6 +608,7 @@ func (ls *LocalStorage) createSchema(ctx context.Context) error {
+ 		if err := ls.ensurePostgresIndexes(ctx); err != nil {
+ 			return err
+ 		}
++		ls.ensureRunActivityIndex(ctx)
+ 		if err := ls.runPostgresMigrations(ctx); err != nil {
+ 			return fmt.Errorf("failed to run postgres migrations: %w", err)
+ 		}
+@@ -638,6 +639,10 @@ func (ls *LocalStorage) createSchema(ctx context.Context) error {
+ 		return fmt.Errorf("failed to run migrations: %w", err)
+ 	}
+ 
++	if err := ls.normalizeExecutionVCTimestamps(ctx); err != nil {
++		return fmt.Errorf("failed to normalize execution VC timestamps: %w", err)
++	}
++
+ 	if err := ls.setupWorkflowExecutionFTS(); err != nil {
+ 		if strings.Contains(err.Error(), "no such module: fts5") {
+ 			ls.ftsEnabled = false
+@@ -652,6 +657,7 @@ func (ls *LocalStorage) createSchema(ctx context.Context) error {
+ 	if err := ls.ensureSQLiteIndexes(); err != nil {
+ 		return err
+ 	}
++	ls.ensureRunActivityIndex(ctx)
+ 
+ 	if ls.vectorConfig.isEnabled() {
+ 		if err := ls.ensureVectorSchema(ctx); err != nil {
+@@ -830,6 +836,48 @@ func (ls *LocalStorage) ensurePostgresIndexes(ctx context.Context) error {
+ 	return nil
+ }
+ 
++// runActivityIndexStatement orders executions by the activity expression the
++// runs list sorts by, so an unfiltered "latest activity" page is read from the
++// newest end of one index instead of grouping the whole table. The expression
++// must stay byte-for-byte the one recentRunIDsByActivity orders by, or the
++// planner will not use it. The doubled parentheses are what PostgreSQL needs
++// for an expression column; SQLite accepts them too.
++const runActivityIndexStatement = "CREATE INDEX IF NOT EXISTS idx_executions_run_activity ON executions ((COALESCE(updated_at, started_at)), run_id)"
++
++// postgresRunActivityIndexStatement builds the same index CONCURRENTLY. An
++// ordinary build holds a lock that blocks every write to executions until it
++// finishes, and the first start after an upgrade builds it over the whole
++// table while other replicas are still recording executions.
++const postgresRunActivityIndexStatement = "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_executions_run_activity ON executions ((COALESCE(updated_at, started_at)), run_id)"
++
++// postgresInvalidRunActivityIndexQuery finds an index an interrupted
++// concurrent build left behind: IF NOT EXISTS skips it, and the planner never
++// uses an invalid index, so it has to be dropped by hand.
++const postgresInvalidRunActivityIndexQuery = `SELECT EXISTS (
++	SELECT 1 FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid
++	WHERE c.relname = 'idx_executions_run_activity' AND i.indrelid = 'executions'::regclass
++	AND NOT i.indisvalid)`
++
++// ensureRunActivityIndex creates the runs-list activity index. A failure is
++// logged, not fatal: the list returns the same page without it, only slower.
++func (ls *LocalStorage) ensureRunActivityIndex(ctx context.Context) {
++	statement := runActivityIndexStatement
++	if ls.mode == "postgres" {
++		statement = postgresRunActivityIndexStatement
++	}
++	if _, err := ls.db.ExecContext(ctx, statement); err != nil {
++		logger.Logger.Warn().Err(err).Msg("failed to create executions run activity index; the runs list will be slower")
++		return
++	}
++	if ls.mode != "postgres" {
++		return
++	}
++	var invalid bool
++	if err := ls.db.QueryRowContext(ctx, postgresInvalidRunActivityIndexQuery).Scan(&invalid); err == nil && invalid {
++		logger.Logger.Warn().Msg("executions run activity index is invalid (an earlier build was interrupted); run `DROP INDEX CONCURRENTLY idx_executions_run_activity` and restart to rebuild it")
++	}
++}
++
+ func (ls *LocalStorage) setupWorkflowExecutionFTS() error {
+ 	createFTSTable := `
+         CREATE VIRTUAL TABLE IF NOT EXISTS workflow_executions_fts USING fts5(
+```
+
+**File**: `control-plane/internal/storage/local_vc.go` (modified, +103/-4)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"strings"
+ 	"time"
+ 
++	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
+ 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
+ )
+ 
+@@ -32,7 +33,7 @@ func (ls *LocalStorage) StoreExecutionVC(ctx context.Context, vcID, executionID,
+ 			document_size_bytes = excluded.document_size_bytes;`
+ 
+ 	_, err := ls.db.ExecContext(ctx, query, vcID, executionID, workflowID, sessionID, issuerDID, targetDID,
+-		callerDID, vcDocument, signature, storageURI, documentSizeBytes, inputHash, outputHash, status, time.Now())
++		callerDID, vcDocument, signature, storageURI, documentSizeBytes, inputHash, outputHash, status, time.Now().UTC())
+ 	if err != nil {
+ 		return fmt.Errorf("failed to store execution VC: %w", err)
+ 	}
+@@ -54,9 +55,13 @@ func (ls *LocalStorage) StoreExecutionVCRecord(ctx context.Context, vc *types.Ex
+ 	if kind == "" {
+ 		kind = types.ExecutionVCKindExecution
+ 	}
+-	created := vc.CreatedAt
+-	if created.IsZero() {
+-		created = time.Now()
++	// created_at is always written in UTC. SQLite stores it as text and the
++	// created_after/created_before filters and ORDER BY compare that text, so
++	// a value in the host's zone would sort by its wall clock instead of its
++	// instant.
++	created := vc.CreatedAt.UTC()
++	if vc.CreatedAt.IsZero() {
++		created = time.Now().UTC()
+ 	}
+ 
+ 	query := `
+@@ -483,3 +488,97 @@ func (ls *LocalStorage) GetFullExecutionVC(vcID string) (json.RawMessage, string
+ 
+ 	return json.RawMessage(vcDocument), signature, nil
+ }
++
++const executionVCUTCMigration = "execution_vcs_utc_created_at"
++
++// normalizeExecutionVCTimestamps rewrites, once, every execution_vcs.created_at
++// that is not in the UTC text form the driver writes for a UTC time. Older
++// builds wrote created_at with time.Now() in the host's zone, so on a host west
++// of UTC a fresh VC sorted before an older UTC bound and fell out of a
++// created_after filter. The rewrite keeps the instant; only its spelling
++// changes. SQLite only: Postgres columns are timestamptz and compare by instant.
++func (ls *LocalStorage) normalizeExecutionVCTimestamps(ctx context.Context) error {
++	var done int
++	if err := ls.db.QueryRowContext(ctx, "SELECT COUNT(*) FROM schema_migrations WHERE version = ?", executionVCUTCMigration).Scan(&done); err != nil {
++		return fmt.Errorf("check %s: %w", executionVCUTCMigration, err)
++	}
++	if done > 0 {
++		return nil
++	}
++	n, err := ls.rewriteColumnToUTC(ctx, "execution_vcs", "created_at")
++	if err != nil {
++		return err
++	}
++	if _, err := ls.db.ExecContext(ctx, "INSERT INTO schema_migrations (version, description) VALUES (?, ?)",
++		executionVCUTCMigration, "Rewrite execution VC created_at to UTC"); err != nil {
++		return fmt.Errorf("record %s: %w", executionVCUTCMigration, err)
++	}
++	if n > 0 {
++		logger.Logger.Info().Int("rows", n).Msg("Rewrote execution VC created_at to UTC")
++	}
++	return nil
++}
++
++// rewriteColumnToUTC rewrites table.column to UTC for every row whose stored
++// text is not already "YYYY-MM-DD HH:MM:SS[.fff]+00:00", in batches so one
++// transaction never holds the whole table. The batches walk rowid upwards, so
++// the whole rewrite is one pass over the table.
++func (ls *LocalStorage) rewriteColumnToUTC(ctx context.Context, table, column string) (int, error) {
++	sel := fmt.Sprintf(`SELECT rowid, %[1]s FROM %[2]s
++		WHERE rowid > ? AND %[1]s IS NOT NULL AND NOT (%[1]s LIKE '____-__-__ __:__:__%%+00:00')
++		ORDER BY rowid LIMIT 5000`, column, table)
++	upd := fmt.Sprintf("UPDATE %s SET %s = ? WHERE rowid = ?", table, column)
++	type fix struct {
++		id int64
++		at time.Time
++	}
++	total := 0
++	var after int64
++	for {
++		rows, err := ls.db.QueryContext(ctx, sel, after)
++		if err != nil {
++			return total, fmt.Errorf("scan %s.%s: %w", table, column, err)
++		}
++		read := 0
++		var fixes []fix
++		for rows.Next() {
++			var id int64
++			var raw interface{}
++			if err := rows.Scan(&id, &raw); err != nil {
++				rows.Close()
++				return total, err
++			}
++			read++
++			after = id
++			// A value that does not parse is left as it is.
++			if t, err := parseDBTime(raw); err == nil && !t.IsZero() {
++				fixes = append(fixes, fix{id, t.UTC()})
++			}
++		}
++		err = rows.Err()
++		rows.Close()
++		if err != nil {
++			return total, err
++		}
++		if read == 0 {
++			return total, nil
++		}
++		if len(fixes) == 0 {
++			continue
++		}
++		tx, err := ls.db.BeginTx(ctx, nil)
++		if err != nil {
++			return total, err
++		}
++		for _, fx := range fixes {
++			if _, err := tx.ExecContext(ctx, upd, fx.at, fx.id); err != nil {
++				_ = tx.Rollback()
++				return total, fmt.Errorf("rewrite %s.%s: %w", table, column, err)
++			}
++		}
++		if err := tx.Commit(); err != nil {
++			return total, err
++		}
++		total += len(fixes)
++	}
++}
+```
+
+**File**: `control-plane/internal/storage/local_vc_utc_test.go` (added, +212/-0)
+```diff
+@@ -0,0 +1,212 @@
++package storage
++
++import (
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++// withLocalZone runs the test with time.Local set to a zone west of UTC, the
++// case where a timestamp written in the host's zone sorts before a UTC bound
++// of an earlier instant.
++func withLocalZone(t *testing.T) {
++	t.Helper()
++	previous := time.Local
++	time.Local = time.FixedZone("UTC-5", -5*60*60)
++	t.Cleanup(func() { time.Local = previous })
++}
++
++func storedExecutionVCCreatedAt(t *testing.T, ls *LocalStorage, vcID string) string {
++	t.Helper()
++	var raw string
++	require.NoError(t, ls.db.QueryRow(`SELECT CAST(created_at AS TEXT) FROM execution_vcs WHERE vc_id = ?`, vcID).Scan(&raw))
++	return raw
++}
++
++func TestStoreExecutionVCWritesCreatedAtInUTC(t *testing.T) {
++	withLocalZone(t)
++	ls, ctx := setupLocalStorage(t)
++
++	require.NoError(t, ls.StoreExecutionVC(ctx, "vc-scalar", "exec-1", "wf-1", "sess-1",
++		"did:issuer", "did:target", "did:caller", "in", "out", "succeeded",
++		[]byte(`{}`), "sig", "", 2))
++	require.NoError(t, ls.StoreExecutionVCRecord(ctx, &types.ExecutionVC{
++		VCID: "vc-record", ExecutionID: "exec-2", WorkflowID: "wf-1", SessionID: "sess-1",
++		IssuerDID: "did:issuer", TargetDID: "did:target", CallerDID: "did:caller",
++		VCDocument: []byte(`{}`), Signature: "sig", Status: "succeeded",
++		CreatedAt: time.Now(), // in the host's zone, as callers pass it
++	}))
++
++	for _, id := range []string{"vc-scalar", "vc-record"} {
++		require.True(t, strings.HasSuffix(storedExecutionVCCreatedAt(t, ls, id), "+00:00"),
++			"%s created_at stored as %q", id, storedExecutionVCCreatedAt(t, ls, id))
++	}
++
++	// A created_after bound a minute in the past must include both VCs.
++	after := time.Now().Add(-time.Minute)
++	vcs, err := ls.ListExecutionVCs(ctx, types.VCFilters{CreatedAfter: &after})
++	require.NoError(t, err)
++	require.Len(t, vcs, 2)
++
++	count, err := ls.CountExecutionVCs(ctx, types.VCFilters{CreatedAfter: &after})
++	require.NoError(t, err)
++	require.Equal(t, 2, count)
++}
++
++func TestNormalizeExecutionVCTimestampsRewritesHostZoneRows(t *testing.T) {
++	ls, ctx := setupLocalStorage(t)
++
++	// Rows an older build wrote in the host's zone: the later instant is
++	// spelled with the earlier wall clock, so it sorts first as text.
++	older := time.Date(2026, 1, 2, 14, 0, 0, 0, time.UTC)
++	newer := time.Date(2026, 1, 2, 10, 30, 0, 0, time.FixedZone("UTC-5", -5*60*60)) // 15:30 UTC
++	for id, at := range map[string]time.Time{"vc-older": older, "vc-newer": newer} {
++		_, err := ls.db.Exec(`INSERT INTO execution_vcs (vc_id, execution_id, workflow_id, session_id,
++			issuer_did, target_did, caller_did, vc_document, signature, input_hash, output_hash, status, created_at)
++			VALUES (?, ?, 'wf', 'sess', 'i', 't', 'c', '{}', 'sig', 'in', 'out', 'succeeded', ?)`, id, "exec-"+id, at)
++		require.NoError(t, err)
++	}
++	_, err := ls.db.Exec(`DELETE FROM schema_migrations WHERE version = ?`, executionVCUTCMigration)
++	require.NoError(t, err)
++
++	require.NoError(t, ls.normalizeExecutionVCTimestamps(ctx))
++
++	require.True(t, strings.HasSuffix(storedExecutionVCCreatedAt(t, ls, "vc-newer"), "+00:00"))
++	vcs, err := ls.ListExecutionVCs(ctx, types.VCFilters{})
++	require.NoError(t, err)
++	require.Len(t, vcs, 2)
++	require.Equal(t, "vc-newer", vcs[0].VCID, "newest VC must sort first")
++	require.True(t, vcs[0].CreatedAt.Equal(newer), "rewrite must keep the instant, got %s", vcs[0].CreatedAt)
++
++	// The rewrite runs once.
++	var applied int
++	require.NoError(t, ls.db.QueryRow(`SELECT COUNT(*) FROM schema_migrations WHERE version = ?`, executionVCUTCMigration).Scan(&applied))
++	require.Equal(t, 1, applied)
++	require.NoError(t, ls.normalizeExecutionVCTimestamps(ctx))
++}
++
++// The cases below fix what the one-time rewrite does when the database will
++// not cooperate: it reports the failure instead of starting with timestamps it
++// could not fix, and it never marks itself done after a failure.
++
++func insertHostZoneExecutionVC(t *testing.T, ls *LocalStorage, vcID string, createdAt interface{}) {
++	t.Helper()
++	_, err := ls.db.Exec(`INSERT INTO execution_vcs (vc_id, execution_id, workflow_id, session_id,
++		issuer_did, target_did, caller_did, vc_document, signature, input_hash, output_hash, status, created_at)
++		VALUES (?, ?, 'wf', 'sess', 'i', 't', 'c', '{}', 'sig', 'in', 'out', 'succeeded', ?)`, vcID, "exec-"+vcID, createdAt)
++	require.NoError(t, err)
++}
++
++func forgetExecutionVCUTCMigration(t *testing.T, ls *LocalStorage) {
++	t.Helper()
++	_, err := ls.db.Exec(`DELETE FROM schema_migrations WHERE version = ?`, executionVCUTCMigration)
++	require.NoError(t, err)
++}
++
++func executionVCUTCMigrationRecorded(t *testing.T, ls *LocalStorage) bool {
++	t.Helper()
++	var n int
++	require.NoError(t, ls.db.QueryRow(`SELECT COUNT(*) FROM schema_migrations WHERE version = ?`, executionVCUTCMigration).Scan(&n))
++	return n > 0
++}
++
++func TestStoreExecutionVCRecordWit
+```
+
+---
+
+### Incident Patch 2: `2c5d156f` (2026-12-07)
+**Commit Message**: fix(sdk-typescript): raise on in-band error events in OpenRouter audio stream (#1259)
+
+* fix(sdk-typescript): raise on in-band error events in OpenRouter audio stream
+
+OpenRouter reports mid-stream failures as a data: {"error": ...} event on
+an HTTP 200. The SSE parser skipped events without choices, so generateAudio
+returned an empty or truncated audio result instead of the provider error.
+
+* test(sdk-typescript): cover OpenRouter audio error detail branches
+
+The patch coverage gate was at 78% on this change. A numeric payload,
+a message without a code, a code without a message, and an empty error
+object were untested.
+
+* fix(sdk-ts): cancel the audio response body when an in-band error ends the stream
+
+Throwing on an in-band OpenRouter error event left the SSE body locked and
+unread until the fetch timeout. Cancel the reader before rethrowing, best
+effort, so the connection is released immediately.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Abir Abbas <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `sdk/typescript/src/ai/OpenRouterMediaProvider.ts` (modified, +56/-2)
+```diff
+@@ -47,6 +47,50 @@ function defaultVoiceForModel(model: string): string {
+   return stripPrefix(model) === 'hexgrad/kokoro-82m' ? 'af_alloy' : 'alloy';
+ }
+ 
++/**
++ * OpenRouter reports a mid-stream failure as `{"error": ...}` on HTTP 200.
++ * Those events have no `choices`; skipping them yields empty or partial audio.
++ */
++function throwIfOpenRouterAudioStreamError(
++  chunk: Record<string, unknown>,
++  model: string,
++  endpoint: string
++): void {
++  const err = chunk.error;
++  if (!err) return;
++  let detail: string;
++  if (typeof err === 'string') {
++    detail = err;
++  } else if (typeof err !== 'object') {
++    detail = String(err);
++  } else {
++    const rec = err as Record<string, unknown>;
++    const message = typeof rec.message === 'string' ? rec.message : '';
++    const code = rec.code;
++    const codeText =
++      code === undefined || code === null || code === '' || String(code) === 'null'
++        ? ''
++        : String(code);
++    if (message && codeText) detail = `${message} (code ${codeText})`;
++    else if (message) detail = message;
++    else if (codeText) detail = `code ${codeText}`;
++    else detail = 'unknown error';
++  }
++  throw new MediaProviderError(
++    `OpenRouter audio stream failed: ${detail} [model=${model}]`,
++    { provider: 'openrouter', model, endpoint }
++  );
++}
++
++/** Release an SSE body we stop reading early so the connection is not held open. */
++function cancelReaderQuietly(reader: { cancel?: () => Promise<void> | void }): void {
++  try {
++    void Promise.resolve(reader.cancel?.()).catch(() => undefined);
++  } catch {
++    /* best effort */
++  }
++}
++
+ /**
+  * Wrap raw little-endian PCM16 mono bytes in a WAV (RIFF) container.
+  * OpenRouter's TTS endpoints emit PCM at 24 kHz; default to that.
+@@ -585,6 +629,7 @@ export class OpenRouterMediaProvider implements MediaProvider {
+         try {
+           const chunk = JSON.parse(payload) as Record<string, unknown>;
+           consecutiveParseErrors = 0; // reset on success
++          throwIfOpenRouterAudioStreamError(chunk, model, endpoint);
+           const choices = chunk.choices as Array<Record<string, unknown>> | undefined;
+           if (!choices) continue;
+           for (const choice of choices) {
+@@ -598,7 +643,11 @@ export class OpenRouterMediaProvider implements MediaProvider {
+               audioChunks.push(audioDelta.data as string);
+             }
+           }
+-        } catch {
++        } catch (err) {
++          if (err instanceof MediaProviderError) {
++            cancelReaderQuietly(reader);
++            throw err;
++          }
+           consecutiveParseErrors++;
+           if (consecutiveParseErrors > MAX_CONSECUTIVE_PARSE_ERRORS) {
+             throw new MediaProviderError(
+@@ -618,6 +667,7 @@ export class OpenRouterMediaProvider implements MediaProvider {
+         if (payload && payload !== '[DONE]') {
+           try {
+             const chunk = JSON.parse(payload) as Record<string, unknown>;
++            throwIfOpenRouterAudioStreamError(chunk, model, endpoint);
+             const choices = chunk.choices as Array<Record<string, unknown>> | undefined;
+             if (choices) {
+               for (const choice of choices) {
+@@ -632,7 +682,11 @@ export class OpenRouterMediaProvider implements MediaProvider {
+                 }
+               }
+             }
+-          } catch {
++          } catch (err) {
++            if (err instanceof MediaProviderError) {
++              cancelReaderQuietly(reader);
++              throw err;
++            }
+             // final chunk malformed — ignore
+           }
+         }
+```
+
+**File**: `sdk/typescript/tests/openrouter_audio_format.test.ts` (modified, +114/-0)
+```diff
+@@ -163,3 +163,117 @@ describe('generateAudio SSE body decoding', () => {
+     expect(resp.audio!.data).toBe('AAAA');
+   });
+ });
++
++describe('generateAudio in-band SSE errors', () => {
++  // OpenRouter reports mid-stream failures as data: {"error": ...} on HTTP 200.
++  // The event has no choices. Dropping it returns empty or truncated audio.
++  const errEvent = JSON.stringify({
++    error: { code: 429, message: 'upstream rate limited' },
 +  });
 +
-   it('registers reasoners and skills directly', () => {
-     const agent = new Agent({ nodeId: 'test-agent', devMode: true });
-     agent.reasoner('hello', async () => ({ ok: true }));
++  async function audioError(chunks: string[]): Promise<unknown> {
++    mockFetch.mockResolvedValueOnce(streamingResponse(chunks));
++    return chatAudioProvider()
++      .generateAudio({
++        text: 'hello',
++        model: 'openai/gpt-audio-mini',
++        format: 'pcm16',
++      })
++      .then(
++        (resp) => new Error(`expected rejection, got audio=${resp.audio?.data ?? 'none'}`),
++        (e: unknown) => e
++      );
++  }
++
++  it('rejects an error-only stream instead of returning empty audio', async () => {
++    const err = await audioError([`data: ${errEvent}\n\n`, 'data: [DONE]\n\n']);
++    expect(err).toBeInstanceOf(MediaProviderError);
++    const message = (err as Error).message;
++    expect(message).toContain('stream failed');
++    expect(message).toContain('upstream rate limited');
++    expect(message).toContain('429');
++  });
++
++  it('rejects when the error arrives after a partial audio chunk', async () => {
++    const err = await audioError([
++      'data: {"choices":[{"delta":{"audio":{"data":"QUJD"}}}]}\n\n',
++      `data: ${errEvent}\n\n`,
++      'data: [DONE]\n\n',
++    ]);
++    expect(err).toBeInstanceOf(MediaProviderError);
++    expect((err as Error).message).toContain('upstream rate limited');
++  });
++
++  it('rejects an error event that arrives without a trailing newline', async () => {
++    const err = await audioError([`data: ${errEvent}`]);
++    expect(err).toBeInstanceOf(MediaProviderError);
++    expect((err as Error).message).toContain('upstream rate limited');
++  });
++
++  it('rejects a string error payload', async () => {
++    const err = await audioError(['data: {"error":"overloaded"}\n\n', 'data: [DONE]\n\n']);
++    expect(err).toBeInstanceOf(MediaProviderError);
++    expect((err as Error).message).toContain('overloaded');
++    expect((err as Error).message).toContain('stream failed');
++  });
++
++  it('cancels the response body when an error event ends the stream early', async () => {
++    const encoder = new TextEncoder();
++    const cancel = vi.fn(async () => undefined);
++    // The stream stays open after the error event, like a live connection.
++    const reads = [
++      { done: false, value: encoder.encode(`data: ${errEvent}\n\n`) },
++      new Promise<never>(() => undefined),
++    ];
++    let i = 0;
++    const reader = { read: vi.fn(() => Promise.resolve(reads[i++])), cancel };
++    mockFetch.mockResolvedValueOnce({ ok: true, body: { getReader: () => reader } });
++
++    const err = await chatAudioProvider()
++      .generateAudio({ text: 'hello', model: 'openai/gpt-audio-mini', format: 'pcm16' })
++      .then(
++        () => new Error('expected rejection'),
++        (e: unknown) => e
++      );
++
++    expect(err).toBeInstanceOf(MediaProviderError);
++    expect(cancel).toHaveBeenCalledTimes(1);
++    expect(reader.read).toHaveBeenCalledTimes(1);
++  });
++
++  // Remaining detail branches: a JSON number/boolean is neither a string nor an
++  // object; an object may carry only a message, only a code, or neither.
++  it.each([
++    {
++      name: 'a numeric error payload',
++      payload: '{"error":429}',
++      includes: ['429'],
++      excludes: ['(code'],
++    },
++    {
++      name: 'an object error with a message and no code',
++      payload: '{"error":{"message":"upstream busy"}}',
++      includes: ['upstream busy'],
++      excludes: ['(code'],
++    },
++    {
++      name: 'an object error with a code and no message',
++      payload: '{"error":{"code":503}}',
++      includes: ['code 503'],
++      excludes: ['upstream'],
++    },
++    {
++      name: 'an object error with neither message nor code',
++      payload: '{"error":{}}',
++      includes: ['unknown error'],
++      excludes: ['(code'],
++    },
++  ])('rejects $name', async ({ payload, includes, excludes }) => {
++    const err = await audioError([`data: ${payload}\n\n`, 'data: [DONE]\n\n']);
++    expect(err).toBeInstanceOf(MediaProviderError);
++    const message = (err as Error).message;
++    expect(message).toContain('stream failed');
++    for (const part of includes) expect(message).toContain(part);
++    for (const part of excludes) expect(message).not.toContain(part);
++  });
++});
+```
+
+---
+
+### Incident Patch 3: `04d54a87` (2026-12-07)
+**Commit Message**: fix(control-plane): bound the page parameter on paginated UI endpoints (#1244)
+
+* fix(control-plane): cap the workflow runs page parameter
+
+A page large enough to overflow (page-1)*page_size wrapped to a negative offset, which storage clamps to 0, so the first page came back under the requested page number with has_more set. Clamp page to 1..1,000,000, the same way page_size is already clamped.
+
+* fix(control-plane): bound page for every paginated UI handler
+
+Parse page in one place. A page too large for an int made Atoi fail, so it fell back to the first page, and four other handlers that derive an offset from page had no upper bound at all. parsePage clamps to 1..maxPage, including out-of-range values, and all five handlers use it.
+
+* fix(control-plane): treat a malformed page value as page 1 even if its prefix overflows
+
+strconv.Atoi reports ErrRange as soon as the digits overflow, without looking
+at what follows, so "99999999999999999999x" was clamped to the last page
+instead of falling back to page 1 like every other malformed value. Confirm
+the whole value is an integer before treating ErrRange as a clamp.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-a
+
+**File**: `control-plane/internal/handlers/ui/executions.go` (modified, +3/-3)
+```diff
+@@ -241,7 +241,7 @@ func (h *ExecutionHandler) ListExecutionsHandler(c *gin.Context) {
+ 		return
+ 	}
+ 
+-	page := parsePositiveIntOrDefault(c.Query("page"), 1)
++	page := parsePage(c.Query("page"))
+ 	pageSize := parseBoundedIntOrDefault(c.Query("pageSize"), 10, 1, 100)
+ 	status := strings.TrimSpace(c.Query("status"))
+ 	runID := strings.TrimSpace(c.Query("workflowId"))
+@@ -323,7 +323,7 @@ func (h *ExecutionHandler) GetExecutionDetailsHandler(c *gin.Context) {
+ // GET /api/ui/v1/executions/summary
+ func (h *ExecutionHandler) GetExecutionsSummaryHandler(c *gin.Context) {
+ 	ctx := c.Request.Context()
+-	page := parsePositiveIntOrDefault(c.Query("page"), 1)
++	page := parsePage(c.Query("page"))
+ 	pageSize := parseBoundedIntOrDefault(c.Query("page_size"), 20, 1, 100)
+ 	status := strings.TrimSpace(c.Query("status"))
+ 	runID := strings.TrimSpace(c.Query("workflow_id"))
+@@ -472,7 +472,7 @@ func (h *ExecutionHandler) GetExecutionStatsHandler(c *gin.Context) {
+ func (h *ExecutionHandler) GetEnhancedExecutionsHandler(c *gin.Context) {
+ 	ctx := c.Request.Context()
+ 
+-	page := parsePositiveIntOrDefault(c.Query("page"), 1)
++	page := parsePage(c.Query("page"))
+ 	limit := parseBoundedIntOrDefault(c.Query("limit"), 50, 1, 200)
+ 	offset := (page - 1) * limit
+ 
+```
+
+**File**: `control-plane/internal/handlers/ui/pagination.go` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++package ui
++
++import (
++	"errors"
++	"strconv"
++	"strings"
++)
++
++// maxPage bounds every page query parameter. Page sizes here are at most 200,
++// so (page-1)*size and page*size stay far from int overflow, which would
++// otherwise wrap into a negative offset that storage serves as the first page.
++const maxPage = 1_000_000
++
++// parsePage reads a 1-based page query parameter. Missing, malformed and
++// non-positive values mean the first page. Larger values are clamped to
++// maxPage, including those too large for an int.
++func parsePage(value string) int {
++	value = strings.TrimSpace(value)
++	page, err := strconv.Atoi(value)
++	if err != nil {
++		// On ErrRange, Atoi returns the int limit matching the value's sign, so
++		// the clamp below handles it like any other out-of-range page. Atoi
++		// reports ErrRange as soon as the digits overflow, without reading what
++		// follows, so confirm the whole value is an integer first.
++		if !errors.Is(err, strconv.ErrRange) || !isInteger(value) {
++			return 1
++		}
++	}
++	return min(max(page, 1), maxPage)
++}
++
++// isInteger reports whether value is an optional sign followed by digits only.
++func isInteger(value string) bool {
++	if value != "" && (value[0] == '+' || value[0] == '-') {
++		value = value[1:]
++	}
++	if value == "" {
++		return false
++	}
++	for i := 0; i < len(value); i++ {
++		if value[i] < '0' || value[i] > '9' {
++			return false
++		}
++	}
++	return true
++}
+```
+
+**File**: `control-plane/internal/handlers/ui/pagination_test.go` (added, +145/-0)
+```diff
+@@ -0,0 +1,145 @@
++package ui
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/require"
++)
++
++func TestParsePage(t *testing.T) {
++	tests := []struct {
++		value string
++		want  int
++	}{
++		{"", 1},
++		{"abc", 1},
++		{"1.5", 1},
++		{"0", 1},
++		{"-3", 1},
++		{"1", 1},
++		{" 7 ", 7},
++		{"1000000", maxPage},
++		{"1000001", maxPage},
++		{"99999999999999999999", maxPage},
++		{"-99999999999999999999", 1},
++		{"99999999999999999999x", 1},
++		{"99999999999999999999.5", 1},
++		{"99999999999999999999 7", 1},
++		{"+99999999999999999999", maxPage},
++	}
++	for _, tt := range tests {
++		require.Equal(t, tt.want, parsePage(tt.value), "parsePage(%q)", tt.value)
++	}
++}
++
++// pagingProbeStorage records the offset or page each paginated handler hands to storage.
++type pagingProbeStorage struct {
++	storage.StorageProvider
++	offset      int
++	historyPage int
++}
++
++func (s *pagingProbeStorage) QueryRunSummaries(_ context.Context, filter types.ExecutionFilter) ([]*storage.RunSummaryAggregation, int, error) {
++	s.offset = filter.Offset
++	return nil, 5, nil
++}
++
++func (s *pagingProbeStorage) QueryExecutionRecords(_ context.Context, filter types.ExecutionFilter) ([]*types.Execution, error) {
++	s.offset = filter.Offset
++	return nil, nil
++}
++
++func (s *pagingProbeStorage) GetReasonerExecutionHistory(_ context.Context, _ string, page, limit int) (*types.ReasonerExecutionHistory, error) {
++	s.historyPage = page
++	s.offset = (page - 1) * limit // mirrors LocalStorage
++	return &types.ReasonerExecutionHistory{Page: page, Limit: limit}, nil
++}
++
++// Every endpoint that turns ?page= into an offset must bound it. An unbounded
++// page can overflow (page-1)*size into a negative offset, and one too large for
++// int must not fall back to the first page.
++func TestPaginatedHandlersBoundPage(t *testing.T) {
++	gin.SetMode(gin.TestMode)
++
++	endpoints := []struct {
++		name    string
++		route   string
++		url     string // ends ready for "&page=..."
++		size    int
++		handler func(storage.StorageProvider) gin.HandlerFunc
++	}{
++		{
++			"workflow runs", "/runs", "/runs?page_size=200", 200,
++			func(s storage.StorageProvider) gin.HandlerFunc {
++				return NewWorkflowRunHandler(s).ListWorkflowRunsHandler
++			},
++		},
++		{
++			"agent executions", "/agents/:agentId/executions", "/agents/a/executions?pageSize=100", 100,
++			func(s storage.StorageProvider) gin.HandlerFunc {
++				return NewExecutionHandler(s, nil, nil).ListExecutionsHandler
++			},
++		},
++		{
++			"executions summary", "/summary", "/summary?page_size=100", 100,
++			func(s storage.StorageProvider) gin.HandlerFunc {
++				return NewExecutionHandler(s, nil, nil).GetExecutionsSummaryHandler
++			},
++		},
++		{
++			"enhanced executions", "/enhanced", "/enhanced?limit=200", 200,
++			func(s storage.StorageProvider) gin.HandlerFunc {
++				return NewExecutionHandler(s, nil, nil).GetEnhancedExecutionsHandler
++			},
++		},
++		{
++			"reasoner history", "/reasoners/:reasonerId/history", "/reasoners/node.r/history?limit=100", 100,
++			func(s storage.StorageProvider) gin.HandlerFunc {
++				return NewReasonersHandler(s).GetExecutionHistoryHandler
++			},
++		},
++	}
++
++	pages := []struct {
++		name     string
++		value    string
++		wantPage int
++	}{
++		{"ordinary", "3", 3},
++		{"past the cap", "1000001", 1_000_000},
++		{"overflows the offset", "9223372036854775807", 1_000_000},
++		{"too large for int", "99999999999999999999", 1_000_000},
++		{"too small for int", "-99999999999999999999", 1},
++	}
++
++	for _, ep := range endpoints {
++		for _, p := range pages {
++			t.Run(ep.name+"/"+p.name, func(t *testing.T) {
++				store := &pagingProbeStorage{StorageProvider: setupTestStorage(t)}
++				router := gin.New()
++				router.GET(ep.route, ep.handler(store))
++
++				rec := httptest.NewRecorder()
++				router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, ep.url+"&page="+p.value, nil))
++				require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++
++				var body struct {
++					Page    int  `json:"page"`
++					HasMore bool `json:"has_more"`
++					HasNext bool `json:"has_next"`
++				}
++				require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &body))
++				require.Equal(t, (p.wantPage-1)*ep.size, store.offset, "offset sent to storage")
++				require.Equal(t, p.wantPage, body.Page, "page reported to the client")
++				require.False(t, body.HasMore || body.HasNext, "nothing follows an empty result")
++			})
++		}
++	}
++}
+```
+
+**File**: `control-plane/internal/handlers/ui/reasoners.go` (modified, +1/-6)
+```diff
+@@ -358,14 +358,9 @@ func (h *ReasonersHandler) GetExecutionHistoryHandler(c *gin.Context) {
+ 	}
+ 
+ 	// Parse pagination parameters
+-	pageStr := c.DefaultQuery("page", "1")
++	page := parsePage(c.Query("page"))
+ 	limitStr := c.DefaultQuery("limit", "20")
+ 
+-	page, err := strconv.Atoi(pageStr)
+-	if err != nil || page < 1 {
+-		page = 1
+-	}
+-
+ 	limit, err := strconv.Atoi(limitStr)
+ 	if err != nil || limit < 1 || limit > 100 {
+ 		limit = 20
+```
+
+**File**: `control-plane/internal/handlers/ui/workflow_runs.go` (modified, +1/-1)
+```diff
+@@ -161,7 +161,7 @@ type apiWorkflowExecution struct {
+ func (h *WorkflowRunHandler) ListWorkflowRunsHandler(c *gin.Context) {
+ 	ctx := c.Request.Context()
+ 
+-	page := parsePositiveInt(c.DefaultQuery("page", "1"), 1)
++	page := parsePage(c.Query("page"))
+ 	pageSize := parsePositiveIntWithin(c.DefaultQuery("page_size", "20"), 20, 1, 200)
+ 	offset := (page - 1) * pageSize
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1277** (2026-12-07): fix(sdk-ts): treat signal-killed codex and gemini runs as errors (@pcbeingused33)
+- **PR #1276** (2026-12-07): chore(deps): bump the npm_and_yarn group across 4 directories with 3 updates (@dependabot[bot])
+- **PR #1273** (closed): fix(python): exclude the FastAPI releases that 500 on every request (@OpenLucasKaka)
+- **PR #1270** (closed): feat(examples): add optional SpecStream search backend to deep_research (@Specstreamai)
+- **PR #1269** (2026-12-07): fix(sdk-typescript): isolate proxy environment variables on Windows (@Theda7136)
 - **PR #1267** (2026-12-03): fix(sdk-ts): send the API key on every DID control-plane request (@gane-cowbell)
-- **PR #1264** (2026-12-02): readme: new product film (@santoshkumarradha)
-- **PR #1263** (2026-12-02): docs(readme): simpler architecture image (@santoshkumarradha)
-- **PR #1262** (2026-12-02): docs(readme): reposition as digital AI workers your company owns (@santoshkumarradha)
-- **PR #1254** (2026-11-27): fix(sdk/go): probe codeaf for watched-run support, fall back to exec, and pin CodeAF v0.8.4 (@AbirAbbas)
-- **PR #1240** (2026-11-23): fix(desktop): extract deploy-engine zips with tar.exe so the Windows installer builds again (@AbirAbbas)
 
 ---
 
@@ -1512,44 +2681,49 @@ Co-authored-by: Claude Sonnet 5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sdk-ts): send the API key on every DID control-plane request
+## X. control plane and UI fixes
 
 **RULE**:
-When implementing operations in `sdk/typescript/src/agent/Agent.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `control-plane/internal/handlers/ui/did.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `857fa8d7`: sdk-ts): send the API key on every DID control-plane request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f51ec65`: control plane and UI fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/typescript/src/agent/Agent.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control-plane/internal/handlers/ui/did.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    const authHeaders = { ...this.config.defaultHeaders };
-    const hasAuthHeader = (name: string) => Object.entries(authHeaders)
-    if (this.config.apiKey && !hasAuthHeader('X-API-Key')) {
-      authHeaders['X-API-Key'] = this.config.apiKey;
-    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, authHeaders);
-    const memoryEventHeaders = { ...authHeaders };
-    if (!hasAuthHeader('X-Agent-Node-ID')) {
-    // DidClient needs the same X-API-Key as MemoryClient — without it every
-    // /did/register call goes out unauthenticated and the control plane 401s.
-    this.didClient = new DidClient(this.config.agentFieldUrl!, authHeaders);
+	if c.Query("view") == "summary" {
+		c.JSON(http.StatusOK, summarizeWorkflowVCChain(response))
+		return
+	}
+// summarizeWorkflowVCChain drops the per-step credentials, their documents and
+// the DID resolution bundle from a chain, keeping its status, step counts,
+// verifiability and the workflow credential's issuer. A run page shows only
+// those, and the full chain grows by a signed document per step — megabytes
+// for a run of a few thousand steps — so the page asks for this view and the
+// full chain is fetched only when someone downloads or verifies it.
+func summarizeWorkflowVCChain(chain *types.WorkflowVCChainResponse) *types.WorkflowVCChainResponse {
+	if chain == nil {
+		return nil
+	}
+	summary := *chain
+	summary.ComponentVCs = []types.ExecutionVC{}
+	summary.DIDResolutionBundle = nil
+	summary.WorkflowVC.ComponentVCs = []string{}
+	summary.WorkflowVC.VCDocument = nil
+	return &summary
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    const memoryHeaders = { ...this.config.defaultHeaders };
-    const hasMemoryHeader = (name: string) => Object.entries(memoryHeaders)
-    if (this.config.apiKey && !hasMemoryHeader('X-API-Key')) {
-      memoryHeaders['X-API-Key'] = this.config.apiKey;
-    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, memoryHeaders);
-    const memoryEventHeaders = { ...memoryHeaders };
-    if (!hasMemoryHeader('X-Agent-Node-ID')) {
-    this.didClient = new DidClient(this.config.agentFieldUrl!, this.config.defaultHeaders);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `857fa8d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f51ec65` are properly handled with clean fallback behavior.

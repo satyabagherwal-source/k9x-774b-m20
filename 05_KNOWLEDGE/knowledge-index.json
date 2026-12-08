@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T05:58:09.897Z",
+  "last_updated": "2026-12-08T06:08:27.962Z",
   "total_verified_learnings": 9260,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32339,
+  "total_items": 32341,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221123,9 +221123,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b823be40f0bf66442d8123e3159d5f6c2823fa82ad39d2bc8a5757d9d249e532",
+      "content_hash": "937ecf77f1086d4002c3285b85b63bd9afe86a9dba9093a0a3c5fc93882e8874",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:58:09.538Z"
+      "persisted_at": "2026-12-08T06:08:27.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221135,9 +221135,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "24b442053f2d36e3bdd244fa4247f01d226de40cc3ae8a9a34b21c6f2a06a098",
+      "content_hash": "cf5968b73576f5d643609886908066457503c0aa03e4ebc2f007b611858eb5d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:58:09.897Z"
+      "persisted_at": "2026-12-08T06:08:27.962Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -239092,8 +239092,8 @@
       "slug": "agent-field-agentfield",
       "platform": "github",
       "source_url": "https://github.com/Agent-Field/agentfield",
-      "source_version": "f8508a21",
-      "content_hash": "937b2237ec657a348bf1e075efc2653d26f1692c87f3c84af6f0a063957aa763",
+      "source_version": "43ee81c5",
+      "content_hash": "ffd51ca86de6f610cb88b4c832dd1f1c75b778ce7c4e0bd1d7b19f2d08589644",
       "dossier_path": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "promoted_rules": [
@@ -239156,6 +239156,11 @@
           "number": 12180,
           "title": "send the API key on every DID control-plane request",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12899,
+          "title": "control plane and UI fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239163,7 +239168,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:35:30.864Z",
+      "verified_at": "2026-12-08T06:08:20.975Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239205,10 +239210,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-field-agentfield-technical-construction-intelligence-agent-field-agentfiel.md",
       "title": "Technical Construction Intelligence: Agent-Field/agentfield Core Invariants",
       "repository": "Agent-Field/agentfield",
-      "source_version": "c4918f1b",
-      "content_hash": "ab2c09f500c7f98a2c98e6cb40441ddfff163a10c845f7905ed4fa9df3b55160",
+      "source_version": "43ee81c5",
+      "content_hash": "2ebb0998a9d67da6a22cae61bc3cd2b55357f532f9a3d11d6c8c719734c3911c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:28.969Z"
+      "persisted_at": "2026-12-08T06:08:21.876Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-field-agentfield": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-field-agentfield",
@@ -239217,10 +239222,10 @@
       "relative_path": "08_VERIFICATION/agent-field-agentfield-verification-protocol-empirical-defect-shield-for-agent-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for Agent-Field/agentfield",
       "repository": "Agent-Field/agentfield",
-      "source_version": "f8508a21",
-      "content_hash": "e8ecff39f72219d4edd62b65154ca451722ede49e61e64195f4ccddce61b9ea3",
+      "source_version": "43ee81c5",
+      "content_hash": "e2eb0918dd5fc6857a0fb29cc7157c2117d1388417d31e80d3928f53c57dddc3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:35:31.961Z"
+      "persisted_at": "2026-12-08T06:08:22.127Z"
     },
     "learn-github-trinodb-trino": {
       "learning_id": "learn-github-trinodb-trino",
@@ -239488,9 +239493,9 @@
       "title": "Technical Construction Intelligence: agent-field-agentfield-learnings Core Invariants",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "83257ecc8222a796def04eda6f2d87fd69c29668f5f8fe503d142415fa5463e7",
+      "content_hash": "e1b18bc52f4776ec5ab15a70a7b74c9e6d5d48c6541ddc814d48b216b020e60b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:35.104Z"
+      "persisted_at": "2026-12-08T06:08:26.467Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-field-agentfield-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-field-agentfield-learnin",
@@ -239500,9 +239505,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-field-agentfield-learnings",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "0af854d00f3f0b0eedced77a26b2b696341015f5bc5be3b3b7d847a1f6a328b6",
+      "content_hash": "81b61abcef9f3d0b0ef1a081b117dc5261841e8143759427f6c7c66dd4192875",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:35:41.761Z"
+      "persisted_at": "2026-12-08T06:08:26.738Z"
     },
     "learn-huggingface-mudler-locate-anything-cpp-gguf": {
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
@@ -290711,7 +290716,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
       "source_version": "hf-minimaxai-minimax-m3.1-flash",
-      "content_hash": "0aa9e08ed0645664ffd9d603dc5a2b761f1abb2aaf3c8aa8e06cfdd14ae3a55f",
+      "content_hash": "0605beaf5a74a60ab7a13617ed805e186ee9258ace6d58e0ff6b16bddefd2b0d",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md",
       "promoted_rules": [],
@@ -290720,7 +290725,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:47:19.797Z",
+      "verified_at": "2026-12-08T06:08:11.511Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290737,9 +290742,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
       "source_version": "hf-minimaxai-minimax-m3.1-flash",
-      "content_hash": "52d8a8d85ea10b76b1d476fe2d2ddfaae2a828401c34f697dfff5d42310ad37b",
+      "content_hash": "a0d4534a234e6390b6d744c8b03de12292896ad64db7d0925f73bd2895049768",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:47:20.529Z"
+      "persisted_at": "2026-12-08T06:08:12.157Z"
     },
     "rule-9017": {
       "learning_id": "rule-9017",
@@ -290865,9 +290870,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "21ce7eb2e30260073058ce92fb62ce08439eb6c7f21f3f4e7e5760deff7e101b",
+      "content_hash": "462067d0627f328b8a7e3ee96d2563a14562b42b515f532275faebd669b60182",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:47:43.971Z"
+      "persisted_at": "2026-12-08T06:08:25.414Z"
     },
     "candidate_directive-libkb-stubbed-chain-links-can-no-longer-overwrite-full-links-or-crash-the-servi": {
       "item_id": "candidate_directive-libkb-stubbed-chain-links-can-no-longer-overwrite-full-links-or-crash-the-servi",
@@ -449815,13 +449820,39 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FUHO-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T3J8-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "584ac5fba4aa612b905385cad039fade4fef57185ebffef9a06f2b518b510c90",
+      "content_hash": "7c73489844a8498c60ef4bdbb7cff7f8f2de431b4195117e6b49d7df59833b6a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:58:09.181Z"
+      "persisted_at": "2026-12-08T06:08:27.428Z"
+    },
+    "rule-12899": {
+      "learning_id": "rule-12899",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12899,
+      "title": "control plane and UI fixes",
+      "source_url": "https://github.com/Agent-Field/agentfield",
+      "source_version": "43ee81c5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T06:08:20.975Z"
+    },
+    "candidate_directive-control-plane-and-ui-fixes": {
+      "item_id": "candidate_directive-control-plane-and-ui-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T2L7-control-plane-and-ui-fixes.md",
+      "title": "control plane and UI fixes",
+      "repository": "agent-field-agentfield-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c33c861d667eeaded37fd01fa5cf674ae9d4f08a6615a681f8775f49f3422cc5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T06:08:26.207Z"
     }
   },
   "ai-builder-brain": {

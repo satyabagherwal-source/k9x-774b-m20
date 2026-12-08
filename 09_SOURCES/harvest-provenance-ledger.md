@@ -17100,3 +17100,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T05:57:42.245Z |
 | `learn-github-zoontek-react-native-permissions` | `https://github.com/zoontek/react-native-permissions` | `16cef1a5` | Multi-dimensional audit evidence | 2026-12-08T05:57:49.331Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `9395199e` | Multi-dimensional audit evidence | 2026-12-08T05:57:56.406Z |
+| `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-08T06:08:11.858Z |
+| `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `43ee81c5` | Multi-dimensional audit evidence | 2026-12-08T06:08:21.296Z |

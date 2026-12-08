@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T05:58:09.538Z",
+  "last_updated": "2026-12-08T06:08:27.712Z",
   "total_records": 3618,
   "domains": {
     "A": {
@@ -13009,8 +13009,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b823be40f0bf66442d8123e3159d5f6c2823fa82ad39d2bc8a5757d9d249e532",
-      "created_at": "2026-12-08T05:58:09.538Z"
+      "content_hash": "937ecf77f1086d4002c3285b85b63bd9afe86a9dba9093a0a3c5fc93882e8874",
+      "created_at": "2026-12-08T06:08:27.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17867,8 +17867,8 @@
       "title": "Technical Construction Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-field-agentfield-technical-construction-intelligence-agent-field-agentfiel.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "ab2c09f500c7f98a2c98e6cb40441ddfff163a10c845f7905ed4fa9df3b55160",
-      "created_at": "2026-12-02T15:18:28.969Z"
+      "content_hash": "2ebb0998a9d67da6a22cae61bc3cd2b55357f532f9a3d11d6c8c719734c3911c",
+      "created_at": "2026-12-08T06:08:21.876Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-core-invariants",
@@ -17945,8 +17945,8 @@
       "title": "Technical Construction Intelligence: agent-field-agentfield-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-field-agentfield-learnings-technical-construction-intelligence-agent-field.md",
       "repository": "agent-field-agentfield-learnings",
-      "content_hash": "83257ecc8222a796def04eda6f2d87fd69c29668f5f8fe503d142415fa5463e7",
-      "created_at": "2026-12-02T15:18:35.104Z"
+      "content_hash": "e1b18bc52f4776ec5ab15a70a7b74c9e6d5d48c6541ddc814d48b216b020e60b",
+      "created_at": "2026-12-08T06:08:26.467Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mudler-locate-anything-cpp-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mudler-locate-anything-cpp-gguf-core-invariants",
@@ -29802,8 +29802,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-research-knowledge-intelligence-minimaxai-minima.md",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "content_hash": "52d8a8d85ea10b76b1d476fe2d2ddfaae2a828401c34f697dfff5d42310ad37b",
-      "created_at": "2026-12-03T18:47:20.529Z"
+      "content_hash": "a0d4534a234e6390b6d744c8b03de12292896ad64db7d0925f73bd2895049768",
+      "created_at": "2026-12-08T06:08:12.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i",
@@ -29811,8 +29811,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-learnings-research-knowledge-intelligence-hf-min.md",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
-      "content_hash": "21ce7eb2e30260073058ce92fb62ce08439eb6c7f21f3f4e7e5760deff7e101b",
-      "created_at": "2026-12-03T18:47:43.971Z"
+      "content_hash": "462067d0627f328b8a7e3ee96d2563a14562b42b515f532275faebd669b60182",
+      "created_at": "2026-12-08T06:08:25.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu",
