@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T17:19:00.447Z",
+  "last_updated": "2026-12-08T17:29:36.298Z",
   "total_records": 3637,
   "domains": {
     "A": {
@@ -11801,8 +11801,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "3cc8fd3c7e26678cf74ef430b2d17ded7a706d2fe29ef69f6f9d95ef7aa882ff",
-      "created_at": "2026-12-05T14:37:16.409Z"
+      "content_hash": "5f774c5614a39d62914a2eb9601380711ce2d6fbde4286489e972471b74deba0",
+      "created_at": "2026-12-08T17:29:28.143Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -11861,8 +11861,8 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-learnings-architecture-intelligence-linkerd-linkerd2-learnings-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "7e9c6d5f38827e89c27c93c2ccf1171c880b3cd8e261ea7c14f295f139660646",
-      "created_at": "2026-12-05T14:37:21.435Z"
+      "content_hash": "c60367e5908c0643143aa81886a118ec8b60deea3b952c83af14cba4131d7ded",
+      "created_at": "2026-12-08T17:29:36.298Z"
     },
     "DOM-D-4CA3BD2A": {
       "record_id": "DOM-D-4CA3BD2A",
@@ -22435,8 +22435,8 @@
       "title": "Research & Knowledge Intelligence: xiaomi-research/Xiaomi-OCR-0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-research-knowledge-intelligence-xiaomi-research-.md",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
-      "content_hash": "6b0715e54e39339a840236fcbe5afa4ebb73b06c6768f718e0c6a1b7d30a26fe",
-      "created_at": "2026-12-04T01:54:11.922Z"
+      "content_hash": "ee23a1492804fcc706178e07576abcbb88774e95fe177c01baf2443161e08932",
+      "created_at": "2026-12-08T17:29:17.277Z"
     },
     "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants",
@@ -22555,8 +22555,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomi-research-xiaomi-ocr-0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-learnings-research-knowledge-intelligence-hf-xia.md",
       "repository": "hf-xiaomi-research-xiaomi-ocr-0-learnings",
-      "content_hash": "eb63e1e8b92c611dc7e7db634cd1edbc4d9413680f7e68260c13215211cee882",
-      "created_at": "2026-12-04T01:54:31.363Z"
+      "content_hash": "85094f10390f6f381f24123dc044323144c211d92d8b4a6943f28a86836c6736",
+      "created_at": "2026-12-08T17:29:31.689Z"
     },
     "DOM-D-F3C32546": {
       "record_id": "DOM-D-F3C32546",
@@ -25664,8 +25664,8 @@
       "title": "Architecture Intelligence: Louis-CFM/coucou Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-architecture-intelligence-louis-cfm-coucou-core-invariants.md",
       "repository": "Louis-CFM/coucou",
-      "content_hash": "43d7e1f4174b9347abb1f765e8cc9f514d510e488eb39b39b46e2be103e3ac6a",
-      "created_at": "2026-12-05T17:01:36.003Z"
+      "content_hash": "a884ce71727b78204390bfe39644ec30c0487e38734e87eaa7427319eea29b25",
+      "created_at": "2026-12-08T17:29:25.552Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-mini-core-invariants",
@@ -25691,8 +25691,8 @@
       "title": "Architecture Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-learnings-architecture-intelligence-louis-cfm-coucou-learnings-.md",
       "repository": "louis-cfm-coucou-learnings",
-      "content_hash": "72cb1e1a87b1c76be95d99aa7c460650e41bb2f7fdef9b38e6729c7ed117b6b1",
-      "created_at": "2026-12-05T17:01:43.649Z"
+      "content_hash": "8286ccf4349c3803bd34e9d43dd421bd3d8fa7a3270dbbc6243c648d72f1c2c6",
+      "created_at": "2026-12-08T17:29:32.727Z"
     },
     "domain_intelligence-content-information-intelligence-prometheus-prometheus-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-prometheus-prometheus-learnings-core-invariants",

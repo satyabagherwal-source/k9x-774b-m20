@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "65d412d0",
+    "sourceVersion": "30b095a5",
     "license": "Apache-2.0",
-    "contentHash": "6129af9b3b57e9a1a24070911f645c6379d3cf97b19da95cd9fd07a66ddefe41",
-    "lastHarvestedAt": "2026-12-05T14:37:15.877Z",
+    "contentHash": "efb48d4fea18dad32be7bd7f8b32126552fd69c5af46cc6f002192e300fcd488",
+    "lastHarvestedAt": "2026-12-08T17:29:27.554Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -9303,10 +9303,10 @@
     "repository": "Louis-CFM/coucou",
     "platform": "github",
     "sourceUrl": "https://github.com/Louis-CFM/coucou",
-    "sourceVersion": "ff88a078",
+    "sourceVersion": "9dedcad6",
     "license": "MIT",
-    "contentHash": "bf3f51588dc7fc795a2059bb579da5f576982b24cd2ee0e00e21b6c53421c1b2",
-    "lastHarvestedAt": "2026-12-05T17:01:35.375Z",
+    "contentHash": "1d934edb842b0395a83790d77e180ce6000373e21395e70aabcb45bf6a79c9c7",
+    "lastHarvestedAt": "2026-12-08T17:29:24.963Z",
     "learningId": "learn-github-louis-cfm-coucou"
   },
   "lxml-lxml": {
@@ -11725,8 +11725,8 @@
     "sourceUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
     "sourceVersion": "hf-xiaomi-research-xiaomi-ocr-0",
     "license": "Open-Source",
-    "contentHash": "f38d6c993900be53fc3d8f3462beff876cc139150e539445032bd376d991a891",
-    "lastHarvestedAt": "2026-12-04T01:54:11.544Z",
+    "contentHash": "397e246b1ad609a24f0fa176dfad0d05e7da81f84d7166f0e722d661421e4d62",
+    "lastHarvestedAt": "2026-12-08T17:29:16.974Z",
     "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0"
   },
   "hf-liquidai-d1-2b": {

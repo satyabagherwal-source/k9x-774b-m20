@@ -17228,3 +17228,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-08T17:18:32.685Z |
 | `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `e1563b0c` | Multi-dimensional audit evidence | 2026-12-08T17:18:40.189Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0cca9ae5` | Multi-dimensional audit evidence | 2026-12-08T17:18:50.217Z |
+| `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-12-08T17:29:16.974Z |
+| `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `9dedcad6` | Multi-dimensional audit evidence | 2026-12-08T17:29:24.963Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `30b095a5` | Multi-dimensional audit evidence | 2026-12-08T17:29:27.554Z |

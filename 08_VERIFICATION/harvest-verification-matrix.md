@@ -17195,3 +17195,6 @@
 | `CYCLE-20261208-QU3S` | `2026-12-08T17:18:32.680Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md` | Yes (`7d9beced...`) |
 | `CYCLE-20261208-QZW7` | `2026-12-08T17:18:40.183Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12954` | Yes (`ef202372...`) |
 | `CYCLE-20261208-R7MP` | `2026-12-08T17:18:50.209Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12955` | Yes (`ee5bebe6...`) |
+| `CYCLE-20261208-4N8P` | `2026-12-08T17:29:16.969Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`397e246b...`) |
+| `CYCLE-20261208-4TEM` | `2026-12-08T17:29:24.958Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12956` | Yes (`1d934edb...`) |
+| `CYCLE-20261208-4VEK` | `2026-12-08T17:29:27.548Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12957` | Yes (`efb48d4f...`) |

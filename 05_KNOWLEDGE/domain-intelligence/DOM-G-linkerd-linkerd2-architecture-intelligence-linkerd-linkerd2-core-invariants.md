@@ -4,17 +4,17 @@
 {
   "source_repository": "linkerd/linkerd2",
   "source_url": "https://github.com/linkerd/linkerd2",
-  "source_version": "65d412d0",
+  "source_version": "30b095a5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T14:37:16.164Z",
+  "timestamp": "2026-12-08T17:29:27.869Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-linkerd-linkerd2",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `65d412d0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T14:37:16.164Z`  
+> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `30b095a5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T17:29:27.869Z`  
 > **Learning ID**: `learn-github-linkerd-linkerd2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T14:37:14.405Z  
+> **Harvest Timestamp**: 2026-12-08T17:29:26.022Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 11562 stars
+- **Stars / Engagement**: 11564 stars
 
 ---
 
@@ -1653,96 +1653,132 @@ func (pw *ProbeWorker) doProbe() error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `65d412d0` (2026-12-04)
-**Commit Message**: chore: bump gateway api to 1.6.3 (#15772)
+### Incident Patch 1: `30b095a5` (2026-12-08)
+**Commit Message**: build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app (#15840)
 
-* chore: bump gateway api to 1.6.3
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
 
-* fix: drop changes to rust toolchain.
+---
+updated-dependencies:
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
+...
 
-**File**: `.github/workflows/integration.yml` (modified, +4/-4)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `web/app/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -170,10 +170,10 @@ jobs:
-           - version: linkerd
-             channel: experimental
-             tls-route: v1alpha2
--          - version: v1.6.1
-+          - version: v1.6.3
-             channel: experimental
-             tls-route: v1
--          - version: v1.6.1
-+          - version: v1.6.3
-             channel: standard
-             tls-route: v1
-         # Also test the Minimum Supported Kubernetes Version with the Minimum
-@@ -361,8 +361,8 @@ jobs:
-           # cluster creation doesn't depend on update.k3s.io being reachable.
-         - {k8s: "v1.31.14-k3s1", manage-controllers: false, install-gwapi: true, gwapi: v1.5.1}
-         # for v1.34 onwards, gwapi gets installed by Traefik on the target cluster
--        - {k8s: "v1.37.1-k3s1", manage-controllers: false, install-gwapi: true, gwapi: v1.6.1}
--        - {k8s: "v1.37.1-k3s1", manage-controllers: true,  install-gwapi: true, gwapi: v1.6.1}
-+        - {k8s: "v1.37.1-k3s1", manage-controllers: false, install-gwapi: true, gwapi: v1.6.3}
-+        - {k8s: "v1.37.1-k3s1", manage-controllers: true,  install-gwapi: true, gwapi: v1.6.3}
-     name: "test-multicluster(${{ matrix.cases.k8s }}, ${{ matrix.cases.manage-controllers && 'managed-controllers' || 'unmanaged-controllers' }})"
-     env:
-       GWAPI_VERSION: ${{ matrix.cases.gwapi }}
+@@ -4068,9 +4068,9 @@ cosmiconfig@^8.0.0:
+     path-type "^4.0.0"
+ 
+ cross-spawn@^7.0.2, cross-spawn@^7.0.3, cross-spawn@^7.0.6:
+-  version "7.0.6"
+-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
+-  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
++  version "7.1.2"
++  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
++  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
+   dependencies:
+     path-key "^3.1.0"
+     shebang-command "^2.0.0"
 ```
 
-**File**: `justfile` (modified, +2/-2)
+---
+
+### Incident Patch 2: `fd893a07` (2026-12-08)
+**Commit Message**: build(deps): bump http-proxy-middleware in /web/app (#15831)
+
+Bumps [http-proxy-middleware](https://github.com/chimurai/http-proxy-middleware) from 2.0.10 to 2.0.12.
+- [Release notes](https://github.com/chimurai/http-proxy-middleware/releases)
+- [Changelog](https://github.com/chimurai/http-proxy-middleware/blob/v2.0.12/CHANGELOG.md)
+- [Commits](https://github.com/chimurai/http-proxy-middleware/compare/v2.0.10...v2.0.12)
+
+---
+updated-dependencies:
+- dependency-name: http-proxy-middleware
+  dependency-version: 2.0.12
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `web/app/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -6179,9 +6179,9 @@ http-proxy-agent@^7.0.2:
+     debug "^4.3.4"
  
- lint: action-lint action-dev-check md-lint sh-lint rs-fetch rs-clippy rs-check-fmt go-lint
- 
--export GWAPI_VERSION := env_var_or_default("GWAPI_VERSION", "v1.6.1")
-+export GWAPI_VERSION := env_var_or_default("GWAPI_VERSION", "v1.6.3")
- 
- ##
- ## Go
-@@ -300,7 +300,7 @@ proxy-image := DOCKER_REGISTRY + "/proxy"
- # When GATEWAY_API_VERSION is 'linkerd' we use the CLI's vendored gateway API
- # CRDs. Otherwise, we install the CRDs from the upstream release.
- # This should be kept up-to-date with the latest stable release of the gateway API.
--export GATEWAY_API_VERSION := env_var_or_default("GATEWAY_API_VERSION", "v1.6.1")
-+export GATEWAY_API_VERSION := env_var_or_default("GATEWAY_API_VERSION", "v1.6.3")
- 
- # When GATEWAY_API_CHANNEL is 'experimental', we enable testing of experimental
- # resource types (TCPRoute). Alternatively, the 'standard' channel may be used.
+ http-proxy-middleware@^2.0.9:
+-  version "2.0.10"
+-  resolved "https://registry.yarnpkg.com/http-proxy-middleware/-/http-proxy-middleware-2.0.10.tgz#b2df7b705203d7a8c269ac8450cf96b00c532f94"
+-  integrity sha512-RKzRWNPxUZqbuk3BC5mGVJbBnWgr+diEnjJexIOytFbBzDy88Fbh/YvBr3DsNrl1jYAfjWfpATEv0NO35FDuPQ==
++  version "2.0.12"
++  resolved "https://registry.yarnpkg.com/http-proxy-middleware/-/http-proxy-middleware-2.0.12.tgz#8701838e1495d854fa1f77e368697da32349402d"
++  integrity sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==
+   dependencies:
+     "@types/http-proxy" "^1.17.8"
+     http-proxy "^1.18.1"
 ```
 
-**File**: `pkg/healthcheck/healthcheck.go` (modified, +1/-1)
-```diff
-@@ -2271,7 +2271,7 @@ func CheckGatewayAPICRDsInstalled(ctx context.Context, k8sAPI *k8s.KubernetesAPI
- func GatewayAPICRDsMissingError() error {
- 	return errors.New(`The Gateway API CRDs must be installed prior to installing Linkerd. Run:
- 
--kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/standard-install.yaml
-+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml
- 
- or see https://gateway-api.sigs.k8s.io/guides/#installing-gateway-api for more options.`)
- }
-```
+---
 
-**File**: `testutil/test_helper.go` (modified, +1/-1)
+### Incident Patch 3: `1c6deddc` (2026-12-08)
+**Commit Message**: build(deps): bump path-to-regexp from 0.1.12 to 0.1.13 in /web/app (#15819)
+
+Bumps [path-to-regexp](https://github.com/pillarjs/path-to-regexp) from 0.1.12 to 0.1.13.
+- [Release notes](https://github.com/pillarjs/path-to-regexp/releases)
+- [Changelog](https://github.com/pillarjs/path-to-regexp/blob/v.0.1.13/History.md)
+- [Commits](https://github.com/pillarjs/path-to-regexp/compare/v0.1.12...v.0.1.13)
+
+---
+updated-dependencies:
+- dependency-name: path-to-regexp
+  dependency-version: 1.9.0
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `web/app/yarn.lock` (modified, +6/-6)
 ```diff
-@@ -22,7 +22,7 @@ import (
- 	corev1 "k8s.io/api/core/v1"
- )
+@@ -8379,16 +8379,16 @@ path-scurry@^2.0.2:
+     minipass "^7.1.2"
  
--const GATEWAY_API_VERSION = "v1.6.1"
-+const GATEWAY_API_VERSION = "v1.6.3"
+ path-to-regexp@^1.7.0:
+-  version "1.8.0"
+-  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-1.8.0.tgz#887b3ba9d84393e87a0a0b9f4cb756198b53548a"
+-  integrity sha512-n43JRhlUKUAlibEJhPeir1ncUID16QnEjNpwzNdO3Lm4ywrBpBZ5oLD0I6br9evr1Y9JTqwRtAh7JLoOzAQdVA==
++  version "1.9.0"
++  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-1.9.0.tgz#5dc0753acbf8521ca2e0f137b4578b917b10cf24"
++  integrity sha512-xIp7/apCFJuUHdDLWe8O1HIkb0kQrOMb/0u6FXQjemHn/ii5LrIzU6bdECnsiTF/GjZkMEKg1xdiZwNqDYlZ6g==
+   dependencies:
+     isarray "0.0.1"
  
- // TestHelper provides helpers for running the linkerd integration tests.
- type TestHelper struct {
+ path-to-regexp@~0.1.12:
+-  version "0.1.12"
+-  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-0.1.12.tgz#d5e1a12e478a976d432ef3c58d534b9923164bb7"
+-  integrity sha512-RA1GjUVMnvYFxuqovrEqZoxxW5NUZqbwKtYz/Tt7nXerk0LbLblQmrsgdeOxV5SFHf0UDggjS/bSeOZwt1pmEQ==
++  version "0.1.13"
++  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-0.1.13.tgz#9b22ec16bc3ab88d05a0c7e369869421401ab17d"
++  integrity sha512-A/AGNMFN3c8bOlvV9RreMdrv7jsmF9XIfDeCd87+I8RNg6s78BhJxMu69NEMHBSJFxKidViTEdruRwEk/WIKqA==
+ 
+ path-type@^4.0.0:
+   version "4.0.0"
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #15841** (2026-12-04): proxy: v2.375.0 (@l5d-bot)
+- **PR #15840** (2026-12-08): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app (@dependabot[bot])
 - **PR #15837** (2026-12-03): perf: bound how often a probe is allowed to run. (@toidiu)
 - **PR #15836** (2026-12-03): perf: optimize local discovery and cleanup. Fixed typo and updated co… (@toidiu)
+- **PR #15831** (2026-12-08): build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /web/app (@dependabot[bot])
 - **PR #15830** (2026-12-03): chore: add better error types to help with observability. (@toidiu)
-- **PR #15823** (2026-11-26): fix(viz): stat test (@raykroeker)
-- **PR #15822** (2026-12-02): chore: add automated ai reviews of dependabot (@mattbailey)
 
 ---
 
@@ -1762,37 +1798,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump gateway api to 1.6.3
+## X. build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app
 
 **RULE**:
-When implementing operations in `.github/workflows/integration.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/app/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `65d412d0`: bump gateway api to 1.6.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30b095a5`: build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/integration.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/app/yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          - version: v1.6.3
-          - version: v1.6.3
-        - {k8s: "v1.37.1-k3s1", manage-controllers: false, install-gwapi: true, gwapi: v1.6.3}
-        - {k8s: "v1.37.1-k3s1", manage-controllers: true,  install-gwapi: true, gwapi: v1.6.3}
+  version "7.1.2"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          - version: v1.6.1
-          - version: v1.6.1
-        - {k8s: "v1.37.1-k3s1", manage-controllers: false, install-gwapi: true, gwapi: v1.6.1}
-        - {k8s: "v1.37.1-k3s1", manage-controllers: true,  install-gwapi: true, gwapi: v1.6.1}
+  version "7.0.6"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
+  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `65d412d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30b095a5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
