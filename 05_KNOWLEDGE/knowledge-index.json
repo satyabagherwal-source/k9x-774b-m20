@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T02:33:37.139Z",
+  "last_updated": "2026-12-08T02:45:53.726Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32237,
+  "total_items": 32246,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -286915,8 +286915,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "74823cd7",
-      "content_hash": "1e4a11a459473eaafbdd64db4e42447bf9e1b3fcaa788422bbcfb14c7937947b",
+      "source_version": "fd4265c6",
+      "content_hash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -286939,6 +286939,11 @@
           "number": 12091,
           "title": "resolve docs/CHANGELOG.md with git's union merge driver",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12869,
+          "title": "let HFChat load outside the main thread",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286946,7 +286951,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:13:13.799Z",
+      "verified_at": "2026-12-08T02:45:43.856Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286974,10 +286979,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "fa0babbb",
-      "content_hash": "143a7bb4750b6d7bdc93cedb5ba747c73373fdddb62f18f2ca8b2dfd302fe74e",
+      "source_version": "fd4265c6",
+      "content_hash": "5c18dba5927024ae1ec2860ea28da70daa63bf21b96eaf002ea693db0dad4a7b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T02:38:20.925Z"
+      "persisted_at": "2026-12-08T02:45:45.080Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann",
@@ -286986,10 +286991,10 @@
       "relative_path": "08_VERIFICATION/startrail-org-leann-verification-protocol-empirical-defect-shield-for-startrail-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarTrail-org/LEANN",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "fa0babbb",
-      "content_hash": "c8453a1faf44bd47b37427a56269ddbebc5e9eddf0a648017fa320b564d98923",
+      "source_version": "fd4265c6",
+      "content_hash": "31d1d9c729e797a471c0cf25e45d4705c4064bb1fd2d8cfc65238067ec8c69d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:38:21.169Z"
+      "persisted_at": "2026-12-08T02:45:45.438Z"
     },
     "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title": {
       "item_id": "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title",
@@ -287011,9 +287016,9 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef210b8b79567116179409057d89d3f0c9af5d67b8343c7e93f20f9a50817612",
+      "content_hash": "a804b39c38d47d2bda33500f280e3de1b74d2737b9b243192f6ac7c46af5b5f2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T02:38:28.227Z"
+      "persisted_at": "2026-12-08T02:45:53.361Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings",
@@ -287023,9 +287028,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for startrail-org-leann-learnings",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bc24d635b7f2c1e0260bd7bfc0260bf043476f44ca965bca5229d57a875b90e",
+      "content_hash": "6f2edc9fe04d3f994d32257c1f8d16e22c7fcd72d834ab7168f771b35235c9f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:13:22.491Z"
+      "persisted_at": "2026-12-08T02:45:53.726Z"
     },
     "learn-github-nitrojs-nitro": {
       "learning_id": "learn-github-nitrojs-nitro",
@@ -287651,7 +287656,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "5171ec8aef82239b72b3b26b8314af6230a0c35bd045bc6c379d7f916ff6523d",
+      "content_hash": "89d88e1c4ffe91bd5958d759c052fefdb949284e3575859613d6cfd6f1fab589",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "promoted_rules": [
@@ -287676,7 +287681,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:35:50.355Z",
+      "verified_at": "2026-12-08T02:45:29.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287693,9 +287698,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "repository": "Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "78736687986944f725ceeecc9d5ba36dcbc33610de25408fdb479209037518e4",
+      "content_hash": "36cadc425186dab80d2925d7245b66ccf6fea026f7deba964f28877d84a7773b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T15:35:50.990Z"
+      "persisted_at": "2026-12-08T02:45:30.351Z"
     },
     "rule-8977": {
       "learning_id": "rule-8977",
@@ -287743,9 +287748,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "repository": "hf-comfy-org-moss-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "486abb61fb79ec6a4defd3f8489159d84e8c0dac4aa6f299ae0c3bb0a1620a31",
+      "content_hash": "8863d24af04cd6e636c3616784ac09029428095ba002286967343918552e8bc6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T15:36:12.243Z"
+      "persisted_at": "2026-12-08T02:45:51.846Z"
     },
     "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories": {
       "item_id": "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories",
@@ -428755,14 +428760,19 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "218b850e",
-      "content_hash": "aaf47dbbef939da257361fcd224799d0584624b5b3eeb7470dc35661793fdb98",
+      "source_version": "4aa2f2d5",
+      "content_hash": "90be7a75d4f54702e012c38fc46faa1b0b8ad1c056621431758d564d9023aacb",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
         {
           "number": 12623,
           "title": "an unreadable panel script no longer blocks the others",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12868,
+          "title": "build the browser hold loop without tokio::select!",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -428771,7 +428781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T13:05:22.997Z",
+      "verified_at": "2026-12-08T02:45:31.837Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -438516,10 +438526,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "218b850e",
-      "content_hash": "35e79c35d52a30f69f77f8851763f7d982907857a5ad38a3a3985d00dfd7d6fa",
+      "source_version": "4aa2f2d5",
+      "content_hash": "e70d90ca88d41178ba61b0a0e92a272dd80b5a624fcb91226cc4f16f43bcb7d8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T13:05:24.257Z"
+      "persisted_at": "2026-12-08T02:45:33.084Z"
     },
     "learn-github-addy0-com-free-open-technical-seo-crawler": {
       "learning_id": "learn-github-addy0-com-free-open-technical-seo-crawler",
@@ -438660,9 +438670,9 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8e4b1581ddfa5bb9ead8a7a3d60b49e4de881fcd8839f36a9614eaa3d2233c7",
+      "content_hash": "5b0fe581792ddd8b704c509db2d030553519941e96cafdef1856f0239f56535d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T13:05:32.925Z"
+      "persisted_at": "2026-12-08T02:45:50.333Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn",
@@ -438672,9 +438682,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "b44b6ccb7d4778b5d9db0a2a24e2c0467a3936c3d74760dc41315f7039f4d612",
+      "content_hash": "83fdaf984efb32d96e41659262fe5645f6cae20edd95143d0449cba0704e0a4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:05:33.250Z"
+      "persisted_at": "2026-12-08T02:45:51.054Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -448341,6 +448351,118 @@
       "content_hash": "117660d27e18f764eb4ff5cba7ab4220c2ec9d1b4c9b4f9f56b73aa845570565",
       "domain_letter": "J",
       "persisted_at": "2026-12-08T02:33:36.675Z"
+    },
+    "rule-12868": {
+      "learning_id": "rule-12868",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12868,
+      "title": "build the browser hold loop without tokio::select!",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "4aa2f2d5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T02:45:31.837Z"
+    },
+    "candidate_directive-build-the-browser-hold-loop-without-tokio-select": {
+      "item_id": "candidate_directive-build-the-browser-hold-loop-without-tokio-select",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K5FC-build-the-browser-hold-loop-without-tokio-select.md",
+      "title": "build the browser hold loop without tokio::select!",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "4aa2f2d5",
+      "content_hash": "e94291e8c221dd6a51a361dd4f45075159d0fa22076d765a0d71b37efe10e75b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T02:45:32.669Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-neuralnomadsai-codenomad": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-neuralnomadsai-codenomad",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/neuralnomadsai-codenomad-skill-operational-integration-playbook-for-neuralnomads.md",
+      "title": "Skill: Operational & Integration Playbook for NeuralNomadsAI/CodeNomad",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "4aa2f2d5",
+      "content_hash": "b6e096f3fbb8514f7e509ba2c99abb58102b28e5d19321cb002f8d9c7969acbb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T02:45:33.444Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
+      "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "4aa2f2d5",
+      "content_hash": "9773e013733ce234575d6aa5ff303489f911cb3134636940fd36ba98fe15ed74",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T02:45:33.782Z"
+    },
+    "rule-12869": {
+      "learning_id": "rule-12869",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12869,
+      "title": "let HFChat load outside the main thread",
+      "source_url": "https://github.com/StarTrail-org/LEANN",
+      "source_version": "fd4265c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T02:45:43.856Z"
+    },
+    "candidate_directive-let-hfchat-load-outside-the-main-thread": {
+      "item_id": "candidate_directive-let-hfchat-load-outside-the-main-thread",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEOP-let-hfchat-load-outside-the-main-thread.md",
+      "title": "let HFChat load outside the main thread",
+      "repository": "StarTrail-org/LEANN",
+      "source_version": "fd4265c6",
+      "content_hash": "b6d01404c56ee22075d0e926904642e8e58ca9367734eaa9cda72d15ec4c947e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T02:45:44.670Z"
+    },
+    "candidate_directive-rune-build-the-browser-hold-loop-without-tokio-select": {
+      "item_id": "candidate_directive-rune-build-the-browser-hold-loop-without-tokio-select",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KIQF-rune-build-the-browser-hold-loop-without-tokio-select.md",
+      "title": "rune): build the browser hold loop without tokio::select!",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a75a47732ae16395e83ad0a6082f125998b14b063b5fe7f3532c11d480e8daad",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T02:45:49.916Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-neuralnomadsai-codenomad-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-neuralnomadsai-codenomad-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/neuralnomadsai-codenomad-learnings-skill-operational-integration-playbook-for-ne.md",
+      "title": "Skill: Operational & Integration Playbook for neuralnomadsai-codenomad-learnings",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f275b9e708016749b8c7805e7434b9c14cf569be9eb6f7a96eeee721df07faa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T02:45:50.726Z"
+    },
+    "candidate_directive-chat-let-hfchat-load-outside-the-main-thread": {
+      "item_id": "candidate_directive-chat-let-hfchat-load-outside-the-main-thread",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KL36-chat-let-hfchat-load-outside-the-main-thread.md",
+      "title": "chat): let HFChat load outside the main thread",
+      "repository": "startrail-org-leann-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c19a7f44285a6cabe89624cae6a49ef77e3d294c70381a32e1beee38ee56cf8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T02:45:52.966Z"
     }
   },
   "ai-builder-brain": {

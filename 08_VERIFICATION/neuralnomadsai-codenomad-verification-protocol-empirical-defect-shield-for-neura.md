@@ -4,22 +4,22 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "218b850e",
+  "source_version": "4aa2f2d5",
   "license": "MIT",
-  "timestamp": "2026-12-06T13:05:23.903Z",
+  "timestamp": "2026-12-08T02:45:32.668Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `218b850e`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T13:05:23.903Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `4aa2f2d5`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T02:45:32.668Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `218b850e`)
+- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `4aa2f2d5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T13:05:21.346Z  
+> **Harvest Timestamp**: 2026-12-08T02:45:30.286Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2684 stars
+- **Stars / Engagement**: 2685 stars
 
 ---
 
@@ -593,855 +593,661 @@ try {
 
 ```
 
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-cross-host-child.ts`
+### Core Architecture Module: `packages/opencode-plugins/src/automation/page/engine-cases.ts`
 ```
-import { existsSync, writeFileSync } from "node:fs"
-import { CrossHostRegistration, createCrossHostOwner } from "./client-state-cross-host"
-import { getProcessStartIdentity } from "./client-state-process-identity"
-import { isPidAlive } from "./client-state-process"
-import { ClientStateManager } from "./client-state"
-import childProcess from "node:child_process"
-import { syncBuiltinESMExports } from "node:module"
+/** Parity cases of the page engine for its Rust port in the Tauri host (`engine.cases.json`, written by
+ * `scripts/build-page-function-registry.ts`, checked by driver.test.ts): outlines, key chords and the exact
+ * operation sequence each action sends to a scripted page, checkpoints included. */
+import { readFileSync } from "node:fs"
+import { bindRefs, performAction } from "./actions"
+import { operationDriver } from "./driver"
+import { keyChord } from "./keys"
+import type { RefAction } from "./parse"
+import type { PageOperation, SemanticNode } from "./protocol"
+import { semanticTree, snapshotTree } from "./semantic-tree"
+import { renderSnapshot, type AxNode, type SnapshotOptions } from "./snapshot"
 
-const [directory, startPath, readyPath, mode, userDataPath, participantReadyPath, participantContinuePath, legacyTauriDataPath, operation, payload] = process.argv.slice(2)
-if (!directory || !startPath) throw new Error("Expected election directory and start path")
-if (readyPath) writeFileSync(readyPath, "")
-while (!existsSync(startPath)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-
-const identityProbes: Record<string, unknown>[] = []
-const originalSpawnSync = childProcess.spawnSync
-if (process.platform === "win32") {
-  childProcess.spawnSync = ((...args: Parameters<typeof originalSpawnSync>) => {
-    if (args[0] !== "powershell.exe" || args[1]?.[3] !== `(Get-Process -Id ${process.pid} -ErrorAction Stop).StartTime.ToUniversalTime().Ticks`
-      || identityProbes.length >= 2) return originalSpawnSync(...args)
-    const started = performance.now()
-    let result: ReturnType<typeof originalSpawnSync> | undefined, failure: unknown
-    try { return result = originalSpawnSync(...args) }
-    catch (error) { failure = error; throw error }
-    finally {
-      const error = failure ?? result?.error
-      identityProbes.push({
-        status: result?.status ?? null, signal: result?.signal ?? null,
-        error: error === undefined ? undefined : {
-          code: (error as NodeJS.ErrnoException).code?.slice(0, 1000),
-          message: (error instanceof Error ? error.message : String(error)).slice(0, 1000),
-        },
-        timeout: args[2]?.timeout, elapsedMs: performance.now() - started,
-        stdout: result?.stdout?.toString().slice(0, 1000) ?? "", stderr: result?.stderr?.toString().slice(0, 1000) ?? "",
-      })
-    }
-  }) as typeof originalSpawnSync
-  syncBuiltinESMExports()
-}
-
-const manager = mode === "full" && userDataPath
-  ? new ClientStateManager(userDataPath, undefined, {
-      crossHostElectionDirectory: directory,
-      legacyTauriDataPath: legacyTauriDataPath || null,
-      crossHostDependencies: {
-        pidAlive: isPidAlive,
-        processStartIdentity: getProcessStartIdentity,
-        onParticipantPublished: participantReadyPath && participantContinuePath
-          ? () => {
-              writeFileSync(participantReadyPath, "")
-              while (!existsSync(participantContinuePath)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-            }
-          : undefined,
-      },
-    })
-  : undefined
-const owner = manager ? undefined : createCrossHostOwner()
-const registration = owner && CrossHostRegistration.register(directory, owner, true, {
-  pidAlive: mode === "retire-crash" ? () => false : isPidAlive,
-  processStartIdentity: getProcessStartIdentity,
-  onOwnerPrepared: mode === "owner-crash" ? () => process.exit(91) : undefined,
-  onOwnerRetired: mode === "retire-crash" ? () => process.exit(91) : undefined,
-})
-childProcess.spawnSync = originalSpawnSync
-syncBuiltinESMExports()
-if (manager?.isPrimary && operation === "save") {
-  await manager.setRestoreEnabled(true)
-  await manager.saveClientState(JSON.parse(payload))
-}
-const acquired = manager?.isPrimary ?? Boolean(registration?.isPrimary)
-process.stdout.write(`${JSON.stringify({
-  acquired,
-  diagnostics: !acquired && identityProbes.length ? identityProbes : undefined,
-  state: operation === "load" ? manager?.loadClientState() : undefined,
-})}\n`)
-process.stdin.resume()
-process.stdin.once("end", () => {
-  if (manager) void manager.drainAndReleasePrimary().finally(() => process.exit())
-  else void registration?.release().catch((error) => { console.error(error); process.exitCode = 1 })
-})
-
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-cross-host.ts`
-```
-import { randomUUID } from "node:crypto"
-import { closeSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
-import { lstat, readFile, readdir, rename, rm, unlink } from "node:fs/promises"
-import { homedir } from "node:os"
-import { basename, dirname, join, posix, win32 } from "node:path"
-import { getProcessStartIdentity, type ProcessStartIdentityLookup } from "./client-state-process-identity"
-import { hasErrorCode, isPidAlive, type ProcessOwner } from "./client-state-process"
-
-export const CROSS_HOST_OWNER_DIRECTORY = "primary.owner.json"
-const OWNER_FILENAME = "owner.json"
-const PARTICIPANT_PREFIX = "participant."
-const PARTICIPANT_SUFFIX = ".json"
-const RECOVERY_PREFIX = "recovery."
-const RECOVERY_SUFFIX = ".claim"
-const RETIRED_PREFIX = "retired."
-const ACQUIRE_ATTEMPTS = 10
-
-export interface CrossHostLeaseDependencies {
-  pidAlive(pid: number): boolean
-  processStartIdentity: ProcessStartIdentityLookup
-  onParticipantPublished?(): void
-  onOwnerPrepared?(): void
-  onOwnerRetired?(): void
-  onGracefulOwnerChecked?(): void
-  onGracefulOwnerRetiring?(): void
-}
-
-const defaultDependencies: CrossHostLeaseDependencies = {
-  pidAlive: isPidAlive,
-  processStartIdentity: getProcessStartIdentity,
-}
-
-function validHome(value: string | undefined, platform: NodeJS.Platform): string | undefined {
-  if (!value) return undefined
-  if (platform !== "win32") return posix.isAbsolute(value) ? value : undefined
-  return /^(?:[A-Za-z]:[\\/]|\\\\)/.test(value) ? value : undefined
-}
-
-export function resolveCrossHostElectionDirectory(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const configured = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform)
-    : validHome(environment.HOME, platform)
-  return pathApi.join(configured ?? fallbackHome, ".codenomad", "client-state", "v2", "election")
-}
-
-export function resolveCrossHostStatePath(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const configured = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform)
-    : validHome(environment.HOME, platform)
-  return pathApi.join(configured ?? fallbackHome, ".codenomad", "client-state", "v2", "client-state.json")
-}
-
-export function resolveLegacyCrossHostStatePath(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const configured = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform)
-    : validHome(environment.HOME, platform)
-  return pathApi.join(configured ?? fallbackHome, ".codenomad", "client-state", "client-state.json")
-}
-
-export function resolveLegacyTauriDataDirectory(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const home = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform) ?? fallbackHome
-    : validHome(environment.HOME, platform) ?? fallbackHome
-  const root = platform === "win32"
-    ? validHome(environment.APPDATA, platform) ?? pathApi.join(home, "AppData", "Roaming")
-    : platform === "darwin"
-      ? pathApi.join(home, "Library", "Application Support")
-      : validHome(environment.XDG_DATA_HOME, platform) ?? pathApi.join(home, ".local", "share")
-  return pathApi.join(root, "ai.neuralnomads.codenomad.client")
-}
-
-export function createCrossHostOwner(): ProcessOwner | undefined {
-  const processStartIdentity = getProcessStartIdentity(process.pid)
-  return processStartIdentity ? { pid: process.pid, runToken: randomUUID(), processStartIdentity } : undefined
-}
-
-function serializeOwner(owner: ProcessOwner): string {
-  return JSON.stringify({ pid: owner.pid, runToken: owner.runToken, processStartIdentity: owner.processStartIdentity })
-}
-
-function parseOwner(value: string): ProcessOwner | undefined {
-  try {
-    const owner = JSON.parse(value) as Partial<ProcessOwner>
-    if (Number.isInteger(owner.pid) && Number(owner.pid) > 0 && Number(owner.pid) <= 0xffff_ffff &&
-      typeof owner.runToken === "string" && /^[A-Za-z0-9_-]+$/.test(owner.runToken) &&
-      typeof owner.processStartIdentity === "string" && owner.processStartIdentity) {
-      return { pid: Number(owner.pid), runToken: owner.runToken, processStartIdentity: owner.processStartIdentity }
-    }
-  } catch {}
-  return undefined
-}
-
-function sameOwner(left: ProcessOwner, right: ProcessOwner): boolean {
-  return left.pid === right.pid && left.runToken === right.runToken && left.processStartIdentity === right.processStartIdentity
-}
-
-function readIfExists(path: string): string | undefined {
-  try { return readFileSync(path, "utf8") } catch (error) {
-    if (hasErrorCode(error, "ENOENT")) return undefined
-    throw error
+type Spec = [role: string, name?: string, extra?: Record<string, unknown>, children?: Spec[]]
+function tree(spec: Spec): AxNode[] {
+  const nodes: AxNode[] = []
+  let next = 0
+  const add = ([role, name, extra = {}, children = []]: Spec, parentId?: string): string => {
+    const nodeId = `n${++next}`
+    const { props, ...rest } = extra as { props?: Record<string, unknown> }
+    const node: AxNode = { nodeId, ...(parentId ? { parentId } : {}), backendDOMNodeId: next, role: { value: role },
+      ...(name !== undefined ? { name: { value: name } } : {}),
+      ...(props ? { properties: Object.entries(props).map(([key, value]) => ({ name: key, value: { value } })) } : {}), ...rest }
+    nodes.push(node)
+    node.childIds = children.map(child => add(child, nodeId))
+    return nodeId
   }
+  add(spec)
+  return nodes
 }
 
-function sync(descriptor: number): void {
-  try { fsyncSync(descriptor) } catch (error) {
-    if (!["EINVAL", "ENOTSUP", "ENOSYS"].some((code) => hasErrorCode(error, code))) throw error
-  }
-}
-
-function publishFile(path: string, value: string, replace = false): void {
-  const temporary = join(dirname(path), `.publish.${randomUUID()}.tmp`)
-  let descriptor: number | undefined
-  try {
-    descriptor = openSync(temporary, "wx", 0o600)
-    writeFileSync(descriptor, value, "utf8")
-    sync(descriptor)
-    closeSync(descriptor)
-    descriptor = undefined
-    if (replace) renameSync(temporary, path)
-    else linkSync(temporary, path)
-  } finally {
-    if (descriptor !== undefined) try { closeSync(descriptor) } catch {}
-    try { unlinkSync(temporary) } catch {}
-  }
-}
-
-function participantPath(directory: string, owner: ProcessOwner): string {
-  return join(directory, `${PARTICIPANT_PREFIX}${owner.pid}.${owner.runToken}${PARTICIPANT_SUFFIX}`)
-}
-
-function recoveryPath(directory: string, owner: ProcessOwner): string {
-  return join(directory, `${RECOVERY_PREFIX}${owner.pid}.${owner.runToken}${RECOVERY_SUFFIX}`)
-}
-
-function serializeParticipant(owner: ProcessOwner, cohort: ProcessOwner | null): string {
-  const { pid, runToken, processStartIdentity } = owner
-  return JSON.stringify({ pid, runToken, processStartIdentity, cohort })
-}
-
-function participantCohort(value: string): ProcessOwner | null | undefined {
-  try {
-    const record = JSON.parse(value)
-    if (Object.hasOwn(record, "cohort")) return parseOwner(JSON.stringify(record.cohort)) ?? null
-  } catch {}
-}
-
-function publishParticipant(path: string, owner: ProcessOwner): void {
-  const value = serializeParticipant(owner, null)
-  try { publishFile(path, value) } catch (error) {
-    if (!hasErrorCode(error, "EEXIST") || readIfExists(path) !== value) throw error
-  }
-}
-
-function ownerPath(directory: string): string {
-  return join(directory, CROSS_HOST_OWNER_DIRECTORY, OWNER_FILENAME)
-}
-
-function retiredOwnerDirectory(directory: string, owner: ProcessOwner): string {
-  return join(directory, `${RETIRED_PREFIX}${owner.pid}.${owner.runToken}`)
-}
-
-function ownerIsStale(owner: ProcessOwner, dependencies: CrossHostLeaseDependencies): boolean | undefined {
-  if (!dependencies.pidAlive(owner.pid)) return true
-  const identity = dependencies.processStartIdentity(owner.pid)
-  return identity ? identity !== owner.processStartIdentity : undefined
-}
-
-function removeParticipantIfOwned(path: string, owner: ProcessOwner): void {
-  const observed = readIfExists(path)
-  const current = observed === undefined ? undefined : parseOwner(observed)
-  if (!current || !sameOwner(current, owner)) return
-  try { unlinkSync(path) } catch (error) {
-    if (!hasErrorCode(error, "ENOENT")) throw error
-  }
-}
-
-async function unlinkIfExists(path: string): Promise<void> {
-  try { await unlink(path) } catch (error) {
-    if (!hasErrorCode(error, "ENOENT")) throw error
-  }
-}
-
-async function retireOwnerIfOwned(directory: string, owner: ProcessOwner, dependencies: CrossHostLeaseDependencies): Promise<void> {
-  const observed = await readIfExistsAsync(ownerPath(directory))
-  const current = parseOwner(observed ?? "")
-  if (!current || !sameOwner(current, owner)) return
-  dependencies.onGracefulOwnerChecked?.()
-  // Freeze the retiring cohort before the rename admits a new owner.
-  const participants = new Map<string, string>()
-  for (const name of await readdir(directory)) {
-    if (!name.startsWith(PARTICIPANT_PREFIX) || !name.endsWith(PARTICIPANT_SUFFIX)) continue
-    const path = join(directory, name)
-    const participant = await readIfExistsAsync(path)
-    if (participant === undefined) continue
-    const cohort = participantCohort(participant)
-    if (cohort === undefined || (cohort && sameOwner(cohort, owner))) participants.set(path, participant)
-  }
-  if (await readIfExistsAsync(ownerPath(directory)) !== observed) return
-  dependencies.onGracefulOwnerRetiring?.()
-  const retired = retiredOwnerDirectory(directory, owner)
-  try { await rename(join(directory, CROSS_HOST_OWNER_DIRECTORY), retired) } catch (error) {
-    if (["ENOENT", "EEXIST", "ENOTEMPTY"].some((code) => hasErrorCode(error, code)) || await lstat(retired).catch(() => undefined)) return
-    throw error
-  }
-  try {
-    dependencies.onOwnerRetired?.()
-    for (const [path, observedParticipant] of participants) {
-      if (await readIfExistsAsync(path) !== observedParticipant) continue
-      await unlinkIfExists(path)
-      const participant = parseOwner(observedParticipant)
-      if (participant) await unlink(recoveryPath(directory, participant)).catch(() => {})
-    }
-  } finally {
-    
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-election-child.ts`
-```
-import { existsSync, writeFileSync } from "node:fs"
-import { join } from "node:path"
-import {
-  electClientStateProcess,
-  isPidAlive,
-  REGISTRATION_LOCK_WAIT_MS,
-  removeProcessOwnerLockIfOwned,
-  removeRunningMarkerIfOwned,
-  type ProcessOwner,
-} from "./client-state-process"
-import { getProcessStartIdentity } from "./client-state-process-identity"
-
-const [directory, runToken, startPath, registrationWaitArgument, primaryPausedPath, primaryReleasePath] =
-  process.argv.slice(2)
-if (!directory || !runToken || !startPath) {
-  throw new Error("Expected election directory, run token, and start path")
-}
-
-while (!existsSync(startPath)) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-}
-
-const owner: ProcessOwner = {
-  pid: process.pid,
-  runToken,
-  processStartIdentity: getProcessStartIdentity(process.pid),
-}
-const primaryLockPath = join(directory, "client-state.primary.lock")
-const registrationLockPath = join(directory, "client-state.registration.lock")
-const registrationLockWaitMs = registrationWaitArgument
-  ? Number(registrationWaitArgument)
-  : REGISTRATION_LOCK_WAIT_MS
-const warnings: string[] = []
-const election = electClientStateProcess(
-  directory,
-  owner,
-  { primaryLockPath, registrationLockPath },
-  (message, error) => warnings.push(`${message}: ${String(error)}`),
-  isPidAlive,
-  registrationLockWaitMs,
-  () => {
-    if (!primaryPausedPath || !primaryReleasePath) {
-      return
-    }
-    try {
-      writeFileSync(primaryPausedPath, JSON.stringify(owner), { encoding: "utf8", flag: "wx" })
-    } catch {
-      // Only the contender that published the synchronization point owns the pause gate.
-      return
-    }
-    while (!existsSync(primaryReleasePath)) {
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-    }
-  },
-)
-
-process.stdout.write(`${JSON.stringify({ isPrimary: election, owner, warnings })}\n`)
-process.stdin.resume()
-process.stdin.once("end", () => {
-  removeRunningMarkerIfOwned(join(directory, `client-state.running.${owner.pid}.${owner.runToken}.json`), owner)
-  removeProcessOwnerLockIfOwned(primaryLockPath, owner)
-})
-
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-envelope.ts`
-```
-import { createHash, randomUUID } from "node:crypto"
-import { isDeepStrictEqual } from "node:util"
-import {
-  CLIENT_STATE_PARTITION_ENVELOPE_VERSION,
-  CLIENT_STATE_PARTITION_PROTOCOL_VERSION,
-  MAX_CLIENT_STATE_ROOT_BYTES,
-  validateClientStatePartitionRoot,
-  validatePartitionKeys,
-} from "./client-state-partitions"
-import { normalizeNativeWindowState, type NativeWindowState } from "./window-state"
-import { requirePreferencesRequest, type PreferencesRequest } from "./preferences-window"
-
-export const CLIENT_STATE_MONOLITHIC_VERSION = 1
-export const CLIENT_STATE_ENVELOPE_VERSION = 3
-export const MAX_CLIENT_SNAPSHOT_BYTES = 1024 * 1024
-export const MAX_CLIENT_STATE_WINDOWS = 16
-
-export interface ClientWindowStateRecord {
-  restoreEnabled: boolean
-  snapshot?: unknown
-  window?: NativeWindowState
-  partitionProtocolVersion?: typeof CLIENT_STATE_PARTITION_PROTOCOL_VERSION
-  partitionKeys?: string[]
-}
-
-export interface PersistedClientState {
-  version: typeof CLIENT_STATE_ENVELOPE_VERSION
-  activeWindowId: string
-  windowOrder: string[]
-  windows: Record<string, ClientWindowStateRecord>
-  preferences?: PreferencesRequest
-  lastPreferences?: PreferencesRequest
-  preferencesWindow?: NativeWindowState
-}
-
-export interface ParsedClientState {
-  state: PersistedClientState
-  unsupportedFutureEnvelope: boolean
-}
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
-const hasOwn = (value: object, key: string) => Object.prototype.hasOwnProperty.call(value, key)
-const hasOnlyKeys = (value: Record<string, unknown>, keys: readonly string[]) =>
-  Object.keys(value).every((key) => keys.includes(key))
-
-export function isWindowId(value: unknown): value is string {
-  return typeof value === "string" && UUID.test(value)
-}
-
-export function createClientState(windowId: string = randomUUID()): PersistedClientState {
-  if (!isWindowId(windowId)) throw new TypeError("Invalid client state window ID")
+function pages(): Record<string, AxNode[]> {
+  let seed = 11
+  const random = () => (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648
+  const grow = (depth: number): Spec => [["group", "button", "region", "list", "listitem"][Math.floor(random() * 5)],
+    `Node ${Math.floor(random() * 1e6)} `.repeat(1 + Math.floor(random() * 3)), random() < 0.2 ? { props: { focusable: true, expanded: random() < 0.5 } } : {},
+    depth > 4 ? [] : Array.from({ length: Math.floor(random() * 6) }, () => grow(depth + 1))]
   return {
-    version: CLIENT_STATE_ENVELOPE_VERSION,
-    activeWindowId: windowId,
-    windowOrder: [windowId],
-    windows: { [windowId]: { restoreEnabled: true } },
+    fixture: JSON.parse(readFileSync(new URL("./driver.fixture.json", import.meta.url), "utf8")),
+    form: tree(["RootWebArea", "", { props: { focusable: true } }, [["none", "", { ignored: true }, [["main", "", {}, [
+      ["LabelText", "", {}, [["StaticText", "Title ", {}, [["InlineTextBox", "Title "]]],
+        ["textbox", "Title ", { value: { value: "Prefilled" }, props: { focusable: true, editable: "plaintext" } }, [["generic", "", { props: { editable: "plaintext" } }, [["StaticText", "Prefilled"]]]]]]],
+      ["combobox", "Scenario ", { value: { value: "Wayfinder" }, props: { focusable: true, expanded: false } }, [["MenuListPopup", "", {}, [
+        ["option", "Flexible mission", { props: { selected: false } }], ["option", "Wayfinder", { props: { selected: true } }], ["option", "Debugging", { props: { disabled: true } }]]]]],
+      ["generic", "Notes", { value: { value: "Old notes" }, props: { focusable: true, editable: "richtext" } }, [["StaticText", "Old notes"]]],
+      ["list", "", {}, [["listitem", "", { props: { level: 1 } }, [["ListMarker", " "], ["StaticText", "Session A"], ["button", "X", { description: { value: "Delete session" } }, [["StaticText", "X"]]]]]]],
+      ["checkbox", "Remember", { props: { checked: "true", required: true, invalid: "true" } }], ["switch", "Dark", { props: { checked: false, pressed: "mixed" } }],
+      ["slider", "Volume", { value: { value: 55.5 } }], ["heading", "Plans", { props: { level: 2 } }], ["link", "Docs   page", { props: { url: "https://example.test/" + "x".repeat(130) } }],
+      ["region", "Mission editor", {}, [["paragraph", "", {}, [["StaticText", "Mission"]]]]],
+      ["button", "Agent : Aucun", {}, [["StaticText", "Agent :"], ["StaticText", "Aucun"]]], ["image", ""], ["img", "Logo"],
+      ["textbox", "É" + "é".repeat(130), { value: { value: "😀 emoji" } }], ["button", "Save", { description: { value: "save" }, props: { disabled: true, busy: "true" } }],
+    ]]]]]]),
+    transcript: tree(["RootWebArea", "", {}, [["toolbar", "Conversation", {}, [["button", "Search"], ["button", "Stop"]]],
+      ["log", "Transcript", {}, Array.from({ length: 300 }, (_, index) => ["article", `Message ${index}`, {}, [["paragraph", "", {}, [["StaticText", `Body of message ${index} `.repeat(4)]]]]] as Spec)],
+      ["form", "Composer", {}, [["textbox", "Message", { value: { value: "Draft" } }], ["button", "Send"]]]]]),
+    random: tree(["RootWebArea", "", {}, Array.from({ length: 6 }, () => grow(0))]),
+    empty: tree(["RootWebArea", "", {}, [["generic", ""]]]),
   }
 }
 
-export function deterministicLegacyWindowId(content: string | Buffer): string {
-  const bytes = createHash("sha256").update(content).digest().subarray(0, 16)
-  bytes[6] = (bytes[6]! & 0x0f) | 0x50
-  bytes[8] = (bytes[8]! & 0x3f) | 0x80
-  const hex = bytes.toString("hex")
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
-}
+const SNAPSHOTS: Array<[string, SnapshotOptions]> = [["fixture", {}], ["fixture", { query: "plan" }], ["fixture", { rootBackendNodeId: 14 }], ["fixture", { budget: 200 }],
+  ["form", {}], ["form", { query: "SESSION" }], ["form", { query: "listitem" }], ["form", { query: "55.5" }], ["form", { query: "missing" }], ["form", { budget: 300 }],
+  ["form", { rootBackendNodeId: 22 }], ["transcript", { budget: 4_000 }], ["transcript", { budget: 200 }], ["transcript", {}], ["random", { budget: 200 }],
+  ["random", { budget: 1_000 }], ["random", { budget: 5_000 }], ["random", {}], ["empty", {}], ["random", { budget: 600, query: "node" }]]
 
-function strictWindowState(value: unknown): NativeWindowState | undefined {
-  const normalized = normalizeNativeWindowState(value)
-  return normalized && isDeepStrictEqual(value, normalized) ? normalized : undefined
-}
+const CHORDS = ["a", "A", "Enter", "Space", "space", "Escape", "esc", "arrowdown", "F5", "f12", "/", "?", "Control+Shift+K", "Shift+Tab", "Shift+a",
+  "Mod+k", "ctrl+cmd+alt+x", "+", "Alt+0", "Shift+1", "Hyper+Q", "Enterr", "Control+", "é", "Shift++", "x".repeat(65), " Control + k "]
 
-function snapshotSize(value: unknown): number | undefined {
-  const serialized = JSON.stringify(value)
-  return serialized === undefined ? undefined : Buffer.byteLength(serialized, "utf8")
-}
-
-function parseRecord(value: unknown): ClientWindowStateRecord | undefined {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
-  const record = value as Record<string, unknown>
-  if (!hasOnlyKeys(record, ["restoreEnabled", "snapshot", "window", "partitionProtocolVersion", "partitionKeys"])
-    || typeof record.restoreEnabled !== "boolean") return undefined
-
-  const window = hasOwn(record, "window") ? strictWindowState(record.window) : undefined
-  if (hasOwn(record, "window") && !window) return undefined
-  const hasProtocol = hasOwn(record, "partitionProtocolVersion")
-  const hasPartitionKeys = hasOwn(record, "partitionKeys")
-  const size = hasOwn(record, "snapshot") ? snapshotSize(record.snapshot) : undefined
-  if (hasOwn(record, "snapshot") && size === undefined) return undefined
-
-  let partitionKeys: string[] | undefined
-  if (hasProtocol || hasPartitionKeys) {
-    partitionKeys = validatePartitionKeys(record.partitionKeys)
-    const rootKeys = validateClientStatePartitionRoot(record.snapshot)
-    if (!hasProtocol || !hasPartitionKeys
-      || record.partitionProtocolVersion !== CLIENT_STATE_PARTITION_PROTOCOL_VERSION
-      || !hasOwn(record, "snapshot") || !partitionKeys || !rootKeys
-      || size! > MAX_CLIENT_STATE_ROOT_BYTES
-      || rootKeys.length !== partitionKeys.length
-      || rootKeys.some((key, index) => key !== partitionKeys![index])) return undefined
-  } else if (size !== undefined && size > MAX_CLIENT_SNAPSHOT_BYTES) {
-    return undefined
-  }
-
-  return {
-    restoreEnabled: record.restoreEnabled,
-    ...(hasOwn(record, "snapshot") ? { snapshot: record.snapshot } : {}),
-    ...(window ? { window } : {}),
-    ...(partitionKeys ? {
-      partitionProtocolVersion: CLIENT_STATE_PARTITION_PROTOCOL_VERSION,
-      partitionKeys,
-    } : {}),
-  }
-}
-
-function parsePreferences(value: unknown): PreferencesRequest | undefined {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
-  try {
-    const candidate = value as Record<string, unknown>
-    const request = requirePreferencesRequest(candidate.section, candidate)
-    return isDeepStrictEqual(value, request) ? request : undefined
-  } catch {
-    return undefined
-  }
-}
-
-function parseV3(envelope: Record<string, unknown>): PersistedClientState | undefined {
-  if (!hasOnlyKeys(envelope, ["version", "activeWindowId", "windowOrder", "windows", "preferences", "lastPreferences", "preferencesWindow"])
-    || !isWindowId(envelope.activeWindowId)
-    || !Array.isArray(envelope.windowOrder)
-    || envelope.windowOrder.length > MAX_CLIENT_STATE_WINDOWS
-    || !envelope.windows || typeof envelope.windows !== "object" || Array.isArray(envelope.windows)) return undefined
-
-  const windowOrder = envelope.windowOrder
-  if (windowOrder.some((id) => !isWindowId(id)) || new Set(windowOrder).size !== windowOrder.length
-    || (windowOrder.length > 0 && !windowOrder.includes(envelope.activeWindowId))) return undefined
-  const source = envelope.windows as Record<string, unknown>
-  if (Object.keys(source).length !== windowOrder.length || Object.keys(source).some((id) => !windowOrder.includes(id))) return undefined
-  const windows: Record<string, ClientWindowStateRecord> = {}
-  for (const id of windowOrder) {
-    if (!hasOwn(source, id)) return undefined
-    const record = parseRecord(source[id])
-    if (!record) return undefined
-    windows[id] = record
-  }
-  const preferences = hasOwn(envelope, "preferences") ? parsePreferences(envelope.preferences) : undefined
-  if (hasOwn(envelope, "preferences") && !preferences) return undefined
-  const lastPreferences = hasOwn(envelope, "lastPreferences") ? parsePreferences(envelope.lastPreferences) : preferences
-  const preferencesWindow = hasOwn(envelope, "preferencesWindow") ? strictWindowState(envelope.preferencesWindow) : undefined
-  if ((hasOwn(envelope, "lastPreferences") && !lastPreferences) || (hasOwn(envelope, "preferencesWindow") && !preferencesWindow)) return undefined
-  return {
-    version: CLIENT_STATE_ENVELOPE_VERSION,
-    activeWindowId: envelope.activeWindowId,
-    windowOrder: [...windowOrder],
-    windows,
-    ...(preferences ? { preferences } : {}),
-    ...(lastPreferences ? { lastPreferences } : {}),
-    ...(preferencesWindow ? { preferencesWindow } : {}),
-  }
-}
-
-function parseLegacy(envelope: Record<string, unknown>, windowId: string): PersistedClientState | undefined {
-  const version = envelope.version
-  if (version === CLIENT_STATE_PARTITION_ENVELOPE_VERSION) {
-    if (!hasOnlyKeys(envelope, ["version", "restoreEnabled", "snapshot", "window", "protocolVersion", "partitionKeys"])
-      || typeof envelope.restoreEnabled !== "boolean"
-      || envelope.protocolVersion !== CLIENT_STATE_PARTITION_PROTOCOL_VERSION
-      || !hasOwn(envelope, "snapshot")) return undefined
-    const partitionKeys = validatePartitionKeys(envelope.partitionKeys)
-    const rootKeys = validateClientStatePartitionRoot(envelope.snapshot)
-    const window = hasOwn(envelope, "window") ? strictWindowState(envelope.window) : undefined
-    const size = snapshotSize(envelope.snapshot)
-    if (!partitionKeys || !rootKeys || size === undefined || size > MAX_CLIENT_STATE_ROOT_BYTES
-      || rootKeys.length !== partitionKeys.length
-      || rootKeys.some((key, index) => key !== partitionKeys[index])
-      || (hasOwn(envelope, "window") && !window)) return undefined
-    return {
-      version: CLIENT_STATE_ENVELOPE_VERSION,
-      activeWindowId: windowId,
-      windowOrder: [windowId],
-      windows: { [windowId]: {
-        restoreEnabled: envelope.restoreEnabled,
-        snapshot: envelope.snapshot,
-        ...(window ? { window } : {}),
-        partitionProtocolVersion: CLIENT_STATE_PARTITION_PROTOCOL_VERSION,
-        partitionKeys,
-      } },
-    }
-  }
-
-  if (version !== CLIENT_STATE_MONOLITHIC_VERSION
-    || !hasOnlyKeys(envelope, ["version", "restoreEnabled", "snapshot", "window"])
-    || (hasOwn(envelope, "restoreEnabled") && typeof envelope.restoreEnabled !== "boolean")) return undefined
-  const window = hasOwn(envelope, "window") ? strictWindowState(envelope.window) : undefined
-  const size = hasOwn(envelope, "snapshot") ? snapshotSize(envelope.snapshot) : undefined
-  if ((hasOwn(envelope, "snapshot") && (size === undefined || size > MAX_CLIENT_SNAPSHOT_BYTES))
-    || (hasOwn(envelope, "window") && !window)) return undefined
-  return {
-    version: CLIENT_STATE_ENVELOPE_VERSION,
-    activeWindowId: windowId,
-    windowOrder: [windowId],
-    windows: { [windowId]: {
-      restoreEnabled: typeof envelope.restoreEnabled === "boolean" ? envelope.restoreEnabled : true,
-      ...(hasOwn(envelope, "snapshot") ? { snapshot: envelope.snapshot } : {}),
-      ...(window ? { window } : {}),
-    } },
-  }
-}
-
-export function parseClientState(value: string, legacyWindowId?: string): ParsedClientState {
-  try {
-    const candidate = JSON.parse(value) as unknown
-    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) throw new TypeError("Invalid client state envelope")
-    const envelope = candidate as Record<string, unknown>
-    c
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-file-drafts.ts`
-```
-import { open } from "node:fs/promises"
-import { MAX_FILE_DRAFT_BYTES, changeWorkspaceFileDrafts, normalizeWorkspaceFileDrafts } from "../../../ui/src/stores/workspace-file-drafts-codec"
-import { hasErrorCode } from "./client-state-process"
-
-// Calls run on the profile manager's write queue. Holds outlive window-record removal.
-export class ClientStateFileDrafts {
-  private readers = new Map<string, Set<string>>()
-
-  constructor(private readonly path: string) {}
-
-  release(windowId: string): void {
-    this.readers.delete(windowId)
-  }
-
-  private retain(windowId: string, key: string): void {
-    const keys = this.readers.get(windowId) ?? new Set<string>()
-    keys.add(key)
-    this.readers.set(windowId, keys)
-  }
-
-  private async read() {
-    const file = await open(this.path, "r").catch(error => {
-      if (!hasErrorCode(error, "ENOENT")) throw error
-      return null
-    })
-    if (!file) return []
-    try {
-      const buffer = Buffer.alloc(MAX_FILE_DRAFT_BYTES + 1)
-      const { bytesRead } = await file.read(buffer, 0, buffer.length, 0)
-      if (bytesRead > MAX_FILE_DRAFT_BYTES) return []
-      try { return normalizeWorkspaceFileDrafts(JSON.parse(buffer.toString("utf8", 0, bytesRead))) } catch { return [] }
-    } finally { await file.close() }
-  }
-
-  async load(windowId: string, key: unknown, assertCurrent: () => Promise<void>) {
-    const drafts = await this.read()
-    await assertCurrent()
-    if (key === undefined) return drafts
-    const found = drafts.filter(row => row.key === key)
-    if (found.length && typeof key === "string") this.retain(windowId, key)
-    return found
-  }
-
-  async save(raw: unknown, windowId: string, restoreEnabled: boolean, assertCurrent: () => Promise<void>,
-    write: (path: string, contents: string) => Promise<void>, isCurrentRenderer: () => boolean,
-  ): Promise<boolean> {
-    if (!raw || typeof raw !== "object") return false
-    const { key, draft, expected } = raw as { key?: unknown; draft?: unknown; expected?: { fingerprint?: unknown; text?: unknown } | null }
-    if (typeof key !== "string" || (draft !== null && (!draft || typeof draft !== "object"))
-      || (expected !== null && (!expected || typeof expected !== "object"))) return false
-    const value = draft === null ? null : draft as { fingerprint: string; text: string }
-    if (value !== null && !restoreEnabled) return false
-    const drafts = await this.read()
-    await assertCurrent()
-    const previous = drafts.find(row => row.key === key)
-    if (!value) {
-      this.readers.get(windowId)?.delete(key)
-      if (Array.from(this.readers.values()).some(keys => keys.has(key))) return true
-    }
-    if (previous?.fingerprint !== expected?.fingerprint || previous?.text !== expected?.text) return value === null
-    const next = changeWorkspaceFileDrafts(drafts, key, value)
-    if (!next) return false
-    await write(this.path, JSON.stringify(next))
-    if (value && isCurrentRenderer()) this.retain(windowId, key)
-    return true
-  }
-}
-
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-ipc.ts`
-```
-import type { BrowserWindow, IpcMainInvokeEvent } from "electron"
-import type { ClientStateManager } from "./client-state"
-import { shouldResetRendererAccessTokenForNavigation } from "./client-state-navigation"
-import { isAllowedRendererOrigin } from "./renderer-origin"
-
-interface IPCRegistrar {
-  handle(channel: string, listener: (event: IpcMainInvokeEvent, ...args: unknown[]) => unknown): void
-}
-
-function validateSender(event: IpcMainInvokeEvent, mainWindow: BrowserWindow | null, allowedOrigins: string[]) {
-  if (
-    !mainWindow ||
-    mainWindow.isDestroyed() ||
-    event.sender !== mainWindow.webContents ||
-    event.senderFrame !== mainWindow.webContents.mainFrame
-  ) {
-    throw new Error("Client state IPC is only available to the local main window")
-  }
-
-  const currentUrl = mainWindow.webContents.getURL()
-  if (
-    !isAllowedRendererOrigin(currentUrl, allowedOrigins) ||
-    !isAllowedRendererOrigin(event.senderFrame.url, allowedOrigins) ||
-    new URL(currentUrl).origin !== new URL(event.senderFrame.url).origin
-  ) {
-    throw new Error("Client state IPC is not available to the current renderer origin")
-  }
-}
-
-export function setupClientStateIPC(
-  ipcMain: IPCRegistrar,
-  clientState: ClientStateManager,
-  resolveWindow: (sender: IpcMainInvokeEvent["sender"]) => { id: string; window: BrowserWindow; persisted?: boolean } | undefined,
-  getAllowedOrigins: (window: BrowserWindow | null) => string[],
-) {
-  const validate = (event: IpcMainInvokeEvent) => {
-    const record = resolveWindow(event.sender)
-    const window = record?.window ?? null
-    validateSender(event, window, getAllowedOrigins(window))
-    return record!
-  }
-  const handle = (
-    channel: string,
-    operation: (argument: unknown, token: unknown, windowId: string) => unknown,
-  ) => ipcMain.handle(channel, async (event, token: unknown, argument: unknown) => {
-    const { id: windowId, persisted } = validate(event)
-    if (persisted === false) throw new Error("Client state persistence is unavailable for this window")
-    clientState.assertRendererAccessToken(token, windowId)
-    return operation(argument, token, windowId)
-  })
-
-  ipcMain.handle("client-state:claimAccess", async (event, token: unknown) => {
-    const record = validate(event)
-    return record.persisted === false ? false : clientState.claimClientStateAccess(token, record.id)
-  })
-  handle("client-state:load", (_argument, token, windowId) => clientState.loadClientStateForRenderer(windowId, token))
-  handle("client-state:save", (snapshot, token, windowId) => clientState.saveClientState(snapshot, token, windowId))
-  handle("client-state:loadFileDrafts", (key, token, windowId) => clientState.loadFileDrafts(token, windowId, key))
-  handle("client-state:saveFileDraft", (change, token, windowId) => clientState.saveFileDraft(change, token, windowId))
-  handle("client-state:commitPartitions", (payload, token, windowId) => clientState.commitClientStatePartitions(payload, token, windowId))
-  handle("client-state:loadPartition", (key, token, windowId) => clientState.loadClientStatePartition(key, token, windowId))
-  handle("client-state:setRestoreEnabled", (enabled, token, windowId) => {
-    if (typeof enabled !== "boolean") throw new Error("Restore enabled must be a boolean")
-    return clientState.setRestoreEnabled(enabled, token, windowId)
-  })
-  handle("client-state:clear", (_argument, token, windowId) => clientState.clearClientState(token, windowId))
-
-  return (window: BrowserWindow): void => {
-    const webContents = window.webContents
-    const attached = resolveWindow(webContents)
-    webContents.on("did-navigate", (_event, url) => {
-      const record = resolveWindow(webContents)
-      if (record && record.persisted !== false && shouldResetRendererAccessTokenForNavigation(
-        url,
-        false,
-        true,
-        (target) => isAllowedRendererOrigin(target, getAllowedOrigins(window)),
-      )) {
-        clientState.resetRendererAccessToken(record.id)
+/** A scripted page over the fixture's nodes: boxes per node, an overlay over node 13, select failures. */
+function scripted(nodes: SemanticNode[], log: unknown[]) {
+  const box = (node: number) => node === 14 ? undefined : { x: 20 + (node % 7) * 100, y: 40 + node * 20, w: 80, h: 16 }
+  return async (operation: PageOperation): Promise<Record<string, unknown>> => {
+    log.push(operation)
+    switch (operation.op) {
+      case "tree": return { nodes }
+      case "resolve": if (operation.node === 999) throw new Error("No node with given id"); return { handle: `h${operation.node}` }
+      case "geometry": { const b = box(operation.node); return { quads: b ? [[b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h]] : [] } }
+      case "viewport": return { width: 800, height: 600 }
+      case "hit-test": { const node = [10, 11, 12, 13, 15, 16].find(id => { const b = box(id)!; return operation.x >= b.x && operation.x < b.x + b.w && operation.y >= b.y && operation.y < b.y + b.h })
+        return node === 13 ? { node: 11 } : node === undefined ? {} : { node } }
+      case "call": {
+        const handle = operation.handle
+        switch (operation.function) {
+          case "option-click": return handle === "h15" ? { value: ["Pro"] } : handle === "h14" ? { exception: "Error: codenomad:is-select\n    at <anonymous>" } : { value: null }
+          case "field": return { handle: `f${handle}` }
+          case "prepare": return handle === "fh16" ? { value: "append" } : handle === "fh10" ? { exception: "Error: codenomad:not-text" } : { value: "insert" }
+          case "read-value": return { value: "typed" }
+          case "select": return handle === "h13" ? { exception: "Error: codenomad:no-option:Gold" } : { value: ["Pro"] }
+          case "receives": return { value: 'div "Overlay"' }
+          case "describe": return { value: 'textbox "Name"' }
+          case "active-element": return { handle: "active" }
+          case "document-root": return { handle: "document" }
+          case "contains": return { value: (operation.args[0] as string) === "Save" }
+          case "input-acceptance": return { value: { inputDelayMs: 0 } }
+          case "mark-input": return { value: 1_700_000_000.5 }
+          case "unmark-input": return { value: true }
+          case "focus": return handle === "h10" ? { exception: "Error: codenomad:unfocusable" } : { value: null }
+          default: return { value: null }
+        }
       }
-    })
-    const resetDestroyedRenderer = () => {
-      if (attached && attached.persisted !== false) clientState.resetRendererAccessToken(attached.id)
+      default: return {}
     }
-    webContents.on("render-process-gone", resetDestroyedRenderer)
-    webContents.on("destroyed", resetDestroyedRenderer)
   }
 }
 
-```
+const ACTIONS: RefAction[] = [
+  { action: "click", ref: "e11" }, { action: "click", ref: "e11", button: "right" }, { action: "click", ref: "e14" }, { action: "click", ref: "e15" },
+  { action: "click", ref: "e13" }, { action: "click", ref: "e999" }, { action: "type", ref: "e12", text: "abc", clear: true },
+  { action: "type", ref: "e12", text: "", clear: true }, { action: "type", ref: "e16", text: "7", clear: false }, { action: "type", ref: "e10", text: "x", clear: true },
+  { action: "select", ref: "e14", values: ["Pro"] }, { action: "select", ref: "e13", values: ["Gold"] }, { action: "hover", ref: "e12" }, { action: "hover", ref: "e14" },
+  { action: "drag", ref: "e11", to: "e12" }, { action: "scroll", direction: "down", amount: 300 }, { action: "scroll", ref: "e12", direction: "left", amount: 40 },
+  { action: "press", key: "Control+K" }, { action: "press", key: "Enter", ref: "e12" }, { action: "press", key: "a", ref: "e10" },
+  { action: "wait", text: "Save", gone: false, timeout: 0 }, { action: "wait", text: "Save", gone: true, timeout: 0 }, { action: "wait", text: "Other", gone: false, timeout: 0 },
+]
 
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-navigation.ts`
-```
-import type { BrowserWindow } from "electron"
-import type { ClientStateManager } from "./client-state"
-import { flushRendererClientStateBeforeShutdown } from "./renderer-client-state-flush"
-import { SerializedLifecycle } from "./serialized-lifecycle"
-
-interface ClientStateNavigationDependencies {
-  clientStateManager: Pick<ClientStateManager, "isPrimary">
-  isTrustedOrigin(url: string): boolean
-  reportFlushError(error: unknown): void
-  lifecycle?: SerializedLifecycle
-}
-
-export class ClientStateNavigationController {
-  private readonly lifecycle: SerializedLifecycle
-  private generation = 0
-
-  constructor(
-    private readonly window: BrowserWindow,
-    private readonly dependencies: ClientStateNavigationDependencies,
-  ) {
-    this.lifecycle = dependencies.lifecycle ?? new SerializedLifecycle()
-  }
-
-  navigate(operation: (window: BrowserWindow, generation: number) => void | Promise<void>): Promise<void> {
-    const generation = ++this.generation
-    if (this.lifecycle.stopped) return Promise.resolve()
-    return this.lifecycle.enqueue(() => this.performNavigation(operation, generation))
-  }
-
-  isCurrent(generation: number): boolean {
-    return generation === this.generation
-  }
-
-  private async performNavigation(
-    operation: (window: BrowserWindow, generation: number) => void | Promise<void>,
-    generation: number,
-  ): Promise<void> {
-    const { window } = this
-    if (this.lifecycle.stopped || window.isDestroyed() || window.webContents.isDestroyed()) return
-    const flush = (phase: "navigation" | "navigation-cancel") => flushRendererClientStateBeforeShutdown(
-      window,
-      this.dependencies.clientStateManager.isPrimary,
-      this.dependencies.isTrustedOrigin,
-      undefined,
-      phase,
-      phase === "navigation-cancel",
-    )
-    const cancel = async () => { await flush("navigation-cancel").catch(this.dependencies.reportFlushError) }
-
+export async function engineCases() {
+  const all = pages()
+  const snapshots = SNAPSHOTS.map(([page, options]) => {
+    const nodes = semanticTree(all[page])
     try {
-      await flush("navigation")
-    } catch (error) {
-      this.dependencies.reportFlushError(error)
-      await cancel()
-      return
-    }
+      const { text, collapsed } = renderSnapshot(snapshotTree(nodes), id => `e${id}`, options)
+      return { page, options, text, collapsed }
+    } catch (error) { return { page, options, error: (error as Error).message } }
+  })
+  const keys = CHORDS.flatMap(chord => (["win32", "darwin"] as const).map(platform => {
+    try { return { chord, platform, events: keyChord(chord, platform) } } catch (error) { return { chord, platform, error: (error as Error).message } }
+  }))
+  const nodes = semanticTree(all.fixture)
+  const actions = []
+  for (const mark of [true, false]) for (const action of ACTIONS) {
+    const log: unknown[] = []
+    const send = scripted(nodes, log)
 
-    if (this.lifecycle.stopped || window.isDestroyed() || window.webContents.isDestroyed()) return cancel()
-    try { await operation(window, generation) } catch (error) {
-      await cancel()
-      throw error
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/automation/page/webkit/hook.ts`
+```
+/** Fixed weak capture bridge; identity, traversal and handles stay isolated. */
+export const CLOSED_SHADOW_HOOK = `(() => {
+  const original = Element.prototype.attachShadow;
+  const apply = Reflect.apply;
+  const setAttribute = Element.prototype.setAttribute;
+  const roots = new WeakMap();
+  const Reply = PointerEvent;
+  const dispatch = EventTarget.prototype.dispatchEvent;
+  const listen = EventTarget.prototype.addEventListener;
+  const reply = function (host) {
+    const root = roots.get(host);
+    if (root) {
+      // The nested carrier is never dispatched, preserving its native Node
+      // reference without shadow retargeting or cross-world JS serialization.
+      const carrier = new Reply("__codenomad_reference_v1", {relatedTarget:root});
+      apply(dispatch,host,[new Reply("__codenomad_shadow_v1",{predictedEvents:[carrier]})]);
     }
-    if (!this.isCurrent(generation)) await cancel()
+  };
+  const wrapped = function (options) {
+    const root = apply(original, this, [options]);
+    if (root.mode === "closed") {
+      const host = this;
+      roots.set(host, root);
+      apply(listen,host,["__codenomad_request_shadow_v1",()=>reply(host)]);
+      apply(setAttribute, this, ["data-codenomad-shadow-boundary", "closed"]);
+    }
+    return root;
+  };
+  Object.defineProperty(Element.prototype, "attachShadow", { ...Object.getOwnPropertyDescriptor(Element.prototype, "attachShadow"), value: wrapped });
+})()`
+
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-input.ts`
+```
+
+/** Existing finite native lifecycle receipt text ceiling (UTF-16 characters). */
+export const MISSION_LIFECYCLE_TEXT_LIMIT = 16_384
+
+/** Exact frozen synthetic payload. Playbook context is supplied separately by
+ * MissionControl's actor context, not appended to this receipt-owned text. */
+export function recurrenceStartText(config: { consigne: string }): string {
+  const text = config.consigne
+  if (!text.length || text.length > MISSION_LIFECYCLE_TEXT_LIMIT) throw new Error("Recurrence start text exceeds lifecycle capacity")
+  return text
+}
+
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-model.ts`
+```
+import type { MissionEvent, MissionLocation, MissionMap } from "./model"
+import type { SessionInboxSynthetic, SessionInterruptResponse } from "@opencode/client"
+import { hasInvalidControlHistory, isControlReceipt } from "./receipt-identity"
+import { MAX_REPORTED_DESCENDANTS, type MissionDescendantControl } from "./native-family-interrupt"
+
+export type MissionAction = "start" | "pause" | "stop"
+export type MissionRunState = "prepared" | "running" | "paused" | "stopped"
+interface MissionNativeAcknowledgementIdentity {
+  missionID: string
+  operationID: string
+  sessionID: string
+}
+/** Exact native admission/interrupt evidence, not activity or suspension proof. */
+export type MissionNativeAcknowledgement = MissionNativeAcknowledgementIdentity & (
+  | { action: "start"; disposition: "start-admitted"; admission: SessionInboxSynthetic }
+  | { action: "pause" | "stop"; disposition: "interrupt-observed"; interrupt: SessionInterruptResponse
+      cancellations: Array<{ inboxID: string; disposition: "native-acknowledged" | "observed-absent" }>
+      /** Recursive native subagent interruption under this target; absent on older receipts. */
+      descendants?: MissionDescendantControl }
+  | { action: "pause" | "stop"; disposition: "target-missing" }
+  /** Stop only: the actor now serves another active mission and was left untouched. */
+  | { action: "stop"; disposition: "target-reused" }
+)
+export interface MissionLifecycleReceipt {
+  receiptID: string
+  sessionID: string
+  acknowledgementState: "known" | "unknown"
+  nativeAcknowledgement?: MissionNativeAcknowledgement
+}
+export interface MissionLifecycleInput {
+  missionID: string
+  requestID: string
+  expectedRevision: number
+  action: MissionAction
+  /** Pause only: interrupt nothing. Actors and their sub-agents read the paused
+   * context at their next model request, finish the step in progress and end
+   * their turn. Absent: interrupt the native family at once. */
+  graceful?: true
+  /** Internal signed finite passage only; ordinary lifecycle omits this. */
+  recurrence?: { grantID: string; passageID: string; messageID: string; coordinatorSessionID: string }
+}
+export interface MissionLifecycleOperation extends MissionLifecycleInput {
+  id: string
+  targets: Array<{ sessionID: string; location: MissionLocation }>
+  pending: string[]
+  receipts?: MissionLifecycleReceipt[]
+  /** Journal revision when this exact operation's final target ACK was saved. */
+  completedRevision?: number
+  /** Start only: descendant sessions the latest preceding Pause reported
+   * interrupting, or `graceful` when that Pause interrupted nothing. */
+  pausedDescendants?: { sessions: string[]; partial: boolean; graceful?: true }
+}
+export interface MissionControlRequestedEvent extends MissionLifecycleInput {
+  version: 1
+  id: string
+  projectID: string
+  type: "mission.control-requested"
+  targets: MissionLifecycleOperation["targets"]
+  createdAt: number
+}
+export interface MissionControlAppliedEvent {
+  version: 1
+  id: string
+  projectID: string
+  missionID: string
+  type: "mission.control-applied"
+  operationID: string
+  sessionID: string
+  nativeAcknowledgement?: MissionNativeAcknowledgement
+  createdAt: number
+}
+
+export function projectLifecycle(events: readonly MissionEvent[]): { runState: MissionRunState; control?: MissionLifecycleOperation; controlUnavailable?: boolean } {
+  const created = events.find(event => event.type === "mission.created")
+  const scoped = events.filter(event => !created || event.projectID === created.projectID && event.missionID === created.missionID)
+  const operation = [...scoped].reverse().find(event => event.type === "mission.control-requested")
+  const foreignControl = created && events.some(event => (event.type === "mission.control-requested" || event.type === "mission.control-applied")
+    && (event.projectID !== created.projectID || event.missionID !== created.missionID))
+  const unavailable = foreignControl || hasInvalidControlHistory(events) ? { controlUnavailable: true } : {}
+  if (!operation || operation.type !== "mission.control-requested") return { ...unavailable, runState: created?.type === "mission.created" && created.prepared ? "prepared" : "running" }
+  const receiptCounts = new Map<string, number>()
+  for (const event of scoped) if (event.type === "mission.control-applied") receiptCounts.set(event.id, (receiptCounts.get(event.id) ?? 0) + 1)
+  const receipts: MissionLifecycleReceipt[] = scoped.flatMap(event => event.type === "mission.control-applied" && receiptCounts.get(event.id) === 1 && isControlReceipt(event, operation, event.sessionID) ? [{
+    receiptID: event.id, sessionID: event.sessionID, acknowledgementState: event.nativeAcknowledgement ? "known" as const : "unknown" as const,
+    ...(event.nativeAcknowledgement ? { nativeAcknowledgement: event.nativeAcknowledgement } : {}),
+  }] : [])
+  const completedRevision = () => events.reduce((revision, event, index) =>
+    event.id === operation.id || event.type === "mission.control-applied" && isControlReceipt(event, operation, event.sessionID) ? index + 1 : revision, 0)
+  const paused = operation.action === "start" ? pausedDescendants(scoped, operation) : undefined
+  return projectControl(operation, receipts, completedRevision, paused, Boolean(unavailable.controlUnavailable))
+}
+
+export function projectControl(operation: MissionControlRequestedEvent, receipts: MissionLifecycleReceipt[],
+  lastRevision: number | (() => number), paused: MissionLifecycleOperation["pausedDescendants"], unavailable: boolean): ReturnType<typeof projectLifecycle> {
+  const acknowledged = new Set(receipts.map(receipt => receipt.sessionID))
+  const pending = operation.targets.filter(target => !acknowledged.has(target.sessionID)).map(target => target.sessionID)
+  return {
+    ...(unavailable ? { controlUnavailable: true } : {}),
+    runState: operation.action === "stop" ? "stopped" : operation.action === "pause" ? "paused" : "running",
+    control: {
+      id: operation.id, missionID: operation.missionID, requestID: operation.requestID, expectedRevision: operation.expectedRevision,
+      action: operation.action, targets: operation.targets, pending, receipts,
+      ...(operation.graceful ? { graceful: true as const } : {}),
+      ...(operation.recurrence ? { recurrence: operation.recurrence } : {}),
+      ...(!pending.length ? { completedRevision: typeof lastRevision === "number" ? lastRevision : lastRevision() } : {}),
+      ...(paused ? { pausedDescendants: paused } : {}),
+    },
   }
 }
 
-export function shouldResetRendererAccessTokenForNavigation(
-  url: string,
-  isInPlace: boolean,
-  isMainFrame: boolean,
-  isTrustedOrigin: (url: string) => boolean,
-): boolean {
-  return isMainFrame && !isInPlace && isTrustedOrigin(url)
+/** Exact receipts of the latest Pause before `start`, so Play attributes only
+ * the interruptions that Pause made, never older or user interruptions. */
+function pausedDescendants(events: readonly MissionEvent[], start: MissionControlRequestedEvent) {
+  const before = events.slice(0, events.indexOf(start))
+  const pause = [...before].reverse().find(event => event.type === "mission.control-requested")
+  if (!pause || pause.type !== "mission.control-requested" || pause.action !== "pause") return undefined
+  return projectPauseEvidence(pause, sessionID => {
+    const receipts = before.filter(event => event.type === "mission.control-applied" && isControlReceipt(event, pause, sessionID))
+    return receipts.length === 1 && receipts[0].type === "mission.control-applied" ? receipts[0].nativeAcknowledgement : undefined
+  })
 }
+
+export function projectPauseEvidence(pause: MissionControlRequestedEvent,
+  acknowledgement: (sessionID: string) => MissionNativeAcknowledgement | undefined): NonNullable<MissionLifecycleOperation["pausedDescendants"]> {
+  if (pause.graceful) return { sessions: [], partial: false, graceful: true as const }
+  const sessions = new Set<string>()
+  let partial = false
+  for (const target of pause.targets) {
+    const ack = acknowledgement(target.sessionID)
+    if (ack?.disposition === "target-missing") continue
+    const descendants = ack?.disposition === "interrupt-observed" ? ack.descendants : undefined
+    if (!descendants || !descendants.complete || descendants.sessions.length < descendants.interrupted) partial = true
+    for (const id of descendants?.sessions ?? []) if (sessions.size < MAX_REPORTED_DESCENDANTS) sessions.add(id)
+  }
+  return { sessions: [...sessions], partial }
+}
+
+/** The context a paused mission's actors (or their native descendants) read at
+ * each model request: a graceful Pause stops the family through it. */
+export function missionPausedInstruction(missionID: string, descendant = false): string {
+  return `Mission ${missionID} is paused by the user. Start no new mission work, sub-agents or replacement mission. `
+    + (descendant
+      ? "Finish only the step already in progress, return what you have to your parent, stating that the mission was paused and where you stopped, and end your turn."
+      : "Finish only the step already in progress, briefly state where you stopped, and end your turn. Wait for the user's Play action.")
+}
+
+export function missionIsRunning(mission: Pick<MissionMap, "status" | "runState" | "controlUnavailable" | "document">): boolean {
+  return !mission.controlUnavailable && mission.status === "active" && (mission.runState === undefined || mission.runState === "running")
+    && (!mission.document || mission.document.state === "running")
+}
+
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-schema.ts`
+```
+import { z } from "zod"
+import { isDeepStrictEqual } from "node:util"
+import type { MissionAction, MissionLifecycleInput, MissionNativeAcknowledgement } from "./lifecycle-model"
+import { controlResumeAdmissionID, recurrenceMessageID } from "./receipt-identity"
+import { MISSION_LIFECYCLE_TEXT_LIMIT } from "./lifecycle-input"
+import { MAX_CONTROL_FAMILY_SESSIONS } from "./native-session-family"
+import { MAX_REPORTED_DESCENDANTS } from "./native-family-interrupt"
+
+const id = z.string().min(1).max(240)
+const identity = { missionID: id, operationID: id, sessionID: id }
+const recurrence = z.object({ grantID: id, passageID: id, messageID: id, coordinatorSessionID: id }).strict()
+const cancellation = z.object({ inboxID: id, disposition: z.enum(["native-acknowledged", "observed-absent"]) }).strict()
+const count = z.number().int().nonnegative().max(MAX_CONTROL_FAMILY_SESSIONS)
+const descendants = z.object({ observed: count, interrupted: count, cancelled: z.number().int().nonnegative().max(1_000_000),
+  unconfirmed: z.number().int().nonnegative().max(MAX_CONTROL_FAMILY_SESSIONS + 1), complete: z.boolean(),
+  sessions: z.array(id).max(MAX_REPORTED_DESCENDANTS) }).strict()
+  .refine(value => value.interrupted <= value.observed && value.sessions.length <= value.interrupted
+    && new Set(value.sessions).size === value.sessions.length && (!value.complete || value.unconfirmed === 0))
+const interruptAcknowledgement = z.object({ ...identity, action: z.enum(["pause", "stop"]),
+  disposition: z.literal("interrupt-observed"), interrupt: z.object({ interrupted: z.boolean() }).strict(),
+  cancellations: z.array(cancellation).max(128), descendants: descendants.optional() }).strict()
+const startAcknowledgement = z.object({ ...identity, action: z.literal("start"), disposition: z.literal("start-admitted"),
+  admission: z.object({ id, sessionID: id, type: z.literal("synthetic"), delivery: z.literal("queue"),
+    time: z.object({ created: z.number().finite().nonnegative() }).strict(),
+    payload: z.object({ text: z.string().min(1).max(MISSION_LIFECYCLE_TEXT_LIMIT), description: z.string().max(1_024).optional(),
+      metadata: z.record(z.string(), z.unknown()).refine(boundedJson).optional() }).strict(),
+  }).strict() }).strict()
+const acknowledgement = z.union([startAcknowledgement, interruptAcknowledgement,
+  z.object({ ...identity, action: z.enum(["pause", "stop"]), disposition: z.literal("target-missing") }).strict(),
+  z.object({ ...identity, action: z.literal("stop"), disposition: z.literal("target-reused") }).strict()])
+
+/** Strict known evidence only. Historical absence stays absent; never coerce an
+ * old {applied:true}, void, unknown response or activity observation into an ACK. */
+export function parseMissionNativeAcknowledgement(value: unknown, expected?: {
+  missionID: string; operationID: string; sessionID: string; action: MissionAction
+  recurrence?: MissionLifecycleInput["recurrence"]
+}): MissionNativeAcknowledgement | undefined {
+  const parsed = acknowledgement.safeParse(value)
+  if (!parsed.success) return undefined
+  const ack = parsed.data
+  if (expected && (ack.missionID !== expected.missionID || ack.operationID !== expected.operationID
+    || ack.sessionID !== expected.sessionID || ack.action !== expected.action)) return undefined
+  if (ack.disposition === "start-admitted") {
+    const metadata = ack.admission.payload.metadata?.["codenomad.mission"]
+    const claimed = metadata !== null && metadata !== undefined && typeof metadata === "object" && !Array.isArray(metadata)
+      ? recurrence.safeParse((metadata as Record<string, unknown>).recurrence) : { success: false as const }
+    const bound = claimed.success ? claimed.data : undefined
+    const wrongID = bound ? bound.messageID !== recurrenceMessageID(bound.passageID)
+        || bound.coordinatorSessionID !== ack.sessionID || ack.admission.id !== bound.messageID
+      : ack.admission.id !== controlResumeAdmissionID(ack.operationID, ack.sessionID)
+    if (wrongID || expected && (Boolean(bound) !== Boolean(expected.recurrence)
+        || bound && !isDeepStrictEqual(bound, expected.recurrence))
+      || metadata && typeof metadata === "object" && !Array.isArray(metadata)
+        && "recurrence" in metadata && !bound
+      || ack.admission.sessionID !== ack.sessionID
+      || !metadata || typeof metadata !== "object" || Array.isArray(metadata)
+      || (metadata as Record<string, unknown>).version !== 1 || (metadata as Record<string, unknown>).kind !== "lifecycle"
+      || (metadata as Record<string, unknown>).missionID !== ack.missionID
+      || (metadata as Record<string, unknown>).operationID !== ack.operationID) return undefined
+  }
+  if (ack.disposition === "interrupt-observed" && (ack.action === "pause" && ack.cancellations.length
+    || new Set(ack.cancellations.map(item => item.inboxID)).size !== ack.cancellations.length)) return undefined
+  return ack as MissionNativeAcknowledgement
+}
+
+export function parseMissionLifecycleReply(value: unknown, expected: Parameters<typeof parseMissionNativeAcknowledgement>[1]): MissionNativeAcknowledgement | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).length !== 1
+    || !("nativeAcknowledgement" in value)) return undefined
+  return parseMissionNativeAcknowledgement(value.nativeAcknowledgement, expected)
+}
+
+function boundedJson(value: unknown): boolean {
+  const pending = [{ value, depth: 0 }]
+  let nodes = 0, bytes = 0
+  while (pending.length) {
+    const item = pending.pop()!
+    if (++nodes > 512 || item.depth > 16) return false
+    const entry = item.value
+    if (entry === null || typeof entry === "boolean") continue
+    if (typeof entry === "number") { if (!Number.isFinite(entry)) return false; continue }
+    if (typeof entry === "string") { bytes += entry.length; if (bytes > 16_384) return false; continue }
+    if (typeof entry !== "object") return false
+    if (!Array.isArray(entry) && Object.getPrototypeOf(entry) !== Object.prototype) return false
+    for (const [key, child] of Object.entries(entry)) {
+      bytes += key.length
+      if (bytes > 16_384) return false
+      pending.push({ value: child, depth: item.depth + 1 })
+    }
+  }
+  return true
+}
+
+export const lifecycleInputSchema = {
+  type: "object", properties: {
+    missionID: { type: "string", minLength: 1, maxLength: 100 }, requestID: { type: "string", minLength: 1, maxLength: 128 },
+    expectedRevision: { type: "integer", minimum: 1 }, action: { type: "string", enum: ["start", "pause", "stop"] },
+    graceful: { const: true },
+  }, required: ["missionID", "requestID", "expectedRevision", "action"], additionalProperties: false,
+} as const
+const ackIdentityProperties = { missionID: { type: "string", minLength: 1, maxLength: 240 },
+  operationID: { type: "string", minLength: 1, maxLength: 240 }, sessionID: { type: "string", minLength: 1, maxLength: 240 } } as const
+const ackIdentityRequired = ["missionID", "operationID", "sessionID", "action", "disposition"] as const
+export const nativeAcknowledgementSchema = { oneOf: [
+  { type: "object", properties: { ...ackIdentityProperties, action: { const: "start" }, disposition: { const: "start-admitted" },
+    admission: { type: "object", properties: { id: ackIdentityProperties.sessionID, sessionID: ackIdentityProperties.sessionID,
+      type: { const: "synthetic" }, delivery: { const: "queue" }, time: { type: "object", properties: { created: { type: "number", minimum: 0 } }, required: ["created"], additionalProperties: false },
+      payload: { type: "object", properties: { text: { type: "string", minLength: 1, maxLength: MISSION_LIFECYCLE_TEXT_LIMIT },
+        description: { type: "string", maxLength: 1_024 }, metadata: { type: "object" } }, required: ["text", "metadata"], additionalProperties: false },
+    }, required: ["id", "sessionID", "type", "delivery", "time", "payload"], additionalProperties: false },
+  }, required: [...ackIdentityRequired, "admission"], additionalProperties: false },
+  { type: "object", properties: { ...ackIdentityProperties, action: { enum: ["pause", "stop"] }, disposition: { const: "interrupt-observed" },
+    interrupt: { type: "object", properties: { interrupted: { type: "boolean" } }, required: ["interrupted"], additionalProperties: false },
+    cancellations: { type: "array", maxItems: 128, items: { type: "object", properties: { inboxID: ackIdentityProperties.sessionID,
+      disposition: { enum: ["native-acknowledged", "observed-absent"] } }, required: ["inboxID", "disposition"], additionalProperties: false } },
+    descendants: { type: "object", properties: { observed: { type: "integer", minimum: 0 }, interrupted: { type: "integer", minimum: 0 },
+      cancelled: { type: "integer", minimum: 0 }, unconfirmed: { type: "integer", minimum: 0 }, complete: { type: "boolean" },
+      sessions: { type: "array", maxItems: MAX_REPORTED_DESCENDANTS, items: ackIdentityProperties.sessionID } },
+    required: ["observed", "interrupted", "cancelled", "unconfirmed", "complete", "sessions"], additionalProperties: false },
+  }, required: [...ackIdentityRequired, "interrupt", "cancellations"], additionalProperties: false },
+  { type: "object", properties: { ...ackIdentityProperties, action: { enum: ["pause", "stop"] }, disposition: { const: "target-missing" } },
+    required: ackIdentityRequired, additionalProperties: false },
+  { type: "object", properties: { ...ackIdentityProperties, action: { const: "stop" }, disposition: { const: "target-reused" } },
+    required: ackIdentityRequired, additionalProperties: false },
+] } as const
+export const lifecycleOperationSchema = {
+  type: "object", properties: {
+    ...lifecycleInputSchema.properties, recurrence: { type: "object", properties: {
+      grantID: { type: "string" }, passageID: { type: "string" }, messageID: { type: "string" }, coordinatorSessionID: { type: "string" },
+    }, required: ["grantID", "passageID", "messageID", "coordinatorSessionID"], additionalProperties: false },
+    id: { typ
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle.ts`
+```
+import { MissionControlError } from "./control-error"
+import type { MissionInputTransport } from "./control-types"
+import { MissionJournal, parseMissionEvent } from "./journal"
+import { isDeepStrictEqual } from "node:util"
+import { parseMissionLifecycleReply, parseMissionNativeAcknowledgement } from "./lifecycle-schema"
+import { controlOperationID, controlReceiptID, recurrenceMessageID } from "./receipt-identity"
+import type { MissionLifecycleInput, MissionControlRequestedEvent, MissionNativeAcknowledgement } from "./lifecycle-model"
+import { MISSION_SCHEMA_VERSION, type MissionMap, type MissionSnapshot } from "./model"
+
+/** Targets controlled at once. Each one is a bridge call that walks and interrupts a
+ * whole native family, so a mission with many actors controls them in waves. */
+export const MISSION_CONTROL_CONCURRENCY = 8
+
+export interface MissionLifecycleOptions {
+  journal: MissionJournal
+  transport?: MissionInputTransport
+  isActive?: () => boolean
+  timestamp(snapshot: MissionSnapshot): number
+  changed(missionID: string, revision: number): Promise<void>
+  beforeIntent?(mission: MissionMap, input: MissionLifecycleInput, at: number): Promise<void>
+  acknowledged?(mission: MissionMap, acknowledgement: MissionNativeAcknowledgement): Promise<void>
+  recordedAcknowledgement?(mission: MissionMap, sessionID: string, operationID: string): Promise<MissionNativeAcknowledgement | undefined>
+  startText?(mission: MissionMap, operationID: string): Promise<string | undefined>
+}
+
+// Explicit user actions only. Report recovery never calls this module.
+// The caller owns the same project lock used by dispatch and report admission.
+export async function controlMission(input: MissionLifecycleInput, options: MissionLifecycleOptions): Promise<{ mission: MissionMap }> {
+  const { journal } = options
+  const eventID = controlOperationID(input.missionID, input.requestID)
+  let snapshot = await journal.snapshot()
+  let mission = snapshot.missions.find(mission => mission.id === input.missionID)
+  if (!mission) throw new MissionControlError("Mission not found", "mission-not-found")
+  if (snapshot.controlUnavailable || mission.controlUnavailable) throw new MissionControlError("Mission control evidence unavailable; damaged journal", "control-pending")
+  const previous = await journal.event(input.missionID, eventID)
+  if (previous) {
+    if (previous.type !== "mission.control-requested" || previous.requestID !== input.requestID || previous.action !== input.action || previous.expectedRevision !== input.expectedRevision
+      || Boolean(previous.graceful) !== Boolean(input.graceful) || !isDeepStrictEqual(previous.recurrence, input.recurrence)) {
+      throw new MissionControlError("Control request ID already used", "request-conflict")
+    }
+    // A completed old action must never undo a newer pause or terminal stop.
+    if (mission.control?.id !== eventID || !mission.control.pending.length) return { mission }
+  } else {
+    if (mission.control?.action === "stop" && input.action !== "stop") {
+      throw new MissionControlError("Stopped missions cannot be restarted or paused", "mission-finished")
+    }
+    // Only Stop applies to a finished mission: the native transport rejects any
+    // other control there, so accepting it would leave an unresolvable intent.
+    if (mission.status !== "active" && input.action !== "stop") throw new MissionControlError("Finished missions cannot be restarted or paused", "mission-finished")
+    if (mission.revision !== input.expectedRevision) throw new MissionControlError("Mission changed; reload before controlling it", "revision-conflict")
+    if (mission.control?.pending.length && input.action === "start") throw new MissionControlError("Retry the pending control action first", "control-pending")
+    const state = mission.runState ?? "running"
+    if (input.graceful && input.action !== "pause") throw new MissionControlError("Only Pause can be graceful", "control-conflict")
+    // A graceful Pause can be followed by an immediate one for work still finishing.
+    const interruptsGracefulPause = input.action === "pause" && !input.graceful && state === "paused"
+      && mission.control?.action === "pause" && Boolean(mission.control.graceful)
+    if ((input.action === "start" && state !== "prepared" && state !== "paused")
+      || (input.action === "pause" && mission.status === "active" && state !== "running" && state !== "prepared" && !interruptsGracefulPause)) {
+      throw new MissionControlError("Action is not valid in the current mission state", "control-conflict")
+    }
+    // A graceful Pause has no native effect: the paused context stops the family.
+    const targets = input.graceful ? [] : mission.actors.filter(actor => !mission!.tasks.some(task => task.actorSessionId === actor.sessionId && task.nativeBinding))
+      .filter(actor => input.action !== "start" || actor.kind === "coordinator"
+      || mission!.tasks.some(task => task.actorSessionId === actor.sessionId && (task.status === "queued" || task.status === "dispatching" || task.outstandingExecution)))
+      .map(actor => ({ sessionID: actor.sessionId, location: { ...actor.location } }))
+    if (input.recurrence && (input.action !== "start" || input.requestID !== input.recurrence.passageID
+      || input.recurrence.messageID !== recurrenceMessageID(input.recurrence.passageID)
+      || input.recurrence.coordinatorSessionID !== mission.coordinatorSessionId || targets.length !== 1
+      || targets[0].sessionID !== mission.coordinatorSessionId)) throw new MissionControlError("Invalid recurrence start identity", "control-conflict")
+    const event: MissionControlRequestedEvent = {
+      ...input, version: MISSION_SCHEMA_VERSION, id: eventID, type: "mission.control-requested", projectID: mission.projectID,
+      targets, createdAt: options.timestamp(snapshot),
+    }
+    await journal.assertCanAppend(event)
+    await options.beforeIntent?.(mission, input, event.createdAt)
+    await journal.append(event)
+    snapshot = await journal.snapshot()
+    mission = snapshot.missions.find(mission => mission.id === input.missionID)!
+    await options.changed(mission.id, mission.revision)
+  }
+  const operation = structuredClone(mission.control!)
+  const coordinatorID = mission.coordinatorSessionId, projectID = mission.projectID
+  const currentMission = (snapshot: MissionSnapshot) => {
+    const fresh = snapshot.missions.find(item => item.id === input.missionID)
+    if (snapshot.controlUnavailable || !fresh || fresh.controlUnavailable || options.isActive?.() === false
+      || fresh.projectID !== projectID || fresh.coordinatorSessionId !== coordinatorID
+      || fresh.control?.id !== operation.id || fresh.control.action !== operation.action
+      || fresh.control.requestID !== operation.requestID || fresh.control.expectedRevision !== operation.expectedRevision
+      || !isDeepStrictEqual(fresh.control.recurrence, operation.recurrence)
+      || !isDeepStrictEqual(fresh.control.targets, operation.targets)) throw new Error("Mission control authority changed")
+    return fresh
+  }
+  const results = await settleBounded(operation.pending, MISSION_CONTROL_CONCURRENCY, async sessionID => {
+    const before = await journal.snapshot()
+    const fresh = currentMission(before)
+    if (!fresh.control!.pending.includes(sessionID)) return
+    if (options.isActive?.() === false) throw new Error("Mission controls unavailable")
+    const expected = { missionID: fresh.id, operationID: operation.id, sessionID,
+      action: operation.action, ...(operation.recurrence ? { recurrence: operation.recurrence } : {}) }
+    const recorded = await options.recordedAcknowledgement?.(fresh, sessionID, operation.id)
+    let nativeAcknowledgement: MissionNativeAcknowledgement | undefined
+    if (recorded !== undefined) nativeAcknowledgement = parseMissionNativeAcknowledgement(recorded, expected)
+    else {
+      if (options.isActive?.() === false || !options.transport?.lifecycle) throw new Error("Mission controls unavailable")
+      const startText = operation.action === "start" ? await options.startText?.(fresh, operation.id) : undefined
+      const reply = await options.transport.lifecycle(fresh.coordinatorSessionId, { missionID: fresh.id, operationID: operation.id, sessionID,
+        ...(startText === undefined ? {} : { startText }),
+        ...(operation.recurrence ? { recurrence: operation.recurrence } : {}) })
+      nativeAcknowledgement = parseMissionLifecycleReply(reply, expected)
+    }
+    if (!nativeAcknowledgement) throw new Error("Unknown native control acknowledgement")
+    await options.acknowledged?.(fresh, nativeAcknowledgement)
+    const after = await journal.snapshot()
+    const settled = currentMission(after)
+    if (!settled.control!.pending.includes(sessionID)) return
+    const receipt = {
+      version: MISSION_SCHEMA_VERSION, id: controlReceiptID(operation.id, sessionID),
+      type: "mission.control-applied" as const, projectID: fresh.projectID, missionID: fresh.id,
+      operationID: operation.id, sessionID, nativeAcknowledgement, createdAt: options.timestamp(after),
+    }
+    // Never let a not-yet-adopted journal parser silently turn new known evidence
+    // into a historical unknown receipt. The original target stays pending.
+    const durable = parseMissionEvent(receipt)
+    if (durable?.type !== "mission.control-applied" || !isDeepStrictEqual(durable.nativeAcknowledgement, nativeAcknowledgement)) {
+      throw new Error("Journal cannot retain native control acknowledgement")
+    }
+    await journal.append(receipt, () => { if (options.isActive?.() === false) throw new Error("Mission controls unavailable") })
+  })
+  mission = (await journal.snapshot()).missions.find(mission => mission.id === input.missionID)!
+  await options.changed(mission.id, mission.revision)
+  if (results.some(result => result.status === "rejected")) throw new MissionControlError("Mission state saved; retry the remaining native controls", "control-pending")
+  return { mission }
+}
+
+/** `Promi
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/missions/mission-calendar-owner-state.ts`
+```
+import { z } from "zod"
+import { documentCounter, documentTimestamp, nativeDocumentID, missionConfigurationSchema } from "./launch-policy"
+import { missionCalendarWhenSchema } from "./mission-calendar-plan"
+import { missionCalendarPlacementSchema } from "./mission-calendar-placement"
+
+export const missionCalendarOwnerSlotSchema = z.object({ role: z.enum(["principal", "reconciliation"]), slot: documentCounter.max(7),
+  timeGeneration: documentCounter.positive(), sessionID: nativeDocumentID, name: z.string().min(1).max(128),
+  when: missionCalendarWhenSchema, endsAt: documentTimestamp.nullable(),
+  anchorAt: documentTimestamp.optional(),
+  creation: z.enum(["prepared", "attempted", "adopted"]), scheduleID: nativeDocumentID.nullable(),
+  ambiguous: z.array(nativeDocumentID).max(16),
+}).strict().refine(item => (item.creation === "adopted") === (item.scheduleID !== null)
+  && (item.role !== "reconciliation" || item.slot === 0))
+const retired = z.object({ descriptor: missionCalendarOwnerSlotSchema, highWater: documentCounter,
+  scheduleRemoved: z.boolean(), sessionRemoved: z.boolean(), indexRemoved: z.boolean() }).strict()
+export const missionPassageTextIntentSchema = z.object({ passageID: nativeDocumentID, missionID: nativeDocumentID,
+  coordinatorSessionID: nativeDocumentID, expectedJournalRevision: documentCounter.positive(), createdAt: documentTimestamp,
+  configuration: missionConfigurationSchema }).strict()
+const operation = z.object({ requestID: z.string().min(1).max(128), expectedRevision: documentCounter, fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
+  action: z.enum(["play", "resume", "pause", "stop", "configure", "delete", "check", "reconcile"]), pending: z.boolean(), startedAt: documentTimestamp,
+  textEdit: missionPassageTextIntentSchema.optional(),
+}).strict()
+export const missionCalendarOwnerSchema = z.object({ version: z.literal(1),
+  installation: z.object({ registrationFile: z.string().min(1).max(4096), provider: z.object({ file: z.string().min(1).max(4096), sha256: z.string().regex(/^[a-f0-9]{64}$/) }).strict().optional(),
+    runtime: z.object({ file: z.string().min(1).max(4096), sha256: z.string().regex(/^[a-f0-9]{64}$/) }).strict() }).strict(),
+  profileSource: z.object({ profileID: nativeDocumentID, executionHost: nativeDocumentID, configYamlPath: z.string().min(1).max(4096) }).strict(),
+  placement: missionCalendarPlacementSchema,
+  operation, receipts: z.array(operation.refine(value => !value.pending && value.action !== "reconcile" && !value.textEdit)).max(16).default([]),
+  checks: z.array(z.object({ requestID: z.string().min(1).max(128), expectedRevision: documentCounter,
+    fingerprint: z.string().regex(/^[a-f0-9]{64}$/), originalRequestID: z.string().min(1).max(128) }).strict()).max(16).default([]),
+  slots: z.array(missionCalendarOwnerSlotSchema).max(9), retired: z.array(retired).max(9),
+  auxiliaryReady: z.boolean(),
+  error: z.enum(["native-uncertain", "schedule-calendar-requires-code", "ambiguous-create", "wake-unresolved", "claim-held", "cleanup-pending"]).nullable(),
+}).strict().refine(owner => (!owner.operation.textEdit || owner.operation.pending && owner.operation.action === "configure")
+  && new Set(owner.slots.map(item => item.sessionID)).size === owner.slots.length
+  && new Set(owner.slots.map(item => `${item.role}:${item.slot}`)).size === owner.slots.length
+  && new Set(owner.retired.map(item => item.descriptor.sessionID)).size === owner.retired.length
+  && owner.slots.filter(item => item.role === "principal").length <= 8)
 
 ```
 
@@ -1474,1086 +1280,580 @@ export function shouldResetRendererAccessTokenForNavigation(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75a469cc` (2026-12-05)
-**Commit Message**: fix(extensions): an unreadable panel script no longer blocks the others (#1977)
+### Incident Patch 1: `de10f1ed` (2026-12-07)
+**Commit Message**: fix(rune): build the browser hold loop without tokio::select! (#2061)
 
-A stored panel script this version cannot read (from a newer build, or Luau) made the whole store unavailable, so no extension could be listed or installed. It is now hidden and kept until a package of the same id replaces it.
+The dev prerelease failed to compile `native_browser_hold.rs` on Windows
+(`E0433: cannot find select in tokio`): rune-app's tokio dependency has
+no `macros` feature. The hold loop now polls the stop signal, status
+change and renewal timer in the same order with `std::future::poll_fn`,
+with unchanged behavior and no dependency or lockfile change.
 
-**File**: `packages/server-rs/src/extensions/scripts.rs` (modified, +40/-33)
+Failed run:
+https://github.com/NeuralNomadsAI/CodeNomad/actions/runs/47915572636/job/146972273188.
+Blind review (Sol): no findings.
+
+**File**: `packages/rune-app/src/preview/native_browser_hold.rs` (modified, +17/-11)
 ```diff
-@@ -54,7 +54,6 @@ const PERMISSIONS: [&str; 8] = [
- const ENTRIES: [&str; 4] = ["init.js", "init.ts", "init.tsx", "init.jsx"];
- pub(super) static MODULE: LazyLock<Regex> =
-     LazyLock::new(|| Regex::new(r"^[a-z][a-z0-9_-]{0,39}\.(?:js|ts|jsx|tsx|json)$").unwrap());
--static LEGACY_LUAU_MODULE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[a-z][a-z0-9_-]{0,39}\.luau$").unwrap());
- static RELEASE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$").unwrap());
- static FETCH: LazyLock<reqwest::Client> = LazyLock::new(|| {
-     reqwest::Client::builder()
-@@ -234,33 +233,47 @@ pub(super) fn has_entry(files: &BTreeMap<String, String>) -> bool {
-     found.is_some_and(|entry| files.get(entry).is_some_and(|text| !text.trim().is_empty()))
- }
+@@ -1,4 +1,6 @@
+ //! Browser leases for connected project tabs, including their background conversations.
++use std::future::Future;
++use std::task::Poll;
+ use std::time::{Duration, Instant};
+ use tokio::sync::watch;
  
--fn is_legacy_luau(files: &BTreeMap<String, String>) -> bool {
--    files.contains_key("init.luau") && files.keys().all(|name| LEGACY_LUAU_MODULE.is_match(name))
-+/// The stored records as written, including those this version cannot run.
-+fn stored(app: &App) -> Result<Vec<Value>, Failure> {
-+    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
-+        .map_err(|_| UNAVAILABLE)?;
-+    match (data["version"].as_u64(), data["records"].as_array()) {
-+        (Some(1), Some(records)) if records.len() <= 32 => Ok(records.clone()),
-+        _ => Err(UNAVAILABLE),
-+    }
-+}
-+
-+/// A stored record this version runs. An older (Luau) or a newer package is not one: it stays
-+/// hidden and kept, so that it never takes the other packages down with it.
-+fn known(raw: &Value) -> Option<Record> {
-+    let row: Record = serde_json::from_value(raw.clone()).ok()?;
-+    let files = has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name));
-+    (valid_manifest(&row.manifest) && digest(&row.digest) && files).then_some(row)
- }
- 
- fn read(app: &App) -> Result<Vec<Record>, Failure> {
--    #[derive(Deserialize)]
--    #[serde(deny_unknown_fields)]
--    struct Store {
--        version: u8,
--        records: Vec<Record>,
--    }
--    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
--        .map_err(|_| UNAVAILABLE)?;
--    let parsed: Store = serde_json::from_value(data).map_err(|_| UNAVAILABLE)?;
-+    let rows: Vec<Record> = stored(app)?.iter().filter_map(known).collect();
-     let mut ids = std::collections::HashSet::new();
--    let sound = parsed.version == 1
--        && parsed.records.len() <= 32
--        && parsed.records.iter().all(|row| {
--            let valid_files = (has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name)))
--                || is_legacy_luau(&row.files);
--            valid_manifest(&row.manifest) && digest(&row.digest) && valid_files && ids.insert(row.manifest.id.as_str())
--        });
--    if sound {
--        Ok(parsed.records.into_iter().filter(|row| !is_legacy_luau(&row.files)).collect())
--    } else {
--        Err(UNAVAILABLE)
-+    let unique = rows.iter().all(|row| ids.insert(row.manifest.id.as_str()));
-+    drop(ids);
-+    if unique { Ok(rows) } else { Err(UNAVAILABLE) }
-+}
-+
-+/// Writes `records` beside the stored ones this version cannot run, except one that a record of
-+/// the same id replaces.
-+fn persist(app: &App, records: &[Record]) -> Result<(), Failure> {
-+    let mut all: Vec<Value> = stored(app)?
-+        .into_iter()
-+        .filter(|raw| {
-+            known(raw).is_none() && !records.iter().any(|row| raw["manifest"]["id"] == row.manifest.id.as_str())
-+        })
-+        .collect();
-+    all.extend(records.iter().map(|row| json!(row)));
-+    let value = json!({"version":1,"records":all});
-+    if all.len() > 32 || value.to_string().len() > STORE_LIMIT {
-+        return Err(LIMIT);
-     }
-+    storage::write(&app.data.join(STORE), &value).map_err(|_| UNAVAILABLE)
- }
- 
- // Keep the comparison and atomic write together even when backends share a profile.
-@@ -277,11 +290,7 @@ fn lock_store(app: &App) -> Result<File, Failure> {
- }
- 
- fn save(app: &App, records: &[Record]) -> Result<(), Failure> {
--    let value = json!({"version":1,"records":records});
--    if records.len() > 32 || value.to_string().len() > STORE_LIMIT {
--        return Err(LIMIT);
--    }
--    storage::write(&app.data.join(STORE), &value).map_err(|_| UNAVAILABLE)?;
-+    persist(app, records)?;
-     app.emit(json!({"type":"storage.stateChanged","owner":"panelScripts","value":{}}));
-     super::lifecycle::refresh_design(app);
-     Ok(())
-@@ -726,12 +735,10 @@ fn preferences(app: &App, id: &str, exact: &str, write: bool, input: Value) -> R
-         return Ok(json!("too-large"));
-     }
-     data[position].preferences = input;
--    let doc = json!({"version":1,"records":data});
--    if doc.to_string().len() > STORE_LIMIT {
--        return Ok(json!("too-large"));
-+    match persist(app, &data) {
-+        Err(failure) if failure == LIMIT => Ok(json!("too-large")),
-+        result => result.map(|()| json!("saved")),
-   
-```
-
-**File**: `packages/server-rs/src/extensions/scripts/route_tests.rs` (modified, +38/-0)
-```diff
-@@ -298,3 +298,41 @@ async fn legacy_luau_store_entries_are_ignored_without_blocking_install() {
-     assert_eq!(rows.as_array().unwrap().len(), 1);
-     assert_eq!(rows[0]["digest"], preview["digest"]);
- }
-+
-+/// A package this version cannot run (installed by a newer one, say) hides itself and is kept as
-+/// it is: it never takes the others down with it.
-+#[tokio::test]
-+async fn a_package_this_version_cannot_read_neither_blocks_the_others_nor_is_lost() {
-+    let profile = Profile::new();
-+    let mut newer: Value = serde_json::from_str(&manifest(r#"["session.context","future.permission"]"#)).unwrap();
-+    newer["id"] = json!("neuralnomads.newer");
-+    let unreadable = json!({"manifest": newer, "files": {"init.js": "module.exports = {};"}, "digest": "a".repeat(64),
-+        "enabled": true, "preferences": {"kept": true}});
-+    let path = profile.0.join("panel-scripts.json");
-+    fs::write(&path, json!({"version": 1, "records": [unreadable]}).to_string()).unwrap();
-+    let server = TestServer::start(vetted(routes(), profile.app())).await;
-+    let url = format!("{}/api/panel-scripts", server.address);
-+    let client = Client::new();
-+    assert_eq!(reply(client.get(&url), Status::OK).await, json!([]));
-+
-+    let bytes = zip(&[
-+        ("manifest.json", &manifest(r#"["session.context","panel.preferences"]"#)),
-+        ("init.js", "module.exports = {};"),
-+    ]);
-+    let exact = format!("{:x}", Sha256::digest(&bytes));
-+    let install =
-+        json!({"archiveBase64": STANDARD.encode(&bytes), "digest": exact, "installed": null, "acknowledged": true});
-+    reply(client.post(&url).json(&install), Status::OK).await;
-+    reply(
-+        client.patch(format!("{url}/neuralnomads.design")).json(&json!({"digest": exact, "enabled": true})),
-+        Status::OK,
-+    )
-+    .await;
-+    let set = json!({"instanceId": "any", "digest": exact, "method": "preferences.set", "input": {"columns": 3}});
-+    assert_eq!(reply(client.post(format!("{url}/neuralnomads.design/call")).json(&set), Status::OK).await, "saved");
-+    let rows = reply(client.get(&url), Status::OK).await;
-+    assert_eq!(rows.as_array().unwrap().len(), 1);
-+    assert_eq!(rows[0]["digest"], exact);
-+    let stored: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
-+    assert!(stored["records"].as_array().unwrap().contains(&unreadable), "{stored}");
-+}
-```
-
----
-
-### Incident Patch 2: `3da0d29f` (2026-12-05)
-**Commit Message**: fix(rune): discover active server integrations, add Rune panel i18n keys, and wake detached windows (#1973)
-
-Fixes three issues caught during live end-to-end testing of the USD RTX
-Rune panel extension: active OpenCode 2.4.3 server integrations
-reporting features.server without features.rpc are now probed for
-panelBundle (preferring a ready workspace), the three new
-panelExtensions i18n keys are included in rune-panel-messages.json
-across all 10 locales, and detached floating windows initialize with
-their own Waker via AppSpec::setup.\n\nVerified live in CodeNomad Rune
-(install/review/enable, live RGBA8 viewport, click pick, zoom, USD tree,
-detach/re-dock) and with unit tests (rune-theme-codenomad 8/8, server-rs
-10/10, rune-app 10/10).
-
-**File**: `crates/rune-theme-codenomad/assets/rune-panel-messages.json` (modified, +30/-0)
-```diff
-@@ -1,5 +1,8 @@
- {
-   "en": {
-+    "panelExtensions.detach": "Detach to floating window",
-+    "panelExtensions.reattach": "Reattach to panel",
-+    "panelExtensions.api4.integration.viewport": "Render and interact with the live viewport of an attached OpenCode integration.",
-     "panelExtensions.review.replaces": "Replaces {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Solid extensions unavailable. Refresh to retry.",
-@@ -12,6 +15,9 @@
-     "panelExtensions.zip.tooLarge": "ZIP exceeds package limits."
-   },
-   "fr": {
-+    "panelExtensions.detach": "Détacher en fenêtre flottante",
-+    "panelExtensions.reattach": "Rattacher au panneau",
-+    "panelExtensions.api4.integration.viewport": "Afficher et piloter le viewport en direct d'une intégration OpenCode attachée.",
-     "panelExtensions.review.replaces": "Remplace {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Extensions Solid indisponibles. Actualisez pour réessayer.",
-@@ -24,6 +30,9 @@
-     "panelExtensions.zip.tooLarge": "Le ZIP dépasse les limites du paquet."
-   },
-   "de": {
-+    "panelExtensions.detach": "In schwebendes Fenster abdocken",
-+    "panelExtensions.reattach": "Wieder im Panel andocken",
-+    "panelExtensions.api4.integration.viewport": "Live-Viewport einer verbundenen OpenCode-Integration anzeigen und steuern.",
-     "panelExtensions.review.replaces": "Ersetzt {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Solid-Erweiterungen nicht verfügbar. Zum Wiederholen aktualisieren.",
-@@ -36,6 +45,9 @@
-     "panelExtensions.zip.tooLarge": "ZIP überschreitet die Paketlimits."
-   },
-   "es": {
-+    "panelExtensions.detach": "Separar en ventana flotante",
-+    "panelExtensions.reattach": "Volver a acoplar al panel",
-+    "panelExtensions.api4.integration.viewport": "Mostrar e interactuar con el viewport en vivo de una integración de OpenCode conectada.",
-     "panelExtensions.review.replaces": "Reemplaza {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Extensiones de Solid no disponibles. Actualiza para reintentar.",
-@@ -48,6 +60,9 @@
-     "panelExtensions.zip.tooLarge": "El ZIP supera los límites del paquete."
-   },
-   "he": {
-+    "panelExtensions.detach": "נתק לחלון צף",
-+    "panelExtensions.reattach": "חבר מחדש לחלונית",
-+    "panelExtensions.api4.integration.viewport": "הצגה ואינטראקציה עם חלון התצוגה החי של אינטגרציית OpenCode מחוברת.",
-     "panelExtensions.review.replaces": "מחליף את {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "תוספי Solid אינם זמינים. יש לרענן כדי לנסות שוב.",
-@@ -60,6 +75,9 @@
-     "panelExtensions.zip.tooLarge": "קובץ ה־ZIP חורג ממגבלות החבילה."
-   },
-   "ja": {
-+    "panelExtensions.detach": "フローティングウィンドウに分離",
-+    "panelExtensions.reattach": "パネルに再結合",
-+    "panelExtensions.api4.integration.viewport": "接続されたOpenCode統合のライブビューポートを表示・操作します。",
-     "panelExtensions.review.replaces": "置き換え対象: {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Solid 拡張機能を取得できません。更新して再試行してください。",
-@@ -72,6 +90,9 @@
-     "panelExtensions.zip.tooLarge": "ZIP がパッケージの上限を超えています。"
-   },
-   "ne": {
-+    "panelExtensions.detach": "फ्लोटिङ सञ्झ्यालमा अलग गर्नुहोस्",
-+    "panelExtensions.reattach": "प्यानलमा पुन: जोड्नुहोस्",
-+    "panelExtensions.api4.integration.viewport": "जडान गरिएको OpenCode एकीकरणको लाइभ भ्यूपोर्ट देखाउन र अन्तरक्रिया गर्न।",
-     "panelExtensions.review.replaces": "{name} {version} प्रतिस्थापन हुन्छ",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Solid विस्तारहरू उपलब्ध छैनन्। फेरि प्रयास गर्न रिफ्रेस गर्नुहोस्।",
-@@ -84,6 +105,9 @@
-     "panelExtensions.zip.tooLarge": "ZIP प्याकेजको सीमाभन्दा ठूलो छ।"
-   },
-   "ru": {
-+    "panelExtensions.detach": "Открепить в плавающее окно",
-+    "panelExtensions.reattach": "Закрепить обратно в панель",
-+    "panelExtensions.api4.integration.viewport": "Отображать и управлять живым вьюпортом подключённой интеграции OpenCode.",
-     "panelExtensions.review.replaces": "Заменяет {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Расширения Solid недоступны. Обновите список для повтора.",
-@@ -96,6 +120,9 @@
-     "panelExtensions.zip.tooLarge": "ZIP превышает ограничения пакета."
-   },
-   "tr": {
-+    "panelExtensions.detach": "Yüzen pencereye ayır",
-+    "panelExtensions.reattach": "Panele yeniden bağla",
-+    "panelExtensions.api4.integration.viewport": "Bağlı bir OpenCode entegrasyonunun canlı görünüm penceresini gösterir ve etkileşim kurar.",
-     "panelExtensions.review.replaces": "Değiştirilen: {name} {version}",
-     "panelExtensions.solid.label": "Solid",
-     "panelExtensions.solid.error": "Solid eklentileri kullanılamıyor. Yeniden denemek için yenileyin.",
-@@ -108,6 +135,9 @@
-     "panelE
-```
-
-**File**: `crates/rune-theme-codenomad/src/status_panel/customize.rs` (modified, +7/-1)
-```diff
-@@ -163,7 +163,13 @@ pub fn right_panel_header_with_action(
-                 .items_center()
-                 .border_sides([0.0, 0.0, border, 0.0], edge)
-                 .border_layout()
--                .children(trailing_action.map(|btn| row().h(action_h).items_center().child(btn))),
-+                .children(trailing_action.map(|btn| {
-+                    row()
-+                        .key("right-panel-header-trailing")
-+                        .h(action_h)
-+                        .items_center()
-+                        .child(btn)
-+                })),
-         )
- }
- 
-```
-
-**File**: `packages/rune-app/src/panel_scripts/detached.rs` (modified, +29/-10)
-```diff
-@@ -34,6 +34,7 @@ struct Bridge {
-     reattach: bool,
-     prefills: Vec<String>,
-     shows: Vec<String>,
-+    window_wake: Option<codenomad_client::Wake>,
- }
- 
- pub(super) struct DetachedWindow {
-@@ -64,6 +65,7 @@ impl DetachedWindow {
- #[cfg(not(test))]
- struct FloatingState {
-     title: String,
-+    pending: Option<(Backend, Package, Vec<(String, String)>)>,
-     panel: Option<Panel>,
-     lent: Option<Rc<Lent>>,
-     session_cell: Rc<RefCell<Option<String>>>,
-@@ -77,6 +79,7 @@ impl Default for FloatingState {
-     fn default() -> Self {
-         Self {
-             title: String::new(),
-+            pending: None,
-             panel: None,
-             lent: None,
-             session_cell: Rc::new(RefCell::new(None)),
-@@ -87,6 +90,23 @@ impl Default for FloatingState {
-     }
- }
- 
-+#[cfg(not(test))]
-+fn setup_floating(state: &mut FloatingState, wake: rune::Waker) {
-+    let floating_wake: codenomad_client::Wake = Arc::new(move || wake());
-+    state.bridge.lock().unwrap().window_wake = Some(floating_wake.clone());
-+    if let Some((backend, package, modules)) = state.pending.take() {
-+        let (panel, lent) = build_panel::<FloatingState>(
-+            backend,
-+            &package,
-+            modules,
-+            state.session_cell.clone(),
-+            &floating_wake,
-+        );
-+        state.panel = Some(panel);
-+        state.lent = Some(lent);
-+    }
-+}
-+
- #[cfg(not(test))]
- fn render_floating(state: &FloatingState, cx: &mut Cx<FloatingState>) -> El {
-     let (locale, dark) = {
-@@ -216,6 +236,7 @@ fn open_detached_window(
-         reattach: false,
-         prefills: Vec::new(),
-         shows: Vec::new(),
-+        window_wake: None,
-     }));
- 
-     let digest = package.digest.clone();
-@@ -230,26 +251,21 @@ fn open_detached_window(
-     #[cfg(not(test))]
-     let window = {
-         let session_cell = Rc::new(RefCell::new(session));
--        let (panel, lent) = build_panel::<FloatingState>(
--            backend,
--            &package,
--            modules,
--            session_cell.clone(),
--            &main_wake,
--        );
-+        let window_id = format!("panel-extension-{}", package.id);
-         let state = FloatingState {
-             title: package.name.clone(),
--            panel: Some(panel),
--            lent: Some(lent),
-+            pending: Some((backend, package, modules)),
-+            panel: None,
-+            lent: None,
-             session_cell,
-             bridge: bridge.clone(),
-             _lifetime: lifetime.clone(),
-             main_wake: Some(main_wake),
-         };
-         let win_title = strings::with_locale(locale, || strings::t("panelExtensions.title"));
-         let mut spec = settings::spec(win_title, FloatingState::default, render_floating);
-+        spec.setup = Some(setup_floating);
-         spec.poll = Some(poll_floating);
--        let window_id = format!("panel-extension-{}", package.id);
-         Some(rune::open_window(
-             rune::WindowSpec::new(&window_id, spec).state(state),
-         ))
-@@ -293,6 +309,9 @@ pub(super) fn poll_detached(
-             b.session = session.clone();
-             b.locale = locale;
-             b.dark = dark;
-+            if let Some(wake) = &b.window_wake {
-+                wake();
-+            }
-             changed = true;
+@@ -153,19 +155,23 @@ async fn maintain(
          }
-         prefills.append(&mut b.prefills);
-```
-
-**File**: `packages/server-rs/src/app.rs` (modified, +2/-1)
-```diff
-@@ -260,7 +260,8 @@ impl App {
-         self.inner.lock().unwrap().workspaces.iter().find(|w| w.id.to_string() == id).cloned().ok_or_else(not_found)
-     }
-     pub fn any_workspace(&self) -> Option<Workspace> {
--        self.inner.lock().unwrap().workspaces.first().cloned()
-+        let inner = self.inner.lock().unwrap();
-+        inner.workspaces.iter().find(|w| w.status == "ready").or_else(|| inner.workspaces.first()).cloned()
-     }
-     pub fn note_session_placement_change(&self, session_id: Option<&str>) {
-         let mut tracker = self.session_placement.lock().unwrap();
-```
-
-**File**: `packages/server-rs/src/extensions/scripts_integration.rs` (modified, +4/-1)
-```diff
-@@ -322,7 +322,10 @@ pub(super) async fn discover_integration_panels(
-     let integration_ids: Vec<String> = snapshot
-         .runtime
-         .iter()
--        .filter(|entry| matches!(entry.state, RuntimeState::Active) && entry.features.rpc == Some(true))
-+        .filter(|entry| {
-+            matches!(entry.state, RuntimeState::Active)
-+                && (entry.features.rpc == Some(true) || entry.features.server == Some(true))
-+        })
-         .filter_map(|entry| entry.id.as_deref()?.strip_prefix("neuralnomads."))
-         .filter(|id| valid_integration_id(id) && seen.insert((*id).to_owned()))
-         .take(MAX_INTEGRATION_PROBES)
-```
-
----
-
-### Incident Patch 3: `218b850e` (2026-12-06)
-**Commit Message**: fix(rune): restore inactive tabs in background and hydrate pending prompts (#1987)
-
-Restored inactive project tabs in CodeNomad Rune showed a red
-Unavailable dot on restart and surfaced no live activity or pending
-questions/permissions until clicked, because their workspaces were never
-opened in the background and pending requests were not hydrated without
-an active agent::Ui.
-
-This removes the spurious Unavailable status dot, opens matching
-inactive restored workspace tabs in the background (reusing the
-already-opened Project on click and releasing on close/stop), and
-hydrates workspace-wide pending questions and permissions for opened
-tabs without a live agent::Ui.
-
-Verified with new regression tests in background_restore_tests, full
-codenomad-rune-app test suite (2186 passed), cargo fmt,
-rune-style-policy, wasm32 check, and workspace clippy.
-
-**File**: `packages/rune-app/src/launcher/connection.rs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ pub(super) struct ManagedRenewal {
- const MAX_ATTEST_ATTEMPTS: usize = 3;
- const MAX_RENEWAL_ATTEMPTS: u8 = 2;
- 
--pub(super) fn watch_catalogue(l: &mut Launcher) {
-+pub(crate) fn watch_catalogue(l: &mut Launcher) {
-     if l.catalogue_watch.is_none()
-         && let Some(backend) = &l.connection
-     {
-```
-
-**File**: `packages/rune-app/src/launcher/mod.rs` (modified, +3/-1)
-```diff
-@@ -57,6 +57,7 @@ use crate::{
-     history::Result,
- };
- use codenomad_client::{Receiver, bounded, runtime::Instant};
-+pub(crate) use connection::watch_catalogue;
- #[cfg(all(test, feature = "test-support", not(target_arch = "wasm32")))]
- pub(crate) use connection::{
-     ANDROID_QR_SCAN_MIME, apply_qr_scan_payload, finish_qr_scan_pick, qr_scan_error_key,
-@@ -75,8 +76,8 @@ use poll::apply_connected;
- pub(crate) use poll::apply_connected_for_test;
- pub use poll::poll;
- pub(crate) use poll::session_loaded;
--pub(crate) use projects::set_project;
- pub use projects::{choose_project, open, open_temporary_folder, restore};
-+pub(crate) use projects::{matches_saved_backend, restore_opened, set_project};
- #[cfg(target_arch = "wasm32")]
- pub(crate) use reopen::reopen;
- use rune::{Tx, edit::TextEdit};
-@@ -247,6 +248,7 @@ enum Reply {
-     },
-     AuthenticationExpired(Backend),
-     Opened(crate::workspace::opening::Opening, Sessions, Restored),
-+    RestoredProject(Project, Sessions, Restored),
-     Listed(String, Sessions, Option<String>),
-     Created(
-         Backend,
-```
-
-**File**: `packages/rune-app/src/launcher/poll.rs` (modified, +4/-1)
-```diff
-@@ -143,7 +143,10 @@ pub fn poll(s: &mut State, tx: &mut Tx) -> bool {
-         }
-         return changed;
-     };
--    let protected_ids = if matches!(result, Ok(Reply::Opened(..) | Reply::Listed(..))) {
-+    let protected_ids = if matches!(
-+        result,
-+        Ok(Reply::Opened(..) | Reply::RestoredProject(..) | Reply::Listed(..))
-+    ) {
-         protected_session_ids(s)
-     } else {
-         HashSet::new()
-```
-
-**File**: `packages/rune-app/src/launcher/projects.rs` (modified, +89/-50)
-```diff
-@@ -139,6 +139,63 @@ pub fn open_temporary_folder(
-     true
- }
- 
-+pub(crate) fn matches_saved_backend(l: &Launcher, saved: &crate::workspace::Workspace) -> bool {
-+    let local = l.local_connection();
-+    if let Some(selected) = &l.saved_server {
-+        saved.backend_id.as_deref() == Some(&selected.profile.id)
-+            && saved.server_id.is_some()
-+            && saved.server_id == l.server_id
-+    } else if local {
-+        saved.backend_id.is_none()
-+    } else {
-+        saved.backend_id.as_deref()
-+            == Some(if cfg!(target_arch = "wasm32") {
-+                "web"
-+            } else {
-+                "external"
-+            })
-+            && saved.server_id.is_some()
-+            && saved.server_id == l.server_id
-+    }
-+}
-+
-+async fn bind_saved_session(
-+    backend: &crate::backend::Backend,
-+    project: &Project,
-+    saved: &crate::workspace::Workspace,
-+) -> crate::history::Result<Restored> {
-+    let mut bound = Restored::Empty;
-+    for id in saved
-+        .active_session_id
-+        .iter()
-+        .chain(&saved.view.restore_parent_session)
-+    {
-+        let fence = super::sessions::placement_fence(backend, project, id);
-+        match backend.bind_history_selection(project, id, false).await {
-+            Ok((session_backend, session, slug, stamp)) => {
-+                bound = Restored::Bound(
-+                    session_backend,
-+                    session.title,
-+                    slug,
-+                    fence.map(|fence| (fence, stamp)),
-+                );
-+                break;
-+            }
-+            Err(err) if err.is::<SessionMissing>() => {
-+                if matches!(bound, Restored::Empty) {
-+                    bound = Restored::Missing(
-+                        id.clone(),
-+                        err.downcast_ref::<SessionMissing>()
-+                            .is_some_and(|reason| reason.is_deleted()),
-+                    );
-+                }
-+            }
-+            Err(err) => return Err(err),
-+        }
-+    }
-+    Ok(bound)
-+}
-+
- pub fn restore(s: &mut State, saved: crate::workspace::Workspace) {
-     let intent = s
-         .workspace
-@@ -157,24 +214,7 @@ pub fn restore(s: &mut State, saved: crate::workspace::Workspace) {
-     if l.server_id.is_none() && backend.client.needs_capability_recheck() {
-         return;
-     }
--    let local = l.local_connection();
--    let identity = if let Some(selected) = &l.saved_server {
--        saved.backend_id.as_deref() == Some(&selected.profile.id)
--            && saved.server_id.is_some()
--            && saved.server_id == l.server_id
--    } else if local {
--        saved.backend_id.is_none()
--    } else {
--        saved.backend_id.as_deref()
--            == Some(if cfg!(target_arch = "wasm32") {
--                "web"
--            } else {
--                "external"
--            })
--            && saved.server_id.is_some()
--            && saved.server_id == l.server_id
--    };
--    if !identity {
-+    if !matches_saved_backend(l, &saved) {
-         l.error = Some("rune.restore_error");
-         return;
-     }
-@@ -188,39 +228,38 @@ pub fn restore(s: &mut State, saved: crate::workspace::Workspace) {
-     l.job("rune.restore_error", async move {
-         let opening = pending.create(&saved.folder).await?;
-         let rows = backend.sessions(&opening.project, None).await?;
--        let mut bound = Restored::Empty;
--        for id in saved
--            .active_session_id
--            .iter()
--            .chain(&saved.view.restore_parent_session)
--        {
--            let fence = super::sessions::placement_fence(&backend, &opening.project, id);
--            match backend
--                .bind_history_selection(&opening.project, id, false)
--                .await
--            {
--                Ok((session_backend, session, slug, stamp)) => {
--                    bound = Restored::Bound(
--                        session_backend,
--                        session.title,
--                        slug,
--                        fence.map(|fence| (fence, stamp)),
--                    );
--                    break;
--                }
--                Err(err) if err.is::<SessionMissing>() => {
--                    if matches!(bound, Restored::Empty) {
--                        bound = Restored::Missing(
--                            id.clone(),
--                            err.downcast_ref::<SessionMissing>()
--                                .is_some_and(|reason| reason.is_deleted()),
--                        );
--                    }
--                }
--                Err(err) => return Err(err),
--            }
--        }
-+        let bound = bind_saved_session(&backend, &opening.project, &saved).await?;
-         Ok(Reply::Opened(opening, rows, bound))
-     });
-     l.pending_restore_intent = Some(intent);
- }
-+
-+pub(crate) fn restore_opened(s: &mut State, project: Project, saved: crate::workspace::Workspace) {
-+    let intent = s
-+        .workspace
-+        .as_ref()
-+        .map(|ui| ui.active_
-```
-
-**File**: `packages/rune-app/src/launcher/reply.rs` (modified, +151/-109)
-```diff
-@@ -8,7 +8,12 @@ use super::{
- };
- #[cfg(target_arch = "wasm32")]
- use super::{linked, reopen};
--use crate::{Phase, State, backend::Backend, catalog::Session, history::Result};
-+use crate::{
-+    Phase, State,
-+    backend::Backend,
-+    catalog::{Project, Session, Sessions},
-+    history::Result,
-+};
- use rune::{Tx, edit::TextEdit};
- use std::collections::{HashMap, HashSet};
- 
-@@ -117,114 +122,31 @@ pub(super) fn apply(s: &mut State, result: Result<Reply>, ctx: ReplyContext, tx:
-                 tx.instant();
-                 return true;
+         let next = tokio::time::Instant::now() + hold_retry_delay(renew, consecutive_errors);
+         // Finish a sent PUT before DELETE so a slow renewal cannot resurrect a retired view.
+-        tokio::select! {
+-            biased;
+-            _ = stopped.recv() => {
+-                let _ = release_native_browser(backend, id).await;
+-                return;
++        // Polled in this order (stop, status, timer); rune-app's tokio has no `macros` feature.
++        let mut stop = std::pin::pin!(stopped.recv());
++        let mut changed = std::pin::pin!(status.changed());
++        let mut sleep = std::pin::pin!(tokio::time::sleep_until(next));
++        let release = std::future::poll_fn(|cx| {
++            if stop.as_mut().poll(cx).is_ready() {
++                return Poll::Ready(true);
              }
--            l.folder = TextEdit::new(&project.path);
--            l.removed_recents
--                .retain(|path| !codenomad_client::same_server_path(path, &project.path));
--            set_project(l, Some(project.clone()));
--            l.linked = Default::default();
--            l.creation_uncertain = false;
--            l.creation_uncertain_linked = None;
--            l.rebind_after_send = None;
--            l.failed_detached_workspaces.remove(&project.id);
--            let stopped_meta = stopped_during_pending.get(&project.id).copied();
--            let stopped_in_flight = stopped_meta.is_some();
--            let current_stream_generation = l.workspace_stream_generation;
--            let needs_reconcile = !stopped_in_flight
--                && (stopped_during_pending_overflow
--                    || (current_stream_generation % 2 == 1
--                        && pending_stream_generation != current_stream_generation));
--            if !stopped_in_flight {
--                if !stopped_during_pending_overflow
--                    && let Some((reconcile_generation, opened_after, _)) = &mut l.detached_reconcile
--                    && pending_stream_generation == *reconcile_generation
--                {
--                    opened_after.insert(project.id.clone());
--                } else if !l.authentication_required
--                    && let Some((reconcile_generation, mut opened_after, _)) =
--                        l.detached_reconcile.take()
--                {
--                    opened_after.remove(&project.id);
--                    spawn_detached_reconcile_with(l, reconcile_generation, opened_after);
+-            changed = status.changed() => {
+-                if changed.is_err() {
+-                    let _ = release_native_browser(backend, id).await;
+-                    return;
 -                }
--            }
--            connection::watch_catalogue(l);
--            l.apply_listing(rows, false, None);
--            l.search = TextEdit::new("");
--            let auth_required = l.authentication_required;
--            crate::workspace::opened(s, &project);
--            match restored {
--                Restored::Bound(backend, title, slug, proof)
--                    if !auth_required && !stopped_in_flight =>
--                {
--                    if stale_connection {
--                        choose_destination(s, backend.session, None, tx);
--                    } else {
--                        sessions::bind_restored(s, backend, title, &slug, proof, tx);
--                    }
--                }
--                Restored::Bound(..) if stopped_in_flight => {
--                    crate::git::project_opened(s);
--                    crate::workspace::restore_files_mode(s);
--                }
--                Restored::Bound(..) => {}
--                Restored::Missing(id, is_deleted) => {
--                    retire_session(s, &id, is_deleted);
--                    crate::git::project_opened(s);
--                    crate::workspace::restore_files_mode(s);
--                }
--                Restored::Empty => {
--                    crate::git::project_opened(s);
--                    crate::workspace::restore_files_mode(s);
--                }
--            }
--            if !auth_required
--                && stopped_meta.is_none()
--                && let Some((backend, listed)) = s
--                    .screen
--                    .launcher()
--                    .and_then(|l| Some((l.connection.clone()?, l.listed_sessions.clone())))
++            if let Poll::Ready(changed) = changed.as_mut().poll(cx) {
++                return Poll::Ready(changed.is_err());
+             }
+-            _ = tokio::time::sleep_until(next) => {}
++            sleep.as_mut().poll(cx).map(|()| false)
++        })
++        .await;
++        if release {
++            let _ = release_native_browser(backend, id).await;
++            return;
+         }
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `de1118cc` (2026-12-08)
+**Commit Message**: fix(rune): run page operations on hidden session previews (#2064)
+
+Page operations now work on a session's parked (hidden) preview on
+Windows. Since #2059 a background agent could open a page in its hidden
+preview, but snapshot, input, form filling, uploads, evaluate and
+screenshots failed because the WebView2 adapter rejected any non-cleanup
+operation unless the controller was visible (`windows_impl.rs`), even
+though Rune had already resolved the owned renderer and revalidated its
+lease.
+
+The adapter now sends these CDP operations to the same owned target
+whether the controller is displayed or parked, without changing native
+visibility or focus. Ownership, stale-ref and platform checks are
+unchanged.
+
+Observed on prerelease v2.0.0-dev-20261207-de10f1ed: `tabs.open`
+succeeded on a hidden preview, then `snapshot`, `screenshot` and
+`evaluate` failed. Verified with rustfmt and `git diff --check`; hidden
+PNG capture depends on WebView2 supplying a composited frame.
+
+**File**: `crates/codenomad-desktop-webview/src/page.rs` (modified, +1/-0)
+```diff
+@@ -273,6 +273,7 @@ impl PageOp {
+         }
+     }
+ 
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
+     pub(crate) fn is_cleanup(&self) -> bool {
+         matches!(
+             self,
+```
+
+**File**: `crates/codenomad-desktop-webview/src/windows_impl.rs` (modified, +4/-13)
+```diff
+@@ -273,10 +273,8 @@ impl PlatformWebView {
+                 .inner
+                 .try_borrow()
+                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
+-            if state.disposed
+-                || state.kind != ViewKind::WebPreview
+-                || (!op.is_cleanup() && state.last_visible != Some(true))
 -            {
--                let empty = HashSet::new();
--                let verified_listed = if stale_connection { &empty } else { &listed };
--                crate::workspace::check_restored_draft_sessions(
--                    s,
--                    &backend,
--                    &project,
--                    verified_listed,
--                );
--            }
--            disconnected::clear_for_workspace(s, &project.id);
--            if let Some((deleted, temporary_retained)) = stopped_meta {
--                let _ = crate::workspace::detach_stopped_temporary(
--                    s,
--                    &project.id,
--                    deleted,
--                    temporary_retained,
--                    tx,
--                );
--                crate::workspace::deliver_detached_events(
--                    s,
--                    &[codenomad_client::transport::WorkspaceEvent::Stopped {
--                        workspace_id: project.id,
--                        deleted,
--                        temporary_retained,
--                    }],
--                );
--            } else if
++            // CDP targets the retained guest even while its controller is hidden.
++            if state.disposed || state.kind != ViewKind::WebPreview {
+                 return Err(WebViewError::RuntimeInitFailed);
+             }
+             state
+@@ -293,11 +291,7 @@ impl PlatformWebView {
+                 .inner
+                 .try_borrow()
+                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
+-            if state.disposed
+-                || state.kind != ViewKind::WebPreview
+-                || state.last_visible != Some(true)
+-                || state.webview.is_none()
+-            {
++            if state.disposed || state.kind != ViewKind::WebPreview || state.webview.is_none() {
+                 return Err(WebViewError::RuntimeInitFailed);
+             }
+             state.diagnostics.clone()
+@@ -326,10 +320,7 @@ impl PlatformWebView {
+                 .inner
+                 .try_borrow()
+                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
+-            if state.disposed
+-                || state.last_visible != Some(true)
+-                || state.kind != ViewKind::WebPreview
+-            {
++            if state.disposed || state.kind != ViewKind::WebPreview {
+                 return Err(WebViewError::RuntimeInitFailed);
+             }
+             state
 ```
 
-**File**: `packages/rune-app/src/workspace/mod.rs` (modified, +13/-13)
+---
+
+### Incident Patch 3: `809cd819` (2026-12-07)
+**Commit Message**: test: add a native fixture for the Rust server (#2036)
+
+Drive the Rust HTTP and SSE routes against an isolated OpenCode daemon
+and share the fixture across native contract tests. Port the goal
+lifecycle, workspace ownership and native refusals. Verified on Windows
+with a fresh Rust build, OpenCode 2.4.5, bundled plugin activation and
+cleanup on failure.
+
+**File**: `dev-docs/NATIVE_FIXTURES.md` (modified, +86/-5)
 ```diff
-@@ -51,19 +51,19 @@ pub(crate) use state::{
-     auto_cleanup_abort_for_project, auto_cleanup_abort_for_session,
-     auto_cleanup_abort_if_protected, auto_cleanup_is_deleting_session, bound_with_adopt,
-     can_close_active, can_new, can_switch_tabs, capture, capture_files_mode,
--    check_restored_draft_sessions, clear_temporary_mark, close, close_after_keep, close_ordinary,
--    confirm_unconfirmed, connected, conversation_stream_clients_for, detach_dead_temporary,
--    detach_stopped_temporary, draft_changed, file_draft_status, file_wrap, files_tab,
--    finish_discarded, finish_saved_command, has_conversation_stream_for, has_temporary_tabs,
--    has_unconfirmed, input_ready, matches_saved_command, new_tab,
--    note_restored_draft_sessions_present, note_session_deleted, note_unconfirmed,
--    open_tab_for_folder, opened, panel_width, pasted_draft_admissible, pending_prompt_ids, poll,
--    poll_file_drafts, prepare_open, prompt_receipts_full, reconcile_saved_shells,
--    reconcile_temporary_folders, recover_missing_session_draft, remove_cleaned_session,
--    remove_closed_recent, rename_folder, rename_tab, renew_connection, restore_files_mode,
--    restore_stashed, resume, resume_restored_draft_checks, retry, schedule_blank_cleanup,
--    schedule_catalogue, schedule_catalogue_refresh, select, select_index, select_relative,
--    session_cleanup_protected, session_deleted_hook, stash_for_discard,
-+    check_restored_draft_sessions, clear_failed_background_restore, clear_temporary_mark, close,
-+    close_after_keep, close_ordinary, confirm_unconfirmed, connected,
-+    conversation_stream_clients_for, detach_dead_temporary, detach_stopped_temporary,
-+    draft_changed, file_draft_status, file_wrap, files_tab, finish_discarded, finish_saved_command,
-+    has_conversation_stream_for, has_temporary_tabs, has_unconfirmed, input_ready,
-+    matches_saved_command, new_tab, note_restored_draft_sessions_present, note_session_deleted,
-+    note_unconfirmed, open_tab_for_folder, opened, panel_width, pasted_draft_admissible,
-+    pending_prompt_ids, poll, poll_file_drafts, prepare_open, prompt_receipts_full,
-+    reconcile_saved_shells, reconcile_temporary_folders, recover_missing_session_draft,
-+    remove_cleaned_session, remove_closed_recent, rename_folder, rename_tab, renew_connection,
-+    restore_files_mode, restore_stashed, resume, resume_restored_draft_checks, retry,
-+    schedule_blank_cleanup, schedule_catalogue, schedule_catalogue_refresh, select, select_index,
-+    select_relative, session_cleanup_protected, session_deleted_hook, stash_for_discard,
-     stashed_has_in_memory_state, status, strip, sync_no_session_draft, tab_folder, tab_rename_seed,
-     temporary_recent_folder, temporary_tab_info, toggle_file_wrap, unconfirmed_drafts_full,
-     unselect_missing, unselect_session, window_inline_usage_without_history,
+@@ -11,8 +11,89 @@ admitted Location (its active state, or its own status RPC) before their first R
+ 
+ - Package installs go to a loopback fake npm registry, `scripts/fixtures/fake-npm-registry.mjs`, passed as the
+   `registry` option (`npm_config_registry`); it serves what a test publishes and answers 404 for every other name.
+-- The fake OpenCode integration, `scripts/fixtures/fake-integration/`, is an installable plugin package with the
+-  integration marker, the native RPC contract on an injectable clock, a marker-mismatch mode and a fake host with
+-  sentinel secrets; its Python driver runs the reference discovery client against the fixture's own service
+-  registration (`writeFixtureServiceRegistration`). [OpenCode integrations](OPENCODE_INTEGRATIONS.md#test-fixtures)
+-  describes their options and commands.
++
++## Rust server fixtures
++
++Fixture isolation protects the host from accidental access by our tests and launchers, including
++inherited environment, host paths and normal operations such as cloning. The harness creates
++the fixture inputs and trusts them; crafted profiles, port takeovers and forged proofs are outside
++this guarantee.
++
++`withCodenomadRs({ cli, ...options }, async fixture => { ... })` in
++`scripts/codenomad-rs-native.mjs` starts private OpenCode and `codenomad-rs` processes
++with a synthetic provider. Allocate the root with `createFixtureRoot` or `temporaryFixtureRoot`
++before preparing a launch. The daemon launcher takes the root explicitly; it and Rust require its `.codenomad-fixture-root`
++marker before writing anything. Ordinary Rune and Chromium test profile directories can use
++`privateEnvironment` without a marker. Positional launch preparation builds an allowlisted child
++environment. Rust validates private paths, PATH and the Git discovery ceiling, and refuses
++inherited credentials and HTTP proxy variables. The fixture environment allowlist captured
++after validation is applied immediately before subprocess launch.
++Fixture subprocesses use the system shell and a private Git config with an empty credential
++helper and system config disabled. Git discovery stops at the private root's parent. Git SSH
++transports, forge CLIs and saved-server SSH previews are unavailable in fixtures. Profile
++environment overrides preserve fixture-controlled variables on session sends. OpenCode executable probes,
++installation, and filesystem access to reported configuration and plugin paths stay inside the
++fixture root. Fixture OpenCode selection skips PATH lookup. Login-start and CLI pairing are
++unavailable under an injected daemon. Positional launches ignore `CLI_REMOTE_CONTROL`.
++The optional fifth positional argument sets the private root when it differs from the workspace
++root. `CNRS_FIXTURE_TOOL_DIRS` uses the platform's PATH-list syntax.
++Resuming a saved Rune live profile adds the fixture marker under its lease after checking
++the profile tree and its Rune ownership marker.
++Positional launchers use the shared preparation to issue a private, one-use daemon challenge.
++The server proves ownership through the fixture mock or PID-attested relay before sending credentials.
++The fixture stops both processes and removes the private profile when the callback settles or
++it receives SIGINT or SIGTERM. Shutdown gives preparation twelve seconds to settle before
++discarding the profile and exiting.
++
++- `fixture.root` holds the test's project folders; `openWorkspace(directory = root)`
++  opens one through HTTP and returns the workspace record.
++- `fixture.fetch(path, init)` returns an authenticated HTTP response.
++  `subscribeEvents(onEvent)` opens the CodeNomad SSE stream, handles pings and
++  returns an async unsubscribe function. Event callbacks run in order, independently of
++  heartbeat replies. `fixture.client` is the direct OpenCode
++  Promise client; its transport admits directory selectors only inside the fixture root.
++  `fixture.requests` records synthetic provider requests.
++  `fixture.signal` cancels waits and native requests when teardown starts. The callback and any
++  in-flight event handlers get a bounded wait before the profile is discarded. Handler errors
++  can fail the fixture during that wait even if the main callback succeeded. An empty guard
++  file blocks late writes until that work settles or the process exits. Cleanup retries transient
++  locks and reports any profile it cannot remove.
++- `prepare({ root, configDirectory, signal })` can create files and return OpenCode
++  config. The `registry`, `respond`, `flags`, `service` and `projectConfig`
++  options go to `withProductRuntime`. Rust's OpenCode installer uses the same loopback `registry`
++  and requires it for update checks. Use `plugins: true` for the default bundled set,
++  or pass a comma-separated selection (also accepted via `CNRS_PROVISION_PLUGINS`).
++  Build those assets first with `npm run build --workspace @codenomad/opencode-plugins`.
++
++Use the checkout's Node version (`.node-version`) and Git on `
 ```
 
-**File**: `packages/rune-app/src/workspace/state/background_restore.rs` (added, +142/-0)
+**File**: `packages/rune-app/fixtures/android-native-serve.mjs` (modified, +14/-6)
 ```diff
-@@ -0,0 +1,142 @@
-+//! Opens restored inactive workspace tabs on the connected server in the background so
-+//! catalogue SSE events and active/pending session hydration surface activity and prompts
-+//! without requiring the user to visit each tab first.
-+use super::{State, Tab, Tx, Ui};
-+use crate::workspace::opening::Opening;
-+use codenomad_client::{Receiver, TryRecvError, bounded};
-+
-+const MAX_BACKGROUND_RESTORES: usize = 2;
-+
-+pub(super) struct InFlight {
-+    intent: String,
-+    connection_generation: u64,
-+    reply: Receiver<crate::history::Result<Opening>>,
-+}
-+
-+impl InFlight {
-+    pub(super) fn intent(&self) -> &str {
-+        &self.intent
-+    }
-+}
-+
-+pub(super) fn poll(s: &mut State, ui: &mut Ui, tx: &mut Tx) -> bool {
-+    let Some(l) = s.screen.launcher() else {
-+        return false;
-+    };
-+    #[cfg(not(target_arch = "wasm32"))]
-+    let booting = l.booting();
-+    #[cfg(target_arch = "wasm32")]
-+    let booting = false;
-+    let auth_required = l.authentication_required;
-+    let connection_generation = l.connection_generation;
-+    let backend = l.connection.clone();
-+    let can_launch = ui.ready
-+        && !booting
-+        && !auth_required
-+        && !l.pending
-+        && backend
-+            .as_ref()
-+            .is_some_and(|b| !(l.server_id.is_none() && b.client.needs_capability_recheck()));
-+
-+    let mut changed = false;
-+    let mut adopted_any = false;
-+    let mut active_in_flight = 0usize;
-+
-+    for (index, entry) in ui.entries.iter_mut().enumerate() {
-+        let Some(in_flight) = entry.background_restore.take() else {
-+            continue;
-+        };
-+        let still_applicable = index != ui.active
-+            && entry.project.is_none()
-+            && entry.cache.is_none()
-+            && matches!(&entry.saved, Tab::Workspace(_))
-+            && !auth_required
-+            && in_flight.connection_generation == connection_generation;
-+        if !still_applicable {
-+            ui.openings.revoke_intent(&in_flight.intent);
-+            continue;
-+        }
-+        match in_flight.reply.try_recv() {
-+            Ok(Ok(opening)) => {
-+                let project = opening.project.clone();
-+                let binding = opening.backend.clone();
-+                if opening.adopt().is_ok() {
-+                    if let Tab::Workspace(saved) = &mut entry.saved {
-+                        saved.workspace_id = Some(project.id.clone());
-+                        saved.temporary = project.temporary;
-+                    }
-+                    entry.project = Some(project);
-+                    entry.binding = Some(binding);
-+                    entry.background_only = true;
-+                    adopted_any = true;
-+                    changed = true;
-+                }
-+            }
-+            Ok(Err(_)) | Err(TryRecvError::Closed) => {}
-+            Err(TryRecvError::Empty) => {
-+                entry.background_restore = Some(in_flight);
-+                active_in_flight += 1;
-+            }
-+        }
-+    }
-+
-+    if adopted_any {
-+        if let Some(l) = s.screen.launcher_mut() {
-+            crate::launcher::watch_catalogue(l);
-+        }
-+        ui.changed();
-+        tx.instant();
-+    }
-+
-+    if !can_launch || active_in_flight >= MAX_BACKGROUND_RESTORES {
-+        return changed;
-+    }
-+    let Some(backend) = backend else {
-+        return changed;
-+    };
-+    let Some(l) = s.screen.launcher() else {
-+        return changed;
-+    };
-+    let wake = s.wake.clone();
-+
-+    for (index, entry) in ui.entries.iter_mut().enumerate() {
-+        if active_in_flight >= MAX_BACKGROUND_RESTORES {
-+            break;
-+        }
-+        if index == ui.active
-+            || entry.project.is_some()
-+            || entry.cache.is_some()
-+            || entry.background_restore.is_some()
-+            || entry.background_restore_attempted == Some(connection_generation)
-+        {
-+            continue;
-+        }
-+        let Tab::Workspace(saved) = &entry.saved else {
-+            continue;
-+        };
-+        if saved.folder.is_empty() || !crate::launcher::matches_saved_backend(l, saved) {
-+            continue;
-+        }
-+        let intent = format!("bg-restore:{}", entry.key);
-+        let Ok(pending) = ui.openings.begin(backend.clone(), &intent) else {
-+            break;
-+        };
-+        entry.background_restore_attempted = Some(connection_generation);
-+        let folder = saved.folder.clone();
-+        let (out, reply) = bounded(1);
-+        let wake = wake.clone();
-+        crate::platform::spawn(async move {
-+            let result = pending.create(&folder).await;
-+            let _ = out.send(result).await;
-+            wake();
-+        });
-+        entry.background_restore = Some(InFlight {
-+            intent,
-+            connection_generation,
-+            reply,
-+        });
-+        active_in_flight += 1;
-+    }
-+
-+    changed
-+}
+@@ -19,6 +19,8 @@ import path from 'node:path'
+ import {setTimeout as delay} from 'node:timers/promises'
+ import {fileURLToPath} from 'node:url'
+ import {parseArgs} from 'node:util'
++import {prepareRustFixtureLaunch} from '../../../scripts/native-fixture-environment.mjs'
++import {createFixtureRoot} from '../../../scripts/native-fixture-root.mjs'
+ import {
+   attestPeerWithRetry,
+   verifyLoopbackConnectionPeer,
+@@ -148,17 +150,23 @@ export async function runAndroidNativeServe({
+   assert(/^\d+$/.test(values.port)&&Number(values.port)>1024&&Number(values.port)<=65535,'Pass --port above 1024')
+   const artifacts=sourceEnv.RUNE_FIXTURE_ARTIFACTS??path.join(path.resolve(import.meta.dirname,'..'),'fixture-profile')
+   assert(path.isAbsolute(artifacts),'Fixture artifacts directory must be absolute')
+-  const profile=path.join(artifacts,randomUUID()),project=path.join(profile,'projects','synthetic')
++  await mkdir(artifacts,{recursive:true})
++  const profile=createFixtureRoot(path.join(artifacts,randomUUID())),project=path.join(profile,'projects','synthetic')
+   await mkdir(project,{recursive:true})
+   // A password someone types on a phone may be given; the server still listens on loopback only.
+   assert(values.password===undefined||values.password.length>=8,'Pass --password of at least 8 characters')
+   const password=values.password??randomUUID(),nativePassword=randomUUID(),requests=path.join(profile,'native-requests.log')
+   const upstream=await syntheticOpenCode({project,password:nativePassword,requests})
+-  const env={...await privateEnvironment(profile),CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_URL:upstream.origin,
+-    CNRS_FIXTURE_PASSWORD:nativePassword,CNRS_FIXTURE_STDIN_STOP:'1',...(values.ui?{CNRS_FIXTURE_UI_DIR:path.resolve(values.ui)}:{})}
+-  // The fourth argument names no executable: with the synthetic endpoint set, none is started.
+-  const server=spawnChild(serverBinary,[path.dirname(project),path.join(profile,'identity.json'),values.port,'synthetic-only'],
+-    {cwd:profile,env,windowsHide:true,stdio:['pipe','pipe','pipe']})
++  let server
++  try{
++    const env={...await privateEnvironment(profile),CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_URL:upstream.origin,
++      CNRS_FIXTURE_PASSWORD:nativePassword,CNRS_FIXTURE_STDIN_STOP:'1',...(values.ui?{CNRS_FIXTURE_UI_DIR:path.resolve(values.ui)}:{})}
++    const launch=prepareRustFixtureLaunch([path.dirname(project),path.join(profile,'identity.json'),values.port,'synthetic-only'],env)
++    server=spawnChild(serverBinary,launch.args,{cwd:profile,env:launch.env,windowsHide:true,stdio:['pipe','pipe','pipe']})
++  }catch(error){
++    await upstream.close()
++    throw error
++  }
+   let spawnError=null
+   server.once('error',error=>{spawnError=error})
+   server.stdin?.on('error',()=>{})
 ```
 
-**File**: `packages/rune-app/src/workspace/state/background_restore_tests.rs` (added, +480/-0)
+**File**: `packages/rune-app/fixtures/android-native-serve.test.mjs` (modified, +19/-1)
 ```diff
-@@ -0,0 +1,480 @@
-+use super::*;
-+use crate::init;
-+use codenomad_client::{
-+    agent_api::{Form, FormOwner, FormsSnapshot, Permission},
-+    http::Http,
-+};
-+use serde_json::json;
-+use std::{
-+    collections::HashMap,
-+    io::{Read, Write},
-+    net::TcpListener,
-+    sync::{
-+        Arc, Mutex,
-+        atomic::{AtomicBool, Ordering},
+@@ -131,6 +131,23 @@ test('runAndroidNativeServe surfaces spawn errors cleanly without hanging',async
+   )
+ })
+ 
++test('runAndroidNativeServe closes the synthetic listener if launch throws synchronously',async t=>{
++  const dir=await tempDir(t)
++  const fakeExe=path.join(dir,'codenomad-rs.fake')
++  await writeFile(fakeExe,'placeholder')
++  let upstream
++  await assert.rejects(runAndroidNativeServe({
++    argv:['--port',String(await freeLoopbackPort()),'--minutes','1'],
++    env:{RUNE_SERVER_EXE:fakeExe,RUNE_FIXTURE_ARTIFACTS:dir},
++    spawnChild:(_binary,_args,{env})=>{
++      upstream=env.CNRS_FIXTURE_URL
++      throw new Error('synchronous launch failure')
 +    },
-+    time::{Duration, Instant},
-+};
++  }),/synchronous launch failure/)
++  assert(upstream)
++  await assert.rejects(fetch(upstream,{signal:AbortSignal.timeout(1000)}),error=>error.cause?.code==='ECONNREFUSED')
++})
 +
-+fn saved_workspace(folder: &str, session_id: Option<&str>) -> Workspace {
-+    Workspace {
-+        backend_id: Some("external".into()),
-+        server_id: Some("srv-restore".into()),
-+        folder: folder.into(),
-+        project_name: None,
-+        temporary: false,
-+        occurrence: 0,
-+        workspace_id: None,
-+        active_session_id: session_id.map(str::to_owned),
-+        drafts: Default::default(),
-+        attachment_drafts: Default::default(),
-+        attachment_parts: Default::default(),
-+        view: Default::default(),
-+    }
+ test('runAndroidNativeServe reads origin from stdout only and rejects mismatched port before login',async t=>{
+   const dir=await tempDir(t)
+   const fakeExe=path.join(dir,'codenomad-rs.fake')
+@@ -302,6 +319,7 @@ test('runAndroidNativeServe kills child process on fatal uncaught error so no or
+   await writeFile(childScript,`
+ import {writeFileSync} from 'node:fs'
+ writeFileSync(${JSON.stringify(pidFile)}, String(process.pid))
++console.log('child ready')
+ setInterval(()=>{}, 1000)
+ `)
+   await writeFile(runner,`
+@@ -312,7 +330,7 @@ await runAndroidNativeServe({
+   env:{RUNE_SERVER_EXE:process.execPath,RUNE_FIXTURE_ARTIFACTS:${JSON.stringify(dir)}},
+   spawnChild:(_bin,_args,opts)=>{
+     const child=spawn(process.execPath,[${JSON.stringify(childScript)}],opts)
+-    setTimeout(()=>{throw new Error('simulated crash outside try')},150)
++    child.stdout.once('data',()=>{throw new Error('simulated crash outside try')})
+     return child
+   },
+   startupTimeoutMs:5000,
+```
+
+**File**: `packages/rune-app/fixtures/controls-live.mjs` (modified, +2/-2)
+```diff
+@@ -5,7 +5,7 @@ import {writeFile} from 'node:fs/promises'
+ import {setTimeout as delay} from 'node:timers/promises'
+ import path from 'node:path'
+ import {requirePrivateCli,withNative} from './live-access.mjs'
+-import {launchFixture,rustOrigin} from './fixture-host.mjs'
++import {launchFixture,launchRustFixture,rustOrigin} from './fixture-host.mjs'
+ import {createAttestedFetch,createAttestedRelay,RELAY_PLACEHOLDER_PASSWORD,stripFixtureServerSecrets} from '../../../scripts/native-fixture-http.mjs'
+ import {requireTestSupport,clientBinary,serverBinary} from './fixture-binaries.mjs'
+ requirePrivateCli();requireTestSupport()
+@@ -21,7 +21,7 @@ assert(session?.id&&session.location.directory===project)
+ assert.deepEqual(session.permissions,permissions,'session must enforce deny-all before launching Rune')
+ const rustPassword=randomUUID()
+ const env={...native.runtimeEnv,CNRS_FIXTURE_URL:native.relay,CNRS_FIXTURE_PASSWORD:native.relayPassword,CNRS_SERVER_PASSWORD:rustPassword,CNRS_FIXTURE_STDIN_STOP:'1',GIT_CEILING_DIRECTORIES:profile}
+-const server=launchFixture(serverBinary,[project,path.join(profile,'identity.json'),'0','owned-real-controls'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
++const server=launchRustFixture(serverBinary,[project,path.join(profile,'identity.json'),'0','owned-real-controls'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
+ native.allowRelayClient(server.pid(),server.closed)
+ let client,result=1,observer,stream,watch,watchError=null,events=[],cleaned=false,rustFetch,rustRelay
+ try{
+```
+
+**File**: `packages/rune-app/fixtures/files-fixture.mjs` (modified, +8/-5)
+```diff
+@@ -6,7 +6,9 @@ import {createServer,request} from 'node:http'
+ import os from 'node:os'
+ import path from 'node:path'
+ import {privateEnvironment} from './private-profile.mjs'
+-import {spawnFixtureChild as spawn,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
++import {spawnFixtureChild as spawn,spawnRustFixtureChild,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
++import {fixtureEndpoint} from '../../../scripts/native-fixture-proof.mjs'
++import {createFixtureRoot} from '../../../scripts/native-fixture-root.mjs'
+ 
+ const repository=path.resolve(import.meta.dirname,'../../..')
+ const write=process.argv.includes('--write')
+@@ -17,8 +19,9 @@ const source=process.env.RUNE_SERVER_EXE,target=process.env.CARGO_TARGET_DIR
+ for(const [name,value]of Object.entries({RUNE_SERVER_EXE:source,CARGO_TARGET_DIR:target}))assert(value&&path.isAbsolute(value),`${name} must be explicit and absolute`)
+ assert((await stat(source)).isFile(),'Explicit Rust server is missing')
+ assert((await stat(target)).isDirectory(),'Cargo target must already exist; the fixture never creates a new build cache')
+-const root=path.join(repository,'target/rune-files-tests',`trial-${randomUUID()}`)
+-await mkdir(root,{recursive:true})
++const artifacts=path.join(repository,'target/rune-files-tests')
++await mkdir(artifacts,{recursive:true})
++const root=createFixtureRoot(path.join(artifacts,`trial-${randomUUID()}`))
+ const directory=path.join(root,'project'),foreign=path.join(root,'foreign')
+ await mkdir(path.join(directory,'empty'),{recursive:true});await mkdir(path.join(directory,'nested'));await mkdir(path.join(directory,'.git'));await mkdir(foreign)
+ for(const [file,bytes]of [['été 日本語.txt',editor?'\ufeffété\r\n日本語🦀\r\n':'été\n日本語🦀\r\n'],['empty.txt',''],['binary.bin',Buffer.from([0,1,255,128,0,42])],
+@@ -34,7 +37,7 @@ await copyFile(source,binary);proof.serverSha256=createHash('sha256').update(awa
+ const password=randomUUID(),nativePassword=randomUUID(),env=await privateEnvironment(root)
+ let server,serverStopped,cargo,cargoStopped,proxy,failure,serverLog='',clientLog='',cookie,origin,workspace
+ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+-const fake=createServer((req,res)=>{
++const fake=fixtureEndpoint((req,res)=>{
+   const url=new URL(req.url,'http://127.0.0.1');proof.nativeRequests.push({method:req.method,path:url.pathname})
+   res.setHeader('content-type','application/json')
+   if(req.method==='GET'&&url.pathname==='/api/location'&&url.searchParams.get('location[directory]')===directory)
+@@ -49,7 +52,7 @@ const call=async(route,method='GET',body)=>{
+   assert(response.ok,`Fixture setup ${method} ${route}: ${response.status}`);return response
+ }
+ try{
+-  server=spawn(binary,[root,path.join(root,'identity.json'),'0','fixture-only'],{cwd:root,windowsHide:true,stdio:['pipe','pipe','pipe'],
++  server=spawnRustFixtureChild(binary,[root,path.join(root,'identity.json'),'0','fixture-only'],{cwd:root,windowsHide:true,stdio:['pipe','pipe','pipe'],
+     env:{...env,CNRS_FIXTURE_URL:`http://127.0.0.1:${fake.address().port}/`,CNRS_FIXTURE_PASSWORD:nativePassword,
+       CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_STDIN_STOP:'1'}})
+   let spawnError
+```
+
+**File**: `packages/rune-app/fixtures/fixture-host.mjs` (modified, +36/-13)
+```diff
+@@ -2,22 +2,25 @@ import assert from 'node:assert/strict'
+ import {writeFile} from 'node:fs/promises'
+ import {setTimeout as delay} from 'node:timers/promises'
+ import {fixtureChildPid,spawnFixtureChild,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
+-import {createAttestedFetch,createStreamRedactor,redactSecrets,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
++import {createAttestedFetch,createStreamRedactor,fixtureTarget,redactSecrets,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
++import {prepareRustFixtureLaunch} from '../../../scripts/native-fixture-environment.mjs'
+ 
+ const activeChildren=new Set()
+ const signalAborts=new Set()
+ const signalPreCleanups=new Set()
+ const signalCleanups=new Set()
++const signalFinalizers=new Set()
+ let cleaningSignals=false,signalHooked=false
+ function updateSignalHooks(){
+-  const active=activeChildren.size+signalAborts.size+signalPreCleanups.size+signalCleanups.size>0
++  const active=activeChildren.size+signalAborts.size+signalPreCleanups.size+signalCleanups.size+signalFinalizers.size>0
+   if(active&&!signalHooked){signalHooked=true;process.on('SIGINT',onSignal);process.on('SIGTERM',onSignal)}
+   else if(!active&&signalHooked){signalHooked=false;process.off('SIGINT',onSignal);process.off('SIGTERM',onSignal)}
+ }
+ function onSignal(signal){
+   if(cleaningSignals)return
+   cleaningSignals=true
+   for(const abort of [...signalAborts])try{abort()}catch{}
++  const finalizers=[...signalFinalizers]
+   const teardown=(async()=>{
+     await Promise.allSettled([...signalPreCleanups].map(cleanup=>cleanup()))
+     while(activeChildren.size>0){
+@@ -28,7 +31,15 @@ function onSignal(signal){
+     await Promise.allSettled([...signalCleanups].map(cleanup=>cleanup()))
+   })()
+   Promise.race([teardown,delay(10000,undefined,{ref:false})])
+-    .finally(()=>process.exit(signal==='SIGINT'?130:143))
++    .catch(()=>{})
++    .then(()=>Promise.allSettled(finalizers.map(cleanup=>Promise.resolve().then(cleanup))))
++    .then(results=>{
++      for(const result of results){
++        if(result.status==='rejected')console.error('Fixture cleanup failed:',result.reason)
++        else if(typeof result.value==='function')try{result.value()}catch(error){console.error('Fixture cleanup failed:',error)}
++      }
++      process.exit(signal==='SIGINT'?130:143)
++    })
+ }
+ export function fixtureShuttingDown(){return cleaningSignals}
+ export function registerFixtureChild(stop){
+@@ -40,30 +51,31 @@ export function registerFixtureChild(stop){
+   updateSignalHooks()
+   return ()=>{activeChildren.delete(stop);updateSignalHooks()}
+ }
+-export function onFixtureSignal(cleanup,abort,{beforeChildren=false}={}){
++export function onFixtureSignal(cleanup,abort,{beforeChildren=false,untilSettled=false}={}){
+   if(abort)signalAborts.add(abort)
+-  const target=beforeChildren?signalPreCleanups:signalCleanups
++  const target=untilSettled?signalFinalizers:beforeChildren?signalPreCleanups:signalCleanups
+   target.add(cleanup)
+   updateSignalHooks()
+   return ()=>{if(abort)signalAborts.delete(abort);target.delete(cleanup);updateSignalHooks()}
+ }
+ 
+-export async function until(check,label,ms=20000){
++export async function until(check,label,ms=20000,signal){
+   const end=Date.now()+ms
+   do{
++    signal?.throwIfAborted()
+     const value=await check()
+     if(value)return value
+-    await delay(50)
++    await delay(50,undefined,{signal})
+   }while(Date.now()<end)
+   throw Error(`Timed out: ${label}`)
+ }
+ 
+-export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=[],gate=false}){
++export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=[],gate=false,fixtureRoot}){
+   assert(env,'An explicit fixture environment is required')
+   assert(!cleaningSignals,'Fixture shutting down')
+   assert(!(gate&&shutdown),'Fixture gate cannot be combined with stdin shutdown')
+   const group=process.platform!=='win32'
+-  const child=spawnFixtureChild(binary,args,{cwd,env:withoutFixtureProxy(env),detached:group,graceMs,gate,windowsHide:true,stdio:[shutdown||gate?'pipe':'ignore','pipe','pipe']})
++  const child=spawnFixtureChild(binary,args,{cwd,env:withoutFixtureProxy(env),fixtureRoot,detached:group,graceMs,gate,windowsHide:true,stdio:[shutdown||gate?'pipe':'ignore','pipe','pipe']})
+   const startedBy=new Date()
+   let output='',stdout='',error,stopping
+   const sanitize=text=>redactSecrets(text,redact)
+@@ -105,6 +117,11 @@ export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=
+ 
+ export const rustOrigin=stdout=>stdout.match(/^(http:\/\/127\.0\.0\.1:\d+)\r?\n/m)?.[1]
+ 
++export function launchRustFixture(binary,args,options){
++  const launch=prepareRustFixtureLaunch(args,options.env)
++  return launchFixture(binary,launch.args,{...options,env:launch.env})
 +}
 +
-+fn tab_description(rt: &rune::Runtime<State>, tab_key: &str) -> Option<String> {
-+    let key = format!("t-{tab_key}");
-+    rt.elements()
-+        .into_iter()
-+        .find(|el| el.key.as_deref() == Some(key.as_str()))
-+        .and_then(|el| el.description)
-+}
+ export async function signInFixture(origin,password,targetPid){
+   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
+   assert(Number.isSafeInteger(targetPid)&&targe
+```
+
+**File**: `packages/rune-app/fixtures/fixture-http.test.mjs` (modified, +35/-3)
+```diff
+@@ -3,6 +3,7 @@ import {execFile,spawn} from 'node:child_process'
+ import {Agent,createServer,request} from 'node:http'
+ import net from 'node:net'
+ import {test} from 'node:test'
++import {setImmediate as nextTurn} from 'node:timers/promises'
+ import {promisify} from 'node:util'
+ import {createAttestedFetch,createAttestedHttpAgent,createAttestedRelay,createAttestedTcpRelay,createStreamRedactor,fixtureFetch,relayTarget,verifyLoopbackConnectionPeer,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
+ import {sseReader} from '../../../scripts/perf/lib.mjs'
+@@ -97,6 +98,24 @@ test('sseReader bounds silent opens and cancels an idle open SSE body cleanly',{
+   await Promise.race([closed,new Promise((_,reject)=>setTimeout(()=>reject(Error('SSE socket did not close on server')),3000))])
+ })
+ 
++test('sseReader drops buffered frames when unsubscribing during an async handler',{timeout:8000},async()=>{
++  const {promise:entered,resolve:enter}=Promise.withResolvers()
++  const {promise:held,resolve:release}=Promise.withResolvers()
++  const frames=[]
++  const body=new TextEncoder().encode('data: first\n\ndata: second\n\n')
++  const stop=await sseReader(async()=>new Response(body,{headers:{'content-type':'text/event-stream'}}),async frame=>{
++    frames.push(frame)
++    enter()
++    await held
++  })
++  await entered
++  // Keep the process alive while unsubscribe waits out its unref'ed timer.
++  const keepAlive=setTimeout(()=>{},5000)
++  try{await stop()}finally{clearTimeout(keepAlive);release()}
++  await nextTurn()
++  assert.deepEqual(frames,['first'])
++})
 +
-+#[test]
-+fn restored_inactive_tabs_have_no_unavailable_dot_hydrate_activity_and_pending_and_reuse_project() {
-+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-+    listener.set_nonblocking(true).unwrap();
-+    let address = format!("http://{}/", listener.local_addr().unwrap());
-+
-+    let create_counts: Arc<Mutex<HashMap<String, usize>>> = Arc::new(Mutex::new(HashMap::new()));
-+    let released: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
-+    let stop = Arc::new(AtomicBool::new(false));
-+
-+    let creates_srv = create_counts.clone();
-+    let released_srv = released.clone();
-+    let stop_srv = stop.clone();
-+
-+    let server = std::thread::spawn(move || {
-+        let mut next_id = 0usize;
-+        while !stop_srv.load(Ordering::Relaxed) {
-+            let Ok((mut socket, _)) = listener.accept() else {
-+                std::thread::sleep(Duration::from_millis(2));
-+                continue;
-+            };
-+            socket.set_nonblocking(false).unwrap();
-+            socket
-+                .set_read_timeout(Some(Duration::from_secs(2)))
-+                .unwrap();
-+            let mut raw = Vec::new();
-+            let mut byte = [0u8; 1];
-+            let mut ok = true;
-+            while !raw.ends_with(b"\r\n\r\n") {
-+                if raw.len() > 16384 || socket.read_exact(&mut byte).is_err() {
-+                    ok = false;
-+                    break;
-+                }
-+                raw.push(byte[0]);
-+            }
-+            if !ok {
-+                continue;
-+            }
-+            let header = String::from_utf8_lossy(&raw).to_string();
-+            let line = header.lines().next().unwrap_or("").to_string();
-+            let content_length = header
-+                .lines()
-+                .find_map(|l| {
-+                    l.split_once(':')
-+                        .filter(|(k, _)| k.eq_ignore_ascii_case("content-length"))
-+                        .and_then(|(_, v)| v.trim().parse::<usize>().ok())
-+                })
-+                .unwrap_or(0);
-+            let mut body_bytes = vec![0u8; content_length];
-+            if content_length > 0 && socket.read_exact(&mut body_bytes).is_err() {
-+                continue;
-+            }
-+            let mut parts = line.split_whitespace();
-+            let method = parts.next().unwrap_or("");
-+            let path = parts.next().unwrap_or("");
-+
-+            if method == "GET" && path.starts_with("/api/events") {
-+                let stop_sse = stop_srv.clone();
-+                std::thread::spawn(move || {
-+                    let _ = socket.write_all(
-+                        b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\n\r\n: ok\n\n",
-+                    );
-+                    let _ = socket.flush();
-+                    while !stop_sse.load(Ordering::Relaxed) {
-+                        std::thread::sleep(Duration::from_millis(20));
-+                    }
-+                });
-+                continue;
-+            }
-+
-+            let (status, resp_body) = if method == "POST" && path == "/api/workspaces" {
-+                let input: serde_json::Value = serde_json::from_slice(&body_bytes).unwrap();
-+                let folder = input["path"].as_str().unwrap().to_owned();
-+                *creates_srv
-+                    .lock()
-+                    .unwrap()
-+                    .entry(folder.clone())
-+                    .or_insert(0) += 1;
-+                let ws_id = match folder.as_str() {
-+                    "/proj-a" => "ws-a".to_owned(),
-+                    "/proj-b" => "ws-b".to_owned(),
-+                    "/proj-c" => "ws-c".to_owned(),
-+                    _ => {
-+                        next_id += 1;
-+                        format!("ws-extra-{
+ test('createAttestedFetch serves concurrent POST while an SSE stream stays open and closes immediately',{timeout:15000},async t=>{
+   let ownerChecks=0,peerChecks=0,markSseClosed
+   const sseClosedOnServer=new Promise(resolve=>{markSseClosed=resolve})
+@@ -486,6 +505,8 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
+   await mkdir(path.join(neighbor,'workspace'),{recursive:true})
+   const dummyScript=path.join(tmpRoot,'dummy-server.mjs')
+   await writeFile(dummyScript,'console.log("READY"); setInterval(() => {}, 1000)\n')
++  // Node's entry operand occupies the workspace slot in these synthetic process rows.
++  await writeFile(path.join(profile,'projects'),'console.log("READY"); setInterval(() => {}, 1000)\n')
+   const httpModUrl=new URL('../../../scripts/native-fixture-http.mjs',import.meta.url).href
+   const launcherScript=path.join(tmpRoot,'private-launcher.mjs')
+   const spoofLauncherScript=path.join(tmpRoot,'other-launcher.mjs')
+@@ -506,8 +527,8 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
+   const launcherBody=`
+     import {spawn} from 'node:child_process'
+     const [mode, dummyScript, runnerScript, profile, neighbor, allowedLauncher] = process.argv.slice(2)
+-    const spawnDummy = args => new Promise((resolve, reject) => {
+-      const child = spawn(process.execPath, [dummyScript, ...args], {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true})
++    const spawnDummy = (args, entry = dummyScript) => new Promise((resolve, reject) => {
++      const child = spawn(process.execPath, [entry, ...args], {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true})
+       child.once('error', reject)
+       child.stdout.once('data', () => resolve(child))
+     })
+@@ -535,10 +556,17 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
+         const badDupConfig = await spawnDummy(['--config', profile + '/config.yaml', '--config', neighbor + '/config.yaml', '--workspace-root', profile + '/workspace'])
+         const badNeighbor = await spawnDummy(['--config', neighbor + '/config.yaml', '--workspace-root', neighbor + '/workspace'])
+         const badUnrelated = await spawnDummy(['--note', profile])
+-        children.push(badDupConfig, badNeighbor, badUnrelated)
++        const positional = [profile + '/identity.json', '0', profile + '/disabled-opencode-cli.exe']
++        const legacyPositional = await spawnDummy(positional, profile + '/projects')
++        const rootedPositional = await spawnDummy([...positional, profile], profile + '/projects')
++        const wrongRoot = await spawnDummy([...positional, neighbor], profile + '/projects')
++        children.push(badDupConfig, badNeighbor, badUnrelated, legacyPositional, rootedPositional, wrongRoot)
+         const base = {launcherPid: process.pid, profile, root: process.cwd(), allowedLaunchers: [allowedLauncher], allowedServerExecutables: [process.execPath]}
+         const res = await runProbes({
+           good: {...base, targetPid: good.pid},
++          legacyPositional: {...base, targetPid: legacyPositional.pid},
++          rootedPositional: {...base, targetPid: rootedPositional.pid},
++          wrongRoot: {...base, targetPid: wrongRoot.pid},
+           badDupConfig: {...base, targetPid: badDupConfig.pid},
+           badNeighbor: {...base, targetPid: badNeighbor.pid},
+           badUnrelated: {...base, target
+```
+
+**File**: `packages/rune-app/fixtures/interactive-live.mjs` (modified, +2/-2)
+```diff
+@@ -5,7 +5,7 @@ import {createHash,randomUUID} from 'node:crypto'
+ import {setTimeout as delay} from 'node:timers/promises'
+ import path from 'node:path'
+ import {args,requirePrivateCli,withNative} from './live-access.mjs'
+-import {launchFixture,rustOrigin} from './fixture-host.mjs'
++import {launchFixture,launchRustFixture,rustOrigin} from './fixture-host.mjs'
+ import {createAttestedFetch,createAttestedRelay,RELAY_PLACEHOLDER_PASSWORD} from '../../../scripts/native-fixture-http.mjs'
+ import {prepareRealHistory} from './real-history-prepare.mjs'
+ import {seedRealHistory} from './real-history-seed.mjs'
+@@ -27,7 +27,7 @@ const verified=(await native.read(`/api/session/${fork.id}`)).data;assert.deepEq
+ const copied=await native.read(`/api/session/${fork.id}/message?limit=200`);assert.equal(copied.data.length,200);assert(copied.cursor?.next)
+ const rustPassword=randomUUID()
+ const env={...native.runtimeEnv,CNRS_FIXTURE_URL:native.relay,CNRS_FIXTURE_PASSWORD:native.relayPassword,CNRS_SERVER_PASSWORD:rustPassword,CNRS_FIXTURE_STDIN_STOP:'1'}
+-const server=launchFixture(serverBinary,[directory,path.join(profile,'backend.json'),'0','existing-opencode'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
++const server=launchRustFixture(serverBinary,[directory,path.join(profile,'backend.json'),'0','existing-opencode'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
+ native.allowRelayClient(server.pid(),server.closed)
+ let child,observer,stream,watchTask,guardTask,rustFetch,rustRelay,stopped=false,newID,guardError=null
+ const guarded=new Set([source.id,fork.id])
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1987** (2026-12-06): fix(rune): restore inactive tabs in background and hydrate pending prompts (@pascalandr)
-- **PR #1985** (2026-12-06): chore(rune): sync NeuralNomadsAI/rune fork to upstream dev 35a841b12 (@pascalandr)
-- **PR #1984** (2026-12-06): test(rune): draw the launcher's SideCar row before clicking it (@pascalandr)
-- **PR #1981** (2026-12-06): feat(extensions): panel scripts carry their own OpenCode agents and skills (@pascalandr)
-- **PR #1980** (2026-12-05): test(server-rs): skip CARGO_TARGET_TMPDIR inside Git checkouts in serve tests (@pascalandr)
-- **PR #1979** (2026-12-05): chore(rune): sync NeuralNomadsAI/rune fork to upstream dev 79efb8e86 (@pascalandr)
+- **PR #2064** (2026-12-08): fix(rune): run page operations on hidden session previews (@pascalandr)
+- **PR #2062** (2026-12-08): fix(server-rs): report only a refused code as an invalid pairing link (@pascalandr)
+- **PR #2061** (2026-12-07): fix(rune): build the browser hold loop without tokio::select! (@pascalandr)
+- **PR #2060** (2026-12-07): fix: await panel image Location readiness (@pascalandr)
+- **PR #2059** (2026-12-07): fix(browser): keep browser tools for conversations that are not on screen (@pascalandr)
+- **PR #2058** (2026-12-08): fix(memory): deliver context on the first child prompt (@pascalandr)
 
 ---
 
@@ -2573,76 +1873,57 @@ rune-style-policy, wasm32 check, and workspace clippy.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. extensions): an unreadable panel script no longer blocks the others
+## X. rune): build the browser hold loop without tokio::select!
 
 **RULE**:
-When implementing operations in `packages/server-rs/src/extensions/scripts.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/preview/native_browser_hold.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75a469cc`: extensions): an unreadable panel script no longer blocks the others. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de10f1ed`: rune): build the browser hold loop without tokio::select!. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/server-rs/src/extensions/scripts.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/preview/native_browser_hold.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The stored records as written, including those this version cannot run.
-fn stored(app: &App) -> Result<Vec<Value>, Failure> {
-    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
-        .map_err(|_| UNAVAILABLE)?;
-    match (data["version"].as_u64(), data["records"].as_array()) {
-        (Some(1), Some(records)) if records.len() <= 32 => Ok(records.clone()),
-        _ => Err(UNAVAILABLE),
-    }
-}
-
-/// A stored record this version runs. An older (Luau) or a newer package is not one: it stays
-/// hidden and kept, so that it never takes the other packages down with it.
-fn known(raw: &Value) -> Option<Record> {
-    let row: Record = serde_json::from_value(raw.clone()).ok()?;
-    let files = has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name));
-    (valid_manifest(&row.manifest) && digest(&row.digest) && files).then_some(row)
-    let rows: Vec<Record> = stored(app)?.iter().filter_map(known).collect();
-    let unique = rows.iter().all(|row| ids.insert(row.manifest.id.as_str()));
-    drop(ids);
-    if unique { Ok(rows) } else { Err(UNAVAILABLE) }
-}
-
-/// Writes `records` beside the stored ones this version c
+use std::future::Future;
+use std::task::Poll;
+        // Polled in this order (stop, status, timer); rune-app's tokio has no `macros` feature.
+        let mut stop = std::pin::pin!(stopped.recv());
+        let mut changed = std::pin::pin!(status.changed());
+        let mut sleep = std::pin::pin!(tokio::time::sleep_until(next));
+        let release = std::future::poll_fn(|cx| {
+            if stop.as_mut().poll(cx).is_ready() {
+                return Poll::Ready(true);
+            if let Poll::Ready(changed) = changed.as_mut().poll(cx) {
+                return Poll::Ready(changed.is_err());
+            sleep.as_mut().poll(cx).map(|()| false)
+        })
+        .await;
+        if release {
+            let _ = release_native_browser(backend, id).await;
+            return;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-static LEGACY_LUAU_MODULE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[a-z][a-z0-9_-]{0,39}\.luau$").unwrap());
-fn is_legacy_luau(files: &BTreeMap<String, String>) -> bool {
-    files.contains_key("init.luau") && files.keys().all(|name| LEGACY_LUAU_MODULE.is_match(name))
-    #[derive(Deserialize)]
-    #[serde(deny_unknown_fields)]
-    struct Store {
-        version: u8,
-        records: Vec<Record>,
-    }
-    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
-        .map_err(|_| UNAVAILABLE)?;
-    let parsed: Store = serde_json::from_value(data).map_err(|_| UNAVAILABLE)?;
-    let sound = parsed.version == 1
-        && parsed.records.len() <= 32
-        && parsed.records.iter().all(|row| {
-            let valid_files = (has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name)))
-                || is_legacy_luau(&row.files);
-            valid_manifest(&row.manifest) && digest(&row.digest) && valid_files && ids.insert(row.manifest.id.as_str())
-        });
-    if sound {
-        Ok(parsed.records.into_iter().filter(|row| !is_legacy_luau(&row.files)).collect())
-    } else {
-        Err(UNAVAILABLE)
-    let val
+        tokio::select! {
+            biased;
+            _ = stopped.recv() => {
+                let _ = release_native_browser(backend, id).await;
+                return;
+            changed = status.changed() => {
+                if changed.is_err() {
+                    let _ = release_native_browser(backend, id).await;
+                    return;
+                }
+            _ = tokio::time::sleep_until(next) => {}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75a469cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de10f1ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-V3X7",
-    "timestamp": "2026-12-05T17:58:50.779Z",
-    "repository": "kube-rs/kube",
-    "learningId": "learn-github-kube-rs-kube",
-    "contentHash": "3c7b0112e00d10c95d365af695526c9dfb817f33cc7b9be708f5f34819e093ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-815W",
-    "timestamp": "2026-12-05T18:08:53.732Z",
-    "repository": "black-forest-labs/FLUX.1-schnell",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
-    "contentHash": "176ff7bf5941571afa589667d9c3cdc31fd0874ca91145d84106d127533c9090",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-88SD",
-    "timestamp": "2026-12-05T18:09:03.613Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "1ded986b0287a8ecd21166d6ab6e2c3e064e24044da5c9a0273a483564618f0b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-LODU",
     "timestamp": "2026-12-05T18:19:30.354Z",
     "repository": "MiniMaxAI/MiniMax-H3",
@@ -7490,6 +7445,51 @@
     "repository": "beclab/Olares",
     "learningId": "learn-github-beclab-olares",
     "contentHash": "055375365fcac7e2547da5b67de6bb597af0fd0961e64bcd6b3aaabc9c9ea650",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-K3BY",
+    "timestamp": "2026-12-08T02:45:29.950Z",
+    "repository": "Comfy-Org/MOSS-Image",
+    "learningId": "learn-huggingface-comfy-org-moss-image",
+    "contentHash": "89d88e1c4ffe91bd5958d759c052fefdb949284e3575859613d6cfd6f1fab589",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-K546",
+    "timestamp": "2026-12-08T02:45:32.262Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "90be7a75d4f54702e012c38fc46faa1b0b8ad1c056621431758d564d9023aacb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-KEE4",
+    "timestamp": "2026-12-08T02:45:44.284Z",
+    "repository": "StarTrail-org/LEANN",
+    "learningId": "learn-github-startrail-org-leann",
+    "contentHash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

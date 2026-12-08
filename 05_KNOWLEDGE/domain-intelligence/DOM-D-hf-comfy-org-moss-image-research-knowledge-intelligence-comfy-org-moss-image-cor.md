@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Comfy-Org/MOSS-Image",
   "source_version": "hf-comfy-org-moss-image",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T15:35:50.989Z",
+  "timestamp": "2026-12-08T02:45:30.350Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-comfy-org-moss-image",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image) (Revision: `hf-comfy-o`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T15:35:50.989Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T02:45:30.350Z`  
 > **Learning ID**: `learn-huggingface-comfy-org-moss-image`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:35:49.810Z  
+> **Harvest Timestamp**: 2026-12-08T02:45:28.836Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4701122 downloads | 718 likes
+- **Stars / Engagement**: 4699636 downloads | 744 likes
 
 ---
 

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T02:33:36.302Z",
+  "updated_at": "2026-12-08T02:45:49.435Z",
   "stats": {
-    "total_discovered": 15630,
-    "approved_pending_harvest": 14863,
+    "total_discovered": 15632,
+    "approved_pending_harvest": 14864,
     "harvested_count": 0,
-    "rejected_count": 767,
+    "rejected_count": 768,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14857,
+      "COMMUNITY_AND_EXPERT": 14859,
       "OFFICIAL_DOCUMENTATION": 439,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -338521,6 +338521,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
         "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-F805A05EF586": {
+      "id": "SRC-F805A05EF586",
+      "url": "https://github.com/NeuralNomadsAI/CodeNomad/actions/runs/47915572636/job/146972273188",
+      "title": "https://github.com/NeuralNomadsAI/CodeNomad/actions/runs/47915572636/job/146972273188",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:45:49.131Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-7CEA87CB98A7": {
+      "id": "SRC-7CEA87CB98A7",
+      "url": "http://127.0.0.1:${fake.address(",
+      "title": "http://127.0.0.1:${fake.address(",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T02:45:49.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
       }
     }
   }

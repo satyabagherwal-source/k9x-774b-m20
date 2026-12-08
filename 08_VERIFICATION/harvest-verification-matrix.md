@@ -17009,3 +17009,6 @@
 | `CYCLE-20261208-4E37` | `2026-12-08T02:33:17.395Z` | `autogluon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md` | Yes (`2f0060ab...`) |
 | `CYCLE-20261208-4GEY` | `2026-12-08T02:33:20.410Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`3d541ff5...`) |
 | `CYCLE-20261208-4NG9` | `2026-12-08T02:33:29.529Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12867` | Yes (`05537536...`) |
+| `CYCLE-20261208-K3BY` | `2026-12-08T02:45:29.950Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`89d88e1c...`) |
+| `CYCLE-20261208-K546` | `2026-12-08T02:45:32.262Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12868` | Yes (`90be7a75...`) |
+| `CYCLE-20261208-KEE4` | `2026-12-08T02:45:44.284Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12869` | Yes (`22659da4...`) |

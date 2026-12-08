@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `74823cd7`  
+> **Source Version**: `fd4265c6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T20:13:12.768Z  
+> **Timestamp**: 2026-12-08T02:45:42.398Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:13:12.762Z  
+> **Harvest Timestamp**: 2026-12-08T02:45:42.390Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13855 stars
+- **Stars / Engagement**: 13856 stars
 
 ---
 
@@ -1668,7 +1668,7 @@ def get_model_token_limit(
         # Try LM Studio SDK discovery
         if "1234" in base_url or "lmstudio" in base_url.lower() or "lm.studio" in base_url.lower():
             # Convert HTTP to WebSocket URL
-            ws_url = base_url.replace("https://", "wss://").replace("http://", "ws://")
+            ws_url = base_url.rstrip("/").replace("https://", "wss://").replace("http://", "ws://")
             # Remove /v1 suffix if present
             if ws_url.endswith("/v1"):
                 ws_url = ws_url[:-3]
@@ -1738,7 +1738,12 @@ def truncate_to_token_limit(texts: list[str], token_limit: int) -> list[str]:
     max_original_length = 0
 
     for i, text in enumerate(texts):
-        tokens = enc.encode(text)
+        # Encode literal special-token spellings (e.g. "<|endoftext|>") as
+        # ordinary text: tiktoken defaults to disallowed_special="all", which
+        # raises ValueError on such spellings and would abort the whole
+        # embedding batch. The chunking side already passes
+        # disallowed_special=() (see chunking_utils.py).
+        tokens = enc.encode(text, disallowed_special=())
         original_length = len(tokens)
 
         if original_length <= token_limit:
@@ -1818,8 +1823,12 @@ def _query_ollama_context_limit(model_name: str, base_url: str) -> Optional[int]
     try:
         import requests
 
+        ollama_base = base_url.rstrip("/")
+        if ollama_base.endswith("/v1"):
+            ollama_base = ollama_base[:-3]
+
         response = requests.post(
-            f"{base_url}/api/show",
+            f"{ollama_base}/api/show",
             json={"name": model_name},
             timeout=5,
         )
@@ -1843,19 +1852,7 @@ def _query_lmstudio_context_limit(model_name: str, base_url: str) -> Optional[in
 
     Args:
         model_name: Name of the LM Studio model
-        base_url: Base URL of the LM Studio server (WebSocket format, e.g., "ws://localhost:1234")
-
-    Returns:
-        Context limit in tokens if found, None otherwise
-    """
-    # Inline JavaScript using @lmstudio/sdk
-    # Note: Load model temporarily for metadata, then unload to respect JIT auto-evict
-    js_code = f"""
-    const {{ LMStudioClient }} = require('@lmstudio/sdk');
-    (async () => {{
-        try {{
-            const client = new LMStudioClient({{ baseUrl: '{base_url}' }});
-            const model = await client.embedding.load('{model_name
+        base_url: Base URL of the LM Studio server (WebSo
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_server_endpoint.py`
@@ -2230,307 +2227,364 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5446182d` (2026-12-03)
-**Commit Message**: build: resolve docs/CHANGELOG.md with git's union merge driver (#504)
+### Incident Patch 1: `3a0a1c06` (2026-12-07)
+**Commit Message**: fix(chat): let HFChat load outside the main thread (#490)
 
-CLAUDE.md asks every contributor to append an entry to
-docs/CHANGELOG.md, and the file is append-only, so any two concurrent
-pull requests collide at the bottom of it even when their code does not
-overlap. Merging a batch makes that quadratic: each merge re-conflicts
-every pull request still open.
+signal.signal() raises ValueError in any other thread, so HFChat could
+not be constructed from a worker thread. Install the SIGALRM load
+timeout only in the main thread.
 
-That is not hypothetical. Merging eight pull requests broke the four
-still in the queue (#487, #491, #495, #498) with docs/CHANGELOG.md as
-the only conflicting file in all four; their authors each resolved it,
-and merging #487 immediately re-broke the remaining three the same way.
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-`union` is a built-in git merge driver that keeps the lines from both
-sides rather than writing conflict markers, which is the right
-resolution for an append-only log. Verified against the three pull
-requests this had just blocked, with the file as the only variable:
-
-  without .gitattributes:  #498 CONFLICT  #491 CONFLICT  #495 CONFLICT
-  with .gitattributes:     #498 clean     #491 clean     #495 clean
-
-Scope: this is verified for git merges, which is where contributors
-resolve. Whether GitHub's own merge-button machinery honours the
-attr
-
-**File**: `.gitattributes` (added, +10/-0)
+**File**: `packages/leann-core/src/leann/chat.py` (modified, +10/-5)
 ```diff
-@@ -0,0 +1,10 @@
-+# docs/CHANGELOG.md is append-only: every pull request adds its entry at the
-+# bottom, so any two concurrent pull requests collide there even when their
-+# code does not overlap. Merging a batch makes this quadratic -- each merge
-+# re-conflicts every pull request still open.
-+#
-+# `union` is a built-in git merge driver that keeps the lines from both sides
-+# instead of writing conflict markers, which is the correct resolution for an
-+# append-only log. Ordering within the merged region follows the two sides, so
-+# check the result when entry order matters.
-+docs/CHANGELOG.md merge=union
+@@ -630,13 +630,17 @@ def __init__(
+         # Load tokenizer and model with timeout protection
+         try:
+             import signal
++            import threading
+ 
+             def timeout_handler(signum, frame):
+                 raise TimeoutError("Model download/loading timed out")
+ 
+-            # Set timeout for model loading (60 seconds)
+-            old_handler = signal.signal(signal.SIGALRM, timeout_handler)
+-            signal.alarm(60)
++            # Set timeout for model loading (60 seconds). Signal handlers can only
++            # be installed from the main thread, so other threads load without it.
++            use_alarm = threading.current_thread() is threading.main_thread()
++            if use_alarm:
++                old_handler = signal.signal(signal.SIGALRM, timeout_handler)
++                signal.alarm(60)
+ 
+             try:
+                 logger.info(f"Loading tokenizer for {model_name}...")
+@@ -663,8 +667,9 @@ def timeout_handler(signum, frame):
+                 )
+                 logger.info(f"Successfully loaded {model_name}")
+             finally:
+-                signal.alarm(0)  # Cancel the alarm
+-                signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
++                if use_alarm:
++                    signal.alarm(0)  # Cancel the alarm
++                    signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
+ 
+         except TimeoutError:
+             logger.error(f"Model loading timed out for {model_name}")
 ```
 
----
-
-### Incident Patch 2: `e5aa98cc` (2026-12-03)
-**Commit Message**: fix(search): apply metadata filters during grep search (#506)
-
-search(use_grep=True) returned before metadata_filters were applied, so a passage that failed the filter could still occupy top_k.
-
-**File**: `docs/grep_search.md` (modified, +2/-1)
+**File**: `tests/test_hf_chat_threading.py` (added, +43/-0)
 ```diff
-@@ -65,7 +65,8 @@ configs = searcher.search("server_port=", use_grep=True)
- 
- 1. Read each passage JSONL shard declared by the index.
- 2. Decode each JSON line and look for the query as a case-insensitive literal in the passage text.
--3. Rank matching passages by occurrence count and return up to `top_k` results.
-+3. If `metadata_filters` is set, keep only passages that pass those filters. The operators are the same as for semantic search.
-+4. Rank the remaining passages by occurrence count and return up to `top_k`.
- 
- ### Scoring Algorithm
- 
-```
-
-**File**: `packages/leann-core/src/leann/api.py` (modified, +12/-3)
-```diff
-@@ -1468,9 +1468,10 @@ def search(
-             )
-             vector_weight = kwargs.pop("gemma")
- 
--        # Handle grep search
-+        # Handle grep search. Grep scans every passage, so metadata filters
-+        # run before top_k instead of on a pre-truncated candidate list.
-         if use_grep:
--            return self._grep_search(query, top_k)
-+            return self._grep_search(query, top_k, metadata_filters)
- 
-         logger.info("🔍 LeannSearcher.search() called:")
-         logger.info(f"  Query: '{query}'")
-@@ -1791,7 +1792,12 @@ def _passage_jsonl_files(self) -> list[str]:
-                 logger.warning(f"Passage file missing: {passage_file}")
-         return shards
- 
--    def _grep_search(self, query: str, top_k: int = 5) -> list[SearchResult]:
-+    def _grep_search(
-+        self,
-+        query: str,
-+        top_k: int = 5,
-+        metadata_filters: Optional[dict[str, dict[str, Union[str, int, float, bool, list]]]] = None,
-+    ) -> list[SearchResult]:
-         """Search the decoded passage text for a case-insensitive literal query."""
-         jsonl_files = self._passage_jsonl_files()
-         if not jsonl_files:
-@@ -1819,6 +1825,9 @@ def _grep_search(self, query: str, top_k: int = 5) -> list[SearchResult]:
-                             )
-                         )
- 
-+        if metadata_filters:
-+            matches = self.passage_manager.filter_search_results(matches, metadata_filters)
+@@ -0,0 +1,43 @@
++"""HFChat must be constructible outside the main thread."""
 +
-         matches.sort(key=lambda x: x.score, reverse=True)
-         return matches[:top_k]
- 
-```
-
-**File**: `tests/test_grep_search_exact.py` (modified, +32/-1)
-```diff
-@@ -2,7 +2,8 @@
- from types import SimpleNamespace
- 
- import pytest
--from leann.api import LeannSearcher
-+from leann.api import LeannSearcher, PassageManager
-+from leann.metadata_filter import MetadataFilterEngine
- 
- 
- @pytest.fixture
-@@ -31,3 +32,33 @@ def test_grep_search_matches_decoded_json_text(searcher):
-     results = searcher.search('"--café"', use_grep=True)
- 
-     assert [(result.id, result.score) for result in results] == [("escaped", 1.0)]
++import signal
++import sys
++from concurrent.futures import ThreadPoolExecutor
++from unittest.mock import MagicMock
++
++import pytest
++from leann import chat
 +
 +
 +@pytest.fixture
-+def filtered_searcher(tmp_path):
-+    shard = tmp_path / "passages.jsonl"
-+    passages = [
-+        {"id": "drop-high", "text": "harbor harbor harbor", "metadata": {"lane": "drop"}},
-+        {"id": "keep-low", "text": "harbor", "metadata": {"lane": "keep"}},
-+        {"id": "keep-miss", "text": "unrelated", "metadata": {"lane": "keep"}},
-+    ]
-+    shard.write_text("".join(json.dumps(passage) + "\n" for passage in passages), encoding="utf-8")
-+    searcher = LeannSearcher.__new__(LeannSearcher)
-+    manager = SimpleNamespace(
-+        passage_files={"test": str(shard)},
-+        filter_engine=MetadataFilterEngine(),
-+    )
-+    manager.filter_search_results = PassageManager.filter_search_results.__get__(manager)
-+    searcher.passage_manager = manager
-+    return searcher
++def fake_hf(monkeypatch):
++    """Stub torch and transformers so no model is downloaded."""
++    torch = MagicMock()
++    torch.cuda.is_available.return_value = False
++    torch.backends.mps.is_available.return_value = False
++    transformers = MagicMock()
++    monkeypatch.setitem(sys.modules, "torch", torch)
++    monkeypatch.setitem(sys.modules, "transformers", transformers)
++    monkeypatch.delenv("LEANN_LLM_DEVICE", raising=False)
++    monkeypatch.setattr(chat, "validate_model_and_suggest", lambda *args: None)
++    return transformers
 +
 +
-+def test_grep_search_applies_metadata_filters_before_top_k(filtered_searcher):
-+    results = filtered_searcher.search(
-+        "harbor",
-+        use_grep=True,
-+        top_k=1,
-+        metadata_filters={"lane": {"==": "keep"}},
-+    )
++def test_hf_chat_loads_in_worker_thread(fake_hf):
++    with ThreadPoolExecutor(max_workers=1) as pool:
++        llm = pool.submit(chat.HFChat, "some/model").result()
 +
-+    assert [(result.id, result.score) for result in results] == [("keep-low", 1.0)]
++    assert llm.model is fake_hf.AutoModelForCausalLM.from_pretrained.return_value
++    assert llm.tokenizer is fake_hf.AutoTokenizer.from_pretrained.return_value
++
++
++@pytest.mark.skipif(not hasattr(signal, "SIGALRM"), reason="SIGALRM is not available")
++def test_hf_chat_keeps_load_timeout_in_main_thread(fake_hf, monkeypatch):
++    alarms = []
++    monkeypatch.setattr(signal, "alarm", alarms.append)
++    previous = signal.getsignal(signal.SIGALRM)
++
++    chat.HFChat("some/model")
++
++    assert alarms == [60, 0]
++    assert signal.getsignal(signal.SIGALRM) == previous
 ```
 
 ---
 
-### Incident Patch 3: `a3c84ec0` (2026-12-03)
-**Commit Message**: fix(mcp): update an existing index with the backend it was built with (#501)
+### Incident Patch 2: `48a05ce4` (2026-12-07)
+**Commit Message**: fix(cli): apply .gitignore files in subdirectories (#517)
 
-leann_build passed --backend-name=ivf whenever the caller named no
-backend, while `leann build` defaults to HNSW. The tool already copies
-the embedding model and mode from an existing index so that incremental
-updates match it, but not the backend. On an index made by
-`leann build my-project --docs ...`, as the MCP README's quick start
-does, adding a file failed with "Index was built with backend 'hnsw',
-cannot update with 'ivf'", and editing a file started a full rebuild
-with the IVF backend, which fails for fewer than 100 chunks and
-otherwise replaces the index with an IVF one.
+The directory scan and change detection read only the .gitignore at
+the root of --docs: parse_gitignore() parses the one file it is given,
+although the build prints "includes all subdirectories" and #28 meant
+nested files to apply. A file that sub/.gitignore excludes was
+indexed, and with no root .gitignore every nested one was skipped, as
+when --docs names a folder of several repositories.
 
-Take the backend from the existing index unless the caller names one,
-and keep ivf as the default for a new index. The tool schema no longer
-lists ivf as a fixed default.
+Collect the rules of every .gitignore under the docs directory with
+its directory as base and match them the way git does: rules apply
+below their own directory, a deeper file's rules take precedence, and
+nothing inside an ignored directory is re-included (so a .gitignore in
+an ignored directory is not read). The scan and change detection share
+this matcher, as before. Without a root .gitignore the fallback for
+node_modules, venv and the like still applies.
 
 Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
 
-**File**: `packages/leann-core/src/leann/mcp.py` (modified, +8/-7)
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +47/-23)
 ```diff
-@@ -125,8 +125,7 @@ def _make_error(request_id, message):
-                 "backend_name": {
-                     "type": "string",
-                     "enum": ["hnsw", "ivf"],
--                    "default": "ivf",
--                    "description": "Index backend. 'ivf' supports incremental updates (recommended). 'hnsw' is faster for search but limited incremental support.",
-+                    "description": "Index backend. 'ivf' supports incremental updates (recommended). 'hnsw' is faster for search but limited incremental support. Defaults to the backend of the existing index, and to 'ivf' for a new one.",
-                 },
-                 "force": {
-                     "type": "boolean",
-@@ -226,14 +225,13 @@ def handle_build(request_id, args):
+@@ -1019,32 +1019,56 @@ def register_project_dir(self):
+         register_project_directory()
  
-     cmd.extend(["--docs", *docs])
+     def _build_gitignore_parser(self, docs_dir: str, announce: bool = True):
+-        """Build gitignore parser using gitignore-parser library."""
+-        from gitignore_parser import parse_gitignore
++        """Build a matcher that applies every .gitignore under docs_dir the way git does."""
++        from gitignore_parser import handle_negation, rule_from_pattern
  
--    backend = args.get("backend_name", "ivf")
--    cmd.extend([f"--backend-name={backend}"])
+-        # Try to parse the root .gitignore
+-        gitignore_path = Path(docs_dir) / ".gitignore"
 -
-     if args.get("force", False):
-         cmd.append("--force")
+-        if gitignore_path.exists():
+-            try:
+-                # gitignore-parser automatically handles all subdirectory .gitignore files!
+-                matches = parse_gitignore(str(gitignore_path))
+-                if announce:
+-                    print(f"📋 Loaded .gitignore from {docs_dir} (includes all subdirectories)")
+-                return matches
+-            except Exception as e:
+-                print(f"Warning: Could not parse .gitignore: {e}")
+-        elif announce:
+-            print("📋 No .gitignore found")
+-
+-        # Fallback: basic pattern matching for essential files
++        root = Path(docs_dir).resolve()
++        # Fallback when the root has no .gitignore: basic pattern matching for essential files
+         essential_patterns = {".git", ".DS_Store", "__pycache__", "node_modules", ".venv", "venv"}
++        use_essential_patterns = not (root / ".gitignore").exists()
++        # parse_gitignore() reads one file, so collect the rules of each .gitignore with its
++        # directory as base: they apply only below it, and a deeper file's rules win.
++        rules_by_dir: dict[Path, list] = {}
++        scopes: dict[Path, tuple[bool, list]] = {}
++
++        def scope(directory: Path) -> tuple[bool, list]:
++            """Whether a directory is ignored, and the rules for the paths directly in it."""
++            if directory not in scopes:
++                ignored, rules = False, []
++                if root in directory.parents:
++                    ignored, rules = scope(directory.parent)
++                    # As in git, nothing can re-include a path inside an ignored directory.
++                    ignored = ignored or handle_negation(directory.as_posix(), rules)
++                scopes[directory] = (ignored, rules + rules_by_dir.get(directory, []))
++            return scopes[directory]
++
++        def matches(file_path) -> bool:
++            path = Path(file_path)
++            if use_essential_patterns and any(part in essential_patterns for part in path.parts):
++                return True
++            ignored, rules = scope(path.parent)
++            return ignored or handle_negation(path.as_posix(), rules)
  
--    # Auto-detect embedding model from existing index to ensure incremental
--    # updates use the same model (avoids mismatch with CLI default).
-+    # Auto-detect backend and embedding model from existing index to ensure incremental
-+    # updates use the same ones (avoids mismatch with the defaults: the CLI cannot add to
-+    # an index built with another backend).
-+    backend = args.get("backend_name")
-     if index_name:
-         import json as _json
+-        def basic_matches(file_path):
+-            path_parts = Path(file_path).parts
+-            return any(part in essential_patterns for part in path_parts)
+-
+-        return basic_matches
++        for dirpath, dirnames, filenames in os.walk(root):
++            current = Path(dirpath)
++            if ".gitignore" in filenames:
++                gitignore_path = current / ".gitignore"
++                try:
++                    lines = gitignore_path.read_text(encoding="utf-8").splitlines()
++                except (OSError, UnicodeDecodeError) as e:
++                    print(f"Warning: Could not parse {gitignore_path}: {e}")
++                else:
++                    rules = [rule_from_pattern(line, base_path=current) for line in lines]
++                    rules_by_dir[current] = [rule for rule in rules if rule]
++            # Like git, read no .gitignore inside a directory that is itself ignored.
++            dirnames[:] = [d for d in dirnames if d != ".git" and not matches(current / d)]
++
++        if announce:
++            if rules_by_dir:
++                print(f"📋 Loaded {len(rules_by_dir)} .gitignore file(s) from {docs_dir}")
++            else:
++                print("📋 No .gitignore found")
++        return matches
  
-@@ -242,6 +240,8 @@ def handle_build(request_id, args):
-             try:
-                 with open(meta_path, encoding="utf-8") as f:
-                     meta = _json.load(f)
-+                if backend is None:
-+                    backend = meta.get("backend_name")
-                 existing_model = meta.get("embedding_model")
-                 existing_mode = meta.get("embedding_mode")
-                 if existing_model:
-@@ -250,6 +250,7 @@ def handle_build(request_id, args):
-                     cmd.extend([f"--embedding-mode={existing_mode}"])
-             except (OSError, ValueError):
-                 pass
-+    cmd.extend([f"--backend-name={backend or 'ivf'}"])
- 
-     rc, stdout, stderr = _run_leann(*cmd, timeout=600)
- 
+     def _should_exclude_file(self, file_path: Path, gitignore_matches) -> bool:
+         """Check if a file should be excluded using gitignore parser.
 ```
 
-**File**: `tests/test_mcp_build_backend.py` (added, +67/-0)
+**File**: `tests/test_watch_sync_scope.py` (modified, +38/-0)
 ```diff
-@@ -0,0 +1,67 @@
-+"""leann_build must update an existing index with the backend it was built with.
-+
-+`leann build` defaults to HNSW and the MCP tool used to pass `--backend-name=ivf` whenever the
-+caller named no backend. On an index made by `leann build my-project --docs ...` (the MCP
-+README's quick start), adding a file then failed with "Index was built with backend 'hnsw',
-+cannot update with 'ivf'", and editing one started a full rebuild with the IVF backend.
-+"""
-+
-+import json
-+from importlib.machinery import SourceFileLoader
-+from pathlib import Path
-+from types import ModuleType, SimpleNamespace
-+
-+import pytest
-+
-+module_path = Path(__file__).resolve().parents[1] / "packages/leann-core/src/leann/mcp.py"
-+mcp = ModuleType("leann_mcp_build_backend_test")
-+SourceFileLoader(mcp.__name__, str(module_path)).exec_module(mcp)
+@@ -125,3 +125,41 @@ def test_gitignore_edits_show_up_as_added_and_removed_files(tmp_path):
+     assert added == [str((docs / "secret.txt").resolve())]
+     assert removed == [str((docs / "notes.md").resolve())]
+     assert modified == []
 +
 +
-+def _backend_passed_to_cli(tmp_path, monkeypatch, arguments, existing_backend=None):
-+    if existing_backend is not None:
-+        index_dir = tmp_path / ".leann" / "indexes" / "my-project"
-+        index_dir.mkdir(parents=True)
-+        (index_dir / "documents.leann.meta.json").write_text(
-+            json.dumps(
-+                {
-+                    "backend_name": existing_backend,
-+                    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
-+                    "embedding_mode": "sentence-transformers",
-+                }
-+            ),
-+            encoding="utf-8",
++def test_gitignore_in_a_subdirectory_excludes_files_below_it(tmp_path):
++    docs = tmp_path / "docs"
++    (docs / "sub").mkdir(parents=True)
++    (docs / ".gitignore").write_text("build/\n", encoding="utf-8")
++    (docs / "notes.md").write_text("Project notes about glaciers.", encoding="utf-8")
++    (docs / "sub" / ".gitignore").write_text("private.md\n", encoding="utf-8")
++    (docs / "sub" / "private.md").write_text("Private draft, do not index.", encoding="utf-8")
++    (docs / "sub" / "public.md").write_text("Public summary of the draft.", encoding="utf-8")
++    cli = LeannCLI()
++
++    scanned = {chunk["metadata"]["file_path"] for chunk in cli.load_documents([str(docs)])}
++    [fs] = cli._build_synchronizers([str(docs)], tmp_path / "index")
++
++    expected = {str((docs / name).resolve()) for name in ("notes.md", "sub/public.md")}
++    assert {str(Path(p).resolve()) for p in scanned} == expected
++    assert set(fs.generate_file_hashes()) == expected
++
++
++def test_nested_gitignore_rules_take_precedence_as_in_git(tmp_path):
++    """A deeper .gitignore can re-include a file, but not one inside an ignored directory."""
++    docs = tmp_path / "docs"
++    for name in ("notes.txt", "keep/readme.txt", "keep/draft.txt", "build/out.md"):
++        (docs / name).parent.mkdir(parents=True, exist_ok=True)
++        (docs / name).write_text("text", encoding="utf-8")
++    (docs / ".gitignore").write_text("*.txt\nbuild/\n", encoding="utf-8")
++    (docs / "keep" / ".gitignore").write_text("!readme.txt\n", encoding="utf-8")
++    (docs / "build" / ".gitignore").write_text("!out.md\n", encoding="utf-8")
++
++    matches = LeannCLI()._build_gitignore_parser(str(docs), announce=False)
++    ignored = {
++        name
++        for name in ("notes.txt", "keep/readme.txt", "keep/draft.txt", "build/out.md")
++        if matches((docs / name).resolve().as_posix())
++    }
++
++    assert ignored == {"notes.txt", "keep/draft.txt", "build/out.md"}
+```
+
+---
+
+### Incident Patch 3: `28ca5b5a` (2026-12-07)
+**Commit Message**: fix(embedding): encode literal special-token spellings as ordinary text in truncate_to_token_limit (#497)
+
+* fix(embedding): encode literal special-token spellings as ordinary text in truncate_to_token_limit
+
+tiktoken defaults to disallowed_special="all", so a document containing a
+literal special-token spelling (e.g. "<|endoftext|>") raised ValueError and
+aborted the whole embedding batch on both embedding paths. Pass
+disallowed_special=() so such spellings are encoded as ordinary text; the
+chunking side already does this (see chunking_utils.py, #461).
+
+Fixes #496
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+* style: apply ruff format to tests/test_token_truncation.py
+
+Fix the Lint and Format Check failure on PR #497 (ruff format).
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+**File**: `packages/leann-core/src/leann/embedding_compute.py` (modified, +6/-1)
+```diff
+@@ -165,7 +165,12 @@ def truncate_to_token_limit(texts: list[str], token_limit: int) -> list[str]:
+     max_original_length = 0
+ 
+     for i, text in enumerate(texts):
+-        tokens = enc.encode(text)
++        # Encode literal special-token spellings (e.g. "<|endoftext|>") as
++        # ordinary text: tiktoken defaults to disallowed_special="all", which
++        # raises ValueError on such spellings and would abort the whole
++        # embedding batch. The chunking side already passes
++        # disallowed_special=() (see chunking_utils.py).
++        tokens = enc.encode(text, disallowed_special=())
+         original_length = len(tokens)
+ 
+         if original_length <= token_limit:
+```
+
+**File**: `tests/test_token_truncation.py` (modified, +49/-0)
+```diff
+@@ -267,6 +267,55 @@ def test_truncate_exact_token_limit(self, tokenizer):
+             f"Should be ≤{target_tokens} tokens, got {result_tokens}"
+         )
+ 
++    def test_truncate_literal_special_token_under_limit(self):
++        """Verify a literal special-token spelling does not raise.
++
++        A document containing the literal text "<|endoftext|>" (e.g. a
++        tokenizer tutorial or pasted chat log) must be encoded as ordinary
++        text, not rejected: tiktoken defaults to disallowed_special="all",
++        which raises ValueError and would abort the whole embedding batch.
++        """
++        text = "<|endoftext|>"
++        result = truncate_to_token_limit([text], token_limit=2048)
++
++        assert len(result) == 1, "Should return same number of texts"
++        assert result[0] == text, "Literal special-token text should be unchanged"
++
++    def test_truncate_literal_special_token_over_limit(self, tokenizer):
++        """Verify long text with literal special-token spellings truncates.
++
++        The same spelling repeated past the token limit must truncate
++        cleanly to the limit instead of raising ValueError.
++        """
++        text = "<|endoftext|> " * 20  # 122 tokens with disallowed_special=()
++        original_token_count = len(tokenizer.encode(text, disallowed_special=()))
++        assert original_token_count == 122, (
++            f"Test setup: text should be 122 tokens (has {original_token_count})"
 +        )
-+    monkeypatch.setattr(mcp, "_base_dir", str(tmp_path))
-+    calls = []
 +
-+    def fake_run(command, **kwargs):
-+        calls.append(command)
-+        return SimpleNamespace(returncode=0, stdout="ok", stderr="")
++        result = truncate_to_token_limit([text], token_limit=16)
 +
-+    monkeypatch.setattr(mcp.subprocess, "run", fake_run)
-+    mcp.handle_build(1, {"docs": ["src"], **arguments})
++        assert len(result) == 1, "Should return same number of texts"
++        assert result[0] == "<|endoftext|> <|endoftext|> <|endoft", (
++            "Should truncate to the first 16 tokens of literal text"
++        )
++        truncated_token_count = len(tokenizer.encode(result[0], disallowed_special=()))
++        assert truncated_token_count == 16, (
++            f"Truncated text should be 16 tokens, got {truncated_token_count}"
++        )
 +
-+    (command,) = calls
-+    flags = [arg for arg in command if arg.startswith("--backend-name=")]
-+    assert len(flags) == 1
-+    return flags[0].split("=", 1)[1]
++    def test_truncate_mixed_text_with_literal_special_token(self):
++        """Verify ordinary text mentioning a special token stays verbatim.
 +
++        A short sentence that merely mentions "<|endoftext|>" is within
++        the limit and must be returned unchanged.
++        """
++        text = "A tokenizer example: <|endoftext|> is literal."
++        result = truncate_to_token_limit([text], token_limit=2048)
 +
-+@pytest.mark.parametrize("existing_backend", ["hnsw", "ivf"])
-+def test_an_existing_index_keeps_its_backend(tmp_path, monkeypatch, existing_backend):
-+    backend = _backend_passed_to_cli(
-+        tmp_path, monkeypatch, {"index_name": "my-project"}, existing_backend
-+    )
-+    assert backend == existing_backend
++        assert len(result) == 1, "Should return same number of texts"
++        assert result[0] == text, "Mixed text with literal token should be unchanged"
 +
-+
-+def test_a_new_index_still_defaults_to_ivf(tmp_path, monkeypatch):
-+    assert _backend_passed_to_cli(tmp_path, monkeypatch, {"index_name": "my-project"}) == "ivf"
-+
-+
-+def test_an_explicit_backend_still_wins(tmp_path, monkeypatch):
-+    backend = _backend_passed_to_cli(
-+        tmp_path, monkeypatch, {"index_name": "my-project", "backend_name": "ivf"}, "hnsw"
-+    )
-+    assert backend == "ivf"
+ 
+ class TestLMStudioHybridDiscovery:
+     """Tests for LM Studio integration in get_model_token_limit() hybrid discovery.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #507** (2026-12-03): fix(chat): replace retired gemini-2.5-flash default with gemini-3.5-flash-lite (@pcbeingused33)
-- **PR #506** (2026-12-03): fix(search): apply metadata filters during grep search (@pcbeingused33)
-- **PR #504** (2026-12-03): build: resolve docs/CHANGELOG.md with git's union merge driver (@ASuresh0524)
-- **PR #503** (2026-12-03): fix(chat): return the completion when a chat response has no usage (@tushar-mahalya)
-- **PR #502** (2026-12-03): docs: add Rapid-MLX to local OpenAI-compatible endpoints (@raullenchai)
-- **PR #501** (2026-12-03): fix(mcp): update an existing index with the backend it was built with (@XiaoyuanWang111)
+- **PR #527** (2026-12-07): fix(react): parse search queries that contain quote characters (@nurlanmnn)
+- **PR #521** (2026-12-07): fix(embeddings): strip /v1 suffix and use resolved base_url for Ollama context discovery (@pcbeingused33)
+- **PR #517** (2026-12-07): fix(cli): apply .gitignore files in subdirectories (@XiaoyuanWang111)
+- **PR #515** (2026-12-07): fix(chat): handle null completion content (@pcbeingused33)
+- **PR #514** (2026-12-07): feat: add an opt-in SpecStream web document reader (@Specstreamai)
+- **PR #513** (closed): fix: handle empty chat completion content (@sanketpatel32)
 
 ---
 
@@ -2550,37 +2604,41 @@ Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: resolve docs/CHANGELOG.md with git's union merge driver
+## X. chat): let HFChat load outside the main thread
 
 **RULE**:
-When implementing operations in `.gitattributes`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/leann-core/src/leann/chat.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5446182d`: build: resolve docs/CHANGELOG.md with git's union merge driver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a0a1c06`: chat): let HFChat load outside the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitattributes`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/chat.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# docs/CHANGELOG.md is append-only: every pull request adds its entry at the
-# bottom, so any two concurrent pull requests collide there even when their
-# code does not overlap. Merging a batch makes this quadratic -- each merge
-# re-conflicts every pull request still open.
-#
-# `union` is a built-in git merge driver that keeps the lines from both sides
-# instead of writing conflict markers, which is the correct resolution for an
-# append-only log. Ordering within the merged region follows the two sides, so
-# check the result when entry order matters.
-docs/CHANGELOG.md merge=union
+            import threading
+            # Set timeout for model loading (60 seconds). Signal handlers can only
+            # be installed from the main thread, so other threads load without it.
+            use_alarm = threading.current_thread() is threading.main_thread()
+            if use_alarm:
+                old_handler = signal.signal(signal.SIGALRM, timeout_handler)
+                signal.alarm(60)
+                if use_alarm:
+                    signal.alarm(0)  # Cancel the alarm
+                    signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            # Set timeout for model loading (60 seconds)
+            old_handler = signal.signal(signal.SIGALRM, timeout_handler)
+            signal.alarm(60)
+                signal.alarm(0)  # Cancel the alarm
+                signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5446182d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a0a1c06` are properly handled with clean fallback behavior.

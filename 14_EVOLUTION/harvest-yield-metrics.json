@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T02:33:29.538Z",
-  "total_cycles_completed": 16071,
-  "total_learnings_persisted": 16071,
-  "total_rules_promoted": 13931,
+  "last_updated": "2026-12-08T02:45:44.298Z",
+  "total_cycles_completed": 16074,
+  "total_learnings_persisted": 16074,
+  "total_rules_promoted": 13933,
   "history": [
-    {
-      "timestamp": "2026-12-07T04:01:26.058Z",
-      "repository": "BytePioneer-AI/codex-host",
-      "learningId": "learn-github-bytepioneer-ai-codex-host",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T04:21:48.648Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T04:32:11.387Z",
-      "repository": "topgrade-rs/topgrade",
-      "learningId": "learn-github-topgrade-rs-topgrade",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T04:53:46.168Z",
       "repository": "scrapy/scrapy",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T02:33:29.538Z",
       "repository": "beclab/Olares",
       "learningId": "learn-github-beclab-olares",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T02:45:29.965Z",
+      "repository": "Comfy-Org/MOSS-Image",
+      "learningId": "learn-huggingface-comfy-org-moss-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T02:45:32.277Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T02:45:44.298Z",
+      "repository": "StarTrail-org/LEANN",
+      "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -17042,3 +17042,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autogluon-chronos-2` | `https://huggingface.co/autogluon/chronos-2` | `hf-autoglu` | Multi-dimensional audit evidence | 2026-12-08T02:33:17.400Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `ace0d446` | Multi-dimensional audit evidence | 2026-12-08T02:33:20.414Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `7f7a3bda` | Multi-dimensional audit evidence | 2026-12-08T02:33:29.533Z |
+| `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-08T02:45:29.957Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `4aa2f2d5` | Multi-dimensional audit evidence | 2026-12-08T02:45:32.269Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `fd4265c6` | Multi-dimensional audit evidence | 2026-12-08T02:45:44.290Z |

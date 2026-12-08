@@ -4,24 +4,24 @@
 {
   "source_repository": "StarTrail-org/LEANN",
   "source_url": "https://github.com/StarTrail-org/LEANN",
-  "source_version": "fa0babbb",
+  "source_version": "fd4265c6",
   "license": "MIT",
-  "timestamp": "2026-12-02T02:38:20.688Z",
+  "timestamp": "2026-12-08T02:45:44.665Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-startrail-org-leann",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `fa0babbb`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T02:38:20.688Z`  
+> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `fd4265c6`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T02:45:44.665Z`  
 > **Learning ID**: `learn-github-startrail-org-leann`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from StarTrail-org/LEANN:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T02:38:19.658Z  
+> **Harvest Timestamp**: 2026-12-08T02:45:42.390Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13849 stars
+- **Stars / Engagement**: 13856 stars
 
 ---
 
@@ -733,7 +733,7 @@ import difflib
 import logging
 import os
 from abc import ABC, abstractmethod
-from typing import Any, Optional, cast
+from typing import Any, Callable, Optional, cast
 
 from .settings import (
     resolve_anthropic_api_key,
@@ -1014,8 +1014,7 @@ def search_hf_models_fuzzy(query: str, limit: int = 10) -> list[str]:
             # Search with variations
             for var in variations[:2]:  # Limit to 2 variations to avoid too many API calls
                 try:
-                    var_models = list_models(
-   
+                    var_models = list_m
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chunking_utils.py`
@@ -1683,7 +1682,7 @@ def get_model_token_limit(
         # Try LM Studio SDK discovery
         if "1234" in base_url or "lmstudio" in base_url.lower() or "lm.studio" in base_url.lower():
             # Convert HTTP to WebSocket URL
-            ws_url = base_url.replace("https://", "wss://").replace("http://", "ws://")
+            ws_url = base_url.rstrip("/").replace("https://", "wss://").replace("http://", "ws://")
             # Remove /v1 suffix if present
             if ws_url.endswith("/v1"):
                 ws_url = ws_url[:-3]
@@ -1753,7 +1752,12 @@ def truncate_to_token_limit(texts: list[str], token_limit: int) -> list[str]:
     max_original_length = 0
 
     for i, text in enumerate(texts):
-        tokens = enc.encode(text)
+        # Encode literal special-token spellings (e.g. "<|endoftext|>") as
+        # ordinary text: tiktoken defaults to disallowed_special="all", which
+        # raises ValueError on such spellings and would abort the whole
+        # embedding batch. The chunking side already passes
+        # disallowed_special=() (see chunking_utils.py).
+        tokens = enc.encode(text, disallowed_special=())
         original_length = len(tokens)
 
         if original_length <= token_limit:
@@ -1833,8 +1837,12 @@ def _query_ollama_context_limit(model_name: str, base_url: str) -> Optional[int]
     try:
         import requests
 
+        ollama_base = base_url.rstrip("/")
+        if ollama_base.endswith("/v1"):
+            ollama_base = ollama_base[:-3]
+
         response = requests.post(
-            f"{base_url}/api/show",
+            f"{ollama_base}/api/show",
             json={"name": model_name},
             timeout=5,
         )
@@ -1858,19 +1866,7 @@ def _query_lmstudio_context_limit(model_name: str, base_url: str) -> Optional[in
 
     Args:
         model_name: Name of the LM Studio model
-        base_url: Base URL of the LM Studio server (WebSocket format, e.g., "ws://localhost:1234")
-
-    Returns:
-        Context limit in tokens if found, None otherwise
-    """
-    # Inline JavaScript using @lmstudio/sdk
-    # Note: Load model temporarily for metadata, then unload to respect JIT auto-evict
-    js_code = f"""
-    const {{ LMStudioClient }} = require('@lmstudio/sdk');
-    (async () => {{
-        try {{
-            const client = new LMStudioClient({{ baseUrl: '{base_url}' }});
-            const model = await client.embedding.load('{model_name
+        base_url: Base URL of the LM Studio server (WebSo
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_server_endpoint.py`
@@ -2245,166 +2241,364 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa0babbb` (2026-11-30)
-**Commit Message**: fix(ivf): build indexes from fewer chunks than the default 100 lists (#487)
+### Incident Patch 1: `3a0a1c06` (2026-12-07)
+**Commit Message**: fix(chat): let HFChat load outside the main thread (#490)
 
-* fix(ivf): build indexes from fewer chunks than the default 100 lists
+signal.signal() raises ValueError in any other thread, so HFChat could
+not be constructed from a worker thread. Install the SIGALRM load
+timeout only in the main thread.
 
-FAISS refuses to train IndexIVFFlat on fewer vectors than nlist, and nlist
-defaults to 100, so a folder that chunked into fewer than 100 passages
-failed to build. The MCP leann_build tool defaults to IVF, so it failed on
-any small folder. Cap nlist at the number of vectors.
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(ivf): refuse to build from zero vectors
-
-Capping nlist at the number of vectors turned a zero-vector build into an index with no lists, which saves but fails on the first search. Raise a ValueError instead.
-
-* test(ivf): check the built index instead of searching it
-
-IVF search loses FAISS's NumPy wrapper once an HNSW wheel's bindings are loaded in the same process, which a single pytest session in CI does. Read the saved index back instead. tests/test_update_index_auto_passage_ids.py stubs IVF's add and remove because of the same clash.
-
-* test(ivf): build and search the small index in a fresh interpreter
-
-Reading the index back in the pytest process failed on macOS CI with (ntotal, nlist) == (17, 0): once another test has loaded the HNSW wheel's FAISS bindi
-
-**File**: `docs/CHANGELOG.md` (modified, +13/-0)
+**File**: `packages/leann-core/src/leann/chat.py` (modified, +10/-5)
 ```diff
-@@ -301,3 +301,16 @@ dropped and the wheel floor moved with it.
-   "cr�me br�l�e" without an error.
- - `leann.cli.main` now writes stdout and stderr as UTF-8 on every platform, including when
-   `PYTHONIOENCODING` names another codec. Output to a console is unchanged.
-+
-+## 2026-11-25: IVF indexes build from folders with fewer than 100 chunks
-+
-+- IVF clusters vectors into `nlist` lists with k-means, and FAISS refuses to train on
-+  fewer vectors than lists. With the default `nlist=100`, builds of 1 to 99 vectors failed
-+  with "Number of training points (2) should be at least as large as number of clusters
-+  (100)". The MCP `leann_build` tool defaults to IVF, so it failed on any folder that
-+  chunked into fewer than 100 passages.
-+- The IVF builder now uses at most one list per vector. Builds with at least `nlist`
-+  vectors are unchanged. Building from zero vectors still fails, now with a `ValueError`
-+  that says so.
-+- Incremental adds keep the list count an index was built with, so a capped build logs a
-+  warning to rebuild with `leann build --force` once the index has at least `nlist` chunks.
+@@ -630,13 +630,17 @@ def __init__(
+         # Load tokenizer and model with timeout protection
+         try:
+             import signal
++            import threading
+ 
+             def timeout_handler(signum, frame):
+                 raise TimeoutError("Model download/loading timed out")
+ 
+-            # Set timeout for model loading (60 seconds)
+-            old_handler = signal.signal(signal.SIGALRM, timeout_handler)
+-            signal.alarm(60)
++            # Set timeout for model loading (60 seconds). Signal handlers can only
++            # be installed from the main thread, so other threads load without it.
++            use_alarm = threading.current_thread() is threading.main_thread()
++            if use_alarm:
++                old_handler = signal.signal(signal.SIGALRM, timeout_handler)
++                signal.alarm(60)
+ 
+             try:
+                 logger.info(f"Loading tokenizer for {model_name}...")
+@@ -663,8 +667,9 @@ def timeout_handler(signum, frame):
+                 )
+                 logger.info(f"Successfully loaded {model_name}")
+             finally:
+-                signal.alarm(0)  # Cancel the alarm
+-                signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
++                if use_alarm:
++                    signal.alarm(0)  # Cancel the alarm
++                    signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
+ 
+         except TimeoutError:
+             logger.error(f"Model loading timed out for {model_name}")
 ```
 
-**File**: `packages/leann-backend-ivf/leann_backend_ivf/ivf_backend.py` (modified, +18/-1)
+**File**: `tests/test_hf_chat_threading.py` (added, +43/-0)
 ```diff
-@@ -113,6 +113,8 @@ def build(self, data: np.ndarray, ids: list[str], index_path: str, **kwargs) ->
-         data = np.ascontiguousarray(data)
-         dim = self.dimensions or data.shape[1]
-         n = data.shape[0]
-+        if n == 0:
-+            raise ValueError("Cannot build an IVF index from zero vectors.")
-         metric_enum = _get_metric_map().get(self.distance_metric.lower())
-         if metric_enum is None:
-             raise ValueError(f"Unsupported distance_metric '{self.distance_metric}'.")
-@@ -123,7 +125,22 @@ def build(self, data: np.ndarray, ids: list[str], index_path: str, **kwargs) ->
-         quantizer = (
-             faiss.IndexFlatL2(dim) if metric_enum == faiss.METRIC_L2 else faiss.IndexFlatIP(dim)
-         )
--        ivf = faiss.IndexIVFFlat(quantizer, dim, self.nlist, metric_enum)
-+        # k-means needs at least one vector per list, and a small folder can chunk into
-+        # fewer passages than the default 100 lists.
-+        nlist = min(self.nlist, n)
-+        if nlist < self.nlist:
-+            # Incremental adds keep this list count, so an index that grows from here
-+            # searches more of itself per query until it is rebuilt.
-+            logger.warning(
-+                "IVF: building %d lists instead of %d because there are only %d vectors. "
-+                "Once the index has at least %d chunks, rebuild it with "
-+                "`leann build --force` to get the full list count.",
-+                nlist,
-+                self.nlist,
-+                n,
-+                self.nlist,
-+            )
-+        ivf = faiss.IndexIVFFlat(quantizer, dim, nlist, metric_enum)
-         ivf.train(data)
-         ivf.set_direct_map_type(faiss.DirectMap.Hashtable)
-         faiss_ids = np.arange(n, dtype=np.int64)
-```
-
-**File**: `tests/test_ivf_small_corpus.py` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+"""An IVF index must build from fewer chunks than its number of lists.
+@@ -0,0 +1,43 @@
++"""HFChat must be constructible outside the main thread."""
 +
-+IVF clusters the vectors into ``nlist`` lists (100 by default) with k-means, and FAISS
-+refuses to train when there are fewer vectors than lists. The MCP ``leann_build`` tool
-+defaults to IVF, so with the default ``nlist`` any folder that chunked into 1 to 99
-+passages failed with
-+"Number of training points (2) should be at least as large as number of clusters (100)".
-+"""
-+
-+import subprocess
++import signal
 +import sys
-+import textwrap
++from concurrent.futures import ThreadPoolExecutor
++from unittest.mock import MagicMock
 +
-+import numpy as np
 +import pytest
-+from leann.api import LeannBuilder
++from leann import chat
 +
-+# Runs in a fresh interpreter. Once an HNSW wheel's FAISS bindings are loaded, which other
-+# tests in the same pytest process do, FAISS objects that IVF reads back come through those
-+# bindings and are unreliable, so this process must load only the IVF backend's FAISS.
-+BUILD_AND_SEARCH = textwrap.dedent(
-+    """
-+    import sys
-+    from unittest.mock import patch
 +
-+    import leann.api as api
-+    import numpy as np
-+    from leann.api import LeannBuilder
-+    from leann_backend_ivf.ivf_backend import IVFSearcher
++@pytest.fixture
++def fake_hf(monkeypatch):
++    """Stub torch and transformers so no model is downloaded."""
++    torch = MagicMock()
++    torch.cuda.is_available.return_value = False
++    torch.backends.mps.is_available.return_value = False
++    transformers = MagicMock()
++    monkeypatch.setitem(sys.modules, "torch", torch)
++    monkeypatch.setitem(sys.modules, "transformers", transformers)
++    monkeypatch.delenv("LEANN_LLM_DEVICE", raising=False)
++    monkeypatch.setattr(chat, "validate_model_and_suggest", lambda *args: None)
++    return transformers
 +
-+    vectors = {
-+        t: np.random.default_rng(ord(t)).standard_normal(8).astype(np.float32) for t in "abc"
++
++def test_hf_chat_loads_in_worker_thread(fake_hf):
++    with ThreadPoolExecutor(max_workers=1) as pool:
++        llm = pool.submit(chat.HFChat, "some/model").result()
++
++    assert llm.model is fake_hf.AutoModelForCausalLM.from_pretrained.return_value
++    assert llm.tokenizer is fake_hf.AutoTokenizer.from_pretrained.return_value
++
++
++@pytest.mark.skipif(not hasattr(signal, "SIGALRM"), reason="SIGALRM is not available")
++def test_hf_chat_keeps_load_timeout_in_main_thread(fake_hf, monkeypatch):
++    alarms = []
++    monkeypatch.setattr(signal, "alarm", alarms.append)
++    previous = signal.getsignal(signal.SIGALRM)
++
++    chat.HFChat("some/model")
++
++    assert alarms == [60, 0]
++    assert signal.getsignal(signal.SIGALRM) == previous
+```
+
+---
+
+### Incident Patch 2: `48a05ce4` (2026-12-07)
+**Commit Message**: fix(cli): apply .gitignore files in subdirectories (#517)
+
+The directory scan and change detection read only the .gitignore at
+the root of --docs: parse_gitignore() parses the one file it is given,
+although the build prints "includes all subdirectories" and #28 meant
+nested files to apply. A file that sub/.gitignore excludes was
+indexed, and with no root .gitignore every nested one was skipped, as
+when --docs names a folder of several repositories.
+
+Collect the rules of every .gitignore under the docs directory with
+its directory as base and match them the way git does: rules apply
+below their own directory, a deeper file's rules take precedence, and
+nothing inside an ignored directory is re-included (so a .gitignore in
+an ignored directory is not read). The scan and change detection share
+this matcher, as before. Without a root .gitignore the fallback for
+node_modules, venv and the like still applies.
+
+Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
+
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +47/-23)
+```diff
+@@ -1019,32 +1019,56 @@ def register_project_dir(self):
+         register_project_directory()
+ 
+     def _build_gitignore_parser(self, docs_dir: str, announce: bool = True):
+-        """Build gitignore parser using gitignore-parser library."""
+-        from gitignore_parser import parse_gitignore
++        """Build a matcher that applies every .gitignore under docs_dir the way git does."""
++        from gitignore_parser import handle_negation, rule_from_pattern
+ 
+-        # Try to parse the root .gitignore
+-        gitignore_path = Path(docs_dir) / ".gitignore"
+-
+-        if gitignore_path.exists():
+-            try:
+-                # gitignore-parser automatically handles all subdirectory .gitignore files!
+-                matches = parse_gitignore(str(gitignore_path))
+-                if announce:
+-                    print(f"📋 Loaded .gitignore from {docs_dir} (includes all subdirectories)")
+-                return matches
+-            except Exception as e:
+-                print(f"Warning: Could not parse .gitignore: {e}")
+-        elif announce:
+-            print("📋 No .gitignore found")
+-
+-        # Fallback: basic pattern matching for essential files
++        root = Path(docs_dir).resolve()
++        # Fallback when the root has no .gitignore: basic pattern matching for essential files
+         essential_patterns = {".git", ".DS_Store", "__pycache__", "node_modules", ".venv", "venv"}
++        use_essential_patterns = not (root / ".gitignore").exists()
++        # parse_gitignore() reads one file, so collect the rules of each .gitignore with its
++        # directory as base: they apply only below it, and a deeper file's rules win.
++        rules_by_dir: dict[Path, list] = {}
++        scopes: dict[Path, tuple[bool, list]] = {}
++
++        def scope(directory: Path) -> tuple[bool, list]:
++            """Whether a directory is ignored, and the rules for the paths directly in it."""
++            if directory not in scopes:
++                ignored, rules = False, []
++                if root in directory.parents:
++                    ignored, rules = scope(directory.parent)
++                    # As in git, nothing can re-include a path inside an ignored directory.
++                    ignored = ignored or handle_negation(directory.as_posix(), rules)
++                scopes[directory] = (ignored, rules + rules_by_dir.get(directory, []))
++            return scopes[directory]
++
++        def matches(file_path) -> bool:
++            path = Path(file_path)
++            if use_essential_patterns and any(part in essential_patterns for part in path.parts):
++                return True
++            ignored, rules = scope(path.parent)
++            return ignored or handle_negation(path.as_posix(), rules)
+ 
+-        def basic_matches(file_path):
+-            path_parts = Path(file_path).parts
+-            return any(part in essential_patterns for part in path_parts)
+-
+-        return basic_matches
++        for dirpath, dirnames, filenames in os.walk(root):
++            current = Path(dirpath)
++            if ".gitignore" in filenames:
++                gitignore_path = current / ".gitignore"
++                try:
++                    lines = gitignore_path.read_text(encoding="utf-8").splitlines()
++                except (OSError, UnicodeDecodeError) as e:
++                    print(f"Warning: Could not parse {gitignore_path}: {e}")
++                else:
++                    rules = [rule_from_pattern(line, base_path=current) for line in lines]
++                    rules_by_dir[current] = [rule for rule in rules if rule]
++            # Like git, read no .gitignore inside a directory that is itself ignored.
++            dirnames[:] = [d for d in dirnames if d != ".git" and not matches(current / d)]
++
++        if announce:
++            if rules_by_dir:
++                print(f"📋 Loaded {len(rules_by_dir)} .gitignore file(s) from {docs_dir}")
++            else:
++                print("📋 No .gitignore found")
++        return matches
+ 
+     def _should_exclude_file(self, file_path: Path, gitignore_matches) -> bool:
+         """Check if a file should be excluded using gitignore parser.
+```
+
+**File**: `tests/test_watch_sync_scope.py` (modified, +38/-0)
+```diff
+@@ -125,3 +125,41 @@ def test_gitignore_edits_show_up_as_added_and_removed_files(tmp_path):
+     assert added == [str((docs / "secret.txt").resolve())]
+     assert removed == [str((docs / "notes.md").resolve())]
+     assert modified == []
++
++
++def test_gitignore_in_a_subdirectory_excludes_files_below_it(tmp_path):
++    docs = tmp_path / "docs"
++    (docs / "sub").mkdir(parents=True)
++    (docs / ".gitignore").write_text("build/\n", encoding="utf-8")
++    (docs / "notes.md").write_text("Project notes about glaciers.", encoding="utf-8")
++    (docs / "sub" / ".gitignore").write_text("private.md\n", encoding="utf-8")
++    (docs / "sub" / "private.md").write_text("Private draft, do not index.", encoding="utf-8")
++    (docs / "sub" / "public.md").write_text("Public summary of the draft.", encoding="utf-8")
++    cli = LeannCLI()
++
++    scanned = {chunk["metadata"]["file_path"] for chunk in cli.load_documents([str(docs)])}
++    [fs] = cli._build_synchronizers([str(docs)], tmp_path / "index")
++
++    expected = {str((docs / name).resolve()) for name in ("notes.md", "sub/public.md")}
++    assert {str(Path(p).resolve()) for p in scanned} == expected
++    assert set(fs.generate_file_hashes()) == expected
++
++
++def test_nested_gitignore_rules_take_precedence_as_in_git(tmp_path):
++    """A deeper .gitignore can re-include a file, but not one inside an ignored directory."""
++    docs = tmp_path / "docs"
++    for name in ("notes.txt", "keep/readme.txt", "keep/draft.txt", "build/out.md"):
++        (docs / name).parent.mkdir(parents=True, exist_ok=True)
++        (docs / name).write_text("text", encoding="utf-8")
++    (docs / ".gitignore").write_text("*.txt\nbuild/\n", encoding="utf-8")
++    (docs / "keep" / ".gitignore").write_text("!readme.txt\n", encoding="utf-8")
++    (docs / "build" / ".gitignore").write_text("!out.md\n", encoding="utf-8")
++
++    matches = LeannCLI()._build_gitignore_parser(str(docs), announce=False)
++    ignored = {
++        name
++        for name in ("notes.txt", "keep/readme.txt", "keep/draft.txt", "build/out.md")
++        if matches((docs / name).resolve().as_posix())
 +    }
-+    embed = lambda texts, *args, **kwargs: np.stack([vectors[t] for t in texts])
-+    with patch.object(api, "compute_embeddings", side_effect=embed):
-+        builder = LeannBuilder(backend_name="ivf", dimensions=8)
-+        for text in "abc":
-+            builder.add_text(text, metadata={"id": text})
-+        builder.build_index(sys.argv[1])
 +
-+    result = IVFSearcher(sys.argv[1]).search(vectors["b"][None, :], top_k=3)
-+    print("LABELS=" + ",".join(result["labels"][0]))
-+    """
-+)
++    assert ignored == {"notes.txt", "keep/draft.txt", "build/out.md"}
+```
+
+---
+
+### Incident Patch 3: `28ca5b5a` (2026-12-07)
+**Commit Message**: fix(embedding): encode literal special-token spellings as ordinary text in truncate_to_token_limit (#497)
+
+* fix(embedding): encode literal special-token spellings as ordinary text in truncate_to_token_limit
+
+tiktoken defaults to disallowed_special="all", so a document containing a
+literal special-token spelling (e.g. "<|endoftext|>") raised ValueError and
+aborted the whole embedding batch on both embedding paths. Pass
+disallowed_special=() so such spellings are encoded as ordinary text; the
+chunking side already does this (see chunking_utils.py, #461).
+
+Fixes #496
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+* style: apply ruff format to tests/test_token_truncation.py
+
+Fix the Lint and Format Check failure on PR #497 (ruff format).
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+**File**: `packages/leann-core/src/leann/embedding_compute.py` (modified, +6/-1)
+```diff
+@@ -165,7 +165,12 @@ def truncate_to_token_limit(texts: list[str], token_limit: int) -> list[str]:
+     max_original_length = 0
+ 
+     for i, text in enumerate(texts):
+-        tokens = enc.encode(text)
++        # Encode literal special-token spellings (e.g. "<|endoftext|>") as
++        # ordinary text: tiktoken defaults to disallowed_special="all", which
++        # raises ValueError on such spellings and would abort the whole
++        # embedding batch. The chunking side already passes
++        # disallowed_special=() (see chunking_utils.py).
++        tokens = enc.encode(text, disallowed_special=())
+         original_length = len(tokens)
+ 
+         if original_length <= token_limit:
+```
+
+**File**: `tests/test_token_truncation.py` (modified, +49/-0)
+```diff
+@@ -267,6 +267,55 @@ def test_truncate_exact_token_limit(self, tokenizer):
+             f"Should be ≤{target_tokens} tokens, got {result_tokens}"
+         )
+ 
++    def test_truncate_literal_special_token_under_limit(self):
++        """Verify a literal special-token spelling does not raise.
 +
++        A document containing the literal text "<|endoftext|>" (e.g. a
++        tokenizer tutorial or pasted chat log) must be encoded as ordinary
++        text, not rejected: tiktoken defaults to disallowed_special="all",
++        which raises ValueError and would abort the whole embedding batch.
++        """
++        text = "<|endoftext|>"
++        result = truncate_to_token_limit([text], token_limit=2048)
 +
-+def test_ivf_builds_and_searches_fewer_chunks_than_the_default_nlist(tmp_path):
-+    result = subprocess.run(
-+        [sys.executable, "-c", BUILD_AND_SEARCH, str(tmp_path / "small.leann")],
-+        capture_output=True,
-+        text=True,
-+        timeout=300,
-+    )
++        assert len(result) == 1, "Should return same number of texts"
++        assert result[0] == text, "Literal special-token text should be unchanged"
 +
-+    assert result.returncode == 0, result.stderr
-+    labels = result.stdout.split("LABELS=")[-1].split()[0].split(",")
-+    assert labels[0] == "b"
-+    assert sorted(labels) == ["a", "b", "c"]
-+    assert "building 3 lists instead of 100" in result.stderr
++    def test_truncate_literal_special_token_over_limit(self, tokenizer):
++        """Verify long text with literal special-token spellings truncates.
 +
++        The same spelling repeated past the token limit must truncate
++        cleanly to the limit instead of raising ValueError.
++        """
++        text = "<|endoftext|> " * 20  # 122 tokens with disallowed_special=()
++        original_token_count = len(tokenizer.encode(text, disallowed_special=()))
++        assert original_token_count == 122, (
++            f"Test setup: text should be 122 tokens (has {original_token_count})"
++        )
 +
-+def test_ivf_refuses_to_build_from_zero_vectors(tmp_path):
-+    # With the list count capped at the number of vectors, zero vectors would give an
-+    # index with no lists, which saves but can never be searched.
-+    builder = LeannBuilder(backend_name="ivf", dimensions=2)
++        result = truncate_to_token_limit([text], token_limit=16)
 +
-+    with pytest.raises(ValueError, match="zero vectors"):
-+        builder.build_index_from_arrays(str(tmp_path / "empty.leann"), [], np.zeros((0, 2)))
++        assert len(result) == 1, "Should return same number of texts"
++        assert result[0] == "<|endoftext|> <|endoftext|> <|endoft", (
++            "Should truncate to the first 16 tokens of literal text"
++        )
++        truncated_token_count = len(tokenizer.encode(result[0], disallowed_special=()))
++        assert truncated_token_count == 16, (
++            f"Truncated text should be 16 tokens, got {truncated_token_count}"
++        )
++
++    def test_truncate_mixed_text_with_literal_special_token(self):
++        """Verify ordinary text mentioning a special token stays verbatim.
++
++        A short sentence that merely mentions "<|endoftext|>" is within
++        the limit and must be returned unchanged.
++        """
++        text = "A tokenizer example: <|endoftext|> is literal."
++        result = truncate_to_token_limit([text], token_limit=2048)
++
++        assert len(result) == 1, "Should return same number of texts"
++        assert result[0] == text, "Mixed text with literal token should be unchanged"
++
+ 
+ class TestLMStudioHybridDiscovery:
+     """Tests for LM Studio integration in get_model_token_limit() hybrid discovery.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #499** (2026-11-28): fix(chat): send the Ollama thinking budget as the top-level think field (@pcbeingused33)
-- **PR #494** (2026-11-28): fix(core): keep the BM25 index in step with update_index() (@XiaoyuanWang111)
-- **PR #493** (2026-11-28): fix(core): keep the embeddings of a --no-recompute index on append (@XiaoyuanWang111)
-- **PR #492** (2026-11-28): fix(search): match literal queries in passage text (@pcbeingused33)
-- **PR #489** (2026-11-28): fix(cli): pass --api-key and --api-base to Novita in ask and react (@pcbeingused33)
-- **PR #487** (2026-11-30): fix(ivf): build indexes from fewer chunks than the default 100 lists (@burntcookiedough)
+- **PR #527** (2026-12-07): fix(react): parse search queries that contain quote characters (@nurlanmnn)
+- **PR #521** (2026-12-07): fix(embeddings): strip /v1 suffix and use resolved base_url for Ollama context discovery (@pcbeingused33)
+- **PR #517** (2026-12-07): fix(cli): apply .gitignore files in subdirectories (@XiaoyuanWang111)
+- **PR #515** (2026-12-07): fix(chat): handle null completion content (@pcbeingused33)
+- **PR #514** (2026-12-07): feat: add an opt-in SpecStream web document reader (@Specstreamai)
+- **PR #513** (closed): fix: handle empty chat completion content (@sanketpatel32)
 
 ---
 
@@ -2424,43 +2618,44 @@ Reading the index back in the pytest process failed on macOS CI with (ntotal, nl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ivf): build indexes from fewer chunks than the default 100 lists
+## X. chat): let HFChat load outside the main thread
 
 **RULE**:
-When implementing operations in `docs/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/leann-core/src/leann/chat.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa0babbb`: ivf): build indexes from fewer chunks than the default 100 lists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a0a1c06`: chat): let HFChat load outside the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/chat.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-
-## 2026-11-25: IVF indexes build from folders with fewer than 100 chunks
-
-- IVF clusters vectors into `nlist` lists with k-means, and FAISS refuses to train on
-  fewer vectors than lists. With the default `nlist=100`, builds of 1 to 99 vectors failed
-  with "Number of training points (2) should be at least as large as number of clusters
-  (100)". The MCP `leann_build` tool defaults to IVF, so it failed on any folder that
-  chunked into fewer than 100 passages.
-- The IVF builder now uses at most one list per vector. Builds with at least `nlist`
-  vectors are unchanged. Building from zero vectors still fails, now with a `ValueError`
-  that says so.
-- Incremental adds keep the list count an index was built with, so a capped build logs a
-  warning to rebuild with `leann build --force` once the index has at least `nlist` chunks.
+            import threading
+            # Set timeout for model loading (60 seconds). Signal handlers can only
+            # be installed from the main thread, so other threads load without it.
+            use_alarm = threading.current_thread() is threading.main_thread()
+            if use_alarm:
+                old_handler = signal.signal(signal.SIGALRM, timeout_handler)
+                signal.alarm(60)
+                if use_alarm:
+                    signal.alarm(0)  # Cancel the alarm
+                    signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            # Set timeout for model loading (60 seconds)
+            old_handler = signal.signal(signal.SIGALRM, timeout_handler)
+            signal.alarm(60)
+                signal.alarm(0)  # Cancel the alarm
+                signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa0babbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a0a1c06` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2085,8 +2085,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
     "sourceVersion": "hf-comfy-org-moss-image",
     "license": "Open-Source",
-    "contentHash": "5171ec8aef82239b72b3b26b8314af6230a0c35bd045bc6c379d7f916ff6523d",
-    "lastHarvestedAt": "2026-12-03T15:35:50.699Z",
+    "contentHash": "89d88e1c4ffe91bd5958d759c052fefdb949284e3575859613d6cfd6f1fab589",
+    "lastHarvestedAt": "2026-12-08T02:45:29.957Z",
     "learningId": "learn-huggingface-comfy-org-moss-image"
   },
   "bvaughn-react-virtualized": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "74823cd7",
+    "sourceVersion": "fd4265c6",
     "license": "MIT",
-    "contentHash": "1e4a11a459473eaafbdd64db4e42447bf9e1b3fcaa788422bbcfb14c7937947b",
-    "lastHarvestedAt": "2026-12-03T20:13:14.074Z",
+    "contentHash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
+    "lastHarvestedAt": "2026-12-08T02:45:44.290Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "218b850e",
+    "sourceVersion": "4aa2f2d5",
     "license": "MIT",
-    "contentHash": "aaf47dbbef939da257361fcd224799d0584624b5b3eeb7470dc35661793fdb98",
-    "lastHarvestedAt": "2026-12-06T13:05:23.436Z",
+    "contentHash": "90be7a75d4f54702e012c38fc46faa1b0b8ad1c056621431758d564d9023aacb",
+    "lastHarvestedAt": "2026-12-08T02:45:32.269Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

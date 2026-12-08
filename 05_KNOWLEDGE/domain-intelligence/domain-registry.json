@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T02:33:36.908Z",
+  "last_updated": "2026-12-08T02:45:53.361Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -29026,8 +29026,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "143a7bb4750b6d7bdc93cedb5ba747c73373fdddb62f18f2ca8b2dfd302fe74e",
-      "created_at": "2026-12-02T02:38:20.925Z"
+      "content_hash": "5c18dba5927024ae1ec2860ea28da70daa63bf21b96eaf002ea693db0dad4a7b",
+      "created_at": "2026-12-08T02:45:45.080Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -29035,8 +29035,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "ef210b8b79567116179409057d89d3f0c9af5d67b8343c7e93f20f9a50817612",
-      "created_at": "2026-12-02T02:38:28.227Z"
+      "content_hash": "a804b39c38d47d2bda33500f280e3de1b74d2737b9b243192f6ac7c46af5b5f2",
+      "created_at": "2026-12-08T02:45:53.361Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",
@@ -29185,8 +29185,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-research-knowledge-intelligence-comfy-org-moss-image-cor.md",
       "repository": "Comfy-Org/MOSS-Image",
-      "content_hash": "78736687986944f725ceeecc9d5ba36dcbc33610de25408fdb479209037518e4",
-      "created_at": "2026-12-03T15:35:50.990Z"
+      "content_hash": "36cadc425186dab80d2925d7245b66ccf6fea026f7deba964f28877d84a7773b",
+      "created_at": "2026-12-08T02:45:30.351Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -29203,8 +29203,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-moss-image-learnings",
-      "content_hash": "486abb61fb79ec6a4defd3f8489159d84e8c0dac4aa6f299ae0c3bb0a1620a31",
-      "created_at": "2026-12-03T15:36:12.243Z"
+      "content_hash": "8863d24af04cd6e636c3616784ac09029428095ba002286967343918552e8bc6",
+      "created_at": "2026-12-08T02:45:51.846Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
@@ -61269,8 +61269,8 @@
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "35e79c35d52a30f69f77f8851763f7d982907857a5ad38a3a3985d00dfd7d6fa",
-      "created_at": "2026-12-06T13:05:24.257Z"
+      "content_hash": "e70d90ca88d41178ba61b0a0e92a272dd80b5a624fcb91226cc4f16f43bcb7d8",
+      "created_at": "2026-12-08T02:45:33.084Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
@@ -61287,8 +61287,8 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-learnings-architecture-intelligence-neuralnomadsai-code.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "d8e4b1581ddfa5bb9ead8a7a3d60b49e4de881fcd8839f36a9614eaa3d2233c7",
-      "created_at": "2026-12-06T13:05:32.925Z"
+      "content_hash": "5b0fe581792ddd8b704c509db2d030553519941e96cafdef1856f0239f56535d",
+      "created_at": "2026-12-08T02:45:50.333Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
