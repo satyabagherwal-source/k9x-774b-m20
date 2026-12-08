@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T03:34:07.066Z",
-  "total_records": 3607,
+  "last_updated": "2026-12-08T03:44:36.225Z",
+  "total_records": 3608,
   "domains": {
     "A": {
       "total": 34,
@@ -3046,7 +3046,7 @@
       ]
     },
     "I": {
-      "total": 212,
+      "total": 213,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3259,7 +3259,8 @@
         "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-core-invariants",
         "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
         "domain_intelligence-content-information-intelligence-goose3-goose3-core-invariants",
-        "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants"
       ]
     },
     "J": {
@@ -16530,8 +16531,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "7c6fddb1b99e759fea6eefc44909875287056d335133658313d9d225ae2d26c2",
-      "created_at": "2026-12-07T01:11:27.472Z"
+      "content_hash": "ccbaf25982a2d3003d582e56979fc7d5c1b099c8e7ffce9e6b0db375f8968a97",
+      "created_at": "2026-12-08T03:44:24.507Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16641,8 +16642,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "de1e825a2519bb8d548e694221c4c97f621bc5617e98217a0598166066ff8748",
-      "created_at": "2026-12-07T01:11:35.251Z"
+      "content_hash": "847ecd3832100ce634fe0145caf5e4a112ca273fe41ee564c5fe064c58e8d526",
+      "created_at": "2026-12-08T03:44:36.225Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -29407,8 +29408,8 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-research-knowledge-intelligence-reflection-beam.md",
       "repository": "reflection/Beam-1.0-501B-A23B",
-      "content_hash": "f2b4e65dee3059e2ae1001e37bf4372979fb112a7d13f14a92eed1dbcf99dfb7",
-      "created_at": "2026-12-03T16:36:46.155Z"
+      "content_hash": "372244ed9095c552be7d7ed313f0052e47a247a2e2eff552332b0f529d474957",
+      "created_at": "2026-12-08T03:44:15.299Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants",
@@ -29443,8 +29444,8 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-learnings-research-knowledge-intelligence-hf-re.md",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
-      "content_hash": "411872c8fd060e908e28cc140ff96198bd75de0cab62165d773ab46a52aa1752",
-      "created_at": "2026-12-03T16:37:10.261Z"
+      "content_hash": "6d142a4180955a5113cee4b40f21c3ef3018be5ae61ecb00743f909ffbc9857b",
+      "created_at": "2026-12-08T03:44:35.149Z"
     },
     "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea": {
       "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea",
@@ -31791,8 +31792,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "8297a77c4f9e6569f8e2172902f1aa7a0481420990cf65cccbe20169767d7f0a",
-      "created_at": "2026-12-06T15:31:21.100Z"
+      "content_hash": "5d0cd29dcce14fb6bf3223d2e31525fb84dafdc3ae58b06ee23eadf99434df20",
+      "created_at": "2026-12-08T03:44:16.540Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -31842,8 +31843,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "f8773667f7d2ae066bc84fab7e440fac38a85b98d1809a47b8e417454690d83c",
-      "created_at": "2026-12-06T15:31:33.162Z"
+      "content_hash": "360b7028613ca57c0f12cebc8fe4180b35b923e3f14356343f0d895c60c93089",
+      "created_at": "2026-12-08T03:44:34.318Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -62891,6 +62892,15 @@
       "repository": "goodrain-rainbond-learnings",
       "content_hash": "69668539ec62e4c7ab1bc969b872eb6f0ffb753867485a9e755bfe443175eb8b",
       "created_at": "2026-12-08T01:18:55.709Z"
+    },
+    "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: genkit-ai/genkit Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-genkit-ai-genkit-content-information-intelligence-genkit-ai-genkit-core-invarian.md",
+      "repository": "genkit-ai/genkit",
+      "content_hash": "865e892f30545be32aad44f2743ece7fd15d513acc72823855b0a93286e99530",
+      "created_at": "2026-12-08T03:44:30.351Z"
     }
   }
 }

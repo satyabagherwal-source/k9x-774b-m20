@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-LVS8",
-    "timestamp": "2026-12-05T19:15:39.176Z",
-    "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
-    "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
-    "contentHash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-LXRG",
-    "timestamp": "2026-12-05T19:15:41.740Z",
-    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-    "contentHash": "56138ebd10b87b3fc37b8bb6ca00ad568b57b78c9a141fde2527223e1b80f442",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-M648",
-    "timestamp": "2026-12-05T19:15:52.568Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-539P",
-    "timestamp": "2026-12-05T19:30:35.342Z",
-    "repository": "zai-org/GLM-5.2",
-    "learningId": "learn-huggingface-zai-org-glm-5-2",
-    "contentHash": "e139472fe9c1bfa31911fbffb44e443a5df94214d069da91cff3d05ac85f5402",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-HSRE",
     "timestamp": "2026-12-05T19:40:28.250Z",
     "repository": "openai/gpt-oss-20b",
@@ -7490,6 +7430,66 @@
     "repository": "kumahq/kuma",
     "learningId": "learn-github-kumahq-kuma",
     "contentHash": "bdf59eb4a49fef161e8903cdcc326c7fd273fc81f953d13d8c9c73e492a8a4d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-NN9J",
+    "timestamp": "2026-12-08T03:44:14.983Z",
+    "repository": "reflection/Beam-1.0-501B-A23B",
+    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+    "contentHash": "644d7fb126ca59ca0057d59f2c448475efe4d4be082e8661952828905cd76406",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-NO02",
+    "timestamp": "2026-12-08T03:44:15.938Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "3fd7c6a5befc718f4116144e1381e28384926da52fb4eeeaee85f50cc8f8de88",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-NU4R",
+    "timestamp": "2026-12-08T03:44:23.883Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "1085333167f7d0ce6aa6616f31745d9cbdfb86259f95afb0b47afbacba368769",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-NYOB",
+    "timestamp": "2026-12-08T03:44:29.771Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "bf04f0ab02ef70fa33998bb0a46577ec2e417e3448a7b2810b96e8ea3926baf2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

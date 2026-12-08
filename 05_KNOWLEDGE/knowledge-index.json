@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T03:34:07.330Z",
+  "last_updated": "2026-12-08T03:44:36.693Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32256,
+  "total_items": 32265,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233935,8 +233935,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "67f1489a",
-      "content_hash": "7031efd45a79c1fdf04c778cd3e20ad9a062407c1f00dcf43c1173a505f2a5b9",
+      "source_version": "b8241553",
+      "content_hash": "1085333167f7d0ce6aa6616f31745d9cbdfb86259f95afb0b47afbacba368769",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -234054,6 +234054,11 @@
           "number": 12681,
           "title": "restart event lane undercounting across time ranges",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12875,
+          "title": "polish drawer issue cards, deduplicate banners, and align renderer cards",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234061,7 +234066,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T01:11:26.557Z",
+      "verified_at": "2026-12-08T03:44:23.555Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234103,10 +234108,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "67f1489a",
-      "content_hash": "7c6fddb1b99e759fea6eefc44909875287056d335133658313d9d225ae2d26c2",
+      "source_version": "b8241553",
+      "content_hash": "ccbaf25982a2d3003d582e56979fc7d5c1b099c8e7ffce9e6b0db375f8968a97",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T01:11:27.472Z"
+      "persisted_at": "2026-12-08T03:44:24.507Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -234115,10 +234120,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "67f1489a",
-      "content_hash": "6f269408f601b87dfc922d90853f15a8e7b1694321b1ceb72b2587956aff3f16",
+      "source_version": "b8241553",
+      "content_hash": "b276c8e5f17605e993e97c209e93acd8b7cc0b4befd09133656970d499a2b31d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:11:27.726Z"
+      "persisted_at": "2026-12-08T03:44:24.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -234152,9 +234157,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "de1e825a2519bb8d548e694221c4c97f621bc5617e98217a0598166066ff8748",
+      "content_hash": "847ecd3832100ce634fe0145caf5e4a112ca273fe41ee564c5fe064c58e8d526",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T01:11:35.251Z"
+      "persisted_at": "2026-12-08T03:44:36.225Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -234164,9 +234169,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "78f282a46ae270411b57c191dd382b1fcdcd2b16a97d602675819d5eb2f711d2",
+      "content_hash": "e4190a4ec5eae34416b96441d92a85d20fa3d71e0d0b3e8a32bbe3ffaa5dd940",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:11:35.502Z"
+      "persisted_at": "2026-12-08T03:44:36.693Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -246024,8 +246029,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "97115d9b",
-      "content_hash": "8be2227ff82f4985fddae9ce4c111b9c00ac14a3c68c5bb8548334287c9c5966",
+      "source_version": "ffce0b37",
+      "content_hash": "bf04f0ab02ef70fa33998bb0a46577ec2e417e3448a7b2810b96e8ea3926baf2",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -246098,6 +246103,11 @@
           "number": 12307,
           "title": "add cross-trace HITL interrupt and resume pairing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12876,
+          "title": "js/plugins/compat-oai): send tool descriptions to the model",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246105,7 +246115,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T22:34:26.933Z",
+      "verified_at": "2026-12-08T03:44:29.458Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246159,10 +246169,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "97115d9b",
-      "content_hash": "146d091b4438e35fbd4681b9647db4405f581a6ddc633ea91b047d04a93dd228",
+      "source_version": "ffce0b37",
+      "content_hash": "50109dc11188c59f293b9aee8ca65579e0ef6247f0c87394eaf8da2380de3522",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:34:28.481Z"
+      "persisted_at": "2026-12-08T03:44:30.599Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -261141,10 +261151,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/skyhook-io-radar-agent-contract-skyhook-io-radar-autonomous-specialist-persona.md",
       "title": "Agent Contract: skyhook-io/radar Autonomous Specialist Persona",
       "repository": "skyhook-io/radar",
-      "source_version": "17bceb9e",
-      "content_hash": "bb601526a8f5e9a2bba6bb1062cb568a908ee20ba0670fcf0d432bae77c2564a",
+      "source_version": "b8241553",
+      "content_hash": "727ffc29115a76ea34b54c5a51c64a3ca16b4ec39cfff90f16f4d50560e8c017",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T03:23:33.153Z"
+      "persisted_at": "2026-12-08T03:44:24.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv",
@@ -288590,7 +288600,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
       "source_version": "hf-reflection-beam-1.0-501b-a23b",
-      "content_hash": "8a4045cb619b0720f6114400aadf19f51ba65d5231382af2335c054dd6760e7b",
+      "content_hash": "644d7fb126ca59ca0057d59f2c448475efe4d4be082e8661952828905cd76406",
       "dossier_path": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "promoted_rules": [],
@@ -288599,7 +288609,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T16:36:45.342Z",
+      "verified_at": "2026-12-08T03:44:14.615Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288819,9 +288829,9 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
       "source_version": "HEAD",
-      "content_hash": "411872c8fd060e908e28cc140ff96198bd75de0cab62165d773ab46a52aa1752",
+      "content_hash": "6d142a4180955a5113cee4b40f21c3ef3018be5ae61ecb00743f909ffbc9857b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T16:37:10.261Z"
+      "persisted_at": "2026-12-08T03:44:35.149Z"
     },
     "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran": {
       "item_id": "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran",
@@ -296186,9 +296196,9 @@
       "title": "Agent Contract: skyhook-io-radar-learnings Autonomous Specialist Persona",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "1014b87cd599c21cd17714b719d9a4ee6da7132816b866a563cc9cb7d3bf8f9b",
+      "content_hash": "f08ec6c198a18efa1f46280d077924dbb083ce0e2d59fde898b9f426d722b387",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T03:23:37.870Z"
+      "persisted_at": "2026-12-08T03:44:36.475Z"
     },
     "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo": {
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -299918,8 +299928,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "1c183ca0",
-      "content_hash": "ded6532c6b68ebdd12be60c2a5cd5b543e5d8a89a5139e670a7572f4914bc6f4",
+      "source_version": "8bf79717",
+      "content_hash": "3fd7c6a5befc718f4116144e1381e28384926da52fb4eeeaee85f50cc8f8de88",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -299952,6 +299962,11 @@
           "number": 12635,
           "title": "feat!: compute churn over a fixed window of recent commits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12874,
+          "title": "skip merge commits and commits with a missing parent",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -299959,7 +299974,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T15:31:20.250Z",
+      "verified_at": "2026-12-08T03:44:15.612Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299975,10 +299990,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "1c183ca0",
-      "content_hash": "8297a77c4f9e6569f8e2172902f1aa7a0481420990cf65cccbe20169767d7f0a",
+      "source_version": "8bf79717",
+      "content_hash": "5d0cd29dcce14fb6bf3223d2e31525fb84dafdc3ae58b06ee23eadf99434df20",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T15:31:21.100Z"
+      "persisted_at": "2026-12-08T03:44:16.540Z"
     },
     "rule-9158": {
       "learning_id": "rule-9158",
@@ -300014,9 +300029,9 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8773667f7d2ae066bc84fab7e440fac38a85b98d1809a47b8e417454690d83c",
+      "content_hash": "360b7028613ca57c0f12cebc8fe4180b35b923e3f14356343f0d895c60c93089",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T15:31:33.162Z"
+      "persisted_at": "2026-12-08T03:44:34.318Z"
     },
     "rule-9159": {
       "learning_id": "rule-9159",
@@ -304483,10 +304498,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "1c183ca0",
-      "content_hash": "6fac710ddd3845814d34a10716b8c990730475986ccfab9ebfbdea9509da7cfc",
+      "source_version": "8bf79717",
+      "content_hash": "6d6221f01639a40e5cdc595630ba94e169a37fe85c99420893d48cc4fac8c06d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:31:21.370Z"
+      "persisted_at": "2026-12-08T03:44:16.800Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -304614,9 +304629,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa336e2abcbd1e472262159a4dc80c2ffaa0584450c9c2fba2f720fe6644ca80",
+      "content_hash": "6ad470bab28b40f44b24ef3049b7a49e531be9f744c7cf2dd7d45ce97d1a5162",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:31:33.394Z"
+      "persisted_at": "2026-12-08T03:44:34.572Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -448611,6 +448626,120 @@
       "content_hash": "4b8c9100c34d052d5865c3df616db0f3fc1a047a7c56b7457dcd5f670767abd1",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T03:34:05.532Z"
+    },
+    "rule-12874": {
+      "learning_id": "rule-12874",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12874,
+      "title": "skip merge commits and commits with a missing parent",
+      "source_url": "https://github.com/o2sh/onefetch",
+      "source_version": "8bf79717",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T03:44:15.612Z"
+    },
+    "candidate_directive-skip-merge-commits-and-commits-with-a-missing-parent": {
+      "item_id": "candidate_directive-skip-merge-commits-and-commits-with-a-missing-parent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NO8U-skip-merge-commits-and-commits-with-a-missing-parent.md",
+      "title": "skip merge commits and commits with a missing parent",
+      "repository": "o2sh/onefetch",
+      "source_version": "8bf79717",
+      "content_hash": "449768298241f14854cd86dd4280ebd00f09b9b3f3b8a26562173c801b34b01a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-08T03:44:16.255Z"
+    },
+    "rule-12875": {
+      "learning_id": "rule-12875",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12875,
+      "title": "polish drawer issue cards, deduplicate banners, and align renderer cards",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "b8241553",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T03:44:23.555Z"
+    },
+    "candidate_directive-polish-drawer-issue-cards-deduplicate-banners-and-align-renderer-cards": {
+      "item_id": "candidate_directive-polish-drawer-issue-cards-deduplicate-banners-and-align-renderer-cards",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NUE4-polish-drawer-issue-cards-deduplicate-banners-and-align-renderer-cards.md",
+      "title": "polish drawer issue cards, deduplicate banners, and align renderer cards",
+      "repository": "skyhook-io/radar",
+      "source_version": "b8241553",
+      "content_hash": "2dad7c5a35964c0b7695a05c988ad780389d9d2bad36baaf0e20f75b0cb3f849",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T03:44:24.226Z"
+    },
+    "rule-12876": {
+      "learning_id": "rule-12876",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12876,
+      "title": "js/plugins/compat-oai): send tool descriptions to the model",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "ffce0b37",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T03:44:29.458Z"
+    },
+    "candidate_directive-js-plugins-compat-oai-send-tool-descriptions-to-the-model": {
+      "item_id": "candidate_directive-js-plugins-compat-oai-send-tool-descriptions-to-the-model",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NYX7-js-plugins-compat-oai-send-tool-descriptions-to-the-model.md",
+      "title": "js/plugins/compat-oai): send tool descriptions to the model",
+      "repository": "genkit-ai/genkit",
+      "source_version": "ffce0b37",
+      "content_hash": "4fe84bbef75b1b1e76606fd38ad9371effa2c465a61eb61ec8be43689d2a6671",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T03:44:30.096Z"
+    },
+    "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-genkit-ai-genkit-content-information-intelligence-genkit-ai-genkit-core-invarian.md",
+      "title": "Content & Information Intelligence: genkit-ai/genkit Core Invariants",
+      "repository": "genkit-ai/genkit",
+      "source_version": "ffce0b37",
+      "content_hash": "865e892f30545be32aad44f2743ece7fd15d513acc72823855b0a93286e99530",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T03:44:30.351Z"
+    },
+    "candidate_directive-churn-skip-merge-commits-and-commits-with-a-missing-parent": {
+      "item_id": "candidate_directive-churn-skip-merge-commits-and-commits-with-a-missing-parent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O1YS-churn-skip-merge-commits-and-commits-with-a-missing-parent.md",
+      "title": "churn): skip merge commits and commits with a missing parent",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3359a369f6c75a53ae456a4dbff3991bdb5eb333c4d12afa08c48e726295012",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-08T03:44:34.037Z"
+    },
+    "candidate_directive-ui-polish-drawer-issue-cards-deduplicate-banners-and-align-renderer-cards": {
+      "item_id": "candidate_directive-ui-polish-drawer-issue-cards-deduplicate-banners-and-align-renderer-cards",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O3FT-ui-polish-drawer-issue-cards-deduplicate-banners-and-align-renderer-cards.md",
+      "title": "ui): polish drawer issue cards, deduplicate banners, and align renderer cards",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa63da829b2161acec2dc050caf293cc292a3e8e5b3ffbc44ba9d0aa53fc8b4b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T03:44:35.949Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T03:33:59.131Z",
+  "last_updated": "2026-12-08T03:44:29.786Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "7031efd45a79c1fdf04c778cd3e20ad9a062407c1f00dcf43c1173a505f2a5b9",
-      "verified_at": "2026-12-07T01:11:26.881Z",
+      "content_hash": "1085333167f7d0ce6aa6616f31745d9cbdfb86259f95afb0b47afbacba368769",
+      "verified_at": "2026-12-08T03:44:23.898Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T01:11:26.881Z"
+      "last_updated": "2026-12-08T03:44:23.898Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "ded6532c6b68ebdd12be60c2a5cd5b543e5d8a89a5139e670a7572f4914bc6f4",
-      "verified_at": "2026-12-06T15:31:20.565Z",
+      "content_hash": "3fd7c6a5befc718f4116144e1381e28384926da52fb4eeeaee85f50cc8f8de88",
+      "verified_at": "2026-12-08T03:44:15.952Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T15:31:20.565Z"
+      "last_updated": "2026-12-08T03:44:15.952Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "8be2227ff82f4985fddae9ce4c111b9c00ac14a3c68c5bb8548334287c9c5966",
-      "verified_at": "2026-12-04T22:34:27.387Z",
+      "content_hash": "bf04f0ab02ef70fa33998bb0a46577ec2e417e3448a7b2810b96e8ea3926baf2",
+      "verified_at": "2026-12-08T03:44:29.785Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:34:27.387Z"
+      "last_updated": "2026-12-08T03:44:29.785Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -13881,14 +13881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "content_hash": "8a4045cb619b0720f6114400aadf19f51ba65d5231382af2335c054dd6760e7b",
-      "verified_at": "2026-12-03T16:36:45.770Z",
+      "content_hash": "644d7fb126ca59ca0057d59f2c448475efe4d4be082e8661952828905cd76406",
+      "verified_at": "2026-12-08T03:44:14.998Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T16:36:45.770Z"
+      "last_updated": "2026-12-08T03:44:14.998Z"
     },
     "webrecorder/pywb": {
       "repository": "webrecorder/pywb",

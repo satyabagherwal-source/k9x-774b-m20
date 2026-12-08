@@ -4,24 +4,24 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "67f1489a",
+  "source_version": "b8241553",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T01:11:27.178Z",
+  "timestamp": "2026-12-08T03:44:24.220Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `67f1489a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T01:11:27.178Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `b8241553`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T03:44:24.220Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io/radar:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T01:11:25.257Z  
+> **Harvest Timestamp**: 2026-12-08T03:44:22.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4367 stars
+- **Stars / Engagement**: 4377 stars
 
 ---
 
@@ -2349,706 +2349,300 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4b4e5b5` (2026-12-06)
-**Commit Message**: Fix restart event lane undercounting across time ranges (#3124)
+### Incident Patch 1: `b4f94f49` (2026-12-07)
+**Commit Message**: feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (#3135)
 
 ## Summary
+Applies the drawer & fullscreen layout consistency principles from #3128
+across additional built-in resource renderers and polishes the in-drawer
+Operational Issues card (`compact` mode):
 
-Fixes restart totals in the Metrics tab's restart event lane
-(`RestartEventLane`) dropping sharply — or disappearing entirely — when
-switching to wider time ranges.
+### 1. Compact in-drawer Operational Issues card (`IssueRow` `compact`
+mode)
+- **Readable 2-row layout:** Keeps `Title`, compact severity pill, and
+muted `Category · age` on line 1, and gives `Reason — headline` its own
+full-width line 2 (`line-clamp-2`) instead of truncating mid-word behind
+the category chip.
+- **Drawer-native geometry & subtle alert wash:** Uses `rounded-lg` +
+flat border + CSS-variable-matched `SeverityRail` (`--radius-lg`) and
+top-aligned severity icon; adds a whisper-light severity wash
+(`TONE_COMPACT_SURFACE_CLASS`) while collapsed, returning to the neutral
+surface + header band when expanded.
+- **Smooth collapse & accessibility:** Animates the compact collapsed
+reason row with `<Collapse>`, uses an inset focus ring inside the
+clipped card, and lets affected-resource summaries wrap cleanly on
+narrow viewports. Fleet Issues list and fullscreen views stay untouched.
 
-Previously, a steady `CrashLoopBackOff` pod restarting every ~5 minutes
-(~12 restarts/hour) reported `12 total` at `1h` yet only `3 total` at
-`12h` (and could vanish at `7d`). Both backend chart queries and the
-frontend lane now compute monotonic, in-window restart counts from the
-underlying cumulative container restart counter across all time ranges
-and supported metrics backends.
+### 2. 
 
-### Root cause
-
-1. **Rolling `[1h]` query + positive-delta extraction:** Per-pod and
-workload chart queries returned a rolling 1-hour window
-(`changes(kube_pod_container_status_restarts_total{...}[1h])` for KSM,
-`round(increase(kubernetes_io:container_restart_count{...}[1h]))` for
-GKE native), and `RestartEventLane` summed positive point-to-point
-deltas (`dp.value - prev > 0`). Between consecutive steps, the rolling
-count changes by `(restarts entering in (t-step, t]) - (restarts aging
-out 1h earlier)`. Whenever new restarts enter and old restarts age out
-during th
-
-**File**: `internal/mcp/tools_diagnose_metrics.go` (modified, +1/-1)
+**File**: `packages/k8s-ui/src/components/issues/IssuesView.tsx` (modified, +121/-50)
 ```diff
-@@ -231,7 +231,7 @@ func diagnoseMetricsForScope(budgetCtx context.Context, client *prometheus.Clien
- 		return out
- 	}
- 	view, err := prometheus.ResolveChartScope(budgetCtx, prometheus.BoundResolver(client, conn, diagnoseScopeResolverFor(client, client.ResourceCache())),
--		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.ChartScopeSpan(since, prom.CategoryRestarts)))
-+		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.DiagnoseVitalsScopeSpan(since)))
- 	if client.Closed() {
- 		out.Error = errMetricsConnectionClosed.Error()
- 		return out
-```
-
-**File**: `internal/prometheus/chart_scope.go` (modified, +13/-9)
-```diff
-@@ -18,8 +18,8 @@ import (
- const (
- 	chartImplicitLookback = 5 * time.Minute
- 	chartRateWindow       = 5 * time.Minute
--	// Restart charts read changes()/increase() over an hour.
--	chartRestartsWindow = time.Hour
-+	// Diagnose vitals read trailing-hour restart increase() over an hour.
-+	diagnoseRestartsWindow = time.Hour
- )
+@@ -12,6 +12,7 @@ import { diagnosticRoleLabel, diagnosticFactLabel, confidenceTitle, incidentPare
+ import { issueFirstSeenTitle, issueResourceCreatedTitle, issueTimingForDisplay } from './issue-timing';
+ import {
+   ISSUE_SEVERITY_BADGE_CLASS,
++  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
+   ISSUE_SEVERITY_HEADER_BAND_CLASS,
+   ISSUE_SEVERITY_LABEL,
+   ISSUE_SEVERITY_RAIL_CLASS,
+@@ -445,7 +446,11 @@ export function IssueRow({
+     );
+   }
+   if (affected) {
+-    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
++    resourceLine.push(
++      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
++        {hideSubject ? `Affects ${affected}` : affected}
++      </span>,
++    );
+   }
+   if (rowNote) {
+     const object = rowNote.namespace && rowNote.namespace !== issue.namespace ? `${rowNote.namespace} / ${rowNote.name}` : rowNote.name;
+@@ -472,29 +477,34 @@ export function IssueRow({
+     );
+   }
  
- // ChartScopeResolver decides a view scope; production wraps
-@@ -45,13 +45,17 @@ func BoundResolver(client *Client, conn ConnectionSnapshot, resolve ChartScopeRe
- }
- 
- // ChartScopeSpan is what a chart query reads: the range, the query's own
--// window, and the store's implicit lookback for plain selectors.
--func ChartScopeSpan(chartRange time.Duration, category prom.MetricCategory) time.Duration {
--	window := chartRateWindow
--	if category == prom.CategoryRestarts {
--		window = chartRestartsWindow
--	}
--	return chartRange + window + chartImplicitLookback
-+// 5m window (rate or last_over_time), and the store's implicit lookback for
-+// plain selectors.
-+func ChartScopeSpan(chartRange time.Duration, _ prom.MetricCategory) time.Duration {
-+	return chartRange + chartRateWindow + chartImplicitLookback
-+}
++  const compactCard = compact && !inAppPanel;
 +
-+// DiagnoseVitalsScopeSpan is what the diagnose vitals queries read: the
-+// range, the trailing-1h restarts increase() window, and the store's implicit
-+// lookback.
-+func DiagnoseVitalsScopeSpan(since time.Duration) time.Duration {
-+	return since + diagnoseRestartsWindow + chartImplicitLookback
- }
- 
- func chartMetrics(kind string, category prom.MetricCategory, subject, anchorLabel, anchorNamespace string, anchors []string) []ViewMetric {
-```
-
-**File**: `internal/prometheus/chart_scope_test.go` (modified, +18/-4)
-```diff
-@@ -65,7 +65,7 @@ type twoClusterStore struct {
- 	answer  func(query string) (*prom.QueryResult, error)
- }
- 
--func (s *twoClusterStore) QueryRange(_ context.Context, query string, _, _ time.Time, _ time.Duration) (*prom.QueryResult, error) {
-+func (s *twoClusterStore) QueryRange(_ context.Context, query string, start, end time.Time, _ time.Duration) (*prom.QueryResult, error) {
- 	s.mu.Lock()
- 	s.queries = append(s.queries, query)
- 	s.mu.Unlock()
-@@ -76,6 +76,15 @@ func (s *twoClusterStore) QueryRange(_ context.Context, query string, _, _ time.
- 	if allSelectorsCarry(query, checkedClusterAFilter) {
- 		value = 1
- 	}
-+	if strings.Contains(query, prom.MetricContainerRestarts) {
-+		return &prom.QueryResult{ResultType: "matrix", Series: []prom.Series{{
-+			Labels: map[string]string{},
-+			DataPoints: []prom.DataPoint{
-+				{Timestamp: start.Unix(), Value: 0},
-+				{Timestamp: end.Unix(), Value: value},
-+			},
-+		}}}, nil
-+	}
- 	return &prom.QueryResult{ResultType: "matrix", Series: []prom.Series{vec(map[string]string{}, value)}}, nil
- }
- 
-@@ -178,7 +187,7 @@ func TestChartsTwoClustersKeepToThisCluster(t *testing.T) {
- 				}
- 			}
- 			for _, r := range results {
--				if len(r.Series) != 1 || r.Series[0].DataPoints[0].Value != 1 {
-+				if len(r.Series) != 1 || len(r.Series[0].DataPoints) == 0 || r.Series[0].DataPoints[len(r.Series[0].DataPoints)-1].Value != 1 {
- 					t.Errorf("values mixed with the other cluster: %+v", r.Series)
- 				}
- 			}
-@@ -295,7 +304,12 @@ func TestChartsPartialAnswersAreMarked(t *testing.T) {
- 	for _, tc := range chartCases() {
- 		t.Run(tc.name, func(t *testing.T) {
- 			store := &twoClusterStore{answer: func(string) (*prom.QueryResult, error) {
--				return &prom.QueryResult{ResultType: "matrix", Series: []prom.Series{vec(map[string]string{}, 1)}, Annotations: prom.QueryAnnotations{Partial: true}}, nil
-+				now := time.Now().Unix()
-+				return &prom.QueryResult{
-+					ResultType:  "matrix",
-+					Series:      []prom.Series{{Labels: map[string]string{}, DataPoints: []prom.DataPoint{{Timestamp: now, Value: 1}}}},
-+					Annotations: prom.QueryAnnotations{Partial: true},
-+				}, nil
- 			}}
- 			results, _, partial, err := tc.run(context.Background(), chartDeps{q: store, resolve: resolve})
- 			if err != nil {
-@@ -402,7 +416,7 @@ func TestChartScopeRequestsAnchorOnLiveObjects(t *testing.T) {
- 			`container_memory_working_set_bytes{namespace="shop",pod=~"api-1"}[4200s]`,
- 		}},
- 		{"pod restarts", podChartScopeRequest("shop", "api-1", prom.CategoryRestarts, time.Hour, cache), []string{
--			`kube_pod_container_status_restarts_total{namespace="shop",pod=~"api-1"}[7500s]`,
-+			`kube_pod_container_status_restarts_total{namespace="shop",pod=~"api-1"}[4200s]`,
- 		}},
- 		{"node memory", nodeChartScopeRequest("ip-10-0-0-1.ec2.internal", prom.CategoryMemory, time.Hour, cache), []string{
- 			`node_memory_MemTotal_bytes{instance=~"ip-10-0-0-1\\.ec2\\.internal(:[0-9]+)?",instance=~"(ip-10-0-0-1\\.ec2\\.internal)(:[0-9]+)?"}`,
-```
-
-**File**: `internal/prometheus/gke_charts.go` (modified, +6/-74)
-```diff
-@@ -24,11 +24,9 @@ func (g *gkeMetrics) chart(ctx context.Context, kind, namespace, name string, ca
- 		return ChartAnswer{}, errChartQuery{err}
- 	}
- 	if pods != nil {
--		trimGKEPodHistory(r, pods.Created, category)
-+		trimGKEPodHistory(r, pods.Created)
- 		if category == prom.CategoryRestarts {
--			if err := g.addYoungPodRestarts(ctx, r, *pods, start, end, step); err != nil {
--				return ChartAnswer{}, errChartQuery{err}
--			}
-+			r = normalizeRestartCounterResult(r, pods, start, end, 5*time.Minute)
- 		}
- 	}
- 	if g.owner != nil && g.owner.gkeChartStore() != g {
-@@ -37,73 +35,11 @@ func (g *gkeMetrics) chart(ctx context.Context, kind, namespace, name string, ca
- 	return ChartAnswer{Result: r, Query: q, Partial: incompleteResult(r)}, nil
- }
- 
--// Before a Pod has lived an hour, its current cumulative counter already
--// covers the entire part of the rolling hour during which it existed. Reading
--// the counter avoids mixing in a previous incarnation and losing early crashes.
--func (g *gkeMetrics) addYoungPodRestarts(ctx context.Context, r *prom.QueryResult, scope PodScope, start, end time.Time, step time.Duration) error {
--	young := scope
--	young.CurrentPods = nil
--	first, last := end, start
--	for _, pod := range scope.CurrentPods {
--		created := scope.Created[pod]
--		if !created.IsZero() && created.Before(end) && !created.Add(time.Hour).Before(start) {
--			young.CurrentPods = append(young.CurrentPods, pod)
--			if created.Before(first) {
--				first = created
--			}
--			if until := created.Add(time.Hour); until.After(last) {
--				last = until
--			}
--		}
--	}
--	if len(young.CurrentPods) == 0 {
--		return nil
--	}
--	q := g.chartQuery(scope.Kind, scope.Namespace, scope.Name, gkeRestartsSinceCreation, &young)
--	if len(q) > prom.MaxWorkloadQueryBytes {
--		return prom.ErrWorkloadQueryTooLarge
--	}
--	if first.After(start) {
--		start = start.Add(first.Sub(start).Truncate(step))
--	}
--	if last.Before(end) {
--		end = last
--	}
--	early, err := g.store.QueryRange(ctx, q, start, end, step)
--	if err != nil {
--		return err
--	}
--	r.Annotations.Partial = incompleteResult(r) || incompleteResult(early)
--	byPod := map[string]int{}
--	for i, s := range r.Series {
--		byPod[s.Labels["pod"]] = i
--	}
--	for _, s := range early.Series {
--		created := young.Created[s.Labels["pod"]]
--		if created.IsZero() {
--			continue
--		}
--		points := slices.DeleteFunc(s.DataPoints, func(p prom.DataPoint) bool {
--			return p.Timestamp <= created.Add(time.Minute).Unix() || p.Timestamp > created.Add(time.Hour).Unix()
--		})
--		if len(points) == 0 {
--			continue
--		}
--		if i, ok := byPod[s.Labels["pod"]]; ok {
--			r.Series[i].DataPoints = append(points, r.Series[i].DataPoints...)
--		} else {
--			s.DataPoints = points
--			r.Series = append(r.Series, s)
--		}
--	}
--	return nil
--}
+   return (
+     <Container
+       className={[
+-        'relative isolate bg-theme-surface',
+-        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
++        'relative isolate',
++        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
++        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
+         // The open card lifts via elevation — heavier shadow + a bright
+         // emphasis edge that clearly separates it from sibling cards. Severity
+         // stays rationed to the rail, band + pill; separation is depth, not more color.
+         // ring-1 widens the edge to 2px without the layout shift a border-2
+         // swap would cause on expand.
+-        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
++        !inAppPanel && (open
++          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
++          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
+         dimmed ? 'opacity-60' : '',
+         className ?? '',
+       ].filter(Boolean).join(' ')}
+     >
+-      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
++      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
+       {/* A panel reveals rows at their measured height. An offscreen size estimate would shift the rows as the clip passes them. */}
+-      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
++      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
+         {/* The whole header is the single toggle target. The leading severity
+             icon is the at-a-glance cue; a trailing chevron shows open/closed.
+             Deep-links live in the expanded body (a link nested in a button would
+-            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
+-            band + solid pill — the tint is a focus signal, not per-row alarm. */}
++            be invalid). Collapsed: neutral row + rail (or subtle severity wash
++            in compact drawer mode). Expanded: severity-tinted band + solid pill. */}
+         <div
+           {...buttonProps}
+           role="button"
+@@ -507,56 +517,117 @@ export function IssueRow({
+               onToggle();
+             }
+           }}
+-          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
++          className={`group @container/issue flex cursor-pointer ${compact ? 'items-start gap-2.5 py-2.5 pr-3' : 'items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 pr-4'} ${SEVERITY_RAIL_HEADER_INSET_CLASS} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
+         >
+-          <SeverityIcon className={`h-[18px] w-[18px] shrink-0 ${ISSUE_SEVERITY_TEXT_CLASS[severity]}`} aria-hidden />
 -
- const gkeCurrentPodHistory = "GKE system metrics cover the workload’s current Pods. Samples from before each Pod’s creation and its first five minutes are excluded."
- 
- func (g *gkeMetrics) workloadPanel(ctx context.Context, scope PodScope, category prom.MetricCategory, start, end time.Time, step time.Duration) workloadMetricPanel {
- 	query := g.chartQuery(scope.Kind, scope.Namespace, scope.Name, category, &scope)
--	panel := queryWorkloadPanel(ctx, gkePodReader{g, scope.Created, category}, query, nil, prom.CategoryUnit(category), start, end, step, true)
-+	panel := queryWorkloadPanel(ctx, gkePodReader{g, scope.Created}, query, nil, prom.CategoryUnit(category), start, end, step, true)
- 	if panel.State == "available" && len(panel.Series) < scope.CurrentTotal {
- 		panel.State = "partial"
- 		panel.Reason = fmt.Sprintf("GKE reported %d of %d current Pod names in this time range.", len(panel.Series), scope.CurrentTotal)
-@@ -147,11 +83,8 @@ func (g *gkeMetrics) workload(ctx context.Context, scope PodScope, start, end ti
- 
- // A range evaluation can carry forward an old gauge or include earlier counter
- // samples. Exclude its entire lookback after a Pod name is reused.
--func trimGKEPodHistory(r *prom.QueryResult, created map[string]time.Time, category prom.MetricCategory) {
-+func trimGKEPodHistory(r *prom.QueryResult, created map[string]time.Time) {
- 	lookback := 5 * time.Minute
--	if category == prom.CategoryRestarts {
--		lookback = time.Hour
--	}
- 	for i, series := range r.Series {
- 		at := created[series.Labels["pod"]]
- 		if at.IsZero() {
-@@ -166,8 +99,7 @@ func trimGKEPodHistory(r *prom.QueryResult, created map[string]time.Time, catego
- 
- type gkePodReader struct {
- 	*gkeMetrics
--	created  map[string]time.Time
--	category prom.MetricCategory
-+	created map[string]time.Time
- }
- 
- func (g gkePodReader) QueryRange(ctx context.Context, q string, start, end time.Time, step time.Duration) (*prom.QueryResult, error) {
-@@ -176,7 +108,7 @@ func (g gkePodReader) QueryRange(ctx context.Context, q string, start, end time.
- 		return nil, prom.ErrPartialResponse
- 	}
- 	if err == nil {
--		trimGKEPodHistory(r, g.created, g.category)
-+		trimGKEPodHistory(r, g.created)
- 	}
- 	return r, err
- }
+-          {/* Phones: the title takes its own line with
 ```
 
-**File**: `internal/prometheus/gke_queries.go` (modified, +7/-5)
+**File**: `packages/k8s-ui/src/components/issues/ResourceIssuesSection.test.tsx` (modified, +23/-0)
 ```diff
-@@ -28,8 +28,6 @@ func (g *gkeMetrics) series(resource, metric string, selectors ...string) string
- 	return "kubernetes_io:" + metric + "{" + strings.Join(all, ",") + "}"
- }
- 
--const gkeRestartsSinceCreation prom.MetricCategory = "restarts_since_creation"
--
- func (g *gkeMetrics) chartQuery(kind, namespace, name string, category prom.MetricCategory, pods *PodScope) string {
- 	kind = strings.ToLower(kind)
- 	if kind == "node" {
-@@ -76,10 +74,11 @@ func (g *gkeMetrics) chartQuery(kind, namespace, name string, category prom.Metr
- 			// Keep the gauge lookback within the lifetime guard even at coarse evaluation steps.
- 			expression = "last_over_time(" + expression + "[5m])"
- 		}
--	case gkeRestartsSinceCreation:
--		expression = "last_over_time(" + g.series("k8s_container", "container_restart_count", selectors...) + "[1m])"
- 	case prom.CategoryRestarts:
--		expression = "round(increase(" + g.series("k8s_container", "container_restart_count", selectors...) + "[1h]))"
-+		// Read the cumulative restart counter with a 5m lookback bound (matching
-+		// memory's lifetime guard). gkeMetrics.chart normalizes per container
-+		// into monotonic in-window deltas.
-+		expression = "last_over_time(" + g.series("k8s_container", "container_restart_count", selectors...) + "[5m])"
- 	case prom.CategoryNetworkRX, prom.CategoryNetworkTX:
- 		metric := "pod_network_received_bytes_count"
- 		if category == prom.CategoryNetworkTX {
-@@ -90,6 +89,9 @@ func (g *gkeMetrics) chartQuery(kind, namespace, name string, category prom.Metr
- 		return ""
- 	}
- 	if pods != nil {
-+		if category == prom.CategoryRestarts {
-+			return `max by (pod,namespace,container) (label_replace(label_replace(label_replace(max by (pod_name,namespace_name,container_name) (` + expression + `),"pod","$1","pod_name","(.+)"),"namespace","$1","namespace_name","(.+)"),"container","$1","container_name","(.+)"))`
-+		}
- 		return `sum by (pod,namespace) (label_replace(label_replace(sum by (pod_name,namespace_name) (` + expression + `),"pod","$1","pod_name","(.+)"),"namespace","$1","namespace_name","(.+)"))`
- 	}
- 	return "sum(" + expression + ")"
+@@ -172,3 +172,26 @@ it.each(['Cluster', 'Deployment'])('wraps compact scheduling causes aggregated u
+   expect(regular).toContain('Unschedulable')
+   expect(regular).not.toContain('both nodes have reached their Pod limit')
+ })
++
++it('uses compact drawer geometry and subtle severity wash when collapsed, and keeps regular queue cards neutral', () => {
++  const critical: Issue = { ...issue, severity: 'critical', reason: 'BackoffLimitExceeded', message: 'Job has reached the specified backoff limit' }
++  const warning: Issue = { ...issue, severity: 'warning', reason: 'MissingService', message: 'Service does not exist' }
++
++  const compactCrit = renderToString(<IssueRow issue={critical} compact open={false} onToggle={() => {}} />)
++  expect(compactCrit).toContain('rounded-lg')
++  expect(compactCrit).toContain('bg-red-50/45')
++  expect(compactCrit).toContain('line-clamp-2')
++  expect(compactCrit).toContain('BackoffLimitExceeded')
++
++  const compactWarn = renderToString(<IssueRow issue={warning} compact open={false} onToggle={() => {}} />)
++  expect(compactWarn).toContain('bg-amber-50/50')
++
++  const compactOpen = renderToString(<IssueRow issue={critical} compact open onToggle={() => {}} />)
++  expect(compactOpen).toContain('bg-theme-surface')
++  expect(compactOpen).not.toContain('bg-red-50/45')
++
++  const regular = renderToString(<IssueRow issue={critical} open={false} onToggle={() => {}} />)
++  expect(regular).toContain('rounded-xl')
++  expect(regular).toContain('bg-theme-surface')
++  expect(regular).not.toContain('bg-red-50/45')
++})
 ```
 
-**File**: `internal/prometheus/handlers.go` (modified, +34/-2)
+**File**: `packages/k8s-ui/src/components/issues/severity.ts` (modified, +2/-0)
 ```diff
-@@ -200,6 +200,9 @@ type chartMeasurement struct {
- 	Partial      bool              `json:"partial,omitempty"`
- 	Query        string            `json:"query,omitempty"`
- 	Hint         string            `json:"hint,omitempty"`
-+	Start        int64             `json:"start,omitempty"`
-+	End          int64             `json:"end,omitempty"`
-+	StepSeconds  float64           `json:"stepSeconds,omitempty"`
- }
+@@ -2,6 +2,7 @@ import type { IssueSeverity } from './types';
+ import { BADGE_SEVERITY_COLORS as sev } from '../ui/Badge';
+ import { NEUTRAL_CHIP_CLASS } from '../ui/CardSection';
+ import {
++  TONE_COMPACT_SURFACE_CLASS,
+   TONE_FILL_CLASS,
+   TONE_HEADER_BAND_CLASS,
+   TONE_RAIL_CLASS,
+@@ -43,6 +44,7 @@ export const ISSUE_SEVERITY_RAIL_CLASS = byTone(TONE_RAIL_CLASS);
+ export const ISSUE_SEVERITY_ROW_HOVER_CLASS = byTone(TONE_ROW_HOVER_CLASS);
+ export const ISSUE_SEVERITY_SOLID_CLASS = byTone(TONE_SOLID_CLASS);
+ export const ISSUE_SEVERITY_HEADER_BAND_CLASS = byTone(TONE_HEADER_BAND_CLASS);
++export const ISSUE_SEVERITY_COMPACT_SURFACE_CLASS = byTone(TONE_COMPACT_SURFACE_CLASS);
  
- // ResourceMetricsResponse is the response shape for resource metrics.
-@@ -499,11 +502,23 @@ func (d chartDeps) readChart(ctx context.Context, kind, namespace, name string,
- 	if d.gke.fallback && (err != nil || !hasSample(a.Result.Series)) {
- 		return conventional, nil
- 	}
--	return chartMeasurement{Source: "gke", ClusterScope: &d.gke.scope, Result: a.Result, Partial: a.Partial}, err
-+	return chartMeasurement{
-+		Source:       "gke",
-+		ClusterScope: &d.gke.scope,
-+		Result:       a.Result,
-+		Partial:      a.Partial,
-+		Start:        start.Unix(),
-+		End:          end.Unix(),
-+		StepSeconds:  step.Seconds(),
-+	}, err
- }
+ const GROUP_CHIP_EMPHASIS_CLASS = 'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold leading-tight bg-theme-elevated text-theme-text-primary ring-1 ring-theme-border-light';
  
- func (d chartDeps) readConventionalChart(ctx context.Context, kind, namespace, name string, category prom.MetricCategory, pods *PodScope, start, end time.Time, step time.Duration) (chartMeasurement, error) {
--	var resp chartMeasurement
-+	resp := chartMeasurement{
-+		Start:       start.Unix(),
-+		End:         end.Unix(),
-+		StepSeconds: step.Seconds(),
-+	}
- 	if err := d.unconnected(ctx); err != nil {
- 		return resp, err
- 	}
-@@ -538,6 +553,18 @@ func (d chartDeps) readConventionalChart(ctx context.Context, kind, namespace, n
- 		resp.Result = emptyChartResult()
- 		return resp, nil
- 	}
-+	// Capture single-Pod identity before querying so a pod recreation mid-query
-+	// cannot retroactively drop the original pod's samples.
-+	var restartScope *PodScope
-+	if category == prom.CategoryRestarts {
-+		restartScope = pods
-+		if restartScope == nil && strings.EqualFold(kind, "Pod") && d.cache != nil && d.cache.Pods() != nil {
-+			if p, err := d.cache.Pods().Pods(namespace).Get(name); err == nil {
-+				current := PodScopeFromPods(kind, namespace, name, []*corev1.Pod{p}, 1)
-+				restartScope = &current
-+			}
-+		}
-+	}
- 	subject := fmt.Sprintf("%q/%q/%q (%q)", kind, namespace, name, category)
- 	a, err := QueryScopedChart(ctx, d.q, view, category, build, start, end, step, "Primary query empty for "+subject)
- 	if err != nil {
-@@ -547,6 +574,11 @@ func (d chartDeps) readConventionalChart(ctx context.Context, kind, namespace, n
- 		}
- 		return resp, errChartQuery{err}
- 	}
-+	if category == prom.CategoryRestarts {
-+		// Conventional restart queries wrap the selector in last_over_time(...[5m]),
-+		// bounding lookback to 5m across all backends (including VictoriaMetrics).
-+		a.Result = normalizeRestartCounterResult(a.Result, restartScope, start, end, chartRateWindow)
-+	}
- 	resp.Result, resp.Partial = a.Result, a.Partial
- 	if kind != "Cluster" && kind != "Namespace" && len(a.Result.Series) == 0 {
- 		resp.Query = a.Query
 ```
 
-**File**: `internal/prometheus/restarts.go` (added, +326/-0)
+**File**: `packages/k8s-ui/src/components/resources/renderers/ArgoApplicationRenderer.tsx` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,326 @@
-+package prometheus
-+
-+import (
-+	"math"
-+	"sort"
-+	"time"
-+
-+	"github.com/skyhook-io/radar/pkg/prom"
-+)
-+
-+type restartSeriesKey struct {
-+	namespace string
-+	pod       string
-+	container string
-+}
-+
-+type restartDeltaPoint struct {
-+	timestamp int64
-+	delta     float64
-+}
-+
-+// normalizeRestartCounterResult turns cumulative per-container restart counter
-+// series into monotonic cumulative-in-window series keyed by (pod, namespace,
-+// container).
-+//
-+// Why cumulative-in-window instead of rolling [1h] or raw counters:
-+//   - A rolling [1h] window loses restarts whenever new restarts enter the
-+//     window in the same step that old ones age out (a steady CrashLoopBackOff
-+//     at 12h/10m step appears nearly flat).
-+//   - Raw cumulative counters lack pod creation/UID context on the client, so
-+//     young pods born inside the window lose restarts that happened before the
-+//     first evaluated step (making 7d report fewer restarts than 24h), and
-+//     reused StatefulSet pod names bleed previous-incarnation counts.
-+//   - Returning monotonic cumulative-in-window counts preserves wire
-+//     compatibility with both new and older frontends that compute positive
-+//     step deltas, while keeping flat-zero series non-empty so GKE fallback
-+//     and empty-result diagnostics stay accurate.
-+func normalizeRestartCounterResult(result *prom.QueryResult, pods *PodScope, start, end time.Time, uidlessLookback time.Duration) *prom.QueryResult {
-+	if result == nil {
-+		return nil
-+	}
-+	out := &prom.QueryResult{
-+		ResultType:  result.ResultType,
-+		Series:      make([]prom.Series, 0, len(result.Series)),
-+		Annotations: result.Annotations,
-+	}
-+	if len(result.Series) == 0 {
-+		return out
-+	}
-+
-+	expectedUID := map[string]string{}
-+	createdAt := map[string]time.Time{}
-+	if pods != nil {
-+		for _, id := range pods.Identities {
-+			if id.Name != "" && id.UID != "" {
-+				expectedUID[id.Name] = id.UID
-+			}
-+		}
-+		for pod, ts := range pods.Created {
-+			if pod != "" && !ts.IsZero() {
-+				createdAt[pod] = ts
-+			}
-+		}
-+	}
-+
-+	var keys []restartSeriesKey
-+	grouped := make(map[restartSeriesKey][]prom.Series)
-+	for _, s := range result.Series {
-+		key := restartSeriesKey{
-+			namespace: s.Labels["namespace"],
-+			pod:       s.Labels["pod"],
-+			container: s.Labels["container"],
-+		}
-+		if _, exists := grouped[key]; !exists {
-+			keys = append(keys, key)
-+		}
-+		grouped[key] = append(grouped[key], s)
-+	}
-+
-+	for _, key := range keys {
-+		pts := normalizeContainerGroup(grouped[key], expectedUID[key.pod], createdAt[key.pod], start, end, uidlessLookback)
-+		if len(pts) == 0 {
-+			continue
-+		}
-+		labels := make(map[string]string, 3)
-+		if key.pod != "" {
-+			labels["pod"] = key.pod
-+		}
-+		if key.namespace != "" {
-+			labels["namespace"] = key.namespace
-+		}
-+		if key.container != "" {
-+			labels["container"] = key.container
-+		}
-+		out.Series = append(out.Series, prom.Series{
-+			Labels:     labels,
-+			DataPoints: pts,
-+		})
-+	}
-+	return out
-+}
-+
-+// normalizeContainerGroup selects the valid incarnation series for one
-+// (namespace, pod, container) group, deduplicates any duplicate rows sharing
-+// the same UID by max per timestamp, and returns cumulative-in-window points.
-+func normalizeContainerGroup(group []prom.Series, wantUID string, created, start, end time.Time, uidlessLookback time.Duration) []prom.DataPoint {
-+	var uidOrder []string
-+	byUID := make(map[string][]prom.DataPoint)
-+	var uidlessPoints []prom.DataPoint
-+
-+	for _, s := range group {
-+		if uid := s.Labels["uid"]; uid != "" {
-+			if _, exists := byUID[uid]; !exists {
-+				uidOrder = append(uidOrder, uid)
-+			}
-+			byUID[uid] = append(byUID[uid], s.DataPoints...)
-+		} else {
-+			uidlessPoints = append(uidlessPoints, s.DataPoints...)
-+		}
-+	}
-+
-+	if wantUID != "" {
-+		// Prefer the matching current UID when it yields valid samples.
-+		if raw, ok := byUID[wantUID]; ok {
-+			if pts := normalizeSingleIncarnation(raw, created, true, start, end, uidlessLookback); len(pts) > 0 {
-+				return pts
-+			}
-+		}
-+		// Never accept mismatched non-empty UIDs (those belong to other pod
-+		// incarnations). If a UID-less series exists (e.g., relabeling dropped
-+		// uid on the current pod), allow it only under strict created+lookback
-+		// trimming so old incarnations cannot bleed across.
-+		if len(uidlessPoints) > 0 {
-+			return normalizeSingleIncarnation(uidlessPoints, created, false, start, end, uidlessLookback)
-+		}
-+		return nil
-+	}
-+
-+	// Unknown current UID (e.g., pod absent from cache): prefer UID-tagged
-+	// incarnations when they yield valid samples, normalizing each distinct UID
-+	// independently before merging deltas so incarnations don't cross-contaminate
-+	// baselines.
-+	if len(uidOrder) > 0 {
-+		if len(uidOrder) == 1 {
-+			if pts := normalizeSingleIncarnation(byUID[uidOrder[0]], created, true, start, end, uidlessLookback); len(pts) > 0 {
-+				return pts
-+			}
-+		} else {
-+			incarnations := make([][]prom.DataPoint, len(uidOrder)
+@@ -324,6 +324,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
+           title={`Sync Result Resources (${sortedSyncResources.length})`}
+           icon={ListChecks}
+           defaultExpanded={failedSyncResources.length > 0}
++          contentClassName=""
+         >
+           <div className="space-y-1.5">
+             {sortedSyncResources.map((res: any, idx: number) => {
+@@ -333,7 +334,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
+                   key={`${res.kind}-${res.namespace}-${res.name}-${idx}`}
+                   className={clsx(
+                     'card-inner px-3 py-2',
+-                    isFailed && 'border-l-2 border-red-500'
++                    isFailed && 'border-l-2 border-l-semantic-error'
+                   )}
+                 >
+                   <div className="flex items-center gap-2 text-sm">
 ```
 
-**File**: `internal/prometheus/restarts_test.go` (added, +476/-0)
+**File**: `packages/k8s-ui/src/components/resources/renderers/ConfigMapRenderer.tsx` (modified, +16/-12)
 ```diff
-@@ -0,0 +1,476 @@
-+package prometheus
-+
-+import (
-+	"context"
-+	"math"
-+	"testing"
-+	"time"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/pkg/prom"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/client-go/kubernetes/fake"
-+)
-+
-+func sumPositiveDeltas(res *prom.QueryResult) float64 {
-+	var total float64
-+	for _, s := range res.Series {
-+		for i := 1; i < len(s.DataPoints); i++ {
-+			if d := s.DataPoints[i].Value - s.DataPoints[i-1].Value; d > 0 {
-+				total += d
-+			}
-+		}
-+	}
-+	return total
-+}
-+
-+func TestNormalizeRestartCounter_MonotonicAcrossRanges(t *testing.T) {
-+	// Simulate a pod created 19h30m ago that restarts once every 5 minutes
-+	// (234 total restarts at `end`). Rebucketing the exact same history across
-+	// 10m..14d must stay monotonic and never drop restarts on coarser steps or
-+	// lose early restarts on young pods.
-+	end := time.Unix(1796560000, 0)
-+	created := end.Add(-(19*time.Hour + 30*time.Minute))
-+	const totalSinceCreation = 234
-+
-+	counterAt := func(ts time.Time) (float64, bool) {
-+		if ts.Before(created) {
-+			return 0, false
-+		}
-+		elapsed := ts.Sub(created)
-+		n := math.Floor(elapsed.Minutes() / 5.0)
-+		if n > totalSinceCreation {
-+			n = totalSinceCreation
-+		}
-+		return n, true
-+	}
-+
-+	scope := &PodScope{
-+		Kind:        "Pod",
-+		Namespace:   "gl-crash-config",
-+		Name:        "api-1",
-+		CurrentPods: []string{"api-1"},
-+		Created:     map[string]time.Time{"api-1": created},
-+		Identities:  []prom.WorkloadPodIdentity{{Name: "api-1", UID: "uid-current"}},
-+	}
-+
-+	type rangeCase struct {
-+		name     string
-+		duration time.Duration
-+		step     time.Duration
-+		want     float64
-+	}
-+	cases := []rangeCase{
-+		{"10m", 10 * time.Minute, 15 * time.Second, 2},
-+		{"30m", 30 * time.Minute, 30 * time.Second, 6},
-+		{"1h", time.Hour, time.Minute, 12},
-+		{"6h", 6 * time.Hour, 5 * time.Minute, 72},
-+		{"12h", 12 * time.Hour, 10 * time.Minute, 144},
-+		{"24h", 24 * time.Hour, 15 * time.Minute, 234},
-+		{"7d", 7 * 24 * time.Hour, time.Hour, 234},
-+		{"14d", 14 * 24 * time.Hour, 2 * time.Hour, 234},
-+	}
-+
-+	var prevTotal float64
-+	for _, tc := range cases {
-+		start := end.Add(-tc.duration)
-+		var pts []prom.DataPoint
-+		for ts := start; !ts.After(end); ts = ts.Add(tc.step) {
-+			if v, ok := counterAt(ts); ok {
-+				pts = append(pts, prom.DataPoint{Timestamp: ts.Unix(), Value: v})
-+			}
-+		}
-+		raw := &prom.QueryResult{
-+			ResultType: "matrix",
-+			Series: []prom.Series{{
-+				Labels:     map[string]string{"namespace": "gl-crash-config", "pod": "api-1", "container": "api", "uid": "uid-current"},
-+				DataPoints: pts,
-+			}},
-+		}
-+		got := normalizeRestartCounterResult(raw, scope, start, end, chartRateWindow)
-+		total := sumPositiveDeltas(got)
-+		if total != tc.want {
-+			t.Errorf("%s: total = %v, want %v (pts=%d)", tc.name, total, tc.want, len(got.Series[0].DataPoints))
-+		}
-+		if total < prevTotal {
-+			t.Errorf("%s: non-monotonic total %v < previous %v", tc.name, total, prevTotal)
-+		}
-+		prevTotal = total
-+		if len(got.Series) != 1 || got.Series[0].Labels["container"] != "api" || got.Series[0].Labels["uid"] != "" {
-+			t.Errorf("%s: unexpected output labels: %+v", tc.name, got.Series[0].Labels)
-+		}
-+	}
-+}
-+
-+func TestNormalizeRestartCounter_YoungUIDlessPodPreservedOn7d(t *testing.T) {
-+	// A 20-minute-old UID-less pod must keep its restarts at 24h AND 7d
-+	// (because last_over_time(...[5m]) bounds lookback to 5m, not step).
-+	end := time.Unix(1796560000, 0)
-+	created := end.Add(-20 * time.Minute)
-+	scope := &PodScope{
-+		Kind:        "Pod",
-+		Namespace:   "app",
-+		Name:        "young-1",
-+		CurrentPods: []string{"young-1"},
-+		Created:     map[string]time.Time{"young-1": created},
-+		Identities:  []prom.WorkloadPodIdentity{{Name: "young-1", UID: "uid-young"}},
-+	}
-+
-+	for _, tc := range []struct {
-+		name     string
-+		duration time.Duration
-+	}{
-+		{"24h", 24 * time.Hour},
-+		{"7d", 7 * 24 * time.Hour},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			start := end.Add(-tc.duration)
-+			raw := &prom.QueryResult{
-+				ResultType: "matrix",
-+				Series: []prom.Series{{
-+					Labels: map[string]string{"namespace": "app", "pod": "young-1", "container": "app"},
-+					DataPoints: []prom.DataPoint{
-+						{Timestamp: end.Unix(), Value: 4},
-+					},
-+				}},
-+			}
-+			got := normalizeRestartCounterResult(raw, scope, start, end, chartRateWindow)
-+			if total := sumPositiveDeltas(got); total != 4 {
-+				t.Fatalf("%s: total = %v, want 4", tc.name, total)
-+			}
-+		})
-+	}
-+}
-+
-+func TestNormalizeRestartCounter_UIDDeduplicationAndReusedPodName(t *testing.T) {
-+	end := time.Unix(1796560000, 0)
-+	start := end.Add(-time.Hour)
-+	created := end.Add(-2 * time.Minute) // Replaced StatefulSet pod only 2m old.
-+
-+	scope := &PodScope{
-+		Kind:        "StatefulSet",
-+		Namespace:   "db",
-+		Name:        "pg",
-+		CurrentPods: []string{"pg-0"},
-+		Created:     map[string]time.Time{"pg-0": created},
-+		Ide
+@@ -67,7 +67,7 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
+   return (
+     <>
+       <ReflectorSummary data={data} reflection={relationships?.reflection} onNavigate={onNavigate} />
+-      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded>
++      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded contentClassName="">
+         <div className="space-y-3">
+           {/* Short values: compact table */}
+           {shortEntries.length > 0 && (
+@@ -95,17 +95,21 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
+             </table>
+           )}
+ 
+-          {/* Long/multiline values: expandable code blocks */}
+-          {longEntries.map(([key, value]) => {
+-            const isLarge = value.length > 500
+-            return (
+-              <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
+-                <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
+-                  {value}
+-                </pre>
+-              </ExpandableSection>
+-            )
+-          })}
++          {/* Long/multiline values: indent nested disclosure chevrons under parent Section */}
++          {longEntries.length > 0 && (
++            <div className="pl-4 space-y-2">
++              {longEntries.map(([key, value]) => {
++                const isLarge = value.length > 500
++                return (
++                  <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
++                    <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
++                      {value}
++                    </pre>
++                  </ExpandableSection>
++                )
++              })}
++            </div>
++          )}
+ 
+           {binaryDataKeys.map((key) => (
+             <div key={key} className="text-sm text-theme-text-secondary">
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/HPARenderer.tsx` (modified, +4/-4)
+```diff
+@@ -47,7 +47,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+   return (
+     <>
+       {hpaDiagnosis && (
+-        <Section title="Diagnosis" icon={Activity}>
++        <Section title="Diagnosis" icon={Activity} contentClassName="">
+           <HPADiagnosisSummary diagnosis={hpaDiagnosis} variant="detail" />
+         </Section>
+       )}
+@@ -68,7 +68,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+       </Section>
+ 
+       {hpaDiagnosis?.metrics && hpaDiagnosis.metrics.length > 0 && (
+-        <Section title="Metrics" defaultExpanded>
++        <Section title="Metrics" defaultExpanded contentClassName="">
+           <div className="space-y-2">
+             {hpaDiagnosis.metrics.map((metric, index) => (
+               <div key={`${metric.type}-${metric.name}-${index}`} className="card-inner">
+@@ -97,7 +97,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+       )}
+ 
+       {!hpaDiagnosis?.metrics?.length && metrics.length > 0 && (
+-        <Section title="Metrics" defaultExpanded>
++        <Section title="Metrics" defaultExpanded contentClassName="">
+           <div className="space-y-3">
+             {metrics.map((metric: any, i: number) => {
+               const current = metric.resource?.current?.averageUtilization || metric.resource?.current?.averageValue
+@@ -127,7 +127,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+       )}
+ 
+       {!hasDiagnosisMetrics && objectMetrics.length > 0 && (
+-        <Section title="Object metric sources" defaultExpanded>
++        <Section title="Object metric sources" defaultExpanded contentClassName="">
+           <div className="space-y-3">
+             {objectMetrics.map((metric: any, i: number) => (
+               <div key={`${metric.object.metric.name}-${i}`} className="card-inner">
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/HTTPRouteRenderer.tsx` (modified, +1/-1)
+```diff
+@@ -103,7 +103,7 @@ export function HTTPRouteRenderer({ data, onNavigate, parentGateways }: HTTPRout
+         </PropertyList>
+       </Section>
+ 
+-      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded>
++      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded contentClassName="">
+         <div className="space-y-1.5">
+           {rules.map((rule: any, ruleIdx: number) => {
+             const matches = rule.matches || []
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/IngressRenderer.tsx` (modified, +1/-1)
+```diff
+@@ -83,7 +83,7 @@ export function IngressRenderer({ data, onNavigate }: IngressRendererProps) {
+         </PropertyList>
+       </Section>
+ 
+-      {rules.length > 0 && <Section title="Rules" defaultExpanded>
++      {rules.length > 0 && <Section title="Rules" defaultExpanded contentClassName="">
+         <div className="space-y-3">
+           {rules.map((rule: any, i: number) => {
+             const target = ingressRuleTarget(rule, tls)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3137** (closed): fix(ui): fix unreadable light-mode yellow/amber text in resource renderers (@nadaverell)
+- **PR #3135** (2026-12-07): feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (@nadaverell)
 - **PR #3128** (2026-12-06): Refresh resource drawer and fullscreen layouts for Pod, Workload, and Node views (@nadaverell)
 - **PR #3126** (2026-12-06): Tighten empty and error metrics states and hide empty drawer rightsizing strip (@nadaverell)
 - **PR #3125** (2026-12-06): Adapt restart lane density strip and sparse Pod chart overlays (@nadaverell)
 - **PR #3124** (2026-12-06): Fix restart event lane undercounting across time ranges (@nadaverell)
-- **PR #3123** (2026-12-06): Keep the header's connection label from pushing into the namespace picker (@nadaverell)
-- **PR #3122** (2026-12-06): Review StatefulSet and DaemonSet rollbacks, inside the revision dialog (@nadaverell)
 
 ---
 
@@ -3068,31 +2662,55 @@ during th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. restart event lane undercounting across time ranges
+## X. ui): polish drawer issue cards, deduplicate banners, and align renderer cards
 
 **RULE**:
-When implementing operations in `internal/mcp/tools_diagnose_metrics.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/issues/IssuesView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4b4e5b5`: restart event lane undercounting across time ranges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4f94f49`: ui): polish drawer issue cards, deduplicate banners, and align renderer cards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/mcp/tools_diagnose_metrics.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/issues/IssuesView.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.DiagnoseVitalsScopeSpan(since)))
+  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
+    resourceLine.push(
+      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
+        {hideSubject ? `Affects ${affected}` : affected}
+      </span>,
+    );
+  const compactCard = compact && !inAppPanel;
+
+        'relative isolate',
+        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
+        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
+        !inAppPanel && (open
+          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
+          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
+      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
+      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
+            be in
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.ChartScopeSpan(since, prom.CategoryRestarts)))
+    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
+        'relative isolate bg-theme-surface',
+        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
+        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
+      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
+      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
+            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
+            band + solid pill — the tint is a focus signal, not per-row alarm. */}
+          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CL
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4b4e5b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4f94f49` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,24 +4,24 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "1c183ca0",
+  "source_version": "8bf79717",
   "license": "MIT",
-  "timestamp": "2026-12-06T15:31:20.847Z",
+  "timestamp": "2026-12-08T03:44:16.254Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `1c183ca0`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T15:31:20.847Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `8bf79717`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T03:44:16.254Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 54%
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from o2sh/onefetch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T15:31:19.006Z  
+> **Harvest Timestamp**: 2026-12-08T03:44:14.354Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1190,215 +1190,75 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99318123` (2026-12-05)
-**Commit Message**: feat!: compute churn over a fixed window of recent commits (#1950)
+### Incident Patch 1: `6310e902` (2026-12-06)
+**Commit Message**: fix(churn): skip merge commits and commits with a missing parent
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Merge commits were never diffed but were still counted as diffed.
+In shallow clones, the boundary commit was diffed against the empty
+tree, counting every file as changed. Both are now skipped.
 
-**File**: `DECISIONS.md` (modified, +1/-1)
+The --churn-window help now says it is a maximum.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/wiki/command-line-options.md` (modified, +1/-1)
 ```diff
-@@ -14,4 +14,4 @@ Choices made so far, with reasons. Each one can be revisited.
+@@ -29,7 +29,7 @@ INFO:
+           Maximum NUM of files to be shown in churn [default: 3]
  
- | # | Decision | Reason |
- | --- | --- | --- |
--| P1 | Churn runs on its own thread alongside the commit walk and covers as many commits as it can diff before the walk finishes. `--churn-pool-size` sets a minimum. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. |
-+| P1 | Churn covers the 100 most recent commits (`--churn-window` changes the number), diffed after the commit walk. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. A fixed number gives the same result on every run. |
-```
-
-**File**: `docs/onefetch.1` (modified, +4/-7)
-```diff
-@@ -39,16 +39,13 @@ Maximum NUM of authors to be shown [default: 3]
- .IP
- Maximum NUM of languages to be shown [default: 6]
- .HP
--\fB\-\-number\-of\-file\-churns\fR <NUM>
-+\fB\-\-churn\-files\fR <NUM>
- .IP
--Maximum NUM of file churns to be shown [default: 3]
-+Maximum NUM of files to be shown in churn [default: 3]
- .HP
--\fB\-\-churn\-pool\-size\fR <NUM>
-+\fB\-\-churn\-window\fR <NUM>
- .IP
--Minimum NUM of commits from HEAD used to compute the churn summary
--.IP
--By default, the actual value is non\-deterministic due to time\-based computation and will
--be shown in the field label as "Churn (NUM)"
-+NUM of most recent commits to compute churn from [default: 100]
- .HP
- \fB\-\-activity\-months\fR <NUM>
- .IP
-```
-
-**File**: `docs/wiki/command-line-options.md` (modified, +4/-6)
-```diff
-@@ -25,13 +25,11 @@ INFO:
-       --number-of-languages <NUM>
-           Maximum NUM of languages to be shown [default: 6]
- 
--      --number-of-file-churns <NUM>
--          Maximum NUM of file churns to be shown [default: 3]
-+      --churn-files <NUM>
-+          Maximum NUM of files to be shown in churn [default: 3]
- 
--      --churn-pool-size <NUM>
--          Minimum NUM of commits from HEAD used to compute the churn summary
--
--          By default, the actual value is non-deterministic due to time-based computation and will be shown in the field label as "Churn (NUM)"
-+      --churn-window <NUM>
-+          NUM of most recent commits to compute churn from [default: 100]
+       --churn-window <NUM>
+-          NUM of most recent commits to compute churn from [default: 100]
++          Maximum NUM of most recent commits to compute churn from [default: 100]
  
        --activity-months <NUM>
            NUM of months shown in the activity field [default: 12]
 ```
 
-**File**: `presets/cowsay.jsonc` (modified, +2/-2)
+**File**: `src/cli.rs` (modified, +1/-1)
 ```diff
-@@ -4,8 +4,8 @@
-     "no-title": false,
-     "number-of-authors": 4,
-     "number-of-languages": 5,
--    "number-of-file-churns": 4,
--    "churn-pool-size": 1000,
-+    "churn-files": 4,
-+    "churn-window": 1000,
-     "activity-months": 6,
-     "exclude": ["vendor/", "*.lock"],
-     "ignore-author": "\\[bot\\]$",
-```
-
-**File**: `src/cli.rs` (modified, +4/-7)
-```diff
-@@ -61,15 +61,12 @@ pub struct InfoArgs {
-     /// Maximum NUM of languages to be shown [default: 6]
+@@ -64,7 +64,7 @@ pub struct InfoArgs {
+     /// Maximum NUM of files to be shown in churn [default: 3]
      #[arg(long, value_name = "NUM")]
-     pub number_of_languages: Option<usize>,
--    /// Maximum NUM of file churns to be shown [default: 3]
-+    /// Maximum NUM of files to be shown in churn [default: 3]
+     pub churn_files: Option<usize>,
+-    /// NUM of most recent commits to compute churn from [default: 100]
++    /// Maximum NUM of most recent commits to compute churn from [default: 100]
      #[arg(long, value_name = "NUM")]
--    pub number_of_file_churns: Option<usize>,
--    /// Minimum NUM of commits from HEAD used to compute the churn summary
--    ///
--    /// By default, the actual value is non-deterministic due to time-based computation
--    /// and will be shown in the field label as "Churn (NUM)"
-+    pub churn_files: Option<usize>,
-+    /// NUM of most recent commits to compute churn from [default: 100]
-     #[arg(long, value_name = "NUM")]
--    pub churn_pool_size: Option<usize>,
-+    pub churn_window: Option<usize>,
+     pub churn_window: Option<usize>,
      /// NUM of months shown in the activity field [default: 12]
-     #[arg(
-         long,
 ```
 
-**File**: `src/config.rs` (modified, +2/-2)
+**File**: `src/data/fields/churn.rs` (modified, +9/-5)
 ```diff
-@@ -16,8 +16,8 @@ pub struct Config {
-     pub no_title: bool,
-     pub number_of_authors: Option<usize>,
-     pub number_of_languages: Option<usize>,
--    pub number_of_file_churns: Option<usize>,
--    pub churn_pool_size: Option<usize>,
-+    pub churn_files: Option<usize>,
-+    pub churn_window: Option<usize>,
-     pub activity_months: Option<usize>,
-     pub exclude: Vec<String>,
-     pub ignore_author: Option<String>,
-```
-
-**File**: `src/data/builder.rs` (modified, +5/-7)
-```diff
-@@ -22,6 +22,7 @@ use super::manifest::Manifest;
- use super::title::Title;
- use super::{Info, InfoOptions};
- use crate::data::git::LatestTag;
-+use crate::data::git::churn::ChurnPair;
- use crate::data::git::metrics::GitMetrics;
- use crate::dates;
- use crate::language::Language;
-@@ -212,15 +213,12 @@ impl InfoBuilder {
-         self
-     }
+@@ -69,10 +69,13 @@ fn compute_diff_with_parent(
+ ) -> Result<bool> {
+     let mut parents = commit.parent_ids();
+     let parents = (
+-        parents
+-            .next()
+-            .and_then(|parent_id| parent_id.object().ok()?.into_commit().tree_id().ok())
+-            .unwrap_or_else(|| gix::hash::ObjectId::empty_tree(repo.object_hash()).attach(repo)),
++        match parents.next() {
++            Some(parent_id) => match parent_id.try_object()? {
++                Some(parent) => parent.into_commit().tree_id()?,
++                None => return Ok(false),
++            },
++            None => gix::hash::ObjectId::empty_tree(repo.object_hash()).attach(repo),
++        },
+         parents.next(),
+     );
  
--    pub fn churn(
--        mut self,
--        git_metrics: &GitMetrics,
--        number_of_file_churns_to_display: usize,
--    ) -> Self {
-+    pub fn churn(mut self, churn: &ChurnPair, number_of_file_churns_to_display: usize) -> Self {
-         if !self.disabled_fields.contains(&FieldKind::Churn) {
-+            let (number_of_commits_by_file_path, number_of_commits_diffed) = churn;
-             let churn = Churn::new(
--                &git_metrics.number_of_commits_by_file_path,
--                git_metrics.churn_pool_size,
-+                number_of_commits_by_file_path,
-+                *number_of_commits_diffed,
-                 number_of_file_churns_to_display,
-             );
-             self.info_fields.push(Field::Churn(churn));
-```
-
-**File**: `src/data/fields/churn.rs` (modified, +23/-5)
-```diff
-@@ -21,21 +21,21 @@ impl FileChurn {
- #[derive(Serialize)]
- pub struct Churn {
-     pub file_churns: Vec<FileChurn>,
--    pub churn_pool_size: usize,
-+    pub number_of_commits_diffed: usize,
- }
- 
- impl Churn {
-     pub fn new(
-         number_of_commits_by_file_path: &HashMap<BString, usize>,
--        churn_pool_size: usize,
-+        number_of_commits_diffed: usize,
-         number_of_file_churns_to_display: usize,
-     ) -> Self {
-         Self {
-             file_churns: compute_file_churns(
-                 number_of_commits_by_file_path,
-                 number_of_file_churns_to_display,
-             ),
--            churn_pool_size,
-+            number_of_commits_diffed,
+@@ -97,9 +100,10 @@ fn compute_diff_with_parent(
+                 *change_map.entry(path.to_owned()).or_insert(0) += 1;
+             }
          }
++        return Ok(true);
      }
- }
-@@ -46,8 +46,9 @@ fn compute_file_churns(
- ) -> Vec<FileChurn> {
-     let mut number_of_commits_by_file_path_sorted = Vec::from_iter(number_of_commits_by_file_path);
  
--    number_of_commits_by_file_path_sorted
--        .sort_by(|(_, a_count), (_, b_count)| b_count.cmp(a_count));
-+    number_of_commits_by_file_path_sorted.sort_by(|(a_path, a_count), (b_path, b_count)| {
-+        b_count.cmp(a_count).then_with(|| a_path.cmp(b_path))
-+    });
- 
-     number_of_commits_by_file_path_sorted
-         .into_iter()
-@@ -82,4 +83,21 @@ mod tests {
-         ];
-         assert_eq!(actual, expected);
-     }
-+
-+    #[test]
-+    fn test_compute_file_churns_breaks_ties_by_path() {
-+        let number_of_commits_by_file_path: HashMap<BString, usize> =
-+            ["c.rs", "a.rs", "b.rs", "d.rs"]
-+                .into_iter()
-+                .map(|path| (path.into(), 4))
-+                .collect();
-+
-+        let actual = compute_file_churns(&number_of_commits_by_file_path, 3);
-+        let expected = vec![
-+            FileChurn::new(String::from("a.rs"), 4),
-+            FileChurn::new(String::from("b.rs"), 4),
-+            FileChurn::new(String::from("c.rs"), 4),
-+        ];
-+        assert_eq!(actual, expected);
-+    }
+-    Ok(true)
++    Ok(false)
  }
+ 
+ fn compute_file_churns(
 ```
 
 #### Recent Merged Pull Requests:
@@ -1427,31 +1287,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feat!: compute churn over a fixed window of recent commits
+## X. churn): skip merge commits and commits with a missing parent
 
 **RULE**:
-When implementing operations in `DECISIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/wiki/command-line-options.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99318123`: feat!: compute churn over a fixed window of recent commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6310e902`: churn): skip merge commits and commits with a missing parent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `DECISIONS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/wiki/command-line-options.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| P1 | Churn covers the 100 most recent commits (`--churn-window` changes the number), diffed after the commit walk. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. A fixed number gives the same result on every run. |
+          Maximum NUM of most recent commits to compute churn from [default: 100]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| P1 | Churn runs on its own thread alongside the commit walk and covers as many commits as it can diff before the walk finishes. `--churn-pool-size` sets a minimum. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. |
+          NUM of most recent commits to compute churn from [default: 100]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99318123` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6310e902` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

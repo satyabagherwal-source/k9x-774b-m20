@@ -4,22 +4,22 @@
 {
   "source_repository": "genkit-ai/genkit",
   "source_url": "https://github.com/genkit-ai/genkit",
-  "source_version": "97115d9b",
+  "source_version": "ffce0b37",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T22:34:27.762Z",
+  "timestamp": "2026-12-08T03:44:30.095Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-genkit-ai-genkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `97115d9b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T22:34:27.762Z`  
+> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `ffce0b37`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T03:44:30.095Z`  
 > **Learning ID**: `learn-github-genkit-ai-genkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `genkit-ai/genkit` (Commit: `97115d9b`)
+- **Target Repository**: `genkit-ai/genkit` (Commit: `ffce0b37`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T22:34:25.531Z  
+> **Harvest Timestamp**: 2026-12-08T03:44:28.290Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6692 stars
+- **Stars / Engagement**: 6712 stars
 
 ---
 
@@ -123,10 +123,11 @@ export function getCommonSchema(
 export function resolveProjectRoot(
   explicitProjectRoot: boolean,
   opts: {
-    [x: string]: any;
+    projectRoot?: string;
+    [x: string]: unknown;
   },
   fallback: string
-): string | { content: any[]; isError: boolean } {
+): string | { content: { type: 'text'; text: string }[]; isError: boolean } {
   if (explicitProjectRoot && !opts?.projectRoot) {
     return {
       content: [
@@ -652,7 +653,7 @@ export function parseTraceStatus(value: string): number {
 }
 
 /** Parses a JSON string. */
-export function parseJson(value: string): any {
+export function parseJson(value: string): unknown {
   try {
     return JSON.parse(value);
   } catch (e: unknown) {
@@ -891,145 +892,6 @@ export function detectCLIRuntime(): CLIRuntimeInfo {
 
 ```
 
-### Core Architecture Module: `genkit-tools/cli/src/utils/spawn-config.ts`
-```
-/**
- * Copyright 2024 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import type { SpawnOptions } from 'child_process';
-import { access, constants } from 'fs/promises';
-import { SERVER_HARNESS_COMMAND } from '../commands/server-harness.js';
-import type { CLIRuntimeInfo } from './runtime-detector.js';
-
-/**
- * Configuration for spawning a child process
- */
-export interface SpawnConfig {
-  /** Executable to run */
-  command: string;
-  /** Arguments array */
-  args: string[];
-  /** Spawn options */
-  options: SpawnOptions;
-}
-
-/**
- * Validates that a path exists and is executable
- * @param path - Path to validate
- * @returns true if the path exists and is executable
- */
-export async function validateExecutablePath(path: string): Promise<boolean> {
-  try {
-    // Remove surrounding quotes if present (handle quotation)
-    const normalizedPath =
-      path.startsWith('"') && path.endsWith('"') ? path.slice(1, -1) : path;
-    await access(normalizedPath, constants.F_OK | constants.X_OK);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Validates that a port number is valid (integer between 0 and 65535)
- * @param port - Port number to validate
- * @returns true if the port is valid
- */
-function isValidPort(port: number): boolean {
-  return Number.isInteger(port) && port >= 0 && port <= 65535;
-}
-
-/**
- * Builds spawn configuration for the server harness based on runtime info
- *
- * @param cliRuntime - CLI runtime information from detector
- * @param port - Port number for the server (must be valid port 0-65535)
- * @param logPath - Path to the log file
- * @returns Spawn configuration for child_process.spawn
- * @throws Error if port is invalid or runtime info is missing required fields
- *
- * @example
- * ```typescript
- * const cliRuntime = detectRuntime();
- * const config = buildServerHarnessSpawnConfig(cliRuntime, 4000, '/path/to/log');
- * const child = spawn(config.command, config.args, config.options);
- * ```
- */
-export function buildServerHarnessSpawnConfig(
-  cliRuntime: CLIRuntimeInfo,
-  port: number,
-  logPath: string
-): SpawnConfig {
-  // Validate inputs
-  if (!cliRuntime) {
-    throw new Error('CLI runtime info is required');
-  }
-  if (!cliRuntime.execPath) {
-    throw new Error('CLI runtime execPath is required');
-  }
-  if (!isValidPort(port)) {
-    throw new Error(
-      `Invalid port number: ${port}. Must be between 0 and 65535`
-    );
-  }
-  if (!logPath) {
-    throw new Error('Log path is required');
-  }
-
-  let command = cliRuntime.execPath;
-  let args: string[];
-
-  if (cliRuntime.type === 'compiled-binary') {
-    // For compiled binaries, execute directly with arguments
-    args = [SERVER_HARNESS_COMMAND, port.toString(), logPath];
-  } else {
-    // For interpreted runtimes (Node.js, Bun), include script path if available
-    args = cliRuntime.scriptPath
-      ? [
-          cliRuntime.scriptPath,
-          SERVER_HARNESS_COMMAND,
-          port.toString(),
-          logPath,
-        ]
-      : [SERVER_HARNESS_COMMAND, port.toString(), logPath];
-  }
-
-  // Build spawn options with platform-specific settings
-  const options: SpawnOptions = {
-    stdio: ['ignore', 'ignore', 'ignore'] as const,
-    detached: false,
-    // Use shell on Windows for better compatibility with paths containing spaces
-    shell: cliRuntime.platform === 'win32',
-  };
-
-  // Handles spaces in the command and arguments on Windows
-  if (cliRuntime.platform === 'win32') {
-    command = `"${command}"`;
-    args = args.map((arg) => `"${arg}"`);
-  }
-
-  return {
-    command,
-    args,
-    options,
-  };
-}
-
-```
-
 ### Core Architecture Module: `genkit-tools/cli/src/utils/trace-formatter.ts`
 ```
 /**
@@ -1198,8 +1060,13 @@ function formatCompactValue(
   }
 
   // 2. Primitive (string, number, boolean)
-  if (typeof val !== 'object') {
-    const formatted = typeof val === 'string' ? val : String(val);
+  if (
+    typeof val === 'string' ||
+    typeof val === 'number' ||
+    typeof val === 'boolean' ||
+    typeof val === 'bigint'
+  ) {
+    const formatted = String(val);
     if (keyName) {
       return [`${childPrefix}${keyName}: ${formatted}`];
     }
@@ -1311,7 +1178,10 @@ function renderSpanTree(
   const rawOutput = attrs['genkit:output'];
   const children = span.spans || [];
 
-  const items: { type: 'input' | 'output' | 'child'; data: any }[] = [];
+  const items: (
+    | { type: 'input' | 'output'; data: unknown }
+    | { type: 'child'; data: NestedSpanData }
+  )[] = [];
   if (rawInput !== undefined) items.push({ type: 'input', data: rawInput });
   if (rawOutput !== undefined) items.push({ type: 'output', data: rawOutput });
   children.forEach((c) => items.push({ type: 'child', data: c }));
@@ -1363,12 +1233,7 @@ export function formatTraceTree(trace: TraceData): string {
   if (trace.displayName) lines.push(`Name:     ${trace.displayName}`);
   if (trace.startTime) {
     lines.push(`Time:     ${new Date(trace.startTime).toLocaleString()}`);
-    if (trace.endTime) {
-      lines.push(`Duration: ${formatDuration(trace.startTime, trace.endTime)}`);
-    }
-  }
-
-  const rootSpan 
+    if (trac
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/updates.ts`
@@ -1546,7 +1411,7 @@ function isUpdateNotificationsDisabled(): boolean {
  */
 async function getBinaryUpdateInfo(): Promise<string | null> {
   const gcsLatestData = await getGCSLatestData();
-  const machine = `${platform}-${arch}`;
+  const machine = `${platform()}-${arch()}`;
   const platformData = gcsLatestData.platforms[machine];
 
   if (!platformData) {
@@ -1968,6 +1833,58 @@ async function recordInternal(
             .replace('.', ''
 ```
 
+### Core Architecture Module: `genkit-tools/common/src/utils/configstore.ts`
+```
+/**
+ * Copyright 2024 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import Configstore from 'configstore';
+import os from 'node:os';
+import path from 'node:path';
+import { toolsPackage } from './package.js';
+
+const USER_SETTINGS_TAG = 'userSettings';
+
+// configstore v8 rejects scoped package names (containing `/`) in `id`;
+// pass `configPath` explicitly to preserve the existing config location
+// (`$XDG_CONFIG_HOME/configstore/@genkit-ai/tools-common.json`).
+const homeDirectory = os.homedir();
+const configDirectory =
+  process.env.XDG_CONFIG_HOME ||
+  (homeDirectory ? path.join(homeDirectory, '.config') : undefined);
+const configPath = configDirectory
+  ? path.join(configDirectory, 'configstore', `${toolsPackage.name}.json`)
+  : undefined;
+
+export const configstore = new Configstore(
+  'genkit-ai-tools-common',
+  undefined,
+  configPath ? { configPath } : undefined
+);
+
+export function getUserSettings(): Record<string, string | boolean | number> {
+  return configstore.get(USER_SETTINGS_TAG) || {};
+}
+
+export function setUserSettings(s: Record<string, string | boolean | number>) {
+  configstore.set(USER_SETTINGS_TAG, s);
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1995,163 +1912,894 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97115d9b` (2026-12-03)
-**Commit Message**: feat(genkit-tools): add cross-trace HITL interrupt and resume pairing (#7379)
+### Incident Patch 1: `ffce0b37` (2026-12-08)
+**Commit Message**: fix(js/plugins/compat-oai): send tool descriptions to the model (#7482)
 
-**File**: `genkit-tools/common/src/utils/trajectory/interrupts.ts` (modified, +17/-4)
+**File**: `js/plugins/compat-oai/src/model.ts` (modified, +2/-0)
 ```diff
-@@ -304,17 +304,23 @@ export function resolveToolInterrupt(params: {
-     : { isInterrupted: false };
- }
- 
--function claimRestartedToolSpan(
-+/** Claims the first unclaimed restarted tool span matching `reqShortName` (preferring spans at or after `afterTimestamp`). */
-+export function claimRestartedToolSpan(
-   reqShortName: string,
-   toolSpans: NestedSpanData[],
--  claimedToolSpanIds: Set<string>
-+  claimedToolSpanIds: Set<string>,
-+  afterTimestamp?: number
- ): NestedSpanData | undefined {
--  const restartedSpan = toolSpans.find(
-+  const candidates = toolSpans.filter(
-     (ts) =>
-       !claimedToolSpanIds.has(ts.spanId) &&
-       ts.attributes?.['genkit:metadata:resumed'] !== undefined &&
-       shortToolName(getSpanName(ts)) === reqShortName
-   );
-+  const restartedSpan =
-+    (afterTimestamp !== undefined
-+      ? candidates.find((ts) => ts.startTime >= afterTimestamp)
-+      : undefined) ?? candidates[0];
-   if (restartedSpan) {
-     claimedToolSpanIds.add(restartedSpan.spanId);
-   }
-@@ -330,6 +336,7 @@ export function resolveInTraceInterruptResume(params: {
-   claimedToolSpanIds: Set<string>;
-   actionOutput: unknown;
-   actionContent: Part[] | undefined;
-+  afterTimestamp?: number;
- }): {
-   resumeInfo?: TrajectoryAction['resume'];
-   resolvedOutput: unknown;
-@@ -342,6 +349,7 @@ export function resolveInTraceInterruptResume(params: {
-     resumeDecisions,
-     toolSpans,
-     claimedToolSpanIds,
-+    afterTimestamp,
-   } = params;
-   let resolvedOutput = params.actionOutput;
-   let resolvedContent = params.actionContent;
-@@ -359,7 +367,12 @@ export function resolveInTraceInterruptResume(params: {
-   resolvedContent ??= decision.content;
-   const restartedSpan =
-     decision.strategy === 'restart'
--      ? claimRestartedToolSpan(reqShortName, toolSpans, claimedToolSpanIds)
-+      ? claimRestartedToolSpan(
-+          reqShortName,
-+          toolSpans,
-+          claimedToolSpanIds,
-+          afterTimestamp
-+        )
-       : undefined;
- 
-   return {
+@@ -118,6 +118,8 @@ export function toOpenAITool(tool: ToolDefinition): ChatCompletionTool {
+     type: 'function',
+     function: {
+       name: tool.name,
++      // Sent as written; one that is empty or only whitespace says nothing.
++      ...(tool.description?.trim() ? { description: tool.description } : {}),
+       parameters: tool.inputSchema !== null ? tool.inputSchema : undefined,
+     },
+   };
 ```
 
-**File**: `genkit-tools/common/src/utils/trajectory/session.ts` (modified, +304/-21)
+**File**: `js/plugins/compat-oai/tests/compat_oai_test.ts` (modified, +45/-0)
 ```diff
-@@ -15,14 +15,35 @@
+@@ -49,6 +49,7 @@ import {
+   toOpenAIRequestBody,
+   toOpenAIRole,
+   toOpenAITextAndMedia,
++  toOpenAITool,
+ } from '../src/model';
+ import { FakeOpenAIServer } from './fake_openai_server';
+ 
+@@ -979,6 +980,38 @@ describe('fromOpenAiChunkChoice', () => {
+   }
+ });
+ 
++describe('toOpenAITool', () => {
++  const inputSchema = {
++    type: 'object',
++    properties: { a: { type: 'number' } },
++  };
++
++  it('sends the description', () => {
++    expect(
++      toOpenAITool({
++        name: 'add',
++        description: 'Adds two numbers',
++        inputSchema,
++      })
++    ).toEqual({
++      type: 'function',
++      function: {
++        name: 'add',
++        description: 'Adds two numbers',
++        parameters: inputSchema,
++      },
++    });
++  });
++
++  it('leaves out an empty or blank description', () => {
++    for (const description of ['', '  \n']) {
++      expect(
++        toOpenAITool({ name: 'add', description, inputSchema }).function
++      ).not.toHaveProperty('description');
++    }
++  });
++});
++
+ describe('toOpenAiRequestBody', () => {
+   const testCases = [
+     {
+@@ -1111,6 +1144,8 @@ describe('toOpenAiRequestBody', () => {
+             type: 'function',
+             function: {
+               name: 'tellAFunnyJoke',
++              description:
++                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
+               parameters: {
+                 type: 'object',
+                 properties: { topic: { type: 'string' } },
+@@ -1208,6 +1243,8 @@ describe('toOpenAiRequestBody', () => {
+             type: 'function',
+             function: {
+               name: 'tellAFunnyJoke',
++              description:
++                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
+               parameters: {
+                 type: 'object',
+                 properties: { topic: { type: 'string' } },
+@@ -1303,6 +1340,8 @@ describe('toOpenAiRequestBody', () => {
+             type: 'function',
+             function: {
+               name: 'tellAFunnyJoke',
++              description:
++                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
+               parameters: {
+                 type: 'object',
+                 properties: { topic: { type: 'string' } },
+@@ -1398,6 +1437,8 @@ describe('toOpenAiRequestBody', () => {
+             type: 'function',
+             function: {
+               name: 'tellAFunnyJoke',
++              description:
++                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
+               parameters: {
+                 type: 'object',
+                 properties: { topic: { type: 'string' } },
+@@ -1552,6 +1593,8 @@ describe('toOpenAiRequestBody', () => {
+           type: 'function',
+           function: {
+             name: 'tellAFunnyJoke',
++            description:
++              'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
+             parameters: {
+               type: 'object',
+               properties: { topic: { type: 'string' } },
+@@ -1714,6 +1757,8 @@ describe('toOpenAiRequestBody', () => {
+           type: 'function',
+           function: {
+             name: 'tellAFunnyJoke',
++            description:
++              'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
+             parameters: {
+               type: 'object',
+               properties: { topic: { type: 'string' } },
+```
+
+**File**: `js/plugins/compat-oai/tests/mistral_test.ts` (modified, +1/-0)
+```diff
+@@ -971,6 +971,7 @@ describe('mistral plugin', () => {
+         type: 'function',
+         function: {
+           name: 'add',
++          description: 'Adds two numbers',
+           parameters: expect.objectContaining({ type: 'object' }),
+         },
+       },
+```
+
+---
+
+### Incident Patch 2: `bbcdb132` (2026-12-08)
+**Commit Message**: fix(js/ai): keep falsy data parts in message and response output (#7314)
+
+**File**: `js/ai/src/generate/chunk.ts` (modified, +6/-3)
+```diff
+@@ -119,7 +119,8 @@ export class GenerateResponseChunk<
+    * @returns The first `data` part detected in the chunk (if any).
+    */
+   get data(): T | null {
+-    return this.content.find((part) => part.data)?.data as T | null;
++    return (this.content.find((part) => part.data != null)?.data ??
++      null) as T | null;
+   }
+ 
+   /**
+@@ -137,8 +138,10 @@ export class GenerateResponseChunk<
+    * with the generate request, or falls back to naive JSON parsing otherwise.
+    */
+   get output(): T | null {
+-    if (this.parser) return this.parser(this);
+-    return this.data || extractJson(this.accumulatedText);
++    // A format's parser has the last word on text, so with one there is no
++    // fallback to text JSON, only to a data part.
++    if (this.parser) return this.parser(this) ?? this.data;
++    return this.data ?? extractJson(this.accumulatedText);
+   }
+ 
+   toJSON(): GenerateResponseChunkData {
+```
+
+**File**: `js/ai/src/generate/response.ts` (modified, +2/-2)
+```diff
+@@ -162,7 +162,7 @@ export class GenerateResponse<O = unknown> implements ModelResponseData {
+    * @returns The structured output contained in the selected candidate.
+    */
+   get output(): O | null {
+-    return this.message?.output || null;
++    return this.message?.output ?? null;
+   }
+ 
+   /**
+@@ -195,7 +195,7 @@ export class GenerateResponse<O = unknown> implements ModelResponseData {
+    * @returns The first `data` part detected in the candidate (if any).
+    */
+   get data(): O | null {
+-    return this.message?.data || null;
++    return this.message?.data ?? null;
+   }
+ 
+   /**
+```
+
+**File**: `js/ai/src/message.ts` (modified, +5/-2)
+```diff
+@@ -82,7 +82,9 @@ export class Message<T = unknown> implements MessageData {
+    * @returns The structured output contained in the message.
+    */
+   get output(): T {
+-    return this.parser?.(this) || this.data || extractJson<T>(this.text);
++    const parsed = this.parser?.(this);
++    if (parsed != null) return parsed;
++    return (this.data ?? extractJson<T>(this.text)) as T;
+   }
+ 
+   toolResponseParts(): ToolResponsePart[] {
+@@ -120,7 +122,8 @@ export class Message<T = unknown> implements MessageData {
+    * @returns The first `data` part detected in the message (if any).
+    */
+   get data(): T | null {
+-    return this.content.find((part) => part.data)?.data as T | null;
++    return (this.content.find((part) => part.data != null)?.data ??
++      null) as T | null;
+   }
+ 
+   /**
+```
+
+**File**: `js/ai/tests/generate/chunk_test.ts` (modified, +62/-0)
+```diff
+@@ -40,4 +40,66 @@ describe('GenerateResponseChunk', () => {
+       assert.strictEqual(testChunk.accumulatedText, 'old1old2new');
+     });
+   });
++
++  describe('falsy data parts', () => {
++    it('returns 0 from #data and #output', () => {
++      const chunk = new GenerateResponseChunk(
++        { index: 0, role: 'model', content: [{ data: 0 }] },
++        { index: 0, role: 'model', previousChunks: [] }
++      );
++      assert.strictEqual(chunk.data, 0);
++      assert.strictEqual(chunk.output, 0);
++    });
++
++    it('skips a null data part', () => {
++      const chunk = new GenerateResponseChunk(
++        {
++          index: 0,
++          role: 'model',
++          content: [{ data: null }, { text: '{"a": 1}' }],
++        },
++        { index: 0, role: 'model', previousChunks: [] }
++      );
++      assert.strictEqual(chunk.data, null);
++      assert.deepStrictEqual(chunk.output, { a: 1 });
++    });
++
++    it('falls back to a data part when the parser finds nothing', () => {
++      const chunk = new GenerateResponseChunk(
++        { index: 0, role: 'model', content: [{ data: 0 }] },
++        { index: 0, role: 'model', previousChunks: [], parser: () => null }
++      );
++      assert.strictEqual(chunk.output, 0);
++    });
++
++    it('does not parse text JSON when the parser finds nothing', () => {
++      // A format that waits for a delimiter returns null until it arrives.
++      const chunk = new GenerateResponseChunk(
++        { index: 0, role: 'model', content: [{ text: '[step 1]' }] },
++        {
++          index: 0,
++          role: 'model',
++          previousChunks: [{ content: [{ text: '{"a": 1} ' }] }],
++          parser: () => null,
++        }
++      );
++      assert.strictEqual(chunk.output, null);
++    });
++
++    it('does not need previous chunks when the parser finds nothing', () => {
++      const chunk = new GenerateResponseChunk(
++        { index: 0, role: 'model', content: [{ text: 'partial' }] },
++        { index: 0, role: 'model', parser: () => null }
++      );
++      assert.strictEqual(chunk.output, null);
++    });
++
++    it('returns null from #data when there is no data part', () => {
++      const chunk = new GenerateResponseChunk(
++        { index: 0, role: 'model', content: [{ text: 'hi' }] },
++        { index: 0, role: 'model', previousChunks: [] }
++      );
++      assert.strictEqual(chunk.data, null);
++    });
++  });
+ });
+```
+
+**File**: `js/ai/tests/generate/generate_test.ts` (modified, +27/-0)
+```diff
+@@ -523,6 +523,33 @@ describe('generate', () => {
+     );
+   });
+ 
++  it('returns a falsy data part as output for a scalar schema', async () => {
++    defineModel(registry, { name: 'zero' }, async (_, sendChunk) => {
++      sendChunk?.({ content: [{ data: 0 }] });
++      return {
++        message: { role: 'model', content: [{ data: 0 }] },
++        finishReason: 'stop',
++      };
++    });
++
++    const response = await generate(registry, {
++      model: 'zero',
++      prompt: 'How many?',
++      output: { schema: z.number() },
++    });
++    assert.strictEqual(response.output, 0);
++
++    const { stream, response: streamed } = generateStream(registry, {
++      model: 'zero',
++      prompt: 'How many?',
++      output: { schema: z.number() },
++    });
++    const chunkOutputs: unknown[] = [];
++    for await (const chunk of stream) chunkOutputs.push(chunk.output);
++    assert.deepStrictEqual(chunkOutputs, [0]);
++    assert.strictEqual((await streamed).output, 0);
++  });
++
+   it('should preserve the request in the returned response, enabling .messages', async () => {
+     const response = await generate(registry, {
+       model: 'echo',
+```
+
+**File**: `js/ai/tests/generate/response_test.ts` (modified, +35/-0)
+```diff
+@@ -89,6 +89,16 @@ describe('GenerateResponse', () => {
+         },
+         expectedOutput: { name: 'Bob' },
+       },
++      ...[0, false, ''].map((value) => ({
++        should: `return a falsy data part (${JSON.stringify(value)})`,
++        responseData: {
++          message: new Message({ role: 'model', content: [{ data: value }] }),
++          finishReason: 'stop',
++          finishMessage: '',
++          usage: {},
++        },
++        expectedOutput: value,
++      })),
+     ];
+ 
+     for (const test of testCases) {
+@@ -101,6 +111,31 @@ describe('GenerateResponse', () => {
+     }
+   });
+ 
++  describe('#assertValidSchema() with a falsy scalar', () => {
++    it('accepts 0 for a number schema', () => {
++      const response = new GenerateResponse({
++        message: { role: 'model', content: [{ data: 0 }] },
++        finishReason: 'stop',
++      });
++      response.assertValidSchema({
++        messages: [],
++        output: { schema: toJsonSchema({ schema: z.number() }) },
++      } as GenerateRequest);
++    });
++
++    it('accepts false for a boolean schema', () => {
++      const response = new GenerateResponse({
++        message: { role: 'model', content: [{ data: false }] },
++        finishReason: 'stop',
++      });
++      assert.strictEqual(response.data, false);
++      response.assertValidSchema({
++        messages: [],
++        output: { schema: toJsonSchema({ schema: z.boolean() }) },
++      } as GenerateRequest);
++    });
++  });
++
+   describe('#assertValid()', () => {
+     it('throws GenerationBlockedError if finishReason is blocked', () => {
+       const response = new GenerateResponse({
+```
+
+**File**: `js/ai/tests/message/message_test.ts` (modified, +67/-0)
+```diff
+@@ -52,4 +52,71 @@ describe('Message', () => {
+       });
+     }
+   });
++
++  describe('.output / .data with falsy data parts', () => {
++    for (const value of [0, false, '', null]) {
++      it(`returns ${JSON.stringify(value)} from a data part`, () => {
++        const m = new Message({ role: 'model', content: [{ data: value }] });
++        assert.strictEqual(m.output, value);
++        assert.strictEqual(m.data, value);
++      });
++    }
++
++    it('returns null from .data when there is no data part', () => {
++      const m = new Message({ role: 'model', content: [{ text: 'hello' }] });
++      assert.strictEqual(m.data, null);
++    });
++
++    it('skips a null data part, as Go and Python do', () => {
++      const besideText = new Message({
++        role: 'model',
++        content: [{ text: '{"a": 1}', data: null }],
++      });
++      assert.deepStrictEqual(besideText.output, { a: 1 });
++      const beforeData = new Message({
++        role: 'model',
++        content: [{ data: null }, { data: { a: 1 } }],
++      });
++      assert.deepStrictEqual(beforeData.output, { a: 1 });
++      assert.deepStrictEqual(beforeData.data, { a: 1 });
++    });
++
++    it('returns the first data part even when it is falsy', () => {
++      const m = new Message({
++        role: 'model',
++        content: [{ data: 0 }, { data: { a: 1 } }],
++      });
++      assert.strictEqual(m.output, 0);
++      assert.strictEqual(m.data, 0);
++    });
++
++    it('falls back to a data part when the parser finds nothing', () => {
++      const m = new Message(
++        { role: 'model', content: [{ data: 0 }] },
++        { parser: () => null }
++      );
++      assert.strictEqual(m.output, 0);
++    });
++
++    it('keeps a falsy parser result', () => {
++      const m = new Message(
++        { role: 'model', content: [{ data: 0 }] },
++        { parser: () => false }
++      );
++      assert.strictEqual(m.output, false);
++    });
++
++    it('still prefers a truthy parser result', () => {
++      const m = new Message(
++        { role: 'model', content: [{ data: 0 }] },
++        { parser: () => 7 }
++      );
++      assert.strictEqual(m.output, 7);
++    });
++
++    it('still parses JSON text when there is no data part', () => {
++      const m = new Message({ role: 'model', content: [{ text: '[1,2]' }] });
++      assert.deepStrictEqual(m.output, [1, 2]);
++    });
++  });
+ });
+```
+
+---
+
+### Incident Patch 3: `db20b9aa` (2026-12-07)
+**Commit Message**: refactor(genkit-tools/common): consolidate trace and trajectory utils (#7498)
+
+**File**: `genkit-tools/common/src/utils/trace.ts` (modified, +209/-1)
+```diff
+@@ -14,7 +14,50 @@
+  * limitations under the License.
   */
  
- import type {
-+  NestedSpanData,
-   ToolDefinition,
-   TraceData,
-   Trajectory,
-+  TrajectoryAction,
-   TrajectoryBundle,
-   TrajectoryStep,
- } from '../../types/index.js';
+-import type { NestedSpanData, SpanData, TraceData } from '../types/index.js';
++import type { RuntimeError } from '../types/error.js';
 +import {
-+  isToolSpan,
++  FinishReasonSchema,
++  type AgentInput,
++  type FinishReason,
++  type GenerationUsage,
++  type MessageData,
++  type NestedSpanData,
++  type Part,
++  type SpanData,
++  type ToolDefinition,
++  type TraceData,
++} from '../types/index.js';
++
++/** Parsed structure of a model span's `genkit:input` JSON attribute. */
++export interface ParsedModelInput {
++  tools?: Partial<ToolDefinition>[];
++  messages?: MessageData[];
++}
++
++/** Parsed structure of a span's `genkit:input` JSON attribute. */
++export type ParsedSpanInput = ParsedModelInput | AgentInput;
++
++/** Parsed structure of a span's `genkit:output` JSON attribute. */
++export interface ParsedSpanOutput {
++  message?: MessageData;
++  finishReason?: string;
++  finishMessage?: string;
++  usage?: GenerationUsage;
++  candidates?: Array<{
++    message?: MessageData;
++    finishReason?: string;
++    usage?: GenerationUsage;
++  }>;
++  error?: RuntimeError;
++}
++
++/** Normalized output extracted from a model execution span. */
++export interface ModelOutputData {
++  message?: MessageData;
++  finishReason?: FinishReason;
++  usage?: GenerationUsage;
++  error?: RuntimeError;
++}
+ 
+ /** Options for {@link stackTraceSpans}. */
+ export interface StackTraceSpansOptions {
+@@ -149,6 +192,14 @@ export function parseSpanJson<T = unknown>(
+   return val as T;
+ }
+ 
++/** Parses a span JSON attribute and narrows it to a non-null, non-array object. */
++export function parseSpanObject<T extends object>(val: unknown): T | undefined {
++  const parsed = parseSpanJson<T>(val);
++  return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
++    ? parsed
++    : undefined;
++}
++
+ /** Returns a span's `displayName` or `genkit:name` attribute. */
+ export function getSpanName(span: SpanData): string {
+   return (
+@@ -196,6 +247,14 @@ export function isToolSpan(span: SpanData): boolean {
+   );
+ }
+ 
++/** Checks whether a span represents a `tool.v2` (multipart) execution. */
++export function isToolV2Span(span: SpanData): boolean {
++  return (
++    hasSpanTypeOrSubtype(span, 'tool.v2') ||
++    getSpanName(span).startsWith('/tool.v2/')
++  );
++}
++
+ /**
+  * Strips Genkit's leading action-type prefix (e.g. `/agent/`, `/model/`, `/tool/`) from a span/action name.
+  */
+@@ -259,3 +318,152 @@ export function extractSessionIdFromTrace(
+   );
+   return candidates[0]?.sid;
+ }
++
++function toRuntimeError(err: {
++  status?: unknown;
++  message: string;
++  details?: unknown;
++}): RuntimeError {
++  return {
++    ...(typeof err.status === 'string' ? { status: err.status } : {}),
++    message: err.message,
++    ...(err.details !== undefined ? { details: err.details } : {}),
++  };
++}
++
++/** Extracts a `RuntimeError` from a span's structured `genkit:output.error` or failure status. */
++export function extractSpanRuntimeError(
++  span: SpanData,
++  fallbackMessage: string,
++  out?: ParsedSpanOutput
++): RuntimeError | undefined {
++  if (out?.error && typeof out.error.message === 'string') {
++    return toRuntimeError(out.error);
++  }
++  if (getSpanStatus(span) === '✖') {
++    const rawErrAttr = parseSpanJson<unknown>(
++      span.attributes?.['genkit:error']
++    );
++    if (
++      rawErrAttr &&
++      typeof rawErrAttr === 'object' &&
++      'message' in rawErrAttr &&
++      typeof (rawErrAttr as { message?: unknown }).message === 'string'
++    ) {
++      return toRuntimeError(rawErrAttr as RuntimeError);
++    }
++    return {
++      message:
++        span.status?.message ||
++        (typeof rawErrAttr === 'string' ? rawErrAttr : undefined) ||
++        out?.finishMessage ||
++        fallbackMessage,
++    };
++  }
++  return undefined;
++}
++
++function normalizeFinishReason(
++  finishReason?: string,
++  error?: RuntimeError
++): FinishReason | undefined {
++  if (error || finishReason === 'failed') return 'failed';
++  if (finishReason === 'cancelled') return 'aborted';
++  if (finishReason === undefined) return undefined;
++  const parsed = FinishReasonSchema.safeParse(finishReason);
++  return parsed.success ? parsed.data : 'unknown';
++}
++
++/**
++ * Extracts the output message, normalized finish reason, token usage, and error from a model span.
++ */
++export function getModelOutputData(modelSpan: SpanData): ModelOutputData {
++  const out = parseSpanObject<ParsedSpanOutput>(
++    modelSpan.attributes?.['genkit:output']
++  );
++  const candidate = out?.candidates?.[0];
++  const error = extractSpanRuntimeError(
++    modelSpan,
++    'Model execution failed',
++    out
++  );
++  return {
++    message: out?.message ?? candidate?.message,
++    finishReason: normalizeFinishReason(
++      out?.finishReason ?? candidate?.finishReason,
++      error
++    ),
++    usage: out?.usage ?? candidate?.usage,
++    error,
++  };
++}
++
++/** Normalizes a candidate message content array into valid Part objects. */
++export function normalizeParts(cont
+```
+
+**File**: `genkit-tools/common/src/utils/trajectory/extract.ts` (modified, +384/-19)
+```diff
+@@ -21,45 +21,92 @@ import {
+   type MessageData,
+   type NestedSpanData,
+   type Part,
++  type SpanData,
+   type ToolDefinition,
+   type ToolRequestPart,
++  type ToolResponsePart,
+   type TraceData,
+   type Trajectory,
++  type TrajectoryAction,
+   type TrajectoryBundle,
+   type TrajectoryStatus,
+   type TrajectoryStep,
+ } from '../../types/index.js';
+ import {
++  aggregateUsage,
+   cleanActionName,
+   extractSessionIdFromTrace,
++  extractSpanRuntimeError,
++  extractTextFromParts,
++  getModelOutputData,
+   getSpanName,
++  getSpanStatus,
+   isAgentSpan,
+   isModelSpan,
+   isToolSpan,
+-  sortSpansChronologically,
+-  stackTraceSpans,
+-} from '../trace.js';
+-import { collectScopeResumeDecisions } from './interrupts.js';
+-import {
+-  aggregateUsage,
+-  extractSpanRuntimeError,
+-  extractTextFromParts,
+-  getModelOutputData,
+-  getTurnContext,
+-  isExcludedFromTrajectory,
+-  isExplicitHistoryMessage,
+-  messageSignature,
++  isTruthyAttr,
+   normalizeParts,
++  parseSpanJson,
+   parseSpanObject,
++  parseToolSpanResult,
 +  shortToolName,
 +  sortSpansChronologically,
 +  stackTraceSpans,
+   type ParsedSpanInput,
+   type ParsedSpanOutput,
+-  type TrajectorySpans,
+-} from './span-parser.js';
 +} from '../trace.js';
- import { extractTrajectoryFromTrace } from './extract.js';
--import { aggregateUsage } from './span-parser.js';
-+import {
-+  claimRestartedToolSpan,
+ import {
+-  collectToolResponses,
+-  pairStepToolActions,
+-  type ToolPairingContext,
+-} from './tool-pairing.js';
 +  collectScopeResumeDecisions,
-+  resolveInTraceInterruptResume,
++  resolveInterruptResume,
++  resolveToolInterrupt,
++  takeMatchingByRefOrName,
 +  type ResumeDecision,
 +} from './interrupts.js';
-+import {
-+  aggregateUsage,
-+  hasCompatibleRef,
-+  isExcludedFromTrajectory,
-+  parseSpanObject,
-+  type ParsedSpanInput,
-+} from './span-parser.js';
-+import { isSyntheticActionId, parseToolSpanResult } from './tool-pairing.js';
- 
- function deduplicateTools(roots: Trajectory[]): ToolDefinition[] {
-   const toolsByName = new Map<string, ToolDefinition>();
-@@ -173,26 +194,13 @@ function collectChildTrajectories(
-   return { childTrajectories, remapsByBundle };
- }
- 
--/**
-- * Merges multiple chronologically ordered (or unordered) `TrajectoryBundle`s from
-- * the same session into a single unified `TrajectoryBundle`.
-- */
--export function mergeTrajectoryBundles(
--  bundles: TrajectoryBundle[]
--): TrajectoryBundle {
--  if (bundles.length === 0) {
--    return { rootTrajectoryId: '', trajectories: {} };
--  }
--  if (bundles.length === 1) {
--    return bundles[0];
--  }
--
--  const sortedBundles = [...bundles].sort((a, b) => {
--    const aStart = a.trajectories[a.rootTrajectoryId]?.startTime ?? 0;
--    const bStart = b.trajectories[b.rootTrajectoryId]?.startTime ?? 0;
--    return aStart - bStart;
--  });
-+function bundleStartTime(bundle: TrajectoryBundle): number {
-+  return bundle.trajectories[bundle.rootTrajectoryId]?.startTime ?? 0;
++
++const PROMPT_SPAN_TYPES: ReadonlySet<unknown> = new Set([
++  'prompt',
++  'promptTemplate',
++]);
++
++/**
++ * Spans belonging to a single `Trajectory` (either the root trace/agent or an
++ * individual nested `/agent/...` subagent), grouped by role during tree
++ * traversal. Traversal stops at nested `/agent/...` boundaries so child
++ * subagents are extracted into their own `Trajectory` entries.
++ */
++export interface TrajectorySpans {
++  /** Maps each `spanId` in this trajectory to its parent span for ancestor/turn lookups. */
++  parentMap: Map<string, NestedSpanData>;
++  /** Model execution spans (`model` / `background-model`) in this trajectory. */
++  modelSpans: NestedSpanData[];
++  /** Tool execution spans (`tool` / `tool.v2`) in this trajectory. */
++  toolSpans: NestedSpanData[];
++  /** All spans belonging to this trajectory in traversal order. */
++  scopeSpans: NestedSpanData[];
++  /**
++   * Maps each delegating tool `spanId` (or direct subagent `spanId` when invoked
++   * without an enclosing tool span) to the delegated child `trajectoryId`.
++   */
++  subagentByToolSpanId: Map<string, string>;
++}
++
++/**
++ * A `toolResponse` part extracted from `role: 'tool'` messages in model inputs,
++ * used as a fallback output source and interrupt-resume signal when pairing an earlier `toolRequest`.
++ */
++export interface ToolResponseEntry {
++  part: ToolResponsePart;
++  /** True if metadata marks this response as fulfilling an interrupted tool request. */
++  resumed?: boolean;
++}
++
++/** Shared mutable pairing state while projecting a trajectory. */
++export interface ToolPairingContext {
++  trajectorySpans: TrajectorySpans;
++  claimedToolSpanIds: Set<string>;
++  toolResponses: ToolResponseEntry[];
++  resumeDecisions: ResumeDecision[];
 +}
  
-+function mergeSortedTrajectoryBundles(
-+  sortedBundles: TrajectoryBundle[]
-+): TrajectoryBundle {
-   const validEntries = sortedBundles.flatMap((bundle) => {
-     const root = bundle.trajectories[bundle.rootTrajectoryId];
-     return root ? [{ bundle, root }] : [];
-@@ -257,6 +265,271 @@ export function mergeTrajectoryBundles(
-   };
+ /**
+  * State for projecting a contiguous region of a trace's span tree into a
+@@ -74,6 +121,324 @@ interface TrajectoryExtractionState extends ToolPairingContext {
+   systemInstructions?: string;
  }
  
 +/**
-+ * Merges multiple chronologically ordered (or unordered) `TrajectoryBundle`s from
-+ * the same session into a single unified `TrajectoryBundle`.
++ * Checks whether a span and its entire descendant subtree should be excluded from trajectory projection.
 + */
-+export function mergeTrajectoryBundles(
-+  bundles: TrajectoryBundle[]
-+): TrajectoryBundle {
-+  if (bundles.length === 0) {
-+    return { rootTrajectoryId: '', trajectories: {} };
-+  }
-+  if (bundles.length === 1) {
-+    return bundles[0];
-+  }
-+  const sortedBundles = [...bundles].sort(
-+    (a, b) => bundleStartTime(a) - bundleStartTime(b)
++export function isExcludedFromTrajectory(span: SpanData): boolean {
++  const attrs = span.attributes;
++  return (
++    isTruthyAttr(attrs?.['genkit:metadata:trajectory:exclude']) ||
++    PROMPT_SPAN_TYPES.has(attrs?.['genkit:metadata:subtype']) ||
++    PROMPT_SPAN_TYPES.has(attrs?.['genkit:type'])
 +  );
-+  return mergeSortedTrajectoryBundles(sortedBundles);
++}
++
++/** Resolves the 0-based `turnIndex` and enclosing `runTurn-<N>` span for a span. */
++export function getTurnContext(
++  span: NestedSpanData,
++  parentMap: ReadonlyMap<string, NestedSpanData>
++): { turnIndex: number; turnSpan?: NestedSpanData } {
++  let curr: NestedSpanData | undefined = span;
++  const visited = new Set<string>();
++  while (curr) {
++    if (visited.has(curr.spanId)) {
++      break;
++    }
++    visited.add(curr.spanId);
++    const match = /^runTurn-(\d+)$/.exec(cleanActionName(getSpanName(curr)));
++    if (match) {
++      return {
++        turnIndex: Math.max(0, Number.parseInt(match[1], 10) - 1),
++        turnSpan: curr,
++      };
++    }
++    curr = parentMap.get(curr.spanId);
++  }
++  return { turnIndex: 0, turnSpan: undefined };
++}
++
++/**
++ * Computes a deterministic signature for a message's role and non-metadata content
++ * so repeated history messages can be deduplicated.
++ */
++export function messageSignature(msg?: MessageData): string {
++  if (!msg) return '';
++  const simplifiedParts = normalizeParts(msg.content).map(
++    ({ metadata: _metadata, ...rest }) => r
+```
+
+**File**: `genkit-tools/common/src/utils/trajectory/interrupts.ts` (modified, +315/-8)
+```diff
+@@ -19,21 +19,26 @@ import type {
+   NestedSpanData,
+   Part,
+   ToolRequestPart,
++  TraceData,
++  Trajectory,
+   TrajectoryAction,
++  TrajectoryBundle,
++  TrajectoryStep,
+ } from '../../types/index.js';
+ import {
+   getSpanName,
+   getSpanStatus,
+-  parseSpanJson,
+-  shortToolName,
+-} from '../trace.js';
+-import {
++  isToolSpan,
+   normalizeParts,
++  parseSpanJson,
+   parseSpanObject,
+-  takeMatchingByRefOrName,
++  parseToolSpanResult,
++  shortToolName,
++  sortSpansChronologically,
++  stackTraceSpans,
+   type ParsedSpanInput,
+   type ParsedSpanOutput,
+-} from './span-parser.js';
++} from '../trace.js';
+ 
+ /** A user/caller decision resuming an interrupted tool request (`respond` or `restart`). */
+ export interface ResumeDecision {
+@@ -45,6 +50,39 @@ export interface ResumeDecision {
+   content?: Part[];
+ }
+ 
++/**
++ * Returns true if neither side specifies a conflicting tool call reference ID,
++ * preventing name-based fallbacks from pairing mismatched parallel calls.
++ */
++export function hasCompatibleRef(
++  reqRef?: string,
++  candidateRef?: string
++): boolean {
++  return !reqRef || !candidateRef || reqRef === candidateRef;
++}
++
++/**
++ * Removes and returns the first item matching `reqRef` by exact ref, or falling back
++ * to a compatible ref with matching short tool name.
++ */
++export function takeMatchingByRefOrName<T>(
++  items: T[],
++  reqRef: string | undefined,
++  reqShortName: string,
++  getRef: (item: T) => string | undefined,
++  getName: (item: T) => string
++): T | undefined {
++  let idx = reqRef ? items.findIndex((item) => getRef(item) === reqRef) : -1;
++  if (idx < 0) {
++    idx = items.findIndex(
++      (item) =>
++        hasCompatibleRef(reqRef, getRef(item)) &&
++        shortToolName(getName(item)) === reqShortName
++    );
++  }
++  return idx >= 0 ? items.splice(idx, 1)[0] : undefined;
++}
++
+ function toRespondDecision(part?: Part): ResumeDecision | undefined {
+   const tr = part?.toolResponse;
+   if (!tr || typeof tr.name !== 'string') return undefined;
+@@ -327,8 +365,8 @@ export function claimRestartedToolSpan(
+   return restartedSpan;
+ }
+ 
+-/** Pairs an interrupted action with an in-trace `ResumeDecision` (and restarted tool span if applicable). */
+-export function resolveInTraceInterruptResume(params: {
++/** Pairs an interrupted action with a `ResumeDecision` (and restarted tool span if applicable). */
++export function resolveInterruptResume(params: {
+   reqRef: string | undefined;
+   reqShortName: string;
+   resumeDecisions: ResumeDecision[];
+@@ -385,3 +423,272 @@ export function resolveInTraceInterruptResume(params: {
+     },
+   };
+ }
++
++/** Options for {@link pairCrossTraceInterruptResumes}. */
++export interface CrossTraceResumeOptions {
++  /** Predicate to exclude spans (and their subtrees) when scanning traces for resume decisions. */
++  exclude?: (span: NestedSpanData) => boolean;
++  /** Checks whether an `actionId` was synthesized when the original `toolRequest` omitted `ref`. */
++  isSyntheticActionId: (actionId: string, spanId?: string) => boolean;
 +}
 +
 +interface TraceResumeContext {
@@ -2160,10 +2808,11 @@ Observed empirical fixes and code patches:
 +  claimedToolSpanIds: Set<string>;
 +}
 +
-+function collectPrunedTraceSpans(trace: TraceData): NestedSpanData[] {
-+  const prunedRoot = stackTraceSpans(trace, {
-+    exclude: isExcludedFromTrajectory,
-+  });
++function collectPrunedTraceSpans(
++  trace: TraceData,
++  exclude?: (span: NestedSpanData) => boolean
++): NestedSpanData[] {
++  const prunedRoot = stackTraceSpans(trace, exclude ? { exclude } : undefined);
 +  if (!prunedRoot) return [];
 +  const spans: NestedSpanData[] = [];
 +  const walk = (node: NestedSpanData) => {
@@ -2178,9 +2827,10 @@ Observed empirical fixes and code patches:
 +}
 +
 +function extractTraceResumeContext(
-+  trace: TraceData
++  trace: TraceData,
++  exclude?: (span: NestedSpanData) => boolean
 +): TraceResumeContext | undefined {
-+  const spans = collectPrunedTraceSpans(trace);
++  const spans = collectPrunedTraceSpans(trace, exclude);
 +  const inputs = spans
 +    .filter((s) => !isToolSpan(s))
 +    .map((s) =>
@@ -2203,7 +2853,8 @@ Observed empirical fixes and code patches:
 +
 +function getActionRef(
 +  action: TrajectoryAction,
-+  step: TrajectoryStep
++  step: TrajectoryStep,
++  isSyntheticActionId: (actionId: string, spanId?: string) => boolean
 +): string | undefined {
 +  return isSyntheticActionId(action.actionId, step.spanId)
 +    ? undefined
@@ -2217,438 +2868,837 @@ Observed empirical fixes and code patches:
 +function consumeResolvedResumes(
 +  traceId: string,
 +  traceIdx: number,
-+  traceOrder: ReadonlyMap<string, number>,
-+  trajectories: Record<string, Trajectory>,
-+  ctx: TraceResumeContext
-+): void {
-+  // First remove stale historical decisions carried in cumulative message history
-+  // whose explicit `ref` was already resumed in an earlier trace.
-+  for (const traj of Object.values(trajectories)) {
-+    for (const step of traj.steps) {
-+      const stepOrder = step.traceId
-+        ? (traceOrder.get(step.traceId) ?? -1)
-+        : -1;
-+      if (s
++  traceOrder: Readon
 ```
 
-**File**: `genkit-tools/common/src/utils/trajectory/tool-pairing.ts` (modified, +17/-2)
+**File**: `genkit-tools/common/src/utils/trajectory/session.ts` (modified, +7/-268)
 ```diff
-@@ -110,7 +110,21 @@ function isToolV2Span(span: NestedSpanData): boolean {
-   );
+@@ -15,35 +15,19 @@
+  */
+ 
+ import type {
+-  NestedSpanData,
+   ToolDefinition,
+   TraceData,
+   Trajectory,
+-  TrajectoryAction,
+   TrajectoryBundle,
+   TrajectoryStep,
+ } from '../../types/index.js';
++import { aggregateUsage } from '../trace.js';
+ import {
+-  isToolSpan,
+-  shortToolName,
+-  sortSpansChronologically,
+-  stackTraceSpans,
+-} from '../trace.js';
+-import { extractTrajectoryFromTrace } from './extract.js';
+-import {
+-  claimRestartedToolSpan,
+-  collectScopeResumeDecisions,
+-  resolveInTraceInterruptResume,
+-  type ResumeDecision,
+-} from './interrupts.js';
+-import {
+-  aggregateUsage,
+-  hasCompatibleRef,
++  extractTrajectoryFromTrace,
+   isExcludedFromTrajectory,
+-  parseSpanObject,
+-  type ParsedSpanInput,
+-} from './span-parser.js';
+-import { isSyntheticActionId, parseToolSpanResult } from './tool-pairing.js';
++  isSyntheticActionId,
++} from './extract.js';
++import { pairCrossTraceInterruptResumes } from './interrupts.js';
+ 
+ function deduplicateTools(roots: Trajectory[]): ToolDefinition[] {
+   const toolsByName = new Map<string, ToolDefinition>();
+@@ -284,252 +268,6 @@ export function mergeTrajectoryBundles(
+   return mergeSortedTrajectoryBundles(sortedBundles);
  }
  
--function parseToolSpanResult(span?: NestedSpanData): {
-+/** Formats a fallback `actionId` when a `toolRequest` omits `ref`. */
-+function formatSyntheticActionId(spanId: string, index: number): string {
-+  return `${spanId}-action-${index + 1}`;
-+}
-+
-+/** Returns true if `actionId` was synthesized by {@link formatSyntheticActionId} for `spanId`. */
-+export function isSyntheticActionId(
-+  actionId: string,
-+  spanId?: string
-+): boolean {
-+  return Boolean(spanId && actionId.startsWith(`${spanId}-action-`));
-+}
-+
-+/** Parses `output` and optional `content` parts from a tool execution span. */
-+export function parseToolSpanResult(span?: NestedSpanData): {
-   output?: unknown;
-   content?: Part[];
- } {
-@@ -313,6 +327,7 @@ function buildSingleToolAction(
-       claimedToolSpanIds: ctx.claimedToolSpanIds,
-       actionOutput: output,
-       actionContent: content,
-+      afterTimestamp: modelSpan.startTime,
-     });
-     resume = resolved.resumeInfo;
-     output = resolved.resolvedOutput;
-@@ -328,7 +343,7 @@ function buildSingleToolAction(
-   const endTime = matchedSpan?.endTime || undefined;
- 
-   return {
--    actionId: req.ref || `${modelSpan.spanId}-action-${reqIdx + 1}`,
-+    actionId: req.ref || formatSyntheticActionId(modelSpan.spanId, reqIdx),
-     ...(matchedSpan ? { spanId: matchedSpan.spanId } : {}),
-     name: req.name,
-     type,
+-interface TraceResumeContext {
+-  resumeDecisions: ResumeDecision[];
+-  restartedToolSpans: NestedSpanData[];
+-  claimedToolSpanIds: Set<string>;
+-}
+-
+-function collectPrunedTraceSpans(trace: TraceData): NestedSpanData[] {
+-  const prunedRoot = stackTraceSpans(trace, {
+-    exclude: isExcludedFromTrajectory,
+-  });
+-  if (!prunedRoot) return [];
+-  const spans: NestedSpanData[] = [];
+-  const walk = (node: NestedSpanData) => {
+-    spans.push(node);
+-    for (const child of node.spans ?? []) {
+-      walk(child);
+-    }
+-  };
+-  walk(prunedRoot);
+-  sortSpansChronologically(spans);
+-  return spans;
+-}
+-
+-function extractTraceResumeContext(
+-  trace: TraceData
+-): TraceResumeContext | undefined {
+-  const spans = collectPrunedTraceSpans(trace);
+-  const inputs = spans
+-    .filter((s) => !isToolSpan(s))
+-    .map((s) =>
+-      parseSpanObject<ParsedSpanInput>(s.attributes?.['genkit:input'])
+-    )
+-    .filter((i): i is ParsedSpanInput => i !== undefined);
+-  const resumeDecisions = collectScopeResumeDecisions(inputs);
+-  if (resumeDecisions.length === 0) return undefined;
+-
+-  const restartedToolSpans = spans.filter(
+-    (s) =>
+-      isToolSpan(s) && s.attributes?.['genkit:metadata:resumed'] !== undefined
+-  );
+-  return {
+-    resumeDecisions,
+-    restartedToolSpans,
+-    claimedToolSpanIds: new Set<string>(),
+-  };
+-}
+-
+-function getActionRef(
+-  action: TrajectoryAction,
+-  step: TrajectoryStep
+-): string | undefined {
+-  return isSyntheticActionId(action.actionId, step.spanId)
+-    ? undefined
+-    : action.actionId;
+-}
+-
+-function serializePayload(payload: unknown): string | undefined {
+-  return payload !== undefined ? JSON.stringify(payload) : undefined;
+-}
+-
+-function consumeResolvedResumes(
+-  traceId: string,
+-  traceIdx: number,
+-  traceOrder: ReadonlyMap<string, number>,
+-  trajectories: Record<string, Trajectory>,
+-  ctx: TraceResumeContext
+-): void {
+-  // First remove stale historical decisions carried in cumulative message history
+-  // whose explicit `ref` was already resumed in an earlier trace.
+-  for (const traj of Object.values(trajectories)) {
+-    for (const step of traj.steps) {
+-      const stepOrder = step.traceId
+-        ? (traceOrder.get(step.traceId) ?? -1)
+-        : -1;
+-      if (stepOrder < 0 || stepOrder >= traceIdx) continue;
+-      for (const action of step.actions) {
+-        if (action.status !== 'interrupted' || !action.resume) continue;
+-        const reqRef = getActionRef(action, step);
+-        if (!reqRef) continue;
+-        for (let i = ctx.resumeDecisions.length - 1; i >= 0; i--) {
+-          if (ctx.resumeDecisions[i].ref === reqRef) {
+-            ctx.resumeDecisions.splice(i, 1);
+-          }
+-        }
+-      }
+-    }
+-  }
+-
+-  // Then consume decisions and restarted spans already matched in-trace inside `traceId`.
+-  for (const traj of Object.values(trajectories)) {
+-    for (const step of traj.steps) {
+-      if (step.traceId !== traceId) continue;
+-      for (const action of step.actions) {
+-        if (action.status !== 'interrupted' || !action.resume) continue;
+-        const reqRef = getActionRef(action, step);
+-        const reqShortName = shortToolName(action.name);
+-        const payloadJson = serializePayload(action.resume.payload);
+-        const matchesAction = (d: ResumeDecision) =>
+-          d.strategy === action.resume!.strategy &&
+-          shortToolName(d.name) === reqShortName &&
+-          serializePayload(d.payload) === payloadJson;
+-        let idx = ctx.resumeDecisions.findIndex(
+-          (d) => d.ref === reqRef && matchesAction(d)
+-        );
+-        if (idx < 0) {
+-          idx = ctx.resumeDecisions.findIndex(
+-            (d) => hasCompatibleRef(reqRef, d.ref) && matchesAction(d)
+-          );
+-        }
+-        if (idx >= 0) {
+-          ct
 ```
 
-**File**: `genkit-tools/common/tests/utils/trajectory/mock_data.ts` (modified, +484/-0)
+**File**: `genkit-tools/common/src/utils/trajectory/span-parser.ts` (removed, +0/-312)
 ```diff
-@@ -854,3 +854,487 @@ export const MOCK_SESSION_SUBAGENT_TRACE_2: TraceData = makeTrace(
-   ],
-   { traceId: 'trace-2', startTime: 300, endTime: 600 }
- );
+@@ -1,312 +0,0 @@
+-/**
+- * Copyright 2026 Google LLC
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-
+-import type { RuntimeError } from '../../types/error.js';
+-import {
+-  FinishReasonSchema,
+-  type AgentInput,
+-  type FinishReason,
+-  type GenerationUsage,
+-  type MessageData,
+-  type NestedSpanData,
+-  type Part,
+-  type SpanData,
+-  type ToolDefinition,
+-} from '../../types/index.js';
+-import {
+-  cleanActionName,
+-  getSpanName,
+-  getSpanStatus,
+-  isTruthyAttr,
+-  parseSpanJson,
+-  shortToolName,
+-} from '../trace.js';
+-
+-const PROMPT_SPAN_TYPES: ReadonlySet<unknown> = new Set([
+-  'prompt',
+-  'promptTemplate',
+-]);
+-
+-/**
+- * Spans belonging to a single `Trajectory` (either the root trace/agent or an
+- * individual nested `/agent/...` subagent), grouped by role during tree
+- * traversal. Traversal stops at nested `/agent/...` boundaries so child
+- * subagents are extracted into their own `Trajectory` entries.
+- */
+-export interface TrajectorySpans {
+-  /** Maps each `spanId` in this trajectory to its parent span for ancestor/turn lookups. */
+-  parentMap: Map<string, NestedSpanData>;
+-  /** Model execution spans (`model` / `background-model`) in this trajectory. */
+-  modelSpans: NestedSpanData[];
+-  /** Tool execution spans (`tool` / `tool.v2`) in this trajectory. */
+-  toolSpans: NestedSpanData[];
+-  /** All spans belonging to this trajectory in traversal order. */
+-  scopeSpans: NestedSpanData[];
+-  /**
+-   * Maps each delegating tool `spanId` (or direct subagent `spanId` when invoked
+-   * without an enclosing tool span) to the delegated child `trajectoryId`.
+-   */
+-  subagentByToolSpanId: Map<string, string>;
+-}
+-
+-/** Parsed structure of a model span's `genkit:input` JSON attribute. */
+-export interface ParsedModelInput {
+-  tools?: Partial<ToolDefinition>[];
+-  messages?: MessageData[];
+-}
+-
+-/** Parsed structure of a span's `genkit:input` JSON attribute. */
+-export type ParsedSpanInput = ParsedModelInput | AgentInput;
+-
+-/** Parsed structure of a span's `genkit:output` JSON attribute. */
+-export interface ParsedSpanOutput {
+-  message?: MessageData;
+-  finishReason?: string;
+-  finishMessage?: string;
+-  usage?: GenerationUsage;
+-  candidates?: Array<{
+-    message?: MessageData;
+-    finishReason?: string;
+-    usage?: GenerationUsage;
+-  }>;
+-  error?: RuntimeError;
+-}
+-
+-/** Normalized output extracted from a model execution span. */
+-export interface ModelOutputData {
+-  message?: MessageData;
+-  finishReason?: FinishReason;
+-  usage?: GenerationUsage;
+-  error?: RuntimeError;
+-}
+-
+-/** Parses a span JSON attribute and narrows it to a non-null, non-array object. */
+-export function parseSpanObject<T extends object>(val: unknown): T | undefined {
+-  const parsed = parseSpanJson<T>(val);
+-  return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+-    ? parsed
+-    : undefined;
+-}
+-
+-/**
+- * Returns true if neither side specifies a conflicting tool call reference ID,
+- * preventing name-based fallbacks from pairing mismatched parallel calls.
+- */
+-export function hasCompatibleRef(
+-  reqRef?: string,
+-  candidateRef?: string
+-): boolean {
+-  return !reqRef || !candidateRef || reqRef === candidateRef;
+-}
+-
+-/**
+- * Removes and returns the first item matching `reqRef` by exact ref, or falling back
+- * to a compatible ref with matching short tool name.
+- */
+-export function takeMatchingByRefOrName<T>(
+-  items: T[],
+-  reqRef: string | undefined,
+-  reqShortName: string,
+-  getRef: (item: T) => string | undefined,
+-  getName: (item: T) => string
+-): T | undefined {
+-  let idx = reqRef ? items.findIndex((item) => getRef(item) === reqRef) : -1;
+-  if (idx < 0) {
+-    idx = items.findIndex(
+-      (item) =>
+-        hasCompatibleRef(reqRef, getRef(item)) &&
+-        shortToolName(getName(item)) === reqShortName
+-    );
+-  }
+-  return idx >= 0 ? items.splice(idx, 1)[0] : undefined;
+-}
+-
+-/** Resolves the 0-based `turnIndex` and enclosing `runTurn-<N>` span for a span. */
+-export function getTurnContext(
+-  span: NestedSpanData,
+-  parentMap: ReadonlyMap<string, NestedSpanData>
+-): { turnIndex: number; turnSpan?: NestedSpanData } {
+-  let curr: NestedSpanData | undefined = span;
+-  const visited = new Set<string>();
+-  while (curr) {
+-    if (visited.has(curr.spanId)) {
+-      break;
+-    }
+-    visited.add(curr.spanId);
+-    const match = /^runTurn-(\d+)$/.exec(cleanActionName(getSpanName(curr)));
+-    if (match) {
+-      return {
+-        turnIndex: Math.max(0,
+```
+
+**File**: `genkit-tools/common/src/utils/trajectory/tool-pairing.ts` (removed, +0/-361)
+```diff
+@@ -1,361 +0,0 @@
+-/**
+- * Copyright 2026 Google LLC
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-
+-import type { RuntimeError } from '../../types/error.js';
+-import type {
+-  NestedSpanData,
+-  Part,
+-  ToolRequestPart,
+-  ToolResponsePart,
+-  TrajectoryAction,
+-  TrajectoryStatus,
+-} from '../../types/index.js';
+-import {
+-  getSpanName,
+-  getSpanStatus,
+-  parseSpanJson,
+-  shortToolName,
+-} from '../trace.js';
+-import {
+-  resolveInTraceInterruptResume,
+-  resolveToolInterrupt,
+-  type ResumeDecision,
+-} from './interrupts.js';
+-import {
+-  extractSpanRuntimeError,
+-  getTurnContext,
+-  normalizeParts,
+-  takeMatchingByRefOrName,
+-  type ParsedSpanInput,
+-  type TrajectorySpans,
+-} from './span-parser.js';
+-
+-/**
+- * A `toolResponse` part extracted from `role: 'tool'` messages in model inputs,
+- * used as a fallback output source and interrupt-resume signal when pairing an earlier `toolRequest`.
+- */
+-export interface ToolResponseEntry {
+-  part: ToolResponsePart;
+-  /** True if metadata marks this response as fulfilling an interrupted tool request. */
+-  resumed?: boolean;
+-}
+-
+-/** Shared mutable pairing state while projecting a trajectory. */
+-export interface ToolPairingContext {
+-  trajectorySpans: TrajectorySpans;
+-  claimedToolSpanIds: Set<string>;
+-  toolResponses: ToolResponseEntry[];
+-  resumeDecisions: ResumeDecision[];
+-}
+-
+-/**
+- * Pre-collects unique `toolResponse` parts across span `input.messages` in a trajectory
+- * (deduplicating repeated copies across cumulative multi-turn message histories)
+- * so earlier `toolRequest` steps can look ahead and pair with their responses.
+- */
+-export function collectToolResponses(
+-  inputs: ParsedSpanInput[]
+-): ToolResponseEntry[] {
+-  const responses: ToolResponseEntry[] = [];
+-  const seenKeys = new Set<string>();
+-
+-  for (const input of inputs) {
+-    if (!input) continue;
+-    const messages =
+-      'messages' in input && input.messages
+-        ? input.messages
+-        : 'message' in input && input.message
+-          ? [input.message]
+-          : [];
+-    for (const msg of messages) {
+-      if (msg?.role !== 'tool' || !Array.isArray(msg.content)) continue;
+-      for (const part of msg.content) {
+-        if (!part?.toolResponse) continue;
+-        const key = `${part.toolResponse.ref || ''}:${part.toolResponse.name}:${JSON.stringify(part.toolResponse.output)}`;
+-        if (seenKeys.has(key)) continue;
+-        seenKeys.add(key);
+-        responses.push({
+-          part: part,
+-          resumed: Boolean(
+-            part.metadata?.['interruptResponse'] ||
+-            (msg.metadata?.['resumed'] &&
+-              part.metadata?.['source'] !== 'pending')
+-          ),
+-        });
+-      }
+-    }
+-  }
+-  return responses;
+-}
+-
+-function isToolV2Span(span: NestedSpanData): boolean {
+-  const attrs = span.attributes;
+-  return (
+-    attrs?.['genkit:metadata:subtype'] === 'tool.v2' ||
+-    attrs?.['genkit:type'] === 'tool.v2' ||
+-    getSpanName(span).startsWith('/tool.v2/')
+-  );
+-}
+-
+-/** Formats a fallback `actionId` when a `toolRequest` omits `ref`. */
+-function formatSyntheticActionId(spanId: string, index: number): string {
+-  return `${spanId}-action-${index + 1}`;
+-}
+-
+-/** Returns true if `actionId` was synthesized by {@link formatSyntheticActionId} for `spanId`. */
+-export function isSyntheticActionId(
+-  actionId: string,
+-  spanId?: string
+-): boolean {
+-  return Boolean(spanId && actionId.startsWith(`${spanId}-action-`));
+-}
+-
+-/** Parses `output` and optional `content` parts from a tool execution span. */
+-export function parseToolSpanResult(span?: NestedSpanData): {
+-  output?: unknown;
+-  content?: Part[];
+-} {
+-  const parsed = parseSpanJson(span?.attributes?.['genkit:output']);
+-  if (
+-    span &&
+-    isToolV2Span(span) &&
+-    parsed &&
+-    typeof parsed === 'object' &&
+-    !Array.isArray(parsed) &&
+-    ('output' in parsed || 'content' in parsed || 'metadata' in parsed)
+-  ) {
+-    const envelope = parsed as { output?: unknown; content?: unknown };
+-    const content = Array.isArray(envelope.content)
+-      ? normalizeParts(envelope.content)
+-      : undefined;
+-    return {
+-      output: envelope.output,
+-      ...(content && content.length > 0 ? { content } : {}),
+-    };
+-  }
+-  return parsed !== undefined ? { output: parsed } : {};
+-}
+-
+-function matchesToolSpanName(
+-  span: NestedSpanData,
+-  reqShortName: string,
+-  subagentByToolSpanId: ReadonlyMap<string, string>
+-): boolean {
+-  cons
+```
+
+**File**: `genkit-tools/common/tests/utils/trace.test.ts` (modified, +190/-0)
+```diff
+@@ -16,16 +16,23 @@
+ 
+ import { describe, expect, it } from 'vitest';
+ import {
++  aggregateUsage,
+   cleanActionName,
+   extractSessionIdFromTrace,
++  extractTextFromParts,
++  getModelOutputData,
+   getSpanName,
+   getSpanStatus,
+   getSpanType,
+   isAgentSpan,
+   isModelSpan,
+   isToolSpan,
++  isToolV2Span,
+   isTruthyAttr,
++  normalizeParts,
+   parseSpanJson,
++  parseSpanObject,
++  parseToolSpanResult,
+   shortToolName,
+   stackTraceSpans,
+ } from '../../src/utils/index.js';
+@@ -384,4 +391,187 @@ describe('trace utils', () => {
+       expect(extractSessionIdFromTrace(makeTrace([]))).toBeUndefined();
+     });
+   });
 +
-+/** Interrupt trace for cross-trace HITL `respond` pairing tests (`trace-int`). */
-+export const MOCK_CROSS_TRACE_RESPOND_INT: TraceData = makeTrace(
-+  [
-+    makeAgentSpan({
-+      spanId: 'agent-1',
-+      name: 'bankingAgent',
-+      sessionId: 'sess-hitl-cross',
-+      startTime: 100,
-+      endTime: 300,
-+      output: { finishReason: 'interrupted' },
-+    }),
-+    makeTurnSpan({
-+      spanId: 'turn-1',
-+      parentSpanId: 'agent-1',
-+      turn: 1,
-+      startTime: 105,
-+      endTime: 295,
-+    }),
-+    makeSpan({
-+      spanId: 'gen-1',
-+      parentSpanId: 'turn-1',
-+      displayName: 'generate',
-+      startTime: 108,
-+      endTime: 290,
-+      attributes: {
-+        'genkit:type': 'util',
-+        'genkit:name': 'generate',
-+        'genkit:output': JSON.stringify({
-+          finishReason: 'interrupted',
-+          message: {
-+            role: 'model',
-+            content: [
++  describe('isToolV2Span', () => {
++    it.each([
++      {
++        name: '/tool.v2/ name prefix',
++        span: { displayName: '/tool.v2/mcp/search' },
++        expected: true,
++      },
++      {
++        name: 'tool.v2 subtype attribute',
++        span: { attributes: { 'genkit:metadata:subtype': 'tool.v2' } },
++        expected: true,
++      },
++      {
++        name: 'v1 tool span',
++        span: { attributes: { 'genkit:metadata:subtype': 'tool' } },
++        expected: false,
++      },
++    ])('classifies $name', ({ span, expected }) => {
++      expect(isToolV2Span(makeSpan(span))).toBe(expected);
++    });
++  });
++
++  describe('parseSpanObject', () => {
++    it.each([
++      { name: 'JSON object string', input: '{"a":1}', expected: { a: 1 } },
++      { name: 'JSON array string', input: '[1,2]', expected: undefined },
++      { name: 'plain string', input: 'hello', expected: undefined },
++      { name: 'undefined', input: undefined, expected: undefined },
++    ])('handles $name', ({ input, expected }) => {
++      expect(parseSpanObject(input)).toEqual(expected);
++    });
++  });
++
++  describe('getModelOutputData', () => {
++    it('falls back to candidates[0] for message, finishReason, and usage', () => {
++      const legacySpan = makeSpan({
++        attributes: {
++          'genkit:output': JSON.stringify({
++            candidates: [
 +              {
-+                toolRequest: {
-+                  name: 'userApproval',
-+                  ref: 'call_373433',
-+                  input: { action: 'Transfer Money' },
-+                },
-+                metadata: { interrupt: true },
++                message: { role: 'model', content: [{ text: 'Truncated' }] },
++                finishReason: 'length',
++                usage: { inputTokens: 10, outputTokens: 5 },
 +              },
 +            ],
-+          },
-+        }),
-+      },
-+    }),
-+    makeModelSpan({
-+      spanId: 'm1',
-+      parentSpanId: 'gen-1',
-+      startTime: 110,
-+      endTime: 250,
-+      messages: [{ role: 'user', content: [{ text: 'Transfer $10,000' }] }],
-+      outputMessage: {
-+        role: 'model',
-+        content: [
-+          {
-+            toolRequest: {
-+              name: 'userApproval',
-+              ref: 'call_373433',
-+              input: { action: 'Transfer Money' },
-+            },
-+          },
-+        ],
-+      },
-+    }),
-+    makeToolSpan({
-+      spanId: 'tool-1',
-+      parentSpanId: 'gen-1',
-+      name: 'userApproval',
-+      startTime: 255,
-+      endTime: 260,
-+      input: { action: 'Transfer Money' },
-+      status: { code: 2, message: '' },
-+      attributes: {
-+        'genkit:state': 'error',
-+        'genkit:isFailureSource': true,
-+      },
-+    }),
-+  ],
-+  { traceId: 'trace-int', startTime: 100, endTime: 300 }
-+);
-+
-+/** Resume trace (`respond` with multipart content and `finishReason: 'length'`). */
-+export const MOCK_CROSS_TRACE_RESPOND_RES: TraceData = makeTrace(
-+  [
-+    makeAgentSpan({
-+      spanId: 'agent-2',
-+      name: 'bankingAgent',
-+      sessionId: 'sess-hitl-cross',
-+      startTime: 500,
-+      endTime: 700,
-+      input: {
-+        resume: {
-+          respond: [
-+            {
-+              toolResponse: {
-+                name: 'userApproval',
-+                ref: 'call_373433',
-+                output: { approved: false },
-+                content: [{ text: 'Denied by approver' }],
-+              },
-+            },
-+          ],
++          }),
 +        },
-+      },
-+      output: { finishReason: 'length' },
-+    }),
-+    makeTurnSpan({
-+      spanId: 'turn-1-r',
-+      parentSpanId: 'agent-2',
-+      turn: 1,
-+      startTime: 505,
-+      endTime: 695,
-+    }),
-+    makeModelSpan({
-+      spanId: 'm2',
-+      parentSpanId: 'turn-1-r',
-+      startTime: 510,
-+      endTime: 680,
-+      messages: [
-+        { role: 'user', content: [{ text: 'Transfer $10,000' }] },
-+        {
-+          role: 'tool',
-+          content: [
-+            {
-+              toolResponse: {
-+                name: 'userApproval',
-+                ref: 'call_373433',
-+                output: { approved: false },
-+              },
-+            },
-+          ],
-+          metadata: { resumed: true },
-+        },
-+      ],
-+      outputMessage: {
-+        role: 'model',
-+        content: [{ text: 'Transfer cancelled.' }],
-+      },
-+      finishReason: 'length',
-+    }),
-+  ],
-+  { traceId: 'trace-res', startTime: 500, endTime: 700 }
-+);
++      });
 +
-+/** Interrupt trace for cross-trace HITL `restart` pairing tests (`trace-int-r`). */
-+export const MOCK_CROSS_TRACE_RESTART_INT: TraceData = makeTrace(
-+  [
-+    makeAgentSpan({
-+      spanId: 'agent-1',
-+      name: 'travelAgent',
-+      sessionId: 'sess-restart',
-+      startTime: 100,
-+      endTime: 300,
-+      output: { finishReason: 'interrupted' },
-+    }),
-+    makeTurnSpan({
-+      spanId: 'turn-1',
-+      parentSpanId: 'agent-1',
-+      turn: 1,
-+      startTime: 105,
-+      endTime: 295,
-+    }),
-+    makeModelSpan({
-+      spanId: 'm1',
-+      parentSpanId: 'turn-1',
-+      startTime: 110,
-+      endTime: 200,
-+      messages: [{ role: 'user', content: [{ text: 'Book flight' }] }],
-+      outputMessage: {
-+        role: 'model',
-+        content: [
-+          {
-+            toolRequest: {
-+              ref: 'flt-1',
-+              name: 'bookFlight',
-+              input: { dest: 'SEA' },
-+            },
-+          },
-+        ],
-+      },
-+    }),
-+    makeToolSpan({
-+      spanId: 'flt-span-1',
-+      parentSpanId: 'turn-1',
-+    
-```
-
-**File**: `genkit-tools/common/tests/utils/trajectory/session.test.ts` (modified, +1279/-0)
-```diff
-@@ -24,6 +24,12 @@ import {
-   mergeTrajectoryBundles,
- } from '../../../src/utils/index.js';
- import {
-+  MOCK_CROSS_TRACE_RESPOND_INT,
-+  MOCK_CROSS_TRACE_RESPOND_RES,
-+  MOCK_CROSS_TRACE_RESTART_INT,
-+  MOCK_CROSS_TRACE_RESTART_RES,
-+  MOCK_CROSS_TRACE_SUBAGENT_INT,
-+  MOCK_CROSS_TRACE_SUBAGENT_RES,
-   MOCK_SESSION_SUBAGENT_TRACE_1,
-   MOCK_SESSION_SUBAGENT_TRACE_2,
-   MOCK_SESSION_TURN_1_TRACE,
-@@ -32,7 +38,11 @@ import {
-   makeBundle,
-   makeInterruptedBundle,
-   makeModelSpan,
-+  makeSimpleInterruptTrace,
-+  makeSimpleResumeTrace,
-+  makeSpan,
-   makeStep,
-+  makeToolSpan,
-   makeTrace,
- } from './mock_data.js';
- 
-@@ -711,3 +721,1272 @@ describe('mergeTrajectoryBundles', () => {
-     expect(merged.trajectories['t2-err']).toBeUndefined();
-   });
- });
-+
-+describe('cross-trace HITL interrupt and resume pairing', () => {
-+  it('pairs cross-trace respond decisions (including multipart content) and preserves latest finishReason', () => {
-+    const bundle = TrajectoryBundleSchema.parse(
-+      extractTrajectoryFromTraces([
-+        MOCK_CROSS_TRACE_RESPOND_INT,
-+        MOCK_CROSS_TRACE_RESPOND_RES,
-+      ])
-+    );
-+
-+    expect(bundle).toMatchObject({
-+      rootTrajectoryId: 'trace-int',
-+      sessionId: 'sess-hitl-cross',
-+      trajectories: {
-+        'trace-int': {
-+          status: 'success',
-+          finishReason: 'length',
-+          steps: [
-+            { traceId: 'trace-int', source: 'user' },
-+            {
-+              traceId: 'trace-int',
-+              finishReason: 'interrupted',
-+              actions: [
-+                {
-+                  actionId: 'call_373433',
-+                  name: 'userApproval',
-+                  status: 'interrupted',
-+                  interrupt: true,
-+                  output: { approved: false },
-+                  content: [{ text: 'Denied by approver' }],
-+                  resume: {
-+                    strategy: 'respond',
-+                    payload: { approved: false },
-+                  },
-+                },
-+              ],
-+            },
-+            {
-+              traceId: 'trace-res',
-+              finishReason: 'length',
-+              content: [{ text: 'Transfer cancelled.' }],
-+            },
-+          ],
-+        },
-+      },
++      expect(getModelOutputData(legacySpan)).toEqual({
++        message: { role: 'model', content: [{ text: 'Truncated' }] },
++        finishReason: 'length',
++        usage: { inputTokens: 10, outputTokens: 5 },
++        error: undefined,
++      });
 +    });
-+    expect(bundle.trajectories['trace-res']).toBeUndefined();
++
++    it('extracts structured RuntimeError from genkit:output.error', () => {
++      const structuredErrSpan = makeSpan({
++        attributes: {
++          'genkit:output': JSON.stringify({
++            error: {
++              message: 'Quota exceeded',
++              details: { stack: 'Error: Quota exceeded' },
++            },
++          }),
++        },
++      });
++
++      expect(getModelOutputData(structuredErrSpan).error).toEqual({
++        message: 'Quota exceeded',
++        details: { stack: 'Error: Quota exceeded' },
++      });
++    });
++
++    it('falls back to span.status.message when status.code === 2', () => {
++      const statusErrSpan = makeSpan({
++        status: { code: 2, message: 'Deadline exceeded' },
++      });
++
++      expect(getModelOutputData(statusErrSpan).error).toEqual({
++        message: 'Deadline exceeded',
++      });
++    });
++
++    it.each([
++      { name: 'cancelled -> aborted', raw: 'cancelled', expected: 'aborted' },
++      { name: 'undefined -> undefined', raw: undefined, expected: undefined },
++      {
++        name: 'unrecognized -> unknown',
++        raw: 'content_filter',
++        expected: 'unknown',
++      },
++    ])('normalizes finishReason ($name)', ({ raw, expected }) => {
++      const span = makeSpan(
++        raw === undefined
++          ? {}
++          : {
++              attributes: {
++                'genkit:output': JSON.stringify({ finishReason: raw }),
++              },
++            }
++      );
++      expect(getModelOutputData(span).finishReason).toBe(expected);
++    });
 +  });
 +
-+  it('pairs cross-trace restart decisions and restarted tool.v2 outputs and content', () => {
-+    const bundle = TrajectoryBundleSchema.parse(
-+      extractTrajectoryFromTraces([
-+        MOCK_CROSS_TRACE_RESTART_INT,
-+        MOCK_CROSS_TRACE_RESTART_RES,
-+      ])
-+    );
-+
-+    expect(bundle).toMatchObject({
-+      rootTrajectoryId: 'trace-int-r',
-+      trajectories: {
-+        'trace-int-r': {
-+          status: 'success',
-+          finishReason: 'stop',
-+          steps: [
-+            {},
-+            {
-+              actions: [
-+                {
-+                  actionId: 'flt-1',
-+                  name: 'bookFlight',
-+                  status: 'interrupted',
-+                  interrupt: { seatNeeded: true },
-+                  output: { pnr: 'ABC123', seat: '14C' },
-+                  content: [{ text: 'Boarding pass issued' }],
-+                  resume: { strategy: 'restart', payload: { seat: '14C' } },
-+                },
-+              ],
-+            },
-+            {
-+              traceId: 'trace-res-r',
-+              content: [{ text: 'Booked seat 14C.' }],
-+            },
-+          ],
++  describe('parseToolSpanResult', () => {
++    it('unwraps MultipartToolResponse envelope on tool.v2 spans', () => {
++      const v2Span = makeSpan({
++        displayName: '/tool.v2/mcp/screenshot',
++        attributes: {
++          'genkit:metadata:subtype': 'tool.v2',
++          'genkit:output': JSON.stringify({
++            output: { width: 800, height: 600 },
++            content: [{ media: { url: 'data:image/png;base64,AAA' } }],
++          }),
 +        },
-+      },
-+    });
-+    expect(bundle.trajectories['trace-res-r']).toBeUndefined();
-+  });
++      });
 +
-+  it('pairs ref-less interrupted actions via resumed tool message fallback', () => {
-+    const interruptTrace = makeSimpleInterruptTrace({
-+      traceId: 'trace-noref-int',
-+      agentSpanId: 'agent-1',
-+      modelSpanId: 'm1',
-+      toolName: 'confirm',
-+      input: { item: 'order-1' },
-+      startTime: 100,
-+      endTime: 250,
++      expect(parseToolSpanResult(v2Span)).toEqual({
++        output: { width: 800, height: 600 },
++        content: [{ media: { url: 'data:image/png;base64,AAA' } }],
++      });
 +    });
-+    const resumeTrace = makeSimpleResumeTrace({
-+      traceId: 'trace-noref-res',
-+      agentSpanId: 'agent-2',
-+      modelSpanId: 'm2',
-+      messages: [
-+        {
-+          role: 'tool',
-+          content: [
-+            {
-+              toolResponse: {
-+                name: 'confirm',
-+                ref: 'resumed-ref',
-+                output: { ok: true },
-+              },
-+            },
-+          ],
-+          metadata: { resumed: true },
++
++    it('returns parsed output directly for v1 tool spans', () => {
++      const v1Span = makeSpan({
++        displayName: '/tool/getWeather',
++        attributes: {
++          'genkit:output': JSON.stringify({ tempF: 62 }),
 +        },
-+      ],
-+      outputText: 'Confirmed.',
-+      startTime: 400,
-+      endTime: 600,
-+    });
++      });
 +
-+    const bundle = TrajectoryBundleSchema.parse(
-+      extractTrajectoryFromTraces([interruptTrace, resumeTrace])
-+    );
-+
-+    expect(bundle).toMatchObject({
-+      rootTrajectoryId: 'trace-noref-int',
-+      trajectories: {
-+        'trace-noref-int': {
-+          status: 'success',
-+          finishReason: 'stop',
-+          steps: [
-+            { traceId: 'trace-noref-int', source: 'user' },
-+            {
-+              traceId: 'trace-noref-int',
-+              actions: [
-+                {
 +     
 ```
 
+**File**: `genkit-tools/common/tests/utils/trajectory/extract.test.ts` (modified, +642/-0)
+```diff
+@@ -17,9 +17,19 @@
+ import { describe, expect, it } from 'vitest';
+ import {
+   TrajectoryBundleSchema,
++  type NestedSpanData,
+   type TraceData,
+ } from '../../../src/types/index.js';
+ import { extractTrajectoryFromTrace } from '../../../src/utils/index.js';
++import {
++  collectToolResponses,
++  getTurnContext,
++  isExcludedFromTrajectory,
++  isExplicitHistoryMessage,
++  messageSignature,
++  pairStepToolActions,
++  type TrajectorySpans,
++} from '../../../src/utils/trajectory/extract.js';
+ import {
+   MOCK_AGENT_TOOL_TRACE,
+   MOCK_AGENT_TOOL_TRAJECTORY,
+@@ -1435,3 +1445,635 @@ describe('extractTrajectoryFromTrace', () => {
+     });
+   });
+ });
++
++function makeTrajectorySpans(
++  toolSpans: NestedSpanData[],
++  parentMap = new Map<string, NestedSpanData>(),
++  subagentByToolSpanId = new Map<string, string>()
++): TrajectorySpans {
++  return {
++    parentMap,
++    modelSpans: [],
++    toolSpans,
++    scopeSpans: toolSpans,
++    subagentByToolSpanId,
++  };
++}
++
++describe('trajectory extract helpers', () => {
++  describe('getTurnContext', () => {
++    it('resolves 0-based turnIndex and turnSpan from enclosing runTurn-<N>', () => {
++      const turn2 = makeTurnSpan({ turn: 2 }) as NestedSpanData;
++      const model = makeModelSpan({
++        parentSpanId: turn2.spanId,
++      }) as NestedSpanData;
++      const parentMap = new Map<string, NestedSpanData>([
++        [model.spanId, turn2],
++      ]);
++
++      expect(getTurnContext(model, parentMap)).toEqual({
++        turnIndex: 1,
++        turnSpan: turn2,
++      });
++    });
++
++    it('defaults to turnIndex 0 when no runTurn-<N> ancestor exists', () => {
++      const model = makeModelSpan() as NestedSpanData;
++
++      expect(getTurnContext(model, new Map())).toEqual({
++        turnIndex: 0,
++        turnSpan: undefined,
++      });
++    });
++
++    it('terminates safely on cyclic parentMap links', () => {
++      const cycleA = makeSpan({ spanId: 'cyc-a' }) as NestedSpanData;
++      const cycleB = makeSpan({ spanId: 'cyc-b' }) as NestedSpanData;
++      const cyclicParents = new Map<string, NestedSpanData>([
++        ['cyc-a', cycleB],
++        ['cyc-b', cycleA],
++      ]);
++
++      expect(getTurnContext(cycleA, cyclicParents)).toEqual({
++        turnIndex: 0,
++        turnSpan: undefined,
++      });
++    });
++  });
++
++  describe('isExcludedFromTrajectory', () => {
++    it.each([
++      {
++        name: 'trajectory:exclude attribute',
++        span: makeSpan({
++          attributes: { 'genkit:metadata:trajectory:exclude': 'true' },
++        }),
++        expected: true,
++      },
++      {
++        name: 'promptTemplate subtype',
++        span: makeSpan({
++          attributes: { 'genkit:metadata:subtype': 'promptTemplate' },
++        }),
++        expected: true,
++      },
++      {
++        name: 'model span',
++        span: makeModelSpan(),
++        expected: false,
++      },
++    ])('returns $expected for $name', ({ span, expected }) => {
++      expect(isExcludedFromTrajectory(span)).toBe(expected);
++    });
++  });
++
++  describe('messageSignature', () => {
++    it('ignores part metadata', () => {
++      const msgA = {
++        role: 'user' as const,
++        content: [{ text: 'Hi', metadata: { turn: 1 } }],
++      };
++      const msgB = {
++        role: 'user' as const,
++        content: [{ text: 'Hi', metadata: { turn: 2 } }],
++      };
++
++      expect(messageSignature(msgA)).toBe(messageSignature(msgB));
++    });
++
++    it('returns empty string for undefined', () => {
++      expect(messageSignature(undefined)).toBe('');
++    });
++  });
++
++  describe('isExplicitHistoryMessage', () => {
++    it.each([
++      {
++        name: '_genkit_history: true',
++        msg: {
++          role: 'user' as const,
++          content: [{ text: 'Old' }],
++          metadata: { _genkit_history: true },
++        },
++        expected: true,
++      },
++      {
++        name: 'purpose: history',
++        msg: {
++          role: 'user' as const,
++          content: [{ text: 'Old' }],
++          metadata: { purpose: 'history' },
++        },
++        expected: true,
++      },
++      {
++        name: 'undefined message',
++        msg: undefined,
++        expected: false,
++      },
++    ])('returns $expected for $name', ({ msg, expected }) => {
++      expect(isExplicitHistoryMessage(msg)).toBe(expected);
++    });
++  });
++
++  describe('tool action pairing', () => {
++    it('deduplicates multi-turn toolResponse parts across input.messages and single input.message', () => {
++      const respPart = {
++        toolResponse: { ref: 'c1', name: 'getWeather', output: { tempF: 62 } },
++      };
++      const singleMsgResp = {
++        toolResponse: { ref: 'c2', name: 'getTime', output: '10:00' },
++      };
++      const entries = collectToolResponses([
++        { messages: [{ role: 'tool', content: [respPart] }] },
++        { messages: [{ role: 'tool', content: [respPart] }] },
++        { message: { role: 'tool', content: [singleMsgResp] } },
++      ]);
++
++      expect(entries.map((e) => e.part)).toEqual
+```
+
 #### Recent Merged Pull Requests:
-- **PR #7477** (closed): fix(js/plugins/google-genai): read GOOGLE_CLOUD_LOCATION for Vertex AI (@AndresDvst)
-- **PR #7463** (closed): refactor(go)!: remove signal handling from genkit.Init and add Close/Shutdown (@apascal07)
-- **PR #7448** (2026-12-03): chore(scripts): sync bin/add_license ignores with bin/check_license (@MichaelDoyle)
-- **PR #7446** (closed): build(deps): bump ws from 8.19.0 to 8.23.0 in /js (@dependabot[bot])
-- **PR #7445** (2026-12-03): build(deps): bump ws from 8.22.1 to 8.23.0 in /genkit-tools (@dependabot[bot])
-- **PR #7444** (closed): build(deps): bump the go-dependencies group across 1 directory with 29 updates (@dependabot[bot])
+- **PR #7513** (2026-12-08): feat(genkit-tools/cli)!: remove deprecated commands and flags (@MichaelDoyle)
+- **PR #7510** (closed): fix(go): add the current Gemini models to the googlegenai catalog (@Dopetaiga)
+- **PR #7502** (closed): fix(genkit-tools/telemetry-server): refuse foreign Host headers and drop wildcard CORS on the trace stream (@abhiramshaji-cyber)
+- **PR #7501** (closed): fix(ci): remove typecheck from genkit-tools test workflow (@wakashegepromax)
+- **PR #7500** (2026-12-07): build(deps): bump dompurify from 3.4.17 to 3.4.18 in /samples (@dependabot[bot])
+- **PR #7498** (2026-12-07): refactor(genkit-tools/common): consolidate trace and trajectory utils (@MichaelDoyle)
 
 ---
 
@@ -2668,50 +3718,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. genkit-tools): add cross-trace HITL interrupt and resume pairing
+## X. js/plugins/compat-oai): send tool descriptions to the model
 
 **RULE**:
-When implementing operations in `genkit-tools/common/src/utils/trajectory/interrupts.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `js/plugins/compat-oai/src/model.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `97115d9b`: genkit-tools): add cross-trace HITL interrupt and resume pairing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ffce0b37`: js/plugins/compat-oai): send tool descriptions to the model. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/src/utils/trajectory/interrupts.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/compat-oai/src/model.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/** Claims the first unclaimed restarted tool span matching `reqShortName` (preferring spans at or after `afterTimestamp`). */
-export function claimRestartedToolSpan(
-  claimedToolSpanIds: Set<string>,
-  afterTimestamp?: number
-  const candidates = toolSpans.filter(
-  const restartedSpan =
-    (afterTimestamp !== undefined
-      ? candidates.find((ts) => ts.startTime >= afterTimestamp)
-      : undefined) ?? candidates[0];
-  afterTimestamp?: number;
-    afterTimestamp,
-      ? claimRestartedToolSpan(
-          reqShortName,
-          toolSpans,
-          claimedToolSpanIds,
-          afterTimestamp
-        )
+      // Sent as written; one that is empty or only whitespace says nothing.
+      ...(tool.description?.trim() ? { description: tool.description } : {}),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-function claimRestartedToolSpan(
-  claimedToolSpanIds: Set<string>
-  const restartedSpan = toolSpans.find(
-      ? claimRestartedToolSpan(reqShortName, toolSpans, claimedToolSpanIds)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97115d9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ffce0b37` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -17054,3 +17054,7 @@ Every entry in this ledger must capture:
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `fb9c0bdc` | Multi-dimensional audit evidence | 2026-12-08T03:23:31.232Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-08T03:33:48.701Z |
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `38ff425a` | Multi-dimensional audit evidence | 2026-12-08T03:33:59.121Z |
+| `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-08T03:44:14.989Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `8bf79717` | Multi-dimensional audit evidence | 2026-12-08T03:44:15.943Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `b8241553` | Multi-dimensional audit evidence | 2026-12-08T03:44:23.889Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `ffce0b37` | Multi-dimensional audit evidence | 2026-12-08T03:44:29.776Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T03:23:37.212Z",
+  "timestamp": "2026-12-08T03:44:35.784Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T03:23:37.212Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T03:44:35.784Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `17bceb9e`  
+> **Source Version**: `b8241553`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T03:23:30.971Z  
+> **Timestamp**: 2026-12-08T03:44:22.362Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T03:23:30.965Z  
+> **Harvest Timestamp**: 2026-12-08T03:44:22.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4341 stars
+- **Stars / Engagement**: 4377 stars
 
 ---
 
@@ -2361,274 +2361,300 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17bceb9e` (2026-12-03)
-**Commit Message**: Fix the ResourcesView lint error that fails main's Frontend check (#3103)
-
-Main's Frontend check fails on lint since #3095:
-`react-hooks/exhaustive-deps` reports a missing `selectedKindQuery`
-dependency in `web/src/components/resources/ResourcesView.tsx:314`. It's
-the only lint error, so every push to main is red until it's fixed.
-
-The live-refetch callback #3095 added calls
-`selectedKindQuery.refetch()` through the query object, so the rule asks
-for the whole object as a dependency. Adding it would rebuild the memo
-on every render. Instead `refetch` is read into `refetchSelectedKind`
-and used in the callback and the dependency list, which already tracked
-`selectedKindQuery.refetch`. Behavior is unchanged.
-
-## Tests
-
-- `eslint src/components/resources/ResourcesView.tsx`: main's version
-reports the error; this branch reports 0 errors (the 4 warnings are
-unchanged).
-- `vitest run src/components/resources/ResourcesView`: 6 passed.
-
-**File**: `web/src/components/resources/ResourcesView.tsx` (modified, +4/-3)
-```diff
-@@ -297,6 +297,7 @@ export function ResourcesView({ namespaces, selectedResource, onResourceClick, o
-   })
- 
-   // Map to ResourceQueryResult shape
-+  const refetchSelectedKind = selectedKindQuery.refetch
-   const selectedKindQueryResult: ResourceQueryResult | undefined = useMemo(() => {
-     if (!selectedKind) return undefined
-     return {
-@@ -307,11 +308,11 @@ export function ResourcesView({ namespaces, selectedResource, onResourceClick, o
-       isLoading: waitingForGuardCount || selectedKindQuery.isLoading,
-       error: selectedKindQueryBlocked ? undefined : selectedKindQuery.error,
-       refetch: selectedKindReadLive
--        ? () => { void selectedKindQuery.refetch(); void refetchCertExpiry() }
--        : selectedKindQuery.refetch,
-+        ? () => { void refetchSelectedKind(); void refetchCertExpiry() }
-+        : refetchSelectedKind,
-       dataUpdatedAt: selectedKindQuery.dataUpdatedAt,
-     }
--  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, selectedKindQuery.refetch, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
-+  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, refetchSelectedKind, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
- 
-   // An empty filtered list reads as "there are none" unless it says what the
-   // filter hides. Under --namespace-scope the cache holds no other namespace,
-```
-
----
-
-### Incident Patch 2: `c0274d92` (2026-12-03)
-**Commit Message**: Fix a flaky Cloud discover test: read the first render where it happens (#3098)
-
-## Why
-
-`useCloudInstallDiscover > never shows a default caller the cached
-answer while it asks again` fails intermittently in CI ("expected
-'ready' to be 'pending'"). It failed twice in a row on #3027, which
-doesn't touch the hook, and passes locally.
-
-## Cause
-
-The test checked what the probe showed *after* `act()` returned. By then
-the mocked `fetch` could already have resolved and the probe re-rendered
-with data, depending on how busy the runner is. So the assertion
-sometimes saw "ready" even though the first render was "pending", the
-behaviour the test is meant to pin.
-
-## Change
-
-The probe records its own first render, during that render, so the value
-no longer depends on timing. Test-only; no product code changes.
-
-## Testing
-
-- Ran the file five times in a row locally: all pass.
-- Temporarily made the default caller share the reusable cache key (the
-bug this test guards against): the test fails as it should. Reverted.
-
-**File**: `web/src/api/cloudInstallDiscover.test.tsx` (modified, +12/-5)
-```diff
-@@ -1,5 +1,5 @@
- // @vitest-environment jsdom
--import { act } from 'react'
-+import { act, useRef } from 'react'
- import { createRoot, type Root } from 'react-dom/client'
- import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-@@ -11,18 +11,25 @@ let host: HTMLDivElement
- let client: QueryClient
- let calls = 0
- 
-+const firstRenders: string[] = []
-+
- function Probe({ maxAgeMs }: { maxAgeMs?: number }) {
-   const q = useCloudInstallDiscover(true, 'kind-dev', maxAgeMs === undefined ? undefined : { maxAgeMs })
--  return <span>{q.data ? 'ready' : 'pending'}</span>
-+  const shown = q.data ? 'ready' : 'pending'
-+  // Recorded during the first render itself: read after act() instead, the
-+  // fetch may already have resolved, depending on how busy the machine is.
-+  const recorded = useRef(false)
-+  if (!recorded.current) {
-+    recorded.current = true
-+    firstRenders.push(shown)
-+  }
-+  return <span>{shown}</span>
- }
- 
--const firstRenders: string[] = []
--
- async function mountProbe(maxAgeMs?: number) {
-   await act(async () => {
-     root.render(<QueryClientProvider client={client}><Probe maxAgeMs={maxAgeMs} /></QueryClientProvider>)
-   })
--  firstRenders.push(host.textContent ?? '')
-   await vi.waitFor(() => expect(host.textContent).toBe('ready'))
-   await act(async () => root.unmount())
-   root = createRoot(host)
-```
-
----
-
-### Incident Patch 3: `61f41c64` (2026-12-03)
-**Commit Message**: Fix main's Frontend lint and a CodeQL alert from the kagent workspace (#3093)
+### Incident Patch 1: `b4f94f49` (2026-12-07)
+**Commit Message**: feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (#3135)
 
 ## Summary
+Applies the drawer & fullscreen layout consistency principles from #3128
+across additional built-in resource renderers and polishes the in-drawer
+Operational Issues card (`compact` mode):
 
-Main's **Frontend** check has failed since #2861 merged (lint errors),
-and CodeQL raised one alert on the same change. All four lint errors and
-the alert are fixed here.
+### 1. Compact in-drawer Operational Issues card (`IssueRow` `compact`
+mode)
+- **Readable 2-row layout:** Keeps `Title`, compact severity pill, and
+muted `Category · age` on line 1, and gives `Reason — headline` its own
+full-width line 2 (`line-clamp-2`) instead of truncating mid-word behind
+the category chip.
+- **Drawer-native geometry & subtle alert wash:** Uses `rounded-lg` +
+flat border + CSS-variable-matched `SeverityRail` (`--radius-lg`) and
+top-aligned severity icon; adds a whisper-light severity wash
+(`TONE_COMPACT_SURFACE_CLASS`) while collapsed, returning to the neutral
+surface + header band when expanded.
+- **Smooth collapse & accessibility:** Animates the compact collapsed
+reason row with `<Collapse>`, uses an inset focus ring inside the
+clipped card, and lets affected-resource summaries wrap cleanly on
+narrow viewports. Fleet Issues list and fullscreen views stay untouched.
 
-- **`react-hooks/exhaustive-deps`** in `kagent/shared.tsx`: the effect
-that pages the kagent session summary called `summary.fetchNextPage`
-without listing it. It now takes `fetchNextPage` from the query and
-lists it. React Query keeps that function stable, so the effect runs
-exactly as before.
-- **`react-hooks/rules-of-hooks`** in `api/kagent.test.ts`: two tests
-called the mocked hooks inside loops. One becomes `it.each`, the other
-is unrolled; both assert the same things.
-- **`@typescript-eslint/no-unsafe-function-type`** in the same test: two
-casts to the bare `Function` type now name the real signatures.
-- **CodeQL `js/incomplete-multi-character-sanitization`** in
-`KagentWorkspace.test.tsx`: a test stripped tags with a regex. It now
-reads `textContent` from the DOM it already parses two lines below.
+### 2. 
 
-## Testing
-
-`npm run lint` in `web/`: 0 errors. `make tsc` passes. `vitest` on
-`src/api/kagent.test.ts` and `src/component
-
-**File**: `web/src/api/kagent.test.ts` (modified, +14/-22)
+**File**: `packages/k8s-ui/src/components/issues/IssuesView.tsx` (modified, +121/-50)
 ```diff
-@@ -21,14 +21,12 @@ beforeEach(() => {
-   state.context = 'one'
-   state.base = '/api'
- })
--it('gates configuration and runtime on the workspace capability, including during capability loading', () => {
--  for (const support of ['unsupported', 'unknown']) {
--    state.workspace = support
--    useKagentWorkspace([])
--    expect(vi.mocked(useQuery).mock.calls.at(-1)![0].enabled).toBe(false)
--    useKagentSessionSummary([])
--    expect(vi.mocked(useInfiniteQuery).mock.calls.at(-1)![0].enabled).toBe(false)
--  }
-+it.each(['unsupported', 'unknown'])('gates configuration and runtime on the workspace capability while it is %s', (support) => {
-+  state.workspace = support
-+  useKagentWorkspace([])
-+  expect(vi.mocked(useQuery).mock.calls.at(-1)![0].enabled).toBe(false)
-+  useKagentSessionSummary([])
-+  expect(vi.mocked(useInfiniteQuery).mock.calls.at(-1)![0].enabled).toBe(false)
- })
- it('keeps retrying pending discovery and keeps the ordinary error budget', () => {
-   useKagentWorkspace([])
-@@ -43,26 +41,20 @@ it('keeps retrying pending discovery and keeps the ordinary error budget', () =>
- it('separates namespaces, contexts and API hosts and carries cancellation', async () => {
-   useKagentWorkspace(['b', 'a'])
-   const first = vi.mocked(useQuery).mock.calls.at(-1)![0]
--  await (first.queryFn as Function)({ signal: new AbortController().signal })
-+  await (first.queryFn as (context: { signal: AbortSignal }) => Promise<unknown>)({ signal: new AbortController().signal })
-   expect(fetchJSON).toHaveBeenCalledWith('/kagent/workspace?namespaces=a%2Cb', expect.any(AbortSignal))
--  for (const change of [
--    () => {
--      state.context = 'two'
--    },
--    () => {
--      state.base = '/other'
--    },
--  ]) {
--    change()
--    useKagentWorkspace(['a', 'b'])
--    expect(vi.mocked(useQuery).mock.calls.at(-1)![0].queryKey).not.toEqual(first.queryKey)
--  }
-+  state.context = 'two'
-+  useKagentWorkspace(['a', 'b'])
-+  expect(vi.mocked(useQuery).mock.calls.at(-1)![0].queryKey).not.toEqual(first.queryKey)
-+  state.base = '/other'
-+  useKagentWorkspace(['a', 'b'])
-+  expect(vi.mocked(useQuery).mock.calls.at(-1)![0].queryKey).not.toEqual(first.queryKey)
-   expect(first.placeholderData).toBeUndefined()
- })
- it('pages the fleet summary instead of treating its first 1000 Agents as the fleet', () => {
-   useKagentSessionSummary([])
-   const options = vi.mocked(useInfiniteQuery).mock.calls.at(-1)![0]
--  const next = options.getNextPageParam as Function
-+  const next = options.getNextPageParam as (lastPage: { offset: number; rows: unknown[]; total: number }) => number | undefined
-   expect(next({ offset: 0, rows: Array(1000), total: 1001 })).toBe(1000)
-   expect(next({ offset: 1000, rows: [1], total: 1001 })).toBeUndefined()
-   expect(next({ offset: 0, rows: [], total: 1001 })).toBeUndefined()
+@@ -12,6 +12,7 @@ import { diagnosticRoleLabel, diagnosticFactLabel, confidenceTitle, incidentPare
+ import { issueFirstSeenTitle, issueResourceCreatedTitle, issueTimingForDisplay } from './issue-timing';
+ import {
+   ISSUE_SEVERITY_BADGE_CLASS,
++  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
+   ISSUE_SEVERITY_HEADER_BAND_CLASS,
+   ISSUE_SEVERITY_LABEL,
+   ISSUE_SEVERITY_RAIL_CLASS,
+@@ -445,7 +446,11 @@ export function IssueRow({
+     );
+   }
+   if (affected) {
+-    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
++    resourceLine.push(
++      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
++        {hideSubject ? `Affects ${affected}` : affected}
++      </span>,
++    );
+   }
+   if (rowNote) {
+     const object = rowNote.namespace && rowNote.namespace !== issue.namespace ? `${rowNote.namespace} / ${rowNote.name}` : rowNote.name;
+@@ -472,29 +477,34 @@ export function IssueRow({
+     );
+   }
+ 
++  const compactCard = compact && !inAppPanel;
++
+   return (
+     <Container
+       className={[
+-        'relative isolate bg-theme-surface',
+-        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
++        'relative isolate',
++        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
++        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
+         // The open card lifts via elevation — heavier shadow + a bright
+         // emphasis edge that clearly separates it from sibling cards. Severity
+         // stays rationed to the rail, band + pill; separation is depth, not more color.
+         // ring-1 widens the edge to 2px without the layout shift a border-2
+         // swap would cause on expand.
+-        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
++        !inAppPanel && (open
++          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
++          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
+         dimmed ? 'opacity-60' : '',
+         className ?? '',
+       ].filter(Boolean).join(' ')}
+     >
+-      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
++      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
+       {/* A panel reveals rows at their measured height. An offscreen size estimate would shift the rows as the clip passes them. */}
+-      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
++      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
+         {/* The whole header is the single toggle target. The leading severity
+             icon is the at-a-glance cue; a trailing chevron shows open/closed.
+             Deep-links live in the expanded body (a link nested in a button would
+-            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
+-            band + solid pill — the tint is a focus signal, not per-row alarm. */}
++            be invalid). Collapsed: neutral row + rail (or subtle severity wash
++            in compact drawer mode). Expanded: severity-tinted band + solid pill. */}
+         <div
+           {...buttonProps}
+           role="button"
+@@ -507,56 +517,117 @@ export function IssueRow({
+               onToggle();
+             }
+           }}
+-          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
++          className={`group @container/issue flex cursor-pointer ${compact ? 'items-start gap-2.5 py-2.5 pr-3' : 'items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 pr-4'} ${SEVERITY_RAIL_HEADER_INSET_CLASS} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
+         >
+-          <SeverityIcon className={`h-[18px] w-[18px] shrink-0 ${ISSUE_SEVERITY_TEXT_CLASS[severity]}`} aria-hidden />
+-
+-          {/* Phones: the title takes its own line with
 ```
 
-**File**: `web/src/components/kagent/KagentWorkspace.test.tsx` (modified, +2/-2)
+**File**: `packages/k8s-ui/src/components/issues/ResourceIssuesSection.test.tsx` (modified, +23/-0)
 ```diff
-@@ -525,10 +525,10 @@ describe('object pages', () => {
-         onOpen={open}
-       />,
-     )
--    expect(out.replace(/<[^>]+>/g, '')).toContain('Tools asked: missing-tool (missing)')
-+    const doc = new DOMParser().parseFromString(out, 'text/html')
-+    expect(doc.body.textContent).toContain('Tools asked: missing-tool (missing)')
-     expect(out).toContain('Not offered: missing-tool')
-     expect(out).toContain('Tools offered (2)')
--    const doc = new DOMParser().parseFromString(out, 'text/html')
-     expect([...doc.querySelectorAll('li .truncate')].map((tool) => tool.textContent)).toEqual(['get-pods', 'get-events'])
-     expect(out).not.toContain('Filter offered tools')
-     expect(out).toContain('aria-expanded="false"')
+@@ -172,3 +172,26 @@ it.each(['Cluster', 'Deployment'])('wraps compact scheduling causes aggregated u
+   expect(regular).toContain('Unschedulable')
+   expect(regular).not.toContain('both nodes have reached their Pod limit')
+ })
++
++it('uses compact drawer geometry and subtle severity wash when collapsed, and keeps regular queue cards neutral', () => {
++  const critical: Issue = { ...issue, severity: 'critical', reason: 'BackoffLimitExceeded', message: 'Job has reached the specified backoff limit' }
++  const warning: Issue = { ...issue, severity: 'warning', reason: 'MissingService', message: 'Service does not exist' }
++
++  const compactCrit = renderToString(<IssueRow issue={critical} compact open={false} onToggle={() => {}} />)
++  expect(compactCrit).toContain('rounded-lg')
++  expect(compactCrit).toContain('bg-red-50/45')
++  expect(compactCrit).toContain('line-clamp-2')
++  expect(compactCrit).toContain('BackoffLimitExceeded')
++
++  const compactWarn = renderToString(<IssueRow issue={warning} compact open={false} onToggle={() => {}} />)
++  expect(compactWarn).toContain('bg-amber-50/50')
++
++  const compactOpen = renderToString(<IssueRow issue={critical} compact open onToggle={() => {}} />)
++  expect(compactOpen).toContain('bg-theme-surface')
++  expect(compactOpen).not.toContain('bg-red-50/45')
++
++  const regular = renderToString(<IssueRow issue={critical} open={false} onToggle={() => {}} />)
++  expect(regular).toContain('rounded-xl')
++  expect(regular).toContain('bg-theme-surface')
++  expect(regular).not.toContain('bg-red-50/45')
++})
 ```
 
-**File**: `web/src/components/kagent/shared.tsx` (modified, +5/-16)
+**File**: `packages/k8s-ui/src/components/issues/severity.ts` (modified, +2/-0)
 ```diff
-@@ -258,23 +258,12 @@ export function useKagentRuntime(namespaces: string[], enabled = true) {
-   const feature = useRadarFeature('kagentWorkspace')
-   const status = useSubstrateStatus(enabled && feature.support === 'supported')
-   const summary = useKagentSessionSummary(namespaces, enabled && status.data?.apiTier.state === 'connected')
-+  const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = summary
-+  const pageCount = summary.data?.pages.length
-   useEffect(() => {
--    if (
--      enabled &&
--      status.data?.apiTier.state === 'connected' &&
--      summary.hasNextPage &&
--      !summary.isFetchingNextPage &&
--      !summary.isFetchNextPageError
--    )
--      void summary.fetchNextPage()
--  }, [
--    enabled,
--    status.data?.apiTier.state,
--    summary.hasNextPage,
--    summary.isFetchingNextPage,
--    summary.isFetchNextPageError,
--    summary.data?.pages.length,
--  ])
-+    if (enabled && status.data?.apiTier.state === 'connected' && hasNextPage && !isFetchingNextPage && !isFetchNextPageError)
-+      void fetchNextPage()
-+  }, [enabled, status.data?.apiTier.state, hasNextPage, isFetchingNextPage, isFetchNextPageError, pageCount, fetchNextPage])
-   const currentTier = status.data?.apiTier
-   const pages = currentTier && currentTier.state !== 'connected' ? undefined : summary.data?.pages
-   const rows = [...new Map((pages?.flatMap((p) => p.rows) ?? []).map((row) => [`${row.agent.namespace}/${row.agent.name}`, row])).values()]
+@@ -2,6 +2,7 @@ import type { IssueSeverity } from './types';
+ import { BADGE_SEVERITY_COLORS as sev } from '../ui/Badge';
+ import { NEUTRAL_CHIP_CLASS } from '../ui/CardSection';
+ import {
++  TONE_COMPACT_SURFACE_CLASS,
+   TONE_FILL_CLASS,
+   TONE_HEADER_BAND_CLASS,
+   TONE_RAIL_CLASS,
+@@ -43,6 +44,7 @@ export const ISSUE_SEVERITY_RAIL_CLASS = byTone(TONE_RAIL_CLASS);
+ export const ISSUE_SEVERITY_ROW_HOVER_CLASS = byTone(TONE_ROW_HOVER_CLASS);
+ export const ISSUE_SEVERITY_SOLID_CLASS = byTone(TONE_SOLID_CLASS);
+ export const ISSUE_SEVERITY_HEADER_BAND_CLASS = byTone(TONE_HEADER_BAND_CLASS);
++export const ISSUE_SEVERITY_COMPACT_SURFACE_CLASS = byTone(TONE_COMPACT_SURFACE_CLASS);
+ 
+ const GROUP_CHIP_EMPHASIS_CLASS = 'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold leading-tight bg-theme-elevated text-theme-text-primary ring-1 ring-theme-border-light';
+ 
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/ArgoApplicationRenderer.tsx` (modified, +2/-1)
+```diff
+@@ -324,6 +324,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
+           title={`Sync Result Resources (${sortedSyncResources.length})`}
+           icon={ListChecks}
+           defaultExpanded={failedSyncResources.length > 0}
++          contentClassName=""
+         >
+           <div className="space-y-1.5">
+             {sortedSyncResources.map((res: any, idx: number) => {
+@@ -333,7 +334,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
+                   key={`${res.kind}-${res.namespace}-${res.name}-${idx}`}
+                   className={clsx(
+                     'card-inner px-3 py-2',
+-                    isFailed && 'border-l-2 border-red-500'
++                    isFailed && 'border-l-2 border-l-semantic-error'
+                   )}
+                 >
+                   <div className="flex items-center gap-2 text-sm">
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/ConfigMapRenderer.tsx` (modified, +16/-12)
+```diff
+@@ -67,7 +67,7 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
+   return (
+     <>
+       <ReflectorSummary data={data} reflection={relationships?.reflection} onNavigate={onNavigate} />
+-      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded>
++      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded contentClassName="">
+         <div className="space-y-3">
+           {/* Short values: compact table */}
+           {shortEntries.length > 0 && (
+@@ -95,17 +95,21 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
+             </table>
+           )}
+ 
+-          {/* Long/multiline values: expandable code blocks */}
+-          {longEntries.map(([key, value]) => {
+-            const isLarge = value.length > 500
+-            return (
+-              <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
+-                <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
+-                  {value}
+-                </pre>
+-              </ExpandableSection>
+-            )
+-          })}
++          {/* Long/multiline values: indent nested disclosure chevrons under parent Section */}
++          {longEntries.length > 0 && (
++            <div className="pl-4 space-y-2">
++              {longEntries.map(([key, value]) => {
++                const isLarge = value.length > 500
++                return (
++                  <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
++                    <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
++                      {value}
++                    </pre>
++                  </ExpandableSection>
++                )
++              })}
++            </div>
++          )}
+ 
+           {binaryDataKeys.map((key) => (
+             <div key={key} className="text-sm text-theme-text-secondary">
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/HPARenderer.tsx` (modified, +4/-4)
+```diff
+@@ -47,7 +47,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+   return (
+     <>
+       {hpaDiagnosis && (
+-        <Section title="Diagnosis" icon={Activity}>
++        <Section title="Diagnosis" icon={Activity} contentClassName="">
+           <HPADiagnosisSummary diagnosis={hpaDiagnosis} variant="detail" />
+         </Section>
+       )}
+@@ -68,7 +68,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+       </Section>
+ 
+       {hpaDiagnosis?.metrics && hpaDiagnosis.metrics.length > 0 && (
+-        <Section title="Metrics" defaultExpanded>
++        <Section title="Metrics" defaultExpanded contentClassName="">
+           <div className="space-y-2">
+             {hpaDiagnosis.metrics.map((metric, index) => (
+               <div key={`${metric.type}-${metric.name}-${index}`} className="card-inner">
+@@ -97,7 +97,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+       )}
+ 
+       {!hpaDiagnosis?.metrics?.length && metrics.length > 0 && (
+-        <Section title="Metrics" defaultExpanded>
++        <Section title="Metrics" defaultExpanded contentClassName="">
+           <div className="space-y-3">
+             {metrics.map((metric: any, i: number) => {
+               const current = metric.resource?.current?.averageUtilization || metric.resource?.current?.averageValue
+@@ -127,7 +127,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+       )}
+ 
+       {!hasDiagnosisMetrics && objectMetrics.length > 0 && (
+-        <Section title="Object metric sources" defaultExpanded>
++        <Section title="Object metric sources" defaultExpanded contentClassName="">
+           <div className="space-y-3">
+             {objectMetrics.map((metric: any, i: number) => (
+               <div key={`${metric.object.metric.name}-${i}`} className="card-inner">
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/HTTPRouteRenderer.tsx` (modified, +1/-1)
+```diff
+@@ -103,7 +103,7 @@ export function HTTPRouteRenderer({ data, onNavigate, parentGateways }: HTTPRout
+         </PropertyList>
+       </Section>
+ 
+-      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded>
++      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded contentClassName="">
+         <div className="space-y-1.5">
+           {rules.map((rule: any, ruleIdx: number) => {
+             const matches = rule.matches || []
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/IngressRenderer.tsx` (modified, +1/-1)
+```diff
+@@ -83,7 +83,7 @@ export function IngressRenderer({ data, onNavigate }: IngressRendererProps) {
+         </PropertyList>
+       </Section>
+ 
+-      {rules.length > 0 && <Section title="Rules" defaultExpanded>
++      {rules.length > 0 && <Section title="Rules" defaultExpanded contentClassName="">
+         <div className="space-y-3">
+           {rules.map((rule: any, i: number) => {
+             const target = ingressRuleTarget(rule, tls)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3103** (2026-12-03): Fix the ResourcesView lint error that fails main's Frontend check (@hisco)
-- **PR #3102** (2026-12-03): What's New for v1.23.0 (@nadaverell)
-- **PR #3098** (2026-12-03): Fix a flaky Cloud discover test: read the first render where it happens (@nadaverell)
-- **PR #3097** (2026-12-03): Stop counting free actor slots as room on the Substrate Overview (@nadaverell)
-- **PR #3096** (2026-12-03): Read Secrets as the signed-in person when Radar doesn't collect them (@hisco)
-- **PR #3095** (2026-12-03): Let operators control Radar's Secret access and turn off risky actions (@hisco)
+- **PR #3137** (closed): fix(ui): fix unreadable light-mode yellow/amber text in resource renderers (@nadaverell)
+- **PR #3135** (2026-12-07): feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (@nadaverell)
+- **PR #3128** (2026-12-06): Refresh resource drawer and fullscreen layouts for Pod, Workload, and Node views (@nadaverell)
+- **PR #3126** (2026-12-06): Tighten empty and error metrics states and hide empty drawer rightsizing strip (@nadaverell)
+- **PR #3125** (2026-12-06): Adapt restart lane density strip and sparse Pod chart overlays (@nadaverell)
+- **PR #3124** (2026-12-06): Fix restart event lane undercounting across time ranges (@nadaverell)
 
 ---
 
@@ -2648,36 +2674,55 @@ reads `textContent` from the DOM it already parses two lines below.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the ResourcesView lint error that fails main's Frontend check
+## X. ui): polish drawer issue cards, deduplicate banners, and align renderer cards
 
 **RULE**:
-When implementing operations in `web/src/components/resources/ResourcesView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/issues/IssuesView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17bceb9e`: the ResourcesView lint error that fails main's Frontend check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4f94f49`: ui): polish drawer issue cards, deduplicate banners, and align renderer cards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/components/resources/ResourcesView.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/issues/IssuesView.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  const refetchSelectedKind = selectedKindQuery.refetch
-        ? () => { void refetchSelectedKind(); void refetchCertExpiry() }
-        : refetchSelectedKind,
-  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, refetchSelectedKind, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
+  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
+    resourceLine.push(
+      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
+        {hideSubject ? `Affects ${affected}` : affected}
+      </span>,
+    );
+  const compactCard = compact && !inAppPanel;
+
+        'relative isolate',
+        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
+        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
+        !inAppPanel && (open
+          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
+          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
+      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
+      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
+            be in
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        ? () => { void selectedKindQuery.refetch(); void refetchCertExpiry() }
-        : selectedKindQuery.refetch,
-  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, selectedKindQuery.refetch, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
+    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
+        'relative isolate bg-theme-surface',
+        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
+        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
+      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
+      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
+            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
+            band + solid pill — the tint is a focus signal, not per-row alarm. */}
+          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CL
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17bceb9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4f94f49` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
