@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T22:55:17.406Z",
+  "last_updated": "2026-12-08T23:06:28.002Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-08T22:22:24.606Z",
+      "processed_at": "2026-12-08T23:06:26.229Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -473,7 +473,7 @@
       "staged_for_review": 0
     },
     "loft-sh-vcluster-learnings.md": {
-      "processed_at": "2026-12-07T19:15:02.517Z",
+      "processed_at": "2026-12-08T23:06:24.473Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2288,7 +2288,7 @@
       "staged_for_review": 0
     },
     "hf-scantist-glm-5.3-slim-gguf-learnings.md": {
-      "processed_at": "2026-12-04T06:26:56.645Z",
+      "processed_at": "2026-12-08T23:06:23.830Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9039,
+  "total_dossiers_evaluated": 9042,
   "total_canonical_promoted": 826,
-  "total_staged_for_review": 6793
+  "total_staged_for_review": 6795
 }

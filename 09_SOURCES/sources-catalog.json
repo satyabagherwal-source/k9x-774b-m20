@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "d4b88790",
+    "sourceVersion": "d2308aec",
     "license": "Apache-2.0",
-    "contentHash": "1e2efa25596c46f3c69e6f275bed901f79239d7aeb1b44eaeb125b79200e9cec",
-    "lastHarvestedAt": "2026-12-07T19:14:50.600Z",
+    "contentHash": "06b41cceda41b78fa702ef6a28e9d5a4796ac198fe8ac3d386afbfc6037f5af6",
+    "lastHarvestedAt": "2026-12-08T23:06:19.849Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -12215,8 +12215,8 @@
     "sourceUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
     "sourceVersion": "hf-scantist-glm-5.3-slim-gguf",
     "license": "Open-Source",
-    "contentHash": "5e33d98a8cc54711bcaabb10d2077f1a1010356e25726e83181803095e474b53",
-    "lastHarvestedAt": "2026-12-04T06:26:42.559Z",
+    "contentHash": "8375a4e75ebc6bdabff8144121e9f8a08fc79ee9bcfe5f106cf8508d3646f3fd",
+    "lastHarvestedAt": "2026-12-08T23:06:10.391Z",
     "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf"
   },
   "wquguru-cicada": {

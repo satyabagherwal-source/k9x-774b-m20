@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T22:55:16.944Z",
+  "last_updated": "2026-12-08T23:06:27.285Z",
   "total_records": 3651,
   "domains": {
     "A": {
@@ -13630,8 +13630,8 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-research-knowledge-intelligence-scantist-glm-5-3-s.md",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-      "content_hash": "a1e27fece8192af434baa27d023b372f2288b18873780810bd1e3ef6d387a7a2",
-      "created_at": "2026-12-04T06:26:42.827Z"
+      "content_hash": "918b0d6c1e189704acbdf9cf16a2e0ddfeae01a6cc27e8643dace9a7829efdc3",
+      "created_at": "2026-12-08T23:06:10.693Z"
     },
     "DOM-D-0C0C2CB4": {
       "record_id": "DOM-D-0C0C2CB4",
@@ -13681,8 +13681,8 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-learnings-research-knowledge-intelligence-hf-scant.md",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
-      "content_hash": "c237a6ce4c95fe06ce30a6c3ef30c2c6803365b777976eabc91766e12a55a225",
-      "created_at": "2026-12-04T06:26:56.951Z"
+      "content_hash": "6ff6ed6d34aa66fdef44ed70da146e32fe7050f3a4c8cc3ebc0be62950f66191",
+      "created_at": "2026-12-08T23:06:24.177Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants",
@@ -14260,8 +14260,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "249f362113a9a5ff29fe0e5bbdb37828c572372a2b1f89ae60276aef6677dc25",
-      "created_at": "2026-12-07T19:14:51.153Z"
+      "content_hash": "07b09a56be96e2fb7fcec2af2e41a2431ce750b45416c4ed6198efcb038793e1",
+      "created_at": "2026-12-08T23:06:20.414Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14329,8 +14329,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "30bcbb17d8e3245a6e8a4e12b6eb70f4224fdf8ee3d539f4e1d5d61c76ba352f",
-      "created_at": "2026-12-07T19:15:03.362Z"
+      "content_hash": "de3d9ac82c3ef06847bdc287a2ae1c014826a0b841c5a4de11a29a0123e5587a",
+      "created_at": "2026-12-08T23:06:25.468Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -34781,8 +34781,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "f60346c9cd3b048aedb984b09c8a899b18b98c5b6ff82b2fc06ec46ae41a8c31",
-      "created_at": "2026-12-08T22:22:25.583Z"
+      "content_hash": "96609446ae19270cda8e4fe778665276904960808e8aeb985e8a8225012fd949",
+      "created_at": "2026-12-08T23:06:27.285Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

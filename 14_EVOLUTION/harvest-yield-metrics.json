@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T22:55:09.938Z",
-  "total_cycles_completed": 16324,
-  "total_learnings_persisted": 16324,
-  "total_rules_promoted": 14076,
+  "last_updated": "2026-12-08T23:06:19.855Z",
+  "total_cycles_completed": 16326,
+  "total_learnings_persisted": 16326,
+  "total_rules_promoted": 14077,
   "history": [
-    {
-      "timestamp": "2026-12-08T05:57:42.252Z",
-      "repository": "unsloth/flint-GGUF",
-      "learningId": "learn-huggingface-unsloth-flint-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T05:57:49.338Z",
-      "repository": "zoontek/react-native-permissions",
-      "learningId": "learn-github-zoontek-react-native-permissions",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T05:57:56.415Z",
       "repository": "datalevin/datalevin",
@@ -1403,6 +1389,20 @@
       "repository": "mikelikesdesign/SwiftUI-experiments",
       "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:06:10.397Z",
+      "repository": "Scantist/GLM-5.3-SLIM-GGUF",
+      "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:06:19.855Z",
+      "repository": "loft-sh/vcluster",
+      "learningId": "learn-github-loft-sh-vcluster",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -17276,3 +17276,5 @@
 | `CYCLE-20261208-CQYA` | `2026-12-08T22:43:30.802Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12996` | Yes (`6f7a544f...`) |
 | `CYCLE-20261208-RL4V` | `2026-12-08T22:55:03.103Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`5601a82b...`) |
 | `CYCLE-20261208-RQCM` | `2026-12-08T22:55:09.862Z` | `mikelikesdesign/SwiftUI-experiments` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md` | Yes (`7deed868...`) |
+| `CYCLE-20261208-5W0I` | `2026-12-08T23:06:10.386Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`8375a4e7...`) |
+| `CYCLE-20261208-63B7` | `2026-12-08T23:06:19.843Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12997` | Yes (`06b41cce...`) |

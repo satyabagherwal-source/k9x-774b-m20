@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T22:55:17.198Z",
+  "last_updated": "2026-12-08T23:06:27.763Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32612,
+  "total_items": 32615,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "86a3d3277ad1dd3df55b874fc1e3d2d048f6bdb9d7270268d967afee08028847",
+      "content_hash": "5d442394c489f784fafb70dd66b5a90a23d4c8269d7bb93f4007c41adefa3408",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T22:22:25.831Z"
+      "persisted_at": "2026-12-08T23:06:27.537Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "53ea1fd64e7d654f65756443c67bfa9b1464226efdce745deca2c5b717c2c90e",
+      "content_hash": "48d4e13263b1b24afd607d390f150903b98ea993ed50a5d0fca6d63882ff01a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:22:26.034Z"
+      "persisted_at": "2026-12-08T23:06:27.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -224008,7 +224008,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "5e33d98a8cc54711bcaabb10d2077f1a1010356e25726e83181803095e474b53",
+      "content_hash": "8375a4e75ebc6bdabff8144121e9f8a08fc79ee9bcfe5f106cf8508d3646f3fd",
       "dossier_path": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "promoted_rules": [],
@@ -224017,7 +224017,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:26:42.233Z",
+      "verified_at": "2026-12-08T23:06:10.048Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224034,9 +224034,9 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "a1e27fece8192af434baa27d023b372f2288b18873780810bd1e3ef6d387a7a2",
+      "content_hash": "918b0d6c1e189704acbdf9cf16a2e0ddfeae01a6cc27e8643dace9a7829efdc3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:26:42.827Z"
+      "persisted_at": "2026-12-08T23:06:10.693Z"
     },
     "rule-8413": {
       "learning_id": "rule-8413",
@@ -224072,9 +224072,9 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c237a6ce4c95fe06ce30a6c3ef30c2c6803365b777976eabc91766e12a55a225",
+      "content_hash": "6ff6ed6d34aa66fdef44ed70da146e32fe7050f3a4c8cc3ebc0be62950f66191",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:26:56.951Z"
+      "persisted_at": "2026-12-08T23:06:24.177Z"
     },
     "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates",
@@ -225763,8 +225763,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "d4b88790",
-      "content_hash": "1e2efa25596c46f3c69e6f275bed901f79239d7aeb1b44eaeb125b79200e9cec",
+      "source_version": "d2308aec",
+      "content_hash": "06b41cceda41b78fa702ef6a28e9d5a4796ac198fe8ac3d386afbfc6037f5af6",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -225837,6 +225837,11 @@
           "number": 12827,
           "title": "add an opt-in DaemonSet kind for the konnectivity agent",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12997,
+          "title": "stop tenant labels from forging helm releases or retargeting endpointsl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225844,7 +225849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T19:14:50.261Z",
+      "verified_at": "2026-12-08T23:06:19.537Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225886,10 +225891,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "d4b88790",
-      "content_hash": "249f362113a9a5ff29fe0e5bbdb37828c572372a2b1f89ae60276aef6677dc25",
+      "source_version": "d2308aec",
+      "content_hash": "07b09a56be96e2fb7fcec2af2e41a2431ce750b45416c4ed6198efcb038793e1",
       "domain_letter": "L",
-      "persisted_at": "2026-12-07T19:14:51.153Z"
+      "persisted_at": "2026-12-08T23:06:20.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -225898,10 +225903,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "d4b88790",
-      "content_hash": "ff5ce3784c2a8250f2a7938764e9aa62fc7b096472a37344fc37157a0252e557",
+      "source_version": "d2308aec",
+      "content_hash": "7046a9f56b49b32308c2c672e83f3fe00864e9519e435d038ed4365d413d4dac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T19:14:51.612Z"
+      "persisted_at": "2026-12-08T23:06:20.882Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -226058,9 +226063,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "30bcbb17d8e3245a6e8a4e12b6eb70f4224fdf8ee3d539f4e1d5d61c76ba352f",
+      "content_hash": "de3d9ac82c3ef06847bdc287a2ae1c014826a0b841c5a4de11a29a0123e5587a",
       "domain_letter": "L",
-      "persisted_at": "2026-12-07T19:15:03.362Z"
+      "persisted_at": "2026-12-08T23:06:25.468Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -226070,9 +226075,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "7eb9843bf8b172c0d6c93a6f6e5d1dc710a6a8c5b9b5a97deadbea25473e0926",
+      "content_hash": "53b5fe416de17c1fa3c462ce5b205a4a4bff05b5cd951b3ca7c654c3118f925b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T19:15:03.807Z"
+      "persisted_at": "2026-12-08T23:06:25.944Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -310318,9 +310323,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f60346c9cd3b048aedb984b09c8a899b18b98c5b6ff82b2fc06ec46ae41a8c31",
+      "content_hash": "96609446ae19270cda8e4fe778665276904960808e8aeb985e8a8225012fd949",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T22:22:25.583Z"
+      "persisted_at": "2026-12-08T23:06:27.285Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -377470,10 +377475,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "d4b88790",
-      "content_hash": "300f8d755863251b0cc076c4e64c70434356eee4c2d9dc7d0a977bb3bdfb7a67",
+      "source_version": "d2308aec",
+      "content_hash": "1e1cfa619bf6dd0a7ebf0ebce937d65218ae25ca1764c609bf6d725b361ef9fe",
       "domain_letter": "L",
-      "persisted_at": "2026-12-07T19:14:51.398Z"
+      "persisted_at": "2026-12-08T23:06:20.662Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -377521,9 +377526,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "506b9f057de5076d0e15f4129e63fa49d62d3cc24682b55d929db49f507d535d",
+      "content_hash": "8b282a7ad4ee388e5208ce0849d73b8c88e643820c9deaa31b42fea357603750",
       "domain_letter": "L",
-      "persisted_at": "2026-12-07T19:15:03.598Z"
+      "persisted_at": "2026-12-08T23:06:25.720Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -453451,13 +453456,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LMIF-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-68U6-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "48ca33038d3f0419ef6ff75d60f398812fa251add6aed4fa6ed116d995ccf482",
+      "content_hash": "34cdb449c8f541ee7154ebcc3050f55f9e9470964aeef3ba9d06dc2e49e13be2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:22:25.339Z"
+      "persisted_at": "2026-12-08T23:06:27.010Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
@@ -453890,6 +453895,44 @@
       "content_hash": "137e7816e62967036bc80d0847c9b5551f1c4ddb4164ca00a97ebac51d1bbe46",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T22:55:15.542Z"
+    },
+    "rule-12997": {
+      "learning_id": "rule-12997",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12997,
+      "title": "stop tenant labels from forging helm releases or retargeting endpointsl",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "d2308aec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T23:06:19.537Z"
+    },
+    "candidate_directive-stop-tenant-labels-from-forging-helm-releases-or-retargeting-endpointsl": {
+      "item_id": "candidate_directive-stop-tenant-labels-from-forging-helm-releases-or-retargeting-endpointsl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-63JW-stop-tenant-labels-from-forging-helm-releases-or-retargeting-endpointsl.md",
+      "title": "stop tenant labels from forging helm releases or retargeting endpointsl",
+      "repository": "loft-sh/vcluster",
+      "source_version": "d2308aec",
+      "content_hash": "44c1bad10a66c7f9490fbac817d1cf98379721f321fb52b6be9268020e42ed02",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T23:06:20.160Z"
+    },
+    "candidate_directive-syncer-stop-tenant-labels-from-forging-helm-releases-or-retargeting-endpointsl": {
+      "item_id": "candidate_directive-syncer-stop-tenant-labels-from-forging-helm-releases-or-retargeting-endpointsl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-67FV-syncer-stop-tenant-labels-from-forging-helm-releases-or-retargeting-endpointsl.md",
+      "title": "syncer): stop tenant labels from forging helm releases or retargeting endpointsl",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47f5b2c2e5b10c8c70c77ee3502af1711a3bcfeeabd61bf38321cf2557e7961f",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T23:06:25.199Z"
     }
   },
   "ai-builder-brain": {

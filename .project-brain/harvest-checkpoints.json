@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T22:55:09.941Z",
+  "last_updated": "2026-12-08T23:06:19.858Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "1e2efa25596c46f3c69e6f275bed901f79239d7aeb1b44eaeb125b79200e9cec",
-      "verified_at": "2026-12-07T19:14:50.608Z",
+      "content_hash": "06b41cceda41b78fa702ef6a28e9d5a4796ac198fe8ac3d386afbfc6037f5af6",
+      "verified_at": "2026-12-08T23:06:19.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T19:14:50.608Z"
+      "last_updated": "2026-12-08T23:06:19.857Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -18381,14 +18381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-      "content_hash": "5e33d98a8cc54711bcaabb10d2077f1a1010356e25726e83181803095e474b53",
-      "verified_at": "2026-12-04T06:26:42.568Z",
+      "content_hash": "8375a4e75ebc6bdabff8144121e9f8a08fc79ee9bcfe5f106cf8508d3646f3fd",
+      "verified_at": "2026-12-08T23:06:10.400Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:26:42.568Z"
+      "last_updated": "2026-12-08T23:06:10.400Z"
     },
     "wquguru/cicada": {
       "repository": "wquguru/cicada",

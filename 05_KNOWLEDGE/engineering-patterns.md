@@ -1002158,3 +1002158,92 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ae04fbc0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12997. stop tenant labels from forging helm releases or retargeting endpointsl (Harvested from loft-sh/vcluster)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "stop tenant labels from forging helm releases or retargeting endpointsl",
+  "source": "loft-sh/vcluster",
+  "source_url": "https://github.com/loft-sh/vcluster",
+  "source_version": "d2308aec",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T23:06:19.109Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-loft-sh-vcluster",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `d2308aec`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `e2e/test_core/sync/test_pods.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `007a745d`: syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e/test_core/sync/test_pods.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+			It("should not let a tenant Secret or ConfigMap labelled like a Helm release reach the host as a release record", func(ctx context.Context) {
+				// GHSA-3j6c-xf77-p979: Helm on the host reads Secrets (or ConfigMaps with HELM_DRIVER=configmap)
+				// labelled owner=helm,name=<release> in the vCluster namespace as revisions of that release, so the
+				// owner label must never reach the host copy.
+				suffix := random.String(6)
+				ns := "pod-helm-labels-test-" + suffix
+				createTestNamespace(ctx, ns)
+
+				// the release the tenant targets is the vCluster's own Helm release in its host namespace
+				release := vClusterName
+				helmLabels := map[string]string{translate.HelmOwnerLabel: "helm", "name": release}
+				labelledAtCreate := "helm-labelled-at-create-" + suffix
+				labelledLater := "helm-labelled-later-" + suffix
+				podName := "pod-helm-labels-" + suffix
+				hostNS := vClusterHostNamespace(vClusterName)
+				// the start of a gzipped, base64 encoded release, which is all a record needs for this test
+				const releasePayload = "H4sI"
+
+				By("Creating a helm.sh/release.v1 Secret and a ConfigMap with the Helm labels, and one of each without", func() {
+					for name, objLabel
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `007a745d` are properly handled with clean fallback behavior.

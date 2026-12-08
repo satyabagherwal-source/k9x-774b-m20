@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T19:15:02.942Z",
+  "timestamp": "2026-12-08T23:06:25.024Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-loft-sh-vcluster-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [loft-sh-vcluster-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T19:15:02.942Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T23:06:25.024Z`  
 > **Learning ID**: `LEARN-EVO-loft-sh-vcluster-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source**: github ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
-> **Source Version**: `d4b88790`  
+> **Source Version**: `d2308aec`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T19:14:49.113Z  
+> **Timestamp**: 2026-12-08T23:06:18.369Z  
 > **Learning ID**: `learn-github-loft-sh-vcluster`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T19:14:49.107Z  
+> **Harvest Timestamp**: 2026-12-08T23:06:18.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11428 stars
+- **Stars / Engagement**: 11431 stars
 
 ---
 
@@ -1391,269 +1391,1000 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4b88790` (2026-12-07)
-**Commit Message**: feat(private-nodes): add an opt-in DaemonSet kind for the konnectivity agent (#2760)
+### Incident Patch 1: `007a745d` (2026-12-08)
+**Commit Message**: fix(syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host (#2800)
 
-* feat(private-nodes): add an opt-in DaemonSet kind for the konnectivity agent
+* fix(syncer): stop tenant labels from forging Helm releases or retargeting EndpointSlices on the host
 
-* fix(private-nodes): harden the konnectivity agent kind handover
+* fix: addresses PR suggestions
 
-* test(private-nodes): reconnect in konnectivity e2e cleanups and close review test gaps
+* test(syncer): cover endpointSlice service-name relabel end to end
 
-* fix(private-nodes): only remove the previous konnectivity agent after the new one settles
+* fix(syncer): clean up host slices on service delete and unselected eso objects
 
-* test(private-nodes): outlast the handover settle, read the agent logs and trim e2e helpers
+* fix(syncer): attach tenant endpointslices only after vcluster created the host service
 
-* test(private-nodes): call an aggregated api through the agents and report all failed log reads
+* test(e2e): cover helm configmap import round trip and fit secret import to from-host sync
 
-Monorepo-Commit: 5e0af66494be540545e6ae2b20747c0965b359aa
+* fix(syncer): delete stale host endpointslice when its service collides
 
-**File**: `chart/tests/konnectivity-agent_test.yaml` (added, +41/-0)
+* fix(syncer): drop helm owner label from cert-manager secret template annotation
+
+* test(e2e): cover tenant endpointslice for an imported host service
+
+* test(e2e): cover eso templatefrom label entries on the host secret
+
+* fix(syncer): keep host endpointslice labels when the service lookup fails
+
+* fix(syncer): require this vcluster's marker label on an owned host service
+
+isOwnHostService only checked that the marker label was present, so a host
+service created by another vcluster with matching name and namespace
+annotations counted as 
+
+**File**: `e2e/test_core/sync/test_pods.go` (modified, +159/-0)
 ```diff
-@@ -0,0 +1,41 @@
-+suite: Konnectivity agent kind
-+templates:
-+  - statefulset.yaml
+@@ -516,6 +516,120 @@ func PodSyncSpec() {
+ 				})
+ 			})
+ 
++			It("should not let a tenant Secret or ConfigMap labelled like a Helm release reach the host as a release record", func(ctx context.Context) {
++				// GHSA-3j6c-xf77-p979: Helm on the host reads Secrets (or ConfigMaps with HELM_DRIVER=configmap)
++				// labelled owner=helm,name=<release> in the vCluster namespace as revisions of that release, so the
++				// owner label must never reach the host copy.
++				suffix := random.String(6)
++				ns := "pod-helm-labels-test-" + suffix
++				createTestNamespace(ctx, ns)
 +
-+tests:
-+  - it: rejects an unknown agent kind
-+    set:
-+      privateNodes:
-+        enabled: true
-+      controlPlane:
-+        advanced:
-+          konnectivity:
-+            agent:
-+              kind: daemonset
-+    asserts:
-+      - failedTemplate:
-+          errorPattern: "controlPlane.advanced.konnectivity.agent.kind.*value must be one of 'Deployment', 'DaemonSet'"
++				// the release the tenant targets is the vCluster's own Helm release in its host namespace
++				release := vClusterName
++				helmLabels := map[string]string{translate.HelmOwnerLabel: "helm", "name": release}
++				labelledAtCreate := "helm-labelled-at-create-" + suffix
++				labelledLater := "helm-labelled-later-" + suffix
++				podName := "pod-helm-labels-" + suffix
++				hostNS := vClusterHostNamespace(vClusterName)
++				// the start of a gzipped, base64 encoded release, which is all a record needs for this test
++				const releasePayload = "H4sI"
 +
-+  - it: accepts the DaemonSet kind
-+    set:
-+      privateNodes:
-+        enabled: true
-+      controlPlane:
-+        advanced:
-+          konnectivity:
-+            agent:
-+              kind: DaemonSet
-+    asserts:
-+      - notFailedTemplate: {}
++				By("Creating a helm.sh/release.v1 Secret and a ConfigMap with the Helm labels, and one of each without", func() {
++					for name, objLabels := range map[string]map[string]string{labelledAtCreate: helmLabels, labelledLater: nil} {
++						Eventually(func(g Gomega) {
++							_, err := vClusterClient.CoreV1().Secrets(ns).Create(ctx, &corev1.Secret{
++								ObjectMeta: metav1.ObjectMeta{Name: name, Labels: objLabels},
++								Type:       "helm.sh/release.v1",
++								Data:       map[string][]byte{"release": []byte(releasePayload)},
++							}, metav1.CreateOptions{})
++							if !kerrors.IsAlreadyExists(err) {
++								g.Expect(err).To(Succeed())
++							}
++							_, err = vClusterClient.CoreV1().ConfigMaps(ns).Create(ctx, &corev1.ConfigMap{
++								ObjectMeta: metav1.ObjectMeta{Name: name, Labels: objLabels},
++								Data:       map[string]string{"release": releasePayload},
++							}, metav1.CreateOptions{})
++							if !kerrors.IsAlreadyExists(err) {
++								g.Expect(err).To(Succeed())
++							}
++						}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
++					}
++				})
 +
-+  - it: accepts the Deployment kind
-+    set:
-+      privateNodes:
-+        enabled: true
-+      controlPlane:
-+        advanced:
-+          konnectivity:
-+            agent:
-+              kind: Deployment
-+    asserts:
-+      - notFailedTemplate: {}
++				By("Creating a pod that references all of them, so they are synced to the host", func() {
++					volumes := []corev1.Volume{}
++					mounts := []corev1.VolumeMount{}
++					for _, name := range []string{labelledAtCreate, labelledLater} {
++						volumes = append(volumes,
++							corev1.Volume{Name: "secret-" + name, VolumeSource: corev1.VolumeSource{Secret: &corev1.SecretVolumeSource{SecretName: name}}},
++							corev1.Volume{Name: "cm-" + name, VolumeSource: corev1.VolumeSource{ConfigMap: &corev1.ConfigMapVolumeSource{LocalObjectReference: corev1.LocalObjectReference{Name: name}}}},
++						)
++						mounts = append(mounts,
++							corev1.VolumeMount{Name: "secret-" + name, MountPath: "/secret-" + name, ReadOnly: true},
++							corev1.VolumeMount{Name: "cm-" + name, MountPath: "/cm-" + name, ReadOnly: true},
++						)
++					}
++					// retried, because the namespace's default service account may not exist yet
++					Eventually(func(g Gomega) {
++						_, err := vClusterClient.CoreV1().Pods(ns).Create(ctx, &corev1.Pod{
++							ObjectMeta: metav1.ObjectMeta{Name: podName},
++							Spec: corev1.PodSpec{
++								Containers: []corev1.Container{{
++									Name:            testingContainerName,
++									Image:           testingContainerImage,
++									ImagePullPolicy: corev1.PullIfNotPresent,
++									SecurityContext: defaultSecurityContext(),
++									VolumeMounts:    mounts,
++								}},
++								Volumes: volumes,
++							},
++						}, metav1.CreateOptions{})
++						if kerrors.IsAlreadyExists(err) {
++							return
++						}
++						g.Expect(err).To(Succeed())
++					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
++				})
++
++				pLabelledAtCreate := translate.SingleNamespaceHostName(labelledAtCreate, ns, vClusterName)
++				pLabelledLater := translate.SingleNamespaceHostName(labelledLater, ns, vClusterName)
++				for _, kind := range []string{"Secret", "ConfigMap"} {
++					expectHelmLabelsKeptOffHostObject(ctx, hostClient, kind, hostNS, pLabelledAtCreate, release)
++
++					By("Waiting for the unlabelled "+kind+" to be synced to the host", func() {
++						Eventually(func(g Gomega) {
++							_, err := hostObjectLabels(ctx, hostClient, kind, hostNS, pLabelledLater)
++							g.Expect(err).To(Succeed())
++						}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeoutLong).Should(Succeed())
++					})
++				}
++
++				By("Adding the Helm labels to the synced Secret and ConfigMap", func() {
++					Expect(retry.RetryOnConflict(retry.DefaultRetry, func() error {
++						secret, err := vClusterClient.CoreV1().Secrets(ns).Get(ctx, labelledLater, metav1.GetOptions{})
++						if err != ni
 ```
 
-**File**: `chart/values.schema.json` (modified, +10/-2)
+**File**: `e2e/test_core/sync/test_servicesync.go` (modified, +215/-0)
 ```diff
-@@ -3206,9 +3206,17 @@
-           "type": "boolean",
-           "description": "Enabled enables the konnectivity agent."
-         },
-+        "kind": {
-+          "type": "string",
-+          "enum": [
-+            "Deployment",
-+            "DaemonSet"
-+          ],
-+          "description": "Kind sets the workload kind the konnectivity agent runs as. Deployment runs the number of agents set in replicas, DaemonSet runs one agent on every node. Defaults to Deployment. A konnectivity-agent DaemonSet in kube-system that vCluster did not create is left alone and keeps the agent a Deployment. Delete it and restart the control plane to run the agent as a DaemonSet."
-+        },
-         "replicas": {
-           "type": "integer",
--          "description": "Replicas sets the number of replicas for the konnectivity agent."
-+          "description": "Replicas sets the number of replicas for the konnectivity agent. Only used when kind is Deployment."
-         },
-         "image": {
-           "type": "string",
-@@ -3232,7 +3240,7 @@
-         "tolerations": {
-           "items": true,
-           "type": "array",
--          "description": "Tolerations sets the tolerations for the konnectivity agent."
-+          "description": "Tolerations sets the tolerations for the konnectivity agent. If empty, a Deployment tolerates CriticalAddonsOnly and a DaemonSet tolerates every taint."
-         },
-         "extraEnv": {
-           "items": true,
-```
-
-**File**: `chart/values.yaml` (modified, +4/-2)
-```diff
-@@ -859,15 +859,17 @@ controlPlane:
-       agent:
-         # Enabled enables the konnectivity agent.
-         enabled: true
--        # Replicas sets the number of replicas for the konnectivity agent.
-+        # Kind sets the workload kind the konnectivity agent runs as. Deployment runs the number of agents set in replicas, DaemonSet runs one agent on every node. Defaults to Deployment. A konnectivity-agent DaemonSet in kube-system that vCluster did not create is left alone and keeps the agent a Deployment. Delete it and restart the control plane to run the agent as a DaemonSet.
-+        kind: Deployment
-+        # Replicas sets the number of replicas for the konnectivity agent. Only used when kind is Deployment.
-         replicas: 1
-         # Image sets the image for the konnectivity agent.
-         image: ""
-         # ImagePullPolicy sets the policy for how to pull the image.
-         imagePullPolicy: ""
-         # NodeSelector sets the node selector for the konnectivity agent.
-         nodeSelector: {}
--        # Tolerations sets the tolerations for the konnectivity agent.
-+        # Tolerations sets the tolerations for the konnectivity agent. If empty, a Deployment tolerates CriticalAddonsOnly and a DaemonSet tolerates every taint.
-         tolerations: []
-         # ExtraEnv sets the extra environment variables for the konnectivity agent.
-         extraEnv: []
-```
-
-**File**: `config/config.go` (modified, +15/-2)
-```diff
-@@ -805,11 +805,24 @@ type KonnectivityServer struct {
- 	ExtraArgs []string `json:"extraArgs,omitempty"`
- }
+@@ -14,10 +14,12 @@ import (
+ 	. "github.com/onsi/gomega"
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	corev1 "k8s.io/api/core/v1"
++	discoveryv1 "k8s.io/api/discovery/v1"
+ 	kerrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+ 	"k8s.io/client-go/kubernetes"
++	"k8s.io/utils/ptr"
+ )
  
-+// KonnectivityAgentKind is the workload kind the konnectivity agent runs as.
-+type KonnectivityAgentKind string
+ // ServiceSyncSpec registers the spec.
+@@ -627,6 +629,202 @@ func ServiceSyncSpec() {
+ 				})
+ 			})
+ 
++			It("keeps the host EndpointSlice service-name label translated when the tenant relabels the slice", func(ctx context.Context) {
++				// GHSA-3j6c-xf77-p979: a tenant must not be able to point its host EndpointSlice at an arbitrary host
++				// Service by changing the service-name label after the slice was created.
++				ns := "default"
++				suffix := random.String(6)
++				firstSvc := "eps-relabel-first-" + suffix
++				secondSvc := "eps-relabel-second-" + suffix
++				missingSvc := "eps-relabel-missing-" + suffix
++				sliceName := "eps-relabel-" + suffix
++				hostSliceName := translate.SingleNamespaceHostName(sliceName, ns, vClusterName)
 +
-+const (
-+	// KonnectivityAgentKindDeployment runs a fixed number of konnectivity agents.
-+	KonnectivityAgentKindDeployment KonnectivityAgentKind = "Deployment"
-+	// KonnectivityAgentKindDaemonSet runs one konnectivity agent on every node.
-+	KonnectivityAgentKindDaemonSet KonnectivityAgentKind = "DaemonSet"
-+)
++				for _, name := range []string{firstSvc, secondSvc} {
++					By("creating selectorless Service "+name+" in vcluster", func() {
++						_, err := vClusterClient.CoreV1().Services(ns).Create(ctx, &corev1.Service{
++							ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns},
++							Spec: corev1.ServiceSpec{
++								Ports: []corev1.ServicePort{{Name: "http", Port: 80, Protocol: corev1.ProtocolTCP}},
++							},
++						}, metav1.CreateOptions{})
++						Expect(err).To(Succeed())
++					})
++					DeferCleanup(func(ctx context.Context) {
++						err := vClusterClient.CoreV1().Services(ns).Delete(ctx, name, metav1.DeleteOptions{})
++						if kerrors.IsNotFound(err) {
++							return
++						}
++						Expect(err).To(Succeed())
++					})
++				}
 +
- type KonnectivityAgent struct {
- 	// Enabled enables the konnectivity agent.
- 	Enabled bool `json:"enabled,omitempty"`
- 
--	// Replicas sets the number of replicas for the konnectivity agent.
-+	// Kind sets the workload kind the konnectivity agent runs as. Deployment runs the number of agents set in replicas, DaemonSet runs one agent on every node. Defaults to Deployment. A konnectivity-agent DaemonSet in kube-system that vCluster did not create is left alone and keeps the agent a Deployment. Delete it and restart the control plane to run the agent as a DaemonSet.
-+	Kind KonnectivityAgentKind `json:"kind,omitempty" jsonschema:"enum=Deployment,enum=DaemonSet"`
++				By("creating a tenant EndpointSlice for the first Service", func() {
++					_, err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Create(ctx, &discoveryv1.EndpointSlice{
++						ObjectMeta: metav1.ObjectMeta{
++							Name:      sliceName,
++							Namespace: ns,
++							Labels:    map[string]string{translate.K8sServiceNameLabel: firstSvc},
++						},
++						AddressType: discoveryv1.AddressTypeIPv4,
++						Endpoints:   []discoveryv1.Endpoint{{Addresses: []string{"1.1.1.1"}}},
++						Ports:       []discoveryv1.EndpointPort{{Name: ptr.To("http"), Port: ptr.To(int32(80))}},
++					}, metav1.CreateOptions{})
++					Expect(err).To(Succeed())
++				})
++				DeferCleanup(func(ctx context.Context) {
++					err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Delete(ctx, sliceName, metav1.DeleteOptions{})
++					if kerrors.IsNotFound(err) {
++						return
++					}
++					Expect(err).To(Succeed())
++				})
 +
-+	// Replicas sets the number of replicas for the konnectivity agent. Only used when kind is Deployment.
- 	Replicas int `json:"replicas,omitempty"`
- 
- 	// Image sets the image for the konnectivity agent.
-@@ -824,7 +837,7 @@ type KonnectivityAgent struct {
- 	// PriorityClassName sets the priority class name for the konnectivity agent.
- 	PriorityClassName string `json:"priorityClassName,omitempty"`
- 
--	// Tolerations sets the tolerations for the konnectivity agent.
-+	// Tolerations sets the tolerations for the konnectivity agent. If empty, a Deployment tolerates CriticalAddonsOnly and a DaemonSet tolerates every taint.
- 	Tolerations []any `json:"tolerations,omitempty"`
- 
- 	// ExtraEnv sets the extra environment variables for the konnectivity agent.
++				expectHostServiceNameLabel(ctx, hostClient, vClusterNamespace, hostSliceName,
++					translate.SingleNamespaceHostName(firstSvc, ns, vClusterName), firstSvc)
++
++				By("relabelling the tenant EndpointSlice to the second Service", func() {
++					Eventually(func(g Gomega) {
++						slice, err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Get(ctx, sliceName, metav1.GetOptions{})
++						g.Expect(err).To(Succeed())
++						slice.Labels[translate.K8sServiceNameLabel] = secondSvc
++						_, err = vClusterClient.DiscoveryV1().EndpointSlices(ns).Update(ctx, slice, metav1.UpdateOptions{})
++						g.Expect(err).To(Succeed())
++					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
++				})
++
++				expectHostServiceNameLabel(ctx, hostClient, vClusterNamespace, hostSliceName,
++					translate.SingleNamespaceHostName(secondSvc, ns, vClusterName), secondSvc)
++
++				By("relabelling the tenant EndpointSlice to a Service that does not exist", func() {
++					Eventually(func(g Gomega) {
++						slice, err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Get(ctx, sliceName, metav1.GetOptions{})
++						g.Expect(err).To(Succeed())
++						slice.Labels[translate.K8sServiceNameLabel] = missingSvc
++						_, err = vClusterClient.DiscoveryV1().EndpointSlices(ns).Update(ctx, slice, metav1.UpdateOptions{})
++						g.Expect(err).To(Succeed())
++					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
++				})
++
++				// the slice is no longer synced, so its host copy must not stay attached to the last host Service
++				By("waiting for the host EndpointSlice to be deleted", func() {
++					Eventually(func(g Gomega) {
++						_, err := hostClient.DiscoveryV1().EndpointSlices(vClusterNamespace).Get(ctx, hostSliceName, metav1.GetOptions{})
++						g.Expect(kerrors.IsNotFound(err)).To(BeTrue(), "host EndpointSlice %s should be deleted, err: %v", hostSliceName, err)
++					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeoutLong).Should(Succeed())
++				})
++			})
++
++			It("deletes the host EndpointSlice when the tenant deletes the Service it is labelled with", func(ctx context.Con
 ```
 
-**File**: `config/values.yaml` (modified, +1/-0)
+**File**: `pkg/controllers/resources/configmaps/to_host_syncer.go` (modified, +7/-1)
 ```diff
-@@ -453,6 +453,7 @@ controlPlane:
-         extraArgs: []
-       agent:
-         enabled: true
-+        kind: Deployment
-         replicas: 1
-         image: ""
-         imagePullPolicy: ""
+@@ -78,6 +78,8 @@ func (s *configMapSyncer) SyncToHost(ctx *synccontext.SyncContext, event *syncco
+ 	}
+ 
+ 	pObj := translate.HostMetadata(event.Virtual, s.VirtualToHost(ctx, types.NamespacedName{Name: event.Virtual.Name, Namespace: event.Virtual.Namespace}, event.Virtual))
++	// a host ConfigMap labelled owner=helm would be read by Helm on the host as a release revision
++	pObj.Labels = translate.DropHelmOwnerLabel(pObj.Labels)
+ 	err := pro.ApplyPatchesHostObject(ctx, nil, pObj, event.Virtual, ctx.Config.Sync.ToHost.ConfigMaps.Patches, false)
+ 	if err != nil {
+ 		return ctrl.Result{}, err
+@@ -136,7 +138,11 @@ func (s *configMapSyncer) Sync(ctx *synccontext.SyncContext, event *synccontext.
+ 
+ 	// bi-directional sync of annotations and labels
+ 	event.Virtual.Annotations, event.Host.Annotations = translate.AnnotationsBidirectionalUpdate(event)
+-	event.Virtual.Labels, event.Host.Labels = translate.LabelsBidirectionalUpdate(event)
++	// the Helm owner label is excluded from the merge and dropped on every sync from host objects vCluster created,
++	// which also cleans up host objects an older version synced with it, without removing it from the virtual object.
++	// Imported host objects keep it, so Helm on the host still finds its own release records.
++	event.Virtual.Labels, event.Host.Labels = translate.LabelsBidirectionalUpdate(event, translate.HelmOwnerLabel)
++	event.Host.Labels = translate.DropHelmOwnerLabelFromManagedHost(event.Host.Labels)
+ 
+ 	// bidirectional sync
+ 	event.Virtual.Data, event.Host.Data, err = patcher.MergeBidirectional(event.VirtualOld.Data, event.Virtual.Data, event.HostOld.Data, event.Host.Data)
 ```
 
-**File**: `pkg/config/validation.go` (modified, +14/-0)
+**File**: `pkg/controllers/resources/configmaps/to_host_syncer_test.go` (modified, +163/-0)
 ```diff
-@@ -921,6 +921,15 @@ func isIn(crdName string, s ...string) bool {
- 	return slices.Contains(s, crdName)
- }
+@@ -1,6 +1,7 @@
+ package configmaps
  
-+func validateKonnectivityAgent(agent config.KonnectivityAgent) error {
-+	switch agent.Kind {
-+	case "", config.KonnectivityAgentKindDeployment, config.KonnectivityAgentKindDaemonSet:
-+		return nil
-+	default:
-+		return fmt.Errorf("controlPlane.advanced.konnectivity.agent.kind must be %s or %s, got %q", config.KonnectivityAgentKindDeployment, config.KonnectivityAgentKindDaemonSet, agent.Kind)
+ import (
++	"maps"
+ 	"testing"
+ 
+ 	"github.com/loft-sh/vcluster/pkg/constants"
+@@ -12,6 +13,7 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
++	"sigs.k8s.io/controller-runtime/pkg/client"
+ )
+ 
+ func TestSync(t *testing.T) {
+@@ -60,6 +62,34 @@ func TestSync(t *testing.T) {
+ 	syncedRequestLabeledConfigMap.Labels["app"] = "test"
+ 	// own copy, because Sync in the cases above writes to syncedConfigMap
+ 	syncedUnlabeledConfigMap := syncedConfigMap.DeepCopy()
++	// a tenant labels its ConfigMap like a Helm release record of the vcluster release
++	helmLabeledConfigMap := baseConfigMap.DeepCopy()
++	helmLabeledConfigMap.Labels = map[string]string{
++		translate.HelmOwnerLabel: "helm",
++		"name":                   "my-vc",
 +	}
++	// the host copy keeps the tenant's other labels, but never the owner label
++	syncedHelmLabeledConfigMap := syncedConfigMap.DeepCopy()
++	syncedHelmLabeledConfigMap.Labels["name"] = "my-vc"
++	// a host copy an older version synced with the raw owner label
++	legacyHelmLabeledConfigMap := syncedHelmLabeledConfigMap.DeepCopy()
++	legacyHelmLabeledConfigMap.Labels[translate.HelmOwnerLabel] = "helm"
++	// set explicitly, because the test fixtures leave out the marker label vCluster puts on the host objects it creates
++	legacyHelmLabeledConfigMap.Labels[translate.MarkerLabel] = translate.VClusterName
++	// a Helm release record created on the host, without the marker label, and imported into the virtual cluster
++	importedHelmRecordLabels := map[string]string{
++		translate.HelmOwnerLabel: "helm",
++		"name":                   "host-release",
++		"status":                 "deployed",
++	}
++	importedHelmRecordConfigMap := syncedConfigMap.DeepCopy()
++	importedHelmRecordConfigMap.Labels = maps.Clone(importedHelmRecordLabels)
++	virtualImportedHelmRecordConfigMap := baseConfigMap.DeepCopy()
++	virtualImportedHelmRecordConfigMap.Labels = maps.Clone(importedHelmRecordLabels)
++	markedVirtualImportedHelmRecordConfigMap := virtualImportedHelmRecordConfigMap.DeepCopy()
++	markedVirtualImportedHelmRecordConfigMap.Labels[translate.MarkerLabel] = translate.VClusterName
++	// own copy of the host config map before the tenant added the Helm labels
++	syncedUnlabeledHelmConfigMap := syncedConfigMap.DeepCopy()
+ 	basePod := &corev1.Pod{
+ 		ObjectMeta: metav1.ObjectMeta{
+ 			Name:      "test",
+@@ -170,6 +200,129 @@ func TestSync(t *testing.T) {
+ 				assert.NilError(t, err)
+ 			},
+ 		},
++		{
++			Name: "Helm owner label is not copied to a new host config map",
++			InitialVirtualState: []runtime.Object{
++				helmLabeledConfigMap,
++				basePod,
++			},
++			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
++				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
++					syncedHelmLabeledConfigMap,
++				},
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				syncCtx, syncer := syncertesting.FakeStartSyncer(t, ctx, New)
++				_, err := syncer.(*configMapSyncer).SyncToHost(syncCtx, synccontext.NewSyncToHostEvent(helmLabeledConfigMap.DeepCopy()))
++				assert.NilError(t, err)
++				assertNoHelmReleaseRecords(t, syncCtx, "test", "my-vc")
++			},
++		},
++		{
++			Name: "Helm owner label added later is not copied to the host config map",
++			InitialVirtualState: []runtime.Object{
++				helmLabeledConfigMap,
++				basePod,
++			},
++			InitialPhysicalState: []runtime.Object{
++				syncedUnlabeledHelmConfigMap,
++			},
++			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
++				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
++					syncedHelmLabeledConfigMap,
++				},
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				syncCtx, syncer := syncertesting.FakeStartSyncer(t, ctx, New)
++				_, err := syncer.(*configMapSyncer).Sync(syncCtx, synccontext.NewSyncEventWithOld(syncedUnlabeledHelmConfigMap.DeepCopy(), syncedUnlabeledHelmConfigMap.DeepCopy(), baseConfigMap.DeepCopy(), helmLabeledConfigMap.DeepCopy()))
++				assert.NilError(t, err)
++				assertNoHelmReleaseRecords(t, syncCtx, "test", "my-vc")
++			},
++		},
++		{
++			Name: "Helm owner label is dropped from a host config map synced by an older version",
++			InitialVirtualState: []runtime.Object{
++				helmLabeledConfigMap,
++				basePod,
++			},
++			InitialPhysicalState: []runtime.Object{
++				legacyHelmLabeledConfigMap,
++			},
++			ExpectedVirtualState: map[schema.GroupVersionKind][]runtime.Object{
++				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
++					helmLabeledConfigMap,
++				},
++			},
++			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
++				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
++					syncedHelmLabeledConfigMap,
++				},
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				syncCtx, syncer := syncertesting.FakeStartSyncer(t, ctx, New)
++				// nothing changed since the last sync, as after a restart once the caches are filled
++				_, err := syncer.(*configMapSyncer).Sync(syncCtx, syncc
+```
+
+**File**: `pkg/controllers/resources/endpointslices/syncer.go` (modified, +99/-5)
+```diff
+@@ -1,6 +1,7 @@
+ package endpointslices
+ 
+ import (
++	"context"
+ 	"errors"
+ 	"fmt"
+ 
+@@ -16,10 +17,14 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	discoveryv1 "k8s.io/api/discovery/v1"
+ 	kerrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/klog/v2"
+ 	ctrl "sigs.k8s.io/controller-runtime"
++	"sigs.k8s.io/controller-runtime/pkg/builder"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/handler"
++	"sigs.k8s.io/controller-runtime/pkg/source"
+ )
+ 
+ func New(ctx *synccontext.RegisterContext) (syncertypes.Object, error) {
+@@ -57,13 +62,62 @@ func (s *endpointSliceSyncer) Syncer() syncertypes.Sync[client.Object] {
+ 	return syncer.ToGenericSyncer(s)
+ }
+ 
++var _ syncertypes.ControllerModifier = &endpointSliceSyncer{}
++
++// ModifyController also reconciles the EndpointSlices labelled with the name of a Service when that Service changes:
++//   - a virtual Service: after the tenant deletes it, the host copy of such a slice is removed, so it does not stay
++//     attached to a host Service that is created later under the same name.
++//   - a host Service: the service-name label is set only once vCluster created its copy of the virtual Service, and
++//     removed again when someone else created a host Service under that name, see isOwnHostService.
++func (s *endpointSliceSyncer) ModifyController(ctx *synccontext.RegisterContext, bld *builder.Builder) (*builder.Builder, error) {
++	virtualClient := ctx.VirtualManager.GetClient()
++	syncContext := ctx.ToSyncContext("endpointslice-service-watch")
++	return bld.
++		Watches(&corev1.Service{}, handler.EnqueueRequestsFromMapFunc(func(ctx context.Context, obj client.Object) []ctrl.Request {
++			return endpointSlicesForService(ctx, virtualClient, obj)
++		})).
++		WatchesRawSource(source.Kind(ctx.HostManager.GetCache(), client.Object(&corev1.Service{}), handler.EnqueueRequestsFromMapFunc(func(ctx context.Context, obj client.Object) []ctrl.Request {
++			return endpointSlicesForHostService(ctx, syncContext, virtualClient, obj)
++		}))), nil
 +}
 +
- func validatePrivatedNodesMode(vConfig *VirtualClusterConfig) error {
- 	if !vConfig.PrivateNodes.Enabled {
- 		if vConfig.ControlPlane.Endpoint != "" {
-@@ -944,6 +953,11 @@ func validatePrivatedNodesMode(vConfig *VirtualClusterConfig) error {
- 		}
- 	}
- 
-+	// validate konnectivity agent
-+	if err := validateKonnectivityAgent(vConfig.ControlPlane.Advanced.Konnectivity.Agent); err != nil {
-+		return err
++// endpointSlicesForHostService returns a request for each virtual EndpointSlice labelled with the name of the virtual
++// Service the host service maps to. In synced namespaces this also maps a host service vCluster did not create.
++func endpointSlicesForHostService(ctx context.Context, syncContext *synccontext.SyncContext, virtualClient client.Reader, hostService client.Object) []ctrl.Request {
++	vName := mappings.HostToVirtual(syncContext, hostService.GetName(), hostService.GetNamespace(), hostService, mappings.Services())
++	if vName.Name == "" {
++		return nil
 +	}
 +
- 	// validate kube-ovn integration: the VPC and the load balancer external subnet are needed for every
- 	// mode, while pod routing additionally needs a pod cidr (it is the route controller's cluster cidr)
- 	// and a backend subnet to place the direct-to-pod VIP on the VPC's load balancer.
++	return endpointSlicesForService(ctx, virtualClient, &corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: vName.Name, Namespace: vName.Namespace}})
++}
++
++// endpointSlicesForService returns a request for each virtual EndpointSlice labelled with the name of the service.
++func endpointSlicesForService(ctx context.Context, virtualClient client.Reader, service client.Object) []ctrl.Request {
++	slices := &discoveryv1.EndpointSliceList{}
++	err := virtualClient.List(ctx, slices, client.InNamespace(service.GetNamespace()), client.MatchingLabels{translate.K8sServiceNameLabel: service.GetName()})
++	if err != nil {
++		klog.FromContext(ctx).Error(err, "Error listing the endpointSlices of a service", "service", client.ObjectKeyFromObject(service).String())
++		return nil
++	}
++
++	requests := make([]ctrl.Request, 0, len(slices.Items))
++	for _, slice := range slices.Items {
++		requests = append(requests, ctrl.Request{NamespacedName: types.NamespacedName{Namespace: slice.Namespace, Name: slice.Name}})
++	}
++	return requests
++}
++
+ func (s *endpointSliceSyncer) SyncToHost(ctx *synccontext.SyncContext, event *synccontext.SyncToHostEvent[*discoveryv1.EndpointSlice]) (ctrl.Result, error) {
+ 	if event.HostOld != nil {
+ 		return patcher.DeleteVirtualObject(ctx, event.Virtual, event.HostOld, "host object was deleted")
+ 	}
+ 
+-	pObj := s.translate(ctx, event.Virtual)
+-	err := pro.ApplyPatchesHostObject(ctx, nil, pObj, event.Virtual, ctx.Config.Sync.ToHost.EndpointSlices.Patches, false)
++	pObj, err := s.translate(ctx, event.Virtual)
++	if err != nil {
++		return ctrl.Result{}, err
++	}
++	err = pro.ApplyPatchesHostObject(ctx, nil, pObj, event.Virtual, ctx.Config.Sync.ToHost.EndpointSlices.Patches, false)
+ 	if err != nil {
+ 		return ctrl.Result{}, err
+ 	}
+@@ -101,7 +155,15 @@ func (s *endpointSliceSyncer) Sync(ctx *synccontext.SyncContext, event *synccont
+ 
+ 	// bi-directional sync of annotations and labels
+ 	event.Virtual.Annotations, event.Host.Annotations = translate.AnnotationsBidirectionalUpdate(event, s.excludedAnnotations...)
+-	event.Virtual.Labels, event.Host.Labels = translate.LabelsBidirectionalUpdate(event)
++	// the service-name label is excluded from the bi-directional merge and always derived from the virtual
++	// object, otherwise a tenant could point the host EndpointSlice at an arbitrar
 ```
 
-**File**: `pkg/config/validation_test.go` (modified, +52/-0)
+**File**: `pkg/controllers/resources/endpointslices/syncer_collision_test.go` (modified, +28/-3)
 ```diff
-@@ -2528,6 +2528,58 @@ func TestValidateKubeOvnCloudControllerManager(t *testing.T) {
- 	}
- }
+@@ -84,15 +84,20 @@ func TestReconcileDoesNotDeleteCollidingHostEndpointSlice(t *testing.T) {
+ // prod-x-team/web, a service with a selector, and team/web-x-prod, a service without a selector,
+ // translate to the same host service name. Reconciling an endpoint slice of team/web-x-prod must
+ // neither delete a host endpoint slice nor sync a host endpoint slice that would add endpoints to
+-// the host service of prod-x-team/web.
++// the host service of prod-x-team/web. A host copy of the endpoint slice that an older version
++// synced is deleted, since it would stay attached to that host service.
+ func TestReconcileDoesNotSyncEndpointSliceOfCollidingService(t *testing.T) {
+ 	victimService := types.NamespacedName{Namespace: "prod-x-team", Name: "web"}
+ 	attackerService := types.NamespacedName{Namespace: "team", Name: "web-x-prod"}
+ 	attacker := types.NamespacedName{Namespace: attackerService.Namespace, Name: "web-x-prod-abcde"}
++	attackerHostName := translate.SingleNamespaceHostName(attacker.Name, attacker.Namespace, translate.VClusterName)
++	victimHostServiceName := translate.SingleNamespaceHostName(victimService.Name, victimService.Namespace, translate.VClusterName)
  
-+func TestValidateKonnectivityAgentKind(t *testing.T) {
-+	testCases := []struct {
-+		name     string
-+		kind     config.KonnectivityAgentKind
-+		checkErr func(t *testing.T, err error)
-+	}{
-+		{
-+			name:     "Valid: no kind keeps the Deployment",
-+			kind:     "",
-+			checkErr: noErrExpected,
+ 	testCases := []struct {
+ 		name          string
+ 		physicalState []runtime.Object
++		// remaining is the number of host endpoint slices of physicalState the reconcile keeps
++		remaining int
+ 	}{
+ 		{
+ 			name: "host endpoint slice is missing",
+@@ -103,12 +108,32 @@ func TestReconcileDoesNotSyncEndpointSliceOfCollidingService(t *testing.T) {
+ 				&discoveryv1.EndpointSlice{
+ 					ObjectMeta: metav1.ObjectMeta{
+ 						Namespace: testingutil.DefaultTestTargetNamespace,
+-						Name:      translate.SingleNamespaceHostName(attacker.Name, attacker.Namespace, translate.VClusterName),
++						Name:      attackerHostName,
+ 						Labels:    map[string]string{translate.K8sServiceNameLabel: "other"},
+ 					},
+ 					AddressType: discoveryv1.AddressTypeIPv4,
+ 				},
+ 			},
++			remaining: 1,
 +		},
 +		{
-+			name:     "Valid: Deployment",
-+			kind:     config.KonnectivityAgentKindDeployment,
-+			checkErr: noErrExpected,
-+		},
-+		{
-+			name:     "Valid: DaemonSet",
-+			kind:     config.KonnectivityAgentKindDaemonSet,
-+			checkErr: noErrExpected,
-+		},
-+		{
-+			name:     "Invalid: kind is case sensitive",
-+			kind:     "daemonset",
-+			checkErr: expectErr(`controlPlane.advanced.konnectivity.agent.kind must be Deployment or DaemonSet, got "daemonset"`),
-+		},
-+		{
-+			name:     "Invalid: unknown kind",
-+			kind:     "StatefulSet",
-+			checkErr: expectErr(`controlPlane.advanced.konnectivity.agent.kind must be Deployment or DaemonSet, got "StatefulSet"`),
-+		},
-+	}
-+
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			err := validatePrivatedNodesMode(&VirtualClusterConfig{
-+				Config: config.Config{
-+					PrivateNodes: config.PrivateNodes{Enabled: true},
-+					ControlPlane: config.ControlPlane{
-+						Advanced: config.ControlPlaneAdvanced{
-+							Konnectivity: config.Konnectivity{
-+								Agent: config.KonnectivityAgent{Enabled: true, Kind: tc.kind},
-+							},
++			// an older version copied the service-name label as is, so the tenant could attach the host copy
++			// to the host service of prod-x-team/web
++			name: "host endpoint slice was synced by an older version",
++			physicalState: []runtime.Object{
++				&discoveryv1.EndpointSlice{
++					ObjectMeta: metav1.ObjectMeta{
++						Namespace: testingutil.DefaultTestTargetNamespace,
++						Name:      attackerHostName,
++						Labels:    map[string]string{translate.K8sServiceNameLabel: victimHostServiceName},
++						Annotations: map[string]string{
++							translate.NameAnnotation:      attacker.Name,
++							translate.NamespaceAnnotation: attacker.Namespace,
 +						},
 +					},
++					AddressType: discoveryv1.AddressTypeIPv4,
 +				},
-+			})
-+			tc.checkErr(t, err)
-+		})
-+	}
++			},
+ 		},
+ 	}
+ 
+@@ -154,7 +179,7 @@ func TestReconcileDoesNotSyncEndpointSliceOfCollidingService(t *testing.T) {
+ 
+ 			pEndpointSlices := &discoveryv1.EndpointSliceList{}
+ 			assert.NilError(t, pClient.List(t.Context(), pEndpointSlices))
+-			assert.Equal(t, len(pEndpointSlices.Items), len(tc.physicalState), "host endpoint slices were deleted or created")
++			assert.Equal(t, len(pEndpointSlices.Items), tc.remaining, "host endpoint slices were deleted or created")
+ 			for _, pEndpointSlice := range pEndpointSlices.Items {
+ 				assert.Equal(t, pEndpointSlice.Labels[translate.K8sServiceNameLabel], "other")
+ 				assert.Equal(t, pEndpointSlice.Annotations[translate.NameAnnotation], "", "host endpoint slice was taken over")
+```
+
+**File**: `pkg/controllers/resources/endpointslices/syncer_test.go` (modified, +481/-0)
+```diff
+@@ -1,12 +1,17 @@
+ package endpointslices
+ 
+ import (
++	"context"
++	"errors"
++	"sort"
+ 	"testing"
+ 
++	"github.com/loft-sh/vcluster/pkg/scheme"
+ 	"github.com/loft-sh/vcluster/pkg/specialservices"
+ 	"github.com/loft-sh/vcluster/pkg/syncer"
+ 	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
+ 	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
++	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
+ 	"github.com/loft-sh/vcluster/pkg/util/translate"
+ 	"gotest.tools/assert"
+ 	corev1 "k8s.io/api/core/v1"
+@@ -16,8 +21,23 @@ import (
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	ctrl "sigs.k8s.io/controller-runtime"
++	"sigs.k8s.io/controller-runtime/pkg/client"
+ )
+ 
++var errServiceGet = errors.New("host api unavailable")
++
++// failServiceGetClient fails every Get of a Service, like a host API server that is briefly unavailable.
++type failServiceGetClient struct {
++	client.Client
 +}
 +
- func TestValidateCoreDNSAutoscaling(t *testing.T) {
- 	const path = "controlPlane.coredns.deployment.autoscaling"
++func (c failServiceGetClient) Get(ctx context.Context, key client.ObjectKey, obj client.Object, opts ...client.GetOption) error {
++	if _, ok := obj.(*corev1.Service); ok {
++		return errServiceGet
++	}
++	return c.Client.Get(ctx, key, obj, opts...)
++}
++
+ func newFakeSyncer(t *testing.T, ctx *synccontext.RegisterContext) (*synccontext.SyncContext, *endpointSliceSyncer) {
+ 	specialservices.Default = specialservices.NewDefaultServiceSyncer()
  
+@@ -67,10 +87,22 @@ func TestExistingEndpointSlices(t *testing.T) {
+ 				translate.HostNameAnnotation:      translate.Default.HostName(nil, vService.Name, vEndpointSlice.Namespace).Name,
+ 			},
+ 			Labels: map[string]string{
++				// set explicitly, because the test fixtures leave out the marker label vCluster puts on the host
++				// objects it creates
++				translate.MarkerLabel:    translate.VClusterName,
+ 				translate.NamespaceLabel: vEndpointSlice.Namespace,
+ 			},
+ 		},
+ 	}
++	// the same host service, but created on the host and imported, so it has no marker label
++	importedPService := pService.DeepCopy()
++	delete(importedPService.Labels, translate.MarkerLabel)
++	// the same host service, but created by another vCluster, so its marker label names that vCluster
++	otherVClusterPService := pService.DeepCopy()
++	otherVClusterPService.Labels[translate.MarkerLabel] = "other-vcluster"
++	// a host service vCluster created, but for another virtual service that maps to the same host name
++	foreignPService := pService.DeepCopy()
++	foreignPService.Annotations[translate.NameAnnotation] = "other-service"
+ 	expectedEndpointSlice := &discoveryv1.EndpointSlice{
+ 		ObjectMeta: metav1.ObjectMeta{
+ 			Name:      translate.Default.HostName(nil, vEndpointSlice.Name, vEndpointSlice.Namespace).Name,
+@@ -95,8 +127,102 @@ func TestExistingEndpointSlices(t *testing.T) {
+ 			},
+ 		},
+ 	}
++	// kube-proxy attaches the host EndpointSlice to no host service
++	unattachedEndpointSlice := expectedEndpointSlice.DeepCopy()
++	delete(unattachedEndpointSlice.Labels, translate.K8sServiceNameLabel)
++	reconcile := func(ctx *synccontext.RegisterContext, fakeSyncer *endpointSliceSyncer) {
++		syncController, err := syncer.NewSyncController(ctx, fakeSyncer)
++		assert.NilError(t, err)
++
++		_, err = syncController.Reconcile(ctx, ctrl.Request{NamespacedName: types.NamespacedName{
++			Namespace: vEndpointSlice.Namespace,
++			Name:      vEndpointSlice.Name,
++		}})
++		assert.NilError(t, err)
++	}
+ 
+ 	syncertesting.RunTests(t, []*syncertesting.SyncTest{
++		{
++			Name: "Tenant EndpointSlice is not attached to a host service vCluster did not create",
++			InitialVirtualState: []runtime.Object{
++				vEndpointSlice,
++				vService,
++			},
++			InitialPhysicalState: []runtime.Object{
++				importedPService,
++			},
++			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
++				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
++					unattachedEndpointSlice,
++				},
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				_, fakeSyncer := newFakeSyncer(t, ctx)
++				reconcile(ctx, fakeSyncer)
++			},
++		},
++		{
++			Name: "Tenant EndpointSlice is not attached to a host service of another vCluster",
++			InitialVirtualState: []runtime.Object{
++				vEndpointSlice,
++				vService,
++			},
++			InitialPhysicalState: []runtime.Object{
++				otherVClusterPService,
++			},
++			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
++				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
++					unattachedEndpointSlice,
++				},
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				_, fakeSyncer := newFakeSyncer(t, ctx)
++				reconcile(ctx, fakeSyncer)
++			},
++		},
++		{
++			Name: "Tenant EndpointSlice is not attached to a host service vCluster created for another virtual service",
++			InitialVirtualState: []runtime.Object{
++				vEndpointSlice,
++				vService,
++			},
++			InitialPhysicalState: []runtime.Object{
++				foreignPService,
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				// ReconcileStart already skips the slice in this case, so the label translatio
+```
+
+**File**: `pkg/controllers/resources/endpointslices/translate.go` (modified, +72/-12)
+```diff
+@@ -1,28 +1,92 @@
+ package endpointslices
+ 
+ import (
++	"fmt"
++
+ 	"github.com/loft-sh/vcluster/pkg/mappings"
++	"github.com/loft-sh/vcluster/pkg/specialservices"
+ 	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
+ 	"github.com/loft-sh/vcluster/pkg/util/translate"
++	corev1 "k8s.io/api/core/v1"
+ 	discoveryv1 "k8s.io/api/discovery/v1"
++	kerrors "k8s.io/apimachinery/pkg/api/errors"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ )
+ 
+-func (s *endpointSliceSyncer) translate(ctx *synccontext.SyncContext, vObj client.Object) *discoveryv1.EndpointSlice {
++func (s *endpointSliceSyncer) translate(ctx *synccontext.SyncContext, vObj client.Object) (*discoveryv1.EndpointSlice, error) {
+ 	endpointSlice := translate.HostMetadata(vObj.(*discoveryv1.EndpointSlice),
+ 		s.VirtualToHost(ctx, types.NamespacedName{Name: vObj.GetName(), Namespace: vObj.GetNamespace()}, vObj),
+ 		s.excludedAnnotations...)
+ 
+-	virtualSvcName := endpointSlice.GetLabels()[translate.K8sServiceNameLabel]
+-	vcName := endpointSlice.GetLabels()[translate.MarkerLabel]
+-	namespace := endpointSlice.GetLabels()[translate.NamespaceLabel]
+-	hostSvcName := translateSvcName(virtualSvcName, namespace, vcName)
+-
+ 	// in case of selector-less service, we need to add "kubernetes.io/service-name" label manually
+-	endpointSlice.Labels[translate.K8sServiceNameLabel] = hostSvcName
++	var err error
++	endpointSlice.Labels, err = s.translateServiceNameLabel(ctx, vObj, endpointSlice.Namespace, endpointSlice.Labels)
++	if err != nil {
++		return nil, err
++	}
+ 	s.translateSpec(ctx, endpointSlice)
+-	return endpointSlice
++	return endpointSlice, nil
++}
++
++// translateServiceNameLabel sets the "kubernetes.io/service-name" label of the host EndpointSlice in hostNamespace to
++// the host name of the virtual service the virtual EndpointSlice belongs to. The value is never copied from the
++// virtual object as is, because kube-proxy attaches every EndpointSlice carrying that label to the named host service.
++// The label is only set when that host service is vCluster's own copy of the virtual service, see isOwnHostService.
++// Until vCluster creates that copy the label is left off, and the host service watch in ModifyController sets it then.
++func (s *endpointSliceSyncer) translateServiceNameLabel(ctx *synccontext.SyncContext, vObj client.Object, hostNamespace string, hostLabels map[string]string) (map[string]string, error) {
++	virtualSvcName := vObj.GetLabels()[translate.K8sServiceNameLabel]
++	if virtualSvcName == "" {
++		delete(hostLabels, translate.K8sServiceNameLabel)
++		return hostLabels, nil
++	}
++
++	// the services mapper maps default/kubernetes to the vCluster's own host service, whose endpoints vCluster manages
++	// itself, so a tenant EndpointSlice must never be attached to it
++	if (types.NamespacedName{Name: virtualSvcName, Namespace: vObj.GetNamespace()}) == specialservices.DefaultKubernetesSvcKey {
++		delete(hostLabels, translate.K8sServiceNameLabel)
++		return hostLabels, nil
++	}
++
++	virtualSvc := types.NamespacedName{Name: virtualSvcName, Namespace: vObj.GetNamespace()}
++	hostSvc := mappings.VirtualToHost(ctx, virtualSvc.Name, virtualSvc.Namespace, mappings.Services())
++	if hostSvc.Name == "" || hostSvc.Namespace != hostNamespace {
++		delete(hostLabels, translate.K8sServiceNameLabel)
++		return hostLabels, nil
++	}
++	own, err := s.isOwnHostService(ctx, hostSvc, virtualSvc)
++	if err != nil {
++		return nil, err
++	} else if !own {
++		delete(hostLabels, translate.K8sServiceNameLabel)
++		return hostLabels, nil
++	}
++
++	if hostLabels == nil {
++		hostLabels = map[string]string{}
++	}
++	hostLabels[translate.K8sServiceNameLabel] = hostSvc.Name
++	return hostLabels, nil
++}
++
++// isOwnHostService reports whether hostSvc is the host service vCluster created for virtualSvc. It must carry this
++// vCluster's marker label, which vCluster puts on every host object it creates and a tenant can't set, and belong to
++// virtualSvc.
++// A host service that does not exist yet is not owned, because anyone may create it under that name first.
++func (s *endpointSliceSyncer) isOwnHostService(ctx *synccontext.SyncContext, hostSvc, virtualSvc types.NamespacedName) (bool, error) {
++	hostService := &corev1.Service{}
++	err := ctx.HostClient.Get(ctx, hostSvc, hostService)
++	if kerrors.IsNotFound(err) {
++		return false, nil
++	} else if err != nil {
++		return false, fmt.Errorf("get host service %s: %w", hostSvc.String(), err)
++	}
++
++	// mappings.IsManaged is not used here, because it also reports every host object that is in the name mapping
++	// store as managed, which includes a host service that was created on the host and imported
++	return hostService.Labels[translate.MarkerLabel] == translate.VClusterName &&
++		hostService.Annotations[translate.NameAnnotation] == virtualSvc.Name &&
++		hostService.Annotations[translate.NamespaceAnnotation] == virtualSvc.Namespace, nil
+ }
+ 
+ func (s *endpointSliceSyncer) translateSpec(ctx *synccontext.SyncContext, endpointSlice *discoveryv1.
+```
+
+---
+
+### Incident Patch 2: `d2308aec` (2026-12-08)
+**Commit Message**: fix(auth): increase auth intercept coverage (#2864)
+
+* fix(auth): increase auth intercept coverage
+
+* fix: expand to all subresources
+
+Monorepo-Commit: 526ccb3bbb0b3577590c1b25e432600cf31563a6
+
+**File**: `pkg/server/server.go` (modified, +6/-1)
+```diff
+@@ -209,9 +209,14 @@ func (s *Server) ServeOnListenerTLS(ctx *synccontext.ControllerContext) error {
+ 	redirectAuthResources := []delegatingauthorizer.GroupVersionResourceVerb{
+ 		{
+ 			GroupVersionResource: corev1.SchemeGroupVersion.WithResource("services"),
+-			Verb:                 "create",
++			Verb:                 "create,update",
+ 			SubResource:          "",
+ 		},
++		{
++			GroupVersionResource: corev1.SchemeGroupVersion.WithResource("nodes"),
++			Verb:                 "update,patch",
++			SubResource:          "*",
++		},
+ 	}
+ 	redirectAuthNonResources := []delegatingauthorizer.PathVerb{}
+ 	redirectAuthResources = append(redirectAuthResources, s.redirectResources...)
+```
+
+**File**: `pkg/server/server_test.go` (modified, +233/-1)
+```diff
+@@ -1,6 +1,238 @@
+ package server
+ 
+-import "testing"
++import (
++	"context"
++	"crypto/tls"
++	"crypto/x509"
++	"fmt"
++	"net"
++	"net/http"
++	"strings"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/loft-sh/vcluster/pkg/config"
++	"github.com/loft-sh/vcluster/pkg/constants"
++	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
++	authorizationv1 "k8s.io/api/authorization/v1"
++	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apiserver/pkg/server/dynamiccertificates"
++	certutil "k8s.io/client-go/util/cert"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
++)
++
++type staticCertSyncer struct {
++	dynamiccertificates.CertKeyContentProvider
++}
++
++func (staticCertSyncer) AddListener(dynamiccertificates.Listener) {}
++
++func (staticCertSyncer) RunOnce(context.Context) error { return nil }
++
++func (staticCertSyncer) Run(ctx context.Context, _ int) { <-ctx.Done() }
++
++func TestServeOnListenerTLSAuthorizesInterceptedRequests(t *testing.T) {
++	// keep delegated authentication off any cluster the test happens to run in
++	t.Setenv("KUBERNETES_SERVICE_HOST", "")
++
++	certPEM, keyPEM, err := certutil.GenerateSelfSignedCertKey("127.0.0.1", nil, nil)
++	if err != nil {
++		t.Fatalf("generate serving cert: %v", err)
++	}
++	servingCert, err := dynamiccertificates.NewStaticCertKeyContent("test", certPEM, keyPEM)
++	if err != nil {
++		t.Fatalf("load serving cert: %v", err)
++	}
++	rootCAs := x509.NewCertPool()
++	if !rootCAs.AppendCertsFromPEM(certPEM) {
++		t.Fatal("add serving cert to the root pool")
++	}
++
++	var reviews atomic.Int32
++	var lastReview atomic.Pointer[authorizationv1.ResourceAttributes]
++	virtualClient := fake.NewClientBuilder().
++		WithIndex(&corev1.Node{}, constants.IndexByHostName, func(client.Object) []string { return nil }).
++		WithInterceptorFuncs(interceptor.Funcs{
++			Create: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.CreateOption) error {
++				sar, ok := obj.(*authorizationv1.SubjectAccessReview)
++				if !ok {
++					return c.Create(ctx, obj, opts...)
++				}
++				reviews.Add(1)
++				lastReview.Store(sar.Spec.ResourceAttributes.DeepCopy())
++				sar.Status.Allowed = false
++				return nil
++			},
++		}).Build()
++
++	// stands in for the filters NewServer installs, which handle these requests with privileged clients
++	var mu sync.Mutex
++	reached := map[string]int{}
++	mux := http.NewServeMux()
++	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
++		mu.Lock()
++		reached[r.Method+" "+r.URL.Path]++
++		mu.Unlock()
++		w.Header().Set("Content-Type", "application/json")
++		_, _ = w.Write([]byte("{}"))
++	})
++	reachedCount := func(key string) int {
++		mu.Lock()
++		defer mu.Unlock()
++		return reached[key]
++	}
++
++	s := &Server{
++		uncachedVirtualClient: virtualClient,
++		cachedVirtualClient:   virtualClient,
++		certSyncer:            staticCertSyncer{CertKeyContentProvider: servingCert},
++		handler:               mux,
++	}
++
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatalf("find a free port: %v", err)
++	}
++	port := listener.Addr().(*net.TCPAddr).Port
++	_ = listener.Close()
++
++	vConfig := &config.VirtualClusterConfig{}
++	vConfig.ControlPlane.Proxy.BindAddress = "127.0.0.1"
++	vConfig.ControlPlane.Proxy.Port = port
++
++	stop := make(chan struct{})
++	serveErr := make(chan error, 1)
++	go func() {
++		serveErr <- s.ServeOnListenerTLS(&synccontext.ControllerContext{
++			Config:              vConfig,
++			StopChan:            stop,
++			HostNamespaceClient: virtualClient,
++		})
++	}()
++	t.Cleanup(func() {
++		close(stop)
++		select {
++		case <-serveErr:
++		case <-time.After(10 * time.Second):
++			t.Error("server did not stop")
++		}
++	})
++
++	httpClient := &http.Client{
++		Timeout:   5 * time.Second,
++		Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: rootCAs, MinVersion: tls.VersionTLS12}},
++	}
++	baseURL := fmt.Sprintf("https://127.0.0.1:%d", port)
++
++	deadline := time.Now().Add(30 * time.Second)
++	for {
++		resp, err := httpClient.Get(baseURL + "/version")
++		if err == nil {
++			_ = resp.Body.Close()
++			break
++		}
++		select {
++		case err := <-serveErr:
++			serveErr <- err
++			t.Fatalf("server stopped before serving: %v", err)
++		default:
++		}
++		if time.Now().After(deadline) {
++			t.Fatalf("server did not start serving: %v", err)
++		}
++		time.Sleep(100 * time.Millisecond)
++	}
++
++	tests := []struct {
++		name       string
++		method     string
++		path       string
++		wantStatus int
++		wantPassed bool
++		wantReview authorizationv1.ResourceAttributes
++	}{
++		{
++			name: "services create", method: http.MethodPost, path: "/api/v1/namespaces/default/services", wantStatus: http.StatusForbidden,
++			wantReview: authorizationv1.ResourceAttributes{Namespace: "default", Verb: "create", Version: "v1", Resource: "services"},
++		},
++		{
++			name: "services update", method: http.MethodPut, path: "/api/v1/namespaces/default/services/target", wantStatus: http.StatusF
 ```
 
 #### Recent Merged Pull Requests:
@@ -1682,61 +2413,40 @@ Monorepo-Commit: 5e0af66494be540545e6ae2b20747c0965b359aa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. private-nodes): add an opt-in DaemonSet kind for the konnectivity agent
+## X. syncer): stop tenant labels from forging helm releases or retargeting endpointsl
 
 **RULE**:
-When implementing operations in `chart/tests/konnectivity-agent_test.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e/test_core/sync/test_pods.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4b88790`: private-nodes): add an opt-in DaemonSet kind for the konnectivity agent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `007a745d`: syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chart/tests/konnectivity-agent_test.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e/test_core/sync/test_pods.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-suite: Konnectivity agent kind
-templates:
-  - statefulset.yaml
+			It("should not let a tenant Secret or ConfigMap labelled like a Helm release reach the host as a release record", func(ctx context.Context) {
+				// GHSA-3j6c-xf77-p979: Helm on the host reads Secrets (or ConfigMaps with HELM_DRIVER=configmap)
+				// labelled owner=helm,name=<release> in the vCluster namespace as revisions of that release, so the
+				// owner label must never reach the host copy.
+				suffix := random.String(6)
+				ns := "pod-helm-labels-test-" + suffix
+				createTestNamespace(ctx, ns)
 
-tests:
-  - it: rejects an unknown agent kind
-    set:
-      privateNodes:
-        enabled: true
-      controlPlane:
-        advanced:
-          konnectivity:
-            agent:
-              kind: daemonset
-    asserts:
-      - failedTemplate:
-          errorPattern: "controlPlane.advanced.konnectivity.agent.kind.*value must be one of 'Deployment', 'DaemonSet'"
+				// the release the tenant targets is the vCluster's own Helm release in its host namespace
+				release := vClusterName
+				helmLabels := map[string]string{translate.HelmOwnerLabel: "helm", "name": release}
+				labelledAtCreate := "helm-labelled-at-create-" + suffix
+				labelledLater := "helm-labelled-later-" + suffix
+				podName := "pod-helm-labels-" + suffix
+				hostNS := vClusterHostNamespace(vClusterName)
+				// the start of a gzipped, base64 encoded release, which is all a record needs for this test
+				const releasePayload = "H4sI"
 
-  - it: accepts the DaemonSet kind
-    set:
-      privateNodes:
-        enabled: true
-      controlPlane:
-        advanced:
-          konnectivity:
-            agent:
-              kind: DaemonSet
-    asserts:
-      - notFailedTemplate: {}
-
-  - it: accepts the Deployment kind
-    set:
-      privateNodes:
-        enabled: true
-      controlPlane:
-        advanced:
-          konnectivity:
-            agent:
-              kind: Deployment
-    asserts:
-      - notFailedTemplate: {}
+				By("Creating a helm.sh/release.v1 Secret and a ConfigMap with the Helm labels, and one of each without", func() {
+					for name, objLabel
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1746,7 +2456,7 @@ tests:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4b88790` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `007a745d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
