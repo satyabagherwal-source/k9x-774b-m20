@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "2741e36b",
+    "sourceVersion": "942471c1",
     "license": "NOASSERTION",
-    "contentHash": "f85f12f09dff627f504cd1203d58addd7e1a8649f7429e6c3c5e0ae355fcd5d7",
-    "lastHarvestedAt": "2026-12-05T20:42:38.758Z",
+    "contentHash": "9e0aba0cfc02ad880c4c441afb136d0ec2a48f016c78c9804f360c632aee0a67",
+    "lastHarvestedAt": "2026-12-08T20:13:01.939Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -11905,8 +11905,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "f08fc215d035c14356049347e0be7c133b3aa1a38a191056dfd300e6f1526d18",
-    "lastHarvestedAt": "2026-12-04T03:44:24.236Z",
+    "contentHash": "007d390cc9c75168e2c3412a71dc68137664570486250478a6344397eeb33ea0",
+    "lastHarvestedAt": "2026-12-08T20:12:58.871Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf"
   },
   "matthart1983-netwatch": {

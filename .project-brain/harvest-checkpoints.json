@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T20:02:00.515Z",
+  "last_updated": "2026-12-08T20:13:01.950Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "f85f12f09dff627f504cd1203d58addd7e1a8649f7429e6c3c5e0ae355fcd5d7",
-      "verified_at": "2026-12-05T20:42:38.767Z",
+      "content_hash": "9e0aba0cfc02ad880c4c441afb136d0ec2a48f016c78c9804f360c632aee0a67",
+      "verified_at": "2026-12-08T20:13:01.949Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T20:42:38.767Z"
+      "last_updated": "2026-12-08T20:13:01.949Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -17916,14 +17916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "f08fc215d035c14356049347e0be7c133b3aa1a38a191056dfd300e6f1526d18",
-      "verified_at": "2026-12-04T03:44:24.248Z",
+      "content_hash": "007d390cc9c75168e2c3412a71dc68137664570486250478a6344397eeb33ea0",
+      "verified_at": "2026-12-08T20:12:58.880Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:44:24.248Z"
+      "last_updated": "2026-12-08T20:12:58.880Z"
     },
     "matthart1983/netwatch": {
       "repository": "matthart1983/netwatch",

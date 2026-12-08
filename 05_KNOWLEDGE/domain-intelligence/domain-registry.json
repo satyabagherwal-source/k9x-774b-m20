@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T20:02:37.250Z",
+  "last_updated": "2026-12-08T20:13:13.365Z",
   "total_records": 3645,
   "domains": {
     "A": {
@@ -15103,8 +15103,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "e1216964103fb14bbfe6d594a321c7b148010e1264866c8d371ecb80a2acea18",
-      "created_at": "2026-12-05T20:42:39.317Z"
+      "content_hash": "272a512ec5aeff7241e42be581827d64bd7b927540ae762a2e010f32839891e3",
+      "created_at": "2026-12-08T20:13:02.547Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -15180,8 +15180,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "bcae8de90b8a2ca832a274d720f823590702bf3bbb8bbc0df13cbf5d09418bd5",
-      "created_at": "2026-12-05T20:43:27.403Z"
+      "content_hash": "41b0011308e65fe2443466f0bbde184ec4f44a6dfae39f9fa89c21c242c64e3c",
+      "created_at": "2026-12-08T20:13:11.298Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -16436,8 +16436,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "9603472fa62c50923e7f4ef1a3b4af72227e06911ddc3404800493224857490a",
-      "created_at": "2026-12-08T18:27:09.370Z"
+      "content_hash": "46f18a20d31cb38960eb69b8056fa0a01a3d221822c04195ef0da114decfcc8b",
+      "created_at": "2026-12-08T20:13:13.365Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -29853,11 +29853,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
-      "content_hash": "3a555455ade74e950f06ee256e7f42f6516d4805518476977dd11bb0fddfe693",
-      "created_at": "2026-12-08T06:19:07.932Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "content_hash": "aabbc66b4292a3d99cbf306044d4c22856413b0b5996e866f524d9374788c736",
+      "created_at": "2026-12-08T20:13:12.181Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -29910,8 +29910,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-research-knowledge-in.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "content_hash": "18094f8d1204c12a1762d8af3dd3d6f33475d73e20e19d47f353c5cb3a737275",
-      "created_at": "2026-12-04T03:44:24.617Z"
+      "content_hash": "22651a3f3409eab88d20b03e2f238f68ca0c69e8a72214c38a2cb9252fb32e3c",
+      "created_at": "2026-12-08T20:12:59.178Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants",

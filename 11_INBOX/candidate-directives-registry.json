@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T20:02:04.897Z",
+  "last_updated": "2026-12-08T20:13:13.077Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-73AL",
+      "id": "CD-ZGTX",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-73AL-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZGTX-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -123745,6 +123745,44 @@
       "source_repo": "medialab-xan",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4388BE-add-installation-instructions-for-guix.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-ZF91",
+      "directive_title": "[IngestionClient] Add metrics for memory budget, permit waits, response latency",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZF91-ingestionclient-add-metrics-for-memory-budget-permit-waits-response-latency.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CACA73",
+      "directive_title": "[IngestionClient] Add metrics for memory budget, permit waits, response latency",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "restatedev-restate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CACA73--ingestionclient-add-metrics-for-memory-.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-DE41C4",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DE41C4-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-BB7BDC",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BB7BDC-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-08"
     }
   ]

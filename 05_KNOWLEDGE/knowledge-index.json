@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T20:02:37.250Z",
+  "last_updated": "2026-12-08T20:13:13.622Z",
   "total_verified_learnings": 9264,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32552,
+  "total_items": 32554,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229603,8 +229603,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "2741e36b",
-      "content_hash": "f85f12f09dff627f504cd1203d58addd7e1a8649f7429e6c3c5e0ae355fcd5d7",
+      "source_version": "942471c1",
+      "content_hash": "9e0aba0cfc02ad880c4c441afb136d0ec2a48f016c78c9804f360c632aee0a67",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -229702,6 +229702,11 @@
           "number": 12478,
           "title": "[Memory] Grow a local pool by the deficit within its upper bound",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12976,
+          "title": "[IngestionClient] Add metrics for memory budget, permit waits, response latency",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229709,7 +229714,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T20:42:38.442Z",
+      "verified_at": "2026-12-08T20:13:01.607Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229803,10 +229808,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "2741e36b",
-      "content_hash": "e1216964103fb14bbfe6d594a321c7b148010e1264866c8d371ecb80a2acea18",
+      "source_version": "942471c1",
+      "content_hash": "272a512ec5aeff7241e42be581827d64bd7b927540ae762a2e010f32839891e3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T20:42:39.317Z"
+      "persisted_at": "2026-12-08T20:13:02.547Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -229827,10 +229832,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "2741e36b",
-      "content_hash": "154d79f515c75959193ee3ed44c6adc3d1d51ba233fdd7d98a58832bd24623b7",
+      "source_version": "942471c1",
+      "content_hash": "94259064f86ce3883af8d915e76a70221a52e5bfbba17f845ddd5cac5fd267b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:42:39.564Z"
+      "persisted_at": "2026-12-08T20:13:02.801Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -229840,9 +229845,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcae8de90b8a2ca832a274d720f823590702bf3bbb8bbc0df13cbf5d09418bd5",
+      "content_hash": "41b0011308e65fe2443466f0bbde184ec4f44a6dfae39f9fa89c21c242c64e3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T20:43:27.403Z"
+      "persisted_at": "2026-12-08T20:13:11.298Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -229864,9 +229869,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "310a4d730d0a3092e5c343907fc6c444d6586cd4aac050160d281d4c8b90d8d1",
+      "content_hash": "67edea0a54cc2378d2d2595656835e0e514c8587b5d1f990e4bc46b10f280960",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:43:27.682Z"
+      "persisted_at": "2026-12-08T20:13:11.573Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -233653,9 +233658,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "9603472fa62c50923e7f4ef1a3b4af72227e06911ddc3404800493224857490a",
+      "content_hash": "46f18a20d31cb38960eb69b8056fa0a01a3d221822c04195ef0da114decfcc8b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T18:27:09.370Z"
+      "persisted_at": "2026-12-08T20:13:13.365Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233665,9 +233670,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d72d72c7ebdea62bfc6dffec66cb05b0bf78ab0f064f9cabb712ba7685dfb82d",
+      "content_hash": "43198a576125d0cb6d396919859a9c80cc0975336e9d4d327f980d24ca153ab4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:27:09.614Z"
+      "persisted_at": "2026-12-08T20:13:13.622Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -291305,13 +291310,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a555455ade74e950f06ee256e7f42f6516d4805518476977dd11bb0fddfe693",
+      "content_hash": "aabbc66b4292a3d99cbf306044d4c22856413b0b5996e866f524d9374788c736",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:19:07.932Z"
+      "persisted_at": "2026-12-08T20:13:12.181Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -291500,7 +291505,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "f08fc215d035c14356049347e0be7c133b3aa1a38a191056dfd300e6f1526d18",
+      "content_hash": "007d390cc9c75168e2c3412a71dc68137664570486250478a6344397eeb33ea0",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -291509,7 +291514,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T03:44:23.850Z",
+      "verified_at": "2026-12-08T20:12:58.518Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291526,9 +291531,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "18094f8d1204c12a1762d8af3dd3d6f33475d73e20e19d47f353c5cb3a737275",
+      "content_hash": "22651a3f3409eab88d20b03e2f238f68ca0c69e8a72214c38a2cb9252fb32e3c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:44:24.617Z"
+      "persisted_at": "2026-12-08T20:12:59.178Z"
     },
     "rule-9024": {
       "learning_id": "rule-9024",
@@ -450215,13 +450220,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-73AL-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZGTX-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "29b543fa4666342f128106d83136dce89c9ca18b0b5f6aad4c20ec1c6567f3e4",
+      "content_hash": "e6ee59dadf5f856c4e39de3d811340a1cbf2eca39fdff0c71c3126a0ebe87425",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T18:27:10.317Z"
+      "persisted_at": "2026-12-08T20:13:13.077Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -453002,6 +453007,32 @@
       "content_hash": "cd8ed151da02becff18ddd349ed744918a3e9150195875ceff71889b54584ab6",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T20:02:04.897Z"
+    },
+    "rule-12976": {
+      "learning_id": "rule-12976",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12976,
+      "title": "[IngestionClient] Add metrics for memory budget, permit waits, response latency",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "942471c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T20:13:01.607Z"
+    },
+    "candidate_directive-ingestionclient-add-metrics-for-memory-budget-permit-waits-response-latency": {
+      "item_id": "candidate_directive-ingestionclient-add-metrics-for-memory-budget-permit-waits-response-latency",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZF91-ingestionclient-add-metrics-for-memory-budget-permit-waits-response-latency.md",
+      "title": "[IngestionClient] Add metrics for memory budget, permit waits, response latency",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "13b192ee95b7039f1941cebf0ea6a15a9d27723c0c87b4d920c4899e37548134",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T20:13:11.033Z"
     }
   },
   "ai-builder-brain": {
