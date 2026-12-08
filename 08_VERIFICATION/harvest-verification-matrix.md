@@ -16980,3 +16980,4 @@
 | `CYCLE-20261208-FU15` | `2026-12-08T00:22:13.193Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12843` | Yes (`4006fd32...`) |
 | `CYCLE-20261208-FVL7` | `2026-12-08T00:22:15.211Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12844` | Yes (`40ff494b...`) |
 | `CYCLE-20261208-FY79` | `2026-12-08T00:22:18.597Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12845` | Yes (`237f20d9...`) |
+| `CYCLE-20261208-TI4Y` | `2026-12-08T00:32:50.962Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12812` | Yes (`887a2fcf...`) |

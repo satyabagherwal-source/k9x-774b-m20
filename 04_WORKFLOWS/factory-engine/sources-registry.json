@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T23:43:07.083Z",
+    "lastChecked": "2026-12-08T00:32:50.566Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T23:43:07.083Z"
+    "lastVerified": "2026-12-08T00:32:50.566Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T00:22:22.192Z",
-    "lastVerified": "2026-12-08T00:22:22.192Z",
+    "lastChecked": "2026-12-08T00:32:54.503Z",
+    "lastVerified": "2026-12-08T00:32:54.503Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2079,9 +2079,9 @@
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
-    "lastChecked": "2026-12-06T07:59:04.346Z",
+    "lastChecked": "2026-12-08T00:32:35.779Z",
     "revisionIdentifier": "41347bb7",
-    "lastVerified": "2026-12-06T07:59:04.346Z"
+    "lastVerified": "2026-12-08T00:32:35.779Z"
   },
   "hf-altworld-hemmingway-1": {
     "name": "HemmingwayAI/Hemmingway-1",
@@ -2264,9 +2264,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-06T21:30:04.609Z",
+    "lastChecked": "2026-12-08T00:32:43.178Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-06T21:30:04.609Z"
+    "lastVerified": "2026-12-08T00:32:43.178Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy/mitmproxy",
@@ -2341,22 +2341,21 @@
     "lastVerified": "2026-12-06T21:46:44.645Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T15:01:57.068Z",
-    "lastVerified": "2026-12-07T15:01:57.068Z",
+    "lastChecked": "2026-12-08T00:32:49.772Z",
+    "lastVerified": "2026-12-08T00:32:49.772Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "23b5b096110714284584d39974b56729f8b23ca21e0adfc0bafea6ce7694514e",
+    "contentHash": "887a2fcf38c2175d3495106f49cb6dac8cf2d9e28364d92b329896c330b8ca17",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "bfb1eeb3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -5862,9 +5861,9 @@
   "apache-zookeeper": {
     "name": "zookeeper",
     "officialUrl": "https://github.com/apache/zookeeper",
-    "lastChecked": "2026-12-06T19:33:40.541Z",
+    "lastChecked": "2026-12-08T00:32:48.133Z",
     "revisionIdentifier": "2b86687b",
-    "lastVerified": "2026-12-06T19:33:40.541Z"
+    "lastVerified": "2026-12-08T00:32:48.133Z"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -9583,9 +9582,9 @@
   "mohamedrejeb-calf": {
     "name": "Calf",
     "officialUrl": "https://github.com/MohamedRejeb/Calf",
-    "lastChecked": "2026-12-05T02:24:41.898Z",
+    "lastChecked": "2026-12-08T00:32:40.639Z",
     "revisionIdentifier": "6b13fad1",
-    "lastVerified": "2026-12-05T02:24:41.898Z"
+    "lastVerified": "2026-12-08T00:32:40.639Z"
   },
   "jeffli1993-seo-audit-skill": {
     "name": "seo-audit-skill",
@@ -12396,9 +12395,9 @@
   "syntax-tree-mdast": {
     "name": "mdast",
     "officialUrl": "https://github.com/syntax-tree/mdast",
-    "lastChecked": "2026-12-03T13:28:07.764Z",
+    "lastChecked": "2026-12-08T00:32:38.147Z",
     "revisionIdentifier": "c034ec9d",
-    "lastVerified": "2026-12-03T13:28:07.764Z"
+    "lastVerified": "2026-12-08T00:32:38.147Z"
   },
   "xotahal-react-native-material-ui": {
     "name": "react-native-material-ui",

@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:22:28.898Z",
+  "last_updated": "2026-12-08T00:32:58.602Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-07T16:21:49.258Z",
+      "processed_at": "2026-12-08T00:32:57.440Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-07T07:39:11.475Z",
+      "processed_at": "2026-12-08T00:32:54.706Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-07T17:18:39.942Z",
+      "processed_at": "2026-12-08T00:32:56.258Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4583,7 +4583,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8739,
+  "total_dossiers_evaluated": 8742,
   "total_canonical_promoted": 811,
-  "total_staged_for_review": 6587
+  "total_staged_for_review": 6590
 }

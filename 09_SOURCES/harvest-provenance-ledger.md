@@ -17013,3 +17013,4 @@ Every entry in this ledger must capture:
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `17b3ff69` | Multi-dimensional audit evidence | 2026-12-08T00:22:13.199Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `69ae4b20` | Multi-dimensional audit evidence | 2026-12-08T00:22:15.217Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `cb6fa320` | Multi-dimensional audit evidence | 2026-12-08T00:22:18.603Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `621155b9` | Multi-dimensional audit evidence | 2026-12-08T00:32:50.967Z |

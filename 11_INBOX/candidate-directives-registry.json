@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:22:28.149Z",
+  "last_updated": "2026-12-08T00:32:57.913Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,14 +68061,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-B5FC",
+      "id": "CD-TMKA",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-B5FC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TMKA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-07",
+      "date_staged": "2026-12-08",
       "domain_letter": "H"
     },
     {
@@ -114105,14 +114105,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-A1SH",
+      "id": "CD-TNI1",
       "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-A1SH-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TNI1-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-07",
+      "date_staged": "2026-12-08",
       "domain_letter": "G"
     },
     {
@@ -119697,14 +119697,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-OXZD",
+      "id": "CD-TLN2",
       "directive_title": "build(deps): bump http",
-      "source_repo": "provablehq-snarkos-learnings",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OXZD-build-deps-bump-http.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TLN2-build-deps-bump-http.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-07",
+      "date_staged": "2026-12-08",
       "domain_letter": "G"
     },
     {
@@ -120480,6 +120480,33 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B3B4B2",
+      "directive_title": "build(deps): bump http",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B3B4B2-build-deps-bump-http.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-EF2709",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EF2709-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-1F32F2",
+      "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1F32F2-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-08"
     }
   ]
 }

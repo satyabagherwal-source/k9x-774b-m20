@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T00:22:28.416Z",
+  "last_updated": "2026-12-08T00:32:58.155Z",
   "total_records": 3601,
   "domains": {
     "A": {
@@ -9416,8 +9416,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "87238b36b56999954b928e7a2861edb9853e29e91eaae05366200b7b780b7540",
-      "created_at": "2026-12-07T16:21:50.135Z"
+      "content_hash": "0041c516232d71b7b83285e7ef60aaf326703371fcccc95386fcfd45173a59cb",
+      "created_at": "2026-12-08T00:32:58.155Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9705,10 +9705,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "15d69193cea1da4044d92d07ae358a36b96c73e740dba2ffd680bf321ecc7ea5",
-      "created_at": "2026-12-07T17:29:14.969Z"
+      "content_hash": "202dab2fab3fe40b983e4285b874c647f8024151945c067e233470d8b80d5d26",
+      "created_at": "2026-12-08T00:32:51.529Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10334,8 +10334,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "dc9ceb81dbed1ac69c6cdb0b68fdd453e5cdb2427856fe470144f909bde3851c",
-      "created_at": "2026-12-07T17:18:40.804Z"
+      "content_hash": "15c3074ff02e3dfff72c06af67337596f483e8f0247b00c15c02659fb76c11ae",
+      "created_at": "2026-12-08T00:32:56.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25123,8 +25123,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "8fcda74486b83c86f004909ed53e2a71ebcacf632a6ed4ccf1ed410bfc0a5e76",
-      "created_at": "2026-12-07T07:39:13.137Z"
+      "content_hash": "700722721aa06292eb27410627f17c28a0eeb7f73199572dac286a41e978ccc9",
+      "created_at": "2026-12-08T00:32:55.769Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
