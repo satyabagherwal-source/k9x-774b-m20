@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "28d25ca9",
+    "sourceVersion": "fbfb0473",
     "license": "MIT",
-    "contentHash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
-    "lastHarvestedAt": "2026-12-07T09:29:46.411Z",
+    "contentHash": "f0320cd7b4d6b1b82967e8b553d0e17c7d65b695acc9648225143f1e1fc5f891",
+    "lastHarvestedAt": "2026-12-08T23:42:51.279Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {
@@ -12265,8 +12265,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
     "sourceVersion": "hf-tencent-qwen3.8-27b-dspine-b16",
     "license": "Open-Source",
-    "contentHash": "7841ca1b3c8485d653a5f32364d3850bc289fc0641aec2e9ba5bc2d285429b90",
-    "lastHarvestedAt": "2026-12-04T06:45:53.398Z",
+    "contentHash": "768c0e9971d823310055f8b27dec1be43c1e86e8d4bb0797bf9879c8aa3ffd06",
+    "lastHarvestedAt": "2026-12-08T23:42:46.883Z",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16"
   },
   "hf-videorebirthai-hyperflow-h3-flash": {

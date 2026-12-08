@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T09:29:50.739Z",
+  "timestamp": "2026-12-08T23:43:00.830Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-codewhale-hq-codewhale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [codewhale-hq-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T09:29:50.739Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T23:43:00.830Z`  
 > **Learning ID**: `LEARN-EVO-codewhale-hq-codewhale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from codewhale-hq-codewhale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `28d25ca9`  
+> **Source Version**: `fbfb0473`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T09:29:44.942Z  
+> **Timestamp**: 2026-12-08T23:42:49.284Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T09:28:16.130Z  
+> **Harvest Timestamp**: 2026-12-08T23:42:49.276Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41219 stars
+- **Stars / Engagement**: 41230 stars
 
 ---
 
@@ -1923,1126 +1923,1118 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `610872e7` (2026-12-07)
-**Commit Message**: fix(engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0.10.5 polish
+### Incident Patch 1: `fb524255` (2026-12-08)
+**Commit Message**: fix(runtime,ci): align 0.10.5 marketplace, StepFun routes, and Windows/security gates
 
-- Keep the request-scoped [harness] meter out of trailing Role::User messages that carry ContentBlock::ToolResult (pushing a separate trailing Role::User message instead), preventing OpenAI Chat Completions (client/chat.rs) from dropping tool-call/result batches on step > 0, and fold trailing user text into the tool_result turn in Anthropic Messages (client/anthropic.rs) so strict user/assistant alternation is preserved across all wire dialects.
-- Skip injecting [harness] on the single immediate post-compaction step (turn.last_compaction_step == Some(turn.step)) so post-compaction request estimates match the compaction receipt's tokens_after.
-- Remove the full-row protected_rows mask in render_ambient_life (ambient_life.rs) so Underwater fish/creatures continue swimming in open right-hand water beside full-height transcripts while Habitat::open_water enforces 2-col/1-row clearance around text; update thinking_stream_pty.rs clearance check accordingly.
-- Silence recurring bottom-right warning toasts for expected workspace snapshot policy gates (WorkspaceTooLarge, TooManyFiles, UnsafeLoc
+Align Codewhale 0.10.5 release readiness with codewhale-app and resolve all 4 deterministic failures in ci.yml (run 47793574052 on 7e949e61):
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+- Security: update serde_json 1.0.154 -> 1.0.157 in Cargo.lock (RUSTSEC-2026-0649, RUSTSEC-2026-0650) for cargo-audit and cargo-deny.
+- Marketplace: refresh crates/plugins/assets/first-party-marketplace.json to codewhale-plugin-marketplace 68db1ee612dda1cd04502e72979e13d9a44c48b5 (Computer Use v0.17.4 macOS + Windows parity).
+- StepFun billing routes: advertise billingRoutes (stepfun-payg / stepfun-plan) on GET /v1/providers when StepFun is durably writable on an official billing endpoint (omitted for custom/env-owned endpoints and session-only key mode), honor billing_route on POST /v1/providers/stepfun/key/check and PUT /v1/providers/stepfun/key, persist [providers.stepfun] base_url to the active config store without clobbering user-global custom endpoints, synchronize live state.runtime_threads, and document the fields in docs/RUNTIME_API.md.
+- Windows worktrees & CI: normalize Windows verbatim paths (\\?\) against git worktree list --porcelain in /v1/w
+
+**File**: `.gitattributes` (modified, +1/-0)
 ```diff
-@@ -15,6 +15,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- 
- - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
- - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
-+- Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
- - Request-scoped per-turn `[harness]` telemetry meter (step, context window usage, cumulative input/cached/output tokens, estimated cost, elapsed time, and `>=50%` `prune_context` hint) injected after step 0 without mutating session history or invalidating the frozen KV prefix (`CODEWHALE_HARNESS_METER=0` opts out), plus `"lean"` verbosity support and a tighter `CORE_EXECUTION_PROFILE_PROMPT`.
- - Model-assisted `prune_context` deferred tool (`inspect` / `apply` with `offload` and `remove`, auto-activated at `>=50%` context with active-turn and tool-pair protection), `DEFAULT_COMPACTION_TRIGGER_PERCENT` raised to `85%` (keeping the `75%` high-pressure warning boundary), and calm wall-clock context-drop feedback in the TUI metrics line honoring `Hold still` and `ascii_safe`.
- - Cross-platform `codewhale mcp` CLI enhancements: `codewhale mcp servers` alias and `--json`, `codewhale mcp tools <server> [tool] [--json]` schema inspection with app-only visibility filtering, `codewhale mcp call <server> <tool> [json] [--args-file <path|->] [--json]` with temp-dir binary attachment saving, a 1-line CLI discovery hint in the MCP runtime summary when shell access is enabled, and `ToolSurfaceBudget::Compact` updated to defer active secondary tools.
+@@ -49,6 +49,7 @@ crates/*/assets/**/*.md text eol=lf
+ crates/skills/tests/fixtures/legacy-documents.md text eol=lf
+ crates/*/locales/*.json text eol=lf
+ .codewhale/workflows/*.js text eol=lf
++.codewhale/workflows/*.py text eol=lf
+ # Executable documentation: the Fleet tutorial's JSON fence is parsed by the
+ # task-spec contract test, so its bytes must agree on Windows and Unix.
+ docs/FLEET_WORKFLOW_TUTORIAL.md text eol=lf
 ```
 
-**File**: `crates/engine/src/client/anthropic.rs` (modified, +66/-4)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -784,9 +784,9 @@ fn compat_thinking_budget(effort: Option<&str>, max_tokens: u32) -> Option<u32>
- /// `user{result_b}`. Anthropic wants every result in the user turn right after
- /// the `tool_use`s, and the repair below reads only that turn: it would answer
- /// `use_b` with an error placeholder while the real result sits in the next
--/// message. Only turns carrying a `tool_result` are folded, so any other
--/// consecutive user turns keep their shape; inside the merged turn the results
--/// stay ahead of other content so they still lead it.
-+/// message. Adjacent user turns are folded when either turn carries a
-+/// `tool_result`, so any other consecutive user turns keep their shape; inside
-+/// the merged turn the results stay ahead of other content so they still lead it.
- fn merge_split_tool_results(messages: &mut Vec<Value>) {
-     let is_user = |message: &Value| message.get("role").and_then(Value::as_str) == Some("user");
-     let is_tool_result =
-@@ -800,16 +800,18 @@ fn merge_split_tool_results(messages: &mut Vec<Value>) {
-     let mut merged: Vec<Value> = Vec::with_capacity(messages.len());
-     for mut message in messages.drain(..) {
-         if is_user(&message)
--            && carries_tool_result(&message)
-             && let Some(previous) = merged.last_mut()
-             && is_user(previous)
-+            && (carries_tool_result(&message) || carries_tool_result(previous))
-         {
-             let mut blocks = match previous["content"].take() {
-                 Value::Array(blocks) => blocks,
-+                Value::String(text) => vec![json!({ "type": "text", "text": text })],
-                 other => vec![other],
-             };
-             match message["content"].take() {
-                 Value::Array(incoming) => blocks.extend(incoming),
-+                Value::String(text) => blocks.push(json!({ "type": "text", "text": text })),
-                 other => blocks.push(other),
-             }
-             // Stable sort: results keep their order and lead the turn.
-@@ -1942,6 +1944,66 @@ mod tests {
-         assert!(!body.to_string().contains(UNEXECUTED_TOOL_RESULT), "{body}");
-     }
+@@ -13,6 +13,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
  
-+    #[test]
-+    fn merge_split_tool_results_folds_trailing_user_text_into_tool_result_turn() {
-+        let client = anthropic_test_client(None);
-+        let mut request = request_with("claude-sonnet-4-6", None, None, None);
-+        request.messages = vec![
-+            Message {
-+                role: Role::User,
-+                content: vec![ContentBlock::Text {
-+                    text: "Read a.txt".to_string(),
-+                    cache_control: None,
-+                }],
-+            },
-+            Message {
-+                role: Role::Assistant,
-+                content: vec![
-+                    ContentBlock::Text {
-+                        text: "Reading a.txt.".to_string(),
-+                        cache_control: None,
-+                    },
-+                    ContentBlock::ToolUse {
-+                        execution_id: None,
-+                        id: "toolu_a".to_string(),
-+                        name: "read".to_string(),
-+                        input: json!({ "path": "a.txt" }),
-+                        caller: None,
-+                        thought_signature: None,
-+                    },
-+                ],
-+            },
-+            Message {
-+                role: Role::User,
-+                content: vec![ContentBlock::ToolResult {
-+                    execution_id: None,
-+                    tool_use_id: "toolu_a".to_string(),
-+                    content: "content of file A".to_string(),
-+                    is_error: Some(false),
-+                    content_blocks: None,
-+                }],
-+            },
-+            Message {
-+                role: Role::User,
-+                content: vec![ContentBlock::Text {
-+                    text: "[harness] step 2/10".to_string(),
-+                    cache_control: None,
-+                }],
-+            },
-+        ];
-+
-+        let body = client.build_anthropic_body(&request, true);
-+        let messages = body["messages"].as_array().expect("messages array");
-+        assert_eq!(messages.len(), 3, "{body}");
-+        assert_eq!(messages[2]["role"], "user");
-+        let blocks = messages[2]["content"].as_array().expect("user content");
-+        assert_eq!(blocks.len(), 2, "{body}");
-+        assert_eq!(blocks[0]["type"], "tool_result");
-+        assert_eq!(blocks[0]["tool_use_id"], "toolu_a");
-+        assert_eq!(blocks[1]["type"], "text");
-+        assert_eq!(blocks[1]["text"], "[harness] step 2/10");
-+    }
-+
-     fn anthropic_test_client(base_url: Option<&str>) -> CodewhaleClient {
-         let _ = rustls::crypto::ring::default_provider().install_default();
-         let config = {
+ ### Added
+ 
++- Advertise StepFun pay-as-you-go (`stepfun-payg`) and Step Plan (`stepfun-plan`) billing routes on `GET /v1/providers` and honor `billing_route` on `POST /v1/providers/stepfun/key/check` and `PUT /v1/providers/stepfun/key` so Desktop and Web connect flows align with the terminal wizard without overwriting custom or environment-controlled StepFun endpoints.
+ - Added `fork: "coordinator" | "<member>"`, sharded `shards`/`count` fan-out (`<name>-1..k` in one `agent action="start"` call with per-slice briefs and partial-failure reporting), and a deterministic Fleet stall monitor (nudging waiting workers with unread `@mentions` or an idle coordinator with unread worker updates after a 20s grace period and 60s anti-spam cooldown, going dormant once `[done]` is posted).
+ - Upgraded `/fleet board` and the bottom `Fleet` dock to live Swarm views: `/fleet board` now offers tabbed `Overview` (mission goal, outcome threads, live `working`/`waiting`/`done`/`stopped`/`killed` member badges, `Enter` transcript peek, `c` cancel), `Board` (live chronological `#seq` public feed with `f` author/`#channel` filter), and `Missions` (durable runs); the bottom `Fleet` dock surfaces the live `Goal:` banner and latest `Board` posts; and typing `@<worker> <message>` in the composer routes directly to matching session workers via `Op::FollowUpSubAgent` while mirroring the steer onto the Fleet board.
+ - Shared session-scoped Fleet board in the engine (`agent` actions `post_board`, `read_board`, `wait_board`, `plan`, and `switch_model`): Fleet spawns auto-post public `@<worker>` briefs, workers can read/post/park-wait on `@mentions` without polling while non-spawning Fleet workers remain authority-gated from spawn/cancel/plan/model-switch actions, `@mention` posts route directly into live peer channels, `switch_model` hot-switches a worker's model from its checkpoint while preserving conversation history, and live board/plan/member updates stream over `MailboxMessage`.
+@@ -158,6 +159,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Changed
+ 
++- Refreshed the bundled first-party marketplace snapshot to `68db1ee612dda1cd04502e72979e13d9a44c48b5`, pinning Computer Use `v0.17.4` with macOS and Windows parity.
+ - Dynamic Workflows (`*.workflow.py` and inline `script`) and `execute_tools` (Code Mode) now both run Python inside an embedded pure-Rust Monty sandbox (`codewhale-workflow-py`) with no host filesystem, shell, network, or external `python3` access; `crates/workflow-js`, `*.workflow.js`, the declarative JSON `plan` DSL, and custom JS gate/elevation layers have been removed.
+ - The public app page now reports that the Windows x64 0.10.5 installer passed installation and update tests, with public download pending code signing.
+ - Settings, choice editors and model and provider pickers follow the active chat theme. The Underwater theme carries its ocean lighting into these screens, and a slim scrollbar shows your position in long lists.
+@@ -241,6 +243,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Fixed
+ 
++- Fixed Windows verbatim-path (`\\?\`) matching for managed worktree listing and archiving on `/v1/worktrees/*`, pinned `.codewhale/workflows/*.py` to LF line endings in `.gitattributes`, and aligned Windows workflow path and shell UTF-8 truncation tests.
+ - Preserved the read-only role refusal contract for `agent action="claim"` when Fleet board coordination is active and refreshed the runtime-contract schema budget for the expanded Fleet tool surface.
+ - Pin bundled `agent-teams` text assets (`*.js`, `*.json`, `*.yml`, `LICENSE`) to LF line endings in `.gitattributes` so Windows checkouts preserve the exact `CONVERSION.json` client closure SHA-256 digests.
+ - Scheduled automations can once again carry the permissions their owner set: the Runtime API no longer refuses a create or edit that names `allow_shell`, `trust_mode`, or `auto_approve`, the dispatcher no longer refuses an unattended run for carrying them, and reading a saved record no longer rewrites it as paused, restoring the explicit per-automation opt-in whose safety floor is `false`. Thanks [@gaord](https://github.com/gaord) ([#7703](https://github.com/codewhale-hq/Codewhale/pull/7703), [#7702](https://github.com/codewhale-hq/Codewhale/issues/7702)).
+@@ -443,6 +446,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Security
+ 
++- Updated `serde_json` to `1.0.157` in `Cargo.lock` to address `RUSTSEC-2026-0649` and `RUSTSEC-2026-0650`.
+ - **Refuse unwrapped `workspace-write` commands when an installed Linux `bwrap` launcher fails its probe:** on Linux hosts where `/usr/bin/bwrap` is present but cannot confine a child (such as restricted unprivileged user namespaces), `workspace-write` now refuses the command with the probe diagnostic inst
 ```
 
-**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +99/-4)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1025,9 +1025,14 @@ impl Engine {
-         if harness_meter_disabled() {
-             return None;
-         }
-+        if turn.last_compaction_step == Some(turn.step) {
-+            return None;
-+        }
-+        let rate_limit_pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
-         if turn.step == 0
-             && self.session.total_usage.input_tokens == 0
-             && self.session.total_usage.output_tokens == 0
-+            && rate_limit_pressure.is_none()
-         {
-             return None;
-         }
-@@ -1092,6 +1097,7 @@ impl Engine {
-             cost_usd,
-             elapsed_secs: turn.started_at.elapsed().as_secs(),
-             include_prune_tip,
-+            rate_limit_pressure,
-         }))
-     }
- }
-@@ -1107,6 +1113,7 @@ struct HarnessMeterInput {
-     cost_usd: Option<f64>,
-     elapsed_secs: u64,
-     include_prune_tip: bool,
-+    rate_limit_pressure: Option<(u32, Option<Duration>)>,
+@@ -7415,9 +7415,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "foldhash 0.2.0",
+  "indexmap 2.14.2",
+```
+
+**File**: `crates/app-server/src/runtime_api.rs` (modified, +4/-0)
+```diff
+@@ -14622,6 +14622,8 @@ struct ProviderEntry {
+     browser_connect: bool,
+     #[serde(rename = "lastCheck", skip_serializing_if = "Option::is_none")]
+     last_check: Option<ProviderLastCheck>,
++    #[serde(rename = "billingRoutes", skip_serializing_if = "Option::is_none")]
++    billing_routes: Option<Vec<secrets::ProviderBillingRoute>>,
  }
  
- fn is_harness_meter_disabled_value(raw: &str) -> bool {
-@@ -1189,12 +1196,27 @@ fn format_harness_meter_line(input: &HarnessMeterInput) -> String {
-     if input.include_prune_tip {
-         parts.push("tip: call prune_context to drop stale outputs".to_string());
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+@@ -15430,6 +15432,7 @@ fn provider_entry_for_api(
+             && writeability.writable
+             && !config.session_provider_keys_only,
+         last_check: last_check.map(ProviderLastCheck::from),
++        billing_routes: secrets::provider_billing_routes(config, identity, writeability.writable),
      }
-+    if let Some((hits, active_backoff)) = input.rate_limit_pressure {
-+        let hit_label = if hits == 1 { "429" } else { "429s" };
-+        match active_backoff.map(|d| d.as_secs().max(1)) {
-+            Some(secs) => parts.push(format!(
-+                "rate-limited ({hits} recent {hit_label}, {secs}s backoff; throttle parallel spawns)"
-+            )),
-+            None => parts.push(format!(
-+                "rate-limited ({hits} recent {hit_label}; throttle parallel spawns)"
-+            )),
-+        }
-+    }
-     format!("[harness] {}", parts.join(" | "))
  }
  
- fn append_harness_meter_to_messages(messages: &mut Vec<Message>, meter: String) {
-     if let Some(last) = messages.last_mut()
-         && last.role == codewhale_models::Role::User
-+        && !last
-+            .content
-+            .iter()
-+            .any(|block| matches!(block, ContentBlock::ToolResult { .. }))
-     {
-         last.content.push(ContentBlock::Text {
-             text: format!("\n{meter}"),
-@@ -1228,6 +1250,7 @@ mod harness_meter_tests {
-             cost_usd: Some(0.142),
-             elapsed_secs: 125,
-             include_prune_tip: false,
-+            rate_limit_pressure: None,
-         });
-         assert_eq!(
-             line,
-@@ -1248,6 +1271,7 @@ mod harness_meter_tests {
-             cost_usd: Some(1.25),
-             elapsed_secs: 42,
-             include_prune_tip: true,
-+            rate_limit_pressure: None,
-         });
-         assert!(line.starts_with("[harness] step 6 | ctx 110.0k/200.0k (55%)"));
-         assert!(line.contains("$1.25 | 42s"));
-@@ -1256,6 +1280,36 @@ mod harness_meter_tests {
+@@ -15456,6 +15459,7 @@ async fn list_providers(
+             credential_writable: false, credential_writable_reason: Some("This configured route is unavailable; repair its exact provider definition before using it."),
+             browser_connect: false,
+             last_check: None,
++            billing_routes: None,
+         }));
+         Ok(Json(ProvidersResponse {
+             current_provider_id: active_identity.as_ref().and_then(|identity| identity.persisted_id()).map(str::to_string),
+```
+
+**File**: `crates/app-server/src/runtime_api/git.rs` (modified, +100/-5)
+```diff
+@@ -2497,7 +2497,43 @@ pub(super) struct WorktreeRow {
+     prunable: bool,
+ }
  
-     #[test]
-     fn harness_meter_appends_to_trailing_user_message_without_breaking_alternation() {
-+        let mut messages = vec![
-+            Message {
-+                role: codewhale_models::Role::Assistant,
-+                content: vec![ContentBlock::Text {
-+                    text: "previous reply".to_string(),
-+                    cache_control: None,
-+                }],
-+            },
-+            Message {
-+                role: codewhale_models::Role::User,
-+                content: vec![ContentBlock::Text {
-+                    text: "follow up".to_string(),
-+                    cache_control: None,
-+                }],
-+            },
-+        ];
-+
-+        append_harness_meter_to_messages(&mut messages, "[harness] step 2/10".to_string());
-+
-+        assert_eq!(messages.len(), 2);
-+        assert_eq!(messages[1].role, codewhale_models::Role::User);
-+        assert_eq!(messages[1].content.len(), 2);
-+        assert!(matches!(
-+            &messages[1].content[1],
-+            ContentBlock::Text { text, .. } if text == "\n[harness] step 2/10"
-+        ));
+-fn parse_worktrees(porcelain: &str, managed_root: Option<&FsPath>) -> Vec<WorktreeRow> {
++fn normalized_windows_worktree_path_key(path: &str) -> String {
++    let plain = super::jobs::plain_windows_path(path.trim());
++    let mut normalized = plain.replace('\\', "/");
++    while normalized.len() > 3 && normalized.ends_with('/') {
++        normalized.pop();
 +    }
-+
-+    #[test]
-+    fn harness_meter_pushes_separate_user_message_after_tool_result() {
-         let mut messages = vec![
-             Message {
-                 role: codewhale_models::Role::Assistant,
-@@ -1278,12 +1332,13 @@ mod harness_meter_tests {
- 
-         append_harness_meter_to_messages(&mut messages, "[harness] step 2/10".to_string());
- 
--        assert_eq!(messages.len(), 2);
-+        assert_eq!(messages.len(), 3);
-         assert_eq!(messages[1].role, codewhale_models::Role::User);
--        assert_eq!(messages[1].content.len(), 2);
-+        assert_eq!(messages[1].content.len(), 1);
-+        assert_eq!(messages[2].role, codewhale_models::Role::User);
-         assert!(matches!(
--            &messages[1].content[1],
--            ContentBlock::Text { text, .. } if text == "\n[harness] step 2/10"
-+            &messages[2].content[0],
-+            ContentBlock::Text { text, .. } if text == "[harness] step 2/10"
-         ));
-     }
- 
-@@ -1316,4 +1371,44 @@ mod harness_meter_tests {
-             assert!(!is_harness_meter_disabled_
-```
-
-**File**: `crates/engine/src/runtime_handoff.rs` (modified, +7/-2)
-```diff
-@@ -286,13 +286,18 @@ fn fleet_coordination_event_body(enabled: bool) -> &'static str {
-         concat!(
-             "Fleet mode is active in this conversation. You are the selected coordinator for this chat, ",
-             "keeping the prior conversation, model, and current permissions and approvals. ",
--            "Decide whether to answer a clarification directly or coordinate named workers and an independent verifier ",
--            "with the `agent` tool (`action=\"roster\"` to inspect saved members and models, ",
-+            "Answer simple clarifications directly, but for substantive multi-step or multi-area work ",
-+            "delegate promptly to scoped named workers and an independent verifier with the `agent` tool ",
-+            "(`action=\"roster\"` to inspect saved members and models, ",
-             "`action=\"start\"` for scoped briefs and verification ownership, ",
-             "`action=\"status\"` or `action=\"peek\"` to inspect workers, ",
-             "`action=\"message\"` or `action=\"followup\"` to steer running or parked workers, ",
-             "`action=\"wait\"` to collect results, `action=\"claim\"` or `action=\"release\"` for write scopes, ",
-             "and `action=\"interrupt\"` or `action=\"cancel\"` to stop them). ",
-+            "Check `action=\"status\"` before starting more workers and never spawn duplicate or overlapping ",
-+            "workers for the same scope; steer or wait on existing workers instead. ",
-+            "When `[harness]` reports provider rate limits (`429`), throttle new parallel spawns and wait for ",
-+            "in-flight workers to settle. ",
-             "Include relevant context in worker briefs, collect real verification evidence before reporting completion, ",
-             "and synthesize one clear answer here. Joining Fleet mode grants no new filesystem, provider, or tool permissions; ",
-             "report unavailable capabilities or missing evidence plainly.",
-```
-
-**File**: `crates/engine/src/tools/registry/tests.rs` (modified, +2/-1)
-```diff
-@@ -1810,7 +1810,8 @@ fn agent_tools_with_shell_policy_readonly_exposes_only_run_only_bash() {
-             "justification",
-             "read_only",
-             "sandbox_permissions",
--            "timeout"
-+            "timeout",
-+            "timeout_s"
-         ]
-         .into_iter()
-         .map(str::to_string)
-```
-
-**File**: `crates/runtime/src/retry_status.rs` (modified, +74/-14)
-```diff
-@@ -37,7 +37,14 @@ use std::time::{Duration, Instant};
- /// another provider, a local runtime, or a sub-agent on a different route.
- // Keep a duration relative to its observation time: even a valid u64-second
- // server minimum may be outside the representable Instant range.
--type RateLimitPauses = HashMap<String, (Instant, Duration)>;
-+#[derive(Default)]
-+struct RateLimitState {
-+    pauses: HashMap<String, (Instant, Duration)>,
-+    recent_hits: Vec<Instant>,
++    normalized.to_ascii_lowercase()
 +}
 +
-+const RATE_LIMIT_PRESSURE_WINDOW: Duration = Duration::from_secs(60);
-+const MAX_RECENT_RATE_LIMIT_HITS: usize = 64;
- 
- /// One in-flight retry attempt. `deadline` is the wall-clock time the
- /// next request will fire — the UI subtracts `Instant::now()` from it
-@@ -108,10 +115,10 @@ fn with_state<R>(f: impl FnOnce(&mut RetryState) -> R) -> R {
- }
- 
- #[cfg(not(any(test, all(feature = "test-thread-scoped-state", debug_assertions))))]
--fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitPauses) -> R) -> R {
--    static STATE: OnceLock<Mutex<RateLimitPauses>> = OnceLock::new();
-+fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitState) -> R) -> R {
-+    static STATE: OnceLock<Mutex<RateLimitState>> = OnceLock::new();
-     let mut state = STATE
--        .get_or_init(|| Mutex::new(HashMap::new()))
-+        .get_or_init(|| Mutex::new(RateLimitState::default()))
-         .lock()
-         .unwrap_or_else(|error| error.into_inner());
-     f(&mut state)
-@@ -151,9 +158,8 @@ fn with_state<R>(f: impl FnOnce(&mut RetryState) -> R) -> R {
- }
- 
- #[cfg(any(test, all(feature = "test-thread-scoped-state", debug_assertions)))]
--fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitPauses) -> R) -> R {
--    static STATE: OnceLock<Mutex<HashMap<std::thread::ThreadId, RateLimitPauses>>> =
--        OnceLock::new();
-+fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitState) -> R) -> R {
-+    static STATE: OnceLock<Mutex<HashMap<std::thread::ThreadId, RateLimitState>>> = OnceLock::new();
-     let mut by_thread = STATE
-         .get_or_init(|| Mutex::new(HashMap::new()))
-         .lock()
-@@ -179,40 +185,77 @@ pub const MAX_PROVIDER_PAUSE: Duration = Duration::from_secs(3600);
- /// holds at most the providers currently rate limited.
- pub fn note_rate_limit(scope: &str, delay: Duration) {
-     let delay = delay.min(MAX_PROVIDER_PAUSE);
--    with_rate_limit(|pauses| {
-+    with_rate_limit(|state| {
-         let now = Instant::now();
--        pauses.retain(|_, (observed, delay)| {
-+        state.pauses.retain(|_, (observed, delay)| {
-             !delay
-                 .saturating_sub(now.saturating_duration_since(*observed))
-                 .is_zero()
-         });
--        let current = pauses.entry(scope.to_string()).or_insert((now, delay));
-+        let current = state
-+            .pauses
-+            .entry(scope.to_string())
-+            .or_insert((now, delay));
-         if current
-             .1
-             .saturating_sub(now.saturating_duration_since(current.0))
-             < delay
-         {
-             *current = (now, delay);
++fn worktree_paths_match_with(left: &str, right: &str, windows_semantics: bool) -> bool {
++    if !windows_semantics {
++        return FsPath::new(left.trim()) == FsPath::new(right.trim());
++    }
++    normalized_windows_worktree_path_key(left) == normalized_windows_worktree_path_key(right)
++}
++
++fn worktree_parent_matches_with(
++    worktree_path: &str,
++    managed_root: &FsPath,
++    windows_semantics: bool,
++) -> bool {
++    if !windows_semantics {
++        return FsPath::new(worktree_path).parent() == Some(managed_root);
++    }
++    let root_key = normalized_windows_worktree_path_key(&managed_root.to_string_lossy());
++    let wt_key = normalized_windows_worktree_path_key(worktree_path);
++    let Some((parent, child)) = wt_key.rsplit_once('/') else {
++        return false;
++    };
++    !child.is_empty() && child != "." && child != ".." && parent == root_key
++}
++
++fn parse_worktrees_with(
++    porcelain: &str,
++    managed_root: Option<&FsPath>,
++    windows_semantics: bool,
++) -> Vec<WorktreeRow> {
+     let mut rows = Vec::new();
+     for block in porcelain.split("\n\n") {
+         let mut path = None;
+@@ -2529,8 +2565,9 @@ fn parse_worktrees(porcelain: &str, managed_root: Option<&FsPath>) -> Vec<Worktr
+             continue;
          }
-+        state
-+            .recent_hits
-+            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
-+        state.recent_hits.push(now);
-+        if state.recent_hits.len() > MAX_RECENT_RATE_LIMIT_HITS {
-+            let excess = state.recent_hits.len() - MAX_RECENT_RATE_LIMIT_HITS;
-+            state.recent_hits.drain(0..excess);
-+        }
-     });
+         let main = rows.is_empty();
+-        let managed =
+-            !main && managed_root.is_some_and(|root| FsPath::new(&path).parent() == Some(root));
++        let managed = !main
++            && managed_root
++                .is_some_and(|root| worktree_parent_matches_with(&path, root, windows_semantics));
+         rows.push(WorktreeRow {
+             path,
+             branch,
+@@ -2544,6 +2581,10 @@ fn parse_worktrees(porcelain: &str, managed_root: Option<&FsPath>) -> Vec<Worktr
+     rows
  }
  
- /// Remaining rate-limit pause for `scope`, if any.
- #[must_use]
- pub fn rate_limit_remaining(scope: &str) -> Option<Duration> {
-     let now = Instant::now();
--    with_rate_limit(|pauses| {
--        let (observed, delay) = pauses.get(scope).copied()?;
-+    with_rate_limit(|state| {
-+        let (observed, delay) = state.pauses.get(scope).copied()?;
-         let remaining = delay.saturating_sub(now.saturating_duration_since(observed));
-         if remaining.is_zero() {
--            pauses.remove(scope);
-+            state.pauses.remove(scope);
-             None
-         } else {
-             Some(remaining)
++fn parse_worktrees(porcelain: &str, managed_root: Option<&FsPath>) -> Vec<WorktreeRow> {
++    parse_worktrees_with(porcelain, managed_root, cfg!(windows))
++}
++
+ async fn repository_worktrees(root: &FsPath) -> Result<(PathBuf, Vec<WorktreeRow>), ApiError> {
+     let workspace = resolve_workspace(root, true).await?;
+     let first = git_read_ok(&workspace, &["worktree", "list", "--porcelain"]).await?;
+@@ -2553,6 +2594,13 @@ async fn repository_worktrees(root: &FsPath) -> Result<(PathBuf, Vec<WorktreeRow
+         .map(|row| PathBuf::from(row.path))
+         .ok_or_else(|| ApiError::not_found("workspace has no main worktree"))?;
+     let main = resolve_workspace(&main, true).await?;
++    let main = if cfg!(windows) {
++        main.to_str()
++            .map(|text| PathBuf::from(super::jobs::plain_windows_path(text)))
++            .unwrap_or(main)
++    } else {
++        main
++    };
+     let managed = main.join(WORKTREES_DIR);
+     Ok((main, parse_worktrees(&first, Some(&managed))))
+ }
+@@ -2736,8 +2784,11 @@ pub(super) async fn worktree_remove(
+         .try_lock_owned()
+         .map_err(|_| busy_error())?;
+     let (main, rows) = repository_worktrees(&root).await?;
+-    let wanted = FsPath::new(request.path.trim());
+-    let Some(row) = rows.iter().find(|row| FsPath::new(&row.path) == wanted) else {
++    let wanted = request.path.trim();
++    let Some(row) = rows
++        .iter()
++        .find(|row| worktree_paths_match_with(&row.path, wanted, cfg!(windows)))
++    else {
+         return Err(ApiError::not_found("no worktree of this repository at that path").into());
+     };
+     if !row.managed {
+@@ -3893,4 +3944,48 @@ mod tests {
+             assert_eq!(error.status, StatusCode::BAD_REQUEST, "{remote}");
          }
-     })
+     }
++
++    #[test]
++    fn windows_verbatim_managed_root_matches_porcelain_worktrees() {
++        let porcelain = "\
++worktree C:/Users/Dev/repo
++HEAD 1111111111111111111111111111111111111111
++branch refs/heads/main
++
++worktree C:/Users/Dev/repo/.codewhale/worktrees/spare
++HEAD 2222222222222222222222222222222222222222
++branch refs/heads/spare
++
++worktree C:/Users/Dev/repo/.codewhale/worktrees/nested/deep
++HEAD 3333333333333333333333333333333333333333
++branch refs/heads/deep
++
++worktree C:/Users/Dev/sibling
++HEAD 4444444444444444444444444444444444444444
++branch refs/heads/feature
++";
++        let managed_root = FsPath::new(r"\\?\C:\Users\Dev\repo\.codewhale\worktrees");
++        let rows = parse_worktrees_with(porcelain, Some(managed_root), true);
++        assert_eq!(rows.len(), 4);
++        assert!(rows[0].main && !rows[0].managed);
++        assert!(!rows[1].main && rows[1].managed);
++        assert!(!rows[2].main && !rows[2].managed);
++        assert!(!rows[3].main && !rows[3].m
+```
+
+**File**: `crates/app-server/src/runtime_api/secrets.rs` (modified, +235/-15)
+```diff
+@@ -18,6 +18,103 @@ const MAX_KEY_BYTES: usize = 4 * 1024;
+ /// Request body cap for the key route — the key plus JSON framing.
+ pub(super) const PROVIDER_KEY_BODY_LIMIT_BYTES: usize = MAX_KEY_BYTES + 3072;
+ 
++#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
++pub(super) struct ProviderBillingRoute {
++    pub(super) id: &'static str,
++    pub(super) selected: bool,
++}
++
++fn billing_route_is_env_owned(
++    config: &codewhale_runtime::config::Config,
++    identity: &codewhale_runtime::config::ProviderIdentity,
++) -> bool {
++    matches!(
++        &config.base_url_env_receipt,
++        codewhale_runtime::config::BaseUrlEnvReceipt::Route(owner, owner_identity)
++            if *owner == identity.provider && owner_identity == identity.key.as_str()
++    )
++}
++
++pub(super) fn provider_billing_routes(
++    config: &codewhale_runtime::config::Config,
++    identity: &codewhale_runtime::config::ProviderIdentity,
++    writable: bool,
++) -> Option<Vec<ProviderBillingRoute>> {
++    if identity.provider != ProviderKind::Stepfun
++        || identity.persisted_id() != Some(ProviderKind::Stepfun.as_str())
++        || !writable
++        || config.session_provider_keys_only
++        || billing_route_is_env_owned(config, identity)
++    {
++        return None;
++    }
++    let base_url = config.base_url_for_route(identity);
++    let surface =
++        codewhale_engine::pricing::billing_surface_for_route(identity.provider, Some(&base_url))?;
++    if !matches!(
++        surface,
++        codewhale_engine::pricing::STEPFUN_PAYG_BILLING_SURFACE
++            | codewhale_engine::pricing::STEPFUN_PLAN_BILLING_SURFACE
++    ) {
++        return None;
++    }
++    Some(vec![
++        ProviderBillingRoute {
++            id: codewhale_engine::pricing::STEPFUN_PAYG_BILLING_SURFACE,
++            selected: surface == codewhale_engine::pricing::STEPFUN_PAYG_BILLING_SURFACE,
++        },
++        ProviderBillingRoute {
++            id: codewhale_engine::pricing::STEPFUN_PLAN_BILLING_SURFACE,
++            selected: surface == codewhale_engine::pricing::STEPFUN_PLAN_BILLING_SURFACE,
++        },
++    ])
++}
++
++fn resolve_billing_route_base_url(
++    config: &codewhale_runtime::config::Config,
++    identity: &codewhale_runtime::config::ProviderIdentity,
++    billing_route: Option<&str>,
++) -> Result<Option<&'static str>, ApiError> {
++    let Some(route_id) = billing_route.map(str::trim).filter(|id| !id.is_empty()) else {
++        return Ok(None);
++    };
++    if identity.provider != ProviderKind::Stepfun
++        || identity.persisted_id() != Some(ProviderKind::Stepfun.as_str())
++    {
++        return Err(ApiError::bad_request(
++            "Billing route selection is not supported for this provider.",
++        ));
++    }
++    if billing_route_is_env_owned(config, identity) {
++        return Err(ApiError::conflict(
++            "Billing route selection is unavailable when the endpoint is controlled by an environment variable.",
++        ));
++    }
++    let current = config.base_url_for_route(identity);
++    let current_surface =
++        codewhale_engine::pricing::billing_surface_for_route(identity.provider, Some(&current));
++    if !matches!(
++        current_surface,
++        Some(codewhale_engine::pricing::STEPFUN_PAYG_BILLING_SURFACE)
++            | Some(codewhale_engine::pricing::STEPFUN_PLAN_BILLING_SURFACE)
++    ) {
++        return Err(ApiError::conflict(
++            "Billing route selection is unavailable when a custom endpoint is configured.",
++        ));
++    }
++    match route_id {
++        codewhale_engine::pricing::STEPFUN_PAYG_BILLING_SURFACE => Ok(Some(
++            codewhale_config::descriptors::defaults::DEFAULT_STEPFUN_BASE_URL,
++        )),
++        codewhale_engine::pricing::STEPFUN_PLAN_BILLING_SURFACE => Ok(Some(
++            codewhale_config::descriptors::defaults::DEFAULT_STEPFUN_PLAN_BASE_URL,
++        )),
++        _ => Err(ApiError::bad_request(format!(
++            "Unknown billing route '{route_id}'."
++        ))),
++    }
++}
++
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+ pub(super) struct SetProviderKeyRequest {
+@@ -26,12 +123,16 @@ pub(super) struct SetProviderKeyRequest {
+     expected_base_url: Option<String>,
+     #[serde(default)]
+     scope: ProviderKeyScope,
++    #[serde(default)]
++    billing_route: Option<String>,
+ }
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+ pub(super) struct CheckProviderKeyRequest {
+     key: String,
++    #[serde(default)]
++    billing_route: Option<String>,
+ }
+ 
+ #[derive(Clone, Copy, Default, Deserialize, PartialEq, Eq)]
+@@ -316,6 +417,7 @@ pub(super) async fn set_provider_key(
+     Path(id): Path<String>,
+     Json(request): Json<SetProviderKeyRequest>,
+ ) -> Result<Json<Value>, ApiError> {
++    let runtime = tokio::runtime::Handle::current();
+     #[cfg(any(test, feature = "test-support"))]
+     let env_ticket = codewhale_engine::test_support::env_scope_ticket();
+     tokio::task::spawn_blocking(move || {
+@@ -330,9 +432,27 @@ pub(super) async fn set_provider_key(
+   
+```
+
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +310/-0)
+```diff
+@@ -16577,7 +16577,11 @@ model = "local-model"
+         // writable route and is asserted separately below when present.
+         // `browserConnect` is the same kind of fact as `credentialWritable`: a
+         // boolean that says the route has a sign-in flow the client can drive.
++        // `billingRoutes` is `skip_serializing_if = Option::is_none` and holds
++        // only closed built-in billing-surface ids plus a boolean selection
++        // marker — never endpoint URLs, env-var names, or credentials.
+         let allowed_fields: std::collections::BTreeSet<_> = [
++            "billingRoutes",
+             "browserConnect",
+             "credentialSource",
+             "credentialState",
+@@ -16592,6 +16596,7 @@ model = "local-model"
+         .into_iter()
+         .collect();
+         const CREDENTIAL_SOURCES: [&str; 4] = ["secret_store", "config", "external_auth", "none"];
++        const BILLING_ROUTE_IDS: [&str; 2] = ["stepfun-payg", "stepfun-plan"];
+         for entry in providers["providers"]
+             .as_array()
+             .context("providers array")?
+@@ -16613,6 +16618,29 @@ model = "local-model"
+                 "credentialSource must stay a fixed class, got {source:?}"
+             );
+             assert!(object["credentialWritable"].is_boolean());
++            if let Some(routes) = object.get("billingRoutes") {
++                let routes = routes
++                    .as_array()
++                    .context("billingRoutes must be an array")?;
++                assert!(!routes.is_empty());
++                for route in routes {
++                    let route_obj = route.as_object().context("billing route object")?;
++                    let route_keys: std::collections::BTreeSet<_> =
++                        route_obj.keys().map(String::as_str).collect();
++                    assert_eq!(
++                        route_keys,
++                        std::collections::BTreeSet::from(["id", "selected"])
++                    );
++                    let route_id = route_obj["id"]
++                        .as_str()
++                        .context("billing route id must be a string")?;
++                    assert!(
++                        BILLING_ROUTE_IDS.contains(&route_id),
++                        "billingRoutes id must stay a fixed class, got {route_id:?}"
++                    );
++                    assert!(route_obj["selected"].is_boolean());
++                }
++            }
+         }
+ 
+         let serialized = serde_json::to_string(&providers)?;
+@@ -26038,6 +26066,288 @@ async fn provider_key_write_is_write_only_and_reports_readiness() -> Result<()>
+     Ok(())
+ }
+ 
++#[tokio::test]
++async fn stepfun_billing_routes_advertise_validate_and_persist() -> Result<()> {
++    let _env_lock = codewhale_engine::test_support::lock_test_env();
++    let tmp = tempfile::tempdir()?;
++    let _home = codewhale_engine::test_support::EnvVarGuard::set(
++        "CODEWHALE_HOME",
++        tmp.path().join("cwhome"),
++    );
++    let _backend =
++        codewhale_engine::test_support::EnvVarGuard::set("CODEWHALE_SECRET_BACKEND", "file");
++    let _base_urls: Vec<_> = [
++        "CODEWHALE_BASE_URL",
++        "DEEPSEEK_BASE_URL",
++        "STEPFUN_BASE_URL",
++        "STEP_BASE_URL",
++    ]
++    .into_iter()
++    .map(codewhale_engine::test_support::EnvVarGuard::remove)
++    .collect();
++    let _provider_keys: Vec<_> = ProviderKind::Stepfun
++        .provider()
++        .env_vars()
++        .iter()
++        .copied()
++        .map(codewhale_engine::test_support::EnvVarGuard::remove)
++        .collect();
++    fs::create_dir_all(tmp.path().join("cwhome"))?;
++    let workspace = tmp.path().join("workspace");
++    fs::create_dir_all(&workspace)?;
++    let config_path = tmp.path().join("config.toml");
++    fs::write(&config_path, "provider = \"deepseek\"\n")?;
++    let live_config = Arc::new(parking_lot::RwLock::new(Config::default()));
++
++    let (addr, runtime_threads, handle) =
++        spawn_test_server_with_root_token_mobile_workspace_and_overrides(
++            tmp.path().join("runtime"),
++            tmp.path().join("sessions"),
++            Some("stepfun-token".to_string()),
++            false,
++            workspace.clone(),
++            TestServerOverrides {
++                config_path: Some(config_path.clone()),
++                config_handle: Some(live_config.clone()),
++                ..TestServerOverrides::default()
++            },
++        )
++        .await?
++        .context("stepfun billing route test requires a loopback listener")?;
++    let client = codewhale_release::tls::reqwest_client();
++    let base = format!("http://{addr}");
++
++    let providers: Value = client
++        .get(format!("{base}/v1/providers"))
++        .bearer_auth("stepfun-token")
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    let stepfun = providers["providers"]
++        .as_array()
++        .context("providers array")?
++        .iter()
++        .find(|row| row
+```
+
+**File**: `crates/engine/src/tools/shell/output.rs` (modified, +10/-2)
+```diff
+@@ -1188,16 +1188,24 @@ mod tests {
+     #[test]
+     fn stream_decoder_renders_truncated_utf8_only_at_end_of_stream() {
+         assert_eq!(
+-            decode_shell_bytes(b"ready \xE4", false),
++            decode_shell_bytes_with_legacy(b"ready \xE4", false, None),
+             "ready ",
+             "a running stream must not show a replacement character for a \
+              character it has not finished writing"
+         );
+         assert_eq!(
+-            decode_shell_bytes(b"ready \xE4", true),
++            decode_shell_bytes_with_legacy(b"ready \xE4", true, None),
+             "ready \u{FFFD}",
+             "true end-of-stream renders the truncated character as U+FFFD"
+         );
++        assert_eq!(
++            ShellStreamDecoder::default().decode(b"ready \xE4", false),
++            "ready "
++        );
++        assert_eq!(
++            ShellStreamDecoder::default().decode(b"ready \xE4", true),
++            "ready \u{FFFD}"
++        );
+     }
+ 
+     // === #5472: in-memory retention bounds for the raw `Bash` streams ===
+```
+
+---
+
+### Incident Patch 2: `1a240bcc` (2026-12-08)
+**Commit Message**: fix(sandbox,execpolicy,docs): exempt .env placeholders in OS sandboxes, widen safe read-only git flags, and finalize 0.10.5 changelog/web notes
+
+Exempts committed `.env` placeholder files (`.env.example`, `.env.sample`,
+`.env.template`, `.env.defaults`, `.env.dist`, `.env.schema`) from the default
+`.env.*` kernel deny glob in macOS Seatbelt and Linux bubblewrap so `git status`
+in repositories with tracked `.env.example` files no longer fails with
+`Operation not permitted`, aligning OS sandboxes with `read_guard.rs` and
+`docs/CONFIGURATION.md` while keeping `.env`, `.env.<env>`, explicit
+`sandbox_denied_read_paths`, overlay `read_only`, custom `deny` rules, and
+`ReadOnly` non-writability intact.
+
+Fixes `is_agent_readonly_git` to preserve already-lexed tokens via
+`readonly_tokens_admitted_slice` instead of re-joining with spaces, admits safe
+read-only formatting/filtering options on the seven read-only Git subcommands
+with a strict pure-metadata allowlist for `--format=`/`--pretty=` (blocking
+`%G*` signature helpers, `%(*` atoms, and `.git/config` `pretty.<name>` aliases)
+plus `--long-flag=value` for explicitly allowlisted long value options.
+
+Applies the 1,427-commit 0.10.5 changelo
+
+**File**: `CHANGELOG.md` (modified, +15/-10)
+```diff
+@@ -13,13 +13,13 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Added
+ 
+-- Refreshed the bundled first-party marketplace snapshot and `codewhale.net` catalog metadata to pin Computer Use `v0.17.5` (`codewhale-plugin-marketplace` `060aa15abc29`, adding SOTA AX/CDP turbo observation, 64-step `run_actions`, sandboxed `run_script`, Unbranded & Full Demo Mode, Retina 60 fps recording, and Linux parity).
++- Refreshed the bundled first-party marketplace snapshot and `codewhale.net` catalog metadata to pin Computer Use `v0.17.5` (`codewhale-plugin-marketplace` `060aa15abc29`, adding SOTA AX/CDP turbo observation, 64-step `run_actions`, sandboxed `run_script`, Unbranded & Full Demo Mode, Retina 60 fps recording, and experimental Linux/Docker support).
+ - Advertise StepFun pay-as-you-go (`stepfun-payg`) and Step Plan (`stepfun-plan`) billing routes on `GET /v1/providers` and honor `billing_route` on `POST /v1/providers/stepfun/key/check` and `PUT /v1/providers/stepfun/key` so Desktop and Web connect flows align with the terminal wizard without overwriting custom or environment-controlled StepFun endpoints.
+ - Added `fork: "coordinator" | "<member>"`, sharded `shards`/`count` fan-out (`<name>-1..k` in one `agent action="start"` call with per-slice briefs and partial-failure reporting), and a deterministic Fleet stall monitor (nudging waiting workers with unread `@mentions` or an idle coordinator with unread worker updates after a 20s grace period and 60s anti-spam cooldown, going dormant once `[done]` is posted).
+ - Upgraded `/fleet board` and the bottom `Fleet` dock to live Swarm views: `/fleet board` now offers tabbed `Overview` (mission goal, outcome threads, live `working`/`waiting`/`done`/`stopped`/`killed` member badges, `Enter` transcript peek, `c` cancel), `Board` (live chronological `#seq` public feed with `f` author/`#channel` filter), and `Missions` (durable runs); the bottom `Fleet` dock surfaces the live `Goal:` banner and latest `Board` posts; and typing `@<worker> <message>` in the composer routes directly to matching session workers via `Op::FollowUpSubAgent` while mirroring the steer onto the Fleet board.
+ - Shared session-scoped Fleet board in the engine (`agent` actions `post_board`, `read_board`, `wait_board`, `plan`, and `switch_model`): Fleet spawns auto-post public `@<worker>` briefs, workers can read/post/park-wait on `@mentions` without polling while non-spawning Fleet workers remain authority-gated from spawn/cancel/plan/model-switch actions, `@mention` posts route directly into live peer channels, `switch_model` hot-switches a worker's model from its checkpoint while preserving conversation history, and live board/plan/member updates stream over `MailboxMessage`.
+ - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
+-- Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
++- Earlier in this release, `/computer-use`, `/plugins`, and product availability on `codewhale.net` added Computer Use `v0.17.4` macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata; the bundled catalog subsequently advanced to `v0.17.5` as noted above.
+ - Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
+ - Request-scoped per-turn `[harness]` telemetry meter (step, context window usage, cumulative input/cached/output tokens, estimated cost, elapsed time, and `>=50%` `prune_context` hint) injected after step 0 without mutating session history or invalidating the frozen KV prefix (`CODEWHALE_HARNESS_METER=0` opts out), plus `"lean"` verbosity support and a tighter `CORE_EXECUTION_PROFILE_PROMPT`.
+ - Model-assisted
+```
+
+**File**: `crates/execpolicy/src/command_safety.rs` (modified, +117/-19)
+```diff
+@@ -577,16 +577,15 @@ fn readonly_tokens_admitted(trimmed: &str) -> bool {
+     if start != 0 {
+         return false;
+     }
+-    let command_tokens = tokens[start..].to_vec();
++    let command_refs = tokens.iter().map(String::as_str).collect::<Vec<_>>();
++    readonly_tokens_admitted_slice(&command_refs)
++}
+ 
+-    let command_refs = command_tokens
+-        .iter()
+-        .map(String::as_str)
+-        .collect::<Vec<_>>();
+-    if is_codewhale_readonly_invocation(&command_refs) {
++fn readonly_tokens_admitted_slice(command_refs: &[&str]) -> bool {
++    if is_codewhale_readonly_invocation(command_refs) {
+         return true;
+     }
+-    let canonical = classify_command(&command_refs);
++    let canonical = classify_command(command_refs);
+     let canonical_words = canonical.split_whitespace().collect::<Vec<_>>();
+     if command_refs.first().copied() != canonical_words.first().copied() {
+         // The direct-argv hardener keys on the literal program. Do not let a
+@@ -608,7 +607,7 @@ fn readonly_tokens_admitted(trimmed: &str) -> bool {
+         // Likewise, no global gh options before the allowlisted family/verb.
+         return false;
+     }
+-    if !readonly_options_are_allowed(&canonical, &command_refs) {
++    if !readonly_options_are_allowed(&canonical, command_refs) {
+         return false;
+     }
+ 
+@@ -1378,9 +1377,10 @@ fn is_agent_readonly_git(tokens: &[String]) -> bool {
+     }
+     // Re-enter the parallel option tables with the preamble stripped so
+     // `git -C dir log --oneline -n 5` is judged as `git log --oneline -n 5`.
+-    let mut reduced = vec![tokens[0].clone()];
+-    reduced.extend(rest.iter().cloned());
+-    readonly_tokens_admitted(&reduced.join(" "))
++    let mut reduced = Vec::with_capacity(1 + rest.len());
++    reduced.push(tokens[0].as_str());
++    reduced.extend(rest.iter().map(String::as_str));
++    readonly_tokens_admitted_slice(&reduced)
+ }
+ 
+ fn is_agent_readonly_find(tokens: &[String]) -> bool {
+@@ -1456,13 +1456,13 @@ fn is_npm_metadata_command(tokens: &[String]) -> bool {
+ #[rustfmt::skip] // Keep one auditable policy row per command instead of vertically exploding strings.
+ fn readonly_options_are_allowed(canonical: &str, tokens: &[&str]) -> bool {
+     let (start, switches, values): (usize, &str, &str) = match canonical {
+-        "git status" => (2, "-s --short -b --branch --ignored --porcelain", "--untracked-files"),
+-        "git diff" => (2, "--cached --staged --stat --numstat --shortstat --name-only --name-status --check --no-renames --color --no-color --word-diff", "-U --unified --diff-filter"),
+-        "git log" => (2, "--oneline --decorate --graph --stat --numstat --shortstat --name-only --name-status --no-patch --all --branches --tags --remotes --first-parent --reverse --color --no-color", "-n --max-count --since --until --author --grep"),
+-        "git show" => (2, "--stat --numstat --shortstat --name-only --name-status --no-patch -s --color --no-color", "-U --unified"),
++        "git status" => (2, "-s --short -b --branch --ignored --porcelain --porcelain=v1 --porcelain=v2 --porcelain=1 --porcelain=2 --no-renames --show-stash", "--untracked-files"),
++        "git diff" => (2, "--cached --staged --stat --numstat --shortstat --name-only --name-status --check --no-renames --color --no-color --word-diff --no-ext-diff --no-textconv --quiet -q --raw --summary --dirstat -b --ignore-space-change -w --ignore-all-space -M -C --find-renames --find-copies --ignore-submodules -p --patch", "-U --unified --diff-filter --abbrev"),
++        "git log" => (2, "--oneline --decorate --graph --stat --numstat --shortstat --name-only --name-status --no-patch -s --all --branches --tags --remotes --first-parent --reverse --color --no-color --no-merges --merges --no-abbrev --abbrev-commit --follow --topo-order --date-order --no-walk --left-right --cherry-pick --cherry-mark --ancestry-path --parents --raw --summary -p --patch -F --fixed-strings -E --extended-regexp -i --regexp-ignore-case --no-ext-diff --no-textconv --quiet -q", "-n --max-count --since --until --before --after --author --grep --date --skip --abbrev -S -G"),
++        "git show" => (2, "--stat --numstat --shortstat --name-only --name-status --no-patch -s --color --no-color --quiet -q --no-abbrev --abbrev-commit --raw --summary --no-ext-diff --no-textconv", "-U --unified --date --abbrev"),
+         "git ls-files" => (2, "-c --cached -d --deleted -m --modified -o --others -i --ignored --stage --unmerged --killed --exclude-standard --deduplicate", "--exclude --exclude-from"),
+         "git blame" => (2, "-w --line-porcelain --porcelain --show-stats --show-name --show-number --reverse --first-parent", "-L --since"),
+-        "git grep" => (2, "-n --line-number -i --ignore-case -I -l --files-with-matches -L --files-without-match -w --word-regexp -F --fixed-strings -E --extended-regexp --cached --untracked --exclude-standard", "-e --max-depth"),
++        "git grep" => (2, "-n --line-number -i --ignore-case -I -l --files-with
+```
+
+**File**: `crates/sandbox/src/policy.rs` (modified, +61/-2)
+```diff
+@@ -674,6 +674,36 @@ pub fn glob_to_sbpl_regex(pattern: &str, cwd: &Path) -> Option<String> {
+     Some(regex)
  }
  
 +#[must_use]
-+pub fn recent_rate_limit_pressure() -> Option<(u32, Option<Duration>)> {
-+    let now = Instant::now();
-+    with_rate_limit(|state| {
-+        state
-+            .recent_hits
-+            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
-+        let mut max_remaining: Option<Duration> = None;
-+        state.pauses.retain(|_, (observed, delay)| {
-+            let remaining = delay.saturating_sub(now.saturating_duration_since(*observed));
-+            if remaining.is_zero() {
-+                false
++pub fn env_placeholder_sbpl_regex(cwd: &Path) -> String {
++    let base = canonical_or_self(cwd);
++    let base_str = base.to_string_lossy();
++    let trimmed_base = base_str.trim_end_matches(['/', '\\']);
++    let mut regex = String::from("^");
++    push_sbpl_regex_literal(&mut regex, trimmed_base);
++    regex.push_str("/\\.env\\.(");
++    for (idx, suffix) in crate::read_guard::ENV_PLACEHOLDER_SUFFIXES
++        .iter()
++        .enumerate()
++    {
++        if idx > 0 {
++            regex.push('|');
++        }
++        for ch in suffix.chars() {
++            if ch.is_ascii_alphabetic() {
++                regex.push('[');
++                regex.push(ch.to_ascii_lowercase());
++                regex.push(ch.to_ascii_uppercase());
++                regex.push(']');
 +            } else {
-+                max_remaining = Some(max_remaining.map_or(remaining, |cur| cur.max(remaining)));
-+                true
++                regex.push(ch);
 +            }
-+        });
-+        let count = u32::try_from(state.recent_hits.len()).unwrap_or(u32::MAX);
-+        if count == 0 && max_remaining.is_none() {
-+            None
-+        } else {
-+            Some((count.max(1), max_re
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- 
- - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
- - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
-+- Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
- - Request-scoped per-turn `[harness]` telemetry meter (step, context window usage, cumulative input/cached/output tokens, estimated cost, elapsed time, and `>=50%` `prune_context` hint) injected after step 0 without mutating session history or invalidating the frozen KV prefix (`CODEWHALE_HARNESS_METER=0` opts out), plus `"lean"` verbosity support and a tighter `CORE_EXECUTION_PROFILE_PROMPT`.
- - Model-assisted `prune_context` deferred tool (`inspect` / `apply` with `offload` and `remove`, auto-activated at `>=50%` context with active-turn and tool-pair protection), `DEFAULT_COMPACTION_TRIGGER_PERCENT` raised to `85%` (keeping the `75%` high-pressure warning boundary), and calm wall-clock context-drop feedback in the TUI metrics line honoring `Hold still` and `ascii_safe`.
- - Cross-platform `codewhale mcp` CLI enhancements: `codewhale mcp servers` alias and `--json`, `codewhale mcp tools <server> [tool] [--json]` schema inspection with app-only visibility filtering, `codewhale mcp call <server> <tool> [json] [--args-file <path|->] [--json]` with temp-dir binary attachment saving, a 1-line CLI discovery hint in the MCP runtime summary when shell access is enabled, and `ToolSurfaceBudget::Compact` updated to defer active secondary tools.
-```
-
-**File**: `crates/tui/src/commands/fixtures/diagnostics/context_json.txt` (modified, +2/-2)
-```diff
-@@ -68,7 +68,7 @@ message:
-       "label": "Core execution discipline",
-       "source_path": null,
-       "activation_reason": "always_on",
--      "estimated_tokens": 296,
-+      "estimated_tokens": 268,
-       "counting_confidence": "high",
-       "authority_tier": 3,
-       "truncation_reason": null
-@@ -144,7 +144,7 @@ message:
-       "truncation_reason": "no API messages yet"
-     }
-   ],
--  "total_estimated_tokens": 1890,
-+  "total_estimated_tokens": 1862,
-   "active_context_estimated_tokens": 48,
-   "overflow_guard_estimated_tokens": 48,
-   "context_window_tokens": 1000000,
-```
-
----
-
-### Incident Patch 2: `1efd520f` (2026-12-07)
-**Commit Message**: feat(tui,engine): add live Fleet board Overview/Board views, dock goal/feed, and @worker routing
-
-- Add session-scoped LiveFleetBoardState on App (cleared on new session, session switch, fork, /clear, and startup/runtime external ACP attach) updated live from MailboxMessage::{FleetBoardPost, FleetPlanUpdated, FleetMemberState}.
-- Upgrade /fleet board (FleetMissionsView) to 3 tabs (Overview | Board | Missions) with live sync while open: Overview groups workers by Outcome Threads with live working/waiting/done/stopped/killed badges, Enter peek, and c cancel; Board shows chronological #seq feed with scrolling and f author/#channel filter; Missions preserves durable .codewhale/fleet.jsonl zero-write inspection.
-- Upgrade the bottom Fleet dock (work_surface/model.rs) to show the live Goal banner and latest Board posts opening /fleet board while preserving the legacy Subagents layout when no live Fleet board state exists.
-- Add direct @<worker> <message> composer routing in dispatch.rs (matching only known session workers, never @file paths) via non-blocking Op::FollowUpSubAgent, and mirror user steers onto FleetBoardState in engine.rs.
-- Fold in Slice 0 CI fixes: simplify boolean assign
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- 
- ### Added
- 
-+- Upgraded `/fleet board` and the bottom `Fleet` dock to live Swarm views: `/fleet board` now offers tabbed `Overview` (mission goal, outcome threads, live `working`/`waiting`/`done`/`stopped`/`killed` member badges, `Enter` transcript peek, `c` cancel), `Board` (live chronological `#seq` public feed with `f` author/`#channel` filter), and `Missions` (durable runs); the bottom `Fleet` dock surfaces the live `Goal:` banner and latest `Board` posts; and typing `@<worker> <message>` in the composer routes directly to matching session workers via `Op::FollowUpSubAgent` while mirroring the steer onto the Fleet board.
- - Shared session-scoped Fleet board in the engine (`agent` actions `post_board`, `read_board`, `wait_board`, `plan`, and `switch_model`): Fleet spawns auto-post public `@<worker>` briefs, workers can read/post/park-wait on `@mentions` without polling while non-spawning Fleet workers remain authority-gated from spawn/cancel/plan/model-switch actions, `@mention` posts route directly into live peer channels, `switch_model` hot-switches a worker's model from its checkpoint while preserving conversation history, and live board/plan/member updates stream over `MailboxMessage`.
- - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
- - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
-```
-
-**File**: `crates/engine/src/core/engine.rs` (modified, +39/-4)
-```diff
-@@ -4742,6 +4742,7 @@ impl Engine {
-                             let manager = Arc::clone(&manager_handle);
-                             let session = active_session_id.clone();
-                             let target = agent_id.clone();
-+                            let mirror_fleet = self.turn_fleet_coordination;
-                             let result =
-                                 codewhale_runtime::runtime_control::owner_work(move || {
-                                     let mut manager = manager.blocking_write();
-@@ -4754,13 +4755,47 @@ impl Engine {
-                                             &text,
-                                         )
-                                         .map_err(|err| err.to_string());
--                                    Ok((outcome, agent_list_event(&manager, &session)))
-+                                    let board_post = if outcome.is_ok()
-+                                        && (mirror_fleet
-+                                            || manager.fleet_board_snapshot(&session).is_some())
-+                                    {
-+                                        let display =
-+                                            manager.fleet_board_resolve_caller_name(Some(&target));
-+                                        Some(manager.fleet_board_post(
-+                                            &session,
-+                                            "user".to_string(),
-+                                            None,
-+                                            vec![display.clone()],
-+                                            format!("@{display} {text}"),
-+                                            crate::tools::subagent::FleetBoardPostKind::Message,
-+                                        ))
-+                                    } else {
-+                                        None
-+                                    };
-+                                    Ok((outcome, agent_list_event(&manager, &session), board_post))
-                                 })
-                                 .await;
--                            let (outcome, refresh) = match result {
--                                Ok((outcome, refresh)) => (outcome, Some(refresh)),
--                                Err(error) => (Err(error.to_string()), None),
-+                            let (outcome, refresh, board_post) = match result {
-+                                Ok((outcome, refresh, board_post)) => {
-+                                    (outcome, Some(refresh), board_post)
-+                                }
-+                                Err(error) => (Err(error.to_string()), None, None),
-                             };
-+                            if let Some(post) = board_post {
-+                                let seq = post.seq;
-+                                let _ = self
-+                                    .send_event(Event::SubAgentMailbox {
-+                                        owner_session_id: active_session_id.clone(),
-+                                        turn_id: "fleet_board".to_string(),
-+                                        seq,
-+                                        message:
-+                                            crate::tools::subagent::MailboxMessage::FleetBoardPost {
-+                                                agent_id: "user".to_string(),
-+                                                post,
-+                                            },
-+                                    })
-+                                    .await;
-+                            }
-                             let _ = self
-                                 .send_event(Event::SubAgentFollowUp {
-                                     owner_session_id: active_session_id,
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- 
- ### Added
- 
-+- Upgraded `/fleet board` and the bottom `Fleet` dock to live Swarm views: `/fleet board` now offers tabbed `Overview` (mission goal, outcome threads, live `working`/`waiting`/`done`/`stopped`/`killed` member badges, `Enter` transcript peek, `c` cancel), `Board` (live chronological `#seq` public feed with `f` author/`#channel` filter), and `Missions` (durable runs); the bottom `Fleet` dock surfaces the live `Goal:` banner and latest `Board` posts; and typing `@<worker> <message>` in the composer routes directly to matching session workers via `Op::FollowUpSubAgent` while mirroring the steer onto the Fleet board.
- - Shared session-scoped Fleet board in the engine (`agent` actions `post_board`, `read_board`, `wait_board`, `plan`, and `switch_model`): Fleet spawns auto-post public `@<worker>` briefs, workers can read/post/park-wait on `@mentions` without polling while non-spawning Fleet workers remain authority-gated from spawn/cancel/plan/model-switch actions, `@mention` posts route directly into live peer channels, `switch_model` hot-switches a worker's model from its checkpoint while preserving conversation history, and live board/plan/member updates stream over `MailboxMessage`.
- - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
- - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
-```
-
-**File**: `crates/tui/src/commands/traits.rs` (modified, +1/-1)
-```diff
-@@ -478,7 +478,7 @@ mod usage_subcommand_tests {
-             (
-                 "fleet",
-                 vec![
--                    "off", "members", "setup", "teams", "workers", "context", "board", "help",
-+                    "on", "off", "board", "members", "setup", "teams", "workers", "context", "help",
-                 ],
-             ),
-             (
-```
-
-**File**: `crates/tui/src/tui/app.rs` (modified, +49/-0)
-```diff
-@@ -1329,6 +1329,53 @@ pub struct SidebarHoverState {
-     pub sections: Vec<SidebarHoverSection>,
- }
- 
-+#[derive(Debug, Clone, Default)]
-+pub struct LiveFleetBoardState {
-+    pub plan: Option<codewhale_engine::tools::subagent::FleetPlan>,
-+    pub posts: std::collections::VecDeque<codewhale_engine::tools::subagent::FleetBoardPost>,
-+    pub members: std::collections::BTreeMap<
-+        String,
-+        codewhale_engine::tools::subagent::FleetBoardMemberCursor,
-+    >,
++        }
++    }
++    regex.push_str(")$");
++    regex
 +}
 +
-+impl LiveFleetBoardState {
-+    #[must_use]
-+    pub fn is_empty(&self) -> bool {
-+        self.plan.is_none() && self.posts.is_empty() && self.members.is_empty()
-+    }
-+
-+    pub fn clear(&mut self) {
-+        self.plan = None;
-+        self.posts.clear();
-+        self.members.clear();
-+    }
-+
-+    pub fn apply_post(&mut self, post: codewhale_engine::tools::subagent::FleetBoardPost) {
-+        if self.posts.iter().any(|existing| existing.seq == post.seq) {
-+            return;
-+        }
-+        if self.posts.len() >= codewhale_engine::tools::subagent::board::MAX_BOARD_POSTS {
-+            self.posts.pop_front();
-+        }
-+        self.posts.push_back(post);
-+    }
-+
-+    pub fn apply_plan(&mut self, plan: codewhale_engine::tools::subagent::FleetPlan) {
-+        self.plan = Some(plan);
-+    }
-+
-+    pub fn apply_member(
-+        &mut self,
-+        member: codewhale_engine::tools::subagent::FleetBoardMemberCursor,
-+    ) {
-+        let key = codewhale_engine::tools::subagent::board::normalize_member_key(&member.name);
-+        if !key.is_empty() {
-+            self.members.insert(key, member);
-+        }
-+    }
-+}
-+
- /// Per-row metadata for sidebar detail popovers.
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub enum SidebarRowAction {
-@@ -2804,6 +2851,7 @@ pub struct App {
-     pub window_title: Option<String>,
-     pub composer_color: Option<String>,
-     pub fleet_coordination_mode: bool,
-+    pub fleet_board: LiveFleetBoardState,
-     /// Default tab/window title from the `title` config key (or a profile
-     /// overlay). Used when the current session has no explicit
-     /// [`window_title`](Self::window_title).
-@@ -5937,6 +5985,7 @@ impl App {
-             self.agent_roster_session_id = None;
-             self.agent_roster_print_requested = false;
-             self.coordination_detail = None;
-+            self.fleet_board.clear();
-             self.work_surface.reset_session_state(session_id.as_deref());
+ #[must_use]
+ pub fn expand_deny_globs_in_workspace(globs: &[String], cwd: &Path) -> Vec<PathBuf> {
+     let mut matched = Vec::new();
+@@ -712,10 +742,12 @@ pub fn expand_deny_globs_in_workspace(globs: &[String], cwd: &Path) -> Vec<PathB
+             continue;
          }
-         self.current_session_id = session_id;
-```
-
-**File**: `crates/tui/src/tui/app/init.rs` (modified, +1/-0)
-```diff
-@@ -1290,6 +1290,7 @@ impl App {
-             window_title: None,
-             composer_color: None,
-             fleet_coordination_mode: false,
-+            fleet_board: LiveFleetBoardState::default(),
-             title_default: config
-                 .title
-                 .as_deref()
-```
-
-**File**: `crates/tui/src/tui/external_agent.rs` (modified, +1/-0)
-```diff
-@@ -285,6 +285,7 @@ pub(crate) async fn switch_to_external_agent(
-         .replace("{agent}", &session.agent_name);
-     app.external_agent = Some(session);
-     app.fleet_coordination_mode = false;
-+    app.fleet_board.clear();
-     app.add_message(HistoryCell::System {
-         content: notice.clone(),
-     });
-```
-
-**File**: `crates/tui/src/tui/ui/apply.rs` (modified, +3/-0)
-```diff
-@@ -3162,6 +3162,8 @@ async fn apply_command_result_inner(
-                         .push(crate::tui::views::fleet_missions::FleetMissionsView::new(
-                             app.workspace.clone(),
-                             app.ui_locale,
-+                            app.fleet_board.clone(),
-+                            app.fleet_coordination_mode,
-                         ));
-                 }
-                 app.maybe_show_feature_intro();
-@@ -5592,6 +5594,7 @@ pub(crate) fn apply_loaded_session_with_goal(
-     app.window_title = session.window_title;
-     app.composer_color = session.composer_color;
-     app.fleet_coordination_mode = session.fleet_coordination_mode && app.external_agent.is_none();
-+    app.fleet_board.clear();
-     app.workspace_context = None;
-     app.workspace_is_linked_worktree = false;
-     app.workspace_context_refreshed_at = None;
-```
-
----
-
-### Incident Patch 3: `9f53019a` (2026-12-07)
-**Commit Message**: fix(engine,commands,tui): port execute_tools tests to Python and restore /fleet menu with inline trigger
-
-- Rewrite the 6 remaining legacy JS scripts in crates/engine/src/core/engine/approval.rs execute_tools_* tests to Monty Python, keeping all approval, denial, and posture assertions intact.
-- Restore bare /fleet to open the Fleet roster menu (FleetAction::OpenRoster), add /fleet on to toggle Fleet coordination mode explicitly, and keep /fleet <task>, /fleet off, /fleet board, and all other verbs intact.
-- Add standalone inline /fleet detection in TUI composer submission (dispatch.rs + event_loop.rs), skipping code blocks/spans, paths, and '/fleet off' prose, refusing external ACP sessions cleanly, and propagating fleet_coordination on held drafts.
-- Sync CHANGELOG.md and crates/tui/CHANGELOG.md via scripts/sync-changelog.sh.
-
-Checks:
-- cargo test --locked -p codewhale-engine --lib core::engine::approval::tests::execute_tools_: 9 passed, 0 failed
-- cargo test --locked -p codewhale-commands --lib fleet: 3 passed, 0 failed
-- cargo test --locked -p codewhale-tui --lib fleet: 204 passed, 0 failed
-- cargo test --locked -p codewhale-tui --lib inline_fleet_trigger: 1 passed, 0 failed
-- 
-
-**File**: `CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- - The **Agents** section in `/model` lists external agents such as Antigravity and Devin. Search by agent name or type `agents`. The route column shows whether an installed agent uses ACP or direct CLI.
- - Use `/agents edit <id>` or `/whales edit <id>` to create or update a named personal ACP agent. Choose a runnable harness such as Antigravity or Devin, then its default or a model offered by that harness. The profile list and `/agents show <id>` display the saved harness, transport and model.
- - Saved whales can use an explicit ACP transport and the agent’s default or an exact offered model. A withdrawn or unconfirmed model stops the session before its first prompt. Open these whales interactively, since Fleet cannot enforce delegated tool permissions in the external agent.
--- In the terminal, enter `/fleet` to coordinate work with the selected agent in this chat, or `/fleet <task>` to start immediately. Follow-ups go to that agent. `/fleet off` returns to ordinary chat and `/fleet board` opens the mission view.
-+- Bare `/fleet` now reopens the Fleet roster menu, while `/fleet <task>` and inline `/fleet` anywhere in a message (outside code blocks and paths) activate Fleet coordination mode and dispatch the request immediately; `/fleet on` and `/fleet off` toggle Fleet coordination explicitly, and the remaining `execute_tools` nested approval tests now run valid Monty Python programs.
- - The `bash` tool’s optional `skill_script` parameter can launch a native skill’s local JavaScript or shell companion and record its path and the SHA-256 of the entry source supplied to the interpreter. Companion checks read from the resolved skill directory.
- - In `/model`, click **Pin** or **Unpin** beside the highlighted model. Press **Enter** to use it for this session, or choose **Set startup** to use it now and save it for future sessions. The actions stay beside the model while searching and in terminals as small as 40 columns by 12 rows.
- - Connecting a provider from `/model` returns you to model selection after setup or sign-in. Codewhale highlights the model you started with if the provider offers it. The model step shows when the provider accepted the key. An empty provider catalog keeps the picker open, and a refreshed account list asks you to confirm your selection.
-```
-
-**File**: `crates/commands/src/fleet_lane/fleet.rs` (modified, +4/-3)
-```diff
-@@ -6,7 +6,7 @@ use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
- use codewhale_command_contract::model_setup::resolve_action;
- use codewhale_command_contract::outcome::CommandResult;
- 
--const PRIMARY_USAGE: &str = "/fleet [<task>|off|members|setup|teams|workers|context|board|help]";
-+const PRIMARY_USAGE: &str = "/fleet [<task>|on|off|board|members|setup|teams|workers|context|help]";
- 
- const COMMAND_INFO: CommandInfo = CommandInfo {
-     name: "fleet",
-@@ -45,7 +45,7 @@ fn help_text(operations: &[ControlOperationHelp]) -> String {
-     let mut out = format!(
-         "Usage: {PRIMARY_USAGE}\n\n\
-          Coordinate work with the selected agent in this conversation:\n\
--         /fleet enters coordination mode. /fleet <task> starts a coordinated request. /fleet off exits the mode. /fleet board opens the mission view. /fleet members opens the roster — each member's role, model, and access; \
-+         /fleet opens the Fleet roster menu. /fleet <task> (or mentioning /fleet anywhere in a message) enters coordination mode and starts a coordinated request. /fleet on enters coordination mode; /fleet off exits it. /fleet board opens the live Fleet board and mission view. /fleet members opens the roster — each member's role, model, and access; \
-          Enter on a member row opens that member's editor. /fleet setup opens the authoring \
-          wizard. /fleet teams (or fleets/saved/manage) switches between named saved teams. \
-          /fleet workers (and /subagents) shows sub-agents in the current TUI session only, \
-@@ -83,7 +83,7 @@ where
-     A::Error: std::fmt::Display,
- {
-     let Some((verb, target)) = split_verb(arg) else {
--        return resolve_action(FleetAction::Coordinate(None), None);
-+        return resolve_action(FleetAction::OpenRoster, None);
-     };
-     match verb {
-         "save" | "update" => {
-@@ -186,6 +186,7 @@ where
-                 CommandResult::message(outcome.rendered)
+         let mut visited = 0usize;
++        let exempt_env_placeholders = pattern == ".env.*";
+         walk_and_match_glob(
+             &search_root,
+             &base_dir,
+             rel_pattern,
++            exempt_env_placeholders,
+             0,
+             &mut visited,
+             &mut matched,
+@@ -742,6 +774,7 @@ fn walk_and_match_glob(
+     dir: &Path,
+     base_dir: &Path,
+     pattern: &str,
++    exempt_env_placeholders: bool,
+     depth: usize,
+     visited: &mut usize,
+     matched: &mut Vec<PathBuf>,
+@@ -760,15 +793,26 @@ fn walk_and_match_glob(
+         let path = entry.path();
+         if let Ok(rel) = path.strip_prefix(base_dir) {
+             let candidate = rel.to_string_lossy().replace('\\', "/");
+-            if glob_matches(pattern, &candidate) && !matched.contains(&path) {
++            if glob_matches(pattern, &candidate)
++                && !(exempt_env_placeholders && crate::read_guard::is_env_placeholder_file(&path))
++                && !matched.contains(&path)
++            {
+                 matched.push(path.clone());
              }
          }
-+        "on" if target.is_none() => resolve_action(FleetAction::Coordinate(None), None),
-         "off" if target.is_none() => resolve_action(FleetAction::EndCoordination, None),
-         "board" if target.is_none() => resolve_action(FleetAction::OpenMissions, None),
-         "board" => {
-```
-
-**File**: `crates/commands/src/fleet_lane/mod.rs` (modified, +4/-1)
-```diff
-@@ -190,7 +190,10 @@ mod tests {
-             panic!("expected contextual");
-         };
-         let open = handler(CommandContexts::empty(), None);
--        assert_eq!(open.action, Some(FleetAction::Coordinate(None)));
-+        assert_eq!(open.action, Some(FleetAction::OpenRoster));
+         if let Ok(ft) = entry.file_type()
+             && ft.is_dir()
+             && !ft.is_symlink()
+         {
+-            walk_and_match_glob(&path, base_dir, pattern, depth + 1, visited, matched);
++            walk_and_match_glob(
++                &path,
++                base_dir,
++                pattern,
++                exempt_env_placeholders,
++                depth + 1,
++                visited,
++                matched,
++            );
+         }
+     }
+ }
+@@ -1806,6 +1850,8 @@ deny = ["secrets/*.key", "**/*.pem"]
+         std::fs::create_dir_all(&secrets).expect("mkdir secrets");
+         std::fs::write(dir.path().join(".env"), "SECRET=1").expect("write .env");
+         std::fs::write(dir.path().join(".env.local"), "LOCAL=1").expect("write .env.local");
++        std::fs::write(dir.path().join(".env.example"), "EXAMPLE=1").expect("write .env.example");
++        std::fs::write(dir.path().join(".env.sample"), "SAMPLE=1").expect("write .env.sample");
+         std::fs::write(secrets.join("prod.key"), "KEY").expect("write prod.key");
+         std::fs::write(secrets.join("readme.txt"), "ok").expect("write readme.txt");
+ 
+@@ -1823,13 +1869,26 @@ deny = ["secrets/*.key", "**/*.pem"]
+         let canonical = dir.path().canonicalize().expect("canonical");
+         assert!(matched.contains(&canonical.join(".env")));
+         assert!(matched.contains(&canonical.join(".env.local")));
++        assert!(!matched.contains(&canonical.join(".env.example")));
++        assert!(!matched.contains(&canonical.join(".env.sample")));
+         assert!(matched.contains(&canonical.join("secrets").join("prod.key")));
+         assert!(!matched.contains(&canonical.join("secrets").join("readme.txt")));
+ 
++        let explicit = expand_deny_globs_in_workspace(&[".env.example".to_string()], dir.path());
++        assert!(explicit.contains(&canonical.join(".env.example")));
++        let custom_dot_slash =
++            expand_deny_globs_in_workspace(&["./.env.*".to_string()], dir.path());
++        assert!(custom_dot_slash.contains(&canonical.join(".env.example")));
 +
-+        let on = handler(CommandContexts::empty(), Some("on"));
-+        assert_eq!(on.action, Some(FleetAction::Coordinate(None)));
- 
-         let off = handler(CommandContexts::empty(), Some("off"));
-         assert_eq!(off.action, Some(FleetAction::EndCoordination));
-```
-
-**File**: `crates/engine/src/core/engine/approval.rs` (modified, +59/-32)
-```diff
-@@ -1542,12 +1542,17 @@ mod tests {
-     #[tokio::test]
-     async fn execute_tools_nested_approval_suspends_resumes_and_denies_one_call() {
-         let code = format!(
--            "const first = await tools.call('{COUNTER_TOOL}', {{}}); \
--             let denied = null; \
--             try {{ await tools.call('{COUNTER_TOOL}', {{}}); }} \
--             catch (e) {{ denied = String(e.message || e); }} \
--             const listed = await tools.call('list_mcp_resources', {{}}); \
--             return {{ first: first.content, denied, mcp: listed.truncated === null }};"
-+            concat!(
-+                "first = await tools.call('{counter}', {{}})\n",
-+                "denied = None\n",
-+                "try:\n",
-+                "    await tools.call('{counter}', {{}})\n",
-+                "except Exception as e:\n",
-+                "    denied = str(e)\n",
-+                "listed = await tools.call('list_mcp_resources', {{}})\n",
-+                "return {{'first': first['content'], 'denied': denied, 'mcp': listed['truncated'] is None}}"
-+            ),
-+            counter = COUNTER_TOOL
-         );
-         let mut turn = start_nested_program_turn(&code);
-         let events = turn.events.clone();
-@@ -1645,11 +1650,15 @@ mod tests {
-         );
-         let sent_before = manager.host_requests_started().expect("host running");
- 
--        let code = "const first = await tools.call('slow_wait', { ms: 20 }); \
--             let denied = null; \
--             try { await tools.call('slow_wait', { ms: 20 }); } \
--             catch (e) { denied = String(e.message || e); } \
--             return { first: first.content, denied };";
-+        let code = concat!(
-+            "first = await tools.call('slow_wait', {'ms': 20})\n",
-+            "denied = None\n",
-+            "try:\n",
-+            "    await tools.call('slow_wait', {'ms': 20})\n",
-+            "except Exception as e:\n",
-+            "    denied = str(e)\n",
-+            "return {'first': first['content'], 'denied': denied}"
-+        );
-         let mut turn = start_nested_program_turn_with(
-             code,
-             NestedTurnOptions {
-@@ -1728,12 +1737,16 @@ mod tests {
-     #[tokio::test]
-     async fn execute_tools_nested_call_is_refused_after_the_posture_narrows() {
-         let code = format!(
--            "const errors = []; \
--             for (let i = 0; i < 2; i++) {{ \
--               try {{ await tools.call('{COUNTER_TOOL}', {{}}); }} \
--               catch (e) {{ errors.push(String(e.message || e)); }} \
--             }} \
--             return {{ errors }};"
-+            concat!(
-+                "errors = []\n",
-+                "for _ in range(2):\n",
-+                "    try:\n",
-+                "        await tools.call('{counter}', {{}})\n",
-+                "    except Exception as e:\n",
-+                "        errors.append(str(e))\n",
-+                "return {{'errors': errors}}"
-+            ),
-+            counter = COUNTER_TOOL
-         );
-         let mut turn = start_nested_program_turn(&code);
-         let events = turn.events.clone();
-@@ -1796,12 +1809,19 @@ mod tests {
-             hold: Some((started.clone(), release.clone())),
-             ..NestedFixtureTool::new("held_fixture", &executions)
-         };
--        let code = "const errors = []; let first = null; \
--             try { first = (await tools.call('held_fixture', {})).content; } \
--             catch (e) { errors.push(String(e.message || e)); } \
--             try { await tools.call('held_fixture', {}); } \
--             catch (e) { errors.push(String(e.message || e)); } \
--             return { first, errors };";
-+        let code = concat!(
-+            "errors = []\n",
-+            "first = None\n",
-+            "try:\n",
-+            "    first = (await tools.call('held_fixture', {}))['content']\n",
-+            "except Exception as e:\n",
-+            "    errors.append(str(e))\n",
-+            "try:\n",
-+            "    await tools.call('held_fixture', {})\n",
-+            "except Exception as e:\n",
-+            "    errors.append(str(e))\n",
-+            "return {'first': first, 'errors': errors}"
-+        );
-         let mut turn = start_nested_program_turn_with(
-             code,
-             NestedTurnOptions {
-@@ -1854,14 +1874,21 @@ mod tests {
-     #[tokio::test]
-     async fn execute_tools_refuses_direct_only_tools_reached_by_another_spelling() {
-         let executions = Arc::new(AtomicUsize::new(0));
--        let code = "const errors = []; \
--             for (const [name, args] of [['Agent', {}], ['WorkflowTool', {}], \
--                                         ['BASH', { interactive: true }], \
--                                         ['bash-tool', { interactive: true }]]) { \
--               try { await tools.call(name, args); errors.push(null); } \
--               catch (e) { errors.push(String(e.message || e)); } \
--             } \
--             return { errors };";
-+        let code = concat!(
-+            "err
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- - The **Agents** section in `/model` lists external agents such as Antigravity and Devin. Search by agent name or type `agents`. The route column shows whether an installed agent uses ACP or direct CLI.
- - Use `/agents edit <id>` or `/whales edit <id>` to create or update a named personal ACP agent. Choose a runnable harness such as Antigravity or Devin, then its default or a model offered by that harness. The profile list and `/agents show <id>` display the saved harness, transport and model.
- - Saved whales can use an explicit ACP transport and the agent’s default or an exact offered model. A withdrawn or unconfirmed model stops the session before its first prompt. Open these whales interactively, since Fleet cannot enforce delegated tool permissions in the external agent.
--- In the terminal, enter `/fleet` to coordinate work with the selected agent in this chat, or `/fleet <task>` to start immediately. Follow-ups go to that agent. `/fleet off` returns to ordinary chat and `/fleet board` opens the mission view.
-+- Bare `/fleet` now reopens the Fleet roster menu, while `/fleet <task>` and inline `/fleet` anywhere in a message (outside code blocks and paths) activate Fleet coordination mode and dispatch the request immediately; `/fleet on` and `/fleet off` toggle Fleet coordination explicitly, and the remaining `execute_tools` nested approval tests now run valid Monty Python programs.
- - The `bash` tool’s optional `skill_script` parameter can launch a native skill’s local JavaScript or shell companion and record its path and the SHA-256 of the entry source supplied to the interpreter. Companion checks read from the resolved skill directory.
- - In `/model`, click **Pin** or **Unpin** beside the highlighted model. Press **Enter** to use it for this session, or choose **Set startup** to use it now and save it for future sessions. The actions stay beside the model while searching and in terminals as small as 40 columns by 12 rows.
- - Connecting a provider from `/model` returns you to model selection after setup or sign-in. Codewhale highlights the model you started with if the provider offers it. The model step shows when the provider accepted the key. An empty provider catalog keeps the picker open, and a refreshed account list asks you to confirm your selection.
-```
-
-**File**: `crates/tui/src/commands/groups/core/fleet.rs` (modified, +9/-4)
-```diff
-@@ -145,13 +145,17 @@ mod tests {
+         let regex = glob_to_sbpl_regex("secrets/*.key", dir.path()).expect("regex");
+         assert!(regex.starts_with('^'));
+         assert!(regex.ends_with('$'));
+         assert!(regex.contains("secrets/[^/]*\\.key"));
++
++        let placeholder_regex = env_placeholder_sbpl_regex(dir.path());
++        assert!(placeholder_regex.starts_with('^'));
++        assert!(placeholder_regex.ends_with('$'));
++        assert!(placeholder_regex.contains("/\\.env\\.("));
      }
  
      #[test]
--    fn fleet_command_enters_coordination_mode_and_board_opens_missions() {
-+    fn fleet_command_opens_roster_and_toggles_coordination_mode() {
-         let mut app = test_app();
- 
-         let result = crate::commands::execute("/fleet", &mut app);
--        assert_eq!(result.action, Some(AppAction::CoordinateFleet(None)));
-+        assert_eq!(result.action, Some(AppAction::OpenFleetRoster));
-         assert!(result.message.is_none());
- 
-+        let on = crate::commands::execute("/fleet on", &mut app);
-+        assert_eq!(on.action, Some(AppAction::CoordinateFleet(None)));
-+        assert!(on.message.is_none());
-+
-         let board = crate::commands::execute("/fleet board", &mut app);
-         assert_eq!(board.action, Some(AppAction::OpenFleetMissions));
-         assert!(board.message.is_none());
-@@ -369,7 +373,7 @@ mod tests {
-     fn fleet_dispatches_and_retired_pod_does_not() {
-         let mut app = test_app();
-         let result = crate::commands::execute("/fleet", &mut app);
--        assert_eq!(result.action, Some(AppAction::CoordinateFleet(None)));
-+        assert_eq!(result.action, Some(AppAction::OpenFleetRoster));
-         assert!(!result.is_error);
- 
-         assert!(crate::commands::get_command_info("pod").is_none());
-@@ -419,7 +423,8 @@ mod tests {
-         assert_eq!(
-             verbs,
-             [
--                "<task>", "off", "members", "setup", "teams", "workers", "context", "board", "help"
-+                "<task>", "on", "off", "board", "members", "setup", "teams", "workers", "context",
-+                "help"
-             ],
-             "the usage line is exactly the primary set"
-         );
 ```
 
-**File**: `crates/tui/src/tui/ui/dispatch.rs` (modified, +163/-0)
+**File**: `crates/sandbox/src/read_guard.rs` (modified, +19/-9)
 ```diff
-@@ -199,6 +199,165 @@ pub(crate) fn replace_matching_assistant_text(
-     false
+@@ -430,12 +430,25 @@ pub fn with_test_active_denylist<R>(list: ReadDenylist, callback: impl FnOnce()
+     callback()
  }
  
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) enum InlineFleetTrigger {
-+    NotPresent,
-+    Activated,
-+    BlockedExternal,
-+}
++pub(crate) const ENV_PLACEHOLDER_SUFFIXES: &[&str] = &[
++    "example", "sample", "template", "defaults", "dist", "schema",
++];
 +
-+fn is_inline_fleet_before_boundary(ch: Option<char>) -> bool {
-+    match ch {
-+        None => true,
-+        Some(c) => {
-+            c.is_whitespace()
-+                || matches!(
-+                    c,
-+                    '(' | '[' | '{' | '"' | '\'' | ',' | ';' | ':' | '—' | '–'
-+                )
-+        }
-+    }
-+}
-+
-+fn is_inline_fleet_after_boundary(ch: Option<char>) -> bool {
-+    match ch {
-+        None => true,
-+        Some(c) => {
-+            c.is_whitespace()
-+                || matches!(
-+                    c,
-+                    '.' | ',' | '!' | '?' | ':' | ';' | ')' | ']' | '}' | '"' | '\''
-+                )
-+        }
-+    }
-+}
-+
-+fn is_followed_by_off_word(rest: &str) -> bool {
-+    let trimmed = rest.trim_start_matches([' ', '\t']);
-+    if trimmed.len() == rest.len() {
-+        return false;
-+    }
-+    let Some(tail) = trimmed
-+        .get(..3)
-+        .filter(|prefix| prefix.eq_ignore_ascii_case("off"))
-+        .map(|_| &trimmed[3..])
-+    else {
++pub(crate) fn is_env_placeholder_file(path: &Path) -> bool {
++    let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
 +        return false;
 +    };
-+    is_inline_fleet_after_boundary(tail.chars().next())
++    let name = fold_case_str(name);
++    name.strip_prefix(".env.")
++        .is_some_and(|suffix| ENV_PLACEHOLDER_SUFFIXES.contains(&suffix))
 +}
 +
-+pub(crate) fn contains_inline_fleet_trigger(input: &str) -> bool {
-+    let bytes = input.as_bytes();
-+    let len = bytes.len();
-+    let mut i = 0;
-+    let mut in_fenced_code = false;
-+    let mut line_start = true;
-+    while i < len {
-+        if line_start {
-+            let mut j = i;
-+            while j < len && matches!(bytes[j], b' ' | b'\t') {
-+                j += 1;
-+            }
-+            if bytes.get(j..j + 3) == Some(b"```") {
-+                in_fenced_code = !in_fenced_code;
-+                while i < len && bytes[i] != b'\n' {
-+                    i += 1;
-+                }
-+                if i < len {
-+                    i += 1;
-+                }
-+                line_start = true;
-+                continue;
-+            }
-+        }
-+        if in_fenced_code {
-+            if bytes[i] == b'\n' {
-+                line_start = true;
-+            } else {
-+                line_start = false;
-+            }
-+            i += 1;
-+            continue;
-+        }
-+        if bytes[i] == b'`' {
-+            let mut ticks = 0;
-+            while i + ticks < len && bytes[i + ticks] == b'`' {
-+                ticks += 1;
-+            }
-+            i += ticks;
-+            line_start = false;
-+            while i < len {
-+                if bytes[i] == b'\n' {
-+                    line_start = true;
-+                } else {
-+                    line_start = false;
-+                }
-+                if bytes[i] == b'`' {
-+                    let mut close_ticks = 0;
-+                    while i + close_ticks < len && bytes[i + close_ticks] == b'`' {
-+                        close_ticks += 1;
-+                    }
-+                    i += close_ticks;
-+                    if close_ticks == ticks {
-+                        break;
-+                    }
-+                    continue;
-+                }
-+                i += 1;
-+            }
-+            continue;
-+        }
-+        if input[i..].starts_with("/fleet") {
-+            let before = input[..i].chars().next_back();
-+            let after_idx = i + "/fleet".len();
-+            let after = input[after_idx..].chars().next();
-+            if is_inline_fleet_before_boundary(before)
-+                && is_inline_fleet_after_boundary(after)
-+                && !is_followed_by_off_word(&input[after_idx..])
-+            {
-+                return true;
-+            }
-+        }
-+        let ch = input[i..].chars().next().unwrap_or('\0');
-+        line_start = ch == '\n';
-+        i += ch.len_utf8().max(1);
-+    }
-+    false
-+}
-+
-+pub(crate) fn apply_inline_fleet_trigger(app: &mut App, input: &str) -> InlineFleetTrigger {
-+    let external = app.external_agent.is_some();
-+    apply_inline_fleet_trigger_with_external(app, input, external)
-+}
-+
-+pub(crate) fn apply_inline_fleet_trigger_with_external(
-+    app: &mut App,
-+    input: &str,
-+    external_agent_active: bool,
-+) -> InlineFleetTrigger {
-+    if !contains_inline_fleet_trigger(input) {
-+        return InlineFleetTrigger::NotPresent;
-+    }
-+    if external_agent_active {
-+        app.fleet_coordination_mode = false;
-+        app.show_command_result(
-+            app.tr(MessageId::FleetCoordinationExternalUnavailable)
-+                .into_owned(),
-+            StatusToastLevel::Error,
-+        );
-+        return InlineFleetTrigger::BlockedExternal;
-+    }
-+    if !app.fleet_coordination_mode {
-+        crate::commands::contract::persist_fleet_coordination_mode(app, true);
-+        app.show_command_result(
-+            app.tr(MessageId::FleetCoordinationEnabled).into_owned(),
-+            StatusToastLevel::Info,
-+        );
-+    }
-+    InlineFleetTrigger::Activated
-+}
-+
- pub(crate)
+ /// `.env`, `.env.local`, `.env.production` — but deliberately NOT
+-/// `.env.example`, `.env.sample`, `.env.template`, `.env.defaults`, or
+-/// `.env.dist`. Those are committed placeholders that a coding agent has a
+-/// legitimate, routine reason to read (they document which variables a project
+-/// needs), and denying them would break ordinary development for no security
+-/// gain — they contain no secrets by construction.
++/// `.env.example`, `.env.sample`, `.env.template`, `.env.defaults`,
++/// `.env.dist`, or `.env.schema`. Those are committed placeholders that a
++/// coding agent has a legitimate, routine reason to read (they document which
++/// variables a project needs), and denying them would break ordinary
++/// development for no security gain — they contain no secrets by construction.
+ fn is_env_file(path: &Path) -> bool {
+     let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+         return false;
+@@ -447,10 +460,7 @@ fn is_env_file(path: &Path) -> bool {
+     let Some(suffix) = name.strip_prefix(".env.") else {
+         return false;
+     };
+-    const PLACEHOLDER_SUFFIXES: &[&str] = &[
+-        "example", "sample", "template", "defaults", "dist", "schema",
+-    ];
+-    !PLACEHOLDER_SUFFIXES.contains(&suffix)
++    !ENV_PLACEHOLDER_SUFFIXES.contains(&suffix)
+ }
+ 
+ /// The built-in default deny set.
 ```
 
-**File**: `crates/tui/src/tui/ui/event_loop.rs` (modified, +3/-0)
+**File**: `crates/sandbox/src/seatbelt.rs` (modified, +110/-3)
 ```diff
-@@ -2039,6 +2039,9 @@ async fn dispatch_submitted_composer_message(
-     if let Some(result) = edit_replacement_result(app, &input) {
-         return apply_command_result(terminal, app, engine_handle, config, result).await;
+@@ -19,7 +19,8 @@
+ // Note: cfg(target_os = "macos") is already applied at the module level in mod.rs
+ 
+ use super::policy::{
+-    DEFAULT_DENY_GLOBS, ResolvedSandboxOverlay, SandboxOverlay, SandboxPolicy, glob_to_sbpl_regex,
++    DEFAULT_DENY_GLOBS, ResolvedSandboxOverlay, SandboxOverlay, SandboxPolicy,
++    env_placeholder_sbpl_regex, glob_to_sbpl_regex,
+ };
+ use std::path::{Path, PathBuf};
+ use std::process::Command;
+@@ -386,6 +387,40 @@ fn generate_policy_with_scratch_and_overlay(
+         }
      }
-+    if apply_inline_fleet_trigger(app, &input) == InlineFleetTrigger::BlockedExternal {
-+        return Ok(false);
+ 
++    let default_globs: Vec<&String> = deny_globs
++        .iter()
++        .filter(|pattern| DEFAULT_DENY_GLOBS.contains(&pattern.trim()))
++        .collect();
++    let custom_globs: Vec<&String> = deny_globs
++        .iter()
++        .filter(|pattern| !DEFAULT_DENY_GLOBS.contains(&pattern.trim()))
++        .collect();
++
++    if !default_globs.is_empty() {
++        full_policy.push_str("\n\n; Kernel-enforced default deny globs\n");
++        let allow_placeholder_write = !matches!(policy, SandboxPolicy::ReadOnly { .. });
++        for pattern in default_globs {
++            if let Some(regex) = glob_to_sbpl_regex(pattern, cwd) {
++                let escaped = regex.replace('"', "\\\"");
++                full_policy.push_str(&format!(
++                    "(deny file-read* file-write* (regex #\"{escaped}\"))\n"
++                ));
++                if pattern.trim() == ".env.*" {
++                    let placeholder_regex = env_placeholder_sbpl_regex(cwd).replace('"', "\\\"");
++                    if allow_placeholder_write {
++                        full_policy.push_str(&format!(
++                            "(allow file-read* file-write* (regex #\"{placeholder_regex}\"))\n"
++                        ));
++                    } else {
++                        full_policy.push_str(&format!(
++                            "(allow file-read* (regex #\"{placeholder_regex}\"))\n"
++                        ));
++                    }
++                }
++            }
++        }
 +    }
-     let (queued, recovery) = message_from_submitted_input(app, input);
-     dispatch_composer_message(app, config, engine_handle, queued, recovery, action).await?;
-     Ok(false)
++
+     // Opt-in read deny-list (S1, #5568). Appended LAST deliberately: SBPL is
+     // last-match-wins, so these rules override every broad read allowance
+     // above — including the full-disk `(allow file-read*)` — for the listed
+@@ -421,9 +456,9 @@ fn generate_policy_with_scratch_and_overlay(
+         }
+     }
+ 
+-    if !deny_globs.is_empty() {
++    if !custom_globs.is_empty() {
+         full_policy.push_str("\n\n; Kernel-enforced deny globs\n");
+-        for pattern in deny_globs {
++        for pattern in custom_globs {
+             if let Some(regex) = glob_to_sbpl_regex(pattern, cwd) {
+                 let escaped = regex.replace('"', "\\\"");
+                 full_policy.push_str(&format!(
+@@ -1233,4 +1268,76 @@ mod existing_tests {
+             .expect("run sandbox-exec");
+         assert!(!ws_out.status.success(), ".env must remain kernel-denied");
+     }
++
++    #[test]
++    fn seatbelt_allows_env_placeholder_reads_while_denying_secret_env_files() {
++        let _guard = codewhale_runtime::test_support::lock_test_env();
++        assert!(is_available(), "macOS sandbox-exec must be available");
++
++        let dir = tempfile::tempdir().expect("tempdir");
++        let root = dir.path().canonicalize().expect("canonical");
++        std::fs::write(root.join(".env"), "SECRET=1").expect("write .env");
++        std::fs::write(root.join(".env.local"), "LOCAL_SECRET=1").expect("write .env.local");
++        std::fs::write(root.join(".env.example"), "EXAMPLE=1").expect("write .env.example");
++
++        let run = |policy: &SandboxPolicy, denied: &[PathBuf], script: &str| {
++            let args = create_seatbelt_args(
++                vec!["/bin/sh".to_string(), "-c".to_string(), script.to_string()],
++                policy,
++                &root,
++                denied,
++                None,
++            );
++            Command::new(SANDBOX_EXEC_PATH)
++                .args(args)
++                .current_dir(&root)
++                .output()
++                .expect("run sandbox-exec")
++        };
++
++        assert!(
++            run(&SandboxPolicy::read_only(), &[], "cat .env.example")
++                .status
++                .success(),
++            ".env.example must be readable in read-only sandbox"
++        );
++        assert!(
++            !run(&SandboxPolicy::read_only(), &[], "echo x >> .env.example")
++                .status
++                .success(),
++            ".env.example must remain non-writable in read-only sandbox"
++        );
++        assert!(
++            !run(&SandboxPolicy::read_only(), &[], "cat .env")
++                .status
++                .success(),
++            ".env must stay kernel-denied"
++        );
++        assert!(
++            !run(&SandboxPolicy::read_only(), &[], "cat .env.local")
++                .status
++                .success(),
++            ".env.local must stay kernel-denied"
++        );
++        assert!(
++            run(
++                &SandboxPolicy::default(),
++                &[],
++
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +15/-10)
+```diff
+@@ -13,13 +13,13 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Added
+ 
+-- Refreshed the bundled first-party marketplace snapshot and `codewhale.net` catalog metadata to pin Computer Use `v0.17.5` (`codewhale-plugin-marketplace` `060aa15abc29`, adding SOTA AX/CDP turbo observation, 64-step `run_actions`, sandboxed `run_script`, Unbranded & Full Demo Mode, Retina 60 fps recording, and Linux parity).
++- Refreshed the bundled first-party marketplace snapshot and `codewhale.net` catalog metadata to pin Computer Use `v0.17.5` (`codewhale-plugin-marketplace` `060aa15abc29`, adding SOTA AX/CDP turbo observation, 64-step `run_actions`, sandboxed `run_script`, Unbranded & Full Demo Mode, Retina 60 fps recording, and experimental Linux/Docker support).
+ - Advertise StepFun pay-as-you-go (`stepfun-payg`) and Step Plan (`stepfun-plan`) billing routes on `GET /v1/providers` and honor `billing_route` on `POST /v1/providers/stepfun/key/check` and `PUT /v1/providers/stepfun/key` so Desktop and Web connect flows align with the terminal wizard without overwriting custom or environment-controlled StepFun endpoints.
+ - Added `fork: "coordinator" | "<member>"`, sharded `shards`/`count` fan-out (`<name>-1..k` in one `agent action="start"` call with per-slice briefs and partial-failure reporting), and a deterministic Fleet stall monitor (nudging waiting workers with unread `@mentions` or an idle coordinator with unread worker updates after a 20s grace period and 60s anti-spam cooldown, going dormant once `[done]` is posted).
+ - Upgraded `/fleet board` and the bottom `Fleet` dock to live Swarm views: `/fleet board` now offers tabbed `Overview` (mission goal, outcome threads, live `working`/`waiting`/`done`/`stopped`/`killed` member badges, `Enter` transcript peek, `c` cancel), `Board` (live chronological `#seq` public feed with `f` author/`#channel` filter), and `Missions` (durable runs); the bottom `Fleet` dock surfaces the live `Goal:` banner and latest `Board` posts; and typing `@<worker> <message>` in the composer routes directly to matching session workers via `Op::FollowUpSubAgent` while mirroring the steer onto the Fleet board.
+ - Shared session-scoped Fleet board in the engine (`agent` actions `post_board`, `read_board`, `wait_board`, `plan`, and `switch_model`): Fleet spawns auto-post public `@<worker>` briefs, workers can read/post/park-wait on `@mentions` without polling while non-spawning Fleet workers remain authority-gated from spawn/cancel/plan/model-switch actions, `@mention` posts route directly into live peer channels, `switch_model` hot-switches a worker's model from its checkpoint while preserving conversation history, and live board/plan/member updates stream over `MailboxMessage`.
+ - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
+-- Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
++- Earlier in this release, `/computer-use`, `/plugins`, and product availability on `codewhale.net` added Computer Use `v0.17.4` macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata; the bundled catalog subsequently advanced to `v0.17.5` as noted above.
+ - Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
+ - Request-scoped per-turn `[harness]` telemetry meter (step, context window usage, cumulative input/cached/output tokens, estimated cost, elapsed time, and `>=50%` `prune_context` hint) injected after step 0 without mutating session history or invalidating the frozen KV prefix (`CODEWHALE_HARNESS_METER=0` opts out), plus `"lean"` verbosity support and a tighter `CORE_EXECUTION_PROFILE_PROMPT`.
+ - Model-assisted
+```
+
+**File**: `web/lib/content/availability.ts` (modified, +2/-2)
+```diff
+@@ -87,8 +87,8 @@ export const AVAILABILITY_ROWS: ProductAvailabilityRow[] = [
+       zh: "基于同一引擎的桌面应用，提供 macOS 和 Linux 版。可以并排运行多个会话，在 Permissions 菜单中设定每个会话无需询问即可做什么，并在侧边面板中审阅和提交修改。",
+     },
+     releaseNote: {
+-      en: "Windows x64: the 0.10.5 installer passed installation and update tests. The public download is pending code signing.",
+-      zh: "Windows x64：0.10.5 版安装程序已通过安装和更新测试，完成代码签名后将开放下载。",
++      en: "Windows x64: the 0.10.5 public download is pending code signing.",
++      zh: "Windows x64：0.10.5 公开下载正在等待代码签名。",
+     },
+     href: null,
+     linkLabel: null,
+```
+
+---
+
+### Incident Patch 3: `06b8c968` (2026-12-08)
+**Commit Message**: fix(release): qualify Windows Fiber, GetACP, and UCRT fma/rint imports
+
+Release-candidate run 47979252572 on fb5242555ea failed Check every staged Windows executable import on 8 static imports on windows-x64 (api-ms-win-crt-math-l1-1-0.dll fma/rint from monty, kernel32.dll ConvertFiberToThread/ConvertThreadToFiber/CreateFiber/DeleteFiber/SwitchToFiber from codewhale-workflow-py/monty stacker, and kernel32.dll GetACP from Windows shell ANSI fallback #7735) and 6 on windows-arm64 (the same 6 Kernel32 symbols).
+
+- ARM64: windows-arm64-export-probe.yml run 47991754073 on native Windows 11 ARM64 build 26200.9974 resolved 459/459 imports (0 unresolved) across codewhale, codew, and codewhale-tui.
+- x64: Microsoft Learn documents all 8 symbols below the unchanged 14393 floor (Windows 2000/XP/Vista for Kernel32 and 10.0.10240 UCRT API-set for fma/rint), and native GetProcAddress on Windows 11 x64 build 26200.7840 (winpc) resolved 470/470 imports (0 unresolved).
+
+Observed checks:
+- Replayed all 6 retained RC 47979252572 llvm-objdump dumps via scripts/release/check-windows-imports.py parse_imports: 8/6 unqualified before -> 0/0 unqualified after (x64 470/470 x3, arm64 459/459 x3)
+- scripts/sy
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -244,6 +244,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Fixed
+ 
++- Windows release checks now recognize the Kernel32 Fiber and `GetACP` functions plus Universal CRT `fma`/`rint` math functions used by Python workflows and Windows shell ANSI fallback.
+ - Fixed Windows verbatim-path (`\\?\`) matching for managed worktree listing and archiving on `/v1/worktrees/*`, pinned `.codewhale/workflows/*.py` to LF line endings in `.gitattributes`, and aligned Windows workflow path and shell UTF-8 truncation tests.
+ - Preserved the read-only role refusal contract for `agent action="claim"` when Fleet board coordination is active and refreshed the runtime-contract schema budget for the expanded Fleet tool surface.
+ - Pin bundled `agent-teams` text assets (`*.js`, `*.json`, `*.yml`, `LICENSE`) to LF line endings in `.gitattributes` so Windows checkouts preserve the exact `CONVERSION.json` client closure SHA-256 digests.
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -244,6 +244,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Fixed
+ 
++- Windows release checks now recognize the Kernel32 Fiber and `GetACP` functions plus Universal CRT `fma`/`rint` math functions used by Python workflows and Windows shell ANSI fallback.
+ - Fixed Windows verbatim-path (`\\?\`) matching for managed worktree listing and archiving on `/v1/worktrees/*`, pinned `.codewhale/workflows/*.py` to LF line endings in `.gitattributes`, and aligned Windows workflow path and shell UTF-8 truncation tests.
+ - Preserved the read-only role refusal contract for `agent action="claim"` when Fleet board coordination is active and refreshed the runtime-contract schema budget for the expanded Fleet tool surface.
+ - Pin bundled `agent-teams` text assets (`*.js`, `*.json`, `*.yml`, `LICENSE`) to LF line endings in `.gitattributes` so Windows checkouts preserve the exact `CONVERSION.json` client closure SHA-256 digests.
+```
+
+**File**: `scripts/release/windows-import-floor.json` (modified, +103/-2)
+```diff
+@@ -6,7 +6,7 @@
+       "osArchitecture": "x64",
+       "qualification": {
+         "result": "PASS",
+-        "kind": "reporter exact-OS export resolution plus 23 documented Microsoft named API minima",
++        "kind": "reporter exact-OS export resolution plus 31 documented Microsoft named API minima",
+         "evidence": {
+           "issue": "https://github.com/codewhale-hq/Codewhale/issues/6953",
+           "binary": "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.1/codewhale-windows-x64.exe",
+@@ -16,7 +16,7 @@
+           "previous_sha256": "f7b35a1e928f67884637f36b01fc72854f50690130f191bac3bcf62ece3c1d84"
+         },
+         "runtimeAcceptance": "Final 0.10.2 release bytes on 14393 not run",
+-        "qualifiedPairs": 479,
++        "qualifiedPairs": 487,
+         "namedApiContracts": [
+           {
+             "dll": "advapi32.dll",
+@@ -155,6 +155,54 @@
+             "symbol": "fmodf",
+             "minimumClient": "Exact API-set pair introduced in 10.0.10240",
+             "source": "https://learn.microsoft.com/en-us/uwp/win32-and-com/win32-extension-apis"
++          },
++          {
++            "dll": "api-ms-win-crt-math-l1-1-0.dll",
++            "symbol": "fma",
++            "minimumClient": "Exact API-set pair introduced in 10.0.10240",
++            "source": "https://learn.microsoft.com/en-us/uwp/win32-and-com/win32-extension-apis"
++          },
++          {
++            "dll": "api-ms-win-crt-math-l1-1-0.dll",
++            "symbol": "rint",
++            "minimumClient": "Exact API-set pair introduced in 10.0.10240",
++            "source": "https://learn.microsoft.com/en-us/uwp/win32-and-com/win32-extension-apis"
++          },
++          {
++            "dll": "kernel32.dll",
++            "symbol": "ConvertFiberToThread",
++            "minimumClient": "Windows Vista",
++            "source": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-convertfibertothread"
++          },
++          {
++            "dll": "kernel32.dll",
++            "symbol": "ConvertThreadToFiber",
++            "minimumClient": "Windows XP",
++            "source": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-convertthreadtofiber"
++          },
++          {
++            "dll": "kernel32.dll",
++            "symbol": "CreateFiber",
++            "minimumClient": "Windows XP",
++            "source": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createfiber"
++          },
++          {
++            "dll": "kernel32.dll",
++            "symbol": "DeleteFiber",
++            "minimumClient": "Windows XP",
++            "source": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-deletefiber"
++          },
++          {
++            "dll": "kernel32.dll",
++            "symbol": "GetACP",
++            "minimumClient": "Windows 2000 Professional",
++            "source": "https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-getacp"
++          },
++          {
++            "dll": "kernel32.dll",
++            "symbol": "SwitchToFiber",
++            "minimumClient": "Windows XP",
++            "source": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-switchtofiber"
+           }
+         ],
+         "namedApiContractEvidence": {
+@@ -208,6 +256,23 @@
+                 "kernel32.dll!PeekNamedPipe"
+               ],
+               "scope": "The Windows TUI reads piped stdin with PeekNamedPipe. Microsoft documents this Kernel32 export before the Windows 10 build 14393 floor."
++            },
++            {
++              "candidateRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/47979252572",
++              "source": "fb5242555ea31e0edea395fa85519272d69cad4d",
++              "binarySha256": "a7bf33d5bfb50a2227a60bbae41cfc8fe8ce46c88ac7c0e142718ae87f4c388a",
++              "importReceiptSha256": "382a1280fb376dff66de3d095992d1a31341d31f1b15ca08e5d81be418c867de",
++              "pairs": [
++                "api-ms-win-crt-math-l1-1-0.dll!fma",
++                "api-ms-win-crt-math-l1-1-0.dll!rint",
++                "kernel32.dll!ConvertFiberToThread",
++                "kernel32.dll!ConvertThreadToFiber",
++                "kernel32.dll!CreateFiber",
++                "kernel32.dll!DeleteFiber",
++                "kernel32.dll!GetACP",
++                "kernel32.dll!SwitchToFiber"
++              ],
++              "scope": "Six Kernel32 exports (Windows Fiber APIs from codewhale-workflow-py/monty stacker and GetACP from Windows shell ANSI fallback #7735) plus two UCRT math exports (fma, rint) from monty; documented Microsoft API minima below the unchanged 14393 floor, also resolved 470/470 via native GetProcAddress on Windows 11 x64 26200.7840. Not a 14393 startup or installer run."
+             }
+           ]
+         }
+@@ -308,6 +373,7 @@
+           "expm1",
+           "floor",
+           "floorf",
++          "fma",
+           "fmaf",
+           "fmod",
+           "fmodf",
+@@ -323,6 +389,7 @@
+
 ```
 
 #### Recent Merged Pull Requests:
@@ -3071,21 +3063,21 @@ Checks:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0
+## X. runtime,ci): align 0.10.5 marketplace, StepFun routes, and Windows/security gate
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitattributes`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `610872e7`: engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0.10.5 polish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb524255`: runtime,ci): align 0.10.5 marketplace, StepFun routes, and Windows/security gates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitattributes`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
+.codewhale/workflows/*.py text eol=lf
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3095,7 +3087,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `610872e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb524255` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

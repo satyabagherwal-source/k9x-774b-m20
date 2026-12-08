@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T23:29:32.070Z",
-  "total_cycles_completed": 16331,
-  "total_learnings_persisted": 16331,
-  "total_rules_promoted": 14080,
+  "last_updated": "2026-12-08T23:42:51.286Z",
+  "total_cycles_completed": 16333,
+  "total_learnings_persisted": 16333,
+  "total_rules_promoted": 14081,
   "history": [
-    {
-      "timestamp": "2026-12-08T06:19:03.443Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T06:30:42.387Z",
-      "repository": "Comfy-Org/Fibo-2.0",
-      "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T06:30:59.739Z",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T23:29:32.070Z",
       "repository": "slatedb/slatedb",
       "learningId": "learn-github-slatedb-slatedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:42:46.891Z",
+      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:42:51.286Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

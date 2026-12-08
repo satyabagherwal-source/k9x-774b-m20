@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T23:29:35.631Z",
-    "lastVerified": "2026-12-08T23:29:35.631Z",
+    "lastChecked": "2026-12-08T23:42:58.164Z",
+    "lastVerified": "2026-12-08T23:42:58.164Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -324,8 +324,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T22:55:14.022Z",
-    "lastVerified": "2026-12-08T22:55:14.022Z",
+    "lastChecked": "2026-12-08T23:42:58.152Z",
+    "lastVerified": "2026-12-08T23:42:58.152Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1611,9 +1611,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-08T18:05:04.377Z",
+    "lastChecked": "2026-12-08T23:42:53.786Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-08T18:05:04.377Z"
+    "lastVerified": "2026-12-08T23:42:53.786Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2039,8 +2039,8 @@
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T23:54:12.888Z",
-    "lastVerified": "2026-12-07T23:54:12.888Z",
+    "lastChecked": "2026-12-08T23:42:50.859Z",
+    "lastVerified": "2026-12-08T23:42:50.859Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
@@ -5063,9 +5063,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-07T18:01:59.024Z",
+    "lastChecked": "2026-12-08T23:42:55.602Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-07T18:01:59.024Z"
+    "lastVerified": "2026-12-08T23:42:55.602Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -8355,14 +8355,14 @@
     "officialUrl": "https://github.com/codewhale-hq/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T09:28:16.130Z",
-    "lastVerified": "2026-12-07T09:28:16.130Z",
+    "lastChecked": "2026-12-08T23:42:49.276Z",
+    "lastVerified": "2026-12-08T23:42:49.276Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
+    "contentHash": "f0320cd7b4d6b1b82967e8b553d0e17c7d65b695acc9648225143f1e1fc5f891",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11710,9 +11710,9 @@
   "pointfreeco-sqlite-data": {
     "name": "sqlite-data",
     "officialUrl": "https://github.com/pointfreeco/sqlite-data",
-    "lastChecked": "2026-12-05T22:42:22.608Z",
+    "lastChecked": "2026-12-08T23:42:48.559Z",
     "revisionIdentifier": "e72164ce",
-    "lastVerified": "2026-12-05T22:42:22.608Z"
+    "lastVerified": "2026-12-08T23:42:48.559Z"
   },
   "webpack-webpack": {
     "name": "webpack/webpack",
@@ -14453,12 +14453,12 @@
     "officialUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T06:45:52.633Z",
-    "lastVerified": "2026-12-04T06:45:52.633Z",
+    "lastChecked": "2026-12-08T23:42:45.762Z",
+    "lastVerified": "2026-12-08T23:42:45.762Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-    "contentHash": "7841ca1b3c8485d653a5f32364d3850bc289fc0641aec2e9ba5bc2d285429b90",
+    "contentHash": "768c0e9971d823310055f8b27dec1be43c1e86e8d4bb0797bf9879c8aa3ffd06",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

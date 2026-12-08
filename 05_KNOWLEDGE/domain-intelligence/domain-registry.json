@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T23:29:39.119Z",
+  "last_updated": "2026-12-08T23:43:04.177Z",
   "total_records": 3651,
   "domains": {
     "A": {
@@ -10384,8 +10384,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a6a9ab2aab12e42bc6663374ab9fb4466246c3fccf53e5198376c51382cf6094",
-      "created_at": "2026-12-08T23:18:52.867Z"
+      "content_hash": "c5189f1bd902d5cde8b8528d803eb2e8412fb0acfa963b8b0e6681d1033aa14e",
+      "created_at": "2026-12-08T23:43:04.177Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17490,10 +17490,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "426c0a73dcc2740e89dfb9c27026f2ca93678da9292a189e0aa9d1192bf59cff",
-      "created_at": "2026-12-07T18:01:55.466Z"
+      "content_hash": "572eaa6bd942ca5e2d125a4de0cd073b4e4de8834158de7f7201670b5bf03909",
+      "created_at": "2026-12-08T23:42:52.058Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -17501,8 +17501,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "81920be4b69411cf8c96d5104d9fdc8a7a934688836f92c6c9c0e530b05f318a",
-      "created_at": "2026-12-07T09:29:51.172Z"
+      "content_hash": "5ffe6a25e3cf9f47b26adce15baf6f63741f79c5f9c87549d9f1ec7849e4d5e4",
+      "created_at": "2026-12-08T23:43:01.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -22311,8 +22311,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Qwen3.8-27B-DSpine-b16 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-qwen3-8-27b-dspine-b16-research-knowledge-intelligence-tencent-qwen3-.md",
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-      "content_hash": "ff1b324fc288f4acd3503eb2732789df9f40a431fd57f9ef440016bdb1601cd0",
-      "created_at": "2026-12-04T06:45:53.670Z"
+      "content_hash": "1a3c6d1bb66db95bd044fdb682d3b5c4e86822ab7522ea9ba636559f7fac4394",
+      "created_at": "2026-12-08T23:42:47.309Z"
     },
     "DOM-D-B5A599C0": {
       "record_id": "DOM-D-B5A599C0",
@@ -22362,8 +22362,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-qwen3.8-27b-dspine-b16-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-qwen3-8-27b-dspine-b16-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-qwen3.8-27b-dspine-b16-learnings",
-      "content_hash": "ba6fdb9566465c3f9981acf5f8fda05f135672bccfd0b03508c6bb9046f43586",
-      "created_at": "2026-12-04T06:46:06.343Z"
+      "content_hash": "f3ee1832d19b6b6c053d524923f13abdfba2af62c205f5fe7bc5f55ca7efbcac",
+      "created_at": "2026-12-08T23:43:02.817Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fusioncow-sulphur-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fusioncow-sulphur-3-core-invariants",

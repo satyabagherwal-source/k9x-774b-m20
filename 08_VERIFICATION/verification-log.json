@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-J2ES",
-    "timestamp": "2026-12-06T20:53:06.676Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "a4c4434f9a9f61fa8960e2458ab973764b04c9d71153547747c59dd0c75b9532",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-J2OY",
-    "timestamp": "2026-12-06T20:53:07.042Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-1FK3",
     "timestamp": "2026-12-06T21:07:23.523Z",
     "repository": "BuilderIO/builder",
@@ -7490,6 +7460,36 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-GYU5",
+    "timestamp": "2026-12-08T23:42:46.877Z",
+    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+    "contentHash": "768c0e9971d823310055f8b27dec1be43c1e86e8d4bb0797bf9879c8aa3ffd06",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-H289",
+    "timestamp": "2026-12-08T23:42:51.273Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "f0320cd7b4d6b1b82967e8b553d0e17c7d65b695acc9648225143f1e1fc5f891",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

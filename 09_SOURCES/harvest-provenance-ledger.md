@@ -17316,3 +17316,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-08T23:29:17.287Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `4fd8a1a7` | Multi-dimensional audit evidence | 2026-12-08T23:29:27.996Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `b44a85cc` | Multi-dimensional audit evidence | 2026-12-08T23:29:32.064Z |
+| `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-08T23:42:46.883Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `fbfb0473` | Multi-dimensional audit evidence | 2026-12-08T23:42:51.279Z |
