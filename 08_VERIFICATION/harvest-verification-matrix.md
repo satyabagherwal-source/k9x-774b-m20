@@ -17274,3 +17274,5 @@
 | `CYCLE-20261208-CIOU` | `2026-12-08T22:43:20.094Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12994` | Yes (`525084b0...`) |
 | `CYCLE-20261208-CMQA` | `2026-12-08T22:43:25.330Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12995` | Yes (`bc670467...`) |
 | `CYCLE-20261208-CQYA` | `2026-12-08T22:43:30.802Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12996` | Yes (`6f7a544f...`) |
+| `CYCLE-20261208-RL4V` | `2026-12-08T22:55:03.103Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`5601a82b...`) |
+| `CYCLE-20261208-RQCM` | `2026-12-08T22:55:09.862Z` | `mikelikesdesign/SwiftUI-experiments` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md` | Yes (`7deed868...`) |

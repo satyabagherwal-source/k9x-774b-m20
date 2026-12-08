@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T22:43:34.433Z",
-    "lastVerified": "2026-12-08T22:43:34.433Z",
+    "lastChecked": "2026-12-08T22:55:14.032Z",
+    "lastVerified": "2026-12-08T22:55:14.032Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -324,8 +324,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T22:10:46.365Z",
-    "lastVerified": "2026-12-08T22:10:46.365Z",
+    "lastChecked": "2026-12-08T22:55:14.022Z",
+    "lastVerified": "2026-12-08T22:55:14.022Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1360,9 +1360,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-08T17:18:38.111Z",
+    "lastChecked": "2026-12-08T22:55:09.081Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-08T17:18:38.111Z"
+    "lastVerified": "2026-12-08T22:55:09.081Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1686,9 +1686,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-07T19:03:31.416Z",
+    "lastChecked": "2026-12-08T22:55:06.625Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-07T19:03:31.416Z"
+    "lastVerified": "2026-12-08T22:55:06.625Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -4791,9 +4791,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-07T17:18:32.053Z",
+    "lastChecked": "2026-12-08T22:55:11.655Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-07T17:18:32.053Z"
+    "lastVerified": "2026-12-08T22:55:11.655Z"
   },
   "transact-rs-sqlx": {
     "name": "sqlx",
@@ -8219,9 +8219,9 @@
   "pamburus-hl": {
     "name": "hl",
     "officialUrl": "https://github.com/pamburus/hl",
-    "lastChecked": "2026-12-07T07:38:48.930Z",
+    "lastChecked": "2026-12-08T22:54:59.039Z",
     "revisionIdentifier": "3aae7bc7",
-    "lastVerified": "2026-12-07T07:38:48.930Z"
+    "lastVerified": "2026-12-08T22:54:59.039Z"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
     "name": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -11602,22 +11602,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mikelikesdesign-swiftui-experiments": {
-    "name": "SwiftUI-experiments",
+    "name": "mikelikesdesign/SwiftUI-experiments",
     "officialUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-05T22:01:29.245Z",
-    "lastVerified": "2026-12-05T22:01:29.245Z",
+    "lastChecked": "2026-12-08T22:55:09.167Z",
+    "lastVerified": "2026-12-08T22:55:09.167Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-    "contentHash": "48145aa87b0067c67220570258a229a8de8af26ed857336c5d02800e86594af0",
-    "promotedRulesCount": 1,
+    "contentHash": "7deed8688855e6829da2f3ef768eb6b307a309a75ebed174fa0cb548be054694",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "3af0984d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "google-closure-compiler": {
     "name": "google/closure-compiler",
@@ -14386,12 +14385,12 @@
     "officialUrl": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T06:16:34.175Z",
-    "lastVerified": "2026-12-04T06:16:34.175Z",
+    "lastChecked": "2026-12-08T22:55:02.305Z",
+    "lastVerified": "2026-12-08T22:55:02.305Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-    "contentHash": "421f51a21448def5c03f617cff52dac49b825e902de2d1d09f74fd498ff963b1",
+    "contentHash": "5601a82ba1441152b914d8f66a29a150ea053f408d397ff6ee1bdd090612674b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

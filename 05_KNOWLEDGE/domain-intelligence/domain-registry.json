@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T22:43:37.845Z",
+  "last_updated": "2026-12-08T22:55:16.944Z",
   "total_records": 3651,
   "domains": {
     "A": {
@@ -10384,8 +10384,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ffc785689b360a5d794fc9958819d206d46923c84b50021a5ef1d46d1e2b820a",
-      "created_at": "2026-12-08T22:32:55.414Z"
+      "content_hash": "deeb938e0d9e3ba4727a75c2341d76b95bfcdbb42d5d595ddbe444ef9aed69c3",
+      "created_at": "2026-12-08T22:55:16.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -40590,8 +40590,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-research-k.md",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "content_hash": "aa336d99e439a77e27a707bcef8133a64a062be339fa4ad1366beb60587ac39a",
-      "created_at": "2026-12-04T06:16:35.213Z"
+      "content_hash": "cca032a32274b9d92ddb3b58c2114920efc8bb4553276dbcbde61f4bf5d9ffc2",
+      "created_at": "2026-12-08T22:55:03.399Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -40599,8 +40599,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-learnings-.md",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
-      "content_hash": "e96620857a9f3a31a273a30f67925b06b42d71502383fe7e1edaa75752a05a80",
-      "created_at": "2026-12-04T06:16:54.164Z"
+      "content_hash": "efb9dea39096e2feccdc9ec4f27d3701a83472440b426fdcf8717b746cb35948",
+      "created_at": "2026-12-08T22:55:14.567Z"
     },
     "DOM-H-1273A85F": {
       "record_id": "DOM-H-1273A85F",
@@ -49989,8 +49989,8 @@
       "title": "Architecture Intelligence: mikelikesdesign/SwiftUI-experiments Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-architecture-intelligence-mikelikesdesign-sw.md",
       "repository": "mikelikesdesign/SwiftUI-experiments",
-      "content_hash": "599ded66b1979fb45a4467cb24b34c0243a1019c2b2a2559d3086b18577bddd9",
-      "created_at": "2026-12-03T07:27:00.396Z"
+      "content_hash": "817264a523dc06cb0daa2de218527b7fd5857863e3362f112ecc83bb045ce3b9",
+      "created_at": "2026-12-08T22:55:10.502Z"
     },
     "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv",
@@ -49998,8 +49998,8 @@
       "title": "Architecture Intelligence: mikelikesdesign-swiftui-experiments-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-learnings-architecture-intelligence-mikelike.md",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
-      "content_hash": "9e4ec1ae26f8bc60f44b533dd0fd46df888998157d9de33bcf6be39064d6c83e",
-      "created_at": "2026-12-03T07:27:14.517Z"
+      "content_hash": "e05b22a413cd629aecb790327cc079e01729c0f99cbe8af19f403a23fd977d3a",
+      "created_at": "2026-12-08T22:55:15.798Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants",

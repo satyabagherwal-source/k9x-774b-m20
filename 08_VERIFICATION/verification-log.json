@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-BTH5",
-    "timestamp": "2026-12-06T19:23:29.657Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-4XDY",
-    "timestamp": "2026-12-06T19:46:07.750Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-KHFN",
     "timestamp": "2026-12-06T19:58:13.571Z",
     "repository": "StarRocks/starrocks",
@@ -7492,6 +7462,36 @@
     "contentHash": "6f7a544f0c2833abdab22c31f0652c46f08ec21b5f92713a189bc9532e7eba8d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-RL4V",
+    "timestamp": "2026-12-08T22:55:03.103Z",
+    "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+    "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
+    "contentHash": "5601a82ba1441152b914d8f66a29a150ea053f408d397ff6ee1bdd090612674b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-RQCM",
+    "timestamp": "2026-12-08T22:55:09.862Z",
+    "repository": "mikelikesdesign/SwiftUI-experiments",
+    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+    "contentHash": "7deed8688855e6829da2f3ef768eb6b307a309a75ebed174fa0cb548be054694",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

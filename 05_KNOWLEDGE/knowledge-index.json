@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T22:43:38.100Z",
+  "last_updated": "2026-12-08T22:55:17.198Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32611,
+  "total_items": 32612,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffc785689b360a5d794fc9958819d206d46923c84b50021a5ef1d46d1e2b820a",
+      "content_hash": "deeb938e0d9e3ba4727a75c2341d76b95bfcdbb42d5d595ddbe444ef9aed69c3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T22:32:55.414Z"
+      "persisted_at": "2026-12-08T22:55:16.944Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe07d5532cffac8ae01be4f87340b31ef4cd4e170152271230b7e8934ba9df16",
+      "content_hash": "4a1d33214307761e5b46b7219acfb9743fc56ce4d38d6f45ac3be02fa3643771",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:32:55.662Z"
+      "persisted_at": "2026-12-08T22:55:17.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -296073,7 +296073,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
       "source_version": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "421f51a21448def5c03f617cff52dac49b825e902de2d1d09f74fd498ff963b1",
+      "content_hash": "5601a82ba1441152b914d8f66a29a150ea053f408d397ff6ee1bdd090612674b",
       "dossier_path": "07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md",
       "promoted_rules": [
@@ -296093,7 +296093,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:16:34.636Z",
+      "verified_at": "2026-12-08T22:55:02.789Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -333695,9 +333695,9 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
       "source_version": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "aa336d99e439a77e27a707bcef8133a64a062be339fa4ad1366beb60587ac39a",
+      "content_hash": "cca032a32274b9d92ddb3b58c2114920efc8bb4553276dbcbde61f4bf5d9ffc2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:16:35.213Z"
+      "persisted_at": "2026-12-08T22:55:03.399Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -333707,9 +333707,9 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e96620857a9f3a31a273a30f67925b06b42d71502383fe7e1edaa75752a05a80",
+      "content_hash": "efb9dea39096e2feccdc9ec4f27d3701a83472440b426fdcf8717b746cb35948",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:16:54.164Z"
+      "persisted_at": "2026-12-08T22:55:14.567Z"
     },
     "rule-9897": {
       "learning_id": "rule-9897",
@@ -371222,13 +371222,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z4GR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RVMD-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3ec6f458e39dc04ab045d0c04eb41e3ee66386614c4e0386db25afc63586d8d",
+      "content_hash": "97fa57c16bc6ad77e9fd58310cc8b1f8d0398aaf965aa2e7e36b5ad60f98579e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T22:32:55.134Z"
+      "persisted_at": "2026-12-08T22:55:16.696Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -381792,8 +381792,8 @@
       "slug": "mikelikesdesign-swiftui-experiments",
       "platform": "github",
       "source_url": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-      "source_version": "3af0984d",
-      "content_hash": "48145aa87b0067c67220570258a229a8de8af26ed857336c5d02800e86594af0",
+      "source_version": "1474851c",
+      "content_hash": "7deed8688855e6829da2f3ef768eb6b307a309a75ebed174fa0cb548be054694",
       "dossier_path": "07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
       "promoted_rules": [
@@ -381813,7 +381813,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:26:59.288Z",
+      "verified_at": "2026-12-08T22:55:09.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -381855,10 +381855,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-architecture-intelligence-mikelikesdesign-sw.md",
       "title": "Architecture Intelligence: mikelikesdesign/SwiftUI-experiments Core Invariants",
       "repository": "mikelikesdesign/SwiftUI-experiments",
-      "source_version": "3af0984d",
-      "content_hash": "599ded66b1979fb45a4467cb24b34c0243a1019c2b2a2559d3086b18577bddd9",
+      "source_version": "1474851c",
+      "content_hash": "817264a523dc06cb0daa2de218527b7fd5857863e3362f112ecc83bb045ce3b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:27:00.396Z"
+      "persisted_at": "2026-12-08T22:55:10.502Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikelikesdesign-swiftui-experi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikelikesdesign-swiftui-experi",
@@ -381868,9 +381868,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mikelikesdesign-swiftui-experiments-learnings",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dc14d1302a22731fd5d82a4e83034d05b98ecc3d6a3de51a6d54832edc329fb",
+      "content_hash": "cf9627c1a52b2e87e9726b8697a1b0f8531a64cdd9d9d3a181a347a422b695ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:27:14.819Z"
+      "persisted_at": "2026-12-08T22:55:16.033Z"
     },
     "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv": {
       "item_id": "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv",
@@ -381880,9 +381880,9 @@
       "title": "Architecture Intelligence: mikelikesdesign-swiftui-experiments-learnings Core Invariants",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e4ec1ae26f8bc60f44b533dd0fd46df888998157d9de33bcf6be39064d6c83e",
+      "content_hash": "e05b22a413cd629aecb790327cc079e01729c0f99cbe8af19f403a23fd977d3a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:27:14.517Z"
+      "persisted_at": "2026-12-08T22:55:15.798Z"
     },
     "rule-11098": {
       "learning_id": "rule-11098",
@@ -453878,6 +453878,18 @@
       "content_hash": "23f74f796eeda2fb918ae76bf5c7144f455a127c7e83d13318fec36abb91fce5",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T22:43:37.561Z"
+    },
+    "candidate_directive-add-swipe-rows-experiment-and-demo": {
+      "item_id": "candidate_directive-add-swipe-rows-experiment-and-demo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RUQA-add-swipe-rows-experiment-and-demo.md",
+      "title": "Add swipe rows experiment and demo",
+      "repository": "mikelikesdesign-swiftui-experiments-learnings",
+      "source_version": "HEAD",
+      "content_hash": "137e7816e62967036bc80d0847c9b5551f1c4ddb4164ca00a97ebac51d1bbe46",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T22:55:15.542Z"
     }
   },
   "ai-builder-brain": {

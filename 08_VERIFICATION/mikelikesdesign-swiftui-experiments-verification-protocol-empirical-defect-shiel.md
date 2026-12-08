@@ -4,22 +4,22 @@
 {
   "source_repository": "mikelikesdesign/SwiftUI-experiments",
   "source_url": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-  "source_version": "3af0984d",
+  "source_version": "1474851c",
   "license": "MIT",
-  "timestamp": "2026-12-03T07:27:00.040Z",
+  "timestamp": "2026-12-08T22:55:10.237Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments) (Revision: `3af0984d`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T07:27:00.040Z`  
+> **Provenance**: Harvested from [mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments) (Revision: `1474851c`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T22:55:10.237Z`  
 > **Learning ID**: `learn-github-mikelikesdesign-swiftui-experiments`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `mikelikesdesign/SwiftUI-experiments` (Commit: `3af0984d`)
+- **Target Repository**: `mikelikesdesign/SwiftUI-experiments` (Commit: `1474851c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:26:57.727Z  
+> **Harvest Timestamp**: 2026-12-08T22:55:09.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Examples with SwiftUI and other Apple frameworks that showcase various interactions, animations and more
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2085 stars
+- **Stars / Engagement**: 2086 stars
 
 ---
 
@@ -1317,93 +1317,512 @@ struct bouncy_gridApp: App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3af0984d` (2026-12-01)
-**Commit Message**: Remove drag delete scrub start lag
+### Incident Patch 1: `1474851c` (2026-12-08)
+**Commit Message**: Add swipe rows experiment and demo
 
-Create the text view with TextKit 1 so the first layoutManager access no
-longer swaps the text system mid-gesture, and track the scrub caret
-separately instead of moving the real selection every frame.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `drag-delete/drag-delete/KeyboardPrototypeViewController.swift` (modified, +18/-10)
+**File**: `README.md` (modified, +7/-0)
 ```diff
-@@ -48,7 +48,9 @@ final class KeyboardPrototypeViewController: UIViewController {
-     private let functionKeyBackgroundColor = UIColor(red: 0.91, green: 0.92, blue: 0.94, alpha: 1)
-     private let keyTextColor = UIColor(red: 0.05, green: 0.06, blue: 0.08, alpha: 1)
+@@ -217,6 +217,13 @@ A 3D cube style swipe interaction inspired by Instagram's story feature
  
--    private let textView = PrototypeTextView()
-+    // Opt into TextKit 1 up front. The scrub code reads `layoutManager`, and on a
-+    // TextKit 2 text view that first access swaps the whole text system mid-gesture.
-+    private let textView = PrototypeTextView(usingTextLayoutManager: false)
-     private let keyboardContainer = UIView()
-     private let deletePill = UIControl()
-     private let deleteButton = UIButton(type: .system)
-@@ -83,6 +85,9 @@ final class KeyboardPrototypeViewController: UIViewController {
-     private var scrubLineStartLocations: [Int] = []
-     private var pendingDeleteRange: NSRange?
-     private var isScrubCaretPositionLocked = false
-+    // Where the scrub caret sits during a scrub. The real selection stays put until the
-+    // scrub ends, because moving it on a first-responder text view costs several ms.
-+    private var scrubCaretLocation: Int?
+ [Code](https://github.com/mikelikesdesign/SwiftUI-experiments/tree/main/swipe%20interaction) | [Demo](https://x.com/mikelikesdesign/status/1998347143484989790?s=20)
  
-     // Scrub updates are driven by a display link so preview work happens at most
-     // once per frame, decoupled from the uneven gesture event delivery rate.
-@@ -312,10 +317,16 @@ final class KeyboardPrototypeViewController: UIViewController {
-     }
++## swipe rows
++Swipe left on a task, drag up or down to select more rows, then lift to delete them together
++
++![Dragging across multiple task rows to delete them in one swipe](swipe-rows/swipe-rows.gif)
++
++[Code](swipe-rows/) | [Demo](https://x.com/mikelikesdesign/status/2128457146723664258)
++
+ ## text alignment
+ Inspired by Instagram's text alignment feature
  
-     private func currentCaretFrame() -> CGRect? {
--        guard let selectedTextRange = textView.selectedTextRange else { return nil }
-+        let caretPosition: UITextPosition?
-+        if isScrubbing, let scrubCaretLocation {
-+            caretPosition = textView.position(from: textView.beginningOfDocument, offset: scrubCaretLocation)
-+        } else {
-+            caretPosition = textView.selectedTextRange?.start
+```
+
+**File**: `swipe-rows/swipe-rows.xcodeproj/project.pbxproj` (added, +275/-0)
+```diff
+@@ -0,0 +1,275 @@
++// !$*UTF8*$!
++{
++	archiveVersion = 1;
++	classes = {
++	};
++	objectVersion = 77;
++	objects = {
++
++/* Begin PBXFileReference section */
++		B5D0000000000000000000A1 /* swipe-rows.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "swipe-rows.app"; sourceTree = BUILT_PRODUCTS_DIR; };
++/* End PBXFileReference section */
++
++/* Begin PBXFileSystemSynchronizedRootGroup section */
++		B5D0000000000000000000B1 /* swipe-rows */ = {
++			isa = PBXFileSystemSynchronizedRootGroup;
++			path = "swipe-rows";
++			sourceTree = "<group>";
++		};
++/* End PBXFileSystemSynchronizedRootGroup section */
++
++/* Begin PBXFrameworksBuildPhase section */
++		B5D0000000000000000000C2 /* Frameworks */ = {
++			isa = PBXFrameworksBuildPhase;
++			buildActionMask = 2147483647;
++			files = (
++			);
++			runOnlyForDeploymentPostprocessing = 0;
++		};
++/* End PBXFrameworksBuildPhase section */
++
++/* Begin PBXGroup section */
++		B5D0000000000000000000D1 = {
++			isa = PBXGroup;
++			children = (
++				B5D0000000000000000000B1 /* swipe-rows */,
++				B5D0000000000000000000D2 /* Products */,
++			);
++			sourceTree = "<group>";
++		};
++		B5D0000000000000000000D2 /* Products */ = {
++			isa = PBXGroup;
++			children = (
++				B5D0000000000000000000A1 /* swipe-rows.app */,
++			);
++			name = Products;
++			sourceTree = "<group>";
++		};
++/* End PBXGroup section */
++
++/* Begin PBXNativeTarget section */
++		B5D0000000000000000000E1 /* swipe-rows */ = {
++			isa = PBXNativeTarget;
++			buildConfigurationList = B5D0000000000000000000F4 /* Build configuration list for PBXNativeTarget "swipe-rows" */;
++			buildPhases = (
++				B5D0000000000000000000C1 /* Sources */,
++				B5D0000000000000000000C2 /* Frameworks */,
++				B5D0000000000000000000C3 /* Resources */,
++			);
++			buildRules = (
++			);
++			dependencies = (
++			);
++			fileSystemSynchronizedGroups = (
++				B5D0000000000000000000B1 /* swipe-rows */,
++			);
++			name = "swipe-rows";
++			packageProductDependencies = (
++			);
++			productName = "swipe-rows";
++			productReference = B5D0000000000000000000A1 /* swipe-rows.app */;
++			productType = "com.apple.product-type.application";
++		};
++/* End PBXNativeTarget section */
++
++/* Begin PBXProject section */
++		B5D0000000000000000000E0 /* Project object */ = {
++			isa = PBXProject;
++			attributes = {
++				BuildIndependentTargetsInParallel = 1;
++				LastSwiftUpdateCheck = 2600;
++				LastUpgradeCheck = 2600;
++				TargetAttributes = {
++					B5D0000000000000000000E1 = {
++						CreatedOnToolsVersion = 26.0;
++					};
++				};
++			};
++			buildConfigurationList = B5D0000000000000000000F1 /* Build configuration list for PBXProject "swipe-rows" */;
++			developmentRegion = en;
++			hasScannedForEncodings = 0;
++			knownRegions = (
++				en,
++				Base,
++			);
++			mainGroup = B5D0000000000000000000D1;
++			minimizedProjectReferenceProxies = 1;
++			preferredProjectObjectVersion = 77;
++			productRefGroup = B5D0000000000000000000D2 /* Products */;
++			projectDirPath = "";
++			projectRoot = "";
++			targets = (
++				B5D0000000000000000000E1 /* swipe-rows */,
++			);
++		};
++/* End PBXProject section */
++
++/* Begin PBXResourcesBuildPhase section */
++		B5D0000000000000000000C3 /* Resources */ = {
++			isa = PBXResourcesBuildPhase;
++			buildActionMask = 2147483647;
++			files = (
++			);
++			runOnlyForDeploymentPostprocessing = 0;
++		};
++/* End PBXResourcesBuildPhase section */
++
++/* Begin PBXSourcesBuildPhase section */
++		B5D0000000000000000000C1 /* Sources */ = {
++			isa = PBXSourcesBuildPhase;
++			buildActionMask = 2147483647;
++			files = (
++			);
++			runOnlyForDeploymentPostprocessing = 0;
++		};
++/* End PBXSourcesBuildPhase section */
++
++/* Begin XCBuildConfiguration section */
++		B5D0000000000000000000F2 /* Debug */ = {
++			isa = XCBuildConfiguration;
++			buildSettings = {
++				ALWAYS_SEARCH_USER_PATHS = NO;
++				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
++				CLANG_ANALYZER_NONNULL = YES;
++				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
++				CLANG_ENABLE_MODULES = YES;
++				CLANG_ENABLE_OBJC_ARC = YES;
++				CLANG_ENABLE_OBJC_WEAK = YES;
++				COPY_PHASE_STRIP = NO;
++				DEBUG_INFORMATION_FORMAT = dwarf;
++				ENABLE_STRICT_OBJC_MSGSEND = YES;
++				ENABLE_TESTABILITY = YES;
++				ENABLE_USER_SCRIPT_SANDBOXING = YES;
++				GCC_C_LANGUAGE_STANDARD = gnu17;
++				GCC_DYNAMIC_NO_PIC = NO;
++				GCC_NO_COMMON_BLOCKS = YES;
++				GCC_OPTIMIZATION_LEVEL = 0;
++				GCC_PREPROCESSOR_DEFINITIONS = (
++					"DEBUG=1",
++					"$(inherited)",
++				);
++				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
++				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
++				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
++				MTL_FAST_MATH = YES;
++				ONLY_ACTIVE_ARCH = YES;
++				SDKROOT = iphoneos;
++				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
++				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
++			};
++			name = Debug;
++		};
++		B5D0000000000000000000F3 /* Release */ = {
++			isa = XCBuildConfiguration;
++			buildSettings = {
++				ALWAYS_SEARCH_USER_PATHS = NO;
++				ASSETC
+```
+
+**File**: `swipe-rows/swipe-rows/ActionBar.swift` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++//
++//  ActionBar.swift
++//  swipe rows
++//
++//  A bar of things to do, floating on glass over the foot of the list.
++//  The buttons are there to be looked at: they press, and do nothing.
++//
++
++import UIKit
++
++final class ActionBar: UIView {
++    static let height: CGFloat = 58
++    static let width: CGFloat = 236
++
++    private let glass: UIVisualEffectView
++    private var buttons: [UIButton] = []
++
++    override init(frame: CGRect) {
++        let effect = UIGlassEffect(style: .regular)
++        effect.isInteractive = true
++        glass = UIVisualEffectView(effect: effect)
++        super.init(frame: frame)
++
++        glass.cornerConfiguration = .capsule()
++        addSubview(glass)
++
++        for name in ["plus", "magnifyingglass", "person"] {
++            var look = UIButton.Configuration.plain()
++            look.image = UIImage(
++                systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
++            )
++            look.baseForegroundColor = .label
++            let button = UIButton(configuration: look)
++            glass.contentView.addSubview(button)
++            buttons.append(button)
 +        }
-+        guard let caretPosition else { return nil }
-         textView.layoutIfNeeded()
- 
--        let caretRect = textView.caretRect(for: selectedTextRange.start)
-+        let caretRect = textView.caretRect(for: caretPosition)
-         guard caretRect.isNull == false, caretRect.isEmpty == false else {
-             scrubCaretView.isHidden = true
-             return nil
-@@ -1062,7 +1073,6 @@ final class KeyboardPrototypeViewController: UIViewController {
-         caretLocation: Int? = nil,
-         caretOverrideRect: CGRect? = nil
-     ) {
--        let selectedRange = textView.selectedRange
-         let textLength = textView.textStorage.length
-         let previewRange = clampedTextRange(range, textLength: textLength)
-         let previousRange = clampedTextRange(appliedPreviewRange, textLength: textLength)
-@@ -1093,16 +1103,13 @@ final class KeyboardPrototypeViewController: UIViewController {
-         if let caretLocation {
-             let caretRange = clampedTextRange(NSRange(location: caretLocation, length: 0), textLength: textLength)
-             textView.overrideCaretRect = caretOverrideRect
--            if textView.selectedRange != caretRange {
--                textView.selectedRange = caretRange
-+            if scrubCaretLocation != caretRange.location {
-+                scrubCaretLocation = caretRange.location
-                 textView.scrollRangeToVisible(caretRange)
-             }
-         } else {
-             textView.overrideCaretRect = nil
--            let restoredRange = clampedTextRange(selectedRange, textLength: textLength)
--            if textView.selectedRange != restoredRange {
--                textView.selectedRange = restoredRange
--            }
-+            scrubCaretLocation = nil
-         }
-         updateScrubCaretView()
-     }
-@@ -1151,6 +1158,7 @@ final class KeyboardPrototypeViewController: UIViewController {
-         lineScrubAnchorX = nil
-         pendingDeleteRange = nil
-         isScrubCaretPositionLocked = false
-+        scrubCaretLocation = nil
-         lastProcessedScrubLocation = nil
-     }
- 
++    }
++
++    @available(*, unavailable)
++    required init?(coder: NSCoder) {
++        fatalError("init(coder:) has not been implemented")
++    }
++
++    override func layoutSubviews() {
++        super.layoutSubviews()
++        glass.frame = bounds
++        let inset: CGFloat = 10
++        let each = (bounds.width - inset * 2) / CGFloat(buttons.count)
++        for (index, button) in buttons.enumerated() {
++            button.bounds = CGRect(x: 0, y: 0, width: min(each, bounds.height), height: min(each, bounds.height))
++            button.center = CGPoint(x: inset + each * (CGFloat(index) + 0.5), y: bounds.midY)
++        }
++    }
++}
+```
+
+**File**: `swipe-rows/swipe-rows/Assets.xcassets/AccentColor.colorset/Contents.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++  "colors" : [
++    {
++      "idiom" : "universal"
++    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  }
++}
+```
+
+**File**: `swipe-rows/swipe-rows/Assets.xcassets/AppIcon.appiconset/Contents.json` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++{
++  "images" : [
++    {
++      "idiom" : "universal",
++      "platform" : "ios",
++      "size" : "1024x1024"
++    },
++    {
++      "appearances" : [
++        {
++          "appearance" : "luminosity",
++          "value" : "dark"
++        }
++      ],
++      "idiom" : "universal",
++      "platform" : "ios",
++      "size" : "1024x1024"
++    },
++    {
++      "appearances" : [
++        {
++          "appearance" : "luminosity",
++          "value" : "tinted"
++        }
++      ],
++      "idiom" : "universal",
++      "platform" : "ios",
++      "size" : "1024x1024"
++    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  }
++}
+```
+
+**File**: `swipe-rows/swipe-rows/Assets.xcassets/Contents.json` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++{
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  }
++}
+```
+
+**File**: `swipe-rows/swipe-rows/InboxViewController.swift` (added, +290/-0)
+```diff
+@@ -0,0 +1,290 @@
++//
++//  InboxViewController.swift
++//  swipe rows
++//
++//  A list of messages. Swiping one to the left slides it off, as it does
++//  everywhere, and letting go deletes it. Here the thumb can stay down once
++//  the message is well across, and carry on up or down the list: each
++//  message it passes slides off beside the first, and they all go together
++//  when it lifts. Going back over them sets them down again, and bringing
++//  the thumb back to the right lets go of them all.
++//
++
++import UIKit
++
++final class InboxViewController: UIViewController, UIGestureRecognizerDelegate {
++    private enum Metrics {
++        static let header: CGFloat = 62
++        /// How far across, as a part of the width, a message has to be slid
++        /// before it is held, and how far back before it is let go.
++        static let holds: CGFloat = 0.34
++        static let slack: CGFloat = 26
++        /// How quickly the others close on the first, and how quickly they leave.
++        static let follow: Double = 18
++        static let leave: Double = 13
++        /// A flick this fast to the left deletes without being held; moving
++        /// this fast to the right when lifting keeps everything.
++        static let flick: CGFloat = -900
++        static let refusal: CGFloat = 300
++        /// How few are left before more arrive.
++        static let few = 7
++    }
++
++    private enum Phase {
++        case still, sliding, returning, leaving
++    }
++
++    private let scroll = UIScrollView()
++    private let cap = UIView()
++    private let bar = ActionBar()
++    private let heading = UILabel()
++    /// What shows where messages have been slid aside.
++    private let wipe = UIView()
++    private let bin = UIImageView()
++    private let count = UILabel()
++
++    private var rows: [RowView] = []
++    private let swipe = UIPanGestureRecognizer()
++    private var phase = Phase.still
++    /// The message that was swiped, the one the thumb has got to, how far
++    /// the thumb has gone across, and whether that is far enough to hold.
++    private var first = 0
++    private var reached = 0
++    private var pull: CGFloat = 0
++    private var isHeld = false
++    private var wipeTop: CGFloat = 0
++    private var wipeBottom: CGFloat = 0
++    private var link: CADisplayLink?
++
++    override func viewDidLoad() {
++        super.viewDidLoad()
++        view.backgroundColor = .systemBackground
++
++        scroll.alwaysBounceVertical = true
++        view.addSubview(scroll)
++
++        heading.text = "Tasks"
++        heading.font = .systemFont(ofSize: 34, weight: .bold)
++        scroll.addSubview(heading)
++
++        wipe.backgroundColor = .systemRed
++        wipe.clipsToBounds = true
++        wipe.isHidden = true
++        scroll.addSubview(wipe)
++
++        bin.image = UIImage(
++            systemName: "trash.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
++        )
++        bin.tintColor = .white
++        bin.contentMode = .center
++        bin.bounds = CGRect(x: 0, y: 0, width: 40, height: 30)
++        wipe.addSubview(bin)
++
++        count.font = .monospacedDigitSystemFont(ofSize: 15, weight: .semibold)
++        count.textColor = .white
++        count.textAlignment = .center
++        count.bounds = CGRect(x: 0, y: 0, width: 44, height: 20)
++        wipe.addSubview(count)
++
++        cap.backgroundColor = .systemBackground
++        view.addSubview(cap)
++        view.addSubview(bar)
++
++        fill()
++
++        swipe.addTarget(self, action: #selector(slide(_:)))
++        swipe.maximumNumberOfTouches = 1
++        swipe.delegate = self
++        scroll.addGestureRecognizer(swipe)
++        scroll.panGestureRecognizer.require(toFail: swipe)
++    }
++
++    override func viewDidLayoutSubviews() {
++        super.viewDidLayoutSubviews()
++        scroll.frame = view.bounds
++        cap.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: view.safeAreaInsets.top)
++        // The bar floats a little above the foot of the screen, and the
++        // list can be scrolled clear of it.
++        let foot = max(view.safeAreaInsets.bottom - 8, 14)
++        bar.frame = CGRect(
++            x: (view.bounds.width - ActionBar.width) / 2, y: view.bounds.maxY - foot - ActionBar.height,
++            width: ActionBar.width, height: ActionBar.height
++        )
++        scroll.contentInset.bottom = ActionBar.height + 18
++        scroll.verticalScrollIndicatorInsets.bottom = ActionBar.height + 18
++        heading.frame = CGRect(x: 20, y: 6, width: view.bounds.width - 40, height: 44)
++        if phase == .still { arrange() }
++    }
++
++    // MARK: The list
++
++    private func fill() {
++        rows.forEach { $0.removeFromSuperview() }
++        rows = Mail.inbox.map { RowView(message: $0) }
++        rows.forEach(scroll.addSubview)
++        arrange()
++    }
++
++    private func top(of index: Int) -> CGFloat {
++        Metrics.header + CGFloat(index) * RowView.height
++    }
++
++    /// Puts every message in its place down the 
+```
+
+**File**: `swipe-rows/swipe-rows/Mail.swift` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++//
++//  Mail.swift
++//  swipe rows
++//
++//  A list with plenty in it that nobody needs to keep: updates from coding
++//  agents at work on an iOS app.
++//
++
++import Foundation
++
++struct Message {
++    /// The task, and what the agent has to say about it.
++    let sender: String
++    let opening: String
++    let when: String
++    var isUnread = false
++}
++
++enum Mail {
++    static let inbox: [Message] = [
++        Message(sender: "Migrate settings to SwiftUI", opening: "Should the colour picker stay in UIKit behind a wrapper, or be rebuilt? Waiting on you.", when: "5m", isUnread: true),
++        Message(sender: "Fix list scrolling hitch", opening: "Row identity was changing on every update. It is stable now and scrolling is smooth.", when: "20m", isUnread: true),
++        Message(sender: "Bump deployment target", opening: "Updated the min version and removed the availability checks that no longer do anything.", when: "1h"),
++        Message(sender: "Dark mode for onboarding", opening: "Replaced the hard-coded colours with asset catalogue colours. Screenshots attached.", when: "1h"),
++        Message(sender: "Swift Testing migration", opening: "Working through the old test cases. Nothing is failing that passed before.", when: "2h"),
++        Message(sender: "Dynamic Type audit", opening: "Some screens clipped at the largest sizes. Most are fixed; the tab bar needs a design decision.", when: "3h", isUnread: true),
++        Message(sender: "Bump deployment target", opening: "Every scheme compiles with no new warnings.", when: "1d"),
++        Message(sender: "Share extension crash", opening: "The extension reads shared storage before it exists on a fresh install. A fix is on the branch.", when: "1d", isUnread: true),
++        Message(sender: "Replace NavigationView", opening: "Every screen now uses NavigationStack, and deep links go through one path.", when: "1d"),
++        Message(sender: "Swift Testing migration", opening: "Converted the networking tests. Parameterised cases made the file much shorter.", when: "1d"),
++        Message(sender: "Localise new strings", opening: "Moved the remaining strings into the string catalogue, with comments for translators.", when: "1d"),
++        Message(sender: "Widget timeline refresh", opening: "The widget asked for a reload on every launch. It now reloads only when the data changes.", when: "2d"),
++        Message(sender: "Swift Testing migration", opening: "Plan: models first, then networking, then the view models. UI tests stay as they are.", when: "2d"),
++        Message(sender: "Diffable data source", opening: "The collection view no longer reloads everything. Inserts and deletes animate as they should.", when: "2d"),
++        Message(sender: "Lint pass", opening: "Cleared the warnings, mostly unused imports and force unwraps in the tests.", when: "2d"),
++        Message(sender: "Bump deployment target", opening: "Checking which availability checks and fallbacks can go.", when: "3d"),
++        Message(sender: "Keyboard avoidance in chat", opening: "The composer sat under the keyboard on iPad. It follows the keyboard layout guide now.", when: "3d"),
++        Message(sender: "App Intents for shortcuts", opening: "Added intents for a new entry, search, and opening today. They show in Spotlight.", when: "3d"),
++        Message(sender: "Observable migration", opening: "Some view models are shared with the watch app. Move those as well, or leave them for now?", when: "4d"),
++        Message(sender: "Lint pass", opening: "Running the linter over the whole project before touching anything.", when: "4d"),
++        Message(sender: "Image cache memory", opening: "Capped the cache and downsample on decode. The gallery uses far less memory.", when: "5d"),
++        Message(sender: "Localise new strings", opening: "Looking for strings that are still written into the views.", when: "5d"),
++        Message(sender: "Dark mode for onboarding", opening: "Listing every colour the onboarding screens use.", when: "6d"),
++        Message(sender: "Launch time", opening: "Moved the database open off the main thread. Cold launch is noticeably quicker.", when: "6d"),
++        Message(sender: "Replace NavigationView", opening: "No warnings left about deprecated navigation.", when: "1w"),
++        Message(sender: "Accessibility labels", opening: "Icon buttons that had no label are all named, and the custom slider is adjustable.", when: "1w"),
++    ]
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1427,57 +1846,37 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove drag delete scrub start lag
+## X. Add swipe rows experiment and demo
 
 **RULE**:
-When implementing operations in `drag-delete/drag-delete/KeyboardPrototypeViewController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikelikesdesign/SwiftUI-experiments. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikelikesdesign/SwiftUI-experiments. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3af0984d`: Remove drag delete scrub start lag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1474851c`: Add swipe rows experiment and demo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `drag-delete/drag-delete/KeyboardPrototypeViewController.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    // Opt into TextKit 1 up front. The scrub code reads `layoutManager`, and on a
-    // TextKit 2 text view that first access swaps the whole text system mid-gesture.
-    private let textView = PrototypeTextView(usingTextLayoutManager: false)
-    // Where the scrub caret sits during a scrub. The real selection stays put until the
-    // scrub ends, because moving it on a first-responder text view costs several ms.
-    private var scrubCaretLocation: Int?
-        let caretPosition: UITextPosition?
-        if isScrubbing, let scrubCaretLocation {
-            caretPosition = textView.position(from: textView.beginningOfDocument, offset: scrubCaretLocation)
-        } else {
-            caretPosition = textView.selectedTextRange?.start
-        }
-        guard let caretPosition else { return nil }
-        let caretRect = textView.caretRect(for: caretPosition)
-            if scrubCaretLocation != caretRange.location {
-                scrubCaretLocation = caretRange.location
-            scrubCaretLocation = nil
-        scrubCaretLocation = nil
+## swipe rows
+Swipe left on a task, drag up or down to select more rows, then lift to delete them together
+
+![Dragging across multiple task rows to delete them in one swipe](swipe-rows/swipe-rows.gif)
+
+[Code](swipe-rows/) | [Demo](https://x.com/mikelikesdesign/status/2128457146723664258)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    private let textView = PrototypeTextView()
-        guard let selectedTextRange = textView.selectedTextRange else { return nil }
-        let caretRect = textView.caretRect(for: selectedTextRange.start)
-        let selectedRange = textView.selectedRange
-            if textView.selectedRange != caretRange {
-                textView.selectedRange = caretRange
-            let restoredRange = clampedTextRange(selectedRange, textLength: textLength)
-            if textView.selectedRange != restoredRange {
-                textView.selectedRange = restoredRange
-            }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3af0984d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1474851c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

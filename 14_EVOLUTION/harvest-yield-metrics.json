@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T22:43:30.814Z",
-  "total_cycles_completed": 16322,
-  "total_learnings_persisted": 16322,
+  "last_updated": "2026-12-08T22:55:09.938Z",
+  "total_cycles_completed": 16324,
+  "total_learnings_persisted": 16324,
   "total_rules_promoted": 14076,
   "history": [
-    {
-      "timestamp": "2026-12-08T05:45:45.815Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T05:57:39.046Z",
-      "repository": "PKU-DAIR/AutoSci",
-      "learningId": "learn-github-pku-dair-autosci",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T05:57:42.252Z",
       "repository": "unsloth/flint-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T22:55:03.114Z",
+      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T22:55:09.938Z",
+      "repository": "mikelikesdesign/SwiftUI-experiments",
+      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

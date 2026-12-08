@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T22:43:37.198Z",
+  "updated_at": "2026-12-08T22:55:15.205Z",
   "stats": {
-    "total_discovered": 16011,
-    "approved_pending_harvest": 15210,
+    "total_discovered": 16014,
+    "approved_pending_harvest": 15213,
     "harvested_count": 0,
     "rejected_count": 801,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15223,
+      "COMMUNITY_AND_EXPERT": 15226,
       "OFFICIAL_DOCUMENTATION": 448,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -346665,6 +346665,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
         "fileName": "wzh4869-appports-learnings.md"
+      }
+    },
+    "SRC-309988989A34": {
+      "id": "SRC-309988989A34",
+      "url": "https://github.com/mikelikesdesign/SwiftUI-experiments/tree/main/swipe%20interaction",
+      "title": "https://github.com/mikelikesdesign/SwiftUI-experiments/tree/main/swipe%20interaction",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T22:55:14.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
+        "fileName": "mikelikesdesign-swiftui-experiments-learnings.md"
+      }
+    },
+    "SRC-0C62011F8D6D": {
+      "id": "SRC-0C62011F8D6D",
+      "url": "https://x.com/mikelikesdesign/status/1998347143484989790?s=20",
+      "title": "https://x.com/mikelikesdesign/status/1998347143484989790?s=20",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T22:55:15.078Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
+        "fileName": "mikelikesdesign-swiftui-experiments-learnings.md"
+      }
+    },
+    "SRC-C0E39CF7BF77": {
+      "id": "SRC-C0E39CF7BF77",
+      "url": "https://x.com/mikelikesdesign/status/2128457146723664258",
+      "title": "https://x.com/mikelikesdesign/status/2128457146723664258",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T22:55:15.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
+        "fileName": "mikelikesdesign-swiftui-experiments-learnings.md"
       }
     }
   }

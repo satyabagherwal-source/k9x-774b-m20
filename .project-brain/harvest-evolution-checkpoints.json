@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T22:43:38.327Z",
+  "last_updated": "2026-12-08T22:55:17.406Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-08T22:32:54.703Z",
+      "processed_at": "2026-12-08T22:55:16.274Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1838,7 +1838,7 @@
       "staged_for_review": 1
     },
     "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md": {
-      "processed_at": "2026-12-04T06:16:53.845Z",
+      "processed_at": "2026-12-08T22:55:14.234Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4068,7 +4068,7 @@
       "staged_for_review": 1
     },
     "mikelikesdesign-swiftui-experiments-learnings.md": {
-      "processed_at": "2026-12-03T07:27:13.777Z",
+      "processed_at": "2026-12-08T22:55:14.847Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9036,
+  "total_dossiers_evaluated": 9039,
   "total_canonical_promoted": 826,
-  "total_staged_for_review": 6790
+  "total_staged_for_review": 6793
 }

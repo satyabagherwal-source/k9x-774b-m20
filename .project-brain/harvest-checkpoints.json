@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T22:43:30.817Z",
+  "last_updated": "2026-12-08T22:55:09.941Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14691,14 +14691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
-      "content_hash": "48145aa87b0067c67220570258a229a8de8af26ed857336c5d02800e86594af0",
-      "verified_at": "2026-12-03T07:26:59.674Z",
+      "content_hash": "7deed8688855e6829da2f3ef768eb6b307a309a75ebed174fa0cb548be054694",
+      "verified_at": "2026-12-08T22:55:09.940Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:26:59.674Z"
+      "last_updated": "2026-12-08T22:55:09.940Z"
     },
     "jsonld-java/jsonld-java": {
       "repository": "jsonld-java/jsonld-java",
@@ -18366,14 +18366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "421f51a21448def5c03f617cff52dac49b825e902de2d1d09f74fd498ff963b1",
-      "verified_at": "2026-12-04T06:16:34.957Z",
+      "content_hash": "5601a82ba1441152b914d8f66a29a150ea053f408d397ff6ee1bdd090612674b",
+      "verified_at": "2026-12-08T22:55:03.117Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:16:34.957Z"
+      "last_updated": "2026-12-08T22:55:03.117Z"
     },
     "Scantist/GLM-5.3-SLIM-GGUF": {
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",

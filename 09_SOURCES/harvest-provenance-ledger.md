@@ -17307,3 +17307,5 @@ Every entry in this ledger must capture:
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `a6b32ffb` | Multi-dimensional audit evidence | 2026-12-08T22:43:20.100Z |
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `799ca8fb` | Multi-dimensional audit evidence | 2026-12-08T22:43:25.335Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ae04fbc0` | Multi-dimensional audit evidence | 2026-12-08T22:43:30.808Z |
+| `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-08T22:55:03.109Z |
+| `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `1474851c` | Multi-dimensional audit evidence | 2026-12-08T22:55:09.867Z |
