@@ -4,22 +4,22 @@
 {
   "source_repository": "iPlug2/iPlug2",
   "source_url": "https://github.com/iPlug2/iPlug2",
-  "source_version": "be63b87a",
+  "source_version": "533d99de",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T20:32:35.042Z",
+  "timestamp": "2026-12-08T21:24:52.440Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iplug2-iplug2",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `be63b87a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T20:32:35.042Z`  
+> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `533d99de`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T21:24:52.440Z`  
 > **Learning ID**: `learn-github-iplug2-iplug2`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `iPlug2/iPlug2` (Commit: `be63b87a`)
+- **Target Repository**: `iPlug2/iPlug2` (Commit: `533d99de`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T20:32:33.231Z  
+> **Harvest Timestamp**: 2026-12-08T21:24:50.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2460 stars
+- **Stars / Engagement**: 2464 stars
 
 ---
 
@@ -1537,338 +1537,252 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05a10bdf` (2026-12-04)
-**Commit Message**: Wasm: scale fixed-size IGraphics UIs down to fit the page
+### Incident Patch 1: `25a12277` (2026-12-07)
+**Commit Message**: Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
 
-Plugins without PLUG_HOST_RESIZE rendered at their full size in the
-Wasm web component, so on a phone most examples overflowed the screen.
-The bundle now observes the component's size and calls a new
-Module.ScaleUIToFit(w, h) binding, which sets the IGraphics draw scale to
-min(1, w / width, h / height). IGraphicsWeb already maps pointer input
-through the draw scale, so controls keep working. The minimum draw
-scale is lowered when needed, since the default (0.5) is too large for a
-phone. Plugins that use PLUG_HOST_RESIZE are unchanged.
+In the web builds the UI and the DSP are separate modules. When the UI
+restores a preset with RestorePreset(), only the UI's parameters change,
+and DirtyParametersFromUI(), which IEditorDelegate documents for this
+case, only told the (absent) host. IPlugWasmUI and IPlugWeb now send the
+value of every parameter to the DSP, as SendParameterValueFromUI() does
+for one.
+
+**File**: `IPlug/WEB/IPlugWasmUI.cpp` (modified, +6/-0)
+```diff
+@@ -45,6 +45,12 @@ void IPlugWasmUI::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value);
+ }
+ 
++void IPlugWasmUI::DirtyParametersFromUI()
++{
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++}
++
+ void IPlugWasmUI::SendMidiMsgFromUI(const IMidiMsg& msg)
+ {
+   EM_ASM({
+```
+
+**File**: `IPlug/WEB/IPlugWasmUI.h` (modified, +4/-0)
+```diff
+@@ -39,6 +39,10 @@ class IPlugWasmUI : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ 
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
++
+   /** Plug-ins that override OnIdle() must call the base class! */
+   void OnIdle() override { SendDSPIdleTick(); }
+ 
+```
+
+**File**: `IPlug/WEB/IPlugWeb.cpp` (modified, +6/-0)
+```diff
+@@ -53,6 +53,12 @@ void IPlugWeb::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value); // call super class in order to make sure OnParamChangeUI() gets triggered
+ };
+ 
++void IPlugWeb::DirtyParametersFromUI()
++{
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++}
++
+ void IPlugWeb::SendMidiMsgFromUI(const IMidiMsg& msg)
+ {
+ #if WEBSOCKET_CLIENT
+```
+
+**File**: `IPlug/WEB/IPlugWeb.h` (modified, +4/-0)
+```diff
+@@ -35,6 +35,10 @@ class IPlugWeb : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ 
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
++
+   /** Plug-ins that override OnIdle() must call the base class! */
+   virtual void OnIdle() override { SendDSPIdleTick(); }
+ private:
+```
+
+---
+
+### Incident Patch 2: `43c9c643` (2026-12-06)
+**Commit Message**: Wasm first-interaction audio start: try once quietly, use touch pointerup, skip host-control keys
+
+- One attempt: a failure sets the status instead of showing an alert, and the
+  power button stays the way to retry, so a browser without AudioWorklet
+  doesn't get an alert on every click.
+- Touch and pen count on pointerup, which Safari treats as a user
+  activation; mouse on primary-button pointerdown.
+- Key presses inside the host controls bar (tabbing through its settings)
+  don't start audio.
+- Drops the separate audioHasStarted flag: the listener is removed on the
+  gesture that starts audio.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
+Claude-Session: https://claude.ai/code/session_012EnMeneL82AsUGZf1Stocj
 
-**File**: `IGraphics/IGraphics_include_in_plug_src.h` (modified, +31/-0)
+**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmHostControls.js` (modified, +30/-12)
 ```diff
-@@ -24,6 +24,7 @@
-   #if defined OS_WEB
+@@ -309,33 +309,52 @@
+     }
  
-   #include <emscripten.h>
-+  #include <emscripten/bind.h>
-   #include <vector>
-   #include <algorithm>
+     /**
+-     * Browsers only let audio start from a user gesture, so until audio has been started once,
+-     * the first click, tap or key press anywhere on the page (the plug-in UI included) starts it,
+-     * as the power button does. Pass startAudioOnFirstInteraction: false to require the button.
++     * Browsers only let audio start from a user gesture, so until audio has been started, the
++     * first click, tap or key press anywhere on the page (the plug-in UI included) starts it, as
++     * the power button does. It's tried once: if it fails, the status says so and the power button
++     * remains the way to start audio. Pass startAudioOnFirstInteraction: false to require the button.
+      */
+     bindFirstInteractionAudioStart() {
+       if (this.options.startAudioOnFirstInteraction === false) return;
  
-@@ -48,6 +49,36 @@
-     emscripten_set_main_loop(iplug::igraphics::IGraphicsWeb::OnMainLoopTimer, 0, 1);
-   }
+-      const events = ['pointerdown', 'keydown'];
++      // the events that count as a user activation: pointerdown for a mouse, pointerup for touch
++      // and pen (as in Safari on iOS), and key presses other than Escape and modifiers
++      const events = ['pointerdown', 'pointerup', 'keydown'];
+       const ignoredKeys = ['Escape', 'Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'];
+       const remove = () => events.forEach((type) => document.removeEventListener(type, onInteraction, true));
+       const onInteraction = (e) => {
+-        if (this.audioHasStarted) {
++        if (this.audioStarted) {
+           remove();
+           return;
+         }
+-        // only the primary mouse button, and no modifiers, navigation or browser shortcuts
+-        if (e.type === 'pointerdown' && e.button !== 0) return;
+-        if (e.type === 'keydown' && (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ignoredKeys.includes(e.key))) return;
++        if (e.type === 'pointerdown' && (e.pointerType !== 'mouse' || e.button !== 0)) return;
++        if (e.type === 'pointerup' && (e.pointerType === 'mouse' || !e.isPrimary)) return;
++        if (e.type === 'keydown') {
++          if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ignoredKeys.includes(e.key)) return;
++          // typing or tabbing through the host controls' own settings doesn't start audio
++          if (this.controls && this.controls.contains(e.target)) return;
++        }
+         // the power button starts audio itself, and it's disabled until the plug-in has loaded
+-        // and while audio is starting. The listener stays until audio has started, so a failed
+-        // start can be retried with the next gesture.
+         if (this.startBtn.disabled || this.startBtn.contains(e.target)) return;
+-        this.toggleAudio();
++        remove();
++        this.startAudioFromGesture();
+       };
+       events.forEach((type) => document.addEventListener(type, onInteraction, true));
+     }
  
-+  // Scale fixed-size UIs down so they fit in a width x height (CSS px) area,
-+  // e.g. on a phone. Never scales above 1. Returns false if no IGraphics
-+  // instance exists yet, so the caller can retry.
-+  static bool ScaleUIToFit(int width, int height)
-+  {
-+    using namespace iplug::igraphics;
-+
-+    if (gGraphicsInstances.empty() || width <= 0 || height <= 0)
-+      return false;
-+
-+    for (IGraphicsWeb* pGraphics : gGraphicsInstances)
-+    {
-+      const float scaleX = static_cast<float>(width) / static_cast<float>(pGraphics->Width());
-+      const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
-+      const float scale = std::min(1.0f, std::min(scaleX, scaleY));
-+
-+      // The default minimum draw scale (0.5) is too large for a phone screen
-+      if (scale < DEFAULT_MIN_DRAW_SCALE)
-+        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
-+
-+      pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
++    /** Like toggleAudio(), but a failure only sets the status, because the user didn't press the button */
++    async startAudioFromGesture() {
++      this.startBtn.disabled = true;
++      try {
++        await this.startAudio();
++      } catch (err) {
++        console.error('Failed to start audio:', err);
++        this.setStatus('Audio start failed: press the power button to try again');
++      } finally {
++        this.startBtn.disabled = false;
++      }
 +    }
 +
-+    return true;
-+  }
-+
-+  EMSCRIPTEN_BINDINGS(IGraphicsWebScaleToFit) {
-+    emscripten::function("ScaleUIToFit", &ScaleUIToFit);
-+  }
-+
-   #elif defined OS_WIN
-   extern HINSTANCE gHINSTANCE;
-   #endif
-```
-
-**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +22/-0)
-```diff
-@@ -668,6 +668,28 @@ window.Module = window.Module || {
-             if (rect.width > 0 && rect.height > 0) {
-               mod.OnParentWindowResize(Math.round(rect.width), Math.round(rect.height));
-             }
-+          } else if (!HOST_RESIZE && mod.ScaleUIToFit) {
-+            // Fixed-size UI: scale it down to fit the available space
-+            // (e.g. on a phone). Never scales above 100%.
-+            let pendingFit = null;
-+            const fit = (width, height) => {
-+              if (width <= 0 || height <= 0) return;
-+              if (pendingFit) cancelAnimationFrame(pendingFit);
-+              const tryFit = (attempts) => {
-+                pendingFit = null;
-+                // Returns false until the IGraphics instance exists
-+                if (!mod.ScaleUIToFit(Math.floor(width), Math.floor(height)) && attempts > 0) {
-+                  pendingFit = requestAnimationFrame(() => tryFit(attempts - 1));
-+                }
-+              };
-+              tryFit(300);
-+            };
-+            this._resizeObserver = new ResizeObserver(entries => {
-+              for (const entry of entries) {
-+                fit(entry.contentRect.width, entry.contentRect.height);
-+              }
-+            });
-+            this._resizeObserver.observe(this);
-           }
+     bindEvents() {
+       this.startBtn.addEventListener('click', () => this.toggleAudio());
+       this.sourceSelect.addEventListener('change', async () => {
+@@ -617,7 +636,6 @@
+       controller.startAudio();
  
-         } catch (err) {
+       this.audioStarted = true;
+-      this.audioHasStarted = true; // ends bindFirstInteractionAudioStart()
+       this.startBtn.classList.add('on');
+       this.startBtn.title = 'Stop Audio';
+       this.startBtn.setAttribute('aria-label', 'Stop Audio');
 ```
 
 ---
 
-### Incident Patch 2: `6bf3b7c9` (2026-12-04)
-**Commit Message**: Fix Wasm web builds found while hosting the examples on iplug2.github.io
+### Incident Patch 3: `7e8c8b90` (2026-12-07)
+**Commit Message**: Merge pull request #1652 from iPlug2/claude/wasm-ui-dirty-parameters
 
-- parse_iostr.py: handle multi-line PLUG_CHANNEL_IO defines and multi-bus
-  configs (e.g. "0-2.2.2.2"), summing bus channels like MaxNChannels().
-  Previously it threw, CMake fell back to 2 outputs / 0 inputs, and
-  IPlugDrumSynth crashed the browser tab when audio started because the
-  DSP read 8 output pointers from a 2-entry array. IPlugSideChain was also
-  treated as an instrument with no inputs.
-- WAMDist.cmake: drop literal quotes from --indexedDB-name. With VERBATIM
-  they ended up in the generated imgs.js (DB_NAME = ""/X_pkg""), a syntax
-  error that broke PNG loading for every example with bitmaps (WAM and Wasm).
-- IPlugWasmBundle.js.template: give the AudioWorkletNode at least one
-  output channel so plugins with no audio outputs (IPlugMidiEffect) can
-  start.
-- CI: build the wasm job with Emscripten 7.0.1. With 3.1.51 the UI module
-  builds but fails at runtime: Browser.preloadedImages doesn't exist there,
-  so IGraphicsWeb's constructor throws and nothing is drawn.
-- Tests/README.md: point demo links at the new /WASM/ builds.
+Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: http
-
-**File**: `.github/workflows/cmake-ci.yml` (modified, +1/-1)
+**File**: `IPlug/WEB/IPlugWasmUI.cpp` (modified, +6/-0)
 ```diff
-@@ -872,7 +872,7 @@ jobs:
-       - name: Setup Emscripten
-         uses: mymindstorm/setup-emsdk@v14
-         with:
--          version: '3.1.51'
-+          version: '7.0.1'
+@@ -45,6 +45,12 @@ void IPlugWasmUI::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value);
+ }
  
-       - name: Install Ninja
-         run: sudo apt-get install -y ninja-build
++void IPlugWasmUI::DirtyParametersFromUI()
++{
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++}
++
+ void IPlugWasmUI::SendMidiMsgFromUI(const IMidiMsg& msg)
+ {
+   EM_ASM({
 ```
 
-**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +1/-1)
+**File**: `IPlug/WEB/IPlugWasmUI.h` (modified, +4/-0)
 ```diff
-@@ -205,7 +205,7 @@ window.Module = window.Module || {
-           {
-             numberOfInputs: this.numInputChannels > 0 ? 1 : 0,
-             numberOfOutputs: 1,
--            outputChannelCount: [this.numOutputChannels],
-+            outputChannelCount: [Math.max(1, this.numOutputChannels)], // Web Audio needs >= 1 channel (e.g. MIDI effects)
-             processorOptions: {
-               numInputChannels: this.numInputChannels,
-               numOutputChannels: this.numOutputChannels,
-```
-
-**File**: `Scripts/cmake/WAMDist.cmake` (modified, +2/-2)
-```diff
-@@ -131,7 +131,7 @@ function(iplug_bundle_web_resources project_name resource_dir output_dir)
-         --use-preload-plugins
-         --preload "${resource_dir}/img/@/resources/img/"
-         --use-preload-cache
--        --indexedDB-name="/${project_name}_pkg"
-+        --indexedDB-name=/${project_name}_pkg
-         --exclude "*DS_Store"
-         --exclude "*@2x.png"
-         --exclude "*.svg"
-@@ -154,7 +154,7 @@ function(iplug_bundle_web_resources project_name resource_dir output_dir)
-         --use-preload-plugins
-         --preload "${output_dir}/2x@/resources/img/"
-         --use-preload-cache
--        --indexedDB-name="/${project_name}_pkg"
-+        --indexedDB-name=/${project_name}_pkg
-         --exclude "*DS_Store"
-         --js-output=imgs@2x.js
-       COMMAND ${CMAKE_COMMAND} -E remove_directory "${output_dir}/2x"
-```
-
-**File**: `Scripts/parse_iostr.py` (modified, +29/-12)
-```diff
-@@ -1,29 +1,46 @@
--from parse_config import parse_config
--import sys, pprint
-+import re, sys
+@@ -39,6 +39,10 @@ class IPlugWasmUI : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ 
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
 +
-+# Prints the maximum number of input or output channels declared in a
-+# project's PLUG_CHANNEL_IO. Handles multi-line defines (backslash
-+# continuations) and multi-bus configs such as "0-2.2.2", where the channel
-+# count is the sum of the buses (matching IPlugProcessor::MaxNChannels).
-+
-+def read_channel_io(projectpath):
-+  with open(projectpath + "/config.h") as f:
-+    text = f.read()
-+
-+  # Join backslash-continued lines
-+  text = re.sub(r"\\\s*\n", " ", text)
-+
-+  match = re.search(r'#define\s+PLUG_CHANNEL_IO\s+"([^"]*)"', text)
-+  if not match:
-+    raise ValueError("PLUG_CHANNEL_IO not found in " + projectpath + "/config.h")
-+
-+  return match.group(1)
-+
-+def count_channels(busstr):
-+  return sum(int(n) for n in busstr.split('.') if n.strip() != '')
- 
- def main():
-   input=sys.argv[1]
-   mode=sys.argv[2]
- 
--  config = parse_config(input)
--  iostr = config['PLUG_CHANNEL_IO']
--
--  iotokens = iostr.split()
-+  iostr = read_channel_io(input)
- 
-   maxninputs = 0
-   maxnoutputs = 0
- 
--  for io in iotokens:
-+  for io in iostr.split():
-+    if '-' not in io:
-+      continue
-     ninputs, noutputs = io.split('-')
--    if int(ninputs) > maxninputs:
--      maxninputs = int(ninputs)
--    if int(noutputs) > maxnoutputs:
--      maxnoutputs = int(noutputs)
-+    maxninputs = max(maxninputs, count_channels(ninputs))
-+    maxnoutputs = max(maxnoutputs, count_channels(noutputs))
- 
-   if mode == "inputs":
-     print(maxninputs)
-   elif mode == "outputs":
-     print(maxnoutputs)
- 
- if __name__ == '__main__':
--  main()
-\ No newline at end of file
-+  main()
-```
-
-**File**: `Tests/README.md` (modified, +3/-3)
-```diff
-@@ -4,9 +4,9 @@ This is the location of the iPlug2 tests.
- 
- The remaining tests are iPlug2 projects, for testing things by hand in a host:
- 
--- **[IGraphicsTest](https://iplug2.github.io/NANOVG/IGraphicsTest/)** : An IPlug project that includes many controls to test different functionality 
-+- **[IGraphicsTest](https://iplug2.github.io/WASM/IGraphicsTest/)** : An IPlug project that includes many controls to test different functionality 
-   of IGraphics, with different drawing and platform backends.
-   
--- **[IGraphicsStressTest](https://iplug2.github.io/NANOVG/IGraphicsStressTest/)** : An IPlug project to test drawing lots of things
-+- **[IGraphicsStressTest](https://iplug2.github.io/WASM/IGraphicsStressTest/)** : An IPlug project to test drawing lots of things
- 
--- **[MetaParamTest]((https://iplug2.github.io/NANOVG/MetaParamTest/))** : An IPlug project to test parameters that affect other parameters, a.k.a. Meta Parameters
-\ No newline at end of file
-+- **[MetaParamTest](https://iplug2.github.io/WASM/MetaParamTest/)** : An IPlug project to test parameters that affect other parameters, a.k.a. Meta Parameters
-\ No newline at end of file
-```
-
----
-
-### Incident Patch 3: `8249fe32` (2026-12-04)
-**Commit Message**: Wasm: keep fixed-size UIs scaled correctly after window resizes
-
-IGraphicsWeb's window resize handler called OnParentWindowResize with
-the window size, which replaced a fixed-size UI's design dimensions and
-reset its draw scale. After rotating a phone the UI was mis-scaled, and
-it grew to the window size on desktop. Inside the Wasm web component
-(Shadow DOM) the component's ResizeObserver already handles sizing, so
-skip the window handler there. Legacy non-Shadow-DOM pages are
-unchanged.
-
-Also disconnect the component's ResizeObserver on removal, and make the
-draw-scale constant conversions explicit.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
-
-**File**: `IGraphics/IGraphics_include_in_plug_src.h` (modified, +5/-3)
-```diff
-@@ -65,10 +65,12 @@
-       const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
-       const float scale = std::min(1.0f, std::min(scaleX, scaleY));
- 
--      // The default minimum draw scale (0.5) is too large for a phone screen
--      if (scale < DEFAULT_MIN_DRAW_SCALE)
--        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
-+      // The default minimum draw scale (0.5) is too large for a phone screen.
-+      // The lowered minimum is left in place; it only widens the allowed range.
-+      if (scale < static_cast<float>(DEFAULT_MIN_DRAW_SCALE))
-+        pGraphics->SetScaleConstraints(scale, static_cast<float>(DEFAULT_MAX_DRAW_SCALE));
- 
-+      // Resize() returns early if neither the size nor the scale changed
-       pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
-     }
+   /** Plug-ins that override OnIdle() must call the base class! */
+   void OnIdle() override { SendDSPIdleTick(); }
  
 ```
 
-**File**: `IGraphics/Platforms/IGraphicsWeb.cpp` (modified, +7/-0)
+**File**: `IPlug/WEB/IPlugWeb.cpp` (modified, +6/-0)
 ```diff
-@@ -853,6 +853,13 @@ static EM_BOOL uievent_callback(int eventType, const EmscriptenUiEvent* pEvent,
+@@ -53,6 +53,12 @@ void IPlugWeb::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value); // call super class in order to make sure OnParamChangeUI() gets triggered
+ };
  
-   if (eventType == EMSCRIPTEN_EVENT_RESIZE)
-   {
-+    // Inside a web component (Wasm template) the component sizes the UI
-+    // from its own ResizeObserver: OnParentWindowResize for host-resizable
-+    // plugins, Module.ScaleUIToFit for fixed-size ones. Resizing to the
-+    // window here would overwrite a fixed-size UI's design dimensions.
-+    if (pGraphics->IsInShadowDOM())
-+      return false;
++void IPlugWeb::DirtyParametersFromUI()
++{
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++}
 +
-     pGraphics->GetDelegate()->OnParentWindowResize(pEvent->windowInnerWidth, pEvent->windowInnerHeight);
- 
-     return true;
+ void IPlugWeb::SendMidiMsgFromUI(const IMidiMsg& msg)
+ {
+ #if WEBSOCKET_CLIENT
 ```
 
-**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +4/-0)
+**File**: `IPlug/WEB/IPlugWeb.h` (modified, +4/-0)
 ```diff
-@@ -584,6 +584,10 @@ window.Module = window.Module || {
-     }
+@@ -35,6 +35,10 @@ class IPlugWeb : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
  
-     disconnectedCallback() {
-+      if (this._resizeObserver) {
-+        this._resizeObserver.disconnect();
-+        this._resizeObserver = null;
-+      }
-       if (this._controller) {
-         this._controller.destroy();
-         this._controller = null;
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
++
+   /** Plug-ins that override OnIdle() must call the base class! */
+   virtual void OnIdle() override { SendDSPIdleTick(); }
+ private:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1647** (2026-12-04): Wasm follow-ups: 2-input channel parsing, scale-to-fit review fixes, WebView bar on phones (@olilarkin)
-- **PR #1646** (2026-12-04): Wasm: scale fixed-size IGraphics UIs down to fit small screens (@olilarkin)
-- **PR #1645** (2026-12-04): Fix Wasm web builds of the examples (channel I/O parsing, PNG packaging, MIDI effects, CI Emscripten) (@olilarkin)
-- **PR #1644** (2026-12-03): Control stacks (@olilarkin)
-- **PR #1643** (2026-12-02): APP Linux: menu shortcuts, screenshots and release debug menu (@olilarkin)
-- **PR #1640** (2026-12-02): AAX: fix missing exports and reconfigure in CMake builds, fix aux output stems (@olilarkin)
+- **PR #1655** (2026-12-08): CI: add a GitHub Actions workflow that publishes the WASM demos to the website (@olilarkin)
+- **PR #1652** (2026-12-07): Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP (@olilarkin)
+- **PR #1651** (2026-12-06): VST3: only restartComponent(kLatencyChanged) when latency changes (@olilarkin)
+- **PR #1650** (2026-12-06): Wasm: start audio on the first click or key press anywhere (@olilarkin)
+- **PR #1649** (2026-12-06): Show Wasm download progress in KB/MB (@olilarkin)
+- **PR #1648** (2026-12-06): Restore mnvgTarget(void) prototype in MetalNanoVG (@olilarkin)
 
 ---
 
@@ -1888,50 +1802,25 @@ Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Wasm: scale fixed-size IGraphics UIs down to fit the page
+## X. Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
 
 **RULE**:
-When implementing operations in `IGraphics/IGraphics_include_in_plug_src.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `IPlug/WEB/IPlugWasmUI.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05a10bdf`: Wasm: scale fixed-size IGraphics UIs down to fit the page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25a12277`: Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IGraphics/IGraphics_include_in_plug_src.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IPlug/WEB/IPlugWasmUI.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  #include <emscripten/bind.h>
-  // Scale fixed-size UIs down so they fit in a width x height (CSS px) area,
-  // e.g. on a phone. Never scales above 1. Returns false if no IGraphics
-  // instance exists yet, so the caller can retry.
-  static bool ScaleUIToFit(int width, int height)
-  {
-    using namespace iplug::igraphics;
-
-    if (gGraphicsInstances.empty() || width <= 0 || height <= 0)
-      return false;
-
-    for (IGraphicsWeb* pGraphics : gGraphicsInstances)
-    {
-      const float scaleX = static_cast<float>(width) / static_cast<float>(pGraphics->Width());
-      const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
-      const float scale = std::min(1.0f, std::min(scaleX, scaleY));
-
-      // The default minimum draw scale (0.5) is too large for a phone screen
-      if (scale < DEFAULT_MIN_DRAW_SCALE)
-        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
-
-      pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
-    }
-
-    return true;
-  }
-
-  EMSCRIPTEN_BINDINGS(IGraphicsWebScaleToFit) {
-    emscripten::function("ScaleUIToFit", &ScaleUIToFit);
-  }
+void IPlugWasmUI::DirtyParametersFromUI()
+{
+  for (int p = 0; p < NParams(); p++)
+    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
+}
 
 ```
 
@@ -1942,7 +1831,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05a10bdf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25a12277` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

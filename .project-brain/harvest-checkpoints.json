@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T21:14:17.329Z",
+  "last_updated": "2026-12-08T21:24:52.154Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14571,14 +14571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iplug2-iplug2",
-      "content_hash": "8cde13c6d7fe8a51da11084478d067b187cf3db9b724153e3fc90dd9e2d0deac",
-      "verified_at": "2026-12-05T20:32:34.738Z",
+      "content_hash": "a11cecc59499452bdb186ee6447d1e2d7dfcb1f9aa0b88c686f8d006bef0b32e",
+      "verified_at": "2026-12-08T21:24:52.153Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T20:32:34.739Z"
+      "last_updated": "2026-12-08T21:24:52.153Z"
     },
     "digitalbazaar/jsonld.js": {
       "repository": "digitalbazaar/jsonld.js",
@@ -18156,14 +18156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-webai-official-twil-8b",
-      "content_hash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
-      "verified_at": "2026-12-04T04:44:17.137Z",
+      "content_hash": "a1c36ace755f9e4a1ab319c109ac19ed3866a64c9a531b84c8860f28d0d11633",
+      "verified_at": "2026-12-08T21:24:43.264Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:44:17.137Z"
+      "last_updated": "2026-12-08T21:24:43.264Z"
     },
     "unsloth/Qwen3.8-Flash-Next-GGUF": {
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",

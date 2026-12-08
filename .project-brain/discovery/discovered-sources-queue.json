@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T21:14:24.561Z",
+  "updated_at": "2026-12-08T21:24:56.779Z",
   "stats": {
-    "total_discovered": 15997,
-    "approved_pending_harvest": 15197,
+    "total_discovered": 15998,
+    "approved_pending_harvest": 15198,
     "harvested_count": 0,
     "rejected_count": 800,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15210,
+      "COMMUNITY_AND_EXPERT": 15211,
       "OFFICIAL_DOCUMENTATION": 447,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -346364,6 +346364,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
         "fileName": "nolabs-ai-nono-learnings.md"
+      }
+    },
+    "SRC-BA969291F09E": {
+      "id": "SRC-BA969291F09E",
+      "url": "https://claude.ai/code/session_012EnMeneL82AsUGZf1Stocj",
+      "title": "https://claude.ai/code/session_012EnMeneL82AsUGZf1Stocj",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T21:24:56.778Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
       }
     }
   }

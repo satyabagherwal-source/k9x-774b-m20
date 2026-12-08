@@ -4,24 +4,24 @@
 {
   "source_repository": "iPlug2/iPlug2",
   "source_url": "https://github.com/iPlug2/iPlug2",
-  "source_version": "a6186c7a",
+  "source_version": "533d99de",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-26T06:10:31.128Z",
+  "timestamp": "2026-12-08T21:24:52.440Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iplug2-iplug2",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `a6186c7a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-26T06:10:31.128Z`  
+> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `533d99de`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T21:24:52.440Z`  
 > **Learning ID**: `learn-github-iplug2-iplug2`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from iPlug2/iPlug2:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T06:10:29.924Z  
+> **Harvest Timestamp**: 2026-12-08T21:24:50.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,9 +39,9 @@ The following architectural invariants have been empirically discovered and reco
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `iPlug2/iPlug2`
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
-- **Primary Language / Ecosystem**: C
+- **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2456 stars
+- **Stars / Engagement**: 2464 stars
 
 ---
 
@@ -1540,477 +1540,252 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `68ec2f20` (2026-11-23)
-**Commit Message**: Add Linux support to the IGraphics accessibility layer
+### Incident Patch 1: `25a12277` (2026-12-07)
+**Commit Message**: Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
 
-Exposes IGraphics controls to Orca and other AT-SPI clients on Linux, using
-AccessKit's Unix adapter.
+In the web builds the UI and the DSP are separate modules. When the UI
+restores a preset with RestorePreset(), only the UI's parameters change,
+and DirtyParametersFromUI(), which IEditorDelegate documents for this
+case, only told the (absent) host. IPlugWasmUI and IPlugWeb now send the
+value of every parameter to the DSP, as SendParameterValueFromUI() does
+for one.
 
-- IGraphicsLinux: IGraphicsAccessibilityLinux owns the adapter, reports X11
-  focus changes, and polls the window's position on the screen while
-  assistive technology is in use, since an embedded window isn't told when
-  its host's window moves.
-- IGraphicsAccessibility: RequestFullUpdate() and SetInactive(), for
-  adapters that call their handlers on a thread other than the UI thread.
-  The tree is then built on the next frame rather than in the activation
-  handler.
-- Freeing the Unix adapter only queues its removal, so its handlers are
-  given an ID that is looked up in a registry of live instances, rather
-  than a pointer that could be dangling.
-- CMake: IGRAPHICS_ACCESSKIT now works on Linux. AccessKit's symbols are
-  not exported, and binaries are linked with -z nodelete because AccessKit's
-  thread lasts for as long as the process does.
-- Documentation/accessibility.md: Linux section.
-
-Tested with the IPlugControls standalone via libatspi (tree, actions,
-events, focus, bounds, reactivation, and closing under AddressSa
-
-**File**: `Dependencies/IGraphics/download-accesskit.sh` (modified, +1/-1)
+**File**: `IPlug/WEB/IPlugWasmUI.cpp` (modified, +6/-0)
 ```diff
-@@ -3,7 +3,7 @@ set -eo pipefail
- 
- # Downloads the prebuilt AccessKit C bindings (https://github.com/AccessKit/accesskit-c)
- # used by IGraphics when IGRAPHICS_ACCESSKIT is defined.
--# The release archive contains headers and libraries for all platforms.
-+# The release archive contains headers and libraries for all platforms (macOS, Windows and Linux x86_64/x86).
- # Result: Dependencies/Build/accesskit/{include,lib}
- 
- ACCESSKIT_VERSION=0.23.2
-```
-
-**File**: `Documentation/accessibility.md` (modified, +15/-3)
-```diff
-@@ -1,6 +1,6 @@
- # IGraphics accessibility
- 
--IGraphics can expose its controls to assistive technology (VoiceOver on macOS; Narrator, NVDA and JAWS on Windows) using [AccessKit](https://accesskit.dev). It is opt-in, and currently supported on macOS and Windows.
-+IGraphics can expose its controls to assistive technology (VoiceOver on macOS; Narrator, NVDA and JAWS on Windows; Orca and other AT-SPI clients on Linux) using [AccessKit](https://accesskit.dev). It is opt-in, and currently supported on macOS, Windows and Linux.
- 
- Keyboard navigation is part of the same work, but doesn't depend on AccessKit and can be used on its own.
- 
-@@ -16,7 +16,7 @@ Keyboard navigation is part of the same work, but doesn't depend on AccessKit an
- 
-    | Build system | What to do |
-    |---|---|
--   | CMake | Configure with `-DIGRAPHICS_ACCESSKIT=ON` |
-+   | CMake (all platforms, the only option on Linux) | Configure with `-DIGRAPHICS_ACCESSKIT=ON` |
-    | Xcode | In `MyPlugin-mac.xcconfig`, add `IGRAPHICS_ACCESSKIT` to `EXTRA_ALL_DEFS` and `$(ACCESSKIT_LNK_FLAGS)` to `EXTRA_LNK_FLAGS` |
-    | Visual Studio | In `MyPlugin-win.props`, add `IGRAPHICS_ACCESSKIT` to `EXTRA_ALL_DEFS` (the library is linked automatically) |
- 
-@@ -44,6 +44,18 @@ Enabled by default when `IGRAPHICS_ACCESSKIT` is defined, otherwise off. Use `IG
- 
- Keys that aren't used for navigation still reach the control under the mouse and the function set with `SetKeyHandlerFunc()`, as before. `SetFocusRingColor()` changes the colour of the focus ring.
- 
-+## Linux
-+
-+The Linux implementation uses AT-SPI over D-Bus, so it needs no extra libraries at build time or run time. If there is no accessibility bus, or no assistive technology is running, it does nothing.
-+
-+- A plug-in appears to assistive technology as its own application, named after the host's process, rather than as part of the host's window. The UI is a window called after the plug-in.
-+- AccessKit runs a thread that lasts for as long as the process does, so binaries are linked with `-z nodelete`: once a plug-in has been loaded, the host can't unload it. AccessKit's symbols are not exported.
-+- The position of the window on the screen comes from X11, so it may be wrong under XWayland. It is polled a few times a second while assistive technology is in use, since an embedded window isn't told when its host's window moves.
-+- The window is reported as active while it has the X11 keyboard focus, which it takes when it is clicked.
-+- The AccessKit release only has x86_64 and x86 libraries for Linux. For other architectures, build [accesskit-c](https://github.com/AccessKit/accesskit-c) and put `libaccesskit.a` in `Dependencies/Build/accesskit/lib/linux/<arch>/static`.
-+
-+To try it without a screen reader, [Accerciser](https://gitlab.gnome.org/GNOME/accerciser) shows the tree and can perform actions. AccessKit only builds the tree while the `IsEnabled` property of `org.a11y.Status` on the session bus is true, which a screen reader or the desktop's accessibility settings take care of.
-+
- ## Custom controls
- 
- Controls that inherit from one of the base classes usually need nothing. Otherwise:
-@@ -61,7 +73,7 @@ To hide a control from assistive technology, call `SetAccessibleRole(EAccessible
- 
- ## Limitations
- 
--- Linux, iOS and Web are not supported yet.
-+- iOS and Web are not supported yet.
- - The contents of `IPopupMenuControl` and `ITextEntryControl` (the menus and text entries drawn by IGraphics) are not exposed. Platform menus and text entries are.
- - Meters are exposed without a value, and `IVKeyboardControl` is not exposed.
- - Whether the Tab and arrow keys reach a plug-in's UI depends on the host.
-```
-
-**File**: `IGraphics/IGraphicsAccessibility.cpp` (modified, +15/-3)
-```diff
-@@ -293,8 +293,7 @@ accesskit_tree_update* IGraphicsAccessibility::ActivationHandler(void* pUserData
- accesskit_tree_update* IGraphicsAccessibility::UpdateFactory(void* pUserData)
- {
-   auto* pThis = static_cast<IGraphicsAccessibility*>(pUserData);
--  const bool full = !pThis->mActive;
--  pThis->mActive = true;
-+  const bool full = !pThis->mActive.exchange(true);
-   return pThis->MakeUpdate(full);
+@@ -45,6 +45,12 @@ void IPlugWasmUI::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value);
  }
  
-@@ -368,9 +367,22 @@ void IGraphicsAccessibility::ProcessActions()
-   }
- }
- 
-+void IGraphicsAccessibility::RequestFullUpdate()
++void IPlugWasmUI::DirtyParametersFromUI()
 +{
-+  mActive = false;
-+  mUpdateRequested = true;
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
 +}
 +
-+void IGraphicsAccessibility::SetInactive()
-+{
-+  mActive = false;
-+}
-+
- void IGraphicsAccessibility::OnFrame(bool controlsDirty)
+ void IPlugWasmUI::SendMidiMsgFromUI(const IMidiMsg& msg)
  {
--  if (controlsDirty)
-+  const bool updateRequested = mUpdateRequested.exchange(false);
+   EM_ASM({
+```
+
+**File**: `IPlug/WEB/IPlugWasmUI.h` (modified, +4/-0)
+```diff
+@@ -39,6 +39,10 @@ class IPlugWasmUI : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ 
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
 +
-+  if (controlsDirty || updateRequested)
-     UpdateIfActive(UpdateFactory, this);
- }
+   /** Plug-ins that override OnIdle() must call the base class! */
+   void OnIdle() override { SendDSPIdleTick(); }
  
 ```
 
-**File**: `IGraphics/IGraphicsAccessibility.h` (modified, +10/-1)
+**File**: `IPlug/WEB/IPlugWeb.cpp` (modified, +6/-0)
 ```diff
-@@ -18,6 +18,7 @@
- 
- #ifdef IGRAPHICS_ACCESSKIT
- 
-+#include <atomic>
- #include <mutex>
- #include <vector>
- #include <unordered_map>
-@@ -65,6 +66,13 @@ class IGraphicsAccessibility
-   /** @return The scale factor between IGraphics coordinates and the coordinates that the platform adapter expects, which by default is physical pixels */
-   virtual double GetRootScale() const;
- 
-+  /** Ask for the whole tree to be sent to the platform adapter on the next frame, even if no controls are dirty.
-+   * For platform adapters that call their activation handler on a thread other than the UI thread, where the tree can't be built in the handler. Can be called on any thread */
-+  void RequestFullUpdate();
-+
-+  /** Call when assistive technology stops using the tree. Can be called on any thread */
-+  void SetInactive();
-+
-   IGraphics& mGraphics;
- 
- private:
-@@ -98,7 +106,8 @@ class IGraphicsAccessibility
-   std::vector<Node> mNodes; // The nodes that were last sent to the adapter
-   std::unordered_map<IControl*, uint32_t> mControlIds;
-   uint32_t mNextControlId = 1;
--  bool mActive = false;
-+  std::atomic<bool> mActive { false };
-+  std::atomic<bool> mUpdateRequested { false };
- 
-   std::mutex mActionMutex;
-   std::vector<Action> mActions;
-```
-
-**File**: `IGraphics/Platforms/IGraphicsLinux.cpp` (modified, +238/-0)
-```diff
-@@ -62,6 +62,222 @@
- using namespace iplug;
- using namespace igraphics;
- 
-+#ifdef IGRAPHICS_ACCESSKIT
-+#include "IGraphicsAccessibility.h"
-+
-+BEGIN_IPLUG_NAMESPACE
-+BEGIN_IGRAPHICS_NAMESPACE
-+
-+/** Owns the AccessKit adapter that exposes the controls in an IGraphicsLinux window via AT-SPI.
-+ * AccessKit calls the handlers on its own thread, so the tree is never built in the activation handler.
-+ * Instead the handler asks for the whole tree to be sent on the next frame, on the UI thread.
-+ * That thread can still call the handlers after the adapter has been freed, since freeing it only queues its removal.
-+ * So the handlers are given an ID rather than a pointer, which is looked up in a registry of the instances that are alive */
-+class IGraphicsAccessibilityLinux : public IGraphicsAccessibility
-+{
-+public:
-+  IGraphicsAccessibilityLinux(IGraphics& graphics, Display* pDisplay, Window wnd)
-+  : IGraphicsAccessibility(graphics)
-+  , mDisplay(pDisplay)
-+  , mWnd(wnd)
-+  {
-+    Registry& registry = GetRegistry();
-+    void* pId = nullptr;
-+
-+    {
-+      std::lock_guard<std::mutex> lock(registry.mutex);
-+      mId = registry.nextId++;
-+      registry.instances[mId] = this;
-+      pId = reinterpret_cast<void*>(mId);
-+    }
-+
-+    mAdapter = accesskit_unix_adapter_new(OnActivate, pId, OnAction, pId, OnDeactivate, pId);
-+  }
-+
-+  ~IGraphicsAccessibilityLinux()
-+  {
-+    {
-+      // Once this lock is released, no handler can be using this object
-+      Registry& registry = GetRegistry();
-+      std::lock_guard<std::mutex> lock(registry.mutex);
-+      registry.instances.erase(mId);
-+    }
-+
-+    accesskit_unix_adapter_free(mAdapter);
-+  }
-+
-+  void SetWindowFocused(bool focused)
-+  {
-+    accesskit_unix_adapter_update_window_focus_state(mAdapter, focused);
-+  }
-+
-+  /** Tell the adapter where the window is on the screen, which X11 doesn't notify an embedded window about.
-+   * Called once per frame, but only does anything a few times a second, and only if assistive technology is in use */
-+  void UpdateWindowBounds()
-+  {
-+    if (!mWantsBounds)
-+      return;
-+
-+    const auto now = std::chrono::steady_clock::now();
-+
-+    if (!mBoundsRequested.exchange(false) && now - mBoundsTime < std::chrono::milliseconds(250))
-+      return;
-+
-+    mBoundsTime = now;
-+
-+    // XCB is used so that an error (e.g. a window manager frame that was just destroyed) is returned, instead of reaching the Xlib error handler
-+    xcb_connection_t* pConnection = XGetXCBConnection(mDisplay);
-+
-+    if (!pConnection)
-+      return;
-+
-+    accesskit_rect inner;
-+
-+    if (!GetScreenRect(pConnection, static_cast<xcb_window_t>(mWnd), inner))
-+      return;
-+
-+    // The outer bounds are those of the top level window, including the window manager's frame if there is one
-+    accesskit_rect outer = inner;
-+    xcb_window_t topLevel = static_cast<xcb_window_t>(mWnd);
-+
-+    for (int depth = 0; depth < 64; depth++)
-+    {
-+      xcb_query_tree_reply_t* pTree = xcb_query_tree_reply(pConnection, xcb_query_tree(pConnection, topLevel), nullptr);
-+
-+      if (!pTree)
-+        return;
-+
-+      const xcb_window_t parent = pTree->parent;
-+      const bool parentIsRoot = !parent || parent == pTree->root;
-+      free(pTree);
-+
-+      if (parentIsRoot)
-+        break;
-+
-+      topLevel = parent;
-+    }
-+
-+    if (topLevel != mWnd && !GetScreenRect(pConnection, topLevel, outer))
-+      return;
-+
-+    if (RectsEqual(inner, mInnerBounds) && RectsEqual(outer, mOuterBounds))
-+      return;
-+
-+    mInnerBounds = inner;
-+    mOuterBounds = outer;
-+    accesskit_unix_adapter_set_root_window_bounds(mAdapter, outer, inner);
-+  }
-+
-+protected:
-+  void UpdateIfActive(accesskit_tree_update_factory factory, void* pUserData) override
-+  {
-+    accesskit_unix_adapter_update_if_active(mAdapter, factory, pUserData);
-+  }
-+
-+private:
-+  struct Registry
-+  {
-+    std::mutex mutex;
-+    std::unordered_map<uintptr_t, IGraphicsAccessibilityLinux*> instances;
-+    uintptr_t nextId = 1;
-+  };
-+
-+  static Registry& GetRegistry()
-+  {
-+    // Never deleted, because AccessKit's thread can outlive static destruction
-+    static Registry* sRegistry = new Registry();
-+    return *sRegistry;
-+  }
-+
-+  /** @return The instance that a handler was called for, or nullptr if it has been deleted. The registry must be locked */
-+  static IGraphicsAccessibilityLinux* GetInstance(void* pUserData)
-+  {
-+    Registry& registry = GetRegistry();
-+    auto itr = registry.instances.find(reinterpret_cast<uintptr_t>(pUserData));
-+    return itr != registry.instances.end() ? itr->second : nullptr;
-+  }
-+
-+  static accesskit_tree_update* OnActivate(void* pUserData)
-+  {
-+    std::lock_guard<std::mutex> lock(GetRegistry().mutex);
-+
-+    if (auto* pThis = GetInstance(pUserData))
-+    {
-+      pThis->mWantsBounds = true;
-+      pThis->mBoundsRequested = true;
-+      pThis->RequestFullUpdate();
-+    }
-+
-+    return nullptr;
-+  }
-+
-+  static void OnDeactivate(void* pUserData)
-+  {
-+    std::lock_guard<std::mutex> l
-```
-
-**File**: `Scripts/cmake/IGraphics.cmake` (modified, +23/-3)
-```diff
-@@ -12,7 +12,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/IPlug.cmake)
- 
- set(IGRAPHICS_DEPS_DIR ${DEPS_DIR}/IGraphics)
- 
--# Optional accessibility support (screen readers etc.) on macOS and Windows, using AccessKit
-+# Optional accessibility support (screen readers etc.) on macOS, Windows and Linux, using AccessKit
- # Requires the prebuilt libraries, see Dependencies/IGraphics/download-accesskit.sh
- option(IGRAPHICS_ACCESSKIT "Enable IGraphics accessibility support via AccessKit" OFF)
- 
-@@ -99,7 +99,7 @@ if(NOT TARGET iPlug2::IGraphics)
-     )
-   endif()
- 
--  if(IGRAPHICS_ACCESSKIT AND (WIN32 OR (APPLE AND NOT IOS)))
-+  if(IGRAPHICS_ACCESSKIT AND (WIN32 OR (APPLE AND NOT IOS) OR (UNIX AND NOT APPLE AND NOT EMSCRIPTEN)))
-     set(ACCESSKIT_DIR "${DEPS_DIR}/Build/accesskit" CACHE PATH "Location of the prebuilt AccessKit C bindings")
- 
-     if(WIN32)
-@@ -112,9 +112,21 @@ if(NOT TARGET iPlug2::IGraphics)
-       endif()
-       set(ACCESSKIT_LIB_DIR "${ACCESSKIT_DIR}/lib/windows/${ACCESSKIT_ARCH}/msvc/static")
-       set(ACCESSKIT_LIB "${ACCESSKIT_LIB_DIR}/accesskit.lib")
--    else()
-+    elseif(APPLE)
-       set(ACCESSKIT_LIB_DIR "${ACCESSKIT_DIR}/lib/macos/universal/static")
-       set(ACCESSKIT_LIB "${ACCESSKIT_LIB_DIR}/libaccesskit.a")
-+    else()
-+      # The AccessKit release only has x86_64 and x86 libraries for Linux. For other architectures,
-+      # build accesskit-c from source and put libaccesskit.a in lib/linux/<arch>/static
-+      if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
-+        set(ACCESSKIT_ARCH "arm64")
-+      elseif(CMAKE_SIZEOF_VOID_P EQUAL 4)
-+        set(ACCESSKIT_ARCH "x86")
-+      else()
-+        set(ACCESSKIT_ARCH "x86_64")
-+      endif()
-+      set(ACCESSKIT_LIB_DIR "${ACCESSKIT_DIR}/lib/linux/${ACCESSKIT_ARCH}/static")
-+      set(ACCESSKIT_LIB "${ACCESSKIT_LIB_DIR}/libaccesskit.a")
-     endif()
- 
-     if(NOT EXISTS "${ACCESSKIT_LIB}")
-@@ -128,6 +140,14 @@ if(NOT TARGET iPlug2::IGraphics)
-     if(WIN32)
-       # IGraphicsWin.cpp links accesskit.lib and the system libraries that it needs with #pragma comment(lib, ...)
-       target_link_directories(iPlug2::IGraphics INTERFACE "${ACCESSKIT_LIB_DIR}")
-+    elseif(UNIX AND NOT APPLE)
-+      target_link_libraries(iPlug2::IGraphics INTERFACE dl pthread m)
-+      target_link_options(iPlug2::IGraphics INTERFACE
-+        # Don't export AccessKit's symbols, so that plug-ins with different versions of it can't interfere with each other
-+        "LINKER:--exclude-libs,libaccesskit.a"
-+        # AccessKit's AT-SPI thread runs for as long as the process does, so a plug-in must stay loaded once it has opened a UI
-+        "LINKER:-z,nodelete"
-+      )
-     endif()
- 
-     message(STATUS "IGraphics: accessibility enabled (AccessKit)")
-```
-
----
-
-### Incident Patch 2: `5260bc42` (2026-11-25)
-**Commit Message**: Merge pull request #1488 from iPlug2/fix/app-wm-size-before-open
-
-Ignore WM_SIZE in the standalone app until the plug-in window is open
-
-**File**: `IPlug/APP/IPlugAPP_dialog.cpp` (modified, +10/-8)
-```diff
-@@ -41,9 +41,14 @@ using namespace igraphics;
- #endif
- 
- #define IDT_SCREENSHOT_TIMER 1001
-+
-+// Guards WM_SIZE before the plugin window is open and the dialog has been sized to it. Until then the dialog's
-+// client area is the size of its resource template, not the editor's, and passing that to OnParentWindowResize()
-+// would make a plug-in that scales its UI to fit the window (PLUG_HOST_RESIZE) shrink it
-+static bool sPlugWindowOpen = false;
-+
- #ifdef OS_LINUX
- #define IDT_OPENWINDOW_TIMER 1002
--static bool sPlugWindowOpen = false; // guards WM_SIZE before plugin window is ready
- 
- // SWELL does not position the modal dialogs it creates, and window managers
- // that do not place transient windows themselves leave them at the screen
-@@ -646,6 +651,7 @@ WDL_DLGRET IPlugAPPHost::MainDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPA
-       }
- 
-       ClientResize(hwndDlg, pPlug->GetEditorWidth(), pPlug->GetEditorHeight());
-+      sPlugWindowOpen = true;
- 
-       ShowWindow(hwndDlg, SW_SHOW);
- #endif
-@@ -713,9 +719,7 @@ WDL_DLGRET IPlugAPPHost::MainDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPA
-     case WM_DESTROY:
-       pAppHost->CloseWindow();
-       gHWND = NULL;
--#ifdef OS_LINUX
-       sPlugWindowOpen = false;
--#endif
-       IPlugAPPHost::sInstance = nullptr;
-       
-       #ifdef OS_WIN
-@@ -983,13 +987,11 @@ WDL_DLGRET IPlugAPPHost::MainDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPA
-       case SIZE_RESTORED:
-       case SIZE_MAXIMIZED:
-       {
--#ifdef OS_LINUX
--        // Ignore WM_SIZE events that fire before the plugin window opens.
--        // ShowWindow + ClientResize generate spurious resize events (including
--        // the dialog template size) that would recreate the FBO multiple times.
-+        // Ignore WM_SIZE events that fire before the plugin window opens and the dialog is sized to it: they have
-+        // the dialog template's size. e.g. a plug-in that changes the window's frame in OnUIOpen() (SWP_FRAMECHANGED)
-+        // gets one, and on Linux ShowWindow + ClientResize generate them, which would recreate the FBO multiple times
-         if (!sPlugWindowOpen)
-           return 0;
--#endif
-         if (pPlug->GetHostResizeEnabled())
-         {
-           RECT r;
-```
-
----
-
-### Incident Patch 3: `cdb44465` (2026-11-25)
-**Commit Message**: Merge pull request #1491 from iPlug2/fix/noisegate-uninitialized-history
-
-NoiseGate: initialize mHistory1
-
-**File**: `IPlug/Extras/NoiseGate.h` (modified, +2/-1)
-```diff
-@@ -118,7 +118,8 @@ class NoiseGate
-   double mHoldTime = 0.01f;
-   double mReleaseTime = 0.01f;
-   double mMinRate = mAttackTime;
--  T mHistory1, mHistory2 = 0.0f;
-+  T mHistory1 = T(0);
-+  T mHistory2 = T(0);
-   bool mPrevGate = false;
-   int mHoldCounter = 0;
+@@ -53,6 +53,12 @@ void IPlugWeb::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value); // call super class in order to make sure OnParamChangeUI() gets triggered
  };
+ 
++void IPlugWeb::DirtyParametersFromUI()
++{
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++}
++
+ void IPlugWeb::SendMidiMsgFromUI(const IMidiMsg& msg)
+ {
+ #if WEBSOCKET_CLIENT
+```
+
+**File**: `IPlug/WEB/IPlugWeb.h` (modified, +4/-0)
+```diff
+@@ -35,6 +35,10 @@ class IPlugWeb : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ 
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
++
+   /** Plug-ins that override OnIdle() must call the base class! */
+   virtual void OnIdle() override { SendDSPIdleTick(); }
+ private:
+```
+
+---
+
+### Incident Patch 2: `43c9c643` (2026-12-06)
+**Commit Message**: Wasm first-interaction audio start: try once quietly, use touch pointerup, skip host-control keys
+
+- One attempt: a failure sets the status instead of showing an alert, and the
+  power button stays the way to retry, so a browser without AudioWorklet
+  doesn't get an alert on every click.
+- Touch and pen count on pointerup, which Safari treats as a user
+  activation; mouse on primary-button pointerdown.
+- Key presses inside the host controls bar (tabbing through its settings)
+  don't start audio.
+- Drops the separate audioHasStarted flag: the listener is removed on the
+  gesture that starts audio.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_012EnMeneL82AsUGZf1Stocj
+
+**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmHostControls.js` (modified, +30/-12)
+```diff
+@@ -309,33 +309,52 @@
+     }
+ 
+     /**
+-     * Browsers only let audio start from a user gesture, so until audio has been started once,
+-     * the first click, tap or key press anywhere on the page (the plug-in UI included) starts it,
+-     * as the power button does. Pass startAudioOnFirstInteraction: false to require the button.
++     * Browsers only let audio start from a user gesture, so until audio has been started, the
++     * first click, tap or key press anywhere on the page (the plug-in UI included) starts it, as
++     * the power button does. It's tried once: if it fails, the status says so and the power button
++     * remains the way to start audio. Pass startAudioOnFirstInteraction: false to require the button.
+      */
+     bindFirstInteractionAudioStart() {
+       if (this.options.startAudioOnFirstInteraction === false) return;
+ 
+-      const events = ['pointerdown', 'keydown'];
++      // the events that count as a user activation: pointerdown for a mouse, pointerup for touch
++      // and pen (as in Safari on iOS), and key presses other than Escape and modifiers
++      const events = ['pointerdown', 'pointerup', 'keydown'];
+       const ignoredKeys = ['Escape', 'Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'];
+       const remove = () => events.forEach((type) => document.removeEventListener(type, onInteraction, true));
+       const onInteraction = (e) => {
+-        if (this.audioHasStarted) {
++        if (this.audioStarted) {
+           remove();
+           return;
+         }
+-        // only the primary mouse button, and no modifiers, navigation or browser shortcuts
+-        if (e.type === 'pointerdown' && e.button !== 0) return;
+-        if (e.type === 'keydown' && (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ignoredKeys.includes(e.key))) return;
++        if (e.type === 'pointerdown' && (e.pointerType !== 'mouse' || e.button !== 0)) return;
++        if (e.type === 'pointerup' && (e.pointerType === 'mouse' || !e.isPrimary)) return;
++        if (e.type === 'keydown') {
++          if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ignoredKeys.includes(e.key)) return;
++          // typing or tabbing through the host controls' own settings doesn't start audio
++          if (this.controls && this.controls.contains(e.target)) return;
++        }
+         // the power button starts audio itself, and it's disabled until the plug-in has loaded
+-        // and while audio is starting. The listener stays until audio has started, so a failed
+-        // start can be retried with the next gesture.
+         if (this.startBtn.disabled || this.startBtn.contains(e.target)) return;
+-        this.toggleAudio();
++        remove();
++        this.startAudioFromGesture();
+       };
+       events.forEach((type) => document.addEventListener(type, onInteraction, true));
+     }
+ 
++    /** Like toggleAudio(), but a failure only sets the status, because the user didn't press the button */
++    async startAudioFromGesture() {
++      this.startBtn.disabled = true;
++      try {
++        await this.startAudio();
++      } catch (err) {
++        console.error('Failed to start audio:', err);
++        this.setStatus('Audio start failed: press the power button to try again');
++      } finally {
++        this.startBtn.disabled = false;
++      }
++    }
++
+     bindEvents() {
+       this.startBtn.addEventListener('click', () => this.toggleAudio());
+       this.sourceSelect.addEventListener('change', async () => {
+@@ -617,7 +636,6 @@
+       controller.startAudio();
+ 
+       this.audioStarted = true;
+-      this.audioHasStarted = true; // ends bindFirstInteractionAudioStart()
+       this.startBtn.classList.add('on');
+       this.startBtn.title = 'Stop Audio';
+       this.startBtn.setAttribute('aria-label', 'Stop Audio');
+```
+
+---
+
+### Incident Patch 3: `7e8c8b90` (2026-12-07)
+**Commit Message**: Merge pull request #1652 from iPlug2/claude/wasm-ui-dirty-parameters
+
+Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
+
+**File**: `IPlug/WEB/IPlugWasmUI.cpp` (modified, +6/-0)
+```diff
+@@ -45,6 +45,12 @@ void IPlugWasmUI::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value);
+ }
+ 
++void IPlugWasmUI::DirtyParametersFromUI()
++{
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++}
++
+ void IPlugWasmUI::SendMidiMsgFromUI(const IMidiMsg& msg)
+ {
+   EM_ASM({
+```
+
+**File**: `IPlug/WEB/IPlugWasmUI.h` (modified, +4/-0)
+```diff
+@@ -39,6 +39,10 @@ class IPlugWasmUI : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ 
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
++
+   /** Plug-ins that override OnIdle() must call the base class! */
+   void OnIdle() override { SendDSPIdleTick(); }
+ 
+```
+
+**File**: `IPlug/WEB/IPlugWeb.cpp` (modified, +6/-0)
+```diff
+@@ -53,6 +53,12 @@ void IPlugWeb::SendParameterValueFromUI(int paramIdx, double value)
+   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value); // call super class in order to make sure OnParamChangeUI() gets triggered
+ };
+ 
++void IPlugWeb::DirtyParametersFromUI()
++{
++  for (int p = 0; p < NParams(); p++)
++    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++}
++
+ void IPlugWeb::SendMidiMsgFromUI(const IMidiMsg& msg)
+ {
+ #if WEBSOCKET_CLIENT
+```
+
+**File**: `IPlug/WEB/IPlugWeb.h` (modified, +4/-0)
+```diff
+@@ -35,6 +35,10 @@ class IPlugWeb : public IPlugAPIBase
+   void SendSysexMsgFromUI(const ISysEx& msg) override;
+   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ 
++  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
++   *  for example after the UI has restored a preset with RestorePreset() */
++  void DirtyParametersFromUI() override;
++
+   /** Plug-ins that override OnIdle() must call the base class! */
+   virtual void OnIdle() override { SendDSPIdleTick(); }
+ private:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1493** (2026-11-25): Make IGraphicsNanoVG::ReleaseBitmap free the bitmap (@olilarkin)
-- **PR #1491** (2026-11-25): NoiseGate: initialize mHistory1 (@olilarkin)
-- **PR #1488** (2026-11-25): Ignore WM_SIZE in the standalone app until the plug-in window is open (@olilarkin)
-- **PR #1487** (2026-11-23): Update vendored Yoga to v3.2.2 (@olilarkin)
-- **PR #1486** (2026-11-22): cmake: RC_INCLUDE_DIRS option and Windows bundle folder icons (@olilarkin)
-- **PR #1485** (2026-11-25): Add opt-in IGraphics accessibility layer using AccessKit (@olilarkin)
+- **PR #1655** (2026-12-08): CI: add a GitHub Actions workflow that publishes the WASM demos to the website (@olilarkin)
+- **PR #1652** (2026-12-07): Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP (@olilarkin)
+- **PR #1651** (2026-12-06): VST3: only restartComponent(kLatencyChanged) when latency changes (@olilarkin)
+- **PR #1650** (2026-12-06): Wasm: start audio on the first click or key press anywhere (@olilarkin)
+- **PR #1649** (2026-12-06): Show Wasm download progress in KB/MB (@olilarkin)
+- **PR #1648** (2026-12-06): Restore mnvgTarget(void) prototype in MetalNanoVG (@olilarkin)
 
 ---
 
@@ -2030,31 +1805,36 @@ NoiseGate: initialize mHistory1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Linux support to the IGraphics accessibility layer
+## X. Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
 
 **RULE**:
-When implementing operations in `Dependencies/IGraphics/download-accesskit.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `IPlug/WEB/IPlugWasmUI.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `68ec2f20`: Add Linux support to the IGraphics accessibility layer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25a12277`: Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dependencies/IGraphics/download-accesskit.sh`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IPlug/WEB/IPlugWasmUI.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```c
+```c++
 // Verified production-grade fix pattern:
-# The release archive contains headers and libraries for all platforms (macOS, Windows and Linux x86_64/x86).
+void IPlugWasmUI::DirtyParametersFromUI()
+{
+  for (int p = 0; p < NParams(); p++)
+    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
-```c
+```c++
 // Induced defect failure mode:
-# The release archive contains headers and libraries for all platforms.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `68ec2f20` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25a12277` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

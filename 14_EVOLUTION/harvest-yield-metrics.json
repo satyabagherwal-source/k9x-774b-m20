@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T21:14:17.325Z",
-  "total_cycles_completed": 16301,
-  "total_learnings_persisted": 16301,
-  "total_rules_promoted": 14063,
+  "last_updated": "2026-12-08T21:24:52.151Z",
+  "total_cycles_completed": 16303,
+  "total_learnings_persisted": 16303,
+  "total_rules_promoted": 14064,
   "history": [
-    {
-      "timestamp": "2026-12-08T04:38:33.272Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T04:38:34.288Z",
-      "repository": "sigstore/cosign",
-      "learningId": "learn-github-sigstore-cosign",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T04:38:37.894Z",
       "repository": "tursodatabase/libsql",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T21:14:17.325Z",
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T21:24:43.261Z",
+      "repository": "webAI-Official/TwIL-8B",
+      "learningId": "learn-huggingface-webai-official-twil-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T21:24:52.151Z",
+      "repository": "iPlug2/iPlug2",
+      "learningId": "learn-github-iplug2-iplug2",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

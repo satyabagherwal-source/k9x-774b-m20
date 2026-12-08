@@ -9683,10 +9683,10 @@
     "repository": "iPlug2/iPlug2",
     "platform": "github",
     "sourceUrl": "https://github.com/iPlug2/iPlug2",
-    "sourceVersion": "be63b87a",
+    "sourceVersion": "533d99de",
     "license": "NOASSERTION",
-    "contentHash": "8cde13c6d7fe8a51da11084478d067b187cf3db9b724153e3fc90dd9e2d0deac",
-    "lastHarvestedAt": "2026-12-05T20:32:34.730Z",
+    "contentHash": "a11cecc59499452bdb186ee6447d1e2d7dfcb1f9aa0b88c686f8d006bef0b32e",
+    "lastHarvestedAt": "2026-12-08T21:24:52.145Z",
     "learningId": "learn-github-iplug2-iplug2"
   },
   "digitalbazaar-jsonld.js": {
@@ -12065,8 +12065,8 @@
     "sourceUrl": "https://huggingface.co/webAI-Official/TwIL-8B",
     "sourceVersion": "hf-webai-official-twil-8b",
     "license": "Open-Source",
-    "contentHash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
-    "lastHarvestedAt": "2026-12-04T04:44:17.128Z",
+    "contentHash": "a1c36ace755f9e4a1ab319c109ac19ed3866a64c9a531b84c8860f28d0d11633",
+    "lastHarvestedAt": "2026-12-08T21:24:43.255Z",
     "learningId": "learn-huggingface-webai-official-twil-8b"
   },
   "hf-unsloth-qwen3.8-flash-next-gguf": {

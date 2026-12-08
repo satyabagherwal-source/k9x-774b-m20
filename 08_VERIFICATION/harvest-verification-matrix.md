@@ -17251,3 +17251,5 @@
 | `CYCLE-20261208-5Q61` | `2026-12-08T21:14:04.345Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`a18e747d...`) |
 | `CYCLE-20261208-5SNS` | `2026-12-08T21:14:07.576Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12983` | Yes (`6aadbadd...`) |
 | `CYCLE-20261208-6069` | `2026-12-08T21:14:17.313Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12984` | Yes (`3f615aad...`) |
+| `CYCLE-20261208-JF5E` | `2026-12-08T21:24:43.250Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`a1c36ace...`) |
+| `CYCLE-20261208-JM0B` | `2026-12-08T21:24:52.139Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12985` | Yes (`a11cecc5...`) |

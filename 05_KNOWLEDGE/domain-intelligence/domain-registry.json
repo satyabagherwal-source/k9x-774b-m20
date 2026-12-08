@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T21:14:25.332Z",
+  "last_updated": "2026-12-08T21:24:58.662Z",
   "total_records": 3647,
   "domains": {
     "A": {
@@ -16438,8 +16438,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "7634d2e01c8c5ab6648914085f6194c0b6a18e266faa3e8b1d55f3c8129fc0cf",
-      "created_at": "2026-12-08T20:53:04.656Z"
+      "content_hash": "52ea1dbd1491f041311f89c9874f2191a395d0ae04375bdcd99a116c3d1343a6",
+      "created_at": "2026-12-08T21:24:58.662Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24272,8 +24272,8 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-research-knowledge-intelligence-webai-official-twil-8b.md",
       "repository": "webAI-Official/TwIL-8B",
-      "content_hash": "9954b85dd266c8abe5e724933f93293453e5e1d888d9e03dda1db0bfd1851913",
-      "created_at": "2026-12-04T04:44:17.406Z"
+      "content_hash": "b1c3fab746589db3937a249774eb642d044ea5c353e6f2575c02e89366cfc48c",
+      "created_at": "2026-12-08T21:24:43.550Z"
     },
     "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants",
@@ -24332,8 +24332,8 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-learnings-research-knowledge-intelligence-hf-webai-off.md",
       "repository": "hf-webai-official-twil-8b-learnings",
-      "content_hash": "0c92359bac4c1f39e3dd5d6ccbef97f8f222b8e2cf04dc61fcb1e7e2aada33dc",
-      "created_at": "2026-12-04T04:44:35.570Z"
+      "content_hash": "c5cc84b58f8760800d0733af6c7bbeac42b84bec23e4c3bc92050a8e2ceaace8",
+      "created_at": "2026-12-08T21:24:56.174Z"
     },
     "DOM-H-20A56733": {
       "record_id": "DOM-H-20A56733",
@@ -26298,8 +26298,8 @@
       "title": "Architecture Intelligence: iPlug2/iPlug2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iplug2-iplug2-architecture-intelligence-iplug2-iplug2-core-invariants.md",
       "repository": "iPlug2/iPlug2",
-      "content_hash": "9bee2717869272ba45def74ae7e176d30a1a8465f33dc16e1642988b1e63963e",
-      "created_at": "2026-11-26T06:10:31.283Z"
+      "content_hash": "56e21e3278438c9ecc15b4be23d7d37dc7904524a2d84745d1aa39d2c1d5dafd",
+      "created_at": "2026-12-08T21:24:52.686Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-core-invariants",
@@ -26334,8 +26334,8 @@
       "title": "Architecture Intelligence: iplug2-iplug2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iplug2-iplug2-learnings-architecture-intelligence-iplug2-iplug2-learnings-core-i.md",
       "repository": "iplug2-iplug2-learnings",
-      "content_hash": "6af1186a47259b7c53dc846a7d235a654308f805d4d0cc11294be47a2ab83557",
-      "created_at": "2026-11-26T06:10:43.079Z"
+      "content_hash": "7f2b8884bcc6b8dd0a7369ce9486903165f54ce34d96e41bd3a1ca2266e71a50",
+      "created_at": "2026-12-08T21:24:57.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-nodejs-undici-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nodejs-undici-core-invariants",

@@ -17284,3 +17284,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-08T21:14:04.350Z |
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `46db6f1f` | Multi-dimensional audit evidence | 2026-12-08T21:14:07.582Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `d91c8ae0` | Multi-dimensional audit evidence | 2026-12-08T21:14:17.319Z |
+| `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-12-08T21:24:43.255Z |
+| `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `533d99de` | Multi-dimensional audit evidence | 2026-12-08T21:24:52.145Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T21:14:25.821Z",
+  "last_updated": "2026-12-08T21:24:58.891Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32579,
+  "total_items": 32581,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233683,9 +233683,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7634d2e01c8c5ab6648914085f6194c0b6a18e266faa3e8b1d55f3c8129fc0cf",
+      "content_hash": "52ea1dbd1491f041311f89c9874f2191a395d0ae04375bdcd99a116c3d1343a6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T20:53:04.656Z"
+      "persisted_at": "2026-12-08T21:24:58.662Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233695,9 +233695,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "578d5a2ecb374a1d0565fa9c2fd09c0fff967b1eadfc8735717d67131711aaba",
+      "content_hash": "390804618facd37286b2e702016e8a11e5f33d375083cf4330e034eb2ca4db52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:53:04.908Z"
+      "persisted_at": "2026-12-08T21:24:58.891Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -262986,7 +262986,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
+      "content_hash": "a1c36ace755f9e4a1ab319c109ac19ed3866a64c9a531b84c8860f28d0d11633",
       "dossier_path": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "promoted_rules": [],
@@ -262995,7 +262995,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:44:16.808Z",
+      "verified_at": "2026-12-08T21:24:42.936Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263012,9 +263012,9 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "repository": "webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "9954b85dd266c8abe5e724933f93293453e5e1d888d9e03dda1db0bfd1851913",
+      "content_hash": "b1c3fab746589db3937a249774eb642d044ea5c353e6f2575c02e89366cfc48c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:44:17.406Z"
+      "persisted_at": "2026-12-08T21:24:43.550Z"
     },
     "rule-8669": {
       "learning_id": "rule-8669",
@@ -263179,9 +263179,9 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "repository": "hf-webai-official-twil-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c92359bac4c1f39e3dd5d6ccbef97f8f222b8e2cf04dc61fcb1e7e2aada33dc",
+      "content_hash": "c5cc84b58f8760800d0733af6c7bbeac42b84bec23e4c3bc92050a8e2ceaace8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:44:35.570Z"
+      "persisted_at": "2026-12-08T21:24:56.174Z"
     },
     "candidate_directive-python-preserve-stored-memory-json-value-types": {
       "item_id": "candidate_directive-python-preserve-stored-memory-json-value-types",
@@ -274390,8 +274390,8 @@
       "slug": "iplug2-iplug2",
       "platform": "github",
       "source_url": "https://github.com/iPlug2/iPlug2",
-      "source_version": "be63b87a",
-      "content_hash": "8cde13c6d7fe8a51da11084478d067b187cf3db9b724153e3fc90dd9e2d0deac",
+      "source_version": "533d99de",
+      "content_hash": "a11cecc59499452bdb186ee6447d1e2d7dfcb1f9aa0b88c686f8d006bef0b32e",
       "dossier_path": "07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
       "promoted_rules": [
@@ -274429,6 +274429,11 @@
           "number": 12477,
           "title": "scale fixed-size IGraphics UIs down to fit the page",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12985,
+          "title": "Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274436,7 +274441,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T20:32:34.389Z",
+      "verified_at": "2026-12-08T21:24:51.842Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274478,10 +274483,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iplug2-iplug2-architecture-intelligence-iplug2-iplug2-core-invariants.md",
       "title": "Architecture Intelligence: iPlug2/iPlug2 Core Invariants",
       "repository": "iPlug2/iPlug2",
-      "source_version": "a6186c7a",
-      "content_hash": "9bee2717869272ba45def74ae7e176d30a1a8465f33dc16e1642988b1e63963e",
+      "source_version": "533d99de",
+      "content_hash": "56e21e3278438c9ecc15b4be23d7d37dc7904524a2d84745d1aa39d2c1d5dafd",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T06:10:31.283Z"
+      "persisted_at": "2026-12-08T21:24:52.686Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iplug2-iplug2": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iplug2-iplug2",
@@ -274490,10 +274495,10 @@
       "relative_path": "08_VERIFICATION/iplug2-iplug2-verification-protocol-empirical-defect-shield-for-iplug2-iplug2.md",
       "title": "Verification Protocol: Empirical Defect Shield for iPlug2/iPlug2",
       "repository": "iPlug2/iPlug2",
-      "source_version": "be63b87a",
-      "content_hash": "b89bcb0a6b2adbd6364264f9cccd52c391797821552874ee18bcc04e0f96f6ec",
+      "source_version": "533d99de",
+      "content_hash": "116040c35aff99ae1534887cbd2be099520285c34e71019eace36ae9c38de3c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:32:35.553Z"
+      "persisted_at": "2026-12-08T21:24:52.921Z"
     },
     "rule-8801": {
       "learning_id": "rule-8801",
@@ -274565,9 +274570,9 @@
       "title": "Architecture Intelligence: iplug2-iplug2-learnings Core Invariants",
       "repository": "iplug2-iplug2-learnings",
       "source_version": "HEAD",
-      "content_hash": "6af1186a47259b7c53dc846a7d235a654308f805d4d0cc11294be47a2ab83557",
+      "content_hash": "7f2b8884bcc6b8dd0a7369ce9486903165f54ce34d96e41bd3a1ca2266e71a50",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T06:10:43.079Z"
+      "persisted_at": "2026-12-08T21:24:57.362Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iplug2-iplug2-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iplug2-iplug2-learnings",
@@ -274577,9 +274582,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iplug2-iplug2-learnings",
       "repository": "iplug2-iplug2-learnings",
       "source_version": "HEAD",
-      "content_hash": "a520eba2aa92d3cfbf7450be40b1b2ab3b4f245fd71fe7b04141d50d76262a7c",
+      "content_hash": "bc90b3ec6b3a2aac4702a209d50a5f2908150a99633f39660254841ab49a3c91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:32:40.967Z"
+      "persisted_at": "2026-12-08T21:24:57.594Z"
     },
     "learn-github-nodejs-undici": {
       "learning_id": "learn-github-nodejs-undici",
@@ -450255,13 +450260,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EPZL-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JQTY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "48fb9d75690d413d32060f6734a9bb01a92168aa2e0bb9c21db16f8e83a5b332",
+      "content_hash": "5aadab5f144a874ec4f0356c8de0df48e0248cfadd837d0a6625a5279e0b977b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T20:53:04.402Z"
+      "persisted_at": "2026-12-08T21:24:58.390Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -453405,6 +453410,32 @@
       "content_hash": "1fde2acc318ba09d5a909367f97854ea31f8391058a0409e56cbec0aefad7dee",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T21:14:25.043Z"
+    },
+    "rule-12985": {
+      "learning_id": "rule-12985",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12985,
+      "title": "Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP",
+      "source_url": "https://github.com/iPlug2/iPlug2",
+      "source_version": "533d99de",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T21:24:51.842Z"
+    },
+    "candidate_directive-web-ui-implement-dirtyparametersfromui-by-sending-every-parameter-to-the-dsp": {
+      "item_id": "candidate_directive-web-ui-implement-dirtyparametersfromui-by-sending-every-parameter-to-the-dsp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JPUK-web-ui-implement-dirtyparametersfromui-by-sending-every-parameter-to-the-dsp.md",
+      "title": "Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP",
+      "repository": "iplug2-iplug2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1e1d69b8c25127136c3909e88540c8c514a8f390d7e47f463ede5894bf4696f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T21:24:57.116Z"
     }
   },
   "ai-builder-brain": {
