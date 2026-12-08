@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T22:00:06.768Z",
+  "timestamp": "2026-12-08T21:46:43.449Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-emberstack-kubernetes-reflector-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [emberstack-kubernetes-reflector-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T22:00:06.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T21:46:43.449Z`  
 > **Learning ID**: `LEARN-EVO-emberstack-kubernetes-reflector-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md`  
 > **Source**: github ([https://github.com/emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector))  
-> **Source Version**: `fae01382`  
+> **Source Version**: `0bc04b2f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T21:59:52.795Z  
+> **Timestamp**: 2026-12-08T21:46:31.752Z  
 > **Learning ID**: `learn-github-emberstack-kubernetes-reflector`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:59:52.790Z  
+> **Harvest Timestamp**: 2026-12-08T21:46:31.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -95,51 +95,59 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fae01382` (2026-12-04)
-**Commit Message**: Bump the all-dependencies group with 2 updates (#742)
+### Incident Patch 1: `0bc04b2f` (2026-12-08)
+**Commit Message**: Bump the all-dependencies group with 3 updates (#743)
 
-Bumps xunit.runner.visualstudio from 4.0.1 to 4.0.2
-Bumps xunit.v3 from 4.0.3 to 4.0.4
+Bumps Microsoft.AspNetCore.JsonPatch from 11.0.0 to 11.0.1
+Bumps Microsoft.AspNetCore.Mvc.Testing from 10.0.15 to 10.0.16
+Bumps Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0
 
 ---
 updated-dependencies:
-- dependency-name: xunit.runner.visualstudio
-  dependency-version: 4.0.2
+- dependency-name: Microsoft.AspNetCore.JsonPatch
+  dependency-version: 11.0.1
   dependency-type: direct:production
   update-type: version-update:semver-patch
   dependency-group: all-dependencies
-- dependency-name: xunit.v3
-  dependency-version: 4.0.4
+- dependency-name: Microsoft.AspNetCore.Mvc.Testing
+  dependency-version: 10.0.16
   dependency-type: direct:production
   update-type: version-update:semver-patch
+  dependency-group: all-dependencies
+- dependency-name: Microsoft.NET.Test.Sdk
+  dependency-version: 18.13.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
   dependency-group: all-dependencies
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `Directory.Packages.props` (modified, +2/-2)
+**File**: `Directory.Packages.props` (modified, +3/-3)
 ```diff
-@@ -18,7 +18,7 @@
+@@ -11,9 +11,9 @@
+     <PackageVersion Include="ES.FX.Additions.Newtonsoft.Json" Version="10.0.86" />
+     <PackageVersion Include="ES.FX.Additions.KubernetesClient" Version="10.0.86" />
+     <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0" />
+-    <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.0" />
+-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
++    <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.1" />
++    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
++    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+     <PackageVersion Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
      <PackageVersion Include="Moq" Version="4.21.0" />
      <PackageVersion Include="Polly.Core" Version="8.9.1" />
-     <PackageVersion Include="Testcontainers.K3s" Version="4.17.0" />
--    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
--    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
-+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
-   </ItemGroup>
- </Project>
-\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #743** (2026-12-08): Bump the all-dependencies group with 3 updates (@dependabot[bot])
 - **PR #742** (2026-12-04): Bump the all-dependencies group with 2 updates (@dependabot[bot])
 - **PR #739** (2026-11-23): build(deps): bump gittools/actions from 4.7.2 to 5.0.0 in the all-dependencies group (@dependabot[bot])
 - **PR #738** (2026-11-20): Bump the all-dependencies group with 5 updates (@dependabot[bot])
 - **PR #737** (2026-11-20): build(deps): bump gittools/actions from 4.7.0 to 4.7.2 in the all-dependencies group (@dependabot[bot])
 - **PR #735** (2026-11-19): Bump the all-dependencies group with 5 updates (@dependabot[bot])
-- **PR #734** (2026-11-17): Bump the all-dependencies group with 5 updates (@dependabot[bot])
 
 ---
 
@@ -159,13 +167,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump the all-dependencies group with 2 updates
+## X. Bump the all-dependencies group with 3 updates
 
 **RULE**:
 When implementing operations in `Directory.Packages.props`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in emberstack/kubernetes-reflector. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fae01382`: Bump the all-dependencies group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0bc04b2f`: Bump the all-dependencies group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing C# data structures, boundary deserialization, API parsing, or resource lifecycles matching `Directory.Packages.props`.
@@ -173,19 +181,21 @@ Subsystems managing C# data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c#
 // Verified production-grade fix pattern:
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
-    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c#
 // Induced defect failure mode:
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fae01382` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0bc04b2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

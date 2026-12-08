@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T21:37:06.696Z",
+  "last_updated": "2026-12-08T21:46:45.263Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -298,7 +298,7 @@
       "staged_for_review": 1
     },
     "hf-baidu-ernie-5.5-flash-base-learnings.md": {
-      "processed_at": "2026-12-04T05:06:06.582Z",
+      "processed_at": "2026-12-08T21:46:42.606Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -393,7 +393,7 @@
       "staged_for_review": 1
     },
     "emberstack-kubernetes-reflector-learnings.md": {
-      "processed_at": "2026-12-04T22:00:06.558Z",
+      "processed_at": "2026-12-08T21:46:43.220Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2473,7 +2473,7 @@
       "staged_for_review": 0
     },
     "helixdb-helix-db-learnings.md": {
-      "processed_at": "2026-12-07T16:11:07.122Z",
+      "processed_at": "2026-12-08T21:46:44.308Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9018,
+  "total_dossiers_evaluated": 9021,
   "total_canonical_promoted": 825,
-  "total_staged_for_review": 6778
+  "total_staged_for_review": 6780
 }

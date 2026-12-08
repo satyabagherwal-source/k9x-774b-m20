@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T21:37:05.937Z",
+  "last_updated": "2026-12-08T21:46:44.828Z",
   "total_records": 3650,
   "domains": {
     "A": {
@@ -15886,8 +15886,8 @@
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "46fcaeae727d0dd55b45e585297c35d58738044d967aac612187e14399577b5b",
-      "created_at": "2026-12-05T13:02:18.284Z"
+      "content_hash": "1dacd2e75f9fdc6335d2c3caee01cf5aae4f31e46b936f656d6e882c7e4fae0f",
+      "created_at": "2026-12-08T21:46:39.487Z"
     },
     "DOM-D-C8957CC0": {
       "record_id": "DOM-D-C8957CC0",
@@ -15946,8 +15946,8 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-learnings-architecture-intelligence-helixdb-helix-db-learnings-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "85bc286c0199b4115c731ae213f657f7a2f89903797d3fb6d32c365e1a4cd3eb",
-      "created_at": "2026-12-05T13:02:24.419Z"
+      "content_hash": "53ffdb209bc4f5ff891e27e1c64850e8e5c26c3da40e918e716bf07f9d388a29",
+      "created_at": "2026-12-08T21:46:44.828Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants",
@@ -24900,8 +24900,8 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-research-knowledge-intelligence-baidu-ernie-5-5-fl.md",
       "repository": "baidu/ERNIE-5.5-Flash-Base",
-      "content_hash": "e5be5e53da6919dd2f366b1fe2c86b2dd829520998179a63a51bfa24b6a0f02f",
-      "created_at": "2026-12-04T05:05:18.772Z"
+      "content_hash": "54a87a5f49e4aac5c8d950868609445aba4dc83c45f78f8852257dc322787b3e",
+      "created_at": "2026-12-08T21:46:24.146Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -24918,8 +24918,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-learnings-research-knowledge-intelligence-hf-baidu.md",
       "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
-      "content_hash": "a3a523334fd32629895fab8c44da79965fb065cd75d2e4bc23b684b02760cb0d",
-      "created_at": "2026-12-04T05:06:06.920Z"
+      "content_hash": "701931431b4db4e22e49a09d4c92be12ba25cefee9fb3f69fe05b816fa864932",
+      "created_at": "2026-12-08T21:46:42.932Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -30050,8 +30050,8 @@
       "title": "Architecture Intelligence: emberstack/kubernetes-reflector Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-architecture-intelligence-emberstack-kubernetes-.md",
       "repository": "emberstack/kubernetes-reflector",
-      "content_hash": "d353fca2a607dd729259229018421455e24cea80cd09c18eaad8359e725c3d26",
-      "created_at": "2026-12-04T21:59:54.807Z"
+      "content_hash": "496b8af25db01cc6890a5fe11e16e1c28369ccd030faf45624d4c73013f5fe90",
+      "created_at": "2026-12-08T21:46:33.602Z"
     },
     "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
@@ -30111,8 +30111,8 @@
       "title": "Architecture Intelligence: emberstack-kubernetes-reflector-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-learnings-architecture-intelligence-emberstack-k.md",
       "repository": "emberstack-kubernetes-reflector-learnings",
-      "content_hash": "7c131a2db1d539a980ac997e5901d3558f578564945147474f14b35c92f89e14",
-      "created_at": "2026-12-04T22:00:07.168Z"
+      "content_hash": "f2b4a4bda0b2e592568f2c25b83a2ab782711372308f4c1f2bde57297f7d2f8c",
+      "created_at": "2026-12-08T21:46:43.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-invariants",

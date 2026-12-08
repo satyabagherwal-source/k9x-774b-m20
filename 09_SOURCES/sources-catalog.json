@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "715ad5cc",
+    "sourceVersion": "6193ac34",
     "license": "Apache-2.0",
-    "contentHash": "57760d9587faa4acce81cc0dbaba5a830682333609dc8af2c15fb9c6121f8962",
-    "lastHarvestedAt": "2026-12-07T16:11:01.064Z",
+    "contentHash": "4333fb27139915356c622f0b0a90b7bf1c424ac6544a6a2eddc72920237660ae",
+    "lastHarvestedAt": "2026-12-08T21:46:38.931Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -7083,10 +7083,10 @@
     "repository": "emberstack/kubernetes-reflector",
     "platform": "github",
     "sourceUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "sourceVersion": "fae01382",
+    "sourceVersion": "0bc04b2f",
     "license": "MIT",
-    "contentHash": "5419dbb946b8d944e74b3d29c1d64b34c668b57e73f1a2b7789918c9fd80d4eb",
-    "lastHarvestedAt": "2026-12-04T21:59:54.232Z",
+    "contentHash": "d285d50c1a07d5be9dabe8b11039b81ecae9370d5c9ef6690dff6ea5003d46b9",
+    "lastHarvestedAt": "2026-12-08T21:46:33.025Z",
     "learningId": "learn-github-emberstack-kubernetes-reflector"
   },
   "arxanas-git-branchless": {
@@ -12085,8 +12085,8 @@
     "sourceUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
     "sourceVersion": "hf-baidu-ernie-5.5-flash-base",
     "license": "Open-Source",
-    "contentHash": "9b22aecd8871ed686f1bb82840928dac48fb8475133841268b26b90e0c08d181",
-    "lastHarvestedAt": "2026-12-04T05:05:18.494Z",
+    "contentHash": "7dfd8556aafba317c285031b790ab0fe3b3f5e46d7d237a7c001cff86e2fb470",
+    "lastHarvestedAt": "2026-12-08T21:46:23.871Z",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base"
   },
   "github-squad": {

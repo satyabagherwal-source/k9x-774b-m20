@@ -17289,3 +17289,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T21:36:09.455Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `0a6deca2` | Multi-dimensional audit evidence | 2026-12-08T21:36:26.839Z |
 | `learn-dom-k-e75f0c1d` | `project://materializeinc-materialize` | `0a6deca2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md` | 2026-12-08T21:37:01.739Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-08T21:46:23.871Z |
+| `learn-github-emberstack-kubernetes-reflector` | `https://github.com/emberstack/kubernetes-reflector` | `0bc04b2f` | Multi-dimensional audit evidence | 2026-12-08T21:46:33.025Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `6193ac34` | Multi-dimensional audit evidence | 2026-12-08T21:46:38.931Z |

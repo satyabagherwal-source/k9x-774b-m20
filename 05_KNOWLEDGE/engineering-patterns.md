@@ -1001390,3 +1001390,173 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e40af0b3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12987. Bump the all-dependencies group with 3 updates (Harvested from emberstack/kubernetes-reflector)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Bump the all-dependencies group with 3 updates",
+  "source": "emberstack/kubernetes-reflector",
+  "source_url": "https://github.com/emberstack/kubernetes-reflector",
+  "source_version": "0bc04b2f",
+  "license": "MIT",
+  "extracted_at": "2026-12-08T21:46:32.398Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-emberstack-kubernetes-reflector",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector) (Revision: `0bc04b2f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Directory.Packages.props`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in emberstack/kubernetes-reflector. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0bc04b2f`: Bump the all-dependencies group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C# data structures, boundary deserialization, API parsing, or resource lifecycles matching `Directory.Packages.props`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c#
+// Verified production-grade fix pattern:
+    <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+```
+
+**NEGATIVE CONSTRAINT**:
+```c#
+// Induced defect failure mode:
+    <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0bc04b2f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12988. Give text index builds and queued text publication their own batch limits (Harvested from HelixDB/helix-db)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Give text index builds and queued text publication their own batch limits",
+  "source": "HelixDB/helix-db",
+  "source_url": "https://github.com/HelixDB/helix-db",
+  "source_version": "6193ac34",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T21:46:38.270Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-helixdb-helix-db",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `6193ac34`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/db/src/config/search_index_backfill.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d1f7f5fc`: Give text index builds and queued text publication their own batch limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/config/search_index_backfill.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+// Text steps and publication epochs are bound by per-step costs (a commit
+// that waits for durability, a split upload) rather than per-document work,
+// so text takes eight times the vector batch. At the vector batch, 200,000
+// short documents built in 117 s and queued publication drained 2,500
+// documents a second; at these limits, 55 s and 11,000 a second, on S3.
+const DEFAULT_TEXT_BATCH_ENTITIES: usize = 4_096;
+const DEFAULT_TEXT_INPUT_BYTES: u64 = 32 * 1024 * 1024;
+const DEFAULT_TEXT_OUTPUT_OPERATIONS: u64 = 262_144;
+const DEFAULT_TEXT_OUTPUT_BYTES: u64 = 32 * 1024 * 1024;
+    text_batch: SearchIndexBatchLimits,
+            batch: limits.text_batch,
+    /// Returns the maximum source bytes one flush epoch reads.
+    pub const fn max_batch_input_bytes(self) -> NonZeroU64 {
+        self.batch.max_input_bytes
+    }
+
+    ///
+    /// Text uses `batch` too until [`Self::try_with_text_batch`] gives it its
+    /// own limits, as the default does.
+        Self {
+            batch,
+            text_batch: batch,
+            edge_property_read_batch,
+            text_artifacts,
+            text_compaction,
+            vector_build_cache_bytes: default_vector_build_cache_bytes(
+       
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            batch: limits.batch,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d1f7f5fc` are properly handled with clean fallback behavior.

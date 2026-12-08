@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T21:37:06.460Z",
+  "last_updated": "2026-12-08T21:46:45.062Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32586,
+  "total_items": 32590,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232044,8 +232044,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "715ad5cc",
-      "content_hash": "57760d9587faa4acce81cc0dbaba5a830682333609dc8af2c15fb9c6121f8962",
+      "source_version": "6193ac34",
+      "content_hash": "4333fb27139915356c622f0b0a90b7bf1c424ac6544a6a2eddc72920237660ae",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -232128,6 +232128,11 @@
           "number": 12798,
           "title": "Stop write-transaction index memberships from depending on the whole label row",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12988,
+          "title": "Give text index builds and queued text publication their own batch limits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232135,7 +232140,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T16:11:00.724Z",
+      "verified_at": "2026-12-08T21:46:38.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232177,10 +232182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "603f2576",
-      "content_hash": "46fcaeae727d0dd55b45e585297c35d58738044d967aac612187e14399577b5b",
+      "source_version": "6193ac34",
+      "content_hash": "1dacd2e75f9fdc6335d2c3caee01cf5aae4f31e46b936f656d6e882c7e4fae0f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T13:02:18.284Z"
+      "persisted_at": "2026-12-08T21:46:39.487Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db",
@@ -232189,10 +232194,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "715ad5cc",
-      "content_hash": "5b2fe595f6973faabbc0e19cbf38b4f660f988aca396349d4a3b3ad7557f5455",
+      "source_version": "6193ac34",
+      "content_hash": "246c8d8a11567dc21a0b77a24ac487fad4e881b9b3a3a387684c0b348357c094",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:11:02.442Z"
+      "persisted_at": "2026-12-08T21:46:39.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -232226,9 +232231,9 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "85bc286c0199b4115c731ae213f657f7a2f89903797d3fb6d32c365e1a4cd3eb",
+      "content_hash": "53ffdb209bc4f5ff891e27e1c64850e8e5c26c3da40e918e716bf07f9d388a29",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T13:02:24.419Z"
+      "persisted_at": "2026-12-08T21:46:44.828Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings",
@@ -232238,9 +232243,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "76d80f1ef51a244fd08282d3fb4cc4cf7a69703da6869fa1a65a163bf1a596eb",
+      "content_hash": "f996c51faae3adaba2cc8522c41c7dc39e73b24dd55ee10abb0fefa2d8f4de24",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:11:08.443Z"
+      "persisted_at": "2026-12-08T21:46:45.062Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -266059,7 +266064,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
       "source_version": "hf-baidu-ernie-5.5-flash-base",
-      "content_hash": "545813b204c1b94c3b58e0c8b23459ae4090e34e9cfd84b58a14b449b118bb2c",
+      "content_hash": "7dfd8556aafba317c285031b790ab0fe3b3f5e46d7d237a7c001cff86e2fb470",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md",
       "promoted_rules": [
@@ -266084,7 +266089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T08:30:07.036Z",
+      "verified_at": "2026-12-08T21:46:23.525Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266101,9 +266106,9 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Base Core Invariants",
       "repository": "baidu/ERNIE-5.5-Flash-Base",
       "source_version": "hf-baidu-ernie-5.5-flash-base",
-      "content_hash": "ef7402ac68ed0eaf271b56aba4b193ab922c94b07880bce88033b10742cd05d6",
+      "content_hash": "54a87a5f49e4aac5c8d950868609445aba4dc83c45f78f8852257dc322787b3e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:07:57.680Z"
+      "persisted_at": "2026-12-08T21:46:24.146Z"
     },
     "rule-8699": {
       "learning_id": "rule-8699",
@@ -266177,9 +266182,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
       "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3a523334fd32629895fab8c44da79965fb065cd75d2e4bc23b684b02760cb0d",
+      "content_hash": "701931431b4db4e22e49a09d4c92be12ba25cefee9fb3f69fe05b816fa864932",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T05:06:06.920Z"
+      "persisted_at": "2026-12-08T21:46:42.932Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -292123,8 +292128,8 @@
       "slug": "emberstack-kubernetes-reflector",
       "platform": "github",
       "source_url": "https://github.com/emberstack/kubernetes-reflector",
-      "source_version": "fae01382",
-      "content_hash": "5419dbb946b8d944e74b3d29c1d64b34c668b57e73f1a2b7789918c9fd80d4eb",
+      "source_version": "0bc04b2f",
+      "content_hash": "d285d50c1a07d5be9dabe8b11039b81ecae9370d5c9ef6690dff6ea5003d46b9",
       "dossier_path": "07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md",
       "promoted_rules": [
@@ -292147,6 +292152,11 @@
           "number": 12301,
           "title": "Bump the all-dependencies group with 2 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12987,
+          "title": "Bump the all-dependencies group with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292154,7 +292164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:59:53.925Z",
+      "verified_at": "2026-12-08T21:46:32.747Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292196,10 +292206,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-architecture-intelligence-emberstack-kubernetes-.md",
       "title": "Architecture Intelligence: emberstack/kubernetes-reflector Core Invariants",
       "repository": "emberstack/kubernetes-reflector",
-      "source_version": "fae01382",
-      "content_hash": "d353fca2a607dd729259229018421455e24cea80cd09c18eaad8359e725c3d26",
+      "source_version": "0bc04b2f",
+      "content_hash": "496b8af25db01cc6890a5fe11e16e1c28369ccd030faf45624d4c73013f5fe90",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T21:59:54.807Z"
+      "persisted_at": "2026-12-08T21:46:33.602Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-emberstack-kubernetes-reflecto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-emberstack-kubernetes-reflecto",
@@ -292209,9 +292219,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for emberstack-kubernetes-reflector-learnings",
       "repository": "emberstack-kubernetes-reflector-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6a3f117291c40825fc02634bb37f8d2d204f3749b6cd840b43c9962ef1d73f8",
+      "content_hash": "589bfe9e2c64fe50adcc4520f52bce3cabcbfb464f30dbeb5b60fdf326663d79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:00:07.406Z"
+      "persisted_at": "2026-12-08T21:46:44.084Z"
     },
     "rule-9031": {
       "learning_id": "rule-9031",
@@ -292414,9 +292424,9 @@
       "title": "Architecture Intelligence: emberstack-kubernetes-reflector-learnings Core Invariants",
       "repository": "emberstack-kubernetes-reflector-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c131a2db1d539a980ac997e5901d3558f578564945147474f14b35c92f89e14",
+      "content_hash": "f2b4a4bda0b2e592568f2c25b83a2ab782711372308f4c1f2bde57297f7d2f8c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T22:00:07.168Z"
+      "persisted_at": "2026-12-08T21:46:43.804Z"
     },
     "learn-huggingface-briaai-fibo-2-0-dev": {
       "learning_id": "learn-huggingface-briaai-fibo-2-0-dev",
@@ -453503,6 +453513,58 @@
       "content_hash": "69ddc216a7c4730fa5663890505c28081623620bae738c928c49cfe21b94adb0",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T21:37:03.800Z"
+    },
+    "rule-12987": {
+      "learning_id": "rule-12987",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12987,
+      "title": "Bump the all-dependencies group with 3 updates",
+      "source_url": "https://github.com/emberstack/kubernetes-reflector",
+      "source_version": "0bc04b2f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T21:46:32.747Z"
+    },
+    "candidate_directive-bump-the-all-dependencies-group-with-3-updates": {
+      "item_id": "candidate_directive-bump-the-all-dependencies-group-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BPWT-bump-the-all-dependencies-group-with-3-updates.md",
+      "title": "Bump the all-dependencies group with 3 updates",
+      "repository": "emberstack-kubernetes-reflector-learnings",
+      "source_version": "HEAD",
+      "content_hash": "053c2d3d751610a7b7996800c3a8cb98bd91c2054f1884824dd7ec2f358ba9f5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T21:46:43.566Z"
+    },
+    "rule-12988": {
+      "learning_id": "rule-12988",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12988,
+      "title": "Give text index builds and queued text publication their own batch limits",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "6193ac34",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T21:46:38.617Z"
+    },
+    "candidate_directive-give-text-index-builds-and-queued-text-publication-their-own-batch-limits": {
+      "item_id": "candidate_directive-give-text-index-builds-and-queued-text-publication-their-own-batch-limits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BQPS-give-text-index-builds-and-queued-text-publication-their-own-batch-limits.md",
+      "title": "Give text index builds and queued text publication their own batch limits",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7adb1b4805dd2e3dd66239387b2669a591b24dd61835b1ce9fc2f2f117a6bfb7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T21:46:44.614Z"
     }
   },
   "ai-builder-brain": {

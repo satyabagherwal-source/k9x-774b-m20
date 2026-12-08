@@ -17256,3 +17256,6 @@
 | `CYCLE-20261208-Y4MJ` | `2026-12-08T21:36:09.451Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`d3618217...`) |
 | `CYCLE-20261208-YI1D` | `2026-12-08T21:36:26.833Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12986` | Yes (`49ffb435...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T21:37:01.739Z` | `materializeinc-materialize` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E75F0C1D` [Domain K] | Yes (`bdf2ca12...`) |
+| `CYCLE-20261208-BAPN` | `2026-12-08T21:46:23.867Z` | `baidu/ERNIE-5.5-Flash-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | Yes (`7dfd8556...`) |
+| `CYCLE-20261208-BHRX` | `2026-12-08T21:46:33.021Z` | `emberstack/kubernetes-reflector` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12987` | Yes (`d285d50c...`) |
+| `CYCLE-20261208-BMBZ` | `2026-12-08T21:46:38.927Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12988` | Yes (`4333fb27...`) |

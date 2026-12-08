@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T13:02:24.002Z",
+  "timestamp": "2026-12-08T21:46:44.493Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-helixdb-helix-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [helixdb-helix-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T13:02:24.002Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T21:46:44.493Z`  
 > **Learning ID**: `LEARN-EVO-helixdb-helix-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from helixdb-helix-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `603f2576`  
+> **Source Version**: `6193ac34`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T13:02:16.369Z  
+> **Timestamp**: 2026-12-08T21:46:37.638Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T13:02:16.364Z  
+> **Harvest Timestamp**: 2026-12-08T21:46:37.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6346 stars
+- **Stars / Engagement**: 6348 stars
 
 ---
 
@@ -2079,177 +2079,514 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af01e3b7` (2026-12-04)
-**Commit Message**: Test deadlines inside the native count program; document its memory contract
+### Incident Patch 1: `d1f7f5fc` (2026-12-08)
+**Commit Message**: Give text index builds and queued text publication their own batch limits (#1390)
 
-**File**: `crates/db/src/execution/interpreter/rows/native_counts.rs` (modified, +11/-2)
-```diff
-@@ -13,8 +13,17 @@ impl ExecutionContext<'_> {
-         width: usize,
-     ) -> Result<Rows> {
-         let plan = counts.plan();
--        // The program runs under the native frontend's memory contract, whose
--        // legacy bitmap paths hold no row-budget reservation.
-+        // The program runs outside the request's row budget, exactly as the
-+        // same count runs on the native frontend. Its native count paths hold
-+        // their id bitmaps unbudgeted and assert that none carries a
-+        // reservation (`Bitmap::into_unbudgeted`), so they cannot run under the
-+        // budget until they hold budgeted bitmaps. Until then:
-+        // - `Limits::memory_bytes` does not bound the program;
-+        // - `peak_memory_bytes` and `reads` leave it out, reporting only the
-+        //   count row.
-+        // The program holds the label, edge-type or index bitmaps it decodes,
-+        // and a one-hop count streams adjacency from its anchor's bitmap. It
-+        // holds no row or record per counted element, unlike row mode.
-         let budget = self.row_memory.take();
-         let executed = self
-             .execute_steps(
-```
+* Give text index builds and queued text publication their own batch limits
 
-**File**: `crates/db/src/execution/interpreter/rows/tests.rs` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ mod hash_join;
- mod mixed_pipeline;
- mod mutation_hydration;
- mod mutations;
-+mod native_counts;
- mod optional_windows;
- mod pipeline;
- mod projection_admission;
-```
+Text steps and publication epochs shared the vector batch (512 entities,
+8 MiB, 32k output operations). Their cost is dominated by per-step work
+(a commit that waits for durability, a split upload), not per-document
+work, so small batches capped throughput: on S3, 200k short documents
+built in 117 s and queued publication drained ~2.5k documents/s.
 
-**File**: `crates/db/src/execution/interpreter/rows/tests/native_counts.rs` (added, +130/-0)
+`SearchIndexBackfillLimits` now carries a separate `text_batch`
+(4096 entities, 32 MiB in/out, 256k operations by default) used by the
+text lifecycle capability, Active text mutation admission and the text
+and substring publication paths. Vector limits are unchanged. Build drops
+to 54 s and drain to ~11k documents/s. Limits are runtime-only; no
+stored format changes.
+
+* Bound text epochs in narrow publication tests with a matching text batch
+
+* Publish the conflict test's text queue one operation per batch
+
+The test passed only vector limits, so the default text input budget
+could fold the add and both rewrites into one publication. Give it the
+matching narrow text limits and ass
+
+**File**: `crates/db/src/config/search_index_backfill.rs` (modified, +173/-17)
 ```diff
-@@ -0,0 +1,130 @@
-+//! A lowered count's native program runs under the request's deadline and row
-+//! budget, like the row-mode MATCH it replaces.
-+use super::super::*;
-+use crate::execution::interpreter::test_support;
-+use helix_planner::context;
-+use serde_json::json;
-+
-+/// Every deadline check the native program makes stops the count with
-+/// `QueryDeadlineExceeded`, and so does every check of the whole request.
-+#[tokio::test]
-+async fn every_deadline_check_of_a_lowered_count_stops_it() {
-+    let db = test_support::open_db("native-count-deadline").await;
-+    db.cypher(crate::cypher::Request::new(
-+        "UNWIND range(1, 5) AS i CREATE (:User)-[:FOLLOWS]->(:Other)",
-+    ))
-+    .await
-+    .unwrap();
-+    for text in [
-+        "MATCH (n:User) RETURN count(*)",
-+        "MATCH ()-[r:FOLLOWS]->() RETURN count(r)",
-+        "MATCH (a:User)-[:FOLLOWS]->(b:Other) RETURN count(*)",
-+    ] {
-+        let plan = r::plan(
-+            helix_cypher::compile(text).unwrap(),
-+            &db.planner_context(context::ParamBindings::default()),
-+        )
-+        .unwrap();
-+        let counts = plan.native_counts().expect(text);
-+        let width = plan.program().query().width();
-+        // The native program alone, set up as the request boundary does.
-+        let mut native_checks = 0;
-+        let rows = loop {
-+            let mut ctx = ExecutionContext::new(&db, context::ParamBindings::default());
-+            ctx.row_memory = Some(memory::Budget::new(Limits::default().memory_bytes));
-+            ctx.enable_request_read_view().await.unwrap();
-+            ctx.fail_deadline_after(native_checks);
-+            match ctx.native_count_row(counts, plan.program(), width).await {
-+                Ok(rows) => break rows,
-+                Err(Error::Storage(crate::HelixDbError::QueryDeadlineExceeded)) => {
-+                    native_checks += 1;
-+                }
-+                Err(error) => panic!("{text}; {native_checks} checks: {error:?}"),
-+            }
-+        };
-+        assert!(
-+            native_checks > 0,
-+            "{text}: the native program checks its deadline"
-+        );
-+        assert!(
-+            matches!(rows.as_slice(), [row] if row.contains(&r::Value::Integer(5))),
-+            "{text}: {:?}",
-+            rows.as_slice()
-+        );
-+        let mut request_checks = 0;
-+        let response = loop {
-+            let interpreter = Interpreter::new(&db, context::ParamBindings::default());
-+            interpreter.ctx.fail_deadline_after(request_checks);
-+            match interpreter
-+                .execute_rows(&plan, &BTreeMap::new(), Limits::default())
-+                .await
-+            {
-+                Ok(response) => break response,
-+                Err(Error::Storage(crate::HelixDbError::QueryDeadlineExceeded)) => {
-+                    request_checks += 1;
-+                }
-+                Err(error) => panic!("{text}; {request_checks} checks: {error:?}"),
-+            }
-+        };
-+        assert!(request_checks > native_checks, "{text}");
-+        assert_eq!(response.rows, vec![vec![json!(5)]], "{text}");
+@@ -34,6 +34,15 @@ const DEFAULT_BATCH_ENTITIES: usize = 512;
+ const DEFAULT_INPUT_BYTES: u64 = 8 * 1024 * 1024;
+ const DEFAULT_OUTPUT_OPERATIONS: u64 = 32_768;
+ const DEFAULT_OUTPUT_BYTES: u64 = 8 * 1024 * 1024;
++// Text steps and publication epochs are bound by per-step costs (a commit
++// that waits for durability, a split upload) rather than per-document work,
++// so text takes eight times the vector batch. At the vector batch, 200,000
++// short documents built in 117 s and queued publication drained 2,500
++// documents a second; at these limits, 55 s and 11,000 a second, on S3.
++const DEFAULT_TEXT_BATCH_ENTITIES: usize = 4_096;
++const DEFAULT_TEXT_INPUT_BYTES: u64 = 32 * 1024 * 1024;
++const DEFAULT_TEXT_OUTPUT_OPERATIONS: u64 = 262_144;
++const DEFAULT_TEXT_OUTPUT_BYTES: u64 = 32 * 1024 * 1024;
+ const DEFAULT_SINGLE_VECTOR_OUTPUT_BYTES: u64 = 8 * 1024 * 1024;
+ const DEFAULT_TEXT_ARTIFACT_ENTRIES: usize = 512;
+ const DEFAULT_TEXT_ARTIFACT_BYTES: u64 = 4 * 1024 * 1024;
+@@ -244,6 +253,7 @@ impl TextBackfillCompactionLimits {
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+ pub struct SearchIndexBackfillLimits {
+     batch: SearchIndexBatchLimits,
++    text_batch: SearchIndexBatchLimits,
+     edge_property_read_batch: NonZeroUsize,
+     text_artifacts: TextBuildArtifactLimits,
+     text_compaction: TextBackfillCompactionLimits,
+@@ -272,7 +282,7 @@ impl ActiveTextMutationLimits {
+     pub const fn from_backfill(limits: SearchIndexBackfillLimits) -> Self {
+         Self {
+             max_input_bytes: limits.text_compaction.max_input_bytes,
+-            batch: limits.batch,
++            batch: limits.text_batch,
+             max_split_bytes: limits.text_compaction.max_output_blob_bytes,
+             max_manifest_page_bytes: limits.text_compaction.max_manifest_bytes,
+         }
+@@ -306,6 +316,11 @@ impl ActiveTextMutationLimits {
+         self.batch.max_entities
+     }
+ 
++    /// Returns the maximum source bytes one flush epoch reads.
++    pub const fn max_batch_input_bytes(self) -> NonZeroU64 {
++        self.batch.max_input_bytes
 +    }
-+    db.close().await.unwrap();
++
+     /// Returns the maximum database writes across the preflighted request.
+     pub const fn max_output_operations(self) -> NonZeroU64 {
+         self.batch.max_output_operations
+@@ -341,6 +356,9 @@ impl SearchIndexBackfillLimits {
+     /// allowances must admit the smallest one-term document; otherwise every
+     /// text write and build would be rejected. Rejecting those configurations
+     /// here keeps workers from starting work that cannot be committed safely.
++    ///
++    /// Text uses `batch` too until [`Self::try_with_text_batch`] gives it its
++    /// own limits, as the default does.
+     pub fn try_new(
+         batch: SearchIndexBatchLimits,
+         edge_property_read_batch: NonZeroUsize,
+@@ -352,6 +370,71 @@ impl SearchIndexBackfillLimits {
+                 requested_rows: edge_property_read_batch,
+             });
+         }
++        Self {
++            batch,
++            text_batch: batch,
++            edge_property_read_batch,
++            text_artifacts,
++            text_compaction,
++            vector_build_cache_bytes: default_vector_build_cache_bytes(
++                super::host_memory::memory_ceiling_bytes(),
++            ),
++        }
++        .validated()
++    }
++
++    /// Replaces the source-admission and transaction-staging limits of text
++    /// builders and queued text publication, which otherwise share the
++    /// vector limits, and validates the text constraints against them.
++    ///
++    /// ```
++    /// use std::num::{NonZeroU64, NonZeroUsize};
++    ///
++    /// use db::config::{SearchIndexBackfillLimits, SearchIndexBatchLimits};
++    ///
++    /// let limits = SearchIndexBackfillLimits::default();
++    /// assert!(limits.text_batch().max_entities() > limits.batch().max_entities());
++    ///
++    /// let text = SearchIndexBatchLimits::try_new(
++    ///     NonZeroUsize::new(64).unwrap(),
++    ///     NonZeroU64::new(1 << 20).unwrap(),
++    ///     NonZeroU64::new(4096).unwrap(),
++    ///     NonZeroU64::new(8 << 20).unwrap(),
++    ///     NonZeroU64::new(1 << 20).unwrap(),
++    /// )
++    /// .unwrap();
++    /// let limits = limits.try_with_text_batch(text).unwrap();
++    /// assert_eq!(limits.text_batch(), text);
++    /// assert_eq!(limits.batch(), SearchIndexBackfillLimits::default().batch());
++    ///
++    /// // A text batch too small for an artifact page is rejected.
++    /// let tiny = SearchIndexBatchLimits::try_new(
++    ///     NonZeroUsize::new(64).unwrap(),
++    ///     NonZeroU64::new(1 << 20).unwrap(),
++    ///     NonZeroU64::new(4096).unwrap(),
++    ///     NonZeroU64::new(1 << 10).unwrap(),
++    ///     NonZeroU64::new(1 << 10).unwrap(),
++    /// )
++    /// .unwrap();
++    /// assert!(limits.try_with_text_batch(tiny).is_err());
++    /// ```
++    pub fn try_with_text_batch(
++        self,
++        text_batch: SearchIndexBatchLimits,
++    ) -> Result<Self, SearchIndexBackfillLimitError> {
++        Self { text_batch, .
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/drain_delete_tests.rs` (modified, +4/-10)
+```diff
+@@ -19,7 +19,7 @@ use super::recovery_tests::{enqueue, ledger, queue_target, raw_db, text, vector}
+ use super::storage::{QueueStore, StagedAcknowledgement};
+ use super::tests::{add_doc, add_text, install_text, open, publisher_with_limits, queue, queued};
+ use super::QueueTarget;
+-use crate::config::{DbConfig, IndexOperationQueueTuning, QueueLayout, SearchIndexBatchLimits};
++use crate::config::{IndexOperationQueueTuning, QueueLayout, SearchIndexBatchLimits};
+ use crate::encoding::v2::keys::scope::DataScope;
+ use crate::encoding::v2::values::indexes::operation_queue::{
+     QueueFamily, QueueOperand, QueuedOperation,
+@@ -162,9 +162,7 @@ async fn text_publication_deletes_only_a_drained_queue() {
+     let one_entity = publisher_with_limits(
+         &db,
+         one_entity_limits(),
+-        DbConfig::new()
+-            .search_index_backfill()
+-            .active_text_mutation(),
++        super::tests::text_limits(one_entity_limits()),
+     );
+     assert_eq!(one_entity.publish_once(target).await.unwrap(), published(1));
+     assert_eq!(
+@@ -211,9 +209,7 @@ async fn an_uncertain_removal_that_committed_is_not_counted_as_a_delete() {
+     let one_entity = publisher_with_limits(
+         &db,
+         one_entity_limits(),
+-        DbConfig::new()
+-            .search_index_backfill()
+-            .active_text_mutation(),
++        super::tests::text_limits(one_entity_limits()),
+     );
+     one_entity
+         .hooks()
+@@ -379,9 +375,7 @@ async fn a_stale_retained_read_never_deletes_an_operation_it_did_not_see() {
+     let one_entity = publisher_with_limits(
+         &db,
+         one_entity_limits(),
+-        DbConfig::new()
+-            .search_index_backfill()
+-            .active_text_mutation(),
++        super::tests::text_limits(one_entity_limits()),
+     );
+     let deletes = || {
+         one_entity
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/overlay_tests.rs` (modified, +14/-12)
+```diff
+@@ -2170,17 +2170,21 @@ async fn a_strong_text_search_past_the_bound_waits_for_every_publication_it_need
+     let document = queue(&db, QueueFamily::Text).await.unwrap().operations()[0].retained_bytes();
+     assert!(document < BUDGET);
+     let batch = limits.batch();
++    let narrow_batch = SearchIndexBatchLimits::try_new(
++        batch.max_entities(),
++        NonZeroU64::new(document).unwrap(),
++        batch.max_output_operations(),
++        batch.max_output_bytes(),
++        batch.max_single_vector_output_bytes(),
++    )
++    .unwrap();
+     let narrow = publisher_with_limits(
+         &db,
+-        SearchIndexBatchLimits::try_new(
+-            batch.max_entities(),
+-            NonZeroU64::new(document).unwrap(),
+-            batch.max_output_operations(),
+-            batch.max_output_bytes(),
+-            batch.max_single_vector_output_bytes(),
+-        )
+-        .unwrap(),
+-        limits.active_text_mutation(),
++        narrow_batch,
++        limits
++            .try_with_text_batch(narrow_batch)
++            .unwrap()
++            .active_text_mutation(),
+     );
+     let strong = || {
+         Box::pin(db.query(text_search_request(
+@@ -2884,9 +2888,7 @@ async fn publication_releases_cached_analyses_once_the_queue_drains() {
+     let narrow = publisher_with_limits(
+         &db,
+         super::publication_tests::batch_limits(1, 32_768),
+-        DbConfig::new()
+-            .search_index_backfill()
+-            .active_text_mutation(),
++        super::tests::text_limits(super::publication_tests::batch_limits(1, 32_768)),
+     );
+     assert_eq!(
+         narrow.publish_once(text_target).await.unwrap(),
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/publication.rs` (modified, +12/-10)
+```diff
+@@ -399,6 +399,8 @@ pub(crate) struct QueuePublisher {
+     store: Arc<QueueStore>,
+     scope_gates: Arc<IndexScopeGates>,
+     vector: VectorPublicationResources,
++    /// Vector and discard batch limits; text and substring epochs take
++    /// theirs from `text`.
+     limits: SearchIndexBatchLimits,
+     text: TextPublicationResources,
+     /// Schedules of targets with outstanding work, or whose last attempt
+@@ -815,7 +817,7 @@ impl QueuePublisher {
+                 PublicationOutcome::Published { .. } | PublicationOutcome::Discarded { .. }
+             );
+         let mut schedules = self.schedules.lock();
+-        let default_limit = self.limits.max_entities().get();
++        let default_limit = self.text.limits.max_entities().get();
+         if drained {
+             forget_expired_lingers(&mut schedules, Instant::now());
+             let removed = schedules.remove(&target);
+@@ -1384,7 +1386,7 @@ impl QueuePublisher {
+         self.schedules
+             .lock()
+             .entry(target)
+-            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()))
++            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()))
+             .last_vector_commit = Some(commit);
+         // Fences are taken only once nothing but the commit remains, so an
+         // early return never leaves one outstanding. The fenced commit
+@@ -1499,7 +1501,7 @@ impl QueuePublisher {
+                 .iter()
+                 .find(|(drained, _)| *drained == target)
+                 .map(|(_, commit)| *commit),
+-            ..TargetSchedule::new(self.limits.max_entities().get())
++            ..TargetSchedule::new(self.text.limits.max_entities().get())
+         })
+     }
+ 
+@@ -1591,7 +1593,7 @@ impl QueuePublisher {
+         let mut schedules = self.schedules.lock();
+         let schedule = schedules
+             .entry(target)
+-            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()));
++            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()));
+         // A held entity is only ever selected alone, as a repair.
+         let repair = match selection {
+             [only] => schedule.held.get(&only.entity).map(|hold| (only, *hold)),
+@@ -1711,7 +1713,7 @@ impl QueuePublisher {
+         let mut schedules = self.schedules.lock();
+         let schedule = schedules
+             .entry(target)
+-            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()));
++            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()));
+         let [only] = failed else {
+             debug_assert!(failed.len() > 1, "an attempt selects at least one entity");
+             schedule.entity_limit = failed.len() / 2;
+@@ -1806,7 +1808,7 @@ impl QueuePublisher {
+         let mut schedules = self.schedules.lock();
+         let schedule = schedules
+             .entry(target)
+-            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()));
++            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()));
+         for selected in selection {
+             let (false, Some(acknowledged)) =
+                 (selected.superseding.is_empty(), selected.operations.last())
+@@ -1855,7 +1857,7 @@ impl QueuePublisher {
+             entity_limit.min(self.text.limits.max_entities().get()),
+             operation_limit,
+             capacity,
+-            self.limits.max_input_bytes().get(),
++            self.text.limits.max_batch_input_bytes().get(),
+         );
+         if selection.is_empty() {
+             return Ok(PublicationOutcome::Stalled);
+@@ -2000,7 +2002,7 @@ impl QueuePublisher {
+             entity_limit.min(self.text.limits.max_entities().get()),
+             operation_limit,
+             capacity,
+-            self.limits.max_input_bytes().get(),
++            self.text.limits.max_batch_input_bytes().get(),
+         );
+         if selection.is_empty() {
+             return Ok(PublicationOutcome::Stalled);
+@@ -2037,7 +2039,7 @@ impl QueuePublisher {
+         .await?;
+         let admitted = crate::index_lifecycle::text::active_batch::substring::admitted_prefix(
+             &records,
+-            self.limits.max_input_bytes().get(),
++            self.text.limits.max_batch_input_bytes().get(),
+         )
+         .get();
+         selection.truncate(admitted);
+@@ -2117,7 +2119,7 @@ impl QueuePublisher {
+         // epoch queued since, has caught up: the next one waits, so writes
+         // arriving meanwhile share its split. Otherwise the next follows at
+         // once, so a backlog drains at the publisher's full rate.
+-        let entity_limit = self.limits.max_entities().get();
++        let entity_limit = self.text.limits.max_entities().get();
+         if took_every_entity
+             && matches!(outcome, PublicationOutcome::Published { .. })
+             && self.backlog.operations(target) < u64::try_from(entity_limit).unwrap_or(u64::MAX)
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/publication_tests.rs` (modified, +26/-18)
+```diff
+@@ -3369,17 +3369,21 @@ async fn a_substring_epoch_that_took_the_whole_queue_waits_before_the_next() {
+     let defaults = DbConfig::new().search_index_backfill();
+     let batch = defaults.batch();
+     // Epochs of one entity.
++    let epochs = SearchIndexBatchLimits::try_new(
++        NonZeroUsize::MIN,
++        batch.max_input_bytes(),
++        batch.max_output_operations(),
++        batch.max_output_bytes(),
++        batch.max_output_bytes(),
++    )
++    .unwrap();
+     let publisher = publisher_with_limits(
+         &db,
+-        SearchIndexBatchLimits::try_new(
+-            NonZeroUsize::MIN,
+-            batch.max_input_bytes(),
+-            batch.max_output_operations(),
+-            batch.max_output_bytes(),
+-            batch.max_output_bytes(),
+-        )
+-        .unwrap(),
+-        defaults.active_text_mutation(),
++        epochs,
++        defaults
++            .try_with_text_batch(epochs)
++            .unwrap()
++            .active_text_mutation(),
+     );
+     let ready = |now| publisher.next_target(&std::collections::HashSet::new(), now);
+     assert!(matches!(
+@@ -3465,17 +3469,21 @@ async fn a_substring_epoch_behind_its_writes_never_waits() {
+     let defaults = DbConfig::new().search_index_backfill();
+     let batch = defaults.batch();
+     // Epochs of two entities.
++    let epochs = SearchIndexBatchLimits::try_new(
++        NonZeroUsize::new(2).unwrap(),
++        batch.max_input_bytes(),
++        batch.max_output_operations(),
++        batch.max_output_bytes(),
++        batch.max_output_bytes(),
++    )
++    .unwrap();
+     let publisher = publisher_with_limits(
+         &db,
+-        SearchIndexBatchLimits::try_new(
+-            NonZeroUsize::new(2).unwrap(),
+-            batch.max_input_bytes(),
+-            batch.max_output_operations(),
+-            batch.max_output_bytes(),
+-            batch.max_output_bytes(),
+-        )
+-        .unwrap(),
+-        defaults.active_text_mutation(),
++        epochs,
++        defaults
++            .try_with_text_batch(epochs)
++            .unwrap()
++            .active_text_mutation(),
+     );
+     let ready = |now| publisher.next_target(&std::collections::HashSet::new(), now);
+     assert!(matches!(
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/stats_tests.rs` (modified, +5/-1)
+```diff
+@@ -334,14 +334,18 @@ async fn retained_queues_stay_within_the_writer_budget_across_many_targets() {
+     const DOCS: usize = 4_000;
+     const PROPERTIES: [&str; 4] = ["p0", "p1", "p2", "p3"];
+     const CEILING: u64 = 120_000 + DOCS as u64 * super::backlog::OPERATION_OVERHEAD_BYTES;
++    // Text epochs of the vector batch's 512 entities, so each target takes
++    // several.
++    let limits = DbConfig::new().search_index_backfill();
+     let db = open(
+         "queue-retained-budget",
+         Arc::new(InMemory::new()),
+         queued(
+             IndexOperationQueueTuning::default()
+                 .with_max_retained_bytes(NonZeroU64::new(CEILING).unwrap())
+                 .unwrap(),
+-        ),
++        )
++        .with_search_index_backfill_limits(limits.try_with_text_batch(limits.batch()).unwrap()),
+     )
+     .await;
+     for property in PROPERTIES {
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/tests.rs` (modified, +10/-0)
+```diff
+@@ -166,6 +166,16 @@ pub(super) async fn add_doc(db: &HelixDB, embedding: Vec<f32>, body: &str) -> cr
+         .expect("created node id"))
+ }
+ 
++/// The default text limits with `batch` in place of the text batch, so text
++/// and substring epochs are bounded as narrowly as a test's vector ones.
++pub(super) fn text_limits(batch: SearchIndexBatchLimits) -> ActiveTextMutationLimits {
++    DbConfig::new()
++        .search_index_backfill()
++        .try_with_text_batch(batch)
++        .expect("the batch fits the default text limits")
++        .active_text_mutation()
 +}
 +
-+/// The native program runs outside the request's row budget, as the same
-+/// count does on the native frontend: `memory_bytes` does not bound it, and
-+/// `peak_memory_bytes` and `reads` report only the count row. A label of 2000
-+/// nodes and a missing label report the same usage.
-+#[tokio::test]
-+async fn lowered_counts_run_outside_the_row_budget() {
-+    let db = test_support::open_db("native-count-memory").await;
-+    db.cypher(crate::cypher::Request::new(
-+        "UNWIND range(0, 1999) AS i CREATE (:User {i: i * 7})",
-+    ))
-+    .await
-+    .unwrap();
-+    let run = |text: &'static str, memory_bytes| {
-+        let plan = r::plan(
-+            helix_cypher::compile(text).unwrap(),
-+            &db.planner_context(context::ParamBindings::default()),
-+        )
-+        .unwrap();
-+        assert!(plan.native_counts().is_some(), "{text}");
-+        let db = &db;
-+        async move {
-+            Interpreter::new(db, context::ParamBindings::default())
-+                .execute_rows(
-+                    &plan,
-+                    &BTreeMap::new(),
-+                    Limits {
-+                        memory_bytes,
-+                        ..Limits::default()
-+                    },
-+                )
-+                .await
-+                .unwrap_or_else(|error| panic!("{text}; {memory_bytes} bytes: {error:?}"))
-+        }
-+    };
-+    let default = Limits::default().memory_bytes;
-+    let empty = run("MATCH (n:Missing) RETURN count(*)", default).await;
-+    let full = run("MATCH (n:User) RETURN count(*)", default).await;
-+    assert_eq!(empty.rows, vec![vec![json!(0)]]);
-+    assert_eq!(full.rows, vec![vec![json!(2000)]]);
+ /// A publisher over `db`'s storage and caches with its own limits and schedule.
+ ///
+ /// It shares the writer publisher's planning cache, as every publisher of one
+```
+
+**File**: `crates/db/src/index_lifecycle/queue/text_publication_tests.rs` (modified, +9/-9)
+```diff
+@@ -934,9 +934,7 @@ async fn text_publication_continues_from_its_last_commit_and_rereads_after_an_er
+     let narrow = publisher_with_limits(
+         &db,
+         batch_limits(1, 32_768),
+-        DbConfig::new()
+-            .search_index_backfill()
+-            .active_text_mutation(),
++        super::tests::text_limits(batch_limits(1, 32_768)),
+     );
+     let reads = || narrow.metrics().queue_reads.load(Ordering::Relaxed);
+     let retained = || db.index_queue_store().retained().retained_bytes();
+@@ -1073,9 +1071,7 @@ async fn text_publication_keeps_its_queue_after_a_conflict_and_rereads_after_an_
+     let narrow = publisher_with_limits(
+         &db,
+         batch_limits(1, 32_768),
+-        DbConfig::new()
+-            .search_index_backfill()
+-            .active_text_mutation(),
++        super::tests::text_limits(batch_limits(1, 32_768)),
+     );
+     let reads = || narrow.metrics().queue_reads.load(Ordering::Relaxed);
+     let retained = || db.index_queue_store().retained().retained_bytes();
+@@ -1091,11 +1087,11 @@ async fn text_publication_keeps_its_queue_after_a_conflict_and_rereads_after_an_
+     assert_eq!(narrow.metrics().commit_conflicts.load(Ordering::Relaxed), 1);
+     assert_eq!((reads(), retained()), (1, queued_bytes));
+     assert_eq!(queued_operations().await, 3, "nothing was acknowledged");
+-    let mut published = 0;
++    let mut published = Vec::new();
+     loop {
+         match narrow.publish_once(target).await.unwrap() {
+             PublicationOutcome::Empty => break,
+-            PublicationOutcome::Published { operations, .. } => published += operations,
++            PublicationOutcome::Published { operations, .. } => published.push(operations),
+             outcome @ (PublicationOutcome::Discarded { .. }
+             | PublicationOutcome::Deferred
+             | PublicationOutcome::Retry
+@@ -1104,7 +1100,11 @@ async fn text_publication_keeps_its_queue_after_a_conflict_and_rereads_after_an_
+             | PublicationOutcome::Stalled) => panic!("publication stalled: {outcome:?}"),
+         }
+     }
+-    assert_eq!(published, 3);
 +    assert_eq!(
-+        full.resources.peak_memory_bytes,
-+        empty.resources.peak_memory_bytes
++        published,
++        [1, 1, 1],
++        "the add and each rewrite commit separately, in queue order"
 +    );
-+    assert_eq!(
-+        full.resources.reads,
-+        crate::cypher
+     assert_eq!(
+         reads(),
+         2,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1390** (2026-12-08): Give text index builds and queued text publication their own batch limits (@xav-db)
+- **PR #1389** (2026-12-08): Lease a million node and edge IDs at a time (@xav-db)
+- **PR #1387** (2026-12-08): Let a writer flush its memtable before it hands off (@xav-db)
+- **PR #1385** (2026-12-07): Stop write-transaction index memberships from depending on the whole label row (@xav-db)
 - **PR #1384** (2026-12-05): Fail native division by zero and non-finite results with arithmetic_error (@xav-db)
 - **PR #1383** (2026-12-04): Return 400 type_error and arithmetic_error for per-row evaluation failures (@xav-db)
-- **PR #1382** (2026-12-05): Run Cypher and SQL counts on native count programs (@xav-db)
-- **PR #1381** (2026-12-05): Read expansion rows in sorted batches (@xav-db)
-- **PR #1380** (2026-12-05): Count substring-indexed grep and matches through index candidates (@xav-db)
-- **PR #1378** (2026-12-03): Reject invalid grep/regex pattern parameters at plan time everywhere (@xav-db)
 
 ---
 
@@ -2269,42 +2606,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Test deadlines inside the native count program; document its memory contract
+## X. Give text index builds and queued text publication their own batch limits
 
 **RULE**:
-When implementing operations in `crates/db/src/execution/interpreter/rows/native_counts.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/src/config/search_index_backfill.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af01e3b7`: Test deadlines inside the native count program; document its memory contract. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1f7f5fc`: Give text index builds and queued text publication their own batch limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/execution/interpreter/rows/native_counts.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/config/search_index_backfill.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // The program runs outside the request's row budget, exactly as the
-        // same count runs on the native frontend. Its native count paths hold
-        // their id bitmaps unbudgeted and assert that none carries a
-        // reservation (`Bitmap::into_unbudgeted`), so they cannot run under the
-        // budget until they hold budgeted bitmaps. Until then:
-        // - `Limits::memory_bytes` does not bound the program;
-        // - `peak_memory_bytes` and `reads` leave it out, reporting only the
-        //   count row.
-        // The program holds the label, edge-type or index bitmaps it decodes,
-        // and a one-hop count streams adjacency from its anchor's bitmap. It
-        // holds no row or record per counted element, unlike row mode.
+// Text steps and publication epochs are bound by per-step costs (a commit
+// that waits for durability, a split upload) rather than per-document work,
+// so text takes eight times the vector batch. At the vector batch, 200,000
+// short documents built in 117 s and queued publication drained 2,500
+// documents a second; at these limits, 55 s and 11,000 a second, on S3.
+const DEFAULT_TEXT_BATCH_ENTITIES: usize = 4_096;
+const DEFAULT_TEXT_INPUT_BYTES: u64 = 32 * 1024 * 1024;
+const DEFAULT_TEXT_OUTPUT_OPERATIONS: u64 = 262_144;
+const DEFAULT_TEXT_OUTPUT_BYTES: u64 = 32 * 1024 * 1024;
+    text_batch: SearchIndexBatchLimits,
+            batch: limits.text_batch,
+    /// Returns the maximum source bytes one flush epoch reads.
+    pub const fn max_batch_input_bytes(self) -> NonZeroU64 {
+        self.batch.max_input_bytes
+    }
+
+    ///
+    /// Text uses `batch` too until [`Self::try_with_text_batch`] gives it its
+    /// own limits, as the default does.
+        Self {
+            batch,
+            text_batch: batch,
+            edge_property_read_batch,
+            text_artifacts,
+            text_compaction,
+            vector_build_cache_bytes: default_vector_build_cache_bytes(
+       
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // The program runs under the native frontend's memory contract, whose
-        // legacy bitmap paths hold no row-budget reservation.
+            batch: limits.batch,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af01e3b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1f7f5fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

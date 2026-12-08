@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T21:36:26.849Z",
+  "last_updated": "2026-12-08T21:46:38.939Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "57760d9587faa4acce81cc0dbaba5a830682333609dc8af2c15fb9c6121f8962",
-      "verified_at": "2026-12-07T16:11:01.073Z",
+      "content_hash": "4333fb27139915356c622f0b0a90b7bf1c424ac6544a6a2eddc72920237660ae",
+      "verified_at": "2026-12-08T21:46:38.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T16:11:01.073Z"
+      "last_updated": "2026-12-08T21:46:38.938Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -10671,14 +10671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-emberstack-kubernetes-reflector",
-      "content_hash": "5419dbb946b8d944e74b3d29c1d64b34c668b57e73f1a2b7789918c9fd80d4eb",
-      "verified_at": "2026-12-04T21:59:54.242Z",
+      "content_hash": "d285d50c1a07d5be9dabe8b11039b81ecae9370d5c9ef6690dff6ea5003d46b9",
+      "verified_at": "2026-12-08T21:46:33.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T21:59:54.242Z"
+      "last_updated": "2026-12-08T21:46:33.032Z"
     },
     "arxanas/git-branchless": {
       "repository": "arxanas/git-branchless",
@@ -18186,14 +18186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-base",
-      "content_hash": "9b22aecd8871ed686f1bb82840928dac48fb8475133841268b26b90e0c08d181",
-      "verified_at": "2026-12-04T05:05:18.502Z",
+      "content_hash": "7dfd8556aafba317c285031b790ab0fe3b3f5e46d7d237a7c001cff86e2fb470",
+      "verified_at": "2026-12-08T21:46:23.878Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:05:18.502Z"
+      "last_updated": "2026-12-08T21:46:23.878Z"
     },
     "github/squad": {
       "repository": "github/squad",
