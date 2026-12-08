@@ -4,22 +4,22 @@
 {
   "source_repository": "qdrant/qdrant",
   "source_url": "https://github.com/qdrant/qdrant",
-  "source_version": "0e7061a7",
+  "source_version": "9195906a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T11:54:20.341Z",
+  "timestamp": "2026-12-08T08:33:12.209Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-qdrant-qdrant",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [qdrant/qdrant](https://github.com/qdrant/qdrant) (Revision: `0e7061a7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T11:54:20.341Z`  
+> **Provenance**: Harvested from [qdrant/qdrant](https://github.com/qdrant/qdrant) (Revision: `9195906a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T08:33:12.209Z`  
 > **Learning ID**: `learn-github-qdrant-qdrant`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `qdrant/qdrant` (Commit: `0e7061a7`)
+- **Target Repository**: `qdrant/qdrant` (Commit: `9195906a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qdrant-qdrant-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/qdrant/qdrant](https://github.com/qdrant/qdrant))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:54:18.301Z  
+> **Harvest Timestamp**: 2026-12-08T08:33:09.123Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 35815 stars
+- **Stars / Engagement**: 35926 stars
 
 ---
 
@@ -1683,11 +1683,11 @@ pub struct InternalUpdateResult {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #11782** (2026-12-01): **Prefix payload block cardinality is wrong after UTF-8 boundary adjustment**
+  *Symptoms*: ## Current Behavior  `heavy_prefix_blocks` can emit a prefix block whose cardinality is smaller than the number of postings matched by its prefix.  For these entries and threshold:  ```text az -> 2 aé -> 1 aê -> 1 threshold = 1 ```  the function returns:  ```text [("a", 2)] ```  The prefix `a` matches all three values, so the correct posting total is `4`.  ## Steps to Reproduce  On the `v1.20.2` tag, add this test at the end of `lib/segment/src/index/field_index/map_index/payload_index_impl/str.rs`:  ```rust #[test] fn prefix_blocks_after_utf8_boundary_adjustment() {     let entries = [         (EcoString::from("az"), 2),         (EcoString::from("aé"), 1),         (EcoString::from("aê"), 1),     ];      let blocks = heavy_prefix_blocks(&entries, 1);     let matching_postings: usize = entries         .iter()         .filter(|(value, _)| value.starts_with("a"))         .map(|(_, count)| count)         .sum();      println!("{blocks:?}, {matching_postings}");     assert_eq!(blocks, vec![("a".to_string(), 2)]); } ```  Run:  ```sh cargo test -p segment --lib prefix_blocks_after_utf8_boundary_adjustment -- --nocapture ```  The test passes and prints:  ```text [("a", 2)], 4 ```  The code is unchanged on the current `master` branch.  ## Expected Behavior  The count should describe the emitted prefix. In this example, the function should not report cardinality `2` for the prefix `a`, which matches four postings.  ## Possible Solution  Compute the common prefix length in UTF-8 charact
+
 - **Issue #11730** (2026-11-30): **[Bug] POST /points/query/groups panics with assertion left == right when group cardinality is skewed**
   *Symptoms*: <!--- Provide a general summary of the issue in the Title above -->  ## Current Behavior A valid grouped query on a 1,200-point collection returns HTTP 500 and a server-side task panic:  ```json {   "status": {     "error": "Service internal error: 1 of 1 read operations failed:\n  Service internal error: task 128155 panicked with message \"assertion `left == right` failed\\n  left: 1\\n right: 0\""   },   "time": 0.098743342 } ```  The request uses ordinary values: `limit: 30`, `group_size: 2`. The same vector and filter on `POST /collections/{name}/points/query` returns HTTP 200. The server keeps serving other requests, but every grouped request in this shape returns HTTP 500.  The exact failing combinations vary with the data distribution and segment layout. On a fresh collection created by the script below, `limit=30, group_size=2` fails reliably; with `group_size=20` or `50`, `limit=1..40` all succeed. With uniform group IDs (`i % 30`) the same query succeeds, so skewed group cardinality is a factor.  ## Steps to Reproduce  1. Start Qdrant 1.20.2 (commit `23065a0bf6857c3e5da45f6c8939cc746cc0580e`) on `http://127.0.0.1:6333`. 2. Create a collection with one 128-dimensional Cosine named vector `embedding`, insert 1,200 points whose `doc_id` follows a Zipf distribution `weights[g] = 1/(g+1)` over `0..29`, and add an integer payload index on `doc_id`. 3. Send:  ```http POST /collections/{collection}/points/query/groups Content-Type: application/json  {   "query": [0.1, 0.1, 
-
-- **Issue #11722** (2026-11-30): **gRPC CreateVectorName accepts an empty vector name and registers the reserved unnamed vector path**
-  *Symptoms*: **Describe the bug** `d1cc51bcd8b4` (#8194, "Fix empty sparse vector name validation") rejects any `sparse_vectors` entry keyed by `""` inside `CreateCollectionOperation::new`, because the empty name is `DEFAULT_VECTOR_NAME` — the implicit slot behind the unnamed dense vector — and both map to the same unprefixed `vector_storage`/`vector_index` prefix on disk (`paths.rs`). The commit validated only collection creation.  The gRPC-only `CreateVectorName` path was left out: `lib/api/build.rs:257-258` constrains only `collection_name`/`vector_config`, `validate_vector_name` returns `Ok` for `""` by design (`validation.rs:181-185`), and the Sparse branch of `add_vector_to_config` inserts under any name unless a *dense* vector of that name exists. A client can thus register sparse vector `""` on a live collection, producing exactly the schema the create API forbids.  **Environment** - Qdrant `1.20.2`, commit `23065a0bf685`, docker `qdrant/qdrant:latest` (2026-11-23), Linux x86_64 - Standalone node, REST `:6333` + gRPC `:6334`; collection `svc` (sparse-only, one vector `sp`) - Component: gRPC `Points/CreateVectorName`, consensus planning, schema  **To Reproduce** 1. `PUT /collections/svc` `{"sparse_vectors":{"sp":{}}}` → HTTP 200. 2. gRPC `Points/CreateVectorName` `{collection_name:"svc", vector_name:"", sparse_config:{}}`. 3. `GET /collections/svc`, inspect `config.params.sparse_vectors`. 4. Control: same call with `vector_name:"named"`; `PUT /collections/svc2` `{"sparse_vectors":{
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1704,821 +1704,76 @@ pub struct InternalUpdateResult {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `782180c7` (2026-11-27)
-**Commit Message**: Remote indexing: build large HNSW graphs on a shared indexing service (#11489)
+### Incident Patch 1: `7db256c0` (2026-12-07)
+**Commit Message**: Split debug-tools workflow into build and upload jobs (#11958)
 
-* budget: let a shared ResourcePermit lend its CPUs back while waiting
+The build job runs the branch's code, so it must not see the GCS key.
+Only the upload job, which checks out nothing, runs in the dev-publish
+environment and gets the key, as edge-py-release.yml already does.
 
-Remote indexing waits for an external indexer while holding the CPU permit
-of the segment build. suspend_cpu/resume_cpu work through &self (the permit
-is shared by the vector indexes of a segment), lending the CPUs by adding
-permits to the semaphore and taking them back with forget().
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* segment: RemoteBuilder, a GraphBuilder that has a remote indexer build the graph
-
-Behind the new 'remote-indexing' feature (off for Edge).
-
-- remote::registry: process-wide task registry with one-time 256-bit tokens,
-  scoped to one vector of one segment under construction; revoked on any
-  terminal state, with tombstones so a late heartbeat gets CANCEL.
-- GraphBuilder::Remote: selected after healing (D12) when a RemoteIndexer is
-  registered and the vector data is >= min_index_size_bytes (D11). Sends the
-  payload block plan up front (D4), lends the CPU permit while waiting,
-  retries with a new token or falls back to HNSW (on_failure).
-- remote::wire: task params, block plan, and the uploaded gra
-
-**File**: `Cargo.lock` (modified, +2/-0)
+**File**: `.github/workflows/debug-tools.yml` (modified, +25/-2)
 ```diff
-@@ -507,6 +507,7 @@ dependencies = [
-  "prost 0.14.6",
-  "prost-types 0.14.6",
-  "prost-wkt-types",
-+ "quantization",
-  "rand 0.10.4",
-  "schemars",
-  "segment",
-@@ -8510,6 +8511,7 @@ dependencies = [
-  "hyper-util",
-  "percent-encoding",
-  "pin-project",
-+ "rustls-native-certs",
-  "socket2",
-  "sync_wrapper",
-  "tokio",
-```
-
-**File**: `Cargo.toml` (modified, +3/-3)
-```diff
-@@ -123,11 +123,11 @@ raft-proto = { git = "https://github.com/tikv/raft-rs", rev = "aafb07c7bab439c61
- common = { workspace = true }
- cancel = { path = "lib/common/cancel" }
- issues = { path = "lib/common/issues" }
--segment = { path = "lib/segment", default-features = false }
-+segment = { path = "lib/segment", default-features = false, features = ["remote-indexing"] }
- shard = { path = "lib/shard", default-features = false }
- collection = { path = "lib/collection" }
- storage = { path = "lib/storage" }
--api = { path = "lib/api" }
-+api = { path = "lib/api", features = ["remote-indexing"] }
- inference = { path = "lib/inference" }
- wal = { path = "lib/wal" }
- 
-@@ -311,7 +311,7 @@ tempfile = "3.27.0"
- tinyvec = { version = "1.11.0", features = ["alloc", "latest_stable_rust"] }
- tokio = { version = "1.52.3", features = ["full"] }
- tokio-util = { version = "0.7", features = ["io", "io-util", "rt"] }
--tonic = { version = "0.14.6", features = ["gzip", "tls-ring"] }
-+tonic = { version = "0.14.6", features = ["gzip", "tls-ring", "tls-native-roots"] }
- tonic-prost = { version = "0.14.6" }
- tonic-prost-build = { version = "0.14.6" }
- tonic-reflection = "0.14.6"
-```
-
-**File**: `config/config.yaml` (modified, +50/-0)
-```diff
-@@ -570,3 +570,53 @@ tls:
- #   # Each entry is a JSON line with `"kind": "audit"`, to tell it apart from regular logs.
- #   # Default: file
- #   output: file
-+
-+# Remote indexing: build large HNSW graphs on an external indexing service
-+# instead of this node. The node submits a task, the indexer connects back to
-+# the internal gRPC port, reads the vectors, and uploads the graph.
+@@ -4,6 +4,9 @@ name: Build debug tools
+ # and uploads them to a GCS bucket via the S3-compatible XML API. These are debug-only
+ # tools built between releases; they are intentionally NOT part of the release artifacts.
+ #
++# The build and the upload run in separate jobs. The build job runs the branch's code
++# and sees no secrets; only the upload job, which checks out nothing, gets the GCS key.
 +#
-+# Requires `cluster.enabled`, `service.api_key` and
-+# `service.enforce_internal_auth`, and does not work with
-+# `cluster.p2p.enable_tls`. Otherwise it stays off, with an error in the log.
-+#
-+# indexing_service:
-+#   # Where tasks are submitted: the indexing service, or a queue in front of it.
-+#   # With `https://`, the connection is encrypted and the server verified.
-+#   url: http://indexer:6340
-+#   # Sent with every submission as `api-key`. Use an `https://` URL with it,
-+#   # or it travels in cleartext, along with the task tokens.
-+#   # api_key: your_secret_indexer_key
-+#   # CA certificate that signed the certificate of an `https://` entry point.
-+#   # Default: the system root certificates
-+#   # ca_cert: ./tls/indexer_cacert.pem
-+#   # Internal gRPC address of this node, as the indexer reaches it. Set per node.
-+#   advertise_url: http://qdrant-0.qdrant-headless:6335
-+#   # Build remotely only if the vector data of a vector name is at least this large.
-+#   # Default: 134217728 (128 MB)
-+#   min_index_size_bytes: 134217728
-+#   # Heal an old graph locally only if it holds at least this share of the
-+#   # points of the new segment, from 0 to 1. 0 always heals.
-+#   # Default: 0.5
-+#   min_healing_coverage: 0.5
-+#   # Give a task up if the indexer does not call within this time. At least 10: the indexer
-+#   # heartbeats every 5 seconds.
-+#   # Default: 60
-+#   heartbeat_timeout_sec: 60
-+#   # Give a submitted task up if no indexer fetches it within this time.
-+#   # Default: 300
-+#   queue_timeout_sec: 300
-+#   # What to do when a remote build fails:
-+#   #   local - build locally right away
-+#   #   retry - submit again, up to `max_retries` times, then build locally
-+#   # Default: local
-+#   on_failure: local
-+#   # Default: 3
-+#   max_retries: 3
-+#   # How long the indexer waits for the next payload block before it fails the task.
-+#   # Default: 600
-+#   max_block_wait_sec: 600
-+#   # Timeout of one submission to the entry point.
-+#   # Default: 10
-+#   submit_timeout_sec: 10
-+#   # Sent with every task, for billing.
-+#   # cluster_id: your_cluster_id
-```
-
-**File**: `lib/api/Cargo.toml` (modified, +2/-0)
-```diff
-@@ -13,6 +13,7 @@ workspace = true
+ # Built for x86_64-unknown-linux-musl so the binaries are statically linked and run on
+ # any Linux host (glibc or musl, any distro).
+ #
+@@ -49,7 +52,6 @@ jobs:
+     # Manual runs are limited to the logins listed in the DEBUG_TOOLS_ACTORS repo variable
+     if: github.event_name == 'push' || contains(fromJSON(vars.DEBUG_TOOLS_ACTORS || '[]'), github.triggering_actor)
+     runs-on: ubuntu-latest
+-    environment: dev-publish
+     steps:
+       - name: Install build dependencies
+         run: |
+@@ -96,9 +98,30 @@ jobs:
+             cp "target/$TARGET/$PROFILE/$bin" debug-tools/
+           done
  
- [features]
- tracing = ["dep:tracing", "segment/tracing"]
-+remote-indexing = ["segment/remote-indexing", "dep:quantization"]
- 
- [dependencies]
- ahash = { workspace = true }
-@@ -35,6 +36,7 @@ ordered-float = { workspace = true }
- 
- common = { path = "../common/common" }
- segment = { path = "../segment", default-features = false }
-+quantization = { path = "../quantization", optional = true }
- sparse = { path = "../sparse" }
- 
- tracing = { workspace = true, optional = true }
-```
-
-**File**: `lib/api/src/grpc/mod.rs` (modified, +2/-0)
-```diff
-@@ -9,6 +9,8 @@ pub mod dynamic_pool;
- pub mod grpc_health_v1;
- pub mod ops;
- pub mod pre_encoded;
-+#[cfg(feature = "remote-indexing")]
-+pub mod remote_indexing;
- pub mod transport_channel_pool;
- pub mod validate;
- 
-```
-
-**File**: `lib/api/src/grpc/proto/indexing_service.proto` (added, +129/-0)
-```diff
-@@ -0,0 +1,129 @@
-+syntax = "proto3";
++      - name: Store binaries for the upload job
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: debug-tools
++          path: debug-tools/
++          if-no-files-found: error
++          retention-days: 1
 +
-+package qdrant;
-+option csharp_namespace = "Qdrant.Client.Grpc";
++  upload-debug-tools:
++    # Holds the GCS key, so it must not run any code from the built branch:
++    # no checkout, only the binaries produced by the build job.
++    needs: build-debug-tools
++    runs-on: ubuntu-latest
++    environment: dev-publish
++    steps:
++      - name: Download binaries
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: debug-tools
++          path: debug-tools/
 +
-+// Remote indexing (indexer side). Core always submits tasks with this API, to the configured
-+// URL. Whatever receives them (the indexing service itself, or a queue or sidecar in front of
-+// a pool of indexers) implements it. The indexer then connects back to `advertise_url` and
-+// pulls the data through the `IndexingTask` service.
-+service IndexingService {
-+  rpc SubmitTask(IndexingTaskSubmission) returns (SubmitIndexingTaskResponse) {}
-+  // Core no longer waits for a task it submitted: drop it if it was not handed to an indexer
-+  // yet. Best effort: core revokes the token anyway, so a task handed off already fails at
-+  // `GetTask`. A queue in front of indexers uses it to keep dead tasks out of its queue.
-+  rpc CancelTask(CancelIndexingTaskRequest) returns (CancelIndexingTaskResponse) {}
-+}
-+
-+message IndexingTaskSubmission {
-+  string task_id = 1;
-+  // One-time token, hex. Send it back in the `x-qdrant-indexing-token` header.
-+  string token = 2;
-+  // Internal gRPC address of the qdrant peer serving the task, e.g. `qdrant-0.qdrant-headless:6335`.
-+  string advertise_url = 3;
-+  string collection = 4;
-+  uint32 shard_id = 5;
-+  string vector_name = 6;
-+  // Version of the qdrant core, e.g. `1.18.0`.
-+  string core_version = 7;
-+  // Graph formats core reads.
-+  repeated uint32 graph_format_versions = 8;
-+  // Size of the vector data, for scheduling and billing.
-+  uint64 vector_bytes = 9;
-+  uint64 point_count = 10;
-+  // 0 for the first submission, then one more per retry.
-+  uint32 attempt = 11;
-+  // Cluster identifier, if configured, for billing.
-+  optional string cluster_id = 12;
-+  // The index to build and its parameters, so that the entry point can refuse what it does
-+  // not build, or not that large, before any data moves. Same as in `GetTask`.
-+  IndexingIndexParams index = 13;
-+  // Core gives the task up if no indexer fetches it (`GetTask`) by this time, in milliseconds
-+  // since the Unix epoch: its `queue_timeout_sec`. A queue does not hand the task out after
-+  // that. 0: not set (older cores).
-+  uint64 queue_deadline_unix_ms = 14;
-+}
-+
-+// The index a task builds, with the parameters of its kind. A new kind of index, or a version
-+// of one with other parameters, is a new case of `index`. Indexers refuse a task whose case
-+// they do not know (an unset `index` included), permanently.
-+message IndexingIndexParams {
-+  oneof index {
-+    IndexingHnswParams hnsw = 1;
-+  }
-+}
-+
-+// An HNSW graph: the main graph, and the payload block graphs merged into it.
-+message IndexingHnswParams {
-+  // Links per point of the main graph above level 0, and on level 0. `m` = 0: no main graph,
-+  // only payload blocks link points.
-+  uint64 m = 1;
-+  uint64 m0 = 2;
-+  // Candidates searched when inserting a point.
-+  uint64 ef_construct = 3;
-+  // Number of entry points the main graph keeps.
-+  uint64 entry_points_num = 4;
-+  // `m` and `m0` of the payload block graphs.
-+  uint64 payload_m = 5;
-+  uint64 payload_m0 = 6;
-+  // How the main graph is built. Payload block graphs, and main graphs the algorithm does not
-+  // apply to, are built by HNSW insertion with `ef_construct`.
-+  IndexingGraphAlgorithm main_graph = 7;
-+}
-+
-+// The algorithm of the main graph, with its parameters, as core resolved them from the
-+// collection config and its feature flags: the indexer builds what core would build locally,
-+// whatever its own version and flags. A new algorithm, or a version of one with other
-+// parameters, is a new case. Indexers refuse a task whose case they do not know (an unset one
-+// included), permanently.
-+message IndexingGraphAlgorithm {
-+  oneof algorithm {
-+    IndexingHnswInsertion hnsw = 1;
-+    IndexingPipnnParams pipnn = 2;
-+  }
-+}
-+
-+// Insert the points one by one. `ef_construct` controls the quality.
-+message IndexingHnswInsertion {}
-+
-+// PiPNN where it applies (large enough segments, vectors with a matrix scorer), HNSW insertion
-+// otherwise. The rest of the partitioning keeps its defaults, and the indexer draws the seed.
-+message IndexingPipnnParams {
-+  // Nearest neighbors each point keeps per leaf.
-+  uint64 leaf_k = 1;
-+  // Reservoir capacity per point, as a multiple of the level's degree limit.
-+  uint64 reservoir_factor = 2;
-+  // To how many nearest leaders the partitioning assigns each point, by recursion depth. 1
-+  // beyond the list. Must not be empty: that is how a sender without this field reads.
-+  repeated uint64 fanout = 3;
-+}
-+
-+message SubmitIndexingTaskResponse {
-+  // Whether the task was accepted. A refused task is retried or built locally by core,
-+  // depending on `refusal`.
-+  bool accepted = 1;
-+  string message = 2;
-+  // Why the task was refused. Ignored when `accepted`.
-+  IndexingTaskRefusal refusal = 3;
-+}
-+
-+message CancelIndexingTaskRequest {
-+  string task_id = 1;
-+  // The task's token, hex, as submitted: only the submitter ma
-```
-
-**File**: `lib/api/src/grpc/proto/indexing_task_service.proto` (added, +291/-0)
-```diff
-@@ -0,0 +1,291 @@
-+syntax = "proto3";
-+
-+package qdrant;
-+option csharp_namespace = "Qdrant.Client.Grpc";
-+
-+import "collections.proto";
-+import "indexing_service.proto";
-+
-+// Remote indexing (core side). Served by core on the internal gRPC port, called by an
-+// indexing service that builds the HNSW graph of one vector of a segment under construction.
-+//
-+// Every call carries the one-time task token in the `x-qdrant-indexing-token` metadata header.
-+// The token is checked by the service itself: the indexer has no API key. A token only gives
-+// access to its own task, and is revoked when the task ends: further calls get
-+// PERMISSION_DENIED, except `Heartbeat` on a task core cancelled, which answers CANCEL.
-+service IndexingTask {
-+  // Task parameters.
-+  rpc GetTask(GetIndexingTaskRequest) returns (IndexingTaskDescription) {}
-+  // The vectors of a range of point offsets, in chunks of about 1 MB: storage-native bytes
-+  // for vector source STORAGE, quantized codes for vector source QUANTIZED. Points not to be
-+  // indexed (deleted, or without a vector) have an empty entry.
-+  rpc ReadVectors(ReadIndexingVectorsRequest) returns (stream IndexingVectorsChunk) {}
-+  // Payload blocks from a sequence number, as core prepares them while the indexer builds the
-+  // main graph. Waits a few seconds for the next block before answering that it is not ready.
-+  rpc ReadPayloadBlocks(ReadIndexingPayloadBlocksRequest) returns (IndexingPayloadBlocksBatch) {}
-+  // Renew the lease and report progress. The reply tells whether to go on.
-+  rpc Heartbeat(IndexingHeartbeatRequest) returns (IndexingHeartbeatResponse) {}
-+  // Upload the finished graph: a header, then link chunks. Ends the task.
-+  rpc UploadGraph(stream UploadIndexingGraphRequest) returns (UploadIndexingGraphResponse) {}
-+  // Give up on the task. Core retries with a new token, or builds locally.
-+  rpc Fail(FailIndexingTaskRequest) returns (FailIndexingTaskResponse) {}
-+}
-+
-+enum IndexingVectorDatatype {
-+  // Not set by the sender. Refused: no value is a default.
-+  IndexingVectorDatatypeUnknown = 0;
-+  IndexingFloat32 = 1;
-+  IndexingFloat16 = 2;
-+  IndexingUint8 = 3;
-+  IndexingTurbo4 = 4;
-+  IndexingTurbo8 = 5;
-+  IndexingTurbo16 = 6;
-+}
-+
-+// What the indexer reads to build the graph.
-+enum IndexingVectorSource {
-+  // Not set by the sender. Refused: no value is a default.
-+  IndexingVectorSourceUnknown = 0;
-+  // `ReadVectors`: the storage's vectors, storage-native (TurboQuant storages: encoded).
-+  IndexingSourceStorage = 1;
-+  // `ReadVectors` returns the quantized code of each point, read with `quantization`; no
-+  // original vectors.
-+  IndexingSourceQuantized = 2;
-+}
-+
-+enum IndexingDistance {
-+  IndexingDistanceUnknown = 0;
-+  IndexingCosine = 1;
-+  IndexingEuclid = 2;
-+  IndexingDot = 3;
-+  IndexingManhattan = 4;
-+}
-+
-+enum IndexingMultiVectorComparator {
-+  // Not set by the sender. Refused: no value is a default.
-+  IndexingMultiVectorComparatorUnknown = 0;
-+  IndexingMaxSim = 1;
-+}
-+
-+message GetIndexingTaskRequest {}
-+
-+message IndexingTaskDescription {
-+  // UUID of the task, also used for billing.
-+  string task_id = 1;
-+  string vector_name = 2;
-+  uint64 dim = 3;
-+  IndexingVectorDatatype datatype = 4;
-+  IndexingDistance distance = 5;
-+  // Set for multivectors: each vector is then a flattened list of `dim`-sized vectors.
-+  optional IndexingMultiVectorComparator multivector_comparator = 6;
-+  // Formerly the HNSW parameters, now in `index`.
-+  reserved 7 to 12;
-+  // Point offsets are `0..point_count`, deleted included. Which points to index follows
-+  // from `ReadVectors`: those with a non-empty entry.
-+  uint64 point_count = 13;
-+  // Encoding of the vectors in `ReadVectors`.
-+  string vector_representation = 14;
-+  // Graph formats core reads. The indexer must upload one of them, or fail the task.
-+  repeated uint32 graph_format_versions = 15;
-+  IndexingVectorSource vector_source = 16;
-+  // Set for vector source QUANTIZED: how the codes were encoded.
-+  IndexingQuantization quantization = 17;
-+  // Whether payload blocks may come: read them with `ReadPayloadBlocks` after the main
-+  // graph, until it answers `finished`.
-+  bool has_payload_blocks = 18;
-+  // Fail the task if no payload block comes for this long, counted from each request for
-+  // the next blocks. The time the indexer spends building does not count.
-+  uint64 max_block_wait_sec = 19;
-+  // The index to build and its parameters, as submitted with `SubmitTask`.
-+  IndexingIndexParams index = 20;
-+}
-+
-+// Everything needed, besides the codes, to score quantized codes as core does.
-+message IndexingQuantization {
-+  // The quantization config of the vector, as in the collection config.
-+  QuantizationConfig config = 1;
-+  // Encoder parameters, for the method of `config`.
-+  oneof parameters {
-+    IndexingScalarParameters scalar = 2;
-+    IndexingBinaryParameters binary = 3;
-+    IndexingTurboParameters turbo = 4;
-+  }
-+}
-+
-+// Int8 scalar quantization. E
-```
-
-**File**: `lib/api/src/grpc/proto/qdrant.proto` (modified, +2/-0)
-```diff
-@@ -3,6 +3,8 @@ syntax = "proto3";
- import "collections_service.proto";
- import "collections_internal_service.proto";
- import "health_check.proto";
-+import "indexing_service.proto";
-+import "indexing_task_service.proto";
- import "points_service.proto";
- import "points_internal_service.proto";
- import "qdrant_internal_service.proto";
-```
-
----
-
-### Incident Patch 2: `00ab357b` (2026-11-30)
-**Commit Message**: Fix unrestorable collection snapshots on concurrent shard topology change (#11705)
-
-* Capture collection snapshot metadata under the shards holder lock
-
-A collection snapshot listed its shards under the shards holder lock, but
-read the collection config and shard key mapping after releasing it.
-Creating a shard key or starting resharding in between made the snapshot
-reference a shard it doesn't contain, so it could not be restored.
-
-Capture the config and shard key mapping under the same lock as the list
-of shards.
-
-* Test snapshots with concurrent shard key creation and resharding
-
-* Archive the latest collection config in snapshots, except the shard number
-
-Schema changes such as creating a named vector update the config before
-they go through the WAL. The archived WAL replays them on restore, so the
-config must not be older than it. Only the shard number is captured under
-the shards holder lock, together with the shards and shard key mapping.
-
-* Test snapshots with concurrent named vector creation
-
-**File**: `lib/collection/src/collection/snapshots.rs` (modified, +28/-13)
-```diff
-@@ -84,7 +84,7 @@ impl Collection {
-         let tar = BuilderExt::new_seekable_owned(File::create(snapshot_temp_arc_file.path())?);
- 
-         // Create snapshot of each shard
--        {
-+        let (shard_number, shard_key_mapping) = {
-             let snapshot_temp_temp_dir = tempfile::Builder::new()
-                 .prefix(&format!("{snapshot_name}-temp-"))
-                 .tempdir_in(global_temp_dir)
-@@ -97,7 +97,7 @@ impl Collection {
-                 })?;
- 
-             let mut futures = Vec::new();
--            {
-+            let metadata = {
-                 let shards_holder = self.shards_holder.read().await;
- 
-                 // Create snapshot of each shard
-@@ -118,14 +118,24 @@ impl Collection {
-                         .await?;
-                     futures.push(future);
-                 }
--            }
-+
-+                // Capture the shard number and shard key mapping under the same lock as the
-+                // shards above. Creating a shard key or resharding changes them together with the
-+                // shards. Reading them later could reference shards this snapshot doesn't
-+                // contain, which makes it impossible to restore.
-+                let shard_number = self.collection_config.read().await.params.shard_number;
-+                let shard_key_mapping = shards_holder.get_shard_key_to_ids_mapping();
-+                (shard_number, shard_key_mapping)
-+            };
- 
-             for future in futures {
-                 future.await.map_err(|err| {
-                     CollectionError::service_error(format!("failed to create snapshot: {err}"))
-                 })?;
-             }
--        }
-+
-+            metadata
-+        };
- 
-         // Save collection config and version
-         tar.append_data(
-@@ -134,16 +144,21 @@ impl Collection {
-         )
-         .await?;
- 
--        tar.append_data(
--            self.collection_config.read().await.to_bytes()?,
--            Path::new(COLLECTION_CONFIG_FILE),
--        )
--        .await?;
-+        // Read the rest of the config after the shard data. Schema changes, such as creating a
-+        // named vector, update the config before they go through the WAL. The archived WAL replays
-+        // them on restore, so the config must not be older than it.
-+        let collection_config = {
-+            let mut collection_config = self.collection_config.read().await.clone();
-+            collection_config.params.shard_number = shard_number;
-+            collection_config.to_bytes()?
-+        };
-+        tar.append_data(collection_config, Path::new(COLLECTION_CONFIG_FILE))
-+            .await?;
- 
--        self.shards_holder
--            .read()
--            .await
--            .save_key_mapping_to_tar(&tar)
-+        let shard_key_mapping = serde_json::to_vec(&shard_key_mapping).map_err(|err| {
-+            CollectionError::service_error(format!("failed to serialize shard key mapping: {err}"))
-+        })?;
-+        tar.append_data(shard_key_mapping, Path::new(SHARD_KEY_MAPPING_FILE))
-             .await?;
- 
-         self.payload_index_schema
-```
-
-**File**: `lib/collection/src/shards/replica_set/mod.rs` (modified, +2/-2)
-```diff
-@@ -388,8 +388,8 @@ impl ShardReplicaSet {
-     }
- 
-     /// Block all access to the local shard until the returned guard is dropped. Test-only.
--    #[cfg(test)]
--    pub(crate) async fn lock_local_for_test(
-+    #[cfg(any(test, feature = "testing"))]
-+    pub async fn lock_local_for_test(
-         &self,
-     ) -> tokio::sync::RwLockWriteGuard<'_, Option<crate::shards::shard::Shard>> {
-         self.local.write().await
-```
-
-**File**: `lib/collection/src/shards/shard_holder/mod.rs` (modified, +0/-10)
-```diff
-@@ -116,16 +116,6 @@ impl ShardHolder {
-         futures::future::join_all(futures).await;
-     }
- 
--    pub async fn save_key_mapping_to_tar(
--        &self,
--        tar: &common::tar_ext::BuilderExt,
--    ) -> CollectionResult<()> {
--        self.key_mapping
--            .save_to_tar(tar, Path::new(SHARD_KEY_MAPPING_FILE))
--            .await?;
--        Ok(())
--    }
--
-     pub fn get_shard_id_to_key_mapping(&self) -> &AHashMap<ShardId, ShardKey> {
-         &self.shard_id_to_key_mapping
-     }
-```
-
-**File**: `lib/collection/tests/integration/main.rs` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ mod shard_transfer_atomicity_test;
- mod shard_transfer_initiation_test;
- mod shard_transfer_sender_lock_test;
- mod snapshot_recovery_test;
-+mod snapshot_shard_topology_test;
- mod sparse_idf_test;
- mod stale_shard_transfer_test;
- mod text_bm25_query_test;
-```
-
-**File**: `lib/collection/tests/integration/snapshot_shard_topology_test.rs` (added, +356/-0)
-```diff
-@@ -0,0 +1,356 @@
-+//! A collection snapshot must stay restorable if the shard topology changes while it is created.
-+//!
-+//! The snapshot archives the shards it lists under the shards holder lock, then waits for their
-+//! data without holding the lock. Creating a shard key or starting resharding in that window adds
-+//! a shard. The archived collection config and shard key mapping must not reference it, because
-+//! its data is not in the snapshot.
-+//!
-+//! Schema changes in that window are the opposite case: they are in the archived WAL, so the
-+//! archived collection config must include them.
-+
-+use std::num::NonZeroU32;
-+use std::path::Path;
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use collection::collection::Collection;
-+use collection::config::{CollectionConfigInternal, CollectionParams, ShardingMethod, WalConfig};
-+use collection::operations::cluster_ops::ReshardingDirection;
-+use collection::operations::vector_params_builder::VectorParamsBuilder;
-+use collection::shards::channel_service::ChannelService;
-+use collection::shards::collection_shard_distribution::CollectionShardDistribution;
-+use collection::shards::replica_set::replica_set_state::ReplicaState;
-+use collection::shards::resharding::ReshardKey;
-+use collection::shards::shard::{PeerId, ShardId};
-+use common::ambient::{self, AmbientContext, AmbientFutureExt as _};
-+use common::budget::ResourceBudget;
-+use futures::FutureExt as _;
-+use segment::data_types::vector_name_config::{DenseVectorConfig, VectorNameConfig};
-+use segment::types::{Distance, ShardKey};
-+use shard::snapshots::snapshot_data::SnapshotData;
-+use tempfile::Builder;
-+use tokio::task::JoinHandle;
-+use tonic::transport::Uri;
-+use uuid::Uuid;
-+
-+use crate::common::{
-+    NoopReshardingConsensus, REST_PORT, TEST_OPTIMIZERS_CONFIG, dummy_abort_shard_transfer,
-+    dummy_on_replica_failure, dummy_request_shard_transfer, simple_collection_fixture,
-+};
-+
-+const PEER_ID: PeerId = 0;
-+
-+/// Interval for polling the shards holder lock
-+const POLL_INTERVAL: Duration = Duration::from_millis(10);
-+
-+/// Upper bound for every wait in these tests
-+const TIMEOUT: Duration = Duration::from_secs(30);
-+
-+fn key(name: &str) -> ShardKey {
-+    ShardKey::Keyword(name.into())
-+}
-+
-+/// Custom sharded collection with a single shard key `a`
-+async fn custom_sharded_collection(path: &Path) -> Collection {
-+    let config = CollectionConfigInternal {
-+        params: CollectionParams {
-+            vectors: VectorParamsBuilder::new(4, Distance::Dot).build().into(),
-+            shard_number: NonZeroU32::new(1).unwrap(),
-+            sharding_method: Some(ShardingMethod::Custom),
-+            ..CollectionParams::empty()
-+        },
-+        optimizer_config: TEST_OPTIMIZERS_CONFIG.clone(),
-+        wal_config: WalConfig {
-+            wal_capacity_mb: 1,
-+            wal_segments_ahead: 0,
-+            wal_retain_closed: 1,
-+        },
-+        hnsw_config: Default::default(),
-+        quantization_config: Default::default(),
-+        strict_mode_config: Default::default(),
-+        uuid: None,
-+        metadata: None,
-+        created_at: None,
-+    };
-+
-+    // Creating a shard key validates that the placement peers are known
-+    let channel_service = ChannelService::new(REST_PORT, false, None, None);
-+    channel_service
-+        .id_to_address
-+        .write()
-+        .insert(PEER_ID, Uri::from_static("http://127.0.0.1:6333"));
-+
-+    let collection = Collection::new(
-+        "test".to_string(),
-+        PEER_ID,
-+        path,
-+        &path.join("snapshots"),
-+        &config,
-+        Arc::default(),
-+        CollectionShardDistribution::all_local(Some(0), PEER_ID),
-+        None,
-+        channel_service,
-+        dummy_on_replica_failure(),
-+        dummy_request_shard_transfer(),
-+        dummy_abort_shard_transfer(),
-+        None,
-+        None,
-+        ResourceBudget::default(),
-+        None,
-+    )
-+    .await
-+    .unwrap();
-+
-+    collection
-+        .create_shard_key(key("a"), vec![vec![PEER_ID]], ReplicaState::Active)
-+        .await
-+        .unwrap();
-+
-+    collection
-+}
-+
-+/// Start a snapshot of `collection` and park it right after it released the shards holder lock
-+///
-+/// Returns the snapshot task and a sender that unparks it when dropped. At that point the
-+/// snapshot has listed its shards, but not yet archived any shard data or collection metadata.
-+async fn start_parked_snapshot(
-+    collection: &Arc<Collection>,
-+    snapshots_temp_dir: &Path,
-+) -> (JoinHandle<String>, std::sync::mpsc::Sender<()>) {
-+    let shards_holder = collection.shards_holder();
-+    let replica_set = {
-+        let shards_holder = shards_holder.read().await;
-+        let mut shards = shards_holder.all_shards();
-+        let replica_set = Arc::clone(shards.next().unwrap());
-+        assert!(shards.next().is_none(), "expected a single shard");
-+        replica_set
-+    };
-+    let segments = replica_set.local_segments_for_test().await.unwrap();
-+
-+    // Park the shard snapshot fut
-```
-
----
-
-### Incident Patch 3: `18d538c4` (2026-11-30)
-**Commit Message**: fix(snapshots): list object storage snapshots under their created names (#11791)
-
-Qdrant builds S3, Azure and GCS keys with object_store's Path::from,
-which percent-encodes non-ASCII text, control characters and
-~ % { } ^ ` [ ] #. Listing returned the key's file name as stored, so a
-snapshot of collection "uniüé" was created as "uniüé-….snapshot" but
-listed as "uni%C3%BC%C3%A9-….snapshot". Download and delete by the
-listed name then failed.
-
-list_snapshot_descriptions now percent-decodes the file name. Keys do
-not change, so snapshots made by earlier releases are listed under
-their real names as well. A key that does not decode to UTF-8 keeps
-its stored name, so one foreign object cannot fail the whole listing.
-
-**File**: `lib/collection/src/operations/snapshot_storage_ops.rs` (modified, +65/-1)
-```diff
-@@ -37,6 +37,22 @@ fn get_filename(path: &str) -> CollectionResult<String> {
-         })
- }
- 
-+/// Returns the snapshot name stored at `location`, as it was before it became a key.
-+///
-+/// `trim_dot_slash` builds keys with `object_store::path::Path::from`, which percent-encodes the
-+/// characters object_store treats as unsafe in a key: control characters, non-ASCII, `%`, `~` and
-+/// more. Listing returns keys as stored, so a snapshot of collection `ü` would be listed as `%C3%BC`
-+/// and could not be fetched by that name. Decoding reverses the encoding. `+` stays a plus sign.
-+///
-+/// A key that Qdrant did not write may not decode to UTF-8 (`%FF`). Its name is kept as stored, so
-+/// one such object does not fail the whole listing.
-+fn snapshot_name(location: &object_store::path::Path) -> CollectionResult<String> {
-+    let encoded = location.filename().ok_or_else(|| {
-+        CollectionError::object_storage_error(format!("Failed to get file name of {location}"))
-+    })?;
-+    Ok(urlencoding::decode(encoded).map_or_else(|_| encoded.to_string(), |name| name.into_owned()))
-+}
-+
- pub async fn get_snapshot_description(
-     client: &dyn object_store::ObjectStore,
-     path: &Path,
-@@ -175,7 +191,7 @@ pub async fn list_snapshot_descriptions(
-         .map_err(|e| CollectionError::service_error(format!("Failed to list snapshots: {e}")))?
-     {
-         snapshots.push(SnapshotDescription {
--            name: get_filename(meta.location.as_ref())?,
-+            name: snapshot_name(&meta.location)?,
-             creation_time: Some(meta.last_modified.naive_local()),
-             size: meta.size,
-             checksum: None,
-@@ -304,4 +320,52 @@ mod tests {
-             "a failed upload must not store an object",
-         );
-     }
-+
-+    /// Snapshots are listed under the names they were stored with, though their keys are
-+    /// percent-encoded.
-+    #[tokio::test]
-+    async fn list_snapshot_descriptions_decodes_names() {
-+        let store = InMemory::new();
-+        let collection = "ctl\u{1}~üé%";
-+        // Built with "/" rather than `Path::join`, which inserts "\" on Windows. `Path::from`
-+        // splits keys on "/" only, so a "\" would merge the whole path into one key segment.
-+        let directory_str = format!("./snapshots/{collection}");
-+        let directory = Path::new(&directory_str);
-+        let mut names = vec![
-+            format!("{collection}-1.snapshot"),
-+            "tab\tlf\ncr\rdel\u{7f}-2.snapshot".to_string(),
-+            "sp ace+plus-3.snapshot".to_string(),
-+            "already%41encoded-4.snapshot".to_string(),
-+        ];
-+        for name in &names {
-+            let key = trim_dot_slash(Path::new(&format!("{directory_str}/{name}"))).unwrap();
-+            store
-+                .put(&key, object_store::PutPayload::from_static(b"x"))
-+                .await
-+                .unwrap();
-+        }
-+        // A key Qdrant did not write, which does not decode to UTF-8, keeps its stored name.
-+        let foreign = "not%FFutf8-5.snapshot".to_string();
-+        let foreign_key = object_store::path::Path::parse(format!(
-+            "{}/{foreign}",
-+            trim_dot_slash(directory).unwrap()
-+        ))
-+        .unwrap();
-+        store
-+            .put(&foreign_key, object_store::PutPayload::from_static(b"x"))
-+            .await
-+            .unwrap();
-+        names.push(foreign);
-+
-+        let mut listed: Vec<String> = list_snapshot_descriptions(&store, directory)
-+            .await
-+            .unwrap()
-+            .into_iter()
-+            .map(|description| description.name)
-+            .collect();
-+
-+        listed.sort();
-+        names.sort();
-+        assert_eq!(listed, names);
-+    }
- }
+       - name: Upload to GCS
+         env:
+-          # GCS HMAC interoperability keys (AWS-style), stored as repo secrets.
++          # GCS HMAC interoperability keys (AWS-style), secrets of the dev-publish environment.
+           AWS_ACCESS_KEY_ID: ${{ secrets.GCS_ACCESS_KEY_ID }}
+           AWS_SECRET_ACCESS_KEY: ${{ secrets.GCS_SECRET_ACCESS_KEY }}
+           BRANCH: ${{ inputs.branch || github.ref_name }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11837** (closed): Use ram-disk for macos tests (@tellet-q)
-- **PR #11834** (2026-12-01): Bump dev version to 1.20.4-dev (@timvisee)
-- **PR #11833** (2026-12-01): Bump version to 1.20.3 (@timvisee)
-- **PR #11823** (2026-12-01): Halve the points of remote_indexing_test (@tellet-q)
-- **PR #11818** (2026-12-01): Validate sparse posting lists when restoring a snapshot (@timvisee)
-- **PR #11814** (2026-11-30): Don't write point payloads and vectors to logs (@generall)
+- **PR #11972** (closed): perf(sparse): skip blocks of the batch scan that hold no candidate (@Animeshkr9044)
+- **PR #11964** (2026-12-07): Test shorthands for `segment::types::{Range, ValuesCount}` (@xzfc)
+- **PR #11962** (closed): [test] #11919 on top of #11961 (do not merge) (@agourlay)
+- **PR #11960** (2026-12-07): Add CODEOWNERS to protect GitHub workflows (@timvisee)
+- **PR #11958** (2026-12-07): Split debug-tools workflow into build and upload jobs SEC-107 (@generall)
+- **PR #11957** (2026-12-07): [cold-index] Open a cold text index without its length sidecar (@agourlay)
 
 ---
 
@@ -2538,32 +1793,56 @@ its stored name, so one foreign object cannot fail the whole listing.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remote indexing: build large HNSW graphs on a shared indexing service
+## X. Split debug-tools workflow into build and upload jobs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in qdrant/qdrant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/debug-tools.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in qdrant/qdrant. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `782180c7`: Remote indexing: build large HNSW graphs on a shared indexing service. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7db256c0`: Split debug-tools workflow into build and upload jobs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/debug-tools.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "quantization",
- "rustls-native-certs",
+# The build and the upload run in separate jobs. The build job runs the branch's code
+# and sees no secrets; only the upload job, which checks out nothing, gets the GCS key.
+#
+      - name: Store binaries for the upload job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: debug-tools
+          path: debug-tools/
+          if-no-files-found: error
+          retention-days: 1
+
+  upload-debug-tools:
+    # Holds the GCS key, so it must not run any code from the built branch:
+    # no checkout, only the binaries produced by the build job.
+    needs: build-debug-tools
+    runs-on: ubuntu-latest
+    environment: dev-publish
+    steps:
+      - name: Download binaries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: debug-tools
+          path: debug-tools/
+
+          # GCS HMAC interoperability keys (AWS-style), secrets of the dev-publish environment.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    environment: dev-publish
+          # GCS HMAC interoperability keys (AWS-style), stored as repo secrets.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `782180c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7db256c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

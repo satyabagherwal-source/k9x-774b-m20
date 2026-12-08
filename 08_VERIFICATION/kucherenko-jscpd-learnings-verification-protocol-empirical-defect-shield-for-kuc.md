@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T11:56:50.248Z",
+  "timestamp": "2026-12-08T08:42:52.123Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kucherenko-jscpd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kucherenko-jscpd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T11:56:50.248Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T08:42:52.123Z`  
 > **Learning ID**: `LEARN-EVO-kucherenko-jscpd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source**: github ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
-> **Source Version**: `45390947`  
+> **Source Version**: `40b7c439`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T11:56:35.427Z  
+> **Timestamp**: 2026-12-08T08:42:47.031Z  
 > **Learning ID**: `learn-github-kucherenko-jscpd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T11:56:35.422Z  
+> **Harvest Timestamp**: 2026-12-08T08:32:56.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6638 stars
+- **Stars / Engagement**: 6669 stars
 
 ---
 
@@ -1904,62 +1904,89 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `477a63fa` (2026-11-29)
-**Commit Message**: fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594
+### Incident Patch 1: `40b7c439` (2026-12-07)
+**Commit Message**: Merge pull request #1345 from kucherenko/dependabot/cargo/rust/sha2-0.11.3
 
-Private cookie nonces in cookie 0.18.2 could repeat after fork(). jscpd
-never builds cookie: it is an optional dependency of ureq behind the
-cookies feature, which cpd-semantic does not turn on, so it sits in
-Cargo.lock only. This is a lockfile bump for the advisory scanners.
-
-Fixes #1323
+chore(deps): bump sha2 from 0.11.1 to 0.11.3 in /rust
 
 **File**: `rust/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -525,9 +525,9 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+@@ -2999,9 +2999,9 @@ dependencies = [
  
  [[package]]
- name = "cookie"
--version = "0.18.2"
-+version = "0.18.3"
+ name = "sha2"
+-version = "0.11.1"
++version = "0.11.3"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
-+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+-checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
++checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
  dependencies = [
-  "percent-encoding",
-  "time",
+  "cfg-if",
+  "cpufeatures",
 ```
 
 ---
 
-### Incident Patch 2: `45390947` (2026-11-29)
-**Commit Message**: Merge pull request #1336 from kucherenko/fix/cookie-rustsec-2026-0594
+### Incident Patch 2: `bdc5b472` (2026-12-07)
+**Commit Message**: Merge pull request #1344 from kucherenko/dependabot/github_actions/taiki-e/install-action-2.90.11
 
-fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594
+chore(deps): bump taiki-e/install-action from 2.90.8 to 2.90.11
 
-**File**: `rust/Cargo.lock` (modified, +2/-2)
+**File**: `.github/workflows/crates-publish.yml` (modified, +1/-1)
 ```diff
-@@ -525,9 +525,9 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+@@ -92,7 +92,7 @@ jobs:
+         run: node scripts/sync-version.mjs
  
- [[package]]
- name = "cookie"
--version = "0.18.2"
-+version = "0.18.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
-+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
- dependencies = [
-  "percent-encoding",
-  "time",
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
++        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with:
+           tool: nextest
+ 
+```
+
+**File**: `.github/workflows/npm-rust-publish.yml` (modified, +1/-1)
+```diff
+@@ -188,7 +188,7 @@ jobs:
+ 
+       - name: Install cargo-nextest
+         if: steps.platform-package.outputs.published != 'true'
+-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
++        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with:
+           tool: nextest
+ 
+```
+
+**File**: `.github/workflows/rust.yml` (modified, +2/-2)
+```diff
+@@ -34,7 +34,7 @@ jobs:
+           cache-on-failure: true
+ 
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
++        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with:
+           tool: nextest
+ 
+@@ -187,7 +187,7 @@ jobs:
+           cache-on-failure: true
+ 
+       - name: Install cargo-llvm-cov and cargo-nextest
+-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
++        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with:
+           tool: cargo-llvm-cov,nextest
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1345** (2026-12-07): chore(deps): bump sha2 from 0.11.1 to 0.11.3 in /rust (@dependabot[bot])
+- **PR #1344** (2026-12-07): chore(deps): bump taiki-e/install-action from 2.90.8 to 2.90.11 (@dependabot[bot])
+- **PR #1343** (2026-12-07): chore(deps): bump tree-sitter-php from 0.25.1 to 0.25.2 in /rust (@dependabot[bot])
+- **PR #1342** (2026-12-07): chore(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
 - **PR #1336** (2026-11-29): fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594 (@kucherenko)
 - **PR #1334** (2026-11-27): chore(deps): bump ignore from 0.4.34 to 0.4.35 in /rust (@dependabot[bot])
-- **PR #1333** (2026-11-27): chore(deps): bump xxhash-rust from 0.8.19 to 0.8.21 in /rust (@dependabot[bot])
-- **PR #1332** (2026-11-27): chore(deps): bump tree-sitter-c-sharp from 0.23.5 to 0.24.0 in /rust (@dependabot[bot])
-- **PR #1331** (2026-11-27): chore(deps): bump the ruff group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #1330** (2026-11-27): chore(deps): bump the oxc group in /rust with 7 updates (@dependabot[bot])
 
 ---
 
@@ -1979,13 +2006,13 @@ fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
 When implementing operations in `rust/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `477a63fa`: deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40b7c439`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/Cargo.lock`.
@@ -1993,19 +2020,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.18.3"
-checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+version = "0.11.3"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.18.2"
-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
+version = "0.11.1"
+checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `477a63fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40b7c439` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

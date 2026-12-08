@@ -17126,3 +17126,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openuncensored-ergo-uncensored` | `https://huggingface.co/OpenUncensored/Ergo-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-08T08:00:59.380Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `3fa6cd82` | Multi-dimensional audit evidence | 2026-12-08T08:01:01.824Z |
 | `learn-github-hashicorp-terraform` | `https://github.com/hashicorp/terraform` | `05569c58` | Multi-dimensional audit evidence | 2026-12-08T08:01:37.776Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T08:33:07.870Z |
+| `learn-github-qdrant-qdrant` | `https://github.com/qdrant/qdrant` | `9195906a` | Multi-dimensional audit evidence | 2026-12-08T08:33:11.915Z |
+| `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `59e00ee6` | Multi-dimensional audit evidence | 2026-12-08T08:35:40.680Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `568ebeb9` | Multi-dimensional audit evidence | 2026-12-08T08:38:07.399Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `40b7c439` | Multi-dimensional audit evidence | 2026-12-08T08:42:48.057Z |

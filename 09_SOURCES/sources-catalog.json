@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "4670659f",
+    "sourceVersion": "568ebeb9",
     "license": "Apache-2.0",
-    "contentHash": "0a9e99ab6b8023b553c262c80ce345c68b4c432b3ae406652d3a4565ddf73d70",
-    "lastHarvestedAt": "2026-12-04T07:27:40.253Z",
+    "contentHash": "fb432083c5195fa6c83e9f24a97cfa1f7f27b91d47291af90d5ba0423b8faa1d",
+    "lastHarvestedAt": "2026-12-08T08:38:07.399Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {
@@ -4983,10 +4983,10 @@
     "repository": "kucherenko/jscpd",
     "platform": "github",
     "sourceUrl": "https://github.com/kucherenko/jscpd",
-    "sourceVersion": "45390947",
+    "sourceVersion": "40b7c439",
     "license": "MIT",
-    "contentHash": "d7b180335022cb45b8221ad2dbafc95c6fc23755f7a4deae1fc695d9032ce2bd",
-    "lastHarvestedAt": "2026-11-30T11:56:36.907Z",
+    "contentHash": "3d955ec7d5296da3039321b195431ed845fa3cf83869d7fe1fe46fa66ea45c64",
+    "lastHarvestedAt": "2026-12-08T08:42:48.057Z",
     "learningId": "learn-github-kucherenko-jscpd"
   },
   "akveo-kittentricks": {
@@ -6713,10 +6713,10 @@
     "repository": "qdrant/qdrant",
     "platform": "github",
     "sourceUrl": "https://github.com/qdrant/qdrant",
-    "sourceVersion": "0e7061a7",
+    "sourceVersion": "9195906a",
     "license": "Apache-2.0",
-    "contentHash": "058122a869b7486aa60a2a1cdea6114d1c66b2b51dd9eec800e250e750eb683c",
-    "lastHarvestedAt": "2026-12-01T11:54:20.002Z",
+    "contentHash": "37c6750756d656fedff5ab3274b75f1a08ad9b46e2f60ab366c7d6acf6345428",
+    "lastHarvestedAt": "2026-12-08T08:33:11.915Z",
     "learningId": "learn-github-qdrant-qdrant"
   },
   "vuetifyjs-vuetify": {
@@ -8703,10 +8703,10 @@
     "repository": "yshrsmz/BuildKonfig",
     "platform": "github",
     "sourceUrl": "https://github.com/yshrsmz/BuildKonfig",
-    "sourceVersion": "c634c654",
+    "sourceVersion": "59e00ee6",
     "license": "Apache-2.0",
-    "contentHash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
-    "lastHarvestedAt": "2026-12-05T10:19:19.097Z",
+    "contentHash": "c441f113a1913f20a03b287105175426cd479d9a5798daade090460e64995a63",
+    "lastHarvestedAt": "2026-12-08T08:35:40.680Z",
     "learningId": "learn-github-yshrsmz-buildkonfig"
   },
   "aliarifsoydas-sitemap-checker": {
@@ -10825,8 +10825,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
     "license": "Open-Source",
-    "contentHash": "960896695d2f9121acaad20abc75d0196568cc8861f72e44bcfa843d7270b51e",
-    "lastHarvestedAt": "2026-12-03T20:36:34.197Z",
+    "contentHash": "1c88da222ce80fea7e03c76c98ee7e8712bbb468c909c73f20508fbc7c84aa05",
+    "lastHarvestedAt": "2026-12-08T08:33:07.870Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb"
   },
   "gaurav-gosain-tuios": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source**: github ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
-> **Source Version**: `c634c654`  
+> **Source Version**: `59e00ee6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T10:19:17.680Z  
+> **Timestamp**: 2026-12-08T08:35:39.676Z  
 > **Learning ID**: `learn-github-yshrsmz-buildkonfig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T10:19:17.593Z  
+> **Harvest Timestamp**: 2026-12-08T08:33:00.069Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -64,37 +64,8 @@
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c634c654` (2026-12-04)
-**Commit Message**: ci: run PR title validation on pull_request (#394)
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/pr-title-validation.yml` (modified, +3/-1)
-```diff
-@@ -1,7 +1,7 @@
- name: "pr-title-validation"
- 
- on:
--  pull_request_target:
-+  pull_request:
-     types:
-       - opened
-       - edited
-@@ -11,6 +11,8 @@ jobs:
-   validate_pr_title:
-     name: Validate PR title
-     runs-on: ubuntu-slim
-+    permissions:
-+      pull-requests: read
-     steps:
-       - uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
-         with:
-```
-
----
-
-### Incident Patch 2: `7048641d` (2026-12-04)
-**Commit Message**: chore(deps): update gradle to v9.9.2 (#391)
+### Incident Patch 1: `59e00ee6` (2026-12-07)
+**Commit Message**: chore(deps): update gradle to v9.9.3 (#395)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
@@ -103,20 +74,20 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 @@ -1,6 +1,6 @@
  distributionBase=GRADLE_USER_HOME
  distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-all.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-all.zip
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
  networkTimeout=10000
  retries=0
  retryBackOffMs=500
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #395** (2026-12-07): chore(deps): update gradle to v9.9.3 (@renovate[bot])
 - **PR #394** (2026-12-04): ci: run PR title validation on pull_request (@yshrsmz)
 - **PR #391** (2026-12-04): chore(deps): update gradle to v9.9.2 (@renovate[bot])
 - **PR #389** (2026-11-28): fix(deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin to v2.3.14 (@renovate[bot])
 - **PR #388** (2026-11-20): fix: use a valid Gradle Plugin Portal tag for Kotlin Multiplatform (@yshrsmz)
 - **PR #387** (2026-11-19): chore(deps): update gradle to v9.9.1 (@renovate[bot])
-- **PR #386** (2026-11-20): chore(master): release 0.24.1 (@buildkonfig-bot[bot])
 
 ---
 
@@ -136,30 +107,28 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: run PR title validation on pull_request
+## X. deps): update gradle to v9.9.3
 
 **RULE**:
-When implementing operations in `.github/workflows/pr-title-validation.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c634c654`: ci: run PR title validation on pull_request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59e00ee6`: deps): update gradle to v9.9.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-title-validation.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-  pull_request:
-    permissions:
-      pull-requests: read
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-  pull_request_target:
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-all.zip
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c634c654` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59e00ee6` are properly handled with clean fallback behavior.

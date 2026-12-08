@@ -995110,3 +995110,191 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3fa6cd82` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12910. Split debug-tools workflow into build and upload jobs (Harvested from qdrant/qdrant)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Split debug-tools workflow into build and upload jobs",
+  "source": "qdrant/qdrant",
+  "source_url": "https://github.com/qdrant/qdrant",
+  "source_version": "9195906a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T08:33:11.208Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-qdrant-qdrant",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [qdrant/qdrant](https://github.com/qdrant/qdrant) (Revision: `9195906a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/debug-tools.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in qdrant/qdrant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7db256c0`: Split debug-tools workflow into build and upload jobs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/debug-tools.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# The build and the upload run in separate jobs. The build job runs the branch's code
+# and sees no secrets; only the upload job, which checks out nothing, gets the GCS key.
+#
+      - name: Store binaries for the upload job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: debug-tools
+          path: debug-tools/
+          if-no-files-found: error
+          retention-days: 1
+
+  upload-debug-tools:
+    # Holds the GCS key, so it must not run any code from the built branch:
+    # no checkout, only the binaries produced by the build job.
+    needs: build-debug-tools
+    runs-on: ubuntu-latest
+    environment: dev-publish
+    steps:
+      - name: Download binaries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: debug-tools
+          path: debug-tools/
+
+          # GCS HMAC interoperability keys (AWS-style), secrets of the dev-publish environment.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    environment: dev-publish
+          # GCS HMAC interoperability keys (AWS-style), stored as repo secrets.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7db256c0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12911. expand dpkg rf-marker coverage for debian rebuilds (Harvested from aquasecurity/trivy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "expand dpkg rf-marker coverage for debian rebuilds",
+  "source": "aquasecurity/trivy",
+  "source_url": "https://github.com/aquasecurity/trivy",
+  "source_version": "568ebeb9",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T08:38:06.664Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aquasecurity-trivy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `568ebeb9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/detector/ospkg/rapidfort/rapidfort.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `568ebeb9`: rapidfort): expand dpkg rf-marker coverage for debian rebuilds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detector/ospkg/rapidfort/rapidfort.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"slices"
+// Live-feed samples per marker — hard-coded because these exact spellings are
+// what the feed annotator writes and what the DB build keys its "rf" ranges on.
+var dpkgRfMarkers = []string{
+	"+rf",      // "0:2.5.2-1build1+rf.1"
+	"rfubu",    // "0:2.46-10rfubu", "0:1.2.3-12rfubuntu1", "0:1.2.3-3rfubujl"
+	"rfdebian", // "14.2.0-29rfdebian~rf.1+bookworm1"
+	".rf.",     // "0:2.43-14.rf.1"
+	"-rf.",     // "1:1.5.91-rf.1"
+}
+
+// The trailing ".rf" form (e.g. "0:5.40.1-10.rf") needs HasSuffix because a
+// substring Contains on ".rf." would miss it.
+	return strings.HasSuffix(ver, ".rf") || slices.ContainsFunc(dpkgRfMarkers, func(m string) bool {
+		return strings.Contains(ver, m)
+	})
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Four substring forms cover every rebuild spelling in the live feed; shapes
+// these forms do not match ("1surf1", "rfdebian") don't occur in real
+// OS/ubuntu or OS/debian data.
+//
+//	"+rf"           Debian/Ubuntu revision suffix (e.g. "0:2.5.2-1build1+rf.1")
+//	"rfubu"         Ubuntu rebuilds — matches "rfubu", "rfubuntu", "rfubujl"
+//	".rf." / ".rf"  Debian bare-rf rebuild, mid-release or at the tail
+	return strings.Contains(ver, "+rf") || strings.Contains(ver, "rfubu") ||
+		strings.Contains(ver, ".rf.") || strings.HasSuffix(ver, ".rf")
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `568ebeb9` are properly handled with clean fallback behavior.

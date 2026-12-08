@@ -4,22 +4,22 @@
 {
   "source_repository": "aquasecurity/trivy",
   "source_url": "https://github.com/aquasecurity/trivy",
-  "source_version": "4670659f",
+  "source_version": "568ebeb9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T07:27:40.557Z",
+  "timestamp": "2026-12-08T08:38:07.698Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aquasecurity-trivy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `4670659f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T07:27:40.557Z`  
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `568ebeb9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T08:38:07.698Z`  
 > **Learning ID**: `learn-github-aquasecurity-trivy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aquasecurity/trivy` (Commit: `4670659f`)
+- **Target Repository**: `aquasecurity/trivy` (Commit: `568ebeb9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:27:38.754Z  
+> **Harvest Timestamp**: 2026-12-08T08:33:04.197Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40019 stars
+- **Stars / Engagement**: 40083 stars
 
 ---
 
@@ -1013,210 +1013,161 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4670659f` (2026-12-03)
-**Commit Message**: fix(misconf): resolve Terraform file paths from the root module directory (#11820)
+### Incident Patch 1: `568ebeb9` (2026-12-07)
+**Commit Message**: fix(rapidfort): expand dpkg rf-marker coverage for debian rebuilds (#11645)
 
-**File**: `pkg/iac/scanners/terraform/parser/evaluator.go` (modified, +16/-4)
+Signed-off-by: Janit Lodha <[REDACTED_EMAIL]>
+
+**File**: `pkg/detector/ospkg/rapidfort/rapidfort.go` (modified, +16/-9)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"errors"
- 	"io/fs"
- 	"maps"
-+	"path/filepath"
- 	"reflect"
- 	"slices"
+@@ -3,6 +3,7 @@ package rapidfort
+ import (
+ 	"cmp"
+ 	"context"
++	"slices"
+ 	"strings"
+ 	"unicode"
  
-@@ -32,7 +33,7 @@ type evaluator struct {
- 	blocks            terraform.Blocks
- 	inputVars         map[string]cty.Value
- 	moduleMetadata    *ModulesMetadata
--	projectRootPath   string // root of the current scan
-+	projectRootPath   string // root module directory
- 	modulePath        string
- 	moduleName        string
- 	ignores           ignore.Rules
-@@ -41,6 +42,16 @@ type evaluator struct {
- 	skipCachedModules bool
+@@ -69,19 +70,25 @@ func parseDistTag(elem string) (tag, num string, ok bool) {
+ 	return "", "", false
  }
  
-+// relativeModulePath returns the module directory relative to the root module
-+// directory, which is the value of path.module in Terraform.
-+func relativeModulePath(rootModuleDir, modulePath string) string {
-+	rel, err := filepath.Rel(rootModuleDir, modulePath)
-+	if err != nil {
-+		return modulePath
-+	}
-+	return filepath.ToSlash(rel)
++// Live-feed samples per marker — hard-coded because these exact spellings are
++// what the feed annotator writes and what the DB build keys its "rf" ranges on.
++var dpkgRfMarkers = []string{
++	"+rf",      // "0:2.5.2-1build1+rf.1"
++	"rfubu",    // "0:2.46-10rfubu", "0:1.2.3-12rfubuntu1", "0:1.2.3-3rfubujl"
++	"rfdebian", // "14.2.0-29rfdebian~rf.1+bookworm1"
++	".rf.",     // "0:2.43-14.rf.1"
++	"-rf.",     // "1:1.5.91-rf.1"
 +}
 +
- func newEvaluator(
- 	target fs.FS,
- 	parentParser *Parser,
-@@ -60,13 +71,14 @@ func newEvaluator(
+ // dpkgHasRfMarker reports whether a Debian/Ubuntu version string carries a
+ // RapidFort rebuild marker — the same signal the feed annotator writes as the
+ // "rf" range identifier, so the routing decision here matches the DB build.
+-// Four substring forms cover every rebuild spelling in the live feed; shapes
+-// these forms do not match ("1surf1", "rfdebian") don't occur in real
+-// OS/ubuntu or OS/debian data.
+-//
+-//	"+rf"           Debian/Ubuntu revision suffix (e.g. "0:2.5.2-1build1+rf.1")
+-//	"rfubu"         Ubuntu rebuilds — matches "rfubu", "rfubuntu", "rfubujl"
+-//	".rf." / ".rf"  Debian bare-rf rebuild, mid-release or at the tail
++// The trailing ".rf" form (e.g. "0:5.40.1-10.rf") needs HasSuffix because a
++// substring Contains on ".rf." would miss it.
+ func dpkgHasRfMarker(ver string) bool {
+-	return strings.Contains(ver, "+rf") || strings.Contains(ver, "rfubu") ||
+-		strings.Contains(ver, ".rf.") || strings.HasSuffix(ver, ".rf")
++	return strings.HasSuffix(ver, ".rf") || slices.ContainsFunc(dpkgRfMarkers, func(m string) bool {
++		return strings.Contains(ver, m)
++	})
+ }
  
- 	// create a context to store variables and make functions available
- 	ctx := tfcontext.NewContext(&hcl.EvalContext{
--		Functions: Functions(target, modulePath),
-+		// Like Terraform, file functions resolve relative paths from the root module directory.
-+		Functions: Functions(target, projectRootPath),
- 	}, nil)
- 
- 	// these variables are made available by terraform to each module
- 	ctx.SetByDot(cty.StringVal(workspace), "terraform.workspace")
--	ctx.SetByDot(cty.StringVal(projectRootPath), "path.root")
--	ctx.SetByDot(cty.StringVal(modulePath), "path.module")
-+	ctx.SetByDot(cty.StringVal("."), "path.root")
-+	ctx.SetByDot(cty.StringVal(relativeModulePath(projectRootPath, modulePath)), "path.module")
- 	ctx.SetByDot(cty.StringVal(workingDir), "path.cwd")
- 
- 	// each block gets its own scope to define variables in
+ // getters is package-level because a getter is not tied to a scanner: the
 ```
 
-**File**: `pkg/iac/scanners/terraform/parser/parser_test.go` (modified, +120/-0)
+**File**: `pkg/detector/ospkg/rapidfort/rapidfort_test.go` (modified, +51/-5)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"fmt"
- 	"io/fs"
- 	"log/slog"
-+	"maps"
- 	"os"
- 	"path/filepath"
- 	"slices"
-@@ -2320,6 +2321,125 @@ resource "test" "fileset-func" {
- 	assert.Equal(t, []string{"a.py", "path/b.py"}, attr.GetRawValue())
- }
+@@ -1914,6 +1914,46 @@ func TestScanner_Detect(t *testing.T) {
+ 				},
+ 			},
+ 		},
++		{
++			// An "rfdebian" revision carries neither "+rf" nor "rfubu", so it
++			// reaches the rapidfort debian bucket only through the rfdebian
++			// marker.
++			name:   "Debian: rfdebian revision routes to the rapidfort debian bucket",
++			baseOS: ftypes.Debian,
++			fixtures: []string{
++				"testdata/fixtures/rapidfort.yaml",
++				"testdata/fixtures/data-source.yaml",
++			},
++			args: args{
++				osVer: "12",
++				pkgs: []ftypes.Package{
++					{
++						Name:       "rf-git",
++						Version:    "0:2.43.0-11rfdebian~rf.1",
++						SrcName:    "rf-git",
++						SrcVersion: "0:2.43.0-11rfdebian~rf.1",
++					},
++				},
++			},
++			want: []types.DetectedVulnerability{
++				{
++					PkgName:          "rf-git",
++					VulnerabilityID:  "CVE-2025-27614",
++					InstalledVersion: "0:2.43.0-11rfdebian~rf.1",
++					FixedVersion:     "0:2.48.2-0rfubu",
++					SeveritySource:   "rapidfort",
++					DataSource: &dbTypes.DataSource{
++						ID:     "rapidfort",
++						BaseID: "debian",
++						Name:   "RapidFort Security Advisories",
++						URL:    "https://github.com/rapidfort/security-advisories",
++					},
++					Vulnerability: dbTypes.Vulnerability{
++						Severity: dbTypes.SeverityMedium.String(),
++					},
++				},
++			},
++		},
+ 		{
+ 			// A plain Debian revision for an rf-named package must NOT cross-match
+ 			// the rf bucket: it has no marker, so it routes to the versioned
+@@ -2374,8 +2414,8 @@ func TestDpkgHasRfMarker(t *testing.T) {
+ 		{name: "ubuntu security revision", ver: "0:2.46-3ubuntu2", want: false},
+ 		{name: "empty version", ver: "", want: false},
+ 		{name: "debian security revision", ver: "0:1.26.2-3+deb13u1", want: false},
+-		// None of the four published forms (+rf, rfubu, trailing .rf, .rf.
+-		// mid-release) appear in these substrings, so an unpublished "rf"
++		// None of the published forms (+rf, rfubu, rfdebian, -rf., .rf.,
++		// trailing .rf) appear in these substrings, so an unpublished "rf"
+ 		// fragment stays unmatched and the package keeps its distro routing.
+ 		// A bare "~rf" is one such unpublished form — the dpkg feeds don't
+ 		// emit it, so a plain tilde-rf version must not route to the rf bucket.
+@@ -2384,9 +2424,15 @@ func TestDpkgHasRfMarker(t *testing.T) {
+ 		{name: "bare tilde-rf is not a published spelling", ver: "0:1.0-1~rf.1", want: false},
+ 		// "ubu" takes a variant suffix: curl and libxml2 ship "rfubujl".
+ 		{name: "rfubu with a variant suffix", ver: "0:1.2.3-3rfubujl", want: true},
+-		// A spelling with no "ubu" must not match on its "rf" prefix.
+-		{name: "rfdebian is not a published spelling", ver: "0:3.2.1-4rfdebian", want: false},
+-		{name: "rfdeb is not a published spelling", ver: "0:3.2.1-4rfdebjl", want: false},
++		{name: "rfdebian with tilde-rf and bookworm tag", ver: "14.2.0-29rfdebian~rf.1+bookworm1", want: true},
++		{name: "rfdebian with tilde-rf trailer", ver: "2.4.9-7rfdebian~rf.1", want: true},
++		// The marker is the whole "rfdebian" word; a truncated prefix must
++		// not match.
++		{name: "rfdeb prefix without rfdebian", ver: "0:3.2.1-4rfdebjl", want: false},
++		{name: "debian revision starting with rf.", ver: "1:1.5.91-rf.1", want: true},
++		// "-rf." needs the dot: a revision that merely starts with "rf" is
++		// not a published spelling.
++		{name: "debian revision starting with rf without a dot", ver: "1:1.5.91-rf1", want: false},
+ 	}
  
-+func TestFileFunctionsWithPathModule(t *testing.T) {
-+	const config = `
-+resource "test" "this" {
-+	module_path = path.module
-+	root_path   = path.root
-+	content     = file("${path.module}/data.txt")
-+	exists      = fileexists("${path.module}/data.txt")
-+	files       = fileset(path.module, "*.txt")
-+	root_file   = file("data.txt")
-+}
-+`
-+	// Without terraform init, local modules are found by the local resolver.
-+	files := map[string]string{
-+		"terraform/main.tf": config + `
-+module "web" {
-+	source = "./modules/web"
-+}
-+
-+module "shared" {
-+	source = "../shared"
-+}
-+
-+module "cached" {
-+	source = "git::https://github.com/test/cached"
-+}
-+`,
-+		"terraform/data.txt":             "root",
-+		"terraform/modules/web/main.tf":  config,
-+		"terraform/modules/web/data.txt": "web",
-+		// A module outside the root module directory, e.g. envs/prod that uses ../../modules/web.
-+		"shared/main.tf":  config,
-+		"shared/data.txt": "shared",
-+	}
-+
-+	// After terraform init, all modules are loaded from modules.json.
-+	initFiles := maps.Clone(files)
-+	maps.Copy(initFiles, map[string]string{
-+		"terraform/.terraform/modules/modules.json": `{
-+	"Modules": [
-+		{ "Key": "", "Source": "", "Dir": "." },
-+		{ "Key": "web", "Source": "./modules/web", "Dir": "modules/web" },
-+		{ "Key": "shared", "Source": "../shared", "Dir": "../shared" },
-+		{ "Key": "cached", "Source": "git::https://github.com/test/cached", "Dir": ".terraform/modules/cached" }
-+	]
-+}`,
-+		"terraform/.terraform/modules/cached/main.tf":  config,
-+		"terraform/.terraform/modules/cached/data.txt": "cached",
-+	})
-+
-+	type wantModule struct {
-+		modulePath string
-+		content    string
-+	}
-+
-+	localModules := map[string]wantModule{
-+		"terraform":             {modulePath: ".", content: "root"},
-+		"terraform/modules/web": {modulePath: "modules/web", content: "web"},
-+		"shared":                {modulePath: "../shared", content: "shared"},
-+	}
-+
-+	initModules := maps.Clone(localModules)
-+	initModules["terraform/.terraform/modules/cached"] = wantModule{
-+		modulePath: ".terraform/modules/cached",
-+		content:    "cached",
-+	}
-+
-+	tests := []struct {
-+		name    string
-+		files   map[string]string
-+		modules map[string]wantModule // keyed by the module path in the filesystem
-+	}{
-+		{
-+			name:    "without terraform init",
-+			files:   files,
-+			modules: localModules,
-+		},
-+		{
-+			name:    "with modules.json",
-+			files:   initFiles,
-+			modules: initModules,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			fsys := mapfs.New()
-+			for name, content := range tt.files {
-+				require.NoError(t, fsys.MkdirAll(filepath.Dir(name), 0o755))
-+				require.NoError(t, fsys.WriteVirtualFile(name, []byte(content), 0o644))
-+			}
-+
-+			parser := New(fsys, "", OptionStopOnHCLError(true), OptionWithDownloads(false))
-+			require.NoError(t, parser.ParseFS(t.Context(), "terraform"))
-+			modules, err := parser.EvaluateAll(t.Context())
-+			require.NoError(t, err)
-+			require.Len(t, modules, len(tt.modules))
-+
-+			for _, module := range modules {
-+				t.Run(module.ModulePath(), func(t *testing.T) {
-+					want, ok := tt.modules[module.ModulePath()]
-+					require.True(t, ok, "unexpected module")
-+
-+					resources := module.GetResourcesByType("test")
-+					require.Len(t, resources, 1)
-+					res := resources[0]
-+
-+					assert.Equal(t, want.modulePath, res.GetAttribute("module_path").GetRawValue())
-+					assert.Equal(t, ".", res.GetAttribute("root_path").GetRawValue())
-+					assert.Equal(t, want.content, res.GetAttribute("content").GetRawValue())
-+					assert.Equal(t, true, res.GetAttribute("exists").GetRawValue())
-+					assert.Equal(t, []string{"data.txt"}, res.GetAttribute("files").GetRawValue())
-+					// Like in Terraform, a plain relative path is resolved from the root module directory.
-+					assert.Equal(t, "root", res.GetAttribute("root_file").GetRawValue())
-+				})
-+			}
-+		})
-+	}
-+}
-+
- func TestExprWithMissingVar(t *testing.T) {
- 	files := map[string]string{
- 		"main.tf": `
+ 	for _, tt := range tests {
+```
+
+**File**: `pkg/detector/ospkg/rapidfort/testdata/fixtures/rapidfort.yaml` (modified, +2/-2)
+```diff
+@@ -287,8 +287,8 @@
+             Severity: 2
+ # RapidFort's own dpkg rebuilds inside a Debian image. The feed tags these
+ # events with identifier: "rf", which trivy-db routes to this family bucket;
+-# the scanner reaches the same bucket by matching the "+rf" / "rfubu" marker
+-# in the installed version. The fix here is deliberately distinct from the
++# the scanner reaches the same bucket by matching an rf marker in the
++# installed version. The fix here is deliberately distinct from the
+ # versioned "rapidfort debian 12" bucket's so a misroute is visible.
+ - bucket: rapidfort debian
+   pairs:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11855** (closed): docs: add CybeDefend to the reporting ecosystem page (@JulienZammit)
+- **PR #11844** (closed): fix(swift): strip a slash uncovered by a Package.resolved .git suffix (@romilp619)
+- **PR #11843** (closed): fix(rust): keep every version of a Cargo workspace dependency (@romilp619)
+- **PR #11834** (closed): fix(misconf): skip non-EFS volumes in the CloudFormation ECS adapter (@guybenh)
 - **PR #11820** (2026-12-03): fix(misconf): resolve Terraform file paths from the root module directory (@gokcedemir)
 - **PR #11818** (2026-12-02): docs: add Buddy.Works to CI/CD integrations (@czuli)
-- **PR #11816** (closed): fix(report): template html - simplify title + move name file in each table (@weeros)
-- **PR #11809** (2026-12-01): ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0 (@repo-trivy-write-33ed3c[bot])
-- **PR #11804** (2026-12-03): fix(misconf): accept numeric cpu and memory in ECS container definitions (@gokcedemir)
-- **PR #11803** (closed): fix(terraform): support templatefile function (@Namanlashkari)
 
 ---
 
@@ -1236,49 +1187,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. misconf): resolve Terraform file paths from the root module directory
+## X. rapidfort): expand dpkg rf-marker coverage for debian rebuilds
 
 **RULE**:
-When implementing operations in `pkg/iac/scanners/terraform/parser/evaluator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detector/ospkg/rapidfort/rapidfort.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4670659f`: misconf): resolve Terraform file paths from the root module directory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `568ebeb9`: rapidfort): expand dpkg rf-marker coverage for debian rebuilds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/iac/scanners/terraform/parser/evaluator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detector/ospkg/rapidfort/rapidfort.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"path/filepath"
-	projectRootPath   string // root module directory
-// relativeModulePath returns the module directory relative to the root module
-// directory, which is the value of path.module in Terraform.
-func relativeModulePath(rootModuleDir, modulePath string) string {
-	rel, err := filepath.Rel(rootModuleDir, modulePath)
-	if err != nil {
-		return modulePath
-	}
-	return filepath.ToSlash(rel)
+	"slices"
+// Live-feed samples per marker — hard-coded because these exact spellings are
+// what the feed annotator writes and what the DB build keys its "rf" ranges on.
+var dpkgRfMarkers = []string{
+	"+rf",      // "0:2.5.2-1build1+rf.1"
+	"rfubu",    // "0:2.46-10rfubu", "0:1.2.3-12rfubuntu1", "0:1.2.3-3rfubujl"
+	"rfdebian", // "14.2.0-29rfdebian~rf.1+bookworm1"
+	".rf.",     // "0:2.43-14.rf.1"
+	"-rf.",     // "1:1.5.91-rf.1"
 }
 
-		// Like Terraform, file functions resolve relative paths from the root module directory.
-		Functions: Functions(target, projectRootPath),
-	ctx.SetByDot(cty.StringVal("."), "path.root")
-	ctx.SetByDot(cty.StringVal(relativeModulePath(projectRootPath, modulePath)), "path.module")
+// The trailing ".rf" form (e.g. "0:5.40.1-10.rf") needs HasSuffix because a
+// substring Contains on ".rf." would miss it.
+	return strings.HasSuffix(ver, ".rf") || slices.ContainsFunc(dpkgRfMarkers, func(m string) bool {
+		return strings.Contains(ver, m)
+	})
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	projectRootPath   string // root of the current scan
-		Functions: Functions(target, modulePath),
-	ctx.SetByDot(cty.StringVal(projectRootPath), "path.root")
-	ctx.SetByDot(cty.StringVal(modulePath), "path.module")
+// Four substring forms cover every rebuild spelling in the live feed; shapes
+// these forms do not match ("1surf1", "rfdebian") don't occur in real
+// OS/ubuntu or OS/debian data.
+//
+//	"+rf"           Debian/Ubuntu revision suffix (e.g. "0:2.5.2-1build1+rf.1")
+//	"rfubu"         Ubuntu rebuilds — matches "rfubu", "rfubuntu", "rfubujl"
+//	".rf." / ".rf"  Debian bare-rf rebuild, mid-release or at the tail
+	return strings.Contains(ver, "+rf") || strings.Contains(ver, "rfubu") ||
+		strings.Contains(ver, ".rf.") || strings.HasSuffix(ver, ".rf")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4670659f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `568ebeb9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

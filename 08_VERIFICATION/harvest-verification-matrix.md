@@ -17093,3 +17093,8 @@
 | `CYCLE-20261208-TTD7` | `2026-12-08T08:00:59.371Z` | `OpenUncensored/Ergo-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | Yes (`47d05e79...`) |
 | `CYCLE-20261208-TV96` | `2026-12-08T08:01:01.818Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12909` | Yes (`3fa82efa...`) |
 | `CYCLE-20261208-UMZT` | `2026-12-08T08:01:37.769Z` | `hashicorp/terraform` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hashicorp-terraform-learnings.md` | Yes (`b2ac9a5f...`) |
+| `CYCLE-20261208-Z5EG` | `2026-12-08T08:33:07.864Z` | `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md` | Yes (`1c88da22...`) |
+| `CYCLE-20261208-Z8IU` | `2026-12-08T08:33:11.910Z` | `qdrant/qdrant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12910` | Yes (`37c67507...`) |
+| `CYCLE-20261208-2FB7` | `2026-12-08T08:35:40.675Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11505` | Yes (`c441f113...`) |
+| `CYCLE-20261208-5KIP` | `2026-12-08T08:38:07.393Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12911` | Yes (`fb432083...`) |
+| `CYCLE-20261208-BL2S` | `2026-12-08T08:42:48.052Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`3d955ec7...`) |

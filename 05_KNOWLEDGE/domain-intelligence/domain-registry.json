@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T08:01:46.233Z",
+  "last_updated": "2026-12-08T08:42:54.286Z",
   "total_records": 3623,
   "domains": {
     "A": {
@@ -10893,8 +10893,8 @@
       "title": "Architecture Intelligence: qdrant/qdrant Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-architecture-intelligence-qdrant-qdrant-core-invariants.md",
       "repository": "qdrant/qdrant",
-      "content_hash": "d72121ba6677e9c2d93cffb428c6ee86eadf4071035ac54c95cacaabd82cc484",
-      "created_at": "2026-12-01T11:54:20.754Z"
+      "content_hash": "284a593d63ebe2d6c716939b60a6a33f361baf584cda5383e7cb03d2b89b34c7",
+      "created_at": "2026-12-08T08:33:12.459Z"
     },
     "DOM-D-C9A75DC2": {
       "record_id": "DOM-D-C9A75DC2",
@@ -11085,8 +11085,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "523144812140dc8fd266081fbf4601486dff3bef3d18339c67d0097b014b5cd5",
-      "created_at": "2026-11-30T11:56:37.514Z"
+      "content_hash": "5ce9b24238dd59e2d0817c26deb064cc922251748d0d8ba75e17ef84add61774",
+      "created_at": "2026-12-08T08:42:48.610Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -11103,8 +11103,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "4424dddcc5a0fe224eeca61113cf8217a4d67f0d56eef271ff763ac05fb20bba",
-      "created_at": "2026-11-30T11:56:50.802Z"
+      "content_hash": "a896bd6a8f37484bd3588ed66bd6c0ff4771f38ff0b85e0c6d391f5b5a3f8e11",
+      "created_at": "2026-12-08T08:42:52.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -18985,8 +18985,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "8e71501beabba5a5fc45cc0c38d40e8a3bf56f87f06f835f2dd70963c8966bb6",
-      "created_at": "2026-12-04T07:27:40.810Z"
+      "content_hash": "d5244240c4d60da1d7e1661910f9245a16b27038980867e4ec4c9dd3d3d67fdd",
+      "created_at": "2026-12-08T08:38:07.936Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -30147,8 +30147,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-research-knowledge-intelligence-nvidi.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "content_hash": "90465eac8031cf3714bd28166771d588288695e9361b965ac0a316ae1e3f9dfd",
-      "created_at": "2026-12-03T20:36:34.460Z"
+      "content_hash": "80134a20a849bb982cdaa385616419c704b614265ca550fa70fdfd92a6486ce2",
+      "created_at": "2026-12-08T08:33:08.172Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn",
@@ -30156,8 +30156,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learnings-research-knowledge-intellig.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
-      "content_hash": "a7f8b7bcacd2b122291e395caf85031fce3d8b2479bc6ddafde342b294f0faee",
-      "created_at": "2026-12-03T20:37:26.954Z"
+      "content_hash": "eefe41f8d50ab64e610eb856f2a4f49e5a021c59dbcb4882fc96e1947892350b",
+      "created_at": "2026-12-08T08:42:53.343Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -55181,8 +55181,8 @@
       "title": "Architecture Intelligence: yshrsmz/BuildKonfig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-architecture-intelligence-yshrsmz-buildkonfig-core-invariant.md",
       "repository": "yshrsmz/BuildKonfig",
-      "content_hash": "1e24e2dfd75ed40bb5c2927707139acca0e0d0ca65f8fd5965feea2d88bbbb5d",
-      "created_at": "2026-12-05T10:19:19.624Z"
+      "content_hash": "5bdf58bea78a88fe8667357f41ab17fdcd0353d54c10a143690ba41fe4d0c586",
+      "created_at": "2026-12-08T08:35:41.214Z"
     },
     "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants",
@@ -55190,8 +55190,8 @@
       "title": "Architecture Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-learnings-architecture-intelligence-yshrsmz-buildkonfig-lear.md",
       "repository": "yshrsmz-buildkonfig-learnings",
-      "content_hash": "0798f8ad09417811af44788def2e5adbace7b0ff46709a76382a6abe5eb2a98e",
-      "created_at": "2026-12-05T10:20:54.817Z"
+      "content_hash": "50dcf643909278729fdfb7fdae6251aa340223bc1ae78d0b8f3b71038792abff",
+      "created_at": "2026-12-08T08:42:54.286Z"
     },
     "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",

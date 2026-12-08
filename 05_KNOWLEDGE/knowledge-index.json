@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T08:01:46.593Z",
+  "last_updated": "2026-12-08T08:42:54.545Z",
   "total_verified_learnings": 9261,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32373,
+  "total_items": 32378,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114542,10 +114542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-architecture-intelligence-qdrant-qdrant-core-invariants.md",
       "title": "Architecture Intelligence: qdrant/qdrant Core Invariants",
       "repository": "qdrant/qdrant",
-      "source_version": "0e7061a7",
-      "content_hash": "d72121ba6677e9c2d93cffb428c6ee86eadf4071035ac54c95cacaabd82cc484",
+      "source_version": "9195906a",
+      "content_hash": "284a593d63ebe2d6c716939b60a6a33f361baf584cda5383e7cb03d2b89b34c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:54:20.754Z"
+      "persisted_at": "2026-12-08T08:33:12.459Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant",
@@ -114554,10 +114554,10 @@
       "relative_path": "08_VERIFICATION/qdrant-qdrant-verification-protocol-empirical-defect-shield-for-qdrant-qdrant.md",
       "title": "Verification Protocol: Empirical Defect Shield for qdrant/qdrant",
       "repository": "qdrant/qdrant",
-      "source_version": "0e7061a7",
-      "content_hash": "824aee3384947a0179b45239eb5e5aa441629af1dd78fec790838f5dfad14ba1",
+      "source_version": "9195906a",
+      "content_hash": "fc794bf6eb1acd936dbb30d11c8bc93efaf7efd901aceb120f5364454ea5d106",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:54:21.070Z"
+      "persisted_at": "2026-12-08T08:33:12.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-core-in",
@@ -114806,10 +114806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "repository": "kucherenko/jscpd",
-      "source_version": "45390947",
-      "content_hash": "523144812140dc8fd266081fbf4601486dff3bef3d18339c67d0097b014b5cd5",
+      "source_version": "40b7c439",
+      "content_hash": "5ce9b24238dd59e2d0817c26deb064cc922251748d0d8ba75e17ef84add61774",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:56:37.514Z"
+      "persisted_at": "2026-12-08T08:42:48.610Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd",
@@ -114818,10 +114818,10 @@
       "relative_path": "08_VERIFICATION/kucherenko-jscpd-verification-protocol-empirical-defect-shield-for-kucherenko-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko/jscpd",
       "repository": "kucherenko/jscpd",
-      "source_version": "45390947",
-      "content_hash": "4520d959fb9bd9270b1a87b5f5dbe284b792ec5b2b3515b2c5f859bd87f4d592",
+      "source_version": "40b7c439",
+      "content_hash": "0c7f607f389e117023d89f31b149451763357553b9590edd97509f0c4c6c46a4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:56:37.821Z"
+      "persisted_at": "2026-12-08T08:42:48.846Z"
     },
     "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359": {
       "item_id": "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359",
@@ -114867,9 +114867,9 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "4424dddcc5a0fe224eeca61113cf8217a4d67f0d56eef271ff763ac05fb20bba",
+      "content_hash": "a896bd6a8f37484bd3588ed66bd6c0ff4771f38ff0b85e0c6d391f5b5a3f8e11",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:56:50.802Z"
+      "persisted_at": "2026-12-08T08:42:52.533Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings",
@@ -114879,9 +114879,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko-jscpd-learnings",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "426aefab1e2eb5a0e6d6052786286d91572fec9e6073862dd640d4772840def7",
+      "content_hash": "5ea66c8388e78d22664f3f0673bdc10afd66c8ff4cee60efa99c185d9e80415c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:56:51.101Z"
+      "persisted_at": "2026-12-08T08:42:52.786Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -217422,26 +217422,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "d7b0d8a1",
+      "source_url": "https://github.com/kucherenko/jscpd",
+      "source_version": "40b7c439",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T05:45:40.300Z"
+      "verified_at": "2026-12-08T08:42:47.751Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-037U-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BOC8-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "94f82823fb07e4e4c3a91bd47c6f2cc59301c3ae0225eaf5280fbd7b3061ed47",
+      "content_hash": "e0456d34b43e9349c2a8cf2b95a4b05fb2224a0f14ad5efd482d4761668dc985",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:45:54.002Z"
+      "persisted_at": "2026-12-08T08:42:52.284Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -243599,8 +243599,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "4670659f",
-      "content_hash": "0a9e99ab6b8023b553c262c80ce345c68b4c432b3ae406652d3a4565ddf73d70",
+      "source_version": "568ebeb9",
+      "content_hash": "fb432083c5195fa6c83e9f24a97cfa1f7f27b91d47291af90d5ba0423b8faa1d",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -243678,6 +243678,11 @@
           "number": 12193,
           "title": "resolve Terraform file paths from the root module directory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12911,
+          "title": "expand dpkg rf-marker coverage for debian rebuilds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243685,7 +243690,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:27:39.929Z",
+      "verified_at": "2026-12-08T08:38:07.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243727,10 +243732,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "4670659f",
-      "content_hash": "8e71501beabba5a5fc45cc0c38d40e8a3bf56f87f06f835f2dd70963c8966bb6",
+      "source_version": "568ebeb9",
+      "content_hash": "d5244240c4d60da1d7e1661910f9245a16b27038980867e4ec4c9dd3d3d67fdd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:27:40.810Z"
+      "persisted_at": "2026-12-08T08:38:07.936Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -243739,10 +243744,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "4670659f",
-      "content_hash": "c8d5797db48ec5bea0eb686307ba61e7ad9ba667b417b163111cad87acc2d984",
+      "source_version": "568ebeb9",
+      "content_hash": "ea24090f222560373c4eb6978f1ba7d1f0595b65577931c0b711b52136852d9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:27:41.049Z"
+      "persisted_at": "2026-12-08T08:38:08.160Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -269340,8 +269345,8 @@
       "slug": "qdrant-qdrant",
       "platform": "github",
       "source_url": "https://github.com/qdrant/qdrant",
-      "source_version": "0e7061a7",
-      "content_hash": "058122a869b7486aa60a2a1cdea6114d1c66b2b51dd9eec800e250e750eb683c",
+      "source_version": "9195906a",
+      "content_hash": "37c6750756d656fedff5ab3274b75f1a08ad9b46e2f60ab366c7d6acf6345428",
       "dossier_path": "07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
       "promoted_rules": [
@@ -269354,6 +269359,11 @@
           "number": 11562,
           "title": "Remote indexing: build large HNSW graphs on a shared indexing service",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12910,
+          "title": "Split debug-tools workflow into build and upload jobs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269361,7 +269371,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:54:19.598Z",
+      "verified_at": "2026-12-08T08:33:11.618Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292259,7 +292269,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
-      "content_hash": "960896695d2f9121acaad20abc75d0196568cc8861f72e44bcfa843d7270b51e",
+      "content_hash": "1c88da222ce80fea7e03c76c98ee7e8712bbb468c909c73f20508fbc7c84aa05",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md",
       "promoted_rules": [],
@@ -292268,7 +292278,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:36:33.888Z",
+      "verified_at": "2026-12-08T08:33:07.559Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292285,9 +292295,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
-      "content_hash": "90465eac8031cf3714bd28166771d588288695e9361b965ac0a316ae1e3f9dfd",
+      "content_hash": "80134a20a849bb982cdaa385616419c704b614265ca550fa70fdfd92a6486ce2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:36:34.460Z"
+      "persisted_at": "2026-12-08T08:33:08.172Z"
     },
     "rule-9036": {
       "learning_id": "rule-9036",
@@ -292323,9 +292333,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7f8b7bcacd2b122291e395caf85031fce3d8b2479bc6ddafde342b294f0faee",
+      "content_hash": "eefe41f8d50ab64e610eb856f2a4f49e5a021c59dbcb4882fc96e1947892350b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:37:26.954Z"
+      "persisted_at": "2026-12-08T08:42:53.343Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -317021,8 +317031,8 @@
       "slug": "yshrsmz-buildkonfig",
       "platform": "github",
       "source_url": "https://github.com/yshrsmz/BuildKonfig",
-      "source_version": "c634c654",
-      "content_hash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
+      "source_version": "59e00ee6",
+      "content_hash": "c441f113a1913f20a03b287105175426cd479d9a5798daade090460e64995a63",
       "dossier_path": "07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md",
       "promoted_rules": [
@@ -317042,6 +317052,11 @@
           "status": "PROMOTED_AND_VERIFIED"
         },
         {
+          "number": 11505,
+          "title": "update gradle to v9.9.3",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
           "number": 12416,
           "title": "run PR title validation on pull_request",
           "status": "PROMOTED_AND_VERIFIED"
@@ -317052,7 +317067,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:19:18.803Z",
+      "verified_at": "2026-12-08T08:35:40.390Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317156,10 +317171,10 @@
       "relative_path": "08_VERIFICATION/yshrsmz-buildkonfig-verification-protocol-empirical-defect-shield-for-yshrsmz-bu.md",
       "title": "Verification Protocol: Empirical Defect Shield for yshrsmz/BuildKonfig",
       "repository": "yshrsmz/BuildKonfig",
-      "source_version": "c634c654",
-      "content_hash": "a39f1690f5ffcf98e9cf0b473c62ca55cbec1e750261579b398d8a23c69dc7d5",
+      "source_version": "59e00ee6",
+      "content_hash": "0d924f3c788bac7922b72a76d174d20ec35e2a0b793445396ad5efbffc3ad2a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:19:19.857Z"
+      "persisted_at": "2026-12-08T08:35:41.443Z"
     },
     "rule-9535": {
       "learning_id": "rule-9535",
@@ -317295,9 +317310,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yshrsmz-buildkonfig-learnings",
       "repository": "yshrsmz-buildkonfig-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d1d4a34c42a83ef8f1ba7bfade5ac566573fb45cd9a94f23d69f17e821b9071",
+      "content_hash": "57e1417630b62435b2ad346175c0d990eebdf572e07f342022d97510ff0e35e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:20:55.089Z"
+      "persisted_at": "2026-12-08T08:42:54.545Z"
     },
     "domain_intelligence-search-distribution-intelligence-juicedata-juicefs-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-juicedata-juicefs-learnings-core-invariants",
@@ -317904,11 +317919,16 @@
       "slug": "kucherenko-jscpd",
       "platform": "github",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "45390947",
-      "content_hash": "d7b180335022cb45b8221ad2dbafc95c6fc23755f7a4deae1fc695d9032ce2bd",
+      "source_version": "40b7c439",
+      "content_hash": "3d955ec7d5296da3039321b195431ed845fa3cf83869d7fe1fe46fa66ea45c64",
       "dossier_path": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "promoted_rules": [
+        {
+          "number": 8012,
+          "title": "Empirical Invariant Guard in Cargo.lock",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 9554,
           "title": "move the detection date helper to cpd-core",
@@ -317950,7 +317970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T11:56:36.539Z",
+      "verified_at": "2026-12-08T08:42:47.751Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -396829,27 +396849,27 @@
       "learning_id": "rule-11505",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11505,
-      "title": "Update Gradle to v9.9.3",
-      "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-      "source_version": "5530b6bd",
+      "title": "update gradle to v9.9.3",
+      "source_url": "https://github.com/yshrsmz/BuildKonfig",
+      "source_version": "59e00ee6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T04:10:53.595Z"
+      "verified_at": "2026-12-08T08:35:40.390Z"
     },
     "candidate_directive-update-gradle-to-v9-9-3": {
       "item_id": "candidate_directive-update-gradle-to-v9-9-3",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J4Y6-update-gradle-to-v9-9-3.md",
-      "title": "Update Gradle to v9.9.3",
-      "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
-      "source_version": "HEAD",
-      "content_hash": "dcdcc54aa385558ece8b90a2ca29141742286e63cd7944264f7c897531e56e3c",
-      "domain_letter": "L",
-      "persisted_at": "2026-12-01T04:11:02.479Z"
+      "relative_path": "11_INBOX/candidate-directives/CD-2FJE-update-gradle-to-v9-9-3.md",
+      "title": "update gradle to v9.9.3",
+      "repository": "yshrsmz/BuildKonfig",
+      "source_version": "59e00ee6",
+      "content_hash": "da6bed6520142a2baef461673e431c6d9790c028d3403ac962ad8a4e3d708f9d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T08:35:40.971Z"
     },
     "rule-11506": {
       "learning_id": "rule-11506",
@@ -409427,10 +409447,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-architecture-intelligence-yshrsmz-buildkonfig-core-invariant.md",
       "title": "Architecture Intelligence: yshrsmz/BuildKonfig Core Invariants",
       "repository": "yshrsmz/BuildKonfig",
-      "source_version": "c634c654",
-      "content_hash": "1e24e2dfd75ed40bb5c2927707139acca0e0d0ca65f8fd5965feea2d88bbbb5d",
+      "source_version": "59e00ee6",
+      "content_hash": "5bdf58bea78a88fe8667357f41ab17fdcd0353d54c10a143690ba41fe4d0c586",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T10:19:19.624Z"
+      "persisted_at": "2026-12-08T08:35:41.214Z"
     },
     "candidate_directive-enhancement-add-the-building-blocks-of-the-coordinated-execution-mode-for-kafk": {
       "item_id": "candidate_directive-enhancement-add-the-building-blocks-of-the-coordinated-execution-mode-for-kafk",
@@ -409464,9 +409484,9 @@
       "title": "Architecture Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
       "repository": "yshrsmz-buildkonfig-learnings",
       "source_version": "HEAD",
-      "content_hash": "0798f8ad09417811af44788def2e5adbace7b0ff46709a76382a6abe5eb2a98e",
+      "content_hash": "50dcf643909278729fdfb7fdae6251aa340223bc1ae78d0b8f3b71038792abff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T10:20:54.817Z"
+      "persisted_at": "2026-12-08T08:42:54.286Z"
     },
     "rule-11840": {
       "learning_id": "rule-11840",
@@ -450328,6 +450348,70 @@
       "content_hash": "063a15f745999127f5a5e29f71635ec8d0ef462d539e81ac5295672b06ddefce",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T08:01:45.827Z"
+    },
+    "rule-12910": {
+      "learning_id": "rule-12910",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12910,
+      "title": "Split debug-tools workflow into build and upload jobs",
+      "source_url": "https://github.com/qdrant/qdrant",
+      "source_version": "9195906a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T08:33:11.618Z"
+    },
+    "candidate_directive-split-debug-tools-workflow-into-build-and-upload-jobs": {
+      "item_id": "candidate_directive-split-debug-tools-workflow-into-build-and-upload-jobs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z8R2-split-debug-tools-workflow-into-build-and-upload-jobs.md",
+      "title": "Split debug-tools workflow into build and upload jobs",
+      "repository": "qdrant/qdrant",
+      "source_version": "9195906a",
+      "content_hash": "ffe108b30209e19839759e73dcc21e6703da8f4993245f0978b0155d088befc3",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-08T08:33:12.210Z"
+    },
+    "rule-12911": {
+      "learning_id": "rule-12911",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12911,
+      "title": "expand dpkg rf-marker coverage for debian rebuilds",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "568ebeb9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T08:38:07.083Z"
+    },
+    "candidate_directive-expand-dpkg-rf-marker-coverage-for-debian-rebuilds": {
+      "item_id": "candidate_directive-expand-dpkg-rf-marker-coverage-for-debian-rebuilds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5KR6-expand-dpkg-rf-marker-coverage-for-debian-rebuilds.md",
+      "title": "expand dpkg rf-marker coverage for debian rebuilds",
+      "repository": "aquasecurity/trivy",
+      "source_version": "568ebeb9",
+      "content_hash": "bcd62236c2864a38cdf088195d57f2f6782af577071f19b9442c56ec2e8e9a4e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T08:38:07.698Z"
+    },
+    "candidate_directive-deps-update-gradle-to-v9-9-3": {
+      "item_id": "candidate_directive-deps-update-gradle-to-v9-9-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BPP1-deps-update-gradle-to-v9-9-3.md",
+      "title": "deps): update gradle to v9.9.3",
+      "repository": "yshrsmz-buildkonfig-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc13c88f5aa138cca1d822726179797d474086c4e405325bb9926dda168844eb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T08:42:54.038Z"
     }
   },
   "ai-builder-brain": {

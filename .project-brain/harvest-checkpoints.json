@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T08:01:37.788Z",
+  "last_updated": "2026-12-08T08:42:48.066Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "0a9e99ab6b8023b553c262c80ce345c68b4c432b3ae406652d3a4565ddf73d70",
-      "verified_at": "2026-12-04T07:27:40.262Z",
+      "content_hash": "fb432083c5195fa6c83e9f24a97cfa1f7f27b91d47291af90d5ba0423b8faa1d",
+      "verified_at": "2026-12-08T08:38:07.407Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:27:40.262Z"
+      "last_updated": "2026-12-08T08:38:07.407Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -7596,14 +7596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kucherenko-jscpd",
-      "content_hash": "d7b180335022cb45b8221ad2dbafc95c6fc23755f7a4deae1fc695d9032ce2bd",
-      "verified_at": "2026-11-30T11:56:36.917Z",
+      "content_hash": "3d955ec7d5296da3039321b195431ed845fa3cf83869d7fe1fe46fa66ea45c64",
+      "verified_at": "2026-12-08T08:42:48.065Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T11:56:36.917Z"
+      "last_updated": "2026-12-08T08:42:48.065Z"
     },
     "akveo/kittenTricks": {
       "repository": "akveo/kittenTricks",
@@ -10131,14 +10131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-qdrant-qdrant",
-      "content_hash": "058122a869b7486aa60a2a1cdea6114d1c66b2b51dd9eec800e250e750eb683c",
-      "verified_at": "2026-12-01T11:54:20.015Z",
+      "content_hash": "37c6750756d656fedff5ab3274b75f1a08ad9b46e2f60ab366c7d6acf6345428",
+      "verified_at": "2026-12-08T08:33:11.924Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:54:20.015Z"
+      "last_updated": "2026-12-08T08:33:11.924Z"
     },
     "vuetifyjs/vuetify": {
       "repository": "vuetifyjs/vuetify",
@@ -13101,14 +13101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yshrsmz-buildkonfig",
-      "content_hash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
-      "verified_at": "2026-12-05T10:19:19.106Z",
+      "content_hash": "c441f113a1913f20a03b287105175426cd479d9a5798daade090460e64995a63",
+      "verified_at": "2026-12-08T08:35:40.689Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:19:19.106Z"
+      "last_updated": "2026-12-08T08:35:40.689Z"
     },
     "aliarifsoydas/sitemap-checker": {
       "repository": "aliarifsoydas/sitemap-checker",
@@ -16266,14 +16266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-      "content_hash": "960896695d2f9121acaad20abc75d0196568cc8861f72e44bcfa843d7270b51e",
-      "verified_at": "2026-12-03T20:36:34.205Z",
+      "content_hash": "1c88da222ce80fea7e03c76c98ee7e8712bbb468c909c73f20508fbc7c84aa05",
+      "verified_at": "2026-12-08T08:33:07.879Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:36:34.205Z"
+      "last_updated": "2026-12-08T08:33:07.879Z"
     },
     "Gaurav-Gosain/tuios": {
       "repository": "Gaurav-Gosain/tuios",
