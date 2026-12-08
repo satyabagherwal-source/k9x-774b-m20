@@ -17106,3 +17106,9 @@
 | `CYCLE-20261208-R797` | `2026-12-08T09:50:55.867Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`26217527...`) |
 | `CYCLE-20261208-R9LM` | `2026-12-08T09:50:58.906Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12914` | Yes (`4a441642...`) |
 | `CYCLE-20261208-RFLR` | `2026-12-08T09:51:06.687Z` | `saltstack/salt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12915` | Yes (`f1536700...`) |
+| `CYCLE-20261208-TQSO` | `2026-12-08T10:20:54.120Z` | `LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md` | Yes (`72b321b3...`) |
+| `CYCLE-20261208-TQUF` | `2026-12-08T10:20:54.183Z` | `RecursiveSI/flint-v1.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md` | Yes (`5eb051d4...`) |
+| `CYCLE-20261208-TW3I` | `2026-12-08T10:21:00.990Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12916` | Yes (`e3ab8ee1...`) |
+| `CYCLE-20261208-TYXX` | `2026-12-08T10:21:04.678Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12917` | Yes (`7b61dd33...`) |
+| `CYCLE-20261208-U1HS` | `2026-12-08T10:21:07.984Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12918` | Yes (`edb7310d...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T10:21:42.785Z` | `hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-995F7F45` [Domain D] | Yes (`3e9deadf...`) |

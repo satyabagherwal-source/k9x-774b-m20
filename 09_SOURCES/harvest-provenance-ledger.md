@@ -17139,3 +17139,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-08T09:50:55.873Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `c204e85c` | Multi-dimensional audit evidence | 2026-12-08T09:50:58.912Z |
 | `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `ae46864e` | Multi-dimensional audit evidence | 2026-12-08T09:51:06.693Z |
+| `learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | `https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` | `hf-lpfchan` | Multi-dimensional audit evidence | 2026-12-08T10:20:54.126Z |
+| `learn-huggingface-recursivesi-flint-v1-1` | `https://huggingface.co/RecursiveSI/flint-v1.1` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-08T10:20:54.190Z |
+| `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `1eebdd80` | Multi-dimensional audit evidence | 2026-12-08T10:21:00.995Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `8bae1ed1` | Multi-dimensional audit evidence | 2026-12-08T10:21:04.683Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `67c6f7ac` | Multi-dimensional audit evidence | 2026-12-08T10:21:07.990Z |
+| `learn-dom-d-995f7f45` | `project://hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md` | 2026-12-08T10:21:42.785Z |

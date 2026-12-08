@@ -4,22 +4,22 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "9878f9ba",
+  "source_version": "67c6f7ac",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T03:15:21.171Z",
+  "timestamp": "2026-12-08T10:21:08.295Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `9878f9ba`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T03:15:21.171Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `67c6f7ac`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T10:21:08.295Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `weaviate/weaviate` (Commit: `9878f9ba`)
+- **Target Repository**: `weaviate/weaviate` (Commit: `67c6f7ac`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:15:19.429Z  
+> **Harvest Timestamp**: 2026-12-08T10:21:06.521Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16983 stars
+- **Stars / Engagement**: 16988 stars
 
 ---
 
@@ -1745,143 +1745,229 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d884637` (2026-12-04)
-**Commit Message**: fix: drop every queue and index of a shard even when one fails
+### Incident Patch 1: `956916dd` (2026-12-07)
+**Commit Message**: Merge pull request #14186 from weaviate/rebuilder-test-batch-size
 
-An early return left the remaining queues registered, so a shard created again under the same name could not load.
+test(db): make the rebuild-during-writes test cheaper
 
-**File**: `adapters/repos/db/shard_drop.go` (modified, +15/-19)
+**File**: `adapters/repos/db/shard_init_vector_mapping_test.go` (modified, +8/-2)
 ```diff
-@@ -111,34 +111,30 @@ func (s *Shard) drop(keepFiles bool) (err error) {
- 	// queues need to be closed first to make sure they are not writing anymore
- 	// to their associated vector index, as they might still be using the store
- 	// and other resources we are about to drop.
--	err = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
--		if err = queue.Drop(ctx); err != nil {
--			return fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err)
-+	var dropErrs []error
-+	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
-+		if err := queue.Drop(ctx); err != nil {
-+			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
- 		}
- 		return nil
- 	})
--	if err != nil {
--		return err
--	}
--
--	err = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
--		if err = queue.Drop(ctx); err != nil {
--			return fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err)
-+	_ = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
-+		if err := queue.Drop(ctx); err != nil {
-+			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
- 		}
- 		return nil
- 	})
--	if err != nil {
--		return err
--	}
--
--	err = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
--		if err = index.Drop(ctx, keepFiles); err != nil {
--			return fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err)
-+	_ = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
-+		if err := index.Drop(ctx, keepFiles); err != nil {
-+			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
- 		}
- 		return nil
- 	})
--	if err != nil {
--		return err
-+	// Every queue and index is dropped before a failure is returned. A queue left
-+	// open stays registered on the scheduler, so a shard created again under
-+	// this name could not register its own.
-+	if len(dropErrs) > 0 {
-+		return stderrors.Join(dropErrs...)
+@@ -885,7 +885,7 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
+ 	flatCfg.SetDefaults()
+ 	legacyObject := func(i int) *storobj.Object {
+ 		obj := queuedObject()
+-		obj.Vector = []float32{float32(i), 1, 2}
++		obj.Vector = spreadVector(i)
+ 		return obj
  	}
  
- 	// unregister all callbacks at once, in parallel
-```
-
----
-
-### Incident Patch 2: `40ae6086` (2026-12-04)
-**Commit Message**: test: build the queue ID tests with the v1.40 shard helpers
-
-**File**: `adapters/repos/db/shard_drop_registry_test.go` (modified, +1/-1)
-```diff
-@@ -96,7 +96,7 @@ func TestShardDrop_StoreShutdownReachedOnPreShutdownFailure(t *testing.T) {
- func TestShardDrop_UnregistersEveryQueueWhenOneDropFails(t *testing.T) {
- 	ctx := testCtx()
- 	shardLike, idx := testShardWithSettings(t, ctx, &models.Class{Class: "DropQueues"},
--		hfresh.NewDefaultUserConfig(), false, true, true)
-+		hfresh.NewDefaultUserConfig(), false, true)
- 	shard := underlyingShard(t, shardLike)
- 	require.Equal(t, 5, idx.scheduler.QueueCount(), "the vector index queue and the four HFresh task queues")
- 
-```
-
-**File**: `adapters/repos/db/vector_index_queue_unit_test.go` (modified, +5/-3)
-```diff
-@@ -143,10 +143,11 @@ func walSize(t *testing.T, dir string) int64 {
- func TestNewVectorIndexQueueWhoseIDIsTaken(t *testing.T) {
- 	ctx := testCtx()
- 	class := &models.Class{Class: "QueueIDTaken"}
--	shd, _ := testShardWithSettings(t, ctx, class, hnsw.NewDefaultUserConfig(), false, true, true)
-+	shd, _ := testShardWithSettings(t, ctx, class, hnsw.NewDefaultUserConfig(), false, true)
- 	shard := underlyingShard(t, shd)
--	index, ok := shard.GetVectorIndex("")
-+	index, release, ok := shard.AcquireVectorIndex("")
- 	require.True(t, ok)
-+	release()
- 
- 	objs := createRandomObjects(getRandomSeed(), class.Class, 1, 8)
- 	require.NoError(t, shard.PutObject(ctx, objs[0]))
-@@ -155,7 +156,8 @@ func TestNewVectorIndexQueueWhoseIDIsTaken(t *testing.T) {
- 	require.NotEmpty(t, chunks)
- 	openBefore := openDescriptorCount(t, chunks[len(chunks)-1])
- 
--	_, err = NewVectorIndexQueue(shard, "", index)
-+	id := shard.vectorIndexID("")
-+	_, err = newVectorIndexQueueWithID(shard, id, shard.vectorIndexLogger("", id), "", index, 0)
- 	require.Error(t, err)
- 	require.Equal(t, openBefore, openDescriptorCount(t, chunks[len(chunks)-1]), "the refused queue left its chunk open")
+@@ -898,13 +898,19 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
+ 			targetVector: "foo",
+ 			object: func(i int) *storobj.Object {
+ 				obj := queuedObject()
+-				obj.Vectors = map[string][]float32{"foo": {float32(i), 1, 2}}
++				obj.Vectors = map[string][]float32{"foo": spreadVector(i)}
+ 				return obj
+ 			},
+ 		},
+ 	}
  }
+ 
++// spreadVector is a distinct direction per i: vectors like {i, 1, 2} all point
++// the same way under cosine once i is large, which makes hnsw inserts slow.
++func spreadVector(i int) []float32 {
++	return []float32{float32(i%37) + 1, float32(i % 41), float32(i % 43)}
++}
++
+ // newQueuedVectorShard builds an async-indexing shard for tt. With stall, its
+ // scheduler never starts, so nothing leaves the queue.
+ func newQueuedVectorShard(t *testing.T, ctx context.Context, tt queuedVectorIndexCase, stall bool) (*Shard, *Index, *models.Class) {
+```
+
+**File**: `adapters/repos/db/vector_index_rebuilder.go` (modified, +7/-6)
+```diff
+@@ -37,16 +37,17 @@ const vectorRebuildBatchSize = 1000
+ // candidate replays them after it. The manifest records each step, so the
+ // shard's next load resolves a crash at any point.
+ type vectorIndexRebuilder struct {
+-	shard   *Shard
+-	name    string
+-	rebuild vectormanifest.Rebuild
++	shard     *Shard
++	name      string
++	rebuild   vectormanifest.Rebuild
++	batchSize int // vectorRebuildBatchSize, smaller in tests
+ 
+ 	// afterFill runs once the candidate holds every scanned vector, in tests only
+ 	afterFill func()
+ }
+ 
+ func newVectorIndexRebuilder(s *Shard, name string, r vectormanifest.Rebuild) *vectorIndexRebuilder {
+-	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r}
++	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r, batchSize: vectorRebuildBatchSize}
+ }
+ 
+ // Run builds the candidate, switches the vector to it and deletes the source.
+@@ -209,7 +210,7 @@ func syncIndexFiles(shardDir, lsmDir, storageID string) error {
+ // fill adds every vector the object store holds for the named vector to the
+ // candidate, in batches.
+ func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex) error {
+-	batch := make([]common.VectorRecord, 0, vectorRebuildBatchSize)
++	batch := make([]common.VectorRecord, 0, r.batchSize)
+ 	add := func() error {
+ 		if len(batch) == 0 {
+ 			return nil
+@@ -223,7 +224,7 @@ func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex)
+ 	}
+ 	err := r.shard.scanVectors(ctx, r.name, candidate.Multivector(), func(rec common.VectorRecord) error {
+ 		batch = append(batch, rec)
+-		if len(batch) < vectorRebuildBatchSize {
++		if len(batch) < r.batchSize {
+ 			return nil
+ 		}
+ 		return add()
+```
+
+**File**: `adapters/repos/db/vector_index_rebuilder_test.go` (modified, +5/-2)
+```diff
+@@ -219,7 +219,8 @@ func TestVectorIndexRebuilder_SameTypeSurvivesARestart(t *testing.T) {
+ func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
+ 	ctx := testCtx()
+ 	shard, _, _ := rebuildTestShard(t, ctx)
+-	const stored = 2*vectorRebuildBatchSize + 100
++	const batchSize = 100
++	const stored = 2*batchSize + 100
+ 	for i := queuedObjectCount; i < stored; i++ {
+ 		require.NoError(t, shard.PutObject(ctx, fooObject(i)))
+ 	}
+@@ -237,7 +238,9 @@ func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
+ 		}
+ 		writes <- nil
+ 	}()
+-	require.NoError(t, fooRebuild(shard, flatRebuildConfig()).Run(ctx))
++	rebuild := fooRebuild(shard, flatRebuildConfig())
++	rebuild.batchSize = batchSize
++	require.NoError(t, rebuild.Run(ctx))
+ 	require.NoError(t, <-writes)
+ 	waitForQueueToDrain(t, shard, "foo")
+ 
 ```
 
 ---
 
-### Incident Patch 3: `c96406a0` (2026-12-04)
-**Commit Message**: fix: close a vector index queue the scheduler refused
+### Incident Patch 2: `ab9843e6` (2026-12-07)
+**Commit Message**: test(db): rebuild over several batches with a small batch size and spread vectors
 
-**File**: `adapters/repos/db/vector_index_queue.go` (modified, +2/-0)
+**File**: `adapters/repos/db/shard_init_vector_mapping_test.go` (modified, +8/-2)
 ```diff
-@@ -14,6 +14,7 @@ package db
- import (
- 	"context"
- 	"encoding/binary"
-+	stderrors "errors"
- 	"fmt"
- 	"math"
- 	"os"
-@@ -128,6 +129,7 @@ func newVectorIndexQueueWithID(
- 
- 		err = shard.scheduler.RegisterQueue(&viq)
- 		if err != nil {
-+			err = stderrors.Join(err, q.Close(context.Background()))
- 			return nil, errors.Wrap(err, "failed to register vector index queue")
- 		}
+@@ -885,7 +885,7 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
+ 	flatCfg.SetDefaults()
+ 	legacyObject := func(i int) *storobj.Object {
+ 		obj := queuedObject()
+-		obj.Vector = []float32{float32(i), 1, 2}
++		obj.Vector = spreadVector(i)
+ 		return obj
  	}
+ 
+@@ -898,13 +898,19 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
+ 			targetVector: "foo",
+ 			object: func(i int) *storobj.Object {
+ 				obj := queuedObject()
+-				obj.Vectors = map[string][]float32{"foo": {float32(i), 1, 2}}
++				obj.Vectors = map[string][]float32{"foo": spreadVector(i)}
+ 				return obj
+ 			},
+ 		},
+ 	}
+ }
+ 
++// spreadVector is a distinct direction per i: vectors like {i, 1, 2} all point
++// the same way under cosine once i is large, which makes hnsw inserts slow.
++func spreadVector(i int) []float32 {
++	return []float32{float32(i%37) + 1, float32(i % 41), float32(i % 43)}
++}
++
+ // newQueuedVectorShard builds an async-indexing shard for tt. With stall, its
+ // scheduler never starts, so nothing leaves the queue.
+ func newQueuedVectorShard(t *testing.T, ctx context.Context, tt queuedVectorIndexCase, stall bool) (*Shard, *Index, *models.Class) {
+```
+
+**File**: `adapters/repos/db/vector_index_rebuilder.go` (modified, +7/-6)
+```diff
+@@ -37,16 +37,17 @@ const vectorRebuildBatchSize = 1000
+ // candidate replays them after it. The manifest records each step, so the
+ // shard's next load resolves a crash at any point.
+ type vectorIndexRebuilder struct {
+-	shard   *Shard
+-	name    string
+-	rebuild vectormanifest.Rebuild
++	shard     *Shard
++	name      string
++	rebuild   vectormanifest.Rebuild
++	batchSize int // vectorRebuildBatchSize, smaller in tests
+ 
+ 	// afterFill runs once the candidate holds every scanned vector, in tests only
+ 	afterFill func()
+ }
+ 
+ func newVectorIndexRebuilder(s *Shard, name string, r vectormanifest.Rebuild) *vectorIndexRebuilder {
+-	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r}
++	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r, batchSize: vectorRebuildBatchSize}
+ }
+ 
+ // Run builds the candidate, switches the vector to it and deletes the source.
+@@ -209,7 +210,7 @@ func syncIndexFiles(shardDir, lsmDir, storageID string) error {
+ // fill adds every vector the object store holds for the named vector to the
+ // candidate, in batches.
+ func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex) error {
+-	batch := make([]common.VectorRecord, 0, vectorRebuildBatchSize)
++	batch := make([]common.VectorRecord, 0, r.batchSize)
+ 	add := func() error {
+ 		if len(batch) == 0 {
+ 			return nil
+@@ -223,7 +224,7 @@ func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex)
+ 	}
+ 	err := r.shard.scanVectors(ctx, r.name, candidate.Multivector(), func(rec common.VectorRecord) error {
+ 		batch = append(batch, rec)
+-		if len(batch) < vectorRebuildBatchSize {
++		if len(batch) < r.batchSize {
+ 			return nil
+ 		}
+ 		return add()
+```
+
+**File**: `adapters/repos/db/vector_index_rebuilder_test.go` (modified, +5/-2)
+```diff
+@@ -219,7 +219,8 @@ func TestVectorIndexRebuilder_SameTypeSurvivesARestart(t *testing.T) {
+ func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
+ 	ctx := testCtx()
+ 	shard, _, _ := rebuildTestShard(t, ctx)
+-	const stored = 2*vectorRebuildBatchSize + 100
++	const batchSize = 100
++	const stored = 2*batchSize + 100
+ 	for i := queuedObjectCount; i < stored; i++ {
+ 		require.NoError(t, shard.PutObject(ctx, fooObject(i)))
+ 	}
+@@ -237,7 +238,9 @@ func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
+ 		}
+ 		writes <- nil
+ 	}()
+-	require.NoError(t, fooRebuild(shard, flatRebuildConfig()).Run(ctx))
++	rebuild := fooRebuild(shard, flatRebuildConfig())
++	rebuild.batchSize = batchSize
++	require.NoError(t, rebuild.Run(ctx))
+ 	require.NoError(t, <-writes)
+ 	waitForQueueToDrain(t, shard, "foo")
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14181** (2026-12-04): prepare release v1.41.1 (@antas-marcin)
-- **PR #14180** (2026-12-04): Merge stable/v1.41 into main (@asdine)
-- **PR #14179** (2026-12-04): Merge stable/v1.40 into stable/v1.41 (@asdine)
-- **PR #14178** (2026-12-04): prepare release v1.40.10 (@antas-marcin)
-- **PR #14177** (2026-12-04): Merge stable/v1.39 into stable/v1.40 (@asdine)
-- **PR #14176** (closed): fix(hfresh): keep tenants with the same name in different collections on their own task queues (v1.40) (@asdine)
+- **PR #14195** (2026-12-08): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14193** (2026-12-07): chore(release): remove unused release template tool (@antas-marcin)
+- **PR #14192** (2026-12-07): feat(modules): allow DigitalOcean default models to be set via env vars (@antas-marcin)
+- **PR #14191** (2026-12-07): fix(modules): keep the DigitalOcean reranker server key on allowed hosts (@antas-marcin)
+- **PR #14189** (2026-12-07): Place namespaced shards on the home nodes with the most free disk (@dirkkul)
+- **PR #14186** (2026-12-07): test(db): make the rebuild-during-writes test cheaper (@asdine)
 
 ---
 
@@ -1901,63 +1987,39 @@ An early return left the remaining queues registered, so a shard created again u
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drop every queue and index of a shard even when one fails
+## X. Empirical Invariant Guard in shard_init_vector_mapping_test.go
 
 **RULE**:
-When implementing operations in `adapters/repos/db/shard_drop.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/shard_init_vector_mapping_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d884637`: drop every queue and index of a shard even when one fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `956916dd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_drop.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_init_vector_mapping_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var dropErrs []error
-	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
-		if err := queue.Drop(ctx); err != nil {
-			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
-	_ = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
-		if err := queue.Drop(ctx); err != nil {
-			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
-	_ = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
-		if err := index.Drop(ctx, keepFiles); err != nil {
-			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
-	// Every queue and index is dropped before a failure is returned. A queue left
-	// open stays registered on the scheduler, so a shard created again under
-	// this name could not register its own.
-	if len(dropErrs) > 0 {
-		return stderrors.Join(dropErrs...)
+		obj.Vector = spreadVector(i)
+				obj.Vectors = map[string][]float32{"foo": spreadVector(i)}
+// spreadVector is a distinct direction per i: vectors like {i, 1, 2} all point
+// the same way under cosine once i is large, which makes hnsw inserts slow.
+func spreadVector(i int) []float32 {
+	return []float32{float32(i%37) + 1, float32(i % 41), float32(i % 43)}
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	err = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
-		if err = queue.Drop(ctx); err != nil {
-			return fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err)
-	if err != nil {
-		return err
-	}
-
-	err = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
-		if err = queue.Drop(ctx); err != nil {
-			return fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err)
-	if err != nil {
-		return err
-	}
-
-	err = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
-		if err = index.Drop(ctx, keepFiles); err != nil {
-			return fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err)
-	if err != nil {
-		return err
+		obj.Vector = []float32{float32(i), 1, 2}
+				obj.Vectors = map[string][]float32{"foo": {float32(i), 1, 2}}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d884637` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `956916dd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

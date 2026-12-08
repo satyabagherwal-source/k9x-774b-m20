@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T09:51:06.703Z",
+  "last_updated": "2026-12-08T10:21:07.999Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "a5288539de98e5934c935d908ef48fae6245ca385476bf753e6dccd19a88b18e",
-      "verified_at": "2026-12-05T08:13:09.824Z",
+      "content_hash": "7b61dd3357e4dfd31c9b177ec29aedb608fdd583039781ec5928c9c2f3f97431",
+      "verified_at": "2026-12-08T10:21:04.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:13:09.824Z"
+      "last_updated": "2026-12-08T10:21:04.691Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "c9bba57ac232032bf5536bab7f0d7fbf3b2714967c6e07d4f9d5542ffcbe7594",
-      "verified_at": "2026-12-05T03:15:20.883Z",
+      "content_hash": "edb7310d1d7a050b21b3072d36839e8eeb73aaba45b4e98c86e421b4289ad53a",
+      "verified_at": "2026-12-08T10:21:07.998Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:15:20.883Z"
+      "last_updated": "2026-12-08T10:21:07.998Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -13206,14 +13206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juullabs-kable",
-      "content_hash": "a38b62de7121171a7feed3a15563dd605796de4374c3985212661a3435dd1766",
-      "verified_at": "2026-12-05T11:00:45.436Z",
+      "content_hash": "e3ab8ee115644be60f170db21102336766d68fe3e7695c27940e8734739760cc",
+      "verified_at": "2026-12-08T10:21:01.004Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:00:45.436Z"
+      "last_updated": "2026-12-08T10:21:01.004Z"
     },
     "tmolavi/siteprobe": {
       "repository": "tmolavi/siteprobe",
@@ -21246,14 +21246,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-recursivesi-flint-v1-1",
-      "content_hash": "948667908ef974837a8a7f9060b7ac9c8041e729abad226c9a75a05276429264",
-      "verified_at": "2026-12-03T21:11:35.650Z",
+      "content_hash": "5eb051d4210f03b864c7ac8bd7f7c50f388320d9f189e67341c4e8de1f5cd4ab",
+      "verified_at": "2026-12-08T10:20:54.201Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:11:35.650Z"
+      "last_updated": "2026-12-08T10:20:54.201Z"
     },
     "datalevin/datalevin": {
       "repository": "datalevin/datalevin",
@@ -21884,6 +21884,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T09:09:24.579Z"
+    },
+    "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA": {
+      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "content_hash": "72b321b315436c724274a7a7e7f367364fb88cb95d4663f9196b79db584b8702",
+      "verified_at": "2026-12-08T10:20:54.135Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T10:20:54.135Z"
     }
   },
   "repos": {

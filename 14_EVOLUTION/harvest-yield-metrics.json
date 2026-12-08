@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T09:51:06.700Z",
-  "total_cycles_completed": 16165,
-  "total_learnings_persisted": 16165,
-  "total_rules_promoted": 13986,
+  "last_updated": "2026-12-08T10:21:07.995Z",
+  "total_cycles_completed": 16170,
+  "total_learnings_persisted": 16170,
+  "total_rules_promoted": 13989,
   "history": [
-    {
-      "timestamp": "2026-12-07T15:02:00.880Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:12:24.712Z",
-      "repository": "apache/maka",
-      "learningId": "learn-github-apache-maka",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:12:25.311Z",
-      "repository": "sveltejs/svelte",
-      "learningId": "learn-github-sveltejs-svelte",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:12:27.406Z",
-      "repository": "thaw-app/Thaw",
-      "learningId": "learn-github-thaw-app-thaw",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:12:29.356Z",
-      "repository": "aquasecurity/trivy-operator",
-      "learningId": "learn-github-aquasecurity-trivy-operator",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T15:12:33.969Z",
       "repository": "gravitl/netmaker",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-08T09:51:06.700Z",
       "repository": "saltstack/salt",
       "learningId": "learn-github-saltstack-salt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T10:20:54.132Z",
+      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T10:20:54.198Z",
+      "repository": "RecursiveSI/flint-v1.1",
+      "learningId": "learn-huggingface-recursivesi-flint-v1-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T10:21:01.001Z",
+      "repository": "JuulLabs/kable",
+      "learningId": "learn-github-juullabs-kable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T10:21:04.689Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T10:21:07.995Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-08T09:15:05.926Z",
+  "updated_at": "2026-12-08T10:21:42.781Z",
   "statistics": {
-    "total_nodes": 819,
+    "total_nodes": 820,
     "total_edges": 306,
     "domain_distribution": {
-      "D": 452,
+      "D": 453,
       "M": 1,
       "H": 180,
       "J": 27,
@@ -18270,6 +18270,28 @@
       ],
       "created_at": "2026-12-08T09:15:05.926Z",
       "updated_at": "2026-12-08T09:15:05.926Z"
+    },
+    "DOM-D-995F7F45": {
+      "id": "DOM-D-995F7F45",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md`  \n> **Source**: hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md`  \n> **Source**: hugging",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T10:21:11.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-08T10:21:42.780Z",
+      "updated_at": "2026-12-08T10:21:42.780Z"
     }
   },
   "edges": [

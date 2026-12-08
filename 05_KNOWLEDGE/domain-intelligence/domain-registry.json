@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T09:51:13.922Z",
-  "total_records": 3626,
+  "last_updated": "2026-12-08T10:21:45.783Z",
+  "total_records": 3629,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1269,
+      "total": 1272,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1373,7 +1373,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-alibaba-nlp-gte-multilingual-base-core-invariant",
         "DOM-D-0885C5A0",
-        "domain_intelligence-research-knowledge-intelligence-hf-alibaba-nlp-gte-multilingual-base-learnings-c"
+        "domain_intelligence-research-knowledge-intelligence-hf-alibaba-nlp-gte-multilingual-base-learnings-c",
+        "domain_intelligence-research-knowledge-intelligence-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-core",
+        "DOM-D-995F7F45",
+        "domain_intelligence-research-knowledge-intelligence-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-l"
       ]
     },
     "E": {
@@ -11160,8 +11163,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "fc60378aadcdea3d484257f7e61c540b626fbf4fb3dad850e9b5d29df40202f8",
-      "created_at": "2026-12-05T03:15:21.423Z"
+      "content_hash": "91a62e68b999ca08223904407a5ad8042c3b8edbc7ef3fba05123b7b171019bb",
+      "created_at": "2026-12-08T10:21:08.552Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -19138,8 +19141,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "d455923a13c16fedc029383cc101dfbdad2b6ec05aeb3ffbafaae62f766debb1",
-      "created_at": "2026-12-05T08:13:10.617Z"
+      "content_hash": "dfadd7df404efed8db6ca3b85711fdcfd5291e8671f366420adeb7f713ccaba7",
+      "created_at": "2026-12-08T10:21:05.291Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -25025,8 +25028,8 @@
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "repository": "JuulLabs/kable",
-      "content_hash": "99671dc0ee95e9a411b21befdaf7229d03ca68df2dbe261696575e4a14c09d9a",
-      "created_at": "2026-12-05T11:00:46.152Z"
+      "content_hash": "1e1e5ca184dd04dd8052cc9b1d2d5a7638d194559ae43f2c37225416fb489544",
+      "created_at": "2026-12-08T10:21:01.554Z"
     },
     "DOM-F-4F38FEA1": {
       "record_id": "DOM-F-4F38FEA1",
@@ -25085,8 +25088,8 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-learnings-architecture-intelligence-juullabs-kable-learnings-core.md",
       "repository": "juullabs-kable-learnings",
-      "content_hash": "f9c8375fce0a3e83c05bb56d4a8a39ffe333d040db34f4ac917c6f5c28ff84bf",
-      "created_at": "2026-12-05T11:02:32.796Z"
+      "content_hash": "b07c87439518a194e1bb6da826badbc7a29b4f828c5a4cd673b228a38e3e84fb",
+      "created_at": "2026-12-08T10:21:45.783Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants",
@@ -56526,8 +56529,8 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint-v1.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-v1-1-research-knowledge-intelligence-recursivesi-flint-v1-1.md",
       "repository": "RecursiveSI/flint-v1.1",
-      "content_hash": "a20f12008d1e9cde9df6d0215a8d1d563f01ede117dbfa3f5862243e076f5ac4",
-      "created_at": "2026-12-03T21:11:35.909Z"
+      "content_hash": "5cba655d6608c0ed12f33858689e031e1c2838902e7e62134ee35bd36e2949e8",
+      "created_at": "2026-12-08T10:20:54.493Z"
     },
     "DOM-D-D2F9D25A": {
       "record_id": "DOM-D-D2F9D25A",
@@ -56577,8 +56580,8 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-v1.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-v1-1-learnings-research-knowledge-intelligence-hf-recursive.md",
       "repository": "hf-recursivesi-flint-v1.1-learnings",
-      "content_hash": "5f232a5aa24f3f0604f6906a95e70c1620e0ad277b077a02085b283faea999f0",
-      "created_at": "2026-12-03T21:12:28.132Z"
+      "content_hash": "fe25a6fbdf354c692954186751cb388678d127449bab5b2afd77f6f3359186f7",
+      "created_at": "2026-12-08T10:21:43.965Z"
     },
     "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants",
@@ -63180,6 +63183,66 @@
       "repository": "hf-alibaba-nlp-gte-multilingual-base-learnings",
       "content_hash": "d0700d857ff4b33c6c8e70a3de861020ca82e1919a18999543043a02b9322b3c",
       "created_at": "2026-12-08T09:15:06.416Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-research-knowledge-intelligence-l.md",
+      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "content_hash": "36867bbd2aa611c80cfc14b22ac74a9070f440c15002a658df8fd809b7c5e808",
+      "created_at": "2026-12-08T10:20:54.460Z"
+    },
+    "DOM-D-995F7F45": {
+      "record_id": "DOM-D-995F7F45",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA))  \n> **Source Ver",
+      "content_hash": "3e9deadf4e6fe8fa5776f447b1a8664a79637542afe61e20125112a63d6045c2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md`  \n> **Source**: hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md`  \n> **Source**: hugging",
+      "provenance": {
+        "source_uri": "project://hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T10:21:11.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T10:21:42.733Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-l": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-l",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings-research-knowledge-inte.md",
+      "repository": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings",
+      "content_hash": "303f5a63499c96c68c732b25976e12536c73c331ac24e74f15ef24ceaeb1c82b",
+      "created_at": "2026-12-08T10:21:43.264Z"
     }
   }
 }

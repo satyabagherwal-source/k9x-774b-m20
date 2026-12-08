@@ -23626,5 +23626,17 @@
     "downloads": 9551899,
     "qualityScore": 5860,
     "discoveredAt": "2026-12-08T09:06:57.797Z"
+  },
+  {
+    "name": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "fullName": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "url": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA (153 likes, 5226 downloads)",
+    "likes": 153,
+    "downloads": 5226,
+    "qualityScore": 3530,
+    "discoveredAt": "2026-12-08T10:18:36.484Z"
   }
 ]

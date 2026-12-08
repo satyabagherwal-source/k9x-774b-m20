@@ -5800,3 +5800,7 @@ https://github.com/jonnyoo/glance
 # --- Automatically Discovered by AI Scout Engine [2026-12-08T09:09:06.612Z] ---
 # [HUGGINGFACE-AI-MODELS] Alibaba-NLP/gte-multilingual-base (5860 score) - Verified Hugging Face Model: Alibaba-NLP/gte-multilingual-base (386 likes, 95518
 https://huggingface.co/Alibaba-NLP/gte-multilingual-base
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-08T10:20:44.808Z] ---
+# [HUGGINGFACE-AI-MODELS] LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA (3530 score) - Verified Hugging Face Model: LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA (153 li
+https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA

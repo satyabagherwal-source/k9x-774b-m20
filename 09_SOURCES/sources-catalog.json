@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "60c35278",
+    "sourceVersion": "8bae1ed1",
     "license": "Apache-2.0",
-    "contentHash": "a5288539de98e5934c935d908ef48fae6245ca385476bf753e6dccd19a88b18e",
-    "lastHarvestedAt": "2026-12-05T08:13:09.815Z",
+    "contentHash": "7b61dd3357e4dfd31c9b177ec29aedb608fdd583039781ec5928c9c2f3f97431",
+    "lastHarvestedAt": "2026-12-08T10:21:04.683Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "9878f9ba",
+    "sourceVersion": "67c6f7ac",
     "license": "NOASSERTION",
-    "contentHash": "c9bba57ac232032bf5536bab7f0d7fbf3b2714967c6e07d4f9d5542ffcbe7594",
-    "lastHarvestedAt": "2026-12-05T03:15:20.875Z",
+    "contentHash": "edb7310d1d7a050b21b3072d36839e8eeb73aaba45b4e98c86e421b4289ad53a",
+    "lastHarvestedAt": "2026-12-08T10:21:07.990Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -8773,10 +8773,10 @@
     "repository": "JuulLabs/kable",
     "platform": "github",
     "sourceUrl": "https://github.com/JuulLabs/kable",
-    "sourceVersion": "72a56a9c",
+    "sourceVersion": "1eebdd80",
     "license": "Apache-2.0",
-    "contentHash": "a38b62de7121171a7feed3a15563dd605796de4374c3985212661a3435dd1766",
-    "lastHarvestedAt": "2026-12-05T11:00:45.425Z",
+    "contentHash": "e3ab8ee115644be60f170db21102336766d68fe3e7695c27940e8734739760cc",
+    "lastHarvestedAt": "2026-12-08T10:21:00.995Z",
     "learningId": "learn-github-juullabs-kable"
   },
   "tmolavi-siteprobe": {
@@ -14055,8 +14055,8 @@
     "sourceUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
     "sourceVersion": "hf-recursivesi-flint-v1.1",
     "license": "Open-Source",
-    "contentHash": "948667908ef974837a8a7f9060b7ac9c8041e729abad226c9a75a05276429264",
-    "lastHarvestedAt": "2026-12-03T21:11:35.640Z",
+    "contentHash": "5eb051d4210f03b864c7ac8bd7f7c50f388320d9f189e67341c4e8de1f5cd4ab",
+    "lastHarvestedAt": "2026-12-08T10:20:54.190Z",
     "learningId": "learn-huggingface-recursivesi-flint-v1-1"
   },
   "datalevin-datalevin": {
@@ -14458,5 +14458,15 @@
     "contentHash": "7f52823257f0c758aef69ffd5476e5acd6f3bc71563a7e27e9c690f1126075e2",
     "lastHarvestedAt": "2026-12-08T09:09:24.570Z",
     "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base"
+  },
+  "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora": {
+    "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "sourceVersion": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+    "license": "Open-Source",
+    "contentHash": "72b321b315436c724274a7a7e7f367364fb88cb95d4663f9196b79db584b8702",
+    "lastHarvestedAt": "2026-12-08T10:20:54.126Z",
+    "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora"
   }
 }
