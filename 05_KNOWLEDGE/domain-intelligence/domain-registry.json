@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T20:42:31.931Z",
+  "last_updated": "2026-12-08T20:53:04.656Z",
   "total_records": 3647,
   "domains": {
     "A": {
@@ -13418,8 +13418,8 @@
       "title": "Research & Knowledge Intelligence: ricursiveAI/Ripple-65B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-research-knowledge-intelligence-ricursiveai-ri.md",
       "repository": "ricursiveAI/Ripple-65B-Preview",
-      "content_hash": "cd6be8a28cf61715a18f15f95b557dfa772c103dd471163b7b83412efc179b94",
-      "created_at": "2026-12-04T04:14:41.970Z"
+      "content_hash": "9f859fc8f270392aaeef050cb6d940025f850cd61b301cb2be93c7e92ec4786e",
+      "created_at": "2026-12-08T20:52:42.683Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -13496,8 +13496,8 @@
       "title": "Research & Knowledge Intelligence: hf-ricursiveai-ripple-65b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-learnings-research-knowledge-intelligence-hf-r.md",
       "repository": "hf-ricursiveai-ripple-65b-preview-learnings",
-      "content_hash": "032b3f3631f13709896f754834589d52e3e4edb99990a9f68dc4e0e54b867510",
-      "created_at": "2026-12-04T04:14:56.207Z"
+      "content_hash": "ef4c815143b7e0a0ce2479153216ac114197271a72e897b2c42073d470cdec3e",
+      "created_at": "2026-12-08T20:53:01.744Z"
     },
     "DOM-H-E98BDD0E": {
       "record_id": "DOM-H-E98BDD0E",
@@ -16438,8 +16438,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "46f18a20d31cb38960eb69b8056fa0a01a3d221822c04195ef0da114decfcc8b",
-      "created_at": "2026-12-08T20:13:13.365Z"
+      "content_hash": "7634d2e01c8c5ab6648914085f6194c0b6a18e266faa3e8b1d55f3c8129fc0cf",
+      "created_at": "2026-12-08T20:53:04.656Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -23556,8 +23556,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "449ec4a1dbd944f4073da19db9af4564f0f984951988bd981dfa5b3da1337aff",
-      "created_at": "2026-12-05T12:08:49.905Z"
+      "content_hash": "0da54c1f991c63f599c404e496d5094572277ad9c39751e319cb715b92964ccf",
+      "created_at": "2026-12-08T20:52:58.026Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -23565,8 +23565,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "78535d670221683766754dfc5a933214c1c84ad25002f617c43a69e8ead2fc10",
-      "created_at": "2026-12-04T11:17:54.926Z"
+      "content_hash": "913558c53676c73c842368bd9090ea30b906d63ca855488b9cab78573aa36c01",
+      "created_at": "2026-12-08T20:53:03.102Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",

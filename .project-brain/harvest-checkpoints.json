@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T20:42:21.178Z",
+  "last_updated": "2026-12-08T20:52:57.481Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "7cb58fbf1a77887e38ce170c94a173935f8bceb42086055d269e6f6e6aa09d17",
-      "verified_at": "2026-12-05T12:08:49.349Z",
+      "content_hash": "c5071b8c544cbed1f4ef17f16cc768c505e5ce36e98ce003f631e8afa35bbd5e",
+      "verified_at": "2026-12-08T20:52:57.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:08:49.349Z"
+      "last_updated": "2026-12-08T20:52:57.481Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -17991,14 +17991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ricursiveai-ripple-65b-preview",
-      "content_hash": "b2d5163cf01d02293977820dc88cf8184d8c9147e3d15b9de20e0299a583533e",
-      "verified_at": "2026-12-04T04:14:41.691Z",
+      "content_hash": "d8ca6685ce3358108599bd648e391b2a36d44f3803df0371147872d0a691718d",
+      "verified_at": "2026-12-08T20:52:42.395Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:14:41.691Z"
+      "last_updated": "2026-12-08T20:52:42.395Z"
     },
     "apache/pinot": {
       "repository": "apache/pinot",

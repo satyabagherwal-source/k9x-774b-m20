@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T20:01:59.763Z",
+    "lastChecked": "2026-12-08T20:52:54.059Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T20:01:59.763Z"
+    "lastVerified": "2026-12-08T20:52:54.059Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T20:42:25.229Z",
-    "lastVerified": "2026-12-08T20:42:25.229Z",
+    "lastChecked": "2026-12-08T20:53:01.223Z",
+    "lastVerified": "2026-12-08T20:53:01.223Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -399,9 +399,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-08T14:57:35.113Z",
+    "lastChecked": "2026-12-08T20:52:49.077Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-08T14:57:35.113Z"
+    "lastVerified": "2026-12-08T20:52:49.077Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -745,8 +745,8 @@
     "officialUrl": "https://github.com/kube-rs/kube",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T16:57:22.337Z",
-    "lastVerified": "2026-12-07T16:57:22.337Z",
+    "lastChecked": "2026-12-08T20:52:46.560Z",
+    "lastVerified": "2026-12-08T20:52:46.560Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kube-rs-kube",
@@ -4129,22 +4129,21 @@
     "revisionIdentifier": "c7ad5ee1"
   },
   "pixeltable-pixeltable": {
-    "name": "pixeltable",
+    "name": "pixeltable/pixeltable",
     "officialUrl": "https://github.com/pixeltable/pixeltable",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-07T15:12:28.048Z",
-    "lastVerified": "2026-12-07T15:12:28.048Z",
+    "lastChecked": "2026-12-08T20:52:56.060Z",
+    "lastVerified": "2026-12-08T20:52:56.060Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "7cb58fbf1a77887e38ce170c94a173935f8bceb42086055d269e6f6e6aa09d17",
+    "contentHash": "c5071b8c544cbed1f4ef17f16cc768c505e5ce36e98ce003f631e8afa35bbd5e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b0ce34c4"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
@@ -7667,8 +7666,8 @@
     "officialUrl": "https://github.com/crate-ci/typos",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T05:32:26.512Z",
-    "lastVerified": "2026-12-07T05:32:26.512Z",
+    "lastChecked": "2026-12-08T20:52:39.059Z",
+    "lastVerified": "2026-12-08T20:52:39.059Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-ci-typos",
@@ -11357,9 +11356,9 @@
   "simibac-confettiswiftui": {
     "name": "ConfettiSwiftUI",
     "officialUrl": "https://github.com/simibac/ConfettiSwiftUI",
-    "lastChecked": "2026-12-05T20:00:31.742Z",
+    "lastChecked": "2026-12-08T20:52:44.194Z",
     "revisionIdentifier": "9ae5bc2c",
-    "lastVerified": "2026-12-05T20:00:31.742Z"
+    "lastVerified": "2026-12-08T20:52:44.194Z"
   },
   "rdfjs-n3.js": {
     "name": "N3.js",
@@ -14183,12 +14182,12 @@
     "officialUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T04:14:40.869Z",
-    "lastVerified": "2026-12-04T04:14:40.869Z",
+    "lastChecked": "2026-12-08T20:52:41.577Z",
+    "lastVerified": "2026-12-08T20:52:41.577Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
-    "contentHash": "b2d5163cf01d02293977820dc88cf8184d8c9147e3d15b9de20e0299a583533e",
+    "contentHash": "d8ca6685ce3358108599bd648e391b2a36d44f3803df0371147872d0a691718d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

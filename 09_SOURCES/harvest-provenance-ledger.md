@@ -17276,3 +17276,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T20:42:08.922Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `50f054d0` | Multi-dimensional audit evidence | 2026-12-08T20:42:11.929Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `2a3d2529` | Multi-dimensional audit evidence | 2026-12-08T20:42:21.167Z |
+| `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-08T20:52:42.387Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `4bef5502` | Multi-dimensional audit evidence | 2026-12-08T20:52:57.472Z |

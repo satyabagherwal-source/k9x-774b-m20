@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T11:17:54.520Z",
+  "timestamp": "2026-12-08T20:53:02.685Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T11:17:54.520Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T20:53:02.685Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `04150041`  
+> **Source Version**: `4bef5502`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T11:12:51.097Z  
+> **Timestamp**: 2026-12-08T20:52:56.065Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T11:12:50.965Z  
+> **Harvest Timestamp**: 2026-12-08T20:52:56.060Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1671 stars
+- **Stars / Engagement**: 1670 stars
 
 ---
 
@@ -1179,11 +1179,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2093** (2026-12-04): **Use only the matching MarkItDown converter for Office documents**
-  *Symptoms*: ## Problem  `get_office_handle()` called `MarkItDown.convert()` with all built-in converters. MarkItDown asks magika to guess the file type from its content. When magika's guess conflicts with the extension, MarkItDown tries converters for both guesses. So when magika classifies a `.docx`, `.pptx` or `.xlsx` file as text, `PlainTextConverter` "converts" it and the invalid document is accepted. Any chunks produced from it are raw file bytes.  This made `test_insert_invalid_docs` flaky. That test writes a broken zip as `bad.docx`, and `ZipFile.writestr()` stamps the entry with the current time. For some timestamps magika labels the zip `txt`, and no error is raised. That is what kicked #2090 out of the merge queue: the zip written at 18:57:58 UTC converted successfully, while :56 and 18:58:00 raised as expected. Over 300 random timestamps, 2 converted.  ## Fix  Register only the converters for the document's format: `DocxConverter`, `PptxConverter`, or `XlsxConverter` plus `XlsConverter`. MarkItDown still guesses the stream type, but no other converter is available to accept a wrong guess. The error handling is unchanged: a failed or unsupported conversion still raises `MarkItDownException`, and a missing optional dependency is still reported as "Cannot read".  ## Test  `test_insert_invalid_docs` now also inserts a plain-text file named `text.docx`, `text.pptx` and `text.xlsx`. Magika reliably labels these `txt`, so they reproduce the bug deterministically. The test fails witho
+- **Issue #2114** (2026-12-08): **Run each hosted table operation in fewer catalog transactions**
+  *Symptoms*: ## Why  On a hosted database, most of the latency of a single-row operation is round trips to Postgres, and many of them are catalog transaction overhead. The proxy daemon opened up to five transactions per table method:  1. an empty one to resolve a table that is already cached; 2. the staleness check; 3. an empty one to deserialize arguments that contain no expressions; 4. the operation itself; 5. one to export the new metadata.  Each transaction costs a pre-ping, `BEGIN` and `COMMIT`. `count()` also ran a separate transaction for every `Query` it built, plus one for its plan check.  ## What  - `_resolve_tbl()` returns a cached table without opening a transaction. The operation's own transaction validates it, as before. - `_deserialize_args()` skips its transaction when the arguments contain nothing that loads metadata. `requires_md_read()` decides this, and a tag it doesn't know counts as needing metadata. - New `Catalog.xact_hooks()` runs callbacks inside the operation's own transactions. The dispatcher uses them to:   - run the staleness check in the operation's first transaction, after its locks are taken;   - export the metadata before each write transaction commits.    A stale request raises inside the transaction, which rolls back, and gets the same `is_stale_md` response as before. If the operation commits no write transaction, the export falls back to a separate transaction. - `count()` builds its query, checks the plan and collects in one data-read transaction. - 
 
-- **Issue #2092** (2026-12-03): **Keep the element dtype of tensor columns in import_parquet()**
-  *Symptoms*: A table with an `Array[..., np.float64]` column (or int32, uint8, ...) can be written with `export_parquet()` but not read back with `import_parquet()`:  ```python import numpy as np, pixeltable as pxt  t = pxt.create_table('t', {'a': pxt.Array[(2,), np.float64]}) t.insert([{'a': np.array([1.0000000001, 2.0])}]) pxt.io.export_parquet(t, 'out') pxt.io.import_parquet('u', parquet_path='out') # TypeError: Expected numpy.ndarray of dtype float32, got numpy.ndarray of dtype float64 ```  Cause: `to_pxt_type()` in `pixeltable/utils/arrow.py` converts a `fixed_shape_tensor` by first mapping its value type to a scalar pixeltable type, and `ArrayType` then maps `Float` to float32 and `Int` to int64, so the inferred column dtype no longer matches the values read from the file. Export has written the array's own dtype since #940; import still went through the scalar type. This affects every integer and floating-point tensor other than int64 and float32, including Parquet files not written by Pixeltable: int8-int32, uint8-uint64 and float64 fail with the TypeError above, and float16 failed earlier with "Could not infer pixeltable type".  Fix: for integer and floating-point value types, use the tensor's numpy dtype. Other value types go through the old mapping, so their behaviour is unchanged. Float32 and int64 tensors are inferred as before. Bool tensors still can't be imported (pyarrow can't convert them to numpy: `bool is not valid data type for a tensor`); that is unchanged. The Parque
+- **Issue #2110** (2026-12-07): **Ask for sound in the Gemini Omni video test prompt**
+  *Symptoms*: Fixes the scheduled `pip-install-tests` failure in https://github.com/pixeltable/pixeltable/actions/runs/47735717728. That workflow tests the `release` tag (v0.7.27), so this fix clears it only after the next release.  **Failure:** `tests/functions/test_gemini.py::TestGemini::test_generate_video[reference-images-uri]` failed at `assert any(s['type'] == 'audio' for s in streams)`. Gemini Omni returned a valid video with the requested size and duration but no audio track. The `text-inline` case passed.  **Cause:** The test asserts an audio stream, but its prompt ("A gentle breeze moves through a sunny landscape. Slow cinematic camera pan.") never asks for sound, so the model can return a silent video. #973 added the audio check together with an audio cue in the prompt ("to the sound of ambient music"). #1880 rewrote the test for Gemini Omni and dropped that cue. `generate_video()` works as intended: it passes the model's output through and doesn't control whether the video has audio.  **Fix:** Put the audio cue back in the prompt. This changes only the test.  **Checks:** The edited file parses, and no line is longer than 120 columns. ruff, mypy and pytest aren't installed in this environment, so I didn't run `make format`, `make check` or the test here. The test calls the live Gemini API and is marked `very_expensive`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1200,329 +1200,364 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f044741f` (2026-12-03)
-**Commit Message**: fix(gemini): count thinking tokens in the output token metric (#2065)
+### Incident Patch 1: `0e5bc974` (2026-12-07)
+**Commit Message**: Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1 (#2100)
 
-For Gemini models that think, `candidates_token_count` does not include
-the thinking tokens; they are reported separately in
-`thoughts_token_count` (`total_token_count` is the sum of prompt,
-candidates, tool-use prompt and thoughts). `generate_content` passed
-only the candidate count to `record_token_usage()`, so
-`pixeltable.udf.output_tokens` and the `pixeltable.udf.tokens` span
-event under-reported output for those calls.
+## Why
 
-The output count recorded for `generate_content` is now candidates plus
-thoughts. The returned `usage_metadata` is unchanged, and responses
-without `thoughts_token_count` are recorded as before.
+In [merge-queue run
+47208523912](https://github.com/pixeltable/pixeltable/actions/runs/47208523912),
+two xdist workers on `standard, macos-26, 3.11` hung in OpenAI tests
+(`test_moderations`,
+`test_shared_rate_limits_pool_different_signatures`) until the step's
+90-minute timeout. The thread stacks from the 30-minute
+`faulthandler_timeout` dump and from the SIGUSR1 dump showed only the
+event loop in `select()`. They couldn't tell a stalled HTTP connect from
+a rate-limit wait.
 
-A regression test in `TestGeminiLocal` uses a mocked response (no API
-calls): `pytest tests/functions/test_gemini.py -k
-test_token_usage_counts_thoughts` fails on main for the case with
-thinking tokens and passes with the fix.
+## What
 
-This change was prepared with the assistance of an AI coding tool.
+The `faulthandler_timeout` dump and the CI SIGUSR1 dump now also print
+each pending asyncio task's await chain, down to the innermost frame,
+and the future it waits on.
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+- `_dump_asyncio_tasks()` finds running event loops with
+`gc.get_objects()` and follows each task's `cr_await`/`ag_await` chain.
+`Task.print_stack()` would show only the outermost coroutine.
+- A link without a frame, such as the `async_generator_asend` object
+that `ExecNode.__iter__()` runs as each step, is followed to the
+generator it wraps through `gc.get_referents()`. Without this, a hung
+query shows no frames.
+- On SIGUSR1, faulthandler still dumps t
 
-**File**: `pixeltable/functions/gemini.py` (modified, +6/-5)
+**File**: `.github/workflows/pytest.yml` (modified, +4/-3)
 ```diff
-@@ -233,12 +233,13 @@ async def generate_content(
-                     img = PIL.Image.open(io.BytesIO(blob['data']))
-                     img.load()
-                     blob['data'] = img
-+        usage = result.get('usage_metadata')
-+        if usage is not None and usage.get('thoughts_token_count') is not None:
-+            # Gemini counts thinking tokens apart from the candidate tokens, but they are output tokens too
-+            n_out = (usage.get('candidates_token_count') or 0) + usage['thoughts_token_count']
-+            usage = {**usage, 'candidates_token_count': n_out}
-         telemetry_schemas.record_token_usage(
--            f'{__name__}.generate_content',
--            model,
--            result.get('usage_metadata'),
--            'prompt_token_count',
--            'candidates_token_count',
-+            f'{__name__}.generate_content', model, usage, 'prompt_token_count', 'candidates_token_count'
-         )
-         return result
- 
+@@ -264,9 +264,10 @@ jobs:
+         run: |
+           if [[ "$RUNNER_OS" != 'Windows' ]]; then
+             # 5 minutes before the 90-minute timeout above, a stack dump from each pytest process: the controller and
+-            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with the SIGUSR1 handler in
+-            # tests/conftest.py. One process at a time, since they share stderr. Then the Postgres server's state, for
+-            # a worker stuck in a statement: what its backend is waiting on, and which backend holds that lock.
++            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with their pending asyncio
++            # tasks, from the SIGUSR1 handler in tests/conftest.py. One process at a time, since they share stderr.
++            # Then the Postgres server's state, for a worker stuck in a statement: what its backend is waiting on, and
++            # which backend holds that lock.
+             (
+               # /dev/null, since the trap kills only the subshell, and an orphaned sleep with the step's output would
+               # hold the step open until the end of the sleep
 ```
 
-**File**: `tests/functions/test_gemini.py` (modified, +31/-0)
+**File**: `tests/conftest.py` (modified, +72/-4)
 ```diff
-@@ -13,10 +13,12 @@
- 
- import pixeltable as pxt
- import pixeltable.type_system as ts
-+from pixeltable import telemetry_schemas
- from pixeltable.runtime import get_runtime, reset_runtime
- 
- from ..utils import (
-     DatabaseRoot,
-+    RecordingSubscriber,
-     ensure_s3_pytest_resources_access,
-     get_audio_files,
-     get_image_files,
-@@ -83,6 +85,35 @@ def test_response_without_content(self, outcome: str, init_env: None, monkeypatc
-         if outcome == 'blocked':
-             assert result['prompt_feedback']['block_reason'] == types.BlockedReason.SAFETY
- 
-+    @pytest.mark.parametrize('thoughts', [None, 11])
-+    def test_token_usage_counts_thoughts(
-+        self,
-+        thoughts: int | None,
-+        init_env: None,
-+        monkeypatch: pytest.MonkeyPatch,
-+        telemetry_recorder: RecordingSubscriber,
-+    ) -> None:
-+        """Gemini reports thinking tokens apart from candidate tokens; both are output tokens."""
-+        skip_test_if_not_installed('google.genai')
-+        from google.genai import types
-+
-+        from pixeltable.functions import gemini
-+
-+        usage = types.GenerateContentResponseUsageMetadata(
-+            prompt_token_count=5, candidates_token_count=3, thoughts_token_count=thoughts
-+        )
-+        response = types.GenerateContentResponse(usage_metadata=usage)
-+        client = SimpleNamespace(
-+            aio=SimpleNamespace(models=SimpleNamespace(generate_content=AsyncMock(return_value=response)))
-+        )
-+        monkeypatch.setattr(gemini, '_genai_client', lambda: client)
-+        result = gemini.generate_content.exec(['Say something.'], {'model': 'gemini-test'})
-+        # the returned usage metadata stays as the API sent it
-+        assert result['usage_metadata'] == usage.model_dump()
-+        counts = {c: v for c, v, _ in telemetry_recorder.counter_adds}
-+        assert counts[telemetry_schemas.udf_input_tokens] == 5
-+        assert counts[telemetry_schemas.udf_output_tokens] == 3 + (thoughts or 0)
-+
-     def test_speech_blocked(self, init_env: None, monkeypatch: pytest.MonkeyPatch) -> None:
-         skip_test_if_not_installed('google.genai')
-         from pixeltable.functions import gemini
-```
-
----
-
-### Incident Patch 2: `542fc12e` (2026-12-03)
-**Commit Message**: fix: follow tools/list pagination in the MCP client (#2067)
-
-MCP servers may return `tools/list` in pages, with a `next_cursor` that
-points to the next one. The client in `pixeltable/func/mcp.py` called
-`session.list_tools()` once and read only that response, so with a
-paginating server:
-
-- `pxt.mcp_udfs()` silently returned only the tools on the first page
-- the check that `McpFunction.aexec()` runs on first evaluation would
-report a tool on a later page as "no longer available"
-
-Both places now use one helper, `_list_all_tools()`, which follows
-`next_cursor` until the server stops sending one.
-
-For the test, `tests/example_mcp_server.py` gets a `paged` variant that
-serves one tool per page. `MCPServer` has no pagination option, so the
-variant replaces its `tools/list` handler through the private
-`_lowlevel_server` attribute. `test_mcp_paginated_tool_list` checks that
-both tools are registered and that a computed column over the
-second-page tool evaluates. It fails without the change and passes with
-it. The other tests in `tests/test_mcp.py` still pass locally on the
-`local` backend with mcp 2.3.0 (`test_mcp_as_tools`, which needs an
-OpenAI key, was not run), and `ruff check`, `ru
-
-**File**: `pixeltable/func/mcp.py` (modified, +15/-3)
-```diff
-@@ -42,9 +42,21 @@ def mcp_udfs(url: str) -> list['pxt.func.Function']:
- 
- async def mcp_udfs_async(url: str) -> list['pxt.func.Function']:
-     async with mcp_session(url) as session:
--        list_tools_result = await session.list_tools()
-+        tools = await _list_all_tools(session)
- 
--    return [mcp_tool_to_udf(url, tool) for tool in list_tools_result.tools]
-+    return [mcp_tool_to_udf(url, tool) for tool in tools]
-+
-+
-+async def _list_all_tools(session: 'mcp.ClientSession') -> list['mcp.types.Tool']:
-+    """All of the server's tools: `tools/list` is paginated, so follow `next_cursor` until the last page."""
-+    import mcp
-+
-+    result = await session.list_tools()
-+    tools = list(result.tools)
-+    while result.next_cursor is not None:
-+        result = await session.list_tools(params=mcp.types.PaginatedRequestParams(cursor=result.next_cursor))
-+        tools.extend(result.tools)
-+    return tools
- 
- 
- def mcp_tool_to_udf(url: str, mcp_tool: 'mcp.types.Tool') -> 'pxt.func.Function':
-@@ -125,7 +137,7 @@ async def aexec(self, *args: Any, **kwargs: Any) -> str:
-         async with mcp_session(self.url) as session:
-             if not self._is_verified:
-                 current_tool = next(
--                    (tool for tool in (await session.list_tools()).tools if tool.name == self.tool_name), None
-+                    (tool for tool in await _list_all_tools(session) if tool.name == self.tool_name), None
-                 )
-                 if current_tool is None:
-                     error_msg = (
-```
-
-**File**: `tests/example_mcp_server.py` (modified, +15/-0)
-```diff
-@@ -1,11 +1,14 @@
+@@ -1,10 +1,12 @@
++import asyncio
+ import contextlib
+ import ctypes
+ import faulthandler
+ import functools
+ import gc
+ import hashlib
+ import http.server
++import inspect
+ import json
+ import logging
  import os
- from typing import Any
- 
-+from mcp.server import ServerRequestContext
- from mcp.server.mcpserver import MCPServer
-+from mcp.types import ListToolsResult, PaginatedRequestParams
- 
- # Variant and port come from the environment so alternate servers can run:
- # - 'changed' changes 'pixelmultiple's signature
- # - 'gone' omits it entirely
-+# - 'paged' lists one tool per tools/list page, with 'pixelmultiple' on the last one
- # - the port lets several run at once.
- _VARIANT = os.environ.get('PIXELTABLE_MCP_VARIANT', 'full')
- _PORT = int(os.environ.get('PIXELTABLE_MCP_PORT', '8000'))
-@@ -39,5 +42,17 @@ def pixeldict(d: dict[str, Any] | None) -> dict[str, Any]:
-     return d
- 
- 
-+if _VARIANT == 'paged':
-+
-+    async def list_tools_page(ctx: ServerRequestContext, params: PaginatedRequestParams | None) -> ListToolsResult:
-+        tools = sorted(await mcp.list_tools(), key=lambda tool: tool.name)
-+        page = 0 if params is None or params.cursor is None else int(params.cursor)
-+        next_cursor = str(page + 1) if page + 1 < len(tools) else None
-+        return ListToolsResult(tools=tools[page : page + 1], next_cursor=next_cursor)
-+
-+    # MCPServer has no pagination option, so replace its tools/list handler
-+    mcp._lowlevel_server.add_request_handler('tools/list', PaginatedRequestParams, list_tools_page)
-+
-+
- if __name__ == '__main__':
-     mcp.run(transport='streamable-http', stateless_http=True, port=_PORT)
-```
-
-**File**: `tests/test_mcp.py` (modified, +14/-0)
-```diff
-@@ -86,6 +86,20 @@ def test_mcp_tool_changed(self, db_root: DatabaseRoot, worker_id: str) -> None:
-             assert t.insert([{'a': 7, 'b': 8}], on_error='ignore').num_excs > 0
-             assert 'no longer available' in t.where(t.a == 7).select(m=t.pixelmultiple.errormsg).collect()[0]['m']
- 
-+    def test_mcp_paginated_tool_list(self, db_root: DatabaseRoot, worker_id: str) -> None:
-+        # a server may split tools/list into pages: tools past the first page are registered and can be evaluated
-+        skip_test_if_not_installed('mcp')
-+
-+        port = _worker_base_port(worker_id) + 2
-+        with _mcp_server_variant('paged', port):
-+            udfs = pxt.mcp_udfs(f'http://localhost:{port}/mcp')
-+            assert [udf.name for udf in udfs] == ['pixeldict', 'pixelmultiple']
-+
-+            t = pxt.create_table(db_root.make_catalog_path('test_mcp'), {'a': pxt.Int | None, 'b': pxt.Int | None})
-+            t.add_computed_column(pixelmultiple=udfs[1](a=t.a, b=t.b))
-+            t.insert([{'a': 3, 'b': 4}])
-+            assert t.collect()[0]['pixelmultiple'] == str((3 + 22) * 4)
-+
-     def test_mcp_as_tools(self, db_root: DatabaseRoot, init_mcp_server: str) -> None:
-         skip_test_if_not_installed('mcp', 'openai')
-         skip_test_if_no_client('openai')
-```
-
----
-
-### Incident Patch 3: `6feec930` (2026-12-03)
-**Commit Message**: fix: keep null tool arguments as None instead of converting them (#2064)
-
-When a model sends an explicit `null` for an optional tool argument, the
-tool does not receive `None`. `_extract_arg()` in
-`pixeltable/func/tools.py` passes the value to the type's converter
-whenever the key is present, so:
-
-- a `String` parameter receives the string `'None'`
-- a `Bool` parameter receives `False`
-- `Int`, `Float` and `UUID` parameters raise on `int(None)`,
-`float(None)` and `uuid.UUID(None)`
-
-An omitted argument already becomes `None`. This change treats an
-explicit `null` the same way.
-
-The new test `test_tool_null_args` covers all five types through
-`anthropic.invoke_tools()` with a hand-built response (no API call). It
-fails without the change and passes with it. `pytest
-tests/test_function.py -k tool`, `ruff check`, `ruff format --check` and
-`mypy pixeltable/func/tools.py` pass.
-
-This change was prepared with AI assistance (Claude Code).
-
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `pixeltable/func/tools.py` (modified, +3/-3)
-```diff
-@@ -192,6 +192,6 @@ def _extract_uuid_tool_arg(kwargs: dict[str, Any], param_name: str) -> uuid.UUID
- 
- 
- def _extract_arg(eval_fn: Callable[[Any], T], kwargs: dict[str, Any], param_name: str) -> T | None:
--    if param_name in kwargs:
--        return eval_fn(kwargs[param_name])
--    return None
-+    val = kwargs.get(param_name)
-+    # models can send an explicit null for an optional argument; converting it would yield e.g. the string 'None'
-+    return None if val is None else eval_fn(val)
-```
-
-**File**: `tests/test_function.py` (modified, +23/-0)
-```diff
-@@ -8,6 +8,7 @@
+@@ -15,8 +17,10 @@
+ import sys
  import threading
  import time
- import typing
-+import uuid
- import warnings
- from datetime import datetime, timezone
- from pathlib import Path
-@@ -102,6 +103,17 @@ def count_items(items: pxt.Json) -> int:
++import traceback
+ import urllib.parse
+ import uuid
++from types import FrameType
+ from typing import Any, Callable, Generator, Iterator, get_args
+ 
+ import psutil
+@@ -77,11 +81,14 @@ def pytest_addoption(parser: argparsing.Parser) -> None:
+ def pytest_configure(config: PytestConfig) -> None:
+     global DO_RERUN  # noqa: PLW0603
+     DO_RERUN = not config.getoption('--no-rerun')
++    # Windows has no signal.SIGUSR1, so without this check pytest_configure() raises AttributeError there.
+     if hasattr(signal, 'SIGUSR1'):
+         # CI sends SIGUSR1 to the pytest controller and its xdist workers shortly before the test step's timeout, for a
+         # stack dump of a hang outside any test, where faulthandler_timeout has no effect. The dump goes to a dup of
+         # stderr, as with pytest's faulthandler plugin, since output capture redirects fd 2 during a test.
+-        faulthandler.register(signal.SIGUSR1, file=os.dup(2), all_threads=True)
++        fd = os.dup(2)
++        signal.signal(signal.SIGUSR1, lambda signum, frame: _dump_asyncio_tasks(fd))
++        faulthandler.register(signal.SIGUSR1, file=fd, all_threads=True, chain=True)
+ 
+ 
+ # Fixtures that download a Hugging Face model. Any test requesting one of these is implicitly a
+@@ -238,16 +245,18 @@ def _clear_model_caches() -> None:
+ 
+ @pytest.hookimpl(wrapper=True)
+ def pytest_runtest_protocol(item: pytest.Item) -> Generator[None, object, object]:
+-    """At faulthandler_timeout, after pytest's stack dump, a dump of this process's child processes.
++    """At faulthandler_timeout, after pytest's stack dump, a dump of this process's child processes and pending asyncio
++    tasks.
+ 
+     A main thread blocked on a subprocess looks the same in the stack dump whether the child is spinning, blocked, or
+-    gone while another process holds its pipes. The SIGUSR1 dump in CI also skips Windows.
++    gone while another process holds its pipes. A main thread in an event loop shows only select() in the stack dump.
++    The SIGUSR1 dump in CI also skips Windows.
+     """
+     timer: threading.Timer | None = None
+     timeout = float(item.config.getini('faulthandler_timeout') or 0)
+     if timeout > 0:
+         fd = item.config.stash[fault_handler_stderr_fd_key]
+-        timer = threading.Timer(timeout, _dump_child_processes, args=(item, fd))
++        timer = threading.Timer(timeout, _dump_on_timeout, args=(item, fd))
+         timer.daemon = True
+         timer.start()
+     try:
+@@ -257,6 +266,65 @@ def pytest_runtest_protocol(item: pytest.Item) -> Generator[None, object, object
+             timer.cancel()
+ 
+ 
++def _dump_on_timeout(item: pytest.Item, fd: int) -> None:
++    try:
++        _dump_child_processes(item, fd)
++    finally:
++        _dump_asyncio_tasks(fd)
++
++
++_MAX_DUMPED_TASKS = 50
++
++
++def _dump_asyncio_tasks(fd: int) -> None:
++    """Write the await chain of each pending task of each running event loop in this process to fd.
++
++    Task.print_stack() shows only a suspended task's outermost coroutine; the await chain shows where the task waits,
++    eg in an HTTP client's connect or read. A link without a frame, such as the async_generator_asend object of
++    ExecNode.__iter__()'s step, exposes the generator it wraps only to gc.get_referents(). Safe to call from any thread:
++    it only reads the tasks' state. The scan checks each object's type rather than isinstance(), which raises
++    ReferenceError for a dead weakref.proxy.
++    """
++    lines = [f'Pending asyncio tasks of pid {os.getpid()}:']
++    try:
++        loops = [o for o in gc.get_objects() if issubclass(type(o), asyncio.AbstractEventLoop) and o.is_running()]
++        tasks = [task for loop in loops for task in asyncio.all_tasks(loop)]
++        for task in tasks[:_MAX_DUMPED_TASKS]:
++            lines.append(f'  {task!r}')
++            frames: list[tuple[FrameType, int]] = []
++            awaitable: Any = task.get_coro()
++            visited: set[int] = set()
++            while awaitable is not None and id(awaitable) not in visited:
++                visited.add(id(awaitable))
++                frame = getattr(awaitable, 'cr_frame', None) or getattr(awaitable, 'ag_frame', None)
++                frame = frame or getattr(awaitable, 'gi_frame', None)
++                if frame is None:
++                    wrapped = [
++                        r for r in gc.get_referents(awaitable) if inspect.isasyncgen(r) or inspect.iscoroutine(r)
++                    ]
++                    if len(wrapped) != 1:
++                        break
++                    awaitable = wrapped[0]
++                    continue
++                frames.append((frame, frame.f_lineno))
++                next_awaitable = getattr(awaitable, 'cr_await', None) or geta
+```
+
+---
+
+### Incident Patch 2: `4bef5502` (2026-12-08)
+**Commit Message**: Fix JSONL import from URLs with query parameters (#2082)
+
+Importing a URL such as `https://example.com/data.jsonl?download=1`
+raises `JSONDecodeError: Extra data` when the file contains multiple
+JSON objects on separate lines. The JSON importer checks the end of the
+full URL to select the parser, so the query string makes it treat the
+file as a single JSON document.
+
+Select the parser using the fetched file's name. The download helper
+already preserves the extension from the URL path.
+
+A regression test simulates the download of two JSONL records and
+verifies that `import_json()` returns both. It fails on main and passes
+with the fix in both local and proxy modes. The existing JSONL
+round-trip tests also pass.
+
+This change was prepared with AI assistance.
+
+**File**: `pixeltable/agent_guides/tables.md` (modified, +1/-0)
+```diff
+@@ -86,6 +86,7 @@ docs.delete(where=docs.id == 3)
+ - To insert the rows of a `ResultSet` from `collect()`, pass `list(result_set)`.
+ - For a file path or URL, `source_format=` is `'csv'`, `'excel'`, `'parquet'` or `'json'`.
+ - For a file path or URL, `schema_overrides=` sets column types.
++- JSON imports recognize `.jsonl` from the filename, including when a URL has a query string or fragment.
+ - `insert()` refuses a row with a key that is not a column name (`Unknown column name`); add the column first.
+ - `insert()` refuses a value for a computed column, such as a primary key declared with `value=uuid7()`: leave the
+   column out, and read its values with `return_rows=True`.
+```
+
+**File**: `pixeltable/io/table_data_conduit.py` (modified, +2/-3)
+```diff
+@@ -426,9 +426,8 @@ def from_tds(cls, tds: TableDataConduit) -> RowDataTableDataConduit:
+         kwargs = {k: v for k, v in tds.__dict__.items() if k in tds_fields}
+         t = cls(**kwargs)
+         assert isinstance(t.source, str)
+-        source_str = t.source
+-        path = fetch_url(source_str, allow_local_file=True)
+-        if source_str.lower().rstrip('/').endswith('.jsonl'):
++        path = fetch_url(t.source, allow_local_file=True)
++        if path.name.lower().endswith('.jsonl'):
+             rows = _parse_jsonl_from_path(path, t.extra_fields)
+         else:
+             rows = json.loads(path.read_text(encoding='utf-8'), **t.extra_fields)
+```
+
+**File**: `tests/io/test_json.py` (modified, +13/-0)
+```diff
+@@ -6,6 +6,7 @@
+ 
+ import pixeltable as pxt
+ from pixeltable.config import Config
++from pixeltable.utils.object_stores import ObjectOps
+ 
+ from ..utils import (
+     ALL_DATATYPES_SCHEMA,
+@@ -150,6 +151,18 @@ def test_round_trip(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None
+ 
+         assert original == reimported
+ 
++    def test_import_remote_jsonl_with_query(self, db_root: DatabaseRoot, monkeypatch: pytest.MonkeyPatch) -> None:
++        url = 'https://example.com/data.jsonl?download=1'
++
++        def copy_object_to_local_file(src_uri: str, dest_path: pathlib.Path) -> None:
++            assert src_uri == url
++            assert dest_path.suffix == '.jsonl'
++            dest_path.write_text('{"value": 1}\n{"value": 2}\n', encoding='utf-8')
++
++        monkeypatch.setattr(ObjectOps, 'copy_object_to_local_file', copy_object_to_local_file)
++        table = pxt.io.import_json(db_root.make_catalog_path('remote_jsonl'), url)
++        assert list(table.order_by(table.value).collect()) == [{'value': 1}, {'value': 2}]
++
+     def test_round_trip_media(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
+         """Export JSONL with media columns, re-import, and verify file URLs survive the round-trip."""
+         p = db_root.make_catalog_path
+```
+
+---
+
+### Incident Patch 3: `d9f79c18` (2026-12-08)
+**Commit Message**: fix: fall back to the tool name when a tool UDF has no docstring (#2077)
+
+A UDF without a docstring used as a tool is serialized with
+`"description": null`.
+
+**Cause:** `Tool.ser_model()` uses `self.description or
+self.fn.comment()`, and `comment()` returns `None` when there is no
+docstring. The Anthropic, Bedrock and Gemini adapters copy that value
+into the request. Bedrock's Converse model requires a string of length
+>= 1: botocore's `ParamValidator` rejects both `None` and `''`.
+
+**Fix:** fall back to the tool name (the custom name if one was given).
+The `pxt.tool()` / `pxt.tools()` docstrings and the `udfs` agent guide
+mention the fallback.
+
+**Test:** `test_tool_description_fallback` covers an undocumented UDF, a
+documented one and a renamed tool. It fails on `main` and passes with
+the change. The other `test_tool_*` tests pass (proxy variants not run).
+No request was sent to a live provider.
+
+This change was prepared with AI assistance.
+
+---------
+
+Signed-off-by: Alex <[REDACTED_EMAIL]>
+
+**File**: `pixeltable/agent_guides/udfs.md` (modified, +2/-1)
+```diff
+@@ -149,7 +149,8 @@ class Assistant(TableModel, name='assistant'):
+     tool_output = pxtf.openai.invoke_tools(tools, response)
+ ```
+ 
+-- A tool's name is the UDF's name, and its description is the UDF's whole docstring; `pxt.tool()` replaces either.
++- A tool's name is the UDF's name, and its description is the UDF's whole docstring (or the tool name if there is
++  none); `pxt.tool()` replaces either.
+ - A tool's non-nullable parameters are required.
+ - `pxt.tools()` takes UDFs, `@pxt.query` functions and `pxt.retrieval_udf()` results; passing an aggregate raises
+   `Aggregator UDFs cannot be used as tools`.
+```
+
+**File**: `pixeltable/api.py` (modified, +3/-3)
+```diff
+@@ -1206,8 +1206,8 @@ def tools(*args: func.Function | func.tools.Tool) -> func.tools.Tools:
+ 
+     The UDFs can be specified directly or wrapped inside a [pxt.tool()][pixeltable.tool] invocation. If a UDF is
+     specified directly, the tool name will be the (unqualified) UDF name, and the tool description will consist of the
+-    entire contents of the UDF docstring. If a UDF is wrapped in a `pxt.tool()` invocation, then the name and/or
+-    description may be customized.
++    entire contents of the UDF docstring (or the tool name, if there is no docstring). If a UDF is wrapped in a
++    `pxt.tool()` invocation, then the name and/or description may be customized.
+ 
+     A tool's parameters must be of type `String`, `Int`, `Float`, `Bool`, `UUID` or `Json`.
+ 
+@@ -1249,7 +1249,7 @@ def tool(fn: func.Function, name: str | None = None, description: str | None = N
+         fn: The UDF to use as a tool.
+         name: The name of the tool. If not specified, then the unqualified name of the UDF will be used by default.
+         description: The description of the tool. If not specified, then the entire contents of the UDF docstring
+-            will be used by default.
++            will be used by default, or the tool name if the UDF has no docstring.
+ 
+     Returns:
+         A `Tool` instance that can be passed to an LLM tool-calling API.
+```
+
+**File**: `pixeltable/func/tools.py` (modified, +2/-1)
+```diff
+@@ -64,7 +64,8 @@ def parameters(self) -> dict[str, Parameter]:
+     def ser_model(self) -> dict[str, Any]:
+         return {
+             'name': self.name or self.fn.name,
+-            'description': self.description or self.fn.comment(),
++            # providers reject a null or empty description, so fall back to the tool name
++            'description': self.description or self.fn.comment() or self.name or self.fn.name,
+             'parameters': {
+                 'type': 'object',
+                 'properties': {param.name: param.col_type._to_json_schema() for param in self.parameters.values()},
+```
+
+**File**: `tests/test_function.py` (modified, +12/-0)
+```diff
+@@ -103,6 +103,12 @@ def count_items(items: pxt.Json) -> int:
      return len(items)
  
  
 +@pxt.udf
-+def show_optional_args(
-+    s: str | None = None,
-+    i: int | None = None,
-+    f: float | None = None,
-+    b: bool | None = None,
-+    u: uuid.UUID | None = None,
-+) -> str:
-+    return repr((s, i, f, b, u))
++def documented_tool(x: str) -> str:
++    """Echo x."""
++    return x
 +
 +
  @pxt.udf
- def failing_udf(x: int) -> int:
-     raise ValueError(f'bad value: {x}')
-@@ -2583,6 +2595,17 @@ def openai_resp(args: str) -> dict:
-         assert res['anthropic_calls'] == [{'count_items': [3]}, {'count_items': [4]}]
-         assert res['openai_calls'] == [{'count_items': [1]}, {'count_items': [1]}]
+ def show_optional_args(
+     s: str | None = None,
+@@ -2525,6 +2531,12 @@ def test_udf_module_import_error(self, tmp_path: Path, monkeypatch: pytest.Monke
+         ):
+             pxt.get_table('test')
  
-+    def test_tool_null_args(self, db_root: DatabaseRoot) -> None:
-+        from pixeltable.functions import anthropic
++    def test_tool_description_fallback(self) -> None:
++        tools = pxt.tools(count_items, documented_tool, pxt.tool(count_items, name='renamed'))
++        serialized = tools.model_dump()
++        assert isinstance(serialized, list)
++        assert [t['description'] for t in serialized] == ['count_items', 'Echo x.', 'renamed']
 +
-+        tools = pxt.tools(show_optional_args)
-+        t = pxt.create_table(db_root.make_catalog_path('tool_null'), {'resp': pxt.Json})
-+        t.add_computed_column(calls=anthropic.invoke_tools(tools, t.resp))
-+        args = {'s': None, 'i': None, 'f': None, 'b': None, 'u': None}
-+        t.insert([{'resp': {'content': [{'type': 'tool_use', 'name': 'show_optional_args', 'input': args}]}}])
-+        res = t.select(t.calls).collect()
-+        assert res['calls'] == [{'show_optional_args': [repr((None, None, None, None, None))]}]
-+
-     # the table a retrieval UDF reads is not in the lock set of the operation that evaluates it
-     @pytest.mark.filterwarnings('ignore:.*was not locked for read:pixeltable.exceptions.PixeltableWarning')
-     @pytest.mark.db_roots('local', reason='builds a retrieval tool from a table')
+     def test_tool_errors(self) -> None:
+         # pxt.tool(), pxt.tools() and direct pxt.Tool() construction all get the same checks
+         msg = 'Aggregator UDFs cannot be used as tools'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2093** (2026-12-04): Use only the matching MarkItDown converter for Office documents (@sergey-mkhitaryan)
-- **PR #2092** (2026-12-03): Keep the element dtype of tensor columns in import_parquet() (@sohailshk)
-- **PR #2091** (2026-12-02): automatically label external prs (@sergey-mkhitaryan)
-- **PR #2090** (2026-12-02): remove the cascade parameter from update, recompute, alter computed column ops (@sergey-mkhitaryan)
-- **PR #2088** (2026-12-02): Multi-threaded coordinator improvements (@sergey-mkhitaryan)
-- **PR #2078** (2026-12-02): Validate num_frames in frame_iterator() (@sohailshk)
+- **PR #2114** (closed): Run each hosted table operation in fewer catalog transactions (@sergey-mkhitaryan)
+- **PR #2110** (2026-12-07): Ask for sound in the Gemini Omni video test prompt (@claude[bot])
+- **PR #2102** (closed): Fix empty LanceDB exports with JSON columns (@sergey-mkhitaryan)
+- **PR #2100** (2026-12-07): Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1 (@sergey-mkhitaryan)
+- **PR #2099** (2026-12-07): Run the risk assessment hourly instead of on pull_request_target (@sergey-mkhitaryan)
+- **PR #2098** (2026-12-04): Label external PRs on an hourly schedule instead of pull_request_target (@sergey-mkhitaryan)
 
 ---
 
@@ -1542,40 +1577,36 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gemini): count thinking tokens in the output token metric
+## X. Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1
 
 **RULE**:
-When implementing operations in `pixeltable/functions/gemini.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pytest.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f044741f`: gemini): count thinking tokens in the output token metric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e5bc974`: Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/gemini.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pytest.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        usage = result.get('usage_metadata')
-        if usage is not None and usage.get('thoughts_token_count') is not None:
-            # Gemini counts thinking tokens apart from the candidate tokens, but they are output tokens too
-            n_out = (usage.get('candidates_token_count') or 0) + usage['thoughts_token_count']
-            usage = {**usage, 'candidates_token_count': n_out}
-            f'{__name__}.generate_content', model, usage, 'prompt_token_count', 'candidates_token_count'
+            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with their pending asyncio
+            # tasks, from the SIGUSR1 handler in tests/conftest.py. One process at a time, since they share stderr.
+            # Then the Postgres server's state, for a worker stuck in a statement: what its backend is waiting on, and
+            # which backend holds that lock.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            f'{__name__}.generate_content',
-            model,
-            result.get('usage_metadata'),
-            'prompt_token_count',
-            'candidates_token_count',
+            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with the SIGUSR1 handler in
+            # tests/conftest.py. One process at a time, since they share stderr. Then the Postgres server's state, for
+            # a worker stuck in a statement: what its backend is waiting on, and which backend holds that lock.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f044741f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e5bc974` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

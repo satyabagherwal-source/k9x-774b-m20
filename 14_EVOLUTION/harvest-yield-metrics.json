@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T20:42:21.174Z",
-  "total_cycles_completed": 16293,
-  "total_learnings_persisted": 16293,
-  "total_rules_promoted": 14058,
+  "last_updated": "2026-12-08T20:52:57.478Z",
+  "total_cycles_completed": 16295,
+  "total_learnings_persisted": 16295,
+  "total_rules_promoted": 14059,
   "history": [
-    {
-      "timestamp": "2026-12-08T04:18:09.445Z",
-      "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T04:18:17.355Z",
-      "repository": "exyte/PopupView",
-      "learningId": "learn-github-exyte-popupview",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T04:18:19.197Z",
       "repository": "PeerDB-io/peerdb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T20:42:21.174Z",
       "repository": "microsoft/agent-governance-toolkit",
       "learningId": "learn-github-microsoft-agent-governance-toolkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T20:52:42.392Z",
+      "repository": "ricursiveAI/Ripple-65B-Preview",
+      "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T20:52:57.478Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

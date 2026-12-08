@@ -17243,3 +17243,5 @@
 | `CYCLE-20261208-0O7P` | `2026-12-08T20:42:08.917Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md` | Yes (`465e9448...`) |
 | `CYCLE-20261208-0QJ7` | `2026-12-08T20:42:11.923Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12978` | Yes (`0657909d...`) |
 | `CYCLE-20261208-0XNU` | `2026-12-08T20:42:21.162Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12979` | Yes (`e5d72ec2...`) |
+| `CYCLE-20261208-E8ZX` | `2026-12-08T20:52:42.381Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`d8ca6685...`) |
+| `CYCLE-20261208-EKMZ` | `2026-12-08T20:52:57.467Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12980` | Yes (`c5071b8c...`) |

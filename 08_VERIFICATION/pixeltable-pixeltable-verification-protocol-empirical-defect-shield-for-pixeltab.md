@@ -4,22 +4,22 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "b0ce34c4",
+  "source_version": "4bef5502",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T12:08:49.602Z",
+  "timestamp": "2026-12-08T20:52:57.771Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `b0ce34c4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T12:08:49.602Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `4bef5502`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T20:52:57.771Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pixeltable/pixeltable` (Commit: `b0ce34c4`)
+- **Target Repository**: `pixeltable/pixeltable` (Commit: `4bef5502`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:08:48.163Z  
+> **Harvest Timestamp**: 2026-12-08T20:52:56.060Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1671 stars
+- **Stars / Engagement**: 1670 stars
 
 ---
 
@@ -1164,13 +1164,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2102** (2026-12-04): **Fix empty LanceDB exports with JSON columns**
-  *Symptoms*: ## Summary  After #2085, an empty LanceDB export can create a table with `null`-typed JSON columns. LanceDB then rejects a later append containing JSON values.  - Add `schema_overrides` to `export_lancedb()` for explicit Arrow types. Creating or overwriting a table from zero rows now requires a concrete type for each JSON output column. - Skip the write when an append to an existing LanceDB table returns zero rows.  ## Validation  - Added a regression test for creating an empty table, appending JSON rows, skipping an empty append, and preserving the destination when an overwrite has no usable JSON type. - Ran the local and proxy LanceDB, empty Parquet, and Iceberg export tests, Ruff, and the notebook checks. - The local full mypy run reports pre-existing errors in unrelated modules. 
+- **Issue #2114** (2026-12-08): **Run each hosted table operation in fewer catalog transactions**
+  *Symptoms*: ## Why  On a hosted database, most of the latency of a single-row operation is round trips to Postgres, and many of them are catalog transaction overhead. The proxy daemon opened up to five transactions per table method:  1. an empty one to resolve a table that is already cached; 2. the staleness check; 3. an empty one to deserialize arguments that contain no expressions; 4. the operation itself; 5. one to export the new metadata.  Each transaction costs a pre-ping, `BEGIN` and `COMMIT`. `count()` also ran a separate transaction for every `Query` it built, plus one for its plan check.  ## What  - `_resolve_tbl()` returns a cached table without opening a transaction. The operation's own transaction validates it, as before. - `_deserialize_args()` skips its transaction when the arguments contain nothing that loads metadata. `requires_md_read()` decides this, and a tag it doesn't know counts as needing metadata. - New `Catalog.xact_hooks()` runs callbacks inside the operation's own transactions. The dispatcher uses them to:   - run the staleness check in the operation's first transaction, after its locks are taken;   - export the metadata before each write transaction commits.    A stale request raises inside the transaction, which rolls back, and gets the same `is_stale_md` response as before. If the operation commits no write transaction, the export falls back to a separate transaction. - `count()` builds its query, checks the plan and collects in one data-read transaction. - 
 
-- **Issue #2098** (2026-12-04): **Label external PRs on an hourly schedule instead of pull_request_target**
-  *Symptoms*: GitHub started enforcing its default policy for `pull_request_target` on public repositories on December 2, 2026, so `label-external-prs` no longer starts (`startup_failure`). Since then, external PRs #2095, #2096 and #2097 have not been labeled.  This PR replaces the trigger with an hourly `schedule` (and `workflow_dispatch`), so the workflow no longer depends on a privileged PR event. Each run lists open PRs that are not from bots and don't have the `external` label, skips authors with `admin` or `write` permission as before, and adds the `external` label to the rest.  A new external PR now gets its label within about an hour instead of immediately. The first run also labels the PRs missed since enforcement began. A sweep re-adds the label if someone removes it from an external PR.  I dry-ran the listing and permission check against the live repo without labeling anything. They selected exactly #2095, #2096 and #2097.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > agents review
+- **Issue #2110** (2026-12-07): **Ask for sound in the Gemini Omni video test prompt**
+  *Symptoms*: Fixes the scheduled `pip-install-tests` failure in https://github.com/pixeltable/pixeltable/actions/runs/47735717728. That workflow tests the `release` tag (v0.7.27), so this fix clears it only after the next release.  **Failure:** `tests/functions/test_gemini.py::TestGemini::test_generate_video[reference-images-uri]` failed at `assert any(s['type'] == 'audio' for s in streams)`. Gemini Omni returned a valid video with the requested size and duration but no audio track. The `text-inline` case passed.  **Cause:** The test asserts an audio stream, but its prompt ("A gentle breeze moves through a sunny landscape. Slow cinematic camera pan.") never asks for sound, so the model can return a silent video. #973 added the audio check together with an audio cue in the prompt ("to the sound of ambient music"). #1880 rewrote the test for Gemini Omni and dropped that cue. `generate_video()` works as intended: it passes the model's output through and doesn't control whether the video has audio.  **Fix:** Put the audio cue back in the prompt. This changes only the test.  **Checks:** The edited file parses, and no line is longer than 120 columns. ruff, mypy and pytest aren't installed in this environment, so I didn't run `make format`, `make check` or the test here. The test calls the live Gemini API and is marked `very_expensive`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1187,209 +1185,364 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `57371dca` (2026-12-04)
-**Commit Message**: fix(mistralai): use async client in embeddings UDF (#2095)
+### Incident Patch 1: `0e5bc974` (2026-12-07)
+**Commit Message**: Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1 (#2100)
 
-The Mistral embeddings UDF calls the synchronous SDK method from an
-async function, blocking other work on the event loop while the HTTP
-request runs. The UDF now awaits the SDK's async embeddings method.
+## Why
 
-### Testing
+In [merge-queue run
+47208523912](https://github.com/pixeltable/pixeltable/actions/runs/47208523912),
+two xdist workers on `standard, macos-26, 3.11` hung in OpenAI tests
+(`test_moderations`,
+`test_shared_rate_limits_pool_different_signatures`) until the step's
+90-minute timeout. The thread stacks from the 30-minute
+`faulthandler_timeout` dump and from the SIGUSR1 dump showed only the
+event loop in `select()`. They couldn't tell a stalled HTTP connect from
+a rate-limit wait.
 
-- The existing Mistral test file reported one pass and three skips. The
-live API cases were skipped.
-- A local regression check with a mocked Mistral client reproduced the
-synchronous call before the fix and passed with the fix. The PR uses the
-existing test coverage, as requested in review.
-- Ruff lint and formatting checks passed for the affected files.
+## What
 
-This PR was prepared with AI assistance. The contributor is responsible
-for it.
+The `faulthandler_timeout` dump and the CI SIGUSR1 dump now also print
+each pending asyncio task's await chain, down to the innermost frame,
+and the future it waits on.
 
-**File**: `pixeltable/functions/mistralai.py` (modified, +2/-2)
+- `_dump_asyncio_tasks()` finds running event loops with
+`gc.get_objects()` and follows each task's `cr_await`/`ag_await` chain.
+`Task.print_stack()` would show only the outermost coroutine.
+- A link without a frame, such as the `async_generator_asend` object
+that `ExecNode.__iter__()` runs as each step, is followed to the
+generator it wraps through `gc.get_referents()`. Without this, a hung
+query shows no frames.
+- On SIGUSR1, faulthandler still dumps t
+
+**File**: `.github/workflows/pytest.yml` (modified, +4/-3)
 ```diff
-@@ -125,7 +125,7 @@ async def fim_completions(prompt: str, *, model: str, model_kwargs: dict[str, An
+@@ -264,9 +264,10 @@ jobs:
+         run: |
+           if [[ "$RUNNER_OS" != 'Windows' ]]; then
+             # 5 minutes before the 90-minute timeout above, a stack dump from each pytest process: the controller and
+-            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with the SIGUSR1 handler in
+-            # tests/conftest.py. One process at a time, since they share stderr. Then the Postgres server's state, for
+-            # a worker stuck in a statement: what its backend is waiting on, and which backend holds that lock.
++            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with their pending asyncio
++            # tasks, from the SIGUSR1 handler in tests/conftest.py. One process at a time, since they share stderr.
++            # Then the Postgres server's state, for a worker stuck in a statement: what its backend is waiting on, and
++            # which backend holds that lock.
+             (
+               # /dev/null, since the trap kills only the subshell, and an orphaned sleep with the step's output would
+               # hold the step open until the end of the sleep
+```
+
+**File**: `tests/conftest.py` (modified, +72/-4)
+```diff
+@@ -1,10 +1,12 @@
++import asyncio
+ import contextlib
+ import ctypes
+ import faulthandler
+ import functools
+ import gc
+ import hashlib
+ import http.server
++import inspect
+ import json
+ import logging
+ import os
+@@ -15,8 +17,10 @@
+ import sys
+ import threading
+ import time
++import traceback
+ import urllib.parse
+ import uuid
++from types import FrameType
+ from typing import Any, Callable, Generator, Iterator, get_args
+ 
+ import psutil
+@@ -77,11 +81,14 @@ def pytest_addoption(parser: argparsing.Parser) -> None:
+ def pytest_configure(config: PytestConfig) -> None:
+     global DO_RERUN  # noqa: PLW0603
+     DO_RERUN = not config.getoption('--no-rerun')
++    # Windows has no signal.SIGUSR1, so without this check pytest_configure() raises AttributeError there.
+     if hasattr(signal, 'SIGUSR1'):
+         # CI sends SIGUSR1 to the pytest controller and its xdist workers shortly before the test step's timeout, for a
+         # stack dump of a hang outside any test, where faulthandler_timeout has no effect. The dump goes to a dup of
+         # stderr, as with pytest's faulthandler plugin, since output capture redirects fd 2 during a test.
+-        faulthandler.register(signal.SIGUSR1, file=os.dup(2), all_threads=True)
++        fd = os.dup(2)
++        signal.signal(signal.SIGUSR1, lambda signum, frame: _dump_asyncio_tasks(fd))
++        faulthandler.register(signal.SIGUSR1, file=fd, all_threads=True, chain=True)
  
  
- @pxt.udf(batch_size=16, resource_pool='request-rate:mistral')
--async def embeddings(input: Batch[str], *, model: str) -> Batch[pxt.Array[(None,), pxt.Float]]:  # noqa: RUF029
-+async def embeddings(input: Batch[str], *, model: str) -> Batch[pxt.Array[(None,), pxt.Float]]:
+ # Fixtures that download a Hugging Face model. Any test requesting one of these is implicitly a
+@@ -238,16 +245,18 @@ def _clear_model_caches() -> None:
+ 
+ @pytest.hookimpl(wrapper=True)
+ def pytest_runtest_protocol(item: pytest.Item) -> Generator[None, object, object]:
+-    """At faulthandler_timeout, after pytest's stack dump, a dump of this process's child processes.
++    """At faulthandler_timeout, after pytest's stack dump, a dump of this process's child processes and pending asyncio
++    tasks.
+ 
+     A main thread blocked on a subprocess looks the same in the stack dump whether the child is spinning, blocked, or
+-    gone while another process holds its pipes. The SIGUSR1 dump in CI also skips Windows.
++    gone while another process holds its pipes. A main thread in an event loop shows only select() in the stack dump.
++    The SIGUSR1 dump in CI also skips Windows.
      """
-     Embeddings API.
+     timer: threading.Timer | None = None
+     timeout = float(item.config.getini('faulthandler_timeout') or 0)
+     if timeout > 0:
+         fd = item.config.stash[fault_handler_stderr_fd_key]
+-        timer = threading.Timer(timeout, _dump_child_processes, args=(item, fd))
++        timer = threading.Timer(timeout, _dump_on_timeout, args=(item, fd))
+         timer.daemon = True
+         timer.start()
+     try:
+@@ -257,6 +266,65 @@ def pytest_runtest_protocol(item: pytest.Item) -> Generator[None, object, object
+             timer.cancel()
  
-@@ -148,7 +148,7 @@ async def embeddings(input: Batch[str], *, model: str) -> Batch[pxt.Array[(None,
-         An array representing the application of the given embedding to `input`.
-     """
-     Env.get().require_package('mistralai', [2, 0])
--    result = _mistralai_client().embeddings.create(inputs=input, model=model)
-+    result = await _mistralai_client().embeddings.create_async(inputs=input, model=model)
-     return [np.array(data.embedding, dtype=np.float64) for data in result.data]
  
- 
++def _dump_on_timeout(item: pytest.Item, fd: int) -> None:
++    try:
++        _dump_child_processes(item, fd)
++    finally:
++        _dump_asyncio_tasks(fd)
++
++
++_MAX_DUMPED_TASKS = 50
++
++
++def _dump_asyncio_tasks(fd: int) -> None:
++    """Write the await chain of each pending task of each running event loop in this process to fd.
++
++    Task.print_stack() shows only a suspended task's outermost coroutine; the await chain shows where the task waits,
++    eg in an HTTP client's connect or read. A link without a frame, such as the async_generator_asend object of
++    ExecNode.__iter__()'s step, exposes the generator it wraps only to gc.get_referents(). Safe to call from any thread:
++    it only reads the tasks' state. The scan checks each object's type rather than isinstance(), which raises
++    ReferenceError for a dead weakref.proxy.
++    """
++    lines = [f'Pending asyncio tasks of pid {os.getpid()}:']
++    try:
++        loops = [o for o in gc.get_objects() if issubclass(type(o), asyncio.AbstractEventLoop) and o.is_running()]
++        tasks = [task for loop in loops for task in asyncio.all_tasks(loop)]
++        for task in tasks[:_MAX_DUMPED_TASKS]:
++            lines.append(f'  {task!r}')
++            frames: list[tuple[FrameType, int]] = []
++            awaitable: Any = task.get_coro()
++            visited: set[int] = set()
++            while awaitable is not None and id(awaitable) not in visited:
++                visited.add(id(awaitable))
++                frame = getattr(awaitable, 'cr_frame', None) or getattr(awaitable, 'ag_frame', None)
++                frame = frame or getattr(awaitable, 'gi_frame', None)
++                if frame is None:
++                    wrapped = [
++                        r for r in gc.get_referents(awaitable) if inspect.isasyncgen(r) or inspect.iscoroutine(r)
++                    ]
++                    if len(wrapped) != 1:
++                        break
++                    awaitable = wrapped[0]
++                    continue
++                frames.append((frame, frame.f_lineno))
++                next_awaitable = getattr(awaitable, 'cr_await', None) or geta
 ```
 
 ---
 
-### Incident Patch 2: `bc746b86` (2026-12-04)
-**Commit Message**: fix: preserve schema in empty Parquet exports (#2085)
+### Incident Patch 2: `4bef5502` (2026-12-08)
+**Commit Message**: Fix JSONL import from URLs with query parameters (#2082)
 
-When a query returns zero rows, the batch iterator yields nothing.
-Parquet export still creates the destination directory, so a subsequent
-import has no Parquet schema to read.
+Importing a URL such as `https://example.com/data.jsonl?download=1`
+raises `JSONDecodeError: Extra data` when the file contains multiple
+JSON objects on separate lines. The JSON importer checks the end of the
+full URL to select the parser, so the query string makes it treat the
+file as a single JSON document.
 
-Write a zero-row Parquet part with the query's Arrow schema when there
-are no batches. JSON fields have no inferred type in an empty result, so
-the export represents them as Arrow null fields. Importers can specify
-their JSON type through schema overrides.
+Select the parser using the fetched file's name. The download helper
+already preserves the extension from the URL path.
 
-Added a regression test that exports a filtered query, imports the
-result, and checks the integer column and zero row count. It fails on
-`main` (`import_parquet` raises `Unable to create a proper schema from
-supplied source`) and passes with this change, together with the
-existing `test_export_parquet_simple` and
-`test_export_parquet_if_exists`. Ruff passes for the changed files.
+A regression test simulates the download of two JSONL records and
+verifies that `import_json()` returns both. It fails on main and passes
+with the fix in both local and proxy modes. The existing JSONL
+round-trip tests also pass.
 
-The agent guide for tables documents the empty-export behavior, as
-`AGENTS.md` asks for user-visible changes.
+This change was prepared with AI assistance.
 
-AI assistance was used to prepare the patch and regression test.
+**File**: `pixeltable/agent_guides/tables.md` (modified, +1/-0)
+```diff
+@@ -86,6 +86,7 @@ docs.delete(where=docs.id == 3)
+ - To insert the rows of a `ResultSet` from `collect()`, pass `list(result_set)`.
+ - For a file path or URL, `source_format=` is `'csv'`, `'excel'`, `'parquet'` or `'json'`.
+ - For a file path or URL, `schema_overrides=` sets column types.
++- JSON imports recognize `.jsonl` from the filename, including when a URL has a query string or fragment.
+ - `insert()` refuses a row with a key that is not a column name (`Unknown column name`); add the column first.
+ - `insert()` refuses a value for a computed column, such as a primary key declared with `value=uuid7()`: leave the
+   column out, and read its values with `return_rows=True`.
+```
+
+**File**: `pixeltable/io/table_data_conduit.py` (modified, +2/-3)
+```diff
+@@ -426,9 +426,8 @@ def from_tds(cls, tds: TableDataConduit) -> RowDataTableDataConduit:
+         kwargs = {k: v for k, v in tds.__dict__.items() if k in tds_fields}
+         t = cls(**kwargs)
+         assert isinstance(t.source, str)
+-        source_str = t.source
+-        path = fetch_url(source_str, allow_local_file=True)
+-        if source_str.lower().rstrip('/').endswith('.jsonl'):
++        path = fetch_url(t.source, allow_local_file=True)
++        if path.name.lower().endswith('.jsonl'):
+             rows = _parse_jsonl_from_path(path, t.extra_fields)
+         else:
+             rows = json.loads(path.read_text(encoding='utf-8'), **t.extra_fields)
+```
+
+**File**: `tests/io/test_json.py` (modified, +13/-0)
+```diff
+@@ -6,6 +6,7 @@
+ 
+ import pixeltable as pxt
+ from pixeltable.config import Config
++from pixeltable.utils.object_stores import ObjectOps
+ 
+ from ..utils import (
+     ALL_DATATYPES_SCHEMA,
+@@ -150,6 +151,18 @@ def test_round_trip(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None
+ 
+         assert original == reimported
+ 
++    def test_import_remote_jsonl_with_query(self, db_root: DatabaseRoot, monkeypatch: pytest.MonkeyPatch) -> None:
++        url = 'https://example.com/data.jsonl?download=1'
++
++        def copy_object_to_local_file(src_uri: str, dest_path: pathlib.Path) -> None:
++            assert src_uri == url
++            assert dest_path.suffix == '.jsonl'
++            dest_path.write_text('{"value": 1}\n{"value": 2}\n', encoding='utf-8')
++
++        monkeypatch.setattr(ObjectOps, 'copy_object_to_local_file', copy_object_to_local_file)
++        table = pxt.io.import_json(db_root.make_catalog_path('remote_jsonl'), url)
++        assert list(table.order_by(table.value).collect()) == [{'value': 1}, {'value': 2}]
++
+     def test_round_trip_media(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
+         """Export JSONL with media columns, re-import, and verify file URLs survive the round-trip."""
+         p = db_root.make_catalog_path
+```
+
+---
+
+### Incident Patch 3: `d9f79c18` (2026-12-08)
+**Commit Message**: fix: fall back to the tool name when a tool UDF has no docstring (#2077)
+
+A UDF without a docstring used as a tool is serialized with
+`"description": null`.
+
+**Cause:** `Tool.ser_model()` uses `self.description or
+self.fn.comment()`, and `comment()` returns `None` when there is no
+docstring. The Anthropic, Bedrock and Gemini adapters copy that value
+into the request. Bedrock's Converse model requires a string of length
+>= 1: botocore's `ParamValidator` rejects both `None` and `''`.
+
+**Fix:** fall back to the tool name (the custom name if one was given).
+The `pxt.tool()` / `pxt.tools()` docstrings and the `udfs` agent guide
+mention the fallback.
+
+**Test:** `test_tool_description_fallback` covers an undocumented UDF, a
+documented one and a renamed tool. It fails on `main` and passes with
+the change. The other `test_tool_*` tests pass (proxy variants not run).
+No request was sent to a live provider.
+
+This change was prepared with AI assistance.
 
 ---------
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Alex <[REDACTED_EMAIL]>
 
-**File**: `pixeltable/io/lancedb.py` (modified, +10/-1)
+**File**: `pixeltable/agent_guides/udfs.md` (modified, +2/-1)
 ```diff
-@@ -104,16 +104,25 @@ def _write_batches(query: pxt.Query, batch_size_bytes: int, write: Callable[[Ite
+@@ -149,7 +149,8 @@ class Assistant(TableModel, name='assistant'):
+     tool_output = pxtf.openai.invoke_tools(tools, response)
+ ```
  
-     lancedb advances the iterator on its own threads, so the query runs on the calling thread instead.
-     """
--    from pixeltable.utils.arrow import to_record_batches
-+    import pyarrow as pa
-+
-+    from pixeltable.utils.arrow import to_arrow_schema, to_record_batches
- 
-     # maxsize=2: overlap computing the next batch with lancedb's processing of the current one
-     batches: queue.Queue = queue.Queue(maxsize=2)
- 
-     def queued_batches() -> Iterator[pa.RecordBatch]:
-+        empty = True
-         while (batch := batches.get()) is not _END:
-             if batch is None:
-                 raise RuntimeError('export_lancedb() stopped')
-+            empty = False
-             yield batch
-+        if empty:
-+            # no rows: still hand lancedb the query's schema. JSON columns have no values to infer a type from,
-+            # so they use the null type
-+            json_types = {name: pa.null() for name, col_type in query.schema.items() if col_type.is_json_type()}
-+            yield pa.RecordBatch.from_pylist([], schema=to_arrow_schema(query.schema, json_types))
- 
-     def drain(_: futures.Future) -> None:
-         # write() no longer reads the queue; unblock put()
+-- A tool's name is the UDF's name, and its description is the UDF's whole docstring; `pxt.tool()` replaces either.
++- A tool's name is the UDF's name, and its description is the UDF's whole docstring (or the tool name if there is
++  none); `pxt.tool()` replaces either.
+ - A tool's non-nullable parameters are required.
+ - `pxt.tools()` takes UDFs, `@pxt.query` functions and `pxt.retrieval_udf()` results; passing an aggregate raises
+   `Aggregator UDFs cannot be used as tools`.
 ```
 
-**File**: `pixeltable/io/parquet.py` (modified, +12/-4)
+**File**: `pixeltable/api.py` (modified, +3/-3)
 ```diff
-@@ -82,8 +82,9 @@ def _export_parquet(
-         reject_null_images: raise an error for a null image instead of exporting it.
-     """
-     import pyarrow as pa
-+    import pyarrow.parquet as pq
+@@ -1206,8 +1206,8 @@ def tools(*args: func.Function | func.tools.Tool) -> func.tools.Tools:
  
--    from pixeltable.utils.arrow import to_record_batches
-+    from pixeltable.utils.arrow import to_arrow_schema, to_record_batches
+     The UDFs can be specified directly or wrapped inside a [pxt.tool()][pixeltable.tool] invocation. If a UDF is
+     specified directly, the tool name will be the (unqualified) UDF name, and the tool description will consist of the
+-    entire contents of the UDF docstring. If a UDF is wrapped in a `pxt.tool()` invocation, then the name and/or
+-    description may be customized.
++    entire contents of the UDF docstring (or the tool name, if there is no docstring). If a UDF is wrapped in a
++    `pxt.tool()` invocation, then the name and/or description may be customized.
  
-     if if_exists not in ('error', 'replace'):
-         raise excs.RequestError(
-@@ -136,13 +137,20 @@ def _export_parquet(
-             if reject_null_images
-             else {}
-         )
--        for batch_num, record_batch in enumerate(to_record_batches(query, partition_size_bytes)):
-+        num_parts = 0
-+        for num_parts, record_batch in enumerate(to_record_batches(query, partition_size_bytes), start=1):
-             for name, expr in image_exprs.items():
-                 if record_batch.column(name).null_count > 0:
-                     raise null_image_error(expr)
--            output_path = temp_path / f'part-{batch_num:05d}.parquet'
-+            output_path = temp_path / f'part-{num_parts - 1:05d}.parquet'
-             arrow_tbl = pa.Table.from_batches([record_batch])
--            pa.parquet.write_table(arrow_tbl, str(output_path))
-+            pq.write_table(arrow_tbl, str(output_path))
-+
-+        if num_parts == 0:
-+            # Without values to infer a JSON type, use the Parquet-compatible null type.
-+            json_types = {name: pa.null() for name, col_type in schema.items() if col_type.is_json_type()}
-+            arrow_schema = to_arrow_schema(schema, json_types)
-+            pq.write_table(arrow_schema.empty_table(), str(temp_path / 'part-00000.parquet'))
+     A tool's parameters must be of type `String`, `Int`, `Float`, `Bool`, `UUID` or `Json`.
  
+@@ -1249,7 +1249,7 @@ def tool(fn: func.Function, name: str | None = None, description: str | None = N
+         fn: The UDF to use as a tool.
+         name: The name of the tool. If not specified, then the unqualified name of the UDF will be used by default.
+         description: The description of the tool. If not specified, then the entire contents of the UDF docstring
+-            will be used by default.
++            will be used by default, or the tool name if the UDF has no docstring.
  
- def import_parquet(
+     Returns:
+         A `Tool` instance that can be passed to an LLM tool-calling API.
 ```
 
-**File**: `tests/io/test_lancedb.py` (modified, +19/-0)
+**File**: `pixeltable/func/tools.py` (modified, +2/-1)
 ```diff
-@@ -126,6 +126,25 @@ def validate_data(lance_table_name: str, rows: list[dict[str, Any]]) -> None:
-             pxt.io.export_lancedb(t.select(t.c_int, udf_with_exc(t.c_int, 100)), error_db_path, 'test')
-         assert not error_db_path.exists()
- 
-+    def test_export_empty_query(self, db_root: DatabaseRoot, tmp_path: Path) -> None:
-+        """Exporting a query that returns no rows creates a table with the query's schema."""
-+        skip_test_if_not_installed('lance', 'lancedb')
-+        import lancedb
-+
-+        p = db_root.make_catalog_path
-+        t = pxt.create_table(p('test_empty'), {'i': pxt.Int, 's': pxt.String})
-+        t.insert([{'i': 1, 's': 'a'}])
-+        query = t.where(t.i > 100).select(t.i, t.s)
-+        db_path = tmp_path / 'test_lancedb'
-+        pxt.io.export_lancedb(query, db_path, 'test')
-+        lance_tbl = lancedb.connect(str(db_path)).open_table('test')
-+        assert lance_tbl.schema.names == ['i', 's']
-+        assert lance_tbl.count_rows() == 0
-+
-+        # appending an empty result is a no-op
-+        pxt.io.export_lancedb(query, db_path, 'test', if_exists='append')
-+        assert lancedb.connect(str(db_path)).open_table('test').count_rows() == 0
-+
-     def test_export_query_udf(self, db_root: DatabaseRoot, tmp_path: Path) -> None:
-         """An export that calls a query UDF in every batch succeeds and leaves no event loop open."""
-         skip_test_if_not_installed('lance', 'lancedb')
+@@ -64,7 +64,8 @@ def parameters(self) -> dict[str, Parameter]:
+     def ser_model(self) -> dict[str, Any]:
+         return {
+             'name': self.name or self.fn.name,
+-            'description': self.description or self.fn.comment(),
++            # providers reject a null or empty description, so fall back to the tool name
++            'description': self.description or self.fn.comment() or self.name or self.fn.name,
+             'parameters': {
+                 'type': 'object',
+                 'properties': {param.name: param.col_type._to_json_schema() for param in self.parameters.values()},
 ```
 
-**File**: `tests/io/test_parquet.py` (modified, +14/-0)
+**File**: `tests/test_function.py` (modified, +12/-0)
 ```diff
-@@ -415,6 +415,20 @@ def test_export_parquet_simple(self, db_root: DatabaseRoot, tmp_path: pathlib.Pa
-         assert it.select(it.c3).collect() == t.where(t.c1 == 1).select(t.c3).collect()
-         assert it.select(it.c4).collect() == t.where(t.c1 == 1).select(t.c4).collect()
+@@ -103,6 +103,12 @@ def count_items(items: pxt.Json) -> int:
+     return len(items)
  
-+    @pytest.mark.db_roots('local', reason='export writes to a local Parquet directory')
-+    def test_export_parquet_empty(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
-+        skip_test_if_not_installed('pyarrow')
-+        p = db_root.make_catalog_path
-+        t = pxt.create_table(p('source'), {'id': pxt.Int | None})
-+        t.insert(id=1)
+ 
++@pxt.udf
++def documented_tool(x: str) -> str:
++    """Echo x."""
++    return x
 +
-+        export_path = tmp_path / 'empty.parquet'
-+        pxt.io.export_parquet(t.where(t.id < 0), export_path)
 +
-+        imported = pxt.io.import_parquet(p('imported'), parquet_path=export_path)
-+        assert_schema_eq(imported, t)
-+        assert imported.count() == 0
+ @pxt.udf
+ def show_optional_args(
+     s: str | None = None,
+@@ -2525,6 +2531,12 @@ def test_udf_module_import_error(self, tmp_path: Path, monkeypatch: pytest.Monke
+         ):
+             pxt.get_table('test')
+ 
++    def test_tool_description_fallback(self) -> None:
++        tools = pxt.tools(count_items, documented_tool, pxt.tool(count_items, name='renamed'))
++        serialized = tools.model_dump()
++        assert isinstance(serialized, list)
++        assert [t['description'] for t in serialized] == ['count_items', 'Echo x.', 'renamed']
 +
-     @pytest.mark.db_roots(
-         'local',
-         reason='export is read-side (collect then write a local parquet); dual-mode conversion is a separate follow-up',
+     def test_tool_errors(self) -> None:
+         # pxt.tool(), pxt.tools() and direct pxt.Tool() construction all get the same checks
+         msg = 'Aggregator UDFs cannot be used as tools'
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2114** (closed): Run each hosted table operation in fewer catalog transactions (@sergey-mkhitaryan)
+- **PR #2110** (2026-12-07): Ask for sound in the Gemini Omni video test prompt (@claude[bot])
 - **PR #2102** (closed): Fix empty LanceDB exports with JSON columns (@sergey-mkhitaryan)
+- **PR #2100** (2026-12-07): Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1 (@sergey-mkhitaryan)
+- **PR #2099** (2026-12-07): Run the risk assessment hourly instead of on pull_request_target (@sergey-mkhitaryan)
 - **PR #2098** (2026-12-04): Label external PRs on an hourly schedule instead of pull_request_target (@sergey-mkhitaryan)
-- **PR #2095** (2026-12-04): fix(mistralai): use async client in embeddings UDF (@pcbeingused33)
-- **PR #2093** (2026-12-04): Use only the matching MarkItDown converter for Office documents (@sergey-mkhitaryan)
-- **PR #2092** (2026-12-03): Keep the element dtype of tensor columns in import_parquet() (@sohailshk)
-- **PR #2091** (2026-12-02): automatically label external prs (@sergey-mkhitaryan)
 
 ---
 
@@ -1409,33 +1562,36 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mistralai): use async client in embeddings UDF
+## X. Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1
 
 **RULE**:
-When implementing operations in `pixeltable/functions/mistralai.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pytest.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `57371dca`: mistralai): use async client in embeddings UDF. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e5bc974`: Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/mistralai.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pytest.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-async def embeddings(input: Batch[str], *, model: str) -> Batch[pxt.Array[(None,), pxt.Float]]:
-    result = await _mistralai_client().embeddings.create_async(inputs=input, model=model)
+            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with their pending asyncio
+            # tasks, from the SIGUSR1 handler in tests/conftest.py. One process at a time, since they share stderr.
+            # Then the Postgres server's state, for a worker stuck in a statement: what its backend is waiting on, and
+            # which backend holds that lock.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-async def embeddings(input: Batch[str], *, model: str) -> Batch[pxt.Array[(None,), pxt.Float]]:  # noqa: RUF029
-    result = _mistralai_client().embeddings.create(inputs=input, model=model)
+            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with the SIGUSR1 handler in
+            # tests/conftest.py. One process at a time, since they share stderr. Then the Postgres server's state, for
+            # a worker stuck in a statement: what its backend is waiting on, and which backend holds that lock.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `57371dca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e5bc974` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

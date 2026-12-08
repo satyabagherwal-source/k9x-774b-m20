@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "b0ce34c4",
+    "sourceVersion": "4bef5502",
     "license": "Apache-2.0",
-    "contentHash": "7cb58fbf1a77887e38ce170c94a173935f8bceb42086055d269e6f6e6aa09d17",
-    "lastHarvestedAt": "2026-12-05T12:08:49.342Z",
+    "contentHash": "c5071b8c544cbed1f4ef17f16cc768c505e5ce36e98ce003f631e8afa35bbd5e",
+    "lastHarvestedAt": "2026-12-08T20:52:57.472Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -11955,8 +11955,8 @@
     "sourceUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
     "sourceVersion": "hf-ricursiveai-ripple-65b-preview",
     "license": "Open-Source",
-    "contentHash": "b2d5163cf01d02293977820dc88cf8184d8c9147e3d15b9de20e0299a583533e",
-    "lastHarvestedAt": "2026-12-04T04:14:41.682Z",
+    "contentHash": "d8ca6685ce3358108599bd648e391b2a36d44f3803df0371147872d0a691718d",
+    "lastHarvestedAt": "2026-12-08T20:52:42.387Z",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview"
   },
   "apache-pinot": {
