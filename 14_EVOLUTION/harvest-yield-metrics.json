@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T20:13:01.946Z",
-  "total_cycles_completed": 16288,
-  "total_learnings_persisted": 16288,
-  "total_rules_promoted": 14055,
+  "last_updated": "2026-12-08T20:26:56.599Z",
+  "total_cycles_completed": 16290,
+  "total_learnings_persisted": 16290,
+  "total_rules_promoted": 14056,
   "history": [
-    {
-      "timestamp": "2026-12-08T03:56:13.775Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T03:56:18.120Z",
-      "repository": "jellyfin/Swiftfin",
-      "learningId": "learn-github-jellyfin-swiftfin",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T03:56:25.726Z",
       "repository": "RediSearch/RediSearch",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T20:13:01.946Z",
       "repository": "restatedev/restate",
       "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T20:26:45.895Z",
+      "repository": "PrunaAI/P-Image-OSS-Comfy",
+      "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T20:26:56.599Z",
+      "repository": "open-policy-agent/gatekeeper",
+      "learningId": "learn-github-open-policy-agent-gatekeeper",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

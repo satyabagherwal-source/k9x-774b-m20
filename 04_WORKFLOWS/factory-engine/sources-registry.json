@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T20:13:10.197Z",
-    "lastVerified": "2026-12-08T20:13:10.197Z",
+    "lastChecked": "2026-12-08T20:27:00.456Z",
+    "lastVerified": "2026-12-08T20:27:00.456Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -209,9 +209,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-08T14:35:15.709Z",
+    "lastChecked": "2026-12-08T20:26:51.844Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-08T14:35:15.709Z"
+    "lastVerified": "2026-12-08T20:26:51.844Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T19:40:22.616Z",
+    "lastChecked": "2026-12-08T20:26:56.849Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T19:40:22.616Z"
+    "lastVerified": "2026-12-08T20:26:56.849Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -557,22 +557,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-gatekeeper": {
-    "name": "gatekeeper",
+    "name": "open-policy-agent/gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T16:32:14.791Z",
-    "lastVerified": "2026-12-07T16:32:14.791Z",
+    "lastChecked": "2026-12-08T20:26:54.951Z",
+    "lastVerified": "2026-12-08T20:26:54.951Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-gatekeeper",
-    "contentHash": "a9b488e7cd7f8ea4faa173018425f77888addc0b5285f64f1e0745c408cf369a",
+    "contentHash": "2e20430595cdc43577bd64d652c560013d7dd9a6d7934b2d5d5365d0febb35bc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "52235e00"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "nolabs-ai-nono": {
     "name": "nolabs-ai/nono",
@@ -3999,9 +3998,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-07T14:50:40.583Z",
+    "lastChecked": "2026-12-08T20:26:54.546Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-07T14:50:40.583Z"
+    "lastVerified": "2026-12-08T20:26:54.546Z"
   },
   "fujiapple852-trippy": {
     "name": "trippy",
@@ -7619,9 +7618,9 @@
   "jhspetersson-fselect": {
     "name": "fselect",
     "officialUrl": "https://github.com/jhspetersson/fselect",
-    "lastChecked": "2026-12-07T05:15:39.184Z",
+    "lastChecked": "2026-12-08T20:26:41.839Z",
     "revisionIdentifier": "b6241e09",
-    "lastVerified": "2026-12-07T05:15:39.184Z"
+    "lastVerified": "2026-12-08T20:26:41.839Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -11321,9 +11320,9 @@
   "jordansinger-swiftui-kit": {
     "name": "SwiftUI-Kit",
     "officialUrl": "https://github.com/jordansinger/SwiftUI-Kit",
-    "lastChecked": "2026-12-05T19:40:29.627Z",
+    "lastChecked": "2026-12-08T20:26:47.146Z",
     "revisionIdentifier": "1211aa6b",
-    "lastVerified": "2026-12-05T19:40:29.627Z"
+    "lastVerified": "2026-12-08T20:26:47.146Z"
   },
   "aio-libs-aiohttp": {
     "name": "aio-libs/aiohttp",
@@ -14151,12 +14150,12 @@
     "officialUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T03:54:55.403Z",
-    "lastVerified": "2026-12-04T03:54:55.403Z",
+    "lastChecked": "2026-12-08T20:26:44.908Z",
+    "lastVerified": "2026-12-08T20:26:44.908Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
-    "contentHash": "ce92e619ea63d40c57f489cbb7033781306e5b79b059a777ab7482b816a5e50e",
+    "contentHash": "3b58f6cc1258929185d06b916eb8bac2ef6580b7418e295263843d538b43aa0d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

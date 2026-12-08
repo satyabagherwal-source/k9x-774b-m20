@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T20:13:13.365Z",
+  "last_updated": "2026-12-08T20:27:03.690Z",
   "total_records": 3645,
   "domains": {
     "A": {
@@ -10378,8 +10378,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "989e95bea4e1f9ea2956b97d9bd233b9026fc811ac085ab133632f3a553b2144",
-      "created_at": "2026-12-08T18:16:09.672Z"
+      "content_hash": "b9332b37e69915ba9f322e3e1f741c8d1279162e5472bb65278286f6d319e374",
+      "created_at": "2026-12-08T20:27:03.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11650,8 +11650,8 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-learnings-research-knowledge-intelligence-hf-prunaai.md",
       "repository": "hf-prunaai-p-h3-image-comfy-learnings",
-      "content_hash": "589579b67d299e80ff7c66f5f9b0bfb1c19aabdcbbc8da6f7039ddff95bcdcd5",
-      "created_at": "2026-12-04T03:55:14.142Z"
+      "content_hash": "1074956e1a3a9e1d144a43eeaf0a9161a30292c864c1cb6334a1c47d4d3ada07",
+      "created_at": "2026-12-08T20:27:01.043Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants",
@@ -22218,8 +22218,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "b6e63790d019b32ecb2095dc6030ce3636941eed8439bfcf79387b34b756a8f2",
-      "created_at": "2026-12-04T20:25:01.311Z"
+      "content_hash": "42afce826d325ee4ff92ffeaf8741c5757fc623424dd5a22e79f9f03fc26e8d5",
+      "created_at": "2026-12-08T20:26:57.299Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -22296,8 +22296,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "da4855b852be29a24494febaff183e5ade30f0560830c1f09b1d34e09175a6c5",
-      "created_at": "2026-12-04T20:25:10.420Z"
+      "content_hash": "c3a8b0500caa39a4fe4743e64429d1d93dbeb7eea071a9bda8807c91351af3ea",
+      "created_at": "2026-12-08T20:27:02.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -46305,8 +46305,8 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-research-knowledge-intelligence-prunaai-p-image-oss-.md",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "content_hash": "8a79d05974fd20aa8209e325507523c7c90313d2c62e504613c920542a2b937f",
-      "created_at": "2026-12-04T03:54:56.412Z"
+      "content_hash": "2d42fc5ddb83d40a11943d1627a0cef2b0eefce411076644ec364a2f1afdd640",
+      "created_at": "2026-12-08T20:26:46.232Z"
     },
     "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants",

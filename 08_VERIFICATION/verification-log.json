@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-YGJG",
-    "timestamp": "2026-12-06T12:41:11.740Z",
-    "repository": "rlaope/oh-my-hermes",
-    "learningId": "learn-github-rlaope-oh-my-hermes",
-    "contentHash": "3764d2c7b98d29bfe6f09da0c25ee62382ada2aa10270c705835e6e9f9c72546",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-YIQC",
-    "timestamp": "2026-12-06T12:41:14.580Z",
-    "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
-    "contentHash": "83d09067f52f0814a512edc846fc2a53d2c409e91d5a29fe667d6a68649be3a9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-YOQX",
     "timestamp": "2026-12-06T12:41:22.377Z",
     "repository": "react-navigation/react-navigation",
@@ -7490,6 +7460,36 @@
     "repository": "restatedev/restate",
     "learningId": "learn-github-restatedev-restate",
     "contentHash": "9e0aba0cfc02ad880c4c441afb136d0ec2a48f016c78c9804f360c632aee0a67",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-GVZW",
+    "timestamp": "2026-12-08T20:26:45.884Z",
+    "repository": "PrunaAI/P-Image-OSS-Comfy",
+    "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
+    "contentHash": "3b58f6cc1258929185d06b916eb8bac2ef6580b7418e295263843d538b43aa0d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-H498",
+    "timestamp": "2026-12-08T20:26:56.588Z",
+    "repository": "open-policy-agent/gatekeeper",
+    "learningId": "learn-github-open-policy-agent-gatekeeper",
+    "contentHash": "2e20430595cdc43577bd64d652c560013d7dd9a6d7934b2d5d5365d0febb35bc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

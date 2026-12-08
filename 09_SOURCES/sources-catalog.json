@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "52235e00",
+    "sourceVersion": "42483a96",
     "license": "Apache-2.0",
-    "contentHash": "a9b488e7cd7f8ea4faa173018425f77888addc0b5285f64f1e0745c408cf369a",
-    "lastHarvestedAt": "2026-12-04T20:25:00.518Z",
+    "contentHash": "2e20430595cdc43577bd64d652c560013d7dd9a6d7934b2d5d5365d0febb35bc",
+    "lastHarvestedAt": "2026-12-08T20:26:56.593Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {
@@ -11925,8 +11925,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceVersion": "hf-prunaai-p-h3-image-comfy",
     "license": "Open-Source",
-    "contentHash": "ce92e619ea63d40c57f489cbb7033781306e5b79b059a777ab7482b816a5e50e",
-    "lastHarvestedAt": "2026-12-04T03:54:56.125Z",
+    "contentHash": "3b58f6cc1258929185d06b916eb8bac2ef6580b7418e295263843d538b43aa0d",
+    "lastHarvestedAt": "2026-12-08T20:26:45.889Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy"
   },
   "jarvis322-macos-sysdata": {

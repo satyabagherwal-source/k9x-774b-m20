@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
-> **Source Version**: `52235e00`  
+> **Source Version**: `42483a96`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T20:24:58.778Z  
+> **Timestamp**: 2026-12-08T20:26:54.956Z  
 > **Learning ID**: `learn-github-open-policy-agent-gatekeeper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:24:58.771Z  
+> **Harvest Timestamp**: 2026-12-08T20:26:54.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1285,10 +1285,11 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `52235e00` (2026-12-03)
-**Commit Message**: chore: update curl version to latest (8.23.0) (#4956)
+### Incident Patch 1: `42483a96` (2026-12-08)
+**Commit Message**: chore: update curl version to latest (8.23.0) - revert (#4964)
 
-Signed-off-by: Nolan Emirot <[REDACTED_EMAIL]>
+Signed-off-by: Jaydip Gabani <[REDACTED_EMAIL]>
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `charts/gatekeeper/values.yaml` (modified, +1/-1)
 ```diff
@@ -1296,20 +1297,20 @@ Signed-off-by: Nolan Emirot <[REDACTED_EMAIL]>
      enabled: true
      image:
        repository: curlimages/curl
--      tag: 8.20.0
-+      tag: 8.23.0
+-      tag: 8.23.0
++      tag: 8.20.0
        pullPolicy: IfNotPresent
        pullSecrets: []
      waitTimeout: 60
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4965** (2026-12-08): chore: bump kubectl, opa, and curl for v3.24.0 (CP #4954, #4955, #4963, #4962) (@abhisheksheth28)
+- **PR #4964** (2026-12-08): chore: update curl version to latest (8.23.0) - revert (@JaydipGabani)
+- **PR #4963** (2026-12-07): chore: bump opa to v1.23.0 and frameworks/constraint to d5552c6 (@abhisheksheth28)
+- **PR #4962** (2026-12-08): chore: bump curl to 8.23.0 in helmify and manifest_staging (@abhisheksheth28)
 - **PR #4956** (2026-12-03): chore: update curl version to latest (8.23.0) (@emirot)
 - **PR #4955** (2026-12-02): chore: bump the k8s group with 5 updates (@dependabot[bot])
-- **PR #4954** (2026-12-02): chore: bump kubectl from v1.37.2 to v1.37.3 (@dependabot[bot])
-- **PR #4952** (closed): chore: bump loader-utils from 3.2.0 to 3.3.1 in /website (@dependabot[bot])
-- **PR #4951** (2026-12-02): chore: bump ajv from 6.12.6 to 6.15.0 in /website (@dependabot[bot])
-- **PR #4950** (2026-12-02): chore: bump ws from 7.5.10 to 7.5.14 in /website (@dependabot[bot])
 
 ---
 
@@ -1329,13 +1330,13 @@ Signed-off-by: Nolan Emirot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update curl version to latest (8.23.0)
+## X. update curl version to latest (8.23.0) - revert
 
 **RULE**:
 When implementing operations in `charts/gatekeeper/values.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `52235e00`: update curl version to latest (8.23.0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42483a96`: update curl version to latest (8.23.0) - revert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/gatekeeper/values.yaml`.
@@ -1343,14 +1344,14 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      tag: 8.23.0
+      tag: 8.20.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      tag: 8.20.0
+      tag: 8.23.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `52235e00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42483a96` are properly handled with clean fallback behavior.

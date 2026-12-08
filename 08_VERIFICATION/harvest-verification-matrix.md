@@ -17238,3 +17238,5 @@
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T20:02:35.511Z` | `nginx-kubernetes-ingress` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C062E52C` [Domain D] | Yes (`0f74cd1e...`) |
 | `CYCLE-20261208-Z5V5` | `2026-12-08T20:12:58.865Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`007d390c...`) |
 | `CYCLE-20261208-Z88D` | `2026-12-08T20:13:01.933Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12976` | Yes (`9e0aba0c...`) |
+| `CYCLE-20261208-GVZW` | `2026-12-08T20:26:45.884Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`3b58f6cc...`) |
+| `CYCLE-20261208-H498` | `2026-12-08T20:26:56.588Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12977` | Yes (`2e204305...`) |

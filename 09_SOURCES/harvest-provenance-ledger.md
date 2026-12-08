@@ -17271,3 +17271,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-c062e52c` | `project://nginx-kubernetes-ingress` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md` | 2026-12-08T20:02:35.511Z |
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-08T20:12:58.871Z |
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `942471c1` | Multi-dimensional audit evidence | 2026-12-08T20:13:01.939Z |
+| `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-08T20:26:45.889Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `42483a96` | Multi-dimensional audit evidence | 2026-12-08T20:26:56.593Z |
