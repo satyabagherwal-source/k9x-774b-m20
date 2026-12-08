@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
   "source_version": "hf-qwen-qwen4-35b-a3b-fp8",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T06:35:27.504Z",
+  "timestamp": "2026-12-08T23:18:32.865Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) (Revision: `hf-qwen-qw`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T06:35:27.504Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T23:18:32.865Z`  
 > **Learning ID**: `learn-huggingface-qwen-qwen4-35b-a3b-fp8`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T06:35:26.423Z  
+> **Harvest Timestamp**: 2026-12-08T23:18:31.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10 downloads | 128 likes
+- **Stars / Engagement**: 118308 downloads | 695 likes
 
 ---
 

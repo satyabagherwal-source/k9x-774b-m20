@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T23:06:24.773Z",
+  "updated_at": "2026-12-08T23:18:50.089Z",
   "stats": {
-    "total_discovered": 16015,
-    "approved_pending_harvest": 15214,
+    "total_discovered": 16017,
+    "approved_pending_harvest": 15216,
     "harvested_count": 0,
     "rejected_count": 801,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15227,
+      "COMMUNITY_AND_EXPERT": 15229,
       "OFFICIAL_DOCUMENTATION": 448,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -346753,6 +346753,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
         "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-5C6A91F4E31A": {
+      "id": "SRC-5C6A91F4E31A",
+      "url": "https://github.com/siderolabs/talos/releases/tag/v1.15.0-beta.1-79-g8671cff8e",
+      "title": "https://github.com/siderolabs/talos/releases/tag/v1.15.0-beta.1-79-g8671cff8e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T23:18:49.909Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
+      }
+    },
+    "SRC-A78F11ED59A4": {
+      "id": "SRC-A78F11ED59A4",
+      "url": "https://github.com/siderolabs/talos/issues",
+      "title": "https://github.com/siderolabs/talos/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T23:18:50.089Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
       }
     }
   }

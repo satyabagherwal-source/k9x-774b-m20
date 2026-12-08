@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T23:06:23.643Z",
-    "lastVerified": "2026-12-08T23:06:23.643Z",
+    "lastChecked": "2026-12-08T23:18:48.500Z",
+    "lastVerified": "2026-12-08T23:18:48.500Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T22:32:48.190Z",
-    "lastVerified": "2026-12-08T22:32:48.190Z",
+    "lastChecked": "2026-12-08T23:18:43.754Z",
+    "lastVerified": "2026-12-08T23:18:43.754Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1441,12 +1441,12 @@
     "revisionIdentifier": "09e7a9e4"
   },
   "rustcrypto-hashes": {
-    "name": "RustCrypto/hashes",
+    "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T17:42:08.339Z",
-    "lastVerified": "2026-12-08T17:42:08.339Z",
+    "lastChecked": "2026-12-08T23:18:38.661Z",
+    "lastVerified": "2026-12-08T23:18:38.661Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1455,7 +1455,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d6673bcf"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -1854,14 +1855,14 @@
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T23:33:36.236Z",
-    "lastVerified": "2026-12-07T23:33:36.236Z",
+    "lastChecked": "2026-12-08T23:18:42.375Z",
+    "lastVerified": "2026-12-08T23:18:42.375Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "907e55c0ffc17f6a533818084d014311fd6bc481c5f43f5bce515cfd413de997",
+    "contentHash": "f233e10469a71f2b2874234ebeaf663ac3adbd53025ee5a6555d1d1184777c97",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4932,9 +4933,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-07T17:40:30.193Z",
+    "lastChecked": "2026-12-08T23:18:41.076Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-07T17:40:30.193Z"
+    "lastVerified": "2026-12-08T23:18:41.076Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -8291,9 +8292,9 @@
   "imsnif-diskonaut": {
     "name": "diskonaut",
     "officialUrl": "https://github.com/imsnif/diskonaut",
-    "lastChecked": "2026-12-07T08:43:16.277Z",
+    "lastChecked": "2026-12-08T23:18:28.599Z",
     "revisionIdentifier": "65cd8290",
-    "lastVerified": "2026-12-07T08:43:16.277Z"
+    "lastVerified": "2026-12-08T23:18:28.599Z"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
     "name": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -11662,9 +11663,9 @@
   "dodo-reach-hermes-desktop": {
     "name": "hermes-desktop",
     "officialUrl": "https://github.com/dodo-reach/hermes-desktop",
-    "lastChecked": "2026-12-05T22:22:04.742Z",
+    "lastChecked": "2026-12-08T23:18:33.952Z",
     "revisionIdentifier": "3b772afa",
-    "lastVerified": "2026-12-05T22:22:04.742Z"
+    "lastVerified": "2026-12-08T23:18:33.952Z"
   },
   "solidjs-solid": {
     "name": "solidjs/solid",
@@ -14419,12 +14420,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T06:35:26.423Z",
-    "lastVerified": "2026-12-04T06:35:26.423Z",
+    "lastChecked": "2026-12-08T23:18:31.303Z",
+    "lastVerified": "2026-12-08T23:18:31.303Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-    "contentHash": "db5ccf7ef007a32874865eebf31c0ad79577e1ce52c6f53261ab21c21a47849c",
+    "contentHash": "6a8249a4ea4de9083e661e8173b05c3d62e85dd2e7abef9d0092ca3e2718885c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

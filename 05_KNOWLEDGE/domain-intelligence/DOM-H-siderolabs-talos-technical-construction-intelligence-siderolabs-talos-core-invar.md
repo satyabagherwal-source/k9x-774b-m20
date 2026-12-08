@@ -4,24 +4,24 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "68713c49",
+  "source_version": "152b0e64",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-07T23:33:38.058Z",
+  "timestamp": "2026-12-08T23:18:44.793Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `68713c49`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-07T23:33:38.058Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `152b0e64`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-08T23:18:44.793Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs/talos:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T23:33:36.236Z  
+> **Harvest Timestamp**: 2026-12-08T23:18:42.375Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11653 stars
+- **Stars / Engagement**: 11655 stars
 
 ---
 
@@ -2144,13 +2144,16 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15202** (2026-12-07): **feat: provide the documented way to generate k8s-less config**
-  *Symptoms*: Instead of hidden flag, use the component flags to disable Kubernetes and etcd default configs and secrets.  There is no explicit enable for the hypervisor and/or containers, as they carry no default configs. 
-
-- **Issue #15201** (2026-12-07): **test: restart CoreDNS after Kubernetes CA rotation**
-  *Symptoms*: CoreDNS uses the in-cluster kubeconfig, just like kube-proxy, and client-go re-reads the CA bundle only every 5 minutes. A CoreDNS replica which picked up the intermediate CA during the rotation keeps failing to watch Services long after the rotation is done, so it answers NXDOMAIN for Services created afterwards. This broke ServiceAccountSuite, which creates the `talos.default` Service right after RotateCASuite.  Roll the CoreDNS deployment together with kube-proxy once the rotation is over. 
+- **Issue #15222** (2026-12-08): **docs: rewrite release notes**
+  *Symptoms*: Rewrite release notes for consistency, and reducing duplication, and proper ordering. 
   **Post-Mortem & Fix Analysis**:
-  > I added one more fix for UnmountPodMounts... trying to make tests stable
+  > ## [Talos 1.15.0-beta.1-79-g8671cff8e](https://github.com/siderolabs/talos/releases/tag/v1.15.0-beta.1-79-g8671cff8e) (2026-12-08)  Welcome to the v1.15.0-beta.1-79-g8671cff8e release of Talos!   *This is a pre-release of Talos*    Please try out the release binaries and report any issues at https://github.com/siderolabs/talos/issues.  ### Component Updates  Linux: 7.3.8 Kubernetes: 1.38.0-rc.0 containerd: 2.3.8 runc: 1.6.0 CoreDNS: 1.15.0 systemd-udevd: 262 etcd: 3.7.4 Flannel CNI: 0.28.11 Kube-network-policies: 1.1.3 CNI plugins: 1.10.0  Talos is built with Go 1.27.4.   ### PKI Key Types  Talos 1.15 changes the key types of the certificate authorities generated by `talosctl gen secrets`, `talosctl gen config` and `talosctl cluster create`, replacing P-256 and Ed25519 (128-bit security level) with stronger algorithms, considering the recent news about the security of these elliptic curves. The certificates Talos issues from a CA (apid, trustd, etcd, Kubernetes control plane certificat
+
+- **Issue #15220** (2026-12-08): **fix: trust SideroLink tunnel interface in ingress firewall**
+  *Symptoms*: When SideroLink runs in Wireguard-over-gRPC tunnel mode, the link is named `siderolinktun` instead of `siderolink`. The trusted interfaces rule in the ingress and prerouting nftables chains only listed `siderolink`, so with the default ingress action set to `block`, new inbound connections over the tunnel were dropped.  Add the tunnel link name to the trusted interfaces in both chains. This fixes #15205.
+  **Post-Mortem & Fix Analysis**:
+  > Suggestion: promote to provision-3 and misc-4 which both have SideroLink coverage.
+  > I also added it to the Backports project - you can do it yourself for most fixes, as long as they are backportable.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2167,551 +2170,406 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b277181` (2026-12-07)
-**Commit Message**: fix: match LVM PVs by device identity, not path
+### Incident Patch 1: `b49a52d7` (2026-12-08)
+**Commit Message**: fix: don't fail block discovery on devices gone before probe
 
-The VG spec names an opened LUKS volume /dev/dm-N, but pvs reports it
-as /dev/mapper/<name>. Because the reconciler compared path strings,
-the lookup never matched:
+A device can disappear between its event and the probe, e.g. a
+device-mapper partition map removed and re-created by a partition
+table update. Opening it failed with ENXIO, which failed the whole
+DiscoveryController and put it into restart backoff, delaying
+discovery of every other device.
 
-- pvcreate and vgextend ran on every VG change, taking LVM's global
-  lock each time
-- vgextend got existing members along with new PVs, LVM rejected the
-  whole call, and the error was read as ErrExists, so new encrypted
-  PVs never joined the VG
+Treat a vanished device like a failed probe instead: drop its
+discovered volume, and let it be picked up again when it reappears.
 
-Key observed PVs and lookups by major:minor (symlink-resolved path as
-a fallback).
+Also retry the discovered volume label checks in the integration
+tests, as discovery runs independently of volumes becoming ready.
 
-Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile.go` (modified, +23/-3)
+**File**: `internal/app/machined/pkg/controllers/block/discovery.go` (modified, +18/-1)
 ```diff
-@@ -9,11 +9,13 @@ import (
+@@ -8,6 +8,7 @@ import (
+ 	"context"
  	"errors"
  	"fmt"
- 	"os/exec"
-+	"path/filepath"
++	"os"
+ 	"path/filepath"
+ 	"time"
  
- 	"github.com/cosi-project/runtime/pkg/controller"
- 	"github.com/cosi-project/runtime/pkg/safe"
- 	"github.com/hashicorp/go-multierror"
- 	"go.uber.org/zap"
-+	"golang.org/x/sys/unix"
+@@ -198,7 +199,7 @@ func (ctrl *DiscoveryController) rescan(ctx context.Context, r controller.Runtim
+ 				// a transient condition which is expected to clear on its own, so scan the
+ 				// device again shortly
+ 				nextRescan[id] = struct{}{}
+-			case xerrors.TagIs[errProbeFailure](err):
++			case xerrors.TagIs[errProbeFailure](err), xerrors.TagIs[errDeviceGone](err):
+ 				failedIDs[id] = struct{}{}
+ 			default:
+ 				return nil, fmt.Errorf("failed to process device %s: %w", id, err)
+@@ -247,6 +248,8 @@ type (
+ 	// errPartitionPending is a device whose partition table names a partition the kernel has not
+ 	// published a device for yet.
+ 	errPartitionPending struct{}
++	// errDeviceGone is a device which disappeared before it could be probed.
++	errDeviceGone struct{}
+ )
  
- 	machineruntime "github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
- 	"github.com/siderolabs/talos/internal/pkg/lvm"
-@@ -109,7 +111,7 @@ func (ctrl *LVMVolumeGroupReconcileController) Run(ctx context.Context, r contro
- 		observedPVByDevice := map[string]*storage.LVMPhysicalVolumeStatus{}
+ //nolint:gocyclo
+@@ -256,6 +259,15 @@ func (ctrl *DiscoveryController) probeDevice(ctx context.Context, r controller.R
  
- 		for pv := range pvStatuses.All() {
--			observedPVByDevice[pv.TypedSpec().Device] = pv
-+			observedPVByDevice[devKey(pv.TypedSpec().Device)] = pv
- 		}
- 
- 		observedVGByName := map[string]*storage.LVMVolumeGroupStatus{}
-@@ -149,7 +151,7 @@ func (ctrl *LVMVolumeGroupReconcileController) reconcileVG(
+ 	bd, err := blockdev.NewFromPath(devPath)
+ 	if err != nil {
++		// the device might be gone between the event and the probe, e.g. a partition which is removed and
++		// re-created by a partition table update: the probe is skipped, as there is nothing to probe, and the
++		// device comes back with an event of its own (or as a partition of its disk, which is probed again)
++		if isDeviceGone(err) {
++			logger.Debug("device is gone, skipping probe", zap.Error(err))
++
++			return xerrors.NewTaggedf[errDeviceGone]("blockdevice %s is gone: %w", devPath, err)
++		}
++
+ 		return fmt.Errorf("failed to open blockdevice %s: %w", devPath, err)
  	}
  
- 	for _, device := range spec.PhysicalVolumes {
--		if _, ok := observedPVByDevice[device]; ok {
-+		if _, ok := observedPVByDevice[devKey(device)]; ok {
- 			continue
- 		}
- 
-@@ -214,7 +216,7 @@ func devicesMissingFromVG(
- 	var missing []string
- 
- 	for _, device := range desired {
--		pv, ok := observedPVByDevice[device]
-+		pv, ok := observedPVByDevice[devKey(device)]
- 		if !ok {
- 			missing = append(missing, device)
- 
-@@ -228,3 +230,21 @@ func devicesMissingFromVG(
- 
- 	return missing
+@@ -403,6 +415,11 @@ func (ctrl *DiscoveryController) probeDevice(ctx context.Context, r controller.R
+ 	return nil
  }
-+
-+// devKey returns a stable identity for a block device path.
-+//
-+// The desired PV may be named /dev/dm-N while LVM reports it as
-+// /dev/mapper/<name>, so paths alone do not match.
-+func devKey(path string) string {
-+	var st unix.Stat_t
-+
-+	if unix.Stat(path, &st) == nil && st.Mode&unix.S_IFMT == unix.S_IFBLK {
-+		return fmt.Sprintf("%d:%d", unix.Major(st.Rdev), unix.Minor(st.Rdev))
-+	}
-+
-+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
-+		return resolved
-+	}
-+
-+	return path
+ 
++// isDeviceGone checks whether the error from opening a device means that the device is not there anymore.
++func isDeviceGone(err error) bool {
++	return errors.Is(err, os.ErrNotExist) || errors.Is(err, unix.ENXIO) || errors.Is(err, unix.ENODEV)
 +}
++
+ // writeNestedVolume publishes a partition of the disk as a discovered volume.
+ //
+ // The partition device path is empty for a partition which never gets a device of its own (see HasPartitionDevices).
 ```
 
-**File**: `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile_test.go` (modified, +62/-10)
+**File**: `internal/app/machined/pkg/controllers/block/discovery_test.go` (modified, +24/-0)
 ```diff
-@@ -6,6 +6,9 @@ package storage_test
+@@ -15,6 +15,7 @@ import (
+ 	"time"
  
- import (
- 	"context"
-+	"fmt"
-+	"os"
-+	"path/filepath"
- 	"sort"
- 	"sync"
- 	"testing"
-@@ -107,11 +110,11 @@ func (f *fakeProvisioner) vgCreated() ([]string, bool) {
- 	return append([]string(nil), pvs...), ok
- }
- 
--func (f *fakeProvisioner) vgExtended(vg string) []string {
-+func (f *fakeProvisioner) vgExtended() []string {
- 	f.mu.Lock()
- 	defer f.mu.Unlock()
- 
--	set := f.vgExtends[vg]
-+	set := f.vgExtends[testVGName]
- 	out := make([]string, 0, len(set))
- 
- 	for d := range set {
-@@ -177,9 +180,9 @@ func (suite *LVMVolumeGroupReconcileSuite) createPVStatus(id, device, vgName str
- 	suite.Create(pv)
- }
- 
--func (suite *LVMVolumeGroupReconcileSuite) createVGStatus(name string) {
--	vg := storageres.NewLVMVolumeGroupStatus(storageres.NamespaceName, name)
--	vg.TypedSpec().Name = name
-+func (suite *LVMVolumeGroupReconcileSuite) createVGStatus() {
-+	vg := storageres.NewLVMVolumeGroupStatus(storageres.NamespaceName, testVGName)
-+	vg.TypedSpec().Name = testVGName
- 
- 	suite.Create(vg)
- }
-@@ -224,14 +227,14 @@ func (suite *LVMVolumeGroupReconcileSuite) TestSkipsPVCreateWhenAlreadyPV() {
- 
- func (suite *LVMVolumeGroupReconcileSuite) TestExtendsExistingVG() {
- 	suite.createPVStatus("nvme0n1", "/dev/nvme0n1", testVGName)
--	suite.createVGStatus(testVGName)
-+	suite.createVGStatus()
- 	suite.createVGSpec("/dev/nvme0n1", "/dev/nvme1n1")
- 
- 	suite.eventually(func() bool {
--		return len(suite.provisioner.vgExtended(testVGName)) > 0
-+		return len(suite.provisioner.vgExtended()) > 0
+ 	"github.com/cosi-project/runtime/pkg/resource/rtestutils"
++	"github.com/cosi-project/runtime/pkg/state"
+ 	"github.com/google/uuid"
+ 	blkdev "github.com/siderolabs/go-blockdevice/v2/block"
+ 	"github.com/siderolabs/go-blockdevice/v2/partitioning/gpt"
+@@ -103,6 +104,29 @@ func (suite *DiscoverySuite) TestPartitionProbedAlone() {
  	})
- 
--	suite.Assert().Equal([]string{"/dev/nvme1n1"}, suite.provisioner.vgExtended(testVGName))
-+	suite.Assert().Equal([]string{"/dev/nvme1n1"}, suite.provisioner.vgExtended())
- 	suite.Assert().Equal([]string{"/dev/nvme1n1"}, suite.provisioner.pvCreated())
- 
- 	_, vgCreated := suite.provisioner.vgCreated()
-@@ -241,19 +244,68 @@ func (suite *LVMVolumeGroupReconcileSuite) TestExtendsExistingVG() {
- func (suite *LVMVolumeGroupReconcileSuite) TestNoOpWhenObservedMatchesDesired() {
- 	suite.createPVStatus("nvme0n1", "/dev/nvme0n1", testVGName)
- 	suite.createPVStatus("nvme1n1", "/dev/nvme1n1", testVGName)
--	suite.createVGStatus(testVGName)
-+	suite.createVGStatus()
- 	suite.createVGSpec("/dev/nvme0n1", "/dev/nvme1n1")
- 
- 	// Give the controller a chance to react; expect zero mutations.
- 	time.Sleep(250 * time.Millisecond)
- 
- 	suite.Assert().Empty(suite.provisioner.pvCreated())
--	suite.Assert().Empty(suite.provisioner.vgExtended(testVGName))
-+	suite.Assert().Empty(suite.provisioner.vgExtended())
- 
- 	_, vgCreated := suite.provisioner.vgCreated()
- 	suite.Assert().False(vgCreated)
  }
  
-+// aliasedDevices returns n device paths and a symlink alias for each, mimicking
-+// /dev/dm-N (spec) vs /dev/mapper/<name> (LVM-reported status).
-+func (suite *LVMVolumeGroupReconcileSuite) aliasedDevices(n int) (devices, aliases []string) {
-+	dir := suite.T().TempDir()
++// TestDeviceGone checks that a device which disappears before it is probed is dropped, rather than
++// failing the controller.
++//
++// This is what happens to a partition which is removed and re-created by a partition table update:
++// the device node is gone by the time the event for the device is processed.
++func (suite *DiscoverySuite) TestDeviceGone() {
++	suite.Require().NoError(suite.Runtime().RegisterController(&blockctrls.DiscoveryController{}))
 +
-+	for i := range n {
-+		device := filepath.Join(dir, fmt.Sprintf("dm-%d", i))
-+		alias := filepath.Join(dir, fmt.Sprintf("luks2-%d", i))
++	// no device node exists for this device
++	const goneID = "talos-test-gone"
 +
-+		suite.Require().NoError(os.WriteFile(device, nil, 0o600))
-+		suite.Require().NoError(os.Symlink(device, alias))
++	staleVolume := block.NewDiscoveredVolume(block.NamespaceName, goneID)
++	staleVolume.TypedSpec().DevPath = filepath.Join("/dev", goneID)
 +
-+		devices = append(devices, device)
-+		aliases = append(aliases, alias)
-+	}
++	suite.Create(staleVolume, state.WithCreateOwner((&blockctrls.DiscoveryController{}).Name()))
 +
-+	return devices, aliases
++	suite.Create(newDiskDevice(goneID, 1))
++
++	// the volume previously discovered for the device is dropped, which the controller only gets to if it
++	// carries on with the device gone
++	rtestutils.AssertNoResource[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), goneID)
 +}
 +
-+func (suite *LVMVolumeGroupReconcileSuite) TestNoOpWhenObservedUsesAliasPath() {
-+	devices, aliases := suite.aliasedDevices(1)
-+
-+	suite.createPVStatus("luks2-0", aliases[0], testVGName)
-+	suite.createVGStatus()
-+	suite.createVGSpec(devices...)
-+
-+	time.Sleep(250 * time.Millisecond)
-+
-+	suite.Assert().Empty(suite.provisioner.pvCreated())
-+	suite.Assert().Empty(suite.provisioner.vgExtended())
-+}
-+
-+func (suite *LVMVolumeGroupReconcileSuite) TestExtendsOnlyOrphansWhenObservedUsesAliasPath() {
-+	devices, aliases := suite.aliasedDevices(3)
-+
-+	suite.createPVStatus("luks2-0", aliases[0], testVGName)
-+	suite.createPVStatus("luks2-1", aliases[1], "")
-+	suite.createPVStatus("luks2-2", aliases[2], "")
-+	suite.createVGStatus()
-+	suite.createVGSpec(devices...)
-+
-+	suite.eventually(func() bool {
-+		return len(suite.provisioner.vgExtended()) > 0
-+	})
-+
-+	suite.Assert().Equal(devices[1:], suite.provisioner.vgExtended())
-+	suite.Assert().Empty(suite.provisioner.pvCreated())
-+}
-+
- func (suite *LVMVolumeGroupReconcileSuite) TestRetriesTransientFailureWithoutNewEvent() {
- 	suite.provisioner.setPVCreateError(context.DeadlineExceeded)
- 	suite.createVGSpec("/dev/nvme0n1")
+ func newPartitionDevice(id, parent string, generation int) *block.Device {
+ 	dev := block.NewDevice(block.NamespaceName, id)
+ 	dev.TypedSpec().Type = block.DeviceTypePartition
 ```
 
-**File**: `internal/integration/api/storage.go` (modified, +68/-0)
+**File**: `internal/integration/api/volumes.go` (modified, +26/-14)
 ```diff
-@@ -1974,3 +1974,71 @@ func (suite *StorageSuite) testLVMOnEncryptedRawVolumes(vgEnc, selector string)
+@@ -525,16 +525,22 @@ func (suite *VolumesSuite) TestUserVolumesPartition() {
+ 	}))
  
- 	suite.assertVGStatus(nodeCtx, vgEnc, opened)
- }
-+
-+// TestLVMExtendOnEncryptedRawVolumes grows a VG on encrypted raw volumes.
-+//
-+// LVM reports an opened LUKS device as /dev/mapper/<name> while the VG spec
-+// names it /dev/dm-N: unless the reconciler matches them by device identity,
-+// the existing member lands in the vgextend call, LVM rejects the whole call,
-+// and the new PVs never join.
-+func (suite *StorageSuite) TestLVMExtendOnEncryptedRawVolumes() {
-+	if testing.Short() {
-+		suite.T().Skip("skipping test in short mode.")
-+	}
-+
-+	if suite.Cluster == nil || suite.Cluster.Provisioner() != base.ProvisionerQEMU {
-+		suite.T().Skip("skipping test for non-qemu provisioner")
-+	}
-+
-+	node := suite.RandomDiscoveredNodeInternalIP(machine.TypeWorker)
-+
-+	k8sNode, err := suite.GetK8sNodeByInternalIP(suite.ctx, node)
-+	suite.Require().NoError(err)
-+
-+	nodeName := k8sNode.Name
-+
-+	userDisks := suite.UserDisks(suite.ctx, node)
-+
-+	if len(userDisks) < 1 {
-+		suite.T().Skipf("not enough user disks on %s/%s: %q", node, nodeName, userDisks)
-+	}
-+
-+	defer suite.assertUserDisksReleased(suite.ctx, node, nodeName, userDisks)
-+
-+	nodeCtx := client.WithNode(suite.ctx, node)
-+
-+	disk, err := safe.StateGetByID[*block.Disk](nodeCtx, suite.Client.State(), filepath.Base(userDisks[0]))
-+	suite.Require().NoError(err)
-+	suite.Require().NotEmpty(disk.TypedSpec().Symlinks)
-+
-+	diskMatch := fmt.Sprintf("'%s' in disk.symlinks", disk.TypedSpec().Symlinks[0])
-+
-+	const (
-+		vgEnc      = "vgencext"
-+		passphrase = "encryptedrawvolume"
-+	)
-+
-+	var rawNames, ciphertext, opened []string
-+
-+	defer func() { suite.cleanupRawVG(nodeCtx, vgEnc, rawNames, ciphertext, userDisks[0]) }()
-+
-+	provision := func(names ...string) {
-+		rawNames = append(rawNames, names...)
-+
-+		c, o := suite.provisionEncryptedRawVolumes(nodeCtx, diskMatch, passphrase, names...)
-+
-+		ciphertext = append(ciphertext, c...)
-+		opened = append(opened, o...)
-+	}
-+
-+	provision("lvmencext0")
-+
-+	suite.PatchMachineConfig(nodeCtx, vgDocSelector(vgEnc, `volume.partition_label.startsWith("r-lvmencext")`))
-+	suite.assertVGStatus(nodeCtx, vgEnc, opened)
-+
-+	provision("lvmencext1", "lvmencext2")
-+
-+	suite.T().Logf("encrypted raw volumes: ciphertext %v, opened %v", ciphertext, opened)
-+
-+	suite.assertVGStatus(nodeCtx, vgEnc, opened)
-+}
+ 	// verify that volume labels are set properly
+-	expectedLabels := xslices.ToSet(userVolumeIDs)
++	//
++	// discovery runs independently of the volumes becoming ready, so the partitions might not be discovered yet
++	suite.Require().EventuallyWithT(func(collect *assert.CollectT) {
++		expectedLabels := xslices.ToSet(userVolumeIDs)
+ 
+-	dvs, err := safe.StateListAll[*block.DiscoveredVolume](ctx, suite.Client.State())
+-	suite.Require().NoError(err)
++		dvs, err := safe.StateListAll[*block.DiscoveredVolume](ctx, suite.Client.State())
++		if !assert.NoError(collect, err) {
++			return
++		}
+ 
+-	for dv := range dvs.All() {
+-		delete(expectedLabels, dv.TypedSpec().PartitionLabel)
+-	}
++		for dv := range dvs.All() {
++			delete(expectedLabels, dv.TypedSpec().PartitionLabel)
++		}
+ 
+-	suite.Require().Empty(expectedLabels, "expected labels %v to be set on discovered volumes", expectedLabels)
++		assert.Empty(collect, expectedLabels, "expected labels %v to be set on discovered volumes", expectedLabels)
++	}, time.Minute, time.Second)
+ 
+ 	// test disableAccessTime mount option
+ 	configDocs[0].(*blockcfg.UserVolumeConfigV1Alpha1).MountSpec.MountDisableAccessTime = new(true)
+@@ -2134,16 +2140,22 @@ func (suite *VolumesSuite) TestDeviceMapperPartitions() {
+ 	}))
+ 
+ 	// verify that volume labels are set properly
+-	expectedLabels := xslices.ToSet(userVolumeIDs)
++	//
++	// discovery runs independently of the volumes becoming ready, so the partitions might not be discovered yet
++	suite.Require().EventuallyWithT(func(collect *assert.CollectT) {
++		expectedLabels := xslices.ToSet(userVolumeIDs)
+ 
+-	dvs, err := safe.StateListAll[*block.DiscoveredVolume](ctx, suite.Client.State())
+-	suite.Require().NoError(err)
++		dvs, err := safe.StateListAll[*block.DiscoveredVolume](ctx, suite.Client.State())
++		if !assert.NoError(collect, err) {
++			return
++		}
+ 
+-	for dv := range dvs.All() {
+-		delete(expectedLabels, dv.TypedSpec().PartitionLabel)
+-	}
++		for dv := range dvs.All() {
++			delete(expectedLabels, dv.TypedSpec().PartitionLabel)
++		}
+ 
+-	suite.Require().Empty(expectedLabels, "expected labels %v to be set on discovered volumes", expectedLabels)
++		assert.Empty(collect, expectedLabels, "expected labels %v to be set on discovered volumes", expectedLabels)
++	}, time.Minute, time.Second)
+ 
+ 	// now, remove one of the volumes, wipe the partition and re-create the volume
+ 	vs, err = safe.ReaderGetByID[*block.VolumeStatus](ctx, suite.Client.State(), userVolumeIDs[0])
 ```
 
 ---
 
-### Incident Patch 2: `68713c49` (2026-12-07)
-**Commit Message**: fix: don't unmount controller-managed volumes in UnmountPodMounts
+### Incident Patch 2: `152b0e64` (2026-12-08)
+**Commit Message**: fix: trust SideroLink tunnel interface in ingress firewall
 
-UnmountPodMounts unmounted everything under /var, which dates back to
-when only pod mounts lived there. User disks and user volumes under
-/var/mnt are mounted by the block MountController as children of
-EPHEMERAL, and it unmounts them (retrying on failure) when EPHEMERAL is
-torn down. Unmounting them in UnmountPodMounts instead failed the whole
-reboot sequence on a transient EBUSY, seen right after sandboxd exits;
-TestRebootKillsLeftoverWorkloads caught it in the qemu-md-boot runs.
+When SideroLink runs in Wireguard-over-gRPC tunnel mode, the link is
+named `siderolinktun` instead of `siderolink`. The trusted interfaces
+rule in the ingress and prerouting nftables chains only listed
+`siderolink`, so with the default ingress action set to `block`, new
+inbound connections over the tunnel were dropped.
 
-Skip every mountpoint that has a MountStatus, which also covers the
-promotable system-volume partitions that used to be listed explicitly.
+Add the tunnel link name to the trusted interfaces in both chains.
 
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/runtime/v1alpha1/v1alpha1_sequencer_tasks.go` (modified, +34/-18)
+**File**: `internal/app/machined/pkg/controllers/network/nftables_chain_config.go` (modified, +4/-2)
 ```diff
-@@ -648,34 +648,50 @@ func existsAndIsFile(p string) (err error) {
- // criContainerdTaskPath is the directory of the CRI containerd shims (runtime v2 tasks), which holds the container rootfs mounts.
- var criContainerdTaskPath = filepath.Join(filepath.Dir(constants.CRIContainerdAddress), "io.containerd.runtime.v2.task")
+@@ -145,12 +145,13 @@ func (ctrl *NfTablesChainConfigController) buildIngressChain(cfg *config.Machine
  
--// promotableMountpoints are the mountpoints of the promotable system-volume partitions (ETCD/CRI/KUBELET/LOG).
--//
--// They are COSI-managed and are unmounted by UnmountPromotableSystemPartitions after their consumers stop;
--// UnmountPodMounts skips the partition mountpoints themselves (their pod/overlay submounts are still unmounted)
--// so a still-busy mount, e.g. /var/log held by syslogd, doesn't abort the sequence.
--var promotableMountpoints = map[string]struct{}{
--	constants.EtcdDataPath:          {},
--	constants.CRIContainerdDataPath: {},
--	constants.KubeletDataPath:       {},
--	constants.LogMountPoint:         {},
--}
--
- // isPodMount reports whether the mountpoint should be unmounted by UnmountPodMounts.
--func isPodMount(mountpoint string) bool {
--	if _, isPromotable := promotableMountpoints[mountpoint]; isPromotable {
-+//
-+// The volumes mounted by the block controllers (managedMountpoints: the promotable system-volume partitions,
-+// user volumes, etc.) are skipped: they are unmounted by their controller when their mount request (or the
-+// EPHEMERAL one, which they are nested in) is torn down, and the controller retries a failed unmount, so a
-+// volume which is still busy for a moment (e.g. /var/log held by syslogd) doesn't abort the sequence.
-+// Pod mounts nested in them are still unmounted.
-+func isPodMount(mountpoint string, managedMountpoints map[string]struct{}) bool {
-+	if _, managed := managedMountpoints[mountpoint]; managed {
- 		return false
- 	}
+ 		// preamble
+ 		spec.Rules = []network.NfTablesRule{
+-			// trusted interfaces: loopback, siderolink and kubespan
++			// trusted interfaces: loopback, siderolink (both plain Wireguard and Wireguard-over-gRPC tunnel) and kubespan
+ 			{
+ 				MatchIIfName: &network.NfTablesIfNameMatch{
+ 					InterfaceNames: []string{
+ 						"lo",
+ 						constants.SideroLinkName,
++						constants.SideroLinkTunnelName,
+ 						constants.KubeSpanLinkName,
+ 					},
+ 					Operator: nethelpers.OperatorEqual,
+@@ -361,12 +362,13 @@ func (ctrl *NfTablesChainConfigController) buildPreroutingChain(
  
- 	return strings.HasPrefix(mountpoint, constants.EphemeralMountPoint+"/") || strings.HasPrefix(mountpoint, criContainerdTaskPath+"/")
- }
+ 		// preamble
+ 		spec.Rules = []network.NfTablesRule{
+-			// trusted interfaces: loopback, siderolink and kubespan
++			// trusted interfaces: loopback, siderolink (both plain Wireguard and Wireguard-over-gRPC tunnel) and kubespan
+ 			{
+ 				MatchIIfName: &network.NfTablesIfNameMatch{
+ 					InterfaceNames: []string{
+ 						"lo",
+ 						constants.SideroLinkName,
++						constants.SideroLinkTunnelName,
+ 						constants.KubeSpanLinkName,
+ 					},
+ 					Operator: nethelpers.OperatorEqual,
+```
+
+**File**: `internal/app/machined/pkg/controllers/network/nftables_chain_config_test.go` (modified, +5/-0)
+```diff
+@@ -102,6 +102,7 @@ func (suite *NfTablesChainConfigTestSuite) TestDefaultAccept() {
+ 						InterfaceNames: []string{
+ 							"lo",
+ 							constants.SideroLinkName,
++							constants.SideroLinkTunnelName,
+ 							constants.KubeSpanLinkName,
+ 						},
+ 						Operator: nethelpers.OperatorEqual,
+@@ -194,6 +195,7 @@ func (suite *NfTablesChainConfigTestSuite) TestDefaultAccept() {
+ 						InterfaceNames: []string{
+ 							"lo",
+ 							constants.SideroLinkName,
++							constants.SideroLinkTunnelName,
+ 							constants.KubeSpanLinkName,
+ 						},
+ 						Operator: nethelpers.OperatorEqual,
+@@ -293,6 +295,7 @@ func (suite *NfTablesChainConfigTestSuite) TestDefaultBlock() {
+ 						InterfaceNames: []string{
+ 							"lo",
+ 							constants.SideroLinkName,
++							constants.SideroLinkTunnelName,
+ 							constants.KubeSpanLinkName,
+ 						},
+ 						Operator: nethelpers.OperatorEqual,
+@@ -418,6 +421,7 @@ func (suite *NfTablesChainConfigTestSuite) TestDefaultBlock() {
+ 						InterfaceNames: []string{
+ 							"lo",
+ 							constants.SideroLinkName,
++							constants.SideroLinkTunnelName,
+ 							constants.KubeSpanLinkName,
+ 						},
+ 						Operator: nethelpers.OperatorEqual,
+@@ -537,6 +541,7 @@ func trustedLinksRule() network.NfTablesRule {
+ 			InterfaceNames: []string{
+ 				"lo",
+ 				constants.SideroLinkName,
++				constants.SideroLinkTunnelName,
+ 				constants.KubeSpanLinkName,
+ 			},
+ 			Operator: nethelpers.OperatorEqual,
+```
+
+---
+
+### Incident Patch 3: `1e237690` (2026-12-08)
+**Commit Message**: fix: rank each virtual machine in a CPU partition pool for OOM
+
+The OOM handler ranks the immediate children of the virtual machine
+root. With a CPU partition policy bounding that root, the children
+are the slice pools and the shared remainder, each holding the
+guests of many virtual machines, so one OOM kill took down every
+virtual machine in a pool.
+
+Rank the guests inside each "*.partition" pool instead.
+
+Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/runtime/internal/oom/oom.go` (modified, +42/-3)
+```diff
+@@ -11,6 +11,7 @@ import (
+ 	"math"
+ 	"os"
+ 	"path/filepath"
++	"strings"
  
-+// managedMountpoints returns the targets of the volumes mounted by the block controllers.
-+func managedMountpoints(ctx context.Context, r runtime.Runtime) (map[string]struct{}, error) {
-+	mountStatuses, err := safe.StateListAll[*blockres.MountStatus](ctx, r.State().V1Alpha2().Resources())
-+	if err != nil {
-+		return nil, fmt.Errorf("error listing mount statuses: %w", err)
-+	}
-+
-+	mountpoints := make(map[string]struct{}, mountStatuses.Len())
-+
-+	for mountStatus := range mountStatuses.All() {
-+		mountpoints[mountStatus.TypedSpec().Target] = struct{}{}
-+	}
-+
-+	return mountpoints, nil
-+}
-+
- // UnmountPodMounts represents the UnmountPodMounts task.
- //
--// It unmounts everything mounted under /var, and the container rootfs mounts left in the CRI containerd
--// shims directory: these are normally unmounted by the container shims, but a shim killed by KillWorkloads
--// leaves them behind, and a rootfs overlay backed by /var/lib/containerd keeps the EPHEMERAL volume busy.
-+// It unmounts everything mounted under /var (except for the volumes managed by the block controllers),
-+// and the container rootfs mounts left in the CRI containerd shims directory: these are normally unmounted
-+// by the container shims, but a shim killed by KillWorkloads leaves them behind, and a rootfs overlay backed
-+// by /var/lib/containerd keeps the EPHEMERAL volume busy.
- func UnmountPodMounts(runtime.Sequence, any) (runtime.TaskExecutionFunc, string) {
- 	return func(ctx context.Context, logger *log.Logger, r runtime.Runtime) (err error) {
-+		managed, err := managedMountpoints(ctx, r)
-+		if err != nil {
-+			return err
-+		}
-+
- 		var b []byte
- 
- 		if b, err = os.ReadFile("/proc/self/mounts"); err != nil {
-@@ -694,7 +710,7 @@ func UnmountPodMounts(runtime.Sequence, any) (runtime.TaskExecutionFunc, string)
+ 	"cel.dev/cel-go/common/types"
+ 	"go.uber.org/zap"
+@@ -122,16 +123,54 @@ func RankCgroups(logger *zap.Logger, root string, scoringExpr cel.Expression) ma
  				continue
  			}
  
--			if mountpoint := fields[1]; isPodMount(mountpoint) {
-+			if mountpoint := fields[1]; isPodMount(mountpoint, managed) {
- 				mountpoints = append(mountpoints, mountpoint)
+-			cgroup, cgroupRank, ok := rankCgroupLeaf(logger, filepath.Join(root, cg.dir, leaf.Name()), cg.class, scoringExpr)
+-			if ok && cgroupRank > 0 {
+-				ranking[cgroup] = cgroupRank
++			for _, leafDir := range candidateDirs(logger, root, cg.dir, leaf.Name()) {
++				cgroup, cgroupRank, ok := rankCgroupLeaf(logger, leafDir, cg.class, scoringExpr)
++				if ok && cgroupRank > 0 {
++					ranking[cgroup] = cgroupRank
++				}
  			}
  		}
-```
-
-**File**: `internal/app/machined/pkg/runtime/v1alpha1/v1alpha1_sequencer_test.go` (modified, +13/-2)
-```diff
-@@ -301,17 +301,28 @@ func TestKillWorkloadsPhaseOrdering(t *testing.T) {
- func TestIsPodMount(t *testing.T) {
- 	t.Parallel()
+ 	}
  
-+	// the volumes mounted by the block controllers
-+	managed := map[string]struct{}{
-+		"/var":                {},
-+		"/var/lib/containerd": {},
-+		"/var/log":            {},
-+		"/var/mnt/data":       {},
+ 	return ranking
+ }
+ 
++// candidateDirs returns the child itself, or, when the child is a CPU partition pool under the
++// virtual machine root, each guest cgroup inside that pool.
++func candidateDirs(logger *zap.Logger, root, dir, name string) []string {
++	path := filepath.Join(root, dir, name)
++
++	if dir != constants.CgroupVirtualMachines || !strings.HasSuffix(name, ".partition") {
++		return []string{path}
 +	}
 +
- 	for mountpoint, expected := range map[string]bool{
- 		"/var":                     false,
- 		"/var/lib/kubelet/pods/x":  true,
--		"/var/lib/containerd":      false, // promotable partition, unmounted later
-+		"/var/lib/containerd":      false, // promotable partition, unmounted by its controller
- 		"/var/lib/containerd/io.x": true,
- 		"/var/log":                 false,
-+		"/var/mnt/data":            false, // user volume, unmounted by its controller
-+		"/var/mnt/data/pod-mount":  true,  // e.g. a mount propagated from a pod
-+		"/var/mnt/unmanaged":       true,
- 		"/run/containerd/io.containerd.runtime.v2.task/k8s.io/d8e14569/rootfs": true,
- 		"/run/containerd/io.containerd.grpc.v1.cri/sandboxes/d8e14569/shm":     false,
- 		"/run/containerd": false,
- 		"/system/run/containerd/io.containerd.runtime.v2.task/system/apid/rootfs": false,
- 	} {
--		assert.Equal(t, expected, isPodMount(mountpoint), mountpoint)
-+		assert.Equal(t, expected, isPodMount(mountpoint, managed), mountpoint)
- 	}
- }
++	return poolMembers(logger, path)
++}
++
++// poolMembers lists the child cgroups of a CPU partition pool.
++func poolMembers(logger *zap.Logger, pool string) []string {
++	entries, err := os.ReadDir(pool)
++	if err != nil {
++		if os.IsNotExist(err) {
++			return nil
++		}
++
++		logger.Error("cannot list cgroup members", zap.String("dir", pool), zap.Error(err))
++
++		return nil
++	}
++
++	var members []string
++
++	for _, entry := range entries {
++		if entry.IsDir() {
++			members = append(members, filepath.Join(pool, entry.Name()))
++		}
++	}
++
++	return members
++}
++
+ // rankCgroupLeaf reads the memory properties of a single cgroup and scores it.
+ //
+ // It returns the ranked cgroup, its score, and whether scoring succeeded.
 ```
 
----
-
-### Incident Patch 3: `31d5e86b` (2026-12-07)
-**Commit Message**: fix: mount NRI socket and netns into kube-network-policies
-
-The kube-network-policies sidecar of the Talos-generated kube-flannel
-DaemonSet did not mount the NRI socket directory, so it failed to
-connect to /var/run/nri/nri.sock and fell back to learning pod IPs
-from the API server only.
-
-Mount host /var/run/nri, and also /var/run/netns (HostToContainer
-propagation) as the upstream manifest does: without it, the NRI
-resolver ignores all existing pods on (re)synchronization, as it
-can't see their network namespaces.
-
-Fixes #15189
-
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `internal/app/machined/pkg/controllers/k8s/internal/k8stemplates/flannel.go` (modified, +18/-0)
+**File**: `internal/app/machined/pkg/controllers/runtime/internal/oom/oom_test.go` (modified, +13/-3)
 ```diff
-@@ -253,6 +253,15 @@ func FlannelDaemonSetTemplate(spec *k8s.BootstrapManifestsConfigSpec) (runtime.O
- 		volumes = append(volumes, corev1.Volume{
- 			Name:     "lib-modules",
- 			HostPath: &corev1.HostPathVolumeSource{Path: "/usr/lib/modules"},
-+		}, corev1.Volume{
-+			// NRI lets kube-network-policies learn pod IPs from the runtime
-+			// as soon as the pod sandbox is started, without waiting for the API server.
-+			Name:     "nri-plugin",
-+			HostPath: &corev1.HostPathVolumeSource{Path: "/var/run/nri"},
-+		}, corev1.Volume{
-+			// kube-network-policies ignores pods whose network namespace it can't see.
-+			Name:     "netns",
-+			HostPath: &corev1.HostPathVolumeSource{Path: "/var/run/netns"},
- 		})
+@@ -154,6 +154,13 @@ func TestRankCgroupsWorkloadRoots(t *testing.T) {
+ 	writeMemory(t, filepath.Join(root, "kubepods/besteffort/pod1"), 1024, "max")
+ 	writeMemory(t, filepath.Join(root, "taloscontainers/ctr1"), 2048, "max")
+ 	writeMemory(t, filepath.Join(root, "virtualmachines.partition/vm1"), 3072, "max")
++	writeMemory(t, filepath.Join(root, "virtualmachines.partition/shared.partition"), 8192, "max")
++	writeMemory(t, filepath.Join(root, "virtualmachines.partition/shared.partition/vm2"), 4096, "max")
++	writeMemory(t, filepath.Join(root, "virtualmachines.partition/database.partition"), 8192, "max")
++	writeMemory(t, filepath.Join(root, "virtualmachines.partition/database.partition/vm3"), 2048, "max")
++	writeMemory(t, filepath.Join(root, "virtualmachines.partition/empty.partition"), 8192, "max")
++	writeMemory(t, filepath.Join(root, "taloscontainers/ctr2.partition"), 512, "max")
++	writeMemory(t, filepath.Join(root, "taloscontainers/ctr2.partition/child"), 256, "max")
+ 
+ 	parsedExpr, err := cel.ParseDoubleExpression(expr1, celenv.OOMCgroupScoring())
+ 	require.NoError(t, err)
+@@ -175,9 +182,12 @@ func TestRankCgroupsWorkloadRoots(t *testing.T) {
  	}
  
-@@ -339,6 +348,15 @@ func FlannelDaemonSetTemplate(spec *k8s.BootstrapManifestsConfigSpec) (runtime.O
- 					MountPath: "/lib/modules",
- 					ReadOnly:  true,
- 				},
-+				{
-+					Name:      "nri-plugin",
-+					MountPath: "/var/run/nri",
-+				},
-+				{
-+					Name:             "netns",
-+					MountPath:        "/var/run/netns",
-+					MountPropagation: new(corev1.MountPropagationHostToContainer),
-+				},
- 			},
- 		})
- 	}
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/internal/k8stemplates/testdata/flannel-daemonset-with-network-policies-args.yaml` (modified, +11/-0)
-```diff
-@@ -88,6 +88,11 @@ spec:
-         - mountPath: /lib/modules
-           name: lib-modules
-           readOnly: true
-+        - mountPath: /var/run/nri
-+          name: nri-plugin
-+        - mountPath: /var/run/netns
-+          mountPropagation: HostToContainer
-+          name: netns
-       hostNetwork: true
-       initContainers:
-       - args:
-@@ -124,6 +129,12 @@ spec:
-       - hostPath:
-           path: /usr/lib/modules
-         name: lib-modules
-+      - hostPath:
-+          path: /var/run/nri
-+        name: nri-plugin
-+      - hostPath:
-+          path: /var/run/netns
-+        name: netns
-   updateStrategy: {}
- status:
-   currentNumberScheduled: 0
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/internal/k8stemplates/testdata/flannel-daemonset-with-network-policies.yaml` (modified, +11/-0)
-```diff
-@@ -92,6 +92,11 @@ spec:
-         - mountPath: /lib/modules
-           name: lib-modules
-           readOnly: true
-+        - mountPath: /var/run/nri
-+          name: nri-plugin
-+        - mountPath: /var/run/netns
-+          mountPropagation: HostToContainer
-+          name: netns
-       hostNetwork: true
-       initContainers:
-       - args:
-@@ -128,6 +133,12 @@ spec:
-       - hostPath:
-           path: /usr/lib/modules
-         name: lib-modules
-+      - hostPath:
-+          path: /var/run/nri
-+        name: nri-plugin
-+      - hostPath:
-+          path: /var/run/netns
-+        name: netns
-   updateStrategy: {}
- status:
-   currentNumberScheduled: 0
+ 	assert.Equal(t, map[string]ranked{
+-		"kubepods/besteffort/pod1":      {runtime.QoSCgroupClassBesteffort, 1024},
+-		"taloscontainers/ctr1":          {runtime.QoSCgroupClassBesteffort, 2048},
+-		"virtualmachines.partition/vm1": {runtime.QoSCgroupClassBurstable, 1536},
++		"kubepods/besteffort/pod1":                         {runtime.QoSCgroupClassBesteffort, 1024},
++		"taloscontainers/ctr1":                             {runtime.QoSCgroupClassBesteffort, 2048},
++		"taloscontainers/ctr2.partition":                   {runtime.QoSCgroupClassBesteffort, 512},
++		"virtualmachines.partition/vm1":                    {runtime.QoSCgroupClassBurstable, 1536},
++		"virtualmachines.partition/shared.partition/vm2":   {runtime.QoSCgroupClassBurstable, 2048},
++		"virtualmachines.partition/database.partition/vm3": {runtime.QoSCgroupClassBurstable, 1024},
+ 	}, result)
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15202** (2026-12-07): feat: provide the documented way to generate k8s-less config (@smira)
-- **PR #15201** (2026-12-07): test: restart CoreDNS after Kubernetes CA rotation (@smira)
-- **PR #15200** (2026-12-07): feat: sync the SBC list (@smira)
-- **PR #15198** (2026-12-07): fix: match LVM PVs by device identity, not path (@shanduur)
-- **PR #15197** (2026-12-07): fix: mount NRI socket and netns into kube-network-policies (@smira)
-- **PR #15196** (2026-12-07): feat: include amd-pmf kernel modules on amd64 (@coffee-the-dev)
+- **PR #15222** (2026-12-08): docs: rewrite release notes (@smira)
+- **PR #15220** (2026-12-08): fix: trust SideroLink tunnel interface in ingress firewall (@fire833)
+- **PR #15219** (2026-12-08): fix(cli): resolve log view/scroll annoyances (@majabojarska)
+- **PR #15218** (2026-12-08): fix: rank each virtual machine in a CPU partition pool for OOM (@frezbo)
+- **PR #15217** (2026-12-08): fix: don't fail block discovery on devices gone before probe (@smira)
+- **PR #15211** (2026-12-08): feat: use ECDSA P-384 for the Talos API CA (@smira)
 
 ---
 
@@ -2731,55 +2589,48 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. match LVM PVs by device identity, not path
+## X. don't fail block discovery on devices gone before probe
 
 **RULE**:
-When implementing operations in `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/controllers/block/discovery.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b277181`: match LVM PVs by device identity, not path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b49a52d7`: don't fail block discovery on devices gone before probe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/block/discovery.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"path/filepath"
-	"golang.org/x/sys/unix"
-			observedPVByDevice[devKey(pv.TypedSpec().Device)] = pv
-		if _, ok := observedPVByDevice[devKey(device)]; ok {
-		pv, ok := observedPVByDevice[devKey(device)]
+	"os"
+			case xerrors.TagIs[errProbeFailure](err), xerrors.TagIs[errDeviceGone](err):
+	// errDeviceGone is a device which disappeared before it could be probed.
+	errDeviceGone struct{}
+		// the device might be gone between the event and the probe, e.g. a partition which is removed and
+		// re-created by a partition table update: the probe is skipped, as there is nothing to probe, and the
+		// device comes back with an event of its own (or as a partition of its disk, which is probed again)
+		if isDeviceGone(err) {
+			logger.Debug("device is gone, skipping probe", zap.Error(err))
 
-// devKey returns a stable identity for a block device path.
-//
-// The desired PV may be named /dev/dm-N while LVM reports it as
-// /dev/mapper/<name>, so paths alone do not match.
-func devKey(path string) string {
-	var st unix.Stat_t
+			return xerrors.NewTaggedf[errDeviceGone]("blockdevice %s is gone: %w", devPath, err)
+		}
 
-	if unix.Stat(path, &st) == nil && st.Mode&unix.S_IFMT == unix.S_IFBLK {
-		return fmt.Sprintf("%d:%d", unix.Major(st.Rdev), unix.Minor(st.Rdev))
-	}
-
-	if resolved, err := filepath.EvalSymlinks(path); err == nil {
-		return resolved
-	}
-
-	return path
+// isDeviceGone checks whether the error from opening a device means that the device is not there anymore.
+func isDeviceGone(err error) bool {
+	return errors.Is(err, os.ErrNotExist) || errors.Is(err, unix.ENXIO) || errors.Is(err, unix.ENODEV)
 }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			observedPVByDevice[pv.TypedSpec().Device] = pv
-		if _, ok := observedPVByDevice[device]; ok {
-		pv, ok := observedPVByDevice[device]
+			case xerrors.TagIs[errProbeFailure](err):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b277181` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b49a52d7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

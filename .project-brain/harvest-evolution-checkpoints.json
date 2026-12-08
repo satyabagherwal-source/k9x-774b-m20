@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T23:06:28.002Z",
+  "last_updated": "2026-12-08T23:18:53.601Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-08T22:55:16.274Z",
+      "processed_at": "2026-12-08T23:18:51.855Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -483,7 +483,7 @@
       "staged_for_review": 1
     },
     "siderolabs-talos-learnings.md": {
-      "processed_at": "2026-12-07T23:33:52.072Z",
+      "processed_at": "2026-12-08T23:18:49.682Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4368,8 +4368,8 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen4-35b-a3b-fp8-learnings.md": {
-      "processed_at": "2026-12-04T06:36:09.801Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-08T23:18:48.754Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "rosenpass-rosenpass-learnings.md": {
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9042,
+  "total_dossiers_evaluated": 9045,
   "total_canonical_promoted": 826,
-  "total_staged_for_review": 6795
+  "total_staged_for_review": 6797
 }

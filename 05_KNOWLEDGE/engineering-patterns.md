@@ -1002247,3 +1002247,90 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `007a745d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12998. don't fail block discovery on devices gone before probe (Harvested from siderolabs/talos)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "don't fail block discovery on devices gone before probe",
+  "source": "siderolabs/talos",
+  "source_url": "https://github.com/siderolabs/talos",
+  "source_version": "152b0e64",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-08T23:18:43.365Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-siderolabs-talos",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `152b0e64`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/app/machined/pkg/controllers/block/discovery.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b49a52d7`: don't fail block discovery on devices gone before probe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/block/discovery.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"os"
+			case xerrors.TagIs[errProbeFailure](err), xerrors.TagIs[errDeviceGone](err):
+	// errDeviceGone is a device which disappeared before it could be probed.
+	errDeviceGone struct{}
+		// the device might be gone between the event and the probe, e.g. a partition which is removed and
+		// re-created by a partition table update: the probe is skipped, as there is nothing to probe, and the
+		// device comes back with an event of its own (or as a partition of its disk, which is probed again)
+		if isDeviceGone(err) {
+			logger.Debug("device is gone, skipping probe", zap.Error(err))
+
+			return xerrors.NewTaggedf[errDeviceGone]("blockdevice %s is gone: %w", devPath, err)
+		}
+
+// isDeviceGone checks whether the error from opening a device means that the device is not there anymore.
+func isDeviceGone(err error) bool {
+	return errors.Is(err, os.ErrNotExist) || errors.Is(err, unix.ENXIO) || errors.Is(err, unix.ENODEV)
+}
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+			case xerrors.TagIs[errProbeFailure](err):
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b49a52d7` are properly handled with clean fallback behavior.

@@ -17311,3 +17311,5 @@ Every entry in this ledger must capture:
 | `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `1474851c` | Multi-dimensional audit evidence | 2026-12-08T22:55:09.867Z |
 | `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-12-08T23:06:10.391Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `d2308aec` | Multi-dimensional audit evidence | 2026-12-08T23:06:19.849Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T23:18:32.486Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `152b0e64` | Multi-dimensional audit evidence | 2026-12-08T23:18:44.395Z |

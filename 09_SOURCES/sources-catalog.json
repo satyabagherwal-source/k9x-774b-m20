@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "68713c49",
+    "sourceVersion": "152b0e64",
     "license": "MPL-2.0",
-    "contentHash": "907e55c0ffc17f6a533818084d014311fd6bc481c5f43f5bce515cfd413de997",
-    "lastHarvestedAt": "2026-12-07T23:33:37.730Z",
+    "contentHash": "f233e10469a71f2b2874234ebeaf663ac3adbd53025ee5a6555d1d1184777c97",
+    "lastHarvestedAt": "2026-12-08T23:18:44.395Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -14115,8 +14115,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
     "sourceVersion": "hf-qwen-qwen4-35b-a3b-fp8",
     "license": "Open-Source",
-    "contentHash": "db5ccf7ef007a32874865eebf31c0ad79577e1ce52c6f53261ab21c21a47849c",
-    "lastHarvestedAt": "2026-12-04T06:35:27.250Z",
+    "contentHash": "6a8249a4ea4de9083e661e8173b05c3d62e85dd2e7abef9d0092ca3e2718885c",
+    "lastHarvestedAt": "2026-12-08T23:18:32.486Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8"
   },
   "rosenpass-rosenpass": {

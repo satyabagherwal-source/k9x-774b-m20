@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T23:06:19.858Z",
+  "last_updated": "2026-12-08T23:18:44.407Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "907e55c0ffc17f6a533818084d014311fd6bc481c5f43f5bce515cfd413de997",
-      "verified_at": "2026-12-07T23:33:37.739Z",
+      "content_hash": "f233e10469a71f2b2874234ebeaf663ac3adbd53025ee5a6555d1d1184777c97",
+      "verified_at": "2026-12-08T23:18:44.406Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T23:33:37.739Z"
+      "last_updated": "2026-12-08T23:18:44.406Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -21336,14 +21336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-      "content_hash": "db5ccf7ef007a32874865eebf31c0ad79577e1ce52c6f53261ab21c21a47849c",
-      "verified_at": "2026-12-04T06:35:27.257Z",
+      "content_hash": "6a8249a4ea4de9083e661e8173b05c3d62e85dd2e7abef9d0092ca3e2718885c",
+      "verified_at": "2026-12-08T23:18:32.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:35:27.257Z"
+      "last_updated": "2026-12-08T23:18:32.499Z"
     },
     "rosenpass/rosenpass": {
       "repository": "rosenpass/rosenpass",

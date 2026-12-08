@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T23:06:19.855Z",
-  "total_cycles_completed": 16326,
-  "total_learnings_persisted": 16326,
-  "total_rules_promoted": 14077,
+  "last_updated": "2026-12-08T23:18:44.402Z",
+  "total_cycles_completed": 16328,
+  "total_learnings_persisted": 16328,
+  "total_rules_promoted": 14078,
   "history": [
-    {
-      "timestamp": "2026-12-08T05:57:56.415Z",
-      "repository": "datalevin/datalevin",
-      "learningId": "learn-github-datalevin-datalevin",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T06:08:11.864Z",
-      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T06:08:21.302Z",
       "repository": "Agent-Field/agentfield",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T23:06:19.855Z",
       "repository": "loft-sh/vcluster",
       "learningId": "learn-github-loft-sh-vcluster",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:18:32.495Z",
+      "repository": "Qwen/Qwen4-35B-A3B-FP8",
+      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:18:44.402Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

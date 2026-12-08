@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T23:06:27.285Z",
+  "last_updated": "2026-12-08T23:18:52.867Z",
   "total_records": 3651,
   "domains": {
     "A": {
@@ -10384,8 +10384,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "deeb938e0d9e3ba4727a75c2341d76b95bfcdbb42d5d595ddbe444ef9aed69c3",
-      "created_at": "2026-12-08T22:55:16.944Z"
+      "content_hash": "a6a9ab2aab12e42bc6663374ab9fb4466246c3fccf53e5198376c51382cf6094",
+      "created_at": "2026-12-08T23:18:52.867Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14356,8 +14356,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "57990c0ff0ae3b9dfdb2e10c7c50d7e0b005a7a4114213bf19fc9e0f9444b03b",
-      "created_at": "2026-12-07T23:33:38.311Z"
+      "content_hash": "bd728d68494aa94cfc6319ed41a58b138dd7024cdcb26324f3b0a589696a7dca",
+      "created_at": "2026-12-08T23:18:45.236Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14478,8 +14478,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "1c02f8c8a9c889963f093edddb8b6cce62ff6eb8a1c4ddc893dc0c1b55ae1d91",
-      "created_at": "2026-12-07T23:33:52.723Z"
+      "content_hash": "c9f6ac8fb62781126780f289021cf2661b4845c29ff1a5f5d1125054f526c684",
+      "created_at": "2026-12-08T23:18:51.033Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -57107,8 +57107,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen4-35B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8.md",
       "repository": "Qwen/Qwen4-35B-A3B-FP8",
-      "content_hash": "bd4589d81f9c1830973fa84c42f5230c986de084f34e5dbf74a4051ec854312b",
-      "created_at": "2026-12-04T06:35:27.505Z"
+      "content_hash": "cf159492d22880e49bdea3ffe874f08700414d10d733b32def458b21f41770fe",
+      "created_at": "2026-12-08T23:18:32.866Z"
     },
     "DOM-D-6D928793": {
       "record_id": "DOM-D-6D928793",
@@ -57158,8 +57158,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen4-35b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-learnings-research-knowledge-intelligence-hf-qwen-qwen.md",
       "repository": "hf-qwen-qwen4-35b-a3b-fp8-learnings",
-      "content_hash": "cd8a80e29ca5bdef8ed801f43e02b587eb74809127a8df71fc0683b8d7c11140",
-      "created_at": "2026-12-04T06:36:10.234Z"
+      "content_hash": "bcc5897960e761566da1a4d1b6d192326a77ba4bcd04f0c5796e685e2e0bbd80",
+      "created_at": "2026-12-08T23:18:49.225Z"
     },
     "DOM-H-039105B2": {
       "record_id": "DOM-H-039105B2",
