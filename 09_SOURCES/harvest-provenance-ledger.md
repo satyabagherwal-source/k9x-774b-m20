@@ -17281,3 +17281,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-08T21:03:26.049Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `2ba90165` | Multi-dimensional audit evidence | 2026-12-08T21:03:36.957Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `d50bb680` | Multi-dimensional audit evidence | 2026-12-08T21:03:42.533Z |
+| `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-08T21:14:04.350Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `46db6f1f` | Multi-dimensional audit evidence | 2026-12-08T21:14:07.582Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `d91c8ae0` | Multi-dimensional audit evidence | 2026-12-08T21:14:17.319Z |

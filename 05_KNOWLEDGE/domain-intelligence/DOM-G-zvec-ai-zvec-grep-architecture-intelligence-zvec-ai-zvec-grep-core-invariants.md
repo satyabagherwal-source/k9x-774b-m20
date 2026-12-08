@@ -4,24 +4,24 @@
 {
   "source_repository": "zvec-ai/zvec-grep",
   "source_url": "https://github.com/zvec-ai/zvec-grep",
-  "source_version": "202101f2",
+  "source_version": "46db6f1f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T05:54:31.495Z",
+  "timestamp": "2026-12-08T21:14:07.911Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zvec-ai-zvec-grep",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `202101f2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T05:54:31.495Z`  
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `46db6f1f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T21:14:07.911Z`  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zvec-ai/zvec-grep:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T05:54:29.111Z  
+> **Harvest Timestamp**: 2026-12-08T21:14:06.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4399 stars
+- **Stars / Engagement**: 4405 stars
 
 ---
 
@@ -1140,375 +1140,1253 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `202101f2` (2026-12-07)
-**Commit Message**: feat(models): support EmbeddingGemma 2 (#486)
+### Incident Patch 1: `46db6f1f` (2026-12-08)
+**Commit Message**: fix(benchmark): accept PDF detail with hidden workspace status (#505)
 
-**File**: `rust/crates/zg-cli/src/render.rs` (modified, +1/-0)
+**File**: `benchmarks/zg-retrieval/pdf/parse.mjs` (modified, +4/-5)
 ```diff
-@@ -937,6 +937,7 @@ Supported text embedding models (one per workspace):
-   local/all-minilm-l6-v2              local    text         384     256  transformers
-   local/bekko-256-int8                local    text         256   32768  bekko
-   local/bge-small-en-v1.5             local    text         384     512  transformers
-+  local/embeddinggemma-2              local    text         768    8192  llama-cpp
-   local/embeddinggemma-300m           local    text         768    2048  llama-cpp
-   local/gte-modernbert-base           local    text         768    8192  transformers
-   local/jina-embeddings-v2-base-code  local    text         768    8192  transformers
+@@ -147,10 +147,10 @@ export function parseDetail(
+     } else if (/^ {2}(?:Outline|Source|Trace):/.test(line)) {
+       assert.ok(item);
+       item.inBoxes = false;
+-    } else if (/^ {2}Status:/.test(line)) {
+-      assert.equal(line, "  Status: fresh", "stale result");
++    } else if (/^ {2}Status(?=:|\s|$)/.test(line)) {
+       assert.ok(item);
+-      item.fresh = true;
++      // The CLI omits this field when workspace checks are disabled.
++      assert.equal(line, "  Status: fresh", "invalid or stale PDF status");
+     } else if (item?.inBoxes && line.startsWith("    ") && line.trim()) {
+       assert.fail("unrecognized box record");
+     }
+@@ -166,7 +166,7 @@ export function parseDetail(
+   items.sort((a, b) => a.rank - b.rank);
+   for (const [index, hit] of items.entries()) {
+     assert.equal(hit.rank, index + 1, "missing or duplicate native ranks");
+-    assert.ok(hit.pages.length && hit.fresh, "missing PDF metadata");
++    assert.ok(hit.pages.length, "missing PDF pages");
+     assert.ok(
+       (hit.matched_pages ?? []).every((page) => hit.pages.includes(page)),
+       "matched page outside entity range",
+@@ -186,7 +186,6 @@ export function parseDetail(
+       );
+     }
+     delete hit.inBoxes;
+-    delete hit.fresh;
+     delete hit.pointPages;
+   }
+   return items;
 ```
 
-**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model.rs` (modified, +5/-2)
+**File**: `benchmarks/zg-retrieval/test/pdf.test.mjs` (modified, +16/-0)
 ```diff
-@@ -757,15 +757,18 @@ fn llama_context_params(architecture: &str, profile: LlamaContextProfile) -> Lla
-         .with_n_threads_batch(profile.threads)
-         .with_embeddings(true);
-     // Each context processes one complete input at a time.
--    if matches!(architecture, "gemma-embedding" | "qwen3") {
-+    if matches!(
-+        architecture,
-+        "gemma-embedding" | "gemma-embedding2" | "qwen3"
-+    ) {
-         params.with_kv_unified(true)
-     } else {
-         params
+@@ -38,6 +38,18 @@ const pointContext = {
+   root: "/tmp/corpus",
+   documents: [{ path: "manual.pdf", pages: 4 }],
+ };
++test("detail with workspace status hidden preserves the same PDF result", () => {
++  const withoutStatus = pointDetail.replace("  Status: fresh\n", "");
++  assert.deepEqual(
++    parseDetail(withoutStatus, pointContext),
++    parseDetail(pointDetail, pointContext),
++  );
++  assert.throws(
++    () =>
++      parseDetail(withoutStatus.replace("  Pages: 2,4\n", ""), pointContext),
++    /missing PDF pages/,
++  );
++});
+ test("Matched pages stay separate from full entity pages and geometry", () => {
+   const [original] = parseDetail(pointDetail, pointContext);
+   assert.equal(Object.hasOwn(original, "matched_pages"), false);
+@@ -316,6 +328,10 @@ test("parser rejects malformed or stale evidence instead of scoring zero", () =>
+       ),
+     /stale/,
+   );
++  assert.throws(
++    () => parseDetail(detail.replace("Status: fresh", "Status fresh"), context),
++    /status/i,
++  );
+   assert.throws(() => parseDetail("", context), /header/);
+   assert.throws(
+     () =>
+```
+
+---
+
+### Incident Patch 2: `d5281365` (2026-12-08)
+**Commit Message**: fix(engine): share query-priority inference scheduling (#501)
+
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model.rs` (modified, +1/-8)
+```diff
+@@ -603,14 +603,7 @@ impl LlamaCppEmbeddingModel {
+             .await??;
+         loaded
+             .contexts
+-            .run_with_lease(
+-                prepared,
+-                context_size,
+-                options.execution_concurrency,
+-                options.execution_scope.clone(),
+-                options.signal.as_ref(),
+-                options.execution_lease.clone(),
+-            )
++            .run_with_lease(prepared, context_size, options)
+             .await
      }
  }
- 
- fn llama_micro_batch_capacity(architecture: &str, batch_capacity: u32) -> u32 {
--    if architecture == "gemma-embedding" {
-+    if matches!(architecture, "gemma-embedding" | "gemma-embedding2") {
-         // The non-causal encoder must process the whole input in one physical
-         // batch. Splitting at 256 tokens triggers a native assertion.
-         batch_capacity.max(1)
 ```
 
-**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/tests.rs` (modified, +20/-6)
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/pool.rs` (modified, +71/-59)
 ```diff
-@@ -3,6 +3,7 @@ use crate::models::catalog::{EmbeddingCatalogEntry, get_embedding_model_catalog_
+@@ -1,22 +1,44 @@
+ //! Shared context ownership and dispatch of independent embedding inputs.
+-use std::collections::{BTreeMap, VecDeque};
++use std::{
++    collections::{BTreeMap, VecDeque},
++    num::NonZeroUsize,
++};
  
- #[cfg(feature = "cuda")]
- mod cuda_shutdown;
-+mod embeddinggemma2;
- mod qwen;
+ use tokio::sync::{oneshot, watch};
  
- pub(super) fn test_resources(contexts: usize) -> Arc<LlamaResources> {
-@@ -365,12 +366,25 @@ fn gemma_context_reuses_capacity_when_the_whole_batch_fits_the_lower_tier() {
++use crate::models::runtime::priority::PriorityQueue;
++
++mod waiters;
++use waiters::{PendingWorker, WaitingOperation, dispatch_waiters};
++
+ use super::worker::Submission;
  
- #[test]
- fn embeddinggemma_micro_batch_covers_long_inputs_without_changing_qwen() {
--    for tokens in [1, 32, 255, 256, 257, 1_024, 2_048] {
--        let batch = llama_batch_capacity(tokens, 2_048).expect("batch capacity");
--        let gemma = llama_micro_batch_capacity("gemma-embedding", batch);
--        assert_eq!(gemma, batch);
--        assert!(usize::try_from(gemma).expect("micro batch") >= tokens);
--        assert_eq!(llama_micro_batch_capacity("qwen3", batch), batch.min(256));
-+    for (architecture, context) in [("gemma-embedding", 2_048), ("gemma-embedding2", 8_192)] {
-+        for tokens in [1, 32, 255, 256, 257, 1_024, 2_048, context as usize] {
-+            let batch = llama_batch_capacity(tokens, context).expect("batch capacity");
-+            let gemma = llama_micro_batch_capacity(architecture, batch);
-+            assert_eq!(gemma, batch);
-+            assert!(usize::try_from(gemma).expect("micro batch") >= tokens);
-+            assert_eq!(llama_micro_batch_capacity("qwen3", batch), batch.min(256));
-+            let params = llama_context_params(
-+                architecture,
-+                LlamaContextProfile {
-+                    context_size: context,
-+                    batch_capacity: batch,
-+                    micro_batch_capacity: gemma,
-+                    threads: 1,
-+                },
-+            );
-+            assert!(params.kv_unified());
-+            assert_eq!(params.n_ubatch(), batch);
-+        }
-     }
- }
- 
-```
-
-**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/tests/embeddinggemma2.rs` (added, +202/-0)
-```diff
-@@ -0,0 +1,202 @@
-+use super::*;
-+
-+const REFERENCE: &str = "local/embeddinggemma-2";
-+
-+#[tokio::test]
-+async fn cancelled_embeddinggemma2_preparation_does_not_acquire_artifacts() {
-+    let cache = tempfile::tempdir().expect("isolated cache");
-+    let model = LlamaCppEmbeddingModel::new(
-+        entry(REFERENCE),
-+        ModelConfig {
-+            cache_dir: Some(cache.path().to_owned()),
-+            device: Some(Device::Cpu),
-+            ..ModelConfig::default()
-+        },
-+        ModelComputeRuntime::for_test(2),
-+        test_resources(2),
-+    );
-+    let signal = CancellationToken::new();
-+    signal.cancel();
-+    let error = model
-+        .prepare(EmbeddingPrepareOptions {
-+            signal: Some(signal),
-+            ..EmbeddingPrepareOptions::default()
-+        })
-+        .await
-+        .expect_err("cancelled preparation");
-+    assert_eq!(error.code(), crate::EngineError::CANCELLED);
-+    assert!(model.state.lock().await.is_none());
-+    assert_eq!(std::fs::read_dir(cache.path()).expect("cache").count(), 0);
-+}
-+
-+#[tokio::test]
-+#[ignore = "requires ZVEC_GREP_TEST_MODEL_CACHE with pinned EmbeddingGemma 2 Q8_0; tests the 8192-token boundary"]
-+async fn cached_embeddinggemma2_cpu_preserves_vectors_and_context_limits() {
-+    check_model(Device::Cpu).await;
-+}
-+
-+#[cfg(target_os = "macos")]
-+#[tokio::test]
-+#[ignore = "requires cached EmbeddingGemma 2 and Metal; no CPU fallback; tests the 8192-token boundary"]
-+async fn cached_embeddinggemma2_metal_preserves_vectors_and_context_limits() {
-+    check_model(Device::Metal).await;
-+}
-+
-+#[cfg(all(any(target_os = "linux", target_os = "windows"), feature = "cuda"))]
-+#[tokio::test]
-+#[ignore = "requires cached EmbeddingGemma 2 and CUDA plugins; run in a fresh process; no CPU fallback"]
-+async fn cached_embeddinggemma2_cuda_preserves_vectors_and_context_limits() {
-+    check_model(Device::Cuda).await;
-+}
-+
-+async fn check_model(device: Device) {
-+    init_llama_test_logs();
-+    let cache = env::var_os("ZVEC_GREP_TEST_MODEL_CACHE")
-+        .map(PathBuf::from)
-+        .expect("ZVEC_GREP_TEST_MODEL_CACHE must point at the model cache");
-+    let config = entry(REFERENCE);
-+    let model = LlamaCppEmbeddingModel::new(
-+        config,
-+        ModelConfig {
-+            cache_dir: Some(cache),
-+            device: Some(device),
-+            ..ModelConfig::default()
-+        },
-+        ModelComputeRuntime::shared(),
-+        test_resources(4),
-+    );
-+    let loaded = model
-+        .ensure_loaded(None, None, None)
-+        .await
-+        .expect("cached model");
-+    assert_eq!(loaded.gpu, device != Device::Cpu);
-+    assert_eq!(
-+        loaded
-+            .model
-+            .meta_val_str("general.architecture")
-+            .expect("architecture"),
-+        "gemma-embedding2"
-+    );
-+    assert_eq!(
-+        loaded.contexts.backend,
-+        match device {
-+            Device::Cpu => LlamaExecutionBackend::Cpu,
-+            Device::Cuda => LlamaExecutionBackend::Cuda,
-+            _ => LlamaExecutionBackend::OtherGpu,
-+        }
-+    );
-+
-+    check_api_vectors(&model).await;
-+    let current = model.state.lock().await;
-+    assert!(Arc::ptr_eq(
-+        current.as_ref().expect("loaded model"),
-+        &loaded
-+    ));
-+    drop(current);
-+    check_context_limits(&loaded, config).await;
-+}
-+
-+async fn check_api_vectors(model: &LlamaCppEmbeddingModel) {
-+    // Exercise both task prefixes, context concurrency, and cancellation recovery
-+    // through the same embedding API used by production and the microbenchmark.
-+    let inputs = [
-+        vec![Content::Text("find authentication middleware".to_owned())],
-+        vec![Content::Text("configuration parsing ".repeat(160))],
-+    ];
-+    for purpose in [EmbeddingPurpose::Query, EmbeddingPurpose::Document] {
-+        let options = EmbeddingOptions {
-+            purpose,
-+            ..EmbeddingOptions::default()
-+        };
-+        let reference = model
-+            .embed(&inputs, options.clone())
-+            .await
-+            .expect("single context");
-+        let signal = CancellationToken::new();
-+        signal.cancel();
-+        let error = model
-+            .embed(
-+                &inputs,
-+                EmbeddingOptions {
-+                    signal: Some(signal),
-+                    ..options.clone()
-+                },
-+            )
-+            .await
-+            .expect_err("cancelled embedding");
-+        assert_eq!(error.code(), crate::EngineError::CANCELLED);
-+        let actual = model
-+            .embed(
-+                &inputs,
-+                EmbeddingOptions {
-+                    execution_concurrency: 4,
-+                    ..options
-+                },
-+            )
-+            .await
-+            .expect("recover with multiple contexts");
-+        assert!(actual.truncated.is_empty());
-+        assert_eq!(actual.vectors.len(), inputs.len());
-+        for (actual, expected) in actual.vectors.iter().zip(&reference.vectors) {
-+            assert_
-```
-
-**File**: `rust/crates/zg-engine/src/models/catalog/entries.rs` (modified, +63/-1)
-```diff
-@@ -15,6 +15,12 @@ const EMBEDDINGGEMMA_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
-     sha256: "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
- }];
- 
-+const EMBEDDINGGEMMA2_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
-+    path: "embeddinggemma-2-Q8_0.gguf",
-+    size: 309_855_456,
-+    sha256: "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135",
-+}];
-+
- const QWEN3_GGUF_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
-     path: "Qwen3-Embedding-0.6B-Q8_0.gguf",
-     size: 639_150_592,
-@@ -222,7 +228,7 @@ const NOMIC_ARTIFACTS: &[ArtifactConfig] = &[
-     },
- ];
- 
--const CATALOG: [EmbeddingCatalogEntry; 16] = [
-+const CATALOG: [EmbeddingCatalogEntry; 17] = [
-     EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
-         reference: "local/embeddinggemma-300m",
-         provider: "local",
-@@ -246,6 +252,29 @@ const CATALOG: [EmbeddingCatalogEntry; 16] = [
-         context_size: 2_048,
-         max_batch_size: 16,
-     }),
-+    EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
-+        reference: "local/embeddinggemma-2",
-+        provider: "local",
-+        model: "embeddinggemma-2",
-+        uri: "hf:ggml-org/embeddinggemma-2-GGUF/embeddinggemma-2-Q8_0.gguf#6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
-+        cache_file: "hf_ggml-org_embeddinggemma-2-Q8_0.gguf",
-+        download: &ArtifactDownloadConfig {
-+            hugging_face: ArtifactSourceConfig {
-+                repo: "ggml-org/embeddinggemma-2-GGUF",
-+                revision: "6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
-+            },
-+            model_scope: Some(ArtifactSourceConfig {
-+                repo: "ggml-org/embeddinggemma-2-GGUF",
-+                revision: "ccfaaf482db54c98ba5a8ede1f02a206757a5c6c",
-+            }),
-+            artifacts: EMBEDDINGGEMMA2_ARTIFACTS,
-+        },
-+        dimension: 768,
-+        metric: EmbeddingMetric::Cosine,
-+        format: "embeddinggemma",
-+        context_size: 8_192,
-+        max_batch_size: 16,
-+    }),
-     EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
-         reference: "local/qwen3-embedding-0.6b",
-         provider: "local",
-@@ -623,6 +652,7 @@ mod tests {
-             references,
-             [
-                 "local/embeddinggemma-300m",
-+                "local/embeddinggemma-2",
-                 "local/qwen3-embedding-0.6b",
-                 "qwen/text-embedding-v4",
-                 "qwen/qwen3.7-text-embedding",
-@@ -661,4 +691,36 @@ mod tests {
-         assert_eq!(flash.backend(), "qwen");
-         assert_eq!(flash.dimension(), 1_024);
-     }
-+
-+    #[test]
-+    fn embeddinggemma2_uses_pinned_text_weights_and_supported_context() {
-+        let entry = get_embedding_model_catalog_entry("local/embeddinggemma-2")
-+            .expect("EmbeddingGemma 2 must be selectable");
-+        let config = entry.llama_cpp_config().expect("GGUF backend");
-+        assert_eq!(config.dimension, 768);
-+        assert_eq!(config.context_size, 8_192);
-+        assert_eq!(config.max_batch_size, 16);
-+        assert_eq!(config.format, "embeddinggemma");
-+        assert_eq!(config.download.artifacts.len(), 1);
-+        let artifact = &config.download.artifacts[0];
-+        assert_eq!(artifact.path, "embeddinggemma-2-Q8_0.gguf");
-+        assert_eq!(artifact.size, 309_855_456);
-+        assert_eq!(
-+            artifact.sha256,
-+            "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135"
-+        );
-+        assert_eq!(
-+            config.download.hugging_face.revision,
-+            "6ea3e3a309d12a4779cfda98b8c19800d2d5da71"
-+        );
-+        assert_eq!(
-+            config
-+                .download
-+                .model_scope
-+                .expect("verified mirror")
-+                .revision,
-+            "ccfaaf482db54c98ba5a8ede1f02a206757a5c6c"
-+        );
-+        assert!(config.uri.ends_with(config.download.hugging_face.revision));
-+    }
- }
-```
-
-**File**: `rust/crates/zg-engine/src/models/tests/catalog_main_oracle.rs` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ const MAIN_CATALOG_SOURCE_REVISION: &str = "8d0d5e277f37d897e83749cdaa0e9c07f5e9
- fn is_post_typescript_freeze(reference: &str) -> bool {
-     matches!(
-         reference,
--        "local/bekko-256-int8" | "qwen/qwen3.7-text-embedding-flash"
-+        "local/bekko-256-int8" | "qwen/qwen3.7-text-embedding-flash" | "local/embeddinggemma-2"
-     )
- }
- 
-```
-
-**File**: `rust/crates/zg-engine/src/models/tests/real_model_smoke.rs` (modified, +2/-1)
-```diff
-@@ -12,11 +12,12 @@ use crate::{
-     },
+ use super::{
+-    Arc, CancellationToken, EmbeddingResult, LlamaContextPool, LlamaContextProfile,
+-    LlamaContextWorker, LlamaExecutionBackend, LlamaExecutionBudget, LlamaModel, LlamaResources,
+-    LlamaWorkerJob, LlamaWorkerLease, LlamaWorkerResponse, ModelError, Ordering,
+-    PreparedLlamaBatch, PreparedLlamaInput, StdMutex, check_cancelled, llama_batch_capacity,
+-    llama_context_worker, llama_micro_batch_capacity, lock_llama_mutex,
++    Arc, CancellationToken, EmbeddingOptions, EmbeddingPurpose, EmbeddingResult, LlamaContextPool,
++    LlamaContextProfile, LlamaContextWorker, LlamaExecutionBackend, LlamaExecutionBudget,
++    LlamaModel, LlamaResources, LlamaWorkerJob, LlamaWorkerLease, LlamaWorkerResponse, ModelError,
++    Ordering, PreparedLlamaBatch, PreparedLlamaInput, StdMutex, check_cancelled,
++    llama_batch_capacity, llama_context_worker, llama_micro_batch_capacity, lock_llama_mutex,
  };
  
--const CI_MODELS: [&str; 9] = [
-+const CI_MODELS: [&str; 10] = [
-     "local/bekko-256-int8",
-     "local/potion-code-16m-v2",
-     "local/all-minilm-l6-v2",
-     "local/embeddinggemma-300m",
-+    "local/embeddinggemma-2",
-     "local/bge-small-en-v1.5",
-     "local/multilingual-e5-small",
-     "local/jina-embeddings-v2-base-code",
+-#[derive(Default)]
+ pub(super) struct LlamaContextPoolState {
+     pub(super) workers: Vec<Arc<LlamaContextWorker>>,
+     admission: ContextAdmission,
++    pending: PriorityQueue<WaitingOperation>,
++}
++
++impl Default for LlamaContextPoolState {
++    fn default() -> Self {
++        Self {
++            workers: Vec::new(),
++            admission: ContextAdmission::default(),
++            // Each dispatch is one input. Periodic document turns keep a long
++            // query stream from starving indexing without alternating every input.
++            pending: PriorityQueue::with_document_turns(
++                NonZeroUsize::new(256).expect("nonzero query burst"),
++            ),
++        }
++    }
+ }
+ 
+ #[derive(Default)]
+@@ -202,6 +224,7 @@ struct LlamaBatchExecution {
+     context_size: u32,
+     budget: LlamaExecutionBudget,
+     concurrency: usize,
++    purpose: EmbeddingPurpose,
+ }
+ 
+ impl LlamaBatchExecution {
+@@ -287,10 +310,12 @@ impl LlamaContextPool {
+         self.run_with_lease(
+             prepared,
+             context_size,
+-            execution_concurrency,
+-            scope,
+-            signal,
+-            None,
++            &EmbeddingOptions {
++                execution_concurrency,
++                execution_scope: scope,
++                signal: signal.cloned(),
++                ..EmbeddingOptions::default()
++            },
+         )
+         .await
+     }
+@@ -299,11 +324,10 @@ impl LlamaContextPool {
+         &self,
+         prepared: PreparedLlamaBatch,
+         context_size: u32,
+-        execution_concurrency: usize,
+-        scope: Option<Arc<()>>,
+-        signal: Option<&CancellationToken>,
+-        execution_lease: Option<Arc<dyn Send + Sync>>,
++        options: &EmbeddingOptions,
+     ) -> Result<EmbeddingResult, ModelError> {
++        let signal = options.signal.as_ref();
++        let execution_concurrency = options.execution_concurrency;
+         check_cancelled(signal)?;
+         let architecture = self
+             .model
+@@ -320,14 +344,15 @@ impl LlamaContextPool {
+             context_size,
+             budget,
+             concurrency: execution_concurrency,
++            purpose: options.purpose,
+         };
+-        let operation = self.register_operation(budget.contexts, scope);
++        let operation = self.register_operation(budget.contexts, options.execution_scope.clone());
+         run_prepared(
+             prepared,
+             execution,
+             operation,
+             signal,
+-            execution_lease,
++            options.execution_lease.clone(),
+             || self.create_worker(),
+         )
+         .await
+@@ -347,14 +372,15 @@ impl LlamaContextPool {
+         operation: &Arc<LlamaOperationLease>,
+         signal: Option<&CancellationToken>,
+     ) -> Result<LlamaWorkerLease, ModelError> {
++        let mut waiting =
++            PendingWorker::new(Arc::clone(operation), EmbeddingPurpose::Document, signal);
+         loop {
+-            let generation = self.completion.generation();
+             check_cancelled(signal)?;
+-            if let Some(worker) = operation.try_lease_worker(|| self.create_worker())? {
++            if let Some(worker) = waiting.try_lease(|| self.create_worker())? {
+                 return Ok(worker);
+             }
+             tokio::select! {
+-                () = self.completion.wait(generation) => {},
++                () = waiting.wait() => {},
+                 () = cancelled(signal) => check_cancelled(signal)?,
+             }
+         }
+@@ -394,6 +420,7 @@ async fn run_prepared(
+         .collect::<Result<VecDeque<_>, ModelError>>()?;
+     let completion = Arc::clone(&operation.completion);
+
+```
+
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/pool/tests.rs` (modified, +230/-0)
+```diff
+@@ -3,6 +3,177 @@ use super::super::{LlamaToken, LlamaWorkerMessage, should_fallback_to_cpu};
+ use super::*;
+ use std::sync::{atomic::AtomicBool, mpsc};
+ 
++#[test]
++fn selected_queries_keep_their_capacity_even_when_later_callers_run_first() {
++    let pool = TestPool::new(1);
++    {
++        let operation = || LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
++        let native = operation()
++            .try_lease_worker(|| Ok(idle_worker()))
++            .expect("worker admission")
++            .expect("worker admission");
++        let mut document = PendingWorker::new(operation(), EmbeddingPurpose::Document, None);
++        let mut first = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
++        let mut second = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
++        drop(native);
++        let mut newcomer = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
++        // Deliberately poll in the opposite order: only the selected oldest query
++        // may own the released slot, regardless of Tokio's task wake order.
++        for waiter in [&mut newcomer, &mut document, &mut second] {
++            assert!(
++                waiter
++                    .try_lease(|| panic!("not selected"))
++                    .expect("worker admission")
++                    .is_none()
++            );
++        }
++        for waiter in [&mut first, &mut second, &mut newcomer, &mut document] {
++            let worker = waiter
++                .try_lease(|| Ok(idle_worker()))
++                .expect("worker admission")
++                .expect("selected");
++            assert_eq!(pool.in_flight(), 1);
++            drop(worker);
++        }
++    }
++    pool.assert_released();
++}
++
++#[test]
++fn continuous_queries_eventually_release_capacity_to_a_document() {
++    let pool = TestPool::new(1);
++    {
++        let operation = || LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
++        let native = operation()
++            .try_lease_worker(|| Ok(idle_worker()))
++            .expect("worker admission")
++            .expect("worker admission");
++        let mut document = PendingWorker::new(operation(), EmbeddingPurpose::Document, None);
++        let mut query = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
++        drop(native);
++        for _ in 0..256 {
++            let lease = query
++                .try_lease(|| Ok(idle_worker()))
++                .expect("worker admission")
++                .expect("selected query");
++            query = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
++            drop(lease);
++        }
++        assert!(
++            query
++                .try_lease(|| panic!("document turn"))
++                .expect("admission")
++                .is_none()
++        );
++        let lease = document
++            .try_lease(|| Ok(idle_worker()))
++            .expect("worker admission")
++            .expect("document makes progress");
++        drop(lease);
++        drop(
++            query
++                .try_lease(|| Ok(idle_worker()))
++                .expect("admission")
++                .expect("query resumes"),
++        );
++    }
++    pool.assert_released();
++}
++
++#[test]
++fn cancelled_waiters_and_abandoned_grants_do_not_hold_capacity() {
++    let pool = TestPool::new(1);
++    {
++        let operation = || LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
++        let native = operation()
++            .try_lease_worker(|| Ok(idle_worker()))
++            .expect("worker admission")
++            .expect("worker admission");
++        let signal = CancellationToken::new();
++        let mut cancelled = PendingWorker::new(operation(), EmbeddingPurpose::Query, Some(&signal));
++        let abandoned = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
++        let mut survivor = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
++        signal.cancel();
++        drop(native);
++        assert!(
++            cancelled
++                .try_lease(|| panic!("cancelled"))
++                .expect("worker admission")
++                .is_none()
++        );
++        assert!(
++            survivor
++                .try_lease(|| panic!("earlier grant is held"))
++                .expect("worker admission")
++                .is_none()
++        );
++        drop(abandoned);
++        let lease = survivor
++            .try_lease(|| Ok(idle_worker()))
++            .expect("worker admission")
++            .expect("reassigned");
++        assert_eq!(pool.in_flight(), 1);
++        drop(lease);
++    }
++    pool.assert_released();
++}
++
++#[test]
++fn queued_operation_limits_preserve_usable_parallel_capacity() {
++    let pool = TestPool::new(2);
++    {
++        let small = LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
++        let other = LlamaOperationLease::register(&pool.state, &pool.completion, 2, None);
++        let first = small
++     
+```
+
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/pool/waiters.rs` (added, +135/-0)
+```diff
+@@ -0,0 +1,135 @@
++//! Reserve capacity for selected waiters before waking them. A newly arriving
++//! request cannot steal that reservation, even if its task is polled first.
++use std::sync::atomic::AtomicBool;
++
++use tokio::sync::Notify;
++
++use super::{
++    Arc, CancellationToken, EmbeddingPurpose, LlamaContextPoolState, LlamaContextWorker,
++    LlamaOperationLease, LlamaWorkerLease, ModelError, Ordering, lock_llama_mutex,
++};
++
++#[derive(Default)]
++struct Readiness {
++    granted: AtomicBool,
++    changed: Notify,
++}
++
++pub(super) struct WaitingOperation {
++    operation: usize,
++    readiness: Arc<Readiness>,
++    signal: Option<CancellationToken>,
++}
++
++pub(super) struct PendingWorker {
++    operation: Arc<LlamaOperationLease>,
++    readiness: Arc<Readiness>,
++    transferred: bool,
++}
++
++impl PendingWorker {
++    pub(super) fn new(
++        operation: Arc<LlamaOperationLease>,
++        purpose: EmbeddingPurpose,
++        signal: Option<&CancellationToken>,
++    ) -> Self {
++        let readiness = Arc::new(Readiness::default());
++        {
++            let mut state = lock_llama_mutex(&operation.state);
++            state.pending.push(
++                purpose,
++                WaitingOperation {
++                    operation: operation.id,
++                    readiness: Arc::clone(&readiness),
++                    signal: signal.cloned(),
++                },
++            );
++            dispatch_waiters(&mut state);
++        }
++        Self {
++            operation,
++            readiness,
++            transferred: false,
++        }
++    }
++
++    pub(super) async fn wait(&self) {
++        while !self.readiness.granted.load(Ordering::Acquire) {
++            self.readiness.changed.notified().await;
++        }
++    }
++
++    pub(super) fn try_lease(
++        &mut self,
++        create_worker: impl FnOnce() -> Result<Arc<LlamaContextWorker>, ModelError>,
++    ) -> Result<Option<LlamaWorkerLease>, ModelError> {
++        if !self.readiness.granted.load(Ordering::Acquire) {
++            return Ok(None);
++        }
++        let mut state = lock_llama_mutex(&self.operation.state);
++        let worker = state
++            .workers
++            .iter()
++            .find(|worker| {
++                !worker.busy.load(Ordering::Acquire) && !worker.failed.load(Ordering::Acquire)
++            })
++            .cloned();
++        let worker = if let Some(worker) = worker {
++            worker
++        } else {
++            let worker = create_worker()?;
++            state.workers.push(Arc::clone(&worker));
++            worker
++        };
++        worker.busy.store(true, Ordering::Release);
++        self.transferred = true;
++        tracing::debug!(
++            pooled_workers = state.workers.len(),
++            active_context_jobs = state.admission.in_flight,
++            shared_context_limit = state.admission.limit(),
++            "llama.cpp context acquired"
++        );
++        Ok(Some(LlamaWorkerLease {
++            operation: Arc::clone(&self.operation),
++            worker,
++        }))
++    }
++}
++
++impl Drop for PendingWorker {
++    fn drop(&mut self) {
++        if self.transferred {
++            return;
++        }
++        let mut state = lock_llama_mutex(&self.operation.state);
++        if self.readiness.granted.load(Ordering::Acquire) {
++            state.admission.release(self.operation.id);
++        } else {
++            state
++                .pending
++                .remove_if(|pending| Arc::ptr_eq(&pending.readiness, &self.readiness));
++        }
++        dispatch_waiters(&mut state);
++    }
++}
++
++pub(super) fn dispatch_waiters(state: &mut LlamaContextPoolState) {
++    if state.admission.in_flight >= state.admission.limit() {
++        return;
++    }
++    state.pending.remove_if(|pending| {
++        pending
++            .signal
++            .as_ref()
++            .is_some_and(CancellationToken::is_cancelled)
++    });
++    let LlamaContextPoolState {
++        admission, pending, ..
++    } = state;
++    while admission.in_flight < admission.limit()
++        && let Some(waiter) = pending.pop_eligible(|waiter| admission.try_acquire(waiter.operation))
++    {
++        waiter.readiness.granted.store(true, Ordering::Release);
++        waiter.readiness.changed.notify_one();
++    }
++}
+```
+
+**File**: `rust/crates/zg-engine/src/models/backends/transformers/model/scheduler.rs` (modified, +16/-32)
+```diff
+@@ -1,6 +1,5 @@
+ //! Bounded input storage, parallel CPU preparation, and prioritized native work.
+ use std::{
+-    collections::VecDeque,
+     panic::{AssertUnwindSafe, catch_unwind},
+     time::Instant,
+ };
+@@ -9,6 +8,8 @@ use tokio::{
+     task::JoinSet,
+ };
+ 
++use crate::models::runtime::priority::PriorityQueue;
++
+ use super::{
+     Arc, CancellationToken, Content, EmbeddingOptions, EmbeddingPurpose, EmbeddingResult,
+     LoadedTransformersModel, ModelComputeRuntime, ModelError, PreparedBatch, StdMutex,
+@@ -32,8 +33,9 @@ pub(super) struct InferenceQueue {
+ struct QueueState {
+     running: bool,
+     generation: u64,
+-    queries: VecDeque<Request>,
+-    documents: VecDeque<Request>,
++    // Preserve ORT's strict query priority: a document request is a whole batch,
++    // so forcing periodic turns can add seconds to an already queued query.
++    pending: PriorityQueue<Request>,
+ }
+ 
+ pub(super) struct Admission {
+@@ -73,10 +75,7 @@ impl Drop for DriverGuard {
+         let mut state = lock_std_mutex(&self.queue.state);
+         if state.generation == self.generation {
+             let error = ModelError::internal("ONNX inference worker stopped").shared();
+-            for request in state.queries.drain(..) {
+-                request.complete(Err(error.clone()));
+-            }
+-            for request in state.documents.drain(..) {
++            for request in state.pending.remove_if(|_| true) {
+                 request.complete(Err(error.clone()));
+             }
+             state.running = false;
+@@ -274,42 +273,27 @@ impl Request {
+ 
+ impl QueueState {
+     fn push_back(&mut self, request: Request) {
+-        if request.options.purpose == EmbeddingPurpose::Query {
+-            self.queries.push_back(request);
+-        } else {
+-            self.documents.push_back(request);
+-        }
++        self.pending.push(request.options.purpose, request);
+     }
+ 
+     fn next_eligible(&mut self, mut reserve: impl FnMut(&EmbeddingOptions) -> bool) -> Work {
+-        discard_cancelled(&mut self.queries);
+-        discard_cancelled(&mut self.documents);
+-        // Queries take priority. Skip operations at their execution limit so
+-        // other clients can use idle sessions within the shared pool capacity.
+-        for queue in [&mut self.queries, &mut self.documents] {
+-            if let Some(index) = queue.iter().position(|request| reserve(&request.options)) {
+-                return Work::Infer(Box::new(queue.remove(index).expect("selected request")));
+-            }
++        for request in self.pending.remove_if(Request::cancelled) {
++            request.complete(Err(cancelled()));
+         }
+-        if self.queries.is_empty() && self.documents.is_empty() {
++        if let Some(request) = self
++            .pending
++            .pop_eligible(|request| reserve(&request.options))
++        {
++            return Work::Infer(Box::new(request));
++        }
++        if self.pending.is_empty() {
+             Work::Empty
+         } else {
+             Work::Blocked
+         }
+     }
+ }
+ 
+-fn discard_cancelled(queue: &mut VecDeque<Request>) {
+-    let pending = std::mem::take(queue);
+-    for request in pending {
+-        if request.cancelled() {
+-            request.complete(Err(cancelled()));
+-        } else {
+-            queue.push_back(request);
+-        }
+-    }
+-}
+-
+ fn prepare(
+     mut request: Request,
+     loaded: &LoadedTransformersModel,
+```
+
+**File**: `rust/crates/zg-engine/src/models/backends/transformers/model/scheduler/tests.rs` (modified, +31/-6)
+```diff
+@@ -59,10 +59,30 @@ async fn queries_precede_documents() {
+         panic!("query ready")
+     };
+     assert_eq!(selected.options.purpose, EmbeddingPurpose::Query);
+-    assert_eq!(state.documents.len(), 1);
++    assert_eq!(state.pending.len(EmbeddingPurpose::Document), 1);
+     assert!(matches!(state.next_eligible(|_| true), Work::Infer(_)));
+ }
+ 
++#[tokio::test]
++async fn a_long_query_stream_does_not_force_an_expensive_document_batch() {
++    let queue = InferenceQueue::default();
++    let mut state = QueueState::default();
++    let (document, _doc) = request(&queue, EmbeddingPurpose::Document, 64).await;
++    state.push_back(document);
++    for _ in 0..512 {
++        let (query, _query) = request(&queue, EmbeddingPurpose::Query, 64).await;
++        state.push_back(query);
++        let Work::Infer(selected) = state.next_eligible(|_| true) else {
++            panic!("query ready");
++        };
++        assert_eq!(selected.options.purpose, EmbeddingPurpose::Query);
++    }
++    let Work::Infer(selected) = state.next_eligible(|_| true) else {
++        panic!("document ready after queries");
++    };
++    assert_eq!(selected.options.purpose, EmbeddingPurpose::Document);
++}
++
+ #[tokio::test]
+ async fn each_request_runs_immediately_with_its_original_batch_shape() {
+     for budget in [1, 2, 4] {
+@@ -86,7 +106,7 @@ async fn each_request_runs_immediately_with_its_original_batch_shape() {
+                 (rows, width)
+             );
+         }
+-        assert!(state.documents.is_empty());
++        assert_eq!(state.pending.len(EmbeddingPurpose::Document), 0);
+     }
+ }
+ 
+@@ -248,7 +268,12 @@ async fn dropping_a_worker_releases_pending_calls_without_stopping_a_new_generat
+         generation: 1,
+     });
+     assert!(lock_std_mutex(&queue.state).running);
+-    assert_eq!(lock_std_mutex(&queue.state).queries.len(), 1);
++    assert_eq!(
++        lock_std_mutex(&queue.state)
++            .pending
++            .len(EmbeddingPurpose::Query),
++        1
++    );
+     drop(DriverGuard {
+         queue: Arc::clone(&queue),
+         generation: 2,
+@@ -301,14 +326,14 @@ async fn single_lane_waiter_does_not_block_a_two_lane_request_or_an_eligible_que
+         panic!("eligible C2 request");
+     };
+     assert_eq!(selected.options.execution_concurrency, 2);
+-    assert_eq!(state.documents.len(), 1);
+-    assert_eq!(state.queries.len(), 1);
++    assert_eq!(state.pending.len(EmbeddingPurpose::Document), 1);
++    assert_eq!(state.pending.len(EmbeddingPurpose::Query), 1);
+     // Once lane 0 becomes available, the query wins over the waiting document.
+     let Work::Infer(selected) = state.next_eligible(|_| true) else {
+         panic!("eligible query");
+     };
+     assert_eq!(selected.options.purpose, EmbeddingPurpose::Query);
+-    assert_eq!(state.documents.len(), 1);
++    assert_eq!(state.pending.len(EmbeddingPurpose::Document), 1);
+     assert!(matches!(state.next_eligible(|_| false), Work::Blocked));
+ }
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/models/runtime/mod.rs` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@ pub(crate) mod llama_config;
+ mod manager;
+ pub(crate) mod onnx;
+ pub(crate) mod ort_config;
++pub(crate) mod priority;
+ 
+ pub(super) use compute::ModelComputeRuntime;
+ pub(crate) use concurrency::{batch_concurrency, resolve_index_concurrency};
+```
+
+**File**: `rust/crates/zg-engine/src/models/runtime/priority.rs` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++//! Ready-work ordering shared by native backends. Resource ownership stays with
++//! the backend: selecting a request must reserve its capacity in the same critical section.
++use std::{collections::VecDeque, num::NonZeroUsize};
++
++use crate::domain::model::EmbeddingPurpose;
++
++pub(crate) struct PriorityQueue<T> {
++    queries: VecDeque<T>,
++    documents: VecDeque<T>,
++    query_burst: usize,
++    query_burst_limit: Option<NonZeroUsize>,
++}
++
++impl<T> Default for PriorityQueue<T> {
++    fn default() -> Self {
++        Self {
++            queries: VecDeque::new(),
++            documents: VecDeque::new(),
++            query_burst: 0,
++            query_burst_limit: None,
++        }
++    }
++}
++
++impl<T> PriorityQueue<T> {
++    /// Opt into bounded query bursts when the backend's native work units make
++    /// document turns suitable. This bounds dispatches, not elapsed waiting time.
++    /// The default preserves strict query priority, including for large batches.
++    pub(crate) fn with_document_turns(query_burst_limit: NonZeroUsize) -> Self {
++        Self {
++            query_burst_limit: Some(query_burst_limit),
++            ..Self::default()
++        }
++    }
++
++    pub(crate) fn push(&mut self, purpose: EmbeddingPurpose, request: T) {
++        match purpose {
++            EmbeddingPurpose::Query => self.queries.push_back(request),
++            EmbeddingPurpose::Document => self.documents.push_back(request),
++        }
++    }
++
++    /// FIFO among eligible requests in each class. An operation at its limit
++    /// must not prevent another operation from using otherwise idle capacity.
++    pub(crate) fn pop_eligible(&mut self, mut reserve: impl FnMut(&T) -> bool) -> Option<T> {
++        if self
++            .query_burst_limit
++            .is_some_and(|limit| self.query_burst >= limit.get())
++            && let Some(index) = self.documents.iter().position(&mut reserve)
++        {
++            self.query_burst = 0;
++            return self.documents.remove(index);
++        }
++        if let Some(index) = self.queries.iter().position(&mut reserve) {
++            if let Some(limit) = self.query_burst_limit {
++                self.query_burst = if self.documents.is_empty() {
++                    0
++                } else {
++                    self.query_burst.saturating_add(1).min(limit.get())
++                };
++            }
++            return self.queries.remove(index);
++        }
++        if let Some(index) = self.documents.iter().position(reserve) {
++            self.query_burst = 0;
++            return self.documents.remove(index);
++        }
++        None
++    }
++
++    pub(crate) fn is_empty(&self) -> bool {
++        self.queries.is_empty() && self.documents.is_empty()
++    }
++
++    /// Retain queue allocations and survivor order; removed values are dropped
++    /// by the caller, which may need to release its resource-state lock first.
++    pub(crate) fn remove_if(&mut self, mut remove: impl FnMut(&T) -> bool) -> Vec<T> {
++        let mut removed = Vec::new();
++        for queue in [&mut self.queries, &mut self.documents] {
++            for _ in 0..queue.len() {
++                let item = queue.pop_front().expect("queued request");
++                if remove(&item) {
++                    removed.push(item);
++                } else {
++                    queue.push_back(item);
++                }
++            }
++        }
++        if self.documents.is_empty() {
++            self.query_burst = 0;
++        }
++        removed
++    }
++
++    #[cfg(test)]
++    pub(crate) fn len(&self, purpose: EmbeddingPurpose) -> usize {
++        match purpose {
++            EmbeddingPurpose::Query => self.queries.len(),
++            EmbeddingPurpose::Document => self.documents.len(),
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests;
+```
+
+---
+
+### Incident Patch 3: `dcf03497` (2026-12-08)
+**Commit Message**: fix(graph): filter incompatible languages before resolving receiver types (#500)
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs` (modified, +110/-86)
+```diff
+@@ -33,8 +33,7 @@ use tokio_util::sync::CancellationToken;
+ use super::pipeline::throw_if_cancelled;
+ use super::preprocessor::MacroTimeline;
+ use crate::domain::{
+-    EdgeProvenance, FileFormat, GraphEdgeKind, SymbolType, formats_for_path,
+-    reference_compatible_with,
++    EdgeProvenance, FileFormat, GraphEdgeKind, SymbolType, reference_compatible_with,
+ };
+ use crate::extraction::{PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE};
+ use crate::storage::graph::{
+@@ -248,9 +247,6 @@ struct RuleCaches {
+     tsconfigs: HashMap<String, Result<Option<Arc<module_config::TsConfig>>, ()>>,
+     go_modules: HashMap<String, Option<String>>,
+     importing_paths: HashMap<u32, Option<String>>,
+-    /// File formats of each candidate's file, read once per file instead of
+-    /// re-parsing the path for every reference that names the same symbol.
+-    candidate_formats: HashMap<u32, Option<Vec<FileFormat>>>,
+     importing_files: HashMap<u32, Vec<u32>>,
+     module_paths: HashMap<(String, String), bool>,
+     /// Missing-module checks against this sweep's fixed path snapshot. Relative
+@@ -269,8 +265,8 @@ struct RuleCaches {
+     declared_bindings: HashMap<String, Vec<DeclaredBinding>>,
+     /// Whether one qualified scope names a type, the evidence that tells a
+     /// method from a free function when a bare call spells its name. Keyed by
+-    /// scope, read once per sweep.
+-    owner_is_type: HashMap<String, bool>,
++    /// language and scope, read once per sweep.
++    owner_is_type: HashMap<Option<FileFormat>, HashMap<String, bool>>,
+     /// Files one file's include/import chain reaches, transitively. A TU-local
+     /// declaration in an included file is still inside the includer's
+     /// translation unit, so the closure answers reachability for the whole
+@@ -474,16 +470,24 @@ fn name_hits<'s>(
+     stored: &StoredPendingRef,
+     caches: &mut RuleCaches,
+ ) -> crate::EngineResult<Option<Vec<&'s NameIndexEntry>>> {
+-    let Some(raw) = snapshot.lookup_candidates(&stored.name_tail) else {
+-        return Ok(None);
+-    };
+     // The language gate runs first: preference for definitions is only
+     // meaningful among candidates that can host this reference.
+-    let compatible = filter_compatible_hits(snapshot, stored, raw, &mut caches.candidate_formats);
++    let Some(compatible) = compatible_candidates(snapshot, &stored.name_tail, &stored.language)
++    else {
++        return Ok(None);
++    };
+     // Reachability and callability are facts about the candidates, so they
+     // narrow the set before any rule reads it.
+     let reachable = linkage_reachable(store, snapshot, stored, compatible, caches)?;
+-    let callable = callable_targets(snapshot, stored, reachable, &mut caches.owner_is_type);
++    let callable = callable_targets(
++        snapshot,
++        stored,
++        reachable,
++        caches
++            .owner_is_type
++            .entry(FileFormat::parse(&stored.language))
++            .or_default(),
++    );
+     // A name a nearer scope also declares binds to that declaration: the
+     // enclosing namespace is searched before the workspace.
+     let visible = enclosing_scope_hits(snapshot, stored, callable);
+@@ -703,30 +707,23 @@ fn record_import_scope(
+ /// sets — then reasons over same-language evidence only. The gate never
+ /// discards on missing information: unknown reference languages, missing
+ /// candidate paths, and unregistered extensions all keep their entries.
+-/// [`prefer_definitions`] runs right after it, so a definition only ever
+-/// supersedes a declaration of the reference's own language.
+-fn filter_compatible_hits<'s>(
++/// Callers apply [`prefer_definitions`] to the compatible candidates so a
++/// definition can only supersede a declaration the reference could address.
++fn compatible_candidates<'s>(
+     snapshot: &'s ResolutionSnapshot,
+-    stored: &StoredPendingRef,
+-    hits: &'s [NameIndexEntry],
+-    candidate_formats: &mut HashMap<u32, Option<Vec<FileFormat>>>,
+-) -> Vec<&'s NameIndexEntry> {
+-    let reference = FileFormat::parse(&stored.language);
+-    let mut filtered = Vec::with_capacity(hits.len());
+-    for hit in hits {
+-        let formats = match candidate_formats.entry(hit.file_id) {
+-            Entry::Occupied(entry) => entry.into_mut(),
+-            Entry::Vacant(entry) => entry.insert(
+-                snapshot
+-                    .file_path(hit.file_id)
+-                    .map(|path| formats_for_path(Path::new(path))),
+-            ),
+-        };
+-        if language_compatible_formats(reference, formats.as_deref()) {
+-            filtered.push(hit);
+-        }
+-    }
+-    filtered
++    name: &str,
++    language: &str,
++) -> Option<Vec<&'s NameIndexEntry>> {
++    let reference = FileFormat::parse(language);
++    Some(
++        snapshot
++            .lookup_candidates(name)?
++            .iter()
++            .filter(|hit| {
++                language_compatible_formats(reference, snapshot.file_formats(hit.file_id))
++            })
++            .collect(),
++  
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/bindings.rs` (modified, +15/-15)
+```diff
+@@ -246,10 +246,9 @@ fn type_definition(
+         else {
+             return Ok(None);
+         };
+-        let candidates: Vec<_> = snapshot
+-            .lookup_candidates(short)
++        let candidates: Vec<_> = super::compatible_candidates(snapshot, short, &stored.language)
+             .unwrap_or_default()
+-            .iter()
++            .into_iter()
+             .filter(|hit| {
+                 hit.symbol_type
+                     .is_some_and(|kind| is_type_scope(kind) || kind == SymbolType::Alias)
+@@ -264,10 +263,9 @@ fn type_definition(
+         });
+     }
+     name = name.trim();
+-    let candidates: Vec<_> = snapshot
+-        .lookup_candidates(name)
++    let candidates: Vec<_> = super::compatible_candidates(snapshot, name, &stored.language)
+         .unwrap_or_default()
+-        .iter()
++        .into_iter()
+         .filter(|hit| {
+             hit.symbol_type
+                 .is_some_and(|kind| is_type_scope(kind) || kind == SymbolType::Alias)
+@@ -294,10 +292,9 @@ fn java_type_definition(
+ ) -> crate::EngineResult<Option<NameIndexEntry>> {
+     let name = binding.ty.replace('.', "::");
+     let short = name.rsplit("::").next().unwrap_or(&name);
+-    let candidates: Vec<_> = snapshot
+-        .lookup_candidates(short)
++    let candidates: Vec<_> = super::compatible_candidates(snapshot, short, &stored.language)
+         .unwrap_or_default()
+-        .iter()
++        .into_iter()
+         .filter(|hit| hit.symbol_type.is_some_and(is_type_scope))
+         .collect();
+     let local: Vec<_> = candidates
+@@ -925,10 +922,14 @@ fn resolve_member(
+     if stored.language == "go" {
+         return Ok(None);
+     }
+-    let root = ClassScope::at(snapshot, owner.qualified_name.clone(), Some(owner.file_id));
++    let root = ClassScope::at(
++        snapshot,
++        owner.qualified_name.clone(),
++        Some(owner.file_id),
++        &stored.language,
++    );
+     let mut scopes = vec![root.clone()];
+-    let branched =
+-        collect_base_scopes(store, snapshot, &root, &mut scopes, &mut HashSet::new(), 8)?;
++    let branched = collect_base_scopes(store, snapshot, &root, &mut scopes, &stored.language, 8)?;
+     let hierarchy_hits: Vec<_> = hits
+         .iter()
+         .filter(|hit| {
+@@ -1132,10 +1133,9 @@ fn go_symbol_at(
+     let Some(directory) = go_import_directory(store, snapshot, caches, file, package)? else {
+         return Ok(None);
+     };
+-    let candidates: Vec<_> = snapshot
+-        .lookup_candidates(short)
++    let candidates: Vec<_> = super::compatible_candidates(snapshot, short, "go")
+         .unwrap_or_default()
+-        .iter()
++        .into_iter()
+         .filter(|hit| {
+             snapshot
+                 .file_path(hit.file_id)
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/cpp_types.rs` (modified, +5/-9)
+```diff
+@@ -2,14 +2,14 @@
+ //! Template arguments identify wrappers; project members require one class body.
+ //! These per-sweep caches never outlive the workspace resolution snapshot.
+ 
+-use std::collections::{HashMap, HashSet};
++use std::collections::HashMap;
+ use tree_sitter::{Node, Parser};
+ 
+ use super::{
+     ClassScope, DeclaredBinding, FileFormat, GraphEdgeKind, IndexStore, NameIndexEntry, Outcome,
+     ResolutionSnapshot, Rule, RuleCaches, StoredPendingRef, SymbolType, collect_base_scopes,
+-    formats_for_path, is_type_scope, language_compatible_formats, member_resolution,
+-    prefer_definitions, unique_arity_match,
++    is_type_scope, language_compatible_formats, member_resolution, prefer_definitions,
++    unique_arity_match,
+ };
+ 
+ #[derive(Clone, Eq, Hash, PartialEq)]
+@@ -89,10 +89,7 @@ fn scopes(scope: &str) -> Vec<&str> {
+ }
+ 
+ fn compatible(snapshot: &ResolutionSnapshot, hit: &NameIndexEntry) -> bool {
+-    let formats = snapshot
+-        .file_path(hit.file_id)
+-        .map(|path| formats_for_path(std::path::Path::new(path)));
+-    language_compatible_formats(Some(FileFormat::Cpp), formats.as_deref())
++    language_compatible_formats(Some(FileFormat::Cpp), snapshot.file_formats(hit.file_id))
+ }
+ 
+ /// Keep nested template arguments while erasing them from the name index key.
+@@ -395,8 +392,7 @@ fn member(
+         entity: Some(owner.entity_id.clone()),
+     };
+     let mut scopes = vec![root.clone()];
+-    let branched =
+-        collect_base_scopes(store, snapshot, &root, &mut scopes, &mut HashSet::new(), 8)?;
++    let branched = collect_base_scopes(store, snapshot, &root, &mut scopes, "cpp", 8)?;
+     let mut inherited = None;
+     for scope in scopes {
+         let declarations = hits
+```
+
+**File**: `rust/crates/zg-engine/src/storage/store/resolution.rs` (modified, +28/-4)
+```diff
+@@ -18,7 +18,7 @@ use tokio_util::sync::CancellationToken;
+ use super::{IndexStore, StoreState, graph_disabled, graph_error};
+ use crate::{
+     EngineError, EngineResult,
+-    domain::FileId,
++    domain::{FileFormat, FileId, formats_for_path},
+     storage::{
+         graph::{
+             DeclaredBinding, EntityRecord, ImportReference, NameIndexEntry, PendingRefPage,
+@@ -72,7 +72,18 @@ impl ResolutionSnapshot {
+     /// every platform. Hidden files have no path: their specifiers must not
+     /// anchor imports.
+     pub(crate) fn file_path(&self, file_id: u32) -> Option<&str> {
+-        self.paths.indexed_by_id.get(&file_id).map(String::as_str)
++        self.paths
++            .indexed_by_id
++            .get(&file_id)
++            .map(|file| file.path.as_str())
++    }
++
++    /// All formats the indexed file's name can represent (including shared headers).
++    pub(crate) fn file_formats(&self, file_id: u32) -> Option<&[FileFormat]> {
++        self.paths
++            .indexed_by_id
++            .get(&file_id)
++            .map(|file| file.formats.as_slice())
+     }
+ 
+     /// The Indexed file owning `relative_path`, or `None` when absent or hidden.
+@@ -159,13 +170,20 @@ struct PathIndex {
+     /// IDs of files that finished indexing.
+     indexed: HashSet<u32>,
+     /// Path of every Indexed file, by ID.
+-    indexed_by_id: HashMap<u32, String>,
++    indexed_by_id: HashMap<u32, IndexedPath>,
+     /// ID of every Indexed file, by path.
+     indexed_by_path: HashMap<String, u32>,
+     /// Path of every file snapshot, including unfinished ones.
+     known: HashSet<String>,
+ }
+ 
++struct IndexedPath {
++    path: String,
++    /// File formats of each candidate's file, read once per file instead of
++    /// re-parsing the path for every reference that names the same symbol.
++    formats: Vec<FileFormat>,
++}
++
+ impl PathIndex {
+     fn read(state: &StoreState) -> EngineResult<Self> {
+         let mut index = Self::default();
+@@ -178,7 +196,13 @@ impl PathIndex {
+             if file.index_status().is_indexed() {
+                 let id = file.id().get();
+                 index.indexed.insert(id);
+-                index.indexed_by_id.insert(id, path.clone());
++                index.indexed_by_id.insert(
++                    id,
++                    IndexedPath {
++                        path: path.clone(),
++                        formats: formats_for_path(std::path::Path::new(&path)),
++                    },
++                );
+                 index.indexed_by_path.insert(path.clone(), id);
+             }
+             index.known.insert(path);
+```
+
+**File**: `rust/crates/zg-engine/tests/call_resolution_regressions.rs` (modified, +235/-7)
+```diff
+@@ -3,7 +3,7 @@
+ mod support;
+ 
+ use serde_json::{Value, json};
+-use std::fs;
++use std::{fs, path::Path};
+ use support::{EmbeddingServer, configure_remote_model, index_options};
+ use zg_engine::{ZvecGrep, api::relationships::RelationshipOptions};
+ 
+@@ -161,21 +161,25 @@ async fn check_case(case: Case) {
+         fs::create_dir_all(path.parent().expect("source parent")).expect("source directory");
+         fs::write(path, file.source).expect("write source");
+     }
++    check_indexed_queries(&root, true, case.name, &case.queries).await;
++}
++
++async fn check_indexed_queries(root: &Path, rebuild: bool, case: &str, queries: &[Query]) {
+     let engine = ZvecGrep::new();
+-    let mut options = index_options(&root);
++    let mut options = index_options(root);
+     options.graph_indexing = Some(true);
+-    options.rebuild = true;
++    options.rebuild = rebuild;
+     let indexed = engine.index(options).await;
+     engine.close();
+     let indexed = indexed.expect("index sources");
+-    assert_eq!(indexed.files_failed, 0, "{}: {indexed:?}", case.name);
++    assert_eq!(indexed.files_failed, 0, "{case}: {indexed:?}");
+ 
+     // Query a reopened store so the assertions cover persisted relationships.
+     let engine = ZvecGrep::new();
+     let mut errors = Vec::new();
+-    for query in case.queries {
++    for query in queries {
+         let options = RelationshipOptions {
+-            root: Some(root.clone()),
++            root: Some(root.to_path_buf()),
+             symbol: query.symbol.into(),
+             limit: Some(50),
+             globs: query.file.into_iter().map(Into::into).collect(),
+@@ -197,7 +201,231 @@ async fn check_case(case: Case) {
+         }
+     }
+     engine.close();
+-    assert!(errors.is_empty(), "{}: {}", case.name, errors.join("\n"));
++    assert!(errors.is_empty(), "{case}: {}", errors.join("\n"));
++}
++
++#[tokio::test]
++async fn unrelated_language_types_preserve_inherited_and_typed_calls() {
++    let directory = tempfile::tempdir().expect("source workspace");
++    let root = directory.path().canonicalize().expect("canonical root");
++    let server = EmbeddingServer::start().expect("local embedding server");
++    configure_remote_model(&root, server.address).expect("embedding configuration");
++    fs::write(
++        root.join("example.py"),
++        "class PyBase:
++    def work(self): pass
++class Child(PyBase):
++    def emit(self): self.work()
++class Client:
++    def send(self): pass
++class Unrelated:
++    def work(self): pass
++    def send(self): pass
++def forward(client: Client): client.send()
++def ambiguous(x: Shared): x.send()
++",
++    )
++    .expect("write Python callers");
++    for module in ["one.py", "two.py"] {
++        fs::write(
++            root.join(module),
++            "class Shared:\n    def send(self): pass\n",
++        )
++        .expect("write same-language namesakes");
++    }
++    fs::write(
++        root.join("Example.java"),
++        "class Base { void notifyLater() {} }
++class JavaChild extends Base { void emit() { super.notifyLater(); } }
++class Unrelated { void notifyLater() {} }
++",
++    )
++    .expect("write Java caller");
++    let callees = |file, symbol, target| Query {
++        operation: "callees",
++        symbol,
++        file: Some(file),
++        expected: json!([{"name": symbol, "filePath": file, "edges": [
++            {"symbol": {"name": target, "filePath": file}}
++        ]}]),
++    };
++    let mut queries = vec![
++        callees("example.py", "Child::emit", "PyBase::work"),
++        callees("example.py", "forward", "Client::send"),
++        Query {
++            operation: "callees",
++            symbol: "ambiguous",
++            file: Some("example.py"),
++            expected: json!([{"name": "ambiguous", "edges": []}]),
++        },
++        callees("Example.java", "JavaChild::emit", "Base::notifyLater"),
++    ];
++    check_indexed_queries(&root, true, "before addition", &queries).await;
++
++    let cpp = root.join("example.cpp");
++    fs::write(
++        &cpp,
++        "struct CppBase { void work() {} };
++struct Child : CppBase { void emit() { this->work(); } };
++struct Unrelated { void work() {} };
++namespace decoy { struct Client {}; }
++struct JavaChild {};
++struct Base {};
++struct Shared {};
++",
++    )
++    .expect("add C++ namesakes");
++    queries.push(callees("example.cpp", "Child::emit", "CppBase::work"));
++    check_indexed_queries(&root, false, "incremental addition", &queries).await;
++    check_indexed_queries(&root, true, "mixed-language rebuild", &queries).await;
++    fs::remove_file(cpp).expect("remove C++ namesakes");
++    queries.pop();
++    check_indexed_queries(&root, false, "incremental removal", &queries).await;
++}
++
++#[tokio::test]
++async fn cpp_namespaces_and_using_members_ignore_python_classes() {
++    let directory = tempfile::tempdir().expect("workspace");
++    let root = directory.path().canonicalize().expect("canonical root");
++    let server = EmbeddingServer::start().expect("embedding server");
++    configure_remote_model(&root
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #505** (2026-12-08): fix(benchmark): accept PDF detail with hidden workspace status (@feihongxu0824)
+- **PR #501** (2026-12-08): fix(engine): share query-priority inference scheduling (@feihongxu0824)
+- **PR #500** (2026-12-08): fix(graph): prevent cross-language type collisions in call resolution (@egolearner)
+- **PR #499** (closed): fix(ci): validate retrieval suites with pinned harness locks (@zhanglei1949)
+- **PR #498** (2026-12-07): feat(cli): add Antigravity MCP integration (@egolearner)
 - **PR #493** (closed): feat(engine): resolve C# member calls across files (@liulx20)
-- **PR #492** (2026-12-04): feat(bench): drive embedding load with independent clients (@feihongxu0824)
-- **PR #486** (2026-12-07): feat(models): support EmbeddingGemma 2 (@feihongxu0824)
-- **PR #483** (closed): Index nested code entities with source-mapped fragments and evidence-based deduplication (@egolearner)
-- **PR #479** (2026-12-04): ci: add manual PDF extraction quality benchmark (@feihongxu0824)
-- **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
 
 ---
 
@@ -1528,31 +2406,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. models): support EmbeddingGemma 2
+## X. benchmark): accept PDF detail with hidden workspace status
 
 **RULE**:
-When implementing operations in `rust/crates/zg-cli/src/render.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/zg-retrieval/pdf/parse.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `202101f2`: models): support EmbeddingGemma 2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46db6f1f`: benchmark): accept PDF detail with hidden workspace status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-cli/src/render.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/zg-retrieval/pdf/parse.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  local/embeddinggemma-2              local    text         768    8192  llama-cpp
+    } else if (/^ {2}Status(?=:|\s|$)/.test(line)) {
+      // The CLI omits this field when workspace checks are disabled.
+      assert.equal(line, "  Status: fresh", "invalid or stale PDF status");
+    assert.ok(hit.pages.length, "missing PDF pages");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    } else if (/^ {2}Status:/.test(line)) {
+      assert.equal(line, "  Status: fresh", "stale result");
+      item.fresh = true;
+    assert.ok(hit.pages.length && hit.fresh, "missing PDF metadata");
+    delete hit.fresh;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `202101f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46db6f1f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

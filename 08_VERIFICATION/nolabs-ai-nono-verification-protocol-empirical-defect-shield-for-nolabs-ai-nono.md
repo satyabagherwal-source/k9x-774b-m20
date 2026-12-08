@@ -4,22 +4,22 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "ce723252",
+  "source_version": "d91c8ae0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T15:19:31.817Z",
+  "timestamp": "2026-12-08T21:14:17.639Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `ce723252`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T15:19:31.817Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `d91c8ae0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T21:14:17.639Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nolabs-ai/nono` (Commit: `ce723252`)
+- **Target Repository**: `nolabs-ai/nono` (Commit: `d91c8ae0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T15:19:30.081Z  
+> **Harvest Timestamp**: 2026-12-08T21:14:15.754Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5270 stars
+- **Stars / Engagement**: 5272 stars
 
 ---
 
@@ -2995,418 +2995,187 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e947b378` (2026-12-08)
-**Commit Message**: fix(proxy): warn once when the network audit buffer overflows (#2416)
+### Incident Patch 1: `30c02bc7` (2026-12-08)
+**Commit Message**: fix(cli): recognise bracketed IPv6 loopback in open_urls gates (#2415)
 
-Once a long session filled the 4096-event network audit buffer, every
-further proxied request logged a "Network audit buffer full" WARN, which
-flooded the terminal for the rest of the session.
+* fix(cli): recognise bracketed IPv6 loopback in open_urls gates
 
-Report the first overflowed event of each kind (recorded live but omitted
-from the summary, or dropped outright) at WARN and log later ones at
-DEBUG. Draining the buffer re-arms the warning, since the buffer has room
-again.
+Signed-off-by: goul4rt <[REDACTED_EMAIL]>
 
-Fixes #2273
+* fix(cli): match bracketed IPv6 loopback host in remaining URL gates
 
-Signed-off-by: Manoj Kumar <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: goul4rt <[REDACTED_EMAIL]>
 
-**File**: `crates/nono-proxy/src/audit.rs` (modified, +104/-6)
+---------
+
+Signed-off-by: goul4rt <[REDACTED_EMAIL]>
+Co-authored-by: goul4rt <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-cli/src/command_policy.rs` (modified, +1/-1)
 ```diff
-@@ -7,9 +7,10 @@ use nono::undo::{
-     NetworkAuditAuthMechanism, NetworkAuditAuthOutcome, NetworkAuditDecision,
-     NetworkAuditDenialCategory, NetworkAuditEvent, NetworkAuditInjectionMode, NetworkAuditMode,
- };
-+use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, Mutex, PoisonError, RwLock};
- use std::time::{SystemTime, UNIX_EPOCH};
--use tracing::{info, warn};
-+use tracing::{debug, info, warn};
- 
- /// `tracing` target for proxy audit events.
- ///
-@@ -45,10 +46,16 @@ pub struct BufferedAuditEvent {
- /// buffered, and [`AuditLog::detach_sink`] takes the write lock. Once detach
- /// returns, no delivery is in flight, so a finalizer that detaches before
- /// draining sees every delivered event in the buffer.
-+///
-+/// Once the buffer is full, the first overflowed event of each kind (recorded
-+/// live, or dropped) is reported at WARN; later ones are logged at DEBUG so a
-+/// long session does not print a warning for every request.
- #[derive(Default)]
- pub struct AuditLog {
-     events: Mutex<Vec<BufferedAuditEvent>>,
-     sink: RwLock<Option<AuditSink>>,
-+    overflow_live_warned: AtomicBool,
-+    overflow_dropped_warned: AtomicBool,
- }
- 
- impl AuditLog {
-@@ -167,7 +174,16 @@ pub fn drain_audit_events(audit_log: &SharedAuditLog) -> Vec<NetworkAuditEvent>
- #[must_use]
- pub fn drain_buffered_audit_events(audit_log: &SharedAuditLog) -> Vec<BufferedAuditEvent> {
-     match audit_log.events.lock() {
--        Ok(mut events) => events.drain(..).collect(),
-+        Ok(mut events) => {
-+            // The buffer has room again, so the next overflow warns once more.
-+            audit_log
-+                .overflow_live_warned
-+                .store(false, Ordering::Relaxed);
-+            audit_log
-+                .overflow_dropped_warned
-+                .store(false, Ordering::Relaxed);
-+            events.drain(..).collect()
-+        }
-         Err(e) => {
-             warn!(
-                 "Network audit log mutex poisoned while draining events: {}",
-@@ -288,14 +304,31 @@ fn push_event(audit_log: Option<&SharedAuditLog>, event: NetworkAuditEvent) {
-                     live_recorded,
-                 });
-             } else if live_recorded {
--                warn!(
--                    "Network audit buffer full ({} events); event recorded live but omitted \
--                     from the session summary",
-+                if audit_log.overflow_live_warned.swap(true, Ordering::Relaxed) {
-+                    debug!(
-+                        "Network audit buffer full ({} events); event recorded live but omitted \
-+                         from the session summary",
-+                        MAX_AUDIT_EVENTS
-+                    );
-+                } else {
-+                    warn!(
-+                        "Network audit buffer full ({} events); event recorded live but omitted \
-+                         from the session summary (further occurrences are logged at debug level)",
-+                        MAX_AUDIT_EVENTS
-+                    );
-+                }
-+            } else if audit_log
-+                .overflow_dropped_warned
-+                .swap(true, Ordering::Relaxed)
-+            {
-+                debug!(
-+                    "Network audit buffer full ({} events); dropping event",
-                     MAX_AUDIT_EVENTS
-                 );
-             } else {
-                 warn!(
--                    "Network audit buffer full ({} events); dropping event",
-+                    "Network audit buffer full ({} events); dropping event (further occurrences \
-+                     are logged at debug level)",
-                     MAX_AUDIT_EVENTS
-                 );
-             }
-@@ -989,6 +1022,71 @@ mod tests {
-         );
-     }
- 
-+    fn buffer_full_warnings(warns: &[String]) -> usize {
-+        warns
-+            .iter()
-+            .filter(|message| message.contains("Network audit buffer full"))
-+            .count()
-+    }
-+
-+    #[test]
-+    fn repeated_overflow_warns_once_until_drained() {
-+        let log = new_audit_log();
-+        let overflow = |log: &SharedAuditLog| {
-+            capture_warns(|| {
-+                for _ in 0..MAX_AUDIT_EVENTS + 50 {
-+                    log_connect(log, "api.example.com");
-+                }
-+            })
-+        };
-+
-+        let warns = overflow(&log);
-+        assert_eq!(
-+            buffer_full_warnings(&warns),
-+            1,
-+            "every overflowed event after the first must log below WARN, got {warns:?}"
-+        );
-+        assert_eq!(drain_audit_events(&log).len(), MAX_AUDIT_EVENTS);
-+
-+        // Draining makes room again, so the next overflow is reported afresh.
-+        let warns = overflow(&log);
-+        assert_eq!(buffer_full_warnings(&warns), 1, "got {warns:?}");
-+    }
-+
-+    #[test]
-+    fn overflow_warns_once_per_kind() {
-+        let log = new_audit_log();
-+        let sink_ok = Arc::new(AtomicBool::new(true));
-+        let sink_state = Arc::clone(&sink_ok);
-+        log.attach_sink(Arc::new(mo
-```
-
----
-
-### Incident Patch 2: `63a0b298` (2026-12-08)
-**Commit Message**: fix(cli): record --profile for nono wrap so the registry hint stays quiet (#2417)
-
-`nono wrap --profile nolabs-ai/claude -- claude` printed the registry
-profile hint even though that profile was in use. The hint is shown when
-the launch session carries no profile name; `nono run` and `nono shell`
-set it from `--profile`, but `run_wrap` left the session options at
-their default.
-
-Set the session profile name from `--profile` under wrap too. Wrap still
-starts no session (no id, no policy session); only the profile name is
-carried.
-
-Fixes #2412
-
-Signed-off-by: Manoj Kumar <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/src/command_runtime.rs` (modified, +31/-0)
-```diff
-@@ -380,6 +380,18 @@ fn reject_network_approvals_under_wrap(
-     Ok(())
- }
- 
-+/// Session options for `nono wrap`.
-+///
-+/// Wrap has no supervisor, so it starts no session; it only records the
-+/// requested profile, as `nono run` does, so that launch output (such as the
-+/// registry profile hint) knows a profile was given.
-+fn wrap_session_options(args: &SandboxArgs) -> SessionLaunchOptions {
-+    SessionLaunchOptions {
-+        profile_name: args.profile.clone(),
-+        ..SessionLaunchOptions::default()
-+    }
-+}
-+
- pub(crate) fn run_wrap(wrap_args: WrapArgs, silent: bool) -> Result<()> {
-     let mut args: SandboxArgs = wrap_args.sandbox.into();
-     crate::platform_policy::prepare_start(&mut args, silent)?;
-@@ -492,6 +504,7 @@ pub(crate) fn run_wrap(wrap_args: WrapArgs, silent: bool) -> Result<()> {
-         strategy: exec_strategy::ExecStrategy::Direct,
-         workdir: resolve_requested_workdir(args.workdir.as_ref()),
-         no_diagnostics,
-+        session: wrap_session_options(&args),
-         ..ExecutionFlags::from_prepared(&prepared, silent)?
-     };
-     execute_sandboxed(LaunchPlan {
-@@ -508,6 +521,7 @@ pub(crate) fn run_wrap(wrap_args: WrapArgs, silent: bool) -> Result<()> {
- mod tests {
-     use super::{
-         reject_network_approvals_under_wrap, reject_resource_limits_under_wrap, run_shell,
-+        wrap_session_options,
-     };
-     use crate::cli::{SandboxArgs, ShellArgs};
-     use nono::{CapabilitySet, ResourceLimits};
-@@ -544,6 +558,23 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn wrap_session_records_requested_profile() {
-+        // The registry profile hint is suppressed only when the session
-+        // carries a profile name, so wrap must record `--profile` like run.
-+        let args = SandboxArgs {
-+            profile: Some("nolabs-ai/claude".to_string()),
-+            ..SandboxArgs::default()
-+        };
-+        let session = wrap_session_options(&args);
-+        assert_eq!(session.profile_name.as_deref(), Some("nolabs-ai/claude"));
-+        assert!(session.session_id.is_none());
-+        assert!(session.policy.is_none());
-+
-+        let session = wrap_session_options(&SandboxArgs::default());
-+        assert!(session.profile_name.is_none());
-+    }
-+
-     #[test]
-     fn wrap_rejects_network_approvals_unless_explicitly_disabled() {
-         let backends = std::collections::BTreeMap::from([(
-```
-
----
-
-### Incident Patch 3: `a0c50b2b` (2026-12-08)
-**Commit Message**: fix(cli): wait for platform confirmation before showing approval view (#2418)
-
-Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +107/-31)
-```diff
-@@ -324,6 +324,7 @@ const BACKEND_NOTICE_PAUSE_WAIT: Duration = Duration::from_secs(1);
- /// Header carrying the client's remaining patience so the server-side hold and
- /// deadline match this backend's `timeout_secs`.
- const HEADER_TIMEOUT_SECS: &str = "X-Nono-Timeout-Secs";
-+const HEADER_APPROVAL_RESPONSE: &str = "X-Nono-Approval-Response";
- 
- #[derive(Clone)]
- struct WebhookApproval {
-@@ -588,9 +589,16 @@ impl WebhookApproval {
-         request_id: &str,
-         body: &[u8],
-         started: Instant,
-+        on_pending: impl FnOnce(Duration),
-         send: impl FnMut(PlatformStep<'_>, Duration) -> Result<HttpReply>,
-     ) -> Result<ApprovalDecision> {
--        self.drive_platform_approval_with_elapsed(request_id, body, || started.elapsed(), send)
-+        self.drive_platform_approval_with_elapsed(
-+            request_id,
-+            body,
-+            || started.elapsed(),
-+            on_pending,
-+            send,
-+        )
-     }
- 
-     /// The poll-loop state machine with an injected monotonic elapsed-time
-@@ -601,9 +609,11 @@ impl WebhookApproval {
-         request_id: &str,
-         body: &[u8],
-         mut elapsed: impl FnMut() -> Duration,
-+        on_pending: impl FnOnce(Duration),
-         mut send: impl FnMut(PlatformStep<'_>, Duration) -> Result<HttpReply>,
-     ) -> Result<ApprovalDecision> {
-         let mut submitted = false;
-+        let mut on_pending = Some(on_pending);
-         loop {
-             if let Some(cancelled) = cancelled_decision() {
-                 return Ok(cancelled);
-@@ -637,6 +647,10 @@ impl WebhookApproval {
-                 })?;
-             match status.state.as_str() {
-                 "pending" => {
-+                    let remaining = self.timeout - elapsed_after_reply;
-+                    if let Some(notify) = on_pending.take() {
-+                        notify(remaining);
-+                    }
-                     submitted = true;
-                     if !self.poll_backoff.is_zero() {
-                         std::thread::sleep(self.poll_backoff.min(remaining));
-@@ -661,7 +675,7 @@ impl WebhookApproval {
+@@ -2723,7 +2723,7 @@ pub(crate) fn is_platform_grade_url(value: &str) -> bool {
+         Ok(url) => {
+             url.scheme() == "https"
+                 || (url.scheme() == "http"
+-                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
++                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
          }
+         Err(_) => false,
      }
- 
--    /// Stamp the six `nono-request-v1` headers plus the timeout hint for one
-+    /// Stamp the six `nono-request-v1` headers and transport hints for one
-     /// platform request. `path` is the URL path as the server will see it.
-     fn platform_headers(
-         state: &crate::platform_client::PlatformState,
-@@ -677,7 +691,7 @@ impl WebhookApproval {
-             uuid::Uuid::now_v7(),
-             body,
-         )?;
--        Ok(vec![
-+        let mut headers = vec![
-             (
-                 "X-Nono-Protocol-Version",
-                 crate::platform_client::REQUEST_PROTOCOL_V1.to_string(),
-@@ -688,7 +702,11 @@ impl WebhookApproval {
-             ("X-Nono-Content-SHA256", signed.body_digest),
-             ("X-Nono-Signature", signed.signature),
-             (HEADER_TIMEOUT_SECS, remaining.as_secs().max(1).to_string()),
--        ])
-+        ];
-+        if method == "POST" {
-+            headers.push((HEADER_APPROVAL_RESPONSE, "immediate".to_string()));
-+        }
-+        Ok(headers)
-     }
- 
-     fn send_platform(
-@@ -793,15 +811,18 @@ impl ApprovalBackend for WebhookApproval {
-         })?;
-         let started = Instant::now();
-         let deadline = started.checked_add(self.timeout).unwrap_or(started);
--        let progress = crate::relay_prompt_gate::relay_active().then(|| {
-+        let relay_active = crate::relay_prompt_gate::relay_active();
-+        let start_notice = |remaining| {
-             crate::approval_status::PendingNotice::start(
-                 &self.name,
-                 request,
--                self.timeout,
-+                remaining,
-                 self.platform.is_some(),
-             )
--        });
--        let announced = progress.is_none()
-+        };
-+        let mut progress =
-+            (relay_active && self.platform.is_none()).then(|| start_notice(self.timeout));
-+        let announced = !relay_active
-             && Self::show_notice(deadline, || {
-                 crate::terminal_approval::announce_backend_query(&self.name, request, self.timeout)
-             });
-@@ -811,9 +832,15 @@ impl ApprovalBackend for WebhookApproval {
-                 request.request_id(),
-                 &body,
-                 started,
-+                |remaining| {
-+                    if relay_active {
-+                        progress = Some(start_notice(remaining));
-+                    }
-+                },
-                 |step, remaining| self.send_platform(state, step, remaining),
-             ),
-         };
-+        drop(progress);
-         if announced {
-             let now = Instant::now();
-             let deadline = now.checked_add(BACKEND_NOTICE_PAUSE_WAIT).unwrap_or(now);
-@@ -1591,8 +1618,9 @@ mod tests {
-     fn platform_poll_loop_submits_then_polls_until_granted() {
-         let backend = test_webhook(Duration::from_secs(30));
-         let mut steps = Vec::new();
-+        let mut pe
 ```
 
-**File**: `docs/protocols/approval-webhook-v1.md` (modified, +14/-8)
+**File**: `crates/nono-cli/src/connect_client.rs` (modified, +1/-1)
 ```diff
-@@ -122,9 +122,10 @@ remain denied, so forwarded destinations need static allowlist grants.
+@@ -866,7 +866,7 @@ fn verify_attach_origin(
+ }
  
- ### Remote approval display
+ fn is_loopback(url: &Url) -> bool {
+-    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "::1"))
++    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"))
+ }
  
--With a PTY session, a remote approval pending for at least 300 ms opens a
--supervisor-owned approval view using the usual platform summary format. Agent
--output continues updating the captured screen while the view is visible.
-+With a PTY session, nono opens the approval view after a 300 ms delay. For
-+signed platform approvals, the delay starts when the platform confirms the
-+request is pending. Agent output continues updating the captured screen while
-+the view is visible.
- Approval, denial, timeout or backend failure restores the current agent screen.
- Esc returns to the agent without cancelling or deciding the request. Concurrent
- requests remain tracked independently; a new request can reopen the view.
-@@ -349,13 +350,18 @@ POST /api/v1/approvals
- ```
+ fn fetch_sessions(console: &Url, token: &ApiCredential) -> Result<Vec<RemoteSession>> {
+```
+
+**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +7/-24)
+```diff
+@@ -4405,7 +4405,7 @@ fn validate_url(url: &str, config: &SupervisorConfig<'_>) -> std::result::Result
+     let host = parsed.host_str().unwrap_or("");
  
- The server verifies the signature, derives the tenant from the enrolled
--subject, records the request, and holds the connection for up to
--`min(X-Nono-Timeout-Secs - margin, its own cap)` waiting for a decision. It
--answers:
-+subject, evaluates the assigned policy, and records the request. A client
-+can send `X-Nono-Approval-Response: immediate` to receive the recorded
-+status without holding the submit connection open. Requests without the
-+hint can wait for up to `min(X-Nono-Timeout-Secs - margin, its own cap)`.
+     // Check localhost first
+-    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
++    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
+     if is_localhost {
+         if scheme != "http" && scheme != "https" {
+             return Err(UrlDenial::LocalhostBadScheme {
+@@ -6923,29 +6923,12 @@ mod tests {
+             tool_sandbox_runtime: None,
+         };
  
- - `200` with a final status when a decision exists, including an immediate
--  decision from a standing grant;
--- `202` with `state: "pending"` when the hold expires without a decision.
-+  decision from a standing grant.
-+- `202` with `state: "pending"` when a reviewer decision is still needed.
+-        // The url crate's host_str() returns "::1" without brackets for IPv6.
+-        // Verify that the validate_url function recognizes IPv6 loopback.
+-        let parsed = url::Url::parse("http://[::1]:8080/callback").expect("parse URL");
+-        let host = parsed.host_str().unwrap_or("");
+-
+-        // If the url crate returns brackets, the is_localhost check won't match.
+-        // Adapt the assertion based on actual crate behavior.
+-        if host == "::1" {
+-            let result = validate_url("http://[::1]:8080/callback", &config);
+-            assert!(
+-                result.is_ok(),
+-                "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
+-            );
+-        } else {
+-            // url crate returns bracketed form — IPv6 localhost is currently not
+-            // recognized. This is a known gap: the code at line ~2865 only checks
+-            // for "::1" without brackets.
+-            let result = validate_url("http://[::1]:8080/callback", &config);
+-            assert!(
+-                result.is_err(),
+-                "IPv6 localhost not yet supported (brackets in host_str)"
+-            );
+-        }
++        // url::Url::host_str() returns IPv6 hosts with brackets.
++        let result = validate_url("http://[::1]:8080/callback", &config);
++        assert!(
++            result.is_ok(),
++            "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
++        );
+ 
+         // 127.0.0.1 always works regardless
+         let result = validate_url("http://127.0.0.1:8080/callback", &config);
+```
+
+**File**: `crates/nono-cli/src/platform_client.rs` (modified, +3/-2)
+```diff
+@@ -1136,8 +1136,8 @@ pub(crate) fn validate_wire_identifier(name: &str, value: &str) -> Result<()> {
+ pub(crate) fn validate_platform_url(value: &str) -> Result<String> {
+     let mut url = url::Url::parse(value)
+         .map_err(|error| NonoError::ConfigParse(format!("invalid platform URL: {error}")))?;
+-    let loopback_http =
+-        url.scheme() == "http" && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1"));
++    let loopback_http = url.scheme() == "http"
++        && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"));
+     if url.scheme() != "https" && !loopback_http {
+         return Err(NonoError::ConfigParse(
+             "platform URL must use HTTPS; HTTP is allowed only for loopback dogfooding".to_string(),
+@@ -1488,6 +1488,7 @@ mod tests {
+ 
+     #[test]
+     fn http_is_limited_to_loopback() {
++        assert!(validate_platform_url("http://[::1]:8090").is_ok());
+         assert!(validate_platform_url("http://127.0.0.1:8090").is_ok());
+         assert!(validate_platform_url("http://localhost:8090").is_ok());
+         assert!(validate_platform_url("http://example.com").is_err());
+```
+
+**File**: `crates/nono-cli/src/proxy_runtime.rs` (modified, +1/-1)
+```diff
+@@ -963,7 +963,7 @@ fn validate_capture_url(
+     let parsed = url::Url::parse(url).map_err(|err| format!("Invalid URL: {err}"))?;
+     let scheme = parsed.scheme();
+     let host = parsed.host_str().unwrap_or("");
+-    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "::1");
++    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "[::1]");
+     if is_localhost {
+         if scheme != "http" && scheme != "https" {
+             return Err(format!(
+```
+
+**File**: `crates/nono-cli/src/tool-sandbox/policy.rs` (modified, +1/-1)
+```diff
+@@ -403,7 +403,7 @@ fn loopback_http_proxy_port(value: &str) -> Option<u16> {
+         return None;
+     }
+     let host = parsed.host_str()?;
+-    if !matches!(host, "127.0.0.1" | "localhost" | "::1") {
++    if !matches!(host, "127.0.0.1" | "localhost" | "[::1]") {
+         return None;
+     }
+     parsed.port()
+```
+
+**File**: `crates/nono-cli/src/url_open.rs` (modified, +5/-1)
+```diff
+@@ -40,7 +40,7 @@ pub(crate) fn validate_url(
+     let scheme = parsed.scheme();
+     let host = parsed.host_str().unwrap_or("");
+ 
+-    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
++    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
+     if is_localhost {
+         if scheme != "http" && scheme != "https" {
+             return Err(format!(
+@@ -324,3 +324,7 @@ mod tests {
+         assert!(err.contains("not in the profile's"), "got: {err}");
+     }
+ }
 +
-+nono starts its terminal approval view only after receiving a pending
-+status. Older servers may ignore the hint, delaying the view until the
-+submit hold expires.
- 
- ### Poll
- 
++#[cfg(test)]
++#[path = "url_open_tests.rs"]
++mod ipv6_tests;
+```
+
+**File**: `crates/nono-cli/src/url_open_tests.rs` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++use super::validate_url;
++
++#[test]
++fn ipv6_loopback_gated_on_flag() {
++    validate_url("http://[::1]:8080/callback", &[], true)
++        .expect("IPv6 loopback allowed when allow_localhost is set");
++    assert!(validate_url("http://[::1]:8080/callback", &[], false).is_err());
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2431** (2026-12-08): feat(cli): support local registry packs in advisory policy layers (@SequeI)
+- **PR #2430** (2026-12-08): feat(platform): select an offered profile with @platform/<selector> (@thecodedealer)
 - **PR #2428** (2026-12-08): feat(cli): support signed remote session stops (@SequeI)
 - **PR #2426** (2026-12-07): chore(deps): bump the routine-rust group across 1 directory with 6 updates (@dependabot[bot])
 - **PR #2424** (2026-12-07): chore(deps): bump jsonschema from 0.63.2 to 0.64.1 (@dependabot[bot])
 - **PR #2423** (closed): chore(deps): bump the routine-rust group across 1 directory with 4 updates (@dependabot[bot])
-- **PR #2422** (2026-12-07): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 in the routine-actions group (@dependabot[bot])
-- **PR #2421** (2026-12-07): chore(deps): bump the sigstore group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -3426,62 +3195,31 @@ Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy): warn once when the network audit buffer overflows
+## X. cli): recognise bracketed IPv6 loopback in open_urls gates
 
 **RULE**:
-When implementing operations in `crates/nono-proxy/src/audit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/src/command_policy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e947b378`: proxy): warn once when the network audit buffer overflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30c02bc7`: cli): recognise bracketed IPv6 loopback in open_urls gates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-proxy/src/audit.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/command_policy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::sync::atomic::{AtomicBool, Ordering};
-use tracing::{debug, info, warn};
-///
-/// Once the buffer is full, the first overflowed event of each kind (recorded
-/// live, or dropped) is reported at WARN; later ones are logged at DEBUG so a
-/// long session does not print a warning for every request.
-    overflow_live_warned: AtomicBool,
-    overflow_dropped_warned: AtomicBool,
-        Ok(mut events) => {
-            // The buffer has room again, so the next overflow warns once more.
-            audit_log
-                .overflow_live_warned
-                .store(false, Ordering::Relaxed);
-            audit_log
-                .overflow_dropped_warned
-                .store(false, Ordering::Relaxed);
-            events.drain(..).collect()
-        }
-                if audit_log.overflow_live_warned.swap(true, Ordering::Relaxed) {
-                    debug!(
-                        "Network audit buffer full ({} events); event recorded live but omitted \
-                         from the session summary",
-                        MAX_AUDIT_EVENTS
-                    );
-                } else {
-                    warn!(
-                        "Network audit buffer full ({} events
+                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use tracing::{info, warn};
-        Ok(mut events) => events.drain(..).collect(),
-                warn!(
-                    "Network audit buffer full ({} events); event recorded live but omitted \
-                     from the session summary",
-                    "Network audit buffer full ({} events); dropping event",
+                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e947b378` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30c02bc7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

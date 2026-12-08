@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-2R1Y",
-    "timestamp": "2026-12-06T13:40:31.222Z",
-    "repository": "feathersjs/feathers",
-    "learningId": "learn-github-feathersjs-feathers",
-    "contentHash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-2TIN",
-    "timestamp": "2026-12-06T13:40:34.415Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-0SWX",
-    "timestamp": "2026-12-06T14:06:59.937Z",
-    "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
-    "contentHash": "a5e6e6d0f9df589c2b203bd75078aae50ad0d6e2453ada39aec109d440339899",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-0UXR",
     "timestamp": "2026-12-06T14:07:02.559Z",
     "repository": "caveman-so/caveling-2-mini",
@@ -7490,6 +7445,51 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "d5e75311a775c9c419497ee727a24dcd58af8e0d4717e3c428b3d86a15c99286",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-5Q61",
+    "timestamp": "2026-12-08T21:14:04.345Z",
+    "repository": "microsoft/Florence-2-base",
+    "learningId": "learn-huggingface-microsoft-florence-2-base",
+    "contentHash": "a18e747d3b5cf1d23767690dc8e84f46b944bc73845b314f50a8de78ff38fdc6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-5SNS",
+    "timestamp": "2026-12-08T21:14:07.576Z",
+    "repository": "zvec-ai/zvec-grep",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-6069",
+    "timestamp": "2026-12-08T21:14:17.313Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "3f615aade361aa01a48d56b53b77ce181b15ef3291469544ab69184347802791",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

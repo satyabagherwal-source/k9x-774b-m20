@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "ce723252",
+    "sourceVersion": "d91c8ae0",
     "license": "Apache-2.0",
-    "contentHash": "292c0ac95f5deccaa08e8f6d0bde5f0e8c3de537fb7b05409b682f8f95b0096b",
-    "lastHarvestedAt": "2026-12-08T15:19:31.516Z",
+    "contentHash": "3f615aade361aa01a48d56b53b77ce181b15ef3291469544ab69184347802791",
+    "lastHarvestedAt": "2026-12-08T21:14:17.319Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "202101f2",
+    "sourceVersion": "46db6f1f",
     "license": "Apache-2.0",
-    "contentHash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
-    "lastHarvestedAt": "2026-12-07T05:54:31.066Z",
+    "contentHash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
+    "lastHarvestedAt": "2026-12-08T21:14:07.582Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -12055,8 +12055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Florence-2-base",
     "sourceVersion": "hf-microsoft-florence-2-base",
     "license": "Open-Source",
-    "contentHash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
-    "lastHarvestedAt": "2026-12-04T04:34:22.212Z",
+    "contentHash": "a18e747d3b5cf1d23767690dc8e84f46b944bc73845b314f50a8de78ff38fdc6",
+    "lastHarvestedAt": "2026-12-08T21:14:04.350Z",
     "learningId": "learn-huggingface-microsoft-florence-2-base"
   },
   "hf-webai-official-twil-8b": {

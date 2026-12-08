@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/microsoft/Florence-2-base",
   "source_version": "hf-microsoft-florence-2-base",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T04:34:22.495Z",
+  "timestamp": "2026-12-08T21:14:04.666Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-microsoft-florence-2-base",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft/Florence-2-base](https://huggingface.co/microsoft/Florence-2-base) (Revision: `hf-microso`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T04:34:22.495Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T21:14:04.666Z`  
 > **Learning ID**: `learn-huggingface-microsoft-florence-2-base`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/microsoft/Florence-2-base](https://huggingface.co/microsoft/Florence-2-base))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:34:21.124Z  
+> **Harvest Timestamp**: 2026-12-08T21:14:03.390Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 21332930 downloads | 421 likes
+- **Stars / Engagement**: 18326858 downloads | 421 likes
 
 ---
 

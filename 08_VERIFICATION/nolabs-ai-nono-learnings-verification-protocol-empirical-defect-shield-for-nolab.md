@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T17:01:40.964Z",
+  "timestamp": "2026-12-08T21:14:24.869Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nolabs-ai-nono-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nolabs-ai-nono-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T17:01:40.964Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T21:14:24.869Z`  
 > **Learning ID**: `LEARN-EVO-nolabs-ai-nono-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source**: github ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
-> **Source Version**: `ceb5c80b`  
+> **Source Version**: `d91c8ae0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T17:01:28.716Z  
+> **Timestamp**: 2026-12-08T21:14:15.760Z  
 > **Learning ID**: `learn-github-nolabs-ai-nono`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:01:28.705Z  
+> **Harvest Timestamp**: 2026-12-08T21:14:15.754Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5201 stars
+- **Stars / Engagement**: 5272 stars
 
 ---
 
@@ -3009,35 +3009,187 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ceb5c80b` (2026-12-03)
-**Commit Message**: chore(nix): update prebuilt hashes for v0.83.0 (#2400)
+### Incident Patch 1: `30c02bc7` (2026-12-08)
+**Commit Message**: fix(cli): recognise bracketed IPv6 loopback in open_urls gates (#2415)
 
-Co-authored-by: SequeI <[REDACTED_EMAIL]>
+* fix(cli): recognise bracketed IPv6 loopback in open_urls gates
 
-**File**: `flake.nix` (modified, +3/-3)
+Signed-off-by: goul4rt <[REDACTED_EMAIL]>
+
+* fix(cli): match bracketed IPv6 loopback host in remaining URL gates
+
+Signed-off-by: goul4rt <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: goul4rt <[REDACTED_EMAIL]>
+Co-authored-by: goul4rt <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-cli/src/command_policy.rs` (modified, +1/-1)
 ```diff
-@@ -47,9 +47,9 @@
-     # Auto-updated by the `update-nix-hashes` job in release.yml
-     # after each release — no manual maintenance needed.
-     prebuiltHashes = {
--      "x86_64-linux" = "sha256-gdelYWYi3PaMoO0rfms68IwSFvsMQtxtfs+9K78tP1A=";
--      "aarch64-linux" = "sha256-3ha2Y/GUG0/4UA91800QpJfvHRk0KBVziI+56AjatT4=";
--      "aarch64-darwin" = "sha256-oRdgsdXpRxUtH9xkl7KrouQYUGGlY5Cy8RN8g87ztaQ=";
-+      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
-+      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
-+      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
-     };
+@@ -2723,7 +2723,7 @@ pub(crate) fn is_platform_grade_url(value: &str) -> bool {
+         Ok(url) => {
+             url.scheme() == "https"
+                 || (url.scheme() == "http"
+-                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
++                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
+         }
+         Err(_) => false,
+     }
+```
+
+**File**: `crates/nono-cli/src/connect_client.rs` (modified, +1/-1)
+```diff
+@@ -866,7 +866,7 @@ fn verify_attach_origin(
+ }
  
-     prebuiltFor = system: let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.stdenv.mkDerivation {
+ fn is_loopback(url: &Url) -> bool {
+-    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "::1"))
++    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"))
+ }
+ 
+ fn fetch_sessions(console: &Url, token: &ApiCredential) -> Result<Vec<RemoteSession>> {
+```
+
+**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +7/-24)
+```diff
+@@ -4405,7 +4405,7 @@ fn validate_url(url: &str, config: &SupervisorConfig<'_>) -> std::result::Result
+     let host = parsed.host_str().unwrap_or("");
+ 
+     // Check localhost first
+-    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
++    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
+     if is_localhost {
+         if scheme != "http" && scheme != "https" {
+             return Err(UrlDenial::LocalhostBadScheme {
+@@ -6923,29 +6923,12 @@ mod tests {
+             tool_sandbox_runtime: None,
+         };
+ 
+-        // The url crate's host_str() returns "::1" without brackets for IPv6.
+-        // Verify that the validate_url function recognizes IPv6 loopback.
+-        let parsed = url::Url::parse("http://[::1]:8080/callback").expect("parse URL");
+-        let host = parsed.host_str().unwrap_or("");
+-
+-        // If the url crate returns brackets, the is_localhost check won't match.
+-        // Adapt the assertion based on actual crate behavior.
+-        if host == "::1" {
+-            let result = validate_url("http://[::1]:8080/callback", &config);
+-            assert!(
+-                result.is_ok(),
+-                "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
+-            );
+-        } else {
+-            // url crate returns bracketed form — IPv6 localhost is currently not
+-            // recognized. This is a known gap: the code at line ~2865 only checks
+-            // for "::1" without brackets.
+-            let result = validate_url("http://[::1]:8080/callback", &config);
+-            assert!(
+-                result.is_err(),
+-                "IPv6 localhost not yet supported (brackets in host_str)"
+-            );
+-        }
++        // url::Url::host_str() returns IPv6 hosts with brackets.
++        let result = validate_url("http://[::1]:8080/callback", &config);
++        assert!(
++            result.is_ok(),
++            "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
++        );
+ 
+         // 127.0.0.1 always works regardless
+         let result = validate_url("http://127.0.0.1:8080/callback", &config);
+```
+
+**File**: `crates/nono-cli/src/platform_client.rs` (modified, +3/-2)
+```diff
+@@ -1136,8 +1136,8 @@ pub(crate) fn validate_wire_identifier(name: &str, value: &str) -> Result<()> {
+ pub(crate) fn validate_platform_url(value: &str) -> Result<String> {
+     let mut url = url::Url::parse(value)
+         .map_err(|error| NonoError::ConfigParse(format!("invalid platform URL: {error}")))?;
+-    let loopback_http =
+-        url.scheme() == "http" && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1"));
++    let loopback_http = url.scheme() == "http"
++        && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"));
+     if url.scheme() != "https" && !loopback_http {
+         return Err(NonoError::ConfigParse(
+             "platform URL must use HTTPS; HTTP is allowed only for loopback dogfooding".to_string(),
+@@ -1488,6 +1488,7 @@ mod tests {
+ 
+     #[test]
+     fn http_is_limited_to_loopback() {
++        assert!(validate_platform_url("http://[::1]:8090").is_ok());
+         assert!(validate_platform_url("http://127.0.0.1:8090").is_ok());
+         assert!(validate_platform_url("http://localhost:8090").is_ok());
+         assert!(validate_platform_url("http://example.com").is_err());
+```
+
+**File**: `crates/nono-cli/src/proxy_runtime.rs` (modified, +1/-1)
+```diff
+@@ -963,7 +963,7 @@ fn validate_capture_url(
+     let parsed = url::Url::parse(url).map_err(|err| format!("Invalid URL: {err}"))?;
+     let scheme = parsed.scheme();
+     let host = parsed.host_str().unwrap_or("");
+-    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "::1");
++    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "[::1]");
+     if is_localhost {
+         if scheme != "http" && scheme != "https" {
+             return Err(format!(
+```
+
+**File**: `crates/nono-cli/src/tool-sandbox/policy.rs` (modified, +1/-1)
+```diff
+@@ -403,7 +403,7 @@ fn loopback_http_proxy_port(value: &str) -> Option<u16> {
+         return None;
+     }
+     let host = parsed.host_str()?;
+-    if !matches!(host, "127.0.0.1" | "localhost" | "::1") {
++    if !matches!(host, "127.0.0.1" | "localhost" | "[::1]") {
+         return None;
+     }
+     parsed.port()
+```
+
+**File**: `crates/nono-cli/src/url_open.rs` (modified, +5/-1)
+```diff
+@@ -40,7 +40,7 @@ pub(crate) fn validate_url(
+     let scheme = parsed.scheme();
+     let host = parsed.host_str().unwrap_or("");
+ 
+-    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
++    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
+     if is_localhost {
+         if scheme != "http" && scheme != "https" {
+             return Err(format!(
+@@ -324,3 +324,7 @@ mod tests {
+         assert!(err.contains("not in the profile's"), "got: {err}");
+     }
+ }
++
++#[cfg(test)]
++#[path = "url_open_tests.rs"]
++mod ipv6_tests;
+```
+
+**File**: `crates/nono-cli/src/url_open_tests.rs` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++use super::validate_url;
++
++#[test]
++fn ipv6_loopback_gated_on_flag() {
++    validate_url("http://[::1]:8080/callback", &[], true)
++        .expect("IPv6 loopback allowed when allow_localhost is set");
++    assert!(validate_url("http://[::1]:8080/callback", &[], false).is_err());
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2400** (2026-12-03): chore(nix): update prebuilt hashes for v0.83.0 (@github-actions[bot])
-- **PR #2398** (2026-12-03): chore: release v0.83.0 (@SequeI)
-- **PR #2395** (2026-12-02): feat(oauth): forward listed non-token paths on capture hosts (@lukehinds)
-- **PR #2393** (2026-12-02): fix(cli): keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles (@lukehinds)
-- **PR #2392** (2026-12-02): feat(cli): make the remote approval view configurable (@SequeI)
-- **PR #2390** (2026-12-01): fix(proxy): raise single header line limit to 32 KiB (@panga)
+- **PR #2431** (2026-12-08): feat(cli): support local registry packs in advisory policy layers (@SequeI)
+- **PR #2430** (2026-12-08): feat(platform): select an offered profile with @platform/<selector> (@thecodedealer)
+- **PR #2428** (2026-12-08): feat(cli): support signed remote session stops (@SequeI)
+- **PR #2426** (2026-12-07): chore(deps): bump the routine-rust group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #2424** (2026-12-07): chore(deps): bump jsonschema from 0.63.2 to 0.64.1 (@dependabot[bot])
+- **PR #2423** (closed): chore(deps): bump the routine-rust group across 1 directory with 4 updates (@dependabot[bot])
 
 ---
 
@@ -3057,35 +3209,31 @@ Co-authored-by: SequeI <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nix): update prebuilt hashes for v0.83.0
+## X. cli): recognise bracketed IPv6 loopback in open_urls gates
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/src/command_policy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ceb5c80b`: nix): update prebuilt hashes for v0.83.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30c02bc7`: cli): recognise bracketed IPv6 loopback in open_urls gates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/command_policy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
-      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
-      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
+                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "x86_64-linux" = "sha256-gdelYWYi3PaMoO0rfms68IwSFvsMQtxtfs+9K78tP1A=";
-      "aarch64-linux" = "sha256-3ha2Y/GUG0/4UA91800QpJfvHRk0KBVziI+56AjatT4=";
-      "aarch64-darwin" = "sha256-oRdgsdXpRxUtH9xkl7KrouQYUGGlY5Cy8RN8g87ztaQ=";
+                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ceb5c80b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30c02bc7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T21:03:42.543Z",
+  "last_updated": "2026-12-08T21:14:17.329Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "292c0ac95f5deccaa08e8f6d0bde5f0e8c3de537fb7b05409b682f8f95b0096b",
-      "verified_at": "2026-12-08T15:19:31.524Z",
+      "content_hash": "3f615aade361aa01a48d56b53b77ce181b15ef3291469544ab69184347802791",
+      "verified_at": "2026-12-08T21:14:17.328Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:19:31.524Z"
+      "last_updated": "2026-12-08T21:14:17.328Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
-      "verified_at": "2026-12-07T05:54:31.077Z",
+      "content_hash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
+      "verified_at": "2026-12-08T21:14:07.593Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T05:54:31.077Z"
+      "last_updated": "2026-12-08T21:14:07.593Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -18141,14 +18141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
-      "content_hash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
-      "verified_at": "2026-12-04T04:34:22.221Z",
+      "content_hash": "a18e747d3b5cf1d23767690dc8e84f46b944bc73845b314f50a8de78ff38fdc6",
+      "verified_at": "2026-12-08T21:14:04.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:34:22.221Z"
+      "last_updated": "2026-12-08T21:14:04.361Z"
     },
     "webAI-Official/TwIL-8B": {
       "repository": "webAI-Official/TwIL-8B",

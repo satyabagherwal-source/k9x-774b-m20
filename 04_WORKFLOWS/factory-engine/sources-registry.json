@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T21:03:46.123Z",
-    "lastVerified": "2026-12-08T21:03:46.123Z",
+    "lastChecked": "2026-12-08T21:14:21.207Z",
+    "lastVerified": "2026-12-08T21:14:21.207Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T20:26:56.849Z",
+    "lastChecked": "2026-12-08T21:14:15.426Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T20:26:56.849Z"
+    "lastVerified": "2026-12-08T21:14:15.426Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -578,14 +578,14 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T15:19:30.081Z",
-    "lastVerified": "2026-12-08T15:19:30.081Z",
+    "lastChecked": "2026-12-08T21:14:15.754Z",
+    "lastVerified": "2026-12-08T21:14:15.754Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "292c0ac95f5deccaa08e8f6d0bde5f0e8c3de537fb7b05409b682f8f95b0096b",
+    "contentHash": "3f615aade361aa01a48d56b53b77ce181b15ef3291469544ab69184347802791",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -921,9 +921,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-07T17:18:27.245Z",
+    "lastChecked": "2026-12-08T21:14:08.159Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-07T17:18:27.245Z"
+    "lastVerified": "2026-12-08T21:14:08.159Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -4273,9 +4273,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-07T15:38:17.617Z",
+    "lastChecked": "2026-12-08T21:14:12.939Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-07T15:38:17.617Z"
+    "lastVerified": "2026-12-08T21:14:12.939Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -7775,14 +7775,14 @@
     "officialUrl": "https://github.com/zvec-ai/zvec-grep",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T05:54:29.111Z",
-    "lastVerified": "2026-12-07T05:54:29.111Z",
+    "lastChecked": "2026-12-08T21:14:06.000Z",
+    "lastVerified": "2026-12-08T21:14:06.000Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
+    "contentHash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11407,9 +11407,9 @@
   "elai950-alerttoast": {
     "name": "AlertToast",
     "officialUrl": "https://github.com/elai950/AlertToast",
-    "lastChecked": "2026-12-05T20:22:13.605Z",
+    "lastChecked": "2026-12-08T21:14:05.545Z",
     "revisionIdentifier": "76a1c179",
-    "lastVerified": "2026-12-05T20:22:13.605Z"
+    "lastVerified": "2026-12-08T21:14:05.545Z"
   },
   "rdflib-pyshacl": {
     "name": "pySHACL",
@@ -14217,12 +14217,12 @@
     "officialUrl": "https://huggingface.co/microsoft/Florence-2-base",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T04:34:21.124Z",
-    "lastVerified": "2026-12-04T04:34:21.124Z",
+    "lastChecked": "2026-12-08T21:14:03.390Z",
+    "lastVerified": "2026-12-08T21:14:03.390Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-microsoft-florence-2-base",
-    "contentHash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
+    "contentHash": "a18e747d3b5cf1d23767690dc8e84f46b944bc73845b314f50a8de78ff38fdc6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

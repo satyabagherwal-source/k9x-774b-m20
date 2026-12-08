@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T21:03:50.734Z",
+  "last_updated": "2026-12-08T21:14:25.332Z",
   "total_records": 3647,
   "domains": {
     "A": {
@@ -10398,8 +10398,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "ec1129bc841e72297d925c2a4a5f8f8d533c155bad654fcf92616ac17c0f3d41",
-      "created_at": "2026-12-08T15:19:32.068Z"
+      "content_hash": "dc24ff3ef12bab07315fbe3ad3d8e0903a733f0ecc2f84fa05c97744b88c64f4",
+      "created_at": "2026-12-08T21:14:17.912Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -10467,8 +10467,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "5a0c70c44c652371edd61e28c2ba8fcdf2d6f8379daa5b2957ceb8a20c9ae078",
-      "created_at": "2026-12-03T17:01:41.501Z"
+      "content_hash": "0c8764a43b1652089ea150f9dfc82b9b767052d93f2b288ed189f9f6e956daf1",
+      "created_at": "2026-12-08T21:14:25.332Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -24114,8 +24114,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Florence-2-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-research-knowledge-intelligence-microsoft-florence-.md",
       "repository": "microsoft/Florence-2-base",
-      "content_hash": "1c98deba8e0f10066fe59eb401b7f020d8cadae421b537b279da7ca769749546",
-      "created_at": "2026-12-04T04:34:22.496Z"
+      "content_hash": "10de2ff0505b3606c4ab36a85e415d3fe1c78761b942ea530c6e3d89d1868cce",
+      "created_at": "2026-12-08T21:14:04.667Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants",
@@ -24132,8 +24132,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-florence-2-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-learnings-research-knowledge-intelligence-hf-micros.md",
       "repository": "hf-microsoft-florence-2-base-learnings",
-      "content_hash": "adf7dbf9a178aef7d0f49dbbd3093683be440e7d46f8512c04ad96d3219a5c8d",
-      "created_at": "2026-12-04T04:34:41.552Z"
+      "content_hash": "a2ce7ea7f43dabfd50a89bb853df648a27f1c7365d25e64c8b3d411d408826ae",
+      "created_at": "2026-12-08T21:14:23.624Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants",
@@ -34768,8 +34768,8 @@
       "title": "Architecture Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-architecture-intelligence-zvec-ai-zvec-grep-core-invariants.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "0827ca9c4066d23976dfebd58ee759d4238186b18b6f23d70ce7e450e96bbb71",
-      "created_at": "2026-12-07T05:54:31.892Z"
+      "content_hash": "9d1974fd27fd4901af6155bc915c2b2947190662824383e5a0b05636509c42bc",
+      "created_at": "2026-12-08T21:14:08.195Z"
     },
     "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -34777,8 +34777,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e08877158de2e1f447007f10dc9cffb4046fb33235e7b05f8842c85518fc56d6",
-      "created_at": "2026-12-08T15:50:26.658Z"
+      "content_hash": "ca91d955a48779b9072129a402443e82225db6e40b81051ea1436ee5a454aded",
+      "created_at": "2026-12-08T21:14:22.544Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

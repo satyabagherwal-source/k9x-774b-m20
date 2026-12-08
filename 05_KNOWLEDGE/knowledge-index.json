@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T21:03:50.989Z",
+  "last_updated": "2026-12-08T21:14:25.821Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32573,
+  "total_items": 32579,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5685482b0a7f0d01605ddf77474e51685d61cc601d91fe94e5815684535bda7a",
+      "content_hash": "f292ee3d8b5abe776a0ea2793e1eb9955645e650db1ed983489cd64dcd3c91a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T15:50:27.029Z"
+      "persisted_at": "2026-12-08T21:14:22.803Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "93158eb980916c95f51fdeb9df820a5c75223c662e161f51fd2770d1e427e51a",
+      "content_hash": "0ed26c5ca8d43f4e8399205128f99d1ca329824cc339052908426a84ff3804c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:50:27.367Z"
+      "persisted_at": "2026-12-08T21:14:23.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113774,10 +113774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "ce723252",
-      "content_hash": "ec1129bc841e72297d925c2a4a5f8f8d533c155bad654fcf92616ac17c0f3d41",
+      "source_version": "d91c8ae0",
+      "content_hash": "dc24ff3ef12bab07315fbe3ad3d8e0903a733f0ecc2f84fa05c97744b88c64f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T15:19:32.068Z"
+      "persisted_at": "2026-12-08T21:14:17.912Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113786,10 +113786,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "ce723252",
-      "content_hash": "1730cb106cb3bf87a24a1cccf7057e24dc89049a983098d996702f7d879e3b6e",
+      "source_version": "d91c8ae0",
+      "content_hash": "a315cd59f76dbe61b25575598ac29412300b8b4adcc0ea87268464d1d6440c3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T15:19:32.305Z"
+      "persisted_at": "2026-12-08T21:14:18.185Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113798,10 +113798,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "ce723252",
-      "content_hash": "fe870eec8c5704fbfa243fcabe9fd4c11e9d2ba75fc034c1b1467740f7213b22",
+      "source_version": "d91c8ae0",
+      "content_hash": "5f14628b3ebe9962691aeabf3ad477a61510f78fb158f2c622eb0309ed7a65e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:19:32.509Z"
+      "persisted_at": "2026-12-08T21:14:18.424Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -113859,9 +113859,9 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a0c70c44c652371edd61e28c2ba8fcdf2d6f8379daa5b2957ceb8a20c9ae078",
+      "content_hash": "0c8764a43b1652089ea150f9dfc82b9b767052d93f2b288ed189f9f6e956daf1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:01:41.501Z"
+      "persisted_at": "2026-12-08T21:14:25.332Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings",
@@ -113871,9 +113871,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd9a40d4687f11d3c9b6d8374548092a85e9ea1d3d806e6771be71962b0cf03f",
+      "content_hash": "e957a4818bb38b6d2332ddd3bb394f88bc87a60e7f16737fbca224065fc18fa4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:01:41.831Z"
+      "persisted_at": "2026-12-08T21:14:25.592Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings",
@@ -113883,9 +113883,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e0dd69c5a07d4db7883ad9e9b1a05010b7acf8a10f23cc61a7cf43b8b838038",
+      "content_hash": "dedaba49f5bf224153743a6cb7758fd39e93f7cf690073e2b82b18bdf3027823",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:01:42.106Z"
+      "persisted_at": "2026-12-08T21:14:25.821Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -230808,8 +230808,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "202101f2",
-      "content_hash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
+      "source_version": "46db6f1f",
+      "content_hash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -230877,6 +230877,11 @@
           "number": 12702,
           "title": "support EmbeddingGemma 2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12983,
+          "title": "accept PDF detail with hidden workspace status",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230884,7 +230889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T05:54:30.677Z",
+      "verified_at": "2026-12-08T21:14:07.239Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230938,10 +230943,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "202101f2",
-      "content_hash": "265ecddd1cffed79f2ee046ffaba02986af7f7b6430a8503ca9eadb257d254ba",
+      "source_version": "46db6f1f",
+      "content_hash": "c76f987e43e93c7912efb847b27d6718779213e374e9f54df3eabde0a06bbb63",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:54:32.235Z"
+      "persisted_at": "2026-12-08T21:14:08.460Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -230950,10 +230955,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "202101f2",
-      "content_hash": "956b79a9d2ebb1dfb0efe2c99b0614743347ec04699c047b4a0d889f92713bc2",
+      "source_version": "46db6f1f",
+      "content_hash": "88ac927532226212c83887d74c8b6c19423ce4f66f05ee4888db8fa7d03220e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:54:32.526Z"
+      "persisted_at": "2026-12-08T21:14:08.693Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -248908,8 +248913,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "ce723252",
-      "content_hash": "292c0ac95f5deccaa08e8f6d0bde5f0e8c3de537fb7b05409b682f8f95b0096b",
+      "source_version": "d91c8ae0",
+      "content_hash": "3f615aade361aa01a48d56b53b77ce181b15ef3291469544ab69184347802791",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -249017,6 +249022,11 @@
           "number": 12943,
           "title": "warn once when the network audit buffer overflows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12984,
+          "title": "recognise bracketed IPv6 loopback in open_urls gates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249024,7 +249034,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:19:31.218Z",
+      "verified_at": "2026-12-08T21:14:16.985Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262326,7 +262336,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/Florence-2-base",
       "source_version": "hf-microsoft-florence-2-base",
-      "content_hash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
+      "content_hash": "a18e747d3b5cf1d23767690dc8e84f46b944bc73845b314f50a8de78ff38fdc6",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md",
       "promoted_rules": [],
@@ -262335,7 +262345,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:34:21.876Z",
+      "verified_at": "2026-12-08T21:14:03.989Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262352,9 +262362,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/Florence-2-base Core Invariants",
       "repository": "microsoft/Florence-2-base",
       "source_version": "hf-microsoft-florence-2-base",
-      "content_hash": "1c98deba8e0f10066fe59eb401b7f020d8cadae421b537b279da7ca769749546",
+      "content_hash": "10de2ff0505b3606c4ab36a85e415d3fe1c78761b942ea530c6e3d89d1868cce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:34:22.496Z"
+      "persisted_at": "2026-12-08T21:14:04.667Z"
     },
     "learn-github-jellyfin-swiftfin": {
       "learning_id": "learn-github-jellyfin-swiftfin",
@@ -262503,9 +262513,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-florence-2-base-learnings Core Invariants",
       "repository": "hf-microsoft-florence-2-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "adf7dbf9a178aef7d0f49dbbd3093683be440e7d46f8512c04ad96d3219a5c8d",
+      "content_hash": "a2ce7ea7f43dabfd50a89bb853df648a27f1c7365d25e64c8b3d411d408826ae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:34:41.552Z"
+      "persisted_at": "2026-12-08T21:14:23.624Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants",
@@ -310192,10 +310202,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-architecture-intelligence-zvec-ai-zvec-grep-core-invariants.md",
       "title": "Architecture Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "202101f2",
-      "content_hash": "0827ca9c4066d23976dfebd58ee759d4238186b18b6f23d70ce7e450e96bbb71",
+      "source_version": "46db6f1f",
+      "content_hash": "9d1974fd27fd4901af6155bc915c2b2947190662824383e5a0b05636509c42bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:54:31.892Z"
+      "persisted_at": "2026-12-08T21:14:08.195Z"
     },
     "rule-9370": {
       "learning_id": "rule-9370",
@@ -310243,9 +310253,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e08877158de2e1f447007f10dc9cffb4046fb33235e7b05f8842c85518fc56d6",
+      "content_hash": "ca91d955a48779b9072129a402443e82225db6e40b81051ea1436ee5a454aded",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T15:50:26.658Z"
+      "persisted_at": "2026-12-08T21:14:22.544Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -453319,6 +453329,82 @@
       "content_hash": "df0a738992846ccd0ef3bb4b41e64c396bda6f0f7409cefbce9dd180d7cf8666",
       "domain_letter": "J",
       "persisted_at": "2026-12-08T21:03:50.482Z"
+    },
+    "rule-12983": {
+      "learning_id": "rule-12983",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12983,
+      "title": "accept PDF detail with hidden workspace status",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "46db6f1f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T21:14:07.239Z"
+    },
+    "candidate_directive-accept-pdf-detail-with-hidden-workspace-status": {
+      "item_id": "candidate_directive-accept-pdf-detail-with-hidden-workspace-status",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5SX3-accept-pdf-detail-with-hidden-workspace-status.md",
+      "title": "accept PDF detail with hidden workspace status",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "46db6f1f",
+      "content_hash": "8bb69a76159e700170cc3ab25b75137a63691c02ef1e60a968f45a734f751060",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T21:14:07.915Z"
+    },
+    "rule-12984": {
+      "learning_id": "rule-12984",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12984,
+      "title": "recognise bracketed IPv6 loopback in open_urls gates",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "d91c8ae0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T21:14:16.985Z"
+    },
+    "candidate_directive-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
+      "item_id": "candidate_directive-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-60F7-recognise-bracketed-ipv6-loopback-in-open_urls-gates.md",
+      "title": "recognise bracketed IPv6 loopback in open_urls gates",
+      "repository": "nolabs-ai/nono",
+      "source_version": "d91c8ae0",
+      "content_hash": "1321183663bca22c82cc9153f9e9b7ecd4c7e61881289bde3145d20ff539f496",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T21:14:17.640Z"
+    },
+    "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status": {
+      "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-63ZK-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "title": "benchmark): accept PDF detail with hidden workspace status",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11415f4ae2fe33c7531cc1b4a38482f58a8571a020543148a3d2360884927377",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T21:14:22.261Z"
+    },
+    "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
+      "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-664U-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates.md",
+      "title": "cli): recognise bracketed IPv6 loopback in open_urls gates",
+      "repository": "nolabs-ai-nono-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1fde2acc318ba09d5a909367f97854ea31f8391058a0409e56cbec0aefad7dee",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T21:14:25.043Z"
     }
   },
   "ai-builder-brain": {

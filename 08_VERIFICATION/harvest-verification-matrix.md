@@ -17248,3 +17248,6 @@
 | `CYCLE-20261208-S1NF` | `2026-12-08T21:03:26.043Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`25b7820a...`) |
 | `CYCLE-20261208-SA2F` | `2026-12-08T21:03:36.951Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12981` | Yes (`6e507c6e...`) |
 | `CYCLE-20261208-SEDC` | `2026-12-08T21:03:42.528Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12982` | Yes (`d5e75311...`) |
+| `CYCLE-20261208-5Q61` | `2026-12-08T21:14:04.345Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`a18e747d...`) |
+| `CYCLE-20261208-5SNS` | `2026-12-08T21:14:07.576Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12983` | Yes (`6aadbadd...`) |
+| `CYCLE-20261208-6069` | `2026-12-08T21:14:17.313Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12984` | Yes (`3f615aad...`) |

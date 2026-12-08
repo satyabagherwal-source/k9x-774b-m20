@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T21:03:51.208Z",
+  "last_updated": "2026-12-08T21:14:26.070Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-08T15:50:25.094Z",
+      "processed_at": "2026-12-08T21:14:21.431Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -543,7 +543,7 @@
       "staged_for_review": 1
     },
     "nolabs-ai-nono-learnings.md": {
-      "processed_at": "2026-12-03T17:01:40.459Z",
+      "processed_at": "2026-12-08T21:14:23.948Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3078,7 +3078,7 @@
       "staged_for_review": 1
     },
     "hf-microsoft-florence-2-base-learnings.md": {
-      "processed_at": "2026-12-04T04:34:41.237Z",
+      "processed_at": "2026-12-08T21:14:23.287Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9009,
+  "total_dossiers_evaluated": 9012,
   "total_canonical_promoted": 824,
-  "total_staged_for_review": 6773
+  "total_staged_for_review": 6775
 }
