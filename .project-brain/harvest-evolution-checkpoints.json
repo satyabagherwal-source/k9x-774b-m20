@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T02:23:13.291Z",
+  "last_updated": "2026-12-08T02:33:37.330Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T02:12:34.720Z",
@@ -568,7 +568,7 @@
       "staged_for_review": 0
     },
     "orange-opensource-hurl-learnings.md": {
-      "processed_at": "2026-12-06T12:13:06.886Z",
+      "processed_at": "2026-12-08T02:33:33.186Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -658,7 +658,7 @@
       "staged_for_review": 1
     },
     "beclab-olares-learnings.md": {
-      "processed_at": "2026-12-06T23:56:44.351Z",
+      "processed_at": "2026-12-08T02:33:35.369Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1413,7 +1413,7 @@
       "staged_for_review": 1
     },
     "hf-autogluon-chronos-2-learnings.md": {
-      "processed_at": "2026-12-03T15:26:03.170Z",
+      "processed_at": "2026-12-08T02:33:34.801Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4583,7 +4583,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8772,
+  "total_dossiers_evaluated": 8775,
   "total_canonical_promoted": 812,
-  "total_staged_for_review": 6619
+  "total_staged_for_review": 6621
 }

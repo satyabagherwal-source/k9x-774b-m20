@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T02:23:13.080Z",
+  "last_updated": "2026-12-08T02:33:37.139Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32234,
+  "total_items": 32237,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -109509,13 +109509,13 @@
       "rule_number": 7098,
       "title": "Update crates",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "013ceaf3",
+      "source_version": "ace0d446",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-25T10:57:44.969Z"
+      "verified_at": "2026-12-08T02:33:20.136Z"
     },
     "rule-7099": {
       "learning_id": "rule-7099",
@@ -232372,8 +232372,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "d159f818",
-      "content_hash": "42a9ef7c86d0f05eb9b0f4b922f52a7f8dd0393fe6b432902f9c6f577116fa38",
+      "source_version": "7f7a3bda",
+      "content_hash": "055375365fcac7e2547da5b67de6bb597af0fd0961e64bcd6b3aaabc9c9ea650",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -232461,6 +232461,11 @@
           "number": 12673,
           "title": "publish Knowledge Base fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12867,
+          "title": "allow Settings to read Search3 option catalog",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232468,7 +232473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T23:56:33.950Z",
+      "verified_at": "2026-12-08T02:33:29.256Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232496,10 +232501,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "d159f818",
-      "content_hash": "f8d26f9b9201d783955503b219368f3664ce8fff06ceef31aea2e71408415db6",
+      "source_version": "7f7a3bda",
+      "content_hash": "b8bc20acdd50c71689598c671dd8b8938ecf845633e2a585c9e981eb350724e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:56:35.191Z"
+      "persisted_at": "2026-12-08T02:33:30.057Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -232508,10 +232513,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "d159f818",
-      "content_hash": "9ab5a191b3d56dc4092c853077ae271c8c621032aceb4ece5c8a5012e86c4217",
+      "source_version": "7f7a3bda",
+      "content_hash": "a0c12d99bdcb8fecd3023e8ec910aad9c9a3058bec820122b906582f0e5f94e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:56:35.498Z"
+      "persisted_at": "2026-12-08T02:33:30.271Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -232545,9 +232550,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "aab0ca758f38c83b9b44d1f266f398073492fd91470a7de4c340ec1f46687668",
+      "content_hash": "ddabe11299be099e7acaf5ae3bfb8e53a480c1b6c2ea8ed693f34e645de3a104",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:56:45.228Z"
+      "persisted_at": "2026-12-08T02:33:36.908Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -232557,9 +232562,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf8dffb6dd61a46851e2fb7665d29dbf7c62c799637eaf58cdb282d9882fe648",
+      "content_hash": "dc540e88cea263640c1cb916e4d4ddc8f642fdd999a2c94f55a3cdd772ec713d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:56:45.527Z"
+      "persisted_at": "2026-12-08T02:33:37.139Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -253656,8 +253661,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "6a0696b2",
-      "content_hash": "2cd5ad10fd4072832f4c5736156bc8e3e50db0da8d465b9a4a45389ec5f44edf",
+      "source_version": "ace0d446",
+      "content_hash": "3d541ff5ffa7f446b23e3b11a9eb7738a4aa5fc95df2f8d6f7296772bbbc5043",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -253747,7 +253752,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T12:08:11.012Z",
+      "verified_at": "2026-12-08T02:33:20.136Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253801,10 +253806,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "6a0696b2",
-      "content_hash": "01325671045ee25be7bd98cb74b3cf2c8ff26053d9f779451638ebfb1e469ced",
+      "source_version": "ace0d446",
+      "content_hash": "ccf42bd7798dd0194467067e3c6e97a469efc8c5f83d2362a4a9b1109858847f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T12:08:12.186Z"
+      "persisted_at": "2026-12-08T02:33:21.189Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -253826,9 +253831,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "89eced4902d1379a0dcbe9dd89a4f29605eff8c58d5023357ad27255bdaf2065",
+      "content_hash": "5219d0d4f7982ae78f1c8daf79ee9fd50602936d07544a4e1203ee176c696328",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T12:13:08.507Z"
+      "persisted_at": "2026-12-08T02:33:34.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -287583,7 +287588,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autogluon/chronos-2",
       "source_version": "hf-autogluon-chronos-2",
-      "content_hash": "e86f8d00b5e3b9613681c617bf5d36616e65fa335818621bdf127c9cb37bc85c",
+      "content_hash": "2f0060ab2d3352a19055a27e000490a4857bda7e0f71cd810b0539877bf64b95",
       "dossier_path": "07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md",
       "promoted_rules": [],
@@ -287592,7 +287597,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:25:42.690Z",
+      "verified_at": "2026-12-08T02:33:17.092Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287609,9 +287614,9 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "repository": "autogluon/chronos-2",
       "source_version": "hf-autogluon-chronos-2",
-      "content_hash": "0b63fcfab05227cf72046963d811a07476fcb3438afc56c5aecf30530743f01b",
+      "content_hash": "44f31476246a9bbaafe25528604eaf73d5843da4c46fbee1934c1f26a5aff3f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T15:25:43.462Z"
+      "persisted_at": "2026-12-08T02:33:17.677Z"
     },
     "candidate_directive-security-re-pin-credential_redaction-rs-scanner-digest": {
       "item_id": "candidate_directive-security-re-pin-credential_redaction-rs-scanner-digest",
@@ -287633,9 +287638,9 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "repository": "hf-autogluon-chronos-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce2d20dc5720f05cd05dcd85998d0fd2c73045b7b62e7034e49a6e1eb3d13b42",
+      "content_hash": "640baae7e2acca716c4968313220cc3c0a482cd2d2151318604075b383165de6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T15:26:03.571Z"
+      "persisted_at": "2026-12-08T02:33:35.095Z"
     },
     "learn-huggingface-comfy-org-moss-image": {
       "learning_id": "learn-huggingface-comfy-org-moss-image",
@@ -299272,10 +299277,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "6a0696b2",
-      "content_hash": "cb7a0ea2b874677d356e6cf6b26152defbc7ee0faac39dda0d9077fe0becfda9",
+      "source_version": "ace0d446",
+      "content_hash": "6673c05852a84c39b28b7eb1bdc322c7292eaafe51496a93da0a71d169f9bed5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T12:08:11.933Z"
+      "persisted_at": "2026-12-08T02:33:20.950Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -299323,9 +299328,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ce7d2c102e44ab2ab19cb08294ed1025637c619b1576adc7f19b21ed6f67007",
+      "content_hash": "0664f23c662b654530a0c1ca4d98b37357f9514bd1902fa2a51e6527b5d25be7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T12:13:08.257Z"
+      "persisted_at": "2026-12-08T02:33:34.370Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -329571,13 +329576,13 @@
       "item_id": "candidate_directive-update-crates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FH22-update-crates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4QZU-update-crates.md",
       "title": "Update crates",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "648c44d4ae65d28aaa14d66fa9b3bfb159c31ae4c5e49fb67926affb8e1b5b9f",
+      "content_hash": "c9f4949e5d3221504749fd49f7c2cec4278d0fef46e55599e74613e58fbeb748",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T10:58:04.447Z"
+      "persisted_at": "2026-12-08T02:33:34.126Z"
     },
     "rule-9820": {
       "learning_id": "rule-9820",
@@ -448298,6 +448303,44 @@
       "content_hash": "4c02a4c46a25cc5652bcfd9531ac7bff71821b0ef0a2917cee63d77be49cc81d",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T02:23:10.068Z"
+    },
+    "rule-12867": {
+      "learning_id": "rule-12867",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12867,
+      "title": "allow Settings to read Search3 option catalog",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "7f7a3bda",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T02:33:29.256Z"
+    },
+    "candidate_directive-allow-settings-to-read-search3-option-catalog": {
+      "item_id": "candidate_directive-allow-settings-to-read-search3-option-catalog",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4NOL-allow-settings-to-read-search3-option-catalog.md",
+      "title": "allow Settings to read Search3 option catalog",
+      "repository": "beclab/Olares",
+      "source_version": "7f7a3bda",
+      "content_hash": "41aefcbed886c0006a2483f802ee17b1b9e45bdd8c5dfb65aef2d17fd8d8aa08",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T02:33:29.830Z"
+    },
+    "candidate_directive-search-allow-settings-to-read-search3-option-catalog": {
+      "item_id": "candidate_directive-search-allow-settings-to-read-search3-option-catalog",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4SYR-search-allow-settings-to-read-search3-option-catalog.md",
+      "title": "search): allow Settings to read Search3 option catalog",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "117660d27e18f764eb4ff5cba7ab4220c2ec9d1b4c9b4f9f56b73aa845570565",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-08T02:33:36.675Z"
     }
   },
   "ai-builder-brain": {

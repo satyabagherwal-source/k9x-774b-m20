@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T02:23:12.828Z",
+  "last_updated": "2026-12-08T02:33:36.908Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -15991,8 +15991,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "f8d26f9b9201d783955503b219368f3664ce8fff06ceef31aea2e71408415db6",
-      "created_at": "2026-12-06T23:56:35.191Z"
+      "content_hash": "b8bc20acdd50c71689598c671dd8b8938ecf845633e2a585c9e981eb350724e8",
+      "created_at": "2026-12-08T02:33:30.057Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -16051,8 +16051,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "aab0ca758f38c83b9b44d1f266f398073492fd91470a7de4c340ec1f46687668",
-      "created_at": "2026-12-06T23:56:45.228Z"
+      "content_hash": "ddabe11299be099e7acaf5ae3bfb8e53a480c1b6c2ea8ed693f34e645de3a104",
+      "created_at": "2026-12-08T02:33:36.908Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -29167,8 +29167,8 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-research-knowledge-intelligence-autogluon-chronos-2-core-.md",
       "repository": "autogluon/chronos-2",
-      "content_hash": "0b63fcfab05227cf72046963d811a07476fcb3438afc56c5aecf30530743f01b",
-      "created_at": "2026-12-03T15:25:43.462Z"
+      "content_hash": "44f31476246a9bbaafe25528604eaf73d5843da4c46fbee1934c1f26a5aff3f9",
+      "created_at": "2026-12-08T02:33:17.677Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants",
@@ -29176,8 +29176,8 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-learnings-research-knowledge-intelligence-hf-autogluon-ch.md",
       "repository": "hf-autogluon-chronos-2-learnings",
-      "content_hash": "ce2d20dc5720f05cd05dcd85998d0fd2c73045b7b62e7034e49a6e1eb3d13b42",
-      "created_at": "2026-12-03T15:26:03.571Z"
+      "content_hash": "640baae7e2acca716c4968313220cc3c0a482cd2d2151318604075b383165de6",
+      "created_at": "2026-12-08T02:33:35.095Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants",
@@ -31566,8 +31566,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "cb7a0ea2b874677d356e6cf6b26152defbc7ee0faac39dda0d9077fe0becfda9",
-      "created_at": "2026-12-06T12:08:11.933Z"
+      "content_hash": "6673c05852a84c39b28b7eb1bdc322c7292eaafe51496a93da0a71d169f9bed5",
+      "created_at": "2026-12-08T02:33:20.950Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -31584,8 +31584,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "0ce7d2c102e44ab2ab19cb08294ed1025637c619b1576adc7f19b21ed6f67007",
-      "created_at": "2026-12-06T12:13:08.257Z"
+      "content_hash": "0664f23c662b654530a0c1ca4d98b37357f9514bd1902fa2a51e6527b5d25be7",
+      "created_at": "2026-12-08T02:33:34.370Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

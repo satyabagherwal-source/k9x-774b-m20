@@ -17006,3 +17006,6 @@
 | `CYCLE-20261208-DIN3` | `2026-12-08T02:12:23.583Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12865` | Yes (`efae775f...`) |
 | `CYCLE-20261208-QYZ5` | `2026-12-08T02:22:51.281Z` | `meta/docusaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`a596410e...`) |
 | `CYCLE-20261208-R7TJ` | `2026-12-08T02:23:02.743Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12866` | Yes (`9eb64a5c...`) |
+| `CYCLE-20261208-4E37` | `2026-12-08T02:33:17.395Z` | `autogluon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md` | Yes (`2f0060ab...`) |
+| `CYCLE-20261208-4GEY` | `2026-12-08T02:33:20.410Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`3d541ff5...`) |
+| `CYCLE-20261208-4NG9` | `2026-12-08T02:33:29.529Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12867` | Yes (`05537536...`) |

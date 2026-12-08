@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T02:23:02.758Z",
+  "last_updated": "2026-12-08T02:33:29.541Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3231,14 +3231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autogluon-chronos-2",
-      "content_hash": "e86f8d00b5e3b9613681c617bf5d36616e65fa335818621bdf127c9cb37bc85c",
-      "verified_at": "2026-12-03T15:25:43.103Z",
+      "content_hash": "2f0060ab2d3352a19055a27e000490a4857bda7e0f71cd810b0539877bf64b95",
+      "verified_at": "2026-12-08T02:33:17.408Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:25:43.103Z"
+      "last_updated": "2026-12-08T02:33:17.408Z"
     },
     "deeplethe/solid-glass": {
       "repository": "deeplethe/solid-glass",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "42a9ef7c86d0f05eb9b0f4b922f52a7f8dd0393fe6b432902f9c6f577116fa38",
-      "verified_at": "2026-12-06T23:56:34.356Z",
+      "content_hash": "055375365fcac7e2547da5b67de6bb597af0fd0961e64bcd6b3aaabc9c9ea650",
+      "verified_at": "2026-12-08T02:33:29.541Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T23:56:34.356Z"
+      "last_updated": "2026-12-08T02:33:29.541Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "2cd5ad10fd4072832f4c5736156bc8e3e50db0da8d465b9a4a45389ec5f44edf",
-      "verified_at": "2026-12-06T12:08:11.346Z",
+      "content_hash": "3d541ff5ffa7f446b23e3b11a9eb7738a4aa5fc95df2f8d6f7296772bbbc5043",
+      "verified_at": "2026-12-08T02:33:20.423Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T12:08:11.346Z"
+      "last_updated": "2026-12-08T02:33:20.423Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",

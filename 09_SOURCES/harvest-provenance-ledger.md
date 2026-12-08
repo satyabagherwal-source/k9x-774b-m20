@@ -17039,3 +17039,6 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `ac93e870` | Multi-dimensional audit evidence | 2026-12-08T02:12:23.589Z |
 | `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `1223ca77` | Multi-dimensional audit evidence | 2026-12-08T02:22:51.287Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `af94f10b` | Multi-dimensional audit evidence | 2026-12-08T02:23:02.749Z |
+| `learn-huggingface-autogluon-chronos-2` | `https://huggingface.co/autogluon/chronos-2` | `hf-autoglu` | Multi-dimensional audit evidence | 2026-12-08T02:33:17.400Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `ace0d446` | Multi-dimensional audit evidence | 2026-12-08T02:33:20.414Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `7f7a3bda` | Multi-dimensional audit evidence | 2026-12-08T02:33:29.533Z |

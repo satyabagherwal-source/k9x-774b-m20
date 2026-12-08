@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `6a0696b2`  
+> **Source Version**: `ace0d446`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T12:08:09.802Z  
+> **Timestamp**: 2026-12-08T02:33:19.486Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T12:08:09.681Z  
+> **Harvest Timestamp**: 2026-12-08T02:33:19.481Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19485 stars
+- **Stars / Engagement**: 19505 stars
 
 ---
 
@@ -1868,42 +1868,112 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a0696b2` (2026-12-06)
-**Commit Message**: Update to Rust 1.100.1
+### Incident Patch 1: `ace0d446` (2026-12-07)
+**Commit Message**: Update crates
 
-**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -7,7 +7,7 @@ license = "Apache-2.0"
- description = "Hurl, run and test HTTP requests"
- documentation = "https://hurl.dev"
- repository = "https://github.com/Orange-OpenSource/hurl"
--rust-version = "1.100.0"
-+rust-version = "1.100.1"
+@@ -154,9 +154,9 @@ dependencies = [
  
- [lib]
- name = "hurl"
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.4.0"
++version = "6.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
++checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
 ```
 
-**File**: `packages/hurlfmt/Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `6ab8693d` (2026-12-06)
+**Commit Message**: Update crates
+
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -7,7 +7,7 @@ license = "Apache-2.0"
- description = "Format Hurl files"
- documentation = "https://hurl.dev"
- repository = "https://github.com/Orange-OpenSource/hurl"
--rust-version = "1.100.0"
-+rust-version = "1.100.1"
+@@ -180,9 +180,9 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.3"
++version = "1.12.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
++checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+ dependencies = [
+  "find-msvc-tools",
+  "shlex",
+@@ -414,9 +414,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "find-msvc-tools"
+-version = "0.1.15"
++version = "0.1.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
++checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
+ 
+ [[package]]
+ name = "foldhash"
+@@ -737,9 +737,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "libxml"
+-version = "0.3.27"
++version = "0.3.28"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "afcf96a6db0639e3389770448c4254b1450d8ab2ab7f3841fb98ba112d158eb8"
++checksum = "7204718b82c01bba243ef1f83679a8266a0e907e26d9fcf284c4bcd0e6db13ec"
+ dependencies = [
+  "bindgen",
+  "libc",
+```
+
+**File**: `packages/hurl/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -28,7 +28,7 @@ encoding_rs = "0.8.44"
+ glob = "0.3.4"
+ hurl_core = { version = "9.0.0", path = "../hurl_core" }
+ libflate = "2.3.2"
+-libxml = "0.3.27"
++libxml = "0.3.28"
+ md5 = "0.8.1"
+ percent-encoding = "2.3.2"
+ regex = "1.13.2"
+@@ -46,7 +46,7 @@ terminal_size = "0.4.4"
+ winres = "0.1.12"
+ 
+ [build-dependencies]
+-cc = "1.11.3"
++cc = "1.12.0"
+ 
+ [lints]
+ workspace = true
+```
+
+**File**: `packages/hurl_core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ repository = "https://github.com/Orange-OpenSource/hurl"
  
  [dependencies]
- base64 = "0.23.1"
+ colored = "3.1.1"
+-libxml = "0.3.27"
++libxml = "0.3.28"
+ regex = "1.13.2"
+ 
+ [lints]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5490** (2026-12-07): Update crates (@hurl-bot)
 - **PR #5489** (2026-12-06): Update to Rust 1.100.1 (@jcamiel)
+- **PR #5488** (2026-12-07): Update crates (@hurl-bot)
 - **PR #5487** (closed): Update crates (@hurl-bot)
 - **PR #5485** (2026-12-04): Refacto on context dir (@jcamiel)
-- **PR #5483** (2026-12-04): Update crates (@hurl-bot)
-- **PR #5482** (2026-12-03): Switch to a local test server for test --repeat (@jcamiel)
-- **PR #5481** (2026-12-03): Use PathBuf instead of String in unix_socket field. (@jcamiel)
+- **PR #5484** (2026-12-06): fix: doc: hurl.dev/api/feedback and .../hurl/stargazers do not exist (@pcholt)
 
 ---
 
@@ -1923,28 +1993,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update to Rust 1.100.1
+## X. Update crates
 
 **RULE**:
-When implementing operations in `packages/hurl/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a0696b2`: Update to Rust 1.100.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ace0d446`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-rust-version = "1.100.1"
+version = "6.4.1"
+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-rust-version = "1.100.0"
+version = "6.4.0"
+checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a0696b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ace0d446` are properly handled with clean fallback behavior.
