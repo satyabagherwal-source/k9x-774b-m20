@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T20:26:56.599Z",
-  "total_cycles_completed": 16290,
-  "total_learnings_persisted": 16290,
-  "total_rules_promoted": 14056,
+  "last_updated": "2026-12-08T20:42:21.174Z",
+  "total_cycles_completed": 16293,
+  "total_learnings_persisted": 16293,
+  "total_rules_promoted": 14058,
   "history": [
-    {
-      "timestamp": "2026-12-08T03:56:25.726Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T04:07:43.280Z",
-      "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-      "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T04:07:57.377Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T04:18:09.445Z",
       "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T20:26:56.599Z",
       "repository": "open-policy-agent/gatekeeper",
       "learningId": "learn-github-open-policy-agent-gatekeeper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T20:42:08.929Z",
+      "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T20:42:11.936Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T20:42:21.174Z",
+      "repository": "microsoft/agent-governance-toolkit",
+      "learningId": "learn-github-microsoft-agent-governance-toolkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

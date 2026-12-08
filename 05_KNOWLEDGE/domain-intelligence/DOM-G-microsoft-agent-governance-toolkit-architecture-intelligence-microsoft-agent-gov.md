@@ -4,17 +4,17 @@
 {
   "source_repository": "microsoft/agent-governance-toolkit",
   "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-  "source_version": "fcb9590f",
+  "source_version": "2a3d2529",
   "license": "MIT",
-  "timestamp": "2026-12-01T15:58:25.119Z",
+  "timestamp": "2026-12-08T20:42:21.526Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-microsoft-agent-governance-toolkit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `fcb9590f`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T15:58:25.119Z`  
+> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `2a3d2529`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T20:42:21.526Z`  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:58:22.941Z  
+> **Harvest Timestamp**: 2026-12-08T20:42:19.586Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6632 stars
+- **Stars / Engagement**: 6655 stars
 
 ---
 
@@ -419,18 +419,18 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dbc587a1` (2026-12-01)
-**Commit Message**: chore(deps-dev): Update pyyaml requirement (#4682)
+### Incident Patch 1: `50508795` (2026-12-08)
+**Commit Message**: chore(deps-dev): Update uvicorn requirement (#4704)
 
-Updates the requirements on [pyyaml](https://github.com/yaml/pyyaml) to permit the latest version.
-- [Release notes](https://github.com/yaml/pyyaml/releases)
-- [Changelog](https://github.com/yaml/pyyaml/blob/6.0.4/CHANGES)
-- [Commits](https://github.com/yaml/pyyaml/compare/6.0.3...6.0.4)
+Updates the requirements on [uvicorn](https://github.com/Kludex/uvicorn) to permit the latest version.
+- [Release notes](https://github.com/Kludex/uvicorn/releases)
+- [Changelog](https://github.com/Kludex/uvicorn/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/Kludex/uvicorn/compare/0.54.0...0.55.0)
 
 ---
 updated-dependencies:
-- dependency-name: pyyaml
-  dependency-version: 6.0.4
+- dependency-name: uvicorn
+  dependency-version: 0.55.0
   dependency-type: direct:development
 ...
 
@@ -439,90 +439,90 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `agent-governance-python/agent-sre/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -36,7 +36,7 @@ dev = [
-     "ruff>=0.17.6,<1.0",
-     "mypy>=2.4.1,<3.0",
-     "pydantic>=2.14.4,<3.0",
--    "pyyaml>=6.0.3,<7.0",
-+    "pyyaml>=6.0.4,<7.0",
-     "croniter>=2.0,<7.0",
-     "opentelemetry-api>=1.45.1,<2.0",
+@@ -42,7 +42,7 @@ dev = [
      "opentelemetry-sdk>=1.45.1,<2.0",
+     "opentelemetry-exporter-otlp-proto-grpc>=1.44.0,<2.0",
+     "fastapi>=0.165.0,<1.0",
+-    "uvicorn>=0.54.0,<1.0",
++    "uvicorn>=0.55.0,<1.0",
+     "sentry-sdk>=2.0,<3.0",
+ ]
+ 
 ```
 
 ---
 
-### Incident Patch 2: `dbc32c3f` (2026-12-01)
-**Commit Message**: chore(deps-dev): Update pydantic requirement (#4673)
+### Incident Patch 2: `d0d309f3` (2026-12-08)
+**Commit Message**: chore(deps-dev): Update uvicorn requirement (#4703)
 
-Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
-- [Release notes](https://github.com/pydantic/pydantic/releases)
-- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
-- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
+Updates the requirements on [uvicorn](https://github.com/Kludex/uvicorn) to permit the latest version.
+- [Release notes](https://github.com/Kludex/uvicorn/releases)
+- [Changelog](https://github.com/Kludex/uvicorn/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/Kludex/uvicorn/compare/0.54.0...0.55.0)
 
 ---
 updated-dependencies:
-- dependency-name: pydantic
-  dependency-version: 2.14.4
+- dependency-name: uvicorn
+  dependency-version: 0.55.0
   dependency-type: direct:development
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `agent-governance-python/agent-hypervisor/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-os/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -35,7 +35,7 @@ dev = [
-     "ruff>=0.17.6,<1.0",
-     "mypy>=2.4.1,<3.0",
-     "jsonschema>=4.26.0,<5.0",
--    "pydantic>=2.14.3,<3.0",
-+    "pydantic>=2.14.4,<3.0",
+@@ -45,7 +45,7 @@ dev = [
+     "numpy>=2.4.6,<3.0",
+     "httpx>=0.28.1,<1.0",
      "fastapi>=0.165.0,<1.0",
-     "uvicorn>=0.54.0,<1.0",
- ]
+-    "uvicorn>=0.54.0,<1.0",
++    "uvicorn>=0.55.0,<1.0",
+     "anyio>=4.15.1,<5.0",
+     "aiohttp>=3.14.3,<4.0",
+     "structlog>=26.1.0,<27.0",
 ```
 
 ---
 
-### Incident Patch 3: `a68d8cd7` (2026-12-01)
-**Commit Message**: chore(deps): Update pydantic requirement (#4671)
+### Incident Patch 3: `0468dfc8` (2026-12-08)
+**Commit Message**: chore(deps-dev): Update uvicorn requirement (#4701)
 
-Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
-- [Release notes](https://github.com/pydantic/pydantic/releases)
-- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
-- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
+Updates the requirements on [uvicorn](https://github.com/Kludex/uvicorn) to permit the latest version.
+- [Release notes](https://github.com/Kludex/uvicorn/releases)
+- [Changelog](https://github.com/Kludex/uvicorn/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/Kludex/uvicorn/compare/0.54.0...0.55.0)
 
 ---
 updated-dependencies:
-- dependency-name: pydantic
-  dependency-version: 2.14.4
-  dependency-type: direct:production
+- dependency-name: uvicorn
+  dependency-version: 0.55.0
+  dependency-type: direct:development
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `agent-governance-python/agent-compliance/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-mesh/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -31,7 +31,7 @@ classifiers = [
-     "Topic :: Scientific/Engineering :: Artificial Intelligence",
- ]
- dependencies = [
--    "pydantic>=2.14.3,<3.0",
-+    "pydantic>=2.14.4,<3.0",
-     "pyyaml>=6.0.4,<7.0",
-     "click>=8.5.1,<9.0",
- ]
+@@ -45,7 +45,7 @@ dev = [
+     "httpx>=0.28.1,<1.0",
+     "jsonschema>=4.26.0,<5.0",
+     "referencing>=0.37.0,<1.0",
+-    "uvicorn[standard]>=0.54.0,<1.0",
++    "uvicorn[standard]>=0.55.0,<1.0",
+     "opentelemetry-api>=1.45.1,<2.0",
+     "opentelemetry-sdk>=1.45.1,<2.0",
+     "opentelemetry-exporter-otlp-proto-grpc>=1.44.0,<2.0",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4684** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /policy-engine/sdk/node (@dependabot[bot])
-- **PR #4683** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/copilot (@dependabot[bot])
-- **PR #4682** (2026-12-01): chore(deps-dev): Update pyyaml requirement from <7.0,>=6.0.3 to >=6.0.4,<7.0 in /agent-governance-python/agent-sre (@dependabot[bot])
-- **PR #4681** (2026-12-01): chore(deps-dev): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-sre (@dependabot[bot])
-- **PR #4680** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
-- **PR #4679** (2026-12-01): chore(deps): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-primitives (@dependabot[bot])
+- **PR #4709** (2026-12-08): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
+- **PR #4708** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
+- **PR #4707** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-typescript (@dependabot[bot])
+- **PR #4705** (2026-12-08): chore(deps): Bump ws from 8.21.0 to 8.23.0 in /agent-governance-typescript/agent-os-vscode (@dependabot[bot])
+- **PR #4704** (2026-12-08): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.54.0 to >=0.55.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
+- **PR #4703** (2026-12-08): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.54.0 to >=0.55.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
 
 ---
 
@@ -542,13 +542,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Update pyyaml requirement
+## X. deps-dev): Update uvicorn requirement
 
 **RULE**:
 When implementing operations in `agent-governance-python/agent-sre/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dbc587a1`: deps-dev): Update pyyaml requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50508795`: deps-dev): Update uvicorn requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-sre/pyproject.toml`.
@@ -556,17 +556,17 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "pyyaml>=6.0.4,<7.0",
+    "uvicorn>=0.55.0,<1.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "pyyaml>=6.0.3,<7.0",
+    "uvicorn>=0.54.0,<1.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dbc587a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50508795` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

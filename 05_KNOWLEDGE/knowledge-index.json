@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T20:27:03.963Z",
-  "total_verified_learnings": 9264,
+  "last_updated": "2026-12-08T20:42:32.501Z",
+  "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32556,
+  "total_items": 32566,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "fcb9590f",
-      "content_hash": "75439201c0c8357918ccc50bf6a9f59675437b6895b737de4fb21b349e6e8591",
+      "source_version": "2a3d2529",
+      "content_hash": "20a8a30cea01083a8c1bc60fcf5d7dc53b1dffeef09c5e1ce397aed413a57ca2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T15:58:25.512Z"
+      "persisted_at": "2026-12-08T20:42:21.834Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,10 +113426,10 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "3483c7f1",
-      "content_hash": "c22daa99726b3c40f4ce0f8bee391de52f758a4f0cc064aa132587dcc69010e7",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:28:22.574Z"
+      "source_version": "2a3d2529",
+      "content_hash": "b760e47c6267a14928569cf2eb361f0059ebefa12f36d3534b6a157e3f8a122c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T20:42:22.118Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
@@ -113439,9 +113439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "79724f6322365b4e86e49a430fcb2fa2fa5ac2b43eb2df4137436888dcbde88d",
+      "content_hash": "d38b515ec303a10fd5a55a4f8bed11db5fee30b442834322741e052890979b5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:28:34.383Z"
+      "persisted_at": "2026-12-08T20:42:32.501Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d743d18f22db514810c0a2021ee5c51d32bd67dc2657e29cdbe3a746a84bdeb",
+      "content_hash": "36ba51214c417f6c434d52525f5e894db7113bf5d87f4b9be9550929596e4b54",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:07:43.307Z"
+      "persisted_at": "2026-12-08T20:42:31.931Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb985c912415acb586362125853399ac5a8cebebbf24396ef08021989286ed0c",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:28:34.157Z"
+      "content_hash": "191dbc1dfb3ac66b4119c8bfbaf4b8300eaf54a954ef1ed10b8cb22c7c188068",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T20:42:32.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -218953,7 +218953,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "f4080686d1f77d03122783c1e118d65ad705cd86e6e1461bd56648cfcf6e50eb",
+      "content_hash": "465e94488ab9620e7a866beeea81df30528c0566474704b35cb77d0f9c331737",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "promoted_rules": [],
@@ -218962,7 +218962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:04:47.973Z",
+      "verified_at": "2026-12-08T20:42:08.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218979,9 +218979,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "936026975c05efa9fc9896ec173d26a0b74185a83fc42bbdba9a8c7f8437a024",
+      "content_hash": "a9d069a01614c08fb2d6772a4e7347752d741263ae8883f627d3db62c7d89b78",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:04:48.614Z"
+      "persisted_at": "2026-12-08T20:42:09.290Z"
     },
     "learn-github-streetwriters-notesnook": {
       "learning_id": "learn-github-streetwriters-notesnook",
@@ -219094,8 +219094,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "3483c7f1",
-      "content_hash": "d49d13d535a93c4803ae1a918e39fbe1bda3fb3a20457d099356a33bbf8ff747",
+      "source_version": "2a3d2529",
+      "content_hash": "e5d72ec2001f76f27d6753bc098843c8e482c14f5e9d87cf286389ba3f16f88f",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -219133,6 +219133,11 @@
           "number": 11877,
           "title": "pass OpenAI Agents tool arguments to policy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12979,
+          "title": "Update uvicorn requirement",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219140,7 +219145,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T01:28:21.443Z",
+      "verified_at": "2026-12-08T20:42:20.826Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219183,9 +219188,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
       "source_version": "HEAD",
-      "content_hash": "df466f63ac40ee33d5a5b1157175eaf98667961af62397af7dd015cc85339cbc",
+      "content_hash": "5af7b8047c372b71e43dcdc860366dad251f300098382c5e7c9704f9de2cd65e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:05:08.250Z"
+      "persisted_at": "2026-12-08T20:42:30.173Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -453064,6 +453069,151 @@
       "content_hash": "a570b141333331f905f1c3d816471876938911a7e4c3779216384103f45a7f11",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T20:27:01.887Z"
+    },
+    "learn-github-rerun-io-rerun": {
+      "learning_id": "learn-github-rerun-io-rerun",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "rerun-io/rerun",
+      "repository": "rerun-io/rerun",
+      "slug": "rerun-io-rerun",
+      "platform": "github",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "50f054d0",
+      "content_hash": "0657909daa5eb45c94784085e780b9cdd6b2e9298b9c76f384e1d3af87b9aafd",
+      "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12978,
+          "title": "Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T20:42:11.525Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12978": {
+      "learning_id": "rule-12978",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12978,
+      "title": "Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "50f054d0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T20:42:11.525Z"
+    },
+    "candidate_directive-bump-filelock-from-4-2-4-to-4-3-0-in-rerun-in-the-security-updates-group-across": {
+      "item_id": "candidate_directive-bump-filelock-from-4-2-4-to-4-3-0-in-rerun-in-the-security-updates-group-across",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-13HN-bump-filelock-from-4-2-4-to-4-3-0-in-rerun-in-the-security-updates-group-across.md",
+      "title": "Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75961e5de94c132319d950e0a51f52b3fde64484c473789561e8515f24f1d4a5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T20:42:28.722Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rerun-io-rerun-technical-construction-intelligence-rerun-io-rerun-core-invariant.md",
+      "title": "Technical Construction Intelligence: rerun-io/rerun Core Invariants",
+      "repository": "rerun-io/rerun",
+      "source_version": "50f054d0",
+      "content_hash": "d5ff9c1871da873759811f40ab59728bc6351488ad1bd4d08bc7d323e7176297",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T20:42:12.683Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rerun-io-rerun": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rerun-io-rerun",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
+      "repository": "rerun-io/rerun",
+      "source_version": "50f054d0",
+      "content_hash": "c9cf25c2ea352bd7e80f5e08663e899b27237af7caf44c659fe40c0b3516ea26",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T20:42:12.979Z"
+    },
+    "rule-12979": {
+      "learning_id": "rule-12979",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12979,
+      "title": "Update uvicorn requirement",
+      "source_url": "https://github.com/microsoft/agent-governance-toolkit",
+      "source_version": "2a3d2529",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T20:42:20.826Z"
+    },
+    "candidate_directive-update-uvicorn-requirement": {
+      "item_id": "candidate_directive-update-uvicorn-requirement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0XXY-update-uvicorn-requirement.md",
+      "title": "Update uvicorn requirement",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "2a3d2529",
+      "content_hash": "d85a5b64101657c7e29e4a1345a3bdcc9ee60b3656936399d3ee4a93c1efb0d0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T20:42:21.527Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rerun-io-rerun-learnings-technical-construction-intelligence-rerun-io-rerun-lear.md",
+      "title": "Technical Construction Intelligence: rerun-io-rerun-learnings Core Invariants",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ab3c905540f2c77b213b25542a47bb6739f57a8139d5adfec47ff9b9d9946ff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T20:42:29.112Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rerun-io-rerun-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rerun-io-rerun-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rerun-io-rerun-learnings-verification-protocol-empirical-defect-shield-for-rerun.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rerun-io-rerun-learnings",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52340a7fe1023ea10b18be94a13bb1e94d4b517ae43b2fafbd98001f1d7c3909",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T20:42:29.444Z"
+    },
+    "candidate_directive-deps-dev-update-uvicorn-requirement": {
+      "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-15PJ-deps-dev-update-uvicorn-requirement.md",
+      "title": "deps-dev): Update uvicorn requirement",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d31380d19c4eadaed6c8a320288afb0076d955604e66d57233422d39da8dd68c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T20:42:31.592Z"
     }
   },
   "ai-builder-brain": {

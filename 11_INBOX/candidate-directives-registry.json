@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T20:27:03.330Z",
+  "last_updated": "2026-12-08T20:42:31.592Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123813,6 +123813,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B325D2-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-13HN",
+      "directive_title": "Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across",
+      "source_repo": "rerun-io-rerun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-13HN-bump-filelock-from-4-2-4-to-4-3-0-in-rerun-in-the-security-updates-group-across.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0XXY",
+      "directive_title": "Update uvicorn requirement",
+      "source_repo": "microsoft/agent-governance-toolkit",
+      "source_commit": "2a3d2529",
+      "staged_file": "11_INBOX/candidate-directives/CD-0XXY-update-uvicorn-requirement.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-10A4D1",
+      "directive_title": "Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rerun-io-rerun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-10A4D1-bump-filelock-from-4-2-4-to-4-3-0-in-rer.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-15PJ",
+      "directive_title": "deps-dev): Update uvicorn requirement",
+      "source_repo": "microsoft-agent-governance-toolkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-15PJ-deps-dev-update-uvicorn-requirement.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
     }
   ]
 }

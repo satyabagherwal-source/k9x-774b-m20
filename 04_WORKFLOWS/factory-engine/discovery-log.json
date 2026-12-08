@@ -23665,5 +23665,20 @@
     "qualityScore": 2379,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-08T19:36:25.972Z"
+  },
+  {
+    "name": "rerun",
+    "fullName": "rerun-io/rerun",
+    "url": "https://github.com/rerun-io/rerun",
+    "type": "github",
+    "domain": "database-storage-engines",
+    "description": "The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.",
+    "stars": 11946,
+    "forks": 928,
+    "openIssues": 1222,
+    "language": "Rust",
+    "qualityScore": 6601,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-08T20:41:26.220Z"
   }
 ]

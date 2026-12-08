@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T20:27:04.210Z",
+  "last_updated": "2026-12-08T20:42:32.797Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -203,7 +203,7 @@
       "staged_for_review": 1
     },
     "microsoft-agent-governance-toolkit-learnings.md": {
-      "processed_at": "2026-12-03T01:28:33.142Z",
+      "processed_at": "2026-12-08T20:42:30.543Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2193,7 +2193,7 @@
       "staged_for_review": 0
     },
     "hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md": {
-      "processed_at": "2026-12-04T04:05:07.930Z",
+      "processed_at": "2026-12-08T20:42:29.755Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4626,9 +4626,14 @@
       "processed_at": "2026-12-08T19:40:26.441Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "rerun-io-rerun-learnings.md": {
+      "processed_at": "2026-12-08T20:42:25.518Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9000,
+  "total_dossiers_evaluated": 9003,
   "total_canonical_promoted": 824,
-  "total_staged_for_review": 6767
+  "total_staged_for_review": 6769
 }

@@ -17273,3 +17273,6 @@ Every entry in this ledger must capture:
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `942471c1` | Multi-dimensional audit evidence | 2026-12-08T20:13:01.939Z |
 | `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-08T20:26:45.889Z |
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `42483a96` | Multi-dimensional audit evidence | 2026-12-08T20:26:56.593Z |
+| `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T20:42:08.922Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `50f054d0` | Multi-dimensional audit evidence | 2026-12-08T20:42:11.929Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `2a3d2529` | Multi-dimensional audit evidence | 2026-12-08T20:42:21.167Z |

@@ -5812,3 +5812,7 @@ https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
 # --- Automatically Discovered by AI Scout Engine [2026-12-08T19:40:02.095Z] ---
 # [AI-AGENTS] googleanalytics/google-analytics-mcp (2379 score) - MCP server for Google Analytics. Lets AI assistants like Gemini and Claude query
 https://github.com/googleanalytics/google-analytics-mcp
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-08T20:41:59.693Z] ---
+# [DATABASE-STORAGE-ENGINES] rerun-io/rerun (6601 score) - The interface to robotics data.   Rerun SDK is an open-source toolkit for roboti
+https://github.com/rerun-io/rerun

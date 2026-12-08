@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T20:27:03.690Z",
-  "total_records": 3645,
+  "last_updated": "2026-12-08T20:42:31.931Z",
+  "total_records": 3647,
   "domains": {
     "A": {
       "total": 34,
@@ -2143,7 +2143,7 @@
       ]
     },
     "H": {
-      "total": 926,
+      "total": 928,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3070,7 +3070,9 @@
         "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-learnings-core-invariants",
         "DOM-H-97D7F08E",
         "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in",
-        "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin"
+        "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin",
+        "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10135,8 +10137,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "75439201c0c8357918ccc50bf6a9f59675437b6895b737de4fb21b349e6e8591",
-      "created_at": "2026-12-01T15:58:25.512Z"
+      "content_hash": "20a8a30cea01083a8c1bc60fcf5d7dc53b1dffeef09c5e1ce397aed413a57ca2",
+      "created_at": "2026-12-08T20:42:21.834Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -10195,8 +10197,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "7d743d18f22db514810c0a2021ee5c51d32bd67dc2657e29cdbe3a746a84bdeb",
-      "created_at": "2026-12-01T11:07:43.307Z"
+      "content_hash": "36ba51214c417f6c434d52525f5e894db7113bf5d87f4b9be9550929596e4b54",
+      "created_at": "2026-12-08T20:42:31.931Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -12538,8 +12540,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-research-knowledge-intelligence-nvidia-nvid.md",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-      "content_hash": "936026975c05efa9fc9896ec173d26a0b74185a83fc42bbdba9a8c7f8437a024",
-      "created_at": "2026-12-04T04:04:48.614Z"
+      "content_hash": "a9d069a01614c08fb2d6772a4e7347752d741263ae8883f627d3db62c7d89b78",
+      "created_at": "2026-12-08T20:42:09.290Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants",
@@ -12598,8 +12600,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
-      "content_hash": "df466f63ac40ee33d5a5b1157175eaf98667961af62397af7dd015cc85339cbc",
-      "created_at": "2026-12-04T04:05:08.250Z"
+      "content_hash": "5af7b8047c372b71e43dcdc860366dad251f300098382c5e7c9704f9de2cd65e",
+      "created_at": "2026-12-08T20:42:30.173Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -63659,6 +63661,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T20:02:35.468Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: rerun-io/rerun Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rerun-io-rerun-technical-construction-intelligence-rerun-io-rerun-core-invariant.md",
+      "repository": "rerun-io/rerun",
+      "content_hash": "d5ff9c1871da873759811f40ab59728bc6351488ad1bd4d08bc7d323e7176297",
+      "created_at": "2026-12-08T20:42:12.683Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: rerun-io-rerun-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rerun-io-rerun-learnings-technical-construction-intelligence-rerun-io-rerun-lear.md",
+      "repository": "rerun-io-rerun-learnings",
+      "content_hash": "0ab3c905540f2c77b213b25542a47bb6739f57a8139d5adfec47ff9b9d9946ff",
+      "created_at": "2026-12-08T20:42:29.112Z"
     }
   }
 }

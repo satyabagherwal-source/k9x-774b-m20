@@ -17240,3 +17240,6 @@
 | `CYCLE-20261208-Z88D` | `2026-12-08T20:13:01.933Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12976` | Yes (`9e0aba0c...`) |
 | `CYCLE-20261208-GVZW` | `2026-12-08T20:26:45.884Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`3b58f6cc...`) |
 | `CYCLE-20261208-H498` | `2026-12-08T20:26:56.588Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12977` | Yes (`2e204305...`) |
+| `CYCLE-20261208-0O7P` | `2026-12-08T20:42:08.917Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md` | Yes (`465e9448...`) |
+| `CYCLE-20261208-0QJ7` | `2026-12-08T20:42:11.923Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12978` | Yes (`0657909d...`) |
+| `CYCLE-20261208-0XNU` | `2026-12-08T20:42:21.162Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12979` | Yes (`e5d72ec2...`) |

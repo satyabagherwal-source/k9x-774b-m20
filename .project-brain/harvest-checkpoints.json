@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T20:26:56.603Z",
+  "last_updated": "2026-12-08T20:42:21.178Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "d49d13d535a93c4803ae1a918e39fbe1bda3fb3a20457d099356a33bbf8ff747",
-      "verified_at": "2026-12-03T01:28:21.759Z",
+      "content_hash": "e5d72ec2001f76f27d6753bc098843c8e482c14f5e9d87cf286389ba3f16f88f",
+      "verified_at": "2026-12-08T20:42:21.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:28:21.759Z"
+      "last_updated": "2026-12-08T20:42:21.177Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -17976,14 +17976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "f4080686d1f77d03122783c1e118d65ad705cd86e6e1461bd56648cfcf6e50eb",
-      "verified_at": "2026-12-04T04:04:48.322Z",
+      "content_hash": "465e94488ab9620e7a866beeea81df30528c0566474704b35cb77d0f9c331737",
+      "verified_at": "2026-12-08T20:42:08.932Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:04:48.322Z"
+      "last_updated": "2026-12-08T20:42:08.932Z"
     },
     "ricursiveAI/Ripple-65B-Preview": {
       "repository": "ricursiveAI/Ripple-65B-Preview",
@@ -21929,6 +21929,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T19:40:07.564Z"
+    },
+    "rerun-io/rerun": {
+      "repository": "rerun-io/rerun",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-rerun-io-rerun",
+      "content_hash": "0657909daa5eb45c94784085e780b9cdd6b2e9298b9c76f384e1d3af87b9aafd",
+      "verified_at": "2026-12-08T20:42:11.940Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T20:42:11.940Z"
     }
   },
   "repos": {
