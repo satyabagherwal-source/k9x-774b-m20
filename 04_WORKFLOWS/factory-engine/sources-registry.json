@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T10:21:11.567Z",
-    "lastVerified": "2026-12-08T10:21:11.567Z",
+    "lastChecked": "2026-12-08T10:47:41.269Z",
+    "lastVerified": "2026-12-08T10:47:41.269Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T08:33:07.511Z",
-    "lastVerified": "2026-12-08T08:33:07.511Z",
+    "lastChecked": "2026-12-08T10:47:41.258Z",
+    "lastVerified": "2026-12-08T10:47:41.258Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1019,9 +1019,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-07T04:53:49.493Z",
+    "lastChecked": "2026-12-08T10:47:38.830Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-07T04:53:49.493Z"
+    "lastVerified": "2026-12-08T10:47:38.830Z"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -1437,8 +1437,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T03:44:21.500Z",
-    "lastVerified": "2026-12-08T03:44:21.500Z",
+    "lastChecked": "2026-12-08T10:47:36.256Z",
+    "lastVerified": "2026-12-08T10:47:36.256Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4752,9 +4752,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-06T21:07:12.944Z",
+    "lastChecked": "2026-12-08T10:47:26.302Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-06T21:07:12.944Z"
+    "lastVerified": "2026-12-08T10:47:26.302Z"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
     "name": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -5188,8 +5188,8 @@
     "officialUrl": "https://github.com/infracost/infracost",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T06:42:03.489Z",
-    "lastVerified": "2026-12-07T06:42:03.489Z",
+    "lastChecked": "2026-12-08T10:47:33.810Z",
+    "lastVerified": "2026-12-08T10:47:33.810Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infracost-infracost",
@@ -10443,9 +10443,9 @@
   "touchlab-droidconkotlin": {
     "name": "DroidconKotlin",
     "officialUrl": "https://github.com/touchlab/DroidconKotlin",
-    "lastChecked": "2026-12-05T11:18:37.087Z",
+    "lastChecked": "2026-12-08T10:47:31.596Z",
     "revisionIdentifier": "27f3e87c",
-    "lastVerified": "2026-12-05T11:18:37.087Z"
+    "lastVerified": "2026-12-08T10:47:31.596Z"
   },
   "nometria-sitemap-generator": {
     "name": "sitemap-generator",
@@ -13430,12 +13430,12 @@
     "officialUrl": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T21:11:37.570Z",
-    "lastVerified": "2026-12-03T21:11:37.570Z",
+    "lastChecked": "2026-12-08T10:47:29.246Z",
+    "lastVerified": "2026-12-08T10:47:29.246Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-    "contentHash": "54bfa4f91ed1c205c629f233c30e0a384bfa20e40dd23849880fd0456e412bf3",
+    "contentHash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

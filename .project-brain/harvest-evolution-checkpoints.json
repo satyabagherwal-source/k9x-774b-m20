@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T10:21:46.320Z",
+  "last_updated": "2026-12-08T10:47:45.157Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-08T03:34:06.319Z",
+      "processed_at": "2026-12-08T10:47:43.681Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-08T07:39:01.265Z",
+      "processed_at": "2026-12-08T10:47:42.260Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1678,7 +1678,7 @@
       "staged_for_review": 1
     },
     "hf-ccore-qwen3.5-4b-3d-coder-learnings.md": {
-      "processed_at": "2026-12-03T21:12:28.407Z",
+      "processed_at": "2026-12-08T10:47:41.474Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4618,7 +4618,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8874,
+  "total_dossiers_evaluated": 8877,
   "total_canonical_promoted": 816,
-  "total_staged_for_review": 6686
+  "total_staged_for_review": 6688
 }

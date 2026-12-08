@@ -11295,8 +11295,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-3d-coder",
     "license": "Open-Source",
-    "contentHash": "54bfa4f91ed1c205c629f233c30e0a384bfa20e40dd23849880fd0456e412bf3",
-    "lastHarvestedAt": "2026-12-03T21:11:38.239Z",
+    "contentHash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
+    "lastHarvestedAt": "2026-12-08T10:47:30.267Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder"
   },
   "agilerl-agilerl": {

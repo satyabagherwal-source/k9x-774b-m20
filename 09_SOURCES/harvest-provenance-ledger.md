@@ -17145,3 +17145,4 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `8bae1ed1` | Multi-dimensional audit evidence | 2026-12-08T10:21:04.683Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `67c6f7ac` | Multi-dimensional audit evidence | 2026-12-08T10:21:07.990Z |
 | `learn-dom-d-995f7f45` | `project://hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md` | 2026-12-08T10:21:42.785Z |
+| `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-08T10:47:30.267Z |

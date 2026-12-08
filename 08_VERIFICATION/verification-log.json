@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-7KBQ",
-    "timestamp": "2026-12-06T02:32:24.998Z",
-    "repository": "jialinyyzz/humanizer",
-    "learningId": "learn-huggingface-jialinyyzz-humanizer",
-    "contentHash": "1986e6abe469a07314d89c5b16053ac9ecd559bcbe254cbf9805536a2a90ffe1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-7LSB",
     "timestamp": "2026-12-06T02:32:26.891Z",
     "repository": "vercel-labs/agent-desktop",
@@ -7492,6 +7477,21 @@
     "contentHash": "edb7310d1d7a050b21b3072d36839e8eeb73aaba45b4e98c86e421b4289ad53a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-RYDZ",
+    "timestamp": "2026-12-08T10:47:30.263Z",
+    "repository": "ccore/Qwen3.5-4B-3D-Coder",
+    "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
+    "contentHash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

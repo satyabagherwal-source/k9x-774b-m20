@@ -17112,3 +17112,4 @@
 | `CYCLE-20261208-TYXX` | `2026-12-08T10:21:04.678Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12917` | Yes (`7b61dd33...`) |
 | `CYCLE-20261208-U1HS` | `2026-12-08T10:21:07.984Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12918` | Yes (`edb7310d...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T10:21:42.785Z` | `hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-995F7F45` [Domain D] | Yes (`3e9deadf...`) |
+| `CYCLE-20261208-RYDZ` | `2026-12-08T10:47:30.263Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`9ee6c274...`) |

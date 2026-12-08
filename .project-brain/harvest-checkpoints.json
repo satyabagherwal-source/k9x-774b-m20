@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T10:21:07.999Z",
+  "last_updated": "2026-12-08T10:47:30.278Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -16971,14 +16971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "content_hash": "54bfa4f91ed1c205c629f233c30e0a384bfa20e40dd23849880fd0456e412bf3",
-      "verified_at": "2026-12-03T21:11:38.247Z",
+      "content_hash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
+      "verified_at": "2026-12-08T10:47:30.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:11:38.247Z"
+      "last_updated": "2026-12-08T10:47:30.277Z"
     },
     "AgileRL/AgileRL": {
       "repository": "AgileRL/AgileRL",
