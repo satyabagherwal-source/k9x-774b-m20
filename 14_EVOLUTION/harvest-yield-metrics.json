@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T22:10:43.082Z",
-  "total_cycles_completed": 16314,
-  "total_learnings_persisted": 16314,
-  "total_rules_promoted": 14071,
+  "last_updated": "2026-12-08T22:22:19.112Z",
+  "total_cycles_completed": 16316,
+  "total_learnings_persisted": 16316,
+  "total_rules_promoted": 14072,
   "history": [
-    {
-      "timestamp": "2026-12-08T05:22:34.165Z",
-      "repository": "InternScience/Sage-A1.5",
-      "learningId": "learn-huggingface-internscience-sage-a1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T05:22:45.195Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T05:33:17.046Z",
       "repository": "Qwen/Qwen3-14B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T22:10:43.082Z",
       "repository": "sozercan/kaset",
       "learningId": "learn-github-sozercan-kaset",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T22:22:04.353Z",
+      "repository": "PrunaAI/P-Image-OSS",
+      "learningId": "learn-huggingface-prunaai-p-h3-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T22:22:19.112Z",
+      "repository": "typedb/typedb",
+      "learningId": "learn-github-typedb-typedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

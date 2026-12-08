@@ -17266,3 +17266,5 @@
 | `CYCLE-20261208-6GDY` | `2026-12-08T22:10:37.558Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12991` | Yes (`58b8f0fd...`) |
 | `CYCLE-20261208-6KN0` | `2026-12-08T22:10:43.068Z` | `sozercan/kaset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12992` | Yes (`7a084e78...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T22:11:33.794Z` | `sozercan-kaset` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-8753F02F` [Domain F] | Yes (`d0240c50...`) |
+| `CYCLE-20261208-L6B9` | `2026-12-08T22:22:04.341Z` | `PrunaAI/P-Image-OSS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md` | Yes (`98559652...`) |
+| `CYCLE-20261208-LHP9` | `2026-12-08T22:22:19.101Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12993` | Yes (`e68f53ab...`) |

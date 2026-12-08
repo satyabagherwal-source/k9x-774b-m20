@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T22:11:35.283Z",
+  "last_updated": "2026-12-08T22:22:26.034Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32601,
+  "total_items": 32603,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c053a5a20cfd1340379be1dd4c8eb3d6411b1244c59307fdf70b2c9aca335ed8",
+      "content_hash": "86a3d3277ad1dd3df55b874fc1e3d2d048f6bdb9d7270268d967afee08028847",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T21:37:06.215Z"
+      "persisted_at": "2026-12-08T22:22:25.831Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "69c75cce93c492134b71d65f5f1b36d9640936097da66ca734ad193282ff4d3d",
+      "content_hash": "53ea1fd64e7d654f65756443c67bfa9b1464226efdce745deca2c5b717c2c90e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T21:37:06.460Z"
+      "persisted_at": "2026-12-08T22:22:26.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -232894,8 +232894,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "b08dbc7a",
-      "content_hash": "cce3a91a90619c1165995a6b470f5a749da5c3bcf779e90b7500b624ae77252b",
+      "source_version": "9a82d4eb",
+      "content_hash": "e68f53ab10ac180877be83bd03e53b55c8ce34c85b01e0cb47092dd4da7c414a",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -232958,6 +232958,11 @@
           "number": 12802,
           "title": "Update relation indices after relation cleanup on schema commit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12993,
+          "title": "Revert \"Use range deletes in MVCC cleanup\", force compaction instead",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232965,7 +232970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T16:45:37.713Z",
+      "verified_at": "2026-12-08T22:22:18.813Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233007,10 +233012,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "repository": "typedb/typedb",
-      "source_version": "b08dbc7a",
-      "content_hash": "4da356981300a8a07537c08a867c329938c35a18997209ed99414744aaeb2790",
+      "source_version": "9a82d4eb",
+      "content_hash": "bacd3e8580fcc93069ada4ec7df3fcde940542ceeaca0ae65e9178eba36ac257",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T16:45:38.877Z"
+      "persisted_at": "2026-12-08T22:22:19.641Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb",
@@ -233019,10 +233024,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "b08dbc7a",
-      "content_hash": "55b04154cfa9adb9030cf039934fb2770c5eb36d190ef78ddf3de0b432c91d6c",
+      "source_version": "9a82d4eb",
+      "content_hash": "b6b177733bdfc4c551863e6a4cfaab2a21704f15f814f447edfeb05fd489b9e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:45:39.205Z"
+      "persisted_at": "2026-12-08T22:22:19.878Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -233056,9 +233061,9 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b7afff7d1b480ae037c9c425b75a2405cdad9f62b89f44eddd5663da2e80876",
+      "content_hash": "4345ea4e1468dac537e02648663af0969f9615d51baba3a0b89eb9882fff1c71",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T16:45:48.179Z"
+      "persisted_at": "2026-12-08T22:22:24.113Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings",
@@ -233068,9 +233073,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typedb-typedb-learnings",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9982f1ef565d3405efe615122f2327889f25d97c121eb4d5dab6849bbb4aaf7",
+      "content_hash": "3d03680d00ea7bba204623ca1e75f275e21e580fb5707a7ca4017a7f3e8489dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:45:48.520Z"
+      "persisted_at": "2026-12-08T22:22:24.362Z"
     },
     "learn-github-wix-react-native-ui-lib": {
       "learning_id": "learn-github-wix-react-native-ui-lib",
@@ -276698,7 +276703,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PrunaAI/P-H3-Image",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "e2ca89e63f031e10335b125d523e898c660b75284d0eba283ebed8fe3d26b6ca",
+      "content_hash": "98559652157297e08998c520511bb5dc823644cee03237ef8ec4738aebc2a1d3",
       "dossier_path": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "promoted_rules": [],
@@ -276707,7 +276712,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:35:22.452Z",
+      "verified_at": "2026-12-08T22:22:04.019Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276952,9 +276957,9 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-learnings Core Invariants",
       "repository": "hf-prunaai-p-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "e25c019017be241103cc3c5afbce8e86bec8e413fe280e3d8837d108046433e9",
+      "content_hash": "c50ab2061b1c900648b2d0369e07ad4b023d34a2a2157e0611bf56561bf0f85c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T05:35:40.445Z"
+      "persisted_at": "2026-12-08T22:22:23.157Z"
     },
     "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners": {
       "item_id": "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners",
@@ -310293,9 +310298,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "74c8490b20fef3157cb6a4bb9623026f1448b86a9e202c267cab1538c095d247",
+      "content_hash": "f60346c9cd3b048aedb984b09c8a899b18b98c5b6ff82b2fc06ec46ae41a8c31",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T21:37:05.937Z"
+      "persisted_at": "2026-12-08T22:22:25.583Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -333555,9 +333560,9 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS Core Invariants",
       "repository": "PrunaAI/P-Image-OSS",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "afbbc30fe09f60c2d9cc81430bed78b390dc292457e94655e19a74ff912a65f7",
+      "content_hash": "e0ce12095a24d1668a5b83e63b5ee22b5496d59f3121e7fd1ab95db4dd2802b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T05:35:23.042Z"
+      "persisted_at": "2026-12-08T22:22:04.647Z"
     },
     "rule-9895": {
       "learning_id": "rule-9895",
@@ -453426,13 +453431,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZBY1-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMIF-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ee29b400873a26ee078a404b99a9ae249559dfad022d46efc98e3ed457c10df",
+      "content_hash": "48ca33038d3f0419ef6ff75d60f398812fa251add6aed4fa6ed116d995ccf482",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T21:37:05.600Z"
+      "persisted_at": "2026-12-08T22:22:25.339Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
@@ -453725,6 +453730,32 @@
       "content_hash": "8f25ac92b003d86154eb1739f26f2ca6847cd678f996e4544cf2d82e556b3dd1",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T22:11:34.511Z"
+    },
+    "rule-12993": {
+      "learning_id": "rule-12993",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12993,
+      "title": "Revert \"Use range deletes in MVCC cleanup\", force compaction instead",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "9a82d4eb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T22:22:18.813Z"
+    },
+    "candidate_directive-revert-use-range-deletes-in-mvcc-cleanup-force-compaction-instead": {
+      "item_id": "candidate_directive-revert-use-range-deletes-in-mvcc-cleanup-force-compaction-instead",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LLDM-revert-use-range-deletes-in-mvcc-cleanup-force-compaction-instead.md",
+      "title": "Revert \"Use range deletes in MVCC cleanup\", force compaction instead",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3dee3564f478ca8f3e78821a3bc9eade42c6a653205a9c2e61cd89d593c982de",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T22:22:23.869Z"
     }
   },
   "ai-builder-brain": {

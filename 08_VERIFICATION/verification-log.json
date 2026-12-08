@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-QGHM",
-    "timestamp": "2026-12-06T17:42:54.202Z",
-    "repository": "kube-rs/kube",
-    "learningId": "learn-github-kube-rs-kube",
-    "contentHash": "23b99c641842fdc5f4a29e8f1ffa00db07fa1555f329a516f756a9dece148a6e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-NQM3",
-    "timestamp": "2026-12-06T18:08:46.971Z",
-    "repository": "software-mansion/react-native-reanimated",
-    "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-NW8Y",
     "timestamp": "2026-12-06T18:08:54.274Z",
     "repository": "sqlpage/SQLPage",
@@ -7490,6 +7460,36 @@
     "repository": "sozercan/kaset",
     "learningId": "learn-github-sozercan-kaset",
     "contentHash": "7a084e78af603ff105e0d9b3af9324d3200419de177762083c345bc11d4c165e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-L6B9",
+    "timestamp": "2026-12-08T22:22:04.341Z",
+    "repository": "PrunaAI/P-Image-OSS",
+    "learningId": "learn-huggingface-prunaai-p-h3-image",
+    "contentHash": "98559652157297e08998c520511bb5dc823644cee03237ef8ec4738aebc2a1d3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-LHP9",
+    "timestamp": "2026-12-08T22:22:19.101Z",
+    "repository": "typedb/typedb",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "e68f53ab10ac180877be83bd03e53b55c8ce34c85b01e0cb47092dd4da7c414a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

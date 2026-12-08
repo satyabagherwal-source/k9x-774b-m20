@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "b08dbc7a",
+    "sourceVersion": "9a82d4eb",
     "license": "MPL-2.0",
-    "contentHash": "cce3a91a90619c1165995a6b470f5a749da5c3bcf779e90b7500b624ae77252b",
-    "lastHarvestedAt": "2026-12-07T16:45:38.125Z",
+    "contentHash": "e68f53ab10ac180877be83bd03e53b55c8ce34c85b01e0cb47092dd4da7c414a",
+    "lastHarvestedAt": "2026-12-08T22:22:19.107Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -12125,8 +12125,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image",
     "sourceVersion": "hf-prunaai-p-h3-image",
     "license": "Open-Source",
-    "contentHash": "e2ca89e63f031e10335b125d523e898c660b75284d0eba283ebed8fe3d26b6ca",
-    "lastHarvestedAt": "2026-12-04T05:35:22.768Z",
+    "contentHash": "98559652157297e08998c520511bb5dc823644cee03237ef8ec4738aebc2a1d3",
+    "lastHarvestedAt": "2026-12-08T22:22:04.346Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image"
   },
   "hf-nousresearch-arete-27b": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "typedb/typedb",
   "source_url": "https://github.com/typedb/typedb",
-  "source_version": "b08dbc7a",
+  "source_version": "9a82d4eb",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-07T16:45:38.535Z",
+  "timestamp": "2026-12-08T22:22:19.400Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typedb-typedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `b08dbc7a`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-07T16:45:38.535Z`  
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `9a82d4eb`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-08T22:22:19.400Z`  
 > **Learning ID**: `learn-github-typedb-typedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `typedb/typedb` (Commit: `b08dbc7a`)
+- **Target Repository**: `typedb/typedb` (Commit: `9a82d4eb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:45:36.121Z  
+> **Harvest Timestamp**: 2026-12-08T22:22:17.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: TypeDB: Built for systems, not records
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4544 stars
+- **Stars / Engagement**: 4548 stars
 
 ---
 
@@ -1684,11 +1684,11 @@ impl TransactionOperator for LocalTransactionOperator {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8098** (2026-12-07): **Implement permissions (system & database level) and user groups**
+  *Symptoms*: ## Product change and motivation Introduces system-permissions, database-permissions, and user-groups. Enforces system & database permission requirements.  ## Implementation 
+
 - **Issue #8097** (2026-12-07): **Update relation indices after relation cleanup on schema commit**
   *Symptoms*: ## Usage and product changes  Fix phantom answers after schema transactions that leave a relation without players. When such a relation was itself a role player of another relation, queries matching two roles of that other relation kept returning the deleted relation.  ## Implementation  `ThingManager::finalise` updated relation indices before `cleanup_relations`. The links removed by the cleanup of emptied relations were never seen by the index update, and `unset_links` does not maintain indices in schema transactions. The cleanup now runs first. 
-
-- **Issue #8091** (2026-12-03): **Change database properties versions to 1.0 in place of 1.1**
-  *Symptoms*: ## Product change and motivation Change versions of WAL encoding, Storage encoding, and database properties file to 1.0 instead of 1.1. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1705,168 +1705,261 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b08dbc7a` (2026-12-07)
-**Commit Message**: Update relation indices after relation cleanup on schema commit (#8097)
+### Incident Patch 1: `9a82d4eb` (2026-12-08)
+**Commit Message**: Revert "Use range deletes in MVCC cleanup", force compaction instead (#8093)
 
-## Usage and product changes
+## Product change and motivation
 
-Fix phantom answers after schema transactions that leave a relation
-without players. When such a relation was itself a role player of
-another relation, queries matching two roles of that other relation kept
-returning the deleted relation.
+Replace range-deletes with point deletes and forced compaction.
 
 ## Implementation
 
-`ThingManager::finalise` updated relation indices before
-`cleanup_relations`. The links removed by the cleanup of emptied
-relations were never seen by the index update, and `unset_links` does
-not maintain indices in schema transactions. The cleanup now runs first.
+Range deletes may cause data loss if new data has been written into the
+to-be-deleted ranges after they were constructed.
 
-**File**: `MODULE.bazel` (modified, +1/-1)
+**File**: `storage/keyspace/keyspace.rs` (modified, +4/-0)
 ```diff
-@@ -141,7 +141,7 @@ bazel_dep(name = "typedb_behaviour", version = "0.0.0")
- git_override(
-     module_name = "typedb_behaviour",
-     remote = "https://github.com/typedb/typedb-behaviour",
--    commit = "8a8da0393c5e434d98b07659520daf34865db00d",
-+    commit = "108a87e538c76785f8489ff6fcfd99f6c1c55dec",
- )
+@@ -345,6 +345,10 @@ impl Keyspace {
+     pub(crate) fn benchmark_only_flush(&self) {
+         self.kv_storage.flush().expect("This is test only code. We unwrap")
+     }
++
++    pub(crate) fn compact_range<S: AsRef<[u8]>, E: AsRef<[u8]>>(&self, start: Option<S>, end: Option<E>) {
++        self.kv_storage.compact_range(start, end);
++    }
+ }
  
- workspace_refs = use_repo_rule("@typedb_bazel_distribution//common/workspace_refs:rules.bzl", "_workspace_refs")
+ impl fmt::Debug for Keyspace {
 ```
 
-**File**: `concept/tests/test_thing.rs` (modified, +130/-0)
+**File**: `storage/storage.rs` (modified, +13/-27)
 ```diff
-@@ -28,6 +28,7 @@ use concept::{
-         owns::OwnsAnnotation,
-         plays::PlaysAnnotation,
-         relates::RelatesAnnotation,
-+        relation_type::RelationType,
-         type_manager::TypeManager,
-     },
+@@ -43,7 +43,7 @@ use resource::{
+     profile::{CommitProfile, StorageCounters},
  };
-@@ -2544,6 +2545,135 @@ fn schema_transactions_generate_role_player_indices() {
+ use rocksdb::WriteBatch;
+-use tracing::{debug, error, trace};
++use tracing::{error, trace};
+ use versioning::ExtendableVersion;
+ 
+ use crate::{
+@@ -650,8 +650,7 @@ impl<Durability> MVCCStorage<Durability> {
+         let mut batches =
+             BTreeMap::from_iter(self.keyspaces.iter().map(|keyspace| (keyspace.id(), WriteBatch::default())));
+ 
+-        let mut deleted_range_count = 0;
+-        let mut deleted_key_count = 0;
++        let mut compaction_ranges = BTreeMap::new();
+ 
+         for (prefix, range) in ranges {
+             let keyspace_id = prefix.keyspace_id();
+@@ -665,7 +664,6 @@ impl<Durability> MVCCStorage<Durability> {
+                 StorageCounters::DISABLED,
+             );
+ 
+-            let mut delete_range_start: Option<MvccKeyByteArray> = None;
+             let mut last_seen = None;
+             while let Some(raw) = it.next() {
+                 let (k, _) =
+@@ -677,14 +675,13 @@ impl<Durability> MVCCStorage<Durability> {
+                 let deleted = mvcc_key.sequence_number() <= cleanup_until && mvcc_key.operation().is_delete();
+ 
+                 if overwritten || deleted {
+-                    deleted_key_count += 1;
+-                    if delete_range_start.is_none() {
+-                        delete_range_start = Some(MvccKeyByteArray::copy(k));
+-                    }
+-                } else {
+-                    if let Some(start) = delete_range_start.take() {
+-                        deleted_range_count += 1;
+-                        batch.delete_range(&*start, k);
++                    batch.delete(k);
++                    match compaction_ranges.get_mut(&keyspace_id) {
++                        None => {
++                            let key = MvccKeyByteArray::copy(k);
++                            compaction_ranges.insert(keyspace_id, (key.clone(), key));
++                        }
++                        Some((_, end)) => end.set(k),
+                     }
+                 }
+ 
+@@ -693,29 +690,18 @@ impl<Durability> MVCCStorage<Durability> {
+                     Some(last_seen) => last_seen.set(mvcc_key.key()),
+                 }
+             }
+-
+-            if let Some(start) = delete_range_start.take() {
+-                deleted_range_count += 1;
+-                let mut end = match last_seen {
+-                    Some(last) => last,
+-                    None => {
+-                        debug_assert!(false, "in a delete range without having seen any keys!");
+-                        start.clone()
+-                    }
+-                };
+-                end.increment().ok();
+-                batch.delete_range(start, end);
+-            }
+         }
+ 
+-        debug!("Deleted {deleted_key_count} keys across {deleted_range_count} ranges.");
+-
+         for (keyspace_id, batch) in batches {
+             self.get_keyspace(keyspace_id)
+                 .write(batch)
+                 .map_err(|err| StorageCleanupError::Keyspace { name: self.name.clone(), source: err })?;
+         }
+ 
++        for (keyspace_id, (start, end)) in compaction_ranges {
++            self.get_keyspace(keyspace_id).compact_range(Some(start), Some(end));
++        }
++
+         self.earliest_uncleaned.store(cleanup_until.number(), Ordering::Relaxed);
+         Ok(())
+     }
+```
+
+---
+
+### Incident Patch 2: `967c401e` (2026-12-07)
+**Commit Message**: Make DatabaseUid a UUID derived from name (#8096)
+
+## Product change and motivation
+DatabaseUid is now deterministically derived from the name of the database.
+
+## Implementation
+The current scheme of using a random u64 generated at properties file creation would not have been cluster-safe, causing the same database on different replica to have different DatabaseUid. 
+The new implementation makes it deterministic, but different databases with the same name now clash. This is fine as it is currently unused, but must be changed before we implement anything (such as permissions) that requires two different databases with the same name to have different DatabaseUid.
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -1323,6 +1323,7 @@ dependencies = [
+  "tracing",
+  "typeql",
+  "versioning",
++ "xxhash-rust",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `database/BUILD` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@ rust_library(
+         "@crates//:serde_yaml2",
+         "@crates//:tracing",
+         "@crates//:tokio",
++        "@crates//:xxhash-rust",
+     ],
+     visibility = ["//visibility:public"],
+ )
+```
+
+**File**: `database/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -93,6 +93,9 @@
+ 	[dependencies.versioning]
+ 		workspace = true
+ 
++	[dependencies.xxhash-rust]
++		workspace = true
++
+ [dev-dependencies]
+ 
+ 	[dev-dependencies.serde_json]
+```
+
+**File**: `database/database.rs` (modified, +2/-2)
+```diff
+@@ -346,7 +346,7 @@ impl Database<WALClient> {
+ 
+         fs::create_dir(path).map_err(|source| DirectoryCreate { name: name.to_string(), source: Arc::new(source) })?;
+ 
+-        let properties = DatabaseProperties::create_for_new_database();
++        let properties = DatabaseProperties::create_for_new_database(name);
+         debug_assert!(DatabaseProperties::validate_compatibility(&properties).is_ok());
+         properties.write(path, name)?;
+ 
+@@ -448,7 +448,7 @@ impl Database<WALClient> {
+         event!(Level::TRACE, "Reading database '{}' properties.", &name);
+         let properties = match DatabaseProperties::try_read(path, name)? {
+             None => {
+-                let properties = DatabaseProperties::values_for_pre_properties_database();
++                let properties = DatabaseProperties::values_for_pre_properties_database(name);
+                 DatabaseProperties::validate_compatibility(&properties)?;
+                 event!(
+                     Level::INFO,
+```
+
+**File**: `database/properties.rs` (modified, +13/-11)
+```diff
+@@ -16,6 +16,7 @@ use rand::RngCore;
+ use serde::{Deserialize, Serialize};
+ use storage::properties::StorageProperties;
+ use versioning::{ExtendableVersion, IncompatibleVersion, ServerSupportedVersion};
++use xxhash_rust::xxh3::Xxh3;
+ 
+ use crate::database::DatabaseOpenError;
+ 
+@@ -24,9 +25,11 @@ use crate::database::DatabaseOpenError;
+ pub struct DatabaseUid(u64);
+ 
+ impl DatabaseUid {
+-    fn next_random() -> Self {
+-        // Keep within i64 range so we can store in a TypeDB integer.
+-        Self(rand::thread_rng().next_u64() >> 1)
++    fn from_name(name: &str) -> Self {
++        // Deterministic DatabaseID based on name, until we have the machinery to use a random u64 in cluster.
++        let mut hasher = Xxh3::with_seed(0); // DO NOT CHANGE SEED!
++        hasher.update(name.as_bytes());
++        DatabaseUid(hasher.digest())
      }
  }
  
-+#[test]
-+fn schema_transactions_update_role_player_indices_on_relation_cleanup() {
-+    let (_tmp_dir, mut storage) = create_core_storage();
-+    setup_concept_storage(&mut storage);
-+
-+    let person_label = Label::build("person", None);
-+    let membership_label = Label::build("membership", None);
-+    let registration_label = Label::build("registration", None);
-+
-+    let (person_type, membership_type, registration_type, member_type, subject_type, witness_type) = {
-+        let mut snapshot: SchemaSnapshot<WALClient> = storage.clone().open_snapshot_schema();
-+        let (type_manager, thing_manager) = load_managers(storage.clone(), None);
-+        let person_type = type_manager.create_entity_type(&mut snapshot, &person_label).unwrap();
-+        let membership_type = type_manager.create_relation_type(&mut snapshot, &membership_label).unwrap();
-+        let registration_type = type_manager.create_relation_type(&mut snapshot, &registration_label).unwrap();
-+        let mut create_role = |relation_type: RelationType, name: &str| {
-+            relation_type
-+                .create_relates(
-+                    &mut snapshot,
-+                    &type_manager,
-+                    &thing_manager,
-+                    name,
-+                    Ordering::Unordered,
-+                    StorageCounters::DISABLED,
-+                )
-+                .unwrap()
-+                .role()
-+        };
-+        let member_type = create_role(membership_type, "member");
-+        let subject_type = create_role(registration_type, "subject");
-+        let witness_type = create_role(registration_type, "witness");
-+        person_type
-+            .set_plays(&mut snapshot, &type_manager, &thing_manager, member_type, StorageCounters::DISABLED)
-+            .unwrap();
-+        person_type
-+            .set_plays(&mut snapshot, &type_manager, &thing_manager, witness_type, StorageCounters::DISABLED)
-+            .unwrap();
-+        membership_type
-+            .set_plays(&mut snapshot, &type_manager, &thing_manager, subject_type, StorageCounters::DISABLED)
-+            .unwrap();
-+        membership_type
-+            .set_plays(&mut snapshot, &type_manager, &thing_manager, witness_type, StorageCounters::DISABLED)
-+            .unwrap();
-+        thing_manager.finalise(&mut snapshot, StorageCounters::DISABLED).unwrap();
-+        snapshot.commit(&mut CommitProfile::disabled()).unwrap();
-+        (person_type, membership_type, registration_type, member_type, subject_type, witness_type)
-+    };
-+
-+    let indexed_registrations_count = |snapshot: &ReadSnapshot<WALClient>| {
-+        let (_, thing_manager) = load_managers(storage.clone(), None);
-+        thing_manager
-+            .get_indexed_relations_in(snapshot, registration_type, .., StorageCounters::DISABLED)
-+            .unwrap()
-+            .map(|result| result.unwrap())
-+            .count()
-+    };
-+
-+    let (members, memberships, surviving_registration) = {
-+        let mut snapshot: WriteSnapshot<WALClient> = storage.clone().open_snapshot_write();
-+        let (_, thing_manager) = load_managers(storage.clone(), None);
-+        let witness = thing_manager.create_entity(&mut snapshot, person_type).unwrap();
-+        let mut members = Vec::new();
-+        let mut memberships = Vec::new();
-+        for _ in 0..3 {
-+            let member = thing_manager.create_entity(&mut snapshot, person_type).unwrap();
-+            let membership = thing_manager.create_relation(&mut snapshot, membership_type).unwrap();
-+            membership
-+                .add_player(
-+                    &mut snapshot,
-+                    &thing_manager,
-+                    member_type,
-+                    Object::Entity(member),
-+                    StorageCounters::DISABLED,
-+                )
-+                .unwrap();
-+            members.push(member);
-+            memberships.push(membership);
-+        }
-+        let mut create_registration = |subject: Object, witness: Object| {
-+            let registration = thing_manager.create_relation(&mut snapshot, registration_type).unwrap();
-+            registration
-+                .add_player(&mut snapshot, &thing_manager, subject_type, subject, StorageCounters::DISABLED)
-+                .unwrap();
-+            registration
-+                .add_player(&mut snapshot, &thing_manager, witness_type, witness, StorageCounters::DISABLED)
-+                .unwrap();
-+            registration
-+        };
-+        let surviving_registration = create_registration(Object::Relation(memberships[0]), Object::Entity(witness));
-+        create_registration(Object::Relation(memberships[1]), Object::Relation(memberships[2]));
-+        thing_manager.finali
-```
-
-**File**: `concept/thing/thing_manager.rs` (modified, +1/-1)
-```diff
-@@ -2195,12 +2195,12 @@ impl ThingManager {
-     ) -> Result<CleanupIntervals, Vec<ConceptWriteError>> {
-         self.validate_cardinalities(snapshot, storage_counters.clone())?;
+@@ -43,17 +46,17 @@ impl DatabaseProperties {
+     const SERVER_PROPERTIES_FILE_VERSION: ServerSupportedVersion =
+         ServerSupportedVersion(ExtendableVersion { version: 1, extension: 0 });
  
-+        self.cleanup_relations(snapshot, storage_counters.clone()).map_err(|err| vec![*err])?;
-         // For immutable schema, the indices are updated at operation time
-         if !Snapshot::IMMUTABLE_SCHEMA {
-             self.update_relation_indices_on_schema_commit(snapshot, storage_counters.clone())
-                 .map_err(|err| vec![*err])?;
+-    pub(crate) fn values_for_pre_properties_database() -> Self {
+-        let database_id = DatabaseUid::next_random();
+-        // Use the current one, because that's what we're creating.
++    pub(crate) fn values_for_pre_properties_database(name: &str) -> Self {
++        // Use the current server properties file version, because that's what we're creating.
++        let database_id = DatabaseUid::from_name(name);
+         let properties_file_version = Self::SERVER_PROPERTIES_FILE_VERSION.0.clone();
+         let wal = WALProperties::values_for_pre_properties_database();
+         let storage = StorageProperties::values_for_pre_properties_database();
+         Self { database_id, version: properties_file_version, wal, storage }
+     }
+ 
+-    pub(crate) fn create_for_new_database() -> Self {
+-        let database_id = DatabaseUid::next_random();
++    pub(crate) fn create_for_new_database(name: &str) -> Self {
++        let database_id = DatabaseUid::from_name(name);
+         let properties_file_version = Self::SERVER_PROPERTIES_FILE_VERSION.0.clone();
+         let wal = WALProperties::create_for_new_database();
+         let storage = StorageProperties::create_for_new_database();
+@@ -145,9 +148,8 @@ mod tests {
+             assert_eq!(readback, props);
+             fs::remove_dir_all(&dir).unwrap();
          }
--        self.cleanup_relations(snapshot, storage_counters.clone()).map_err(|err| vec![*err])?;
-         self.cleanup_attributes(snapshot, storage_counters.clone()).map_err(|err| vec![*err])?;
++        write_and_readback(DatabaseProperties::create_for_new_database("my_test_db"));
  
-         self.finalise_storage_writes(snapshot)
+-        write_and_readback(DatabaseProperties::create_for_new_database());
+-
+-        write_and_readback(DatabaseProperties::values_for_pre_properties_database());
++        write_and_readback(DatabaseProperties::values_for_pre_properties_database("my_test_db"));
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8098** (closed): Implement permissions (system & database level) and user groups (@krishnangovindraj)
 - **PR #8097** (2026-12-07): Update relation indices after relation cleanup on schema commit (@genovoselov)
+- **PR #8096** (2026-12-07): Make DatabaseUid a UUID derived from name (@krishnangovindraj)
+- **PR #8094** (closed): Introduce user groups  (@krishnangovindraj)
+- **PR #8093** (2026-12-08): Revert "Use range deletes in MVCC cleanup", force compaction instead (@dmitrii-ubskii)
 - **PR #8091** (2026-12-03): Change database properties versions to 1.0 in place of 1.1 (@krishnangovindraj)
-- **PR #8090** (2026-12-03): Use range deletes in MVCC cleanup (@dmitrii-ubskii)
-- **PR #8089** (2026-12-03): Record gRPC stream ends as requested closes (@genovoselov)
-- **PR #8088** (2026-12-03): Fix execution interrupt crash on shutdown (@genovoselov)
-- **PR #8087** (2026-12-03): Fix double quoting in config errors (@genovoselov)
 
 ---
 
@@ -1886,31 +1979,34 @@ not maintain indices in schema transactions. The cleanup now runs first.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update relation indices after relation cleanup on schema commit
+## X. Revert "Use range deletes in MVCC cleanup", force compaction instead
 
 **RULE**:
-When implementing operations in `MODULE.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `storage/keyspace/keyspace.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b08dbc7a`: Update relation indices after relation cleanup on schema commit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a82d4eb`: Revert "Use range deletes in MVCC cleanup", force compaction instead. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `MODULE.bazel`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/keyspace/keyspace.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    commit = "108a87e538c76785f8489ff6fcfd99f6c1c55dec",
+
+    pub(crate) fn compact_range<S: AsRef<[u8]>, E: AsRef<[u8]>>(&self, start: Option<S>, end: Option<E>) {
+        self.kv_storage.compact_range(start, end);
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    commit = "8a8da0393c5e434d98b07659520daf34865db00d",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b08dbc7a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a82d4eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
