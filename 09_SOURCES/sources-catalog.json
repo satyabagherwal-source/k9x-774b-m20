@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "32b340d9",
+    "sourceVersion": "4f047ce4",
     "license": "Apache-2.0",
-    "contentHash": "345c5aba6af03269c404a129550eae279e41f576698101dc83770dcac1725ca6",
-    "lastHarvestedAt": "2026-12-05T13:36:11.831Z",
+    "contentHash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
+    "lastHarvestedAt": "2026-12-08T16:43:53.012Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -9213,10 +9213,10 @@
     "repository": "RevenueCat/purchases-ios",
     "platform": "github",
     "sourceUrl": "https://github.com/RevenueCat/purchases-ios",
-    "sourceVersion": "c94b7263",
+    "sourceVersion": "a6acde90",
     "license": "MIT",
-    "contentHash": "673725a868f0bff9f1024e52641d3a477b497113dc34148f2afec74e071ab33f",
-    "lastHarvestedAt": "2026-12-05T16:04:06.746Z",
+    "contentHash": "14fe9c69bd665184ba314a16db84c1b624c80db91078cfba44ddf79bd3e01d37",
+    "lastHarvestedAt": "2026-12-08T16:43:50.573Z",
     "learningId": "learn-github-revenuecat-purchases-ios"
   },
   "hf-reflection-beam-1.0-501b-a23b": {
@@ -11685,8 +11685,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-air",
     "license": "Open-Source",
-    "contentHash": "cfaf5a47055f56868439208e3eb702a682f58154699c54706c4624880fee488b",
-    "lastHarvestedAt": "2026-12-04T01:06:42.530Z",
+    "contentHash": "6a75d92940ac2cdb942df0ccced92f01eafe2a8d9f6403ba6440594b0a16c69c",
+    "lastHarvestedAt": "2026-12-08T16:43:43.263Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air"
   },
   "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated": {

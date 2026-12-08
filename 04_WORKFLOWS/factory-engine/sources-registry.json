@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T15:49:35.613Z",
+    "lastChecked": "2026-12-08T16:43:55.114Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T15:49:35.613Z"
+    "lastVerified": "2026-12-08T16:43:55.114Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T16:32:04.166Z",
-    "lastVerified": "2026-12-08T16:32:04.166Z",
+    "lastChecked": "2026-12-08T16:43:57.202Z",
+    "lastVerified": "2026-12-08T16:43:57.202Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1082,9 +1082,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-08T08:00:54.033Z",
+    "lastChecked": "2026-12-08T16:43:49.672Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-08T08:00:54.033Z"
+    "lastVerified": "2026-12-08T16:43:49.672Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2882,9 +2882,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-07T11:01:51.351Z",
+    "lastChecked": "2026-12-08T16:43:52.543Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-07T11:01:51.351Z"
+    "lastVerified": "2026-12-08T16:43:52.543Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -6469,9 +6469,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-07T01:41:07.794Z",
+    "lastChecked": "2026-12-08T16:43:39.635Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-07T01:41:07.794Z"
+    "lastVerified": "2026-12-08T16:43:39.635Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -6694,22 +6694,21 @@
     "lastVerified": "2026-12-07T06:10:04.681Z"
   },
   "rook-rook": {
-    "name": "rook",
+    "name": "rook/rook",
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T13:08:40.455Z",
-    "lastVerified": "2026-12-07T13:08:40.455Z",
+    "lastChecked": "2026-12-08T16:43:51.199Z",
+    "lastVerified": "2026-12-08T16:43:51.199Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
-    "contentHash": "345c5aba6af03269c404a129550eae279e41f576698101dc83770dcac1725ca6",
+    "contentHash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "32b340d9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "activeloopai-deeplake": {
     "name": "deeplake",
@@ -10916,14 +10915,14 @@
     "officialUrl": "https://github.com/RevenueCat/purchases-ios",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-05T16:04:05.486Z",
-    "lastVerified": "2026-12-05T16:04:05.486Z",
+    "lastChecked": "2026-12-08T16:43:48.851Z",
+    "lastVerified": "2026-12-08T16:43:48.851Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "673725a868f0bff9f1024e52641d3a477b497113dc34148f2afec74e071ab33f",
+    "contentHash": "14fe9c69bd665184ba314a16db84c1b624c80db91078cfba44ddf79bd3e01d37",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13842,12 +13841,12 @@
     "officialUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T01:06:41.810Z",
-    "lastVerified": "2026-12-04T01:06:41.810Z",
+    "lastChecked": "2026-12-08T16:43:42.250Z",
+    "lastVerified": "2026-12-08T16:43:42.250Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
-    "contentHash": "cfaf5a47055f56868439208e3eb702a682f58154699c54706c4624880fee488b",
+    "contentHash": "6a75d92940ac2cdb942df0ccced92f01eafe2a8d9f6403ba6440594b0a16c69c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

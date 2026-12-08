@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T16:32:40.150Z",
+  "last_updated": "2026-12-08T16:44:00.806Z",
   "total_records": 3637,
   "domains": {
     "A": {
@@ -11477,8 +11477,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "2365995b709db8cd21f1120ac2f25ded1608ef572f1ecd0c5c32d6f16ae133a8",
-      "created_at": "2026-12-05T13:36:12.476Z"
+      "content_hash": "d7709edb57cd6b0a63ad39b443595ba69322b5afb9d4db7490f21bb771818134",
+      "created_at": "2026-12-08T16:43:53.798Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -21058,8 +21058,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "e3c712d22f78ee649906e5ff6348066bd1e7bef8ba939ed359897e08e94e2ba9",
-      "created_at": "2026-12-05T13:36:19.596Z"
+      "content_hash": "5dd5cbf924dfcc43f57c538c992f56383994a9bb18e82ef4de6ba6a27878cdff",
+      "created_at": "2026-12-08T16:44:00.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -21875,10 +21875,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "f8625aed224071a2b43f4dbe95a5ed4ad75c75401f6fdd2942a19e4b1dd7511a",
-      "created_at": "2026-12-08T16:02:52.066Z"
+      "content_hash": "ed1767ea49e252f313efdc43202cb609f01e252358ce45b470db01ae635e47ab",
+      "created_at": "2026-12-08T16:43:43.635Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -21946,8 +21946,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-learnings-research-knowledge-intelligence-hf-e.md",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
-      "content_hash": "1a423c690478f921a2b2a41114e046b6f290c5c055ea4fc8a87620406bdde204",
-      "created_at": "2026-12-04T01:06:59.019Z"
+      "content_hash": "b616302601b1d0e60fafce6c22b119f6ee716aebc11d181d1fd2916783af5a77",
+      "created_at": "2026-12-08T16:43:57.825Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -25522,8 +25522,8 @@
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "repository": "RevenueCat/purchases-ios",
-      "content_hash": "af4c8859e5a56686fb5e9ff766ea26e59c77d4c9b2b452dffa42944b9ed50388",
-      "created_at": "2026-12-05T16:04:07.282Z"
+      "content_hash": "e9271cc1d194f75996fbcabe917d14719feb34d1945c2de4f63de40e9ea158ac",
+      "created_at": "2026-12-08T16:43:51.318Z"
     },
     "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants",
@@ -25540,8 +25540,8 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-learnings-architecture-intelligence-revenuecat-purchase.md",
       "repository": "revenuecat-purchases-ios-learnings",
-      "content_hash": "fb480ef825f4e416a8a72f4a1b89bf0c6f67e9feb8841e21773a4b88b8d433e9",
-      "created_at": "2026-12-05T16:04:53.158Z"
+      "content_hash": "716154d3a4029718abea4cbeab5807dc152f3a875f4509241d63ac2f83941c1f",
+      "created_at": "2026-12-08T16:43:59.083Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",

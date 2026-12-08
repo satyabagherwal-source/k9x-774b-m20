@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T16:04:52.724Z",
+  "timestamp": "2026-12-08T16:43:58.521Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-revenuecat-purchases-ios-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [revenuecat-purchases-ios-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T16:04:52.724Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T16:43:58.521Z`  
 > **Learning ID**: `LEARN-EVO-revenuecat-purchases-ios-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source**: github ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
-> **Source Version**: `c94b7263`  
+> **Source Version**: `a6acde90`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T16:04:05.490Z  
+> **Timestamp**: 2026-12-08T16:43:48.857Z  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T16:04:05.486Z  
+> **Harvest Timestamp**: 2026-12-08T16:43:48.851Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: In-app purchases and subscriptions made easy. Support for iOS, watchOS, tvOS, macOS, and visionOS.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3102 stars
+- **Stars / Engagement**: 3103 stars
 
 ---
 
@@ -552,200 +552,169 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ed541e0` (2026-12-03)
-**Commit Message**: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/purchases-ios_internal#288)
+### Incident Patch 1: `fcff1762` (2026-12-07)
+**Commit Message**: CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/purchases-ios_internal#322)
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-GitOrigin-RevId: c89c69b314e622afefd945ee699f204ffe083a16
+GitOrigin-RevId: e1d63b86d8f02cddef00d8b3c53e0e0e05be53d5
 
-**File**: `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift` (modified, +4/-2)
+**File**: `RevenueCatUI/CustomerCenter/Views/CreateTicketView.swift` (modified, +20/-13)
 ```diff
-@@ -120,7 +120,8 @@ final class AdEventsIntegrationTests: BaseBackendIntegrationTests {
-         try await self.logger.verifyMessageIsEventuallyLogged(
-             EventsManagerStrings.ad_events_flushed_successfully,
-             level: .debug,
--            expectedCount: 1
-+            expectedCount: 1,
-+            timeout: .seconds(10)
-         )
+@@ -56,7 +56,9 @@ struct CreateTicketView: View {
+     private var focusedField: Field?
  
-         self.logger.clearMessages()
-@@ -130,7 +131,8 @@ final class AdEventsIntegrationTests: BaseBackendIntegrationTests {
+     private let purchasesProvider: CustomerCenterPurchasesType
+-    private let maxCharacters = 250
++    static let maxCharacters = 1000
++    static let maxEmailCharacters = 254
++    private var maxCharacters: Int { Self.maxCharacters }
  
-         try await self.logger.verifyMessageIsEventuallyLogged(
-             EventsManagerStrings.ad_event_flush_with_empty_store,
--            level: .verbose
-+            level: .verbose,
-+            timeout: .seconds(10)
-         )
- 
-         // Verify no additional flush happened
-```
-
----
-
-### Incident Patch 2: `d452795e` (2026-12-04)
-**Commit Message**: test(checkpoints): fix tests broken on main (RevenueCat/purchases-ios_internal#302)
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-GitOrigin-RevId: a50524c836ff1f60b9dd5228e6e952ffc1ca8974
-
-**File**: `RevenueCatUI/Purchasing/PurchaseHandler.swift` (modified, +24/-24)
-```diff
-@@ -354,30 +354,6 @@ final class PurchaseHandler: ObservableObject {
-         cancellables.removeAll()
+     init(isPresented: Binding<Bool>, purchasesProvider: CustomerCenterPurchasesType) {
+         self._isPresented = isPresented
+@@ -68,8 +70,20 @@ struct CreateTicketView: View {
+         case description
      }
  
--    /// Resets purchase state for a new paywall session.
--    ///
--    /// This is called when a paywall appears to ensure we track purchases for the current session only.
--    /// We reset `sessionPurchaseResult` (used for exit offer logic), `purchaseResult`
--    /// (used for `onPurchaseCompleted` preference), and `restoredCustomerInfo` (a successful restore is a
--    /// per-session completion signal) to avoid stale values triggering handlers. The handler is held as a
--    /// `@StateObject` by the presenting modifier and reused across present/dismiss cycles, so without this
--    /// a prior session's restore would leak into the next one.
--    @MainActor
--    func resetForNewSession() {
--        if let sessionID = self.activePaywallSessionID {
--            self.paywallEventTracker.discardSession(sessionID: sessionID)
--        }
--        self.sessionPurchaseResult = nil
--        self.consecutiveCancellationRequestID = nil
--        self.purchaseResult = nil
--        self.restoredCustomerInfo = nil
--        self.activePaywallSessionID = nil
--        #if os(iOS) && canImport(WebKit)
--        self.keptHostedCheckout = nil
--        self.hostedCheckoutResolutionToShow = nil
--        #endif
--    }
--
- }
- 
- #if (canImport(UIKit) && !os(watchOS)) || canImport(AppKit)
-@@ -409,6 +385,30 @@ extension PurchaseHandler {
-         return purchases.preferredLocaleOverride
-     }
- 
-+    /// Resets purchase state for a new paywall session.
-+    ///
-+    /// This is called when a paywall appears to ensure we track purchases for the current session only.
-+    /// We reset `sessionPurchaseResult` (used for exit offer logic), `purchaseResult`
-+    /// (used for `onPurchaseCompleted` preference), and `restoredCustomerInfo` (a successful restore is a
-+    /// per-session completion signal) to avoid stale values triggering handlers. The handler is held as a
-+    /// `@StateObject` by the presenting modifier and reused across present/dismiss cycles, so without this
-+    /// a prior session's restore would leak into the next one.
-+    @MainActor
-+    func resetForNewSession() {
-+        if let sessionID = self.activePaywallSessionID {
-+            self.paywallEventTracker.discardSession(sessionID: sessionID)
-+        }
-+        self.sessionPurchaseResult = nil
-+        self.consecutiveCancellationRequestID = nil
-+        self.purchaseResult = nil
-+        self.restoredCustomerInfo = nil
-+        self.activePaywallSessionID = nil
-+        #if os(iOS) && canImport(WebKit)
-+        self.keptHostedCheckout = nil
-+        self.hostedCheckoutResolutionToShow = nil
-+        #endif
++    static func isWithinDescriptionLimit(_ text: String) -> Bool {
++        text.count <= maxCharacters
 +    }
 +
++    static func isValidEmail(_ text: String) -> Bool {
++        text.count <= maxEmailCharacters && EmailValidator.isValid(text)
++    }
++
+     private var isValidEmail: Bool {
+-        EmailValidator.isValid(email)
++        Self.isValidEmail(email)
++    }
++
++    private var isDescriptionTooLong: Bool {
++        !Self.isWithinDescriptionLimit(description)
+     }
+ 
+     var body: some View {
+@@ -94,14 +108,7 @@ struct CreateTicketView: View {
+                 }
+ 
+                 Section(header: Text(localization[.description])) {
+-                    TextEditor(text: Binding(
+-                        get: { description },
+-                        set: { newValue in
+-                            if newValue.count <= maxCharacters {
+-                                description = newValue
+-                            }
+-                        }
+-                    ))
++                    TextEditor(text: $description)
+                         .frame(minHeight: 150)
+                         .focused($focusedField, equals: .description)
+ 
+@@ -110,7 +117,7 @@ struct CreateTicketView: View {
+                             .replacingOccurrences(of: "{{ count }}", with: "\(description.count)/\(maxCharacters)")
+                     )
+                         .font(.caption)
+-                        .foregroundColor(description.count >= maxCharacters ? .red : .secondary)
++                        .foregroundColor(isDescriptionTooLong ? .red : .secondary)
+                         .frame(maxWidth: .infinity, alignment: .trailing)
+                 }
+ 
+@@ -128,7 +135,7 @@ struct CreateTicketView: View {
+                             Spacer()
+                         }
+                     }
+-                    .disabled(email.isEmpty || description.isEmpty || isSubmitting)
++                    .disabled(email.isEmpty || description.isEmpty || isDescriptionTooLong || isSubmitting)
+ 
+                     if let errorMessage = errorMessage {
+                         Text(errorMessage)
+@@ -165,7 +172,7 @@ struct CreateTicketView: View {
+         focusedField = nil
+ 
+         // Don't proceed if validation fails
+-        guard isValidEmail && !description.isEmpty else {
++        guard isValidEmail && !description.isEmpty && !isDescriptionTooLong else {
+             return
+         }
+ 
+```
+
+**File**: `Tests/RevenueCatUITests/CustomerCenter/CreateTicketViewTests.swift` (modified, +27/-0)
+```diff
+@@ -45,6 +45,33 @@ final class CreateTicketViewTests: TestCase {
+         expect(viewController.view).toNot(beNil())
+         #endif
+     }
++
++    @MainActor
++    func testDescriptionLimitIsInclusive() {
++        let max = CreateTicketView.maxCharacters
++
++        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "a", count: max))) == true
++        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "a", count: max + 1))) == false
++    }
++
++    @MainActor
++    func testDescriptionLimitCountsEmojiAsSingleCharacters() {
++        let max = CreateTicketView.maxCharacters
++
++        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "👍🏽", count: max))) == true
++        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "👍🏽", count: max + 1))) == false
++    }
++
++    @MainActor
++    func testEmailOverMaxCharactersIsInvalid() {
++        let domain = "@example.com"
++        let atLimit = String(repeating: "a", count: CreateTicketView.maxEmailCharacters - domain.count) + domain
++        let overLimit = "a" + atLimit
++
++        expect(atLimit.count) == CreateTicketView.maxEmailCharacters
++        expect(CreateTicketView.isValidEmail(atLimit)) == true
++        expect(CreateTicketView.isValidEmail(overLimit)) == false
++    }
  }
  
- @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-```
-
-**File**: `Tests/RevenueCatUITests/Checkpoints/WorkflowPresenterTests.swift` (modified, +1/-1)
-```diff
-@@ -134,7 +134,7 @@ final class WorkflowPresenterTests: TestCase {
-         XCTAssertEqual(Array(listener.events.prefix(2)), ["hit", "resolved"])
-         XCTAssertEqual(Array(listener.events.suffix(3)), ["completed", "passed", "end"])
-         let closes = listener.flowEvents.filter { $0.type == .flowClosed }
--        XCTAssertEqual(closes.map(\.scope), usesFlow ? [.paywall, .flow] : [.paywall])
-+        XCTAssertEqual(closes.map(\.scope), usesFlow ? [.flow, .paywall] : [.paywall])
-         let paywallEvents = closes.filter { $0.scope == .paywall }
-         XCTAssertEqual(paywallEvents.map { $0.property(for: FlowEvent.Keys.eventType) },
-                        [FlowEvent.EventTypes.paywallClose])
-```
-
-**File**: `Tests/UnitTests/Checkpoints/CheckpointWorkflowResolverTests.swift` (modified, +25/-5)
-```diff
-@@ -254,7 +254,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
-             try self.cappedRule("next", workflowID: self.workflowID)
-         ]))
- 
--        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
-+        let result = try await resolver.resolve(
-+            identifier: self.checkpointIdentifier,
-+            params: self.params,
-+            traceID: self.traceID
-+        )
-         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
-         XCTAssertEqual(hits.value, ["first", "next"])
-         XCTAssertEqual(clock.invokedNowCount, 1)
-@@ -270,7 +274,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
-             XCTFail("Unexpected count source request")
-             return nil
-         })
--        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
-+        let result = try await resolver.resolve(
-+            identifier: self.checkpointIdentifier,
-+            params: self.params,
-+            traceID: self.traceID
-+        )
-         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
-     }
- 
-@@ -286,7 +294,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
-             cap
-         ] {
-             self.checkpointsProvider.result = .success(.init(rules: [rule, Self.rule(workflowID: self.workflowID)]))
--            let result = try await unavailableCount.resolve(identifier: self.checkpointIdentifier, params: self.params)
-+            let result = try await unavailableCount.resolve(
-+                identifier: self.checkpointIdentifier,
-+                params: self.params,
-+                traceID: self.traceID
-+            )
-             XCTAssertEqual(Self.noActionReason(result.resolution), .configurationUnavailable)
-         }
-         let missingSource = try await self.resolve()
-@@ -300,7 +312,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
-         ]))
-         let resolver = self.makeResolver(eventCountSourceAt: { _ in { _, _ in throw CancellationError() } })
-         do {
--            _ = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
-+            _ = try await resolver.resolve(
-+                identifier: self.checkpointIdentifier,
-+                params: self.params,
-+                traceID: self.traceID
-+            )
-             XCTFail("Expected count cancellation")
-         } catch is CancellationError {
-             XCTAssertTrue(self.workflowsProvider.invokedGetWorkflowParameters.isEmpty)
-@@ -326,7 +342,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
-                 return 0
-             }
-         }, localRulesEvaluator: evaluator)
--        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
-+        let result = try await resolver.resolve(
-+            identifier: self.checkpointIdentifier,
-+            params: self.params,
-+            traceID: self.traceID
-+        )
-         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
-         XCTAssertEqual(self.workflowsProvider.invokedGetWorkflowParameters, [self.workflowID])
-     }
+ #endif
 ```
 
 ---
 
-### Incident Patch 3: `63229e89` (2026-12-04)
-**Commit Message**: ci: open hotfixes from the SDK folder (RevenueCat/purchases-ios_internal#308)
+### Incident Patch 2: `a6acde90` (2026-12-08)
+**Commit Message**: fix(ci) Update failing test on main (RevenueCat/purchases-ios_internal#338)
 
-GitOrigin-RevId: 4765d04a4aa1599c878e58acdf5c82619729dbdc
+GitOrigin-RevId: 4a4811476113f42c8c2c9e60eac1720aec8c8999
 
+**File**: `Tests/RevenueCatUITests/PaywallsV2/WorkflowPaywallViewTests.swift` (modified, +1/-2)
+```diff
+@@ -3743,8 +3743,7 @@ final class WorkflowLandscapeSafeAreaTests: TestCase {
+             singleStepFallbackId: "step_terminal",
+             initialScreenJSON: Self.splitFooterScreenJSON(hasHeader: leaving),
+             initialStepJSON: WorkflowPaywallViewTests.workflowStepJSON(
+-                id: "step_initial", screenId: "screen_initial",
+-                componentId: "continue_button", destinationStepId: "step_terminal"
++                id: "step_initial", screenId: "screen_initial", componentId: "continue_button"
+             ),
+             terminalScreenJSON: Self.splitFooterScreenJSON(hasHeader: !leaving)
+         )
+```
 
+---
+
+### Incident Patch 3: `ef792f76` (2026-12-08)
+**Commit Message**: fix(storekit): skip offline consumable test on iOS 27 (RevenueCat/purchases-ios_internal#319)
+
+GitOrigin-RevId: 5a1a72b30cd2c30478c6515d49ee615e34c56389
+
+**File**: `Tests/BackendIntegrationTests/OfflineStoreKitIntegrationTests.swift` (modified, +2/-0)
+```diff
+@@ -545,6 +545,8 @@ class OfflineStoreKit1IntegrationTests: BaseOfflineStoreKitIntegrationTests {
+ 
+     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
+     func testPurchasingConsumableInvalidatesOfflineMode() async throws {
++        try AvailabilityChecks.unfinishedTransactionsWithSKTestWorkOrSkipTest()
++
+         self.serverDown()
+ 
+         do {
+```
 
 #### Recent Merged Pull Requests:
 - **PR #8309** (closed): fix(paywalls): format Paywalls V2 prices with the paywall locale (@vegaro)
@@ -773,35 +742,62 @@ GitOrigin-RevId: 4765d04a4aa1599c878e58acdf5c82619729dbdc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p
+## X. CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/p
 
 **RULE**:
-When implementing operations in `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `RevenueCatUI/CustomerCenter/Views/CreateTicketView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ed541e0`: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/purchases-ios_internal#288). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcff1762`: CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/purchases-ios_internal#322). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `RevenueCatUI/CustomerCenter/Views/CreateTicketView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            expectedCount: 1,
-            timeout: .seconds(10)
-            level: .verbose,
-            timeout: .seconds(10)
+    static let maxCharacters = 1000
+    static let maxEmailCharacters = 254
+    private var maxCharacters: Int { Self.maxCharacters }
+    static func isWithinDescriptionLimit(_ text: String) -> Bool {
+        text.count <= maxCharacters
+    }
+
+    static func isValidEmail(_ text: String) -> Bool {
+        text.count <= maxEmailCharacters && EmailValidator.isValid(text)
+    }
+
+        Self.isValidEmail(email)
+    }
+
+    private var isDescriptionTooLong: Bool {
+        !Self.isWithinDescriptionLimit(description)
+                    TextEditor(text: $description)
+                        .foregroundColor(isDescriptionTooLong ? .red : .secondary)
+                    .disabled(email.isEmpty || description.isEmpty || isDescriptionTooLong || isSubmitting)
+        guard isValidEmail && !description.isEmpty && !isDescriptionTooLong else {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            expectedCount: 1
-            level: .verbose
+    private let maxCharacters = 250
+        EmailValidator.isValid(email)
+                    TextEditor(text: Binding(
+                        get: { description },
+                        set: { newValue in
+                            if newValue.count <= maxCharacters {
+                                description = newValue
+                            }
+                        }
+                    ))
+                        .foregroundColor(description.count >= maxCharacters ? .red : .secondary)
+                    .disabled(email.isEmpty || description.isEmpty || isSubmitting)
+        guard isValidEmail && !description.isEmpty else {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ed541e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcff1762` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

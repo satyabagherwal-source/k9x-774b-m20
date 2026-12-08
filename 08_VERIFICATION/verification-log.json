@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-QNI3",
-    "timestamp": "2026-12-06T06:31:12.507Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-    "contentHash": "09d9aca9db0436f2d0942b279c27cdb774d2e2cee4dd2bc3c9bd3aaccf3cc136",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-QQ5Q",
-    "timestamp": "2026-12-06T06:31:15.950Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-QT6U",
-    "timestamp": "2026-12-06T06:31:19.878Z",
-    "repository": "NihilDigit/piko",
-    "learningId": "learn-github-nihildigit-piko",
-    "contentHash": "92137257ca85907e6f00fdefff2d972c54edac91bbf836c6d3a8b2ae31aba09e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-QUTG",
     "timestamp": "2026-12-06T06:31:21.988Z",
     "repository": "gocd/gocd",
@@ -7492,6 +7447,51 @@
     "contentHash": "50bdad22ac3be11d26e54e81314672cbb279477508134530fe281df8bf2ccb55",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-I1WA",
+    "timestamp": "2026-12-08T16:43:43.258Z",
+    "repository": "Edge0/Audio8-TTS-Realistic-Air",
+    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
+    "contentHash": "6a75d92940ac2cdb942df0ccced92f01eafe2a8d9f6403ba6440594b0a16c69c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-I7JB",
+    "timestamp": "2026-12-08T16:43:50.567Z",
+    "repository": "RevenueCat/purchases-ios",
+    "learningId": "learn-github-revenuecat-purchases-ios",
+    "contentHash": "14fe9c69bd665184ba314a16db84c1b624c80db91078cfba44ddf79bd3e01d37",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-I9F2",
+    "timestamp": "2026-12-08T16:43:53.006Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T16:32:40.150Z",
+  "last_updated": "2026-12-08T16:44:01.379Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32482,
+  "total_items": 32486,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213731,8 +213731,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "32b340d9",
-      "content_hash": "345c5aba6af03269c404a129550eae279e41f576698101dc83770dcac1725ca6",
+      "source_version": "4f047ce4",
+      "content_hash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -213800,6 +213800,11 @@
           "number": 12443,
           "title": "build(deps): bump the github-dependencies group with 8 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12952,
+          "title": "Empirical Invariant Guard in keyring.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213807,7 +213812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T13:36:11.365Z",
+      "verified_at": "2026-12-08T16:43:52.649Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213849,10 +213854,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "repository": "rook/rook",
-      "source_version": "32b340d9",
-      "content_hash": "2365995b709db8cd21f1120ac2f25ded1608ef572f1ecd0c5c32d6f16ae133a8",
+      "source_version": "4f047ce4",
+      "content_hash": "d7709edb57cd6b0a63ad39b443595ba69322b5afb9d4db7490f21bb771818134",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T13:36:12.476Z"
+      "persisted_at": "2026-12-08T16:43:53.798Z"
     },
     "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona",
@@ -213861,10 +213866,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "32b340d9",
-      "content_hash": "8cae4a64cfdeaacfc4d1cc3bd254aea5ae9f69132c3aedb136b060df644014ee",
+      "source_version": "4f047ce4",
+      "content_hash": "15038851f600f8f489299038842121f7beb7ff2950ceea3fb57bb8d9e362141e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T13:36:12.743Z"
+      "persisted_at": "2026-12-08T16:43:54.090Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -213873,10 +213878,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "32b340d9",
-      "content_hash": "741adfd57d5d18d0ec9eb864b862b6d335d1a55fff0d6deb010e413e67d2c615",
+      "source_version": "4f047ce4",
+      "content_hash": "01a167ca9384f18c0e9ac69052db4eaba5c5f91bf0c1385a4e5511467e98a0e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T13:36:13.043Z"
+      "persisted_at": "2026-12-08T16:43:54.351Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -252297,9 +252302,9 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3c712d22f78ee649906e5ff6348066bd1e7bef8ba939ed359897e08e94e2ba9",
+      "content_hash": "5dd5cbf924dfcc43f57c538c992f56383994a9bb18e82ef4de6ba6a27878cdff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T13:36:19.596Z"
+      "persisted_at": "2026-12-08T16:44:00.806Z"
     },
     "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona",
@@ -252309,9 +252314,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ce44f0db4e14ae21c80784d18d2877e96860b95ddbbaa2ba1904824f78e35e8",
+      "content_hash": "e9cc410cd331eb99211130bf6605216eb8150aa4ab173f010ffa24aa6c5a7ae8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T13:36:19.857Z"
+      "persisted_at": "2026-12-08T16:44:01.120Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -252321,9 +252326,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rook-rook-learnings",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf702bf81a7e64d870076d457693d827a47ee428373f25a93f9e153bc6e052a1",
+      "content_hash": "d0d88c802297e54c6ae602567aafdf96be10d68f3651da4846747eac668c20e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T13:36:20.093Z"
+      "persisted_at": "2026-12-08T16:44:01.379Z"
     },
     "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
@@ -254568,7 +254573,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
       "source_version": "hf-edge0-audio8-tts-realistic-air",
-      "content_hash": "cfaf5a47055f56868439208e3eb702a682f58154699c54706c4624880fee488b",
+      "content_hash": "6a75d92940ac2cdb942df0ccced92f01eafe2a8d9f6403ba6440594b0a16c69c",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "promoted_rules": [
@@ -254593,7 +254598,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T01:06:42.236Z",
+      "verified_at": "2026-12-08T16:43:42.859Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254606,13 +254611,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "f8625aed224071a2b43f4dbe95a5ed4ad75c75401f6fdd2942a19e4b1dd7511a",
+      "source_version": "hf-edge0-audio8-tts-realistic-air",
+      "content_hash": "ed1767ea49e252f313efdc43202cb609f01e252358ce45b470db01ae635e47ab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T16:02:52.066Z"
+      "persisted_at": "2026-12-08T16:43:43.635Z"
     },
     "learn-github-mrkai77-loop": {
       "learning_id": "learn-github-mrkai77-loop",
@@ -254848,9 +254853,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a423c690478f921a2b2a41114e046b6f290c5c055ea4fc8a87620406bdde204",
+      "content_hash": "b616302601b1d0e60fafce6c22b119f6ee716aebc11d181d1fd2916783af5a77",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T01:06:59.019Z"
+      "persisted_at": "2026-12-08T16:43:57.825Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -269422,8 +269427,8 @@
       "slug": "revenuecat-purchases-ios",
       "platform": "github",
       "source_url": "https://github.com/RevenueCat/purchases-ios",
-      "source_version": "c94b7263",
-      "content_hash": "673725a868f0bff9f1024e52641d3a477b497113dc34148f2afec74e071ab33f",
+      "source_version": "a6acde90",
+      "content_hash": "14fe9c69bd665184ba314a16db84c1b624c80db91078cfba44ddf79bd3e01d37",
       "dossier_path": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "promoted_rules": [
@@ -269461,6 +269466,11 @@
           "number": 12455,
           "title": "test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12951,
+          "title": "CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/p",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269468,7 +269478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T16:04:06.457Z",
+      "verified_at": "2026-12-08T16:43:50.209Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269510,10 +269520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "c94b7263",
-      "content_hash": "af4c8859e5a56686fb5e9ff766ea26e59c77d4c9b2b452dffa42944b9ed50388",
+      "source_version": "a6acde90",
+      "content_hash": "e9271cc1d194f75996fbcabe917d14719feb34d1945c2de4f63de40e9ea158ac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:04:07.282Z"
+      "persisted_at": "2026-12-08T16:43:51.318Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios",
@@ -269522,10 +269532,10 @@
       "relative_path": "08_VERIFICATION/revenuecat-purchases-ios-verification-protocol-empirical-defect-shield-for-reven.md",
       "title": "Verification Protocol: Empirical Defect Shield for RevenueCat/purchases-ios",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "c94b7263",
-      "content_hash": "ad0e8212134b5563d420a1ea5810ad2e8ba54bf4670e33708ad1c2f22a728de0",
+      "source_version": "a6acde90",
+      "content_hash": "31a2f038024517609c86e2b2a969af9f4901899d91be43e680850353f338e341",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:04:07.497Z"
+      "persisted_at": "2026-12-08T16:43:51.639Z"
     },
     "learn-github-qdrant-qdrant": {
       "learning_id": "learn-github-qdrant-qdrant",
@@ -269628,9 +269638,9 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb480ef825f4e416a8a72f4a1b89bf0c6f67e9feb8841e21773a4b88b8d433e9",
+      "content_hash": "716154d3a4029718abea4cbeab5807dc152f3a875f4509241d63ac2f83941c1f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:04:53.158Z"
+      "persisted_at": "2026-12-08T16:43:59.083Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn",
@@ -269640,9 +269650,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for revenuecat-purchases-ios-learnings",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "94dbceaed2299a7048055cc50fe288fa5daf4e41144146891a3b65ff1d293b79",
+      "content_hash": "bbe429721b4af527c6e0086c5039029cb0b98e6246dcf3653d2202b72ead67af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:04:53.411Z"
+      "persisted_at": "2026-12-08T16:43:59.369Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -451973,6 +451983,58 @@
       "content_hash": "cc53d5c7fbf9d1b3b219a60fba0961d025508d79493071456261f6fc1b48d7ba",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T16:32:05.377Z"
+    },
+    "rule-12951": {
+      "learning_id": "rule-12951",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12951,
+      "title": "CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/p",
+      "source_url": "https://github.com/RevenueCat/purchases-ios",
+      "source_version": "a6acde90",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T16:43:50.209Z"
+    },
+    "candidate_directive-cc-668-stop-ticket-form-crash-on-long-dictation-and-raise-limits-revenuecat-p": {
+      "item_id": "candidate_directive-cc-668-stop-ticket-form-crash-on-long-dictation-and-raise-limits-revenuecat-p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IDSQ-cc-668-stop-ticket-form-crash-on-long-dictation-and-raise-limits-revenuecat-p.md",
+      "title": "CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/p",
+      "repository": "revenuecat-purchases-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cc9c5066e4ae556b8f7a9b3530f1ed5ab089a13d42b3b05333c7d46547bf9cb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T16:43:58.682Z"
+    },
+    "rule-12952": {
+      "learning_id": "rule-12952",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12952,
+      "title": "Empirical Invariant Guard in keyring.go",
+      "source_url": "https://github.com/rook/rook",
+      "source_version": "4f047ce4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T16:43:52.649Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-keyring-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-keyring-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IF71-empirical-invariant-guard-in-keyring-go.md",
+      "title": "Empirical Invariant Guard in keyring.go",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fa76c1888f13be3c3b98d72c8137561c98ffa3416e28f6ba8be48682e1475108",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T16:44:00.494Z"
     }
   },
   "ai-builder-brain": {

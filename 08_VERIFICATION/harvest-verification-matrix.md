@@ -17183,3 +17183,6 @@
 | `CYCLE-20261208-2YH7` | `2026-12-08T16:31:58.987Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12950` | Yes (`a9d9bb28...`) |
 | `CYCLE-20261208-303F` | `2026-12-08T16:32:01.083Z` | `rustls/rustls` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustls-rustls-learnings.md` | Yes (`50bdad22...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T16:32:38.605Z` | `rustls-rustls` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C920EAF6` [Domain D] | Yes (`fa876a2f...`) |
+| `CYCLE-20261208-I1WA` | `2026-12-08T16:43:43.258Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md` | Yes (`6a75d929...`) |
+| `CYCLE-20261208-I7JB` | `2026-12-08T16:43:50.567Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12951` | Yes (`14fe9c69...`) |
+| `CYCLE-20261208-I9F2` | `2026-12-08T16:43:53.006Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12952` | Yes (`5af7659e...`) |
