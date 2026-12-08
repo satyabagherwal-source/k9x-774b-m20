@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-DR7U",
-    "timestamp": "2026-12-05T23:49:16.170Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "4c7a8b7742ba252270019c6cf6dc3ee58eb019b0792f24fcff90a36d010091dd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-DYNE",
-    "timestamp": "2026-12-05T23:49:25.802Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "52861a019d330b372e8a37b35e5267c27a39f4ec174e646ccad3301bd7e3fc6e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-S8LC",
-    "timestamp": "2026-12-06T00:00:31.872Z",
-    "repository": "nomic-ai/nomic-embed-text-v1.5",
-    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-    "contentHash": "362cae5c6739aa613580580d3a61b3ee646b904534accede985b273fb29bf6d4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-SBY8",
     "timestamp": "2026-12-06T00:00:36.224Z",
     "repository": "biomejs/biome",
@@ -7490,6 +7445,51 @@
     "repository": "zoontek/react-native-bootsplash",
     "learningId": "learn-github-zoontek-react-native-bootsplash",
     "contentHash": "0b3fd0eda08f913406b470dea701df991051dc28df36a67abd0bab71146f5fb6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-CL4J",
+    "timestamp": "2026-12-08T06:51:36.307Z",
+    "repository": "ornith-ai/Ornith-1.5-122B",
+    "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
+    "contentHash": "550d2df82dfc83132899b2349452d06e928aeb16965e50d3a84e70a8314fdb44",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-CT2F",
+    "timestamp": "2026-12-08T06:51:46.599Z",
+    "repository": "zarf-dev/zarf",
+    "learningId": "learn-github-zarf-dev-zarf",
+    "contentHash": "43b245a6b689fc02505f4e1efa36bc92ac31acacf676e5c6307733e17b1d7e8f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-CW2A",
+    "timestamp": "2026-12-08T06:51:50.482Z",
+    "repository": "Mintplex-Labs/anything-llm",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "910144d1ceb8e4200e9f1ed06eff5218ffeb534a6d85709a7bacc92aa344b74e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

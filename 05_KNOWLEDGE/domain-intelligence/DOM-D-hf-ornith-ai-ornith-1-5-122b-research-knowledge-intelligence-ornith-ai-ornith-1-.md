@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
   "source_version": "hf-ornith-ai-ornith-1.5-122b",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T19:26:27.045Z",
+  "timestamp": "2026-12-08T06:51:36.606Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ornith-ai/Ornith-1.5-122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B) (Revision: `hf-ornith-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T19:26:27.045Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T06:51:36.606Z`  
 > **Learning ID**: `learn-huggingface-ornith-ai-ornith-1-5-122b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ornith-ai/Ornith-1.5-122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:26:25.973Z  
+> **Harvest Timestamp**: 2026-12-08T06:51:35.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 343458 downloads | 237 likes
+- **Stars / Engagement**: 353582 downloads | 305 likes
 
 ---
 

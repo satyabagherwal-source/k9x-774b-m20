@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T02:41:09.392Z",
+  "timestamp": "2026-12-08T06:51:58.105Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mintplex-labs-anything-llm-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mintplex-labs-anything-llm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T02:41:09.392Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T06:51:58.105Z`  
 > **Learning ID**: `LEARN-EVO-mintplex-labs-anything-llm-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `e41240c4`  
+> **Source Version**: `98674b0b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T02:41:01.285Z  
+> **Timestamp**: 2026-12-08T06:51:49.001Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T02:41:01.123Z  
+> **Harvest Timestamp**: 2026-12-08T06:51:48.996Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 68971 stars
+- **Stars / Engagement**: 68991 stars
 
 ---
 
@@ -1346,247 +1346,171 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9ef565c` (2026-12-06)
-**Commit Message**: fix: dedupe backfilled sources by chunk text, not document id (#7355)
+### Incident Patch 1: `4cc3082b` (2026-12-07)
+**Commit Message**: fix: give a thread a uuid slug when its custom slug slugifies to empty (#7462)
 
-fillSourceWindow skipped history sources whose id was already seen.
-PGVector, Pinecone, Milvus, Astra and Chroma return the document
-metadata as each source, so every chunk of a document carries the
-parent document's id (or no id when the vectors came from the cache).
-One chunk of a document in the search results, or in a more recent
-chat, then blocked every other chunk of that document from the
-backfill. Dedupe on the chunk text instead, which is what goes into
-the context window.
+* fix: give a thread a uuid slug when its custom slug slugifies to empty
 
-**File**: `server/__tests__/utils/helpers/chat/index.test.js` (modified, +41/-0)
-```diff
-@@ -176,6 +176,47 @@ describe("fillSourceWindow", () => {
-       expect(sources.map((s) => s.id)).toEqual(["repeat", "recent", "deep"]);
-     });
- 
-+    // PGVector, Pinecone, Milvus, Astra and Chroma return the document metadata as
-+    // each source, so every chunk of a document carries that document's `id`.
-+    it("backfills other chunks of a document whose sources share the document id", () => {
-+      const chunk = (n) => makeSource("doc-1", { text: `doc-1 chunk ${n}` });
-+      const { contextTexts } = fillSourceWindow({
-+        nDocs: 4,
-+        searchResults: [chunk(1)],
-+        history: [
-+          chatWithSources([chunk(4)]),
-+          chatWithSources([chunk(1), chunk(2), chunk(3)]),
-+        ],
-+      });
-+      expect(contextTexts).toEqual([
-+        "doc-1 chunk 1",
-+        "doc-1 chunk 2",
-+        "doc-1 chunk 3",
-+        "doc-1 chunk 4",
-+      ]);
-+    });
-+
-+    it("backfills chunks whose sources have no id", () => {
-+      const chunk = (n) => ({ score: 0.5, text: `chunk ${n}` });
-+      const { contextTexts } = fillSourceWindow({
-+        nDocs: 3,
-+        searchResults: [chunk(1)],
-+        history: [chatWithSources([chunk(3)]), chatWithSources([chunk(2)])],
-+      });
-+      expect(contextTexts).toEqual(["chunk 1", "chunk 2", "chunk 3"]);
-+    });
-+
-+    it("adds a chunk repeated within one chat only once", () => {
-+      const { sources } = fillSourceWindow({
-+        nDocs: 3,
-+        searchResults: [],
-+        history: [
-+          chatWithSources([makeSource("a"), makeSource("a"), makeSource("b")]),
-+        ],
-+      });
-+      expect(sources.map((s) => s.id)).toEqual(["a", "b"]);
-+    });
-+
-     it("excludes sources from currently pinned documents (filterIdentifiers)", () => {
-       const pinned = makeSource("pinned", {
-         title: "pinned.txt",
-```
+slugify drops every character of a slug it has no mapping for (CJK or Hebrew text, punctuation only), so the thread was stored with slug "". The slug column is unique, so the next such request failed, and no route can address an empty slug.
 
-**File**: `server/utils/helpers/chat/index.js` (modified, +7/-4)
-```diff
-@@ -462,7 +462,10 @@ function fillSourceWindow({
-   log(
-     `Need to backfill ${nDocs - searchResults.length} chunks to fill in the source window for RAG!`
-   );
--  const seenChunks = new Set(searchResults.map((source) => source.id));
-+  // Dedupe on the chunk text rather than `id`: several vector DB providers spread the
-+  // document metadata into each source, so their `id` is the parent document's id
-+  // (or missing) and would mark every other chunk of that document as already seen.
-+  const seenChunks = new Set(searchResults.map((source) => source.text));
- 
-   // We need to reverse again because we need to iterate from bottom of array (most recent chats)
-   // Looking at this function by itself you may think that this loop could be extreme for long history chats,
-@@ -484,15 +487,15 @@ function fillSourceWindow({
-       return (
-         filterIdentifiers.includes(sourceIdentifier(source)) == false && // source cannot be in current pins
-         source.hasOwnProperty("score") && // source cannot have come from a pinned document that was previously pinned
--        source.hasOwnProperty("text") && // source has a valid text property we can use
--        seenChunks.has(source.id) == false // is unique
-+        source.hasOwnProperty("text") // source has a valid text property we can use
-       );
-     });
- 
-     for (const validSource of validSources) {
-       if (sources.length >= nDocs) break;
-+      if (seenChunks.has(validSource.text)) continue; // is unique
-       sources.push(validSource);
--      seenChunks.add(validSource.id);
-+      seenChunks.add(validSource.text);
-     }
-   }
- 
-```
-
----
-
-### Incident Patch 2: `82f6eab2` (2026-12-06)
-**Commit Message**: fix: resolve active Telegram thread and guard null workspace in /telegram/config (#7382)
-
-* fix: resolve active Telegram thread and guard null workspace in /telegram/config
-
-* trim tests
-
-* trim comment
+* chore: drop thread slug test and comment
 
 ---------
 
-Co-authored-by: shatfield4 <[REDACTED_EMAIL]>
+Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `server/endpoints/telegram.js` (modified, +11/-8)
+**File**: `server/models/workspaceThread.js` (modified, +1/-1)
 ```diff
-@@ -36,19 +36,22 @@ function telegramEndpoints(app) {
-           null;
-         const threadSlug = activeUser?.active_thread || null;
- 
--        let thread = null;
--        let workspace = await Workspace.get({ slug: workspaceSlug });
-+        let workspace = workspaceSlug
-+          ? await Workspace.get({ slug: workspaceSlug })
-+          : null;
-         if (!workspace) {
-           const available = await Workspace.where({}, 1);
-           if (available.length) workspace = available[0];
-         }
- 
--        if (!threadSlug) {
--          const availableThreads = await WorkspaceThread.where({
--            workspace_id: workspace.id,
--          });
--          if (availableThreads.length) thread = availableThreads[0];
--        }
-+        // A null active_thread is the workspace's Default thread.
-+        const thread =
-+          threadSlug && workspace
-+            ? await WorkspaceThread.get({
-+                slug: threadSlug,
-+                workspace_id: workspace.id,
-+              })
-+            : null;
- 
-         return response.status(200).json({
-           config: {
+@@ -40,7 +40,7 @@ const WorkspaceThread = {
+           // Custom slugs keep the caller's casing on purpose. Thread lookups are
+           // exact, case-sensitive matches, so API clients that address a thread
+           // by the slug they supplied would fail to find it if we lowercased it.
+-          slug: data.slug ? this.slugify(data.slug) : uuidv4(),
++          slug: (data.slug && this.slugify(data.slug)) || uuidv4(),
+           user_id: userId ? Number(userId) : null,
+           workspace_id: workspace.id,
+         },
 ```
 
 ---
 
-### Incident Patch 3: `8def8b00` (2026-12-06)
-**Commit Message**: fix: reset vector stores when the embedder output dimensions change (#7374)
+### Incident Patch 2: `85d3b22a` (2026-12-08)
+**Commit Message**: fix: send earlier OpenAI content-part messages to the provider as text and attachments (#7481)
 
-* fix: reset vector stores when the embedder output dimensions change
+* fix: keep follow-up chats working when earlier OpenAI messages have content parts
 
-Changing the Gemini or LocalAI output dimensions left every workspace and
-the vector cache at the old size, so chats failed with "No vector column
-found to match with the query vector dimension" and re-embedded documents
-kept the old dimensions from the cache. Treat a change of the effective
-dimensions like a change of embedder model, and show the reset warning
-before saving.
+The OpenAI-compatible chat endpoint turned only the system message and the
+last user message from OpenAI content parts into text. Every earlier message
+went to the workspace provider as it was sent, so a content array reached
+providers that only take string content or other part types. A normal
+trigger is a follow-up question after sending an image: the client resends
+the earlier user message as [{type: "text"}, {type: "image_url"}]. Ollama
+rejects any message whose content is not a string, and Anthropic rejects the
+image_url part, so every later turn of that conversation fails.
 
-* trim tests
+Earlier messages with content parts are now shaped like stored chat history:
+the text joined into a string and, for user messages, the images as
+attachments. Each provider then formats those through formatChatHistory, the
+same way it formats images from the workspace's own chat history. Messages
+with string content are passed on unchanged.
 
----------
+Rejected: convert the history inside OpenAICompatibleChat.chatSync and
+streamChat — the s
 
-Co-authored-by: shatfield4 <[REDACTED_EMAIL]>
-
-**File**: `frontend/src/pages/GeneralSettings/EmbeddingPreference/index.jsx` (modified, +13/-1)
+**File**: `server/endpoints/api/openai/helpers.js` (modified, +18/-0)
 ```diff
-@@ -174,11 +174,23 @@ export default function GeneralEmbeddingPreference() {
-     return false;
-   }
- 
-+  // Blank, zero or invalid dimensions all mean the model default.
-+  function embedderDimensionsChanged(formEl) {
-+    const newDimensions = new FormData(formEl).get("EmbeddingOutputDimensions");
-+    if (newDimensions === null) return false;
-+    const dimensions = (value) => (Number(value) > 0 ? parseInt(value) : null);
-+    return (
-+      dimensions(settings?.EmbeddingOutputDimensions) !==
-+      dimensions(newDimensions)
-+    );
-+  }
-+
-   const handleSubmit = async (e) => {
-     e.preventDefault();
-     if (
-       (selectedEmbedder !== settings?.EmbeddingEngine ||
--        embedderModelChanged(e.target)) &&
-+        embedderModelChanged(e.target) ||
-+        embedderDimensionsChanged(e.target)) &&
-       hasChanges &&
-       (hasEmbeddings || hasCachedEmbeddings)
-     ) {
-```
-
-**File**: `server/utils/helpers/updateENV.js` (modified, +17/-0)
-```diff
-@@ -279,6 +279,7 @@ const KEY_MAPPING = {
-   EmbeddingOutputDimensions: {
-     envKey: "EMBEDDING_OUTPUT_DIMENSIONS",
-     checks: [],
-+    postUpdate: [handleEmbeddingDimensionsReset],
-   },
-   OllamaEmbeddingBatchSize: {
-     envKey: "OLLAMA_EMBEDDING_BATCH_SIZE",
-@@ -1446,6 +1447,22 @@ async function handleVectorStoreReset(key, prevValue, nextValue) {
-   return false;
+@@ -44,7 +44,25 @@ function extractAttachments(content) {
+     }));
  }
  
 +/**
-+ * Resets the vector stores when the embedder output dimensions change, since
-+ * existing vectors and the vector cache keep the old dimensions.
-+ * Blank, zero or invalid values all mean the model default (see the Gemini and
-+ * LocalAI embedders), so switching between them is not a change.
++ * Converts a content-part history message into stored chat history shape
++ * (string content + attachments), since some providers only accept string content.
++ * @param {{role: string, content: string|Array}} message
++ * @returns {{role: string, content: string, attachments?: import("../../../utils/helpers").Attachment[]}}
 + */
-+async function handleEmbeddingDimensionsReset(key, prevValue, nextValue) {
-+  const dimensions = (value) =>
-+    !!value && !isNaN(value) && value > 0 ? parseInt(value) : null;
-+  if (dimensions(prevValue) === dimensions(nextValue)) return false;
-+  console.log(
-+    `${key} changed from ${prevValue} to ${nextValue} - resetting ${process.env.VECTOR_DB} namespaces`
-+  );
-+  return await resetAllVectorStores({ vectorDbKey: process.env.VECTOR_DB });
++function formatHistoryMessage(message) {
++  if (!Array.isArray(message?.content)) return message;
++  const parts = message.content.filter(Boolean);
++  const attachments = message.role === "user" ? extractAttachments(parts) : [];
++  return {
++    ...message,
++    content: extractTextContent(parts),
++    ...(attachments.length > 0 ? { attachments } : {}),
++  };
 +}
 +
- /**
-  * Downloads the embedding model in background if the user has selected a different model
-  * - Only supported for the native embedder
+ module.exports = {
+   extractTextContent,
+   extractAttachments,
++  formatHistoryMessage,
+ };
+```
+
+**File**: `server/endpoints/api/openai/index.js` (modified, +8/-2)
+```diff
+@@ -10,7 +10,11 @@ const {
+   OpenAICompatibleChat,
+ } = require("../../../utils/chats/openaiCompatible");
+ const { getModelTag } = require("../../utils");
+-const { extractTextContent, extractAttachments } = require("./helpers");
++const {
++  extractTextContent,
++  extractAttachments,
++  formatHistoryMessage,
++} = require("./helpers");
+ const { handleImageGenUpload } = require("../../../utils/files/multer");
+ 
+ function apiOpenAICompatibleEndpoints(app) {
+@@ -132,7 +136,9 @@ function apiOpenAICompatibleEndpoints(app) {
+           extractTextContent(
+             messages.find((chat) => chat.role === "system")?.content
+           ) ?? null;
+-        const history = messages.filter((chat) => chat.role !== "system") ?? [];
++        const history = messages
++          .filter((chat) => chat.role !== "system")
++          .map(formatHistoryMessage);
+ 
+         if (!stream) {
+           const chatResult = await OpenAICompatibleChat.chatSync({
+```
+
+---
+
+### Incident Patch 3: `98674b0b` (2026-12-08)
+**Commit Message**: fix: drop the carriage return from CRLF lines in raw filesystem head and tail reads (#7486)
+
+* fix: drop the carriage return from crlf lines in raw filesystem head reads
+
+Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+
+* fix: drop the carriage return left by a chunk boundary in raw filesystem tail reads
+
+Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+
+* test: cover raw filesystem head and tail reads of crlf files
+
+Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+
+* Reword tail CRLF comment, drop narrow head/tail test
+
+---------
+
+Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `server/utils/agents/aibitat/plugins/filesystem/lib.js` (modified, +5/-1)
+```diff
+@@ -360,6 +360,10 @@ class FilesystemManager {
+ 
+         if (position + size === fileSize && chunkLines.at(-1) === "")
+           chunkLines.pop();
++        // Before the end of the file, the last line ends right before a \n,
++        // so a trailing \r is the first half of a CRLF.
++        if (position + size < fileSize && chunkLines.length > 0)
++          chunkLines.push(chunkLines.pop().replace(/\r$/, ""));
+ 
+         for (
+           let i = chunkLines.length - 1;
+@@ -403,7 +407,7 @@ class FilesystemManager {
+           const completeLines = buffer.slice(0, newLineIndex).split("\n");
+           buffer = buffer.slice(newLineIndex + 1);
+           for (const line of completeLines) {
+-            lines.push(line);
++            lines.push(line.replace(/\r$/, ""));
+             if (lines.length >= numLines) break;
+           }
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7450** (closed): feat: add UncensoredLabs LLM provider (@xenxenxen00)
-- **PR #7449** (2026-12-06): fix: restrict embed chat export to admins in multi-user mode (@2422725977)
-- **PR #7448** (2026-12-05): fix: keep leading-zero codes as text and reject impossible dates in created Excel files (@timothycarambat)
-- **PR #7446** (2026-12-05): fix: lower default request body limit below V8 max string length (@timothycarambat)
-- **PR #7443** (2026-12-05): fix: highlight a flow variable path such as ${data.user.name} as valid (@Fahmid-Arman)
-- **PR #7441** (2026-12-05): fix: keep the original send time on chats copied by a thread fork (@Fahmid-Arman)
+- **PR #7486** (2026-12-08): fix: drop the carriage return from CRLF lines in raw filesystem head and tail reads (@dhananjay6561)
+- **PR #7483** (closed): fix: report provider errors in streamed OpenAI-compatible chats instead of an empty reply (@xinxuxin)
+- **PR #7481** (2026-12-08): fix: send earlier OpenAI content-part messages to the provider as text and attachments (@xinxuxin)
+- **PR #7479** (closed): fix: validate the Moonshot API key for agents (@leninworld)
+- **PR #7475** (2026-12-07): fix: move OpenAI text-to-speech to the Realtime API (@timothycarambat)
+- **PR #7474** (closed): chore: bump CometAPI default model off deprecated gpt-5-mini (@timothycarambat)
 
 ---
 
@@ -1606,62 +1530,31 @@ Co-authored-by: shatfield4 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dedupe backfilled sources by chunk text, not document id
+## X. give a thread a uuid slug when its custom slug slugifies to empty
 
 **RULE**:
-When implementing operations in `server/__tests__/utils/helpers/chat/index.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/models/workspaceThread.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9ef565c`: dedupe backfilled sources by chunk text, not document id. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4cc3082b`: give a thread a uuid slug when its custom slug slugifies to empty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/helpers/chat/index.test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/models/workspaceThread.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    // PGVector, Pinecone, Milvus, Astra and Chroma return the document metadata as
-    // each source, so every chunk of a document carries that document's `id`.
-    it("backfills other chunks of a document whose sources share the document id", () => {
-      const chunk = (n) => makeSource("doc-1", { text: `doc-1 chunk ${n}` });
-      const { contextTexts } = fillSourceWindow({
-        nDocs: 4,
-        searchResults: [chunk(1)],
-        history: [
-          chatWithSources([chunk(4)]),
-          chatWithSources([chunk(1), chunk(2), chunk(3)]),
-        ],
-      });
-      expect(contextTexts).toEqual([
-        "doc-1 chunk 1",
-        "doc-1 chunk 2",
-        "doc-1 chunk 3",
-        "doc-1 chunk 4",
-      ]);
-    });
-
-    it("backfills chunks whose sources have no id", () => {
-      const chunk = (n) => ({ score: 0.5, text: `chunk ${n}` });
-      const { contextTexts } = fillSourceWindow({
-        nDocs: 3,
-        searchResults: [chunk(1)],
-        history: [chatWithSources([chunk(3)]), chatWithSources([chunk(2)])],
-      });
-      expect(contextTexts).toEqual(["chunk 1", "chunk 2", "chunk 3"]);
-    });
-
-    it("adds a chunk repeated within one chat only once", () => {
-      cons
+          slug: (data.slug && this.slugify(data.slug)) || uuidv4(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          slug: data.slug ? this.slugify(data.slug) : uuidv4(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9ef565c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4cc3082b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

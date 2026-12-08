@@ -17076,3 +17076,6 @@
 | `CYCLE-20261208-M2WJ` | `2026-12-08T06:30:59.635Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | Yes (`ecb4ecc0...`) |
 | `CYCLE-20261208-ZA0I` | `2026-12-08T06:41:15.378Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`b7f2b459...`) |
 | `CYCLE-20261208-ZF6I` | `2026-12-08T06:41:22.074Z` | `zoontek/react-native-bootsplash` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12898` | Yes (`0b3fd0ed...`) |
+| `CYCLE-20261208-CL4J` | `2026-12-08T06:51:36.307Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`550d2df8...`) |
+| `CYCLE-20261208-CT2F` | `2026-12-08T06:51:46.599Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12902` | Yes (`43b245a6...`) |
+| `CYCLE-20261208-CW2A` | `2026-12-08T06:51:50.482Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12903` | Yes (`910144d1...`) |

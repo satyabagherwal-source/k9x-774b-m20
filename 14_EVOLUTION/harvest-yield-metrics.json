@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:41:22.086Z",
-  "total_cycles_completed": 16136,
-  "total_learnings_persisted": 16136,
-  "total_rules_promoted": 13969,
+  "last_updated": "2026-12-08T06:51:50.493Z",
+  "total_cycles_completed": 16139,
+  "total_learnings_persisted": 16139,
+  "total_rules_promoted": 13971,
   "history": [
-    {
-      "timestamp": "2026-12-07T12:43:31.345Z",
-      "repository": "CrossPaste/crosspaste-desktop",
-      "learningId": "learn-github-crosspaste-crosspaste-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T12:43:34.664Z",
-      "repository": "argoproj/argo-workflows",
-      "learningId": "learn-github-argoproj-argo-workflows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T12:55:20.952Z",
-      "repository": "google/tcmalloc",
-      "learningId": "learn-github-google-tcmalloc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T12:55:26.883Z",
       "repository": "erkamyaman/unslop-anything",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T06:41:22.086Z",
       "repository": "zoontek/react-native-bootsplash",
       "learningId": "learn-github-zoontek-react-native-bootsplash",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T06:51:36.318Z",
+      "repository": "ornith-ai/Ornith-1.5-122B",
+      "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T06:51:46.611Z",
+      "repository": "zarf-dev/zarf",
+      "learningId": "learn-github-zarf-dev-zarf",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T06:51:50.493Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

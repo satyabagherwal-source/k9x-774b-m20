@@ -17109,3 +17109,6 @@ Every entry in this ledger must capture:
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `ad195837` | Multi-dimensional audit evidence | 2026-12-08T06:30:59.640Z |
 | `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-08T06:41:15.384Z |
 | `learn-github-zoontek-react-native-bootsplash` | `https://github.com/zoontek/react-native-bootsplash` | `b1edfdf3` | Multi-dimensional audit evidence | 2026-12-08T06:41:22.080Z |
+| `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-12-08T06:51:36.312Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `34733b39` | Multi-dimensional audit evidence | 2026-12-08T06:51:46.605Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `98674b0b` | Multi-dimensional audit evidence | 2026-12-08T06:51:50.488Z |

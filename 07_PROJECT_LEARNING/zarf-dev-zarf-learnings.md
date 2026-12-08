@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source**: github ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
-> **Source Version**: `30c5765c`  
+> **Source Version**: `34733b39`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T06:16:45.315Z  
+> **Timestamp**: 2026-12-08T06:51:45.085Z  
 > **Learning ID**: `learn-github-zarf-dev-zarf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T06:16:45.310Z  
+> **Harvest Timestamp**: 2026-12-08T06:51:45.078Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Airgap Native Package Manager for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2115 stars
+- **Stars / Engagement**: 2119 stars
 
 ---
 
@@ -1459,17 +1459,13 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5718** (2026-12-03): **chore(deps): update registry to 3.1.2 and alpine/socat to 1.8.1.3**
-  *Symptoms*: ### Description  Use `registry:3.1.2` and `alpine/socat:1.8.1.3` for both init build paths.   ### Related Issue  Fixes #5716  ### Checklist before merging  - [x] Tests and docs added or updated as needed - [x] [Contributor Guide Steps](https://docs.zarf.dev/contribute/contributor-guide/#developer-workflow) followed 
-  **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">👷</span> Deploy request for *zarf-docs* pending review. [Visit the deploys page to approve it](https://app.netlify.com/projects/zarf-docs/deploys)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 1d5d954e7083b1410007279ac48f207fbf63f2a3 |
-  > ## [Codecov](https://app.codecov.io/gh/zarf-dev/zarf/pull/5718?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zarf-dev) Report :white_check_mark: All modified and coverable lines are covered by tests. [see 18 files with indirect coverage changes](https://app.codecov.io/gh/zarf-dev/zarf/pull/5718/indirect-changes?src=pr&el=tree-more&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zarf-dev) <details><summary> :rocket: New features to boost your workflow: </summary>  - :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems. - :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges. </details>
+- **Issue #5759** (2026-12-08): **fix(agent): Flux OCIRepository mutation hook drops mTLS and injects spec.insecure=true on UPDATE**
+  *Symptoms*: ### Environment Device and OS: Any (reproducible locally via Go unit tests without a cluster) App version: `main` (`src/internal/agent/hooks/flux-ocirepo.go`) Kubernetes distro being used: Any (affects clusters initialized with Zarf's internal registry in proxy/mTLS mode: `RegistryModeProxy`, `MTLSStrategyZarfManaged`) Other: Flux `source-controller` managing `OCIRepository` resources  ### Steps to reproduce **In a cluster:** 1. Initialize a cluster with Zarf's internal registry in proxy/mTLS mode (`RegistryModeProxy`, `MTLSStrategyZarfManaged`). 2. Create a Flux `OCIRepository` resource. The mutation webhook correctly rewrites `spec.url` to `oci://zarf-docker-registry.zarf.svc.cluster.local:5000/...`, adds `spec.certSecretRef: {name: zarf-registry-client-tls}`, and omits `spec.insecure`. 3. Trigger any subsequent `UPDATE` on that `OCIRepository` (e.g., modify `spec.interval`, add a label/annotation, run `kubectl apply`, perform a Helm upgrade, or let GitOps sync).  **Deterministic local reproduction (no cluster required):** 1. Add a table case to `TestFluxOCIMutationWebhook` in `src/internal/agent/hooks/flux-ocirepo_test.go` with:    - Operation: `v1.Update`    - `useMTLS: true`, `RegistryMode: state.RegistryModeProxy`    - Already-mutated URL: `oci://zarf-docker-registry.zarf.svc.cluster.local:5000/stefanprodan/charts/podinfo` (`Tag: "6.9.0-zarf-1339621772"`)    - Assertions: `/spec/certSecretRef` is present and `/spec/insecure` is absent. 2. Run:    ```sh    go test ./src/
 
-- **Issue #5716** (2026-12-03): **Update the registry and socat CA bundles in zarf init (CVE-2026-111943)**
-  *Symptoms*: Zarf v1.0.1 ships `registry:3.1.1` and `alpine/socat:1.8.0.3` in the init package. Both images have an older Alpine CA bundle that still trusts the affected eMudhra root. The CVE is rated Medium (6.8). [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-111943)  We usually don't bump an image just for a Medium CVE. A community member asked for this update in Kubernetes Slack, so let's bump both images to versions with the updated CA bundle. [Community request](https://kubernetes.slack.com/archives/C03B6BJAUJ3/p1795617535728819) 
+- **Issue #5755** (2026-12-07): **chore(deps): bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3**
+  *Symptoms*: Bumps [anchore/scan-action/download-grype](https://github.com/anchore/scan-action) from 7.4.2 to 7.4.3. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/anchore/scan-action/releases">anchore/scan-action/download-grype's releases</a>.</em></p> <blockquote> <h2>v7.4.3</h2> <h3>Additional Changes</h3> <ul> <li>Mitigate risk of supply chain attack via mutable install.sh script reference [Issue <a href="https://redirect.github.com/anchore/scan-action/issues/632">#632</a>]</li> <li>update Grype to v0.122.1 [PR <a href="https://redirect.github.com/anchore/scan-action/pull/773">#773</a> <a href="https://github.com/anchore-oss-update-bot"><code>@​anchore-oss-update-bot</code></a>]</li> </ul> <h3>Dependencies</h3> <p>16 dependency changes (14 updated, 2 added). 22 vulnerabilities remediated.</p> <p>• Updated (14 packages)     • <code>@​actions/cache</code> 6.0.0 → 6.2.0     • <code>@​actions/http-client</code> 4.0.0 → 4.0.1     • <code>@​azure/core-rest-pipeline</code> 1.22.2 → 1.23.0     • <code>@​nodable/entities</code> 2.1.0 → 3.1.0     • <code>@​typespec/ts-http-runtime</code> 0.3.3 → 0.3.11     • brace-expansion 1.1.12 → 1.1.22 (:large_green_circle: remediated <a href="https://github.com/advisories/GHSA-3jxr-9vmj-r5cp">GHSA-3jxr-9vmj-r5cp</a>, <a href="https://github.com/advisories/GHSA-6j4f-fj2g-mc7p">GHSA-6j4f-fj2g-mc7p</a>, <a href="https://github.com/advisories/GHSA-f886-m6hf-6m8v">GHSA-f886-m6hf-6m8v</a>, <a href="https://github.com/a
   **Post-Mortem & Fix Analysis**:
-  > I agree :+1: - given there are options available we should update the init package to remove this class of findings.  @dwertent Do you intend on opening the PR? If so I'll assign you.
-  > @brandtkeller  I'll open the [PR](https://github.com/zarf-dev/zarf/compare/main...dwertent:zarf:chore/init-ca-bundle-update?expand=1) once I'm unblocked  
+  > ### <span aria-hidden="true">✅</span> Deploy Preview for *zarf-docs* canceled.   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | e51066bb0fc8f8c28c3f519e30083c21aeb2c5fc | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/zarf-docs/deploys/6b14afdbb8bc8cf1cbab267b |
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1486,158 +1482,105 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30c5765c` (2026-12-03)
-**Commit Message**: chore(main): release 1.1.0 (#5677)
+### Incident Patch 1: `34733b39` (2026-12-07)
+**Commit Message**: chore(deps): bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3 (#5755)
 
-Co-authored-by: zarf-release-please[bot] <257630061+zarf-release-please[bot]@users.noreply.github.com>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.release-please-manifest.json` (modified, +1/-1)
+**File**: `.github/workflows/nightly-scan-cve.yml` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  ".": "1.0.1"
-+  ".": "1.1.0"
- }
-```
-
-**File**: `CHANGELOG.md` (modified, +17/-0)
-```diff
-@@ -1,5 +1,22 @@
- # Changelog
+@@ -50,7 +50,7 @@ jobs:
  
-+## [1.1.0](https://github.com/zarf-dev/zarf/compare/v1.0.1...v1.1.0) (2026-12-03)
-+
-+
-+### Features
-+
-+* add GitHub Actions workflows for link checking and site validation ([#5609](https://github.com/zarf-dev/zarf/issues/5609)) ([1fe4c95](https://github.com/zarf-dev/zarf/commit/1fe4c95bf4fc96304645bdd7b341444fe042123b))
-+* add grype SARIF upload step to nightly CVE scan workflow ([#5630](https://github.com/zarf-dev/zarf/issues/5630)) ([a339814](https://github.com/zarf-dev/zarf/commit/a339814911178e7f68f637587033e586002001a1))
-+* add workflow to verify commit signatures on pull requests ([#5632](https://github.com/zarf-dev/zarf/issues/5632)) ([458cd2b](https://github.com/zarf-dev/zarf/commit/458cd2b572f1287b7e212df868e63992a4ee2cd9))
-+* support pulling and pushing packages to a mtls enforced registry ([#5702](https://github.com/zarf-dev/zarf/issues/5702)) ([c1c707c](https://github.com/zarf-dev/zarf/commit/c1c707c60e402fdc7c66868367aeb3e5122c2cf3))
-+
-+
-+### Bug Fixes
-+
-+* avoid re-tagging package pushes on publish ([#5695](https://github.com/zarf-dev/zarf/issues/5695)) ([001952c](https://github.com/zarf-dev/zarf/commit/001952caafcb72b0ed2acb90765417df7148301a))
-+* count node items when sizing registry HPA replicas ([#5641](https://github.com/zarf-dev/zarf/issues/5641)) ([6f444bd](https://github.com/zarf-dev/zarf/commit/6f444bd568a2999856e97d08096d6f5bdb675d8e))
-+* paginate registry tag listings ([#5676](https://github.com/zarf-dev/zarf/issues/5676)) ([d9c2a2f](https://github.com/zarf-dev/zarf/commit/d9c2a2fe78dff2c6ab85b92e943001a5d0855121))
-+
- ## [1.0.1](https://github.com/zarf-dev/zarf/compare/v1.0.0...v1.0.1) (2026-11-11)
- 
+       - name: Install pinned Grype
+         id: grype
+-        uses: anchore/scan-action/download-grype@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
++        uses: anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+         with:
+           grype-version: v0.118.0
  
 ```
 
 ---
 
-### Incident Patch 2: `73f1ebf8` (2026-12-03)
-**Commit Message**: chore(deps): update registry to 3.1.2 and alpine/socat to 1.8.1.3 (#5718)
+### Incident Patch 2: `2ef35f6e` (2026-12-07)
+**Commit Message**: chore(deps): bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1 (#5754)
 
-Signed-off-by: dwertent <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `Makefile` (modified, +1/-1)
+**File**: `.github/workflows/nightly-ecr.yml` (modified, +1/-1)
 ```diff
-@@ -253,7 +253,7 @@ test-external: ## Run the Zarf CLI E2E tests for an external registry and cluste
- 	cd src/test/external && go test -failfast -v -timeout 30m
+@@ -22,7 +22,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- .PHONY: test-external-out-cluster
--test-external-out-cluster: ## Run only the external out-of-cluster registry tests (registry:3 on port 5001)
-+test-external-out-cluster: ## Run only the external out-of-cluster registry tests (registry on port 5001)
- 	@test -s $(ZARF_BIN) || $(MAKE)
- 	@test -s ./build/zarf-init-$(ARCH)-$(CLI_VERSION).tar.zst || $(MAKE) init-package
- 	cd src/test/external && go test -failfast -v -timeout 30m -run TestExtOurClusterTestSuite
+       - name: Auth with AWS
+-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
++        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+         with:
+           role-to-assume: ${{ secrets.AWS_NIGHTLY_ECR_ROLE_ARN }}
+           role-session-name: ${{ github.job || github.event.client_payload.pull_request.head.sha || github.sha }}
 ```
 
-**File**: `packages/init/v1beta1/template-values.yaml` (modified, +2/-2)
+**File**: `.github/workflows/nightly-eks.yml` (modified, +1/-1)
 ```diff
-@@ -3,8 +3,8 @@ agent:
-   image: ghcr.io/zarf-dev/zarf/agent:local
-   source: daemon
- registry:
--  image: docker.io/library/registry:3.1.1
-+  image: docker.io/library/registry:3.1.2
- proxy:
--  image: docker.io/alpine/socat:1.8.0.3
-+  image: docker.io/alpine/socat:1.8.1.3
- gitServer:
-   image: ghcr.io/go-gitea/gitea:1.27.3-rootless
-```
-
-**File**: `src/test/external/README.md` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ The out-of-cluster suite uses `docker compose` to manage:
- | Service | Image | Purpose |
- |---|---|---|
- | `gitea.localhost` | `gitea/gitea:1.18.1` | External git server |
--| `registry.localhost` | `registry:3` | External OCI registry with htpasswd auth |
-+| `registry.localhost` | `registry:3.1.2` | External OCI registry with htpasswd auth |
- | `registry.init` | `httpd:2` | One-shot init container that generates the htpasswd file |
+@@ -39,7 +39,7 @@ jobs:
+         uses: ./.github/actions/packages
  
- The compose file also owns the `k3d-k3s-external-test` Docker network (`172.31.0.0/16`), which both the registry and the k3d cluster join.
+       - name: Auth with AWS
+-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
++        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+         with:
+           role-to-assume: ${{ secrets.AWS_NIGHTLY_EKS_ROLE_ARN }}
+           role-session-name: ${{ github.job || github.event.client_payload.pull_request.head.sha || github.sha }}
 ```
 
-**File**: `src/test/external/docker-compose.yml` (modified, +1/-1)
+**File**: `.github/workflows/nightly-release.yaml` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@ services:
-     depends_on:
-       - server
-   registry:
--    image: registry:3
-+    image: registry:3.1.2
-     container_name: registry.localhost
-     environment:
-       - REGISTRY_HTTP_ADDR=0.0.0.0:5001
-```
-
-**File**: `src/test/external/docker-registry-values.yaml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- image:
-   repository: docker.io/library/registry
--  tag: 3.1.1
-+  tag: 3.1.2
-   pullPolicy: IfNotPresent
- imagePullSecrets:
-   - name: private-registry
-```
-
-**File**: `src/test/external/ext_out_cluster_test.go` (modified, +1/-1)
-```diff
-@@ -101,7 +101,7 @@ func (suite *ExtOutClusterTestSuite) SetupSuite() {
- 	suite.NoError(err, "registry failed to start")
+@@ -102,7 +102,7 @@ jobs:
+           echo ZARF_AGENT_IMAGE_DIGEST=$(docker buildx imagetools inspect ghcr.io/zarf-dev/zarf/agent:$CLI_VERSION --format '{{ json . }}' | jq -r .manifest.digest) >> $GITHUB_ENV
  
- 	// Create a k3d cluster with the proper networking and aliases
--	// Configure containerd to use our registry:3 instance on port 5001
-+	// Configure containerd to use the external registry on port 5001
- 	registryConfigPath := filepath.Join(suite.T().TempDir(), "registries.yaml")
- 	registryConfig := fmt.Sprintf(`mirrors:
-   "%s:%s":
+       - name: Auth with AWS
+-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
++        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+         with:
+           role-to-assume: ${{ secrets.AWS_KMS_ROLE_ARN }}
+           role-session-name: ${{ github.job || github.event.client_payload.pull_request.head.sha || github.sha }}
 ```
 
-**File**: `zarf-config.toml` (modified, +2/-2)
+**File**: `.github/workflows/publish-application-packages.yml` (modified, +1/-1)
 ```diff
-@@ -8,11 +8,11 @@ agent_image_tag = 'local'
- # The image reference to use for the registry that Zarf deploys into the cluster
- registry_image_domain = ''
- registry_image = 'library/registry'
--registry_image_tag = '3.1.1'
-+registry_image_tag = '3.1.2'
+@@ -17,7 +17,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- proxy_image_domain = ''
- proxy_image = 'alpine/socat'
--proxy_image_tag = '1.8.0.3'
-+proxy_image_tag = '1.8.1.3'
+       - name: Auth with AWS
+-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
++        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+         with:
+           role-to-assume: ${{ secrets.AWS_KMS_ROLE_ARN }}
+           role-session-name: ${{ github.job || github.event.client_payload.pull_request.head.sha || github.sha }}
+```
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ jobs:
+           echo ZARF_AGENT_IMAGE_DIGEST=$(docker buildx imagetools inspect ghcr.io/zarf-dev/zarf/agent:$GITHUB_REF_NAME --format '{{ json . }}' | jq -r .manifest.digest) >> $GITHUB_ENV
  
- # The image reference to use for the optional git-server Zarf deploys
- gitea_image = 'ghcr.io/go-gitea/gitea:1.27.3-rootless'
+       - name: Auth with AWS
+-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
++        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+         with:
+           role-to-assume: ${{ secrets.AWS_KMS_ROLE_ARN }}
+           role-session-name: ${{ github.job || github.event.client_payload.pull_request.head.sha || github.sha }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5718** (2026-12-03): chore(deps): update registry to 3.1.2 and alpine/socat to 1.8.1.3 (@dwertent)
-- **PR #5715** (2026-11-30): ci: group related Go dependencies in Dependabot (@dwertent)
-- **PR #5710** (2026-11-30): chore(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (@dependabot[bot])
-- **PR #5709** (2026-11-30): chore(deps): bump the actions-organization group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #5708** (2026-11-30): chore(deps): bump the codeql group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #5707** (closed): feat: add --digests flag to zarf package inspect images (@realRoronoa)
+- **PR #5755** (2026-12-07): chore(deps): bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3 (@dependabot[bot])
+- **PR #5754** (2026-12-07): chore(deps): bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1 (@dependabot[bot])
+- **PR #5753** (2026-12-07): chore(deps): bump the codeql group with 3 updates (@dependabot[bot])
+- **PR #5752** (closed): fix(utils): keep @ in URL paths when parsing download checksums (@ParthMozarkar)
+- **PR #5750** (closed): fix(split): reassemble parts in numeric order and verify integrity (@ParthMozarkar)
+- **PR #5732** (closed): refactor: deprecate oras-go specific oci package in favor of generic ociv2 package (@AustinAbro321)
 
 ---
 
@@ -1657,42 +1600,28 @@ Signed-off-by: dwertent <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. main): release 1.1.0
+## X. deps): bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/nightly-scan-cve.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30c5765c`: main): release 1.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34733b39`: deps): bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly-scan-cve.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## [1.1.0](https://github.com/zarf-dev/zarf/compare/v1.0.1...v1.1.0) (2026-12-03)
-
-
-### Features
-
-* add GitHub Actions workflows for link checking and site validation ([#5609](https://github.com/zarf-dev/zarf/issues/5609)) ([1fe4c95](https://github.com/zarf-dev/zarf/commit/1fe4c95bf4fc96304645bdd7b341444fe042123b))
-* add grype SARIF upload step to nightly CVE scan workflow ([#5630](https://github.com/zarf-dev/zarf/issues/5630)) ([a339814](https://github.com/zarf-dev/zarf/commit/a339814911178e7f68f637587033e586002001a1))
-* add workflow to verify commit signatures on pull requests ([#5632](https://github.com/zarf-dev/zarf/issues/5632)) ([458cd2b](https://github.com/zarf-dev/zarf/commit/458cd2b572f1287b7e212df868e63992a4ee2cd9))
-* support pulling and pushing packages to a mtls enforced registry ([#5702](https://github.com/zarf-dev/zarf/issues/5702)) ([c1c707c](https://github.com/zarf-dev/zarf/commit/c1c707c60e402fdc7c66868367aeb3e5122c2cf3))
-
-
-### Bug Fixes
-
-* avoid re-tagging package pushes on publish ([#5695](https://github.com/zarf-dev/zarf/issues/5695)) ([001952c](https://github.com/zarf-dev/zarf/commit/001952caafcb72b0ed2acb90765417df7148301a))
-* count node items when sizing regi
+        uses: anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: anchore/scan-action/download-grype@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30c5765c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34733b39` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T06:41:29.506Z",
+  "last_updated": "2026-12-08T06:51:58.522Z",
   "total_records": 3621,
   "domains": {
     "A": {
@@ -10285,8 +10285,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "3e2ffc53af183b95604ebea29d40dfe806911ee3ae17031e060899783dd06799",
-      "created_at": "2026-12-07T02:41:03.855Z"
+      "content_hash": "59089d6a38bc3804f16ce9c9bbf1824569aa5c669eeffa727abfe19c0aeffab3",
+      "created_at": "2026-12-08T06:51:51.048Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -10345,8 +10345,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "599f37d94c79d945054f8bb061c7fd61274bba8c02a24bbf942b1d470c4c9134",
-      "created_at": "2026-12-07T02:41:09.912Z"
+      "content_hash": "48108c6f3733d28b60d24736ea94820e244a8d7c26edeec6e49ede99a644062b",
+      "created_at": "2026-12-08T06:51:58.522Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -27715,8 +27715,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "538029e6769dce209fce56d1b5b2f5eedfa177885e82862b9541438f46999afb",
-      "created_at": "2026-12-04T06:16:46.718Z"
+      "content_hash": "97d73d5c58bc57cea20bb62c6e151557a18a85c026a6f3b2692faee0542651eb",
+      "created_at": "2026-12-08T06:51:47.192Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -27742,8 +27742,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "89f5dacca783b14afe369e7ae238ed0bf546a3478bbfcc202e493c8534f9cbff",
-      "created_at": "2026-12-04T06:16:57.713Z"
+      "content_hash": "d3c37ac6fdcb575373eaaa0ab97d0f28ad6a909eef08ca88d715fc56f1229fb1",
+      "created_at": "2026-12-08T06:51:57.090Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",
@@ -29913,8 +29913,8 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-research-knowledge-intelligence-ornith-ai-ornith-1-.md",
       "repository": "ornith-ai/Ornith-1.5-122B",
-      "content_hash": "aa99898bea108cd1566d3487f7f8719e354476756fec00e96d615163ee8640c4",
-      "created_at": "2026-12-03T19:26:27.046Z"
+      "content_hash": "8a1c77916ac3fd0fdd08ed9ef533275e2557e8d9fa621127e74d63fabca619a2",
+      "created_at": "2026-12-08T06:51:36.607Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva",
@@ -29922,8 +29922,8 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-learnings-research-knowledge-intelligence-hf-ornith.md",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
-      "content_hash": "2064c85211c2fdce86dc909676460afc7c7ce400c536c41e6daceca970f6a23a",
-      "created_at": "2026-12-03T19:26:43.005Z"
+      "content_hash": "0bd992ea191f3ce14e662c0737f25105246a71ba7edcedea96df82195a4f70fa",
+      "created_at": "2026-12-08T06:51:54.554Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-",

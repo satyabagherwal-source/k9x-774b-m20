@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:41:29.260Z",
+  "last_updated": "2026-12-08T06:51:58.255Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121885,6 +121885,48 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-61683A-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-CTB0",
+      "directive_title": "bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3",
+      "source_repo": "zarf-dev/zarf",
+      "source_commit": "34733b39",
+      "staged_file": "11_INBOX/candidate-directives/CD-CTB0-bump-anchore-scan-action-download-grype-from-7-4-2-to-7-4-3.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-D226",
+      "directive_title": "give a thread a uuid slug when its custom slug slugifies to empty",
+      "source_repo": "mintplex-labs-anything-llm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D226-give-a-thread-a-uuid-slug-when-its-custom-slug-slugifies-to-empty.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D0YF",
+      "directive_title": "deps): bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3",
+      "source_repo": "zarf-dev-zarf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D0YF-deps-bump-anchore-scan-action-download-grype-from-7-4-2-to-7-4-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-16C23F",
+      "directive_title": "give a thread a uuid slug when its custom slug slugifies to empty",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mintplex-labs-anything-llm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-16C23F-give-a-thread-a-uuid-slug-when-its-custo.md",
       "staged_date": "2026-12-08"
     }
   ]
