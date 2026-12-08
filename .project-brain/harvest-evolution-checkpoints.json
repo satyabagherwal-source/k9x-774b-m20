@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T08:42:54.753Z",
+  "last_updated": "2026-12-08T09:15:11.139Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T03:34:06.319Z",
@@ -998,7 +998,7 @@
       "staged_for_review": 1
     },
     "pulumi-pulumi-learnings.md": {
-      "processed_at": "2026-12-06T04:51:22.292Z",
+      "processed_at": "2026-12-08T09:15:07.496Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1663,7 +1663,7 @@
       "staged_for_review": 1
     },
     "hf-fastvideo-fasth3-omni-comfy-learnings.md": {
-      "processed_at": "2026-12-03T20:49:36.702Z",
+      "processed_at": "2026-12-08T09:15:06.734Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4606,9 +4606,14 @@
       "processed_at": "2026-12-08T07:48:36.474Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-alibaba-nlp-gte-multilingual-base-learnings.md": {
+      "processed_at": "2026-12-08T09:15:05.930Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8865,
-  "total_canonical_promoted": 814,
-  "total_staged_for_review": 6682
+  "total_dossiers_evaluated": 8868,
+  "total_canonical_promoted": 815,
+  "total_staged_for_review": 6683
 }

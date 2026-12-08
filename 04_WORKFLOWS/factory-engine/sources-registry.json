@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T08:42:51.590Z",
-    "lastVerified": "2026-12-08T08:42:51.590Z",
+    "lastChecked": "2026-12-08T09:14:33.272Z",
+    "lastVerified": "2026-12-08T09:14:33.272Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T07:38:50.283Z",
+    "lastChecked": "2026-12-08T09:09:27.476Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T07:38:50.283Z"
+    "lastVerified": "2026-12-08T09:09:27.476Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -773,8 +773,8 @@
     "officialUrl": "https://github.com/topoteretes/cognee",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-07T04:11:42.886Z",
-    "lastVerified": "2026-12-07T04:11:42.886Z",
+    "lastChecked": "2026-12-08T09:09:24.801Z",
+    "lastVerified": "2026-12-08T09:09:24.801Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topoteretes-cognee",
@@ -1253,14 +1253,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T03:11:37.945Z",
-    "lastVerified": "2026-12-08T03:11:37.945Z",
+    "lastChecked": "2026-12-08T09:09:27.551Z",
+    "lastVerified": "2026-12-08T09:09:27.551Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "33d7b832a9bf73b8e18ba7b51f2614cf7de3be1e2c64ba08287931e0bd803e90",
+    "contentHash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4980,22 +4980,21 @@
     "lastVerified": "2026-12-07T01:01:07.634Z"
   },
   "pulumi-pulumi": {
-    "name": "pulumi",
+    "name": "pulumi/pulumi",
     "officialUrl": "https://github.com/pulumi/pulumi",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T06:10:07.245Z",
-    "lastVerified": "2026-12-07T06:10:07.245Z",
+    "lastChecked": "2026-12-08T09:09:25.772Z",
+    "lastVerified": "2026-12-08T09:09:25.772Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "21f3a7fc58418e35c79f0aa2de45287e62b6255f04dd87223fb1756e279e9848",
+    "contentHash": "883f3feb69d8d1572bf16390aa242b9b248533b9c1f572f71089feab61813233",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "80b2ea98"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "slatedb-slatedb": {
     "name": "slatedb",
@@ -10395,9 +10394,9 @@
   "badoo-reaktive": {
     "name": "Reaktive",
     "officialUrl": "https://github.com/badoo/Reaktive",
-    "lastChecked": "2026-12-05T10:34:08.997Z",
+    "lastChecked": "2026-12-08T09:09:17.343Z",
     "revisionIdentifier": "9d6cb630",
-    "lastVerified": "2026-12-05T10:34:08.997Z"
+    "lastVerified": "2026-12-08T09:09:17.343Z"
   },
   "4mmar1mtiaz-seo-tools-by-ammar-imtiaz": {
     "name": "SEO-tools-by-Ammar-Imtiaz",
@@ -13383,12 +13382,12 @@
     "officialUrl": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T20:49:12.775Z",
-    "lastVerified": "2026-12-03T20:49:12.775Z",
+    "lastChecked": "2026-12-08T09:09:15.036Z",
+    "lastVerified": "2026-12-08T09:09:15.036Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-    "contentHash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
+    "contentHash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -16596,6 +16595,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 11,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-alibaba-nlp-gte-multilingual-base": {
+    "name": "Alibaba-NLP/gte-multilingual-base",
+    "officialUrl": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-08T09:09:12.621Z",
+    "lastVerified": "2026-12-08T09:09:12.621Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
+    "contentHash": "7f52823257f0c758aef69ffd5476e5acd6f3bc71563a7e27e9c690f1126075e2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

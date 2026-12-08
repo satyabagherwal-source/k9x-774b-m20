@@ -17098,3 +17098,8 @@
 | `CYCLE-20261208-2FB7` | `2026-12-08T08:35:40.675Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11505` | Yes (`c441f113...`) |
 | `CYCLE-20261208-5KIP` | `2026-12-08T08:38:07.393Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12911` | Yes (`fb432083...`) |
 | `CYCLE-20261208-BL2S` | `2026-12-08T08:42:48.052Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`3d955ec7...`) |
+| `CYCLE-20261208-9SYD` | `2026-12-08T09:09:24.565Z` | `Alibaba-NLP/gte-multilingual-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md` | Yes (`7f528232...`) |
+| `CYCLE-20261208-9UZU` | `2026-12-08T09:09:27.210Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12912` | Yes (`883f3feb...`) |
+| `CYCLE-20261208-9WE0` | `2026-12-08T09:09:29.016Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12913` | Yes (`ed65edf0...`) |
+| `CYCLE-20261208-GCS6` | `2026-12-08T09:14:30.198Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`f9895ea9...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T09:15:05.930Z` | `hf-alibaba-nlp-gte-multilingual-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0885C5A0` [Domain D] | Yes (`663ae15c...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T08:42:48.066Z",
+  "last_updated": "2026-12-08T09:14:30.213Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "33d7b832a9bf73b8e18ba7b51f2614cf7de3be1e2c64ba08287931e0bd803e90",
-      "verified_at": "2026-12-08T03:11:40.040Z",
+      "content_hash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
+      "verified_at": "2026-12-08T09:09:29.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:11:40.040Z"
+      "last_updated": "2026-12-08T09:09:29.030Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "21f3a7fc58418e35c79f0aa2de45287e62b6255f04dd87223fb1756e279e9848",
-      "verified_at": "2026-12-06T04:51:14.809Z",
+      "content_hash": "883f3feb69d8d1572bf16390aa242b9b248533b9c1f572f71089feab61813233",
+      "verified_at": "2026-12-08T09:09:27.224Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:51:14.809Z"
+      "last_updated": "2026-12-08T09:09:27.224Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -16326,14 +16326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-      "content_hash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
-      "verified_at": "2026-12-03T20:49:13.839Z",
+      "content_hash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
+      "verified_at": "2026-12-08T09:14:30.212Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:49:13.839Z"
+      "last_updated": "2026-12-08T09:14:30.212Z"
     },
     "YoanWai/agent-manager": {
       "repository": "YoanWai/agent-manager",
@@ -21869,6 +21869,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T07:48:19.840Z"
+    },
+    "Alibaba-NLP/gte-multilingual-base": {
+      "repository": "Alibaba-NLP/gte-multilingual-base",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
+      "content_hash": "7f52823257f0c758aef69ffd5476e5acd6f3bc71563a7e27e9c690f1126075e2",
+      "verified_at": "2026-12-08T09:09:24.579Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T09:09:24.579Z"
     }
   },
   "repos": {

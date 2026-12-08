@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T08:42:54.286Z",
-  "total_records": 3623,
+  "last_updated": "2026-12-08T09:15:10.571Z",
+  "total_records": 3626,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1266,
+      "total": 1269,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1370,7 +1370,10 @@
         "DOM-D-27271614",
         "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants",
         "DOM-D-4F59D72F",
-        "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-alibaba-nlp-gte-multilingual-base-core-invariant",
+        "DOM-D-0885C5A0",
+        "domain_intelligence-research-knowledge-intelligence-hf-alibaba-nlp-gte-multilingual-base-learnings-c"
       ]
     },
     "E": {
@@ -10989,8 +10992,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "36885fdae023bb5faa0956b183816fc1db2f0960f500fd660d734895736d8a4b",
-      "created_at": "2026-12-08T03:11:40.834Z"
+      "content_hash": "0e4d0dce43b172b88d39c9f5686972617f0cd1784a1f2054fefc76f96e3548a5",
+      "created_at": "2026-12-08T09:09:29.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -28408,8 +28411,8 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-learnings-architecture-intelligence-pulumi-pulumi-learnings-core-i.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "1c4d798b2fbbd8d7ac0a94e212ea912deaf5691a39f17061782d4f25ef55e817",
-      "created_at": "2026-11-18T21:50:22.998Z"
+      "content_hash": "7b8b661852be96178820afa3718c33e50866c8fc37acb5a236df20507bcf2303",
+      "created_at": "2026-12-08T09:15:10.571Z"
     },
     "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants",
@@ -30174,8 +30177,8 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-research-knowledge-intelligence-fastvideo-fasth3-.md",
       "repository": "FastVideo/FastH3-Omni-Comfy",
-      "content_hash": "f588ed0c781587eac5bc1d65977c5e17e28969d0e771544aabd017daad0367bc",
-      "created_at": "2026-12-03T20:49:14.203Z"
+      "content_hash": "eaa58f42d31e74a09bc0599016e537705a452d5365a0fe087239dfa2fd37eec3",
+      "created_at": "2026-12-08T09:14:30.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -30183,8 +30186,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-learnings-research-knowledge-intelligence-hf-fast.md",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
-      "content_hash": "404228031d8e7cd690ea35c5be995b129bc04130312af055c4317b3a459eb8f5",
-      "created_at": "2026-12-03T20:49:37.130Z"
+      "content_hash": "4461e834120fddae413fcc007a2f2a0b0168688aec6f4149f8670383e7314ed9",
+      "created_at": "2026-12-08T09:15:07.158Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants",
@@ -33715,8 +33718,8 @@
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "a97efa7b7e9411915847a6e1918217bd2e413aa65993165bbc012a10f04ad700",
-      "created_at": "2026-11-18T21:50:18.259Z"
+      "content_hash": "5deabd28dd4db02d99f6264b29d21520fd32cd721e979971800a159fb42ba4bb",
+      "created_at": "2026-12-08T09:09:27.803Z"
     },
     "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants",
@@ -63117,6 +63120,66 @@
       "repository": "jonnyoo-glance-learnings",
       "content_hash": "45b3287119cb27e616a4a6aaa88bad5b82aed8bb855a1eb29b923384b06ac16a",
       "created_at": "2026-12-08T07:48:37.331Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-alibaba-nlp-gte-multilingual-base-core-invariant": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-alibaba-nlp-gte-multilingual-base-core-invariant",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Alibaba-NLP/gte-multilingual-base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alibaba-nlp-gte-multilingual-base-research-knowledge-intelligence-alibaba-nlp.md",
+      "repository": "Alibaba-NLP/gte-multilingual-base",
+      "content_hash": "26404b9adca3b988ecc5030388926114739f9dbe72405080c4e57ba9e10a5150",
+      "created_at": "2026-12-08T09:09:24.853Z"
+    },
+    "DOM-D-0885C5A0": {
+      "record_id": "DOM-D-0885C5A0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Alibaba-NLP/gte-multilingual-base",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Alibaba-NLP/gte-multilingual-base](https://huggingface.co/Alibaba-NLP/gte-multilingual-base))  \n> **Source Version**: `hf-alibaba-n`  \n> **L",
+      "content_hash": "663ae15cc57e8e871969e792631e9c324d36c592ee6f3f513f4f28b58c85f6fd",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md`  \n> **Source**: huggingface ([htt -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md`  \n> **Source**: huggingface ([htt",
+      "provenance": {
+        "source_uri": "project://hf-alibaba-nlp-gte-multilingual-base/hf-alibaba-nlp-gte-multilingual-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T09:14:33.453Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-alibaba-nlp-gte-multilingual-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-alibaba-nlp-gte-multilingual-base"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T09:15:05.885Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-alibaba-nlp-gte-multilingual-base-learnings-c": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-alibaba-nlp-gte-multilingual-base-learnings-c",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-alibaba-nlp-gte-multilingual-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alibaba-nlp-gte-multilingual-base-learnings-research-knowledge-intelligence-h.md",
+      "repository": "hf-alibaba-nlp-gte-multilingual-base-learnings",
+      "content_hash": "d0700d857ff4b33c6c8e70a3de861020ca82e1919a18999543043a02b9322b3c",
+      "created_at": "2026-12-08T09:15:06.416Z"
     }
   }
 }

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-08T04:49:40.715Z",
+  "updated_at": "2026-12-08T09:15:05.926Z",
   "statistics": {
-    "total_nodes": 818,
+    "total_nodes": 819,
     "total_edges": 306,
     "domain_distribution": {
-      "D": 451,
+      "D": 452,
       "M": 1,
       "H": 180,
       "J": 27,
@@ -18248,6 +18248,28 @@
       ],
       "created_at": "2026-12-08T04:49:40.714Z",
       "updated_at": "2026-12-08T04:49:40.714Z"
+    },
+    "DOM-D-0885C5A0": {
+      "id": "DOM-D-0885C5A0",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Alibaba-NLP/gte-multilingual-base",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md`  \n> **Source**: huggingface ([htt -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md`  \n> **Source**: huggingface ([htt",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-alibaba-nlp-gte-multilingual-base/hf-alibaba-nlp-gte-multilingual-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T09:14:33.453Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-alibaba-nlp-gte-multilingual-base)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-08T09:15:05.926Z",
+      "updated_at": "2026-12-08T09:15:05.926Z"
     }
   },
   "edges": [

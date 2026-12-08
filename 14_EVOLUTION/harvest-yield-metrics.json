@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T08:42:48.063Z",
-  "total_cycles_completed": 16158,
-  "total_learnings_persisted": 16158,
-  "total_rules_promoted": 13982,
+  "last_updated": "2026-12-08T09:14:30.209Z",
+  "total_cycles_completed": 16162,
+  "total_learnings_persisted": 16162,
+  "total_rules_promoted": 13984,
   "history": [
-    {
-      "timestamp": "2026-12-07T14:39:56.078Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T14:50:35.929Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T14:50:37.997Z",
-      "repository": "scrapinghub/dateparser",
-      "learningId": "learn-github-scrapinghub-dateparser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T14:50:45.033Z",
-      "repository": "prometheus/prometheus",
-      "learningId": "learn-github-prometheus-prometheus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T15:01:53.937Z",
       "repository": "xevrion/hatchzip",
@@ -1403,6 +1375,34 @@
       "repository": "kucherenko/jscpd",
       "learningId": "learn-github-kucherenko-jscpd",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T09:09:24.576Z",
+      "repository": "Alibaba-NLP/gte-multilingual-base",
+      "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T09:09:27.221Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T09:09:29.027Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T09:14:30.209Z",
+      "repository": "FastVideo/FastH3-Omni-Comfy",
+      "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

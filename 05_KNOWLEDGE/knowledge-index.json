@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T08:42:54.545Z",
-  "total_verified_learnings": 9261,
+  "last_updated": "2026-12-08T09:15:10.869Z",
+  "total_verified_learnings": 9262,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32378,
+  "total_items": 32385,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "90d7f7ec",
-      "content_hash": "36885fdae023bb5faa0956b183816fc1db2f0960f500fd660d734895736d8a4b",
+      "source_version": "14199c90",
+      "content_hash": "0e4d0dce43b172b88d39c9f5686972617f0cd1784a1f2054fefc76f96e3548a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T03:11:40.834Z"
+      "persisted_at": "2026-12-08T09:09:29.570Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "90d7f7ec",
-      "content_hash": "8635d266e17abd46e1d6b5ebe872847b9136d23673f7c9dcc1c38ddecdc360f1",
+      "source_version": "14199c90",
+      "content_hash": "ef64ee4e806a08faee1077df3ad2f5d631230fe67546eb3e90a01ed42c93bc2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:11:41.249Z"
+      "persisted_at": "2026-12-08T09:09:29.806Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -223097,8 +223097,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "90d7f7ec",
-      "content_hash": "33d7b832a9bf73b8e18ba7b51f2614cf7de3be1e2c64ba08287931e0bd803e90",
+      "source_version": "14199c90",
+      "content_hash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223516,6 +223516,11 @@
           "number": 12870,
           "title": "fix unset SHELL crash in install.sh, system start hint path, and Windo",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12913,
+          "title": "use 4 GiB linear-memory reservation for delegates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223523,7 +223528,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:11:39.540Z",
+      "verified_at": "2026-12-08T09:09:28.723Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243906,8 +243911,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "80b2ea98",
-      "content_hash": "21f3a7fc58418e35c79f0aa2de45287e62b6255f04dd87223fb1756e279e9848",
+      "source_version": "a8ab2ca3",
+      "content_hash": "883f3feb69d8d1572bf16390aa242b9b248533b9c1f572f71089feab61813233",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -244000,6 +244005,11 @@
           "number": 12534,
           "title": "Require a Pulumi Go SDK that provides the generated ExistsResource call",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12912,
+          "title": "Keep ReplacementTrigger in Go transform results",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244007,7 +244017,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:51:14.493Z",
+      "verified_at": "2026-12-08T09:09:26.893Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244061,10 +244071,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "80b2ea98",
-      "content_hash": "28cd3482ef8530a8b71a4a95c6b69cc5a83db43333ee807d329d4097c2c84f80",
+      "source_version": "a8ab2ca3",
+      "content_hash": "14974dff280811233e512cd58e79488e93bcff3ca070014c5c7e503573e468a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:51:15.619Z"
+      "persisted_at": "2026-12-08T09:09:28.050Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -244286,9 +244296,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "e611688e1d133d838ceee1eda08c392b52d20bc3e5a3fdaaa296c4b12d29692f",
+      "content_hash": "7da7aa60955eb8324451c8443c8287ef298ce3e2ef14faba02feb2abea59cc54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:51:23.532Z"
+      "persisted_at": "2026-12-08T09:15:10.869Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -285100,9 +285110,9 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c4d798b2fbbd8d7ac0a94e212ea912deaf5691a39f17061782d4f25ef55e817",
+      "content_hash": "7b8b661852be96178820afa3718c33e50866c8fc37acb5a236df20507bcf2303",
       "domain_letter": "G",
-      "persisted_at": "2026-11-18T21:50:22.998Z"
+      "persisted_at": "2026-12-08T09:15:10.571Z"
     },
     "candidate_directive-release-1-2-1": {
       "item_id": "candidate_directive-release-1-2-1",
@@ -292370,7 +292380,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
+      "content_hash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "promoted_rules": [],
@@ -292379,7 +292389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:49:13.427Z",
+      "verified_at": "2026-12-08T09:14:29.897Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292396,9 +292406,9 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "repository": "FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "f588ed0c781587eac5bc1d65977c5e17e28969d0e771544aabd017daad0367bc",
+      "content_hash": "eaa58f42d31e74a09bc0599016e537705a452d5365a0fe087239dfa2fd37eec3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:49:14.203Z"
+      "persisted_at": "2026-12-08T09:14:30.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -292408,9 +292418,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "404228031d8e7cd690ea35c5be995b129bc04130312af055c4317b3a459eb8f5",
+      "content_hash": "4461e834120fddae413fcc007a2f2a0b0168688aec6f4149f8670383e7314ed9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:49:37.130Z"
+      "persisted_at": "2026-12-08T09:15:07.158Z"
     },
     "learn-huggingface-baidu-unlimited-ocr-2": {
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
@@ -306356,10 +306366,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "e61ba774",
-      "content_hash": "a97efa7b7e9411915847a6e1918217bd2e413aa65993165bbc012a10f04ad700",
+      "source_version": "a8ab2ca3",
+      "content_hash": "5deabd28dd4db02d99f6264b29d21520fd32cd721e979971800a159fb42ba4bb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-18T21:50:18.259Z"
+      "persisted_at": "2026-12-08T09:09:27.803Z"
     },
     "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object": {
       "item_id": "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object",
@@ -450412,6 +450422,109 @@
       "content_hash": "cc13c88f5aa138cca1d822726179797d474086c4e405325bb9926dda168844eb",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T08:42:54.038Z"
+    },
+    "learn-huggingface-alibaba-nlp-gte-multilingual-base": {
+      "learning_id": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Alibaba-NLP/gte-multilingual-base",
+      "repository": "Alibaba-NLP/gte-multilingual-base",
+      "slug": "hf-alibaba-nlp-gte-multilingual-base",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
+      "source_version": "hf-alibaba-nlp-gte-multilingual-base",
+      "content_hash": "7f52823257f0c758aef69ffd5476e5acd6f3bc71563a7e27e9c690f1126075e2",
+      "dossier_path": "07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T09:09:24.209Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-alibaba-nlp-gte-multilingual-base-core-invariant": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-alibaba-nlp-gte-multilingual-base-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alibaba-nlp-gte-multilingual-base-research-knowledge-intelligence-alibaba-nlp.md",
+      "title": "Research & Knowledge Intelligence: Alibaba-NLP/gte-multilingual-base Core Invariants",
+      "repository": "Alibaba-NLP/gte-multilingual-base",
+      "source_version": "hf-alibaba-nlp-gte-multilingual-base",
+      "content_hash": "26404b9adca3b988ecc5030388926114739f9dbe72405080c4e57ba9e10a5150",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T09:09:24.853Z"
+    },
+    "rule-12912": {
+      "learning_id": "rule-12912",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12912,
+      "title": "Keep ReplacementTrigger in Go transform results",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "a8ab2ca3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T09:09:26.893Z"
+    },
+    "candidate_directive-keep-replacementtrigger-in-go-transform-results": {
+      "item_id": "candidate_directive-keep-replacementtrigger-in-go-transform-results",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7P2-keep-replacementtrigger-in-go-transform-results.md",
+      "title": "Keep ReplacementTrigger in Go transform results",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2febeddc8b842fb2d64f7cb16815dd9c59d3e6d7b32d5826b84330eaa2a4408e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T09:15:10.276Z"
+    },
+    "rule-12913": {
+      "learning_id": "rule-12913",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12913,
+      "title": "use 4 GiB linear-memory reservation for delegates",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "14199c90",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T09:09:28.723Z"
+    },
+    "candidate_directive-use-4-gib-linear-memory-reservation-for-delegates": {
+      "item_id": "candidate_directive-use-4-gib-linear-memory-reservation-for-delegates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9WMC-use-4-gib-linear-memory-reservation-for-delegates.md",
+      "title": "use 4 GiB linear-memory reservation for delegates",
+      "repository": "freenet/freenet-core",
+      "source_version": "14199c90",
+      "content_hash": "caca59b3d320e54302239dbc08f297735ba91adae06adc178265860bcdb75fbe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T09:09:29.320Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-alibaba-nlp-gte-multilingual-base-learnings-c": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-alibaba-nlp-gte-multilingual-base-learnings-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alibaba-nlp-gte-multilingual-base-learnings-research-knowledge-intelligence-h.md",
+      "title": "Research & Knowledge Intelligence: hf-alibaba-nlp-gte-multilingual-base-learnings Core Invariants",
+      "repository": "hf-alibaba-nlp-gte-multilingual-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d0700d857ff4b33c6c8e70a3de861020ca82e1919a18999543043a02b9322b3c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T09:15:06.416Z"
     }
   },
   "ai-builder-brain": {

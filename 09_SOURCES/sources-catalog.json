@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "90d7f7ec",
+    "sourceVersion": "14199c90",
     "license": "NOASSERTION",
-    "contentHash": "33d7b832a9bf73b8e18ba7b51f2614cf7de3be1e2c64ba08287931e0bd803e90",
-    "lastHarvestedAt": "2026-12-08T03:11:40.027Z",
+    "contentHash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
+    "lastHarvestedAt": "2026-12-08T09:09:29.021Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "80b2ea98",
+    "sourceVersion": "a8ab2ca3",
     "license": "Apache-2.0",
-    "contentHash": "21f3a7fc58418e35c79f0aa2de45287e62b6255f04dd87223fb1756e279e9848",
-    "lastHarvestedAt": "2026-12-06T04:51:14.801Z",
+    "contentHash": "883f3feb69d8d1572bf16390aa242b9b248533b9c1f572f71089feab61813233",
+    "lastHarvestedAt": "2026-12-08T09:09:27.215Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -10865,8 +10865,8 @@
     "sourceUrl": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
     "sourceVersion": "hf-fastvideo-fasth3-omni-comfy",
     "license": "Open-Source",
-    "contentHash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
-    "lastHarvestedAt": "2026-12-03T20:49:13.828Z",
+    "contentHash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
+    "lastHarvestedAt": "2026-12-08T09:14:30.204Z",
     "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy"
   },
   "yoanwai-agent-manager": {
@@ -14448,5 +14448,15 @@
     "contentHash": "e34405967e765d3400667cf52d2fed5bc54b9ae090b999f68ef55890b3e4f42f",
     "lastHarvestedAt": "2026-12-08T07:48:19.832Z",
     "learningId": "learn-github-jonnyoo-glance"
+  },
+  "hf-alibaba-nlp-gte-multilingual-base": {
+    "repository": "Alibaba-NLP/gte-multilingual-base",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
+    "sourceVersion": "hf-alibaba-nlp-gte-multilingual-base",
+    "license": "Open-Source",
+    "contentHash": "7f52823257f0c758aef69ffd5476e5acd6f3bc71563a7e27e9c690f1126075e2",
+    "lastHarvestedAt": "2026-12-08T09:09:24.570Z",
+    "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base"
   }
 }

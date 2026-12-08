@@ -17131,3 +17131,8 @@ Every entry in this ledger must capture:
 | `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `59e00ee6` | Multi-dimensional audit evidence | 2026-12-08T08:35:40.680Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `568ebeb9` | Multi-dimensional audit evidence | 2026-12-08T08:38:07.399Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `40b7c439` | Multi-dimensional audit evidence | 2026-12-08T08:42:48.057Z |
+| `learn-huggingface-alibaba-nlp-gte-multilingual-base` | `https://huggingface.co/Alibaba-NLP/gte-multilingual-base` | `hf-alibaba` | Multi-dimensional audit evidence | 2026-12-08T09:09:24.570Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `a8ab2ca3` | Multi-dimensional audit evidence | 2026-12-08T09:09:27.215Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `14199c90` | Multi-dimensional audit evidence | 2026-12-08T09:09:29.021Z |
+| `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-08T09:14:30.204Z |
+| `learn-dom-d-0885c5a0` | `project://hf-alibaba-nlp-gte-multilingual-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md` | 2026-12-08T09:15:05.930Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `80b2ea98`  
+> **Source Version**: `a8ab2ca3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T04:51:13.326Z  
+> **Timestamp**: 2026-12-08T09:09:25.777Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:51:13.321Z  
+> **Harvest Timestamp**: 2026-12-08T09:09:25.772Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25980 stars
+- **Stars / Engagement**: 25993 stars
 
 ---
 
@@ -1689,11 +1689,16 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26019** (2026-12-05): **Generated Go go.mod pins a Pulumi SDK older than the generated code needs**
-  *Symptoms*: The `go.mod` written by `gen-sdk` requires a Pulumi Go SDK older than the generated code needs, so the SDK doesn't build.  ### Steps to reproduce  ```bash pulumi package gen-sdk terraform-provider --language go --out sdk -- hashicorp/random 3.7.1 cd sdk/go go build ./... ```  ### Actual  `go.mod` requires `github.com/pulumi/pulumi/sdk/v3 v3.269.0`, and the build fails:  ``` random/pet.go:99:52: cannot use id (variable of interface type pulumi.StringInput) as pulumi.IDInput value in argument to ctx.ExistsResource: pulumi.StringInput does not implement pulumi.IDInput (missing method ToIDOutput) ```  ### Expected  `go.mod` requires a version that matches the generated code. `go get github.com/pulumi/pulumi/sdk/v3@v3.279.0 && go mod tidy` fixes it.  Found while writing the pre-publishing SDKs guide (pulumi/docs#23263). Reproduced with Pulumi CLI v3.279.0 on macOS arm64. 
+- **Issue #26056** (2026-12-07): **Workflow failure: On Push at dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-07T13:43:39.000Z](https://github.com/pulumi/pulumi/actions/runs/47831304434)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676916880): Package (failure)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676916891): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917024): Package (cancelled)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917033): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917061): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917063): Package (cancelled)
+  **Post-Mortem & Fix Analysis**:
+  > ``` Error:     │ ../../../../go/pkg/mod/charm.land/bubbles/v2@v2.1.0/textarea/textarea.go:22:2: github.com/tgummerer/clipboard@v0.0.0-20241001131231-d02d263e614e: read "https://proxy.golang.org/github.com/tgummerer/clipboard/@v/v0.0.0-20241001131231-d02d263e614e.zip": stream error: stream ID 229; INTERNAL_ERROR; received from peer ``` go module download issue
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-07T14:02:48.000Z](https://github.com/pulumi/pulumi/actions/runs/47834220709)
 
-- **Issue #26018** (2026-12-05): **Go SDK for a Git-sourced component doesn't build: package directory doesn't match imports**
-  *Symptoms*: For a source-based component with a dashed name, the Go SDK's package directory doesn't match the import paths in the generated code, so it doesn't build.  ### Steps to reproduce  ```bash pulumi package gen-sdk github.com/pulumi/pulumi-component-provider-ts-boilerplate@173945da8357 --language go --out sdk cd sdk go mod init github.com/pulumi/pulumi-static-page-component/sdk go mod tidy go build ./... ```  (`gen-sdk` writes no `go.mod` here, which is tracked in #26017.)  ### Actual  The package is written to `sdk/go/staticpagecomponent`, but the generated code imports `.../sdk/go/static-page-component/internal`, so the build fails.  ### Expected  The directory and the imports agree. Renaming the directory to `static-page-component` makes it build.  Found while writing the pre-publishing SDKs guide (pulumi/docs#23263). Reproduced with Pulumi CLI v3.279.0 on macOS arm64. 
+- **Issue #26055** (2026-12-07): **Workflow failure: Pull Request on #26054**
+  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26054  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-07T13:23:53.000Z](https://github.com/pulumi/pulumi/actions/runs/47818685399)
+  **Post-Mortem & Fix Analysis**:
+  > Passed on retry
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1710,209 +1715,734 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80b2ea98` (2026-12-05)
-**Commit Message**: Require a Pulumi Go SDK that provides the generated ExistsResource call (#26025)
+### Incident Patch 1: `a8ab2ca3` (2026-12-07)
+**Commit Message**: Keep ReplacementTrigger in Go transform results (#25951)
 
-A Go SDK whose `go.mod` is written by codegen doesn't compile as a
-module on its own. That covers every package with `supportPack`,
-including every Any Terraform Provider and Terraform module SDK:
+The Go transform callback did not read `ReplacementTrigger` from the
+request and did not write it to the response. Because the engine
+replaces all resource options with the options that a transform returns,
+a transform dropped `ReplacementTrigger` from the resource.
 
-```bash
-pulumi package gen-sdk terraform-provider --language go --out sdk -- hashicorp/random 3.7.1
-cd sdk/go && go mod tidy && go build ./...
-```
+Read the trigger with the same conversion that the callback uses for the
+transform properties. To do this, `unmarshalPropertyMap`'s per-value
+closure becomes the function `unmarshalPropertyInput`. Write the trigger
+back with `marshalReplacementTrigger`, which is the code that
+`RegisterResource` already used, moved into a function.
 
-```
-cannot use id (variable of interface type pulumi.StringInput) as pulumi.IDInput value in argument to ctx.ExistsResource
-```
+The new unit test is temporary. Replace it with a conformance test when
+PCL supports transforms (#25934).
 
-The generated `go.mod` requires `github.com/pulumi/pulumi/sdk/v3
-v3.269.0`, a hard-coded version. #25326 changed
-`(*Context).ExistsResource` to take a `StringInput` id, where it had
-taken an `IDInput` in v3.269.0 through v3.273.0, and made codegen emit
-calls to it, but left the pin alone. This PR raises the pin to v3.274.0,
-the first release with the new signature.
-
-v3.274.0 declares `go 1.26.6`, so the generated `go.mod` now also says
-`go 1.26` instead of `go 1.25`. Go 1.25 is no longer supported.
-
-`pulumi package add` writes the same `go.mod`, but it doesn't hit this:
-it links the SDK into a project with a `replace` directive, and Go
-
-**File**: `changelog/pending/20261203--sdkgen-go--require-sdk-with-exists-resource.yaml` (added, +4/-0)
+**File**: `changelog/pending/sdk-go-fix-20261201-174008.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdkgen/go
++component: sdk/go
 +kind: fix
-+body: Fix generated Go SDKs not compiling
-+time: 2026-12-03T15:57:08.621843-08:00
++body: Fix resource transforms dropping `ReplacementTrigger`
++time: 2026-12-01T17:40:08+01:00
 ```
 
-**File**: `pkg/codegen/go/gen.go` (modified, +2/-2)
+**File**: `sdk/go/pulumi/context.go` (modified, +68/-36)
 ```diff
-@@ -5568,10 +5568,10 @@ func GeneratePackage(tool string,
- 		var gomod modfile.File
- 		err = gomod.AddModuleStmt(modulePath)
- 		contract.AssertNoErrorf(err, "could not add module statement to go.mod")
--		err = gomod.AddGoStmt("1.25")
-+		err = gomod.AddGoStmt("1.26")
- 		contract.AssertNoErrorf(err, "could not add Go statement to go.mod")
- 		pulumiPackagePath := "github.com/pulumi/pulumi/sdk/v3"
--		pulumiVersion := "v3.269.0"
-+		pulumiVersion := "v3.274.0"
- 		err = gomod.AddRequire(pulumiPackagePath, pulumiVersion)
- 		contract.AssertNoErrorf(err, "could not add require statement to go.mod")
- 		if replacementPath, hasReplacement := localDependencies["pulumi"]; hasReplacement {
+@@ -364,13 +364,15 @@ func (ctx *Context) registerTransform(t ResourceTransform) (*pulumirpc.Callback,
+ 			return nil, fmt.Errorf("unmarshaling request: %w", err)
+ 		}
+ 
+-		// Unmarshal the resource inputs.
+-		properties, err := plugin.UnmarshalProperties(rpcReq.Properties, plugin.MarshalOptions{
++		unmarshalOptions := plugin.MarshalOptions{
+ 			KeepUnknowns:     true,
+ 			KeepSecrets:      true,
+ 			KeepResources:    true,
+ 			KeepOutputValues: true,
+-		})
++		}
++
++		// Unmarshal the resource inputs.
++		properties, err := plugin.UnmarshalProperties(rpcReq.Properties, unmarshalOptions)
+ 		if err != nil {
+ 			return nil, fmt.Errorf("unmarshaling transform protobuf properties: %w", err)
+ 		}
+@@ -459,6 +461,17 @@ func (ctx *Context) registerTransform(t ResourceTransform) (*pulumirpc.Callback,
+ 			opts.ReplaceWith = slice.Map(rpcReq.Options.ReplaceWith, func(r string) Resource {
+ 				return ctx.newDependencyResource(URN(r))
+ 			})
++			if rpcReq.Options.ReplacementTrigger != nil {
++				trigger, err := plugin.UnmarshalPropertyValue(
++					"replacementTrigger", rpcReq.Options.ReplacementTrigger, unmarshalOptions)
++				if err != nil {
++					return nil, fmt.Errorf("unmarshaling replacementTrigger: %w", err)
++				}
++				opts.ReplacementTrigger, err = unmarshalPropertyInput(ctx, *trigger)
++				if err != nil {
++					return nil, fmt.Errorf("unmarshaling replacementTrigger: %w", err)
++				}
++			}
+ 			opts.RetainOnDelete = flatten(rpcReq.Options.RetainOnDelete)
+ 			opts.Version = rpcReq.Options.Version
+ 
+@@ -597,6 +610,11 @@ func (ctx *Context) registerTransform(t ResourceTransform) (*pulumirpc.Callback,
+ 			if err != nil {
+ 				return nil, fmt.Errorf("marshaling replaceWith: %w", err)
+ 			}
++			rpcRes.Options.ReplacementTrigger, _, err = ctx.marshalReplacementTrigger(
++				opts.ReplacementTrigger, ctx.state.keepOutputValues)
++			if err != nil {
++				return nil, err
++			}
+ 			rpcRes.Options.RetainOnDelete = &opts.RetainOnDelete
+ 			rpcRes.Options.Version = opts.Version
+ 
+@@ -2887,39 +2905,10 @@ func (ctx *Context) prepareResourceInputs(res Resource, props Input, t string, o
+ 		}
+ 	}
+ 
+-	var replacementTriggerDeps []URN
+-	var replacementTriggerValue *structpb.Value
+-	if opts.ReplacementTrigger != nil {
+-		rtValue, rtDepResources, err := marshalInput(opts.ReplacementTrigger, anyType)
+-		if err != nil {
+-			return nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
+-		}
+-
+-		if len(rtDepResources) > 0 {
+-			depMap, err := expandDependencies(ctx.Context(), rtDepResources)
+-			if err != nil {
+-				return nil, fmt.Errorf("expanding replacementTrigger dependencies: %w", err)
+-			}
+-			replacementTriggerDeps = slices.Collect(maps.Keys(depMap))
+-		}
+-
+-		if !rtValue.IsNull() {
+-			marshaled, err := plugin.MarshalPropertyValue(
+-				resource.PropertyKey("replacementTrigger"),
+-				rtValue,
+-				plugin.MarshalOptions{
+-					KeepUnknowns:     true,
+-					KeepSecrets:      true,
+-					KeepResources:    ctx.state.keepResources,
+-					KeepByteString:   ctx.state.keepByteString,
+-					KeepOutputValues: remote && ctx.state.keepOutputValues,
+-				},
+-			)
+-			if err != nil {
+-				return nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
+-			}
+-			replacementTriggerValue = marshaled
+-		}
++	replacementTriggerValue, replacementTriggerDeps, err := ctx.marshalReplacementTrigger(
++		opts.ReplacementTrigger, remote && ctx.state.keepOutputValues)
++	if err != nil {
++		return nil, err
+ 	}
+ 
+ 	// Merge all dependencies with what we got earlier from property marshaling, and remove duplicates.
+@@ -2988,6 +2977,49 @@ func (ctx *Context) prepareResourceInputs(res Resource, props Input, t string, o
+ 	}, nil
+ }
+ 
++// marshalReplacementTrigger marshals the ReplacementTrigger resource option, and returns the URNs of the resources
++// that the trigger depends on.
++func (ctx *Context) marshalReplacementTrigger(
++	trigger Input, keepOutputValues bool,
++) (*structpb.Value, []URN, error) {
++	if trigger == nil {
++		return nil, nil, nil
++	}
++
++	value, depResources, err := marshalInput(trigger, anyType)
++	if err != nil {
++		return nil, nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
++	}
++
++	var deps []URN
++	if len(depResources) > 0 {
++		depMap, err := expandDependencies(ctx.Context(), depResources)
++		if err != nil {
++			return nil, nil, fmt.Errorf("expanding replacementTrigger dependencies: %w", err)
++		}
++		deps = slices.Collect(maps.Keys(depMap))
++	}
++
++	if value.IsNull() {
++		return nil, deps, nil
++	}
++	marshaled, err := plugin.MarshalPropertyValue(
++		resource.PropertyKey("replacementTrigger"),
++		value,
++		plugin.MarshalOptions{
++			KeepUnknowns:     true,
++			KeepSecrets:      true,
++			KeepResources:    ctx.state.keepResources,
++			KeepByteString:   ctx.state.keepByteString,
++			KeepOutputValues: keepOutputValues,
++		},
++	)
++	if err != nil {
++		return nil, nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
++	}
++	return marshaled, deps, nil
++}
++
+ func getTimeouts(custom *CustomTimeouts) *pulumirpc.Regis
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/alpha-3.0.0-alpha.1.internal+exp.sha.12345678/go.mod` (modified, +2/-2)
+**File**: `sdk/go/pulumi/context_test.go` (modified, +15/-0)
 ```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-alpha/sdk/go/v3
+@@ -36,6 +36,7 @@ import (
+ 	"google.golang.org/grpc/status"
+ 	"google.golang.org/protobuf/proto"
+ 	"google.golang.org/protobuf/types/known/emptypb"
++	"google.golang.org/protobuf/types/known/structpb"
  
--go 1.25
-+go 1.26
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/plugin"
+@@ -1305,6 +1306,20 @@ func TestTransformKeepsReplaceWith(t *testing.T) {
+ 	}, actual)
+ }
  
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
++// TODO[pulumi/pulumi#25934]: Replace this test with a conformance test when PCL supports transforms.
++func TestTransformKeepsReplacementTrigger(t *testing.T) {
++	t.Parallel()
++
++	actual := identityTransformOptions(t, &pulumirpc.TransformResourceOptions{
++		ReplacementTrigger: structpb.NewStringValue("trigger"),
++	})
++	assert.Equal(t, &pulumirpc.TransformResourceOptions{
++		Protect:            new(false),
++		RetainOnDelete:     new(false),
++		ReplacementTrigger: structpb.NewStringValue("trigger"),
++	}, actual)
++}
++
+ func TestMockInvokeTransformExposed(t *testing.T) {
+ 	t.Parallel()
  
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/any-type-function-15.0.0/go.mod` (modified, +2/-2)
+**File**: `sdk/go/pulumi/rpc.go` (modified, +121/-121)
 ```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-any-type-function/sdk/go/v15
+@@ -655,143 +655,143 @@ func unmarshalPropertyMap(ctx *Context, v resource.PropertyMap) (Map, error) {
+ 		return nil, nil
+ 	}
  
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/asset-archive-5.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-asset-archive/sdk/go/v5
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/borrowbase-56.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-borrowbase/sdk/go/v56
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/byepackage-2.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-byepackage/sdk/go/v2
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/bytesink-47.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-bytesink/sdk/go/v47
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
+-	var unmarshal func(resource.PropertyValue) (Input, error)
+-	unmarshal = func(v resource.PropertyValue) (Input, error) {
++	m := make(Map)
++	for k, v := range v {
++		uv, err := unmarshalPropertyInput(ctx, v)
++		if err != nil {
++			return nil, err
++		}
++		m[string(k)] = uv
++	}
++	return m, nil
++}
++
++// unmarshalPropertyInput unmarshals a single property value into an Input.
++func unmarshalPropertyInput(ctx *Context, v resource.PropertyValue) (Input, error) {
++	switch {
++	case v.IsNull():
++		return nil, nil
++	case v.IsBool():
++		return Bool(v.BoolValue()), nil
++	case v.IsNumber():
++		return Float64(v.NumberValue()), nil
++	case v.IsString():
++		return String(v.StringValue()), nil
++	case v.IsArray():
++		a := v.ArrayValue()
++		r := make(Array, len(a))
++		for i, v := range a {
++			uv, err := unmarshalPropertyInput(ctx, v)
++			if err != nil {
++				return nil, err
++			}
++			r[i] = uv
++		}
++		return r, nil
++	case v.IsObject():
++		m := v.ObjectValue()
++		return unmarshalPropertyMap(ctx, m)
++	case v.IsAsset():
++		asset := v.AssetValue()
+ 		switch {
+-		case v.IsNull():
+-			return nil, nil
+-		case v.IsBool():
+-			return Bool(v.BoolValue()), nil
+-		case v.IsNumber():
+-			return Float64(v.NumberValue()), nil
+-		case v.IsString():
+-			return String(v.StringValue()), nil
+-		case v.IsArray():
+-			a := v.ArrayValue()
+-			r := make(Array, len(a))
+-			for i, v := range a {
+-				uv, err := unmarshal(v)
++		case asset.IsPath():
++			return NewFileAsset(asset.Path), nil
++		case asset.IsText():
++			return NewStringAsset(asset.Text), nil
++		case asset.IsURI():
++			return NewRemoteAsset(asset.URI), nil
++		}
++		return nil, errors.New("expected asset to be one of File, String, or Remote; got none")
++	case v.IsArchive():
++		archive := v.ArchiveValue()
++		secret := false
++		switch {
++		case archive.IsAssets():
++			as := make(map[string]any)
++			for k, v := range archive.Assets {
++				a, asecret, err := unmarshalPropertyValue(ctx, resource.NewPropertyValue(v))
++				secret = secret || asecret
+ 				if err != nil {
+ 					return nil, err
+ 				}
+-				r[i] = uv
+-			}
+-			return r, nil
+-		case v.IsObject():
+-			m := v.ObjectValue()
+-			return unmarshalPropertyMap(ctx, m)
+-		case v.IsAsset():
+-			asset := v.AssetValue()
+-			switch {
+-			case asset.IsPath():
+-				return NewFileAsset(asset.Path), nil
+-			case asset.IsText():
+-				return NewStringAsset(asset.Text), nil
+-			case asset.IsURI():
+-				return NewRemoteAsset(asset.URI), nil
+-			}
+-			return nil, errors.New("expected asset to be one of File, String, or Remote; got none")
+-		case v.IsArchive():
+-			archive := v.ArchiveValue()
+-			secret := false
+-			switch {
+-			case archive.IsAssets():
+-				as := make(map[string]any)
+-				for k, v := range archive.Assets {
+-					a, asecret, err := unmarshalPropertyValue(ctx, resource.NewPropertyValue(v))
+-					secret = secret || asecret
+-					if err != nil {
+-						return nil, err
+-					}
+-					as[k] = a
+-				}
+-				return NewAssetArchive(as), nil
+-			case archive.IsPath():
+-				return NewFileArchive(archive.Path), nil
+-			case archive.IsURI():
+-				return NewRemoteArchive(archive.URI), nil
++				as[k] = a
+ 			}
+-			return nil, errors.New("expected archive to be one of Assets, File, or Remote; got none")
+-		case v.IsResourceReference():
+-			resRef := v.ResourceReferenceValue()
+-			res := ctx.newDependencyResource(URN(resRef.URN))
+-
+-			output := ctx.newOutput(reflect.TypeFor[ResourceOutput]())
+-			internal.ResolveOutput(output, res, true, false, nil /* deps */)
+-			return output, nil
+-
+-		case v.IsComputed():
+-			typ := reflect.TypeFor[any]()
+-			typ = getOutputType(typ)
+-			output := ctx.newOutput(typ)
+-			internal.ResolveOutput(output, nil, false, false, nil /* deps */)
+-			return output, nil
+-		case v.IsSecret():
+-			element, err := unmarshal(v.SecretValue().Element)
++			return NewAssetArchive(as), nil
++		case archive.IsPath():
++			return NewFileArchive(archive.Path), nil
++		case archive.IsURI():
++			return NewRemoteArchive(archive.URI), nil
++		}
++		return nil, errors.New("expected archive to be one of Assets, File, or Remote; got none")
++	case v.IsResourceReference():
++		resRef := v.ResourceReferenceValue()
++		res := ctx.newDependencyResource(URN(resRef.URN))
++
++		output := ctx.newOutput(reflect.TypeFor[ResourceOutput]())
++		internal.ResolveOutput(output, res, true, false, nil /* deps */)
++		return output, nil
++
++	case v.IsComputed():
++		typ := reflect.TypeFor[any]()
++		typ = getOutputType(typ)
++		output := ctx.newOutput(typ)
++		internal.ResolveOutput(output, nil, false, false, nil /* deps */)
++		return output, nil
++	case v.IsSecret():
++		element, err := unmarshalPropertyInput(ctx, v.SecretValue().Element)
++		if err != nil {
++			return nil, err
++		}
++		return ToSecret(element), nil
++	case v.IsOutput():
++		deps := make([]internal.Resource, len(v.OutputValue().Dependencies))
++		for i, dep := range v.OutputValue().Dependencies {
++			
 ```
 
 ---
 
-### Incident Patch 2: `ca35fb6b` (2026-12-05)
-**Commit Message**: Fix Go import paths for dashed package names without supportPack (#26024)
+### Incident Patch 2: `3ae99182` (2026-12-07)
+**Commit Message**: add skill hint for agents (#26035)
 
-A Go SDK for a package with a dash in its name, such as
-`static-page-component`, doesn't build when the schema sets neither
-`supportPack` nor `importBasePath`. `GeneratePackage` writes the SDK to
-`staticpagecomponent`, but `ExtractImportBasePath` only strips dashes
-from the import path when `supportPack` is set, so imports point at
-`.../go/static-page-component/...` and don't resolve.
+Currently we only show users how to install hints, and only on `pulumi
+new`.  However we want agents to be able to autonomously discover
+skills. To do that, we show them a hint once a day, that guides them
+to run `pulumi skill list` to show the available skills.
 
-This strips dashes in both cases, so import paths match the generated
-directory. The `using-dashes-pp` program test output changes to import
-`.../go/usingdashes` accordingly.
+We also show this hint on all commands, since we're not going to be
+annoying users directly with it, and the agents can easily pick it up
+if necessary.
 
-Fixes #26018
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `changelog/pending/20261203--sdkgen-go--fix-dashed-package-import-paths.yaml` (added, +4/-0)
+**File**: `pkg/cmd/pulumi/hints/agentskills.go` (modified, +9/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+component: sdkgen/go
-+kind: fix
-+body: Fix Go SDKs for packages with a dash in their name failing to build
-+time: 2026-12-03T12:00:00.000000000+00:00
-```
-
-**File**: `pkg/codegen/go/gen.go` (modified, +1/-1)
-```diff
-@@ -4230,7 +4230,7 @@ func ExtractImportBasePath(extPkg schema.PackageReference) string {
- 		return fmt.Sprintf("%s/%s", modpath, goPackage(name))
- 	}
- 
--	return fmt.Sprintf("%s/go/%s", modpath, name)
-+	return fmt.Sprintf("%s/go/%s", modpath, goPackage(name))
+@@ -34,6 +34,15 @@ func (m *Manager) OfferAgentSkills(dir string) {
+ 	})
  }
  
- // ModuleAndImportPath returns the Go module path and the root import path of the SDK that
++// OfferAgentSkillsForAgents offers the agent skills hint for AI coding agents working in dir, unless Pulumi's agent
++// skills appear to be installed.
++func (m *Manager) OfferAgentSkillsForAgents(dir string) {
++	m.OfferIf(AgentSkillsForAgents, func() bool {
++		home, err := os.UserHomeDir()
++		return err != nil || !agentSkillsInstalled(os.Getenv, home, dir)
++	})
++}
++
+ // pulumiSkills are skills from each of pulumi/agent-skills' end-user groups. Finding any of them is enough.
+ var pulumiSkills = []string{
+ 	"pulumi-best-practices", "pulumi-overview", "pulumi-esc", "pulumi-terraform-to-pulumi", "pulumi-neo-handoff",
 ```
 
-**File**: `tests/testdata/codegen/using-dashes-pp/go/using-dashes.go` (modified, +1/-1)
+**File**: `pkg/cmd/pulumi/hints/catalog.go` (modified, +10/-0)
 ```diff
-@@ -1,7 +1,7 @@
- package main
+@@ -26,6 +26,16 @@ var AgentSkills = Hint{
+ 		"Learn more: https://github.com/pulumi/agent-skills?utm_source=cli",
+ }
  
- import (
--	usingdashes "example.com/pulumi-using-dashes/sdk/go/using-dashes"
-+	"example.com/pulumi-using-dashes/sdk/go/usingdashes"
- 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
++// AgentSkillsForAgents points AI coding agents that don't have Pulumi's agent skills at `pulumi skill list`. It has
++// a shorter cooldown than AgentSkills, because agents start each session without remembering earlier hints.
++var AgentSkillsForAgents = Hint{
++	ID:        "agent-skills-agent",
++	Cooldown:  24 * time.Hour,
++	ForAgents: true,
++	Message: "Pulumi agent skills teach coding agents how to write, deploy and debug Pulumi programs. " +
++		"Before you work with Pulumi, run: `pulumi skill list`",
++}
++
+ // DriftDetection suggests Pulumi Cloud's scheduled drift detection after a refresh finds drift.
+ var DriftDetection = Hint{
+ 	ID:       "drift-detection",
+```
+
+**File**: `pkg/cmd/pulumi/hints/hints.go` (modified, +16/-3)
+```diff
+@@ -40,6 +40,7 @@ import (
+ 	pkgWorkspace "github.com/pulumi/pulumi/pkg/v3/workspace"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/diag/colors"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/env"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/util/agentdetect"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
+@@ -66,6 +67,9 @@ type Hint struct {
+ 	// HideFromNewUsers is true for hints that aren't meant for first-time users. They are shown only once hints were
+ 	// first flushed at least newUserPeriod ago.
+ 	HideFromNewUsers bool
++	// ForAgents is true for hints meant for AI coding agents. They are shown only when the CLI detects an agent, even
++	// when it isn't running interactively.
++	ForAgents bool
+ }
+ 
+ // state is the content of the hints state file.
+@@ -95,6 +99,7 @@ type Manager struct {
+ 	settings    func() settings
+ 	interactive func(w io.Writer) bool
+ 	isCloud     func() bool
++	agent       func() bool
+ }
+ 
+ // New returns a Manager that reads the user's hint settings and records shown hints under the Pulumi home directory.
+@@ -107,6 +112,7 @@ func New() *Manager {
+ 		// written somewhere else, as with `pulumi refresh 2>errors.log`.
+ 		interactive: func(w io.Writer) bool { return cmdutil.Interactive() && isTerminal(w) },
+ 		isCloud:     isCloudBackend,
++		agent:       func() bool { return agentdetect.Detect(os.Getenv) != "" },
+ 	}
+ }
+ 
+@@ -176,7 +182,11 @@ func (m *Manager) Flush(w io.Writer) {
+ 	}
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+-	if m.suppressed || !m.interactive(w) {
++	if m.suppressed {
++		return
++	}
++	interactive, agent := m.interactive(w), m.agent()
++	if !interactive && !agent {
+ 		return
+ 	}
+ 	settings := m.settings()
+@@ -196,7 +206,7 @@ func (m *Manager) Flush(w io.Writer) {
+ 	if firstFlush {
+ 		st.FirstSeen = now
+ 	}
+-	h, ok := m.pick(st, settings, now)
++	h, ok := m.pick(st, settings, now, interactive, agent)
+ 	if ok {
+ 		if st.LastShown == nil {
+ 			st.LastShown = map[string]time.Time{}
+@@ -217,11 +227,14 @@ func (m *Manager) Flush(w io.Writer) {
+ }
+ 
+ // pick returns the first pending hint that may be shown now, if any.
+-func (m *Manager) pick(st state, settings settings, now time.Time) (Hint, bool) {
++func (m *Manager) pick(st state, settings settings, now time.Time, interactive, agent bool) (Hint, bool) {
+ 	isCloud := sync.OnceValue(m.isCloud)
+ 	// Cheapest checks first; applies last.
+ 	for _, o := range m.pending {
+ 		h := o.hint
++		if h.ForAgents && !agent || !h.ForAgents && !interactive {
++			continue
++		}
+ 		if settings.skip[h.ID] {
+ 			continue
+ 		}
+```
+
+**File**: `pkg/cmd/pulumi/hints/hints_test.go` (modified, +43/-0)
+```diff
+@@ -42,6 +42,7 @@ type testManager struct {
+ 	disabled bool
+ 	// noTerminal is true when the command doesn't run interactively, as in CI.
+ 	noTerminal bool
++	agent      bool
+ 	skip       []string
+ 	local      bool
+ 	path       string
+@@ -70,6 +71,7 @@ func (tm *testManager) newManager() *Manager {
+ 			return s
+ 		},
+ 		isCloud: func() bool { return !tm.local },
++		agent:   func() bool { return tm.agent },
+ 	}
+ }
+ 
+@@ -454,3 +456,44 @@ func TestNeoDebugHint(t *testing.T) {
+ 	tm.local = true
+ 	assert.Empty(t, tm.run(update))
+ }
++
++func TestAgentHints(t *testing.T) {
++	t.Parallel()
++
++	agentHint := Hint{ID: "agent", Cooldown: 24 * time.Hour, Message: "agent hint", ForAgents: true}
++	tests := []struct {
++		name       string
++		agent      bool
++		noTerminal bool
++		want       string
++	}{
++		{name: "agent without a terminal", agent: true, noTerminal: true, want: "agent hint"},
++		{name: "agent with a terminal", agent: true, want: "agent hint"},
++		{name: "person at a terminal", want: "hint a"},
++		{name: "no agent and no terminal", noTerminal: true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++			tm := newTestManager(t)
++			tm.agent, tm.noTerminal = tt.agent, tt.noTerminal
++			out := tm.run(agentHint, hintA)
++			if tt.want == "" {
++				require.Empty(t, out)
++				return
++			}
++			require.Contains(t, out, tt.want)
++		})
++	}
++}
++
++func TestAgentHintWithoutTerminalSkipsOtherHints(t *testing.T) {
++	t.Parallel()
++	tm := newTestManager(t)
++	tm.agent, tm.noTerminal = true, true
++
++	require.Empty(t, tm.run(hintA))
++	st, _, err := tm.load()
++	require.NoError(t, err)
++	require.Empty(t, st.LastShown)
++}
+```
+
+**File**: `pkg/cmd/pulumi/pulumi.go` (modified, +5/-1)
+```diff
+@@ -444,6 +444,10 @@ func NewPulumiCmd(hm *hints.Manager) (*cobra.Command, func()) {
+ 		PersistentPostRun: func(cmd *cobra.Command, args []string) {
+ 			agentauth.MaybePrintClaimWarning(cmd.Context(), cmd.ErrOrStderr())
+ 
++			if wd, err := os.Getwd(); err == nil {
++				hm.OfferAgentSkillsForAgents(wd)
++			}
++
+ 			// Before exiting, if there is a new version of the CLI available, print it out.
+ 			jsonFlag := cmd.Flag("json")
+ 			isJSON := jsonFlag != nil && jsonFlag.Value.String() == "true"
+@@ -605,7 +609,7 @@ func NewPulumiCmd(hm *hints.Manager) (*cobra.Command, func()) {
+ 			Name: "AI Commands",
+ 			Commands: []*cobra.Command{
+ 				neo.NewNeoCmd(),
+-				skill.NewSkillCmd(),
++				skill.NewSkillCmd(hm),
+ 			},
+ 		},
+ 	})
+```
+
+**File**: `pkg/cmd/pulumi/pulumi_test.go` (modified, +29/-0)
+```diff
+@@ -19,12 +19,14 @@ import (
+ 	"context"
+ 	"net/http"
+ 	"net/http/httptest"
++	"path/filepath"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/blang/semver"
+ 	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/cmd"
+ 	cmdDo "github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/do"
++	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/hints"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/result"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/version"
+@@ -1083,3 +1085,30 @@ func TestIsJSONOutput(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestAgentSkillsHintForAgents(t *testing.T) {
++	home := t.TempDir()
++	t.Setenv("HOME", home)
++	t.Setenv("USERPROFILE", home)
++	t.Setenv("PULUMI_HOME", filepath.Join(home, ".pulumi"))
++	t.Setenv("PULUMI_SKIP_UPDATE_CHECK", "true")
++	t.Setenv("PULUMI_DISABLE_HINTS", "")
++	t.Setenv("PULUMI_SKIP_HINTS", "")
++	t.Setenv("CLAUDE_CONFIG_DIR", "")
++	t.Setenv("XDG_CONFIG_HOME", "")
++	t.Setenv("AI_AGENT", "codex")
++	t.Chdir(t.TempDir())
++
++	hm := hints.New()
++	pulumiCmd, cleanup := NewPulumiCmd(hm)
++	defer cleanup()
++
++	var stdout, stderr bytes.Buffer
++	pulumiCmd.SetOut(&stdout)
++	pulumiCmd.SetErr(&stderr)
++	pulumiCmd.SetArgs([]string{"version"})
++	require.NoError(t, pulumiCmd.Execute())
++
++	hm.Flush(&stderr)
++	require.Contains(t, stderr.String(), "run: `pulumi skill list`")
++}
+```
+
+**File**: `pkg/cmd/pulumi/skill/skill.go` (modified, +11/-7)
+```diff
+@@ -26,12 +26,13 @@ import (
+ 	"github.com/spf13/cobra"
+ 
+ 	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/constrictor"
++	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/hints"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
  )
  
+ // NewSkillCmd creates the `pulumi skill` command group.
+-func NewSkillCmd() *cobra.Command {
++func NewSkillCmd(hm *hints.Manager) *cobra.Command {
+ 	cmd := &cobra.Command{
+ 		Use:   "skill",
+ 		Short: "Work with Pulumi's agent skills for AI coding agents",
+@@ -43,20 +44,21 @@ func NewSkillCmd() *cobra.Command {
+ 	}
+ 	constrictor.AttachArguments(cmd, constrictor.NoArgs)
+ 
+-	cmd.AddCommand(newListCmd())
+-	cmd.AddCommand(newGetCmd())
+-	cmd.AddCommand(newInstallCmd())
++	cmd.AddCommand(newListCmd(hm))
++	cmd.AddCommand(newGetCmd(hm))
++	cmd.AddCommand(newInstallCmd(hm))
+ 	return cmd
+ }
+ 
+-func newListCmd() *cobra.Command {
++func newListCmd(hm *hints.Manager) *cobra.Command {
+ 	var output string
+ 	cmd := &cobra.Command{
+ 		Use:     "list",
+ 		Short:   "List the agent skills Pulumi offers",
+ 		Long:    "List the agent skills Pulumi offers, from the latest release of https://github.com/" + repository + ".",
+ 		Example: "  pulumi skill list\n  pulumi skill list --output json",
+ 		RunE: func(cmd *cobra.Command, args []string) error {
++			hm.Suppress()
+ 			if output != "default" && output != "json" {
+ 				return fmt.Errorf("invalid --output %q: must be default or json", output)
+ 			}
+@@ -125,7 +127,7 @@ func printList(w io.Writer, rel release, truncateDescriptions bool) error {
+ 	return err
+ }
+ 
+-func newGetCmd() *cobra.Command {
++func newGetCmd(hm *hints.Manager) *cobra.Command {
+ 	cmd := &cobra.Command{
+ 		Use:   "get",
+ 		Short: "Print an agent skill",
+@@ -136,6 +138,7 @@ func newGetCmd() *cobra.Command {
+ 			"directory.",
+ 		Example: "  pulumi skill get pulumi-overview",
+ 		RunE: func(cmd *cobra.Command, args []string) error {
++			hm.Suppress()
+ 			rel, err := fetchRelease(cmd.Context())
+ 			if err != nil {
+ 				return err
+@@ -175,7 +178,7 @@ func truncate(s string, n int) string {
+ 	return strings.TrimSpace(s[:n-3]) + "..."
+ }
+ 
+-func newInstallCmd() *cobra.Command {
++func newInstallCmd(hm *hints.Manager) *cobra.Command {
+ 	var scope string
+ 	cmd := &cobra.Command{
+ 		Use:   "install",
+@@ -196,6 +199,7 @@ func newInstallCmd() *cobra.Command {
+ 			"  pulumi skill install pulumi-overview pulumi-esc\n" +
+ 			"  pulumi skill install --scope project",
+ 		RunE: func(cmd *cobra.Command, args []string) error {
++			hm.Suppress()
+ 			return runInstall(cmd, args, scope)
+ 		},
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #26051** (2026-12-07): Show location and property path in ESC diagnostic errors (@flostadler)
+- **PR #26050** (2026-12-07): Bound the cost of text diffs in the display (@flostadler)
+- **PR #26040** (2026-12-07): Make the parallel inline programs automation test cheaper (@iwahbe)
+- **PR #26038** (2026-12-07): Publish the Python SDK with PyPI Trusted Publishing (@iwahbe)
 - **PR #26037** (closed): Test external contributor CI (2) (@cloudlarker)
 - **PR #26036** (closed): Test external contributor CI (@cloudlarker)
-- **PR #26028** (closed): Resolve component outputs named id in the Go SDK (@jkodroff)
-- **PR #26025** (2026-12-05): Require a Pulumi Go SDK that provides the generated ExistsResource call (@jkodroff)
-- **PR #26024** (2026-12-05): Fix Go import paths for dashed package names without supportPack (@jkodroff)
-- **PR #26016** (2026-12-04): Remove callback stub override in state migration test (@Frassle)
 
 ---
 
@@ -1932,24 +2462,24 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require a Pulumi Go SDK that provides the generated ExistsResource call
+## X. Keep ReplacementTrigger in Go transform results
 
 **RULE**:
-When implementing operations in `changelog/pending/20261203--sdkgen-go--require-sdk-with-exists-resource.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/sdk-go-fix-20261201-174008.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80b2ea98`: Require a Pulumi Go SDK that provides the generated ExistsResource call. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a8ab2ca3`: Keep ReplacementTrigger in Go transform results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261203--sdkgen-go--require-sdk-with-exists-resource.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/sdk-go-fix-20261201-174008.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: sdkgen/go
+component: sdk/go
 kind: fix
-body: Fix generated Go SDKs not compiling
-time: 2026-12-03T15:57:08.621843-08:00
+body: Fix resource transforms dropping `ReplacementTrigger`
+time: 2026-12-01T17:40:08+01:00
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1959,4 +2489,4 @@ time: 2026-12-03T15:57:08.621843-08:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80b2ea98` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a8ab2ca3` are properly handled with clean fallback behavior.

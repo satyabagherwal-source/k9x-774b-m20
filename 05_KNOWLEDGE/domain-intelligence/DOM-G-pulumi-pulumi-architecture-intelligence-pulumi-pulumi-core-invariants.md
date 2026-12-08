@@ -4,24 +4,24 @@
 {
   "source_repository": "pulumi/pulumi",
   "source_url": "https://github.com/pulumi/pulumi",
-  "source_version": "e61ba774",
+  "source_version": "a8ab2ca3",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-18T21:50:18.120Z",
+  "timestamp": "2026-12-08T09:09:27.511Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pulumi-pulumi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `e61ba774`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-18T21:50:18.120Z`  
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `a8ab2ca3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T09:09:27.511Z`  
 > **Learning ID**: `learn-github-pulumi-pulumi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pulumi/pulumi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T21:50:17.283Z  
+> **Harvest Timestamp**: 2026-12-08T09:09:25.772Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25913 stars
+- **Stars / Engagement**: 25993 stars
 
 ---
 
@@ -476,6 +476,7 @@ import (
 	opentracing "github.com/opentracing/opentracing-go"
 	fxs "github.com/pgavlin/fx/v2/slices"
 	"github.com/pkg/browser"
+	cloudapitype "github.com/pulumi/pulumi-cloud-sdk/go/apitype"
 
 	"github.com/pulumi/pulumi/pkg/v3/auth/credentialhelper"
 	"github.com/pulumi/pulumi/pkg/v3/backend"
@@ -710,9 +711,7 @@ func New(ctx context.Context, d diag.Sink,
 	if org == "" {
 		config, err := workspace.GetPulumiConfig()
 		if err != nil && !os.IsNotExist(err) {
-			return nil, fmt.Errorf("get Pulumi config: %w", err)
-		}
-		if beConfig, ok := config.BackendConf
+			return nil, fmt.Errorf("get Pulumi
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/ai.go`
@@ -962,6 +961,11 @@ const currentAPIVersion = 9
 // request to the Pulumi service. See `currentAPIVersion`.
 var acceptAPIVersionHeader = fmt.Sprintf("application/vnd.pulumi+%d", currentAPIVersion)
 
+// AcceptAPIVersion returns the API version value added to the `Accept` header of every request.
+func AcceptAPIVersion() string {
+	return acceptAPIVersionHeader
+}
+
 // userAgentCommand and userAgentAIAgent are written once in the cobra root's
 // PersistentPreRunE before any HTTP-issuing goroutine is spawned, then read
 // from any goroutine making an API request. The single-writer-before-readers
@@ -1128,10 +1132,7 @@ func (t *refreshableAPIAccessToken) Get(_ context.Context) (string, error) {
 func (t *refreshableAPIAccessToken) Refresh(ctx context.Context, prevAccessToken string) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	// If another caller already refreshed while we were queued for the lock, the in-memory
-	// access token has advanced past the one we sent — bail without burning another grant.
-	if t.accessToken != prevAccessToken {
-		retur
+	// If another caller already refreshed while we were queued
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/api_endpoints.go`
@@ -1702,15 +1703,16 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25756** (2026-11-18): **Workflow failure: On Push at dev-release / nodejs-dev-sdk-release**
-  *Symptoms*: ## Workflow Failure  [On Push](<https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml>) has failed. See the list of failures below:  * [2026-11-18T12:13:57.000Z](<https://github.com/pulumi/pulumi/actions/runs/44299627865>)   * ❌ [dev-release / nodejs-dev-sdk-release](<https://github.com/pulumi/pulumi/actions/runs/44299627865/job/134789658824>): Publish nodejs release (failure) * [2026-11-18T12:41:01.000Z](<https://github.com/pulumi/pulumi/actions/runs/44299627865>)   * ❌ [dev-release / nodejs-dev-sdk-release](<https://github.com/pulumi/pulumi/actions/runs/44299627865/job/134808207147>): Publish nodejs release (failure)   * [2026-11-18T12:47:17.000Z](<https://github.com/pulumi/pulumi/actions/runs/44299627865>)   * ❌ [dev-release / nodejs-dev-sdk-release](<https://github.com/pulumi/pulumi/actions/runs/44299627865/job/134811642959>): Publish nodejs release (failure)
+- **Issue #26056** (2026-12-07): **Workflow failure: On Push at dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-07T13:43:39.000Z](https://github.com/pulumi/pulumi/actions/runs/47831304434)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676916880): Package (failure)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676916891): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917024): Package (cancelled)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917033): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917061): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/47831304434/job/146676917063): Package (cancelled)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-11-18T13:01:42.000Z](https://github.com/pulumi/pulumi/actions/runs/44299627865)
+  > ``` Error:     │ ../../../../go/pkg/mod/charm.land/bubbles/v2@v2.1.0/textarea/textarea.go:22:2: github.com/tgummerer/clipboard@v0.0.0-20241001131231-d02d263e614e: read "https://proxy.golang.org/github.com/tgummerer/clipboard/@v/v0.0.0-20241001131231-d02d263e614e.zip": stream error: stream ID 229; INTERNAL_ERROR; received from peer ``` go module download issue
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-07T14:02:48.000Z](https://github.com/pulumi/pulumi/actions/runs/47834220709)
 
-- **Issue #25753** (2026-11-18): **Workflow failure: On Push at dev-release / nodejs-dev-sdk-release**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-11-18T09:37:16.000Z](https://github.com/pulumi/pulumi/actions/runs/44276089322)   - ❌ [dev-release / nodejs-dev-sdk-release](https://github.com/pulumi/pulumi/actions/runs/44276089322/job/134706250293): Publish nodejs release (failure)
+- **Issue #26055** (2026-12-07): **Workflow failure: Pull Request on #26054**
+  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26054  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-07T13:23:53.000Z](https://github.com/pulumi/pulumi/actions/runs/47818685399)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-11-18T10:32:01.000Z](https://github.com/pulumi/pulumi/actions/runs/44283698799)
+  > Passed on retry
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1727,438 +1729,734 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea985d67` (2026-11-18)
-**Commit Message**: Update module go.opentelemetry.io/otel/sdk/log to v1 [SECURITY] (#25710)
+### Incident Patch 1: `a8ab2ca3` (2026-12-07)
+**Commit Message**: Keep ReplacementTrigger in Go transform results (#25951)
 
-> ℹ️ **Note**
-> 
-> This PR body was truncated due to platform limits.
+The Go transform callback did not read `ReplacementTrigger` from the
+request and did not write it to the response. Because the engine
+replaces all resource options with the options that a transform returns,
+a transform dropped `ReplacementTrigger` from the resource.
 
-This PR contains the following updates:
+Read the trigger with the same conversion that the callback uses for the
+transform properties. To do this, `unmarshalPropertyMap`'s per-value
+closure becomes the function `unmarshalPropertyInput`. Write the trigger
+back with `marshalReplacementTrigger`, which is the code that
+`RegisterResource` already used, moved into a function.
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-|
-[go.opentelemetry.io/otel/sdk/log](https://redirect.github.com/open-telemetry/opentelemetry-go)
-| `v0.21.0` → `v1.47.0` |
-![age](https://developer.mend.io/api/mc/badges/age/go/go.opentelemetry.io%2fotel%2fsdk%2flog/v1.47.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/go/go.opentelemetry.io%2fotel%2fsdk%2flog/v0.21.0/v1.47.0?slim=true)
-|
+The new unit test is temporary. Replace it with a conformance test when
+PCL supports transforms (#25934).
 
----
-
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/21045) for more information.
-
----
-
-### opentelemetry-go: AttributeValueLengthLimit is fully bypassed by
-attribute values composed of valid U+FFFD runes
-[CVE-2026-128085](https://nvd.nist.gov/vuln/detail/CVE-2026-128085) /
-[GHSA-q7gw-24fr-5p69](https://redirect.github.com/advisories/GHSA-q7gw-24fr-5p69)
-
-<details>
-<summary>More information</summary>
-
-#### Details
-##### Summa
-
-**File**: `sdk/go.mod` (modified, +1/-1)
-```diff
-@@ -66,7 +66,7 @@ require (
- 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.21.0
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0
- 	go.opentelemetry.io/otel/sdk v1.47.0
--	go.opentelemetry.io/otel/sdk/log v0.21.0
-+	go.opentelemetry.io/otel/sdk/log v1.47.0
- 	go.opentelemetry.io/otel/trace v1.47.0
- 	go.opentelemetry.io/proto/otlp v1.11.0
- 	golang.org/x/sync v0.23.0
-```
-
-**File**: `sdk/go.sum` (modified, +2/-2)
-```diff
-@@ -281,8 +281,8 @@ go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9
- go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
- go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
- go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
--go.opentelemetry.io/otel/sdk/log v0.21.0 h1:QsE7XSR0ktQdKmRKGnR+f1ObGF32WG+7MER/P9KgmYc=
--go.opentelemetry.io/otel/sdk/log v0.21.0/go.mod h1:m9mApjCoD2/1QuKCAptjv+BrG9WKOvQLVdNx+iBldTo=
-+go.opentelemetry.io/otel/sdk/log v1.47.0 h1:W4N/ZfgpkRRnmARnqYoQ6BrWA0mrj8IzVDNLlpmUJZY=
-+go.opentelemetry.io/otel/sdk/log v1.47.0/go.mod h1:Wu74Z2EmOKXi2FleSNAb0Hyau2G+r5kubSEMJw5aAMs=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0 h1:X+JBBgKlswCGYsmgL0CnoUUtlE//VB345c84jYAYkdQ=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0/go.mod h1:HD1575K8e6sIFBBDd5tZB3t9DlMytWXq9FuR+Y4rfjE=
- go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
-```
-
-**File**: `tests/integration/construct_component_provider_propagation/go/go.mod` (modified, +1/-1)
-```diff
-@@ -98,7 +98,7 @@ require (
- 	go.opentelemetry.io/otel/log v1.47.0 // indirect
- 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
- 	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
--	go.opentelemetry.io/otel/sdk/log v0.21.0 // indirect
-+	go.opentelemetry.io/otel/sdk/log v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/atomic v1.11.0 // indirect
-```
-
-**File**: `tests/integration/construct_component_provider_propagation/go/go.sum` (modified, +2/-2)
-```diff
-@@ -229,8 +229,8 @@ go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9
- go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
- go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
- go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
--go.opentelemetry.io/otel/sdk/log v0.21.0 h1:QsE7XSR0ktQdKmRKGnR+f1ObGF32WG+7MER/P9KgmYc=
--go.opentelemetry.io/otel/sdk/log v0.21.0/go.mod h1:m9mApjCoD2/1QuKCAptjv+BrG9WKOvQLVdNx+iBldTo=
-+go.opentelemetry.io/otel/sdk/log v1.47.0 h1:W4N/ZfgpkRRnmARnqYoQ6BrWA0mrj8IzVDNLlpmUJZY=
-+go.opentelemetry.io/otel/sdk/log v1.47.0/go.mod h1:Wu74Z2EmOKXi2FleSNAb0Hyau2G+r5kubSEMJw5aAMs=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0 h1:X+JBBgKlswCGYsmgL0CnoUUtlE//VB345c84jYAYkdQ=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0/go.mod h1:HD1575K8e6sIFBBDd5tZB3t9DlMytWXq9FuR+Y4rfjE=
- go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
-```
-
-**File**: `tests/integration/construct_component_resource_options/go/go.mod` (modified, +1/-1)
-```diff
-@@ -98,7 +98,7 @@ require (
- 	go.opentelemetry.io/otel/log v1.47.0 // indirect
- 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
- 	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
--	go.opentelemetry.io/otel/sdk/log v0.21.0 // indirect
-+	go.opentelemetry.io/otel/sdk/log v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/atomic v1.11.0 // indirect
-```
-
-**File**: `tests/integration/construct_component_resource_options/go/go.sum` (modified, +2/-2)
-```diff
-@@ -229,8 +229,8 @@ go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9
- go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
- go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
- go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
--go.opentelemetry.io/otel/sdk/log v0.21.0 h1:QsE7XSR0ktQdKmRKGnR+f1ObGF32WG+7MER/P9KgmYc=
--go.opentelemetry.io/otel/sdk/log v0.21.0/go.mod h1:m9mApjCoD2/1QuKCAptjv+BrG9WKOvQLVdNx+iBldTo=
-+go.opentelemetry.io/otel/sdk/log v1.47.0 h1:W4N/ZfgpkRRnmARnqYoQ6BrWA0mrj8IzVDNLlpmUJZY=
-+go.opentelemetry.io/otel/sdk/log v1.47.0/go.mod h1:Wu74Z2EmOKXi2FleSNAb0Hyau2G+r5kubSEMJw5aAMs=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0 h1:X+JBBgKlswCGYsmgL0CnoUUtlE//VB345c84jYAYkdQ=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0/go.mod h1:HD1575K8e6sIFBBDd5tZB3t9DlMytWXq9FuR+Y4rfjE=
- go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
-```
-
-**File**: `tests/integration/construct_nested_component/go/go.mod` (modified, +1/-1)
-```diff
-@@ -99,7 +99,7 @@ require (
- 	go.opentelemetry.io/otel/log v1.47.0 // indirect
- 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
- 	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
--	go.opentelemetry.io/otel/sdk/log v0.21.0 // indirect
-+	go.opentelemetry.io/otel/sdk/log v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/atomic v1.11.0 // indirect
-```
-
-**File**: `tests/integration/construct_nested_component/go/go.sum` (modified, +2/-2)
-```diff
-@@ -229,8 +229,8 @@ go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9
- go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
- go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
- go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
--go.opentelemetry.io/otel/sdk/log v0.21.0 h1:QsE7XSR0ktQdKmRKGnR+f1ObGF32WG+7MER/P9KgmYc=
--go.opentelemetry.io/otel/sdk/log v0.21.0/go.mod h1:m9mApjCoD2/1QuKCAptjv+BrG9WKOvQLVdNx+iBldTo=
-+go.opentelemetry.io/otel/sdk/log v1.47.0 h1:W4N/ZfgpkRRnmARnqYoQ6BrWA0mrj8IzVDNLlpmUJZY=
-+go.opentelemetry.io/otel/sdk/log v1.47.0/go.mod h1:Wu74Z2EmOKXi2FleSNAb0Hyau2G+r5kubSEMJw5aAMs=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0 h1:X+JBBgKlswCGYsmgL0CnoUUtlE//VB345c84jYAYkdQ=
- go.opentelemetry.io/otel/sdk/log/logtest v0.21.0/go.mod h1:HD1575K8e6sIFBBDd5tZB3t9DlMytWXq9FuR+Y4rfjE=
- go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
-```
-
----
-
-### Incident Patch 2: `c61f7647` (2026-11-18)
-**Commit Message**: Preserve caller stack traces in component providers. (#25754)
-
-We need to pass through the parentStackTraceHandle on construct calls so
-the engine can stitch the traces together.
-
-We can test this in the `provider-resource-component` conformance test
-by checking that the resource's stack trace contains a stack frame for
-the parent component.
-
-Fixes #25749
-
-**File**: `changelog/pending/sdk-fix-construct-stack-trace-handles.yaml` (added, +4/-0)
+**File**: `changelog/pending/sdk-go-fix-20261201-174008.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdk
++component: sdk/go
 +kind: fix
-+body: Preserve caller registration stacks for child resources created or read by Python, Node.js, and Go component providers
-+time: 2026-11-18T10:14:19Z
++body: Fix resource transforms dropping `ReplacementTrigger`
++time: 2026-12-01T17:40:08+01:00
 ```
 
-**File**: `pkg/testing/pulumi-test-language/tests/provider_resource_component.go` (modified, +4/-0)
+**File**: `sdk/go/pulumi/context.go` (modified, +68/-36)
 ```diff
-@@ -57,6 +57,10 @@ func init() {
- 					assert.Equal(l, simple.Inputs, simple.Outputs, "expected inputs and outputs to match")
+@@ -364,13 +364,15 @@ func (ctx *Context) registerTransform(t ResourceTransform) (*pulumirpc.Callback,
+ 			return nil, fmt.Errorf("unmarshaling request: %w", err)
+ 		}
  
- 					assert.Equal(l, component.URN, simple.Parent, "expected component to be parent of simple resource")
+-		// Unmarshal the resource inputs.
+-		properties, err := plugin.UnmarshalProperties(rpcReq.Properties, plugin.MarshalOptions{
++		unmarshalOptions := plugin.MarshalOptions{
+ 			KeepUnknowns:     true,
+ 			KeepSecrets:      true,
+ 			KeepResources:    true,
+ 			KeepOutputValues: true,
+-		})
++		}
 +
-+					require.NotEmpty(l, component.StackTrace, "expected a caller stack for the component")
-+					assert.Contains(l, simple.StackTrace, component.StackTrace[0],
-+						"expected the child resource's stack to include the component's caller")
- 				},
- 			},
- 		},
-```
-
-**File**: `sdk/go/pulumi/context.go` (modified, +12/-9)
-```diff
-@@ -60,15 +60,16 @@ var disableResourceReferences = cmdutil.IsTruthy(os.Getenv("PULUMI_DISABLE_RESOU
- type workGroup = internal.WorkGroup
- 
- type contextState struct {
--	info          RunInfo
--	stack         Resource
--	exports       map[string]Input
--	monitor       pulumirpc.ResourceMonitorClient
--	monitorConn   *grpc.ClientConn
--	engine        pulumirpc.EngineClient
--	engineConn    *grpc.ClientConn
--	callbacksLock sync.Mutex
--	callbacks     *callbackServer
-+	parentStackTraceHandle string
-+	info                   RunInfo
-+	stack                  Resource
-+	exports                map[string]Input
-+	monitor                pulumirpc.ResourceMonitorClient
-+	monitorConn            *grpc.ClientConn
-+	engine                 pulumirpc.EngineClient
-+	engineConn             *grpc.ClientConn
-+	callbacksLock          sync.Mutex
-+	callbacks              *callbackServer
- 
- 	keepResources            bool         // true if resources should be marshaled as strongly-typed references.
- 	keepOutputValues         bool         // true if outputs should be marshaled as strongly-type output values.
-@@ -1500,6 +1501,7 @@ func (ctx *Context) readPackageResource(
- 			AdditionalSecretOutputs: inputs.additionalSecretOutputs,
- 			SourcePosition:          sourcePosition,
- 			StackTrace:              stackTrace,
-+			ParentStackTraceHandle:  ctx.state.parentStackTraceHandle,
- 			PackageRef:              packageRef,
- 		})
++		// Unmarshal the resource inputs.
++		properties, err := plugin.UnmarshalProperties(rpcReq.Properties, unmarshalOptions)
  		if err != nil {
-@@ -2081,6 +2083,7 @@ func (ctx *Context) registerResource(
- 				HideDiffs:                  inputs.hideDiffs,
- 				SourcePosition:             sourcePosition,
- 				StackTrace:                 stackTrace,
-+				ParentStackTraceHandle:     ctx.state.parentStackTraceHandle,
- 				Transforms:                 transforms,
- 				StateMigrations:            stateMigrations,
- 				SupportsResultReporting:    true,
-```
-
-**File**: `sdk/go/pulumi/provider.go` (modified, +1/-0)
-```diff
-@@ -57,6 +57,7 @@ func construct(ctx context.Context, req *pulumirpc.ConstructRequest, engineConn
- 	if err != nil {
- 		return nil, fmt.Errorf("constructing run context: %w", err)
+ 			return nil, fmt.Errorf("unmarshaling transform protobuf properties: %w", err)
+ 		}
+@@ -459,6 +461,17 @@ func (ctx *Context) registerTransform(t ResourceTransform) (*pulumirpc.Callback,
+ 			opts.ReplaceWith = slice.Map(rpcReq.Options.ReplaceWith, func(r string) Resource {
+ 				return ctx.newDependencyResource(URN(r))
+ 			})
++			if rpcReq.Options.ReplacementTrigger != nil {
++				trigger, err := plugin.UnmarshalPropertyValue(
++					"replacementTrigger", rpcReq.Options.ReplacementTrigger, unmarshalOptions)
++				if err != nil {
++					return nil, fmt.Errorf("unmarshaling replacementTrigger: %w", err)
++				}
++				opts.ReplacementTrigger, err = unmarshalPropertyInput(ctx, *trigger)
++				if err != nil {
++					return nil, fmt.Errorf("unmarshaling replacementTrigger: %w", err)
++				}
++			}
+ 			opts.RetainOnDelete = flatten(rpcReq.Options.RetainOnDelete)
+ 			opts.Version = rpcReq.Options.Version
+ 
+@@ -597,6 +610,11 @@ func (ctx *Context) registerTransform(t ResourceTransform) (*pulumirpc.Callback,
+ 			if err != nil {
+ 				return nil, fmt.Errorf("marshaling replaceWith: %w", err)
+ 			}
++			rpcRes.Options.ReplacementTrigger, _, err = ctx.marshalReplacementTrigger(
++				opts.ReplacementTrigger, ctx.state.keepOutputValues)
++			if err != nil {
++				return nil, err
++			}
+ 			rpcRes.Options.RetainOnDelete = &opts.RetainOnDelete
+ 			rpcRes.Options.Version = opts.Version
+ 
+@@ -2887,39 +2905,10 @@ func (ctx *Context) prepareResourceInputs(res Resource, props Input, t string, o
+ 		}
  	}
-+	pulumiCtx.state.parentStackTraceHandle = req.GetStackTraceHandle()
  
- 	// Deserialize the inputs and apply appropriate dependencies.
- 	inputDependencies := req.GetInputDependencies()
-```
-
-**File**: `sdk/nodejs/provider/server.ts` (modified, +1/-0)
-```diff
-@@ -384,6 +384,7 @@ class Server implements grpc.UntypedServiceImplementation {
-             this._callbacks.set(callbackId, callback);
-             try {
-                 const req: provproto.ConstructRequest = call.request;
-+                localState.setParentStackTraceHandle(req.getStackTraceHandle());
-                 const type = req.getType();
-                 const name = req.getName();
+-	var replacementTriggerDeps []URN
+-	var replacementTriggerValue *structpb.Value
+-	if opts.ReplacementTrigger != nil {
+-		rtValue, rtDepResources, err := marshalInput(opts.ReplacementTrigger, anyType)
+-		if err != nil {
+-			return nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
+-		}
+-
+-		if len(rtDepResources) > 0 {
+-			depMap, err := expandDependencies(ctx.Context(), rtDepResources)
+-			if err != nil {
+-				return nil, fmt.Errorf("expanding replacementTrigger dependencies: %w", err)
+-			}
+-			replacementTriggerDeps = slices.Collect(maps.Keys(depMap))
+-		}
+-
+-		if !rtValue.IsNull() {
+-			marshaled, err := plugin.MarshalPropertyValue(
+-				resource.PropertyKey("replacementTrigger"),
+-				rtValue,
+-				plugin.MarshalOptions{
+-					KeepUnknowns:     true,
+-					KeepSecrets:      true,
+-					KeepResources:    ctx.state.keepResources,
+-					KeepByteString:   ctx.state.keepByteString,
+-					KeepOutputValues: remote && ctx.state.keepOutputValues,
+-				},
+-			)
+-			if err != nil {
+-				return nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
+-			}
+-			replacementTriggerValue = marshaled
+-		}
++	replacementTriggerValue, replacementTriggerDeps, err := ctx.marshalReplacementTrigger(
++		opts.ReplacementTrigger, remote && ctx.state.keepOutputValues)
++	if err != nil {
++		return nil, err
+ 	}
  
-```
-
-**File**: `sdk/nodejs/runtime/resource.ts` (modified, +5/-0)
-```diff
-@@ -42,6 +42,7 @@ import { gatherExplicitDependencies, getAllTransitivelyReferencedResourceURNs }
- import { invoke } from "./invoke";
- import {
-     failPendingRegistration,
-+    getParentStackTraceHandle,
-     getPendingResourceRegistrations,
-     getStore,
-     PendingResourceRegistration,
-@@ -346,6 +347,7 @@ export function readResource(
-     if (!opts.id) {
-         throw new Error("Cannot read resource whose options are lacking an ID value");
-     }
-+    const parentStackTraceHandle = getParentStackTraceHandle();
-     const id: Promise<Input<ID>> = output(opts.id).promise(true);
- 
-     const label = `resource:${name}[${t}]#...`;
-@@ -391,6 +393,7 @@ export function readResource(
-                 req.setAdditionalsecretoutputsList((<any>opts).additionalSecretOutputs || []);
-                 req.setSourceposition(marshalSourcePosition(sourcePosition));
-                 req.setStacktrace(marshalStackTrace(stackTrace));
-+                req.setParentstacktracehandle(parentStackTraceHandle || "");
-                 req.setPackageref(packageRefStr || "");
- 
-                 // Now run the operation, serializing the invocation if necessary.
-@@ -676,6 +679,7 @@ export function registerResource(
-     stackTrace?: (SourcePosition | undefined)[],
-     packageRef?: Promise<string | undefined>,
- ): void {
-+    const parentStackTraceHandle = getParentStackTraceHandle();
-     const label = `resource:${name}[${t}]`;
-     log.debug(`Registering resource: t=${t}, name=${name}, custom=${custom}, remote=${remote}`);
- 
-@@ -826,6 +830,7 @@ export function registerResource(
-                 req.setAliasspecs(true);
-                 req.setSourceposition(marshalSourcePosition(sourcePosition));
-                 req.setStacktrace(marshalStackTrace(stackTrace));
-+                req.setParentstacktracehandle(parentStackTraceHandle || "");
-                 req.setTransformsList(callbacks);
-                 req.setStateMigrationsList(stateMigrations);
-                 req.setSupportsresultreporting(true);
-```
-
-**File**: `sdk/nodejs/runtime/state.ts` (modified, +23/-0)
-```diff
-@@ -128,6 +128,9 @@ export interface Store {
-     logErrorCount: number;
-     terminated: boolean;
- 
-+    /** The caller's registration stack for the current Construct request. */
-+    parentStackTraceHandle?: string;
-+
-     /**
-      * Tells us if the resource monitor we are connected to is able to support
-      * secrets across its RPC interface. When it does, we marshal outputs marked
-@@ -332,6 +335,8 @@ export class LocalStore implements Store {
-     /* Tracks whether the monitor was terminated while we were waiting for an operation to complete */
-     terminated = false;
- 
-+    parentStackTraceHandle?: string;
-+
-     supportsSecrets = false;
-     supportsResourceReferences = false;
-     supportsOutputValues = false;
-@@ -362,6 +367,24 @@ export function getStackResource(): Stack | undefined {
-     return stackResource;
+ 	// Merge all dependencies with what we got earlier from property marshaling, and remove duplicates.
+@@ -2988,6 +2977,49 @@ func (ctx *Context) prepareResourceInputs(res Resource, props Input, t string, o
+ 	}, nil
  }
  
-+/**
-+ * Get the caller's registration stack handle for the current Construct request.
-+ *
-+ * @internal
-+ */
-+export function getParentStackTraceHandle(): string | undefined {
-+    return getStore().parentStackTraceHandle;
++// marshalReplacementTrigger marshals the ReplacementTrigger resource option, and returns the URNs of the resources
++// that the trigger depends on.
++func (ctx *Context) marshalReplacementTrigger(
++	trigger Input, keepOutputValues bool,
++) (*structpb.Value, []URN, error) {
++	if trigger == nil {
++		return nil, nil, nil
++	}
++
++	value, depResources, err := marshalInput(trigger, anyType)
++	if err != nil {
++		return nil, nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
++	}
++
++	var deps []URN
++	if len(depResources) > 0 {
++		depMap, err := expandDependencies(ctx.Context(), depResources)
++		if err != nil {
++			return nil, nil, fmt.Errorf("expanding replacementTrigger dependencies: %w", err)
++		}
++		deps = slices.Collect(maps.Keys(depMap))
++	}
++
++	if value.IsNull() {
++		return nil, deps, nil
++	}
++	marshaled, err := plugin.MarshalPropertyValue(
++		resource.PropertyKey("replacementTrigger"),
++		value,
++		plugin.MarshalOptions{
++			KeepUnknowns:     true,
++			KeepSecrets:      true,
++			KeepResources:    ctx.state.keepResources,
++			KeepByteString:   ctx.state.keepByteString,
++			KeepOutputValues: keepOutputValues,
++		},
++	)
++	if err != nil {
++		return nil, nil, fmt.Errorf("marshaling replacementTrigger option: %w", err)
++	}
++	return marshaled, deps, nil
 +}
 +
-+/**
-+ * Set the caller's registration stack handle for the current Construct request.
-+ *
-+ * @internal
-+ */
-+export function setParentStackTraceHandle(handle?: string): void {
-+    getStore().parentStackTraceHandle = handle;
-+}
-+
- /**
-  * Get the resource package map for the current stack deployment.
-  *
+ func getTimeouts(custom *CustomTimeouts) *pulumirpc.Regis
 ```
 
-**File**: `sdk/python/lib/pulumi/provider/server.py` (modified, +29/-25)
+**File**: `sdk/go/pulumi/context_test.go` (modified, +15/-0)
 ```diff
-@@ -37,6 +37,7 @@
-     _parse_resource_reference,
- )
- from pulumi.runtime import known_types, proto, rpc
-+from pulumi.runtime._registration_context import _registration_context
- from pulumi.runtime.proto import (
-     provider_pb2_grpc,
-     ResourceProviderServicer,
-@@ -120,32 +121,35 @@ def create_grpc_invalid_properties_status(
-     async def Construct(
-         self, request: proto.ConstructRequest, context
-     ) -> proto.ConstructResponse:
--        try:
--            return await self._construct(request, context)
--        except Exception as e:  # noqa
--            if isinstance(e, RunError):
--                raise
--            if isinstance(e, InputPropertiesError):
--                status = self.create_grpc_invalid_properties_status(e.message, e.errors)
--                await context.abort_with_status(status)
--                # We already aborted at this point
--                raise
--            elif isinstance(e, InputPropertyError):
--                status = self.create_grpc_invalid_properties_status(
--                    "", [{"property_path": e.property_path, "reason": e.reason}]
--                )
--                await context.abort_with_status(status)
--                # We already aborted at this point
--                raise
--            else:
--                if isinstance(e, ComponentInitError):
--                    stack = traceback.extract_tb(e.inner.__traceback__)[:]
--                    # Drop the internal frame for `self._construct`.
--                    stack = stack[1:]
-+        with _registration_context(request.stack_trace_handle):
-+            try:
-+                return await self._construct(request, context)
-+            except Exception as e:  # noqa
-+                if isinstance(e, RunError):
-+                    raise
-+                if isinstance(e, InputPropertiesError):
-+                    status = self.create_grpc_invalid_properties_status(
-+                        e.message, e.errors
-+                    )
-+                    await context.abort_with_status(status)
-+                    # We already aborted at this point
-+                    raise
-+                elif isinstance(e, InputPropertyError):
-+                    status = self.create_grpc_invalid_properties_status(
-+                        "", [{"property_path": e.property_path, "reason": e.reason}]
-+                    )
-+                    await context.abort_with_status(status)
-+                    # We already aborted at this point
-+                    raise
-                 else:
--                    stack = traceback.extract_tb(e.__traceback__)[:]
--                pretty_stack = "".join(traceback.format_list(stack))
--                raise Exception(f"{str(e)}:\n{pretty_stack}")
-+                    if isinstance(e, ComponentInitError):
-+                        stack = traceback.extract_tb(e.inner.__traceback__)[:]
-+                        # Drop the internal frame for `self._construct`.
-+                        stack = stack[1:]
-+                    else:
-+                        stack = traceback.extract_tb(e.__traceback__)[:]
-+                    pretty_stack = "".join(traceback.format_list(stack))
-+                    raise Exception(f"{str(e)}:\n{pretty_stack}")
+@@ -36,6 +36,7 @@ import (
+ 	"google.golang.org/grpc/status"
+ 	"google.golang.org/protobuf/proto"
+ 	"google.golang.org/protobuf/types/known/emptypb"
++	"google.golang.org/protobuf/types/known/structpb"
  
-     async def _construct(
-         self, request: proto.ConstructRequest, context
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/plugin"
+@@ -1305,6 +1306,20 @@ func TestTransformKeepsReplaceWith(t *testing.T) {
+ 	}, actual)
+ }
+ 
++// TODO[pulumi/pulumi#25934]: Replace this test with a conformance test when PCL supports transforms.
++func TestTransformKeepsReplacementTrigger(t *testing.T) {
++	t.Parallel()
++
++	actual := identityTransformOptions(t, &pulumirpc.TransformResourceOptions{
++		ReplacementTrigger: structpb.NewStringValue("trigger"),
++	})
++	assert.Equal(t, &pulumirpc.TransformResourceOptions{
++		Protect:            new(false),
++		RetainOnDelete:     new(false),
++		ReplacementTrigger: structpb.NewStringValue("trigger"),
++	}, actual)
++}
++
+ func TestMockInvokeTransformExposed(t *testing.T) {
+ 	t.Parallel()
+ 
+```
+
+**File**: `sdk/go/pulumi/rpc.go` (modified, +121/-121)
+```diff
+@@ -655,143 +655,143 @@ func unmarshalPropertyMap(ctx *Context, v resource.PropertyMap) (Map, error) {
+ 		return nil, nil
+ 	}
+ 
+-	var unmarshal func(resource.PropertyValue) (Input, error)
+-	unmarshal = func(v resource.PropertyValue) (Input, error) {
++	m := make(Map)
++	for k, v := range v {
++		uv, err := unmarshalPropertyInput(ctx, v)
++		if err != nil {
++			return nil, err
++		}
++		m[string(k)] = uv
++	}
++	return m, nil
++}
++
++// unmarshalPropertyInput unmarshals a single property value into an Input.
++func unmarshalPropertyInput(ctx *Context, v resource.PropertyValue) (Input, error) {
++	switch {
++	case v.IsNull():
++		return nil, nil
++	case v.IsBool():
++		return Bool(v.BoolValue()), nil
++	case v.IsNumber():
++		return Float64(v.NumberValue()), nil
++	case v.IsString():
++		return String(v.StringValue()), nil
++	case v.IsArray():
++		a := v.ArrayValue()
++		r := make(Array, len(a))
++		for i, v := range a {
++			uv, err := unmarshalPropertyInput(ctx, v)
++			if err != nil {
++				return nil, err
++			}
++			r[i] = uv
++		}
++		return r, nil
++	case v.IsObject():
++		m := v.ObjectValue()
++		return unmarshalPropertyMap(ctx, m)
++	case v.IsAsset():
++		asset := v.AssetValue()
+ 		switch {
+-		case v.IsNull():
+-			return nil, nil
+-		case v.IsBool():
+-			return Bool(v.BoolValue()), nil
+-		case v.IsNumber():
+-			return Float64(v.NumberValue()), nil
+-		case v.IsString():
+-			return String(v.StringValue()), nil
+-		case v.IsArray():
+-			a := v.ArrayValue()
+-			r := make(Array, len(a))
+-			for i, v := range a {
+-				uv, err := unmarshal(v)
++		case asset.IsPath():
++			return NewFileAsset(asset.Path), nil
++		case asset.IsText():
++			return NewStringAsset(asset.Text), nil
++		case asset.IsURI():
++			return NewRemoteAsset(asset.URI), nil
++		}
++		return nil, errors.New("expected asset to be one of File, String, or Remote; got none")
++	case v.IsArchive():
++		archive := v.ArchiveValue()
++		secret := false
++		switch {
++		case archive.IsAssets():
++			as := make(map[string]any)
++			for k, v := range archive.Assets {
++				a, asecret, err := unmarshalPropertyValue(ctx, resource.NewPropertyValue(v))
++				secret = secret || asecret
+ 				if err != nil {
+ 					return nil, err
+ 				}
+-				r[i] = uv
+-			}
+-			return r, nil
+-		case v.IsObject():
+-			m := v.ObjectValue()
+-			return unmarshalPropertyMap(ctx, m)
+-		case v.IsAsset():
+-			asset := v.AssetValue()
+-			switch {
+-			case asset.IsPath():
+-				return NewFileAsset(asset.Path), nil
+-			case asset.IsText():
+-				return NewStringAsset(asset.Text), nil
+-			case asset.IsURI():
+-				return NewRemoteAsset(asset.URI), nil
+-			}
+-			return nil, errors.New("expected asset to be one of File, String, or Remote; got none")
+-		case v.IsArchive():
+-			archive := v.ArchiveValue()
+-			secret := false
+-			switch {
+-			case archive.IsAssets():
+-				as := make(map[string]any)
+-				for k, v := range archive.Assets {
+-					a, asecret, err := unmarshalPropertyValue(ctx, resource.NewPropertyValue(v))
+-					secret = secret || asecret
+-					if err != nil {
+-						return nil, err
+-					}
+-					as[k] = a
+-				}
+-				return NewAssetArchive(as), nil
+-			case archive.IsPath():
+-				return NewFileArchive(archive.Path), nil
+-			case archive.IsURI():
+-				return NewRemoteArchive(archive.URI), nil
++				as[k] = a
+ 			}
+-			return nil, errors.New("expected archive to be one of Assets, File, or Remote; got none")
+-		case v.IsResourceReference():
+-			resRef := v.ResourceReferenceValue()
+-			res := ctx.newDependencyResource(URN(resRef.URN))
+-
+-			output := ctx.newOutput(reflect.TypeFor[ResourceOutput]())
+-			internal.ResolveOutput(output, res, true, false, nil /* deps */)
+-			return output, nil
+-
+-		case v.IsComputed():
+-			typ := reflect.TypeFor[any]()
+-			typ = getOutputType(typ)
+-			output := ctx.newOutput(typ)
+-			internal.ResolveOutput(output, nil, false, false, nil /* deps */)
+-			return output, nil
+-		case v.IsSecret():
+-			element, err := unmarshal(v.SecretValue().Element)
++			return NewAssetArchive(as), nil
++		case archive.IsPath():
++			return NewFileArchive(archive.Path), nil
++		case archive.IsURI():
++			return NewRemoteArchive(archive.URI), nil
++		}
++		return nil, errors.New("expected archive to be one of Assets, File, or Remote; got none")
++	case v.IsResourceReference():
++		resRef := v.ResourceReferenceValue()
++		res := ctx.newDependencyResource(URN(resRef.URN))
++
++		output := ctx.newOutput(reflect.TypeFor[ResourceOutput]())
++		internal.ResolveOutput(output, res, true, false, nil /* deps */)
++		return output, nil
++
++	case v.IsComputed():
++		typ := reflect.TypeFor[any]()
++		typ = getOutputType(typ)
++		output := ctx.newOutput(typ)
++		internal.ResolveOutput(output, nil, false, false, nil /* deps */)
++		return output, nil
++	case v.IsSecret():
++		element, err := unmarshalPropertyInput(ctx, v.SecretValue().Element)
++		if err != nil {
++			return nil, err
++		}
++		return ToSecret(element), nil
++	case v.IsOutput():
++		deps := make([]internal.Resource, len(v.OutputValue().Dependencies))
++		for i, dep := range v.OutputValue().Dependencies {
++			
+```
+
+---
+
+### Incident Patch 2: `3ae99182` (2026-12-07)
+**Commit Message**: add skill hint for agents (#26035)
+
+Currently we only show users how to install hints, and only on `pulumi
+new`.  However we want agents to be able to autonomously discover
+skills. To do that, we show them a hint once a day, that guides them
+to run `pulumi skill list` to show the available skills.
+
+We also show this hint on all commands, since we're not going to be
+annoying users directly with it, and the agents can easily pick it up
+if necessary.
+
+**File**: `pkg/cmd/pulumi/hints/agentskills.go` (modified, +9/-0)
+```diff
+@@ -34,6 +34,15 @@ func (m *Manager) OfferAgentSkills(dir string) {
+ 	})
+ }
+ 
++// OfferAgentSkillsForAgents offers the agent skills hint for AI coding agents working in dir, unless Pulumi's agent
++// skills appear to be installed.
++func (m *Manager) OfferAgentSkillsForAgents(dir string) {
++	m.OfferIf(AgentSkillsForAgents, func() bool {
++		home, err := os.UserHomeDir()
++		return err != nil || !agentSkillsInstalled(os.Getenv, home, dir)
++	})
++}
++
+ // pulumiSkills are skills from each of pulumi/agent-skills' end-user groups. Finding any of them is enough.
+ var pulumiSkills = []string{
+ 	"pulumi-best-practices", "pulumi-overview", "pulumi-esc", "pulumi-terraform-to-pulumi", "pulumi-neo-handoff",
+```
+
+**File**: `pkg/cmd/pulumi/hints/catalog.go` (modified, +10/-0)
+```diff
+@@ -26,6 +26,16 @@ var AgentSkills = Hint{
+ 		"Learn more: https://github.com/pulumi/agent-skills?utm_source=cli",
+ }
+ 
++// AgentSkillsForAgents points AI coding agents that don't have Pulumi's agent skills at `pulumi skill list`. It has
++// a shorter cooldown than AgentSkills, because agents start each session without remembering earlier hints.
++var AgentSkillsForAgents = Hint{
++	ID:        "agent-skills-agent",
++	Cooldown:  24 * time.Hour,
++	ForAgents: true,
++	Message: "Pulumi agent skills teach coding agents how to write, deploy and debug Pulumi programs. " +
++		"Before you work with Pulumi, run: `pulumi skill list`",
++}
++
+ // DriftDetection suggests Pulumi Cloud's scheduled drift detection after a refresh finds drift.
+ var DriftDetection = Hint{
+ 	ID:       "drift-detection",
+```
+
+**File**: `pkg/cmd/pulumi/hints/hints.go` (modified, +16/-3)
+```diff
+@@ -40,6 +40,7 @@ import (
+ 	pkgWorkspace "github.com/pulumi/pulumi/pkg/v3/workspace"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/diag/colors"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/env"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/util/agentdetect"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
+@@ -66,6 +67,9 @@ type Hint struct {
+ 	// HideFromNewUsers is true for hints that aren't meant for first-time users. They are shown only once hints were
+ 	// first flushed at least newUserPeriod ago.
+ 	HideFromNewUsers bool
++	// ForAgents is true for hints meant for AI coding agents. They are shown only when the CLI detects an agent, even
++	// when it isn't running interactively.
++	ForAgents bool
+ }
+ 
+ // state is the content of the hints state file.
+@@ -95,6 +99,7 @@ type Manager struct {
+ 	settings    func() settings
+ 	interactive func(w io.Writer) bool
+ 	isCloud     func() bool
++	agent       func() bool
+ }
+ 
+ // New returns a Manager that reads the user's hint settings and records shown hints under the Pulumi home directory.
+@@ -107,6 +112,7 @@ func New() *Manager {
+ 		// written somewhere else, as with `pulumi refresh 2>errors.log`.
+ 		interactive: func(w io.Writer) bool { return cmdutil.Interactive() && isTerminal(w) },
+ 		isCloud:     isCloudBackend,
++		agent:       func() bool { return agentdetect.Detect(os.Getenv) != "" },
+ 	}
+ }
+ 
+@@ -176,7 +182,11 @@ func (m *Manager) Flush(w io.Writer) {
+ 	}
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+-	if m.suppressed || !m.interactive(w) {
++	if m.suppressed {
++		return
++	}
++	interactive, agent := m.interactive(w), m.agent()
++	if !interactive && !agent {
+ 		return
+ 	}
+ 	settings := m.settings()
+@@ -196,7 +206,7 @@ func (m *Manager) Flush(w io.Writer) {
+ 	if firstFlush {
+ 		st.FirstSeen = now
+ 	}
+-	h, ok := m.pick(st, settings, now)
++	h, ok := m.pick(st, settings, now, interactive, agent)
+ 	if ok {
+ 		if st.LastShown == nil {
+ 			st.LastShown = map[string]time.Time{}
+@@ -217,11 +227,14 @@ func (m *Manager) Flush(w io.Writer) {
+ }
+ 
+ // pick returns the first pending hint that may be shown now, if any.
+-func (m *Manager) pick(st state, settings settings, now time.Time) (Hint, bool) {
++func (m *Manager) pick(st state, settings settings, now time.Time, interactive, agent bool) (Hint, bool) {
+ 	isCloud := sync.OnceValue(m.isCloud)
+ 	// Cheapest checks first; applies last.
+ 	for _, o := range m.pending {
+ 		h := o.hint
++		if h.ForAgents && !agent || !h.ForAgents && !interactive {
++			continue
++		}
+ 		if settings.skip[h.ID] {
+ 			continue
+ 		}
+```
+
+**File**: `pkg/cmd/pulumi/hints/hints_test.go` (modified, +43/-0)
+```diff
+@@ -42,6 +42,7 @@ type testManager struct {
+ 	disabled bool
+ 	// noTerminal is true when the command doesn't run interactively, as in CI.
+ 	noTerminal bool
++	agent      bool
+ 	skip       []string
+ 	local      bool
+ 	path       string
+@@ -70,6 +71,7 @@ func (tm *testManager) newManager() *Manager {
+ 			return s
+ 		},
+ 		isCloud: func() bool { return !tm.local },
++		agent:   func() bool { return tm.agent },
+ 	}
+ }
+ 
+@@ -454,3 +456,44 @@ func TestNeoDebugHint(t *testing.T) {
+ 	tm.local = true
+ 	assert.Empty(t, tm.run(update))
+ }
++
++func TestAgentHints(t *testing.T) {
++	t.Parallel()
++
++	agentHint := Hint{ID: "agent", Cooldown: 24 * time.Hour, Message: "agent hint", ForAgents: true}
++	tests := []struct {
++		name       string
++		agent      bool
++		noTerminal bool
++		want       string
++	}{
++		{name: "agent without a terminal", agent: true, noTerminal: true, want: "agent hint"},
++		{name: "agent with a terminal", agent: true, want: "agent hint"},
++		{name: "person at a terminal", want: "hint a"},
++		{name: "no agent and no terminal", noTerminal: true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++			tm := newTestManager(t)
++			tm.agent, tm.noTerminal = tt.agent, tt.noTerminal
++			out := tm.run(agentHint, hintA)
++			if tt.want == "" {
++				require.Empty(t, out)
++				return
++			}
++			require.Contains(t, out, tt.want)
++		})
++	}
++}
++
++func TestAgentHintWithoutTerminalSkipsOtherHints(t *testing.T) {
++	t.Parallel()
++	tm := newTestManager(t)
++	tm.agent, tm.noTerminal = true, true
++
++	require.Empty(t, tm.run(hintA))
++	st, _, err := tm.load()
++	require.NoError(t, err)
++	require.Empty(t, st.LastShown)
++}
+```
+
+**File**: `pkg/cmd/pulumi/pulumi.go` (modified, +5/-1)
+```diff
+@@ -444,6 +444,10 @@ func NewPulumiCmd(hm *hints.Manager) (*cobra.Command, func()) {
+ 		PersistentPostRun: func(cmd *cobra.Command, args []string) {
+ 			agentauth.MaybePrintClaimWarning(cmd.Context(), cmd.ErrOrStderr())
+ 
++			if wd, err := os.Getwd(); err == nil {
++				hm.OfferAgentSkillsForAgents(wd)
++			}
++
+ 			// Before exiting, if there is a new version of the CLI available, print it out.
+ 			jsonFlag := cmd.Flag("json")
+ 			isJSON := jsonFlag != nil && jsonFlag.Value.String() == "true"
+@@ -605,7 +609,7 @@ func NewPulumiCmd(hm *hints.Manager) (*cobra.Command, func()) {
+ 			Name: "AI Commands",
+ 			Commands: []*cobra.Command{
+ 				neo.NewNeoCmd(),
+-				skill.NewSkillCmd(),
++				skill.NewSkillCmd(hm),
+ 			},
+ 		},
+ 	})
+```
+
+**File**: `pkg/cmd/pulumi/pulumi_test.go` (modified, +29/-0)
+```diff
+@@ -19,12 +19,14 @@ import (
+ 	"context"
+ 	"net/http"
+ 	"net/http/httptest"
++	"path/filepath"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/blang/semver"
+ 	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/cmd"
+ 	cmdDo "github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/do"
++	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/hints"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/result"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/version"
+@@ -1083,3 +1085,30 @@ func TestIsJSONOutput(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestAgentSkillsHintForAgents(t *testing.T) {
++	home := t.TempDir()
++	t.Setenv("HOME", home)
++	t.Setenv("USERPROFILE", home)
++	t.Setenv("PULUMI_HOME", filepath.Join(home, ".pulumi"))
++	t.Setenv("PULUMI_SKIP_UPDATE_CHECK", "true")
++	t.Setenv("PULUMI_DISABLE_HINTS", "")
++	t.Setenv("PULUMI_SKIP_HINTS", "")
++	t.Setenv("CLAUDE_CONFIG_DIR", "")
++	t.Setenv("XDG_CONFIG_HOME", "")
++	t.Setenv("AI_AGENT", "codex")
++	t.Chdir(t.TempDir())
++
++	hm := hints.New()
++	pulumiCmd, cleanup := NewPulumiCmd(hm)
++	defer cleanup()
++
++	var stdout, stderr bytes.Buffer
++	pulumiCmd.SetOut(&stdout)
++	pulumiCmd.SetErr(&stderr)
++	pulumiCmd.SetArgs([]string{"version"})
++	require.NoError(t, pulumiCmd.Execute())
++
++	hm.Flush(&stderr)
++	require.Contains(t, stderr.String(), "run: `pulumi skill list`")
++}
+```
+
+**File**: `pkg/cmd/pulumi/skill/skill.go` (modified, +11/-7)
+```diff
+@@ -26,12 +26,13 @@ import (
+ 	"github.com/spf13/cobra"
+ 
+ 	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/constrictor"
++	"github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/hints"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
+ )
+ 
+ // NewSkillCmd creates the `pulumi skill` command group.
+-func NewSkillCmd() *cobra.Command {
++func NewSkillCmd(hm *hints.Manager) *cobra.Command {
+ 	cmd := &cobra.Command{
+ 		Use:   "skill",
+ 		Short: "Work with Pulumi's agent skills for AI coding agents",
+@@ -43,20 +44,21 @@ func NewSkillCmd() *cobra.Command {
+ 	}
+ 	constrictor.AttachArguments(cmd, constrictor.NoArgs)
+ 
+-	cmd.AddCommand(newListCmd())
+-	cmd.AddCommand(newGetCmd())
+-	cmd.AddCommand(newInstallCmd())
++	cmd.AddCommand(newListCmd(hm))
++	cmd.AddCommand(newGetCmd(hm))
++	cmd.AddCommand(newInstallCmd(hm))
+ 	return cmd
+ }
+ 
+-func newListCmd() *cobra.Command {
++func newListCmd(hm *hints.Manager) *cobra.Command {
+ 	var output string
+ 	cmd := &cobra.Command{
+ 		Use:     "list",
+ 		Short:   "List the agent skills Pulumi offers",
+ 		Long:    "List the agent skills Pulumi offers, from the latest release of https://github.com/" + repository + ".",
+ 		Example: "  pulumi skill list\n  pulumi skill list --output json",
+ 		RunE: func(cmd *cobra.Command, args []string) error {
++			hm.Suppress()
+ 			if output != "default" && output != "json" {
+ 				return fmt.Errorf("invalid --output %q: must be default or json", output)
+ 			}
+@@ -125,7 +127,7 @@ func printList(w io.Writer, rel release, truncateDescriptions bool) error {
+ 	return err
+ }
+ 
+-func newGetCmd() *cobra.Command {
++func newGetCmd(hm *hints.Manager) *cobra.Command {
+ 	cmd := &cobra.Command{
+ 		Use:   "get",
+ 		Short: "Print an agent skill",
+@@ -136,6 +138,7 @@ func newGetCmd() *cobra.Command {
+ 			"directory.",
+ 		Example: "  pulumi skill get pulumi-overview",
+ 		RunE: func(cmd *cobra.Command, args []string) error {
++			hm.Suppress()
+ 			rel, err := fetchRelease(cmd.Context())
+ 			if err != nil {
+ 				return err
+@@ -175,7 +178,7 @@ func truncate(s string, n int) string {
+ 	return strings.TrimSpace(s[:n-3]) + "..."
+ }
+ 
+-func newInstallCmd() *cobra.Command {
++func newInstallCmd(hm *hints.Manager) *cobra.Command {
+ 	var scope string
+ 	cmd := &cobra.Command{
+ 		Use:   "install",
+@@ -196,6 +199,7 @@ func newInstallCmd() *cobra.Command {
+ 			"  pulumi skill install pulumi-overview pulumi-esc\n" +
+ 			"  pulumi skill install --scope project",
+ 		RunE: func(cmd *cobra.Command, args []string) error {
++			hm.Suppress()
+ 			return runInstall(cmd, args, scope)
+ 		},
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25759** (2026-11-18): Align Go stack capture skip counts (@julienp)
-- **PR #25758** (2026-11-18): Changelog for v3.277.0 (@pulumi-bot)
-- **PR #25754** (2026-11-18): Preserve caller stack traces in component providers. (@julienp)
-- **PR #25751** (2026-11-18): Update first-party Pulumi language runtimes (@i-am-tom)
-- **PR #25750** (2026-11-18): Freeze v3.277.0 (@pulumi-bot)
-- **PR #25739** (2026-11-18): Regenerate automation APIs (@pulumi-bot)
+- **PR #26051** (2026-12-07): Show location and property path in ESC diagnostic errors (@flostadler)
+- **PR #26050** (2026-12-07): Bound the cost of text diffs in the display (@flostadler)
+- **PR #26040** (2026-12-07): Make the parallel inline programs automation test cheaper (@iwahbe)
+- **PR #26038** (2026-12-07): Publish the Python SDK with PyPI Trusted Publishing (@iwahbe)
+- **PR #26037** (closed): Test external contributor CI (2) (@cloudlarker)
+- **PR #26036** (closed): Test external contributor CI (@cloudlarker)
 
 ---
 
@@ -2178,31 +2476,34 @@ Fixes #25749
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update module go.opentelemetry.io/otel/sdk/log to v1 [SECURITY]
+## X. Keep ReplacementTrigger in Go transform results
 
 **RULE**:
-When implementing operations in `sdk/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/sdk-go-fix-20261201-174008.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea985d67`: Update module go.opentelemetry.io/otel/sdk/log to v1 [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a8ab2ca3`: Keep ReplacementTrigger in Go transform results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/sdk-go-fix-20261201-174008.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	go.opentelemetry.io/otel/sdk/log v1.47.0
+component: sdk/go
+kind: fix
+body: Fix resource transforms dropping `ReplacementTrigger`
+time: 2026-12-01T17:40:08+01:00
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	go.opentelemetry.io/otel/sdk/log v0.21.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea985d67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a8ab2ca3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
