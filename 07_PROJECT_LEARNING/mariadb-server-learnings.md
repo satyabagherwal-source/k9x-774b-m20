@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `ebb93fd0`  
+> **Source Version**: `faeba1da`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T22:00:00.794Z  
+> **Timestamp**: 2026-12-08T03:11:40.845Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T22:00:00.789Z  
+> **Harvest Timestamp**: 2026-12-08T03:11:40.839Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8704 stars
+- **Stars / Engagement**: 8731 stars
 
 ---
 
@@ -1620,10 +1620,8 @@ C_MODE_END
   > @copilot resolve the merge conflicts in this pull request
   >  > @copilot resolve the merge conflicts in this pull request  The merge is blocked by the `libmariadb` submodule: the MFA commit `9a388d28` and main's newer connector commit `9fe7000e` have diverged. Selecting either would lose the other's changes. Could you publish a connector commit that combines both and provide its SHA? I aborted the incomplete merge; no changes were committed.
 
-- **Issue #6323** (2026-12-04): **MDEV-42741 innodb_log_archive=ON debug assertion failure**
-  *Symptoms*: #6188 introduced a bogus debug assertion that would fail when the checkpoint mini-transaction at the end of a log file comprises some `FILE_MODIFY` records.  `recv_sys_t::find_checkpoint()`: Correct the debug assertion by referring to the actual end of the `FILE_CHECKPOINT` mini-transaction.  `recv_sys_t::find_checkpoint_archived()`: Remember the end of the latest `FILE_CHECKPOINT` mini-transaction in the debug-only variable `found_checkpoint_end`.  Co-developed by: @Thirunarayanan Assisted-by: Claude:claude-opus-5-5
-  **Post-Mortem & Fix Analysis**:
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/MariaDB/server?pullRequest=6323) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/MariaDB/server?pullRequest=6323) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/MariaDB/server?pullRequest=6323) it.</sub>
+- **Issue #6327** (2026-12-08): **MDEV-42753 EXISTS returns wrong results for SELECT * with EXCEPT or INTERSECT**
+  *Symptoms*: On 10.11, this query returns 0 when `t1.a` contains 1 and 2 and the only value in `t2.a` is 1. Naming `a` in both operands gives the correct result of 1.  ```sql SELECT EXISTS (SELECT * FROM t1 EXCEPT SELECT * FROM t2); ```  In `sql/sql_base.cc`, `setup_wild()` replaces `*` with the constant `1` even when `EXISTS` contains a set operation. This makes `EXCEPT` and `INTERSECT` compare constants and can cause error 1222 when another operand names multiple columns. In set operations inside `EXISTS`, `*` now expands to its columns as it does outside `EXISTS`.  `main.set_operation` covers the MDEV-42753 queries and the query from MDEV-42063. Wrapping the parenthesized `INTERSECT` operand in the MDEV-42063 query as `SELECT * FROM (...)` exposes it to the same bug. The test executes the opening `EXCEPT` query twice as a prepared statement.  Four MDEV-28619 cases in `main.win_orderby` ran only because `*` was replaced with `1` inside `EXISTS`, in a `SELECT` with no `FROM` clause. They now use `SELECT 1` there; the original form of the first case expects `ER_NO_TABLES_USED`. With this change applied to the 10.11 tree just before the MDEV-28619 fix (the parent of `6d9f47cbdb3`), all four `SELECT 1` cases crash in `Window_funcs_sort::setup()`.  On a 10.11 debug build at `7b22cf455be` with the fix, `main.set_operation` and `main.win_orderby` passed with the default protocol and with `--ps-protocol`, `--view-protocol` and `--cursor-protocol`. Both tests failed after reverting `setup_wild()
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1640,398 +1638,223 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e31700a` (2026-12-04)
-**Commit Message**: MDEV-42741 innodb_log_archive=ON debug assertion failure
+### Incident Patch 1: `faeba1da` (2026-11-24)
+**Commit Message**: MDEV-41142: Deprecate rpl_semi_sync_{master,slave}_trace_level
 
-commit 518761d1d72154d2ca686f2314ad640763f67ced (MDEV-42350)
-introduced a bogus debug assertion that would fail when the
-checkpoint mini-transaction at the end of a log file comprises
-some FILE_MODIFY records.
+Both variables are dead options that have no effect on server behavior.
+Mark them as deprecated with no replacement, keeping the existing
+implementation and ON_UPDATE() handlers until MDEV-41143 removes them.
 
-recv_sys_t::find_checkpoint(): Correct the debug assertion by
-referring to the actual end of the FILE_CHECKPOINT mini-transaction.
+The deprecation is introduced in 13.3.0, so extend the version band in
+sql/deprecation.h to cover deprecations up to 14.2 and add the matching
+2032 row to the release table (removal is allowed from 19.0).
 
-recv_sys_t::find_checkpoint_archived(): Remember the end of the latest
-FILE_CHECKPOINT mini-transaction in the debug-only variable
-found_checkpoint_end.
-
-Co-developed by: Thirunarayanan Balathandayuthapani
-Assisted-by: Claude:claude-opus-5-5
-
-**File**: `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result` (added, +51/-0)
+**File**: `mysql-test/main/mysqld--help.result` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,51 @@
-+#
-+# MDEV-42741 innodb_log_archive=ON recovery fails
-+# if the log only contains a checkpoint at the end
-+#
-+SET GLOBAL innodb_log_archive=OFF;
-+SET GLOBAL innodb_file_per_table=OFF;
+@@ -1379,7 +1379,8 @@ The following specify which files/extra groups are read (specified before remain
+  The timeout value (in ms) for semi-synchronous
+  replication in the master
+  --rpl-semi-sync-master-trace-level=# 
+- The tracing level for semi-sync replication
++ The tracing level for semi-sync replication. Deprecated,
++ will be removed in a future release.
+  --rpl-semi-sync-master-wait-no-slave 
+  Wait until timeout when no semi-synchronous replication
+  slave is available
+@@ -1398,7 +1399,8 @@ The following specify which files/extra groups are read (specified before remain
+  io_thread's connection on master. This timeout comes into
+  play when stop slave is executed
+  --rpl-semi-sync-slave-trace-level=# 
+- The tracing level for semi-sync replication
++ The tracing level for semi-sync replication. Deprecated,
++ will be removed in a future release.
+  --safe-mode         Skip some optimize stages (for testing). Deprecated, will
+  be removed in a future release.
+  --safe-user-create  Don't allow new user creation by the user who has no
+```
+
+**File**: `mysql-test/suite/rpl/r/rpl_semisync_ali_issues.result` (modified, +20/-0)
+```diff
+@@ -137,17 +137,37 @@ truncate table t1;
+ connection slave;
+ # Test rpl_semi_sync_slave_trace_level
+ SET GLOBAL rpl_semi_sync_slave_trace_level= 1;
 +Warnings:
-+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
-+CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
-+ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
-+SELECT seq a, '' b FROM seq_1_to_14100;
-+SET GLOBAL innodb_file_per_table=ON;
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_slave_trace_level= 16;
 +Warnings:
-+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
-+CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
-+SELECT space INTO @space FROM information_schema.innodb_sys_tables
-+WHERE name='test/t2';
-+SET GLOBAL
-+innodb_max_purge_lag_wait=0,
-+innodb_log_archive=OFF,
-+innodb_log_checkpoint_now=ON,
-+innodb_log_file_size=16777216;
-+SET @save_dbug= @@GLOBAL.debug_dbug;
-+SET GLOBAL innodb_log_archive=ON;
-+# Measure the size of a checkpoint that contains FILE_MODIFY
-+SET debug_dbug='+d,skip_page_checksum';
-+SET GLOBAL innodb_saved_page_number_debug=0;
-+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
-+SET GLOBAL innodb_log_checkpoint_now=ON;
-+# Make the checkpoint end at a multiple of 4096 bytes in the log file
-+SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
-+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
-+SET GLOBAL innodb_saved_page_number_debug=0;
-+SET GLOBAL innodb_fil_make_page_dirty_debug=0;
-+SET GLOBAL innodb_saved_page_number_debug=$big;
-+SET debug_dbug=@save_dbug;
-+# Write the checkpoint, and stop before the second one
-+connect  con1,localhost,root,,;
-+SET DEBUG_SYNC='buf_flush_wait_after_checkpoint SIGNAL checkpointed WAIT_FOR go';
-+SET GLOBAL innodb_log_checkpoint_now=ON;
-+connection default;
-+SET DEBUG_SYNC='now WAIT_FOR checkpointed';
-+# Kill the server
-+disconnect con1;
-+# restart
-+SELECT COUNT(*) FROM t1;
-+COUNT(*)
-+14100
-+SET GLOBAL innodb_log_archive=OFF;
-+SET GLOBAL innodb_log_archive=$archive;
-+DROP TABLE t1, t2;
-```
-
-**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery.test` (modified, +1/-0)
-```diff
-@@ -1 +1,2 @@
-+--source include/skip_innodb_log_archive.inc # innodb_encrypt_log
- --source ../../innodb/t/log_archive_recovery.test
-```
-
-**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery_debug.opt` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+--innodb-encrypt-log=ON
-+--plugin-load-add=$FILE_KEY_MANAGEMENT_SO
-+--loose-file-key-management
-+--loose-file-key-management-filename=$MYSQL_TEST_DIR/std_data/logkey.txt
-+--file-key-management-encryption-algorithm=aes_cbc
-```
-
-**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery_debug.test` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+--source include/skip_innodb_log_archive.inc # innodb_encrypt_log
-+--source ../../innodb/t/log_archive_recovery_debug.test
-```
-
-**File**: `mysql-test/suite/innodb/r/log_archive_recovery_debug.result` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+#
-+# MDEV-42741 innodb_log_archive=ON recovery fails
-+# if the log only contains a checkpoint at the end
-+#
-+SET GLOBAL innodb_log_archive=OFF;
-+SET GLOBAL innodb_file_per_table=OFF;
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_slave_trace_level= 64;
 +Warnings:
-+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
-+CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
-+ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
-+SELECT seq a, '' b FROM seq_1_to_14100;
-+SET GLOBAL innodb_file_per_table=ON;
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_slave_trace_level= 128;
 +Warnings:
-+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
-+CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
-+SELECT space INTO @space FROM information_schema.innodb_sys_tables
-+WHERE name='test/t2';
-+SET GLOBAL
-+innodb_max_purge_lag_wait=0,
-+innodb_log_archive=OFF,
-+innodb_log_checkpoint_now=ON,
-+innodb_log_file_size=16777216;
-+SET @save_dbug= @@GLOBAL.debug_dbug;
-+SET GLOBAL innodb_log_archive=ON;
-+# Measure the size of a checkpoint that contains FILE_MODIFY
-+SET debug_dbug='+d,skip_page_checksum';
-+SET GLOBAL innodb_saved_page_number_debug=0;
-+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
-+SET GLOBAL innodb_log_checkpoint_now=ON;
-+# Make the checkpoint end at a multiple of 4096 bytes in the log file
-+SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
-+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
-+SET GLOBAL innodb_saved_page_number_debug=0;
-+SET GLOBAL innodb_fil_make_page_dirty_debug=0;
-+SET GLOBAL innodb_saved_page_number_debug=$big;
-+SET debug_dbug=@save_dbug;
-+# Write the checkpoint, and stop before the second one
-+connect  con1,localhost,root,,;
-+SET DEBUG_SYNC='buf_flush_wait_after_checkpoint SIGNAL checkpointed WAIT_FOR go';
-+SET GLOBAL innodb_log_checkpoint_now=ON;
-+connection default;
-+SET DEBUG_SYNC='now WAIT_FOR checkpointed';
-+# Kill the server
-+disconnect con1;
-+# restart
-+SELECT COUNT(*) FROM t1;
-+COUNT(*)
-+14100
-+SET GLOBAL innodb_log_archive=OFF;
-+SET GLOBAL innodb_log_archive=$archive;
-+DROP TABLE t1, t2;
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_slave_trace_level= 32;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ connection master;
+ # Test rpl_semi_sync_master_trace_level
+ SET GLOBAL rpl_semi_sync_master_trace_level= 1;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_master_trace_level= 16;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_master_trace_level= 64;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_master_trace_level= 128;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ SET GLOBAL rpl_semi_sync_master_trace_level= 32;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ # Test rpl_semi_sync_master_timeout
+ SET GLOBAL rpl_semi_sync_master_timeout= 1000;
+ SET GLOBAL rpl_semi_sync_master_timeout= 10000;
 ```
 
-**File**: `mysql-test/suite/innodb/t/log_archive_recovery_debug.test` (added, +179/-0)
+**File**: `mysql-test/suite/sys_vars/r/i_s_system_variables_deprecated.result` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,179 @@
-+--source include/have_innodb.inc
-+--source include/have_debug.inc
-+--source include/have_debug_sync.inc
-+--source include/have_sequence.inc
-+--source include/not_embedded.inc
-+
-+--echo #
-+--echo # MDEV-42741 innodb_log_archive=ON recovery fails
-+--echo # if the log only contains a checkpoint at the end
-+--echo #
-+
-+# The last checkpoint is FILE_MODIFY records and FILE_CHECKPOINT, and it ends
-+# exactly at the end of the log file. The next log file has no checkpoint.
-+
-+--let $archive=`SELECT @@innodb_log_archive`
-+SET GLOBAL innodb_log_archive=OFF;
-+
-+# t1 is in the system tablespace (pages for padding, more than 4 MiB of log)
-+SET GLOBAL innodb_file_per_table=OFF;
-+CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
-+ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
-+SELECT seq a, '' b FROM seq_1_to_14100;
-+
-+# t2 has its own .ibd file, so that checkpoints will write FILE_MODIFY for it
-+SET GLOBAL innodb_file_per_table=ON;
-+CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
-+SELECT space INTO @space FROM information_schema.innodb_sys_tables
-+WHERE name='test/t2';
-+
-+# The setup resembles ../include/log_archive_recovery_setup.inc
-+# but here we create FILE_MODIFY records for test/t2.ibd.
-+
-+SET GLOBAL
-+innodb_max_purge_lag_wait=0,
-+innodb_log_archive=OFF,
-+innodb_log_checkpoint_now=ON,
-+innodb_log_file_size=16777216;
-+SET @save_dbug= @@GLOBAL.debug_dbug;
-+
-+# Get the first LSN (file name) and the log capacity
-+--perl
-+open(my $f, '<', "$ENV{MARIADB_DATADIR}/ib_logfile0") or die "$!";
-+read($f, my $h, 16);
-+open(my $o, '>', "$ENV{MYSQLTEST_VARDIR}/tmp/first_lsn.inc") or die "inc: $!";
-+(my $hi,$lo)=unpack('x8NN', $h);
-+printf $o "--let FIRST_LSN= %08x%08x\n", $hi, $lo;
-+print $o "--let \$capacity= ", (-s $f) - 12288, "\n";
-+close($f);
-+EOF
-+--source $MYSQLTEST_VARDIR/tmp/first_lsn.inc
-+--remove_file $MYSQLTEST_VARDIR/tmp/first_lsn.inc
-+
-+# A previous test may have recreated the file recently. Ensure that at
-+# least 4 MiB of log has been written since the start of the current
-+# lap, so that the log archive file will be large enough.
-+--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
-+--let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
-+--let $pad= 0
-+--disable_query_log
-+while (`SELECT $lsn - $lap < 4194304 + 65536`)
-+{
-+  inc $pad;
-+  eval UPDATE t1 SET b=REPEAT(CHAR(64+$pad MOD 60),255) WHERE a<=1000;
-+  --let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
-+  --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
-+}
-+if ($pad)
-+{
-+  SET GLOBAL innodb_max_purge_lag_wait=0, innodb_log_checkpoint_now=ON;
-+}
-+--enable_query_log
-+
-+SET GLOBAL innodb_log_archive=ON;
-+
-+# size of a lone FILE_CHECKPOINT
-+--let $fc=`SELECT 16 + 8 * @@innodb_encrypt_log`
-+
-+--echo # Measure the size of a checkpoint that contains FILE_MODIFY
-+SET debug_dbug='+d,skip_page_checksum';
-+SET GLOBAL innodb_saved_page_number_debug=0;
-+# name t2, so that the next checkpoint will write FILE_MODIFY for it
-+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
-+--let $lsn0= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
-+# This writes two checkpoints: FILE_MODIFY+FILE_CHECKPOINT, then FILE_CHECKPOINT
-+SET GLOBAL innodb_log_checkpoint_now=ON;
-+--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
-+--let $cp=`SELECT $lsn - $lsn0 - $fc`
-+if (`SELECT $cp <= $fc`)
-+{
-+  --die Test setup failed: no FILE_MODIFY in the checkpoint
-+}
-+
-+--echo # Make the checkpoint end at a multiple of 4096 bytes in the log file
-+SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
-+--let $big= query_get_value(SELECT MIN(PAGE_NUMBER) AS p FROM information_schema.INNODB_BUFFER_PAGE WHERE SPACE=0 AND PAGE_NUMBER >= 128, p, 1)
-+
-+if ($big < 128)
-+{
-+  --die Wrong page number: $big<128;
-+}
-+if ($big > 16511)
-+{
-+  --die Wrong page number: $big>16511;
-+}
-+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
-+# WRITE records of $n bytes (page 0) and $n+1 bytes (page 128 to 16511),
-+# $n=10+8*innodb_encrypt_log, will advance the LSN.
-+SET GLOBAL innodb_saved_page_number_debug=0;
-+--let $lsn0= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
-+SET GLOBAL innodb_fil_make_page_dirty_debug=0;
-+--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
-+let $n=`SELECT $lsn - $lsn0`;
-+if (`SELECT $n NOT IN (10,18)`)
-+{
-+  --die Test setup failed: $n not in (10,18)
-+}
-+
-+--let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
-+--let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
-+--let SIZE= `SELECT $end - $lap + 12288`
-+if (`SELECT $SIZE < 4194304`)
-+{
-+  --die Test setup failed: $SIZE < 4 MiB of log since LSN $lap
-+}
-+--let $long= `SELECT ($end - $cp - $lsn) MOD $n`
-+--let $short= `SELECT ($end - $cp - $lsn - ($n + 1) * $long) DIV $n`
-+--disable_query_log
-
+@@ -14,6 +14,8 @@ METADATA_LOCKS_CACHE_SIZE	NULL
+ METADATA_LOCKS_HASH_INSTANCES	NULL
+ OLD_PASSWORDS	NULL
+ OPTIMIZER_ADJUST_SECONDARY_KEY_COSTS	NULL
++RPL_SEMI_SYNC_MASTER_TRACE_LEVEL	NULL
++RPL_SEMI_SYNC_SLAVE_TRACE_LEVEL	NULL
+ SQL_NOTES	note_verbosity
+ TX_ISOLATION	transaction_isolation
+ TX_READ_ONLY	transaction_read_only
 ```
 
-**File**: `storage/innobase/buf/buf0flu.cc` (modified, +8/-0)
+**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_master_trace_level_basic.result` (modified, +6/-0)
 ```diff
-@@ -29,6 +29,7 @@ Created 11/11/1995 Heikki Tuuri
- #include <my_service_manager.h>
- #include <mysql/service_thd_wait.h>
- #include <sql_class.h>
-+#include <debug_sync.h>
- 
- #include "buf0flu.h"
- #include "buf0lru.h"
-@@ -2405,6 +2406,13 @@ ATTRIBUTE_COLD void buf_flush_wait(lsn_t lsn, bool checkpoint) noexcept
-     mysql_mutex_unlock(&buf_pool.flush_list_mutex);
-     os_aio_wait_until_no_pending_writes(false);
- 
-+    /* If checkpoint==true, the page cleaner has written a checkpoint. A
-+    checkpoint that wrote FILE_MODIFY records will be followed by another
-+    checkpoint that consists of FILE_CHECKPOINT only, which is requested
-+    below. Neither log_sys.latch nor buf_pool.flush_list_mutex is being held
-+    here, which allows tests to stop in between (MDEV-42741). */
-+    DEBUG_SYNC_C("buf_flush_wait_after_checkpoint");
-+
-     log_sys.latch.wr_lock();
-     mysql_mutex_lock(&buf_pool.flush_list_mutex);
- 
+@@ -20,6 +20,8 @@ select * from information_schema.session_variables where variable_name='rpl_semi
+ VARIABLE_NAME	VARIABLE_VALUE
+ RPL_SEMI_SYNC_MASTER_TRACE_LEVEL	32
+ set global rpl_semi_sync_master_trace_level=16;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ set session rpl_semi_sync_master_trace_level=99;
+ ERROR HY000: Variable 'rpl_semi_sync_master_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
+ select @@global.rpl_semi_sync_master_trace_level;
+@@ -41,6 +43,8 @@ VARIABLE_NAME	VARIABLE_VALUE
+ RPL_SEMI_SYNC_MASTER_TRACE_LEVEL	16
+ NOTE: Value can also be set to values that are combinations of values
+ set global rpl_semi_sync_master_trace_level=42;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ select @@global.rpl_semi_sync_master_trace_level;
+ @@global.rpl_semi_sync_master_trace_level
+ 42
+@@ -65,6 +69,8 @@ ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_master_trace_lev
+ set global rpl_semi_sync_master_trace_level="some text";
+ ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_master_trace_level'
+ SET @@global.rpl_semi_sync_master_trace_level = @start_global_value;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ select @@global.rpl_semi_sync_master_trace_level;
+ @@global.rpl_semi_sync_master_trace_level
+ 32
 ```
 
-**File**: `storage/innobase/log/log0recv.cc` (modified, +7/-4)
+**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_master_trace_level_grant.result` (modified, +4/-0)
 ```diff
-@@ -69,6 +69,8 @@ bool	recv_needed_recovery;
- /** TRUE if writing to the redo log (mtr_commit) is forbidden.
- Protected by log_sys.latch. */
- bool	recv_no_log_write = false;
-+/** the end of the last found FILE_CHECKPOINT mini-transaction */
-+static lsn_t found_checkpoint_end;
- #endif /* UNIV_DEBUG */
- 
- /** Error from mlog_decode_len() */
-@@ -1964,11 +1966,11 @@ dberr_t recv_sys_t::find_checkpoint()
-           if (err == DB_SUCCESS)
-           {
-             last_checkpoint_no= log_sys.next_checkpoint_no;
--            ut_ad(last_checkpoint_no > uint16_t(4 * log_sys.is_encrypted()) ||
--                  (lsn + SIZE_OF_FILE_CHECKPOINT +
--                   8 * log_sys.is_encrypted()) ==
--                  log_sys.get_first_lsn() + log_sys.capacity());
-+            ut_ad(last_checkpoint_no >= uint16_t(4 * log_sys.is_encrypted()));
-             ut_ad(last_checkpoint_no <= uint16_t{log_t::START_OFFSET});
-+            ut_ad((last_checkpoint_no == uint64_t(4 * log_sys.is_encrypted()))
-+                  == (found_checkpoint_end ==
-+                      log_sys.get_first_lsn() + log_sys.capacity()));
-             if (!recovery_start || i == found_recovery_start)
-               return DB_SUCCESS;
-             log_sys.next_checkpoint_no= UINT16_MAX;
-@@ -5804,6 +5806,7 @@ dberr_t recv_sys_t::find_checkpoint_archived(lsn_t first_lsn, bool silent)
-     if (end_lsn == recovery_start)
-       recovery_start_checkpoint= checkpoint;
-     ut_ad(lsn >= log_sys.get_first_lsn());
-+    ut_d(found_checkpoint_end= lsn);
-     if (UNIV_LIKELY(lsn != log_sys.get_first_lsn()))
-       n_checkpoint++;
-     else
+@@ -23,6 +23,8 @@ GRANT REPLICATION MASTER ADMIN ON *.* TO user1@localhost;
+ connect user1,localhost,user1,,;
+ connection user1;
+ SET GLOBAL rpl_semi_sync_master_trace_level=64;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
+ SET rpl_semi_sync_master_trace_level=64;
+ ERROR HY000: Variable 'rpl_semi_sync_master_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
+ SET SESSION rpl_semi_sync_master_trace_level=64;
+@@ -31,3 +33,5 @@ disconnect user1;
+ connection default;
+ DROP USER user1@localhost;
+ SET @@global.rpl_semi_sync_master_trace_level=@global;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
 ```
 
----
-
-### Incident Patch 2: `98b87fc8` (2026-12-04)
-**Commit Message**: MDEV-42741 test case fixup
-
-Reliably find the first LSN of the archive.
-
-Assisted-by: Claude:claude-opus-5-5
-
-**File**: `mysql-test/suite/innodb/include/log_archive_recovery_setup.inc` (modified, +2/-0)
+**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_slave_trace_level_basic.result` (modified, +6/-0)
 ```diff
-@@ -89,6 +89,8 @@ if (`SELECT $n NOT IN (10,18)`)
- --let $cp=`SELECT $n+6`
- 
- --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
-+# The archive file is named after the start of the current lap
-+--let FIRST_LSN= `SELECT LPAD(LOWER(HEX($lap)), 16, '0')`
- --let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
- --let SIZE= `SELECT $end - $lap + 12288`
- if (`SELECT $SIZE < 4194304`)
+@@ -20,6 +20,8 @@ select * from information_schema.session_variables where variable_name='rpl_semi
+ VARIABLE_NAME	VARIABLE_VALUE
+ RPL_SEMI_SYNC_SLAVE_TRACE_LEVEL	32
+ set global rpl_semi_sync_slave_trace_level=16;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ set session rpl_semi_sync_slave_trace_level=99;
+ ERROR HY000: Variable 'rpl_semi_sync_slave_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
+ select @@global.rpl_semi_sync_slave_trace_level;
+@@ -41,6 +43,8 @@ VARIABLE_NAME	VARIABLE_VALUE
+ RPL_SEMI_SYNC_SLAVE_TRACE_LEVEL	16
+ NOTE: Value can also be set to values that are combinations of values
+ set global rpl_semi_sync_slave_trace_level=42;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ select @@global.rpl_semi_sync_slave_trace_level;
+ @@global.rpl_semi_sync_slave_trace_level
+ 42
+@@ -65,6 +69,8 @@ ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_slave_trace_leve
+ set global rpl_semi_sync_slave_trace_level="some text";
+ ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_slave_trace_level'
+ SET @@global.rpl_semi_sync_slave_trace_level = @start_global_value;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ select @@global.rpl_semi_sync_slave_trace_level;
+ @@global.rpl_semi_sync_slave_trace_level
+ 32
 ```
 
-**File**: `mysql-test/suite/innodb/t/log_archive_recovery_debug.test` (modified, +2/-0)
+**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_slave_trace_level_grant.result` (modified, +4/-0)
 ```diff
-@@ -116,6 +116,8 @@ if (`SELECT $n NOT IN (10,18)`)
- }
+@@ -23,6 +23,8 @@ GRANT REPLICATION SLAVE ADMIN ON *.* TO user1@localhost;
+ connect user1,localhost,user1,,;
+ connection user1;
+ SET GLOBAL rpl_semi_sync_slave_trace_level=64;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+ SET rpl_semi_sync_slave_trace_level=64;
+ ERROR HY000: Variable 'rpl_semi_sync_slave_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
+ SET SESSION rpl_semi_sync_slave_trace_level=64;
+@@ -31,3 +33,5 @@ disconnect user1;
+ connection default;
+ DROP USER user1@localhost;
+ SET @@global.rpl_semi_sync_slave_trace_level=@global;
++Warnings:
++Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
+```
+
+**File**: `sql/deprecation.h` (modified, +2/-0)
+```diff
+@@ -14,6 +14,7 @@ In the current release model, versions are released like the following
+ 2029    15.2            15.3-LTS        16.0            16.1
+ 2030    16.2            16.3-LTS        17.0            17.1
+ 2031    17.2            17.3-LTS        18.0            18.1
++2032    18.2            18.3-LTS        19.0            19.1
+ ...
  
- --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
-+# The archive file is named after the start of the current lap
-+--let FIRST_LSN= `SELECT LPAD(LOWER(HEX($lap)), 16, '0')`
- --let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
- --let SIZE= `SELECT $end - $lap + 12288`
- if (`SELECT $SIZE < 4194304`)
+ A deprecated feature can be removed only when all releases when it's
+@@ -36,6 +37,7 @@ template<uint V> static inline void check_deprecated_version(void)
+      V <= 1107 ? MYSQL_VERSION_ID < 160000 :   /* until 11.4  EOL */
+      V <= 1202 ? MYSQL_VERSION_ID < 170000 :   /* until 11.8  EOL */
+      V <= 1302 ? MYSQL_VERSION_ID < 180000 :   /* until 12.3  EOL */
++     V <= 1402 ? MYSQL_VERSION_ID < 190000 :   /* until 13.3  EOL */
+      V == 999999,    /* only for sys_var::do_deprecated_warning() */
+      "check_deprecated_version failed"
+   );
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #6330** (closed): MDEV-33387 multifactor authentication (@vaintroub)
+- **PR #6327** (closed): MDEV-42753 EXISTS returns wrong results for SELECT * with EXCEPT or INTERSECT (@xnervwang)
 - **PR #6323** (2026-12-04): MDEV-42741 innodb_log_archive=ON debug assertion failure (@dr-m)
+- **PR #6316** (2026-12-07): MDEV-42776 Fix wsrep_running_applier_threads underflow assertion (@janlindstrom)
 - **PR #6314** (2026-12-03): MDEV-42499 don't enclose handlerton members in #ifdef WITH_WSREP (@ayurchen)
-- **PR #6311** (2026-12-03): MDEV-42069: mem_root_dynamic_array_resize_and_set_val does not allow to set values for fixed-size dynamic arrays (@sanja-byelkin)
-- **PR #6310** (2026-12-03): MDEV-42698 add a locking option to wait_for_pending_ops() (@ayurchen)
-- **PR #6306** (2026-12-02): MDEV-42499 Wait for rollback of recovered transactions before IST app… (@sjaakola)
+- **PR #6313** (2026-12-07): MDEV-42758 SET STATEMENT var=value FOR EXECUTE stmt runs stmt with the session value of var if stmt is reprepared (@FooBarrior)
 
 ---
 
@@ -2051,57 +1874,32 @@ Assisted-by: Claude:claude-opus-5-5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MDEV-42741 innodb_log_archive=ON debug assertion failure
+## X. MDEV-41142: Deprecate rpl_semi_sync_{master,slave}_trace_level
 
 **RULE**:
-When implementing operations in `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/main/mysqld--help.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e31700a`: MDEV-42741 innodb_log_archive=ON debug assertion failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `faeba1da`: MDEV-41142: Deprecate rpl_semi_sync_{master,slave}_trace_level. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/main/mysqld--help.result`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#
-# MDEV-42741 innodb_log_archive=ON recovery fails
-# if the log only contains a checkpoint at the end
-#
-SET GLOBAL innodb_log_archive=OFF;
-SET GLOBAL innodb_file_per_table=OFF;
-Warnings:
-Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
-CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
-ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
-SELECT seq a, '' b FROM seq_1_to_14100;
-SET GLOBAL innodb_file_per_table=ON;
-Warnings:
-Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
-CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
-SELECT space INTO @space FROM information_schema.innodb_sys_tables
-WHERE name='test/t2';
-SET GLOBAL
-innodb_max_purge_lag_wait=0,
-innodb_log_archive=OFF,
-innodb_log_checkpoint_now=ON,
-innodb_log_file_size=16777216;
-SET @save_dbug= @@GLOBAL.debug_dbug;
-SET GLOBAL innodb_log_archive=ON;
-# Measure the size of a checkpoint that contains FILE_MODIFY
-SET debug_dbug='+d,skip_page_checksum';
-SET GLOBAL innodb_saved_page_number_debug=0;
-SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
-SET GLOBAL innodb_log_checkpoint_now=ON;
-# Make the checkpoint end at a
+ The tracing level for semi-sync replication. Deprecated,
+ will be removed in a future release.
+ The tracing level for semi-sync replication. Deprecated,
+ will be removed in a future release.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ The tracing level for semi-sync replication
+ The tracing level for semi-sync replication
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e31700a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `faeba1da` are properly handled with clean fallback behavior.

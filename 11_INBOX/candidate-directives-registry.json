@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T02:59:22.540Z",
+  "last_updated": "2026-12-08T03:11:50.310Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121112,6 +121112,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8E8D3F-empirical-invariant-guard-in-cargo-lock.md",
       "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-HR4A",
+      "directive_title": "fix unset SHELL crash in install.sh, system start hint path, and Windo",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "90d7f7ec",
+      "staged_file": "11_INBOX/candidate-directives/CD-HR4A-fix-unset-shell-crash-in-install-sh-system-start-hint-path-and-windo.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HT6Z",
+      "directive_title": "Deprecate rpl_semi_sync_{master,slave}_trace_level",
+      "source_repo": "MariaDB/server",
+      "source_commit": "faeba1da",
+      "staged_file": "11_INBOX/candidate-directives/CD-HT6Z-deprecate-rpl_semi_sync_-master-slave-_trace_level.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-CA6011",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CA6011-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-HXCZ",
+      "directive_title": "install): fix unset SHELL crash in install.sh, system start hint path, and Windo",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HXCZ-install-fix-unset-shell-crash-in-install-sh-system-start-hint-path-and-windo.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HYQU",
+      "directive_title": "MDEV-41142: Deprecate rpl_semi_sync_{master,slave}_trace_level",
+      "source_repo": "mariadb-server-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HYQU-mdev-41142-deprecate-rpl_semi_sync_-master-slave-_trace_level.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
     }
   ]
 }

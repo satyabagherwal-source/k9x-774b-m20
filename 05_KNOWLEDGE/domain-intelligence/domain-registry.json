@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T02:59:23.976Z",
+  "last_updated": "2026-12-08T03:11:50.699Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -10973,8 +10973,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "05af44473ba5d4f2585b6aa6746a6d6d3d818e2da6438ecca00cba2313bbf3da",
-      "created_at": "2026-12-07T17:40:35.463Z"
+      "content_hash": "36885fdae023bb5faa0956b183816fc1db2f0960f500fd660d734895736d8a4b",
+      "created_at": "2026-12-08T03:11:40.834Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11051,8 +11051,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "23efbe1c50072db2f7330848a17045ee291e66a337b1b69e7b6a405c2708b69c",
-      "created_at": "2026-12-07T17:40:42.499Z"
+      "content_hash": "fe2a47b5b59b80518b606bff1a30bd07f068de47a8374bce90852e408256ed37",
+      "created_at": "2026-12-08T03:11:48.941Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -25084,8 +25084,8 @@
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "a5a070d9688602759bfb8290e3d3328ec06bd37dedee4f2c84a01cdc5cf69451",
-      "created_at": "2026-12-04T22:00:02.767Z"
+      "content_hash": "5f04bb48bfaeaa00e840aa535e6a064e171de0e25b92266a45e45dfad0e9de67",
+      "created_at": "2026-12-08T03:11:43.531Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -25102,8 +25102,8 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-learnings-architecture-intelligence-mariadb-server-learnings-core.md",
       "repository": "mariadb-server-learnings",
-      "content_hash": "88953176152e038648bfd33abeb154c812bda13ef50106a9f96ac58db4e9fce9",
-      "created_at": "2026-12-04T22:00:08.552Z"
+      "content_hash": "9ae0bb502988d4563cb776af5eff0c1d4dee3176987e8d9ed7ac70e2fe37f8e0",
+      "created_at": "2026-12-08T03:11:50.699Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i",
@@ -29239,8 +29239,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-research-knowledge-intell.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "content_hash": "31028699289420dc48c839e8ab0e946fd0999d84da3b676787688bd3aac91a39",
-      "created_at": "2026-12-03T15:56:56.271Z"
+      "content_hash": "e4389162f9152a89ec91df740d730101a73ff52e6e67b07cab196ca43dbf6cb1",
+      "created_at": "2026-12-08T03:11:26.359Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b",
@@ -29248,8 +29248,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-learnings-research-knowle.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
-      "content_hash": "ba3fb15f5571a4456efb3dfbd7da808e46ef884c4a5442502df28aae71d24727",
-      "created_at": "2026-12-03T15:57:08.113Z"
+      "content_hash": "389ef27c137aebd13ff8d68d588909fed79917e178cc16a2b7df3fa61b4bb61e",
+      "created_at": "2026-12-08T03:11:47.620Z"
     },
     "DOM-H-1449F81D": {
       "record_id": "DOM-H-1449F81D",

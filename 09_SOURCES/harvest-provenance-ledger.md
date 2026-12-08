@@ -17047,3 +17047,6 @@ Every entry in this ledger must capture:
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `fd4265c6` | Multi-dimensional audit evidence | 2026-12-08T02:45:44.290Z |
 | `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-08T02:58:58.772Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `d7b0d8a1` | Multi-dimensional audit evidence | 2026-12-08T02:59:16.031Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T03:11:25.975Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `90d7f7ec` | Multi-dimensional audit evidence | 2026-12-08T03:11:40.027Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `faeba1da` | Multi-dimensional audit evidence | 2026-12-08T03:11:42.737Z |

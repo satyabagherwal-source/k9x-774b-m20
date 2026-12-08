@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T02:59:19.934Z",
-    "lastVerified": "2026-12-08T02:59:19.934Z",
+    "lastChecked": "2026-12-08T03:11:46.865Z",
+    "lastVerified": "2026-12-08T03:11:46.865Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T02:22:56.334Z",
+    "lastChecked": "2026-12-08T03:11:36.956Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T02:22:56.334Z"
+    "lastVerified": "2026-12-08T03:11:36.956Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1251,14 +1251,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T17:40:33.406Z",
-    "lastVerified": "2026-12-07T17:40:33.406Z",
+    "lastChecked": "2026-12-08T03:11:37.945Z",
+    "lastVerified": "2026-12-08T03:11:37.945Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "91ef41205aa093fa068da7b52adecd4aee361c2afe990336ae85853d5a368b63",
+    "contentHash": "33d7b832a9bf73b8e18ba7b51f2614cf7de3be1e2c64ba08287931e0bd803e90",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3076,9 +3076,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-12-06T14:23:54.704Z",
+    "lastChecked": "2026-12-08T03:11:22.051Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-12-06T14:23:54.704Z"
+    "lastVerified": "2026-12-08T03:11:22.051Z"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -3229,9 +3229,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-07T00:31:22.330Z",
+    "lastChecked": "2026-12-08T03:11:29.454Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-07T00:31:22.330Z"
+    "lastVerified": "2026-12-08T03:11:29.454Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -6745,22 +6745,21 @@
     "lastVerified": "2026-12-07T13:20:19.341Z"
   },
   "mariadb-server": {
-    "name": "server",
+    "name": "MariaDB/server",
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-06T22:46:34.682Z",
-    "lastVerified": "2026-12-06T22:46:34.682Z",
+    "lastChecked": "2026-12-08T03:11:40.839Z",
+    "lastVerified": "2026-12-08T03:11:40.839Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
-    "contentHash": "4e99bac8f072494944f99ba577cb90106759fb498954c3021e4879da11f55635",
+    "contentHash": "25952b163955a52d328eb4e0ae7fcabae46866276590650ac1e78c6ef1b25150",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ebb93fd0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
@@ -9853,9 +9852,9 @@
   "kudoleh-ios-clean-architecture-mvvm": {
     "name": "iOS-Clean-Architecture-MVVM",
     "officialUrl": "https://github.com/kudoleh/iOS-Clean-Architecture-MVVM",
-    "lastChecked": "2026-12-05T04:53:52.647Z",
+    "lastChecked": "2026-12-08T03:11:27.343Z",
     "revisionIdentifier": "a68da3e3",
-    "lastVerified": "2026-12-05T04:53:52.647Z"
+    "lastVerified": "2026-12-08T03:11:27.343Z"
   },
   "chris-c-thomas-oxideseo": {
     "name": "OxideSEO",
@@ -12790,12 +12789,12 @@
     "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T15:56:55.113Z",
-    "lastVerified": "2026-12-03T15:56:55.113Z",
+    "lastChecked": "2026-12-08T03:11:24.830Z",
+    "lastVerified": "2026-12-08T03:11:24.830Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
-    "contentHash": "74a9f4a375efcff0a699ca5498e6e7fff551a451bbaa6b7369dbe418430fad1b",
+    "contentHash": "947e1e498eedf212d04f7661117b3cbeb0fbbf352c37018aba03f3923d7314ac",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
