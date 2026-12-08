@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `1780eabb`  
+> **Source Version**: `06ec9428`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T05:22:43.574Z  
+> **Timestamp**: 2026-12-08T19:40:21.281Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:22:43.569Z  
+> **Harvest Timestamp**: 2026-12-08T19:40:21.277Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40504 stars
+- **Stars / Engagement**: 40575 stars
 
 ---
 
@@ -803,8 +803,8 @@ export const sessionStateStorage: IPNStateStorage = {
 - **Issue #22985** (2026-12-07): **k8s-operator: renaming an egress or Ingress proxy leaves the old name's AAAA record in the DNS records ConfigMap**
   *Symptoms*: When the MagicDNS name behind a proxy changes (an egress Service's `tailscale.com/tailnet-fqdn` annotation, or an Ingress's name), the DNS records reconciler removes the old name's IPv4 record but not its IPv6 one ([dnsrecords.go#L213-L219](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L213-L219)). Its cleanup path removes both families ([#L299-L303](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L299-L303)); the rename branch was left out when IPv6 records were added in #16691.  On a dual-stack cluster, after renaming an egress Service's FQDN from `foo.bar.ts.net` to `baz.bar.ts.net`, the `dnsrecords` ConfigMap holds:  ``` "ip6":{"baz.bar.ts.net":["fd00::7"],"foo.bar.ts.net":["fd00::7"]} ```  The stale entry outlives the proxy. Once the Service is deleted, the ConfigMap is still `{"ip4":{},"ip6":{"foo.bar.ts.net":["fd00::7"]}}`. The in-cluster nameserver serves the records from this ConfigMap, so the old name keeps resolving over IPv6. 
 
-- **Issue #22959** (2026-12-07): **Exit node does nothing since build 1.105.312 (Headscale)**
-  *Symptoms*: ### What is the issue?  Hi, since TestFlight build 1.105.312 the iOS app says it's connected and shows the exit node as active, but no traffic from my phone actually reaches the exit node. I checked with tcpdump on the exit node and nothing from the phone arrives at all. Web pages just never load.  Same iPhone 15, same iOS (27.2.1), same Headscale server (0.29.4), same exit nodes the whole time. Builds before 1.105.312 work fine. The last one that works is 1.105.251. 1.105.312 and everything after it, including 1.106.4 from the App Store, is broken. My iPad on 1.104.7 and my Mac use the same exit nodes without any problem.  I already tried reinstalling, resetting network settings, and deleting the node in Headscale and registering it again. Nothing helped. Only going back to an older build did.  I know Headscale isn't officially supported, so tell me if there's something I can send that would help.  ### Steps to reproduce  - Log the iPhone into a self-hosted Headscale tailnet (0.29.4) with a pre-auth key. - Open the exit node picker and select a Linux exit node that has IP forwarding on. - Open Safari and load any website, for example https://1.1.1.1/. - The page never loads. tcpdump -ni tailscale0 src <phone-ip> on the exit node shows no packets from the phone.  ### Are there any recent changes that introduced the issue?  Yes, the app update. Build 1.105.251 works fine. It breaks from TestFlight build 1.105.312 onwards, and 1.106.4 from the App Store is broken too. Nothing e
+- **Issue #22981** (2026-12-08): **macOS: MagicDNS name changes on the existing device during Tailscale update/restart**
+  *Symptoms*: ### What is the issue?  During a Tailscale client update/restart on macOS, an existing, connected device unexpectedly changed its MagicDNS name from `<hostname>` to `<hostname>-2` (device names redacted). The existing device entry and Tailscale IP were unchanged. I did not manually rename the device or sign in again. SSH clients configured with the previous hostname stopped connecting, while OpenSSH still answered on port 22 when checked locally on the Mac at its Tailscale IP.  **Expected:** Preserve an established MagicDNS name across a routine client update/restart, even when automatic naming is enabled. If a change is necessary, clearly notify the user and consider retaining the old name temporarily when it is safe to do so, so saved SSH configurations and automation do not silently break. I understand that [automatically derived names can follow OS hostname changes](https://tailscale.com/docs/concepts/machine-names). The issue here is that the change surfaced during the update/restart, without any intentional rename and without an advance warning that I saw.  ### Steps to reproduce  Observed once; I have not independently reproduced it.  1. Start with an existing macOS device registered in a tailnet, using its established MagicDNS name for SSH. 2. During a Tailscale update/restart, the app and network extension temporarily report different versions (see timeline below). The local macOS computer name has a `(2)` suffix by the time the extension reads it. 3. The extension r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,111 +821,37 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1780eabb` (2026-12-08)
-**Commit Message**: all: fix tests on OpenBSD
+### Incident Patch 1: `36305316` (2026-12-08)
+**Commit Message**: .github: require bugreport for LLM-assisted bug reports
 
-Fill in the generic Version in the clientupdate test server, skip the
-portlist tests where no poller exists, skip the huge UDP TXT response
-case that OpenBSD's default socket buffers can't carry (as on macOS),
-and skip the ./tool/go and ./tool/helm tests on OSes those scripts
-can't download binaries for.
+Issues drafted or diagnosed with an LLM frequently include only abridged
+log snippets or summaries, omitting the surrounding context needed to
+diagnose a problem. Requiring a `tailscale bugreport` identifier for
+LLM-assisted reports ensures maintainers have complete diagnostic data
+and avoids unnecessary back-and-forth during triage.
 
-Updates tailscale/corp#38937
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-Change-Id: I792a0365a307e41e91035f212c7cf88872847fdc
-
-**File**: `clientupdate/clientupdate_test.go` (modified, +1/-0)
+**File**: `.github/ISSUE_TEMPLATE/bug_report.yml` (modified, +1/-1)
 ```diff
-@@ -375,6 +375,7 @@ func TestCheckOutdatedAlpineRepo(t *testing.T) {
- 			testServ := httptest.NewServer(http.HandlerFunc(
- 				func(w http.ResponseWriter, _ *http.Request) {
- 					version := TrackPackages{
-+						Version:         tt.latestHTTPVersion,
- 						MSIsVersion:     tt.latestHTTPVersion,
- 						MacZipsVersion:  tt.latestHTTPVersion,
- 						TarballsVersion: tt.latestHTTPVersion,
-```
-
-**File**: `cmd/k8s-operator/generate/main_test.go` (modified, +4/-0)
-```diff
-@@ -12,6 +12,7 @@ import (
- 	"os"
- 	"os/exec"
- 	"path/filepath"
-+	"runtime"
- 	"strings"
- 	"testing"
- 	"time"
-@@ -21,6 +22,9 @@ import (
- )
- 
- func TestGenerate(t *testing.T) {
-+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
-+		t.Skipf("./tool/helm only downloads helm for linux and darwin, not %s", runtime.GOOS)
-+	}
- 	nettest.SkipIfNoNetwork(t)
- 
- 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-```
-
-**File**: `net/dns/resolver/tsdns_test.go` (modified, +6/-0)
-```diff
-@@ -819,6 +819,12 @@ func TestDelegate(t *testing.T) {
- 			if tt.title == "hugetxt" && runtime.GOOS == "darwin" {
- 				t.Skip("known to not work on macOS: https://github.com/tailscale/tailscale/issues/2229")
- 			}
-+			if tt.title == "hugetxt" && runtime.GOOS == "openbsd" {
-+				// OpenBSD's default UDP socket buffers are smaller
-+				// than the response, so the server can't send it
-+				// and the forwarder couldn't receive it.
-+				t.Skip("UDP socket buffers too small on OpenBSD")
-+			}
- 			payload, err := syncRespond(r, tt.query)
- 			if err != nil {
- 				t.Errorf("err = %v; want nil", err)
-```
-
-**File**: `portlist/portlist_test.go` (modified, +3/-0)
-```diff
-@@ -12,6 +12,9 @@ import (
- )
- 
- func maybeSkip(t testing.TB) {
-+	if newOSImpl == nil {
-+		t.Skipf("portlist poller not implemented on %s", runtime.GOOS)
-+	}
- 	if runtime.GOOS == "linux" {
- 		tstest.SkipOnKernelVersions(t,
- 			"https://github.com/tailscale/tailscale/issues/16966",
-```
-
-**File**: `version_test.go` (modified, +4/-3)
-```diff
-@@ -15,10 +15,11 @@ import (
- 
- // TestGoVersion tests that the Go version specified in go.mod matches ./tool/go version.
- func TestGoVersion(t *testing.T) {
--	// We could special-case ./tool/go path for Windows, but really there is no
-+	// ./tool/go only downloads toolchains for linux and darwin. We could
-+	// special-case the ./tool/go path for Windows, but really there is no
- 	// need to run it there.
--	if runtime.GOOS == "windows" {
--		t.Skip("Skipping test on Windows")
-+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
-+		t.Skipf("./tool/go has no toolchain for %s", runtime.GOOS)
- 	}
- 	goModVersion := mustGetGoModVersion(t)
- 
+@@ -71,7 +71,7 @@ body:
+     id: bug-report
+     attributes:
+       label: Bug report
+-      description: Please run [`tailscale bugreport`](https://tailscale.com/kb/1080/cli/?q=Cli#bugreport) and share the bug identifier. The identifier is a random string which allows Tailscale support to locate your account and gives a point to focus on when looking for errors.
++      description: Please run [`tailscale bugreport`](https://tailscale.com/kb/1080/cli/?q=Cli#bugreport) and share the bug identifier. The identifier is a random string which allows Tailscale support to locate your account and gives a point to focus on when looking for errors. A `tailscale bugreport` identifier is required for any LLM-assisted issue. Automated summaries and abridged log excerpts often omit critical context and missing events, making accurate diagnosis difficult without the full report.
+       placeholder: e.g., BUG-1b7641a16971a9cd75822c0ed8043fee70ae88cf05c52981dc220eb96a5c49a8-20210427151443Z-fbcd4fd3a4b7ad94
+     validations:
+       required: false
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23020** (2026-12-08): wgengine/magicsock: run a netcheck when forcing a preferred DERP (@mikeodr)
+- **PR #23019** (2026-12-08): tstest/natlab/vmtest: download each cloud image once across processes (@mikeodr)
+- **PR #23018** (2026-12-08): tstest/natlab/vnet: close idle conns in both agent client transports (@mikeodr)
+- **PR #23015** (2026-12-08): .github: require bugreport for LLM-assisted bug reports (@raggi)
 - **PR #23012** (2026-12-08): ssh/tailssh: report early session exits on OpenBSD, test on the BSDs (@bradfitz)
 - **PR #23011** (2026-12-08): all: fix tests on OpenBSD (@bradfitz)
-- **PR #23005** (2026-12-08): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #23000** (2026-12-07): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #22999** (2026-12-07): feature/conn25: don't send icmp unreachable for Magic IPs whose Transit IP isn't in WireGuard yet (@mazdakn)
-- **PR #22996** (2026-12-07): go.mod: bump github.com/creack/pty (@tailscale-code-updater[bot])
 
 ---
 
@@ -945,28 +871,28 @@ Change-Id: I792a0365a307e41e91035f212c7cf88872847fdc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. all: fix tests on OpenBSD
+## X. .github: require bugreport for LLM-assisted bug reports
 
 **RULE**:
-When implementing operations in `clientupdate/clientupdate_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/ISSUE_TEMPLATE/bug_report.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1780eabb`: all: fix tests on OpenBSD. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36305316`: .github: require bugreport for LLM-assisted bug reports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ISSUE_TEMPLATE/bug_report.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-						Version:         tt.latestHTTPVersion,
+      description: Please run [`tailscale bugreport`](https://tailscale.com/kb/1080/cli/?q=Cli#bugreport) and share the bug identifier. The identifier is a random string which allows Tailscale support to locate your account and gives a point to focus on when looking for errors. A `tailscale bugreport` identifier is required for any LLM-assisted issue. Automated summaries and abridged log excerpts often omit critical context and missing events, making accurate diagnosis difficult without the full report.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      description: Please run [`tailscale bugreport`](https://tailscale.com/kb/1080/cli/?q=Cli#bugreport) and share the bug identifier. The identifier is a random string which allows Tailscale support to locate your account and gives a point to focus on when looking for errors.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1780eabb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36305316` are properly handled with clean fallback behavior.

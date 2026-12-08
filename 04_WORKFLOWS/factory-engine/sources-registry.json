@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T19:29:56.985Z",
-    "lastVerified": "2026-12-08T19:29:56.985Z",
+    "lastChecked": "2026-12-08T19:40:26.232Z",
+    "lastVerified": "2026-12-08T19:40:26.232Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -202,9 +202,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-07T15:49:34.728Z",
+    "lastChecked": "2026-12-08T19:40:15.139Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-07T15:49:34.728Z"
+    "lastVerified": "2026-12-08T19:40:15.139Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T18:47:23.577Z",
+    "lastChecked": "2026-12-08T19:40:22.616Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T18:47:23.577Z"
+    "lastVerified": "2026-12-08T19:40:22.616Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2205,22 +2205,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale",
+    "name": "tailscale/tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T13:45:36.998Z",
-    "lastVerified": "2026-12-08T13:45:36.998Z",
+    "lastChecked": "2026-12-08T19:40:21.277Z",
+    "lastVerified": "2026-12-08T19:40:21.277Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "3a36bc0324a28daa456fb9b9606b640e50568086d669f4a6fd5aeea3a917c2f9",
+    "contentHash": "2f12ca2f117d4534d58abc29cce8ac08449245e9fdba16a17a6f6dfaec1cacdc",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1780eabb"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3789,9 +3788,9 @@
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
-    "lastChecked": "2026-12-07T14:08:03.966Z",
+    "lastChecked": "2026-12-08T19:40:20.080Z",
     "revisionIdentifier": "4bb74f4c",
-    "lastVerified": "2026-12-07T14:08:03.966Z"
+    "lastVerified": "2026-12-08T19:40:20.080Z"
   },
   "nasiko-labs-nasiko": {
     "name": "Nasiko-Labs/nasiko",
@@ -11214,11 +11213,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "stikdebug-stikdebug": {
-    "name": "StikDebug",
+    "name": "StikDebug/StikDebug",
     "officialUrl": "https://github.com/StikDebug/StikDebug",
-    "lastChecked": "2026-12-05T18:52:37.165Z",
-    "revisionIdentifier": "63713ea2",
-    "lastVerified": "2026-12-05T18:52:37.165Z"
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-08T19:40:16.288Z",
+    "lastVerified": "2026-12-08T19:40:16.288Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-stikdebug-stikdebug",
+    "contentHash": "ee9a8ea53231af2bd2d86ac5db4a555db2561615de3a2efe448c9ddad1d05045",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "axios-axios": {
     "name": "axios/axios",
@@ -14076,12 +14085,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T03:13:22.274Z",
-    "lastVerified": "2026-12-04T03:13:22.274Z",
+    "lastChecked": "2026-12-08T19:40:10.245Z",
+    "lastVerified": "2026-12-08T19:40:10.245Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-    "contentHash": "527924c0f0579d5949f8f982b6aa1c94b4eb96efad01da505f65c9bfcc5c84f7",
+    "contentHash": "cc4032ec3bb78a7260de1da4abd899d4c10bf5938f549700b129517e1bc5dcaf",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -16643,6 +16652,23 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "googleanalytics-google-analytics-mcp": {
+    "name": "googleanalytics/google-analytics-mcp",
+    "officialUrl": "https://github.com/googleanalytics/google-analytics-mcp",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-08T19:40:05.999Z",
+    "lastVerified": "2026-12-08T19:40:05.999Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-googleanalytics-google-analytics-mcp",
+    "contentHash": "c0749de80b1d787ecc0e5ce7814acccd1d650cecc690f91682f4b11725da02da",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

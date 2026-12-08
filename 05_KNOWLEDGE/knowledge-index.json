@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T19:30:04.113Z",
-  "total_verified_learnings": 9263,
+  "last_updated": "2026-12-08T19:41:00.764Z",
+  "total_verified_learnings": 9264,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32538,
+  "total_items": 32549,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "6081a920",
-      "content_hash": "c0c940a14bddbbdde5a4ca9f4d5e4fee478738fcc7796ca8b22a9ebbc8577268",
+      "source_version": "06ec9428",
+      "content_hash": "2491c956bc8b943a34ea54859fa763889a7554efe6a93941332da85671beb70f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:11:39.366Z"
+      "persisted_at": "2026-12-08T19:40:23.246Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "1780eabb",
-      "content_hash": "70a5f237e3e13c3465080fa88082fd192b2ca5a2d5699a2749813515271162da",
+      "source_version": "06ec9428",
+      "content_hash": "39c1f7451ddc5de7976a882dcd27614a32513a974ee3a6f48ae61b535fbbc946",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:22:46.257Z"
+      "persisted_at": "2026-12-08T19:40:23.478Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -227151,8 +227151,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "1780eabb",
-      "content_hash": "3a36bc0324a28daa456fb9b9606b640e50568086d669f4a6fd5aeea3a917c2f9",
+      "source_version": "06ec9428",
+      "content_hash": "2f12ca2f117d4534d58abc29cce8ac08449245e9fdba16a17a6f6dfaec1cacdc",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227475,6 +227475,11 @@
           "number": 12892,
           "title": "fix tests on OpenBSD",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12975,
+          "title": ".github: require bugreport for LLM-assisted bug reports",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227482,7 +227487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:22:44.788Z",
+      "verified_at": "2026-12-08T19:40:22.411Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283677,7 +283682,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "527924c0f0579d5949f8f982b6aa1c94b4eb96efad01da505f65c9bfcc5c84f7",
+      "content_hash": "cc4032ec3bb78a7260de1da4abd899d4c10bf5938f549700b129517e1bc5dcaf",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "promoted_rules": [],
@@ -283686,7 +283691,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T03:13:22.740Z",
+      "verified_at": "2026-12-08T19:40:10.628Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283703,9 +283708,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "c829ccafea23900b7091c8210c52987673c1ba2bdedc98c2646cc9c5cd23edb7",
+      "content_hash": "9e69c3df89947a19d84ff2e80fec58a0a420f59d86a085b00f15e255fd271fb4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:13:23.326Z"
+      "persisted_at": "2026-12-08T19:40:11.188Z"
     },
     "learn-github-laurent22-joplin": {
       "learning_id": "learn-github-laurent22-joplin",
@@ -283974,9 +283979,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "159b4cf3ada2c1b09df29bc8935e82d4f0179703d910f5c6e7e94846a88d4426",
+      "content_hash": "62547bb5a7734067481692e4841d56330f2f11db73d711b04168f016356ffa82",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:13:40.895Z"
+      "persisted_at": "2026-12-08T19:40:32.912Z"
     },
     "candidate_directive-doc-update-security-threat-model": {
       "item_id": "candidate_directive-doc-update-security-threat-model",
@@ -321877,8 +321882,8 @@
       "slug": "stikdebug-stikdebug",
       "platform": "github",
       "source_url": "https://github.com/StikDebug/StikDebug",
-      "source_version": "63713ea2",
-      "content_hash": "f2ad2cac1d441642070ca8a92487d4b511a3ab619e9407fa474515e9d6190aee",
+      "source_version": "9bdde1bc",
+      "content_hash": "ee9a8ea53231af2bd2d86ac5db4a555db2561615de3a2efe448c9ddad1d05045",
       "dossier_path": "07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
       "promoted_rules": [
@@ -321893,7 +321898,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-20T19:25:05.528Z",
+      "verified_at": "2026-12-08T19:40:16.645Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -452799,6 +452804,163 @@
       "content_hash": "2337185fa4dad8633a55344b94e429a5e9694ad5e3a35eee1cb7676f912ea075",
       "domain_letter": "B",
       "persisted_at": "2026-12-08T19:29:59.491Z"
+    },
+    "learn-github-googleanalytics-google-analytics-mcp": {
+      "learning_id": "learn-github-googleanalytics-google-analytics-mcp",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "googleanalytics/google-analytics-mcp",
+      "repository": "googleanalytics/google-analytics-mcp",
+      "slug": "googleanalytics-google-analytics-mcp",
+      "platform": "github",
+      "source_url": "https://github.com/googleanalytics/google-analytics-mcp",
+      "source_version": "32503a91",
+      "content_hash": "c0749de80b1d787ecc0e5ce7814acccd1d650cecc690f91682f4b11725da02da",
+      "dossier_path": "07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12974,
+          "title": "harden OAuth redirect URIs, opaque tokens, and DoS limits",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T19:40:07.231Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12974": {
+      "learning_id": "rule-12974",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12974,
+      "title": "harden OAuth redirect URIs, opaque tokens, and DoS limits",
+      "source_url": "https://github.com/googleanalytics/google-analytics-mcp",
+      "source_version": "32503a91",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:40:07.231Z"
+    },
+    "candidate_directive-harden-oauth-redirect-uris-opaque-tokens-and-dos-limits": {
+      "item_id": "candidate_directive-harden-oauth-redirect-uris-opaque-tokens-and-dos-limits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SX0Q-harden-oauth-redirect-uris-opaque-tokens-and-dos-limits.md",
+      "title": "harden OAuth redirect URIs, opaque tokens, and DoS limits",
+      "repository": "googleanalytics/google-analytics-mcp",
+      "source_version": "32503a91",
+      "content_hash": "f3802c89fc2b7a0160ebab6c32f9799836e64bb6ba6128e157c5f7551b2d7383",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-08T19:40:07.854Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleanalytics-google-analytics-mcp-technical-construction-intelligence-googlea.md",
+      "title": "Technical Construction Intelligence: googleanalytics/google-analytics-mcp Core Invariants",
+      "repository": "googleanalytics/google-analytics-mcp",
+      "source_version": "32503a91",
+      "content_hash": "7345c68ed62f4647a251d1f81e264672b714118fe47f43035cc4d55ddb5e99ed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T19:40:08.132Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-googleanalytics-google-analyti": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-googleanalytics-google-analyti",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/googleanalytics-google-analytics-mcp-learnings-verification-protocol-empirical-d.md",
+      "title": "Verification Protocol: Empirical Defect Shield for googleanalytics-google-analytics-mcp-learnings",
+      "repository": "googleanalytics-google-analytics-mcp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58bfdc6cd7af9b84d9dcc4923a31389400eb89467c82ddda95798679e671074a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T19:40:32.383Z"
+    },
+    "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-architecture-intelligence-stikdebug-stikdebug-core-invariant.md",
+      "title": "Architecture Intelligence: StikDebug/StikDebug Core Invariants",
+      "repository": "StikDebug/StikDebug",
+      "source_version": "9bdde1bc",
+      "content_hash": "9b042f73e32e190fe034436490784e48c6335d835e3c696727992040af312864",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T19:40:17.261Z"
+    },
+    "rule-12975": {
+      "learning_id": "rule-12975",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12975,
+      "title": ".github: require bugreport for LLM-assisted bug reports",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "06ec9428",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:40:22.411Z"
+    },
+    "candidate_directive-github-require-bugreport-for-llm-assisted-bug-reports": {
+      "item_id": "candidate_directive-github-require-bugreport-for-llm-assisted-bug-reports",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T8PL-github-require-bugreport-for-llm-assisted-bug-reports.md",
+      "title": ".github: require bugreport for LLM-assisted bug reports",
+      "repository": "tailscale/tailscale",
+      "source_version": "06ec9428",
+      "content_hash": "d7c675df9a7a69a1a39240adf8a6fb844a5fa601fce68b158e13849f0ad80670",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T19:40:23.002Z"
+    },
+    "candidate_directive-security-harden-oauth-redirect-uris-opaque-tokens-and-dos-limits": {
+      "item_id": "candidate_directive-security-harden-oauth-redirect-uris-opaque-tokens-and-dos-limits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TFKJ-security-harden-oauth-redirect-uris-opaque-tokens-and-dos-limits.md",
+      "title": "security): harden OAuth redirect URIs, opaque tokens, and DoS limits",
+      "repository": "googleanalytics-google-analytics-mcp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad5d357669467ec59e4fb560734248803475aba2b15833341eabb6ad18e39829",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-08T19:40:31.896Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleanalytics-google-analytics-mcp-learnings-technical-construction-intelligen.md",
+      "title": "Technical Construction Intelligence: googleanalytics-google-analytics-mcp-learnings Core Invariants",
+      "repository": "googleanalytics-google-analytics-mcp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "170de4e5fcfb338e2bedeefca41f91a62d162c40698d211284f86bcce09a7843",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T19:40:32.137Z"
+    },
+    "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-learnings-architecture-intelligence-stikdebug-stikdebug-lear.md",
+      "title": "Architecture Intelligence: stikdebug-stikdebug-learnings Core Invariants",
+      "repository": "stikdebug-stikdebug-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61207b71b2b1091313ba2914e79769eaa4cde0a1fe2e24b25eee173ad72b0222",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T19:41:00.764Z"
     }
   },
   "ai-builder-brain": {

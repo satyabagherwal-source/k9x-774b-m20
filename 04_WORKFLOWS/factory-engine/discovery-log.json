@@ -23650,5 +23650,20 @@
     "downloads": 10,
     "qualityScore": 1530,
     "discoveredAt": "2026-12-08T11:42:50.654Z"
+  },
+  {
+    "name": "google-analytics-mcp",
+    "fullName": "googleanalytics/google-analytics-mcp",
+    "url": "https://github.com/googleanalytics/google-analytics-mcp",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "MCP server for Google Analytics. Lets AI assistants like Gemini and Claude query Google Analytics reports, realtime data, and account/property info via the Admin and Data APIs. Runs locally (stdio) or as a multi-tenant HTTP server with OAuth.",
+    "stars": 3946,
+    "forks": 814,
+    "openIssues": 6,
+    "language": "Python",
+    "qualityScore": 2379,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-08T19:36:25.972Z"
   }
 ]

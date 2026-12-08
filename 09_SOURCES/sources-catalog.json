@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "1780eabb",
+    "sourceVersion": "06ec9428",
     "license": "BSD-3-Clause",
-    "contentHash": "3a36bc0324a28daa456fb9b9606b640e50568086d669f4a6fd5aeea3a917c2f9",
-    "lastHarvestedAt": "2026-12-08T05:22:45.186Z",
+    "contentHash": "2f12ca2f117d4534d58abc29cce8ac08449245e9fdba16a17a6f6dfaec1cacdc",
+    "lastHarvestedAt": "2026-12-08T19:40:22.713Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -9503,10 +9503,10 @@
     "repository": "StikDebug/StikDebug",
     "platform": "github",
     "sourceUrl": "https://github.com/StikDebug/StikDebug",
-    "sourceVersion": "63713ea2",
+    "sourceVersion": "9bdde1bc",
     "license": "AGPL-3.0",
-    "contentHash": "f2ad2cac1d441642070ca8a92487d4b511a3ab619e9407fa474515e9d6190aee",
-    "lastHarvestedAt": "2026-11-20T19:25:05.730Z",
+    "contentHash": "ee9a8ea53231af2bd2d86ac5db4a555db2561615de3a2efe448c9ddad1d05045",
+    "lastHarvestedAt": "2026-12-08T19:40:16.971Z",
     "learningId": "learn-github-stikdebug-stikdebug"
   },
   "remarkjs-remark": {
@@ -11865,8 +11865,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
     "sourceVersion": "hf-qwen-qwen3-embedding-0.6b",
     "license": "Open-Source",
-    "contentHash": "527924c0f0579d5949f8f982b6aa1c94b4eb96efad01da505f65c9bfcc5c84f7",
-    "lastHarvestedAt": "2026-12-04T03:13:23.053Z",
+    "contentHash": "cc4032ec3bb78a7260de1da4abd899d4c10bf5938f549700b129517e1bc5dcaf",
+    "lastHarvestedAt": "2026-12-08T19:40:10.899Z",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b"
   },
   "feder-cr-jobs_applier_ai_agent_aihawk": {
@@ -14478,5 +14478,15 @@
     "contentHash": "3de01d42484f768ea9039d69a93011f56fdea96777b7cf07189bd0e4d023f54e",
     "lastHarvestedAt": "2026-12-08T11:47:20.291Z",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano"
+  },
+  "googleanalytics-google-analytics-mcp": {
+    "repository": "googleanalytics/google-analytics-mcp",
+    "platform": "github",
+    "sourceUrl": "https://github.com/googleanalytics/google-analytics-mcp",
+    "sourceVersion": "32503a91",
+    "license": "Apache-2.0",
+    "contentHash": "c0749de80b1d787ecc0e5ce7814acccd1d650cecc690f91682f4b11725da02da",
+    "lastHarvestedAt": "2026-12-08T19:40:07.555Z",
+    "learningId": "learn-github-googleanalytics-google-analytics-mcp"
   }
 }

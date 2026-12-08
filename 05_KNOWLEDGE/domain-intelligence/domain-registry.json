@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T19:30:03.733Z",
-  "total_records": 3639,
+  "last_updated": "2026-12-08T19:41:00.764Z",
+  "total_records": 3644,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1277,
+      "total": 1278,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1381,7 +1381,8 @@
         "DOM-D-BCA6A21A",
         "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-nano-learnin",
         "DOM-D-6D63C97B",
-        "DOM-D-C920EAF6"
+        "DOM-D-C920EAF6",
+        "DOM-D-58DB82EE"
       ]
     },
     "E": {
@@ -1556,7 +1557,7 @@
       ]
     },
     "G": {
-      "total": 578,
+      "total": 580,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2135,11 +2136,13 @@
         "domain_intelligence-architecture-intelligence-igorescodro-alkaa-core-invariants",
         "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-pku-dair-autosci-core-invariants",
-        "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-core-invariants",
+        "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 924,
+      "total": 926,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3064,7 +3067,9 @@
         "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-core-invariants",
         "domain_intelligence-technical-construction-intelligence-jonnyoo-glance-learnings-core-invariants",
-        "DOM-H-97D7F08E"
+        "DOM-H-97D7F08E",
+        "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in",
+        "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin"
       ]
     },
     "I": {
@@ -9526,8 +9531,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "c0c940a14bddbbdde5a4ca9f4d5e4fee478738fcc7796ca8b22a9ebbc8577268",
-      "created_at": "2026-12-08T00:11:39.366Z"
+      "content_hash": "2491c956bc8b943a34ea54859fa763889a7554efe6a93941332da85671beb70f",
+      "created_at": "2026-12-08T19:40:23.246Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -27883,8 +27888,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-research-knowledge-intelligence-qwen-qwen3-embeddin.md",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "content_hash": "c829ccafea23900b7091c8210c52987673c1ba2bdedc98c2646cc9c5cd23edb7",
-      "created_at": "2026-12-04T03:13:23.326Z"
+      "content_hash": "9e69c3df89947a19d84ff2e80fec58a0a420f59d86a085b00f15e255fd271fb4",
+      "created_at": "2026-12-08T19:40:11.188Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants",
@@ -27919,8 +27924,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
-      "content_hash": "159b4cf3ada2c1b09df29bc8935e82d4f0179703d910f5c6e7e94846a88d4426",
-      "created_at": "2026-12-04T03:13:40.895Z"
+      "content_hash": "62547bb5a7734067481692e4841d56330f2f11db73d711b04168f016356ffa82",
+      "created_at": "2026-12-08T19:40:32.912Z"
     },
     "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants",
@@ -63541,6 +63546,76 @@
       "repository": "hmlongco-factory-learnings",
       "content_hash": "bef33fde6169aa8284dd9cfe6ee358cab8a8b1168accd9cd42ccb0c289ed5fdd",
       "created_at": "2026-12-08T18:05:15.683Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: googleanalytics/google-analytics-mcp Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleanalytics-google-analytics-mcp-technical-construction-intelligence-googlea.md",
+      "repository": "googleanalytics/google-analytics-mcp",
+      "content_hash": "7345c68ed62f4647a251d1f81e264672b714118fe47f43035cc4d55ddb5e99ed",
+      "created_at": "2026-12-08T19:40:08.132Z"
+    },
+    "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: StikDebug/StikDebug Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-architecture-intelligence-stikdebug-stikdebug-core-invariant.md",
+      "repository": "StikDebug/StikDebug",
+      "content_hash": "9b042f73e32e190fe034436490784e48c6335d835e3c696727992040af312864",
+      "created_at": "2026-12-08T19:40:17.261Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: googleanalytics-google-analytics-mcp-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleanalytics-google-analytics-mcp-learnings-technical-construction-intelligen.md",
+      "repository": "googleanalytics-google-analytics-mcp-learnings",
+      "content_hash": "170de4e5fcfb338e2bedeefca41f91a62d162c40698d211284f86bcce09a7843",
+      "created_at": "2026-12-08T19:40:32.137Z"
+    },
+    "DOM-D-58DB82EE": {
+      "record_id": "DOM-D-58DB82EE",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Forensic Learning Record (Deep Inspection): StikDebug/StikDebug",
+      "content": "- **Issue #499** (2026-11-23): **Still the same bug as #498 when using official amethyst**\n  *Symptoms*: ### Description  Still the same bug as #498 when using official amethyst  ### JIT - Affected App and IPA Source  _No response_  ### Steps to Reproduce  Same  ### Expected Behavior  Fix  ### iOS / iPadOS Version  27.3beta  ### Device  18promax  ### StikDebug Version  3.2.0  ### Are you running StikDebug inside LiveContainer?  No  ### Logs  ```shell  ```  ### Screenshots  _No response_",
+      "content_hash": "d012bec89d3b5773aee53a0adb24ae1d3de622ba6ce7e257db8ab4bf6153ccff",
+      "summary": "- **Issue #499** (2026-11-23): **Still the same bug as #498 when using official amethyst**\n  *Symptoms*: ### Description  Still the same bug -> - **Issue #499** (2026-11-23): **Still the same bug as #498 when using official amethyst**\n  *Symptoms*: ### Description  Still the same bug",
+      "provenance": {
+        "source_uri": "project://stikdebug-stikdebug/stikdebug-stikdebug-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T19:40:33.164Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (stikdebug-stikdebug)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of stikdebug-stikdebug"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T19:41:00.001Z"
+    },
+    "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: stikdebug-stikdebug-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-learnings-architecture-intelligence-stikdebug-stikdebug-lear.md",
+      "repository": "stikdebug-stikdebug-learnings",
+      "content_hash": "61207b71b2b1091313ba2914e79769eaa4cde0a1fe2e24b25eee173ad72b0222",
+      "created_at": "2026-12-08T19:41:00.764Z"
     }
   }
 }

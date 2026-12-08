@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T19:29:58.922Z",
+  "updated_at": "2026-12-08T19:41:00.293Z",
   "stats": {
-    "total_discovered": 15916,
-    "approved_pending_harvest": 15132,
+    "total_discovered": 15954,
+    "approved_pending_harvest": 15157,
     "harvested_count": 0,
-    "rejected_count": 784,
+    "rejected_count": 797,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15132,
+      "COMMUNITY_AND_EXPERT": 15168,
       "OFFICIAL_DOCUMENTATION": 446,
-      "STANDARDS_AND_SPECIFICATIONS": 204,
+      "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 108,
       "LEGAL_AND_REGULATORY": 3,
@@ -344694,6 +344694,751 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
         "fileName": "domcyrus-rustnet-learnings.md"
+      }
+    },
+    "SRC-228D456479BB": {
+      "id": "SRC-228D456479BB",
+      "url": "https://github.com/googleanalytics/google-analytics-mcp",
+      "title": "https://github.com/googleanalytics/google-analytics-mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:26.495Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-0ADA4654E187": {
+      "id": "SRC-0ADA4654E187",
+      "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema",
+      "title": "https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:26.694Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-0D157430495A": {
+      "id": "SRC-0D157430495A",
+      "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta",
+      "title": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:26.815Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-EAC5E55154EE": {
+      "id": "SRC-EAC5E55154EE",
+      "url": "https://github.com/googleapis/googleapis/tree/master/google/analytics/data/v1beta",
+      "title": "https://github.com/googleapis/googleapis/tree/master/google/analytics/data/v1beta",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:26.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-0EA3520695BA": {
+      "id": "SRC-0EA3520695BA",
+      "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/DateRange",
+      "title": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/DateRange",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.052Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-974E8F30ACAA": {
+      "id": "SRC-974E8F30ACAA",
+      "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression",
+      "title": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.173Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-58ED9D4FFA4D": {
+      "id": "SRC-58ED9D4FFA4D",
+      "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/OrderBy",
+      "title": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/OrderBy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.289Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-91972B48AC60": {
+      "id": "SRC-91972B48AC60",
+      "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/basics",
+      "title": "https://developers.google.com/analytics/devguides/reporting/data/v1/basics",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.408Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-C2FB2E775FF7": {
+      "id": "SRC-C2FB2E775FF7",
+      "url": "https://www.googleapis.com/auth/analytics.edit",
+      "title": "https://www.googleapis.com/auth/analytics.edit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.527Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-A58EDBFDA594": {
+      "id": "SRC-A58EDBFDA594",
+      "url": "https://www.googleapis.com/auth/analytics.readonly",
+      "title": "https://www.googleapis.com/auth/analytics.readonly",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.644Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-7E9EB6514C49": {
+      "id": "SRC-7E9EB6514C49",
+      "url": "https://github.com/google/adk-python/issues/948",
+      "title": "https://github.com/google/adk-python/issues/948",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-663EC31669C9": {
+      "id": "SRC-663EC31669C9",
+      "url": "https://accounts.google.com/o/oauth2/v2/auth",
+      "title": "https://accounts.google.com/o/oauth2/v2/auth",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:27.953Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-816EBA8E2B0B": {
+      "id": "SRC-816EBA8E2B0B",
+      "url": "https://oauth2.googleapis.com/revoke",
+      "title": "https://oauth2.googleapis.com/revoke",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:28.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-B5ABB6D06586": {
+      "id": "SRC-B5ABB6D06586",
+      "url": "http://{url_host/",
+      "title": "http://{url_host/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:28.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-E859E47618CC": {
+      "id": "SRC-E859E47618CC",
+      "url": "http://127.0.0.1:*",
+      "title": "http://127.0.0.1:*",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:28.586Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-CAD6DA7F0C4D": {
+      "id": "SRC-CAD6DA7F0C4D",
+      "url": "http://localhost:*",
+      "title": "http://localhost:*",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:28.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-A9A624558804": {
+      "id": "SRC-A9A624558804",
+      "url": "https://developers.google.com/analytics/support",
+      "title": "https://developers.google.com/analytics/support",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:28.817Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-0D92B55C06F4": {
+      "id": "SRC-0D92B55C06F4",
+      "url": "https://oauth2.googleapis.com/tokeninfo",
+      "title": "https://oauth2.googleapis.com/tokeninfo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:29.085Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-79BF03543303": {
+      "id": "SRC-79BF03543303",
+      "url": "http://127.0.0.1:8080/mcp%60",
+      "title": "http://127.0.0.1:8080/mcp%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:29.206Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-E33224AF8356": {
+      "id": "SRC-E33224AF8356",
+      "url": "https://claude.ai/api/mcp/auth_callback%60",
+      "title": "https://claude.ai/api/mcp/auth_callback%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:29.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-066E6C0C2598": {
+      "id": "SRC-066E6C0C2598",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/blob/main/pyproject.toml",
+      "title": "https://github.com/modelcontextprotocol/python-sdk/blob/main/pyproject.toml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:29.441Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-61707E695114": {
+      "id": "SRC-61707E695114",
+      "url": "https://analytics-mcp.example/",
+      "title": "https://analytics-mcp.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:29.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-857553244BEC": {
+      "id": "SRC-857553244BEC",
+      "url": "http://localhost:54321/callback",
+      "title": "http://localhost:54321/callback",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:29.777Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-C056A346464C": {
+      "id": "SRC-C056A346464C",
+      "url": "http://127.0.0.1:8123/cb",
+      "title": "http://127.0.0.1:8123/cb",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:29.898Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-BC19F0D34F00": {
+      "id": "SRC-BC19F0D34F00",
+      "url": "https://attacker.example/steal",
+      "title": "https://attacker.example/steal",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:30.016Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-EC3E123506D5": {
+      "id": "SRC-EC3E123506D5",
+      "url": "http://attacker.example/steal",
+      "title": "http://attacker.example/steal",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:30.134Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-14BEA291428B": {
+      "id": "SRC-14BEA291428B",
+      "url": "http://localhost.attacker.example/cb",
+      "title": "http://localhost.attacker.example/cb",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:30.252Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-8BB8984F89FD": {
+      "id": "SRC-8BB8984F89FD",
+      "url": "http://127.0.0.1.attacker.example/cb",
+      "title": "http://127.0.0.1.attacker.example/cb",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:30.370Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-26C5E130000E": {
+      "id": "SRC-26C5E130000E",
+      "url": "http://localhost@attacker.example/cb",
+      "title": "http://localhost@attacker.example/cb",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:30.490Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-28FD6A662530": {
+      "id": "SRC-28FD6A662530",
+      "url": "http://user:pass@localhost:8080/cb",
+      "title": "http://user:pass@localhost:8080/cb",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:30.609Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-8A94F43226A3": {
+      "id": "SRC-8A94F43226A3",
+      "url": "http://localhost:8080/cb",
+      "title": "http://localhost:8080/cb",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:30.722Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-3308735A16B8": {
+      "id": "SRC-3308735A16B8",
+      "url": "https://localhost:8443/cb",
+      "title": "https://localhost:8443/cb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:30.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-259AECBEB965": {
+      "id": "SRC-259AECBEB965",
+      "url": "https://attacker.example/",
+      "title": "https://attacker.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:30.954Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-F0BBCB34EC44": {
+      "id": "SRC-F0BBCB34EC44",
+      "url": "https://claude.ai.attacker.example/api/mcp/auth_callback",
+      "title": "https://claude.ai.attacker.example/api/mcp/auth_callback",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:31.066Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-2BC45BA2198A": {
+      "id": "SRC-2BC45BA2198A",
+      "url": "http://claude.ai/api/mcp/auth_callback",
+      "title": "http://claude.ai/api/mcp/auth_callback",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T19:40:31.185Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-6450EA2BFD6E": {
+      "id": "SRC-6450EA2BFD6E",
+      "url": "https://www.rfc-editor.org/rfc/rfc6750",
+      "title": "IETF RFC 6750",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:31.303Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-995775384E73": {
+      "id": "SRC-995775384E73",
+      "url": "https://www.rfc-editor.org/rfc/rfc8707",
+      "title": "IETF RFC 8707",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:40:31.465Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleanalytics-google-analytics-mcp-learnings.md",
+        "fileName": "googleanalytics-google-analytics-mcp-learnings.md"
+      }
+    },
+    "SRC-3D08D87E75BD": {
+      "id": "SRC-3D08D87E75BD",
+      "url": "https://altdirect.app/?url=https%3A%2F%2Fstikdebug.xyz%2Findex.json&app=com.stik.stikdebug",
+      "title": "https://altdirect.app/?url=https%3A%2F%2Fstikdebug.xyz%2Findex.json&app=com.stik.stikdebug",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:41:00.293Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
+        "fileName": "stikdebug-stikdebug-learnings.md"
       }
     }
   }

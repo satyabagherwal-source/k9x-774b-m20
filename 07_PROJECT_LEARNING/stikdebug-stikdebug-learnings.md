@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md`  
 > **Source**: github ([https://github.com/StikDebug/StikDebug](https://github.com/StikDebug/StikDebug))  
-> **Source Version**: `63713ea2`  
+> **Source Version**: `9bdde1bc`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-20T19:25:04.704Z  
+> **Timestamp**: 2026-12-08T19:40:16.292Z  
 > **Learning ID**: `learn-github-stikdebug-stikdebug`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StikDebug/StikDebug](https://github.com/StikDebug/StikDebug))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T19:25:04.581Z  
+> **Harvest Timestamp**: 2026-12-08T19:40:16.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An on-device debugger/JIT enabler for iOS versions 17.4+, powered by idevice.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3224 stars
+- **Stars / Engagement**: 3446 stars
 
 ---
 
@@ -1524,11 +1524,11 @@ final class JITEnableContext {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #496** (2026-11-17): **Stik Debug source does not seem to work in AltStore PAL**
-  *Symptoms*: ### Description  Hi! I’m trying to add the Stik Debug source to AltStore PAL, but AltStore displays an “Invalid JSON data” error.  I’ve tried adding the source again, but the error keeps appearing. Could you check whether the source’s JSON feed is valid and compatible with AltStore PAL? If there’s a specific source URL or setup step I should use, please let me know.  ### JIT - Affected App and IPA Source  _No response_  ### Steps to Reproduce  1. altstore-pal://source?url=https://stikdebug.xyz/apps.json 2. try adding it to altstore Pal  ### Expected Behavior  I was expecting stik debug source to work on altstore pal  ### iOS / iPadOS Version  27.0  ### Device  iPhone 16 Pro Max  ### StikDebug Version  latest  ### Are you running StikDebug inside LiveContainer?  Yes  ### Logs  ```shell  ```  ### Screenshots  <img width="1320" height="2839" alt="IMG_4318" src="https://github.com/user-attachments/assets/2220cb61-c333-4503-b7c9-bec40f598b55" /> <img width="1320" height="2848" alt="IMG_4317" src="https://github.com/user-attachments/assets/7293958e-d932-4bb8-bcd6-f7cd77e30cb3" />
+- **Issue #500** (2026-11-27): **[Bug] Simulated location is offset in Mainland China due to missing GCJ-02 ↔ WGS-84 coordinate conversion**
+  *Symptoms*: ### Description  When using Location Simulation in Mainland China, the simulated location is consistently offset by ~100–600 meters from the pin selected on the map (or via search / route simulation).  ### Root Cause In Mainland China, Apple's MapKit (backed by AutoNavi / AMap data on iOS) renders map tiles and returns coordinates in **GCJ-02** (the China obfuscated coordinate system), rather than **WGS-84**: - Map tap: `proxy.convert(point, from: .local)` in `StikDebug/Views/MapSelectionView.swift` - Place search: `MKLocalSearch` (`item.placemark.coordinate`) in `MapSelectionView.swift` - Route planning: `MKDirections` (`route.polyline.coordinateArray`) in `MapSelectionView.swift`  However, iOS's underlying DVT location simulation service (`location_simulation_set` in `StikDebug/Device/IdeviceFFIBridge.swift`) expects raw **WGS-84** GPS coordinates.  Because StikDebug sends the GCJ-02 coordinate directly to `location_simulation_set`, `locationd` treats it as WGS-84, and then Apple Maps / Chinese map apps apply the `WGS-84 → GCJ-02` shift a **second time**, causing a noticeable offset from the selected pin.  *(Side note: in route simulation, `fetchOpenStreetMapWays` also queries Overpass API with these GCJ-02 coordinates, while OSM road geometries are in WGS-84, which can cause speed-limit matching to miss nearby roads in Mainland China.)*  ### Suggested Fix Add an optional **China Mainland GCJ-02 Correction** toggle (e.g. in Settings or the map toolbar) that converts coordin
 
-- **Issue #495** (2026-11-08): **down load DDI error**
-  *Symptoms*: ### Description  My device is an iPad Pro M5, running system version 27.2. I have installed StikDebug 3.2.1. I went to Settings to connect and fetch the configuration profile, and the profile was obtained successfully. Shortly after that, a pop-up appeared showing download DDI error. What causes this?  ### JIT - Affected App and IPA Source  _No response_  ### Steps to Reproduce  My device is an iPad Pro M5, running system version 27.2. I have installed StikDebug 3.2.1. I went to Settings to connect and fetch the configuration profile, and the profile was obtained successfully. Shortly after that, a pop-up appeared showing download DDI error. What causes this?  ### Expected Behavior  My device is an iPad Pro M5, running system version 27.2. I have installed StikDebug 3.2.1. I went to Settings to connect and fetch the configuration profile, and the profile was obtained successfully. Shortly after that, a pop-up appeared showing download DDI error. What causes this?  ### iOS / iPadOS Version  27.2  ### Device  ipad pro m5  ### StikDebug Version  3.2.1  ### Are you running StikDebug inside LiveContainer?  Yes  ### Logs  ```shell  ```  ### Screenshots  _No response_
+- **Issue #499** (2026-11-23): **Still the same bug as #498 when using official amethyst**
+  *Symptoms*: ### Description  Still the same bug as #498 when using official amethyst  ### JIT - Affected App and IPA Source  _No response_  ### Steps to Reproduce  Same  ### Expected Behavior  Fix  ### iOS / iPadOS Version  27.3beta  ### Device  18promax  ### StikDebug Version  3.2.0  ### Are you running StikDebug inside LiveContainer?  No  ### Logs  ```shell  ```  ### Screenshots  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1545,118 +1545,42 @@ final class JITEnableContext {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f83299ce` (2026-11-17)
-**Commit Message**: fix: add pairing and connection recovery guidance
+### Incident Patch 1: `9bdde1bc` (2026-12-07)
+**Commit Message**: Update README.md
 
-**File**: `StikDebug/Services/ConnectionDiagnostics.swift` (modified, +20/-5)
+**File**: `README.md` (modified, +0/-6)
 ```diff
-@@ -5,7 +5,7 @@ import Network
- struct ConnectionDiagnosis: Equatable {
-     enum Problem {
-         case pairingFile, invalidAddress, pairingRejected, deviceLocked, developerMode
--        case developerService, cellular, networkUnavailable, noVPN, vpnUnresponsive, serviceUnreachable, unknown
-+        case developerService, cellular, networkUnavailable, noVPN, vpnUnresponsive, serviceUnreachable, connectionRefused, unknown
-     }
+@@ -86,12 +86,6 @@ StikDebug enables **JIT** for sideloaded apps on iOS 17.4+ without needing a com
+ (Add images to a /screenshots/ folder in the repo and uncomment when ready.)
+ -->
  
-     let problem: Problem
-@@ -24,6 +24,7 @@ struct ConnectionDiagnosis: Equatable {
-         case .noVPN: return String(localized: "Connect LocalDevVPN")
-         case .vpnUnresponsive: return String(localized: "LocalDevVPN is unavailable")
-         case .serviceUnreachable: return String(localized: "Device isn’t reachable")
-+        case .connectionRefused: return String(localized: "Connection refused")
-         case .unknown: return String(localized: "Couldn’t connect to the device")
-         }
-     }
-@@ -37,7 +38,7 @@ struct ConnectionDiagnosis: Equatable {
-         case .developerService: return "externaldrive.badge.exclamationmark"
-         case .cellular, .networkUnavailable: return "airplane"
-         case .noVPN, .vpnUnresponsive: return "shield.slash"
--        case .serviceUnreachable: return "antenna.radiowaves.left.and.right.slash"
-+        case .serviceUnreachable, .connectionRefused: return "antenna.radiowaves.left.and.right.slash"
-         case .unknown: return "exclamationmark.triangle"
-         }
-     }
-@@ -60,7 +61,7 @@ struct ConnectionDiagnosis: Equatable {
-         switch problem {
-         case .pairingFile, .pairingRejected:
-             if #available(iOS 27.0, *) {
--                return String(localized: "Generate and place a new pairing file using Settings → Pair a Device, or iloader.")
-+                return String(localized: "Generate and place a new pairing file using Settings → Pair a Device in StikDebug.")
-             }
-             return String(localized: "Generate and place a new pairing file using iloader.")
-         case .invalidAddress:
-@@ -83,6 +84,8 @@ struct ConnectionDiagnosis: Equatable {
-             return isLocal
-                 ? String(localized: "The device’s pairing service isn’t reachable. Check Remote Pairing Port in Settings. If it still fails, restart the device and reconnect LocalDevVPN.")
-                 : String(localized: "Check Target Device IP and Remote Pairing Port in Settings, and make sure the target device is reachable on your network.")
-+        case .connectionRefused:
-+            return String(localized: "Restart the target device, then try again.")
-         case .unknown:
-             return String(localized: "Unlock the target device and try again. If the error continues, restart the target device.")
-         }
-@@ -123,13 +126,25 @@ enum ConnectionDiagnostics {
-     }
+-## Kill a Process by URL
+-
+-Use `stikdebug://kill-process?name=ProcessName` to terminate a running process by its exact, case-sensitive executable name, not its bundle ID. For example: `stikdebug://kill-process?name=LiveContainer`. Percent-encode names containing spaces or other special characters.
+-
+-StikDebug asks for confirmation, then looks up the current PID before terminating the process. If several processes have the same name, use `stikdebug://kill-process?pid=1234` to select one. When both parameters are provided, `pid` takes precedence.
+-
+ ## Building from Source
  
-     static func knownProblem(_ error: NSError) -> ConnectionDiagnosis.Problem? {
--        if error.userInfo["ConnectionStage"] as? String == Stage.pairingFile.rawValue { return .pairingFile }
--        if error.userInfo["ConnectionStage"] as? String == Stage.targetAddress.rawValue { return .invalidAddress }
-+        let stage = error.userInfo["ConnectionStage"] as? String
-         let detail = error.localizedDescription.lowercased()
-+        if detail.contains("plist") && detail.contains("missing field") && detail.contains("public_key") {
-+            return .pairingRejected
-+        }
-+        if stage == Stage.pairingFile.rawValue { return .pairingFile }
-+        if stage == Stage.targetAddress.rawValue { return .invalidAddress }
-+        if stage == Stage.tunnel.rawValue && detail.contains("socket(os") &&
-+            detail.contains("code: 54,") && detail.contains("connection reset by peer") {
-+            return .pairingRejected
-+        }
-         if detail.contains("invalidhostid") || detail.contains("invalid host id") || detail.contains("pairverifyfailed") { return .pairingRejected }
-         if detail.contains("devicelocked") || detail.contains("device locked") || detail.contains("passwordprotected") { return .deviceLocked }
-         if detail.contains("developermodenotenabled") || detail.contains("developer mode is not enabled") { return .developerMode }
-         if detail.contains("servicenotfound") || detail.contains("service not found") || detail.contains("imagenotmounted") || detail.contains("image not mounted") { return .developerService }
-+        if (error.domain == NSPOSIXErrorDomain && error.code == Int(ECONNREFUSED)) ||
-+            (detail.contains("connection refused") && (detail.contains("(os error 61)") || detail.contains("code: 61,"))) {
-+            return .connectionRefused
-+        }
-         return nil
-     }
- 
+ > [!IMPORTANT]
 ```
 
-**File**: `StikDebugTests/StikDebugTests.swift` (modified, +24/-0)
+---
+
+### Incident Patch 2: `ae9cf8cc` (2026-12-06)
+**Commit Message**: Update README.md
+
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -71,6 +71,30 @@ struct StikDebugTests {
-         #expect(ConnectionDiagnostics.knownProblem(annotated) == .invalidAddress)
-     }
+@@ -31,7 +31,7 @@
+ > **Notice:** StikDebug is no longer available on the App Store. Please use the official download methods below.
  
-+    @Test func pairingDiagnosticsRecognizeTunnelResetAndMissingPublicKey() {
-+        let reset = NSError(domain: "StikDebug", code: -9, userInfo: [
-+            NSLocalizedDescriptionKey: "Socket(OS { code: 54, kind: ConnectionReset, message: \"Connection reset by peer\" })"
-+        ])
-+        #expect(ConnectionDiagnostics.knownProblem(reset) == nil)
-+        let tunnelReset = ConnectionDiagnostics.annotate(reset, stage: .tunnel, targetIP: "10.7.0.1")
-+        #expect(ConnectionDiagnostics.knownProblem(tunnelReset) == .pairingRejected)
-+
-+        let missingKey = NSError(domain: "StikDebug", code: -9, userInfo: [
-+            NSLocalizedDescriptionKey: "Plist(Error { kind: Serde(\"missing field 'public_key'\") })"
-+        ])
-+        let pairingError = ConnectionDiagnostics.annotate(missingKey, stage: .pairingFile, targetIP: "10.7.0.1")
-+        #expect(ConnectionDiagnostics.knownProblem(pairingError) == .pairingRejected)
-+    }
-+
-+    @Test func connectionRefusedRecommendsRestart() {
-+        let refused = NSError(domain: "StikDebug", code: -9, userInfo: [
-+            NSLocalizedDescriptionKey: "Connection refused (os error 61)"
-+        ])
-+        #expect(ConnectionDiagnostics.knownProblem(refused) == .connectionRefused)
-+        let diagnosis = ConnectionDiagnosis(problem: .connectionRefused, isLocal: true)
-+        #expect(diagnosis.message == String(localized: "Restart the target device, then try again."))
-+    }
-+
-     @Test func txmDetectionUsesClassicTXMBeforeIOS266() async throws {
-         #expect(
-             ProcessInfo.hasTXMSupport(
+ <h3 align="center">
+-<a href="https://altdirect.app/?url=https://stikdebug.xyz/index.json" target="_blank"><img src="https://altdirect.app/assets/png/AltSource_Blue.png" alt="Add AltSource" width="200"></a>
++<a href="https://altdirect.app/?url=https://stikdebug.xyz/index.json&app=com.stik.stikdebug" target="_blank"><img src="https://altdirect.app/assets/png/AltSource_Blue.png" alt="Add AltSource" width="200"></a>
+ &nbsp;
+ <a href="https://github.com/StikDebug/StikDebug/releases/latest" target="_blank"><img src="https://altdirect.app/assets/png/Download_Blue.png" alt="Download .ipa" width="200"></a>
+ </h3>
 ```
 
 #### Recent Merged Pull Requests:
@@ -1679,54 +1603,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. add pairing and connection recovery guidance
-
-**RULE**:
-When implementing operations in `StikDebug/Services/ConnectionDiagnostics.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StikDebug/StikDebug. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `f83299ce`: add pairing and connection recovery guidance. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `StikDebug/Services/ConnectionDiagnostics.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-        case developerService, cellular, networkUnavailable, noVPN, vpnUnresponsive, serviceUnreachable, connectionRefused, unknown
-        case .connectionRefused: return String(localized: "Connection refused")
-        case .serviceUnreachable, .connectionRefused: return "antenna.radiowaves.left.and.right.slash"
-                return String(localized: "Generate and place a new pairing file using Settings → Pair a Device in StikDebug.")
-        case .connectionRefused:
-            return String(localized: "Restart the target device, then try again.")
-        let stage = error.userInfo["ConnectionStage"] as? String
-        if detail.contains("plist") && detail.contains("missing field") && detail.contains("public_key") {
-            return .pairingRejected
-        }
-        if stage == Stage.pairingFile.rawValue { return .pairingFile }
-        if stage == Stage.targetAddress.rawValue { return .invalidAddress }
-        if stage == Stage.tunnel.rawValue && detail.contains("socket(os") &&
-            detail.contains("code: 54,") && detail.contains("connection reset by peer") {
-            return .pairingRejected
-        }
-        if (error.domain == NSPOSIXErrorDomain && error.code == 
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-        case developerService, cellular, networkUnavailable, noVPN, vpnUnresponsive, serviceUnreachable, unknown
-        case .serviceUnreachable: return "antenna.radiowaves.left.and.right.slash"
-                return String(localized: "Generate and place a new pairing file using Settings → Pair a Device, or iloader.")
-        if error.userInfo["ConnectionStage"] as? String == Stage.pairingFile.rawValue { return .pairingFile }
-        if error.userInfo["ConnectionStage"] as? String == Stage.targetAddress.rawValue { return .invalidAddress }
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f83299ce` are properly handled with clean fallback behavior.

@@ -17224,3 +17224,8 @@
 | `CYCLE-20261208-FGEE` | `2026-12-08T19:29:39.782Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12971` | Yes (`f3122059...`) |
 | `CYCLE-20261208-FNP8` | `2026-12-08T19:29:49.244Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12972` | Yes (`cf0939e9...`) |
 | `CYCLE-20261208-FQ85` | `2026-12-08T19:29:52.517Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12973` | Yes (`1191238d...`) |
+| `CYCLE-20261208-SWSD` | `2026-12-08T19:40:07.549Z` | `googleanalytics/google-analytics-mcp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12974` | Yes (`c0749de8...`) |
+| `CYCLE-20261208-SZDB` | `2026-12-08T19:40:10.895Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`cc4032ec...`) |
+| `CYCLE-20261208-T41Y` | `2026-12-08T19:40:16.966Z` | `StikDebug/StikDebug` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md` | Yes (`ee9a8ea5...`) |
+| `CYCLE-20261208-T8HF` | `2026-12-08T19:40:22.707Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12975` | Yes (`2f12ca2f...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T19:41:00.051Z` | `stikdebug-stikdebug` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-58DB82EE` [Domain D] | Yes (`d012bec8...`) |

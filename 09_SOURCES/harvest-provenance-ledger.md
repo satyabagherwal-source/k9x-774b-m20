@@ -17257,3 +17257,8 @@ Every entry in this ledger must capture:
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `c8736462` | Multi-dimensional audit evidence | 2026-12-08T19:29:39.788Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `fe234d14` | Multi-dimensional audit evidence | 2026-12-08T19:29:49.250Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `d83b5cd2` | Multi-dimensional audit evidence | 2026-12-08T19:29:52.523Z |
+| `learn-github-googleanalytics-google-analytics-mcp` | `https://github.com/googleanalytics/google-analytics-mcp` | `32503a91` | Multi-dimensional audit evidence | 2026-12-08T19:40:07.555Z |
+| `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T19:40:10.899Z |
+| `learn-github-stikdebug-stikdebug` | `https://github.com/StikDebug/StikDebug` | `9bdde1bc` | Multi-dimensional audit evidence | 2026-12-08T19:40:16.971Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `06ec9428` | Multi-dimensional audit evidence | 2026-12-08T19:40:22.713Z |
+| `learn-dom-d-58db82ee` | `project://stikdebug-stikdebug` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md` | 2026-12-08T19:41:00.051Z |
