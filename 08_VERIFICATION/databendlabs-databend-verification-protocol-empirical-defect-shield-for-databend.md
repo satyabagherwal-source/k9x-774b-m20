@@ -4,22 +4,22 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "7f0b086d",
+  "source_version": "1c7feb4c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T07:50:51.115Z",
+  "timestamp": "2026-12-08T14:57:45.321Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `7f0b086d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T07:50:51.115Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `1c7feb4c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T14:57:45.321Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `databendlabs/databend` (Commit: `7f0b086d`)
+- **Target Repository**: `databendlabs/databend` (Commit: `1c7feb4c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:50:48.925Z  
+> **Harvest Timestamp**: 2026-12-08T14:57:43.668Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9520 stars
+- **Stars / Engagement**: 9523 stars
 
 ---
 
@@ -47,6 +47,114 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `scripts/ci/ci-check-stateless-naming.py`
+```
+#!/usr/bin/env python3
+# Copyright 2021 Datafuse Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Enforces numeric category and sequence naming under `tests/suites/0_stateless/`:
+#   - Category directories match `^\d{2}_[a-z0-9_]+$` (excluding legacy `20+_others`).
+#   - Test and result files inside `<NN>_*` match `^<NN>_\d{4}_` (excluding README.md
+#     and dotfiles).
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+CATEGORY_DIR_RE = re.compile(r"^(\d{2})_[a-z0-9_]+$")
+
+LEGACY_DIR_ALLOWLIST: frozenset[str] = frozenset({"20+_others"})
+
+LEGACY_FILE_ALLOWLIST: frozenset[str] = frozenset(
+    {
+        "01_transaction/01_02_txn_basic.result",
+        "01_transaction/01_02_txn_basic.sh",
+        "01_transaction/01_03_issue_18705.py",
+        "01_transaction/01_03_issue_18705.result",
+        "01_transaction/01_04_txn_snapshot_retry.py",
+        "01_transaction/01_04_txn_snapshot_retry.result",
+        "01_transaction/01_05_txn_stats_retry.py",
+        "01_transaction/01_05_txn_stats_retry.result",
+    }
+)
+
+
+def check_stateless_dir(stateless_root: Path) -> tuple[list[str], list[str]]:
+    """Return (violations, stale_allowlist_entries) for `tests/suites/0_stateless`."""
+    violations: list[str] = []
+    seen_legacy_dirs: set[str] = set()
+    seen_legacy_files: set[str] = set()
+
+    if not stateless_root.is_dir():
+        return [f"missing directory: {stateless_root}"], []
+
+    for entry in sorted(stateless_root.iterdir()):
+        if not entry.is_dir() or entry.name.startswith("."):
+            continue
+        if entry.name in LEGACY_DIR_ALLOWLIST:
+            seen_legacy_dirs.add(entry.name)
+            continue
+
+        match = CATEGORY_DIR_RE.match(entry.name)
+        if not match:
+            violations.append(
+                f"directory `{entry.name}` must match `NN_<category>` (e.g. `18_rbac`)"
+            )
+            continue
+
+        prefix = match.group(1)
+        file_re = re.compile(rf"^{prefix}_\d{{4}}_")
+        for child in sorted(entry.iterdir()):
+            if not child.is_file() or child.name.startswith(".") or child.name == "README.md":
+                continue
+            rel = f"{entry.name}/{child.name}"
+            if not file_re.match(child.name):
+                if rel in LEGACY_FILE_ALLOWLIST:
+                    seen_legacy_files.add(rel)
+                else:
+                    violations.append(
+                        f"file `{rel}` must start with `{prefix}_NNNN_` to match category `{entry.name}`"
+                    )
+
+    stale = sorted(
+        (LEGACY_DIR_ALLOWLIST - seen_legacy_dirs)
+        | (LEGACY_FILE_ALLOWLIST - seen_legacy_files)
+    )
+    return violations, stale
+
+
+def main(repo_root: Path | None = None) -> int:
+    root = repo_root or Path(__file__).resolve().parents[2]
+    stateless_root = root / "tests" / "suites" / "0_stateless"
+    violations, stale = check_stateless_dir(stateless_root)
+
+    if violations or stale:
+        if violations:
+            print("FAILED: Stateless SQL suite naming violations:", file=sys.stderr)
+            for v in violations:
+                print(f"  {v}", file=sys.stderr)
+        if stale:
+            print(
+                "FAILED: Remove fixed entries from allowlist in "
+                "scripts/ci/ci-check-stateless-naming.py:",
+                file=sys.stderr,
+            )
+            for s in stale:
+                print(f"  {s}", file=sys.stderr)
+        return 1
+
+    print("OK: tests/suites/0_stateless/ naming conforms to NN_NNNN_ convention.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+```
 
 ### Core Architecture Module: `src/bendpy/src/utils.rs`
 ```
@@ -975,243 +1083,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `src/common/column/src/bitmap/utils/chunk_iterator/mod.rs`
-```
-// Copyright 2020-2022 Jorge C. Leitão
-// Copyright 2021 Datafuse Labs
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-use std::convert::TryInto;
-use std::iter::TrustedLen;
-
-mod chunks_exact;
-mod merge;
-
-pub use chunks_exact::BitChunksExact;
-pub(crate) use merge::merge_reversed;
-
-pub use crate::types::BitChunk;
-use crate::types::BitChunkIter;
-
-/// Trait representing an exact iterator over bytes in [`BitChunk`].
-pub trait BitChunkIterExact<B: BitChunk>: TrustedLen<Item = B> {
-    /// The remainder of the iterator.
-    fn remainder(&self) -> B;
-
-    /// The number of items in the remainder
-    fn remainder_len(&self) -> usize;
-
-    /// An iterator over individual items of the remainder
-    #[inline]
-    fn remainder_iter(&self) -> BitChunkIter<B> {
-        BitChunkIter::new(self.remainder(), self.remainder_len())
-    }
-}
-
-/// This struct is used to efficiently iterate over bit masks by loading bytes on
-/// the stack with alignments of `uX`. This allows efficient iteration over bitmaps.
-#[derive(Debug)]
-pub struct BitChunks<'a, T: BitChunk> {
-    chunk_iterator: std::slice::ChunksExact<'a, u8>,
-    current: T,
-    remainder_bytes: &'a [u8],
-    last_chunk: T,
-    remaining: usize,
-    /// offset inside a byte
-    bit_offset: usize,
-    len: usize,
-    phantom: std::marker::PhantomData<T>,
-}
-
-/// writes `bytes` into `dst`.
-#[inline]
-fn copy_with_merge<T: BitChunk>(dst: &mut T::Bytes, bytes: &[u8], bit_offset: usize) {
-    bytes
-        .windows(2)
-        .chain(std::iter::once([bytes[bytes.len() - 1], 0].as_ref()))
-        .take(std::mem::size_of::<T>())
-        .enumerate()
-        .for_each(|(i, w)| {
-            let val = merge_reversed(w[0], w[1], bit_offset);
-            dst[i] = val;
-        });
-}
-
-impl<'a, T: BitChunk> BitChunks<'a, T> {
-    /// Creates a [`BitChunks`].
-    pub fn new(slice: &'a [u8], offset: usize, len: usize) -> Self {
-        assert!(offset + len <= slice.len() * 8);
-
-        let slice = &slice[offset / 8..];
-        let bit_offset = offset % 8;
-        let size_of = std::mem::size_of::<T>();
-
-        let bytes_len = len / 8;
-        let bytes_upper_len = (len + bit_offset).div_ceil(8);
-        let mut chunks = slice[..bytes_len].chunks_exact(size_of);
-
-        let remainder = &slice[bytes_len - chunks.remainder().len()..bytes_upper_len];
-
-        let remainder_bytes = if chunks.len() == 0 { slice } else { remainder };
-
-        let last_chunk = remainder_bytes
-            .first()
-            .map(|first| {
-                let mut last = T::zero().to_ne_bytes();
-                last[0] = *first;
-                T::from_ne_bytes(last)
-            })
-            .unwrap_or_else(T::zero);
-
-        let remaining = chunks.size_hint().0;
-
-        let current = chunks
-            .next()
-            .map(|x| match x.try_into() {
-                Ok(a) => T::from_ne_bytes(a),
-                Err(_) => unreachable!(),
-            })
-            .unwrap_or_else(T::zero);
-
-        Self {
-            chunk_iterator: chunks,
-            len,
-            current,
-            remaining,
-            remainder_bytes,
-            last_chunk,
-            bit_offset,
-            phantom: std::marker::PhantomData,
-        }
-    }
-
-    #[inline]
-    fn load_next(&mut self) {
-        self.current = match self.chunk_iterator.next().unwrap().try_into() {
-            Ok(a) => T::from_ne_bytes(a),
-            Err(_) => unreachable!(),
-        };
-    }
-
-    /// Returns the remainder [`BitChunk`].
-    pub fn remainder(&self) -> T {
-        // remaining bytes may not fit in `size_of::<T>()`. We complement
-        // them to fit by allocating T and writing to it byte by byte
-        let mut remainder = T::zero().to_ne_bytes();
-
-        let remainder = match (self.remainder_bytes.is_empty(), self.bit_offset == 0) {
-            (true, _) => remainder,
-            (false, true) => {
-                // all remaining bytes
-                self.remainder_bytes
-                    .iter()
-                    .take(std::mem::size_of::<T>())
-                    .enumerate()
-                    .for_each(|(i, val)| remainder[i] = *val);
-
-                remainder
-            }
-            (false, false) => {
-                // all remaining bytes
-                copy_with_merge::<T>(&mut remainder, self.remainder_bytes, self.bit_offset);
-                remainder
-            }
-        };
-        T::from_ne_bytes(remainder)
-    }
-
-    /// Returns the remainder bits in [`BitChunks::remainder`].
-    pub fn remainder_len(&self) -> usize {
-        self.len - (std::mem::size_of::<T>() * ((self.len / 8) / std::mem::size_of::<T>()) * 8)
-    }
-}
-
-impl<T: BitChunk> Iterator for BitChunks<'_, T> {
-    type Item = T;
-
-    #[inline]
-    fn next(&mut self) -> Option<T> {
-        if self.remaining == 0 {
-            return None;
-        }
-
-        let current = self.current;
-        let combined = if self.bit_offset == 0 {
-            // fast case where there is no offset. In this case, there is bit-alignment
-            // at byte boundary and thus the bytes correspond exactly.
-            if self.remaining >= 2 {
-                self.load_next();
-            }
-            current
-        } else {
-            let next = if self.remaining >= 2 {
-                // case where `next` is complete and thus we can take it all
-                self.load_next();
-                self.current
-            } else {
-                // case where the `next` is incomplete and thus we take the remaining
-                self.last_chunk
-            };
-            merge_reversed(current, next, self.bit_offset)
-        };
-
-        self.remaining -= 1;
-        Some(combined)
-    }
-
-    #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // it contains always one more than the chunk_iterator, which is the last
-        // one where the remainder is merged into current.
-        (self.remaining, Some(self.remaining))
-    }
-}
-
-impl<T: BitChunk> BitChunkIterExact<T> for BitChunks<'_, T> {
-    #[inline]
-    fn remainder(&self) -> T {
-        self.remainder()
-    }
-
-    #[inline]
-    fn remainder_len(&self) -> usize {
-        self.remainder_len()
-    }
-}
-
-impl<T: BitChunk> ExactSizeIterator for BitChunks<'_, T> {
-    #[inline]
-    fn len(&self) -> usize {
-        self.chunk_iterator.len()
-    }
-}
-
-unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21335** (2026-12-07): **docs: preserve existing PR body on edit and add impact table guidance**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Require reading the current PR body (`gh pr view <PR> --json body -q .body`) before editing an existing PR description and updating only the target sections, without regenerating from the template or clearing untouched fields, checkboxes, and manual edits. - Add compact impact table guidance (`Area | Affected | Unchanged / Tradeoff`, 2–5 logical rows, never one row per file) with a concise 2-row example for multi-area, shared-path, or tradeoff-heavy PRs. - Docs only (`AGENTS.md` and `agents/commit-and-pr.md`); no code or CI changes, so `No Test` is checked.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [ ] Passed (no open P0 or P1 issues) - Models: <!-- List the models used, or None for a human-only review. -->  ## AI assistance  - AI usage: Drafted the documentation updates in `AGENTS.md` and `ag
+- **Issue #21371** (2026-12-08): **chore(query): remove unused /v1/cluster/list admin API**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Remove the `GET /v1/cluster/list` admin HTTP API. Nothing in the repository calls it (no code, tests, scripts, or tooling besides its own unit test), and the same node information is available through `SELECT * FROM system.clusters`.  - Drop the route from `AdminService::build_router`. - Delete `servers/admin/v1/cluster.rs` and its test in `tests/it/servers/admin/v1/cluster.rs`.  Requests to `/v1/cluster/list` will now return 404. Callers should query `system.clusters` instead.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_ Code removal only; the endpoint's own test is removed with it. `cargo check -p databend-query --tests` passes.  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [x] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models:   claude-fable-5.2  ## AI assistance  - AI usage: An AI coding agent located the endpoint and its callers, made the deletio
 
-- **Issue #21334** (2026-12-07): **fix(query): merge interval sum states component-wise**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21325 - `sum(INTERVAL)` added rows component-wise but merged partial states through microseconds, rebuilding the interval with `months_days_micros(res as i128)`. A negative `res` sign-extends into the month and day fields, so each merge added `-1 month -1 day`, and the result depended on `max_threads` and block layout. - `merge` now adds months, days and microseconds component-wise, as `add` does. Both return an `Overflow` (1049) error when a component leaves its range, instead of wrapping. - Behavior change: an ungrouped sum no longer folds months into 30 days. `GROUP BY` sums were already component-wise for groups with one partial state.  | Query | `main` | this PR | |---|---|---| | `sum('-1 hour'::INTERVAL)` | `-1 month -1 day -1:00:00` | `-1:00:00` | | timesheet `sum(delta)`, 3 blocks, true total `-5:45:00` | `-1493:45:00` or `-749:45:00` (varies by run) | `-5:45:00` | | `sum` of `1 year`, `1 month`, `1 day`, `1 hour`, … | `9385:01:01.000001` | `1 year 1 month 1 day 1:01:01.000001` | | `sum(to_days(2147483647), to_days(1))` | wraps | error 1049 |  - Tests: `issue_21325.test` covers the issue's reproduction with and without `max_threads = 1`, `GROUP BY`, `CREATE TABLE AS` plus timestamp arithmetic, months and days across partial states, and overflow; it fails on `main`. Unit tests check `add` and `merge` give the same components, including negative totals
+- **Issue #21370** (2026-12-08): **fix(query): check setting scope in session-level UNSET**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - `SET`, `SETTINGS (...)` and `SET_VAR` reject Global-only settings at session level with `Variable scope mismatch`. Session-level `UNSET` only did this for the three RBAC upgrade switches (#21132). - For any other Global-only setting, a session-level `UNSET` removed the tenant's value from that session, and the session then used the built-in default. - This PR applies the same scope check to every known setting in a session-level `UNSET`, before anything is changed.  | Statement (session level) | main | this PR | | --- | --- | --- | | `UNSET <global-only setting>` | succeeds, session falls back to default | `Variable scope mismatch` | | `UNSET (max_threads, <global-only setting>)` | both unset | error, `max_threads` unchanged | | `UNSET <session/both setting>`, unknown name, `sql_mode`, `autocommit` | unchanged | unchanged | | `UNSET GLOBAL ...` (requires `SUPER`) | unchanged | unchanged |  Statements that used to succeed silently, such as session-level `UNSET network_policy`, now return an error. Use `UNSET GLOBAL` instead.  New cases in `06_0003_show_settings.test`. Run locally against a standalone server with local fs storage:  | Check | Result | | --- | --- | | `06_show` and `01_system` sqllogictests, http handler | pass (415 + 143) | | Same statements over the MySQL handler (manual) | error as expected; `SET GLOBAL` value kept after a failed `UNSET`; `UNSET GLOB
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1228,1460 +1110,561 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05c8df6c` (2026-12-07)
-**Commit Message**: fix(storage): count added-column defaults in segment statistics (#21267)
+### Incident Patch 1: `8ed3e12a` (2026-12-08)
+**Commit Message**: fix(query): check setting scope in session-level UNSET (#21370)
 
-* fix(storage): count added-column defaults in segment statistics
+SET, SETTINGS (...) and SET_VAR reject Global-only settings at session
+level, but session-level UNSET only checked the three RBAC upgrade
+switches. UNSET of any other Global-only setting removed the tenant's
+value from the session, which then used the built-in default.
 
-A block written before ADD COLUMN does not store the column and reads it
-as its default. Segment summaries reduced from such blocks and newer ones
-kept the statistics of the newer blocks only, so pruning and min/max from
-metadata could drop or misreport the rows of the older blocks.
+Apply the same scope check to every known setting before anything is
+changed. Unknown names still only produce a warning, and UNSET GLOBAL
+is unchanged.
 
-- Reduce a column only when every input has statistics of it, and
-  subtract statistics only of the same columns. A column whose removed
-  rows count more than its statistics, as older versions could write,
-  becomes unknown instead of underflowing.
-- Complete the snapshot summary once, when ADD COLUMN creates the column,
-  binding the new field's default only, instead of guessing from a
-  summary on INSERT.
-- ANALYZE completes a segment summary from its blocks: a block that does
-  not store a column counts as its default (ColumnDefaults), a block that
-  stores it without statistics leaves it unknown. The completed summary
-  goes to a new segment, which the committed snapshot references: a clone
-  shares the old segment and can give the column another default. The
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `src/query/service/src/interpreters/interpreter_unset.rs` (modified, +6/-6)
 ```diff
-@@ -3997,6 +3997,7 @@ dependencies = [
-  "databend-common-expression",
-  "databend-common-expression-test-support",
-  "databend-common-functions",
-+ "databend-common-io",
-  "databend-common-license",
-  "databend-common-management",
-  "databend-common-meta-api",
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_table_add_column.rs` (modified, +9/-0)
-```diff
-@@ -36,6 +36,7 @@ use databend_common_sql::plans::Mutation;
- use databend_common_sql::plans::Plan;
- use databend_common_storages_basic::view_table::VIEW_ENGINE;
- use databend_common_storages_fuse::FuseTable;
-+use databend_common_storages_fuse::statistics::ColumnDefaults;
- use databend_common_storages_iceberg::table::ICEBERG_ENGINE;
- use databend_common_storages_stream::stream_table::STREAM_ENGINE;
- use databend_meta_client::types::MatchSeq;
-@@ -198,6 +199,13 @@ impl Interpreter for AddTableColumnInterpreter {
-                 )));
+@@ -20,7 +20,6 @@ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_settings::DefaultSettings;
+ use databend_common_settings::SettingScope;
+-use databend_common_settings::is_rbac_upgrade_setting;
+ use databend_common_sql::plans::UnsetPlan;
+ use databend_common_users::UserApiProvider;
+ 
+@@ -52,11 +51,12 @@ impl UnSetInterpreter {
+         let session_level = self.unset.unset_type == SetType::SettingsSession;
+         if session_level {
+             // A session must not remove the tenant's override and expose a different config default.
+-            for var in plan.vars.iter().filter(|var| is_rbac_upgrade_setting(var)) {
+-                DefaultSettings::check_setting_scope(
+-                    &var.to_ascii_lowercase(),
+-                    SettingScope::Session,
+-                )?;
++            for var in plan.vars.iter() {
++                let key = var.to_ascii_lowercase();
++                // Unknown settings only get a warning below.
++                if settings.has_setting(&key)? {
++                    DefaultSettings::check_setting_scope(&key, SettingScope::Session)?;
++                }
              }
- 
-+            // The rows of the snapshot do not store the new column and read its default.
-+            // Only now is that known: a summary without statistics of a column can also
-+            // come from blocks that store it without them.
-+            let new_column_defaults =
-+                ColumnDefaults::of_fields(self.ctx.clone(), &table_info.meta.schema, |f| {
-+                    f.name() == field.name()
-+                });
-             commit_table_meta(
-                 &self.ctx,
-                 tbl.as_ref(),
-@@ -206,6 +214,7 @@ impl Interpreter for AddTableColumnInterpreter {
-                 |snapshot_opt, _| {
-                     if let Some(snapshot) = snapshot_opt {
-                         snapshot.schema = table_info.meta.schema.as_ref().clone();
-+                        new_column_defaults.complete_new_columns(&mut snapshot.summary);
-                     }
-                 },
-             )
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_table_modify_column.rs` (modified, +9/-10)
-```diff
-@@ -477,20 +477,17 @@ impl ModifyTableColumnInterpreter {
-                     modify_comment = true;
-                 }
- 
--                // Check for NULL values in columns that are being changed to NOT NULL
-+                // Check for NULL values in columns that are being changed to NOT NULL.
-+                // Without statistics of the column, the table rebuild below checks the
-+                // values when it casts them.
-                 if old_field.data_type.is_nullable() && !field.data_type.is_nullable() {
-                     let statistics_provider = fuse_table
-                         .column_statistics_provider(self.ctx.clone())
-                         .await?;
--                    let column_stat = statistics_provider
--                        .column_statistics(old_field.column_id)
--                        .ok_or_else(|| {
--                            ErrorCode::UnknownColumn(format!(
--                                "Cannot find statistics for column '{}' (id: {})",
--                                field.name, old_field.column_id
--                            ))
--                        })?;
--                    if column_stat.null_count() > 0 {
-+                    if let Some(column_stat) =
-+                        statistics_provider.column_statistics(old_field.column_id)
-+                        && column_stat.null_count() > 0
-+                    {
-                         return Err(ErrorCode::BadArguments(format!(
-                             "Cannot change column '{}' to NOT NULL: contains {} NULL values",
-                             field.name,
-@@ -546,6 +543,8 @@ impl ModifyTableColumnInterpreter {
-                 // 1. alter column from string to binary in parquet or data type not changed.
-                 // 2. default expr and computed expr not changed. Otherwise, we need fill value for
-                 //    new added column.
-+                // A changed default must rewrite the data: segment statistics count the rows
-+                // that do not store a column as its current default (`ColumnDefaults`).
-                 if ((format_as_parquet && is_alter_column_string_to_binary)
-                     || is_metadata_only_decimal_widening
-                     || old_field.data_type == field.data_type)
-```
-
-**File**: `src/query/service/src/physical_plans/physical_compact_source.rs` (modified, +5/-0)
-```diff
-@@ -14,6 +14,7 @@
- 
- use std::any::Any;
- use std::collections::HashSet;
-+use std::sync::Arc;
- 
- use databend_common_base::runtime::Runtime;
- use databend_common_catalog::cache_policy::CachePolicy;
-@@ -41,6 +42,7 @@ use databend_common_storages_fuse::operations::CompactTransform;
- use databend_common_storages_fuse::operations::TableMutationAggregator;
- use databend_common_storages_fuse::operations::TransformSerializeBlock;
- use databend_common_storages_fuse::operations::add_aggregate_state_reaggregate_transform;
-+use databend_common_storages_fuse::statistics::ColumnDefaults;
- use databend_storages_common_table_meta::meta::TableMetaTimestamps;
- 
- use crate::interpreters::common::check_expected_table_id;
-@@ -110,6 +112,8 @@ impl IPhysicalPlan for CompactSource {
-         if is_lazy {
-             let query_ctx = builder.ctx.clone();
-             let dal = table.get_operator();
-+            let column_defaults =
-+                Arc::new(ColumnDefaults::new(builder.ctx.clone(), table.schema()));
- 
-             let lazy_parts = self
-                 .parts
-@@ -137,6 +141,7 @@ impl IPhysicalPlan for CompactSource {
-                                 thresholds,
-                                 virtual_column_layout_policy,
-                                 lazy_parts,
-+                                column_defaults,
-                             )
-                             .await?;
- 
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/operations/column_groups.rs` (modified, +14/-0)
-```diff
-@@ -413,6 +413,20 @@ async fn test_range_pruning_split_block_without_column_stats() -> anyhow::Result
-     Ok(())
- }
- 
-+/// Blocks that store a column without statistics are not taken for blocks that do not
-+/// store it when COMPACT SEGMENT and ANALYZE reduce the summaries.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_stats_of_blocks_storing_column_without_stats() -> anyhow::Result<()> {
-+    let fixture = TestFixture::setup().await?;
-+    setup(&fixture, &["s"]).await?;
-+    for sql in ["optimize table {t} compact segment", "analyze table {t}"] {
-+        execute_on_both(&fixture, sql).await?;
-+        assert_same(&fixture, "select min(s), max(s) from {t}").await?;
-+        assert_same(&fixture, "select id from {t} where s = 'v7'").await?;
-+    }
-+    Ok(())
-+}
-+
- /// Every mutation reads the split blocks it rewrites and writes legacy blocks.
- #[tokio::test(flavor = "multi_thread")]
- async fn test_mutate_split_blocks() -> anyhow::Result<()> {
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/operations/mutation/segments_compact_mutator.rs` (modified, +51/-0)
-```diff
-@@ -46,6 +46,7 @@ use databend_common_storages_fuse::operations::ConflictResolveContext;
- use databend_common_storages_fuse::operations::SegmentCompactMutator;
- use databend_common_storages_fuse::operations::SegmentCompactionState;
- use databend_common_storages_fuse::operations::SegmentCompactor;
-+use databend_common_storages_fuse::statistics::ColumnDefaults;
- use databend_common_storages_fuse::statistics::RowOrientedSegmentBuilder;
- use databend_common_storages_fuse::statistics::gen_columns_statistics;
- use databend_common_storages_fuse::statistics::reducers::merge_statistics_mut;
-@@ -389,6 +390,53 @@ async fn test_compact_segment_skips_incomplete_stats() -> anyhow::Result<()> {
-     Ok(())
- }
- 
-+// The blocks of a segment that store a column without statistics cannot complete its
-+// summary: compaction leaves the segment as it is instead of rewriting it every time.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_compact_segment_keeps_uncompletable_summary() -> anyhow::Result<()> {
-+    let fixture = TestFixture::setup().await?;
-+    let ctx = fixture.new_query_ctx().await?;
-+    let dal = ctx.get_application_level_data_operator()?.operator();
-+    let thresholds = BlockThresholds {
-+        block_per_segment: 10,
-+        ..Default::default()
-+    };
-+    let (locations, _, mut segments) = CompactSegmentTestFixture::gen_segments(
-+        ctx.clone(),
-+        vec![2],
-+        vec![1],
-+        thresholds,
-+        None,
-+        false,
-+    )
-+    .await?;
-+    let segment = &mut segments[0];
-+    segment.summary.col_stats.clear();
-+    for block in &mut segment.blocks {
-+        Arc::make_mut(block).col_stats.clear();
-+    }
-+    segment.write_meta(&dal, &locations[0].0).await?;
-+
-+    let schema = TestFixture::default_table_schema();
-+    let location_gen = TableMetaLocationGenerator::new("test/".to_owned());
-+    let compactor = SegmentCompactor::new(
-+        thresholds.block_per_segment as u64,
-+        None,
-+        4,
-+        4,
-+        schema.clone(),
-+        &dal,
-+        &location_gen,
-+        TestFixture::default_table_meta_timestamps(),
-+        CachePolicy::DEFAULT,
-+        Default::default(),
-+        Arc::new(ColumnDefaults::new(ctx.clone(), schema)),
-+    );
-+    let state = compactor.compact(&locations, None, |_| {}).await?;
-+    assert!(state.new_segment_paths.is_empty());
-+    Ok(())
-+}
-+
- // Reconstruct the snapshot exactly as the production commit path does, rather
- // than maintaining a second full segment list during compaction selection.
- fn output_locations(base: &[Location], state: &SegmentCompactionState) -> Vec<Location> {
-@@ -421,6 +469,7 @@ async fn compact_segments(
-         TestFixture::default_table_meta_timestamps(),
-         CachePolicy::DEFAULT,
-         Default::default(),
-+        Default::default(),
-     )
-     .compact(segments, limit, |_| {})
-     .await
-@@ -1130,6 +1179,7 @@ impl CompactSegmentTestFixture {
-             TestFixture::default_table_meta_timestamps(),
-             CachePolicy::DEFAULT,
-             Default::default(),
-+            Default::default(),
-         );
- 
-         let rows_per_block = vec![1; num_block_of_segments.len()];
-@@ -1502,6 +1552,7 @@ async fn test_compact_segment_with_cluster() -> anyhow::Result<()> {
-             TestFixture::default_table_meta_timestamps(),
-             CachePolicy::DEFAULT,
-             Default::default(),
-+            Default::default(),
-         );
-         let snapshot_segments = locations.into_iter().rev().collect::<Vec<_>>();
-         let state = seg_acc
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/operations/table_analyze.rs` (modified, +70/-0)
-```diff
-@@ -612,6 +612,76 @@ fn table_options_with_histogram(
-     )
- }
- 
-+// ANALYZE completes the snapshot summary from the blocks, and keeps the segments.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_analyze_completes_added_column_snapshot_stats() -> anyhow::Result<()> {
-+    let fixture = TestFixture::setup().await?;
-+    let ctx = fixture.new_query_ctx().await?;
-+    for sql in [
-+        "set enable_compact_after_write = 0",
-+        "create table t_added(id int) enable_auto_analyze = 0",
-+        "insert into t_added values (1)",
-+        "insert into t_added values (2)",
-+        "alter table t_added add column c int default 5",
-+        "insert into t_added values (3, 10)",
-+        // Removes a segment whole, whose summary lacks `c`.
-+        "delete from t_added where id = 1",
-+    ] {
-+        fixture.execute_command(sql).await?;
-+    }
-+    let table = latest_fuse_table(&ctx, "t_added").await?;
-+    let before = table.read_table_snapshot().await?.unwrap();
-+    assert!(!before.summary.col_stats.contains_key(&1));
-+
-+    fixture
-+        .execute_command("analyze table t_added noscan")
-+        .await?;
-+    let table = latest_fuse_table(&ctx, "t_added").await?;
-+    let after = table.read_table_snapshot().await?.unwrap();
-+    assert_eq!(after.segments, before.segments);
-+    let int = |v| Scalar::Number(NumberScalar::Int32(v));
-+    assert_eq!(after.summary.col_stats[&1].min(), &int(5));
-+    assert_eq!(after.summary.col_stats[&1].max(), &int(10));
-+    Ok(())
-+}
-+
-+// A column without statistics can still hold values, as after DELETE removes a segment that
-+// lacks them: append Top-N must not be built from the inserted rows alone.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_append_top_n_needs_column_statistics() -> anyhow::Result<()> {
-+    let fixture = TestFixture::setup().await?;
-+    let ctx = fixture.new_query_ctx().await?;
-+    for sql in [
-+        "set enable_table_snapshot_stats = 1",
-+        "set enable_compact_after_write = 0",
-+        "create table t_top(a int) approx_distinct_columns = '' enable_auto_analyze = 0",
-+        "insert into t_top select number::int from numbers(100)",
-+        "alter table t_top add column b int null",
-+        "alter table t_top set options(analyze_frequency_columns = 'b', analyze_top_n_size = 2)",
-+        "insert into t_top select number::int + 100, 1 from numbers(100)",
-+    ] {
-+        fixture.execute_command(sql).await?;
-+    }
-+    // ADD COLUMN gives `b` the statistics of the rows before it: all NULL.
-+    assert!(has_top_n(&ctx, "t_top", 1).await?);
-+
-+    // Removes the segment written before ADD COLUMN whole: its summary lacks `b`.
-+    for sql in [
-+        "delete from t_top where a < 100",
-+        "insert into t_top select number::int, 7 from numbers(10)",
-+    ] {
-+        fixture.execute_command(sql).await?;
-+    }
-+    assert!(!has_top_n(&ctx, "t_top", 1).await?);
-+    Ok(())
-+}
-+
-+async fn has_top_n(ctx: &Arc<QueryContext>, name: &str, column_id: ColumnId) -> Result<bool> {
-+    let table = latest_fuse_table(ctx, name).await?;
-+    let provider = table.column_statistics_provider(ctx.clone()).await?;
-+    Ok(provider.top_n(column_id).is_some())
-+}
-+
- /// The hook path: NOSCAN, HLL and column statistics only.
- #[tokio::test(flavor = "multi_thread")]
- async fn test_analyze_rebases_append_only_snapshot() -> anyhow::Result<()> {
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/statistics.rs` (modified, +167/-0)
-```diff
-@@ -12,11 +12,13 @@
- //  See the License for the specific language governing permissions and
- //  limitations under the License.
- 
-+use std::borrow::Cow;
- use std::collections::BTreeMap;
- use std::collections::HashMap;
- use std::sync::Arc;
- 
- use chrono::Utc;
-+use databend_common_catalog::table_context::TableContext;
- use databend_common_exception::Result;
- use databend_common_expression::BlockThresholds;
- use databend_common_expression::Column;
-@@ -51,6 +53,7 @@ use databend_query::storages::fuse::io::TableMetaLocationGenerator;
- use databend_query::storages::fuse::statistics::ClusterStatsGenerator;
- use databend_query::storages::fuse::statistics::ClusterStatsKey;
- use databend_query::storages::fuse::statistics::ClusterStatsLayout;
-+use databend_query::storages::fuse::statistics::ColumnDefaults;
- use databend_query::storages::fuse::statistics::RowOrientedSegmentBuilder;
- use databend_query::storages::fuse::statistics::VectorClusterInfo;
- use databend_query::storages::fuse::statistics::VectorClusterOperator;
-@@ -61,6 +64,8 @@ use databend_storages_common_index::RangeIndex;
- use databend_storages_common_table_meta::meta::BlockMeta;
- use databend_storages_common_table_meta::meta::ClusterKeyInfo;
- use databend_storages_common_table_meta::meta::ClusterStatistics;
-+use databend_storages_common_table_meta::meta::ColumnMeta;
-+use databend_storages_common_table_meta::meta::ColumnMetaV0;
- use databend_storages_common_table_meta::meta::ColumnStatistics;
- use databend_storages_common_table_meta::meta::Compression;
- use databend_storages_common_table_meta::meta::Statistics;
-@@ -983,6 +988,168 @@ fn test_reduce_block_meta() -> anyhow::Result<()> {
-     Ok(())
- }
- 
-+// A block written before ADD COLUMN does not store the column and reads it as the
-+// default value. A block that stores a column without statistics leaves it unknown.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_column_statistics_complete_with_defaults() -> anyhow::Result<()> {
-+    let fixture = TestFixture::setup().await?;
-+    let ctx: Arc<dyn TableContext> = fixture.new_query_ctx().await?;
-+    let int = |v: i32| Scalar::Number(NumberScalar::Int32(v));
-+    let int_type = TableDataType::Number(NumberDataType::Int32);
-+    let schema = TableSchema::new(vec![
-+        TableField::new_from_column_id("id", int_type.clone(), 0),
-+        TableField::new_from_column_id("c", int_type.wrap_nullable(), 1)
-+            .with_default_expr(Some("5".to_string())),
-+        TableField::new_from_column_id("ts", TableDataType::Timestamp, 2)
-+            .with_default_expr(Some("'2024-01-01 00:00:00'".to_string())),
-+        TableField::new_from_column_id(
-+            "a",
-+            TableDataType::Array(Box::new(int_type.clone())).wrap_nullable(),
-+            3,
-+        ),
-+        TableField::new_from_column_id("ts_utc", TableDataType::Timestamp, 4)
-+            .with_default_expr(Some("'2024-01-01 00:00:00.000000+00:00'".to_string())),
-+    ]);
-+    let defaults = ColumnDefaults::new(ctx, Arc::new(schema));
-+
-+    let block = |stats: &[(u32, i32)], stored: &[u32]| {
-+        let col_stats = stats
-+            .iter()
-+            .map(|(id, v)| (*id, ColumnStatistics::new(int(*v), int(*v), 0, 4, Some(1))))
-+            .collect::<HashMap<_, _>>();
-+        let col_metas = stored
-+            .iter()
-+            .map(|id| (*id, ColumnMeta::Parquet(ColumnMetaV0::new(0, 4, 1))))
-+            .collect::<HashMap<_, _>>();
-+        BlockMeta::new(
-+            1,
-+            4,
-+            4,
-+            col_stats,
-+            col_metas,
-+            None,
-+            ("".to_owned(), 0),
-+            None,
-+            0,
-+            None,
-+            None,
-+            None,
-+            None,
-+            None,
-+            None,
-+            None,
-+            None,
-+            Compression::Lz4Raw,
-+            None,
-+        )
-+    };
-+    let reduce =
-+        |blocks: &[BlockMeta]| reduce_block_metas(blocks, BlockThresholds::default(), None);
-+    let old = block(&[(0, 1)], &[0]);
-+    let new = block(&[(0, 2), (1, 10)], &[0, 1]);
-+    let no_stats = block(&[(0, 3)], &[0, 1]);
-+
-+    // `old` does not store the column and counts as the default 5.
-+    let blocks = [old, new.clone()];
-+    let summary = reduce(&blocks)?;
-+    let Cow::Owned(mut stats) = defaults.segment_summary(&summary, &blocks) else {
-+        panic!("expected the missing column statistics to be filled");
-+    };
-+    assert_eq!(stats.col_stats[&1].min(), &int(5));
-+    assert_eq!(stats.col_stats[&1].max(), &int(10));
-+    // A timestamp default without an offset, read in the time zone of each session, and
-+    // an array leaf without a default are not completed, and do not keep the summary
-+    // incomplete. A timestamp default with an offset is the same instant everywhere.
-+    assert!(!stats.col_stats.contains_key(&2) && !stats.col_stats.contains_key(&3));
-+    let utc = Scalar::Timestamp(1_704_067_200_000_000);
-+    assert_eq!(stats.col_stats[&4].min(), &utc);
-+    ass
-```
-
----
-
-### Incident Patch 2: `5f1471f0` (2026-12-07)
-**Commit Message**: fix(query): merge interval sum states component-wise (#21334)
-
-`sum(INTERVAL)` added rows component-wise, but merged partial states
-through microseconds and rebuilt the interval with a sign-extending cast,
-so a negative total gained `-1 month -1 day` per merge and the result
-depended on the plan. Merge component-wise as `add` does, and return an
-overflow error instead of wrapping when a component leaves its range.
-
-**File**: `src/query/functions/src/aggregates/function_impl/sum.rs` (modified, +30/-6)
-```diff
-@@ -636,6 +636,32 @@ pub struct AggregateIntervalSumState {
-     value: months_days_micros,
- }
- 
-+/// `lhs + rhs` component-wise, or an error when a component overflows.
-+#[inline]
-+fn checked_interval_add(
-+    lhs: months_days_micros,
-+    rhs: months_days_micros,
-+) -> Result<months_days_micros> {
-+    let months = lhs.months().checked_add(rhs.months());
-+    let days = lhs.days().checked_add(rhs.days());
-+    let micros = lhs.microseconds().checked_add(rhs.microseconds());
-+    match (months, days, micros) {
-+        (Some(months), Some(days), Some(micros)) => {
-+            Ok(months_days_micros::new(months, days, micros))
-+        }
-+        _ => Err(interval_sum_overflow()),
-+    }
-+}
-+
-+/// Kept out of line: building the error is never on the hot path.
-+#[cold]
-+#[inline(never)]
-+fn interval_sum_overflow() -> ErrorCode {
-+    ErrorCode::Overflow(
-+        "Interval overflow: the months, days or microseconds of the sum are out of range",
-+    )
-+}
-+
- impl AggregateIntervalSumState {
-     pub fn state_description() -> AggregateStateDescription {
-         AggregateStateDescription::new(vec![AggrStateType::Custom(Layout::new::<Self>())], vec![
-@@ -659,16 +685,14 @@ impl UnaryState<IntervalType, IntervalType> for AggregateIntervalSumState {
-         // Intervals keep months, days and microseconds as separate components: a
-         // month is not a fixed number of days, so folding through `total_micros`
-         // would normalise 1 month to 30 days and lose the calendar semantics.
--        self.value += value;
-+        self.value = checked_interval_add(self.value, value)?;
-         Ok(())
-     }
- 
-     fn merge(&mut self, rhs: &Self) -> Result<()> {
--        // Asymmetric with `add` on purpose: merging two already-accumulated
--        // states folds the components into a single microsecond total, matching
--        // the v1 `IntervalSumState` behaviour the goldenfiles encode.
--        let res = self.value.total_micros() + rhs.value.total_micros();
--        self.value = months_days_micros(res as i128);
-+        // Component-wise as in `add`, so that the sum does not depend on how the
-+        // rows are split into partial states.
-+        self.value = checked_interval_add(self.value, rhs.value)?;
-         Ok(())
-     }
- 
-```
-
-**File**: `src/query/functions/tests/it/aggregates/sum.rs` (modified, +74/-30)
-```diff
-@@ -1,6 +1,7 @@
- use std::io::Write;
- 
- use databend_common_column::types::months_days_micros;
-+use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::BlockEntry;
- use databend_common_expression::Column;
-@@ -1202,40 +1203,83 @@ fn test_v2_merge_rejects_unrecoverable_legacy_state() -> Result<()> {
-     Ok(())
- }
- 
--/// Intervals keep months, days and microseconds as separate components, so
--/// accumulating must add them component-wise rather than folding through
--/// `total_micros` (which would normalise a month to 30 days). Merging peer
--/// states does collapse to a microsecond total, and the two paths are
--/// deliberately asymmetric; this pins both.
-+/// Intervals keep months, days and microseconds as separate components, so both
-+/// accumulating rows and merging peer states add them component-wise rather than
-+/// folding through `total_micros` (which would normalise a month to 30 days).
-+/// A negative total must survive a merge without gaining `-1 month -1 day`.
- #[test]
- fn test_v2_sum_interval_accumulates_component_wise() -> Result<()> {
--    let entries = [IntervalType::from_data(vec![
--        months_days_micros::new(1, 2, 3),
--        months_days_micros::new(0, 3, 4),
--        months_days_micros::new(2, 0, 5),
--        months_days_micros::new(0, 1, 6),
--    ])
--    .into()];
-+    const HOUR: i64 = 3_600_000_000;
-+    for (values, expected) in [
-+        (
-+            vec![
-+                months_days_micros::new(1, 2, 3),
-+                months_days_micros::new(0, 3, 4),
-+                months_days_micros::new(2, 0, 5),
-+                months_days_micros::new(0, 1, 6),
-+            ],
-+            (3, 6, 18),
-+        ),
-+        (vec![months_days_micros::new(0, 0, -HOUR)], (0, 0, -HOUR)),
-+        (
-+            vec![
-+                months_days_micros::new(0, 0, -HOUR),
-+                months_days_micros::new(-1, 2, HOUR / 2),
-+                months_days_micros::new(0, -3, -HOUR),
-+            ],
-+            (-1, -1, -3 * HOUR / 2),
-+        ),
-+    ] {
-+        let num_rows = values.len();
-+        let entries = [IntervalType::from_data(values).into()];
-+        // Without and with a round trip through serialization, which merges peer
-+        // states.
-+        for with_merge in [false, true] {
-+            let (column, _) = eval_v2_aggr("sum", &entries, num_rows, with_merge)?;
-+            let ScalarRef::Interval(total) = (unsafe { column.index_unchecked(0) }) else {
-+                panic!("sum(interval) should return an interval");
-+            };
-+            assert_eq!(
-+                (total.months(), total.days(), total.microseconds()),
-+                expected,
-+                "with_merge = {with_merge}"
-+            );
-+        }
-+    }
-+    Ok(())
-+}
- 
--    // Direct accumulation keeps the components separate: 3 months, 6 days, 18us.
--    let (column, _) = eval_v2_aggr("sum", &entries, 4, false)?;
--    let ScalarRef::Interval(total) = (unsafe { column.index_unchecked(0) }) else {
--        panic!("sum(interval) should return an interval");
--    };
--    assert_eq!(
--        (total.months(), total.days(), total.microseconds()),
--        (3, 6, 18),
--        "interval sum must not be collapsed into microseconds"
--    );
-+/// A component that leaves its range is an error, whether rows or peer states are
-+/// added.
-+#[test]
-+fn test_v2_sum_interval_overflow() -> Result<()> {
-+    for values in [
-+        vec![
-+            months_days_micros::new(0, 0, i64::MAX),
-+            months_days_micros::new(0, 0, 1),
-+        ],
-+        vec![
-+            months_days_micros::new(0, i32::MIN, 0),
-+            months_days_micros::new(0, -1, 0),
-+        ],
-+        vec![
-+            months_days_micros::new(i32::MAX, 0, 0),
-+            months_days_micros::new(1, 0, 0),
-+        ],
-+    ] {
-+        let num_rows = values.len();
-+        let entries = [IntervalType::from_data(values).into()];
-+        let error = eval_v2_aggr("sum", &entries, num_rows, false).unwrap_err();
-+        assert_eq!(error.code(), ErrorCode::OVERFLOW);
-+    }
- 
--    // Round-tripping through serialization merges peer states, which folds the
--    // components into a single microsecond total.
--    let (column, _) = eval_v2_aggr("sum", &entries, 4, true)?;
--    let ScalarRef::Interval(merged) = (unsafe { column.index_unchecked(0) }) else {
--        panic!("sum(interval) should return an interval");
--    };
--    let expected_micros = (3 * 30 + 6) * months_days_micros::MICROS_PER_DAY + 18;
--    assert_eq!(merged.total_micros(), expected_micros);
-+    // Each state fits on its own, and only the merge of the two overflows.
-+    let half = [IntervalType::from_data(vec![months_days_micros::new(0, 0, i64::MAX)]).into()];
-+    let state = eval_v2_aggr("sum_state", &half, 1, false)?;
-+    let state_scalar = unsafe { state.0.index_unchecked(0) }.to_owned();
-+    let const_state = BlockEntry::new_const_column(state.1.clone(), state_scalar, 2);
-+    let error = 
-```
-
-**File**: `src/query/functions/tests/it/aggregates/testdata/sum.txt` (modified, +1/-1)
-```diff
-@@ -94,7 +94,7 @@ evaluation (internal):
- | Column       | Data                                                                                                                                                                                                |
- +--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
- | interval_col | Column([months_days_micros(79228162551157825740963053571), months_days_micros(55340232221128654852), months_days_micros(158456325028528675187087900677), months_days_micros(18446744073709551622)]) |
--| Output       | NullableColumn { column: [months_days_micros(8294400000018)], validity: [0b_______1] }                                                                                                              |
-+| Output       | NullableColumn { column: [months_days_micros(237684487653473477222889160722)], validity: [0b_______1] }                                                                                             |
- +--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
- 
- 
-```
-
-**File**: `tests/sqllogictests/suites/base/11_data_type/11_0007_data_type_interval.test` (modified, +2/-2)
-```diff
-@@ -31,13 +31,13 @@ skipif mysql
- query ?
- select sum(c) from t;
- ----
--9385:01:01.000001
-+1 year 1 month 1 day 1:01:01.000001
- 
- skipif mysql
- query ?
- select sum(c) from t where c <= interval '1 day';
- ----
--25:01:01.000001
-+1 day 1:01:01.000001
- 
- statement ok
- drop table t;
-```
-
-**File**: `tests/sqllogictests/suites/query/issues/issue_21325.test` (added, +117/-0)
-```diff
-@@ -0,0 +1,117 @@
-+# sum(INTERVAL) adds months, days and microseconds component-wise. Merging partial states used
-+# to fold them into microseconds and rebuild the interval with a sign-extending cast, so a
-+# negative total gained `-1 month -1 day` per merge, and the result depended on the plan.
-+
-+skipif mysql
-+query ?
-+SELECT sum(x) FROM (SELECT '-1 hour'::INTERVAL AS x)
-+----
-+-1:00:00
-+
-+statement ok
-+CREATE OR REPLACE TABLE timesheet_21325 (emp INT, delta INTERVAL)
-+
-+# Three blocks, so that the rows are aggregated into several partial states.
-+statement ok
-+INSERT INTO timesheet_21325 VALUES (1, '-1 hour'), (2, '-2 hours')
-+
-+statement ok
-+INSERT INTO timesheet_21325 VALUES (1, '-30 minutes'), (2, '1 hour')
-+
-+statement ok
-+INSERT INTO timesheet_21325 VALUES (1, '-15 minutes'), (2, '-3 hours')
-+
-+skipif mysql
-+query ?
-+SELECT sum(delta) FROM timesheet_21325
-+----
-+-5:45:00
-+
-+skipif mysql
-+query I?
-+SELECT emp, sum(delta) FROM timesheet_21325 GROUP BY emp ORDER BY emp
-+----
-+1 -1:45:00
-+2 -4:00:00
-+
-+statement ok
-+SET max_threads = 1
-+
-+skipif mysql
-+query ?
-+SELECT sum(delta) FROM timesheet_21325
-+----
-+-5:45:00
-+
-+skipif mysql
-+query I?
-+SELECT emp, sum(delta) FROM timesheet_21325 GROUP BY emp ORDER BY emp
-+----
-+1 -1:45:00
-+2 -4:00:00
-+
-+statement ok
-+UNSET max_threads
-+
-+statement ok
-+CREATE OR REPLACE TABLE totals_21325 AS SELECT emp, sum(delta) AS total FROM timesheet_21325 GROUP BY emp
-+
-+skipif mysql
-+query I?T
-+SELECT emp, total, TIMESTAMP '2024-03-31 12:00:00' + total FROM totals_21325 ORDER BY emp
-+----
-+1 -1:45:00 2024-03-31 10:15:00.000000
-+2 -4:00:00 2024-03-31 08:00:00.000000
-+
-+# Months and days stay separate whether the rows are in one partial state or several.
-+statement ok
-+CREATE OR REPLACE TABLE calendar_21325 (k INT, d INTERVAL)
-+
-+statement ok
-+INSERT INTO calendar_21325 VALUES (1, '1 month'), (1, '-2 days')
-+
-+statement ok
-+INSERT INTO calendar_21325 VALUES (1, '1 month'), (1, '-1 hour')
-+
-+skipif mysql
-+query ??
-+SELECT sum(d), (SELECT sum(d) FROM calendar_21325 GROUP BY k) FROM calendar_21325
-+----
-+2 months -2 days -1:00:00 2 months -2 days -1:00:00
-+
-+skipif mysql
-+query T
-+SELECT TIMESTAMP '2024-01-31 00:00:00' + sum(d) FROM calendar_21325
-+----
-+2024-03-28 23:00:00.000000
-+
-+skipif mysql
-+query ?
-+SELECT sum(x) FROM (SELECT '1 hour'::INTERVAL AS x UNION ALL SELECT '2 hours'::INTERVAL)
-+----
-+3:00:00
-+
-+# A component of the sum that leaves its range is an error instead of wrapping.
-+statement error 1049
-+SELECT sum(x) FROM (SELECT to_days(2147483647) AS x UNION ALL SELECT to_days(1))
-+
-+statement error 1049
-+SELECT sum(x) FROM (SELECT to_days(-2147483648) AS x UNION ALL SELECT to_days(-1))
-+
-+statement error 1049
-+SELECT sum(x) FROM (SELECT to_months(2147483647) AS x UNION ALL SELECT to_months(1))
-+
-+skipif mysql
-+query ?
-+SELECT sum(x) FROM (SELECT to_days(2147483647) AS x UNION ALL SELECT to_days(-1))
-+----
-+2147483646 days
-+
-+statement ok
-+DROP TABLE timesheet_21325
-+
-+statement ok
-+DROP TABLE totals_21325
-+
-+statement ok
-+DROP TABLE calendar_21325
-```
-
----
-
-### Incident Patch 3: `cf843370` (2026-12-06)
-**Commit Message**: fix(query): keep STRUCT names when casting nested values to VARIANT (#21327)
-
-* fix(query): keep STRUCT names when casting nested values to VARIANT
-
-Cast nested columns (STRUCT, LIST and MAP of STRUCT) to VARIANT column-wise with the member names of their table type, through the new nested_to_variant and try_nested_to_variant functions. Parquet COPY into VARIANT columns uses the same path, with or without MISSING_FIELD_AS = FIELD_DEFAULT, so nested files load without a SELECT that rebuilds every member, about 3x faster.
-
-A SELECT $1 COPY from a stage now reads only the files COPY selected.
-
-* fix(query): load nested columns into VARIANT with FIELD_DEFAULT
-
-With MISSING_FIELD_AS = FIELD_DEFAULT, cast every nested column (also ARRAY and MAP without a STRUCT) to VARIANT and keep the case of STRUCT member names, as the default COPY does. Reject VARIANT members whose bytes are not a JSONB value.
-
-* fix(query): check MAP keys and the type parameter of nested_to_variant
-
-Reject MAP keys that cannot be VARIANT object keys before casting a loaded nested column, and a type parameter whose STRUCT has no name for every member. Add a regression test for COPY from SELECT $1 with MAX_FILES.
-
-* fi
-
-**File**: `src/query/expression/src/types/variant.rs` (modified, +300/-5)
-```diff
-@@ -316,10 +316,15 @@ fn write_variant(
-             return Ok(());
          }
-         ScalarRef::Map(col) => {
--            let typ = if let Some(TableDataType::Map(typ)) = table_data_type {
--                Some(typ.remove_nullable())
--            } else {
--                None
-+            // The entries of a MAP are (key, value) tuples; the values are written as values.
-+            let typ = match table_data_type {
-+                Some(TableDataType::Map(entry)) => match entry.remove_nullable() {
-+                    TableDataType::Tuple { fields_type, .. } if fields_type.len() == 2 => {
-+                        Some(fields_type[1].remove_nullable())
-+                    }
-+                    _ => None,
-+                },
-+                _ => None,
+         settings.load_changes().await?;
+```
+
+**File**: `tests/sqllogictests/suites/base/06_show/06_0003_show_settings.test` (modified, +18/-0)
+```diff
+@@ -25,6 +25,24 @@ SET max_threads=11
+ statement error 2801
+ SET unknown_settings=11
+ 
++# A session can neither set nor unset a global-only setting.
++statement error Variable scope mismatch
++SET enterprise_license = ''
++
++statement error Variable scope mismatch
++UNSET enterprise_license
++
++statement error Variable scope mismatch
++UNSET SESSION network_policy
++
++statement error Variable scope mismatch
++UNSET (max_threads, max_public_keys_per_user)
++
++query T
++select value from system.settings where name = 'max_threads'
++----
++11
++
+ statement ok
+ SHOW SETTINGS
+ 
+```
+
+---
+
+### Incident Patch 2: `af75d2ff` (2026-12-07)
+**Commit Message**: fix(query): distinguish query stop and table write error codes (#21326)
+
+* fix(query): distinguish query stop and table write error codes
+
+* docs(query): explain stop reasons beside their error codes
+
+* fix(query): report uninitialized hash tables as internal errors
+
+* test(query): cover stop cause precedence and timeout diagnostics
+
+**File**: `src/common/exception/src/exception.rs` (modified, +15/-3)
+```diff
+@@ -48,6 +48,20 @@ impl<C> ErrorCode<C> {
+         self.code
+     }
+ 
++    /// Whether the query was stopped by an external decision or is propagating a stop.
++    pub fn is_abort(&self) -> bool {
++        const ABORT_CODE_RANGE: std::ops::RangeInclusive<u16> = 1150..=1169;
++        matches!(
++            self.code(),
++            ErrorCode::ABORTED_SESSION | ErrorCode::ABORTED_QUERY
++        ) || ABORT_CODE_RANGE.contains(&self.code())
++    }
++
++    /// Only the propagation marker is lower priority than a concrete failure.
++    pub fn is_abort_propagation(&self) -> bool {
++        self.code() == ErrorCode::ABORTED_QUERY
++    }
++
+     pub fn name(&self) -> String {
+         self.name.clone()
+     }
+@@ -264,9 +278,7 @@ impl<C> ErrorCode<C> {
+ 
+ impl ErrorCode {
+     pub fn aborting() -> Self {
+-        ErrorCode::AbortedQuery(
+-            "Aborted query, because the server is shutting down or the query was killed.",
+-        )
++        ErrorCode::AbortedQuery("Query execution was interrupted")
+     }
+ }
+ 
+```
+
+**File**: `src/common/exception/src/exception_code.rs` (modified, +108/-27)
+```diff
+@@ -133,9 +133,11 @@ build_exceptions! {
+ build_exceptions! {
+     /// Too many connections for user
+     TooManyUserConnections(1041),
+-    /// Session was aborted
++    /// The session was terminated, for example by SQL `KILL CONNECTION`.
++    /// MySQL reports `1152/08S01`.
+     AbortedSession(1042),
+-    /// Query was aborted
++    /// Legacy fallback when propagating an interruption without its original cause.
++    /// Prefer the specific cause when it is available.
+     AbortedQuery(1043),
+     /// Query was closed
+     ClosedQuery(1044),
+@@ -145,6 +147,30 @@ build_exceptions! {
+     UnknownQuery(1127),
+ }
+ 
++// External Query Stops [1150-1169]
++// is_abort() uses this range and also recognizes the legacy 1042 and 1043.
++// Stop codes identify who stopped the query or which deadline expired. Do not
++// allocate execution, transport, or commit-outcome errors here.
++build_exceptions! {
++    /// Stopped by SQL `KILL QUERY`, including while queued. The session stays open.
++    /// MySQL reports `1317/70100`.
++    QueryKilled(1150),
++    /// Canceled by a client through the HTTP `/v1/query/{id}/kill` API.
++    /// The endpoint acknowledges cancellation; this code is the query error.
++    QueryCanceledByClient(1151),
++    /// The execution pipeline exceeded `max_execute_time_in_seconds`.
++    /// MySQL uses `1105/HY000` because opensrv-mysql does not expose errno `3024`.
++    QueryTimeout(1152),
++    /// The HTTP query's result expired under `http_handler_result_timeout_secs`.
++    /// This deadline is based on result access, not pipeline execution time.
++    QueryResultTimeout(1153),
++    /// The server chose this query to stop under memory contention.
++    /// A query exceeding its own memory limit reports `MemoryExceedsLimit` instead.
++    QueryKilledForMemory(1154),
++    /// The server stopped the query during shutdown. MySQL reports `1053/08S01`.
++    ServerShutdown(1155),
++}
++
+ // Internal System Errors [1000-1100, 1104, 1122-1123]
+ build_exceptions! {
+     /// Failed to initialize Prometheus
+@@ -463,7 +489,7 @@ build_exceptions! {
+     ReqwestError(1910),
+ }
+ 
+-// Meta Service Core Errors [2001-2005, 2009, 2011-2016]
++// Meta Service Core Errors [2001-2005, 2012-2016]
+ build_exceptions! {
+     /// Meta service error
+     MetaServiceError(2001),
+@@ -475,10 +501,6 @@ build_exceptions! {
+     InvalidArgument(2004),
+     /// Invalid reply
+     InvalidReply(2005),
+-    /// Table version mismatched
+-    TableVersionMismatched(2009),
+-    /// OCC retry failure
+-    OCCRetryFailure(2011),
+     /// Table not writable
+     TableNotWritable(2012),
+     /// Table historical data not found
+@@ -529,7 +551,7 @@ build_exceptions! {
+     IllegalUser(2218),
+ }
+ 
+-// Database and Catalog Management Errors [2301-2317, 2321-2329]
++// Database and Catalog Management Errors [2301-2317, 2321, 2323-2330]
+ build_exceptions! {
+     /// Database already exists
+     DatabaseAlreadyExists(2301),
+@@ -551,26 +573,24 @@ build_exceptions! {
+     UndropDbHasNoHistory(2312),
+     /// Undrop table with no drop time
+     UndropTableWithNoDropTime(2313),
+-    /// Undrop table blocked by vacuum retention guard
+-    UndropTableRetentionGuard(2326),
+     /// Drop table with drop time
+     DropTableWithDropTime(2314),
+     /// Drop database with drop time
+     DropDbWithDropTime(2315),
+     /// Undrop database with no drop time
+     UndropDbWithNoDropTime(2316),
+-    /// Transaction retry max times
++    /// Metadata transaction retry limit reached
+     TxnRetryMaxTimes(2317),
+     /// Datamask already exists
+     DatamaskAlreadyExists(2321),
+-    /// Commit table meta error
+-    CommitTableMetaError(2322),
+     /// Create as drop table without drop time
+     CreateAsDropTableWithoutDropTime(2323),
+     /// Row Policy already exists
+     RowAccessPolicyAlreadyExists(2324),
+     /// General failures met while garbage collecting database meta
+     GeneralDbGcFailure(2325),
++    /// Undrop table blocked by vacuum retention guard
++    UndropTableRetentionGuard(2326),
+     /// Table snapshot expired
+     TableSnapshotExpired(2327),
+     /// Invalid materialized view metadata or state
+@@ -601,7 +621,7 @@ build_exceptions! {
+     ConnectionAlreadyExists(2512),
+ }
+ 
+-// Stream and Dynamic Table Errors [2730-2735, 2740]
++// Stream and Dynamic Table Errors [2730-2733, 2735, 2740]
+ build_exceptions! {
+     /// Unknown stream
+     UnknownStream(2730),
+@@ -611,8 +631,6 @@ build_exceptions! {
+     StreamAlreadyExists(2732),
+     /// Illegal stream
+     IllegalStream(2733),
+-    /// Stream version mismatched
+-    StreamVersionMismatched(2734),
+     /// With option invalid
+     WithOptionInvalid(2735),
+     /// Illegal dynamic table
+@@ -698,23 +716,39 @@ build_exceptions! {
+     UnknownWorkloadQuotas(3144),
+ }
+ 
+-// Table Write and Commit Conflicts [4001, 4022]
+-// Start new allocations at 4022 to leave the legacy gap intact. Do not reuse
+-// 4004 (InvalidSessionState), 4011 (NoNeedToRecluster), 4013 (UnsupportedClusterType),
+-// or 4021 (RefreshTableInfoFailur
+```
+
+**File**: `src/query/service/src/interpreters/common/query_log.rs` (modified, +19/-8)
+```diff
+@@ -59,7 +59,7 @@ fn error_fields<C>(
+         None => (log_type, 0, "".to_string(), "".to_string()),
+         Some(e) => {
+             let log_type = match e.code() {
+-                ErrorCode::ABORTED_QUERY => LogType::Aborted,
++                _ if e.is_abort() => LogType::Aborted,
+                 ErrorCode::CLOSED_QUERY => LogType::Closed,
+                 _ => LogType::Error,
              };
- 
-             let kv_col = KvPair::<AnyType, AnyType>::try_downcast_column(&col).unwrap();
-@@ -332,7 +337,8 @@ fn write_variant(
-                     ScalarRef::Boolean(v) => v.to_string(),
-                     ScalarRef::Timestamp(v) => timestamp_to_string(v, tz).to_string(),
-                     ScalarRef::Date(v) => date_to_string(v),
--                    _ => unreachable!(),
-+                    // A file can hold a MAP with another key type, BINARY for one.
-+                    _ => return Err(jsonb::Error::InvalidCast),
-                 };
-                 let mut val = vec![];
-                 write_variant(v, tz, &mut val, typ.as_ref())?;
-@@ -487,3 +493,292 @@ pub fn cast_scalars_to_variants(
- ) -> BinaryColumn {
-     write_variants(scalars, tz, table_data_type).expect("failed to encode scalars as jsonb")
- }
-+
-+// JSONB layout constants, as written by the `jsonb` crate's encoder.
-+const JSONB_ARRAY_CONTAINER_TAG: u32 = 0x8000_0000;
-+const JSONB_OBJECT_CONTAINER_TAG: u32 = 0x4000_0000;
-+const JSONB_SCALAR_CONTAINER_TAG: u32 = 0x2000_0000;
-+const JSONB_CONTAINER_HEADER_TYPE_MASK: u32 = 0xE000_0000;
-+const JSONB_CONTAINER_HEADER_LEN_MASK: u32 = 0x1FFF_FFFF;
-+const JSONB_NULL_JENTRY: u32 = 0x0000_0000;
-+const JSONB_STRING_TAG: u32 = 0x1000_0000;
-+const JSONB_CONTAINER_TAG: u32 = 0x5000_0000;
-+const JSONB_JENTRY_LEN_MASK: u32 = 0x0FFF_FFFF;
-+
-+/// How each level of a nested type is encoded, resolved once per column.
-+enum NestedVariantLayout {
-+    /// A STRUCT as a JSONB object: `fields[i]` named `names[i]`, written in `order`, which
-+    /// sorts the members by name as JSONB requires.
-+    Object {
-+        names: Vec<String>,
-+        order: Vec<usize>,
-+        fields: Vec<NestedVariantLayout>,
-+    },
-+    Array(Box<NestedVariantLayout>),
-+    /// Any other type, encoded value by value with `write_variant`.
-+    Value(TableDataType),
-+}
-+
-+impl NestedVariantLayout {
-+    fn new(table_data_type: &TableDataType) -> Self {
-+        match table_data_type.remove_nullable() {
-+            TableDataType::Tuple {
-+                fields_name,
-+                fields_type,
-+            } => {
-+                let mut order = (0..fields_name.len()).collect::<Vec<_>>();
-+                order.sort_by(|a, b| fields_name[*a].cmp(&fields_name[*b]));
-+                if order
-+                    .windows(2)
-+                    .any(|pair| fields_name[pair[0]] == fields_name[pair[1]])
-+                {
-+                    // `write_variant` rejects duplicate keys; let it report the error.
-+                    return Self::Value(table_data_type.remove_nullable());
-+                }
-+                let fields = fields_type.iter().map(Self::new).collect();
-+                Self::Object {
-+                    names: fields_name,
-+                    order,
-+                    fields,
-+                }
-+            }
-+            TableDataType::Array(item) => Self::Array(Box::new(Self::new(&item))),
-+            other => Self::Value(other),
-+        }
-+    }
-+}
-+
-+/// Writes JSONB values of a nested column straight into one buffer.
-+struct NestedVariantWriter<'a> {
-+    tz: &'a Tz,
-+    buf: Vec<u8>,
-+    // Reused encoding of the current leaf value.
-+    scratch: Vec<u8>,
-+}
-+
-+impl NestedVariantWriter<'_> {
-+    /// Writes row `row` of `column` as a JSONB value of its own.
-+    fn write_row(
-+        &mut self,
-+        layout: &NestedVariantLayout,
-+        column: &Column,
-+        row: usize,
-+    ) -> std::result::Result<(), jsonb::Error> {
-+        match (layout, column) {
-+            (_, Column::Nullable(nullable)) => {
-+                if nullable.validity().get_bit(row) {
-+                    self.write_row(layout, nullable.column(), row)
-+                } else {
-+                    self.buf.extend_from_slice(JSONB_NULL);
-+                    Ok(())
-+                }
-+            }
-+            (NestedVariantLayout::Object { .. }, Column::Tuple(_))
-+            | (NestedVariantLayout::Array(_), Column::Array(_)) => {
-+                self.write_container(layout, column, row)
-+            }
-+            _ => self.write_value_row(layout, column, row),
-+        }
-+    }
-+
-+    /// Writes a member of a container, returning its `JE
-```
-
-**File**: `src/query/expression/tests/it/types.rs` (modified, +180/-0)
-```diff
-@@ -369,3 +369,183 @@ fn test_convert_types() {
-         assert_eq!(c, c2, "in {idx} | datatype: {}", c.data_type());
+@@ -517,13 +517,24 @@ mod tests {
      }
- }
-+
-+#[test]
-+fn test_nested_column_to_variants_matches_row_encoding() {
-+    use databend_common_expression::TableDataType;
-+    use databend_common_expression::types::DecimalDataType;
-+    use databend_common_expression::types::DecimalSize;
-+    use databend_common_expression::types::variant::JSONB_NULL;
-+    use databend_common_expression::types::variant::try_cast_nested_column_to_variants;
-+    use databend_common_expression::types::variant::try_cast_scalar_to_variant;
-+
-+    let fail = |row: usize, err: databend_common_exception::ErrorCode| panic!("row {row}: {err}");
-+    let nullable = |ty: TableDataType| TableDataType::Nullable(Box::new(ty));
-+    let tuple = |fields: Vec<(&str, TableDataType)>| TableDataType::Tuple {
-+        fields_name: fields.iter().map(|(name, _)| name.to_string()).collect(),
-+        fields_type: fields.into_iter().map(|(_, ty)| ty).collect(),
-+    };
-+    let string = || nullable(TableDataType::String);
-+    let int64 = || nullable(TableDataType::Number(NumberDataType::Int64));
-+    let decimal = || {
-+        nullable(TableDataType::Decimal(DecimalDataType::Decimal128(
-+            DecimalSize::new_unchecked(38, 9),
-+        )))
-+    };
-+
-+    // Members are deliberately out of name order, and nested several levels deep, like the
-+    // STRUCT / LIST columns of a BigQuery export.
-+    let attribute_values = tuple(vec![
-+        ("VALUE_SOURCE", int64()),
-+        ("NAME", string()),
-+        ("ID", string()),
-+    ]);
-+    let attribute = tuple(vec![
-+        ("ID", string()),
-+        ("NAME", string()),
-+        ("SOURCE", int64()),
-+        ("PRICE", decimal()),
-+        ("ACTIVE", nullable(TableDataType::Boolean)),
-+        ("TS", nullable(TableDataType::Timestamp)),
-+        (
-+            "ATT_VALUES",
-+            nullable(TableDataType::Array(Box::new(nullable(
-+                attribute_values.clone(),
-+            )))),
-+        ),
-+        ("TAGS", nullable(TableDataType::Array(Box::new(string())))),
-+    ]);
-+    let types = vec![
-+        nullable(TableDataType::Array(Box::new(nullable(attribute.clone())))),
-+        nullable(attribute.clone()),
-+        attribute,
-+        nullable(TableDataType::Array(Box::new(string()))),
-+        nullable(TableDataType::Map(Box::new(tuple(vec![
-+            ("key", TableDataType::String),
-+            ("value", int64()),
-+        ])))),
-+        nullable(TableDataType::Map(Box::new(tuple(vec![
-+            ("key", TableDataType::String),
-+            ("value", nullable(attribute_values.clone())),
-+        ])))),
-+    ];
-+
-+    for table_data_type in types {
-+        let data_type = DataType::from(&table_data_type);
-+        let column = Column::random(&data_type, 300, None);
-+        let tz = Tz::UTC;
-+
-+        let (inner, validity) = match &column {
-+            Column::Nullable(nullable) => (nullable.column().clone(), Some(nullable.validity())),
-+            column => (column.clone(), None),
-+        };
-+        let encoded = try_cast_nested_column_to_variants(
-+            &inner,
-+            &table_data_type.remove_nullable(),
-+            &tz,
-+            fail,
-+        );
-+        assert_eq!(encoded.len(), column.len());
-+
-+        for row in 0..column.len() {
-+            if validity.is_some_and(|validity| !validity.get_bit(row)) {
-+                continue;
-+            }
-+            let mut expected = vec![];
-+            try_cast_scalar_to_variant(
-+                inner.index(row).unwrap(),
-+                &tz,
-+                &mut expected,
-+                Some(&table_data_type.remove_nullable()),
-+            )
-+            .unwrap();
-+            assert_eq!(
-+                encoded.index(row).unwrap(),
-+                expected.as_slice(),
-+                "row {row} of {table_data_type:?}"
-+            );
-+        }
-+
-+        // NULL rows of a nullable column inside the encoder are the JSONB null.
-+        let encoded = try_cast_nested_column_to_variants(&column, &table_data_type, &tz, fail);
-+        for row in 0..column.len() {
-+            if validity.is_some_and(|validity| !validity.get_bit(row)) {
-+                assert_eq!(encoded.index(row).unwrap(), JSONB_NULL);
-+            }
-+        }
-+    }
-+}
-+
-+#[test]
-+fn test_nested_column_to_variants_reports_bad_rows() {
-+    use databend_common_expression::FromData;
-+    use databend_common_expression::TableDataType;
-+    use databend_common_expression::types::VariantType;
-+    use databend_common_expression::types::variant::JSONB_NULL;
-+    use databend_common_expression::types::variant::try_cast_nested_column_to_variants;
-+
-+    // A VARIANT member whose bytes are not JSONB fails its row only.
-+    // Row 0 has no bytes, row 1 is an array declaring one element it does not hold, row 2 a
-+    // scalar header with length bits, rows 3 and 4 a null and a true with a payload; row 5 is
-+    // valid.
-+    let column = Column::Tu
-```
-
-**File**: `src/query/functions/src/scalars/mod.rs` (modified, +1/-0)
-```diff
-@@ -53,6 +53,7 @@ pub use hash::CityHasher64;
- pub use hash::DFHash;
- pub use string::ALL_STRING_FUNC_NAMES;
- pub use string::PURE_STRING_FUNC_NAMES;
-+pub use variant::nested_to_variant_function;
  
- pub fn register(registry: &mut FunctionRegistry) {
-     // Only the variant functions that read the session are context dependent.
-```
-
-**File**: `src/query/functions/src/scalars/variant.rs` (modified, +215/-0)
-```diff
-@@ -36,10 +36,12 @@ use databend_common_expression::FunctionSignature;
- use databend_common_expression::PartialEvalPolicy;
- use databend_common_expression::Scalar;
- use databend_common_expression::ScalarRef;
-+use databend_common_expression::TableDataType;
- use databend_common_expression::Value;
- use databend_common_expression::display::error_value;
- use databend_common_expression::display::scalar_ref_to_string;
- use databend_common_expression::domain_evaluator;
-+use databend_common_expression::infer_schema_type;
- use databend_common_expression::scalar_evaluator;
- use databend_common_expression::try_vectorize_with_builder_1_arg_with_policy;
- use databend_common_expression::try_vectorize_with_builder_2_arg_with_policy;
-@@ -78,6 +80,7 @@ use databend_common_expression::types::timestamp::check_timestamp;
- use databend_common_expression::types::timestamp::clamp_timestamp;
- use databend_common_expression::types::timestamp_tz::TimestampTzType;
- use databend_common_expression::types::variant::JSONB_NULL;
-+use databend_common_expression::types::variant::try_cast_nested_column_to_variants;
- use databend_common_expression::types::variant::try_cast_scalar_to_variant;
- use databend_common_expression::utils::auto_detect_datetime::parse_date_with_auto;
- use databend_common_expression::utils::auto_detect_datetime::parse_timestamp_tz_with_auto;
-@@ -1180,6 +1183,10 @@ pub fn register(registry: &mut FunctionRegistry) {
-     registry.register_context_dependent(|registry| {
-         registry.register_function_factory("to_variant", to_variant);
-     });
-+    registry.register_context_dependent(|registry| {
-+        registry.register_function_factory("nested_to_variant", nested_to_variant(false));
-+        registry.register_function_factory("try_nested_to_variant", nested_to_variant(true));
-+    });
- 
-     registry.register_context_dependent(|registry| {
-         registry.register_combine_nullable_1_arg::<GenericType<0>, VariantType, _, _>(
-@@ -2726,6 +2733,214 @@ fn try_cast_column_to_variants(
-     builder.build()
- }
- 
-+/// The name and parameters of the function casting a nested value of `table_data_type` to
-+/// VARIANT with its STRUCT member names, or `None` if the type holds no STRUCT.
-+///
-+/// `nested_to_variant(<names>)(x)` (`try_nested_to_variant` for TRY_CAST) is how a cast of a
-+/// nested table column to VARIANT keeps the member names: the casts only see the positions.
-+/// The parameters are the member names of every STRUCT of the type, in the order a depth-first
-+/// walk meets them. A NULL value is a NULL VARIANT.
-+pub fn nested_to_variant_function(
-+    table_data_type: &TableDataType,
-+    is_try: bool,
-+) -> Option<(&'static str, Vec<Scalar>)> {
-+    if !table_type_contains_tuple(table_data_type) {
-+        return None;
-+    }
-+    let mut names = vec![];
-+    collect_tuple_names(table_data_type, &mut names);
-+    let name = if is_try {
-+        "try_nested_to_variant"
-+    } else {
-+        "nested_to_variant"
-+    };
-+    Some((name, names))
-+}
-+
-+fn table_type_contains_tuple(table_data_type: &TableDataType) -> bool {
-+    match table_data_type {
-+        TableDataType::Tuple { .. } => true,
-+        TableDataType::Nullable(inner) | TableDataType::Array(inner) => {
-+            table_type_contains_tuple(inner)
+     #[test]
+-    fn killed_query_is_logged_as_aborted() {
+-        let err = ErrorCode::AbortedQuery("Query canceled by KILL");
+-        let (log_type, code, message, _) =
+-            error_fields(LogType::Finish, Some(err), &SqlSecrets::default());
+-        assert!(matches!(log_type, LogType::Aborted));
+-        assert_eq!(code, i32::from(ErrorCode::ABORTED_QUERY));
+-        assert!(message.contains("Query canceled by KILL"));
++    fn query_stop_reasons_are_logged_with_their_original_code() {
++        for (err, is_aborted) in [
++            (ErrorCode::aborting(), true),
++            (ErrorCode::AbortedSession("session killed"), true),
++            (ErrorCode::QueryKilled("Query canceled by KILL"), true),
++            (ErrorCode::QueryTimeout("execution limit"), true),
++            (ErrorCode::QueryCanceledByClient("client cancel"), true),
++            (ErrorCode::QueryResultTimeout("result expired"), true),
++            (ErrorCode::QueryKilledForMemory("memory contention"), true),
++            (ErrorCode::ServerShutdown("shutting down"), true),
++            (ErrorCode::MemoryExceedsLimit("query memory limit"), false),
++        ] {
++            let (log_type, code, message, _) =
++                error_fields(LogType::Finish, Some(err.clone()), &SqlSecrets::default());
++            assert_eq!(matches!(log_type, LogType::Aborted), is_aborted);
++            assert_eq!(code, i32::from(err.code()));
++            assert!(message.contains(&err.message()));
 +        }
-+        // The entries of a MAP are (key, value) tuples, only a STRUCT value has member names.
-+        TableDataType::Map(entry) => match entry.as_ref() {
-+            TableDataType::Tuple { fields_type, .. } => {
-+                fields_type.iter().any(table_type_contains_tuple)
-+            }
-+            _ => false,
-+        },
-+        _ => false,
-+    }
-+}
-+
-+fn collect_tuple_names(table_data_type: &TableDataType, names: &mut Vec<Scalar>) {
-+    match table_data_type {
-+        TableDataType::Tuple {
-+            fields_name,
-+            fields_type,
-+        } => {
-+            names.extend(fields_name.iter().cloned().map(Scalar::String));
-+            for field_type in fields_type {
-+                collect_tuple_names(field_type, names);
-+            }
-+        }
-+        TableDataType::Nullable(inner)
-+        | TableDataType::Array(inner)
-+        | TableDataType::Map(inner) => collect_tuple_names(inner, names),
-+        _ => {}
-+    }
-+}
-+
-+/// The inverse of [`collect_tuple_names`]: names the STRUCT members of `table_data_type` after
-+/// `names`. Returns `false` if a name is missing or is not a string.
-+fn apply_tuple_names<'a>(
-+    table_data_type: &mut TableDataType,
-+    names: &mut impl Iterator<Item = &'a Scalar>,
-+) -> bool {
-+    match table_data_type {
-+        TableDataType::Tuple {
-+            fields_name,
-+            fields_type,
-+        } => {
-+            for field_name in fields_name.iter_mut() {
-+                let Some(Scalar::String(name)) = names.next() else {
-+                    return false;
-+                };
-+                field_name.clone_from(name);
-+            }
-+            fields_type
-+                .iter_mut()
-+                .all(|fiel
+     }
+ 
+     #[test]
 ```
 
-**File**: `src/query/functions/tests/it/scalars/testdata/function_list.txt` (modified, +2/-0)
+**File**: `src/query/service/src/interpreters/interpreter_kill.rs` (modified, +13/-19)
 ```diff
-@@ -3411,6 +3411,7 @@ Functions overloads:
- 202 multiply(Int64 NULL, Interval NULL) :: Interval NULL
- 203 multiply(Interval, Int64) :: Interval
- 204 multiply(Interval NULL, Int64 NULL) :: Interval NULL
-+0 nested_to_variant FACTORY
- 0 not(Boolean) :: Boolean
- 1 not(Boolean NULL) :: Boolean NULL
- 0 noteq(Variant, Variant) :: Boolean
-@@ -4964,6 +4965,7 @@ Functions overloads:
- 1 try_inet_aton(String NULL) :: UInt32 NULL
- 0 try_inet_ntoa(Int64) :: String NULL
- 1 try_inet_ntoa(Int64 NULL) :: String NULL
-+0 try_nested_to_variant FACTORY
- 0 try_object_construct FACTORY
- 0 try_object_construct_keep_null FACTORY
- 0 try_parse_json(Variant) :: Variant NULL
-```
-
-**File**: `src/query/functions/tests/it/scalars/variant.rs` (modified, +122/-0)
-```diff
-@@ -2729,3 +2729,125 @@ fn test_array_slice(file: &mut impl Write) {
-         ("c3", Int64Type::from_data(vec![4, -1, 3])),
-     ]);
- }
-+
-+#[test]
-+fn test_nested_to_variant() {
-+    use databend_common_expression::Column;
-+    use databend_common_expression::ColumnRef;
-+    use databend_common_expression::Constant;
-+    use databend_common_expression::DataBlock;
-+    use databend_common_expression::Evaluator;
-+    use databend_common_expression::Expr;
-+    use databend_common_expression::FunctionContext;
-+    use databend_common_expression::Scalar;
-+    use databend_common_expression::TableDataType;
-+    use databend_common_expression::Value;
-+    use databend_common_expression::type_check::check_function;
-+    use databend_common_expression::types::variant::JSONB_NULL;
-+    use databend_common_functions::BUILTIN_FUNCTIONS;
-+    use databend_common_functions::scalars::nested_to_variant_function;
-+
-+    let tuple = |names: &[&str], types: Vec<TableDataType>| TableDataType::Tuple {
-+        fields_name: names.iter().map(|name| name.to_string()).collect(),
-+        fields_type: types,
-+    };
-+    let func_ctx = FunctionContext::default();
-+    let call = |is_try: bool, table_type: &TableDataType, arg: Expr| {
-+        let (name, names) = nested_to_variant_function(table_type, is_try).unwrap();
-+        check_function(None, name, &names, vec![arg], &BUILTIN_FUNCTIONS)
-+    };
-+
-+    // A constant argument, with the names of the type.
-+    let table_type = tuple(&["B", "a"], vec![
-+        TableDataType::String,
-+        TableDataType::Number(NumberDataType::Int32),
-+    ]);
-+    let constant = Expr::Constant(Constant {
-+        span: None,
-+        scalar: Scalar::Tuple(vec![
-+            Scalar::String("x".to_string()),
-+            Scalar::Number(NumberScalar::Int32(1)),
-+        ]),
-+        data_type: DataType::from(&table_type),
-+    });
-+    let expr = call(false, &table_type, constant.clone()).unwrap();
-+    let block = DataBlock::empty_with_rows(1);
-+    let evaluator = Evaluator::new(&block, &func_ctx, &BUILTIN_FUNCTIONS);
-+    let Value::Scalar(Scalar::Variant(value)) = evaluator.run(&expr).unwrap() else {
-+        panic!("expected a VARIANT scalar");
-+    };
-+    assert_eq!(
-+        jsonb::RawJsonb::new(&value).to_string(),
-+        r#"{"B":"x","a":1}"#
-+    );
-+
-+    // A type that is not the type of the argument, or has no name for a member, is no function.
-+    let other = tuple(&["B"], vec![TableDataType::String]);
-+    assert!(call(false, &other, constant.clone()).is_err());
-+    let unnamed = TableDataType::Tuple {
-+        fields_name: vec!["B".to_string()],
-+        fields_type: vec![
-+            TableDataType::String,
-+            TableDataType::Number(NumberDataType::Int32),
-+        ],
-+    };
-+    assert!(call(false, &unnamed, constant).is_err());
-+
-+    // Without a STRUCT there are no names to keep, and no function.
-+    assert!(nested_to_variant_function(&TableDataType::Null, false).is_none());
-+    for name in ["nested_to_variant", "try_nested_to_variant"] {
-+        let null: Expr = Expr::Constant(Constant {
-+            span: None,
-+            scalar: Scalar::Null,
-+            data_type: DataType::Null,
-+        });
-+        assert!(check_function(None, name, &[], vec![null], &BUILTIN_FUNCTIONS).is_err());
-+    }
-+
-+    // A STRUCT nested 64 levels deep keeps the name of its innermost member.
-+    let mut table_type = tuple(&["leaf"], vec![TableDataType::Number(
-+        NumberDataType::Int32,
-+    )]);
-+    let mut scalar = Scalar::Tuple(vec![Scalar::Number(NumberScalar::Int32(7))]);
-+    for level in 1..64 {
-+        table_type = tuple(&[format!("l{level}").as_str()], vec![table_type]);
-+        scalar = Scalar::Tuple(vec![scalar]);
-+    }
-+    let deep = Expr::Constant(Constant {
-+        span: None,
-+        scalar,
-+        data_type: DataType::from(&table_type),
-+    });
-+    let expr = call(false, &table_type, deep).unwrap();
-+    let Value::Scalar(Scalar::Variant(value)) = evaluator.run(&expr).unwrap() else {
-+        panic!("expected a VARIANT scalar");
-+    };
-+    let json = jsonb::RawJsonb::new(&value).to_string();
-+    assert!(json.starts_with(r#"{"l63":{"l62":"#), "{json}");
-+    assert!(json.contains(r#"{"leaf":7}"#), "{json}");
-+
-+    // A row that cannot be encoded fails the cast, and is NULL for the TRY one.
-+    let table_type = tuple(&["v"], vec![TableDataType::Variant]);
-+    let column = Column::Tuple(vec![VariantType::from_data(vec![
-+        vec![],
-+        vec![0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xAA],
-+        JSONB_NULL.to_vec(),
-+    ])]);
-+    let block = DataBlock::new_from_columns(vec![column]);
-+    let evaluator = Evaluator::new(&block, &func_ctx, &BUILTIN_FUNCTIONS);
-+    let column_ref = Expr::ColumnRef(ColumnRef {
-+        span: None,
-+        id: 0,
-+        data_type: DataType::from(&table_type),
-+        display_name: "t".to_string(),
-+    });
-+    let expr = call(false, &table_type, column_ref.clone()).unwrap();
-+    assert
-```
-
-**File**: `src/query/sql/src/planner/binder/copy_into_table.rs` (modified, +2/-1)
-```diff
-@@ -394,7 +394,8 @@ impl Binder {
-                         }),
-                     },
-                 };
--                // cast types to variant, tuple will be rewrite as `json_object_keep_null`
-+                // cast types to variant, a nested column keeps its STRUCT member names
-+                // (see `TypeChecker::resolve_cast_to_variant`)
-                 let expr = if dest_field.data_type().remove_nullable() == DataType::Variant {
-                     Expr::Cast {
-                         span: None,
-```
-
-**File**: `src/query/sql/src/planner/semantic/type_check/variant.rs` (modified, +40/-20)
-```diff
-@@ -30,6 +30,7 @@ use databend_common_expression::infer_schema_type;
- use databend_common_expression::resolve_type_name;
- use databend_common_expression::types::DataType;
- use databend_common_expression::types::NumberScalar;
-+use databend_common_functions::scalars::nested_to_variant_function;
- use jsonb::keypath::OwnedKeyPath;
- use jsonb::keypath::OwnedKeyPaths;
- use jsonb::keypath::parse_key_paths;
-@@ -626,28 +627,47 @@ where A: super::TypeCheckAdapter
-         scalar: &ScalarExpr,
-         is_try: bool,
-     ) -> Option<Result<Box<(ScalarExpr, DataType)>>> {
--        if !matches!(source_type.remove_nullable(), DataType::Tuple(_)) {
-+        let ScalarExpr::BoundColumnRef(BoundColumnRef { column, .. }) = scalar else {
-             return None;
+@@ -80,10 +80,10 @@
+ //!
+ //! SQL KILL does not call or change the HTTP query-kill endpoint. After stopping,
+ //! `/page` and `/final` return normal HTTP 200 envelopes with `Failed` and
+-//! `AbortedQuery` (1043). Query/session/MySQL-id KILL QUERY and explicit queue
+-//! removal use `Query canceled by KILL`. KILL CONNECTION also closes a queued
+-//! session after removal; other connection-kill/shutdown errors retain their semantics.
+-//! Buffered rows do not make failure succeed; the query-log event is `Aborted`.
++//! `QueryKilled` (1150) for KILL QUERY, which uses `Query canceled by KILL`
++//! for running queries and explicit queue removal. KILL CONNECTION closes the
++//! session with `AbortedSession` (1042), including queries still queued.
++//! Buffered rows do not make failure succeed. Stops are logged as `Aborted`.
+ //! Clients still finalize results: finalization
+ //! decrements the active count, and HttpQueryManager removes retained records
+ //! after its existing timeout. The HTTP `/kill` closed-query response is unchanged.
+@@ -291,29 +291,23 @@ impl KillInterpreter {
+             ));
+         }
+ 
+-        let cause = ErrorCode::AbortedQuery("Query canceled by KILL");
++        let cause = ErrorCode::QueryKilled("Query canceled by KILL");
+         if by_query_id {
+             return match kill_session.force_kill_query_if_id(&self.plan.id, cause) {
+                 true => Ok(PipelineBuildResult::create()),
+                 false => Err(self.unknown_session()),
+             };
+         }
+ 
+-        if let Some(key) = kill_session.get_current_query_queue_key() {
+-            if QueriesQueueManager::instance().remove(key) {
+-                if self.plan.kill_connection {
+-                    // Close queued connections too. Use the removal cause for the
+-                    // context so either the queue or its abort watcher reports it.
+-                    kill_session.force_kill_query(cause);
+-                    kill_session.kill();
+-                }
+-                return Ok(PipelineBuildResult::create());
+-            }
 -        }
--        // If the type of source column is a tuple, rewrite to json_object_keep_null function,
--        // using the name of tuple inner fields as the object name.
--        if let ScalarExpr::BoundColumnRef(BoundColumnRef { column, .. }) = scalar {
--            let column_entry = self.metadata.read().column(column.index).clone();
--            if let ColumnEntry::BaseTableColumn(BaseTableColumn { data_type, .. }) = column_entry {
--                let new_scalar =
--                    match Self::rewrite_cast_to_variant(span, scalar, &data_type, is_try) {
--                        Ok(new_scalar) => new_scalar,
--                        Err(err) => return Some(Err(err)),
--                    };
--                let return_type = if is_try || source_type.is_nullable() {
--                    DataType::Nullable(Box::new(DataType::Variant))
--                } else {
--                    DataType::Variant
--                };
--                return Some(Ok(Box::new((new_scalar, return_type))));
-+        };
-+        // A lambda parameter is a column reference with no metadata entry.
-+        let (data_type, from_stage) = {
-+            let metadata = self.metadata.read();
-+            let ColumnEntry::BaseTableColumn(BaseTableColumn {
-+                data_type,
-+                table_index,
-+                ..
-+            }) = metadata.columns().get(column.index.as_usize())?
-+            else {
-+                return None;
-+            };
-+            let from_stage = metadata
-+                .tables()
-+                .get(*table_index)
-+                .is_some_and(|table| table.is_source_of_stage());
-+            (data_type.clone(), from_stage)
-+        };
-+        let new_scalar = if from_stage {
-+            // A column of a staged file keeps the STRUCT member names of the file at every
-+            // level (STRUCT, ARRAY and MAP of STRUCT), and a NULL value stays NULL, so that
-+            // nested files load into VARIANT columns as they are.
-+            let (func_name, names) = nested_to_variant_function(&data_type, is_try)?;
-+            FunctionCall::new(span, func_name.to_string(), names, vec![scalar.clone()])
-+                .map(ScalarExpr::from)
-+        } else {
-+            // If the type of a table column is a tuple, rewrite to json_object_keep_null
-+            // function, using the name of tuple inner fields as the object name.
-+            if !matches!(source_type.remove_nullable(), DataType::Tuple(_)) {
-+                return None;
+-
++        let queue_key = kill_session.get_current_query_queue_key();
+         if self.plan.kill_connection {
+-            kill_session.force_kill_session();
+-        } else {
++            // Record 1042 before waking the queued request. Its queue removal
++            // and abort notification must both report the session stop.
++            kill_session.force_kill_session(ErrorCode::AbortedSession("Session canceled by KILL"));
++            if let Some(key) = queue_key {
++                QueriesQueueManager::instance().remove(key);
++            }
++        } else if !queue_key.is_some_and(|key| QueriesQueueManager::instance().remove(key)) {
+             kill_session.force_kill_query(cause);
+         }
+         Ok(PipelineBuildResult::create())
+```
+
+**File**: `src/query/service/src/pipelines/executor/query_pipeline_executor.rs` (modified, +23/-5)
+```diff
+@@ -263,10 +263,11 @@ impl QueryPipelineExecutor {
+         {
+             let mut finished_error = self.finished_error.lock();
+             if let Some(cause) = cause {
+-                // We only save the cause of the first error. It must be saved before
+-                // interrupting the graph, otherwise a sibling worker may observe the
+-                // interruption and save ABORTED_QUERY first.
+-                if finished_error.is_none() {
++                // Save the first concrete cause before interrupting sibling processors.
++                // A generic interruption can race a concrete cause from another node.
++                if finished_error.as_ref().is_none_or(|previous| {
++                    previous.is_abort_propagation() && !cause.is_abort_propagation()
++                }) {
+                     if !self.graph.is_should_finish()
+                         && cause.code() == ErrorCode::MEMORY_EXCEEDS_LIMIT
+                     {
+@@ -397,7 +398,7 @@ impl QueryPipelineExecutor {
+                 let max_execute_future = Box::pin(tokio::time::sleep(max_execute_time_in_seconds));
+                 if let Either::Left(_) = select(max_execute_future, finished_future).await {
+                     if let Some(executor) = this.upgrade() {
+-                        executor.finish(Some(ErrorCode::AbortedQuery(
++                        executor.finish(Some(ErrorCode::QueryTimeout(
+                             "Query aborted due to execution time exceeding maximum limit",
+                         )));
+                     }
+@@ -625,6 +626,23 @@ mod tests {
+         Ok(())
+     }
+ 
++    #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
++    async fn test_finish_preserves_first_concrete_cause() -> anyhow::Result<()> {
++        let _fixture = TestFixture::setup().await?;
++        let executor = create_test_executor("test-finish-preserves-first-concrete-cause", true)?;
++        let finished_code = || executor.finished_error.lock().as_ref().unwrap().code();
++
++        executor.finish(Some(ErrorCode::aborting()));
++        assert_eq!(finished_code(), ErrorCode::ABORTED_QUERY);
++
++        executor.finish(Some(ErrorCode::QueryKilled("KILL QUERY")));
++        assert_eq!(finished_code(), ErrorCode::QUERY_KILLED);
++
++        executor.finish(Some(ErrorCode::Internal("later failure")));
++        assert_eq!(finished_code(), ErrorCode::QUERY_KILLED);
++        Ok(())
++    }
++
+     #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
+     async fn test_memory_limit_diagnostics_release_finished_error() -> anyhow::Result<()> {
+         let _fixture = TestFixture::setup().await?;
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/hash_join/hash_join_build_state.rs` (modified, +1/-3)
+```diff
+@@ -766,9 +766,7 @@ impl HashJoinBuildState {
+               &mut table.hash_table, &table.hash_method, chunk, build_keys, valids, chunk_index as u32, entry_size, &mut local_raw_entry_spaces, U256,
+             },
+             HashJoinHashTable::Null => {
+-                return Err(ErrorCode::AbortedQuery(
+-                    "Aborted query, because the hash table is uninitialized.",
+-                ));
++                return Err(ErrorCode::Internal("Hash join table is uninitialized"));
              }
--        }
--        None
-+            Self::rewrite_cast_to_variant(span, scalar, &data_type, is_try)
-+        };
-+        let return_type = if is_try || source_type.is_nullable() {
-+            DataType::Nullable(Box::new(DataType::Variant))
-+        } else {
-+            DataType::Variant
-+        };
-+        Some(new_scalar.map(|new_scalar| Box::new((new_scalar, return_type))))
+             HashJoinHashTable::UniqueSerializer(table) => insert_binary_key! {
+               &mut table.hash_table, &table.hash_method, chunk, build_keys, valids, chunk_index as u32, entry_size, &mut local_raw_entry_spaces,
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/hash_join/hash_join_probe_state.rs` (modified, +2/-6)
+```diff
+@@ -176,9 +176,7 @@ impl HashJoinProbeState {
+                 // Continue to probe hash table and process data blocks.
+                 self.result_blocks(probe_state, keys, &table.hash_table)
+             }
+-            HashJoinHashTable::Null => Err(ErrorCode::AbortedQuery(
+-                "Aborted query, because the hash table is uninitialized.",
+-            )),
++            HashJoinHashTable::Null => Err(ErrorCode::Internal("Hash join table is uninitialized")),
+         })
      }
  
-     fn rewrite_cast_to_variant(
+@@ -384,9 +382,7 @@ impl HashJoinProbeState {
+                 // Continue to probe hash table and process data blocks.
+                 self.result_blocks(probe_state, keys, &table.hash_table)
+             }
+-            HashJoinHashTable::Null => Err(ErrorCode::AbortedQuery(
+-                "Aborted query, because the hash table is uninitialized.",
+-            )),
++            HashJoinHashTable::Null => Err(ErrorCode::Internal("Hash join table is uninitialized")),
+         })
+     }
+ 
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/inner_join.rs` (modified, +1/-3)
+```diff
+@@ -119,9 +119,7 @@ impl Join for InnerHashJoin {
+                 )
+             }
+             HashJoinHashTable::Null => {
+-                return Err(ErrorCode::AbortedQuery(
+-                    "Aborted query, because the hash table is uninitialized.",
+-                ));
++                return Err(ErrorCode::Internal("Hash join table is uninitialized"));
+             }
+         });
+ 
+```
+
+---
+
+### Incident Patch 3: `48232a17` (2026-12-08)
+**Commit Message**: fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL (#21364)
+
+* fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL
+
+- `INSERT OVERWRITE ... FROM @stage` and stage-attachment inserts are
+  planned as `CopyIntoTable`, whose privilege arm only required INSERT.
+  Require DELETE as well when `write_mode` is overwrite, matching
+  `Plan::Insert`.
+- `Plan::InsertMultiTable` checked the targets under WHEN/ELSE but not
+  the unconditional `INSERT ALL INTO ...` targets in `plan.intos`.
+  Check them the same way.
+
+* test(query): cover multi-table insert targets in 18_rbac instead of unit test
+
+**File**: `src/query/service/src/interpreters/access/privilege_access.rs` (modified, +11/-2)
+```diff
+@@ -2681,7 +2681,8 @@ impl AccessChecker for PrivilegeAccess {
+                 } else {
+                     vec![UserPrivilegeType::Insert]
+                 };
+-                for target in plan.whens.iter().flat_map(|when| when.intos.iter()).chain(plan.opt_else.as_ref().into_iter().flat_map(|e| e.intos.iter())) {
++                // The unconditional form (INSERT ALL INTO ... SELECT ...) keeps its targets in `plan.intos`.
++                for target in plan.whens.iter().flat_map(|when| when.intos.iter()).chain(plan.opt_else.as_ref().into_iter().flat_map(|e| e.intos.iter())).chain(plan.intos.iter()) {
+                     for privilege in target_table_privileges.clone() {
+                         self.validate_table_access(&target.catalog, &target.database, &target.table, privilege, false, false).await?;
+                     }
+@@ -2921,7 +2922,15 @@ impl AccessChecker for PrivilegeAccess {
+             }
+             Plan::CopyIntoTable(plan) => {
+                 self.validate_stage_access(&plan.stage_table_info.stage_info, UserPrivilegeType::Read).await?;
+-                self.validate_table_access(plan.catalog_info.catalog_name(), &plan.database_name, &plan.table_name, UserPrivilegeType::Insert, false, false).await?;
++                // INSERT OVERWRITE from a stage or a stage attachment is bound to CopyIntoTable instead of Insert.
++                let target_table_privileges = if plan.write_mode.is_overwrite() {
++                    vec![UserPrivilegeType::Insert, UserPrivilegeType::Delete]
++                } else {
++                    vec![UserPrivilegeType::Insert]
++                };
++                for privilege in target_table_privileges {
++                    self.validate_table_access(plan.catalog_info.catalog_name(), &plan.database_name, &plan.table_name, privilege, false, false).await?;
++                }
+                 if plan.enable_schema_evolution && plan.query.is_none() && !plan.no_file_to_copy {
+                     self.validate_table_access(
+                         plan.catalog_info.catalog_name(),
+```
+
+**File**: `tests/suites/0_stateless/18_rbac/18_0007_privilege_access.result` (modified, +4/-0)
+```diff
+@@ -10,6 +10,10 @@ Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is req
+ 1
+ 2
+ Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is required on 'default'.'db01'.'t20_0012_other' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is required on 'default'.'db01'.'t20_0012_other' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
+ 1
+ 2
+ test -- update
+```
+
+**File**: `tests/suites/0_stateless/18_rbac/18_0007_privilege_access.sh` (modified, +8/-0)
+```diff
+@@ -67,6 +67,14 @@ select * from t20_0012 order by c;
+ 
+ ## insert overwrite, but no delete privilege - expect error
+ echo "insert overwrite t20_0012 values(3),(4)" | $TEST_USER_CONNECT
++## same when the source is a stage, which is planned as copy into table
++echo "insert overwrite t20_0012 from @~/t20_0012_overwrite/ file_format = (type = csv)" | $TEST_USER_CONNECT
++
++## multi-table insert checks every target, including INSERT ALL without WHEN - expect errors
++run_root_sql "create table db01.t20_0012_other(c int not null);"
++echo "insert all into db01.t20_0012_other select 5" | $TEST_USER_CONNECT
++echo "insert all into t20_0012 into db01.t20_0012_other select 5" | $TEST_USER_CONNECT
++echo "insert overwrite all into t20_0012 select 5" | $TEST_USER_CONNECT
+ 
+ ## verify
+ echo "select * from t20_0012 order by c" | $TEST_USER_CONNECT
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21335** (2026-12-07): docs: preserve existing PR body on edit and add impact table guidance (@bohutang)
-- **PR #21334** (2026-12-07): fix(query): merge interval sum states component-wise (@KKould)
-- **PR #21333** (2026-12-07): fix(query): keep the instant when casting TIMESTAMP to TIMESTAMP_TZ (@KKould)
-- **PR #21332** (2026-12-07): feat(query): optimize VARIANT encoding and allocator refcount caching (@bohutang)
-- **PR #21331** (2026-12-06): ci: create the pyarrow_compat environment with venv (@bohutang)
-- **PR #21328** (2026-12-06): fix(storage): buffer partitioned segments and avoid hash write stalls (@bohutang)
+- **PR #21371** (2026-12-08): chore(query): remove unused /v1/cluster/list admin API (@youngsofun)
+- **PR #21370** (2026-12-08): fix(query): check setting scope in session-level UNSET (@TCeason)
+- **PR #21364** (2026-12-08): fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL (@TCeason)
+- **PR #21352** (2026-12-08): docs: require real object storage when agents run databend-query (@bohutang)
+- **PR #21349** (2026-12-08): feat(query): return SQLSTATE in HTTP errors (@youngsofun)
+- **PR #21345** (closed): feat(query): speed up convert_timezone, contains Bloom/Range pruning, and LIMIT early-stop (@bohutang)
 
 ---
 
@@ -2701,31 +1684,41 @@ Reject MAP keys that cannot be VARIANT object keys before casting a loaded neste
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): count added-column defaults in segment statistics
+## X. query): check setting scope in session-level UNSET
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/service/src/interpreters/interpreter_unset.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05c8df6c`: storage): count added-column defaults in segment statistics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ed3e12a`: query): check setting scope in session-level UNSET. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/service/src/interpreters/interpreter_unset.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "databend-common-io",
+            for var in plan.vars.iter() {
+                let key = var.to_ascii_lowercase();
+                // Unknown settings only get a warning below.
+                if settings.has_setting(&key)? {
+                    DefaultSettings::check_setting_scope(&key, SettingScope::Session)?;
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use databend_common_settings::is_rbac_upgrade_setting;
+            for var in plan.vars.iter().filter(|var| is_rbac_upgrade_setting(var)) {
+                DefaultSettings::check_setting_scope(
+                    &var.to_ascii_lowercase(),
+                    SettingScope::Session,
+                )?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05c8df6c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ed3e12a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

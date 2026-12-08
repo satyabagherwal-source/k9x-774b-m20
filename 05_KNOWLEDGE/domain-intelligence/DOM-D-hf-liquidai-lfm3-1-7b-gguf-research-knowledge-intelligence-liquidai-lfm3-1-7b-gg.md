@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
   "source_version": "hf-liquidai-lfm3-1.7b-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T23:48:38.984Z",
+  "timestamp": "2026-12-08T14:57:28.957Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [LiquidAI/LFM3-1.7B-GGUF](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) (Revision: `hf-liquida`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T23:48:38.984Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T14:57:28.957Z`  
 > **Learning ID**: `learn-huggingface-liquidai-lfm3-1-7b-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:48:37.993Z  
+> **Harvest Timestamp**: 2026-12-08T14:57:27.816Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 374100 downloads | 349 likes
+- **Stars / Engagement**: 373265 downloads | 362 likes
 
 ---
 

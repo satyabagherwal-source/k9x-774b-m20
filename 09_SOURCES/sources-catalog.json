@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "7f0b086d",
+    "sourceVersion": "1c7feb4c",
     "license": "Apache-2.0",
-    "contentHash": "eae6c1d9dec653cbd2601fac8798f6cf7a6959ad30779ddea17250dd16faa7db",
-    "lastHarvestedAt": "2026-12-07T07:50:50.700Z",
+    "contentHash": "bb54257b8b70f73daa782157e136ab62378ea2746731fbeca1c1d0fc9aaf9006",
+    "lastHarvestedAt": "2026-12-08T14:57:45.047Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -11595,8 +11595,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
     "sourceVersion": "hf-liquidai-lfm3-1.7b-gguf",
     "license": "Open-Source",
-    "contentHash": "dfd99c4bf89440d66fd6305da2ffb68c43781ce21b42c28b6f45af048c8e53cf",
-    "lastHarvestedAt": "2026-12-03T23:48:38.723Z",
+    "contentHash": "84dd1a1bfba418a903bef219939428636fa1c10b439599e70b4821dbe52ac317",
+    "lastHarvestedAt": "2026-12-08T14:57:28.655Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf"
   },
   "hf-speridlabs-idol": {

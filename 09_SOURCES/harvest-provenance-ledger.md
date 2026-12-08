@@ -17187,3 +17187,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T14:35:09.203Z |
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `4f3dfdba` | Multi-dimensional audit evidence | 2026-12-08T14:35:12.175Z |
 | `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-08T14:47:00.216Z |
+| `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T14:57:28.655Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `1c7feb4c` | Multi-dimensional audit evidence | 2026-12-08T14:57:45.047Z |

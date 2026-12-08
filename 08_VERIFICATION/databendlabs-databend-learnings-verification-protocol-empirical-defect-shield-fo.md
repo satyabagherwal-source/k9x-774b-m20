@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T06:09:06.778Z",
+  "timestamp": "2026-12-08T14:57:49.684Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T06:09:06.778Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T14:57:49.684Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `21b33749`  
+> **Source Version**: `1c7feb4c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T06:08:59.314Z  
+> **Timestamp**: 2026-12-08T14:57:43.673Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T06:08:59.309Z  
+> **Harvest Timestamp**: 2026-12-08T14:57:43.668Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9516 stars
+- **Stars / Engagement**: 9523 stars
 
 ---
 
@@ -61,6 +61,114 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `scripts/ci/ci-check-stateless-naming.py`
+```
+#!/usr/bin/env python3
+# Copyright 2021 Datafuse Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Enforces numeric category and sequence naming under `tests/suites/0_stateless/`:
+#   - Category directories match `^\d{2}_[a-z0-9_]+$` (excluding legacy `20+_others`).
+#   - Test and result files inside `<NN>_*` match `^<NN>_\d{4}_` (excluding README.md
+#     and dotfiles).
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+CATEGORY_DIR_RE = re.compile(r"^(\d{2})_[a-z0-9_]+$")
+
+LEGACY_DIR_ALLOWLIST: frozenset[str] = frozenset({"20+_others"})
+
+LEGACY_FILE_ALLOWLIST: frozenset[str] = frozenset(
+    {
+        "01_transaction/01_02_txn_basic.result",
+        "01_transaction/01_02_txn_basic.sh",
+        "01_transaction/01_03_issue_18705.py",
+        "01_transaction/01_03_issue_18705.result",
+        "01_transaction/01_04_txn_snapshot_retry.py",
+        "01_transaction/01_04_txn_snapshot_retry.result",
+        "01_transaction/01_05_txn_stats_retry.py",
+        "01_transaction/01_05_txn_stats_retry.result",
+    }
+)
+
+
+def check_stateless_dir(stateless_root: Path) -> tuple[list[str], list[str]]:
+    """Return (violations, stale_allowlist_entries) for `tests/suites/0_stateless`."""
+    violations: list[str] = []
+    seen_legacy_dirs: set[str] = set()
+    seen_legacy_files: set[str] = set()
+
+    if not stateless_root.is_dir():
+        return [f"missing directory: {stateless_root}"], []
+
+    for entry in sorted(stateless_root.iterdir()):
+        if not entry.is_dir() or entry.name.startswith("."):
+            continue
+        if entry.name in LEGACY_DIR_ALLOWLIST:
+            seen_legacy_dirs.add(entry.name)
+            continue
+
+        match = CATEGORY_DIR_RE.match(entry.name)
+        if not match:
+            violations.append(
+                f"directory `{entry.name}` must match `NN_<category>` (e.g. `18_rbac`)"
+            )
+            continue
+
+        prefix = match.group(1)
+        file_re = re.compile(rf"^{prefix}_\d{{4}}_")
+        for child in sorted(entry.iterdir()):
+            if not child.is_file() or child.name.startswith(".") or child.name == "README.md":
+                continue
+            rel = f"{entry.name}/{child.name}"
+            if not file_re.match(child.name):
+                if rel in LEGACY_FILE_ALLOWLIST:
+                    seen_legacy_files.add(rel)
+                else:
+                    violations.append(
+                        f"file `{rel}` must start with `{prefix}_NNNN_` to match category `{entry.name}`"
+                    )
+
+    stale = sorted(
+        (LEGACY_DIR_ALLOWLIST - seen_legacy_dirs)
+        | (LEGACY_FILE_ALLOWLIST - seen_legacy_files)
+    )
+    return violations, stale
+
+
+def main(repo_root: Path | None = None) -> int:
+    root = repo_root or Path(__file__).resolve().parents[2]
+    stateless_root = root / "tests" / "suites" / "0_stateless"
+    violations, stale = check_stateless_dir(stateless_root)
+
+    if violations or stale:
+        if violations:
+            print("FAILED: Stateless SQL suite naming violations:", file=sys.stderr)
+            for v in violations:
+                print(f"  {v}", file=sys.stderr)
+        if stale:
+            print(
+                "FAILED: Remove fixed entries from allowlist in "
+                "scripts/ci/ci-check-stateless-naming.py:",
+                file=sys.stderr,
+            )
+            for s in stale:
+                print(f"  {s}", file=sys.stderr)
+        return 1
+
+    print("OK: tests/suites/0_stateless/ naming conforms to NN_NNNN_ convention.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+```
 
 ### Core Architecture Module: `src/bendpy/src/utils.rs`
 ```
@@ -989,243 +1097,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `src/common/column/src/bitmap/utils/chunk_iterator/mod.rs`
-```
-// Copyright 2020-2022 Jorge C. Leitão
-// Copyright 2021 Datafuse Labs
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-use std::convert::TryInto;
-use std::iter::TrustedLen;
-
-mod chunks_exact;
-mod merge;
-
-pub use chunks_exact::BitChunksExact;
-pub(crate) use merge::merge_reversed;
-
-pub use crate::types::BitChunk;
-use crate::types::BitChunkIter;
-
-/// Trait representing an exact iterator over bytes in [`BitChunk`].
-pub trait BitChunkIterExact<B: BitChunk>: TrustedLen<Item = B> {
-    /// The remainder of the iterator.
-    fn remainder(&self) -> B;
-
-    /// The number of items in the remainder
-    fn remainder_len(&self) -> usize;
-
-    /// An iterator over individual items of the remainder
-    #[inline]
-    fn remainder_iter(&self) -> BitChunkIter<B> {
-        BitChunkIter::new(self.remainder(), self.remainder_len())
-    }
-}
-
-/// This struct is used to efficiently iterate over bit masks by loading bytes on
-/// the stack with alignments of `uX`. This allows efficient iteration over bitmaps.
-#[derive(Debug)]
-pub struct BitChunks<'a, T: BitChunk> {
-    chunk_iterator: std::slice::ChunksExact<'a, u8>,
-    current: T,
-    remainder_bytes: &'a [u8],
-    last_chunk: T,
-    remaining: usize,
-    /// offset inside a byte
-    bit_offset: usize,
-    len: usize,
-    phantom: std::marker::PhantomData<T>,
-}
-
-/// writes `bytes` into `dst`.
-#[inline]
-fn copy_with_merge<T: BitChunk>(dst: &mut T::Bytes, bytes: &[u8], bit_offset: usize) {
-    bytes
-        .windows(2)
-        .chain(std::iter::once([bytes[bytes.len() - 1], 0].as_ref()))
-        .take(std::mem::size_of::<T>())
-        .enumerate()
-        .for_each(|(i, w)| {
-            let val = merge_reversed(w[0], w[1], bit_offset);
-            dst[i] = val;
-        });
-}
-
-impl<'a, T: BitChunk> BitChunks<'a, T> {
-    /// Creates a [`BitChunks`].
-    pub fn new(slice: &'a [u8], offset: usize, len: usize) -> Self {
-        assert!(offset + len <= slice.len() * 8);
-
-        let slice = &slice[offset / 8..];
-        let bit_offset = offset % 8;
-        let size_of = std::mem::size_of::<T>();
-
-        let bytes_len = len / 8;
-        let bytes_upper_len = (len + bit_offset).div_ceil(8);
-        let mut chunks = slice[..bytes_len].chunks_exact(size_of);
-
-        let remainder = &slice[bytes_len - chunks.remainder().len()..bytes_upper_len];
-
-        let remainder_bytes = if chunks.len() == 0 { slice } else { remainder };
-
-        let last_chunk = remainder_bytes
-            .first()
-            .map(|first| {
-                let mut last = T::zero().to_ne_bytes();
-                last[0] = *first;
-                T::from_ne_bytes(last)
-            })
-            .unwrap_or_else(T::zero);
-
-        let remaining = chunks.size_hint().0;
-
-        let current = chunks
-            .next()
-            .map(|x| match x.try_into() {
-                Ok(a) => T::from_ne_bytes(a),
-                Err(_) => unreachable!(),
-            })
-            .unwrap_or_else(T::zero);
-
-        Self {
-            chunk_iterator: chunks,
-            len,
-            current,
-            remaining,
-            remainder_bytes,
-            last_chunk,
-            bit_offset,
-            phantom: std::marker::PhantomData,
-        }
-    }
-
-    #[inline]
-    fn load_next(&mut self) {
-        self.current = match self.chunk_iterator.next().unwrap().try_into() {
-            Ok(a) => T::from_ne_bytes(a),
-            Err(_) => unreachable!(),
-        };
-    }
-
-    /// Returns the remainder [`BitChunk`].
-    pub fn remainder(&self) -> T {
-        // remaining bytes may not fit in `size_of::<T>()`. We complement
-        // them to fit by allocating T and writing to it byte by byte
-        let mut remainder = T::zero().to_ne_bytes();
-
-        let remainder = match (self.remainder_bytes.is_empty(), self.bit_offset == 0) {
-            (true, _) => remainder,
-            (false, true) => {
-                // all remaining bytes
-                self.remainder_bytes
-                    .iter()
-                    .take(std::mem::size_of::<T>())
-                    .enumerate()
-                    .for_each(|(i, val)| remainder[i] = *val);
-
-                remainder
-            }
-            (false, false) => {
-                // all remaining bytes
-                copy_with_merge::<T>(&mut remainder, self.remainder_bytes, self.bit_offset);
-                remainder
-            }
-        };
-        T::from_ne_bytes(remainder)
-    }
-
-    /// Returns the remainder bits in [`BitChunks::remainder`].
-    pub fn remainder_len(&self) -> usize {
-        self.len - (std::mem::size_of::<T>() * ((self.len / 8) / std::mem::size_of::<T>()) * 8)
-    }
-}
-
-impl<T: BitChunk> Iterator for BitChunks<'_, T> {
-    type Item = T;
-
-    #[inline]
-    fn next(&mut self) -> Option<T> {
-        if self.remaining == 0 {
-            return None;
-        }
-
-        let current = self.current;
-        let combined = if self.bit_offset == 0 {
-            // fast case where there is no offset. In this case, there is bit-alignment
-            // at byte boundary and thus the bytes correspond exactly.
-            if self.remaining >= 2 {
-                self.load_next();
-            }
-            current
-        } else {
-            let next = if self.remaining >= 2 {
-                // case where `next` is complete and thus we can take it all
-                self.load_next();
-                self.current
-            } else {
-                // case where the `next` is incomplete and thus we take the remaining
-                self.last_chunk
-            };
-            merge_reversed(current, next, self.bit_offset)
-        };
-
-        self.remaining -= 1;
-        Some(combined)
-    }
-
-    #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // it contains always one more than the chunk_iterator, which is the last
-        // one where the remainder is merged into current.
-        (self.remaining, Some(self.remaining))
-    }
-}
-
-impl<T: BitChunk> BitChunkIterExact<T> for BitChunks<'_, T> {
-    #[inline]
-    fn remainder(&self) -> T {
-        self.remainder()
-    }
-
-    #[inline]
-    fn remainder_len(&self) -> usize {
-        self.remainder_len()
-    }
-}
-
-impl<T: BitChunk> ExactSizeIterator for BitChunks<'_, T> {
-    #[inline]
-    fn len(&self) -> usize {
-        self.chunk_iterator.len()
-    }
-}
-
-unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21315** (2026-12-05): **ci: bump pinned JDBC compatibility driver to 0.4.4**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Bump the pinned JDBC compatibility driver from 0.4.1 to 0.4.4; keep the main and latest coverage unchanged. In the reproduction in #21314, JDBC 0.4.1 misclassified a `4001` conflict on table `2520` as retryable because its exception text contained `520`. The retried COMMIT reused a consumed transaction key and returned `4051`. JDBC 0.4.4 is the first release that removes this failover path (databendlabs/databend-jdbc@57a2091a28a4adf346310546086e5aa162269eaa).  Validated Python syntax and `git diff --check` locally. The JDBC compatibility suite is to be verified in CI.  <!-- Keep the Summary concise and clear. Avoid long blocks of prose.  Prefer short bullets for changes and a small table for comparisons or test results. For behavior changes, compare `main` and this PR for the same input or workload. A small ASCII diagram can help when the execution path changes. Explain why the change matters and how you validated it. Do NOT paste model transcripts, long logs, or stack traces here - link a gist or use <details>. The automated PR Assistant checks reject bloated, repetitive, or template-placeholder descriptions.  - fixes: #[Link the issue here] -->  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement -
+- **Issue #21371** (2026-12-08): **chore(query): remove unused /v1/cluster/list admin API**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Remove the `GET /v1/cluster/list` admin HTTP API. Nothing in the repository calls it (no code, tests, scripts, or tooling besides its own unit test), and the same node information is available through `SELECT * FROM system.clusters`.  - Drop the route from `AdminService::build_router`. - Delete `servers/admin/v1/cluster.rs` and its test in `tests/it/servers/admin/v1/cluster.rs`.  Requests to `/v1/cluster/list` will now return 404. Callers should query `system.clusters` instead.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_ Code removal only; the endpoint's own test is removed with it. `cargo check -p databend-query --tests` passes.  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [x] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models:   claude-fable-5.2  ## AI assistance  - AI usage: An AI coding agent located the endpoint and its callers, made the deletio
 
-- **Issue #21314** (2026-12-04): **ci: run the full pinned JDBC suite for conflict debugging**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Debug only; do not merge. Compare with #21313, where the isolated `testConflict` passed 100 times. Build once and run the full JDBC 0.4.1 compatibility suite on the standard three-node cluster behind nginx, preserving suite order and shared state. On failure, upload query-node logs, nginx logs, and TestNG reports. No server or test logic changes. `git diff --check` passed locally; CI will run the experiment.  <!-- Keep the Summary concise and clear. Avoid long blocks of prose.  Prefer short bullets for changes and a small table for comparisons or test results. For behavior changes, compare `main` and this PR for the same input or workload. A small ASCII diagram can help when the execution path changes. Explain why the change matters and how you validated it. Do NOT paste model transcripts, long logs, or stack traces here - link a gist or use <details>. The automated PR Assistant checks reject bloated, repetitive, or template-placeholder descriptions.  - fixes: #[Link the issue here] -->  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [x] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ 
+- **Issue #21370** (2026-12-08): **fix(query): check setting scope in session-level UNSET**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - `SET`, `SETTINGS (...)` and `SET_VAR` reject Global-only settings at session level with `Variable scope mismatch`. Session-level `UNSET` only did this for the three RBAC upgrade switches (#21132). - For any other Global-only setting, a session-level `UNSET` removed the tenant's value from that session, and the session then used the built-in default. - This PR applies the same scope check to every known setting in a session-level `UNSET`, before anything is changed.  | Statement (session level) | main | this PR | | --- | --- | --- | | `UNSET <global-only setting>` | succeeds, session falls back to default | `Variable scope mismatch` | | `UNSET (max_threads, <global-only setting>)` | both unset | error, `max_threads` unchanged | | `UNSET <session/both setting>`, unknown name, `sql_mode`, `autocommit` | unchanged | unchanged | | `UNSET GLOBAL ...` (requires `SUPER`) | unchanged | unchanged |  Statements that used to succeed silently, such as session-level `UNSET network_policy`, now return an error. Use `UNSET GLOBAL` instead.  New cases in `06_0003_show_settings.test`. Run locally against a standalone server with local fs storage:  | Check | Result | | --- | --- | | `06_show` and `01_system` sqllogictests, http handler | pass (415 + 143) | | Same statements over the MySQL handler (manual) | error as expected; `SET GLOBAL` value kept after a failed `UNSET`; `UNSET GLOB
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1242,1437 +1124,561 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c4ff8a6` (2026-12-04)
-**Commit Message**: fix(query): key planner and result caches by the query context values depend on (#21292)
+### Incident Patch 1: `8ed3e12a` (2026-12-08)
+**Commit Message**: fix(query): check setting scope in session-level UNSET (#21370)
 
-* feat(query): cache results and plans of today() by the current date
+SET, SETTINGS (...) and SET_VAR reject Global-only settings at session
+level, but session-level UNSET only checked the three RBAC upgrade
+switches. UNSET of any other Global-only setting removed the tenant's
+value from the session, which then used the built-in default.
 
-today(), current_date, yesterday() and tomorrow() give the same value to
-every query that starts on the same date in the session time zone. Mark
-them with FunctionProperty::depends_on_current_date and:
+Apply the same scope check to every known setting before anything is
+changed. Unknown names still only produce a warning, and UNSET GLOBAL
+is unchanged.
 
-- keep the query result cacheable when its only non-deterministic
-  functions are these, with the date in the cache key
-  (cache_key_extras shows current_date:YYYY-MM-DD);
-- restore that date on a planner cache hit;
-- cache a plan whose planning evaluated them, such as an outer join
-  turned into an inner join by r.d >= today() - 1, and reuse it only on
-  the same date.
-
-* refactor(query): key query caches by the context their values come from
-
-Replace the today()-only handling with ContextDeps, the context a value
-may depend on besides the data: the current date, time zone, catalog,
-database, version, connection, session variables, user, roles and tenant.
-
-- Builtin functions declare it with FunctionProperty::depends_on, e.g.
-  today(), yesterday(), tomorrow() depend on CURRENT_DATE.
-- Binding records it for those functions
-
-**File**: `Cargo.lock` (modified, +2/-0)
+**File**: `src/query/service/src/interpreters/interpreter_unset.rs` (modified, +6/-6)
 ```diff
-@@ -3361,6 +3361,7 @@ dependencies = [
-  "databend_educe",
-  "divan",
-  "enum-as-inner",
-+ "enumflags2",
-  "ethnum",
-  "futures",
-  "geo",
-@@ -3987,6 +3988,7 @@ dependencies = [
-  "async-backtrace",
-  "async-recursion",
-  "async-trait",
-+ "borsh",
-  "chrono",
-  "chrono-tz 0.10.4",
-  "cidr",
-```
-
-**File**: `src/query/expression/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ databend-common-statistics = { workspace = true }
- databend-common-timezone = { workspace = true }
- educe = { workspace = true }
- enum-as-inner = { workspace = true }
-+enumflags2 = { workspace = true }
- ethnum = { workspace = true }
- futures = { workspace = true }
- geo = { workspace = true }
-```
-
-**File**: `src/query/expression/src/context_deps.rs` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+// Copyright 2021 Datafuse Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use enumflags2::BitFlags;
-+use enumflags2::bitflags;
-+
-+/// Context of a query that a value may depend on besides the data it reads, such as the date
-+/// the query started on or the current user. Queries that agree on the context get the same
-+/// value, so a plan or a result built with it can be reused by them, keyed by the value of
-+/// each dependency. The SQL planner resolves those values from the query context.
-+///
-+/// A value that differs for every query, such as that of `now()` or `rand()`, depends on no
-+/// context that could key it, and is not described here.
-+#[bitflags]
-+#[repr(u32)]
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-+pub enum ContextDep {
-+    /// The date the query started on, in the session time zone, e.g. `today()`.
-+    CurrentDate = 1 << 0,
-+    /// The session time zone, e.g. `timezone()`.
-+    Timezone = 1 << 1,
-+    CurrentCatalog = 1 << 2,
-+    CurrentDatabase = 1 << 3,
-+    /// The version of the server, e.g. `version()`.
-+    Version = 1 << 4,
-+    ConnectionId = 1 << 5,
-+    ClientSessionId = 1 << 6,
-+    /// The session variables, e.g. `$v`.
-+    Variables = 1 << 7,
-+    CurrentUser = 1 << 8,
-+    CurrentRole = 1 << 9,
-+    Tenant = 1 << 10,
-+    /// The first day of the week, e.g. `date_trunc(week, d)`.
-+    WeekStart = 1 << 11,
-+}
-+
-+/// A set of `ContextDep`.
-+pub type ContextDeps = BitFlags<ContextDep>;
-+
-+impl ContextDep {
-+    pub fn name(self) -> &'static str {
-+        match self {
-+            ContextDep::CurrentDate => "current_date",
-+            ContextDep::Timezone => "timezone",
-+            ContextDep::CurrentCatalog => "current_catalog",
-+            ContextDep::CurrentDatabase => "current_database",
-+            ContextDep::Version => "version",
-+            ContextDep::ConnectionId => "connection_id",
-+            ContextDep::ClientSessionId => "client_session_id",
-+            ContextDep::Variables => "variables",
-+            ContextDep::CurrentUser => "current_user",
-+            ContextDep::CurrentRole => "current_role",
-+            ContextDep::Tenant => "tenant",
-+            ContextDep::WeekStart => "week_start",
-+        }
-+    }
-+}
-```
-
-**File**: `src/query/expression/src/evaluator.rs` (modified, +13/-8)
-```diff
-@@ -267,15 +267,20 @@ impl<'a> Evaluator<'a> {
-         ctx.call_function(eval.as_ref(), &function.signature.name, args)
-     }
- 
--    /// Records that a non-deterministic function computed a value valid only for this query.
-+    /// Records that a non-deterministic function computed a value valid only for this query, or
-+    /// for the queries that agree on the context it depends on.
-     fn record_eval(&self, function: &Function) {
--        if self
--            .fn_registry
--            .properties
--            .get(&function.signature.name)
--            .is_some_and(|property| property.non_deterministic)
--        {
--            self.func_ctx.query_specific_values.record();
-+        let Some(property) = self.fn_registry.properties.get(&function.signature.name) else {
-+            return;
-+        };
-+        if !property.non_deterministic {
-+            return;
-+        }
-+        let values = &self.func_ctx.query_specific_values;
-+        if property.context_deps.is_empty() {
-+            values.record();
-+        } else {
-+            values.record_deps(property.context_deps);
-         }
-     }
- 
-```
-
-**File**: `src/query/expression/src/function.rs` (modified, +49/-9)
-```diff
-@@ -19,7 +19,7 @@ use std::fmt;
- use std::fmt::Debug;
- use std::ops::Not;
- use std::sync::Arc;
--use std::sync::atomic::AtomicBool;
-+use std::sync::atomic::AtomicU32;
- use std::sync::atomic::Ordering;
- 
- use chrono::DateTime;
-@@ -32,6 +32,7 @@ use databend_common_exception::ErrorCode;
+@@ -20,7 +20,6 @@ use databend_common_exception::ErrorCode;
  use databend_common_exception::Result;
- use databend_common_io::GeometryDataType;
- use databend_common_io::prelude::BinaryDisplayFormat;
-+use databend_common_timezone::local_datetime_at;
- use enum_as_inner::EnumAsInner;
- use itertools::Itertools;
- use serde::Deserialize;
-@@ -40,6 +41,7 @@ use smallvec::SmallVec;
+ use databend_common_settings::DefaultSettings;
+ use databend_common_settings::SettingScope;
+-use databend_common_settings::is_rbac_upgrade_setting;
+ use databend_common_sql::plans::UnsetPlan;
+ use databend_common_users::UserApiProvider;
  
- use self::function_factory::FunctionFactoryHelper;
- use crate::ColumnIndex;
-+use crate::ContextDeps;
- use crate::Expr;
- use crate::FunctionDomain;
- use crate::Scalar;
-@@ -54,6 +56,7 @@ use crate::types::*;
- use crate::utils::display::MAX_ERROR_ARG_CHARS;
- use crate::utils::display::MAX_ERROR_MESSAGE_CHARS;
- use crate::utils::display::truncated_display;
-+use crate::utils::serialize::uniform_date;
- use crate::values::Value;
- 
- pub mod comparison;
-@@ -165,30 +168,58 @@ pub struct FunctionContext {
-     pub query_specific_values: QuerySpecificValues,
- }
- 
--/// Records that a value valid only for the current query was computed, for example by
--/// evaluating `now()` or `rand()`. The planner cache does not store a logical plan built while
--/// such a value was computed.
-+/// Records what the values computed for the current query depend on besides the data: either
-+/// nothing that could key them, so that a value is valid only for this query, such as that of
-+/// `now()` or `rand()`, or the `ContextDeps` that queries must agree on to share them, such as
-+/// the date of `today()`. The planner cache does not store a logical plan built while a value
-+/// of the first kind was computed, and keys one by the values of the context of the second.
- ///
- /// Clones share one record, and the record is never cleared within a query. Comparisons
- /// ignore it.
- #[derive(Debug, Clone, Default)]
--pub struct QuerySpecificValues(Option<Arc<AtomicBool>>);
-+pub struct QuerySpecificValues(Option<Arc<AtomicU32>>);
- 
- impl QuerySpecificValues {
-+    /// Outside the bits of `ContextDep`.
-+    const QUERY: u32 = 1 << 31;
-+
-     pub fn tracked() -> Self {
--        Self(Some(Arc::new(AtomicBool::new(false))))
-+        Self(Some(Arc::new(AtomicU32::new(0))))
-     }
- 
-+    /// Records that a value valid only for this query was computed.
-     pub fn record(&self) {
-+        self.set(Self::QUERY);
-+    }
-+
-+    /// Records that a value depending on `deps` was computed or bound.
-+    pub fn record_deps(&self, deps: impl Into<ContextDeps>) {
-+        self.set(deps.into().bits());
-+    }
-+
-+    /// Whether a value valid only for this query was computed.
-+    pub fn recorded(&self) -> bool {
-+        self.get() & Self::QUERY != 0
-+    }
-+
-+    /// The context the recorded values depend on.
-+    pub fn deps(&self) -> ContextDeps {
-+        ContextDeps::from_bits_truncate(self.get() & !Self::QUERY)
-+    }
-+
-+    fn set(&self, bits: u32) {
-+        if bits == 0 {
-+            return;
-+        }
-         if let Some(recorded) = &self.0 {
--            recorded.store(true, Ordering::Relaxed);
-+            recorded.fetch_or(bits, Ordering::Relaxed);
+@@ -52,11 +51,12 @@ impl UnSetInterpreter {
+         let session_level = self.unset.unset_type == SetType::SettingsSession;
+         if session_level {
+             // A session must not remove the tenant's override and expose a different config default.
+-            for var in plan.vars.iter().filter(|var| is_rbac_upgrade_setting(var)) {
+-                DefaultSettings::check_setting_scope(
+-                    &var.to_ascii_lowercase(),
+-                    SettingScope::Session,
+-                )?;
++            for var in plan.vars.iter() {
++                let key = var.to_ascii_lowercase();
++                // Unknown settings only get a warning below.
++                if settings.has_setting(&key)? {
++                    DefaultSettings::check_setting_scope(&key, SettingScope::Session)?;
++                }
+             }
          }
-     }
- 
--    pub fn recorded(&self) -> bool {
-+    fn get(&self) -> u32 {
-         self.0
-             .as_ref()
--            .is_some_and(|recorded| recorded.load(Ordering::Relaxed))
-+            .map_or(0, |recorded| recorded.load(Ordering::Relaxed))
-     }
- }
- 
-@@ -199,6 +230,15 @@ impl PartialEq for QuerySpecificValues {
- }
- 
- impl FunctionContext {
-+    /// The date the query started on in the session time zone, as days since the epoch: the
-+    /// value of `today()`.
-+    pub fn today(&self) -> i32 {
-+        let Some((local, _)) = local_datetime_at(&self.tz, self.now.timestamp()) else {
-+            return 0;
-+        };
-+        uniform_date(local.date())
-+    }
-+
-     /// A copy whose evaluations are not recorded, for values used only in estimates.
-     pub fn untracked(&self) -> Self {
-         Self {
+         settings.load_changes().await?;
 ```
 
-**File**: `src/query/expression/src/lib.rs` (modified, +3/-0)
+**File**: `tests/sqllogictests/suites/base/06_show/06_0003_show_settings.test` (modified, +18/-0)
 ```diff
-@@ -45,6 +45,7 @@ pub mod auto_cast_rules;
- mod block_vec;
- pub mod cast_plan;
- mod constant_folder;
-+mod context_deps;
- pub mod conversion;
- pub mod converts;
- mod evaluator;
-@@ -74,6 +75,8 @@ pub use crate::block::BlockMetaInfoPtr;
- pub use crate::block::*;
- pub use crate::block_vec::DataBlockVec;
- pub use crate::constant_folder::*;
-+pub use crate::context_deps::ContextDep;
-+pub use crate::context_deps::ContextDeps;
- pub use crate::evaluator::*;
- pub use crate::expression::*;
- pub use crate::filter::*;
-```
-
-**File**: `src/query/expression/src/property.rs` (modified, +14/-0)
-```diff
-@@ -17,6 +17,7 @@ use databend_common_column::types::timestamp_tz;
- use enum_as_inner::EnumAsInner;
+@@ -25,6 +25,24 @@ SET max_threads=11
+ statement error 2801
+ SET unknown_settings=11
  
- use crate::ColumnBuilder;
-+use crate::ContextDeps;
- use crate::FunctionContext;
- use crate::Scalar;
- use crate::types::AccessType;
-@@ -58,6 +59,11 @@ pub type MonotonicityCheck = fn(&FunctionContext, &[Domain]) -> Option<usize>;
- #[derive(Debug, Clone)]
- pub struct FunctionProperty {
-     pub non_deterministic: bool,
-+    /// For a non-deterministic function, the context its value depends on, e.g. the date the
-+    /// query started on for `today()`: queries that agree on it get the same value, so caches
-+    /// keyed by it may reuse what the value went into. Empty when the value differs for every
-+    /// query, as for `now()`.
-+    pub context_deps: ContextDeps,
-     /// The result for a row also depends on the other rows of the input block, e.g. on the
-     /// preceding rows. Removing input rows before the function is evaluated can change its
-     /// result for the rows that remain, so a filter must not be moved below it.
-@@ -90,6 +96,13 @@ impl FunctionProperty {
-         self
-     }
- 
-+    /// The function is non-deterministic only through `deps`, see `context_deps`.
-+    pub fn depends_on(mut self, deps: impl Into<ContextDeps>) -> Self {
-+        self.non_deterministic = true;
-+        self.context_deps = deps.into();
-+        self
-+    }
++# A session can neither set nor unset a global-only setting.
++statement error Variable scope mismatch
++SET enterprise_license = ''
 +
-     pub fn depends_on_other_rows(mut self) -> Self {
-         self.depends_on_other_rows = true;
-         self
-@@ -120,6 +133,7 @@ impl Default for FunctionProperty {
-     fn default() -> Self {
-         FunctionProperty {
-             non_deterministic: false,
-+            context_deps: ContextDeps::EMPTY,
-             depends_on_other_rows: false,
-             dictionary_eval: false,
-             monotonicity: false,
-```
-
-**File**: `src/query/expression/src/utils/display.rs` (modified, +5/-2)
-```diff
-@@ -1462,10 +1462,13 @@ impl Display for FunctionProperty {
-     fn fmt(&self, f: &mut Formatter) -> std::fmt::Result {
-         let mut properties = Vec::new();
-         if self.non_deterministic {
--            properties.push("non_deterministic");
-+            properties.push("non_deterministic".to_string());
-+        }
-+        for dep in self.context_deps.iter() {
-+            properties.push(format!("depends_on_{}", dep.name()));
-         }
-         if self.depends_on_other_rows {
--            properties.push("depends_on_other_rows");
-+            properties.push("depends_on_other_rows".to_string());
-         }
-         if !properties.is_empty() {
-             write!(f, "{{{}}}", properties.join(", "))?;
++statement error Variable scope mismatch
++UNSET enterprise_license
++
++statement error Variable scope mismatch
++UNSET SESSION network_policy
++
++statement error Variable scope mismatch
++UNSET (max_threads, max_public_keys_per_user)
++
++query T
++select value from system.settings where name = 'max_threads'
++----
++11
++
+ statement ok
+ SHOW SETTINGS
+ 
 ```
 
 ---
 
-### Incident Patch 2: `0f12f5b7` (2026-12-04)
-**Commit Message**: fix(query): evaluate multi-table insert WHEN conditions once per row (#21235)
+### Incident Patch 2: `af75d2ff` (2026-12-07)
+**Commit Message**: fix(query): distinguish query stop and table write error codes (#21326)
 
-* fix(query): evaluate multi-table insert WHEN conditions once per row
+* fix(query): distinguish query stop and table write error codes
 
-Compute the routing decision of each source row once, before rows fan out to
-INTO branches, and make branch filters read only that decision.
+* docs(query): explain stop reasons beside their error codes
 
-INSERT FIRST used NOT c1 AND ... AND ck per branch, so a NULL earlier condition
-dropped the row. INSERT ALL ... ELSE had no filter at all. Volatile conditions
-were evaluated per INTO, and FIRST re-evaluated earlier conditions per branch.
+* fix(query): report uninitialized hash tables as internal errors
 
-* fix(query): route multi-table insert rows with filter evaluation
+* test(query): cover stop cause precedence and timeout diagnostics
 
-Evaluate each WHEN condition with a FilterExecutor in a new MultiInsertRoute
-operator before rows fan out, instead of an EvalScalar. AND/OR inside a
-condition short-circuit like a WHERE filter again, INSERT FIRST evaluates a
-WHEN only for rows no earlier WHEN has taken, and route columns always have
-one value per row, so a volatile condition over a constant-only source no
-longer routes a whole block to one branch.
-
-* fix(query): copy only WHEN columns when routing INSERT FIRST rows
-
-INSERT FIRST evaluates each later WHEN on the rows no earlier WHEN has
-taken, and took those rows from the whole
-
-**File**: `src/query/service/src/interpreters/interpreter_insert_multi_table.rs` (modified, +225/-160)
+**File**: `src/common/exception/src/exception.rs` (modified, +15/-3)
 ```diff
-@@ -20,23 +20,27 @@ use databend_common_catalog::lock::LockTableOption;
- use databend_common_catalog::table::TableExt;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_expression::ColumnRef;
- use databend_common_expression::DataBlock;
- use databend_common_expression::DataField;
- use databend_common_expression::DataSchema;
- use databend_common_expression::DataSchemaRef;
-+use databend_common_expression::Expr;
- use databend_common_expression::FromData;
- use databend_common_expression::RemoteExpr;
- use databend_common_expression::SendableDataBlockStream;
-+use databend_common_expression::type_check::check_function;
-+use databend_common_expression::types::DataType;
- use databend_common_expression::types::UInt64Type;
- use databend_common_functions::BUILTIN_FUNCTIONS;
-+use databend_common_sql::BindContext;
- use databend_common_sql::ColumnSet;
- use databend_common_sql::MetadataRef;
- use databend_common_sql::ScalarExpr;
- use databend_common_sql::Symbol;
- use databend_common_sql::executor::physical_plans::FragmentKind;
- use databend_common_sql::executor::physical_plans::MutationKind;
- use databend_common_sql::plans::Else;
--use databend_common_sql::plans::FunctionCall;
- use databend_common_sql::plans::InsertMultiTable;
- use databend_common_sql::plans::Into;
- use databend_common_sql::plans::Plan;
-@@ -61,6 +65,7 @@ use crate::physical_plans::Exchange;
- use crate::physical_plans::FillAndReorder;
- use crate::physical_plans::IPhysicalPlan;
- use crate::physical_plans::MultiInsertEvalScalar;
-+use crate::physical_plans::MultiInsertRoute;
- use crate::physical_plans::PhysicalPlan;
- use crate::physical_plans::PhysicalPlanBuilder;
- use crate::physical_plans::PhysicalPlanCast;
-@@ -147,7 +152,7 @@ impl Interpreter for InsertMultiTableInterpreter {
+@@ -48,6 +48,20 @@ impl<C> ErrorCode<C> {
+         self.code
+     }
  
- impl InsertMultiTableInterpreter {
-     pub async fn build_physical_plan(&self, dry_run: bool) -> Result<PhysicalPlan> {
--        let (mut root, _) = self.build_source_physical_plan().await?;
-+        let (mut root, route_columns) = self.build_source_physical_plan().await?;
-         let update_stream_meta = build_update_stream_reqs(&self.ctx, false).await?;
-         let source_schema = root.output_schema()?;
-         let branches = self.build_insert_into_branches().await?;
-@@ -157,7 +162,7 @@ impl InsertMultiTableInterpreter {
-         let deduplicated_serializable_tables = branches
-             .build_deduplicated_serializable_target_tables(self.ctx.clone(), dry_run)
-             .await?;
--        let predicates = branches.build_predicates(source_schema.as_ref())?;
-+        let predicates = branches.build_predicates(source_schema.as_ref(), &route_columns)?;
-         let eval_scalars = branches.build_eval_scalars(source_schema.as_ref())?;
++    /// Whether the query was stopped by an external decision or is propagating a stop.
++    pub fn is_abort(&self) -> bool {
++        const ABORT_CODE_RANGE: std::ops::RangeInclusive<u16> = 1150..=1169;
++        matches!(
++            self.code(),
++            ErrorCode::ABORTED_SESSION | ErrorCode::ABORTED_QUERY
++        ) || ABORT_CODE_RANGE.contains(&self.code())
++    }
++
++    /// Only the propagation marker is lower priority than a concrete failure.
++    pub fn is_abort_propagation(&self) -> bool {
++        self.code() == ErrorCode::ABORTED_QUERY
++    }
++
+     pub fn name(&self) -> String {
+         self.name.clone()
+     }
+@@ -264,9 +278,7 @@ impl<C> ErrorCode<C> {
  
-         // Source schemas for each branch to be casted to the target schema
-@@ -307,103 +312,130 @@ impl InsertMultiTableInterpreter {
+ impl ErrorCode {
+     pub fn aborting() -> Self {
+-        ErrorCode::AbortedQuery(
+-            "Aborted query, because the server is shutting down or the query was killed.",
+-        )
++        ErrorCode::AbortedQuery("Query execution was interrupted")
+     }
+ }
+ 
+```
+
+**File**: `src/common/exception/src/exception_code.rs` (modified, +108/-27)
+```diff
+@@ -133,9 +133,11 @@ build_exceptions! {
+ build_exceptions! {
+     /// Too many connections for user
+     TooManyUserConnections(1041),
+-    /// Session was aborted
++    /// The session was terminated, for example by SQL `KILL CONNECTION`.
++    /// MySQL reports `1152/08S01`.
+     AbortedSession(1042),
+-    /// Query was aborted
++    /// Legacy fallback when propagating an interruption without its original cause.
++    /// Prefer the specific cause when it is available.
+     AbortedQuery(1043),
+     /// Query was closed
+     ClosedQuery(1044),
+@@ -145,6 +147,30 @@ build_exceptions! {
+     UnknownQuery(1127),
+ }
+ 
++// External Query Stops [1150-1169]
++// is_abort() uses this range and also recognizes the legacy 1042 and 1043.
++// Stop codes identify who stopped the query or which deadline expired. Do not
++// allocate execution, transport, or commit-outcome errors here.
++build_exceptions! {
++    /// Stopped by SQL `KILL QUERY`, including while queued. The session stays open.
++    /// MySQL reports `1317/70100`.
++    QueryKilled(1150),
++    /// Canceled by a client through the HTTP `/v1/query/{id}/kill` API.
++    /// The endpoint acknowledges cancellation; this code is the query error.
++    QueryCanceledByClient(1151),
++    /// The execution pipeline exceeded `max_execute_time_in_seconds`.
++    /// MySQL uses `1105/HY000` because opensrv-mysql does not expose errno `3024`.
++    QueryTimeout(1152),
++    /// The HTTP query's result expired under `http_handler_result_timeout_secs`.
++    /// This deadline is based on result access, not pipeline execution time.
++    QueryResultTimeout(1153),
++    /// The server chose this query to stop under memory contention.
++    /// A query exceeding its own memory limit reports `MemoryExceedsLimit` instead.
++    QueryKilledForMemory(1154),
++    /// The server stopped the query during shutdown. MySQL reports `1053/08S01`.
++    ServerShutdown(1155),
++}
++
+ // Internal System Errors [1000-1100, 1104, 1122-1123]
+ build_exceptions! {
+     /// Failed to initialize Prometheus
+@@ -463,7 +489,7 @@ build_exceptions! {
+     ReqwestError(1910),
+ }
+ 
+-// Meta Service Core Errors [2001-2005, 2009, 2011-2016]
++// Meta Service Core Errors [2001-2005, 2012-2016]
+ build_exceptions! {
+     /// Meta service error
+     MetaServiceError(2001),
+@@ -475,10 +501,6 @@ build_exceptions! {
+     InvalidArgument(2004),
+     /// Invalid reply
+     InvalidReply(2005),
+-    /// Table version mismatched
+-    TableVersionMismatched(2009),
+-    /// OCC retry failure
+-    OCCRetryFailure(2011),
+     /// Table not writable
+     TableNotWritable(2012),
+     /// Table historical data not found
+@@ -529,7 +551,7 @@ build_exceptions! {
+     IllegalUser(2218),
+ }
+ 
+-// Database and Catalog Management Errors [2301-2317, 2321-2329]
++// Database and Catalog Management Errors [2301-2317, 2321, 2323-2330]
+ build_exceptions! {
+     /// Database already exists
+     DatabaseAlreadyExists(2301),
+@@ -551,26 +573,24 @@ build_exceptions! {
+     UndropDbHasNoHistory(2312),
+     /// Undrop table with no drop time
+     UndropTableWithNoDropTime(2313),
+-    /// Undrop table blocked by vacuum retention guard
+-    UndropTableRetentionGuard(2326),
+     /// Drop table with drop time
+     DropTableWithDropTime(2314),
+     /// Drop database with drop time
+     DropDbWithDropTime(2315),
+     /// Undrop database with no drop time
+     UndropDbWithNoDropTime(2316),
+-    /// Transaction retry max times
++    /// Metadata transaction retry limit reached
+     TxnRetryMaxTimes(2317),
+     /// Datamask already exists
+     DatamaskAlreadyExists(2321),
+-    /// Commit table meta error
+-    CommitTableMetaError(2322),
+     /// Create as drop table without drop time
+     CreateAsDropTableWithoutDropTime(2323),
+     /// Row Policy already exists
+     RowAccessPolicyAlreadyExists(2324),
+     /// General failures met while garbage collecting database meta
+     GeneralDbGcFailure(2325),
++    /// Undrop table blocked by vacuum retention guard
++    UndropTableRetentionGuard(2326),
+     /// Table snapshot expired
+     TableSnapshotExpired(2327),
+     /// Invalid materialized view metadata or state
+@@ -601,7 +621,7 @@ build_exceptions! {
+     ConnectionAlreadyExists(2512),
+ }
+ 
+-// Stream and Dynamic Table Errors [2730-2735, 2740]
++// Stream and Dynamic Table Errors [2730-2733, 2735, 2740]
+ build_exceptions! {
+     /// Unknown stream
+     UnknownStream(2730),
+@@ -611,8 +631,6 @@ build_exceptions! {
+     StreamAlreadyExists(2732),
+     /// Illegal stream
+     IllegalStream(2733),
+-    /// Stream version mismatched
+-    StreamVersionMismatched(2734),
+     /// With option invalid
+     WithOptionInvalid(2735),
+     /// Illegal dynamic table
+@@ -698,23 +716,39 @@ build_exceptions! {
+     UnknownWorkloadQuotas(3144),
+ }
+ 
+-// Table Write and Commit Conflicts [4001, 4022]
+-// Start new allocations at 4022 to leave the legacy gap intact. Do not reuse
+-// 4004 (InvalidSessionState), 4011 (NoNeedToRecluster), 4013 (UnsupportedClusterType),
+-// or 4021 (RefreshTableInfoFailur
+```
+
+**File**: `src/query/service/src/interpreters/common/query_log.rs` (modified, +19/-8)
+```diff
+@@ -59,7 +59,7 @@ fn error_fields<C>(
+         None => (log_type, 0, "".to_string(), "".to_string()),
+         Some(e) => {
+             let log_type = match e.code() {
+-                ErrorCode::ABORTED_QUERY => LogType::Aborted,
++                _ if e.is_abort() => LogType::Aborted,
+                 ErrorCode::CLOSED_QUERY => LogType::Closed,
+                 _ => LogType::Error,
+             };
+@@ -517,13 +517,24 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn killed_query_is_logged_as_aborted() {
+-        let err = ErrorCode::AbortedQuery("Query canceled by KILL");
+-        let (log_type, code, message, _) =
+-            error_fields(LogType::Finish, Some(err), &SqlSecrets::default());
+-        assert!(matches!(log_type, LogType::Aborted));
+-        assert_eq!(code, i32::from(ErrorCode::ABORTED_QUERY));
+-        assert!(message.contains("Query canceled by KILL"));
++    fn query_stop_reasons_are_logged_with_their_original_code() {
++        for (err, is_aborted) in [
++            (ErrorCode::aborting(), true),
++            (ErrorCode::AbortedSession("session killed"), true),
++            (ErrorCode::QueryKilled("Query canceled by KILL"), true),
++            (ErrorCode::QueryTimeout("execution limit"), true),
++            (ErrorCode::QueryCanceledByClient("client cancel"), true),
++            (ErrorCode::QueryResultTimeout("result expired"), true),
++            (ErrorCode::QueryKilledForMemory("memory contention"), true),
++            (ErrorCode::ServerShutdown("shutting down"), true),
++            (ErrorCode::MemoryExceedsLimit("query memory limit"), false),
++        ] {
++            let (log_type, code, message, _) =
++                error_fields(LogType::Finish, Some(err.clone()), &SqlSecrets::default());
++            assert_eq!(matches!(log_type, LogType::Aborted), is_aborted);
++            assert_eq!(code, i32::from(err.code()));
++            assert!(message.contains(&err.message()));
++        }
+     }
+ 
+     #[test]
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_kill.rs` (modified, +13/-19)
+```diff
+@@ -80,10 +80,10 @@
+ //!
+ //! SQL KILL does not call or change the HTTP query-kill endpoint. After stopping,
+ //! `/page` and `/final` return normal HTTP 200 envelopes with `Failed` and
+-//! `AbortedQuery` (1043). Query/session/MySQL-id KILL QUERY and explicit queue
+-//! removal use `Query canceled by KILL`. KILL CONNECTION also closes a queued
+-//! session after removal; other connection-kill/shutdown errors retain their semantics.
+-//! Buffered rows do not make failure succeed; the query-log event is `Aborted`.
++//! `QueryKilled` (1150) for KILL QUERY, which uses `Query canceled by KILL`
++//! for running queries and explicit queue removal. KILL CONNECTION closes the
++//! session with `AbortedSession` (1042), including queries still queued.
++//! Buffered rows do not make failure succeed. Stops are logged as `Aborted`.
+ //! Clients still finalize results: finalization
+ //! decrements the active count, and HttpQueryManager removes retained records
+ //! after its existing timeout. The HTTP `/kill` closed-query response is unchanged.
+@@ -291,29 +291,23 @@ impl KillInterpreter {
+             ));
+         }
+ 
+-        let cause = ErrorCode::AbortedQuery("Query canceled by KILL");
++        let cause = ErrorCode::QueryKilled("Query canceled by KILL");
+         if by_query_id {
+             return match kill_session.force_kill_query_if_id(&self.plan.id, cause) {
+                 true => Ok(PipelineBuildResult::create()),
+                 false => Err(self.unknown_session()),
+             };
+         }
+ 
+-        if let Some(key) = kill_session.get_current_query_queue_key() {
+-            if QueriesQueueManager::instance().remove(key) {
+-                if self.plan.kill_connection {
+-                    // Close queued connections too. Use the removal cause for the
+-                    // context so either the queue or its abort watcher reports it.
+-                    kill_session.force_kill_query(cause);
+-                    kill_session.kill();
+-                }
+-                return Ok(PipelineBuildResult::create());
+-            }
+-        }
+-
++        let queue_key = kill_session.get_current_query_queue_key();
+         if self.plan.kill_connection {
+-            kill_session.force_kill_session();
+-        } else {
++            // Record 1042 before waking the queued request. Its queue removal
++            // and abort notification must both report the session stop.
++            kill_session.force_kill_session(ErrorCode::AbortedSession("Session canceled by KILL"));
++            if let Some(key) = queue_key {
++                QueriesQueueManager::instance().remove(key);
++            }
++        } else if !queue_key.is_some_and(|key| QueriesQueueManager::instance().remove(key)) {
+             kill_session.force_kill_query(cause);
+         }
+         Ok(PipelineBuildResult::create())
+```
+
+**File**: `src/query/service/src/pipelines/executor/query_pipeline_executor.rs` (modified, +23/-5)
+```diff
+@@ -263,10 +263,11 @@ impl QueryPipelineExecutor {
+         {
+             let mut finished_error = self.finished_error.lock();
+             if let Some(cause) = cause {
+-                // We only save the cause of the first error. It must be saved before
+-                // interrupting the graph, otherwise a sibling worker may observe the
+-                // interruption and save ABORTED_QUERY first.
+-                if finished_error.is_none() {
++                // Save the first concrete cause before interrupting sibling processors.
++                // A generic interruption can race a concrete cause from another node.
++                if finished_error.as_ref().is_none_or(|previous| {
++                    previous.is_abort_propagation() && !cause.is_abort_propagation()
++                }) {
+                     if !self.graph.is_should_finish()
+                         && cause.code() == ErrorCode::MEMORY_EXCEEDS_LIMIT
+                     {
+@@ -397,7 +398,7 @@ impl QueryPipelineExecutor {
+                 let max_execute_future = Box::pin(tokio::time::sleep(max_execute_time_in_seconds));
+                 if let Either::Left(_) = select(max_execute_future, finished_future).await {
+                     if let Some(executor) = this.upgrade() {
+-                        executor.finish(Some(ErrorCode::AbortedQuery(
++                        executor.finish(Some(ErrorCode::QueryTimeout(
+                             "Query aborted due to execution time exceeding maximum limit",
+                         )));
+                     }
+@@ -625,6 +626,23 @@ mod tests {
+         Ok(())
+     }
+ 
++    #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
++    async fn test_finish_preserves_first_concrete_cause() -> anyhow::Result<()> {
++        let _fixture = TestFixture::setup().await?;
++        let executor = create_test_executor("test-finish-preserves-first-concrete-cause", true)?;
++        let finished_code = || executor.finished_error.lock().as_ref().unwrap().code();
++
++        executor.finish(Some(ErrorCode::aborting()));
++        assert_eq!(finished_code(), ErrorCode::ABORTED_QUERY);
++
++        executor.finish(Some(ErrorCode::QueryKilled("KILL QUERY")));
++        assert_eq!(finished_code(), ErrorCode::QUERY_KILLED);
++
++        executor.finish(Some(ErrorCode::Internal("later failure")));
++        assert_eq!(finished_code(), ErrorCode::QUERY_KILLED);
++        Ok(())
++    }
++
+     #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
+     async fn test_memory_limit_diagnostics_release_finished_error() -> anyhow::Result<()> {
+         let _fixture = TestFixture::setup().await?;
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/hash_join/hash_join_build_state.rs` (modified, +1/-3)
+```diff
+@@ -766,9 +766,7 @@ impl HashJoinBuildState {
+               &mut table.hash_table, &table.hash_method, chunk, build_keys, valids, chunk_index as u32, entry_size, &mut local_raw_entry_spaces, U256,
+             },
+             HashJoinHashTable::Null => {
+-                return Err(ErrorCode::AbortedQuery(
+-                    "Aborted query, because the hash table is uninitialized.",
+-                ));
++                return Err(ErrorCode::Internal("Hash join table is uninitialized"));
+             }
+             HashJoinHashTable::UniqueSerializer(table) => insert_binary_key! {
+               &mut table.hash_table, &table.hash_method, chunk, build_keys, valids, chunk_index as u32, entry_size, &mut local_raw_entry_spaces,
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/hash_join/hash_join_probe_state.rs` (modified, +2/-6)
+```diff
+@@ -176,9 +176,7 @@ impl HashJoinProbeState {
+                 // Continue to probe hash table and process data blocks.
+                 self.result_blocks(probe_state, keys, &table.hash_table)
+             }
+-            HashJoinHashTable::Null => Err(ErrorCode::AbortedQuery(
+-                "Aborted query, because the hash table is uninitialized.",
+-            )),
++            HashJoinHashTable::Null => Err(ErrorCode::Internal("Hash join table is uninitialized")),
          })
      }
  
--    async fn build_source_physical_plan(&self) -> Result<(PhysicalPlan, MetadataRef)> {
--        match &self.plan.input_source {
--            Plan::Query {
--                s_expr,
--                metadata,
--                bind_context,
--                ..
--            } => {
--                let mut builder1 =
--                    PhysicalPlanBuilder::new(metadata.clone(), self.ctx.clone(), false);
--                let source_required = self.source_required_columns();
--                let result_columns = bind_context.result_columns();
--                let projected_columns =
--                    ordered_source_projection_columns(&result_columns, &source_required);
--                let mut required = bind_context.column_set();
--                required.extend(source_required);
--                let input_source = builder1.build_query(s_expr.planned()?, required).await?;
--
--                // Lazy materialization (triggered by WHERE + LIMIT) may reorder physical output
--                // columns and inject internal columns like _row_id.  Add a reorder EvalScalar
--                // that projects logical output columns first and appends any extra source-side
--                // columns needed by WHEN predicates. This keeps branch filters resolvable while
--                // preserving positional insert semantics for branches that don't define VALUES(...)
--                // expressions.
--                let physical_schema = input_source.output_schema()?;
--
--                // Build (phys_pos, symbol) pairs for projected columns in the exact schema order
--                // we need after source projection.
--                let col_refs: Vec<(usize, Symbol)> = projected_columns
--                    .iter()
--                    .map(|sym| {
--                        let phys_pos =
--                            physical_schema.index_of(&sym.to_string()).map_err(|_| {
--                                ErrorCode::Internal(format!(
--                                    "Failed to map source column {sym} for multi-table insert"
--                      
-```
-
-**File**: `src/query/service/src/physical_plans/format/format_multi_insert_route.rs` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+// Copyright 2021 Datafuse Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use databend_common_ast::ast::FormatTreeNode;
-+use databend_common_exception::Result;
-+use databend_common_functions::BUILTIN_FUNCTIONS;
-+
-+use crate::physical_plans::IPhysicalPlan;
-+use crate::physical_plans::MultiInsertRoute;
-+use crate::physical_plans::PhysicalPlanMeta;
-+use crate::physical_plans::format::FormatContext;
-+use crate::physical_plans::format::PhysicalFormat;
-+use crate::physical_plans::format::format_output_columns;
-+
-+pub struct MultiInsertRouteFormatter<'a> {
-+    inner: &'a MultiInsertRoute,
-+}
-+
-+impl<'a> MultiInsertRouteFormatter<'a> {
-+    pub fn create(inner: &'a MultiInsertRoute) -> Box<dyn PhysicalFormat + 'a> {
-+        Box::new(MultiInsertRouteFormatter { inner })
-+    }
-+}
-+
-+impl<'a> PhysicalFormat for MultiInsertRouteFormatter<'a> {
-+    fn get_meta(&self) -> &PhysicalPlanMeta {
-+        self.inner.get_meta()
-+    }
-+
-+    #[recursive::recursive]
-+    fn format(&self, ctx: &mut FormatContext<'_>) -> Result<FormatTreeNode<String>> {
-+        let mut node_children = vec![
-+            FormatTreeNode::new(format!(
-+                "output columns: [{}]",
-+                format_output_columns(self.inner.output_schema()?, ctx.metadata, true)
-+            )),
-+            FormatTreeNode::new(format!(
-+                "kind: {}",
-+                if self.inner.is_first { "FIRST" } else { "ALL" }
-+            )),
-+        ];
-+        for (i, condition) in self.inner.conditions.iter().enumerate() {
-+            node_children.push(FormatTreeNode::new(format!(
-+                "when {}: {}",
-+                i,
-+                condition.as_expr(&BUILTIN_FUNCTIONS).sql_display()
-+            )));
-+        }
-+
-+        let input_formatter = self.inner.input.formatter()?;
-+        node_children.push(input_formatter.dispatch(ctx)?);
-+
-+        Ok(FormatTreeNode::with_children(
-+            "MultiInsertRoute".to_string(),
-+            node_children,
-+        ))
-+    }
-+
-+    #[recursive::recursive]
-+    fn format_join(&self, ctx: &mut FormatContext<'_>) -> Result<FormatTreeNode<String>> {
-+        self.inner.input.formatter()?.format_join(ctx)
-+    }
-+
-+    #[recursive::recursive]
-+    fn partial_format(&self, ctx: &mut FormatContext<'_>) -> Result<FormatTreeNode<String>> {
-+        self.inner.input.formatter()?.partial_format(ctx)
-+    }
-+}
-```
-
-**File**: `src/query/service/src/physical_plans/format/mod.rs` (modified, +2/-0)
-```diff
-@@ -40,6 +40,7 @@ mod format_fuse_prune;
- mod format_hash_join;
- mod format_limit;
- mod format_materialized_cte;
-+mod format_multi_insert_route;
- mod format_multi_table_insert;
- mod format_mutation;
- mod format_mutation_into_organize;
-@@ -91,6 +92,7 @@ pub use format_fuse_prune::*;
- pub use format_hash_join::*;
- pub use format_limit::*;
- pub use format_materialized_cte::*;
-+pub use format_multi_insert_route::*;
- pub use format_multi_table_insert::*;
- pub use format_mutation::*;
- pub use format_mutation_into_organize::*;
-```
-
-**File**: `src/query/service/src/physical_plans/physical_multi_table_insert.rs` (modified, +90/-0)
-```diff
-@@ -22,11 +22,14 @@ use databend_common_catalog::catalog::CatalogManager;
- use databend_common_catalog::table::Table;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_expression::DataField;
- use databend_common_expression::DataSchema;
- use databend_common_expression::DataSchemaRef;
- use databend_common_expression::LimitType;
- use databend_common_expression::RemoteExpr;
- use databend_common_expression::SortColumnDescription;
-+use databend_common_expression::types::DataType;
-+use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_meta_app::schema::CatalogInfo;
- use databend_common_meta_app::schema::TableInfo;
- use databend_common_meta_app::schema::UpdateStreamMetaReq;
-@@ -35,11 +38,13 @@ use databend_common_pipeline::core::ProcessorPtr;
- use databend_common_pipeline::sinks::AsyncSinker;
- use databend_common_pipeline_transforms::AccumulatingTransformer;
- use databend_common_pipeline_transforms::AsyncTransformer;
-+use databend_common_pipeline_transforms::TransformPipelineHelper;
- use databend_common_pipeline_transforms::Transformer;
- use databend_common_pipeline_transforms::blocks::CompoundBlockOperator;
- use databend_common_pipeline_transforms::columns::TransformAddComputedColumns;
- use databend_common_pipeline_transforms::sorts::TransformSortPartial;
- use databend_common_sql::DefaultExprBinder;
-+use databend_common_sql::Symbol;
- use databend_common_storages_fuse::FuseTable;
- use databend_common_storages_fuse::operations::CommitMultiTableInsert;
- use databend_common_storages_fuse::operations::TransformPartitionBy;
-@@ -53,13 +58,15 @@ use crate::physical_plans::format::ChunkFillAndReorderFormatter;
- use crate::physical_plans::format::ChunkFilterFormatter;
- use crate::physical_plans::format::ChunkMergeFormatter;
- use crate::physical_plans::format::DuplicateFormatter;
-+use crate::physical_plans::format::MultiInsertRouteFormatter;
- use crate::physical_plans::format::PhysicalFormat;
- use crate::physical_plans::format::ShuffleFormatter;
- use crate::physical_plans::physical_plan::IPhysicalPlan;
- use crate::physical_plans::physical_plan::PhysicalPlan;
- use crate::physical_plans::physical_plan::PhysicalPlanMeta;
- use crate::pipelines::PipelineBuilder;
- use crate::pipelines::processors::transforms::TransformAsyncFunction;
-+use crate::pipelines::processors::transforms::TransformMultiInsertRoute;
- use crate::sessions::TableContextSession;
- 
- #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-@@ -111,6 +118,89 @@ impl IPhysicalPlan for Duplicate {
+@@ -384,9 +382,7 @@ impl HashJoinProbeState {
+                 // Continue to probe hash table and process data blocks.
+                 self.result_blocks(probe_state, keys, &table.hash_table)
+             }
+-            HashJoinHashTable::Null => Err(ErrorCode::AbortedQuery(
+-                "Aborted query, because the hash table is uninitialized.",
+-            )),
++            HashJoinHashTable::Null => Err(ErrorCode::Internal("Hash join table is uninitialized")),
+         })
      }
- }
  
-+/// Appends one boolean route column per WHEN condition of a multi-table insert, before the
-+/// rows fan out to the INTO branches. See [`TransformMultiInsertRoute`].
-+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-+pub struct MultiInsertRoute {
-+    pub meta: PhysicalPlanMeta,
-+    pub input: PhysicalPlan,
-+    pub is_first: bool,
-+    /// Non-null boolean WHEN conditions over the input schema.
-+    pub conditions: Vec<RemoteExpr>,
-+    /// The output column of each condition.
-+    pub route_symbols: Vec<Symbol>,
-+}
-+
-+#[typetag::serde]
-+impl IPhysicalPlan for MultiInsertRoute {
-+    fn as_any(&self) -> &dyn Any {
-+        self
-+    }
-+    fn get_meta(&self) -> &PhysicalPlanMeta {
-+        &self.meta
-+    }
-+
-+    fn get_meta_mut(&mut self) -> &mut PhysicalPlanMeta {
-+        &mut self.meta
-+    }
-+
-+    #[recursive::recursive]
-+    fn output_schema(&self) -> Result<DataSchemaRef> {
-+        let mut fields = self.input.output_schema()?.fields().clone();
-+        fields.extend(
-+            self.route_symbols
-+                .iter()
-+                .map(|symbol| DataField::new(&symbol.to_string(), DataType::Boolean)),
-+        );
-+        Ok(Arc::new(DataSchema::new(fields)))
-+    }
-+
-+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = &'a PhysicalPlan> + 'a> {
-+        Box::new(std::iter::once(&self.input))
-+    }
-+
-+    fn children_mut<'a>(&'a mut self) -> Box<dyn Iterator<Item = &'a mut PhysicalPlan> + 'a> {
-+        Box::new(std::iter::once(&mut self.input))
-+    }
-+
-+    fn formatter(&self) -> Result<Box<dyn PhysicalFormat + '_>> {
-+        Ok(MultiInsertRouteFormatter::create(self))
-+    }
-+
-+    fn derive(&self, mut children: Vec<PhysicalPlan>) -> PhysicalPlan {
-+        assert_eq!(children.len(), 1);
-+        let input = children.pop().unwrap();
-+        PhysicalPlan::new(MultiInsertRoute {
-+            meta: self.meta.clone(),
-+            input,
-+            is_first: self.is_first,
-+            conditions: self.conditions.clone(),
-+            route_symbols: self.route_symbols.clone(),
-+        })
-+    }
-+
-+    fn build_pipeline2(&self, builder: &mut PipelineBuilder) -> Result<()> {
-+        self.input.build_pipeline(builder)?;
-+
-+        let conditions = self
-+            .conditions
-+            .iter()
-+            .map(|condition| condition.as_expr(&BUILTIN_FUNCTIONS))
-+            .collect::<Vec<_>>();
-+        let max_block_size = builder.settings
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/mod.rs` (modified, +2/-0)
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/inner_join.rs` (modified, +1/-3)
 ```diff
-@@ -29,6 +29,7 @@ mod transform_branched_async_function;
- mod transform_cache_scan;
- mod transform_dictionary;
- mod transform_expression_scan;
-+mod transform_multi_insert_route;
- mod transform_recursive_cte_scan;
- mod transform_recursive_cte_source;
- mod transform_resort_addon;
-@@ -63,6 +64,7 @@ pub use transform_cache_scan::HashJoinCacheState;
- pub use transform_cache_scan::NewHashJoinCacheState;
- pub use transform_cache_scan::TransformCacheScan;
- pub use transform_expression_scan::TransformExpressionScan;
-+pub use transform_multi_insert_route::TransformMultiInsertRoute;
- pub use transform_recursive_cte_scan::TransformRecursiveCteScan;
- pub use transform_recursive_cte_source::TransformRecursiveCteSource;
- pub use transform_resort_addon::TransformResortAddOn;
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/transform_multi_insert_route.rs` (added, +169/-0)
-```diff
-@@ -0,0 +1,169 @@
-+// Copyright 2021 Datafuse Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::collections::BTreeSet;
-+
-+use databend_common_column::bitmap::Bitmap;
-+use databend_common_column::bitmap::MutableBitmap;
-+use databend_common_exception::ErrorCode;
-+use databend_common_exception::Result;
-+use databend_common_expression::Column;
-+use databend_common_expression::DataBlock;
-+use databend_common_expression::Expr;
-+use databend_common_expression::FilterExecutor;
-+use databend_common_expression::FunctionContext;
-+use databend_common_functions::BUILTIN_FUNCTIONS;
-+use databend_common_pipeline_transforms::Transform;
-+
-+/// Appends one boolean column per WHEN condition of a multi-table insert.
-+///
-+/// Each condition is evaluated as a filter, so `AND`/`OR` inside it short-circuit like a
-+/// `WHERE` clause. For INSERT FIRST a condition is evaluated only for the rows that no earlier
-+/// WHEN has taken, so at most one route column is true for each row.
-+pub struct TransformMultiInsertRoute {
-+    /// The conditions, reading the columns of `condition_columns` by their position in it.
-+    conditions: Vec<Expr>,
-+    /// The input columns that the conditions read, in ascending order. INSERT FIRST copies
-+    /// only these columns of the rows that are still unmatched.
-+    condition_columns: Vec<usize>,
-+    executors: Vec<FilterExecutor>,
-+    is_first: bool,
-+    func_ctx: FunctionContext,
-+    max_block_size: usize,
-+}
-+
-+impl TransformMultiInsertRoute {
-+    /// `conditions` read the columns of the input block.
-+    pub fn try_create(
-+        conditions: &[Expr],
-+        is_first: bool,
-+        func_ctx: FunctionContext,
-+        max_block_size: usize,
-+    ) -> Result<Self> {
-+        let condition_columns: Vec<usize> = conditions
-+            .iter()
-+            .flat_map(|condition| condition.column_refs().into_keys())
-+            .collect::<BTreeSet<_>>()
-+            .into_iter()
-+            .collect();
-+        let conditions = conditions
-+            .iter()
-+            .map(|condition| {
-+                condition.clone().project_column_ref(|id| {
-+                    condition_columns.binary_search(id).map_err(|_| {
-+                        ErrorCode::Internal(format!(
-+                            "multi-table insert WHEN reads input column {id}, which is not projected"
-+                        ))
-+                    })
-+                })
-+            })
-+            .collect::<Result<Vec<_>>>()?;
-+        let executors = build_executors(&conditions, &func_ctx, max_block_size);
-+        Ok(Self {
-+            conditions,
-+            condition_columns,
-+            executors,
-+            is_first,
-+            func_ctx,
-+            max_block_size,
-+        })
-+    }
-+}
-+
-+fn build_executors(
-+    conditions: &[Expr],
-+    func_ctx: &FunctionContext,
-+    max_block_size: usize,
-+) -> Vec<FilterExecutor> {
-+    conditions
-+        .iter()
-+        .map(|condition| {
-+            FilterExecutor::new(
-+                condition.clone(),
-+                func_ctx.clone(),
-+                max_block_size,
-+                None,
-+                &BUILTIN_FUNCTIONS,
-+                false,
-+            )
-+        })
-+        .collect()
-+}
-+
-+impl Transform for TransformMultiInsertRoute {
-+    const NAME: &'static str = "MultiInsertRouteTransform";
-+
-+    fn transform(&mut self, mut block: DataBlock) -> Result<DataBlock> {
-+        let num_rows = block.num_rows();
-+        if num_rows > self.max_block_size {
-+            self.max_block_size = num_rows;
-+            self.executors = build_executors(&self.conditions, &self.func_ctx, num_rows);
-+        }
-+
-+        // The conditions read only these columns. INSERT FIRST copies the still unmatched rows
-+        // for every later WHEN, so it copies them from this block, not from the whole input.
-+        let condition_block = DataBlock::new(
-+            self.condition_columns
-+                .iter()
-+                .map(|column| block.get_by_offset(*column).clone())
-+                .collect(),
-+            num_rows,
-+        );
-+
-+        // INSERT FIRST: the rows that no earlier WHEN has taken, `None` for every row.
-+        let mut unmatched: Option<Vec<u32>> = None;
-+        let mut routes = Vec::with_capacity(self.executors.len());
-+        for executor in self.executors.iter_mut() {
-+            let mut matched = MutableBitmap::from_len_zeroed(num_rows);
-+            let mut matched_count = 0;
-+            ma
-```
-
-**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0100_insert_multi_table.test` (modified, +283/-0)
-```diff
-@@ -833,3 +833,286 @@ DROP TABLE multi_partitioned_a
+@@ -119,9 +119,7 @@ impl Join for InnerHashJoin {
+                 )
+             }
+             HashJoinHashTable::Null => {
+-                return Err(ErrorCode::AbortedQuery(
+-                    "Aborted query, because the hash table is uninitialized.",
+-                ));
++                return Err(ErrorCode::Internal("Hash join table is uninitialized"));
+             }
+         });
  
- statement ok
- DROP TABLE multi_partitioned_b
-+
-+# Each WHEN condition is evaluated once per source row, and a NULL condition is not matched.
-+statement ok
-+CREATE OR REPLACE TABLE route_src(a INT NULL, b INT)
-+
-+statement ok
-+INSERT INTO route_src VALUES (NULL, 1), (NULL, 0), (20, 0), (20, 1)
-+
-+statement ok
-+CREATE OR REPLACE TABLE route_t1(a INT NULL, b INT)
-+
-+statement ok
-+CREATE OR REPLACE TABLE route_t2(a INT NULL, b INT)
-+
-+statement ok
-+CREATE OR REPLACE TABLE route_t3(a INT NULL, b INT)
-+
-+# INSERT FIRST: a NULL condition falls through to the next WHEN and to ELSE.
-+query III
-+INSERT FIRST
-+    WHEN a > 10 THEN INTO route_t1
-+    WHEN b = 1 THEN INTO route_t2
-+    ELSE INTO route_t3
-+SELECT a, b FROM route_src
-+----
-+2 1 1
-+
-+query II
-+SELECT * FROM route_t1 ORDER BY a, b
-+----
-+20 0
-+20 1
-+
-+query II
-+SELECT * FROM route_t2 ORDER BY a, b
-+----
-+NULL 1
-+
-+query II
-+SELECT * FROM route_t3 ORDER BY a, b
-+----
-+NULL 0
-+
-+statement ok
-+TRUNCATE TABLE route_t1
-+
-+statement ok
-+TRUNCATE TABLE route_t2
-+
-+statement ok
-+TRUNCATE TABLE route_t3
-+
-+# INSERT ALL: ELSE only receives the rows for which no WHEN condition is true.
-+query III
-+INSERT ALL
-+    WHEN a > 10 THEN INTO route_t1
-+    WHEN b = 1 THEN INTO route_t2
-+    ELSE INTO route_t3
-+SELECT a, b FROM route_src
-+----
-+2 2 1
-+
-+query II
-+SELECT * FROM route_t1 ORDER BY a, b
-+----
-+20 0
-+20 1
-+
-+query II
-+SELECT * FROM route_t2 ORDER BY a, b
-+----
-+20 1
-+NULL 1
-+
-+query II
-+SELECT * FROM route_t3 ORDER BY a, b
-+----
-+NULL 0
-+
-+statement ok
-+CREATE OR REPLACE TABLE route_rand_1(n BIGINT)
-+
-+statement ok
-+CREATE OR REPLACE TABLE route_rand_2(n BIGINT)
-+
-+# The INTO clauses of one WHEN receive the same rows, even for a volatile condition.
-+statement ok
-+INSERT ALL
-+    WHEN rand() < 0.5 THEN INTO route_rand_1 INTO route_rand_2
-+SELECT number AS n FROM numbers(10000)
-+
-+query B
-+SELECT (SELECT count(*) FROM route_rand_1) = (SELECT count(*) FROM route_rand_2)
-+    AND (SELECT count(*) FROM route_rand_1) = (SELECT count(*) FROM route_rand_1 WHERE n IN (SELECT n FROM route_rand_2))
-+----
-+1
-+
-+statement ok
-+TRUNCATE TABLE route_rand_1
-+
-+statement ok
-+TRUNCATE TABLE route_rand_2
-+
-+# INSERT FIRST with a volatile condition puts each row into exactly one branch.
-+statement ok
-+INSERT FIRST
-+    WHEN rand() < 0.5 THEN INTO route_rand_1
-+    ELSE INTO route_rand_2
-+SELECT number AS n FROM numbers(10000)
-+
-+query II
-+SELECT
-+    (SELECT count(*) FROM route_rand_1) + (SELECT count(*) FROM route_rand_2),
-+    (SELECT count(*) FROM route_rand_1 WHERE n IN (SELECT n FROM route_rand_2))
-+----
-+10000 0
-+
-+# AND/OR inside a WHEN condition short-circuit like a WHERE filter.
-+statement ok
-+CREATE OR REPLACE TABLE route_guard_src(x INT)
-+
-+statement ok
-+INSERT INTO route_guard_src VALUES (0), (3)
-+
-+statement ok
-+CREATE OR REPLACE TABLE route_guard_1(x INT)
-+
-+statement ok
-+CREATE OR REPLACE TABLE route_guard_2(x INT)
-+
-+query I
-+INSERT ALL WHEN x <> 0 AND 3 / x = 1 THEN INTO route_guard_1 SELECT x FROM route_guard_src
-+----
-+1
-+
-+query II
-+INSERT FIRST
-+    WHEN x = 0 OR 3 / x = 1 THEN INTO route_guard_2
-+    ELSE INTO route_guard_1
-+SELECT x FROM route_guard_src
-+----
-+0 2
-+
-+query I
-+SELECT x FROM route_guard_2 ORDER BY x
-+----
-+0
-+3
-+
-+statement ok
-+TRUNCATE TABLE route_guard_1
-+
-+statement ok
-+TRUNCATE TABLE route_guard_2
-+
-+# INSERT FIRST evaluates a WHEN only for the rows that no earlier WHEN has taken.
-+query II
-+INSERT FIRST
-+    WHEN x = 0 THEN INTO route_guard_1
-+    WHEN 3 / x = 1 THEN INTO route_guard_2
-+SELECT x FROM route_guard_src
-+----
-+1 1
-+
-+query II
-+SELECT (SELECT x FROM route_guard_1), (SELECT x FROM route_guard_2)
-+----
-+0 3
-+
-+statement ok
-+DROP TABLE route_guard_src
-+
-+statement ok
-+DROP TABLE route_guard_1
-+
-+statement ok
-+DROP TABLE route_guard_2
-+
-+# A volatile condition is evaluated per row even when the source block has no column,
-+# only constants.
-+statement ok
-+TRUNCATE TABLE route_rand_1
-+
-+statement ok
-+TRUNCATE TABLE route_rand_2
-+
-+statement ok
-+SET random_function_seed = 1
-+
-+statement ok
-+INSERT FIRST
-+    WHEN rand() < 0.5 THEN INTO route_rand_1
-+    ELSE INTO route_rand_2
-+SELECT 1 AS n FROM (VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20),(21),(22),(23),(24),(25),(26),(27),(28),(29),(30),(31),(32),(33),(34),(35),(36),(37),(38),(39),(40),(41),(42),(43),(44),(45),(46),(47),(48),(49),(50),(51),(52),(53),(54),(55),(56),(57),(58),(59),(60),(61),(62),(63),(64),(65),(66),(67),(68),(69),(70),(71),(72),(73),(74),(75),(76),(77),(78),(79),(80),(81),(82),(83),(84),(85),(86),(87),(88),(89),(90),(91),(92),(93),(94),(95),(96),(97),(98),(99),(100),(101),(102),(103),(104),(105),(106),(107),(108),(109),(110),(111),(112),(113),(114),(115),(116),(117),(118),(119),(120),(121),(122),(123),(124),(125),(126),(127),(128),(129),(130),(131),(132),(133),(134),(135),(136),(137),(138),(139),(140),(141),(142),(143),(144),(145),(146),(147),(148),(149),(150),(1
-```
-
-**File**: `tests/sqllogictests/suites/mode/cluster/multi_table_insert_distributed.test` (modified, +64/-47)
-```diff
-@@ -64,22 +64,28 @@ Commit
-                 ├── branch 1: mti_src.a (#0), 'even'
-                 ├── branch 2: mti_src.a (#0), 'mod0'
-                 └── Filter
--                    ├── branch 0: true
--                    ├── branch 1: is_true(mti_src.a (#0) % CAST(2 AS UInt8 NULL) = CAST(0 AS Int16 NULL))
--                    ├── branch 2: is_true(mti_src.b (#1) = CAST(0 AS Int32 NULL))
-+                    ├── branch 0: _insert_multi_matched_0 (#2)
-+                    ├── branch 1: _insert_multi_matched_2 (#4)
-+                    ├── branch 2: _insert_multi_matched_1 (#3)
-                     └── Duplicate
-                         ├── Duplicate data to 3 branch
--                        └── TableScan
--                            ├── table: default.mti_distributed.mti_src
--                            ├── scan id: 0
--                            ├── output columns: [a (#0), b (#1)]
--                            ├── read rows: 100
--                            ├── read size: < 1 KiB
--                            ├── partitions total: <slt:ignore>
--                            ├── partitions scanned: <slt:ignore>
--                            ├── pruning stats: [segments: <read cost: <slt:ignore>, range pruning: <slt:ignore> to <slt:ignore> cost: <slt:ignore>>, blocks: <range pruning: <slt:ignore> to <slt:ignore> cost: <slt:ignore>>]
--                            ├── push downs: [filters: [], limit: NONE]
--                            └── estimated rows: 100.00
-+                        └── MultiInsertRoute
-+                            ├── output columns: [mti_src.a (#0), mti_src.b (#1), _insert_multi_matched_0 (#2), _insert_multi_matched_1 (#3), _insert_multi_matched_2 (#4)]
-+                            ├── kind: ALL
-+                            ├── when 0: true
-+                            ├── when 1: is_true(mti_src.b (#1) = CAST(0 AS Int32 NULL))
-+                            ├── when 2: is_true(mti_src.a (#0) % CAST(2 AS UInt8 NULL) = CAST(0 AS Int16 NULL))
-+                            └── TableScan
-+                                ├── table: default.mti_distributed.mti_src
-+                                ├── scan id: 0
-+                                ├── output columns: [a (#0), b (#1)]
-+                                ├── read rows: 100
-+                                ├── read size: < 1 KiB
-+                                ├── partitions total: <slt:ignore>
-+                                ├── partitions scanned: <slt:ignore>
-+                                ├── pruning stats: [segments: <read cost: <slt:ignore>, range pruning: <slt:ignore> to <slt:ignore> cost: <slt:ignore>>, blocks: <range pruning: <slt:ignore> to <slt:ignore> cost: <slt:ignore>>]
-+                                ├── push downs: [filters: [], limit: NONE]
-+                                └── estimated rows: 100.00
- 
- query T
- EXPLAIN FRAGMENTS INSERT ALL
-@@ -100,22 +106,28 @@ Fragment 0:
-                 ├── branch 1: mti_src.a (#0), 'even'
-                 ├── branch 2: mti_src.a (#0), 'mod0'
-                 └── Filter
--                    ├── branch 0: true
--                    ├── branch 1: is_true(mti_src.a (#0) % CAST(2 AS UInt8 NULL) = CAST(0 AS Int16 NULL))
--                    ├── branch 2: is_true(mti_src.b (#1) = CAST(0 AS Int32 NULL))
-+                    ├── branch 0: _insert_multi_matched_0 (#2)
-+                    ├── branch 1: _insert_multi_matched_2 (#4)
-+                    ├── branch 2: _insert_multi_matched_1 (#3)
-                     └── Duplicate
-                         ├── Duplicate data to 3 branch
--                        └── TableScan
--                            ├── table: default.mti_distributed.mti_src
--                            ├── scan id: 0
--                            ├── output columns: [a (#0), b (#1)]
--                            ├── read rows: 100
--                            ├── read size: < 1 KiB
--                            ├── partitions total: <slt:ignore>
--                            ├── partitions scanned: <slt:ignore>
--                            ├── pruning stats: [segments: <read cost: <slt:ignore>, range pruning: <slt:ignore> to <slt:ignore> cost: <slt:ignore>>, blocks: <range pruning: <slt:ignore> to <slt:ignore> cost: <slt:ignore>>]
--                            ├── push downs: [filters: [], limit: NONE]
--                            └── estimated rows: 100.00
-+                        └── MultiInsertRoute
-+                            ├── output columns: [mti_src.a (#0), mti_src.b (#1), _insert_multi_matched_0 (#2), _insert_multi_matched_1 (#3), _insert_multi_matched_2 (#4)]
-+                            ├── kind: ALL
-+                            ├── when 0: true
-+                            ├── when 1: is_true(mti_src.b (#1) = CAST(0 AS Int32 NULL))
-+                            ├── when 2: is_true(mti_src.a (#0) % CAST(2 AS UInt8 NULL) = CAST(0 AS Int16 NULL))
-+                            └── TableScan
-+                                ├── table: default.mti_distributed.mti_src
-+         
 ```
 
 ---
 
-### Incident Patch 3: `7580dbf8` (2026-12-04)
-**Commit Message**: fix(storage): name the table in missing block and segment file errors (#21306)
+### Incident Patch 3: `48232a17` (2026-12-08)
+**Commit Message**: fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL (#21364)
 
-* fix(storage): name the table in missing block file errors
+* fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL
 
-* fix(storage): name the table in missing block and segment errors
+- `INSERT OVERWRITE ... FROM @stage` and stage-attachment inserts are
+  planned as `CopyIntoTable`, whose privilege arm only required INSERT.
+  Require DELETE as well when `write_mode` is overwrite, matching
+  `Plan::Insert`.
+- `Plan::InsertMultiTable` checked the targets under WHEN/ELSE but not
+  the unconditional `INSERT ALL INTO ...` targets in `plan.intos`.
+  Check them the same way.
 
-* fix(storage): identify missing segments in merge and replace
+* test(query): cover multi-table insert targets in 18_rbac instead of unit test
 
-* fix(storage): trim retention hints from missing file error
-
-* fix(storage): make transient missing file error concise
-
-* fix(storage): pass TableFileOwner and cover more segment reads
-
-* fix(storage): require TableFileOwner in compaction and keep anonymous errors
-
-**File**: `src/query/service/src/pipelines/processors/horizontal_recluster.rs` (modified, +1/-0)
+**File**: `src/query/service/src/interpreters/access/privilege_access.rs` (modified, +11/-2)
 ```diff
-@@ -698,6 +698,7 @@ impl ReclusterMergeFactory {
-         }
-         let block_reader = BlockReader::create(
-             ctx.clone(),
-+            table.file_owner(),
-             table.get_operator(),
-             schema.clone(),
-             Projection::Columns((0..schema.num_fields()).collect()),
+@@ -2681,7 +2681,8 @@ impl AccessChecker for PrivilegeAccess {
+                 } else {
+                     vec![UserPrivilegeType::Insert]
+                 };
+-                for target in plan.whens.iter().flat_map(|when| when.intos.iter()).chain(plan.opt_else.as_ref().into_iter().flat_map(|e| e.intos.iter())) {
++                // The unconditional form (INSERT ALL INTO ... SELECT ...) keeps its targets in `plan.intos`.
++                for target in plan.whens.iter().flat_map(|when| when.intos.iter()).chain(plan.opt_else.as_ref().into_iter().flat_map(|e| e.intos.iter())).chain(plan.intos.iter()) {
+                     for privilege in target_table_privileges.clone() {
+                         self.validate_table_access(&target.catalog, &target.database, &target.table, privilege, false, false).await?;
+                     }
+@@ -2921,7 +2922,15 @@ impl AccessChecker for PrivilegeAccess {
+             }
+             Plan::CopyIntoTable(plan) => {
+                 self.validate_stage_access(&plan.stage_table_info.stage_info, UserPrivilegeType::Read).await?;
+-                self.validate_table_access(plan.catalog_info.catalog_name(), &plan.database_name, &plan.table_name, UserPrivilegeType::Insert, false, false).await?;
++                // INSERT OVERWRITE from a stage or a stage attachment is bound to CopyIntoTable instead of Insert.
++                let target_table_privileges = if plan.write_mode.is_overwrite() {
++                    vec![UserPrivilegeType::Insert, UserPrivilegeType::Delete]
++                } else {
++                    vec![UserPrivilegeType::Insert]
++                };
++                for privilege in target_table_privileges {
++                    self.validate_table_access(plan.catalog_info.catalog_name(), &plan.database_name, &plan.table_name, privilege, false, false).await?;
++                }
+                 if plan.enable_schema_evolution && plan.query.is_none() && !plan.no_file_to_copy {
+                     self.validate_table_access(
+                         plan.catalog_info.catalog_name(),
 ```
 
-**File**: `src/query/service/tests/it/indexes/inverted_index/pruning.rs` (modified, +1/-0)
+**File**: `tests/suites/0_stateless/18_rbac/18_0007_privilege_access.result` (modified, +4/-0)
 ```diff
-@@ -73,6 +73,7 @@ async fn apply_block_pruning(
+@@ -10,6 +10,10 @@ Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is req
+ 1
+ 2
+ Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is required on 'default'.'db01'.'t20_0012_other' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is required on 'default'.'db01'.'t20_0012_other' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
++Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
+ 1
+ 2
+ test -- update
+```
+
+**File**: `tests/suites/0_stateless/18_rbac/18_0007_privilege_access.sh` (modified, +8/-0)
+```diff
+@@ -67,6 +67,14 @@ select * from t20_0012 order by c;
  
-     FusePruner::create(
-         &ctx,
-+        Default::default(),
-         dal,
-         schema,
-         push_down,
-```
-
-**File**: `src/query/service/tests/it/indexes/spatial_index/pruning.rs` (modified, +1/-0)
-```diff
-@@ -71,6 +71,7 @@ async fn apply_block_pruning(
- 
-     FusePruner::create(
-         &ctx,
-+        Default::default(),
-         dal,
-         schema,
-         push_down,
-```
-
-**File**: `src/query/service/tests/it/indexes/vector_index/pruning.rs` (modified, +1/-0)
-```diff
-@@ -82,6 +82,7 @@ async fn apply_block_pruning(
- 
-     FusePruner::create(
-         &ctx,
-+        Default::default(),
-         dal,
-         schema,
-         push_down,
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/operations/fault_injection.rs` (modified, +209/-9)
-```diff
-@@ -28,10 +28,13 @@ use databend_common_expression::Scalar;
- use databend_common_expression::Value;
- use databend_common_expression::types::NumberColumn;
- use databend_common_expression::types::NumberScalar;
-+use databend_common_sql::Planner;
- use databend_common_storage::FaultInjection;
- use databend_common_storage::FaultKind;
- use databend_common_storage::FaultOp;
- use databend_common_storage::FaultRule;
-+use databend_common_storages_fuse::io::FuseCaches;
-+use databend_query::interpreters::InterpreterFactory;
- use databend_query::sessions::TableContextTableAccess;
- use databend_query::storages::fuse::FuseTable;
- use databend_query::test_kits::*;
-@@ -126,21 +129,218 @@ async fn test_failed_snapshot_write_fails_the_statement_and_leaves_the_table_int
- async fn test_missing_block_is_reported_as_an_error() -> Result<()> {
-     let _serial = SERIAL.lock().await;
-     let (fixture, prefix) = setup().await?;
-+    let db = fixture.default_db_name();
-+    let name = fixture.default_table_name();
-+    let sql = format!("SELECT sum(id) FROM {db}.{name} WHERE id > 0");
-+    let err = run_with_missing_files(&fixture, &prefix, "_b", &sql).await;
-+    assert_eq!(err.code(), ErrorCode::STORAGE_NOT_FOUND, "{err}");
-+    let expected = format!(
-+        "Block file of table '{db}'.'{name}' is missing. A concurrent VACUUM or \
-+         `DROP TABLE ... ALL` may have purged the file during this read."
-+    );
-+    assert!(err.message().contains(&expected), "{err}");
-+    assert!(!err.message().contains("TRANSIENT"), "{err}");
+ ## insert overwrite, but no delete privilege - expect error
+ echo "insert overwrite t20_0012 values(3),(4)" | $TEST_USER_CONNECT
++## same when the source is a stage, which is planned as copy into table
++echo "insert overwrite t20_0012 from @~/t20_0012_overwrite/ file_format = (type = csv)" | $TEST_USER_CONNECT
 +
-+    assert_eq!(count(&fixture).await?, 2);
-+    Ok(())
-+}
-+
-+/// Fixture with a TRANSIENT table `t_transient` written by `inserts`; the returned strings
-+/// are its database and storage prefix.
-+async fn setup_transient(inserts: usize) -> Result<(TestFixture, String, String)> {
-+    let fixture = TestFixture::setup().await?;
-+    fixture.create_default_database().await?;
-+    let db = fixture.default_db_name();
-+    fixture
-+        .execute_command(&format!("CREATE TRANSIENT TABLE {db}.t_transient (id INT)"))
-+        .await?;
-+    for i in 0..inserts {
-+        fixture
-+            .execute_command(&format!(
-+                "INSERT INTO {db}.t_transient VALUES ({}), ({})",
-+                2 * i + 1,
-+                2 * i + 2
-+            ))
-+            .await?;
-+    }
-+    let prefix = transient_table(&fixture, &db)
-+        .await?
-+        .meta_location_generator()
-+        .prefix()
-+        .to_string();
-+    Ok((fixture, db, prefix))
-+}
-+
-+async fn transient_table(fixture: &TestFixture, db: &str) -> Result<FuseTable> {
-+    let ctx = fixture.new_query_ctx().await?;
-+    let table = ctx
-+        .get_catalog("default")
-+        .await?
-+        .get_table(&ctx.get_tenant(), db, "t_transient")
-+        .await?;
-+    Ok(FuseTable::try_from_table(table.as_ref())?.clone())
-+}
++## multi-table insert checks every target, including INSERT ALL without WHEN - expect errors
++run_root_sql "create table db01.t20_0012_other(c int not null);"
++echo "insert all into db01.t20_0012_other select 5" | $TEST_USER_CONNECT
++echo "insert all into t20_0012 into db01.t20_0012_other select 5" | $TEST_USER_CONNECT
++echo "insert overwrite all into t20_0012 select 5" | $TEST_USER_CONNECT
  
-+/// Runs `sql` with reads under this table's `dir` returning NotFound.
-+async fn run_with_missing_files(
-+    fixture: &TestFixture,
-+    prefix: &str,
-+    dir: &str,
-+    sql: &str,
-+) -> ErrorCode {
-     let fault = FaultInjection::install(
--        FaultRule::new(FaultOp::Read, format!("{prefix}/_b/"), FaultKind::NotFound)
--            .in_root(fixture.storage_root()),
-+        FaultRule::new(
-+            FaultOp::Read,
-+            format!("{prefix}/{dir}/"),
-+            FaultKind::NotFound,
-+        )
-+        .in_root(fixture.storage_root()),
-     );
--    let err = count(&fixture).await.unwrap_err();
--    assert_ne!(
--        err.code(),
--        ErrorCode::UNWIND_ERROR,
--        "storage failure must not panic: {err}"
-+    let err = match fixture.execute_query(sql).await {
-+        Ok(stream) => stream
-+            .try_collect::<Vec<DataBlock>>()
-+            .await
-+            .expect_err("the statement must fail"),
-+        Err(err) => err,
-+    };
-+    assert!(fault.hits() >= 1, "the fault was never exercised: {err}");
-+    fault.remove();
-+    err
-+}
-+
-+fn assert_names_transient_table(err: &ErrorCode, file_kind: &str, db: &str, prefix: &str) {
-+    assert_eq!(err.code(), ErrorCode::STORAGE_NOT_FOUND, "{err}");
-+    let expected = format!(
-+        "{file_kind} of TRANSIENT table '{db}'.'t_transient' is missing. TRANSIENT tables keep \
-+         no history by design, so concurrent writes can purge old files; retry or stagger their \
-+         schedules."
-     );
--    assert!(fault.hits() >= 1, "the fault was never exercised");
-+    assert!(err.message().contains(&expected), "{err}");
-+    // The error of the object store is kept, with the path of the file.
-+    assert!(err.message().contains(prefix), "{err}");
-+}
-+
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_missing_block_of_transient_table_names_the_cause() -> Result<()> {
-+    let _serial = SERIAL.lock().await;
-+    let (fixture, db, prefix) = setup_transient(1).await?;
-+    let sql = format!("SELECT sum(id) FROM {db}.t_transient WHERE id > 0");
-+    let err = run_with_missing_files(&fixture, &prefix, "_b", &sql).await;
-+    assert_names_tr
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/operations/mutation/block_compact_mutator.rs` (modified, +1/-0)
-```diff
-@@ -256,6 +256,7 @@ async fn test_safety() -> anyhow::Result<()> {
-             operator.clone(),
-             cluster_key_id
-                 .map(|id| ClusterKeyInfo::new((id, "(id)".to_string()), ClusterType::Linear)),
-+            Default::default(),
-         );
-         let selections = block_compact_mutator.target_select().await?;
-         if selections.is_empty() {
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/operations/mutation/recluster_mutator.rs` (modified, +7/-1)
-```diff
-@@ -131,7 +131,13 @@ async fn segment_pruning(
-     segment_locations: Vec<SegmentLocation>,
- ) -> anyhow::Result<Vec<(SegmentLocation, Arc<CompactSegmentInfo>)>> {
-     let (pruning_ctx, segment_pruner, max_concurrency) =
--        FuseTable::create_recluster_segment_pruner(ctx, schema, data_accessor, &None)?;
-+        FuseTable::create_recluster_segment_pruner(
-+            ctx,
-+            Default::default(),
-+            schema,
-+            data_accessor,
-+            &None,
-+        )?;
-     Ok(FuseTable::segment_pruning(
-         pruning_ctx,
-         segment_pruner,
-```
-
-**File**: `src/query/service/tests/it/storages/fuse/operations/mutation/segments_compact_mutator.rs` (modified, +4/-0)
-```diff
-@@ -420,6 +420,7 @@ async fn compact_segments(
-         &location_gen,
-         TestFixture::default_table_meta_timestamps(),
-         CachePolicy::DEFAULT,
-+        Default::default(),
-     )
-     .compact(segments, limit, |_| {})
-     .await
-@@ -727,6 +728,7 @@ async fn build_mutator(
-         tbl.get_operator(),
-         tbl.cluster_key_info(),
-         table_meta_timestamps,
-+        tbl.file_owner(),
-     )?;
- 
-     if segment_mutator.target_select().await? {
-@@ -1127,6 +1129,7 @@ impl CompactSegmentTestFixture {
-             location_gen,
-             TestFixture::default_table_meta_timestamps(),
-             CachePolicy::DEFAULT,
-+            Default::default(),
-         );
- 
-         let rows_per_block = vec![1; num_block_of_segments.len()];
-@@ -1498,6 +1501,7 @@ async fn test_compact_segment_with_cluster() -> anyhow::Result<()> {
-             &location_gen,
-             TestFixture::default_table_meta_timestamps(),
-             CachePolicy::DEFAULT,
-+            Default::default(),
-         );
-         let snapshot_segments = locations.into_iter().rev().collect::<Vec<_>>();
-         let state = seg_acc
+ ## verify
+ echo "select * from t20_0012 order by c" | $TEST_USER_CONNECT
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21315** (2026-12-05): ci: bump pinned JDBC compatibility driver to 0.4.4 (@youngsofun)
-- **PR #21314** (closed): ci: run the full pinned JDBC suite for conflict debugging (@youngsofun)
-- **PR #21313** (closed): ci: isolate JDBC transaction conflict for debugging (@youngsofun)
-- **PR #21311** (closed): refactor(exception): decouple domain-specific dependencies from common-exception (@dqhl76)
-- **PR #21309** (2026-12-04): chore(deps): remove unused, yanked, and std-obsoleted dependencies (@dqhl76)
-- **PR #21306** (2026-12-04): fix(storage): name the table in missing block and segment file errors (@SkyFan2002)
+- **PR #21371** (2026-12-08): chore(query): remove unused /v1/cluster/list admin API (@youngsofun)
+- **PR #21370** (2026-12-08): fix(query): check setting scope in session-level UNSET (@TCeason)
+- **PR #21364** (2026-12-08): fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL (@TCeason)
+- **PR #21352** (2026-12-08): docs: require real object storage when agents run databend-query (@bohutang)
+- **PR #21349** (2026-12-08): feat(query): return SQLSTATE in HTTP errors (@youngsofun)
+- **PR #21345** (closed): feat(query): speed up convert_timezone, contains Bloom/Range pruning, and LIMIT early-stop (@bohutang)
 
 ---
 
@@ -2692,32 +1698,41 @@ taken, and took those rows from the whole
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): key planner and result caches by the query context values depend on
+## X. query): check setting scope in session-level UNSET
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/service/src/interpreters/interpreter_unset.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c4ff8a6`: query): key planner and result caches by the query context values depend on. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ed3e12a`: query): check setting scope in session-level UNSET. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/service/src/interpreters/interpreter_unset.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "enumflags2",
- "borsh",
+            for var in plan.vars.iter() {
+                let key = var.to_ascii_lowercase();
+                // Unknown settings only get a warning below.
+                if settings.has_setting(&key)? {
+                    DefaultSettings::check_setting_scope(&key, SettingScope::Session)?;
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use databend_common_settings::is_rbac_upgrade_setting;
+            for var in plan.vars.iter().filter(|var| is_rbac_upgrade_setting(var)) {
+                DefaultSettings::check_setting_scope(
+                    &var.to_ascii_lowercase(),
+                    SettingScope::Session,
+                )?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c4ff8a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ed3e12a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
