@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "dad023b8",
+  "source_version": "6a19ad65",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T04:05:03.243Z",
+  "timestamp": "2026-12-08T14:23:18.572Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `dad023b8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:05:03.243Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `6a19ad65`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T14:23:18.572Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:05:01.466Z  
+> **Harvest Timestamp**: 2026-12-08T14:23:16.714Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12039 stars
+- **Stars / Engagement**: 12059 stars
 
 ---
 
@@ -77,7 +77,7 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
-import { isAnyArrayBuffer } from "node:util/types";
+import { isAnyArrayBuffer, isFloat32Array } from "node:util/types";
 
 export type IntoSql =
   | string
@@ -89,7 +89,38 @@ export type IntoSql =
   | Buffer
   | IntoSql[];
 
-export function toSQL(value: IntoSql): string {
+const INT64_MIN = -(1n << 63n);
+const INT64_MAX = (1n << 63n) - 1n;
+
+export function toSQL(value: IntoSql | bigint | Float32Array): string {
+  if (typeof value === "bigint") {
+    if (value < INT64_MIN || value > INT64_MAX) {
+      throw new RangeError(
+        "bigint update value must fit in a signed 64-bit integer",
+      );
+    }
+    // Casting decimal text also keeps Int64's minimum out of the SQL float path.
+    return `CAST('${value}' AS BIGINT)`;
+  }
+  if (isFloat32Array(value)) {
+    const elements = Array.from(
+      Float32Array.prototype.values.call(value),
+      (element) => {
+        if (!Number.isFinite(element)) {
+          throw new RangeError(
+            "Float32Array update values must contain only finite numbers",
+          );
+        }
+        // A float literal for every element keeps SQL array inference independent of magnitude.
+        return Object.is(element, -0) ? "-0.0" : element.toExponential();
+      },
+    );
+    return `[${elements.join(", ")}]`;
+  }
+  return toSqlLiteral(value);
+}
+
+function toSqlLiteral(value: IntoSql): string {
   if (typeof value === "string") {
     return `'${value.replace(/'/g, "''")}'`;
   } else if (typeof value === "number") {
@@ -109,7 +140,8 @@ export function toSQL(value: IntoSql): string {
   } else if (value instanceof Date) {
     return `'${value.toISOString()}'`;
   } else if (Array.isArray(value)) {
-    return `[${value.map(toSQL).join(", ")}]`;
+    // Ordinary arrays still accept the existing SQL literal element types.
+    return `[${value.map(toSqlLiteral).join(", ")}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
   } else if (isAnyArrayBuffer(value)) {
@@ -1049,29 +1081,29 @@ def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
     return None
 
 
+def _unwrap_rank1_tensor_type(dtype: pa.DataType) -> pa.DataType:
+    if isinstance(dtype, pa.FixedShapeTensorType) and len(dtype.shape) == 1:
+        return dtype.storage_type
+    return dtype
+
+
 def _validate_query_vector(query: Any) -> None:
     """Reject empty vector inputs before vector-column inference or execution."""
-    if (isinstance(query, list) and not query) or (
-        isinstance(query, np.ndarray) and query.size == 0
-    ):
-        raise ValueError("Query vector must not be empty")
-
-
-def _query_vector_dim(query: Optional[Any]) -> Optional[int]:
-    if query is None:
-        return None
+    if isinstance(query, (list, tuple)):
+        if not query:
+            raise ValueError("Query vector must not be empty")
+        if isinstance(query[0], (list, tuple, np.ndarray, pa.Array, pa.ChunkedArray)):
+            for item in query:
+                _validate_query_vector(item)
+        return
     if isinstance(query, np.ndarray):
-        if query.ndim == 0:
-            return None
-        return query.shape[-1]
-    if isinstance(query, (pa.Array, pa.ChunkedArray)):
-        if len(query) == 0:
-            return None
-        if pa.types.is_fixed_size_list(query.type):
-            return query.type.list_size
-        if pa.types.is_list(query.type) or pa.types.is_large_list(query.type):
-            first = query[0].as_py()
-            return len(first) if first is n
+        if query.size == 0:
+            raise ValueError("Query vector must not be empty")
+        if (
+            query.dtype == object
+            and query.ndim == 1
+            and len(query) > 0
+            and isinst
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1203,9 +1235,15 @@ pub enum TemporaryDirectory {
 
 impl TemporaryDirectory {
     pub fn create_temp_dir(&self) -> Result<TempDir> {
+        let mut builder = tempfile::Builder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            builder.permissions(std::fs::Permissions::from_mode(0o700));
+        }
         match self {
-            Self::OsDefault => tempfile::tempdir(),
-            Self::Specific(path) => tempfile::Builder::default().tempdir_in(path),
+            Self::OsDefault => builder.tempdir(),
+            Self::Specific(path) => builder.tempdir_in(path),
             Self::None => {
                 return Err(Error::Runtime {
                     message: "No temporary directory was supplied and this operation requires spilling to disk".to_string(),
@@ -1271,6 +1309,40 @@ pub fn rename_column(
     )))
 }
 
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    #[test]
+    fn test_create_temp_dir_sets_0700_permissions_unix() {
+        let os_dir = TemporaryDirectory::OsDefault.create_temp_dir().unwrap();
+        let os_mode = std::fs::metadata(os_dir.path())
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777;
+        assert_eq!(
+            os_mode, 0o700,
+            "OsDefault spill temp dir must be created with 0o700 permissions"
+        );
+
+        let custom_root = tempfile::tempdir().unwrap();
+        let specific_dir = TemporaryDirectory::Specific(custom_root.path().to_path_buf())
+            .create_temp_dir()
+            .unwrap();
+        let specific_mode = std::fs::metadata(specific_dir.path())
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777;
+        assert_eq!(
+            specific_mode, 0o700,
+            "Specific spill temp dir must be created with 0o700 permissions"
+        );
+    }
+}
+
 ```
 
 
@@ -1279,11 +1351,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5414** (2026-12-03): **fix(python): skip null texts when reranking with AnswerDotAI/ColBERT**
-  *Symptoms*: ## Summary  A vector, full-text or hybrid search can return a row whose reranking text is null. `AnswerdotaiRerankers` passed that `None` straight to `rerankers.Reranker.rank`, and rerankers' `Document` rejects it:  ``` ValueError: text field is required when document_type is 'text' ```  so one row without text made the whole rerank call fail. `ColbertReranker` subclasses `AnswerdotaiRerankers` and failed the same way.  This applies the same fix as #5365 (cross encoder), #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), #5337 (watsonx.ai) and #5346 (AssetFeed): rows with a null `column` value are filtered out before ranking, so each score lines up with its row, and when every row is null an empty scored table comes back without calling the model. The class docstrings now say that such rows are left out.  ## Reproduction  ```python import tempfile, lancedb, pyarrow as pa from lancedb.rerankers import ColbertReranker  db = lancedb.connect(tempfile.mkdtemp()) tbl = db.create_table("t", pa.table({     "vector": [[1.0, 0.0], [0.9, 0.1], [0.0, 1.0]],     "text": ["cats are pets", None, "dogs bark"], })) r = ColbertReranker(model_name="answerdotai/answerai-colbert-small-v1") print(tbl.search([1.0, 0.0]).rerank(r, query_string="cats").to_pandas()) ```  On `main` this raises the `ValueError` above (rerankers 0.10.0 with the real model). With this change it returns the two rows that have text, scored.  ## Tests  `test_answerdotai_reranker_nullable_documents`, parametrized over `Answerdot
+- **Issue #5493** (2026-12-08): **fix(python): isolate merge insert timeout per execution**
+  *Symptoms*: This PR fixes [issue #5492](https://github.com/lancedb/lancedb/issues/5492).  `LanceMergeInsertBuilder.execute()` stored its timeout on the reusable builder. An omitted timeout could therefore reuse an earlier value, while concurrent executions of the same builder could overwrite each other's values.  Each execution now passes a shallow per-call builder copy with its own timeout to the table. The original builder remains unchanged. The `_do_merge` implementations only read builder attributes, so immutable execution configuration such as the shared `_on` list is safe to share.  The regression tests use real Embedded sync and async tables. They record the timeout sent to the native layer while delegating all other behavior to the native implementation, verify sequential builder reuse, and run two executions of the same async builder concurrently with `asyncio.gather`. All tests verify the written rows through `to_arrow()`.  Validation used the Python files from `main` with the installed 0.43.0b5 wheel's compiled extension in scratch overlays. The three tests fail on pristine code. Simply assigning `self._timeout = timeout` on every call would pass the sequential tests but fails the concurrent one (both calls see `None`). All three pass with the per-call copy. The complete `test_table.py` run has the same four pre-existing sliced-vector failures as pristine and adds no failures. Ruff 0.9.9 format and lint checks pass for both touched files.  Possible SDK parity gap: the Node wra
 
-- **Issue #5413** (2026-12-03): **fix(cli): preserve ring TLS with newer rustls**
-  *Symptoms*: Fresh dependency resolution selects rustls 0.23.48, which deprecated `ring::default_provider`. With `-D warnings`, `build-no-lock` fails in both the CLI binary and the Flight SQL TLS integration test. Allow this deprecation at the two provider initialization sites so the CLI keeps the same TLS defaults and the test server uses the same provider.  Confirmed both compiler errors on `9934f5364` with a freshly resolved workspace lockfile and `RUSTFLAGS="-D warnings"`. The same CLI check passes with this change and the same resolved dependencies. [CLI failure](https://github.com/lancedb/lancedb/actions/runs/47183042329/job/144527584521) · [Flight SQL TLS failure](https://github.com/lancedb/lancedb/actions/runs/47182610825/job/144525739964)
+- **Issue #5491** (2026-12-08): **fix(python): validate token dimensions for generated multivector columns**
+  *Symptoms*: ## Summary  Fixes `_append_vector_columns` silently wiping auto-generated multivector (`list<fixed_size_list<T, dim>>` / `large_list<fixed_size_list<T, dim>>`) rows to `NULL` whenever a row's token count differs from the per-token embedding dimension.  ## Root Cause  In `python/python/lancedb/table.py`, `_append_vector_columns` validated every generated embedding with:  ```python len(v) == expected_ndims ```  For single-vector columns (`fixed_size_list<T, dim>`), `len(v)` is the embedding dimension. For multivector columns (`MultiVector(dim)` -> `list<fixed_size_list<T, dim>>` / `large_list<fixed_size_list<T, dim>>`), `len(v)` is the **number of token vectors in the row**, while `expected_ndims` fell back to `func.ndims()` (the per-token vector width). As a result, any generated multivector row whose token count did not happen to equal `dim` was silently replaced with `None` — even with `on_bad_vectors="error"`.  In addition, PyArrow rejects raw 2D `np.ndarray` items (including empty `(0, dim)` arrays) when constructing `list<fixed_size_list<T, dim>>` arrays directly.  ## Changes  - **`python/python/lancedb/table.py`**:   - Detect multivector column types (`pa.list_` / `pa.large_list` of `fixed_size_list`) in `_append_vector_columns` and validate each row with `_sanitize_multivector(v, dim)` against the Arrow schema's inner fixed-size list width (`vector_type.value_type.list_size`) rather than comparing row token count to `func.ndims()`.   - Preserve valid multivector rows wi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1300,833 +1372,883 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c59441b1` (2026-12-03)
-**Commit Message**: fix: bound reader buffering by bytes instead of batch count (#5383)
+### Incident Patch 1: `f027d11a` (2026-12-08)
+**Commit Message**: fix(python): renew assumed-role credentials in bedrock-text (#5490)
 
-## Problem
+Fixes #5489
 
-The blocking-reader bridge bounds the producer by **batch count** only:
+With `assumed_role`, `bedrock-text` called AssumeRole once and cached a
+client holding the returned keys. When they expired, after an hour by
+default, a running `add()` failed and so did every text search on an
+open table.
 
-```rust
-let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
-```
+The client now gets botocore's `DeferredRefreshableCredentials`, which
+calls AssumeRole again before the keys expire. The session that holds
+them uses the same `profile_name`, so the profile's other settings still
+apply to the Bedrock client.
 
-Two queued batches say nothing about memory: with wide batches the
-bridge can
-pin hundreds of MiB per writer, and one `add` per partition multiplies
-that by
-the partition count. The bound is effectively unbounded in bytes.
+### Verification
 
-## Fix
+Local STS and Bedrock stub servers, with credentials valid for 3
+seconds:
 
-Charge the bridge by bytes:
-
-- `READER_BUFFER_BYTES = 64 MiB`; a batch is charged
-  `get_array_memory_size()` until the consumer receives it.
-- The producer waits on a `Condvar` while the budget is exhausted, so it
-cannot
-  run ahead of the consumer.
-- A single batch larger than the whole budget waits for the bridge to
-drain and
-then passes alone, instead of deadlocking on a permit it can never
-obtain.
-
-Measured with 40 MiB batches and a slow consumer (12 batches): the
-producer
-never gets more than one batch ahead (`max_gap <= 2` including the batch
-being
-handed over). A count-only cap of 2 allows a gap of 3.
-
-## Tests
-
-`rust/lancedb/tests/reader_byte_budget.rs`:
-
-- `reader_buffer_is_bounded_by_bytes` — 12 × 40 MiB 
-
-**File**: `rust/lancedb/src/data/scannable.rs` (modified, +90/-11)
-```diff
-@@ -126,6 +126,68 @@ impl Scannable for Vec<RecordBatch> {
-     }
- }
- 
-+/// Byte budget for the blocking-reader bridge.
-+///
-+/// Bounds the producer plus the channel queue by bytes, not just by batch
-+/// count: two very large batches would otherwise pin an unbounded amount of
-+/// memory. The budget is released when the consumer receives a batch, so one
-+/// batch may be in flight downstream on top of this limit.
-+const READER_BUFFER_BYTES: usize = 64 * 1024 * 1024;
-+
-+struct ByteBudget {
-+    limit: usize,
-+    used: std::sync::Mutex<usize>,
-+    available: std::sync::Condvar,
-+}
-+
-+impl ByteBudget {
-+    fn new(limit: usize) -> Arc<Self> {
-+        Arc::new(Self {
-+            limit: limit.max(1),
-+            used: std::sync::Mutex::new(0),
-+            available: std::sync::Condvar::new(),
-+        })
-+    }
-+
-+    fn acquire(self: &Arc<Self>, bytes: usize) -> ByteBudgetGuard {
-+        let oversized = bytes >= self.limit;
-+        let charge = if oversized { self.limit } else { bytes.max(1) };
-+        let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
-+        if oversized {
-+            // A batch larger than the whole budget cannot be admitted alongside
-+            // anything else: wait for the bridge to drain, then let it through
-+            // alone instead of deadlocking on an impossible permit.
-+            while *used > 0 {
-+                used = self.available.wait(used).unwrap_or_else(|e| e.into_inner());
-+            }
-+            *used = self.limit;
-+        } else {
-+            while *used + charge > self.limit {
-+                used = self.available.wait(used).unwrap_or_else(|e| e.into_inner());
-+            }
-+            *used += charge;
-+        }
-+        ByteBudgetGuard {
-+            budget: self.clone(),
-+            charge,
-+        }
-+    }
-+}
-+
-+struct ByteBudgetGuard {
-+    budget: Arc<ByteBudget>,
-+    charge: usize,
-+}
-+
-+impl Drop for ByteBudgetGuard {
-+    fn drop(&mut self) {
-+        let mut used = self.budget.used.lock().unwrap_or_else(|e| e.into_inner());
-+        *used = used.saturating_sub(self.charge);
-+        drop(used);
-+        self.budget.available.notify_all();
-+    }
-+}
-+
- pub struct RecordBatchReaderScannable {
-     reader: Option<Box<dyn RecordBatchReader + Send>>,
-     schema: SchemaRef,
-@@ -160,31 +222,48 @@ impl Scannable for RecordBatchReaderScannable {
-         };
- 
-         // Bridge the blocking RecordBatchReader to an async stream via a channel.
--        let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
-+        let (tx, rx) =
-+            tokio::sync::mpsc::channel::<(crate::Result<RecordBatch>, Option<ByteBudgetGuard>)>(2);
-+        let budget = ByteBudget::new(READER_BUFFER_BYTES);
-         let handle = tokio::task::spawn_blocking(move || {
-             let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                 for batch in reader {
--                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
--                        return;
-+                    match batch {
-+                        Ok(batch) => {
-+                            // Hold a byte permit until this batch leaves the
-+                            // bridge, so the producer cannot run ahead.
-+                            let permit = budget.acquire(batch.get_array_memory_size());
-+                            if tx.blocking_send((Ok(batch), Some(permit))).is_err() {
-+                                return;
-+                            }
-+                        }
-+                        Err(err) => {
-+                            if tx.blocking_send((Err(err.into()), None)).is_err() {
-+                                return;
-+                            }
-+                        }
-                     }
-                 }
-             }))
-             .is_err();
-             if panicked {
--                // A panic in the reader must not look like a clean EOF: the
--                // write path would otherwise commit a silently truncated input.
--                let _ = tx.blocking_send(Err(Error::Runtime {
--                    message: "RecordBatchReader panicked while producing a batch".to_string(),
--                }));
-+                // A panic in the reader must not become a clean EOF: the write
-+                // path would otherwise commit a silently truncated input.
-+                let _ = tx.blocking_send((
-+                    Err(Error::Runtime {
-+                        message: "RecordBatchReader panicked while producing a batch".to_string(),
-+                    }),
-+                    None,
-+                ));
-             }
-         });
-         let stream =
-             futures::stream::unfold((rx, Some(handle)), |(mut rx, mut handle)| async move {
--                if let Some(item) = rx.recv().await {
-+                if let Some((item, permit)) = rx.recv().await {
-+                    // Release the budget once the batch leaves the bridge.
-+                    drop(p
-```
-
-**File**: `rust/lancedb/tests/reader_byte_budget.rs` (added, +85/-0)
-```diff
-@@ -0,0 +1,85 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// SPDX-FileCopyrightText: Copyright The LanceDB Authors
-+
-+//! The blocking-reader bridge must bound buffered bytes, not just the number of
-+//! queued batches.
-+
-+use std::sync::Arc;
-+use std::sync::atomic::{AtomicUsize, Ordering};
-+use std::time::Duration;
-+
-+use arrow_array::{Float64Array, RecordBatch, RecordBatchReader};
-+use arrow_schema::{ArrowError, DataType, Field, Schema, SchemaRef};
-+use futures::StreamExt;
-+use lancedb::data::scannable::{RecordBatchReaderScannable, Scannable};
-+
-+/// Yields the same (cheaply cloned) batch `remaining` times and counts how many
-+/// it has produced.
-+struct BigReader {
-+    schema: SchemaRef,
-+    remaining: usize,
-+    produced: Arc<AtomicUsize>,
-+    template: RecordBatch,
-+}
-+
-+impl Iterator for BigReader {
-+    type Item = Result<RecordBatch, ArrowError>;
-+
-+    fn next(&mut self) -> Option<Self::Item> {
-+        if self.remaining == 0 {
-+            return None;
-+        }
-+        self.remaining -= 1;
-+        self.produced.fetch_add(1, Ordering::SeqCst);
-+        Some(Ok(self.template.clone()))
-+    }
-+}
-+
-+impl RecordBatchReader for BigReader {
-+    fn schema(&self) -> SchemaRef {
-+        self.schema.clone()
-+    }
-+}
-+
-+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-+async fn reader_buffer_is_bounded_by_bytes() {
-+    // ~40 MiB per batch: two of them exceed the 64 MiB budget, so the byte
-+    // budget (not the batch-count cap of 2) is what bounds the producer.
-+    let rows = 5_000_000usize;
-+    let schema = Arc::new(Schema::new(vec![Field::new("v", DataType::Float64, false)]));
-+    let template = RecordBatch::try_new(
-+        schema.clone(),
-+        vec![Arc::new(Float64Array::from(vec![1.0; rows]))],
-+    )
-+    .unwrap();
-+
-+    let produced = Arc::new(AtomicUsize::new(0));
-+    let reader: Box<dyn RecordBatchReader + Send> = Box::new(BigReader {
-+        schema,
-+        remaining: 12,
-+        produced: produced.clone(),
-+        template,
-+    });
-+    let mut scannable = RecordBatchReaderScannable::new(reader);
-+    let mut stream = scannable.scan_as_stream();
-+
-+    let mut consumed = 0usize;
-+    let mut max_gap = 0usize;
-+    while let Some(item) = stream.next().await {
-+        item.unwrap();
-+        consumed += 1;
-+        max_gap = max_gap.max(produced.load(Ordering::SeqCst).saturating_sub(consumed));
-+        // Slow consumer: give the producer a chance to run ahead.
-+        tokio::time::sleep(Duration::from_millis(25)).await;
-+    }
-+
-+    assert_eq!(consumed, 12, "every batch must be delivered");
-+    assert_eq!(produced.load(Ordering::SeqCst), 12);
-+    // With 40 MiB batches and a 64 MiB budget only one batch can sit in the
-+    // bridge, so the producer may be at most one batch ahead of the consumer
-+    // (plus the one it is handing over). A count-only cap of 2 allows 3.
-+    assert!(
-+        max_gap <= 2,
-+        "the byte budget did not bound the producer: gap {max_gap}"
-+    );
-+}
-```
-
----
-
-### Incident Patch 2: `42f8b2b9` (2026-12-03)
-**Commit Message**: fix(data): report reader panics instead of ending the stream (#5377)
-
-## Problem
-
-`RecordBatchReaderScannable::scan_as_stream` bridges a blocking reader
-to an
-async channel inside `spawn_blocking` and then drops the `JoinHandle`:
-
-```rust
-tokio::task::spawn_blocking(move || { ... });
-let stream = futures::stream::unfold(rx, |mut rx| async move {
-    rx.recv().await.map(|batch| (batch, rx))
-});
-```
-
-If `RecordBatchReader::next` panics, the task unwinds, `tx` is dropped,
-the
-channel closes, and `rx.recv()` returns `None` — which the stream
-reports as a
-clean end of stream. `Table::add` then commits whatever was produced
-before the
-panic and returns `Ok`.
-
-A reader that fails halfway therefore produces a **successful, silently
-truncated write**:
-
-| | before | after |
+| After the credentials expire | main | This branch |
 |---|---|---|
-| `add(...)` result | `Ok` | `Err` |
-| rows committed | 100 | 0 |
-| table version | 2 | 1 |
+| `search("hello")` on the open table | `ExpiredTokenException` | 1 row
+|
+| `add()` still reading its second batch | `ExpiredTokenException`, 0
+rows written | 2 rows written |
 
-## Fix
+- `test_bedrock_text_restores_credential_settings` now sends two signed
+requests and checks that the second uses renewed credentials. It fails
+without the change to `bedrock.py`.
+- `pytest -m "not slow"` on `test_embeddings_bedrock.py`,
+`test_embeddings.py`, `test_embeddings_trust.py` and
+`test_embedding_batchi
 
-- Wrap the reader loop in `catch_unwind` (`AssertUnwindSafe`, since a
-reader is
-not required to be unwind safe) and send an explicit `Err` item when it
-  panics, instead of letting the channel close silently.
-- Keep the `JoinHandle` and, when the channel closes, distinguish a
-clean exit
-  from a failed task. 
-
-**File**: `rust/lancedb/src/data/scannable.rs` (modified, +37/-8)
+**File**: `python/python/lancedb/embeddings/bedrock.py` (modified, +21/-11)
 ```diff
-@@ -161,17 +161,46 @@ impl Scannable for RecordBatchReaderScannable {
+@@ -50,7 +50,7 @@ def client(self):
+         boto3 = attempt_import_or_raise("boto3")
+         return self._runtime_client(boto3.Session())
  
-         // Bridge the blocking RecordBatchReader to an async stream via a channel.
-         let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
--        tokio::task::spawn_blocking(move || {
--            for batch in reader {
--                if tx.blocking_send(batch.map_err(Into::into)).is_err() {
--                    break;
-+        let handle = tokio::task::spawn_blocking(move || {
-+            let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-+                for batch in reader {
-+                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
-+                        return;
-+                    }
-                 }
-+            }))
-+            .is_err();
-+            if panicked {
-+                // A panic in the reader must not look like a clean EOF: the
-+                // write path would otherwise commit a silently truncated input.
-+                let _ = tx.blocking_send(Err(Error::Runtime {
-+                    message: "RecordBatchReader panicked while producing a batch".to_string(),
-+                }));
-             }
-         });
--        let stream = futures::stream::unfold(rx, |mut rx| async move {
--            rx.recv().await.map(|batch| (batch, rx))
--        })
--        .fuse();
-+        let stream =
-+            futures::stream::unfold((rx, Some(handle)), |(mut rx, mut handle)| async move {
-+                if let Some(item) = rx.recv().await {
-+                    return Some((item, (rx, handle)));
-+                }
-+                // The channel closed: only a clean exit of the reader task is
-+                // an EOF. A failed task is an error, never a truncated stream.
-+                match handle.take() {
-+                    Some(handle) => match handle.await {
-+                        Ok(()) => None,
-+                        Err(join_error) => Some((
-+                            Err(Error::Runtime {
-+                                message: format!(
-+                                    "RecordBatchReader blocking task failed: {join_error}"
-+                                ),
-+                            }),
-+                            (rx, None),
-+                        )),
-+                    },
-+                    None => None,
-+                }
-+            })
-+            .fuse();
-         Box::pin(SimpleRecordBatchStream { schema, stream })
-     }
- }
+-    def _runtime_client(self, session, **credentials):
++    def _runtime_client(self, session):
+         botocore = attempt_import_or_raise("botocore")
+         retry_config = botocore.config.Config(
+             region_name=self.region,
+@@ -61,7 +61,6 @@ def _runtime_client(self, session, **credentials):
+             service_name="bedrock-runtime",
+             config=retry_config,
+             region_name=self.region,
+-            **credentials,
+         )
+ 
+ 
+@@ -127,17 +126,28 @@ def client(self):
+         if not self.assumed_role:
+             return self._runtime_client(session)
+ 
++        botocore = attempt_import_or_raise("botocore")
+         sts = session.client("sts")
+-        credentials = sts.assume_role(
+-            RoleArn=self.assumed_role,
+-            RoleSessionName=self.role_session_name,
+-        )["Credentials"]
+-        return self._runtime_client(
+-            session,
+-            aws_access_key_id=credentials["AccessKeyId"],
+-            aws_secret_access_key=credentials["SecretAccessKey"],
+-            aws_session_token=credentials["SessionToken"],
++
++        def assume_role():
++            credentials = sts.assume_role(
++                RoleArn=self.assumed_role,
++                RoleSessionName=self.role_session_name,
++            )["Credentials"]
++            return {
++                "access_key": credentials["AccessKeyId"],
++                "secret_key": credentials["SecretAccessKey"],
++                "token": credentials["SessionToken"],
++                "expiry_time": credentials["Expiration"].isoformat(),
++            }
++
++        # The role's credentials expire, after an hour by default. botocore calls
++        # assume_role again before that, so the cached client keeps working.
++        role_session = botocore.session.Session(profile=self.profile_name)
++        role_session._credentials = botocore.credentials.DeferredRefreshableCredentials(
++            refresh_using=assume_role, method="sts-assume-role"
+         )
++        return self._runtime_client(boto3.Session(botocore_session=role_session))
+ 
+     def ndims(self):
+         # return len(self._generate_embedding("test"))
 ```
 
-**File**: `rust/lancedb/tests/reader_panic.rs` (added, +106/-0)
+**File**: `python/python/tests/test_embeddings_bedrock.py` (modified, +39/-17)
 ```diff
-@@ -0,0 +1,106 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -4,8 +4,10 @@
+ import base64
+ import io
+ import json
++from datetime import datetime, timedelta, timezone
+ 
+ import boto3
++from botocore.awsrequest import AWSResponse
+ from botocore.response import StreamingBody
+ from botocore.stub import ANY, Stubber
+ from PIL import Image, UnidentifiedImageError
+@@ -272,7 +274,7 @@ class Photo(LanceModel):
+     session.assert_not_called()
+ 
+ 
+-def test_bedrock_text_restores_credential_settings(tmp_path, mocker):
++def test_bedrock_text_restores_credential_settings(tmp_path, mocker, monkeypatch):
+     registry = get_registry()
+     model = registry.get("bedrock-text").create(
+         profile_name="text-profile",
+@@ -289,28 +291,48 @@ class TextRow(LanceModel):
+     restored = registry.parse_functions(db.open_table("texts").schema.metadata)[
+         "vector"
+     ].function
+-    session = mocker.patch.object(boto3, "Session")
+-    client = session.return_value.client
++    config = tmp_path / "aws_config"
++    config.write_text("[profile text-profile]\n")
++    monkeypatch.setenv("AWS_CONFIG_FILE", str(config))
 +
-+//! A panic inside a `RecordBatchReader` must fail the write instead of
-+//! looking like a clean end of stream.
++    # Credentials this close to expiring are renewed before the next request.
++    expiration = datetime.now(timezone.utc) + timedelta(minutes=1)
+     sts = mocker.Mock()
+-    runtime = mocker.Mock()
+-    client.side_effect = [sts, runtime]
+-    sts.assume_role.return_value = {
+-        "Credentials": {
+-            "AccessKeyId": "stub-key",
+-            "SecretAccessKey": "stub-secret",
+-            "SessionToken": "stub-token",
++    sts.assume_role.side_effect = [
++        {
++            "Credentials": {
++                "AccessKeyId": "stub-key",
++                "SecretAccessKey": "stub-secret",
++                "SessionToken": token,
++                "Expiration": expiration,
++            }
+         }
+-    }
++        for token in ("token-1", "token-2")
++    ]
++    tokens = []
+ 
+-    assert restored.client is runtime
+-    session.assert_called_once_with(
+-        region_name=model.region, profile_name="text-profile"
+-    )
+-    sts.assume_role.assert_called_once_with(
++    def respond(request, **kwargs):
++        tokens.append(request.headers["X-Amz-Security-Token"])
++        return AWSResponse(request.url, 200, {}, io.BytesIO(b'{"embedding": [1.0]}'))
 +
-+use std::sync::Arc;
++    create_client = boto3.Session.client
 +
-+use arrow_array::{Int64Array, RecordBatch, RecordBatchReader};
-+use arrow_schema::{ArrowError, DataType, Field, Schema, SchemaRef};
-+use lancedb::connect;
++    def client(session, service_name, **kwargs):
++        assert session.profile_name == "text-profile"
++        if service_name == "sts":
++            return sts
++        runtime = create_client(session, service_name, **kwargs)
++        runtime.meta.events.register("before-send.bedrock-runtime", respond)
++        return runtime
 +
-+fn schema() -> SchemaRef {
-+    Arc::new(Schema::new(vec![Field::new("id", DataType::Int64, false)]))
-+}
++    monkeypatch.setattr(boto3.Session, "client", client)
 +
-+fn batch(start: i64, rows: i64) -> RecordBatch {
-+    let ids: Vec<i64> = (start..start + rows).collect();
-+    RecordBatch::try_new(schema(), vec![Arc::new(Int64Array::from(ids))]).unwrap()
-+}
-+
-+fn empty_batch() -> RecordBatch {
-+    RecordBatch::try_new(
-+        schema(),
-+        vec![Arc::new(Int64Array::from(Vec::<i64>::new()))],
-+    )
-+    .unwrap()
-+}
-+
-+async fn fresh_table(name: &str) -> lancedb::Table {
-+    let db = connect("memory://").execute().await.unwrap();
-+    db.create_table(name, empty_batch())
-+        .execute()
-+        .await
-+        .unwrap()
-+}
-+
-+/// Yields one batch, then panics.
-+struct PanicReader {
-+    schema: SchemaRef,
-+    first: Option<RecordBatch>,
-+}
-+
-+impl Iterator for PanicReader {
-+    type Item = Result<RecordBatch, ArrowError>;
-+
-+    fn next(&mut self) -> Option<Self::Item> {
-+        match self.first.take() {
-+            Some(batch) => Some(Ok(batch)),
-+            None => panic!("intentional reader panic"),
-+        }
-+    }
-+}
-+
-+impl RecordBatchReader for PanicReader {
-+    fn schema(&self) -> SchemaRef {
-+        self.schema.clone()
-+    }
-+}
-+
-+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+async fn reader_panic_fails_the_write() {
-+    let table = fresh_table("reader_panic").await;
-+
-+    let reader = PanicReader {
-+        schema: schema(),
-+        first: Some(batch(0, 100)),
-+    };
-+    let result = table
-+        .add(Box::new(reader) as Box<dyn RecordBatchReader + Send>)
-+        .execute()
-+        .await;
-+
-+    assert!(
-+        result.is_err(),
-+        "a panicking reader must not be reported as a successful write"
-+    );
-+    assert_eq!(
-+        table.count_rows(None).await.unwrap(),
-+        0,
-+        "the partial input must not be committed"
-+    );
-+    assert_eq!(table.version().await.unwrap(), 1, "no new version expected");
-+}
-+
-+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+async fn reader_panic_fails_merge_insert() {
-+    let table = fresh_table("reader_panic_merge").await;
-+
-+    let reader = PanicReader {
-+        schema: schema(),
-+        first: Some(batch(0, 100)),
-+    };
-+    let mut merge = table.merge_insert(&["id"]);
-+    merge.when_not_matched_insert_all();
-+    let result = merge
-+        .execute(Box::new(reader) as Box<dyn RecordBatchReader + Send>)
-+        .await;
-+
-+    assert!(
-+        result.is_err(),
-+        "merge_insert shares the same reader bridge and must fail too"
-+    );
-+    assert_eq!(table.count_rows(None).await.unwrap(), 0);
-+    assert_eq!(table.version().await.unwrap(), 1);
-+}
++    assert restored.compute_source_embeddings(["a", "b"]) == [[1.0], [1.0]]
++    assert tokens == [b"token-1", b"token-2"]
++    sts.assume_role.assert_called_with(
+         RoleArn="arn:aws:iam::123456789012:role/TextRole",
+         RoleSessionName="text-session",
+     )
+-    assert client.call_args.kwargs["aws_session_token"] == "stub-token"
+ 
+ 
+ def test_bedrock_text_cohere_v3(bedrock_runtime, mocker):
 ```
 
 ---
 
-### Incident Patch 3: `2f725292` (2026-12-03)
-**Commit Message**: fix(dataloader): correct inverted orders_by_split_id and skip single-split sorts (#5407)
+### Incident Patch 2: `9b4f0245` (2026-12-08)
+**Commit Message**: fix(java): retry throttled namespace requests (#5164)
 
-## Overview
+LanceDB's Java namespace client did not retry throttling. The client
+returned by `LanceDbNamespaceClientBuilder.build()` retries typed
+namespace throttling (error code 21) on reads and writes. Reads also
+retry typed service unavailable (error code 17, including HTTP 503,
+connection failures, and timeouts) and internal errors whose messages
+report an unparsed HTTP 429. All other errors return on the first
+attempt.
 
-- **Correct inverted `Splitter::orders_by_split_id()`**: `NoSplit`,
-`Sequential`, and `Random` emit monotonically non-decreasing
-`split_id`s, while `Hash` and `Calculated` do not. The inverted arms
-(except `Bootstrap`, which was later added as `true`) forced unnecessary
-DataFusion external sorts on already-ordered splits (including
-`StreamingDataset` epochs, causing default-budget OOMs at `>= 10 Mi`
-rows) and skipped required sorts on unshuffled `Hash` and `Calculated`
-splits.
-- **Skip post-shuffle `split_id` sorts for single-split permutations**:
-When only `split_id == 0` can exist, shuffling cannot disorder
-`split_id`, avoiding a redundant `SortExec` over an all-zero column and
-allowing the dead #5373 `ordered_single_batch` bypass to be removed.
+The Java retry budget is four attempts, with base waits of 250 ms, 500
+ms, and 1000 ms plus up to 250 ms of jitter per wait. JNI passes the
+exception message without `Retry-After`. The RTE HTTP client disables
+automatic retries so its checkpoint loop keeps a single 429/503 budget.
 
-## Reasoning & Trade-offs
+A structured internal error can carry the same message as an unparsed
+HTTP 429 after a write has been applied. Retrying writes on that message
+could duplicate an append. A reliable pre-execution throttling signal
+through the transport is tracked in
+[#3049](https://github.com/lancedb/lancedb/issues/3049).
 
-- **Keep `Bootstrap` in the `true` arm and separate strategy-level
-ordering from single-split elision**:
-- `Bootstrap` already groups draws by `split_id` and preserves
-within-split draw order; inverting it would introduce a regression.
-- Keeping `orders_by_split_id()` strictly strategy-level (`true` for
-`NoSpl
+`build()` returns a package-private `RestNamespace` subclass that
+delegates to the connected client and retries there. `getNativeHandle()
 
-**File**: `python/python/tests/test_permutation.py` (modified, +25/-8)
+**File**: `docs/src/java/java.md` (modified, +13/-0)
 ```diff
-@@ -636,6 +636,7 @@ def test_split_hash(mem_db):
-     data = permutation_tbl.search(None).to_arrow().to_pydict()
-     split_ids = data["split_id"]
-     assert set(split_ids) == {0, 1}
-+    assert split_ids == sorted(split_ids)
+@@ -55,6 +55,19 @@ LanceNamespace namespaceClient = LanceDbNamespaceClientBuilder.newBuilder()
+ | `region(String)` | LanceDB Cloud (legacy) region (default: "us-east-1") | No |
+ | `config(String, String)` | Additional configuration parameters | No |
  
-     # Verify that each split has roughly 50 rows (allowing for hash variance)
-     split_0_count = split_ids.count(0)
-@@ -653,6 +654,9 @@ def test_split_hash(mem_db):
- 
-     data2 = perm2.search(None).to_arrow().to_pydict()
-     assert data["split_id"] == data2["split_id"]  # Should be identical
-+    assert dict(zip(data["row_id"], data["split_id"])) == dict(
-+        zip(data2["row_id"], data2["split_id"])
-+    )
- 
- 
- def test_split_hash_default_discard_weight_matches_zero(mem_db):
-@@ -753,6 +757,7 @@ def test_split_calculated(mem_db):
-     data = permutation_tbl.search(None).to_arrow().to_pydict()
-     row_ids = data["row_id"]
-     split_ids = data["split_id"]
-+    assert split_ids == sorted(split_ids)
- 
-     # Verify the calculation: each row's split_id should equal row_id % 3
-     for i, (row_id, split_id) in enumerate(zip(row_ids, split_ids)):
-@@ -1350,12 +1355,14 @@ def test_iter_skip_last_batch(some_permutation: Permutation):
-         assert len(batch) == batch_size
- 
- 
--def test_iter_keeps_rows_from_short_reader_batches(some_table: Table):
-+def test_iter_keeps_rows_from_short_reader_batches(
-+    mem_db: DBConnection, some_table: Table
-+):
-     """A filtered split read can yield short batches before the end."""
--    perm_tbl = (
--        permutation_builder(some_table)
--        .split_hash(["id"], [1, 1], discard_weight=0)
--        .execute()
-+    row_ids = permutation_builder(some_table).execute().to_arrow()["row_id"]
-+    split_ids = pa.array([i % 2 for i in range(len(row_ids))], type=pa.uint64())
-+    perm_tbl = mem_db.create_table(
-+        "interleaved_perm", pa.table({"row_id": row_ids, "split_id": split_ids})
-     )
-     permutation = Permutation.from_tables(some_table, perm_tbl, 0)
-     num_rows = permutation.num_rows
-@@ -1365,6 +1372,16 @@ def test_iter_keeps_rows_from_short_reader_batches(some_table: Table):
-     batch_size = 37
-     assert num_rows % batch_size != 0
- 
-+    async def read_raw_batch_sizes():
-+        stream = await permutation.reader.read(
-+            permutation.selection, batch_size=batch_size
-+        )
-+        return [batch.num_rows async for batch in stream]
++The namespace client returned by `build()` retries typed namespace throttling
++(error code 21) on reads and writes. Reads also retry typed service unavailable
++(error code 17, including HTTP 503, connection failures, and timeouts) and
++internal errors whose messages report an unparsed HTTP 429. All other errors
++return after the first attempt. In particular, the message alone cannot establish
++whether the server applied a write.
 +
-+    raw_sizes = LOOP.run(read_raw_batch_sizes())
-+    assert len(raw_sizes) > 1
-+    assert any(0 < size < batch_size for size in raw_sizes[:-1])
++A call can make up to four attempts, with base waits of 250 ms, 500 ms, and
++1000 ms plus up to 250 ms of jitter per wait. JNI passes the exception message
++without `Retry-After`, so namespace calls use these delays. Credential refresh
++and namespace commits through the native `Dataset.open` handle bypass this
++policy. The separate RTE client keeps its own 429/503 retry budget.
 +
-     batches = list(permutation.iter(batch_size, skip_last_batch=False))
-     assert [len(batch) for batch in batches[:-1]] == [batch_size] * (len(batches) - 1)
-     assert [row["id"] for batch in batches for row in batch] == expected_ids
-@@ -2127,8 +2144,8 @@ def test_permutation_is_stable_when_remote_scan_order_varies():
+ ### Opening a Table with Vended Credentials
  
-     def split_of_each_row(permutation_tbl):
-         # Sequential splits are assigned by position, so a reversed scan would put
--        # the last rows in split 0.  Compare the mapping rather than the table order,
--        # which the split-id sort does not pin down.
-+        # the last rows in split 0.  Compare the row_id -> split_id mapping across
-+        # builds.
-         rows = permutation_tbl.search(None).to_arrow().to_pydict()
-         return dict(zip(rows["row_id"], rows["split_id"]))
- 
-@@ -2158,7 +2175,7 @@ def test_permutation_over_remote_table():
-         permutation = Permutation.from_tables(table, permutation_tbl, 0)
-         assert permutation.num_rows == server.num_rows // 2
- 
--        # Compare against the permutation's own order; the split-id sort is not stable.
-+        # Compare taken offsets against the permutation table's split-0 row order.
-         rows = permutation_tbl.search(None).to_arrow().to_pydict()
-         split0 = [
-             row_id
+ When the catalog vends temporary object store credentials, open the table through the
 ```
 
-**File**: `rust/lancedb/src/dataloader/permutation/builder.rs` (modified, +484/-58)
+**File**: `java/README.md` (modified, +13/-0)
 ```diff
-@@ -6,10 +6,9 @@ use std::{collections::HashMap, sync::Arc};
- use arrow_array::RecordBatch;
- use datafusion::error::DataFusionError;
- use datafusion::prelude::{SessionConfig, SessionContext};
--use datafusion_common::utils::memory::get_record_batch_memory_size;
- use datafusion_execution::{disk_manager::DiskManagerBuilder, runtime_env::RuntimeEnvBuilder};
- use datafusion_expr::col;
--use futures::{StreamExt, TryStreamExt, stream};
-+use futures::TryStreamExt;
- use lance_core::ROW_ID;
- use lance_datafusion::exec::SessionContextExt;
+@@ -63,6 +63,19 @@ LanceNamespace namespaceClient = LanceDbNamespaceClientBuilder.newBuilder()
+     .build();
+ ```
  
-@@ -218,48 +217,12 @@ impl PermutationBuilder {
++The namespace client returned by `build()` retries typed namespace throttling
++(error code 21) on reads and writes. Reads also retry typed service unavailable
++(error code 17, including HTTP 503, connection failures, and timeouts) and
++internal errors whose messages report an unparsed HTTP 429. All other errors
++return after the first attempt. In particular, the message alone cannot establish
++whether the server applied a write.
++
++A call can make up to four attempts, with base waits of 250 ms, 500 ms, and
++1000 ms plus up to 250 ms of jitter per wait. JNI passes the exception message
++without `Retry-After`, so namespace calls use these delays. Credential refresh
++and namespace commits through the native `Dataset.open` handle bypass this
++policy. The separate RTE client keeps its own 429/503 retry budget.
++
+ ## RTE write path
  
-     async fn sort_by_column(
-         &self,
--        mut data: SendableRecordBatchStream,
-+        data: SendableRecordBatchStream,
-         column: &str,
-         memory_limit: usize,
--        ordered_single_batch: bool,
-     ) -> Result<SendableRecordBatchStream> {
--        let config = SessionConfig::default();
--        if ordered_single_batch && let Some(batch) = data.try_next().await? {
--            let merge_reservation = match self.config.temp_dir {
--                TemporaryDirectory::None => 0,
--                _ => config.options().execution.sort_spill_reservation_bytes,
--            };
--            // This path only receives the two primitive columns from a single
--            // random-split run. DataFusion charges both the retained buffers and
--            // the size of the rows, even if a split count truncated the batch.
--            let logical_size = batch.columns().iter().try_fold(0usize, |size, column| {
--                Ok::<_, Error>(size.saturating_add(column.to_data().get_slice_memory_size()?))
--            });
--            let charge = get_record_batch_memory_size(&batch).saturating_add(logical_size?);
--            let schema = data.schema();
--            if charge > memory_limit.saturating_sub(merge_reservation) {
--                // Split IDs were assigned in ascending order after the shuffle.
--                // Write that order directly when an empty sorter cannot admit
--                // the batch. The writer can consume zero-copy slices.
--                let batch_size = config.batch_size();
--                let batches = (0..batch.num_rows())
--                    .step_by(batch_size)
--                    .map(move |offset| {
--                        Ok(batch.slice(offset, batch_size.min(batch.num_rows() - offset)))
--                    });
--                return Ok(Box::pin(SimpleRecordBatchStream::new(
--                    stream::iter(batches).chain(data),
--                    schema,
--                )));
--            }
--            data = Box::pin(SimpleRecordBatchStream::new(
--                stream::once(async move { Ok(batch) }).chain(data),
--                schema,
--            ));
--        }
--
-         let ctx = SessionContext::new_with_config_rt(
--            config,
-+            SessionConfig::default(),
-             RuntimeEnvBuilder::new()
-                 .with_memory_limit(memory_limit, 1.0)
-                 .with_disk_manager_builder(
-@@ -395,8 +358,6 @@ impl PermutationBuilder {
-             self.config.split_strategy.clone(),
-         );
- 
--        let mut needs_sort = !splitter.orders_by_split_id();
--
-         // Might need to load additional columns to calculate splits (e.g. hash columns or calculated
-         // split id)
-         rows = splitter.project(rows);
-@@ -420,8 +381,7 @@ impl PermutationBuilder {
-         let rows = if self.base_table.base_table().scan_order_is_deterministic() {
-             rows
-         } else {
--            self.sort_by_column(rows, ROW_ID, memory_limit, false)
--                .await?
-+            self.sort_by_column(rows, ROW_ID, memory_limit).await?
-         };
-         let split_data = splitter.apply(rows, num_rows).await?;
- 
-@@ -439,22 +399,16 @@ impl PermutationBuilder {
-             }
-         };
- 
--        // We want the final permutation to be sorted by the split id.  If we shuffled or if
--        // the split was not assigned sequentially then we need to sort the data.
--        needs_sort |= !matches!(self.config.shuffle_strategy, ShuffleStrategy::None);
-+        // We want the final permutation to be sorted by split_id. Sort only when there can be
-+        // multiple splits and either the splitter did not already order by split_id or a
-+        // subsequent shuffle mixed rows across splits.
-+        let needs_sort = !splitter.has_single_split()
-+            && (!splitter.orders_by_split_id()
-+                || !matches!(self.config.shuffle_strategy, ShuffleStrategy::None));
- 
-         let sorted = if needs_sort {
--            let ordered_single_batch =
--                matches!(self.config.split_strategy, SplitStrategy::Random { .. })
--                    && matches!(self.config.shuffle_strategy, ShuffleStrategy::None)
--                    && num_rows < PERMUTATION_SHUFFLE_RUN_ROWS;
--            self.sort_by_column(
--                shuffled,
--                SPLIT_ID_COLUMN,
--                memory_limit,
--                ordered_sing
+ Most table operations reach LanceDB through the `LanceNamespace` above, which is
 ```
 
-**File**: `rust/lancedb/src/dataloader/permutation/split.rs` (modified, +229/-7)
+**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbNamespaceClientBuilder.java` (modified, +18/-1)
 ```diff
-@@ -579,20 +579,41 @@ impl Splitter {
-         }
-     }
+@@ -14,6 +14,7 @@
+ package com.lancedb;
  
-+    /// Returns `true` if this split strategy inherently emits rows in non-decreasing `split_id`
-+    /// order from [`Self::apply`].
-+    ///
-+    /// This classifies the strategy itself (`NoSplit`, `Sequential`, `Random`, and `Bootstrap`
-+    /// return `true`; `Hash` and `Calculated` return `false` regardless of weight count).
-+    /// Single-split sort elision (including 1-weight `Hash` and single-split post-shuffle) is
-+    /// handled separately by the permutation builder.
-     pub fn orders_by_split_id(&self) -> bool {
-+        // Single-split sort elision is checked via `Self::has_single_split`.
-         match &self.strategy {
--            // Bootstrap emits samples grouped split-by-split already (see apply_bootstrap),
-+            // NoSplit and Sequential assign split IDs monotonically via `apply_sequential`.
-+            // Random shuffles first and then assigns split IDs via `apply_sequential`, so its
-+            // output is also ordered by split_id (for both single-run and multi-run shuffles).
-+            // Bootstrap emits samples grouped split-by-split already (see `apply_bootstrap`),
-             // rather than relying on the shared pipeline's sort-by-split-id step: within-split
-             // draw order is meaningful to callers (e.g. a warmup/measured split within one
-             // split's stream), and sort stability for ties isn't documented behavior to lean on.
--            SplitStrategy::Hash { .. }
--            | SplitStrategy::Calculated { .. }
--            | SplitStrategy::Bootstrap { .. } => true,
-             SplitStrategy::NoSplit
-             | SplitStrategy::Sequential { .. }
--            // It may be strange but for random we shuffle and then assign splits so the result is
--            // sorted by split id
--            | SplitStrategy::Random { .. } => false,
-+            | SplitStrategy::Random { .. }
-+            | SplitStrategy::Bootstrap { .. } => true,
-+            SplitStrategy::Hash { .. } | SplitStrategy::Calculated { .. } => false,
+ import org.lance.namespace.LanceNamespace;
++import org.lance.namespace.RestNamespace;
+ 
+ import java.util.HashMap;
+ import java.util.Map;
+@@ -132,6 +133,18 @@ public LanceDbNamespaceClientBuilder config(String key, String value) {
+   /**
+    * Build the LanceNamespace instance.
+    *
++   * <p>The returned client retries typed namespace throttling (error code 21) on reads and writes.
++   * Reads also retry typed service unavailable (error code 17, including HTTP 503, connection
++   * failures, and timeouts) and internal errors whose messages report an unparsed HTTP 429. All
++   * other errors return after the first attempt. This includes an unparsed HTTP 429 on a write,
++   * since the exception message alone cannot establish whether a write was applied.
++   *
++   * <p>A call can make up to four attempts, with base waits of 250 ms, 500 ms, and 1000 ms plus up
++   * to 250 ms of jitter per wait. JNI passes the exception message without {@code Retry-After}, so
++   * namespace calls use these delays. Credential refresh and namespace commits through the native
++   * {@code Dataset.open} handle bypass this policy. The RTE client has its own 429/503 retry
++   * budget.
++   *
+    * @return A configured LanceNamespace
+    * @throws IllegalStateException if required parameters are missing
+    */
+@@ -144,7 +157,11 @@ public LanceNamespace build() {
+     config.put("header.x-api-key", apiKey);
+     config.put("uri", resolveUri());
+ 
+-    return LanceNamespace.connect("rest", config, null);
++    LanceNamespace namespace = LanceNamespace.connect("rest", config, null);
++    if (namespace instanceof RestNamespace) {
++      return new RetryingRestNamespace((RestNamespace) namespace);
++    }
++    return namespace;
+   }
+ 
+   /**
+```
+
+**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java` (modified, +1/-0)
+```diff
+@@ -54,6 +54,7 @@ public class LanceDbRestClient implements Closeable {
+     // silently double its explicit retry budget and would also retry compact_rte in
+     // place, where the loop is designed to fall through to a fresh stats poll instead.
+     // The checkpoint loop owns the 421/429/503 transitions; the transport must not.
++    // Namespace throttling is retried by RetryingRestNamespace instead.
+     //
+     // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
+     // redirected request, even when it goes to a different host.
+```
+
+**File**: `java/lancedb-core/src/main/java/com/lancedb/RetryingRestNamespace.java` (added, +417/-0)
+```diff
+@@ -0,0 +1,417 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.lancedb;
++
++import org.apache.arrow.memory.BufferAllocator;
++import org.lance.namespace.DynamicContextProvider;
++import org.lance.namespace.RestNamespace;
++import org.lance.namespace.model.AlterTableAddColumnsRequest;
++import org.lance.namespace.model.AlterTableAddColumnsResponse;
++import org.lance.namespace.model.AlterTableAlterColumnsRequest;
++import org.lance.namespace.model.AlterTableAlterColumnsResponse;
++import org.lance.namespace.model.AlterTableDropColumnsRequest;
++import org.lance.namespace.model.AlterTableDropColumnsResponse;
++import org.lance.namespace.model.AlterTransactionRequest;
++import org.lance.namespace.model.AlterTransactionResponse;
++import org.lance.namespace.model.AnalyzeTableQueryPlanRequest;
++import org.lance.namespace.model.BatchDeleteTableVersionsRequest;
++import org.lance.namespace.model.BatchDeleteTableVersionsResponse;
++import org.lance.namespace.model.CountTableRowsRequest;
++import org.lance.namespace.model.CountTableRowsResponse;
++import org.lance.namespace.model.CreateMaterializedViewRequest;
++import org.lance.namespace.model.CreateMaterializedViewResponse;
++import org.lance.namespace.model.CreateNamespaceRequest;
++import org.lance.namespace.model.CreateNamespaceResponse;
++import org.lance.namespace.model.CreateTableIndexRequest;
++import org.lance.namespace.model.CreateTableIndexResponse;
++import org.lance.namespace.model.CreateTableRequest;
++import org.lance.namespace.model.CreateTableResponse;
++import org.lance.namespace.model.CreateTableScalarIndexResponse;
++import org.lance.namespace.model.CreateTableTagRequest;
++import org.lance.namespace.model.CreateTableTagResponse;
++import org.lance.namespace.model.CreateTableVersionRequest;
++import org.lance.namespace.model.CreateTableVersionResponse;
++import org.lance.namespace.model.DeclareTableRequest;
++import org.lance.namespace.model.DeclareTableResponse;
++import org.lance.namespace.model.DeleteFromTableRequest;
++import org.lance.namespace.model.DeleteFromTableResponse;
++import org.lance.namespace.model.DeleteTableTagRequest;
++import org.lance.namespace.model.DeleteTableTagResponse;
++import org.lance.namespace.model.DeregisterTableRequest;
++import org.lance.namespace.model.DeregisterTableResponse;
++import org.lance.namespace.model.DescribeNamespaceRequest;
++import org.lance.namespace.model.DescribeNamespaceResponse;
++import org.lance.namespace.model.DescribeTableIndexStatsRequest;
++import org.lance.namespace.model.DescribeTableIndexStatsResponse;
++import org.lance.namespace.model.DescribeTableRequest;
++import org.lance.namespace.model.DescribeTableResponse;
++import org.lance.namespace.model.DescribeTableVersionRequest;
++import org.lance.namespace.model.DescribeTableVersionResponse;
++import org.lance.namespace.model.DescribeTransactionRequest;
++import org.lance.namespace.model.DescribeTransactionResponse;
++import org.lance.namespace.model.DropNamespaceRequest;
++import org.lance.namespace.model.DropNamespaceResponse;
++import org.lance.namespace.model.DropTableIndexRequest;
++import org.lance.namespace.model.DropTableIndexResponse;
++import org.lance.namespace.model.DropTableRequest;
++import org.lance.namespace.model.DropTableResponse;
++import org.lance.namespace.model.ExplainTableQueryPlanRequest;
++import org.lance.namespace.model.GetTableStatsRequest;
++import org.lance.namespace.model.GetTableStatsResponse;
++import org.lance.namespace.model.GetTableTagVersionRequest;
++import org.lance.namespace.model.GetTableTagVersionResponse;
++import org.lance.namespace.model.InsertIntoTableRequest;
++import org.lance.namespace.model.InsertIntoTableResponse;
++import org.lance.namespace.model.ListNamespacesRequest;
++import org.lance.namespace.model.ListNamespacesResponse;
++import org.lance.namespace.model.ListTableIndicesRequest;
++import org.lance.namespace.model.ListTableIndicesResponse;
++import org.lance.namespace.model.ListTableTagsRequest;
++import org.lance.namespace.model.ListTableTagsResponse;
++import org.lance.namespace.model.ListTableVersionsRequest;
++import org.lance.namespace.model.ListTableVersionsResponse;
++import org.lance.namespace.model.ListTablesRequest;
++import org.lance.namespace.model.ListTablesResponse;
++import org.lance.namespace.model.MergeInsertIntoTableRequest;
++import org.lance.namespace.model.MergeInsertIntoTableResponse;
++import org.lance.namespace.model.NamespaceExistsRequest;
++import org.lance.namespace.model.NamespaceExistsR
+```
+
+**File**: `java/lancedb-core/src/main/java/com/lancedb/ThrottleRetry.java` (added, +169/-0)
+```diff
+@@ -0,0 +1,169 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.lancedb;
++
++import org.lance.namespace.errors.InternalException;
++import org.lance.namespace.errors.ServiceUnavailableException;
++import org.lance.namespace.errors.ThrottlingException;
++
++import java.util.concurrent.Callable;
++import java.util.concurrent.ThreadLocalRandom;
++
++/**
++ * Bounded retry for namespace throttling.
++ *
++ * <p>The budget is four attempts in total: the first try plus three retries. The base waits are 250
++ * ms, 500 ms, and 1000 ms, plus up to 250 ms of jitter on each wait. {@link LanceDbTableRTE} keeps
++ * a separate budget. This helper is not used on that transport, so the two loops cannot stack.
++ *
++ * <p>Typed namespace throttling ({@link ThrottlingException}, error code 21) is retried on reads
++ * and writes. Reads also retry {@link ServiceUnavailableException} (error code 17) and {@link
++ * InternalException} messages that report an unparsed HTTP 429. A structured internal error can
++ * carry the same message after a write has been applied, so writes retry only typed throttling. All
++ * other errors are returned on the first attempt.
++ *
++ * <p>{@code Retry-After} is not available through JNI: the bridge throws {@link
++ * ThrottlingException} with the message only, so namespace calls pass no delay and use the
++ * exponential backoff above. {@link #delayMillis} still honors a delay-seconds value when a caller
++ * can supply one, and caps it so one header cannot pin the thread.
++ */
++final class ThrottleRetry {
++  static final int MAX_RETRIES = 3;
++
++  /** Base wait before the first retry. The later base waits are 500 ms and 1000 ms. */
++  static final long BACKOFF_BASE_MS = 250L;
++
++  /** Maximum random jitter added to each base wait. */
++  static final long JITTER_MS = 250L;
++
++  /** Upper bound for a single sleep, including a {@code Retry-After} value. */
++  static final long MAX_DELAY_MS = 60_000L;
++
++  /**
++   * Prefix of the message the pinned Lance transport uses when an HTTP error body is not a
++   * namespace error. The status that follows is part of the exception text passed through JNI.
++   */
++  private static final String UNPARSED_STATUS_PREFIX = "Failed to parse error response: status=";
++
++  interface Sleeper {
++    void sleep(long millis) throws InterruptedException;
++  }
++
++  /** Replaced by tests so a bounded retry does not wait on the clock. */
++  static volatile Sleeper sleeper =
++      millis -> {
++        if (millis > 0) {
++          Thread.sleep(millis);
 +        }
++      };
++
++  private ThrottleRetry() {}
++
++  static <T> T call(Callable<T> action, boolean readOnly) {
++    int attempt = 0;
++    while (true) {
++      try {
++        return action.call();
++      } catch (Exception error) {
++        if (!shouldRetry(error, readOnly) || attempt >= MAX_RETRIES) {
++          throw propagate(error);
++        }
++        sleep(delayMillis(attempt, null, randomJitter()));
++        attempt++;
++      }
++    }
++  }
++
++  static boolean shouldRetry(Throwable error, boolean readOnly) {
++    if (error instanceof ThrottlingException) {
++      return true;
++    }
++    return readOnly && (error instanceof ServiceUnavailableException || isPlainTextThrottle(error));
++  }
++
++  /**
++   * Recognizes the message that Lance uses for an unparsed HTTP 429. Reading the first status
++   * prevents a copy of the 429 message quoted in a later response body from triggering a retry.
++   */
++  private static boolean isPlainTextThrottle(Throwable error) {
++    if (!(error instanceof InternalException)) {
++      return false;
++    }
++    String message = error.getMessage();
++    if (message == null) {
++      return false;
++    }
++    int index = message.indexOf(UNPARSED_STATUS_PREFIX);
++    if (index < 0) {
++      return false;
++    }
++    int start = index + UNPARSED_STATUS_PREFIX.length();
++    int end = start;
++    while (end < message.length() && isAsciiDigit(message.charAt(end))) {
++      end++;
++    }
++    if (end == start || end - start > 9) {
++      return false;
++    }
++    return Integer.parseInt(message.substring(start, end)) == 429;
++  }
++
++  private static boolean isAsciiDigit(char c) {
++    return c >= '0' && c <= '9';
++  }
++
++  /**
++   * Sleep before retry number {@code previousRetries} (zero for the first retry).
++   *
++   * <p>When {@code retryAfterMillis} is non-null it replaces the computed delay. Zero means retry
++   * immediately. Values are clamped into {@code [0, MAX_DELAY_MS]}.
+```
+
+**File**: `java/lancedb-core/src/test/java/com/lancedb/RetryingRestNamespaceTest.java` (added, +367/-0)
+```diff
+@@ -0,0 +1,367 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.lancedb;
++
++import com.sun.net.httpserver.HttpServer;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.lance.namespace.LanceNamespace;
++import org.lance.namespace.RestNamespace;
++import org.lance.namespace.errors.InternalException;
++import org.lance.namespace.errors.InvalidInputException;
++import org.lance.namespace.errors.ServiceUnavailableException;
++import org.lance.namespace.errors.ThrottlingException;
++import org.lance.namespace.model.CreateNamespaceRequest;
++import org.lance.namespace.model.InsertIntoTableRequest;
++import org.lance.namespace.model.ListTablesRequest;
++import org.lance.namespace.model.ListTablesResponse;
++
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.OutputStream;
++import java.lang.reflect.Method;
++import java.lang.reflect.Modifier;
++import java.net.InetSocketAddress;
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayDeque;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.Deque;
++import java.util.HashMap;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.atomic.AtomicInteger;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++/**
++ * Mock HTTP coverage for namespace throttle retries.
++ *
++ * <p>The server speaks the namespace error body Lance's REST client classifies: code 21 is
++ * throttling (HTTP 429) and code 17 is service unavailable (HTTP 503). A 429 with a plain-text body
++ * is not a namespace error. The transport reports it as an internal error that still names status
++ * 429, so reads can retry it. A bare 503 surfaces on the first attempt.
++ */
++public class RetryingRestNamespaceTest {
++  private HttpServer server;
++  private final AtomicInteger calls = new AtomicInteger();
++  private final Deque<Reply> replies = new ArrayDeque<Reply>();
++  private ThrottleRetry.Sleeper originalSleeper;
++
++  @BeforeEach
++  public void setUp() throws IOException {
++    originalSleeper = ThrottleRetry.sleeper;
++    ThrottleRetry.sleeper = millis -> {};
++    server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
++    server.createContext(
++        "/",
++        exchange -> {
++          calls.incrementAndGet();
++          drain(exchange.getRequestBody());
++          Reply reply = replies.removeFirst();
++          byte[] body = reply.body.getBytes(StandardCharsets.UTF_8);
++          if (reply.retryAfter != null) {
++            exchange.getResponseHeaders().set("Retry-After", reply.retryAfter);
++          }
++          exchange.sendResponseHeaders(reply.status, body.length);
++          try (OutputStream out = exchange.getResponseBody()) {
++            out.write(body);
++          }
++        });
++    server.start();
++  }
++
++  @AfterEach
++  public void tearDown() {
++    ThrottleRetry.sleeper = originalSleeper;
++    if (server != null) {
++      server.stop(0);
++    }
++  }
++
++  @Test
++  public void retries429Then200() throws Exception {
++    enqueue(429, 21, "Too many requests");
++    enqueue(200, "{\"tables\":[\"events\"]}");
++
++    ListTablesResponse response = namespace().listTables(listTables());
++
++    assertTrue(response.getTables().contains("events"));
++    assertEquals(2, calls.get());
++  }
++
++  @Test
++  public void doesNotRetry400() {
++    enqueue(400, 13, "bad request");
++
++    LanceNamespace namespace = namespace();
++    assertThrows(InvalidInputException.class, () -> namespace.listTables(listTables()));
++    assertEquals(1, calls.get());
++  }
++
++  @Test
++  public void retriesAreBounded() {
++    for (int i = 0; i < 8; i++) {
++      enqueue(429, 21, "Too many requests");
 +    }
 +
-+    /// Returns `true` if every row emitted by [`Self::apply`] is guaranteed to have the same
-+    /// `split_id` (`0`), so even a subsequent shuffle cannot disturb `split_id` ordering.
-+    pub(crate) fn has_single_split(&self) -> bool {
-+        match &self.strategy {
-+            SplitStrategy::NoSplit => true,
-+            SplitStrategy::Sequential { sizes }
-+            | SplitStrategy::Random { sizes, .. }
-+            | SplitStrategy::Bootstrap { sizes, .. } => sizes.is_single_split(),
-+            SplitStrategy::Hash { split_weights, .. } => split_weights.len() <= 1,
-+            SplitStrategy::Calculated { .. } => false,
-         }
-     }
- 
-@@ -675,6 +696,14 @@ impl Default for SplitSizes {
- }
- 
- impl SplitSizes {
-+    pub(crate) fn is_single_split(&self) -> bool {
-+        match self {
-+            Self::Percentages(percentages) => percentages.len() <= 1,
-+            Self::Counts(counts) => counts.len() <= 1,
-+            Self::Fixed(num_splits) => *num_splits <= 1,
-+        }
++    LanceNamespace namespace = namespace();
++    assertThrows(ThrottlingException.class, () -> namespace.listTables(listTables()));
++    assertEquals(ThrottleRetry.MAX_RETRIES + 1, calls.get());
++  }
++
++  @Test
++  public void retries503OnARead() throws Exception {
++    enqueue(503, 17, "unavailable");
++    enqueue(200, "{\"tables\":[\"events\"]}");
++
++    namespace().listTables(listTables());
++
++    assertEquals(2, calls.get());
++  }
++
++  @Test
++  public void doesNotRetry503OnAWrite() {
++    enqueue(503, 17, "unavailable");
++    enqueue(200, "{}");
++
++    LanceNamespace namespace = namespace();
++    assertThrows(
++        ServiceUnavailableException.class,
++        () ->
++            namespace.
+```
+
+**File**: `java/lancedb-core/src/test/java/com/lancedb/ThrottleRetryTest.java` (added, +233/-0)
+```diff
+@@ -0,0 +1,233 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.lancedb;
++
++import org.junit.jupiter.api.Test;
++import org.lance.namespace.errors.InternalException;
++import org.lance.namespace.errors.InvalidInputException;
++import org.lance.namespace.errors.ServiceUnavailableException;
++import org.lance.namespace.errors.ThrottlingException;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++/** Unit tests for the throttle backoff decision, with no HTTP and no native library. */
++public class ThrottleRetryTest {
++
++  @Test
++  public void throttlingIsRetriedForWritesAndReads() {
++    assertTrue(ThrottleRetry.shouldRetry(new ThrottlingException("limited"), false));
++    assertTrue(ThrottleRetry.shouldRetry(new ThrottlingException("limited"), true));
++  }
++
++  @Test
++  public void serviceUnavailableIsRetriedOnlyForReads() {
++    ServiceUnavailableException unavailable = new ServiceUnavailableException("down");
++    assertTrue(ThrottleRetry.shouldRetry(unavailable, true));
++    assertFalse(ThrottleRetry.shouldRetry(unavailable, false));
++  }
++
++  @Test
++  public void otherClientErrorsAreNotRetried() {
++    assertFalse(ThrottleRetry.shouldRetry(new InvalidInputException("bad"), true));
++    assertFalse(ThrottleRetry.shouldRetry(new IllegalStateException("nope"), true));
++  }
++
++  @Test
++  public void plainText429IsRetriedOnlyForReads() {
++    InternalException throttled = plainTextThrottle(429, "too many requests");
++    assertFalse(ThrottleRetry.shouldRetry(throttled, false));
++    assertTrue(ThrottleRetry.shouldRetry(throttled, true));
++  }
++
++  @Test
++  public void unparsed503AndOtherInternalErrorsAreNotRetried() {
++    assertFalse(ThrottleRetry.shouldRetry(plainTextThrottle(503, "unavailable"), true));
++    assertFalse(ThrottleRetry.shouldRetry(plainTextThrottle(503, "unavailable"), false));
++    assertFalse(
++        ThrottleRetry.shouldRetry(plainTextThrottle(500, "see status=429 in the body"), true));
++    assertFalse(ThrottleRetry.shouldRetry(new InternalException("internal oops"), true));
++    assertFalse(ThrottleRetry.shouldRetry(new InternalException((String) null), true));
++  }
++
++  @Test
++  public void readDoesNotRetryWhenTheBodyEchoesA429ParseFailure() {
++    String echoed = "Failed to parse error response: status=429 Too Many Requests";
++    InternalException status500 =
++        plainTextStatus(
++            "500 Internal Server Error",
++            echoed + ", error=Error(\"expected ident\", line: 1, column: 2)");
++    InternalException status503 =
++        plainTextStatus(
++            "503 Service Unavailable",
++            echoed + ", error=Error(\"expected ident\", line: 1, column: 2)");
++    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
++    ThrottleRetry.sleeper = millis -> {};
++    try {
++      assertEquals(1, attemptsBeforeInternalError(status500, true));
++      assertEquals(1, attemptsBeforeInternalError(status503, true));
++    } finally {
++      ThrottleRetry.sleeper = original;
 +    }
++  }
 +
-     pub fn validate(&self, num_rows: u64) -> Result<()> {
-         match self {
-             Self::Percentages(percentages) => {
-@@ -1575,4 +1604,197 @@ mod tests {
-             Err(Error::InvalidInput { .. })
-         ));
-     }
++  @Test
++  public void writeDoesNotRetryStructuredInternalErrorQuoting429() {
++    // A structured internal error can carry the same JNI message as an unparsed HTTP 429.
++    InternalException error = plainTextThrottle(429, "too many requests");
++    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
++    ThrottleRetry.sleeper = millis -> {};
++    try {
++      assertEquals(1, attemptsBeforeInternalError(error, false));
++    } finally {
++      ThrottleRetry.sleeper = original;
++    }
++  }
 +
-+    #[test]
-+    fn test_orders_by_split_id() {
-+        let ordered_strategies = vec![
-+            SplitStrategy::NoSplit,
-+            SplitStrategy::Sequential {
-+                sizes: SplitSizes::Fixed(2),
-+            },
-+            SplitStrategy::Random {
-+                seed: Some(42),
-+                sizes: SplitSizes::Fixed(2),
-+                clump_size: None,
-+            },
-+            SplitStrategy::Bootstrap {
-+                num_samples: 100,
-+                sizes: SplitSizes::Fixed(2),
-+                seed: Some(42),
-+            },
-+        ];
-+        for strategy in ordered_strategies {
-+            let splitter = Splitter::new(TemporaryDirectory::None, strategy);
-+            assert!(
-+                splitter.orders_by_split_id(),
-+                "expected orders_by_split_id() == true for {:?}",
-+                splitter.strategy
-+            );
-+        }
++  @Test
++  public void readRetriesTheLivePlainText429Message() {
++    InternalException live = plainTextThrottle(429, "too many requests");
 +
-+        let unordered_strategies = vec![
-+            SplitStrategy::Hash {
-+                columns: vec!["value".to_string()],
-+                split_weights: vec![1],
-+                discard_weight: 0,
-+            },
-+            SplitStrategy::Hash {
-+                columns: vec!["value".to_string()],
-+                split_weights: vec![1, 2],
-+                discard_weight: 0,
-+            },
-+            SplitStrategy::Calculated {
-+                calculation: "value % 3".to_string(),
-+            },
-+        ];
-+        for strategy in unordered_strategies {
-+            let splitter = Splitter::new(TemporaryDirectory::None, strategy);
-+            assert!(
-+                !splitter.orders_by_split_id(),
-+                "expected orde
++    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
++    ThrottleRetry.sleeper = millis -> {};
++    try {
++      int[] calls = {0};
++      String value =
++          ThrottleRetry.call(
++              () -> {
++                calls[0]++;
++                if (calls[0] == 1) {
++                  throw live;
++                }
++                return "ok";
++              },
++              true);
++      assertEquals("ok", value);
++      assertEquals(2, calls[0]);
++    } finally {
++      ThrottleRetry.sleeper = original;
++    }
++  }
++
++  @Test
++  public void backoffDoublesFrom250MillisecondsAndHonorsRetryAfter() {
++    assertEquals(250L, ThrottleRetry.delayMillis(0, null, 0));
++    assertEquals(500L, ThrottleRetry.delayMillis(1, null, 0));
++    assertEquals(1_000L, ThrottleRetry.delayMillis(2, null, 0));
++    assertEq
+```
+
+---
+
+### Incident Patch 3: `00daf940` (2026-12-07)
+**Commit Message**: fix(deps): update serde_json to 1.0.157 (#5474)
+
+The Rust `deny` job on `main` rejects the locked `serde_json` release.
+Update the workspace and standalone Rust documentation lockfiles to
+`1.0.157`, which resolves both RustSec advisories. [Failing
+job](https://github.com/lancedb/lancedb/actions/runs/47793763133/job/146542543659)
+·
+[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html)
+·
+[RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -10444,9 +10444,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "foldhash 0.2.0",
+  "indexmap 2.14.0",
+```
+
+**File**: `docs/web-tests/rs/Cargo.lock` (modified, +2/-2)
+```diff
+@@ -5687,9 +5687,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.150"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5420** (2026-12-04): ci(rust): cap Linux Cargo build jobs at two (@Xuanwo)
-- **PR #5414** (2026-12-03): fix(python): skip null texts when reranking with AnswerDotAI/ColBERT (@AsadullahMaliyawala)
-- **PR #5413** (2026-12-03): fix(cli): preserve ring TLS with newer rustls (@Xuanwo)
-- **PR #5408** (2026-12-03): fix(python): write pandas.NA as NULL in table.update (@AsadullahMaliyawala)
-- **PR #5407** (2026-12-03): fix(dataloader): correct inverted orders_by_split_id and skip single-split sorts (@aldarund)
-- **PR #5406** (2026-12-03): fix(python): retain refresh row counts in job previews (@jackye1995)
+- **PR #5493** (2026-12-08): fix(python): isolate merge insert timeout per execution (@leninworld)
+- **PR #5491** (2026-12-08): fix(python): validate token dimensions for generated multivector columns (@ApacheWang)
+- **PR #5490** (2026-12-08): fix(python): renew assumed-role credentials in bedrock-text (@SanyamWadhwa07)
+- **PR #5488** (2026-12-08): fix(python): skip null rows in Jina source embeddings (@AsadullahMaliyawala)
+- **PR #5487** (2026-12-08): fix(python): embed each row on its own with voyage-context models (@SanyamWadhwa07)
+- **PR #5485** (2026-12-08): fix(python): serialize dict and list values in DataFrame JSON columns (@AsadullahMaliyawala)
 
 ---
 
@@ -2146,69 +2268,61 @@ within-split draw order; inverting it would introduce a regression.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bound reader buffering by bytes instead of batch count
+## X. python): renew assumed-role credentials in bedrock-text
 
 **RULE**:
-When implementing operations in `rust/lancedb/src/data/scannable.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/embeddings/bedrock.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c59441b1`: bound reader buffering by bytes instead of batch count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f027d11a`: python): renew assumed-role credentials in bedrock-text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/data/scannable.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/embeddings/bedrock.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Byte budget for the blocking-reader bridge.
-///
-/// Bounds the producer plus the channel queue by bytes, not just by batch
-/// count: two very large batches would otherwise pin an unbounded amount of
-/// memory. The budget is released when the consumer receives a batch, so one
-/// batch may be in flight downstream on top of this limit.
-const READER_BUFFER_BYTES: usize = 64 * 1024 * 1024;
+    def _runtime_client(self, session):
+        botocore = attempt_import_or_raise("botocore")
 
-struct ByteBudget {
-    limit: usize,
-    used: std::sync::Mutex<usize>,
-    available: std::sync::Condvar,
-}
+        def assume_role():
+            credentials = sts.assume_role(
+                RoleArn=self.assumed_role,
+                RoleSessionName=self.role_session_name,
+            )["Credentials"]
+            return {
+                "access_key": credentials["AccessKeyId"],
+                "secret_key": credentials["SecretAccessKey"],
+                "token": credentials["SessionToken"],
+                "expiry_time": credentials["Expiration"].isoformat(),
+            }
 
-impl ByteBudget {
-    fn new(limit: usize) -> Arc<Self> {
-        Arc::new(Self {
-            limit: limit.max(1),
-            used: std::sync::Mutex::new(0),
-            available: std::sync::Condvar::new(),
-        })
-    }
-
-    fn acquire(self: &Arc<Self>, bytes: usize) -> ByteBudgetGuard {
-        let oversized = bytes >= self.limit;
-        let charge = if oversized { self.limit } else { bytes.max(1) };
-        let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
-        if oversized {
-            // A batch larger than the whole budget cannot be admitted alongside
-            // anything else: wait for the bridge to drain, then let it through
-            // alone 
+        # The role's credentials expire, after an hour by default. botocore calls
+        # assume_role again before that, so the cached client keeps working.
+        role_session = botocore.session.Session(profile=self.profile_name)
+        role_session._credentials = botocore.credentials.DeferredRefreshableCredentials(
+            refresh_using=assume_role, method="sts-assume-role"
+        return self._runtime_client(boto3.Session(botocore_session=role_session))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
-                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
-                        return;
-                // A panic in the reader must not look like a clean EOF: the
-                // write path would otherwise commit a silently truncated input.
-                let _ = tx.blocking_send(Err(Error::Runtime {
-                    message: "RecordBatchReader panicked while producing a batch".to_string(),
-                }));
-                if let Some(item) = rx.recv().await {
+    def _runtime_client(self, session, **credentials):
+            **credentials,
+        credentials = sts.assume_role(
+            RoleArn=self.assumed_role,
+            RoleSessionName=self.role_session_name,
+        )["Credentials"]
+        return self._runtime_client(
+            session,
+            aws_access_key_id=credentials["AccessKeyId"],
+            aws_secret_access_key=credentials["SecretAccessKey"],
+            aws_session_token=credentials["SessionToken"],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c59441b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f027d11a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

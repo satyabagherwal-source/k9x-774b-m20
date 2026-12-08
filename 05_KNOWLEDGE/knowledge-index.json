@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T14:12:51.206Z",
+  "last_updated": "2026-12-08T14:23:26.305Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32445,
+  "total_items": 32448,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218567,8 +218567,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "2a153c97",
-      "content_hash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
+      "source_version": "6a19ad65",
+      "content_hash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -218696,6 +218696,11 @@
           "number": 12716,
           "title": "build float vector columns from a flat typed array",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12936,
+          "title": "renew assumed-role credentials in bedrock-text",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218703,7 +218708,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T07:15:26.702Z",
+      "verified_at": "2026-12-08T14:23:17.929Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218757,10 +218762,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "2a153c97",
-      "content_hash": "c822e68c1571f4265bd144c0bd68565360c22dbd4046d6dfbf1b0e3a85945dd3",
+      "source_version": "6a19ad65",
+      "content_hash": "cd48e2487274dab643c43db54213bb8a7c5e9cc9952fbc5aa725c6e15af142de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:15:28.092Z"
+      "persisted_at": "2026-12-08T14:23:19.102Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -244754,9 +244759,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef85d45c4448cb2356351911298468d6eb38952b42b4d582013716963396abd1",
+      "content_hash": "f4c10bbbf4b26f3631458d39f8c445c3133bb20e3aaa085ff71016da3fcec4fb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T14:12:49.788Z"
+      "persisted_at": "2026-12-08T14:23:26.305Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -255893,10 +255898,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "dad023b8",
-      "content_hash": "2c94d003828bb329bcdb2127891d35e19dbf40055f6166ef77545054e84ac65d",
+      "source_version": "6a19ad65",
+      "content_hash": "d1ba74cca8b0cdac8ff1288e54c80abe258bab34946b8f55aacddc69e54cc061",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:05:03.495Z"
+      "persisted_at": "2026-12-08T14:23:18.846Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -256132,9 +256137,9 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b142929f738fc3e5eb278b7c1f11ea3fc31b0e6b6bd8bcec1ecf9219a1c73366",
+      "content_hash": "16eace98356cdb7fab8e22aa71a861b349e42e898731d66abadf5150594f0a1f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:39:53.270Z"
+      "persisted_at": "2026-12-08T14:23:24.065Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings",
@@ -256156,9 +256161,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb0dfcd7cab99c090d7bfef24401bcc774cb2aeb60a559317e0233f0c9120976",
+      "content_hash": "77c4e460e040a2d8d0dc06fb3be2c35421bda635be62a36f57d834faf9f0d5af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:15:36.069Z"
+      "persisted_at": "2026-12-08T14:23:24.324Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -268512,7 +268517,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
       "source_version": "hf-pika-labs-pika-h3-flex",
-      "content_hash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
+      "content_hash": "5207098bca3b84a02efa158753e94c7a6c224a41ba2620de3aff11ecaa17a1db",
       "dossier_path": "07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md",
       "promoted_rules": [],
@@ -268521,7 +268526,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:19:36.737Z",
+      "verified_at": "2026-12-08T14:23:03.283Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268538,9 +268543,9 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "repository": "Pika-Labs/Pika-H3-Flex",
       "source_version": "hf-pika-labs-pika-h3-flex",
-      "content_hash": "16b8981eb7d79bfc7e3e14913e4d80d490055c7502bef8ae8fd1d6f4c02b588d",
+      "content_hash": "c224d0aa94d58e5be22a83bf764b89a61b072ac2fae24be4afc238c3a55fcc97",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:19:37.504Z"
+      "persisted_at": "2026-12-08T14:23:03.948Z"
     },
     "rule-8732": {
       "learning_id": "rule-8732",
@@ -268690,9 +268695,9 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
       "source_version": "HEAD",
-      "content_hash": "063cc6b711da9373d221ea7a38c37d6f205968a0f26b5d969c42585740a6b2ef",
+      "content_hash": "75a42e379d8f9ed90805743a0742ca0b98c41d9ff444475cd8f2e385a5d041eb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:19:59.030Z"
+      "persisted_at": "2026-12-08T14:23:22.415Z"
     },
     "rule-8736": {
       "learning_id": "rule-8736",
@@ -451424,6 +451429,44 @@
       "content_hash": "42713e734c82068ac8830b305dad55e8c8765d5ddf6a9273865e2dd36d4bab56",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T13:56:43.397Z"
+    },
+    "rule-12936": {
+      "learning_id": "rule-12936",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12936,
+      "title": "renew assumed-role credentials in bedrock-text",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "6a19ad65",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T14:23:17.929Z"
+    },
+    "candidate_directive-renew-assumed-role-credentials-in-bedrock-text": {
+      "item_id": "candidate_directive-renew-assumed-role-credentials-in-bedrock-text",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HHD8-renew-assumed-role-credentials-in-bedrock-text.md",
+      "title": "renew assumed-role credentials in bedrock-text",
+      "repository": "lancedb/lancedb",
+      "source_version": "6a19ad65",
+      "content_hash": "17a23d68c3639824a788606490995508ea3d3b72ceba7b9bb91066debcd21740",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T14:23:18.576Z"
+    },
+    "candidate_directive-python-renew-assumed-role-credentials-in-bedrock-text": {
+      "item_id": "candidate_directive-python-renew-assumed-role-credentials-in-bedrock-text",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HLDW-python-renew-assumed-role-credentials-in-bedrock-text.md",
+      "title": "python): renew assumed-role credentials in bedrock-text",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "252e67fb1519129dd2c8bc8f2a05d8e6fb10a940a35d0f0e931d22cee3d16f4d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T14:23:23.784Z"
     }
   },
   "ai-builder-brain": {

@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "2a153c97",
+    "sourceVersion": "6a19ad65",
     "license": "Apache-2.0",
-    "contentHash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
-    "lastHarvestedAt": "2026-12-07T07:15:27.127Z",
+    "contentHash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
+    "lastHarvestedAt": "2026-12-08T14:23:18.257Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -11555,8 +11555,8 @@
     "sourceUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceVersion": "hf-pika-labs-pika-h3-flex",
     "license": "Open-Source",
-    "contentHash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
-    "lastHarvestedAt": "2026-12-03T23:19:37.121Z",
+    "contentHash": "5207098bca3b84a02efa158753e94c7a6c224a41ba2620de3aff11ecaa17a1db",
+    "lastHarvestedAt": "2026-12-08T14:23:03.640Z",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex"
   },
   "hf-liquidai-lfm3-audio-2b": {

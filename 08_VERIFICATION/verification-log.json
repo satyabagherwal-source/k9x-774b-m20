@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-T0QR",
-    "timestamp": "2026-12-06T04:41:04.515Z",
-    "repository": "Qwen/Qwen3-4B",
-    "learningId": "learn-huggingface-qwen-qwen3-4b",
-    "contentHash": "85a9a832947adf63455d4cb2b32d714a6f03f6e82885496b98fb3c3202c7d9de",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-T2E0",
-    "timestamp": "2026-12-06T04:41:06.648Z",
-    "repository": "herdrdev/herdr",
-    "learningId": "learn-github-herdrdev-herdr",
-    "contentHash": "d6d36f5eb448951ab53e1d91ea0ed91f7f2fcb1c0aeeb48fff88e031f0da5553",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-T70J",
     "timestamp": "2026-12-06T04:41:12.643Z",
     "repository": "wquguru/cicada",
@@ -7492,6 +7462,36 @@
     "contentHash": "201e4b23f73ea128a6aba43e63d6fcb99b67b1b8c85ddcb1e6516bcd3fda367f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-H5UA",
+    "timestamp": "2026-12-08T14:23:03.634Z",
+    "repository": "Pika-Labs/Pika-H3-Flex",
+    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
+    "contentHash": "5207098bca3b84a02efa158753e94c7a6c224a41ba2620de3aff11ecaa17a1db",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-HH4B",
+    "timestamp": "2026-12-08T14:23:18.251Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T14:12:47.279Z",
-    "lastVerified": "2026-12-08T14:12:47.279Z",
+    "lastChecked": "2026-12-08T14:23:21.871Z",
+    "lastVerified": "2026-12-08T14:23:21.871Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -109,8 +109,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T05:57:48.200Z",
-    "lastVerified": "2026-12-08T05:57:48.200Z",
+    "lastChecked": "2026-12-08T14:23:10.272Z",
+    "lastVerified": "2026-12-08T14:23:10.272Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -140,12 +140,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T13:34:56.594Z",
-    "lastVerified": "2026-12-08T13:34:56.594Z",
+    "lastChecked": "2026-12-08T14:23:15.317Z",
+    "lastVerified": "2026-12-08T14:23:15.317Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -154,7 +154,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fecdc9e0"
   },
   "rtk-ai-rtk": {
     "name": "rtk-ai/rtk",
@@ -2065,14 +2066,14 @@
     "officialUrl": "https://github.com/lancedb/lancedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T07:15:25.470Z",
-    "lastVerified": "2026-12-07T07:15:25.470Z",
+    "lastChecked": "2026-12-08T14:23:16.714Z",
+    "lastVerified": "2026-12-08T14:23:16.714Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
+    "contentHash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5615,9 +5616,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-06T23:33:41.299Z",
+    "lastChecked": "2026-12-08T14:23:00.231Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-06T23:33:41.299Z"
+    "lastVerified": "2026-12-08T14:23:00.231Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -5997,9 +5998,9 @@
   "octodns-octodns": {
     "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
-    "lastChecked": "2026-12-07T10:14:01.686Z",
+    "lastChecked": "2026-12-08T14:23:07.751Z",
     "revisionIdentifier": "31bb4d3b",
-    "lastVerified": "2026-12-07T10:14:01.686Z"
+    "lastVerified": "2026-12-08T14:23:07.751Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -10637,9 +10638,9 @@
   "gonzalezreal-swift-markdown-ui": {
     "name": "swift-markdown-ui",
     "officialUrl": "https://github.com/gonzalezreal/swift-markdown-ui",
-    "lastChecked": "2026-12-05T13:36:02.371Z",
+    "lastChecked": "2026-12-08T14:23:05.379Z",
     "revisionIdentifier": "8371aeb3",
-    "lastVerified": "2026-12-05T13:36:02.371Z"
+    "lastVerified": "2026-12-08T14:23:05.379Z"
   },
   "scrapy-scrapy": {
     "name": "scrapy/scrapy",
@@ -13632,12 +13633,12 @@
     "officialUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T23:19:36.045Z",
-    "lastVerified": "2026-12-03T23:19:36.045Z",
+    "lastChecked": "2026-12-08T14:23:02.749Z",
+    "lastVerified": "2026-12-08T14:23:02.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-    "contentHash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
+    "contentHash": "5207098bca3b84a02efa158753e94c7a6c224a41ba2620de3aff11ecaa17a1db",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

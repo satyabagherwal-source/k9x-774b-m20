@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T14:12:44.218Z",
-  "total_cycles_completed": 16205,
-  "total_learnings_persisted": 16205,
-  "total_rules_promoted": 14009,
+  "last_updated": "2026-12-08T14:23:18.263Z",
+  "total_cycles_completed": 16207,
+  "total_learnings_persisted": 16207,
+  "total_rules_promoted": 14010,
   "history": [
-    {
-      "timestamp": "2026-12-07T17:50:46.832Z",
-      "repository": "sharkdp/fd",
-      "learningId": "learn-github-sharkdp-fd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T17:50:48.642Z",
-      "repository": "DevExpress/testcafe",
-      "learningId": "learn-github-devexpress-testcafe",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T18:01:54.890Z",
       "repository": "codewhale-hq/Codewhale",
@@ -1403,6 +1389,20 @@
       "repository": "LiconStudio/Minimax-H3-VBVR",
       "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T14:23:03.646Z",
+      "repository": "Pika-Labs/Pika-H3-Flex",
+      "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T14:23:18.263Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

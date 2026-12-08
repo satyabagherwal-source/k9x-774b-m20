@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T14:12:50.958Z",
+  "last_updated": "2026-12-08T14:23:26.305Z",
   "total_records": 3633,
   "domains": {
     "A": {
@@ -19283,8 +19283,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ef85d45c4448cb2356351911298468d6eb38952b42b4d582013716963396abd1",
-      "created_at": "2026-12-08T14:12:49.788Z"
+      "content_hash": "f4c10bbbf4b26f3631458d39f8c445c3133bb20e3aaa085ff71016da3fcec4fb",
+      "created_at": "2026-12-08T14:23:26.305Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -22127,8 +22127,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "2c94d003828bb329bcdb2127891d35e19dbf40055f6166ef77545054e84ac65d",
-      "created_at": "2026-12-04T04:05:03.495Z"
+      "content_hash": "d1ba74cca8b0cdac8ff1288e54c80abe258bab34946b8f55aacddc69e54cc061",
+      "created_at": "2026-12-08T14:23:18.846Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -22188,8 +22188,8 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-learnings-technical-construction-intelligence-lancedb-lancedb-le.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "b142929f738fc3e5eb278b7c1f11ea3fc31b0e6b6bd8bcec1ecf9219a1c73366",
-      "created_at": "2026-12-02T10:39:53.270Z"
+      "content_hash": "16eace98356cdb7fab8e22aa71a861b349e42e898731d66abadf5150594f0a1f",
+      "created_at": "2026-12-08T14:23:24.065Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants",
@@ -25377,8 +25377,8 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-research-knowledge-intelligence-pika-labs-pika-h3-flex.md",
       "repository": "Pika-Labs/Pika-H3-Flex",
-      "content_hash": "16b8981eb7d79bfc7e3e14913e4d80d490055c7502bef8ae8fd1d6f4c02b588d",
-      "created_at": "2026-12-03T23:19:37.504Z"
+      "content_hash": "c224d0aa94d58e5be22a83bf764b89a61b072ac2fae24be4afc238c3a55fcc97",
+      "created_at": "2026-12-08T14:23:03.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -25386,8 +25386,8 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-learnings-research-knowledge-intelligence-hf-pika-labs.md",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
-      "content_hash": "063cc6b711da9373d221ea7a38c37d6f205968a0f26b5d969c42585740a6b2ef",
-      "created_at": "2026-12-03T23:19:59.030Z"
+      "content_hash": "75a42e379d8f9ed90805743a0742ca0b98c41d9ff444475cd8f2e385a5d041eb",
+      "created_at": "2026-12-08T14:23:22.415Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants",
