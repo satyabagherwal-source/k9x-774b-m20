@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T05:45:54.372Z",
-  "total_records": 3616,
+  "last_updated": "2026-12-08T05:58:09.538Z",
+  "total_records": 3618,
   "domains": {
     "A": {
       "total": 34,
@@ -1545,7 +1545,7 @@
       ]
     },
     "G": {
-      "total": 576,
+      "total": 578,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2122,7 +2122,9 @@
         "domain_intelligence-architecture-intelligence-rollup-rollup-core-invariants",
         "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-igorescodro-alkaa-core-invariants",
-        "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-pku-dair-autosci-core-invariants",
+        "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants"
       ]
     },
     "H": {
@@ -13007,8 +13009,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "7acd8549b6af01cc706c5fd7c3f05fcbd2c795f68024e0fd73865194d461292d",
-      "created_at": "2026-12-08T05:22:52.880Z"
+      "content_hash": "b823be40f0bf66442d8123e3159d5f6c2823fa82ad39d2bc8a5757d9d249e532",
+      "created_at": "2026-12-08T05:58:09.538Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -29773,8 +29775,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/flint-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-flint-gguf-research-knowledge-intelligence-unsloth-flint-gguf-core-in.md",
       "repository": "unsloth/flint-GGUF",
-      "content_hash": "78be55f31e1c1a95c4637d3de91998d16c79f33e9e495028b2983eb9883d4fec",
-      "created_at": "2026-12-03T18:36:37.246Z"
+      "content_hash": "ba5089655fcc2e1840f60138f8229da89bd06702dfefcee3001d59a4bc7f08cd",
+      "created_at": "2026-12-08T05:57:42.673Z"
     },
     "domain_intelligence-architecture-intelligence-arxanas-git-branchless-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-arxanas-git-branchless-learnings-core-invariants",
@@ -29791,8 +29793,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-flint-gguf-learnings-research-knowledge-intelligence-hf-unsloth-flint.md",
       "repository": "hf-unsloth-flint-gguf-learnings",
-      "content_hash": "016e568013c0b0e1bbae0d22c94db6894342ee65a37511889d28a43739145499",
-      "created_at": "2026-12-03T18:36:54.966Z"
+      "content_hash": "ae7fc55731667d67283feea2defd83bc7f246fa5bdd6889a35d5a53418fcfa28",
+      "created_at": "2026-12-08T05:58:08.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-m3-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-m3-1-flash-core-invariants",
@@ -45976,8 +45978,8 @@
       "title": "Technical Construction Intelligence: zoontek/react-native-permissions Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-technical-construction-intelligence-zoontek-rea.md",
       "repository": "zoontek/react-native-permissions",
-      "content_hash": "2305fc02b3378c50a62b738e2f0d518551ce9a5fc0a88c029b2dac271dcacb3b",
-      "created_at": "2026-11-25T13:49:27.135Z"
+      "content_hash": "ee6e9ede46a3834e0163b11b03dac4e21615f5e17bdae568a3dd2be1e4e05a86",
+      "created_at": "2026-12-08T05:57:50.146Z"
     },
     "DOM-D-C2696C97": {
       "record_id": "DOM-D-C2696C97",
@@ -56630,8 +56632,8 @@
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "repository": "datalevin/datalevin",
-      "content_hash": "bd4eac9d6599de25bc40784134579c68c8e6df08ea611b10ac1f929d8a5ee0f6",
-      "created_at": "2026-12-05T23:17:54.910Z"
+      "content_hash": "1a8da6750072cfe6d4e5e02434acdca5781057f794ed65015b21d23d018de878",
+      "created_at": "2026-12-08T05:57:56.871Z"
     },
     "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
@@ -63047,6 +63049,24 @@
       "repository": "boardui-boardui-learnings",
       "content_hash": "fb19b2f82ee2d8cfd6cadd6ddfc59d364393788c37f7add7662770de005d16ea",
       "created_at": "2026-12-08T05:00:20.073Z"
+    },
+    "domain_intelligence-architecture-intelligence-pku-dair-autosci-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-pku-dair-autosci-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: PKU-DAIR/AutoSci Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pku-dair-autosci-architecture-intelligence-pku-dair-autosci-core-invariants.md",
+      "repository": "PKU-DAIR/AutoSci",
+      "content_hash": "8e41d776777c3fbaa99ae34d246c5f33693810615ae3265149e17671359c4e5e",
+      "created_at": "2026-12-08T05:57:39.895Z"
+    },
+    "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pku-dair-autosci-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pku-dair-autosci-learnings-architecture-intelligence-pku-dair-autosci-learnings-.md",
+      "repository": "pku-dair-autosci-learnings",
+      "content_hash": "5730fa5287d694665481afb4553612aa2a609c0b5a9ede25a4c8a75bca996bab",
+      "created_at": "2026-12-08T05:58:06.981Z"
     }
   }
 }

@@ -23584,5 +23584,20 @@
     "qualityScore": 931,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-08T04:56:40.033Z"
+  },
+  {
+    "name": "AutoSci",
+    "fullName": "PKU-DAIR/AutoSci",
+    "url": "https://github.com/PKU-DAIR/AutoSci",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "AutoSci: Your Personal Research Agent — an AI partner that remembers all of your research. (https://autosci.pkudair.site | arXiv:2605.31468)",
+    "stars": 1744,
+    "forks": 220,
+    "openIssues": 0,
+    "language": "Python",
+    "qualityScore": 1188,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-08T05:53:53.580Z"
   }
 ]

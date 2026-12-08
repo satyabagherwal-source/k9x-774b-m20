@@ -17096,3 +17096,7 @@ Every entry in this ledger must capture:
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `7623594a` | Multi-dimensional audit evidence | 2026-12-08T05:45:37.126Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d7b0d8a1` | Multi-dimensional audit evidence | 2026-12-08T05:45:40.713Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `f8b9a8ac` | Multi-dimensional audit evidence | 2026-12-08T05:45:45.807Z |
+| `learn-github-pku-dair-autosci` | `https://github.com/PKU-DAIR/AutoSci` | `843d829b` | Multi-dimensional audit evidence | 2026-12-08T05:57:39.037Z |
+| `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T05:57:42.245Z |
+| `learn-github-zoontek-react-native-permissions` | `https://github.com/zoontek/react-native-permissions` | `16cef1a5` | Multi-dimensional audit evidence | 2026-12-08T05:57:49.331Z |
+| `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `9395199e` | Multi-dimensional audit evidence | 2026-12-08T05:57:56.406Z |

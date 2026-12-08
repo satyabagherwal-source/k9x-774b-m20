@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T05:45:54.708Z",
-  "total_verified_learnings": 9259,
+  "last_updated": "2026-12-08T05:58:09.897Z",
+  "total_verified_learnings": 9260,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32328,
+  "total_items": 32339,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221123,9 +221123,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7acd8549b6af01cc706c5fd7c3f05fcbd2c795f68024e0fd73865194d461292d",
+      "content_hash": "b823be40f0bf66442d8123e3159d5f6c2823fa82ad39d2bc8a5757d9d249e532",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:22:52.880Z"
+      "persisted_at": "2026-12-08T05:58:09.538Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221135,9 +221135,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaa4947df9bfcee803b19cffd3a64b38c41a0ec068a48b4a3832e3fc2d8a7100",
+      "content_hash": "24b442053f2d36e3bdd244fa4247f01d226de40cc3ae8a9a34b21c6f2a06a098",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:22:53.176Z"
+      "persisted_at": "2026-12-08T05:58:09.897Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -290598,7 +290598,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "3f44a4f0087252bcffe2f556c6de19fa0d05db98ce5a83651116461d979150cd",
+      "content_hash": "73fc04957bcbad12dbb3b71bab174acddf6fd5d74affb2b0f2ba99cb8a96f232",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "promoted_rules": [],
@@ -290607,7 +290607,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:36:36.641Z",
+      "verified_at": "2026-12-08T05:57:41.846Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290624,9 +290624,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/flint-GGUF Core Invariants",
       "repository": "unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "78be55f31e1c1a95c4637d3de91998d16c79f33e9e495028b2983eb9883d4fec",
+      "content_hash": "ba5089655fcc2e1840f60138f8229da89bd06702dfefcee3001d59a4bc7f08cd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:36:37.246Z"
+      "persisted_at": "2026-12-08T05:57:42.673Z"
     },
     "rule-9016": {
       "learning_id": "rule-9016",
@@ -290698,9 +290698,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-flint-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "016e568013c0b0e1bbae0d22c94db6894342ee65a37511889d28a43739145499",
+      "content_hash": "ae7fc55731667d67283feea2defd83bc7f246fa5bdd6889a35d5a53418fcfa28",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:36:54.966Z"
+      "persisted_at": "2026-12-08T05:58:08.140Z"
     },
     "learn-huggingface-minimaxai-minimax-m3-1-flash": {
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
@@ -359691,14 +359691,19 @@
       "slug": "zoontek-react-native-permissions",
       "platform": "github",
       "source_url": "https://github.com/zoontek/react-native-permissions",
-      "source_version": "2dad426e",
-      "content_hash": "98707b02416f064b5ea2d0eec3424394f9ed3b242e7b1ccd73dc700baa54dd4c",
+      "source_version": "16cef1a5",
+      "content_hash": "9b766f2b982c774296af232ad3bb289d0d58e0008119f89e903f03bc9d3c6741",
       "dossier_path": "07_PROJECT_LEARNING/zoontek-react-native-permissions-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zoontek-react-native-permissions-learnings.md",
       "promoted_rules": [
         {
           "number": 10535,
           "title": "Bump version number",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12898,
+          "title": "register newarch/oldarch as Kotlin source directories for AGP 9 built-",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -359707,7 +359712,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T13:49:26.267Z",
+      "verified_at": "2026-12-08T05:57:48.920Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -359749,10 +359754,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-technical-construction-intelligence-zoontek-rea.md",
       "title": "Technical Construction Intelligence: zoontek/react-native-permissions Core Invariants",
       "repository": "zoontek/react-native-permissions",
-      "source_version": "2dad426e",
-      "content_hash": "2305fc02b3378c50a62b738e2f0d518551ce9a5fc0a88c029b2dac271dcacb3b",
+      "source_version": "16cef1a5",
+      "content_hash": "ee6e9ede46a3834e0163b11b03dac4e21615f5e17bdae568a3dd2be1e4e05a86",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T13:49:27.135Z"
+      "persisted_at": "2026-12-08T05:57:50.146Z"
     },
     "rule-10536": {
       "learning_id": "rule-10536",
@@ -419751,8 +419756,8 @@
       "slug": "datalevin-datalevin",
       "platform": "github",
       "source_url": "https://github.com/datalevin/datalevin",
-      "source_version": "fc56446e",
-      "content_hash": "93a4b96c7f456ef72d18a331c33492ae626bb19ea3c595d9ea8916e1c4a7f443",
+      "source_version": "9395199e",
+      "content_hash": "c5a70a8dfc8d750c8b8624fdfadab230ccc6b9eccfe2c8d92ca14697b51200b5",
       "dossier_path": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "promoted_rules": [
@@ -419772,7 +419777,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T23:17:54.056Z",
+      "verified_at": "2026-12-08T05:57:55.999Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -419814,10 +419819,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "repository": "datalevin/datalevin",
-      "source_version": "fc56446e",
-      "content_hash": "bd4eac9d6599de25bc40784134579c68c8e6df08ea611b10ac1f929d8a5ee0f6",
+      "source_version": "9395199e",
+      "content_hash": "1a8da6750072cfe6d4e5e02434acdca5781057f794ed65015b21d23d018de878",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T23:17:54.910Z"
+      "persisted_at": "2026-12-08T05:57:56.871Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin",
@@ -449660,6 +449665,163 @@
       "content_hash": "b086bbdca03a34b534b012afef7b301f6fb12bd344cafd86e3e22c552f295b33",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T05:45:51.591Z"
+    },
+    "learn-github-pku-dair-autosci": {
+      "learning_id": "learn-github-pku-dair-autosci",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "PKU-DAIR/AutoSci",
+      "repository": "PKU-DAIR/AutoSci",
+      "slug": "pku-dair-autosci",
+      "platform": "github",
+      "source_url": "https://github.com/PKU-DAIR/AutoSci",
+      "source_version": "843d829b",
+      "content_hash": "03baddabb7612fa3e685e0712e0d17a41acc7dee9317d4f1eab75b8563d7313d",
+      "dossier_path": "07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12897,
+          "title": "revert malicious requests dependency (supply chain compromise)",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T05:57:38.625Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12897": {
+      "learning_id": "rule-12897",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12897,
+      "title": "revert malicious requests dependency (supply chain compromise)",
+      "source_url": "https://github.com/PKU-DAIR/AutoSci",
+      "source_version": "843d829b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:57:38.625Z"
+    },
+    "candidate_directive-revert-malicious-requests-dependency-supply-chain-compromise": {
+      "item_id": "candidate_directive-revert-malicious-requests-dependency-supply-chain-compromise",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F7KT-revert-malicious-requests-dependency-supply-chain-compromise.md",
+      "title": "revert malicious requests dependency (supply chain compromise)",
+      "repository": "PKU-DAIR/AutoSci",
+      "source_version": "843d829b",
+      "content_hash": "70fb3d773732d73ad1cda04c7f7f728156489dbc70bcf7db65d28d90d1b74001",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:57:39.494Z"
+    },
+    "domain_intelligence-architecture-intelligence-pku-dair-autosci-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-pku-dair-autosci-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pku-dair-autosci-architecture-intelligence-pku-dair-autosci-core-invariants.md",
+      "title": "Architecture Intelligence: PKU-DAIR/AutoSci Core Invariants",
+      "repository": "PKU-DAIR/AutoSci",
+      "source_version": "843d829b",
+      "content_hash": "8e41d776777c3fbaa99ae34d246c5f33693810615ae3265149e17671359c4e5e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:57:39.895Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-pku-dair-autosci": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pku-dair-autosci",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/pku-dair-autosci-verification-protocol-empirical-defect-shield-for-pku-dair-auto.md",
+      "title": "Verification Protocol: Empirical Defect Shield for PKU-DAIR/AutoSci",
+      "repository": "PKU-DAIR/AutoSci",
+      "source_version": "843d829b",
+      "content_hash": "a9663508630aad8675a5a49e016f69a63bb9f62cfcfb8f7e0ed1e926b3aa92b3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T05:57:40.235Z"
+    },
+    "rule-12898": {
+      "learning_id": "rule-12898",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12898,
+      "title": "register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "source_url": "https://github.com/zoontek/react-native-permissions",
+      "source_version": "16cef1a5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:57:48.920Z"
+    },
+    "candidate_directive-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built": {
+      "item_id": "candidate_directive-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FFJB-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "title": "register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "repository": "zoontek/react-native-permissions",
+      "source_version": "16cef1a5",
+      "content_hash": "fd3d4c390f761878a613fd5017336657ce87d9a8f710aa2858d6fac6f185a4af",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T05:57:49.800Z"
+    },
+    "candidate_directive-security-revert-malicious-requests-dependency-supply-chain-compromise": {
+      "item_id": "candidate_directive-security-revert-malicious-requests-dependency-supply-chain-compromise",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FSI7-security-revert-malicious-requests-dependency-supply-chain-compromise.md",
+      "title": "SECURITY: revert malicious requests dependency (supply chain compromise)",
+      "repository": "pku-dair-autosci-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f64123c9c22dcf819d819703ae0f434a0d4c39467c3e7da40fe8c89aab76dd0f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:58:06.615Z"
+    },
+    "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pku-dair-autosci-learnings-architecture-intelligence-pku-dair-autosci-learnings-.md",
+      "title": "Architecture Intelligence: pku-dair-autosci-learnings Core Invariants",
+      "repository": "pku-dair-autosci-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5730fa5287d694665481afb4553612aa2a609c0b5a9ede25a4c8a75bca996bab",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:58:06.981Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-pku-dair-autosci-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pku-dair-autosci-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/pku-dair-autosci-learnings-verification-protocol-empirical-defect-shield-for-pku.md",
+      "title": "Verification Protocol: Empirical Defect Shield for pku-dair-autosci-learnings",
+      "repository": "pku-dair-autosci-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d456c60912e10709b02cebabf6363cb3522e34f2743657272c9de6f44b7b41f1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T05:58:07.321Z"
+    },
+    "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built": {
+      "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FUHO-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "repository": "zoontek-react-native-permissions-learnings",
+      "source_version": "HEAD",
+      "content_hash": "584ac5fba4aa612b905385cad039fade4fef57185ebffef9a06f2b518b510c90",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T05:58:09.181Z"
     }
   },
   "ai-builder-brain": {

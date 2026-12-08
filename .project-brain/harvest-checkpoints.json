@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T05:45:45.820Z",
+  "last_updated": "2026-12-08T05:57:56.420Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12816,14 +12816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zoontek-react-native-permissions",
-      "content_hash": "98707b02416f064b5ea2d0eec3424394f9ed3b242e7b1ccd73dc700baa54dd4c",
-      "verified_at": "2026-11-25T13:49:26.570Z",
+      "content_hash": "9b766f2b982c774296af232ad3bb289d0d58e0008119f89e903f03bc9d3c6741",
+      "verified_at": "2026-12-08T05:57:49.343Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T13:49:26.570Z"
+      "last_updated": "2026-12-08T05:57:49.343Z"
     },
     "obytes/react-native-template-obytes": {
       "repository": "obytes/react-native-template-obytes",
@@ -15861,14 +15861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-flint-gguf",
-      "content_hash": "3f44a4f0087252bcffe2f556c6de19fa0d05db98ce5a83651116461d979150cd",
-      "verified_at": "2026-12-03T18:36:36.982Z",
+      "content_hash": "73fc04957bcbad12dbb3b71bab174acddf6fd5d74affb2b0f2ba99cb8a96f232",
+      "verified_at": "2026-12-08T05:57:42.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:36:36.982Z"
+      "last_updated": "2026-12-08T05:57:42.256Z"
     },
     "gauthierpiarrette/highball": {
       "repository": "gauthierpiarrette/highball",
@@ -21261,14 +21261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-datalevin-datalevin",
-      "content_hash": "93a4b96c7f456ef72d18a331c33492ae626bb19ea3c595d9ea8916e1c4a7f443",
-      "verified_at": "2026-12-05T23:17:54.367Z",
+      "content_hash": "c5a70a8dfc8d750c8b8624fdfadab230ccc6b9eccfe2c8d92ca14697b51200b5",
+      "verified_at": "2026-12-08T05:57:56.419Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T23:17:54.367Z"
+      "last_updated": "2026-12-08T05:57:56.419Z"
     },
     "google/medgemma-2-26B-A4B-it": {
       "repository": "google/medgemma-2-26B-A4B-it",
@@ -21839,6 +21839,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T04:59:55.819Z"
+    },
+    "PKU-DAIR/AutoSci": {
+      "repository": "PKU-DAIR/AutoSci",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-pku-dair-autosci",
+      "content_hash": "03baddabb7612fa3e685e0712e0d17a41acc7dee9317d4f1eab75b8563d7313d",
+      "verified_at": "2026-12-08T05:57:39.050Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T05:57:39.050Z"
     }
   },
   "repos": {

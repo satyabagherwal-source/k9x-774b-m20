@@ -2,20 +2,20 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T05:33:39.822Z",
+  "updated_at": "2026-12-08T05:58:06.083Z",
   "stats": {
-    "total_discovered": 15711,
-    "approved_pending_harvest": 14943,
+    "total_discovered": 15746,
+    "approved_pending_harvest": 14978,
     "harvested_count": 0,
     "rejected_count": 768,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14938,
-      "OFFICIAL_DOCUMENTATION": 439,
+      "COMMUNITY_AND_EXPERT": 14969,
+      "OFFICIAL_DOCUMENTATION": 441,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 107,
       "LEGAL_AND_REGULATORY": 3,
-      "RESEARCH_AND_ACADEMIA": 13
+      "RESEARCH_AND_ACADEMIA": 15
     }
   },
   "sources": {
@@ -340296,6 +340296,776 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
         "fileName": "volcengine-openviking-learnings.md"
+      }
+    },
+    "SRC-330830D94700": {
+      "id": "SRC-330830D94700",
+      "url": "https://github.com/PKU-DAIR/AutoSci",
+      "title": "https://github.com/PKU-DAIR/AutoSci",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:00.128Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-1EC28EE1F4C4": {
+      "id": "SRC-1EC28EE1F4C4",
+      "url": "https://autosci.pkudair.site/",
+      "title": "https://autosci.pkudair.site/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:00.300Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-45B8B84C5849": {
+      "id": "SRC-45B8B84C5849",
+      "url": "https://cdn.jsdelivr.net/npm/marked@14.1.4/lib/marked.esm.js",
+      "title": "https://cdn.jsdelivr.net/npm/marked@14.1.4/lib/marked.esm.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:00.472Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-E17CB13337A4": {
+      "id": "SRC-E17CB13337A4",
+      "url": "https://cdn.jsdelivr.net/npm/cytoscape@3.28.1/+esm",
+      "title": "https://cdn.jsdelivr.net/npm/cytoscape@3.28.1/+esm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:00.673Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-58EAEB62E389": {
+      "id": "SRC-58EAEB62E389",
+      "url": "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/+esm",
+      "title": "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/+esm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:00.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-C1365C98A307": {
+      "id": "SRC-C1365C98A307",
+      "url": "https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.4/+esm",
+      "title": "https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.4/+esm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:01.010Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-1F5095B39775": {
+      "id": "SRC-1F5095B39775",
+      "url": "https://github.com/skyllwt/AutoSci/blob/0575d51ca939fd9e5d7a3eb63cbabd02f0442678/tools/remote.py",
+      "title": "https://github.com/skyllwt/AutoSci/blob/0575d51ca939fd9e5d7a3eb63cbabd02f0442678/tools/remote.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:01.185Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-DCCD9FA1A39E": {
+      "id": "SRC-DCCD9FA1A39E",
+      "url": "https://github.com/skyllwt/OmegaWiki/blob/main/config/README.md",
+      "title": "https://github.com/skyllwt/OmegaWiki/blob/main/config/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:01.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-B048A585EF6D": {
+      "id": "SRC-B048A585EF6D",
+      "url": "https://github.com/pypls/requests.git",
+      "title": "https://github.com/pypls/requests.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:01.533Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-123764B8E81B": {
+      "id": "SRC-123764B8E81B",
+      "url": "https://github.com/PKU-DAIR/AutoSci/discussions",
+      "title": "https://github.com/PKU-DAIR/AutoSci/discussions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:01.704Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-F80EF818B98E": {
+      "id": "SRC-F80EF818B98E",
+      "url": "https://docs.autosci.pkudair.site/",
+      "title": "https://docs.autosci.pkudair.site/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:01.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-A6401780363D": {
+      "id": "SRC-A6401780363D",
+      "url": "https://github.com/PKU-DAIR/AutoSci/issues",
+      "title": "https://github.com/PKU-DAIR/AutoSci/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:02.050Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-93E4802D94B0": {
+      "id": "SRC-93E4802D94B0",
+      "url": "https://github.com/PKU-DAIR/AutoSci/issues/new/choose",
+      "title": "https://github.com/PKU-DAIR/AutoSci/issues/new/choose",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:02.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-EDAE724DD4EA": {
+      "id": "SRC-EDAE724DD4EA",
+      "url": "https://github.com/PKU-DAIR/AutoSci/tree/paper",
+      "title": "https://github.com/PKU-DAIR/AutoSci/tree/paper",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:02.397Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-37EDD4843696": {
+      "id": "SRC-37EDD4843696",
+      "url": "https://github.com/PKU-DAIR/AutoSci/tree/arxiv-v1",
+      "title": "https://github.com/PKU-DAIR/AutoSci/tree/arxiv-v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:02.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-0280999B5FBC": {
+      "id": "SRC-0280999B5FBC",
+      "url": "https://img.shields.io/badge/License-MIT-blue.svg",
+      "title": "https://img.shields.io/badge/License-MIT-blue.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:02.737Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-F8FBF0FDB338": {
+      "id": "SRC-F8FBF0FDB338",
+      "url": "https://img.shields.io/badge/Python-3.9+-yellow.svg",
+      "title": "https://img.shields.io/badge/Python-3.9+-yellow.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:02.912Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-015E33E08C65": {
+      "id": "SRC-015E33E08C65",
+      "url": "https://img.shields.io/badge/main-Claude_Code_stable-d97706.svg",
+      "title": "https://img.shields.io/badge/main-Claude_Code_stable-d97706.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:03.156Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-93109952A743": {
+      "id": "SRC-93109952A743",
+      "url": "https://docs.anthropic.com/en/docs/claude-code",
+      "title": "https://docs.anthropic.com/en/docs/claude-code",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:03.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-D6700F2D2AD2": {
+      "id": "SRC-D6700F2D2AD2",
+      "url": "https://img.shields.io/badge/Codex-preview-111111.svg",
+      "title": "https://img.shields.io/badge/Codex-preview-111111.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:03.514Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-08AB6DB324EE": {
+      "id": "SRC-08AB6DB324EE",
+      "url": "https://developers.openai.com/codex",
+      "title": "https://developers.openai.com/codex",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:03.683Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-40AD4CD2FDFE": {
+      "id": "SRC-40AD4CD2FDFE",
+      "url": "https://img.shields.io/badge/OpenCode-preview-6f42c1.svg",
+      "title": "https://img.shields.io/badge/OpenCode-preview-6f42c1.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:03.852Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-D4108B708F72": {
+      "id": "SRC-D4108B708F72",
+      "url": "https://opencode.ai/",
+      "title": "https://opencode.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:04.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-EB2BDEBA4510": {
+      "id": "SRC-EB2BDEBA4510",
+      "url": "https://img.shields.io/badge/arXiv-2605.31468-b31b1b.svg",
+      "title": "https://img.shields.io/badge/arXiv-2605.31468-b31b1b.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:04.197Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-35D7170DA009": {
+      "id": "SRC-35D7170DA009",
+      "url": "https://arxiv.org/abs/2605.31468",
+      "title": "https://arxiv.org/abs/2605.31468",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "RESEARCH_AND_ACADEMIA",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.95,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:04.366Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-EC5BE781A8ED": {
+      "id": "SRC-EC5BE781A8ED",
+      "url": "https://img.shields.io/badge/status-internal_beta-orange.svg",
+      "title": "https://img.shields.io/badge/status-internal_beta-orange.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:04.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-4020437B60D4": {
+      "id": "SRC-4020437B60D4",
+      "url": "https://autosci.pkudair.site/research",
+      "title": "https://autosci.pkudair.site/research",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:04.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-E0B0B6C60450": {
+      "id": "SRC-E0B0B6C60450",
+      "url": "https://github.com/skyllwt/AutoSci/tree/main",
+      "title": "https://github.com/skyllwt/AutoSci/tree/main",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:04.879Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-80D570ABD521": {
+      "id": "SRC-80D570ABD521",
+      "url": "https://github.com/skyllwt/AutoSci/tree/autosci-codex",
+      "title": "https://github.com/skyllwt/AutoSci/tree/autosci-codex",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:05.053Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-91487307360B": {
+      "id": "SRC-91487307360B",
+      "url": "https://github.com/skyllwt/AutoSci/tree/autosci-opencode",
+      "title": "https://github.com/skyllwt/AutoSci/tree/autosci-opencode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:05.222Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-2653B25B4008": {
+      "id": "SRC-2653B25B4008",
+      "url": "https://github.com/skyllwt/AutoSci/tree/paper",
+      "title": "https://github.com/skyllwt/AutoSci/tree/paper",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:05.395Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-62B17FE72D03": {
+      "id": "SRC-62B17FE72D03",
+      "url": "https://github.com/skyllwt/AutoSci/tree/arxiv-v1",
+      "title": "https://github.com/skyllwt/AutoSci/tree/arxiv-v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:05.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-BA3BF529EF2F": {
+      "id": "SRC-BA3BF529EF2F",
+      "url": "https://github.com/skyllwt/AutoSci.git",
+      "title": "https://github.com/skyllwt/AutoSci.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:05.737Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-037E0300266E": {
+      "id": "SRC-037E0300266E",
+      "url": "https://github.com/PKU-DAIR/AutoSci/security/advisories/new",
+      "title": "https://github.com/PKU-DAIR/AutoSci/security/advisories/new",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:05.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-7C44C0B3BB7D": {
+      "id": "SRC-7C44C0B3BB7D",
+      "url": "https://arxiv.org/abs",
+      "title": "https://arxiv.org/abs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "RESEARCH_AND_ACADEMIA",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.95,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:58:06.083Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
+        "fileName": "pku-dair-autosci-learnings.md"
       }
     }
   }

@@ -17063,3 +17063,7 @@
 | `CYCLE-20261208-ZQ74` | `2026-12-08T05:45:37.120Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12895` | Yes (`b1c253c4...`) |
 | `CYCLE-20261208-ZSYS` | `2026-12-08T05:45:40.708Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`323a5fa2...`) |
 | `CYCLE-20261208-ZWW9` | `2026-12-08T05:45:45.801Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12896` | Yes (`8efd19a3...`) |
+| `CYCLE-20261208-F788` | `2026-12-08T05:57:39.032Z` | `PKU-DAIR/AutoSci` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12897` | Yes (`03baddab...`) |
+| `CYCLE-20261208-F9PB` | `2026-12-08T05:57:42.239Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | Yes (`73fc0495...`) |
+| `CYCLE-20261208-FF65` | `2026-12-08T05:57:49.325Z` | `zoontek/react-native-permissions` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12898` | Yes (`9b766f2b...`) |
+| `CYCLE-20261208-FKMO` | `2026-12-08T05:57:56.400Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/datalevin-datalevin-learnings.md` | Yes (`c5a70a8d...`) |

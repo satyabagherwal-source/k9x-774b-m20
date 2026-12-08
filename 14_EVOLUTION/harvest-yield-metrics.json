@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T05:45:45.815Z",
-  "total_cycles_completed": 16123,
-  "total_learnings_persisted": 16123,
-  "total_rules_promoted": 13963,
+  "last_updated": "2026-12-08T05:57:56.415Z",
+  "total_cycles_completed": 16127,
+  "total_learnings_persisted": 16127,
+  "total_rules_promoted": 13965,
   "history": [
-    {
-      "timestamp": "2026-12-07T11:32:23.671Z",
-      "repository": "oven-sh/bun",
-      "learningId": "learn-github-oven-sh-bun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T11:32:30.248Z",
-      "repository": "rustls/rustls",
-      "learningId": "learn-github-rustls-rustls",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T11:43:36.600Z",
-      "repository": "psf/requests",
-      "learningId": "learn-github-psf-requests",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T12:03:17.963Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T12:03:22.401Z",
       "repository": "linkwarden/linkwarden",
@@ -1403,6 +1375,34 @@
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T05:57:39.046Z",
+      "repository": "PKU-DAIR/AutoSci",
+      "learningId": "learn-github-pku-dair-autosci",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T05:57:42.252Z",
+      "repository": "unsloth/flint-GGUF",
+      "learningId": "learn-huggingface-unsloth-flint-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T05:57:49.338Z",
+      "repository": "zoontek/react-native-permissions",
+      "learningId": "learn-github-zoontek-react-native-permissions",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T05:57:56.415Z",
+      "repository": "datalevin/datalevin",
+      "learningId": "learn-github-datalevin-datalevin",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

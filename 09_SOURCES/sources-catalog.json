@@ -8513,10 +8513,10 @@
     "repository": "zoontek/react-native-permissions",
     "platform": "github",
     "sourceUrl": "https://github.com/zoontek/react-native-permissions",
-    "sourceVersion": "2dad426e",
+    "sourceVersion": "16cef1a5",
     "license": "MIT",
-    "contentHash": "98707b02416f064b5ea2d0eec3424394f9ed3b242e7b1ccd73dc700baa54dd4c",
-    "lastHarvestedAt": "2026-11-25T13:49:26.550Z",
+    "contentHash": "9b766f2b982c774296af232ad3bb289d0d58e0008119f89e903f03bc9d3c6741",
+    "lastHarvestedAt": "2026-12-08T05:57:49.331Z",
     "learningId": "learn-github-zoontek-react-native-permissions"
   },
   "obytes-react-native-template-obytes": {
@@ -10555,8 +10555,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/flint-GGUF",
     "sourceVersion": "hf-unsloth-flint-gguf",
     "license": "Open-Source",
-    "contentHash": "3f44a4f0087252bcffe2f556c6de19fa0d05db98ce5a83651116461d979150cd",
-    "lastHarvestedAt": "2026-12-03T18:36:36.973Z",
+    "contentHash": "73fc04957bcbad12dbb3b71bab174acddf6fd5d74affb2b0f2ba99cb8a96f232",
+    "lastHarvestedAt": "2026-12-08T05:57:42.245Z",
     "learningId": "learn-huggingface-unsloth-flint-gguf"
   },
   "gauthierpiarrette-highball": {
@@ -14063,10 +14063,10 @@
     "repository": "datalevin/datalevin",
     "platform": "github",
     "sourceUrl": "https://github.com/datalevin/datalevin",
-    "sourceVersion": "fc56446e",
+    "sourceVersion": "9395199e",
     "license": "EPL-2.0",
-    "contentHash": "93a4b96c7f456ef72d18a331c33492ae626bb19ea3c595d9ea8916e1c4a7f443",
-    "lastHarvestedAt": "2026-12-05T23:17:54.358Z",
+    "contentHash": "c5a70a8dfc8d750c8b8624fdfadab230ccc6b9eccfe2c8d92ca14697b51200b5",
+    "lastHarvestedAt": "2026-12-08T05:57:56.406Z",
     "learningId": "learn-github-datalevin-datalevin"
   },
   "hf-google-medgemma-2-26b-a4b-it": {
@@ -14428,5 +14428,15 @@
     "contentHash": "54ad680c60217d63396a5abcd66b47e1c6b37c133564abc06759963bc93cfa1c",
     "lastHarvestedAt": "2026-12-08T04:59:55.808Z",
     "learningId": "learn-github-boardui-boardui"
+  },
+  "pku-dair-autosci": {
+    "repository": "PKU-DAIR/AutoSci",
+    "platform": "github",
+    "sourceUrl": "https://github.com/PKU-DAIR/AutoSci",
+    "sourceVersion": "843d829b",
+    "license": "MIT",
+    "contentHash": "03baddabb7612fa3e685e0712e0d17a41acc7dee9317d4f1eab75b8563d7313d",
+    "lastHarvestedAt": "2026-12-08T05:57:39.037Z",
+    "learningId": "learn-github-pku-dair-autosci"
   }
 }
