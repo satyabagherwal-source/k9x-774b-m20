@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T00:32:58.398Z",
+  "last_updated": "2026-12-08T00:44:36.438Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32179,
+  "total_items": 32191,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -250729,8 +250729,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "f682a1c0",
-      "content_hash": "7ca4a4a145e3c4ef1848dfd500b125526fd0ae74e6c6068f253b42a3f2efd92b",
+      "source_version": "35751b0b",
+      "content_hash": "61bb10df8fc9b60f03022b853a23afe50ec33768e2221ce5da4a987092e60307",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -250788,6 +250788,11 @@
           "number": 11594,
           "title": "bump napi-build from 2.6.0 to 2.7.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12846,
+          "title": "reject non-file worktree lock paths on access denied",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250795,7 +250800,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T08:10:05.010Z",
+      "verified_at": "2026-12-08T00:44:18.822Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250835,10 +250840,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "f682a1c0",
-      "content_hash": "78bd2a4bc76546ae8039faf45c348bdeaaea2a0a7e694d0b13890bdf635e29ee",
+      "source_version": "35751b0b",
+      "content_hash": "c27c4ce2f74679dcc3a74af0a42a41bbfcac9cefc6db8c7a4d62c9fa9f73fe8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:10:06.444Z"
+      "persisted_at": "2026-12-08T00:44:19.986Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -250972,9 +250977,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7948943f24c150a2339d899e2a8538b03dbd772e6656d99460fc76b1a57510d",
+      "content_hash": "a123098e001c4527cbd28aa730a0820dc19533c39e43e86a5ee31b1473a56711",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:11:05.382Z"
+      "persisted_at": "2026-12-08T00:44:33.999Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -254415,8 +254420,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "b706ecb3",
-      "content_hash": "aa2e685939130c7b8292ae920f367e9d029c9037f50776ffd91e356f8bb3bdce",
+      "source_version": "cce9df6a",
+      "content_hash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -254459,6 +254464,11 @@
           "number": 12783,
           "title": "Empirical Invariant Guard in hosts.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12848,
+          "title": "add auto relay reset apis",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254466,7 +254476,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:12:33.670Z",
+      "verified_at": "2026-12-08T00:44:28.291Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254520,10 +254530,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "b706ecb3",
-      "content_hash": "774c506e2093063499a2fc46e4fdbfc619e7bd163c19de159e7f1f4c2d68ea9a",
+      "source_version": "cce9df6a",
+      "content_hash": "8a715e887529d262726bae66bf63cfc2dc43b8dec3490f88683c5c98b03530e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:12:34.742Z"
+      "persisted_at": "2026-12-08T00:44:29.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -254593,9 +254603,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "84e8bc9558d1ded0484e9ee0de69f7f6744cdca981f21764d085321d08793771",
+      "content_hash": "dc81d49077e4b00a1176cca160e737517e3c703e6f4bfe62c865393179148c9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:02:02.265Z"
+      "persisted_at": "2026-12-08T00:44:36.438Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -274428,10 +274438,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "f682a1c0",
-      "content_hash": "87a744729f509a74dbffbe7797da17218ed52f8e71bcd1782ca8f6d1169bea80",
+      "source_version": "35751b0b",
+      "content_hash": "b3711a0beb64b67e8e0593dd8727e3a610338e65549d3ee53961bb694847dcb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:10:05.983Z"
+      "persisted_at": "2026-12-08T00:44:19.736Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -274582,9 +274592,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "8025d3c3a628dce00f0a5b19f848d07e7dae53c632110b290a34ac9ad0c6396b",
+      "content_hash": "dfd603458c90f72cb1fa4ca893139857b85b8206fd8c101ec1d957be097cd529",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:11:04.944Z"
+      "persisted_at": "2026-12-08T00:44:33.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -427905,14 +427915,19 @@
       "slug": "igorescodro-alkaa",
       "platform": "github",
       "source_url": "https://github.com/igorescodro/alkaa",
-      "source_version": "4a81670f",
-      "content_hash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
+      "source_version": "fc4df722",
+      "content_hash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
       "dossier_path": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "promoted_rules": [
         {
           "number": 12345,
           "title": "🐚 Exclude x86_64 from iOS simulator builds",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12847,
+          "title": "🧶 Configure pluginManagement repositories for Gradle builds",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -427921,7 +427936,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:35:32.291Z",
+      "verified_at": "2026-12-08T00:44:24.005Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -427975,10 +427990,10 @@
       "relative_path": "08_VERIFICATION/igorescodro-alkaa-verification-protocol-empirical-defect-shield-for-igorescodro-.md",
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro/alkaa",
       "repository": "igorescodro/alkaa",
-      "source_version": "4a81670f",
-      "content_hash": "cbf78f361ca1fe994a58d737c20d6b2b66f592ed6ca02065af22d551c268ec09",
+      "source_version": "fc4df722",
+      "content_hash": "12ef1e7815376ba0293f3f8968a3de2eac4dec6d225188ec5d778def673cb8c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:35:33.592Z"
+      "persisted_at": "2026-12-08T00:44:25.182Z"
     },
     "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants",
@@ -428000,9 +428015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro-alkaa-learnings",
       "repository": "igorescodro-alkaa-learnings",
       "source_version": "HEAD",
-      "content_hash": "e20a8a23cb319e63b8c10e8c33cca6e77b41ca02cb60059ccebdc9b25d2d12b6",
+      "content_hash": "44af485d53e3d4cd173016070b19ad70d3a1f1e35d2f9ffdb8317e6d4b1726c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:35:40.013Z"
+      "persisted_at": "2026-12-08T00:44:35.241Z"
     },
     "rule-12346": {
       "learning_id": "rule-12346",
@@ -447488,6 +447503,156 @@
       "content_hash": "4b3037d92a10f20388ae861b9f9494926995496d2ab53f62dda129bcb56deef0",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T00:22:28.149Z"
+    },
+    "rule-12846": {
+      "learning_id": "rule-12846",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12846,
+      "title": "reject non-file worktree lock paths on access denied",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "35751b0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:44:18.822Z"
+    },
+    "candidate_directive-reject-non-file-worktree-lock-paths-on-access-denied": {
+      "item_id": "candidate_directive-reject-non-file-worktree-lock-paths-on-access-denied",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-89ED-reject-non-file-worktree-lock-paths-on-access-denied.md",
+      "title": "reject non-file worktree lock paths on access denied",
+      "repository": "fallow-rs/fallow",
+      "source_version": "35751b0b",
+      "content_hash": "85ea09b8c2586b575e8e1286372490e05b0c52210c00239336c4eec5a083c5c3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T00:44:19.478Z"
+    },
+    "rule-12847": {
+      "learning_id": "rule-12847",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12847,
+      "title": "🧶 Configure pluginManagement repositories for Gradle builds",
+      "source_url": "https://github.com/igorescodro/alkaa",
+      "source_version": "fc4df722",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:44:24.005Z"
+    },
+    "candidate_directive-configure-pluginmanagement-repositories-for-gradle-builds": {
+      "item_id": "candidate_directive-configure-pluginmanagement-repositories-for-gradle-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8L5L-configure-pluginmanagement-repositories-for-gradle-builds.md",
+      "title": "🧶 Configure pluginManagement repositories for Gradle builds",
+      "repository": "igorescodro-alkaa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "faadb654ffb4d977609f317c66d54415c5a3479b0fd3d4dedabc20c59a9a3d04",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T00:44:34.714Z"
+    },
+    "domain_intelligence-architecture-intelligence-igorescodro-alkaa-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-igorescodro-alkaa-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
+      "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
+      "repository": "igorescodro/alkaa",
+      "source_version": "fc4df722",
+      "content_hash": "622cff75c88ab845bb176e1e1a9f9bfbb3194e318ad40b74956913d41a338191",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T00:44:24.927Z"
+    },
+    "rule-12848": {
+      "learning_id": "rule-12848",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12848,
+      "title": "add auto relay reset apis",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "cce9df6a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:44:28.291Z"
+    },
+    "candidate_directive-add-auto-relay-reset-apis": {
+      "item_id": "candidate_directive-add-auto-relay-reset-apis",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8GP8-add-auto-relay-reset-apis.md",
+      "title": "add auto relay reset apis",
+      "repository": "gravitl/netmaker",
+      "source_version": "cce9df6a",
+      "content_hash": "0de9719148086a4ce758ad6a2e878c230e6617b91a471002482d11711db35a3a",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T00:44:28.941Z"
+    },
+    "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gravitl-netmaker-product-intelligence-gravitl-netmaker-core-invariants.md",
+      "title": "Product Intelligence: gravitl/netmaker Core Invariants",
+      "repository": "gravitl/netmaker",
+      "source_version": "cce9df6a",
+      "content_hash": "3a1123e43746a72a1a25c7777be61b364041e2f45bd9dcb7439d23df1db64824",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T00:44:29.202Z"
+    },
+    "candidate_directive-audit-reject-non-file-worktree-lock-paths-on-access-denied": {
+      "item_id": "candidate_directive-audit-reject-non-file-worktree-lock-paths-on-access-denied",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8K6O-audit-reject-non-file-worktree-lock-paths-on-access-denied.md",
+      "title": "audit): reject non-file worktree lock paths on access denied",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47399405b272dd17efddb9829a19a84ed4dcd2e78cb4bc2e7184e5c8dc8a4edc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T00:44:33.460Z"
+    },
+    "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-learnings-architecture-intelligence-igorescodro-alkaa-learning.md",
+      "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
+      "repository": "igorescodro-alkaa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c669a9287494dd81a8074d0cdbcc2a447e07b781bd89380e126e597b7b439b62",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T00:44:34.994Z"
+    },
+    "candidate_directive-nm-399-add-auto-relay-reset-apis": {
+      "item_id": "candidate_directive-nm-399-add-auto-relay-reset-apis",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8M2R-nm-399-add-auto-relay-reset-apis.md",
+      "title": "NM-399: add auto relay reset apis",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42be5d1c3f145878d430e06d2ab987fc550885354d4a38858c5bf2cf3d046c85",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T00:44:35.907Z"
+    },
+    "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gravitl-netmaker-learnings-product-intelligence-gravitl-netmaker-learnings-core-.md",
+      "title": "Product Intelligence: gravitl-netmaker-learnings Core Invariants",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ca7c401cccf02c30f31d408db29ce0922351301f716708beeff28331d089042",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T00:44:36.169Z"
     }
   },
   "ai-builder-brain": {

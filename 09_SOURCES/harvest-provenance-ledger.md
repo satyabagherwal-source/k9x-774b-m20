@@ -17014,3 +17014,6 @@ Every entry in this ledger must capture:
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `69ae4b20` | Multi-dimensional audit evidence | 2026-12-08T00:22:15.217Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `cb6fa320` | Multi-dimensional audit evidence | 2026-12-08T00:22:18.603Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `621155b9` | Multi-dimensional audit evidence | 2026-12-08T00:32:50.967Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `35751b0b` | Multi-dimensional audit evidence | 2026-12-08T00:44:19.156Z |
+| `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `fc4df722` | Multi-dimensional audit evidence | 2026-12-08T00:44:24.333Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `cce9df6a` | Multi-dimensional audit evidence | 2026-12-08T00:44:28.632Z |

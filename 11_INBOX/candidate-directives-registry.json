@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:32:57.913Z",
+  "last_updated": "2026-12-08T00:44:35.907Z",
   "directives": [
     {
       "id": "CD-001",
@@ -120507,6 +120507,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1F32F2-tooltips-fix-exception-when-a-hovered-ch.md",
       "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-89ED",
+      "directive_title": "reject non-file worktree lock paths on access denied",
+      "source_repo": "fallow-rs/fallow",
+      "source_commit": "35751b0b",
+      "staged_file": "11_INBOX/candidate-directives/CD-89ED-reject-non-file-worktree-lock-paths-on-access-denied.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-8L5L",
+      "directive_title": "🧶 Configure pluginManagement repositories for Gradle builds",
+      "source_repo": "igorescodro-alkaa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8L5L-configure-pluginmanagement-repositories-for-gradle-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8GP8",
+      "directive_title": "add auto relay reset apis",
+      "source_repo": "gravitl/netmaker",
+      "source_commit": "cce9df6a",
+      "staged_file": "11_INBOX/candidate-directives/CD-8GP8-add-auto-relay-reset-apis.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-8K6O",
+      "directive_title": "audit): reject non-file worktree lock paths on access denied",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8K6O-audit-reject-non-file-worktree-lock-paths-on-access-denied.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-94EF32",
+      "directive_title": "🧶 Configure pluginManagement repositories for Gradle builds",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "igorescodro-alkaa",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-94EF32--configure-pluginmanagement-repositories.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-8M2R",
+      "directive_title": "NM-399: add auto relay reset apis",
+      "source_repo": "gravitl-netmaker-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8M2R-nm-399-add-auto-relay-reset-apis.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "B"
     }
   ]
 }

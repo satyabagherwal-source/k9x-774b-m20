@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-REKG",
-    "timestamp": "2026-12-05T16:03:59.488Z",
-    "repository": "BAAI/bge-m3",
-    "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "2877bbd76c26dd8a6ef82be5f71d0692402d1e4d52affe59f2aea4998caa0448",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-RG99",
-    "timestamp": "2026-12-05T16:04:01.677Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "33bb0a69a35bb3872e9b7dda2ea10b317326cb7532f2ecd0ec6a786c76888f4d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-RK5Y",
-    "timestamp": "2026-12-05T16:04:06.742Z",
-    "repository": "RevenueCat/purchases-ios",
-    "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "673725a868f0bff9f1024e52641d3a477b497113dc34148f2afec74e071ab33f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-RRJV",
     "timestamp": "2026-12-05T16:04:16.315Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "887a2fcf38c2175d3495106f49cb6dac8cf2d9e28364d92b329896c330b8ca17",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-895A",
+    "timestamp": "2026-12-08T00:44:19.150Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "61bb10df8fc9b60f03022b853a23afe50ec33768e2221ce5da4a987092e60307",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-8D54",
+    "timestamp": "2026-12-08T00:44:24.328Z",
+    "repository": "igorescodro/alkaa",
+    "learningId": "learn-github-igorescodro-alkaa",
+    "contentHash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-8GGJ",
+    "timestamp": "2026-12-08T00:44:28.627Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T00:32:58.155Z",
-  "total_records": 3601,
+  "last_updated": "2026-12-08T00:44:36.169Z",
+  "total_records": 3605,
   "domains": {
     "A": {
       "total": 34,
@@ -44,7 +44,7 @@
       ]
     },
     "B": {
-      "total": 42,
+      "total": 44,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -87,7 +87,9 @@
         "DOM-B-9019B0B4",
         "DOM-B-BA45EA75",
         "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant",
-        "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants"
+        "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants",
+        "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
+        "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants"
       ]
     },
     "C": {
@@ -1537,7 +1539,7 @@
       ]
     },
     "G": {
-      "total": 574,
+      "total": 576,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2112,7 +2114,9 @@
         "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants",
         "domain_intelligence-architecture-intelligence-rollup-rollup-core-invariants",
-        "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-igorescodro-alkaa-core-invariants",
+        "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants"
       ]
     },
     "H": {
@@ -26333,8 +26337,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "87a744729f509a74dbffbe7797da17218ed52f8e71bcd1782ca8f6d1169bea80",
-      "created_at": "2026-12-06T08:10:05.983Z"
+      "content_hash": "b3711a0beb64b67e8e0593dd8727e3a610338e65549d3ee53961bb694847dcb1",
+      "created_at": "2026-12-08T00:44:19.736Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -26351,8 +26355,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "8025d3c3a628dce00f0a5b19f848d07e7dae53c632110b290a34ac9ad0c6396b",
-      "created_at": "2026-12-06T08:11:04.944Z"
+      "content_hash": "dfd603458c90f72cb1fa4ca893139857b85b8206fd8c101ec1d957be097cd529",
+      "created_at": "2026-12-08T00:44:33.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -62798,6 +62802,42 @@
       "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
       "content_hash": "f47015ee2f99c187feb3e2722bbfe357ef0cba0f52a8673c36c1f712b39b5636",
       "created_at": "2026-12-08T00:22:25.860Z"
+    },
+    "domain_intelligence-architecture-intelligence-igorescodro-alkaa-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-igorescodro-alkaa-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
+      "repository": "igorescodro/alkaa",
+      "content_hash": "622cff75c88ab845bb176e1e1a9f9bfbb3194e318ad40b74956913d41a338191",
+      "created_at": "2026-12-08T00:44:24.927Z"
+    },
+    "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: gravitl/netmaker Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gravitl-netmaker-product-intelligence-gravitl-netmaker-core-invariants.md",
+      "repository": "gravitl/netmaker",
+      "content_hash": "3a1123e43746a72a1a25c7777be61b364041e2f45bd9dcb7439d23df1db64824",
+      "created_at": "2026-12-08T00:44:29.202Z"
+    },
+    "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-learnings-architecture-intelligence-igorescodro-alkaa-learning.md",
+      "repository": "igorescodro-alkaa-learnings",
+      "content_hash": "c669a9287494dd81a8074d0cdbcc2a447e07b781bd89380e126e597b7b439b62",
+      "created_at": "2026-12-08T00:44:34.994Z"
+    },
+    "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: gravitl-netmaker-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gravitl-netmaker-learnings-product-intelligence-gravitl-netmaker-learnings-core-.md",
+      "repository": "gravitl-netmaker-learnings",
+      "content_hash": "5ca7c401cccf02c30f31d408db29ce0922351301f716708beeff28331d089042",
+      "created_at": "2026-12-08T00:44:36.169Z"
     }
   }
 }

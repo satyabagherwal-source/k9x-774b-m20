@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "f682a1c0",
+    "sourceVersion": "35751b0b",
     "license": "MIT",
-    "contentHash": "7ca4a4a145e3c4ef1848dfd500b125526fd0ae74e6c6068f253b42a3f2efd92b",
-    "lastHarvestedAt": "2026-12-06T08:10:05.372Z",
+    "contentHash": "61bb10df8fc9b60f03022b853a23afe50ec33768e2221ce5da4a987092e60307",
+    "lastHarvestedAt": "2026-12-08T00:44:19.156Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "b706ecb3",
+    "sourceVersion": "cce9df6a",
     "license": "NOASSERTION",
-    "contentHash": "aa2e685939130c7b8292ae920f367e9d029c9037f50776ffd91e356f8bb3bdce",
-    "lastHarvestedAt": "2026-12-07T15:12:33.963Z",
+    "contentHash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
+    "lastHarvestedAt": "2026-12-08T00:44:28.632Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -8153,10 +8153,10 @@
     "repository": "igorescodro/alkaa",
     "platform": "github",
     "sourceUrl": "https://github.com/igorescodro/alkaa",
-    "sourceVersion": "4a81670f",
+    "sourceVersion": "fc4df722",
     "license": "Apache-2.0",
-    "contentHash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
-    "lastHarvestedAt": "2026-12-05T02:35:32.709Z",
+    "contentHash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
+    "lastHarvestedAt": "2026-12-08T00:44:24.333Z",
     "learningId": "learn-github-igorescodro-alkaa"
   },
   "vanniktech-emoji": {

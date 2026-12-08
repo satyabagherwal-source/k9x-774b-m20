@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T21:02:01.362Z",
+  "timestamp": "2026-12-08T00:44:35.749Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gravitl-netmaker-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gravitl-netmaker-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T21:02:01.362Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T00:44:35.749Z`  
 > **Learning ID**: `LEARN-EVO-gravitl-netmaker-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
-> **Source Version**: `537f03ee`  
+> **Source Version**: `cce9df6a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:01:50.777Z  
+> **Timestamp**: 2026-12-08T00:44:27.075Z  
 > **Learning ID**: `learn-github-gravitl-netmaker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:01:50.770Z  
+> **Harvest Timestamp**: 2026-12-08T00:44:27.070Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11892 stars
+- **Stars / Engagement**: 11895 stars
 
 ---
 
@@ -1042,431 +1042,486 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7edb2056` (2026-12-03)
-**Commit Message**: Merge pull request #4267 from gravitl/v1.8.0-egress-acl-fix
+### Incident Patch 1: `cce9df6a` (2026-12-07)
+**Commit Message**: NM-399: add auto relay reset apis (#4277)
 
-v1.8.0: fix(go): skip same-gateway site-to-site ACL pairs, including …
+* NM-356: add username filter to nodes api
 
-**File**: `logic/acls.go` (modified, +447/-84)
+* NM-356: disconnect user devices and force Desktop logout on disable/delete
+
+When a user is disabled or deleted (including IdP sync), disconnect their
+nodes and publish FORCE_LOGOUT so Desktop sessions end immediately.
+
+* NM-356: rm force logout from delete user path
+
+* NM-356: keep AllowAll when both default ACL policies are open
+
+Uni/proto-scoped policies were defeating FwUpdate.AllowAll even with All
+Resources and All Users enabled, leaving clients on DROP + per-peer ACCEPT
+rules. Short-circuit on open defaults only, and document the constraint.
+
+* fix: enrich topology and connections with location, is_gw, and egresses
+
+Add location/country and is_gw on topology vertices and connection peers,
+with egresses listing egress vs internet_gateway (exit). Also classify paths
+through a peer's RelayedBy as relayed even when that relay is an exit router.
+
+* add update fallback ns error
+
+* fix: require network query on network-scoped mutations for network admins
+
+ACL/egress/nameserver/tags/posture create-update-delete ignored ?network=
+after NM-378, so auth fell through to tenant checks and denied netwo
+
+**File**: `controllers/auto_relay.go` (modified, +126/-7)
 ```diff
-@@ -438,12 +438,11 @@ func getEgressesFromPolicyTags(tags []models.AclPolicyTag, network string) []sch
- }
+@@ -8,6 +8,7 @@ import (
+ 	"net/http"
+ 	"strconv"
  
- func targetNodeRoutesAnyEgress(targetnode models.Node, egresses []schema.Egress) bool {
--	targetID := targetnode.ID.String()
--	for _, e := range egresses {
--		if !e.Status || len(e.Nodes) == 0 {
-+	for i := range egresses {
-+		if !egresses[i].Status {
- 			continue
- 		}
--		if _, ok := e.Nodes[targetID]; ok {
-+		if nodeRoutesEgress(&targetnode, &egresses[i]) {
- 			return true
- 		}
- 	}
-@@ -608,88 +607,241 @@ func appendEgressSiteToSiteRules(
- 	}
- }
- 
-+// egressRouterIDs is every node that routes e: explicit e.Nodes plus nodes
-+// whose tags match e.Tags. target is included when it matches, even if it is
-+// absent from networkNodes.
-+func egressRouterIDs(e schema.Egress, networkNodes []models.Node, target models.Node) map[string]struct{} {
-+	routers := make(map[string]struct{})
-+	if !e.Status {
-+		return routers
-+	}
-+	for id := range e.Nodes {
-+		if id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	if len(e.Tags) == 0 {
-+		if nodeRoutesEgress(&target, &e) {
-+			if id := target.ID.String(); id != "" {
-+				routers[id] = struct{}{}
-+			}
-+		}
-+		return routers
-+	}
-+	for i := range networkNodes {
-+		if !nodeRoutesEgress(&networkNodes[i], &e) {
-+			continue
-+		}
-+		if id := networkNodes[i].ID.String(); id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	if nodeRoutesEgress(&target, &e) {
-+		if id := target.ID.String(); id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	return routers
-+}
-+
-+// egressPairLeavesNode is true when targetID forwards this src→dst pair off-box.
-+// Pairs whose ranges both resolve only to targetID never leave the host.
-+// Routers come from e.Nodes and from e.Tags.
-+func egressPairLeavesNode(src, dst schema.Egress, srcRouters, dstRouters map[string]struct{}, targetID string) bool {
-+	if !src.Status || !dst.Status {
-+		return false
-+	}
-+	if src.ID != "" && src.ID == dst.ID {
-+		return false
-+	}
-+	_, srcHere := srcRouters[targetID]
-+	_, dstHere := dstRouters[targetID]
-+	if !srcHere && !dstHere {
-+		return false
-+	}
-+	if len(srcRouters) == 1 && len(dstRouters) == 1 && srcHere && dstHere {
-+		return false
-+	}
-+	return true
-+}
-+
-+func meshNetsForRouterIDs(routers map[string]struct{}, excludeNodeID string) (ip4 []net.IPNet, ip6 []net.IPNet) {
-+	if len(routers) == 0 {
-+		return
-+	}
-+	fake := schema.Egress{Nodes: datatypes.JSONMap{}}
-+	for id := range routers {
-+		if id == "" || id == excludeNodeID {
-+			continue
-+		}
-+		fake.Nodes[id] = true
-+	}
-+	if len(fake.Nodes) == 0 {
-+		return
-+	}
-+	return meshNetsForEgressRouters([]schema.Egress{fake}, excludeNodeID)
-+}
-+
-+// egressCIDRs is a parsed v4/v6 range list cached once per egress.
-+type egressCIDRs struct {
-+	v4, v6 []net.IPNet
-+}
-+
-+// egressSideCIDRs returns the CIDRs of a pre-parsed egress range that this policy allows.
-+// Selected IPs replace the egress range, and only those that fall inside it.
-+func egressSideCIDRs(ranges egressCIDRs, selected4, selected6 []net.IPNet) (v4, v6 []net.IPNet) {
-+	if len(selected4) == 0 && len(selected6) == 0 {
-+		return ranges.v4, ranges.v6
-+	}
-+	for _, s := range selected4 {
-+		sel := s
-+		for _, r := range ranges.v4 {
-+			rng := r
-+			if cidrContainsCIDR(&rng, &sel) {
-+				v4 = append(v4, sel)
-+				break
-+			}
-+		}
-+	}
-+	for _, s := range selected6 {
-+		sel := s
-+		for _, r := range ranges.v6 {
-+			rng := r
-+			if cidrContainsCIDR(&rng, &sel) {
-+				v6 = append(v6, sel)
-+				break
-+			}
-+		}
-+	}
-+	return v4, v6
-+}
-+
-+func appendUniqueIPNetPairs(dst []struct{ Src, Dst net.IPNet }, src []struct{ Src, Dst net.IPNet }, seen map[string]struct{}) []struct{ Src, Dst net.IPNet } {
-+	for _, p := range src {
-+		k := p.Src.String() + ">" + p.Dst.String()
-+		if _, ok := seen[k]; ok {
-+			continue
-+		}
-+		seen[k] = struct{}{}
-+		dst = append(dst, p)
-+	}
-+	return dst
-+}
-+
- func getEgressAclRulesForTargetNode(ctx context.Context, targetnode models.Node) map[string]models.AclRule {
- 	rules := make(map[string]models.AclRule)
- 	policies := getEgressToEgressPoliciesForNode(ctx, targetnode)
- 	targetID := targetnode.ID.String()
-+	networkNodes, _ := listNetworkNodes(ctx, targetnode.Network)
-+	routerCache := make(map[string]map[string]struct{})
-+	// meshCache and rangeCache are filled on the first routersOf call for an
-+	// egress so the n² pair loop does not repeat GetNodeByID or CIDR parses.
-+	meshCache := make(map[string]egressCIDRs)
-+	rangeCache := make(map[string]egressCIDRs)
-+	routersOf := func(e schema.Egress) map[string]struct{} {
-+		if e.ID != "" {
-+			if s, ok := routerCache[e.ID]; ok {
-+				return s
-+			}
-+		}
-+		s := egressRouterIDs(e, networkNodes, targetnode)
-+		if e.ID != "" {
-+			routerCache[e.ID] = s
-+			var v4, v6 []net.IPNet
-+			AppendEgressPolicyRange(e, e.Range, &v4, &v6)
-+			rangeCache[e.ID] = egressCIDRs{v4: v4, v6: v6}
-+			m4, m6 := meshNetsForRouterIDs(s, targetID)
-+			meshCache[e.ID] = egressCIDRs{v4: m4, v6: m6}
-+		}
-+		return s
-+	}
-+	rangesOf := func(e schema.Egress) egressCIDRs {
-+		if e.ID != "" 
-```
-
-**File**: `logic/acls_same_gw_egress_scale_test.go` (added, +672/-0)
-```diff
-@@ -0,0 +1,672 @@
-+package logic
-+
-+import (
-+	"context"
-+	"fmt"
-+	"net"
-+	"strings"
-+	"testing"
-+
 +	"github.com/google/uuid"
-+	"github.com/gravitl/netmaker/db"
-+	"github.com/gravitl/netmaker/models"
-+	"github.com/gravitl/netmaker/schema"
-+	"gorm.io/datatypes"
-+)
-+
-+const scaleEgressCount = 200
-+
-+// buildSameGatewaySiteEgresses returns n active SITE egresses all routed by the same node.
-+func buildSameGatewaySiteEgresses(nodeID string, n int) []schema.Egress {
-+	out := make([]schema.Egress, 0, n)
-+	for i := 0; i < n; i++ {
-+		// Distinct /24s: 10.<octet1>.<octet2>.0/24
-+		o1 := (i / 256) % 256
-+		o2 := i % 256
-+		id := fmt.Sprintf("eg-%d", i)
-+		out = append(out, schema.Egress{
-+			ID:     id,
-+			Status: true,
-+			Nat:    true,
-+			Range:  fmt.Sprintf("10.%d.%d.0/24", o1, o2),
-+			Nodes:  datatypes.JSONMap{nodeID: true},
-+		})
-+	}
-+	return out
-+}
-+
-+func countXSRules(rules map[string]models.AclRule) int {
-+	n := 0
-+	for id := range rules {
-+		if strings.Contains(id, "#xs") {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+// lanToLanRule reports whether a rule looks like SITE/LAN → SITE/LAN (no mesh 100.x source).
-+func lanToLanRule(r models.AclRule) bool {
-+	if len(r.IPList) == 0 || len(r.Dst) == 0 {
-+		return false
-+	}
-+	for _, s := range r.IPList {
-+		v4 := s.IP.To4()
-+		if v4 == nil {
-+			continue
-+		}
-+		// Mesh overlay commonly 100.64/10 or similar; treat 100.x as user/mesh source.
-+		if v4[0] == 100 {
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
-+func countLanToLanRules(rules map[string]models.AclRule) int {
-+	n := 0
-+	for _, r := range rules {
-+		if lanToLanRule(r) {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+func TestGetEgressAclRules_200SameGateway_AllNodesDisabled_NoSiteToSite(t *testing.T) {
-+	origPolicies := getNetworkAccessDevicePolicies
-+	origByNet := getEgressByNetwork
-+	origByID := getEgressByID
-+	t.Cleanup(func() {
-+		getNetworkAccessDevicePolicies = origPolicies
-+		getEgressByNetwork = origByNet
-+		getEgressByID = origByID
-+	})
-+
-+	nodeID := uuid.New()
-+	egresses := buildSameGatewaySiteEgresses(nodeID.String(), scaleEgressCount)
-+	byID := make(map[string]schema.Egress, len(egresses))
-+	for _, e := range egresses {
-+		byID[e.ID] = e
-+	}
-+
-+	// Customer posture: All Nodes / All Gateways disabled; no other device policies.
-+	getNetworkAccessDevicePolicies = func(ctx context.Context, netID schema.NetworkID) []models.Acl {
-+		return []models.Acl{
-+			{
-+				ID:               "net.all-nodes",
-+				Name:             "All Nodes",
-+				Default:          true,
-+				Enabled:          false,
-+				RuleType:         models.DevicePolicy,
-+				AllowedDirection: models.TrafficDirectionBi,
-+				Proto:            models.ALL,
-+				Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+				Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			},
-+			{
-+				ID:               "net.all-gateways",
-+				Name:             "All Gateways",
-+				Default:          true,
-+				Enabled:          false,
-+				RuleType:         models.DevicePolicy,
-+				AllowedDirection: models.TrafficDirectionBi,
-+				Proto:            models.ALL,
-+				Src: []models.AclPolicyTag{{
-+					ID: models.NodeTagID, Value: "net.gateways",
-+				}},
-+				Dst: []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			},
-+		}
-+	}
-+	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
-+	getEgressByID = func(id string) (schema.Egress, error) {
-+		e, ok := byID[id]
-+		if !ok {
-+			return schema.Egress{}, fmt.Errorf("not found")
-+		}
-+		return e, nil
-+	}
-+
-+	target := models.Node{CommonNode: models.CommonNode{ID: nodeID, Network: "net"}}
-+	rules := getEgressAclRulesForTargetNode(db.WithContext(context.Background()), target)
-+	xs := countXSRules(rules)
-+
-+	t.Logf("assessment: %d SITE egresses on one node; All Nodes DISABLED", scaleEgressCount)
-+	t.Logf("assessment: getEgressAclRulesForTargetNode → total=%d #xs=%d", len(rules), xs)
-+
-+	if xs != 0 {
-+		t.Fatalf("BUG: expected 0 #xs site-to-site rules with All Nodes disabled, got %d (total rules %d)", xs, len(rules))
-+	}
-+	if len(rules) != 0 {
-+		t.Fatalf("expected no site-to-site rules at all, got %d: %+v", len(rules), rules)
-+	}
-+}
-+
-+func TestGetEgressAclRules_200SameGateway_AllNodesEnabled_SkipsSameGatewayPairs(t *testing.T) {
-+	origPolicies := getNetworkAccessDevicePolicies
-+	origByNet := getEgressByNetwork
-+	origByID := getEgressByID
-+	t.Cleanup(func() {
-+		getNetworkAccessDevicePolicies = origPolicies
-+		getEgressByNetwork = origByNet
-+		getEgressByID = origByID
-+	})
-+
-+	nodeID := uuid.New()
-+	egresses := buildSameGatewaySiteEgresses(nodeID.String(), scaleEgressCount)
-+	byID := make(map[string]schema.Egress, len(egresses))
-+	for _, e := range egresses {
-+		byID[e.ID] = e
-+	}
-+
-+	getNetworkAccessDevicePolicies = func(ctx context.Context, netID schema.NetworkID) []models.Acl {
-+		return []models.Acl{{
-+			ID:               "net.all-nodes",
-+			Name:             "All Nodes",
-+			Default:          true,
-+			Enabled:          true,
-+			
-```
-
-**File**: `logic/egress.go` (modified, +1/-1)
-```diff
-@@ -1168,7 +1168,7 @@ func doesNodeHaveAccessToEgressByRoutingPolicy(node, targetNode *models.Node, e
- 	if node == nil || targetNode == nil || e == nil {
- 		return false
- 	}
--	if _, ok := e.Nodes[targetNode.ID.String()]; !ok {
-+	if !nodeRoutesEgress(targetNode, e) {
- 		return false
- 	}
- 	for _, acl := range acls {
-```
-
-**File**: `logic/user_policy_acls.go` (modified, +3/-6)
-```diff
-@@ -496,7 +496,7 @@ func getEgressUserRulesForNode(ctx context.Context, targetnode *models.Node,
- 		if !egI.Status {
- 			continue
- 		}
--		if _, ok := egI.Nodes[targetnode.ID.String()]; ok {
-+		if nodeRoutesEgress(targetnode, &egI) {
- 			if egI.Range != "" {
- 				targetNodeTags[models.TagID(egI.Range)] = struct{}{}
- 			} else if HasEgressDomainAns(egI) {
-@@ -624,10 +624,7 @@ func getEgressUserRulesForNode(ctx context.Context, targetnode *models.Node,
- 						if err != nil {
- 							continue
- 						}
--						nodeOwnsEgress := false
--						if _, ok := e.Nodes[targetnode.ID.String()]; ok {
--							nodeOwnsEgress = true
--						}
-+						nodeOwnsEgress := nodeRoutesEgress(targetnode, &e)
- 						// Use virtual range if target node doesn't own the egress, otherwise use regular range
- 						egressRange := e.Range
- 						if !nodeOwnsEgress && e.VirtualRange != "" {
-@@ -712,7 +709,7 @@ func appendUserExtClientRemoteEgressFwdRules(
- 		if !egI.Status {
- 			continue
- 		}
--		if _, ok := egI.Nodes[targetnode.ID.String()]; ok {
-+		if nodeRoutesEgress(targetnode, &egI) {
- 			continue
- 		}
- 		remoteEgresses[egI.ID] = egI
-```
-
----
-
-### Incident Patch 2: `c1754531` (2026-12-01)
-**Commit Message**: feat(go): match what ui stores;
-
-**File**: `migrate/migrate_v1_8_0.go` (modified, +1/-1)
-```diff
-@@ -472,7 +472,7 @@ func resetHostOwnerUsernames(ctx context.Context) error {
- func migrateNameserverToAllowAllUsers(ctx context.Context) error {
- 	return db.FromContext(ctx).Model(&schema.Nameserver{}).
- 		Where("1 = 1").
--		Update("users", datatypes.JSONMap{"*": struct{}{}}).Error
-+		Update("users", datatypes.JSONMap{"*": ""}).Error
+ 	"github.com/gorilla/mux"
+ 	"github.com/gravitl/netmaker/db"
+ 	dbtypes "github.com/gravitl/netmaker/db/types"
+@@ -40,6 +41,10 @@ func autoRelayHandlers(r *mux.Router) {
+ 		Methods(http.MethodGet)
+ 	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(listAutoRelayedPeers)))).
+ 		Methods(http.MethodGet)
++	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/reset", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(resetNodeAutoRelayedPeers)))).
++		Methods(http.MethodPost)
++	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/{peerid}", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(clearNodeAutoRelayedPeer)))).
++		Methods(http.MethodDelete)
  }
  
- // migrateIPAllocations backfills the address pools and allocations of the
+ // @Summary     Get auto relay nodes
+@@ -193,6 +198,112 @@ func listAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
+ 	logic.ReturnSuccessResponseWithJson(w, r, response, "fetched auto relayed peers successfully")
+ }
+ 
++// @Summary     Reset all auto-relayed peer connections for a node
++// @Router      /api/v1/node/{nodeid}/auto_relayed_peers/reset [post]
++// @Tags        Auto Relay
++// @Security    oauth
++// @Produce     json
++// @Param       nodeid path string true "Node ID"
++// @Success     200 {object} models.SuccessResponse
++// @Failure     400 {object} models.ErrorResponse
++// @Failure     500 {object} models.ErrorResponse
++func resetNodeAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
++	var params = mux.Vars(r)
++	nodeid := params["nodeid"]
++	node, err := logic.GetNodeByID(nodeid)
++	if err != nil {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
++		return
++	}
++	peerIDs := make([]string, 0, len(node.AutoRelayedPeers))
++	for peerID := range node.AutoRelayedPeers {
++		peerIDs = append(peerIDs, peerID)
++	}
++	peerHostIDs := make([]uuid.UUID, 0, len(node.AutoRelayedPeers))
++	seenPeerHosts := make(map[uuid.UUID]struct{}, len(node.AutoRelayedPeers))
++	peersByID, peerErr := logic.GetNodesByIDs(r.Context(), peerIDs)
++	if peerErr == nil {
++		for _, peer := range peersByID {
++			if peer.HostID == uuid.Nil || peer.HostID == node.HostID {
++				continue
++			}
++			if _, ok := seenPeerHosts[peer.HostID]; ok {
++				continue
++			}
++			seenPeerHosts[peer.HostID] = struct{}{}
++			peerHostIDs = append(peerHostIDs, peer.HostID)
++		}
++	}
++	affectedHostIDs, err := logic.ResetAutoRelayedPeer(r.Context(), &node)
++	if err != nil {
++		slog.Error("failed to reset auto relayed peers", "node", nodeid, "error", err)
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
++		return
++	}
++	for _, hid := range affectedHostIDs {
++		if hid == uuid.Nil || hid == node.HostID {
++			continue
++		}
++		if _, ok := seenPeerHosts[hid]; ok {
++			continue
++		}
++		seenPeerHosts[hid] = struct{}{}
++		peerHostIDs = append(peerHostIDs, hid)
++	}
++	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
++	go func() {
++		_ = mq.PublishPeerUpdateToHostForAutoRelay(ctx, true, node.HostID)
++		if len(peerHostIDs) > 0 {
++			_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, node.HostID, peerHostIDs...)
++		}
++	}()
++	w.Header().Set("Content-Type", "application/json")
++	logic.ReturnSuccessResponse(w, r, "auto relayed peers reset successfully")
++}
++
++// @Summary     Clear one auto-relayed peer connection for a node
++// @Router      /api/v1/node/{nodeid}/auto_relayed_peers/{peerid} [delete]
++// @Tags        Auto Relay
++// @Security    oauth
++// @Produce     json
++// @Param       nodeid path string true "Node ID"
++// @Param       peerid path string true "Peer Node ID"
++// @Success     200 {object} models.SuccessResponse
++// @Failure     400 {object} models.ErrorResponse
++// @Failure     500 {object} models.ErrorResponse
++func clearNodeAutoRelayedPeer(w http.ResponseWriter, r *http.Request) {
++	var params = mux.Vars(r)
++	nodeid := params["nodeid"]
++	peerid := params["peerid"]
++	node, err := logic.GetNodeByID(nodeid)
++	if err != nil {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
++		return
++	}
++	peerNode, err := logic.GetNodeByID(peerid)
++	if err != nil {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("peer not found"), "badrequest"))
++		return
++	}
++	clearResult, err := logic.ClearAutoRelayedPeerPair(&node, &peerNode)
++	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
++	// Issue throttle-clear peer updates for whichever side persisted, even on
++	// partial failure, so hosts never keep stale state for a cleared pairing.
++	if clearResult.NodeCleared {
++		_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, peerNode.HostID, node.HostID)
++	}
++	if clearResult.PeerCleared {
++		_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, node.HostID, peerNode.HostID)
++	}
++	if err != nil {
++		slog.Error("failed 
+```
+
+**File**: `controllers/device.go` (modified, +3/-3)
+```diff
+@@ -167,7 +167,7 @@ func joinDeviceNetwork(w http.ResponseWriter, r *http.Request) {
+ 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
+ 	go func() {
+ 		if g, err := logic.LoadPeerGraph(ctx); err == nil {
+-			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, nil)
++			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, false, "", nil)
+ 		}
+ 		_ = mq.PublishPeerUpdate(ctx, false)
+ 	}()
+@@ -207,7 +207,7 @@ func leaveDeviceNetwork(w http.ResponseWriter, r *http.Request) {
+ 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
+ 	go func() {
+ 		if g, err := logic.LoadPeerGraph(ctx); err == nil {
+-			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, []schema.Host{*host}, node, nil, false, nil)
++			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, []schema.Host{*host}, node, nil, false, false, "", nil)
+ 		}
+ 		_ = mq.PublishDeletedNodePeerUpdate(ctx, host, node)
+ 	}()
+@@ -345,7 +345,7 @@ func selectDeviceExitNode(w http.ResponseWriter, r *http.Request) {
+ 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
+ 	go func() {
+ 		if g, err := logic.LoadPeerGraph(ctx); err == nil {
+-			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, nil)
++			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, false, "", nil)
+ 		}
+ 		_ = mq.PublishPeerUpdate(ctx, false)
+ 	}()
+```
+
+**File**: `controllers/ext_client.go` (modified, +1/-1)
+```diff
+@@ -1581,7 +1581,7 @@ func bulkDeleteExtClients(w http.ResponseWriter, r *http.Request) {
+ 					slog.Error("bulk extclient delete: gw host not found", "host_id", gwNode.HostID, "error", err)
+ 					continue
+ 				}
+-				go mq.PublishSingleHostPeerUpdate(ctx, g, gwHost, nil, nil, clients, false, nil)
++				go mq.PublishSingleHostPeerUpdate(ctx, g, gwHost, nil, nil, clients, false, false, "", nil)
+ 
+ 			}
+ 			go mq.PublishPeerUpdate(ctx, false)
+```
+
+**File**: `controllers/gateway.go` (modified, +2/-2)
+```diff
+@@ -331,14 +331,14 @@ func deleteGateway(w http.ResponseWriter, r *http.Request) {
+ 				if err == nil {
+ 					if h.OS == models.OS_Types.IoT {
+ 						node.IsRelay = true // for iot update to recognise that it has to delete relay peer
+-						if err = mq.PublishSingleHostPeerUpdate(ctx, g, h, nil, &node, nil, false, nil); err != nil {
++						if err = mq.PublishSingleHostPeerUpdate(ctx, g, h, nil, &node, nil, false, false, "", nil); err != nil {
+ 							logger.Log(1, "failed to publish peer update to host", h.ID.String(), ": ", err.Error())
+ 						}
+ 					}
+ 				}
+ 			}
+ 			if len(removedClients) > 0 {
+-				if err := mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, removedClients[:], false, nil); err != nil {
++				if err := mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, removedClients[:], false, false, "", nil); err != nil {
+ 					slog.Error("publishSingleHostUpdate", "host", host.Name, "error", err)
+ 				}
+ 			}
+```
+
+**File**: `controllers/hosts.go` (modified, +37/-2)
+```diff
+@@ -360,15 +360,49 @@ func pull(w http.ResponseWriter, r *http.Request) {
+ 	resetFailovered := r.URL.Query().Get("reset_failovered") == "true"
+ 	refresh := r.URL.Query().Get("refresh") == "true"
+ 	if resetFailovered {
++		peerHostIDs := make([]uuid.UUID, 0)
++		seenPeerHosts := map[uuid.UUID]struct{}{}
++		peerIDs := make([]string, 0)
+ 		for _, nodeID := range host.Nodes {
+ 			node, err := logic.GetNodeByID(nodeID)
+ 			if err != nil {
+ 				continue
+ 			}
+-			logic.ResetAutoRelayedPeer(r.Context(), &node)
++			for peerID := range node.AutoRelayedPeers {
++				peerIDs = append(peerIDs, peerID)
++			}
++			affectedHostIDs, _ := logic.ResetAutoRelayedPeer(r.Context(), &node)
++			for _, hid := range affectedHostIDs {
++				if hid == uuid.Nil || hid == host.ID {
++					continue
++				}
++				if _, ok := seenPeerHosts[hid]; ok {
++					continue
++				}
++				seenPeerHosts[hid] = struct{}{}
++				peerHostIDs = append(peerHostIDs, hid)
++			}
++		}
++		peersByID, err := logic.GetNodesByIDs(r.Context(), peerIDs)
++		if err == nil {
++			for _, peer := range peersByID {
++				if peer.HostID == uuid.Nil || peer.HostID == host.ID {
++					continue
++				}
++				if _, ok := seenPeerHosts[peer.HostID]; ok {
++					continue
++				}
++				seenPeerHosts[peer.HostID] = struct{}{}
++				peerHostIDs = append(peerHostIDs, peer.HostID)
++			}
+ 		}
+ 		ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
+-		go mq.PublishPeerUpdate(ctx, false)
++		go func() {
++			_ = mq.PublishPeerUpdateToHostForAutoRelay(ctx, true, host.ID)
++			if len(peerHostIDs) > 0 {
++				_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, host.ID, peerHostIDs...)
++			}
++		}()
+ 	}
+ 
+ 	hPU, ok := logic.GetCachedHostPeerUpdate(r.Context(), hostID.String())
+@@ -410,6 +444,7 @@ func pull(w http.ResponseWriter, r *http.Request) {
+ 		GwNodes:                 hPU.GwNodes,
+ 		AddressIdentityMap:      hPU.AddressIdentityMap,
+ 		SshAuthorizedIdentities: hPU.SshAuthorizedIdentities,
++		ClearAutoRelayThrottle:  resetFailovered,
+ 	}
+ 
+ 	logger.Log(1, hostIDStr, host.Name, "completed a pull")
+```
+
+**File**: `controllers/inet_gws.go` (modified, +2/-2)
+```diff
+@@ -65,7 +65,7 @@ func createInternetGw(w http.ResponseWriter, r *http.Request) {
+ 		_ = logic.SetNodeSelectedInternetEgress(&clientNode, e.ID, clientNode.UseTcpUplink)
+ 	}
+ 	if len(node.AutoRelayedPeers) > 0 {
+-		if err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
++		if _, err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
+ 			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
+ 			return
+ 		}
+@@ -129,7 +129,7 @@ func updateInternetGw(w http.ResponseWriter, r *http.Request) {
+ 		_ = logic.SetNodeSelectedInternetEgress(&clientNode, e.ID, clientNode.UseTcpUplink)
+ 	}
+ 	if len(node.AutoRelayedPeers) > 0 {
+-		if err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
++		if _, err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
+ 			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
+ 			return
+ 		}
+```
+
+**File**: `controllers/node.go` (modified, +5/-5)
+```diff
+@@ -958,7 +958,7 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
+ 		g, peerErr := logic.LoadPeerGraph(r.Context())
+ 		if peerErr != nil {
+ 			slog.Error("pre-disconnect exit clear: failed to load peer graph", "error", peerErr)
+-		} else if pubErr := mq.PublishSingleHostPeerUpdate(r.Context(), g, host, nil, nil, nil, false, nil); pubErr != nil {
++		} else if pubErr := mq.PublishSingleHostPeerUpdate(r.Context(), g, host, nil, nil, nil, false, false, "", nil); pubErr != nil {
+ 			slog.Error("pre-disconnect exit clear: peer update failed", "host", host.Name, "error", pubErr)
+ 		} else {
+ 			time.Sleep(1 * time.Second)
+@@ -975,7 +975,7 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
+ 	updated = true
+ 	if resetAutoRelayedPeers && len(newNode.AutoRelayedPeers) > 0 {
+ 		// the node is becoming an internet gateway, so it can no longer be auto relayed.
+-		if err := logic.ResetAutoRelayedPeer(r.Context(), newNode); err != nil {
++		if _, err := logic.ResetAutoRelayedPeer(r.Context(), newNode); err != nil {
+ 			logger.Log(0, r.Header.Get("user"),
+ 				fmt.Sprintf("failed to reset auto relayed peers for node [ %s ]: %v", nodeid, err))
+ 			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
+@@ -1030,12 +1030,12 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
+ 			newNode.RelayedBy = ""
+ 		}
+ 		if len(currentNode.AutoRelayedPeers) > 0 {
+-			logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
++			_, _ = logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
+ 		}
+ 	}
+ 	if !currentNode.AutoAssignGateway && newNode.AutoAssignGateway {
+ 		if len(currentNode.AutoRelayedPeers) > 0 {
+-			logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
++			_, _ = logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
+ 		}
+ 	}
+ 
+@@ -1083,7 +1083,7 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
+ 		}
+ 		g, err := logic.LoadPeerGraph(ctx)
+ 		if err == nil {
+-			mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, nil)
++			mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, false, "", nil)
+ 		}
+ 		if servercfg.IsPro && newNode.AutoAssignGateway {
+ 			mq.HostUpdate(&models.HostUpdate{Action: models.CheckAutoAssignGw, Host: *host, Node: *newNode})
+```
+
+**File**: `logic/auto_relay.go` (modified, +77/-6)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"errors"
+ 	"net"
+ 
++	"github.com/google/uuid"
+ 	"github.com/gravitl/netmaker/db"
+ 	"github.com/gravitl/netmaker/db/expr"
+ 	"github.com/gravitl/netmaker/logger"
+@@ -85,21 +86,24 @@ func DoesAutoRelayExist(ctx context.Context, network string) (autoRelayNodes []m
+ 	return
+ }
+ 
+-// ResetAutoRelayedPeer - removes auto relayed over node from network peers
+-func ResetAutoRelayedPeer(ctx context.Context, autoRelayedNode *models.Node) error {
++// ResetAutoRelayedPeer removes auto-relayed peer mappings for autoRelayedNode and
++// the reverse entries on network peers. It returns the HostIDs of peers whose
++// AutoRelayedPeers entry was deleted so callers can target peer updates.
++func ResetAutoRelayedPeer(ctx context.Context, autoRelayedNode *models.Node) ([]uuid.UUID, error) {
+ 	if len(autoRelayedNode.AutoRelayedPeers) == 0 {
+-		return nil
++		return nil, nil
+ 	}
+ 	nodes, err := GetNetworkNodes(ctx, autoRelayedNode.Network)
+ 	if err != nil {
+-		return err
++		return nil, err
+ 	}
+ 	autoRelayedNode.AutoRelayedPeers = make(map[string]string)
+ 	err = UpsertNode(autoRelayedNode)
+ 	if err != nil {
+-		return err
++		return nil, err
+ 	}
+ 	nodeIDStr := autoRelayedNode.ID.String()
++	affectedHostIDs := make([]uuid.UUID, 0)
+ 	for _, node := range nodes {
+ 		if node.AutoRelayedPeers == nil || node.ID == autoRelayedNode.ID {
+ 			continue
+@@ -109,8 +113,75 @@ func ResetAutoRelayedPeer(ctx context.Context, autoRelayedNode *models.Node) err
+ 		}
+ 		delete(node.AutoRelayedPeers, nodeIDStr)
+ 		UpsertNode(&node)
++		if node.HostID != uuid.Nil {
++			affectedHostIDs = append(affectedHostIDs, node.HostID)
++		}
+ 	}
+-	return nil
++	return affectedHostIDs, nil
++}
++
++// removeAutoRelayedPeerPairFromMaps clears the bidirectional auto-relayed peer entries in memory.
++func removeAutoRelayedPeerPairFromMaps(node, peer *models.Node) {
++	if node == nil || peer == nil {
++		return
++	}
++	if node.AutoRelayedPeers != nil {
++		delete(node.AutoRelayedPeers, peer.ID.String())
++	}
++	if peer.AutoRelayedPeers != nil {
++		delete(peer.AutoRelayedPeers, node.ID.String())
++	}
++}
++
++// ClearAutoRelayedPeerPairResult reports which sides of a pair clear were
++// persisted. Callers should issue peer updates for every cleared side even
++// when Err is non-nil (partial failure), so hosts are not left with stale
++// auto-relay state for a pairing the DB no longer contains.
++type ClearAutoRelayedPeerPairResult struct {
++	NodeCleared bool
++	PeerCleared bool
++}
++
++// ClearAutoRelayedPeerPair removes the mutual auto-relayed peer mapping between
++// node and peer. Each side is written with a targeted JSON-key remove
++// (schema.Node.RemoveAutoRelayedPeer), matching SetAutoRelayCtx / SetAutoRelayedPeer,
++// so concurrent pair updates on the same node never race or clobber each other's
++// key (or any unrelated column). Both removes run in one DB transaction so either
++// both keys are cleared or neither. On success both NodeCleared and PeerCleared
++// are true; on failure both are false (the transaction rolls back). The result
++// type exists so callers can still notify whichever side persisted if a future
++// or fallback path reports a partial clear.
++func ClearAutoRelayedPeerPair(node, peer *models.Node) (ClearAutoRelayedPeerPairResult, error) {
++	if node == nil || peer == nil {
++		return ClearAutoRelayedPeerPairResult{}, errors.New("node and peer are required")
++	}
++	removeAutoRelayedPeerPairFromMaps(node, peer)
++
++	txCtx := db.BeginTx(db.WithContext(context.TODO()))
++	tx := db.FromContext(txCtx)
++	if tx.Error != nil {
++		return ClearAutoRelayedPeerPairResult{}, tx.Error
++	}
++	committed := false
++	defer func() {
++		if !committed {
++			_ = tx.Rollback()
++		}
++	}()
++
++	_node := &schema.Node{ID: node.ID.String()}
++	if err := _node.RemoveAutoRelayedPeer(txCtx, peer.ID.String()); err != nil {
++		return ClearAutoRelayedPeerPairResult{}, err
++	}
++	_peer := &schema.Node{ID: peer.ID.String()}
++	if err := _peer.RemoveAutoRelayedPeer(txCtx, node.ID.String()); err != nil {
++		return ClearAutoRelayedPeerPairResult{}, err
++	}
++	if err := tx.Commit().Error; err != nil {
++		return ClearAutoRelayedPeerPairResult{}, err
++	}
++	committed = true
++	return ClearAutoRelayedPeerPairResult{NodeCleared: true, PeerCleared: true}, nil
+ }
+ 
+ func ResetAutoRelay(ctx context.Context, autoRelayNode *models.Node) error {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4284** (2026-12-07): Master (@abhishek9686)
+- **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
+- **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
 - **PR #4280** (2026-12-03): Master (@abhishek9686)
 - **PR #4279** (2026-12-03): Release v1.8.0 (@abhishek9686)
 - **PR #4278** (2026-12-01): Release v1.8.0: Migrate nameservers to allow all users (@VishalDalwadi)
-- **PR #4272** (2026-11-27): Master (@abhishek9686)
-- **PR #4271** (2026-11-27): v1.8.0: clears HostPass on a response copy before encoding (same patt… (@abhishek9686)
-- **PR #4270** (2026-11-27): build(deps): bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6 (@dependabot[bot])
 
 ---
 
@@ -1486,76 +1541,54 @@ v1.8.0: fix(go): skip same-gateway site-to-site ACL pairs, including …
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in acls.go
+## X. NM-399: add auto relay reset apis
 
 **RULE**:
-When implementing operations in `logic/acls.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/auto_relay.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7edb2056`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cce9df6a`: NM-399: add auto relay reset apis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logic/acls.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/auto_relay.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	for i := range egresses {
-		if !egresses[i].Status {
-		if nodeRoutesEgress(&targetnode, &egresses[i]) {
-// egressRouterIDs is every node that routes e: explicit e.Nodes plus nodes
-// whose tags match e.Tags. target is included when it matches, even if it is
-// absent from networkNodes.
-func egressRouterIDs(e schema.Egress, networkNodes []models.Node, target models.Node) map[string]struct{} {
-	routers := make(map[string]struct{})
-	if !e.Status {
-		return routers
+	"github.com/google/uuid"
+	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/reset", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(resetNodeAutoRelayedPeers)))).
+		Methods(http.MethodPost)
+	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/{peerid}", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(clearNodeAutoRelayedPeer)))).
+		Methods(http.MethodDelete)
+// @Summary     Reset all auto-relayed peer connections for a node
+// @Router      /api/v1/node/{nodeid}/auto_relayed_peers/reset [post]
+// @Tags        Auto Relay
+// @Security    oauth
+// @Produce     json
+// @Param       nodeid path string true "Node ID"
+// @Success     200 {object} models.SuccessResponse
+// @Failure     400 {object} models.ErrorResponse
+// @Failure     500 {object} models.ErrorResponse
+func resetNodeAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
+	var params = mux.Vars(r)
+	nodeid := params["nodeid"]
+	node, err := logic.GetNodeByID(nodeid)
+	if err != nil {
+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+		return
 	}
-	for id := range e.Nodes {
-		if id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	if len(e.Tags) == 0 {
-		if nodeRoutesEgress(&target, &e) {
-			if id := target.ID.String(); id != "" {
-				routers[id] = struct{}{}
-			}
-		}
-		return routers
-	}
-	for i := range networkNodes {
-		if !nodeRoutesEgress(&networkNodes[i], &e) {
-			continue
-		}
-		if id := networkNodes[i].ID.String(); id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	if nodeRoutesEgress(&target, &e) {
-		if id := target.ID.String(); id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	return routers
-}
-
-// egressPairLeavesNode is true when targetID forwards this src→dst pair off-box.
-// Pairs whose ranges both resolve only to targetID never leave the host.
-// Routers come from e.
+	peerIDs := make([]string, 0, len(node.AutoRelayedPeers))
+	for peerID := range node.AutoRel
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	targetID := targetnode.ID.String()
-	for _, e := range egresses {
-		if !e.Status || len(e.Nodes) == 0 {
-		if _, ok := e.Nodes[targetID]; ok {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7edb2056` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cce9df6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

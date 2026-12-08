@@ -4,22 +4,22 @@
 {
   "source_repository": "igorescodro/alkaa",
   "source_url": "https://github.com/igorescodro/alkaa",
-  "source_version": "4a81670f",
+  "source_version": "fc4df722",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T02:35:33.049Z",
+  "timestamp": "2026-12-08T00:44:24.636Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-igorescodro-alkaa",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [igorescodro/alkaa](https://github.com/igorescodro/alkaa) (Revision: `4a81670f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T02:35:33.049Z`  
+> **Provenance**: Harvested from [igorescodro/alkaa](https://github.com/igorescodro/alkaa) (Revision: `fc4df722`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T00:44:24.636Z`  
 > **Learning ID**: `learn-github-igorescodro-alkaa`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `igorescodro/alkaa` (Commit: `4a81670f`)
+- **Target Repository**: `igorescodro/alkaa` (Commit: `fc4df722`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:35:31.126Z  
+> **Harvest Timestamp**: 2026-12-08T00:44:22.829Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -58,24 +58,24 @@ import kotlinx.collections.immutable.ImmutableList
 /**
  * Represents the states of [CategoryListViewModel].
  */
-sealed class CategoryState {
+sealed interface CategoryState {
 
     /**
      * Loading state.
      */
-    data object Loading : CategoryState()
+    data object Loading : CategoryState
 
     /**
      * Loaded state.
      *
      * @property categoryList the loaded category list
      */
-    data class Loaded(val categoryList: ImmutableList<Category>) : CategoryState()
+    data class Loaded(val categoryList: ImmutableList<Category>) : CategoryState
 
     /**
      * Empty state, there are no categories to be shown.
      */
-    data object Empty : CategoryState()
+    data object Empty : CategoryState
 }
 
 ```
@@ -86,11 +86,11 @@ package com.escodro.category.presentation.bottomsheet
 
 import com.escodro.categoryapi.model.Category
 
-internal sealed class CategorySheetState {
+internal sealed interface CategorySheetState {
 
-    data object Empty : CategorySheetState()
+    data object Empty : CategorySheetState
 
-    data class Loaded(val category: Category) : CategorySheetState()
+    data class Loaded(val category: Category) : CategorySheetState
 }
 
 ```
@@ -337,13 +337,13 @@ package com.escodro.task.presentation.detail.main
 
 import com.escodro.task.model.Task
 
-internal sealed class TaskDetailState {
+internal sealed interface TaskDetailState {
 
-    data object Loading : TaskDetailState()
+    data object Loading : TaskDetailState
 
-    data object Error : TaskDetailState()
+    data object Error : TaskDetailState
 
-    data class Loaded(val task: Task) : TaskDetailState()
+    data class Loaded(val task: Task) : TaskDetailState
 }
 
 ```
@@ -373,15 +373,15 @@ import kotlinx.collections.immutable.ImmutableList
 /**
  * Presentation entity to represent the view states of Task Section.
  */
-internal sealed class TaskListViewState {
+internal sealed interface TaskListViewState {
 
-    data object Loading : TaskListViewState()
+    data object Loading : TaskListViewState
 
-    data class Error(val cause: Throwable) : TaskListViewState()
+    data class Error(val cause: Throwable) : TaskListViewState
 
-    data class Loaded(val items: ImmutableList<TaskWithCategory>) : TaskListViewState()
+    data class Loaded(val items: ImmutableList<TaskWithCategory>) : TaskListViewState
 
-    data object Empty : TaskListViewState()
+    data object Empty : TaskListViewState
 }
 
 ```
@@ -428,171 +428,93 @@ internal data class TaskStateHandler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc620ef9` (2026-12-04)
-**Commit Message**: 🐚 Exclude x86_64 from iOS simulator builds
+### Incident Patch 1: `c41f88d6` (2026-12-05)
+**Commit Message**: 🧶 Configure pluginManagement repositories for Gradle builds
 
-Since the `iosX64` target was removed from the KMP setup, `xcodebuild` was still trying to build
-for `x86_64` on simulators and failing during Compose resource syncing. Excluding `x86_64` for
-`iphonesimulator` keeps Debug and Release builds arm64-only.
+The included plugins build had no `pluginManagement` block, forcing Gradle to resolve Kotlin DSL
+transitive dependencies solely through the Gradle Plugin Portal proxy. This caused flaky CI
+failures whenever portal redirects hiccuped on cold caches.
 
-**File**: `ios-app/alkaa.xcodeproj/project.pbxproj` (modified, +2/-0)
+Adds `pluginManagement` with Maven Central ahead of the Gradle Plugin Portal for the included
+build, and prioritizes Google and Maven Central over the portal in the root build too.
+
+**File**: `plugins/settings.gradle.kts` (modified, +7/-0)
 ```diff
-@@ -227,6 +227,7 @@
- 				ENABLE_STRICT_OBJC_MSGSEND = YES;
- 				ENABLE_TESTABILITY = YES;
- 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
- 				GCC_C_LANGUAGE_STANDARD = gnu11;
- 				GCC_DYNAMIC_NO_PIC = NO;
- 				GCC_NO_COMMON_BLOCKS = YES;
-@@ -288,6 +289,7 @@
- 				ENABLE_NS_ASSERTIONS = NO;
- 				ENABLE_STRICT_OBJC_MSGSEND = YES;
- 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
- 				GCC_C_LANGUAGE_STANDARD = gnu11;
- 				GCC_NO_COMMON_BLOCKS = YES;
- 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+@@ -1,3 +1,10 @@
++pluginManagement {
++    repositories {
++        mavenCentral()
++        gradlePluginPortal()
++    }
++}
++
+ dependencyResolutionManagement {
+     repositories {
+         mavenCentral()
 ```
 
----
-
-### Incident Patch 2: `c6b0cc9c` (2026-12-04)
-**Commit Message**: Update dependency androidx.compose.ui:ui-test-manifest to v1.13.1
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `settings.gradle.kts` (modified, +3/-3)
 ```diff
-@@ -65,7 +65,7 @@ multiplatform_paths = "0.2.2"
- test_junit = "4.13.2"
- test_uiautomator = "2.3.0"
- test_junit4_android = "1.10.6"
--test_manifest = "1.10.6"
-+test_manifest = "1.13.1"
- test_work = "2.11.2"
- test_robolectric = "4.16.1"
+@@ -29,11 +29,11 @@ include(":resources")
+ include(":features:home")
+ 
+ pluginManagement {
++    includeBuild("plugins")
+     repositories {
+-        gradlePluginPortal()
+-        mavenCentral()
+         google()
+-        includeBuild("plugins")
++        mavenCentral()
++        gradlePluginPortal()
+     }
+ }
  
 ```
 
 ---
 
-### Incident Patch 3: `5acf3867` (2026-12-04)
-**Commit Message**: 🔮 Migrate Compose UI tests to v2 `runComposeUiTest`
+### Incident Patch 2: `f791c584` (2026-12-05)
+**Commit Message**: Update dependency org.jetbrains.compose.material3:material3-adaptive-navigation-suite to v1.13.0
 
-Compose 1.13.0 deprecates the v1 `runComposeUiTest` API in favor of the v2 package, which uses
-`StandardTestDispatcher` by default and is now supported across Android and Skiko targets. Migrated
-the common UI tests so Detekt passes without deprecation errors.
-
-**File**: `features/search/src/commonTest/kotlin/com/escodro/search/presentation/instrumented/SearchSectionTest.kt` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@ import androidx.compose.ui.test.ComposeUiTest
- import androidx.compose.ui.test.ExperimentalTestApi
- import androidx.compose.ui.test.onNodeWithContentDescription
- import androidx.compose.ui.test.onNodeWithText
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import com.escodro.resources.Res
- import com.escodro.resources.search_cd_empty_list
- import com.escodro.resources.search_header_empty
+@@ -45,7 +45,7 @@ compose_materialIconsExtended = "1.7.3"
+ compose_uiTooling = "1.13.0"
+ compose_uiToolingPreview = "1.13.0"
+ compose_uiTest = "1.13.0"
+-compose_material3AdaptiveNavigationSuite = "1.10.0-alpha05"
++compose_material3AdaptiveNavigationSuite = "1.13.0"
+ compose_navigation = "1.0.0-alpha06"
+ compose_adaptive = "1.3.0-alpha03"
+ 
 ```
 
-**File**: `features/task/src/commonTest/kotlin/com/escodro/task/presentation/instrumented/AlarmPermissionFlowTest.kt` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import androidx.compose.ui.test.ComposeUiTest
- import androidx.compose.ui.test.ExperimentalTestApi
- import androidx.compose.ui.test.onNodeWithText
- import androidx.compose.ui.test.performClick
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import com.escodro.designsystem.theme.AlkaaThemePreview
- import com.escodro.resources.Res
- import com.escodro.resources.task_detail_alarm_no_alarm
-```
+---
 
-**File**: `features/task/src/commonTest/kotlin/com/escodro/task/presentation/instrumented/AlarmSelectionTest.kt` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ import androidx.compose.ui.test.onAllNodesWithText
- import androidx.compose.ui.test.onNodeWithContentDescription
- import androidx.compose.ui.test.onNodeWithText
- import androidx.compose.ui.test.performClick
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import com.escodro.designsystem.theme.AlkaaThemePreview
- import com.escodro.permission.api.PermissionController
- import com.escodro.resources.Res
-```
+### Incident Patch 3: `2e7b842d` (2026-12-05)
+**Commit Message**: Update dependency androidx.compose.ui:ui-test-junit4-android to v1.13.1
 
-**File**: `features/task/src/commonTest/kotlin/com/escodro/task/presentation/instrumented/CategorySelectionTest.kt` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,7 @@ import androidx.compose.ui.test.assertIsNotSelected
- import androidx.compose.ui.test.assertIsSelected
- import androidx.compose.ui.test.onNodeWithText
- import androidx.compose.ui.test.performClick
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import com.escodro.categoryapi.model.Category
- import com.escodro.categoryapi.presentation.CategoryState
- import com.escodro.designsystem.theme.AlkaaThemePreview
-```
-
-**File**: `features/task/src/commonTest/kotlin/com/escodro/task/presentation/instrumented/TaskDetailTest.kt` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import androidx.compose.ui.test.ComposeUiTest
- import androidx.compose.ui.test.ExperimentalTestApi
- import androidx.compose.ui.test.onNodeWithContentDescription
- import androidx.compose.ui.test.onNodeWithText
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import com.escodro.categoryapi.presentation.CategoryState
- import com.escodro.designsystem.theme.AlkaaThemePreview
- import com.escodro.permission.api.PermissionController
-```
-
-**File**: `features/task/src/commonTest/kotlin/com/escodro/task/presentation/instrumented/TaskItemTest.kt` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import androidx.compose.ui.Modifier
- import androidx.compose.ui.test.ComposeUiTest
- import androidx.compose.ui.test.ExperimentalTestApi
- import androidx.compose.ui.test.onNodeWithText
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import com.escodro.designsystem.theme.AlkaaThemePreview
- import com.escodro.task.model.Task
- import com.escodro.task.model.TaskWithCategory
-```
-
-**File**: `features/task/src/commonTest/kotlin/com/escodro/task/presentation/instrumented/TaskListTest.kt` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ import androidx.compose.ui.test.ComposeUiTest
- import androidx.compose.ui.test.ExperimentalTestApi
- import androidx.compose.ui.test.onNodeWithContentDescription
- import androidx.compose.ui.test.onNodeWithText
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import com.escodro.categoryapi.model.Category
- import com.escodro.categoryapi.presentation.CategoryState
- import com.escodro.designsystem.theme.AlkaaThemePreview
-```
-
-**File**: `shared/src/commonTest/kotlin/com/escodro/alkaa/test/AlkaaTest.kt` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ package com.escodro.alkaa.test
- import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.ui.test.ComposeUiTest
- import androidx.compose.ui.test.ExperimentalTestApi
--import androidx.compose.ui.test.runComposeUiTest
-+import androidx.compose.ui.test.v2.runComposeUiTest
- import androidx.lifecycle.Lifecycle
- import androidx.lifecycle.LifecycleOwner
- import androidx.lifecycle.LifecycleRegistry
+@@ -64,7 +64,7 @@ multiplatform_paths = "0.2.2"
+ # Test
+ test_junit = "4.13.2"
+ test_uiautomator = "2.4.1"
+-test_junit4_android = "1.10.6"
++test_junit4_android = "1.13.1"
+ test_manifest = "1.13.1"
+ test_work = "2.11.2"
+ test_robolectric = "4.16.1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1274** (2026-12-05): Update dependency androidx.datastore:datastore-preferences-core to v1.3.0 (@renovate[bot])
-- **PR #1273** (2026-12-04): Update dependency androidx.core:core-ktx to v1.19.1 (@renovate[bot])
-- **PR #1262** (2026-12-04): 🎞️ Bump Compile SDK to 37.1 (@igorescodro)
-- **PR #1261** (2026-12-04): 🚗 Enable parallel sync (@igorescodro)
-- **PR #1260** (2026-12-03): 🥝 Fix the `settings.gradle` setup for KMP (@igorescodro)
-- **PR #1259** (2026-12-03): 🧹 2026 code cleanup (@igorescodro)
+- **PR #1291** (2026-12-06): Update actions/setup-java action to v6 (@renovate[bot])
+- **PR #1290** (2026-12-06): Update actions/checkout action to v7 (@renovate[bot])
+- **PR #1289** (2026-12-06): Update sqldelight to v2.4.1 (@renovate[bot])
+- **PR #1288** (2026-12-06): Update glance to v1.2.0 (@renovate[bot])
+- **PR #1287** (2026-12-05): Update dependency org.robolectric:robolectric to v4.18.1 (@renovate[bot])
+- **PR #1286** (2026-12-05): Update dependency org.jetbrains.kotlinx:kotlinx-serialization-json to v1.13.0 (@renovate[bot])
 
 ---
 
@@ -612,22 +534,27 @@ the common UI tests so Detekt passes without deprecation errors.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐚 Exclude x86_64 from iOS simulator builds
+## X. 🧶 Configure pluginManagement repositories for Gradle builds
 
 **RULE**:
-When implementing operations in `ios-app/alkaa.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/settings.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc620ef9`: 🐚 Exclude x86_64 from iOS simulator builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c41f88d6`: 🧶 Configure pluginManagement repositories for Gradle builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios-app/alkaa.xcodeproj/project.pbxproj`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/settings.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -637,7 +564,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc620ef9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c41f88d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

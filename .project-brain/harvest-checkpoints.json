@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T00:32:50.976Z",
+  "last_updated": "2026-12-08T00:44:28.642Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "7ca4a4a145e3c4ef1848dfd500b125526fd0ae74e6c6068f253b42a3f2efd92b",
-      "verified_at": "2026-12-06T08:10:05.434Z",
+      "content_hash": "61bb10df8fc9b60f03022b853a23afe50ec33768e2221ce5da4a987092e60307",
+      "verified_at": "2026-12-08T00:44:19.165Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T08:10:05.434Z"
+      "last_updated": "2026-12-08T00:44:19.165Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "aa2e685939130c7b8292ae920f367e9d029c9037f50776ffd91e356f8bb3bdce",
-      "verified_at": "2026-12-07T15:12:33.971Z",
+      "content_hash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
+      "verified_at": "2026-12-08T00:44:28.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:12:33.971Z"
+      "last_updated": "2026-12-08T00:44:28.641Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -12261,14 +12261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-igorescodro-alkaa",
-      "content_hash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
-      "verified_at": "2026-12-05T02:35:32.719Z",
+      "content_hash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
+      "verified_at": "2026-12-08T00:44:24.342Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:35:32.719Z"
+      "last_updated": "2026-12-08T00:44:24.342Z"
     },
     "vanniktech/Emoji": {
       "repository": "vanniktech/Emoji",
