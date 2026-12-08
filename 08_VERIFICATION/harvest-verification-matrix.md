@@ -17050,3 +17050,7 @@
 | `CYCLE-20261208-CYL0` | `2026-12-08T04:59:55.284Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`3d599a32...`) |
 | `CYCLE-20261208-CYZF` | `2026-12-08T04:59:55.803Z` | `BoardUI/boardui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12887` | Yes (`54ad680c...`) |
 | `CYCLE-20261208-DAMQ` | `2026-12-08T05:00:10.898Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12888` | Yes (`b5fadbff...`) |
+| `CYCLE-20261208-SC0O` | `2026-12-08T05:11:52.536Z` | `XHToken/Spark-X2.6-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md` | Yes (`1f174e10...`) |
+| `CYCLE-20261208-SEL0` | `2026-12-08T05:11:55.860Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12889` | Yes (`4abf7229...`) |
+| `CYCLE-20261208-SI00` | `2026-12-08T05:12:00.288Z` | `EhPanda-Team/EhPanda` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12890` | Yes (`be575717...`) |
+| `CYCLE-20261208-SO3S` | `2026-12-08T05:12:08.200Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12891` | Yes (`23cccea9...`) |

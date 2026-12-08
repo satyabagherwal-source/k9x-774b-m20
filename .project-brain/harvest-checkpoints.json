@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T05:00:10.912Z",
+  "last_updated": "2026-12-08T05:12:08.217Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2198,14 +2198,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tickernelz-opencode-mem",
-      "content_hash": "cb5d4e31d629d6109965d9dc3a9c839943a06de8daa202516d6c5fc3520b5856",
-      "verified_at": "2026-12-05T22:32:24.627Z",
+      "content_hash": "23cccea9c93fc14ddd6cf0ec9021aee60cfc18072ba4cd4d237cef1861ffbe61",
+      "verified_at": "2026-12-08T05:12:08.216Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:32:24.627Z"
+      "last_updated": "2026-12-08T05:12:08.216Z"
     },
     "autotrust/JEV-35B-NVFP4": {
       "repository": "autotrust/JEV-35B-NVFP4",
@@ -6561,14 +6561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nasiko-labs-nasiko",
-      "content_hash": "5838b72ada857dced04b5d7ef4580154ef4e8c91b2d0a64757a8b58ba83fd155",
-      "verified_at": "2026-12-05T08:30:41.554Z",
+      "content_hash": "4abf7229d8e083e321abbaf38499063abfafbbffbf967a98f2e36c471c151ba7",
+      "verified_at": "2026-12-08T05:11:55.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:30:41.554Z"
+      "last_updated": "2026-12-08T05:11:55.876Z"
     },
     "berty/berty": {
       "repository": "berty/berty",
@@ -12666,14 +12666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ehpanda-team-ehpanda",
-      "content_hash": "29662f95497aac7cfaa052435fe938315da9bf35976e857d88dacfec810b0858",
-      "verified_at": "2026-12-05T07:02:30.616Z",
+      "content_hash": "be575717f8b02fb3b3649824d4d6b78eb35ad2ccc825d36b10571a7a1033b80d",
+      "verified_at": "2026-12-08T05:12:00.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T07:02:30.616Z"
+      "last_updated": "2026-12-08T05:12:00.306Z"
     },
     "thebaselab/codeapp": {
       "repository": "thebaselab/codeapp",
@@ -15771,14 +15771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
-      "content_hash": "dbd1ef64ab39d76b28fad57eb03756e3e570872ee3efebf460cd5aa876636cbc",
-      "verified_at": "2026-12-03T17:53:58.748Z",
+      "content_hash": "1f174e10b41e8b816fd33cd48887fbdf0d113b765837badbe0318e8aafe6a07f",
+      "verified_at": "2026-12-08T05:11:52.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:53:58.748Z"
+      "last_updated": "2026-12-08T05:11:52.553Z"
     },
     "InternScience/Sage-A1.5": {
       "repository": "InternScience/Sage-A1.5",

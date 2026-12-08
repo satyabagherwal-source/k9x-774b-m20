@@ -17083,3 +17083,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-08T04:59:55.290Z |
 | `learn-github-boardui-boardui` | `https://github.com/BoardUI/boardui` | `c87984b6` | Multi-dimensional audit evidence | 2026-12-08T04:59:55.808Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `849d631e` | Multi-dimensional audit evidence | 2026-12-08T05:00:10.903Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-08T05:11:52.542Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `c6dab796` | Multi-dimensional audit evidence | 2026-12-08T05:11:55.865Z |
+| `learn-github-ehpanda-team-ehpanda` | `https://github.com/EhPanda-Team/EhPanda` | `61312719` | Multi-dimensional audit evidence | 2026-12-08T05:12:00.294Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9679605c` | Multi-dimensional audit evidence | 2026-12-08T05:12:08.205Z |

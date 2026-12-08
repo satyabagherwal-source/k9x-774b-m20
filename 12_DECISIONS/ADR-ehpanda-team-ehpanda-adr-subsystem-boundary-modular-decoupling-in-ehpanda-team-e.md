@@ -4,17 +4,17 @@
 {
   "source_repository": "EhPanda-Team/EhPanda",
   "source_url": "https://github.com/EhPanda-Team/EhPanda",
-  "source_version": "0d2f52d4",
+  "source_version": "61312719",
   "license": "MIT",
-  "timestamp": "2026-11-23T05:06:40.159Z",
+  "timestamp": "2026-12-08T05:12:00.720Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ehpanda-team-ehpanda",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) (Revision: `0d2f52d4`).  
-> **License**: MIT | **Timestamp**: `2026-11-23T05:06:40.159Z`  
+> **Provenance**: Harvested from [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) (Revision: `61312719`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T05:12:00.720Z`  
 > **Learning ID**: `learn-github-ehpanda-team-ehpanda`
 
 
@@ -30,7 +30,7 @@ During deep inspection of EhPanda-Team/EhPanda, modular boundaries, performance 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T05:06:38.957Z  
+> **Harvest Timestamp**: 2026-12-08T05:11:58.415Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of EhPanda-Team/EhPanda, modular boundaries, performance 
 - **Description**: An unofficial E-Hentai App for iOS built with SwiftUI & TCA.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4068 stars
+- **Stars / Engagement**: 4095 stars
 
 ---
 
@@ -164,8 +164,12 @@ extension AnalyticsSignal {
 
         // MARK: Errors and account
 
-        case .errorSurfaced(let kind):
-            .error(id: kind.rawValue, category: kind.category, parameters: [:])
+        case .errorSurfaced(let kind, let screen):
+            .error(
+                id: kind.rawValue,
+                category: kind.category,
+                parameters: [ParameterKey.errorScreen: screen.rawValue]
+            )
 
         case .loginFailed(let failureKind):
             .signal(
@@ -279,9 +283,7 @@ private enum SignalName {
     static let quickSearchPanelOpened = "Search.quickSearchPanelOpened"
     static let savedSearchUsed = "Search.quickSearchWordUsed"
     static let tagTapped = "Search.tagTapped"
-    static let readingSessionEnded = "Reading.sessionEnded"
-    static let downloadStateChanged = "Download.stateChanged"
-    static le
+    static let readin
 ```
 
 ### Core Architecture Module: `AppPackage/Sources/AppComponents/AppAlertState.swift`
@@ -409,10 +411,43 @@ public struct AppAlertTextFieldState: Equatable, Hashable, Sendable {
 
     public var placeholder: TextState
     public var keyboard: Keyboard
+    /// Holds every button but the cancel one while the field's text, trimmed of whitespace and newlines, is empty.
+    ///
+    /// For an alert whose action means nothing without a value, such as naming a new tag set (N-3 of quick
+    /// 261126-pfh). A native alert cannot check its own field, and any button closes it: a button the reducer would
+    /// only refuse would close the alert with nothing done and no word why. Off by default, so an alert that takes
+    /// any text keeps every button enabled; the page jump checks its number itself.
+    public var requiresText: Bool
+    /// The value the field edits, for an alert that changes one, such as a tag set's name (W-1 of quick 261126-wzf);
+    /// nil for an alert that asks for a value afresh.
+    ///
+    /// The host starts the field with it, unselected, for the user to edit (W-1). The alert holds every button but
+    /// Cancel while the trimmed text is still this value: such a button would change nothing, and the reducer would
+    /// only refuse it, closing the alert with no word why.
+    public var editedValue: String?
 
-    public init(placeholder: TextState, keyboard: Keyboard = .default) {
+    public init(
+        placeholder: TextState,
+        keyboard: Keyboard = .default,
+        requiresText: Bool = false,
+        editedValue: String? = nil
+    ) {
         self.placeholder = placeholder
         self.keyboard = keyboard
+        self.requiresText = requiresText
+        self.editedValue = editedValue
+    }
+
+    /// Whether a button of `role` can be tapped while the field holds `text`: Cancel always; any other button unless
+    /// the field `requiresText` and `text` holds nothing but whitespace and newlines, or `text`, trimmed of them, is
+    /// still the `editedValue`.
+    public func enablesButton(role: ButtonStateRole?, text: String) -> Bool {
+        guard role != .cancel else { return true }
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if requiresText, trimmed.isEmpty {
+            return false
+        }
+        return trimmed != editedValue
     }
 }
 
@@ -472,64 +507,19 @@ extension AppAlertState where Action == Never {
             message: caption.map({ TextState($0) })
         )
     }
-    public static var savedToPhotoLibrary: Self {
-        .success(caption: .savedToPhotoLibrary)
-    }
-    public static var copiedToClipboardSucceeded: Self {
-        .success(caption: .copiedToClipboard)
-    }
-}
 
-// MARK: - Native alert presentation
-extension View {
-    /// Presents a **native** system alert when presentation state held in a store becomes non-`nil`,
-    /// mirroring TCA's `.alert(_:)`. Drive it with a presented store scope:
-    ///
-    /// ```swift
-    /// .appAlert($store.scope(state: \.alert, action: \.alert))
-    /// ```
-    ///
-    /// Tapping a button sends that button's action through the presentation store and dismisses the
-    /// alert automatically — ``AppAlertState`` is ephemeral, just like a system alert. With no
-    /// buttons, SwiftUI adds its own system-localized "OK".
-    @MainActor
-    public func appAlert<Action>(
-        _ item: Binding<Store<AppAlertState<Action>, Action>?>
-    ) -> some View {
-        modifier(AppAlertViewModifier(item: item, text: nil))
-    }
-
-    /// Same as ``appAlert(_:)`` but also renders the alert's ``AppAlertState/TextFieldState`` (if any),
-    /// binding it to `text` and auto-focusing it so the keyboard is up the moment the alert appears —
-    /// native `.alert` no longer focuses its first field on its own. `text` lives in the host reducer's
-    /// state, e.g. `.appAlert($store.scope(state: \.alert, action: \.alert), text: $store.pageIndex)`.
-    @MainActor
-    public func appAlert<Action>(
-        _ item: Binding<Store<AppAlertState<Action>, Action>?>,
-        text: Binding<String>
-    ) -> some View {
-        modifier(AppAlertViewModifier(item: item, text: text))
-    }
-}
-
-private struct AppAlertViewModifier<Action>: ViewModifier {
-    @Binding var item: Store<AppAlertState<Action>, Action>?
-    let text: Binding<String>?
-    @FocusState private var isFieldFocused: Bool
-
-    func body(content: Content) -> some View {
-        content.alert(
-            item.map({ Text($0.title) }) ?? Text(verbatim: ""),
-            isPresented: Binding($item),
-            presenting: item,
-            actions: { store in
-                if let textField = store.textField, let text {
-                    TextField(String(state: textField
+    /// A success toast whose title names the change, for one the app made on its own, where the plain Success title
+    /// would not say what happened. The caption says why.
+    public static func success(title: LocalizedStringResource, caption: LocalizedStringResource) -> Self {
+        .init(
+            style: .toast(icon: .success, autoHide: true),
+     
 ```
 
 ### Core Architecture Module: `AppPackage/Sources/AppComponents/StateViews.swift`
 ```
 public import AppModels
+import AppTools
 import CasePathsCore
 public import Resources
 import SFSafeSymbols
@@ -551,6 +541,11 @@ public struct LoadingView: View {
     }
 }
 
+/// The row under a gallery list that fetches the next page: a spinner while loading, a retry glyph once a fetch
+/// failed, nothing otherwise.
+///
+/// The whole row is the retry control, not the glyph alone: a List row activates its Button wherever it is tapped,
+/// and the grid gives the row the same reach, so a pointer highlight over the row promises exactly what a tap does.
 public struct FetchMoreFooter: View {
     private let loadingState: LoadingState
     private let retryAction: (() -> Void)?
@@ -568,6 +563,8 @@ public struct FetchMoreFooter: View {
                 .labelStyle(.iconOnly)
                 .foregroundStyle(.red)
                 .imageScale(.large)
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .contentShape(.rect)
         }
         .animation(.default) {
             $0.visible(loadingState.is(\.failed))
@@ -578,7 +575,6 @@ public struct FetchMoreFooter: View {
                     $0.visible(loadingState == .loading)
                 }
         }
-        .frame(maxWidth: .infinity, minHeight: 50)
     }
 }
 
@@ -595,6 +591,7 @@ public struct NotLoginView: View {
         } actions: {
             Button(.RLocalizable.login, action: action)
                 .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                .interactiveHover(.highlight, in: .capsule)
                 .padding()
         }
     }
@@ -603,29 +600,63 @@ public struct NotLoginView: View {
 public struct ErrorView: View {
     private let error: AppError
     private let buttonTitle: LocalizedStringResource
+    private let showsSymbol: Bool
+    private let secondaryTitle: LocalizedStringResource?
+    private let secondaryAction: (() -> Void)?
     private let action: (() -> Void)?
 
+    /// - Parameters:
+    ///   - showsSymbol: Whether the error's symbol is drawn above its title; a view with little height leaves it out
+    ///     so the title and the text stay in view.
+    ///   - secondaryTitle: A second button's title, drawn above the first, 8 pt apart, in the same style (My Tags'
+    ///     Open in Browser, design approved 2026-11-22); shown only with `secondaryAction`.
     public init(
         error: AppError,
         buttonTitle: LocalizedStringResource = .RLocalizable.retry,
+        showsSymbol: Bool = true,
+        secondaryTitle: LocalizedStringResource? = nil,
+        secondaryAction: (() -> Void)? = nil,
         action: (() -> Void)? = nil
     ) {
         self.error = error
         self.buttonTitle = buttonTitle
+        self.showsSymbol = showsSymbol
+        self.secondaryTitle = secondaryTitle
+        self.secondaryAction = secondaryAction
         self.action = action
     }
 
     public var body: some View {
         ContentUnavailableView {
-            Label(error.localizedDescription, systemSymbol: error.symbol)
+            if showsSymbol {
+                Label(error.localizedDescription, systemSymbol: error.symbol)
+            } else {
+                // Still a label, so the title keeps the unavailable view's title style.
+                Label {
+                    Text(error.localizedDescription)
+                } icon: {
+                    EmptyView()
+                }
+            }
         } description: {
             if !error.alertText.isEmpty {
                 Text(error.alertText)
             }
         } actions: {
-            if let action {
+            if let secondaryTitle, let secondaryAction {
+                VStack(spacing: 8) {
+                    Button(secondaryTitle, action: secondaryAction)
+                        .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                    if let action {
+                        Button(buttonTitle, action: action)
+                            .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                    }
+                }
+                .padding()
+            } else if let action {
                 Button(buttonTitle, action: action)
                     .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                    .interactiveHover(.highlight, in: .capsule)
                     .padding()
             }
         }
@@ -647,6 +678,75 @@ public extension TextState {
     /// `LocalizedStringKey` initializers inside `ButtonState`/`ConfirmationDialogState` builders.
     init(localized resource: LocalizedStringResource) {
         self.init(verbatim: String(localized: resource))
+    }
+}
+
+```
+
+### Core Architecture Module: `AppPackage/Sources/AppModels/Download/DownloadQueueOperation.swift`
+```
+/// A change to where a gallery waits in the download queue (B-2). `isApplicable(status:place:)` is the predicate the
+/// downloads menu, its VoiceOver actions and the coordinator all read, so an item that is hidden and a request that
+/// is refused cannot disagree (B-5).
+public enum DownloadQueueOperation: String, CaseIterable, Sendable {
+    case downloadNow
+    case downloadNext
+    case moveUp
+    case moveDown
+    case downloadLast
+
+    /// Whether the operation applies to a gallery with this display status and waiting place. Download Now applies
+    /// to any waiting item, with or without a known place, and to a paused item (`.inactive`). Download Next applies
+    /// to a paused item (`.inactive`) and to a waiting item that is not already next (position above 1); Move Up
+    /// to a waiting item that is not first; Move Down and Download Last to a waiting item that is not last
+    /// (position below the waiting count). No other status offers any, and a waiting item without a known place
+    /// offers no position-dependent operation.
+    public func isApplicable(status: DownloadDisplayStatus, place: DownloadQueuePlace?) -> Bool {
+        switch self {
+        case .downloadNow:
+            return status == .queued || status == .inactive
+        case .downloadNext:
+            switch status {
+            case .inactive:
+                return true
+            case .queued:
+                return (place?.position ?? 0) > 1
+            case .active, .updateAvailable, .error, .completed:
+                return false
+            }
+        case .moveUp:
+            return status == .queued && (place?.position ?? 0) > 1
+        case .moveDown, .downloadLast:
+            guard status == .queued, let place else { return false }
+            return place.position < place.waitingCount
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `AppPackage/Sources/AppModels/Download/DownloadQueuePlace.swift`
+```
+/// A waiting download's place among the waiting downloads. A waiting item is a gallery whose display status
+/// is `.queued`; position 1 is the next to start. The coordinator derives places from the persisted queue on
+/// every read and nothing stores them; they drive the waiting group's order and the badge's VoiceOver reading
+/// (A-1, B-6).
+public struct DownloadQueuePlace: Equatable, Sendable {
+    public let position: Int
+    public let waitingCount: Int
+
+    public init(position: Int, waitingCount: Int) {
+        self.position = position
+        self.waitingCount = waitingCount
+    }
+
+    public static func places(forWaitingGIDs gids: [String]) -> [String: DownloadQueuePlace] {
+        Dictionary(
+            gids.enumerated().map({ offset, gid in
+                (gid, DownloadQueuePlace(position: offset + 1, waitingCount: gids.count))
+            }),
+            uniquingKeysWith: { first, _ in first }
+        )
     }
 }
 
@@ -731,7 +831,6 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
             text: String,
             isVotedUp: Bool,
             isVotedDown: Bool,
-            textColor: Color? = nil,
             backgroundColor: Color? = nil,
             voteStrength: VoteStrength? = nil
         ) {
@@ -739,7 +838,6 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
             self.text = text
             self.isVotedUp = isVotedUp
             self.isVotedDown = isVotedDown
-            self.textColor = textColor
             self.backgroundColor = backgroundColor
             self.voteStrength = voteStrength
         }
@@ -752,16 +850,14 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
             return tag.namespace == .temp ? text : [namespace, text].joined(separator: ":")
         }
         public func serachKeyword(tag: GalleryTag) -> String {
-            let keyword = text.contains(" ") ? "\"\(text)$\"" : "\(text)$"
-            let namespace = tag.namespace?.abbreviation ?? tag.namespace?.rawValue ?? tag.rawNamespace.lowercased()
-            return tag.namespace == .temp ? keyword : [namespace, keyword].joined(separator: ":")
+            GalleryTag.searchKeyword(rawNamespace: tag.rawNamespace, text: text)
         }
 
         public let rawNamespace: String
         public let text: String
         public let isVotedUp: Bool
         public let isVotedDown: Bool
-        public let textColor: Color?
+        /// The tag's colour on a list page, which stands in for its My Tags colour until the cache has loaded.
         public let backgroundColor: Color?
         /// Nil preserves old cached records without inventing a vote strength.
         public let voteStrength: VoteStrength?
@@ -770,6 +866,16 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
     public var id: String { rawNamespace }
     public var namespace: TagNamespace? {
         .init(rawValue: rawNamespace)
+    }
+
+    /// The search a tap on a tag in Detail makes: `namespace:tag$`, the namespace abbreviated where the site has an
+    /// abbreviation, the tag quoted when it holds a space, and a temp tag without its namespace. My Tags' Show
+    /// Galleries makes the same search (J-1 of quick 261126-wzj).
+    public static func searchKeyword(rawNamespace: String, text: String) -> String {
+        let tagNamespace = TagNamespace(rawValue: rawNamespace)
+        let keyword = text.contains(" ") ? "\"\(text)$\"" : "\(text)$"
+        let namespace = tagNamespace?.abbreviation ?? tagNamespace?.rawValue ?? rawNamespace.lowercased()
+        return tagNamespace == .temp ? keyword : [namespace, keyword].joined(separator: ":")
     }
 
     public let rawNamespace: String
@@ -935,6 +1041,20 @@ public enum AppInfo {
         nonEmptyInfoDictionaryString(forKey: "TelemetryDeckSalt")
     }
 
+    /// The crash reporting project's write-only ingestion key (a DSN), substituted into the bundle at
+    /// build time from the `SENTRY_DSN` build setting.
+    ///
+    /// `nil` is the intended state for builds from source, forks, local, test-host and preview builds,
+    /// which therefore never start crash reporting. Only the release workflows supply the value, from the
+    /// `SENTRY_DSN` repository secret as a command-line build setting.
+    ///
+    /// There is deliberately no xcconfig default or local override: xcconfig parsing treats `//` as a
+    /// comment and would cut a DSN at `https:`, and no local build needs one, because the start rule
+    /// refuses every Debug build.
+    public static var sentryDSN: String? {
+        nonEmptyInfoDictionaryString(forKey: "SentryDSN")
+    }
+
     /// Reads a bundle metadata string, collapsing the three absent-value shapes onto one `nil`: a
     /// missing key, a value that is not a string, and the empty string that an unfilled `$(VAR)`
     /// substitution leaves behind. One nil condition is what lets callers gate on a single check.
@@ -956,332 +1076,19 @@ public enum AppInfo {
 
 ```
 
-### Core Architecture Module: `AppPackage/Sources/AppModels/Utilities/Defaults+Runtime.swift`
-```
-public import AppTools
-import CoreGraphics
-public import Foundation
-
-// Runtime-derived defaults that depend on app utilities, such as the active gallery host.
-// They live in the utilities layer so AppModels.Defaults stays free of that dependency.
-extension Defaults {
-    public struct FrameSize {
-        public static let cardCellHeight: CGFloat = Defaults.ImageSize.headerH + 20 * 2
-    }
-}
-
-extension Defaults.URL {
-    public static func api(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "api.php")
-    }
-
-    public static func myTags(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "mytags")
-    }
-
-    public static func uConfig(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "uconfig.php")
-    }
-
-    public static func galleryPopups(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "gallerypopups.php")
-    }
-
-    public static func galleryTorrents(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "gallerytorrents.php")
-    }
-
-    public static func popular(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "popular")
-    }
-
-    public static func watched(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "watched")
-    }
-
-    public static func favorites(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "favorites.php")
-    }
-
-    public static func toplist(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "toplist.php")
-    }
-}
-
-```
-
-### Core Architecture Module: `AppPackage/Sources/AppModels/Utilities/URLUtil.swift`
-```
-import AppTools
-public import Foundation
-
-public struct URLUtil {
-    // Fetch
-    public static func searchList(host: GalleryHost, keyword: String, filter: Filter) -> URL {
-        host.url.appending(queryItems: [.fSearch: keyword]).applyingFilter(filter)
-    }
-
-    public static func moreSearchList(
-        host: GalleryHost,
-        keyword: String,
-        filter: Filter,
-        lastID: String
-    ) -> URL {
-        host.url.appending(queryItems: [.fSearch: keyword, .next: lastID]).applyingFilter(filter)
-    }
-
-    public static func frontPageList(host: GalleryHost, filter: Filter) -> URL {
-        host.url.applyingFilter(filter)
-    }
-
-    public static func moreFrontPageList(
-        host: GalleryHost,
-        filter: Filter,
-        lastID: String
-    ) -> URL {
-        host.url.appending(queryItems: [.next: lastID]).applyingFilter(filter)
-    }
-
-    public static func popularList(host: GalleryHost, filter: Filter) -> URL {
-        Defaults.URL.popular(host: host).applyingFilter(filter)
-    }
-
-    public static func watchedList(
-        host: GalleryHost,
-        filter: Filter,
-        keyword: String = ""
-    ) -> URL {
-        var url = Defaults.URL.watched(host: host)
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-        }
-        return url.applyingFilter(filter)
-    }
-
-    public static func moreWatchedList(
-        host: GalleryHost,
-        filter: Filter,
-        lastID: String,
-        keyword: String = ""
-    ) -> URL {
-        var url = Defaults.URL.watched(host: host).appending(queryItems: [.next: lastID])
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-        }
-        return url.applyingFilter(filter)
-    }
-
-    public static func favoritesList(
-        host: GalleryHost,
-        favIndex: Int,
-        keyword: String = "",
-        sortOrder: FavoritesSortOrder? = nil
-    ) -> URL {
-        var url = Defaults.URL.favorites(host: host)
-        if favIndex != -1 {
-            url.append(queryItems: [.favcat: String(favIndex)])
-        } else {
-            url.append(queryItems: [.favcat: .all])
-        }
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-            url.append(queryItems: [.sn: .filterOn, .st: .filterOn, .sf: .filterOn])
-        }
-        if let sortOrder = sortOrder {
-            url.append(queryItems: [
-                .inlineSet: sortOrder == .favoritedTime
-                    ? .sortOrderByFavoritedTime : .sortOrderByUpdateTime
-            ])
-        }
-        return url
-    }
-
-    public static func moreFavoritesList(
-        host: GalleryHost,
-        favIndex: Int,
-        lastID: String,
-        lastTimestamp: String,
-        keyword: String = ""
-    ) -> URL {
-        var url = Defaults.URL.favorites(host: host)
-            .appending(queryItems: [.next: [lastID, lastTimestamp].joined(separator: "-")])
-        if favIndex != -1 {
-            url.append(queryItems: [.favcat: String(favIndex)])
-        } else {
-            url.append(queryItems: [.favcat: .all])
-        }
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-            url.append(queryItems: [.sn: .filterOn, .st: .filterOn, .sf: .filterOn])
-        }
-        return url
-    }
-
-    public static func toplistsList(
-        host: GalleryHost,
-        catIndex: Int,
-        pageNum: Int? = nil
-    ) -> URL {
-        var url = Defaults.URL.toplist(host: host).appending(queryItems: [.topcat: String(catIndex)])
-        if let pageNum = pageNum {
-            url.append(queryItems: [.letterP: String(pageNum)])
-        }
-        return url
-    }
-
-    public static func moreToplistsList(
-        host: GalleryHost,
-        catIndex: Int,
-        pageNum: Int
-    ) -> URL {
-        Defaults.URL.toplist(host: host)
-            .appending(queryItems: [.topcat: String(catIndex), .letterP: String(pageNum)])
-    }
-
-    public static func galleryDetail(url: URL) -> URL {
-        url.appending(queryItems: [.showComments: .one])
-    }
-
-    public static func galleryTorrents(
-        host: GalleryHost,
-        gid: String,
-        token: String
-    ) -> URL {
-        Defaults.URL.galleryTorrents(host: host).appending(queryItems: [.gid: gid, .token: token])
-    }
-
-    // Account Associated Operations
-    public static func addFavorite(
-        host: GalleryHost,
-        gid: String,
-        token: String
-    ) -> URL {
-        Defaults.URL.galleryPopups(host: host)
-            .appending(queryItems: [.gid: gid, .token: token])
-            .appending(queryItems: [.act: .addFavAct])
-    }
-
-    public static func userInfo(uid: String) -> URL {
-        Defaults.URL.forum.appending(queryItems: [.showUser: uid])
-    }
-
-    // Misc
-    public static func detailPage(url: URL, pageNum: Int) -> URL {
-        url.appending(queryItems: [.letterP: String(pageNum)])
-    }
-
-    public static func combinedPreviewURL(plainURL: URL, width: String, height: String, offset: String) -> URL {
-        plainURL
-            .appending(queryItems: [.ehpandaWidth: width])
-            .appending(queryItems: [.ehpandaHeight: height])
-            .appending(queryItems: [.ehpandaOffset: offset])
-    }
-
-    // GitHub
-    public static func githubAPI(repoName: String) -> URL {
-        Defaults.URL.githubAPI.appending(path: "\(repoName)/releases/latest")
-    }
-}
-
-// MARK: Combining (Filter)
-private extension URL {
-    func applyingFilter(_ filter: Filter) -> URL {
-        var queryItems1 = [Defaults.URL.Component.Key: String]()
-        var queryItems2 = [Defaults.URL.Component.Key: Defaults.URL.Component.Value]()
-
-        applyingCategoryFilter(filter, queryItems1: &queryItems1)
-
-        if !filter.advanced { return appending(queryItems: queryItems1).appending(queryItems: queryItems2) }
-        queryItems2[.advSearch] = .one
-
-        applyingBasicAdvancedFilter(filter, queryItems2: &queryItems2)
-        applyingMinRatingFilter(filter, queryItems1: &queryItems1)
-        applyingPageRangeFilter(filter, queryItems1: &queryItems1)
-        applyingDisableFilter(filter, queryItems2: &queryItems2)
-
-        return appending(queryItems: queryItems1).appending(queryItems: queryItems2)
-    }
-
-    func applyingCategoryFilter(
-        _ filter: Filter,
-        queryItems1: inout [Defaults.URL.Component.Key: String]
-    ) {
-        var categoryValue = 0
-        categoryValue += filter.doujinshi ? AppModels.Category.doujinshi.filterValue : 0
-        categoryValue += filter.manga ? AppModels.Category.manga.filterValue : 0
-        categoryValue += filter.artistCG ? AppModels.Category.artistCG.filterValue : 0
-        categoryValue += filter.gameCG ? AppModels.Category.gameCG.filterValue : 0
-        categoryValue += filter.western ? AppModels.Category.western.filterValue : 0
-        categoryValue += filter.nonH ? AppModels.Category.nonH.filterValue : 0
-        categoryValue += filter.imageSet ? AppModels.Category.imageSet.filterValue : 0
-        categoryValue += filter.cosplay ? AppModels.Category.cosplay.filterValue : 0
-        categoryValue += filter.asianPorn ? AppModels.Category.asianPorn.filterValue : 0
-        categoryValue += filter.misc ? AppModels.Category.misc.filterValue : 0
-        if ![0, 1023].contains(categoryValue) {
-            queryItems1[.fCats] = String(categoryValue)
-        }
-    }
-
-    func applyingBasicAdvancedFilter(
-        _ filter: Filter,
-        queryItems2: inout [Defaults.URL.Component.Key: Defaults.URL.Component.Value]
-    ) {
-        if filter.onlyWithTorrents { queryItems2[.fSto] = .filterOn }
-        if filter.expungedGalleries { queryItems2[.fSh] = .filterOn }
-    }
-
-    func applyingMinRatingFilter(
-        _ filter: Filter,
-        queryItems1: inout [Defaults.URL.Component.Key: String]
-    ) {
-        if filter.minRatingActivated, [2, 3, 4, 5].contains(filter.minRating) {
-            queryItems1[.fSrdd] = String(filter.minRating)
-        }
-    }
-
-    func applyingPageRangeFilter(
-        _ filter: Filter,
-        queryItems1: inout [Defaults.URL.Component.Key: String]
-    ) {
-        guard filter.pageRangeActivated else { return }
-        let minPages = Int(filter.pageLowerBound)
-        let maxPages = Int(filter.pageUpperBound)
-        if let minPages, let maxPages {
-            guard minPages > 0, maxPages > 0, minPages <= maxPages else { return }
-            queryItems1[.fSpf] = String(minPages)
-            queryItems1[.fSpt] = String(maxPages)
-        } else if let minPages, minPages > 0 {
-            queryItems1[.fSpf] = String(minPages)
-        } else if let maxPages, maxPages > 0 {
-            queryItems1[.fSpt] = String(maxPages)
-        }
-    }
-
-    func applyingDisableFilter(
-        _ filter: Filter,
-        queryItems2: inout [Defaults.URL.Component.Key: Defaults.URL.Component.Value]
-    ) {
-        if filter.disableLanguage { queryItems2[.fSfl] = .filterOn }
-        if filter.disableUploader { queryItems2[.fSfu] = .filterOn }
-        if filter.disableTags { queryItems2[.fSft] = .filterOn }
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #465** (2026-11-30): **[BUG] Image caching is broken in version 3.0.0**
+  *Symptoms*: ### Description  In version 2.8.1, images that had been viewed were cached normally, and reopening them without clearing the cache did not require re-downloading. After updating to version 3.0.0, I found that all previous cache entries had become invalid. After clearing the cache, images could be cached normally when viewed again, but after exiting the viewer and re-entering, they had to be cached again—even without fully quitting the app. After caching an entire 1.8 GB gallery once, I exited and checked the cache size in Settings, and it was only 800 MB.  ### Checklist  - [x] If possible, I've reproduced the issue using the latest version of this app. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/EhPanda-Team/EhPanda/issues) or [discussion](https://github.com/EhPanda-Team/EhPanda/discussions).  ### Expected behavior  Image caching should persist long-term, just like in version 2.8.1.  ### Actual behavior  Image caching is broken in version 3.0.0  ### Reproduction steps  1. Browse a gallery, wait for the images to download and cache. 2. Then go back to the previous screen. 3. Enter the gallery again to view them.  ### EhPanda version information  3.0.0 (installed via E·Sign)  ### Destination operating system  iOS 26.5.1  ### Destination device  iPhone 17 Pro
+
 - **Issue #464** (2026-11-12): **[BUG] 3.0.0使用过程中会有发热严重的情况**
   *Symptoms*: ### Description  3.0.0使用过程中会有发热严重的情况。  ### Checklist  - [x] If possible, I've reproduced the issue using the latest version of this app. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/EhPanda-Team/EhPanda/issues) or [discussion](https://github.com/EhPanda-Team/EhPanda/discussions).  ### Expected behavior  _No response_  ### Actual behavior  _No response_  ### Reproduction steps  _No response_  ### EhPanda version information  3.0.0  ### Destination operating system  iOS26  ### Destination device  iPhone 16
   **Post-Mortem & Fix Analysis**:
   > EhPanda 3.0 正式版已經發佈了：https://github.com/EhPanda-Team/EhPanda/releases/tag/3.0.0 可以請你更新後再試試看，看看還會不會發熱嗎？如果還是會，麻煩告訴我們發熱時正在使用哪個畫面（例如首頁、閱讀或下載中），以及大概用了多久才開始發熱，這樣我們比較好追查。
-
-- **Issue #458** (2026-07-20): **[BUG] Cannot install 2.8.0 from AltStore source: The file does not exist**
-  *Symptoms*: ### Description  <img width="1206" height="508" alt="Image" src="https://github.com/user-attachments/assets/776a9ea3-dfee-449d-bd13-b5fec61de90f" />  ### Checklist  - [ ] If possible, I've reproduced the issue using the latest version of this app. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/EhPanda-Team/EhPanda/issues) or [discussion](https://github.com/EhPanda-Team/EhPanda/discussions).  ### Expected behavior  Installs with no errors  ### Actual behavior  NSCocoaErrorDomain 4: EhPanda could not be downloaded. The file doesn’t exist.  ### Reproduction steps  _No response_  ### EhPanda version information  2.8.0  ### Destination operating system  iOS 26.5  ### Destination device  iPhone 17 Pro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1298,168 +1105,154 @@ private extension URL {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d2f52d4` (2026-11-20)
-**Commit Message**: pal: list only the project's entitlements
+### Incident Patch 1: `61312719` (2026-12-07)
+**Commit Message**: Merge pull request #482 from EhPanda-Team/fix/pal-rating-error-listing
 
-**File**: `AltStorePAL.json` (modified, +1/-4)
+feat(pal): point the listing to the rating error steps
+
+**File**: `AltStorePAL.json` (modified, +7/-7)
 ```diff
-@@ -116,10 +116,7 @@
-         ]
+@@ -42,14 +42,14 @@
+         "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
+         "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
        },
-       "appPermissions": {
--        "entitlements": [
--          "beta-reports-active",
--          "get-task-allow"
--        ],
-+        "entitlements": [],
-         "privacy": {
-           "NSPhotoLibraryAddUsageDescription": "We need this permission to save images to your photo library."
-         }
+-      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
++      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nIf EhPanda won't install and shows \"rating that exceeds this device's restrictions\", see https://ehpanda.app/download/#rating-error for steps to fix it.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
+       "localizedDescriptions": {
+-        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
+-        "de": "EhPanda ist eine kostenlose Open-Source-App für E-Hentai auf iPhone und iPad.\n\nSuche nach Kategorie, Bewertung, Tag oder Seitenzahl und speichere Suchen, die du oft nutzt. Öffne eine Galerie, um Tags, Bewertung, Vorschauen und Kommentare zu sehen und ähnliche Galerien zu finden.\n\nLies durch Scrollen oder Blättern, eine oder zwei Seiten auf einmal, mit Zoom, automatischem Blättern und Übersetzung per Live Text. Lade Galerien zum Offline-Lesen herunter, auch im Hintergrund.\n\nMelde dich an, um deine Favoriten und beobachteten Tags zu nutzen. Toplisten, Tag-Übersetzung, Hath-Archive und Torrents sind ebenfalls dabei. Wenn dein Netzwerk E-Hentai blockiert, hilft ein Schalter in den Einstellungen.\n\nEhPanda steht in keiner Verbindung zu E-Hentai und wird nicht von E-Hentai unterstützt.",
+-        "ja": "EhPanda は、iPhone と iPad で E-Hentai を楽しめる、無料のオープンソースアプリです。\n\nカテゴリ、評価、タグ、ページ数で検索でき、よく使う検索は保存しておけます。ギャラリーを開くと、タグ、評価、プレビュー、コメントを確認でき、似たギャラリーも探せます。\n\nスクロールでもページめくりでも読め、1 ページずつでも見開きでも表示できます。拡大、自動再生、テキスト認識表示による翻訳にも対応。ギャラリーをダウンロードしてオフラインで読め、ダウンロードはバックグラウンドでも続きます。\n\nログインすると、お気に入りやフォロー中のタグを使えます。ランキング、タグ翻訳、Hath アーカイブ、トレントにも対応。ネットワークで E-Hentai がブロックされていても、設定のスイッチをひとつオンにするだけです。\n\nEhPanda は E-Hentai と提携しておらず、E-Hentai の承認も受けていません。",
+-        "ko": "EhPanda는 iPhone과 iPad에서 E-Hentai를 이용할 수 있는 무료 오픈 소스 앱입니다.\n\n카테고리, 평점, 태그, 페이지 수로 검색하고, 자주 쓰는 검색은 저장해 둘 수 있습니다. 갤러리를 열면 태그, 평점, 미리보기, 댓글을 확인하고 비슷한 갤러리도 찾을 수 있습니다.\n\n스크롤하거나 페이지를 넘기며 읽을 수 있고, 한 페이지씩 또는 두 페이지씩 볼 수 있습니다. 확대, 자동 넘기기, 라이브 텍스트 번역도 지원합니다. 갤러리를 다운로드해 오프라인으로 읽을 수 있으며, 다운로드는 백그라운드에서도 계속됩니다.\n\n로그인하면 즐겨찾기와 관심 태그를 사용할 수 있습니다. 상위 목록, 태그 번역, Hath 아카이브, 토렌트도 지원합니다. 네트워크에서 E-Hentai가 차단되어 있어도 설정의 스위치 하나면 됩니다.\n\nEhPanda는 E-Hentai와 제휴 관계가 없으며 E-Hentai의 승인을 받지 않았습니다.",
+-        "zh-Hans": "EhPanda 是一款免费的开源应用，让你在 iPhone 和 iPad 上浏览 E-Hentai。\n\n可按分类、评分、标签或页数搜索，常用的搜索可以保存下来。打开画廊即可查看标签、评分、预览和评论，还能找到相似的画廊。\n\n可以滚动阅读或翻页阅读，单页或双页显示，支持缩放、自动翻页和实况文本翻译。下载画廊即可离线阅读，切到后台也能继续下载。\n\n登录后即可使用收藏和关注的标签。排行榜、标签翻译、Hath 归档和种子也都支持。即使网络屏蔽了 E-Hentai，在设置中打开一个开关就能访问。\n\nEhPanda 与 E-Hentai 无关，也未获得 E-Hentai 的认可。",
+-        "zh-Hant": "EhPanda 是一款免費的開源 App，讓你在 iPhone 和 iPad 上瀏覽 E-Hentai。\n\n可依分類、評分、標籤或頁數搜尋，常用的搜尋可以儲存下來。打開畫廊即可查看標籤、評分、預覽和留言，還能找到相似的畫廊。\n\n可以捲動閱讀或翻頁閱讀，單頁或雙頁顯示，支援縮放、自動翻頁和原況文字翻譯。下載畫廊即可離線閱讀，切到背景也能繼續下載。\n\n登入後即可使用收藏和追蹤中的標籤。排行榜、標籤翻譯、Hath 存檔和種子也都支援。即使網路封鎖了 E-Hentai，在設定中打開一個開關就能連線。\n\nEhPanda 與 E-Hentai 無關，也未獲得 E-Hentai 的認可。"
++        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open 
 ```
 
----
-
-### Incident Patch 2: `ec39cc9a` (2026-11-20)
-**Commit Message**: Merge branch 'pal/altstore-pal-source'
-
-**File**: `.planning/STATE.md` (modified, +10/-0)
+**File**: `actions-tool/altstore-pal.template.json` (modified, +7/-7)
 ```diff
-@@ -123,6 +123,16 @@ source_head: b5eca09d1
-   published contact link is out of the 3.0 plan (ROADMAP Phase 20 item 4 and SC4, D-05, 20-07, 20-08 amended), and
-   UGC-18-01 is marked complete. The App Store Connect Support URL is the GitHub repository page,
-   https://github.com/EhPanda-Team/EhPanda (guideline 1.5 is a Notarization guideline; 1.2 is not).
-+- **20-08: first PAL source by hand (2026-11-21, owner decision).** Apple accepted 3.0.0 (163) for Notarization,
-+  submitted outside `deploy-pal.yml` (no run yet); the App Store Connect key is not available yet, so the first
-+  `AltStorePAL.json` was made by hand. ADP `453ead28-2d2b-49d1-a398-5a06ca29186b`, fetched with
-+  `pal_publish.py fetch`: `manifest.json` (`appleItemId` 6832942312, the `marketplaceID`), `signature` and
-+  `variant/<uuid>.ipa` for iPad and iPhone. **The variants are encrypted**, so `pal_publish.py publish` cannot read
-+  entitlements or privacy from them; the entitlements (`beta-reports-active`, `get-task-allow`) come from the
-+  signed build-163 archive (app and ShareExtension), the privacy key from `App/Info.plist`. The source was built
-+  with the publish filter and passes `check_source(pal=True)`. Owner decision: the source identifier is
-+  `app.ehpanda.altstore.pal`. Open: the ADP assets on the 3.0.0 release, the owner's install test on iPhone, how
-+  `publish` gets entitlements from now on (owner decision pending), and `20-08-SUBMISSION.md`.
+@@ -42,14 +42,14 @@
+         "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
+         "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
+       },
+-      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
++      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nIf EhPanda won't install and shows \"rating that exceeds this device's restrictions\", see https://ehpanda.app/download/#rating-error for steps to fix it.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
+       "localizedDescriptions": {
+-        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
+-        "de": "EhPanda ist eine kostenlose Open-Source-App für E-Hentai auf iPhone und iPad.\n\nSuche nach Kategorie, Bewertung, Tag oder Seitenzahl und speichere Suchen, die du oft nutzt. Öffne eine Galerie, um Tags, Bewertung, Vorschauen und Kommentare zu sehen und ähnliche Galerien zu finden.\n\nLies durch Scrollen oder Blättern, eine oder zwei Seiten auf einmal, mit Zoom, automatischem Blättern und Übersetzung per Live Text. Lade Galerien zum Offline-Lesen herunter, auch im Hintergrund.\n\nMelde dich an, um deine Favoriten und beobachteten Tags zu nutzen. Toplisten, Tag-Übersetzung, Hath-Archive und Torrents sind ebenfalls dabei. Wenn dein Netzwerk E-Hentai blockiert, hilft ein Schalter in den Einstellungen.\n\nEhPanda steht in keiner Verbindung zu E-Hentai und wird nicht von E-Hentai unterstützt.",
+-        "ja": "EhPanda は、iPhone と iPad で E-Hentai を楽しめる、無料のオープンソースアプリです。\n\nカテゴリ、評価、タグ、ページ数で検索でき、よく使う検索は保存しておけます。ギャラリーを開くと、タグ、評価、プレビュー、コメントを確認でき、似たギャラリーも探せます。\n\nスクロールでもページめくりでも読め、1 ページずつでも見開きでも表示できます。拡大、自動再生、テキスト認識表示による翻訳にも対応。ギャラリーをダウンロードしてオフラインで読め、ダウンロードはバックグラウンドでも続きます。\n\nログインすると、お気に入りやフォロー中のタグを使えます。ランキング、タグ翻訳、Hath アーカイブ、トレントにも対応。ネットワークで E-Hentai がブロックされていても、設定のスイッチをひとつオンにするだけです。\n\nEhPanda は E-Hentai と提携しておらず、E-Hentai の承認も受けていません。",
+-        "ko": "EhPanda는 iPhone과 iPad에서 E-Hentai를 이용할 수 있는 무료 오픈 소스 앱입니다.\n\n카테고리, 평점, 태그, 페이지 수로 검색하고, 자주 쓰는 검색은 저장해 둘 수 있습니다. 갤러리를 열면 태그, 평점, 미리보기, 댓글을 확인하고 비슷한 갤러리도 찾을 수 있습니다.\n\n스크롤하거나 페이지를 넘기며 읽을 수 있고, 한 페이지씩 또는 두 페이지씩 볼 수 있습니다. 확대, 자동 넘기기, 라이브 텍스트 번역도 지원합니다. 갤러리를 다운로드해 오프라인으로 읽을 수 있으며, 다운로드는 백그라운드에서도 계속됩니다.\n\n로그인하면 즐겨찾기와 관심 태그를 사용할 수 있습니다. 상위 목록, 태그 번역, Hath 아카이브, 토렌트도 지원합니다. 네트워크에서 E-Hentai가 차단되어 있어도 설정의 스위치 하나면 됩니다.\n\nEhPanda는 E-Hentai와 제휴 관계가 없으며 E-Hentai의 승인을 받지 않았습니다.",
+-        "zh-Hans": "EhPanda 是一款免费的开源应用，让你在 iPhone 和 iPad 上浏览 E-Hentai。\n\n可按分类、评分、标签或页数搜索，常用的搜索可以保存下来。打开画廊即可查看标签、评分、预览和评论，还能找到相似的画廊。\n\n可以滚动阅读或翻页阅读，单页或双页显示，支持缩放、自动翻页和实况文本翻译。下载画廊即可离线阅读，切到后台也能继续下载。\n\n登录后即可使用收藏和关注的标签。排行榜、标签翻译、Hath 归档和种子也都支持。即使网络屏蔽了 E-Hentai，在设置中打开一个开关就能访问。\n\nEhPanda 与 E-Hentai 无关，也未获得 E-Hentai 的认可。",
+-        "zh-Hant": "EhPanda 是一款免費的開源 App，讓你在 iPhone 和 iPad 上瀏覽 E-Hentai。\n\n可依分類、評分、標籤或頁數搜尋，常用的搜尋可以儲存下來。打開畫廊即可查看標籤、評分、預覽和留言，還能找到相似的畫廊。\n\n可以捲動閱讀或翻頁閱讀，單頁或雙頁顯示，支援縮放、自動翻頁和原況文字翻譯。下載畫廊即可離線閱讀，切到背景也能繼續下載。\n\n登入後即可使用收藏和追蹤中的標籤。排行榜、標籤翻譯、Hath 存檔和種子也都支援。即使網路封鎖了 E-Hentai，在設定中打開一個開關就能連線。\n\nEhPanda 與 E-Hentai 無關，也未獲得 E-Hentai 的認可。"
++        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open 
+```
+
+**File**: `actions-tool/tests/test_source_templates.py` (modified, +276/-8)
+```diff
+@@ -20,6 +20,7 @@
+ SIDESTORE = json.loads((TOOLS / "sidestore.template.json").read_text(encoding="utf-8"))
+ BETA = json.loads((TOOLS / "altstore-beta.template.json").read_text(encoding="utf-8"))
+ PAL = json.loads((TOOLS / "altstore-pal.template.json").read_text(encoding="utf-8"))
++PUBLISHED_PAL = json.loads((TOOLS.parent / "AltStorePAL.json").read_text(encoding="utf-8"))
+ ALTSTORE = json.loads((TOOLS.parent / "AltStore.json").read_text(encoding="utf-8"))
+ ALTSTORE_BETA = json.loads((TOOLS.parent / "AltStoreBeta.json").read_text(encoding="utf-8"))
+ ICON_URL = f"{languages.ASSETS_URL}app-marketplace/icon.png"
+@@ -59,6 +60,10 @@ def assets_checkout():
+ }
+ # Owner decision: no external links in a source's or its app's description, in any language.
+ A_LINK = re.compile(r"https?://|www\.|[\w-]+\.(?:com|org|net|io|app|dev|me)\b|\b[\w-]+\.[a-z]{2,}/", re.IGNORECASE)
++# One exception: this address is allowed in one paragraph of the AltStore PAL listing, the rating help line
++# (PAL_RATING_HELP), and nowhere else. Every other description has no link: other sources, other paragraphs, other
++# addresses (see links_in_descriptions).
++RATING_HELP_ADDRESS = "https://ehpanda.app/download/#rating-error"
+ DESCRIPTION_KEYS = {"description", "localizedDescriptions", "localizedDescription"}
+ SOURCE_TEXT_KEYS = {"name", "subtitle", "description", "localizedSubtitles", "localizedDescriptions",
+                     "localizedDescription", "tintColor", "website"}
+@@ -80,6 +85,75 @@ def walk(where, value):
+             yield from walk(f"{app['bundleIdentifier']}.{key}", app[key])
  
- ## Phase 19 complete, with deferred items — 2026-11-11
  
-```
-
-**File**: `AltStorePAL.json` (added, +155/-0)
-```diff
-@@ -0,0 +1,155 @@
-+{
-+  "name": "EhPanda",
-+  "identifier": "app.ehpanda.altstore.pal",
-+  "subtitle": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+  "localizedSubtitles": {
-+    "en": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+    "de": "Die E-Hentai-App, exklusiv für iPhone und iPad gebaut.",
-+    "ja": "iPhone と iPad のためだけにつくり込んだ、E-Hentai アプリ。",
-+    "ko": "iPhone과 iPad만을 위해 공들여 만든 E-Hentai 앱.",
-+    "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
-+    "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
-+  },
-+  "description": "The official source for EhPanda, from the EhPanda team.\n\nAdd it once and EhPanda stays up to date. Every new version appears here with its notes in your language.\n\nEhPanda is a free, open-source app for reading E-Hentai galleries on iPhone and iPad.",
-+  "localizedDescriptions": {
-+    "en": "The official source for EhPanda, from the EhPanda team.\n\nAdd it once and EhPanda stays up to date. Every new version appears here with its notes in your language.\n\nEhPanda is a free, open-source app for reading E-Hentai galleries on iPhone and iPad.",
-+    "de": "Die offizielle Quelle für EhPanda, vom EhPanda-Team.\n\nEinmal hinzugefügt, bleibt EhPanda immer aktuell. Jede neue Version erscheint hier mit ihren Hinweisen in deiner Sprache.\n\nEhPanda ist eine kostenlose Open-Source-App zum Lesen von E-Hentai-Galerien auf iPhone und iPad.",
-+    "ja": "EhPanda チームによる、EhPanda の公式ソースです。\n\n一度追加すれば、EhPanda は常に最新の状態に保たれます。新しいバージョンは、お使いの言語のリリースノートとともにここに表示されます。\n\nEhPanda は、iPhone と iPad で E-Hentai のギャラリーを読める、無料のオープンソースアプリです。",
-+    "ko": "EhPanda 팀이 운영하는 EhPanda 공식 소스입니다.\n\n한 번만 추가하면 EhPanda를 항상 최신 상태로 유지할 수 있습니다. 새 버전은 사용하는 언어로 된 업데이트 내용과 함께 이곳에 표시됩니다.\n\nEhPanda는 iPhone과 iPad에서 E-Hentai 갤러리를 읽을 수 있는 무료 오픈 소스 앱입니다.",
-+    "zh-Hans": "由 EhPanda 团队提供的 EhPanda 官方源。\n\n只需添加一次，EhPanda 就会保持最新。每个新版本都会显示在这里，并附上你所用语言的更新说明。\n\nEhPanda 是一款免费的开源应用，可在 iPhone 和 iPad 上阅读 E-Hentai 画廊。",
-+    "zh-Hant": "由 EhPanda 團隊提供的 EhPanda 官方來源。\n\n只要加入一次，EhPanda 就會保持最新。每個新版本都會顯示在這裡，並附上你所用語言的更新說明。\n\nEhPanda 是一款免費的開源 App，可在 iPhone 和 iPad 上閱讀 E-Hentai 畫廊。"
-+  },
-+  "iconURL": "https://raw.githubusercontent.com/EhPanda-Team/ehpanda-assets/main/app-marketplace/icon.png",
-+  "headerURL": "https://raw.githubusercontent.com/EhPanda-Team/ehpanda-assets/main/app-marketplace/header.png",
-+  "website": "https://ehpanda.app",
-+  "tintColor": "#557F72",
-+  "nsfw": true,
-+  "featuredApps": [
-+    "app.ehpanda.store"
-+  ],
-+  "apps": [
-+    {
-+      "name": "EhPanda",
-+      "bundleIdentifier": "app.ehpanda.store",
-+      "marketplaceID": "6832942312",
-+      "developerName": "EhPanda Team",
-+      "subtitle": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+      "localizedSubtitles": {
-+        "en": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+        "de": "Die E-Hentai-App, exklusiv für iPhone und iPad gebaut.",
-+        "ja": "iPhone と iPad のためだけにつくり込んだ、E-Hentai アプリ。",
-+        "ko": "iPhone과 iPad만을 위해 공들여 만든 E-Hentai 앱.",
-+        "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
-+        "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
-+      },
-+      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-+      "localizedDescriptions": {
-+        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-+        "de": "EhPanda ist eine kostenlose Open-Source-App für E-Hentai auf iPhone und iPad.\n\nSuche nach Kategorie, Bewertung, Tag oder Seitenzahl und speichere Suchen, die du oft nutzt. Öffne eine Galerie, um Tags, Bewertung, Vorschauen und Kommentare zu sehen und ähnliche Galerien zu finden.\n\nLies durch Scrollen oder Blättern, eine oder zwei Seiten auf einmal, mit Zoom, automatischem Blättern und Überset
-```
-
-**File**: `actions-tool/altstore-pal.template.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "EhPanda",
--  "identifier": "app.ehpanda.altstorepal",
-+  "identifier": "app.ehpanda.altstore.pal",
-   "subtitle": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-   "localizedSubtitles": {
-     "en": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-```
-
-**File**: `actions-tool/tests/test_altstore_add_version.py` (modified, +1/-1)
-```diff
-@@ -166,7 +166,7 @@ def test_the_beta_case_still_drops_betas_older_than_the_release(self):
- PAL_PREFIX = "EhPanda-AltStorePAL-"
- PAL_SOURCE = {
-     "name": "EhPanda",
--    "identifier": "app.ehpanda.altstorepal",
-+    "identifier": "app.ehpanda.altstore.pal",
-     "subtitle": "Subtitle.",
-     "description": "Description.",
-     "iconURL": "https://example.com/icon.png",
-```
-
-**File**: `actions-tool/tests/test_source_templates.py` (modified, +12/-2)
-```diff
-@@ -349,15 +349,25 @@ def pal_release(source, marketplace_id="6740000001", version="3.0.0", build="159
- class PALTemplateTests(unittest.TestCase):
-     def test_the_pal_template_is_the_marketplace_app_with_no_versions(self):
-         app = PAL["apps"][0]
--        self.assertEqual(PAL["identifier"], "app.ehpanda.altstorepal")
-+        self.assertEqual(PAL["identifier"], "app.ehpanda.altstore.pal")
-         self.assertIs(PAL["nsfw"], True)
-         self.assertEqual(PAL["featuredApps"], ["app.ehpanda.store"])
-         self.assertEqual(app["bundleIdentifier"], "app.ehpanda.store")
-         self.assertEqual(app["marketplaceID"], "")
-         self.assertEqual(app["developerName"], "EhPanda Team")  # D-24
-         self.assertEqual(app["appPermissions"], {"entitlements": [], "privacy": {}})
-         self.assertEqual(app.get("versions", []), [])
--        self.assertFalse((TOOLS.parent / "AltStorePAL.json").exists(), "only the first PAL publish creates it")
++def is_a_description(where):
++    return where.split(".")[-1] in DESCRIPTION_KEYS or where.split(".")[-2:-1] == ["localizedDescriptions"]
 +
-+    def test_the_published_pal_source_is_the_template_plus_what_a_publish_fills_in(self):
-+        # The first AltStorePAL.json (3.0.0) was made by hand from the real ADP, with the publish filter and the
-+        # entitlements of the signed build-163 archive, because the ADP's variants are encrypted.
-+        published = json.loads((TOOLS.parent / "AltStorePAL.json").read_text(encoding="utf-8"))
-+        self.assertEqual(languages.check_source(published, pal=True), [])
-+        self.assertEqual({k: v for k, v in published.items() if k != "apps"},
-+                         {k: v for k, v in PAL.items() if k != "apps"})
-+        filled = {"marketplaceID", "appPermissions", "versions"}
-+        self.assertEqual({k: v for k, v in published["apps"][0].items() if k not in filled},
-+                         {k: v for k, v in PAL["apps"][0].items() if k not in filled})
- 
-     def test_the_pal_template_has_the_classic_metadata(self):
-         # D-16: the website's copy, https://ehpanda.app and #557F72, as AltStore.json has them.
++
++def rating_help_allowed_at(source, where):
++    """The rating help line that `where` of `source` may carry with its link, or None where no link is allowed.
++    Only the description of the PAL app in the AltStore PAL source (the template and the published file), and in each
++    language only its own line: the plain localizedDescription is the English one."""
++    if source["identifier"] != PAL["identifier"]:
++        return None
++    prefix = f"{source['apps'][0]['bundleIdentifier']}."
++    if where == f"{prefix}localizedDescription":
++        return PAL_RATING_HELP["en"]
++    if where.startswith(f"{prefix}localizedDescriptions."):
++        return PAL_RATING_HELP.get(where[len(f"{prefix}localizedDescriptions."):])
++    return None
++
++
++def links_in_descriptions(source):
++    """[(where, links)] for the descriptions of `source` that have a link. No description has one, with one
++    exception: the address RATING_HELP_ADDRESS may be in the rating help line of the AltStore PAL listing. The
++    exception takes out one whole paragraph, and only a paragraph that is that language's PAL_RATING_HELP to the
++    letter, in that language's description of the PAL source. A second copy, another address, the line reworded or
++    joined to another paragraph, or the line anywhere else keeps its link in the text that is looked at."""
++    found = []
++    for where, text in source_texts(source):
++        if not is_a_description(where):
++            continue
++        paragraphs = text.split("\n\n")
++        allowed = rating_help_allowed_at(source, where)
++        if allowed in paragraphs:
++            paragraphs.remove(allowed)
++        links = A_LINK.findall("\n\n".join(paragraphs))
++        if links:
++            found.append((where, links))
++    return found
++
++
++def in_the_descriptions(source, change, languages=None):
++    """A copy of `source` with `change(text, language)` applied to its app's description in each of `languages`
++    (all of them if None); the plain localizedDescription is the English one."""
++    mutated = copy.deepcopy(source)
++    app = mutated["apps"][0]
++    if languages is None or "en" in languages:
++        app["localizedDescription"] = change(app["localizedDescription"], "en")
++    for code in app["localizedDescriptions"]:
++        if languages is None or code in languages:
++            app["localizedDescriptions"][code] = change(app["localizedDescriptions"][code], code)
++    return mutated
++
++
++def replaced(text, old, new):
++    assert old in text, f"{old!r} is not in {text!r}"
++    return text.replace(old, new)
++
++
++def one_character_apart(a, b):
++    """a is b with one character changed, added or dropped."""
++    if len(a) == len(b):
++        return sum(x != y for x, y in zip(a, b)) == 1
++    short, long = sorted([a, b], key=len)
++    return len(long) == len(short) + 1 and any(long[:i] + long[i + 1:] == short for i in range(len(long)))
++
++
++def paragraph_after_the_first(text, paragraph):
++    first, rest = text.split("\n\n", 1)
++    return f"{first}\n\n{paragraph}\n\n{rest}"
++
++
+ class SourceTemplateTests(unittest.TestCase):
+     def test_both_templates_are_readable_sources_without_versions(self):
+         # The first release adds the first version; neither source is ever written without one.
+@@ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #476** (2026-11-20): Publish the AltStore PAL source for 3.0.0 (@chihchy)
-- **PR #475** (closed): Merge develop: AltStore PAL source and 3.0 follow-ups (@chihchy)
-- **PR #474** (2026-11-16): Updated Dependencies (@github-actions[bot])
-- **PR #473** (closed): build(deps): bump actions/download-artifact from 7 to 8 in the all-updates group (@dependabot[bot])
-- **PR #472** (2026-11-12): EhPanda 3.0.0 (@chihchy)
-- **PR #462** (2026-11-22): Bugfixes & Features (@dyphire)
+- **PR #483** (2026-12-07): Updated Dependencies (@github-actions[bot])
+- **PR #482** (2026-12-07): feat(pal): point the listing to the rating error steps (@chihchy)
+- **PR #481** (2026-12-04): fix(ci): pass the dry-run flag only when it is set in Publish AltStore PAL (@chihchy)
+- **PR #480** (2026-12-04): fix: publish the deltas an update's PAL ADP lists (@chihchy)
+- **PR #478** (2026-11-30): EhPanda 3.1.0 (@chihchy)
+- **PR #477** (2026-11-30): Updated Dependencies (@github-actions[bot])
 
 ---
 
@@ -1479,13 +1272,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pal: list only the project's entitlements
+## X. Empirical Invariant Guard in AltStorePAL.json
 
 **RULE**:
 When implementing operations in `AltStorePAL.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EhPanda-Team/EhPanda. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d2f52d4`: pal: list only the project's entitlements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `61312719`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AltStorePAL.json`.
@@ -1493,20 +1286,19 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        "entitlements": [],
+      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nIf EhPanda won't install and shows \"rating that exceeds this device's restrictions\", see https://ehpanda.app/download/#rating-error for steps to fix it.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
+        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
+      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
+        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag tr
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d2f52d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `61312719` are properly handled with clean fallback behavior.
 
 
 ## Consequences

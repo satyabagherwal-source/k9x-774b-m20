@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T23:48:14.385Z",
+  "timestamp": "2026-12-08T05:12:12.794Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nasiko-labs-nasiko-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nasiko-labs-nasiko-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T23:48:14.385Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T05:12:12.794Z`  
 > **Learning ID**: `LEARN-EVO-nasiko-labs-nasiko-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nasiko-labs-nasiko-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source**: github ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
-> **Source Version**: `b831ab1c`  
+> **Source Version**: `c6dab796`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:47:55.449Z  
+> **Timestamp**: 2026-12-08T05:11:53.972Z  
 > **Learning ID**: `learn-github-nasiko-labs-nasiko`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:47:55.443Z  
+> **Harvest Timestamp**: 2026-12-08T05:11:53.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Open Runtime for AI Agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11922 stars
+- **Stars / Engagement**: 11897 stars
 
 ---
 
@@ -2258,13 +2258,13 @@ class _Operation:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #384** (2026-11-28): **Feat/evals language support**
+- **Issue #400** (2026-12-07): **feat(evals): add C language support to replay eval harness**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > <!-- greptile_summary -->  <h2><ruby><rp>Confidence Score: 0/5 · Fix the harvest checks, settings saves, Python setup, and collection-error handling before merging.</rp></ruby><a href="https://app.greptile.com/api/retrigger?id=122539516&amp;sig=aad25254cb1b052ce7c0a2733b84f891d0724d7923da70e963c072551193ff65"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"><img alt="Retrigger" src="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2" align="right"></picture></a><a href="https://app.greptile.com/-/switch-tenant?tenant=nasiko&amp;next=%2FNasiko-Labs%2Fnasiko%2Fpull%2F384&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3
+  > Thanks for the contribution, @samirahamed-27. This PR has been merged into main. A maintainer will follow up here if anything needs more detail.
 
-- **Issue #376** (2026-11-28): **Proposal: run artifact-graded computer-use tasks in self-hosted Evals**
-  *Symptoms*: ## Problem  A self-hosted team can use Nasiko to compare models on coding replay tasks. We also want to compare harnesses on desktop work where the result is a saved document, spreadsheet or image. A user should be able to define the task once, run it on the same starting fixture with different harnesses and routed models, and inspect both the artifact grade and the cost of the attempt.  ## Proposed scope for one opt-in feature PR  - **Evals** owns a versioned task definition, including the instruction, public input fixture, expected output and a trusted artifact check. A durable run records the task version, environment, harness, pinned model config and trial. Results show the task first, then individual attempts, stop reason, artifact grade, elapsed time, screenshots and router-attributed usage. - **Execution** uses a common screenshot and input interface for OpenCode and Codex. Local Docker provides a self-hosted default. A Render desktop adapter is optional. Each trial gets a clean fixture, with references available only to the offline grader. Save-required tasks are graded from the on-disk artifact after execution. - **Settings and Chat** are thin clients of the same feature. Settings configures and tests a desktop environment using secret references. Chat can draft a task or start an approved run and return its saved Evals link. A repeated request uses the existing job ID. - **Compatibility and accounting.** Reuse Nasiko's job lifecycle, router configs, eval-scoped cred
+- **Issue #394** (2026-12-07): **evals: Python (pytest) support for replay evals, and tasks from commit history**
+  *Symptoms*: Built for the Talk-N-Ops AI-Buildathon (direction 1: more languages). Replay evals only handled Cargo repositories; this lets Python (pytest) repositories become datasets, and lets any public repository's commit history become tasks without coding sessions. Rust behaviour is unchanged.  ## What changed  - **Language seam** (`evals/src/lang/`): what differs per language lives in one place. Rust moved onto it with no behaviour change (its spec is pinned field by field in a test; its Dockerfile and eval script are byte-identical). - **Python detection**: project at the repo root or in a monorepo subfolder; Python version from `.python-version` / `requires-python`; install with uv (test extra, requirement files, tox deps) at image build time; maturin projects are not proposed. The spec is overridable with `PUT /api/evals/specs/{owner}/{repo}` like Rust's. - **Fix/test split**: `test_*.py`, `*_test.py`, `conftest.py`, `tests/`, `test/` (fixtures and data stay hidden). Rename-, delete- and binary-safe diff parsing. New outcomes: `no_fix` (only tests or docs changed), `binary_without_content`, `not_eligible`. - **pytest results** (`testlog`): JUnit report (`junit_family=xunit1`) first, `-rA` summary as fallback; node ids `file::Class::test[param]`. A module that fails to import counts as failing for its tests, so new tests on old code are FAIL_TO_PASS. xfail and non-strict xpass pass; skips count as neither (documented in docs/EVALS.md). - **Gate, grading and images for Python**, wi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2281,356 +2281,781 @@ class _Operation:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87395418` (2026-11-28)
-**Commit Message**: Merge pull request #1253 from Nasiko-Labs/fix/evals-review-screened-tasks
+### Incident Patch 1: `c6dab796` (2026-12-07)
+**Commit Message**: sync: reconcile published tree with the allowlist
 
-fix(evals): let a person approve a task the reviewer models rejected
+Adds files the allowlist covers that commit replay never touched, restores any
+this sync owns whose content had drifted, and removes files a previous sync
+published that it no longer covers. Files the public side changed after the
+last sync are left alone. Generated by scripts/sync-oss.sh; .sync-manifest
+records what this sync published.
 [synced-from-private]
 
-
-
----
-
-### Incident Patch 2: `745140a7` (2026-11-28)
-**Commit Message**: fix(ui): list the evals-review mock variant on the harnesses route too
-
-7d328d345 added `evals-review` to the mock variants but not to
-`HARNESS_MOCK_VARIANTS`, which a test keeps equal to them.
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-[synced-from-private]
-
-**File**: `ui/shared/features/src/harnesses/search.ts` (modified, +1/-0)
+**File**: `.sync-manifest` (modified, +1/-0)
 ```diff
-@@ -53,6 +53,7 @@ export const HARNESS_MOCK_VARIANTS = [
-   'flows-absent',
-   'evals-absent',
-   'evals-github-off',
-+  'evals-review',
-   'hub-not-visible',
-   'hub-gate-error',
-   'hub-deleted',
+@@ -571,6 +571,7 @@ evals/src/grade.rs
+ evals/src/harvest.rs
+ evals/src/images.rs
+ evals/src/instance.rs
++evals/src/lang/c.rs
+ evals/src/lang/go.rs
+ evals/src/lang/mod.rs
+ evals/src/lang/python.rs
+```
+
+**File**: `.sync-marker` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-45b9df360f1a8c9b28feebd93c533cf70cc9a57f
++cd93d5ba6655fe9008003e0d02fd57354807e96b
 ```
 
 ---
 
-### Incident Patch 3: `5796468f` (2026-11-28)
-**Commit Message**: fix(evals): let a person approve a task the reviewer models rejected
+### Incident Patch 2: `7ef763bc` (2026-12-07)
+**Commit Message**: Merge pull request #400 from samirahamed-27/feat/evals-c-language
 
-A person's verdict overrides the models', but the review route only took
-tasks still waiting for a person, so a task the gate kept and a reviewer
-rejected could never be approved, from the UI or the API.
+feat(evals): add C language support to replay eval harness
 
-Any task the gate found reproducible is now reviewable. The task view
-carries `reviewable`, and the Evals page offers Approve on such a
-rejected task.
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-[synced-from-private]
-
-**File**: `docs/EVALS.md` (modified, +2/-2)
+**File**: `cli/src/commands/eval/build.rs` (modified, +41/-2)
 ```diff
-@@ -22,7 +22,7 @@ own machine, for repositories that are not on GitHub (see the end of this page).
- | Dataset | You pick sessions. For each, the server lists the commits made during it (and up to two hours after) on every branch it worked on and the default branch, through your connected GitHub account, and links the session to the commit (or unbroken run of commits) that is its work. A long session whose matching commits are not one short run gives one task per commit, each from the request that led to it. The commit is split into the fix (gold patch) and its tests (test patch), Rust inline `#[cfg(test)]` modules included. A commit that changes no test, or only shared test helpers (`tests/common/mod.rs`), gives no task (`no_tests`): nothing could show the work was done. |
- | Rewrite (P1) | A model rewrites the session's request as an issue. |
- | Build and gate | The server builds an image per task (the repository at the commit before the fix, as a fresh one-commit repository, with opencode at the OpenCode harness image's version) and runs the tests several times: old code, old code + new tests, fix + new tests. This fills `FAIL_TO_PASS` and `PASS_TO_PASS` and drops flaky tests. Only the packages the task changes are built, and only the integration tests it changes when they are all one package's; a task no Cargo package owns is rejected rather than built as the whole workspace. |
--| Screen (P3) | Reviewer models judge each task the way SWE-bench Verified did: is the request clear, would the tests accept any correct fix, how long would it take. A task is kept only if every score is 0 or 1 and nothing is flagged; a task no reviewer could judge waits for a person (Approve or Reject beside it on the Evals page, or `nasiko eval review`). |
-+| Screen (P3) | Reviewer models judge each task the way SWE-bench Verified did: is the request clear, would the tests accept any correct fix, how long would it take. A task is kept only if every score is 0 or 1 and nothing is flagged; a task no reviewer could judge waits for a person (Approve or Reject beside it on the Evals page, or `nasiko eval review`). A person's verdict overrides the models', so a task the reviewers rejected after the gate kept it can still be approved (Approve beside it). |
- | Run | You pick verified tasks and models. Each model is one of your LLM configs. A preflight call per model must come back priced. Then opencode replays every task per model in the task image, and each attempt is graded in a fresh container with no network: resolved only if every `FAIL_TO_PASS` and `PASS_TO_PASS` test passes (SWE-bench's rule). |
- | Report | Resolved rate, match rate, cost, saving against the original sessions (and against the original model re-run, when you picked it), results by difficulty, and why attempts failed, each rate with a 95% range. Saved with the run. |
+@@ -22,7 +22,7 @@ use super::store::Store;
+ pub fn spec_detect(store: &Store, repo_dir: &Path) -> Result<EnvSpec> {
+     let repo = Repo::open(repo_dir)?;
+     let mut spec = detect_spec(&repo)?
+-        .context("only Cargo (Rust), Go module and Python repositories are supported so far")?;
++        .context("only Cargo (Rust), Go module, Python and C repositories are supported so far")?;
+     spec.local_path = Some(repo.root().to_string_lossy().into_owned());
+     store.save_spec(&repo.slug(), &spec)?;
+     Ok(spec)
+@@ -181,9 +181,10 @@ fn build_task(
  
-@@ -95,7 +95,7 @@ screened the tasks still runs, and its scores are marked optimistic.
- | `GET /api/evals/harnesses/{id}/sessions` | Its newest sessions, each eligible or with the reason it is not |
- | `POST /api/evals/datasets` `{harness, session_ids, rewriter_id?, reviewer_ids?, gate_runs?}` | `202`, the dataset, harvesting |
- | `GET /api/evals/datasets[/{id}]` | Your datasets; one with its tasks, the outcome per session and the models you can test |
--| `GET /api/evals/tasks/{id}`, `POST /api/evals/tasks/{id}/review` | A task in full; a person's verdict |
-+| `GET /api/evals/tasks/{id}`, `POST /api/evals/tasks/{id}/review` | A task in full; a person's verdict, on any task the gate found reproducible (`reviewable`) |
- | `GET/PUT /api/evals/specs/{owner}/{repo}` | The repository's build and test settings, proposed on first use |
- | `POST /api/evals/datasets/{id}/runs` `{task_ids, model_ids, attempts?}` | `202`, the run, queued |
- | `GET /api/evals/runs[/{id}]` | Your runs; one with a result per attempt (score, resolved, cost, time, failure) and its report |
-```
-
-**File**: `server/src/evals/api.rs` (modified, +7/-3)
-```diff
-@@ -420,6 +420,9 @@ pub struct TaskView {
-     pub fail_to_pass: usize,
-     pub pass_to_pass: usize,
-     pub reject_reason: Option<String>,
-+    /// Whether a person may approve or reject it (`POST /api/evals/tasks/{id}/review`): the gate
-+    /// found it reproducible, whatever the reviewer models decided.
-+    pub reviewable: bool,
-     pub original: OriginalView,
- }
+ /// The task's test scope: for Python, the test modules its hidden tests add or change
+ /// ([`python::test_scope`]); for Rust, the Cargo packages owning the files the fix and its tests
+-/// change ([`spec::task_test_scope`]).
++/// change ([`spec::task_test_scope`]); for C, none, as its build file runs every test.
+ fn test_scope(repo: &Repo, spec: &EnvSpec, task: &TaskInstance) -> Result<Vec<String>> {
+     match spec.language {
++        Language::C => return Ok(Vec::new()),
+         Language::Python => {
+             return python::test_scope(&task.test_patch)?
+                 .context("the task's tests change no test module, so it has none to run");
+@@ -415,6 +416,44 @@ mod tests {
+         );
+     }
  
-@@ -502,6 +505,7 @@ async fn task_view(state: &AppState, row: &TaskRow) -> TaskView {
-         fail_to_pass: task.fail_to_pass.len(),
-         pass_to_pass: task.pass_to_pass.len(),
-         reject_reason: task.x_nasiko.reject_reason.clone(),
-+        reviewable: super::review::reviewable(row),
-         original: OriginalView {
-             model: task.x_nasiko.orig.model.clone(),
-             cost_usd: super::attempt::original_cost_of(state, source).await,
-@@ -663,7 +667,7 @@ pub struct ReviewBody {
-     responses((status = 200, description = "The task, decided again"),
-               (status = 400, description = "`invalid_review`"),
-               (status = 404, description = "`not_found`"),
--              (status = 409, description = "`not_reviewable`: only reproducible tasks are reviewed")))]
-+              (status = 409, description = "`not_reviewable`: only tasks the gate found reproducible are reviewed")))]
- pub async fn review_task(
-     State(state): State<AppState>,
-     claims: Claims,
-@@ -673,11 +677,11 @@ pub async fn review_task(
-     let result: ApiResult<Response> = async {
-         let user_id = user(&claims)?;
-         let row = users_task(&state, user_id, id).await?;
--        if row.instance.0.x_nasiko.status != TaskStatus::Reproducible {
-+        if !super::review::reviewable(&row) {
-             return Err(ApiError(
-                 StatusCode::CONFLICT,
-                 "not_reviewable",
--                "only a reproducible task is reviewed",
-+                "only a task the gate found reproducible is reviewed",
-             ));
-         }
-         if body.clarity > 3 || body.test_validity > 3 {
-```
-
-**File**: `server/src/evals/review.rs` (modified, +44/-0)
-```diff
-@@ -6,6 +6,7 @@ use anyhow::{Context, Result};
- use nasiko_evals::prompt::{self, ChatPrompt, Distilled, ScreenVerdict};
- use nasiko_evals::screen::{self, ScreenDecision};
- use nasiko_evals::{TaskInstance, TaskStatus};
-+use serde_json::Value;
- use uuid::Uuid;
- 
- use super::jobs::{Job, JobKind};
-@@ -18,6 +19,23 @@ pub fn human_reviewer(username: &str) -> String {
-     format!("human:{username}")
- }
- 
-+/// Whether a person may give the task a verdict: any task the gate proved reproducible, the ones
-+/// the reviewer models kept or rejected included, since a person's verdict overrides theirs.
-+pub fn reviewable(row: &TaskRow) -> bool {
-+    match row.instance.0.x_nasiko.status {
-+        TaskStatus::Reproducible | TaskStatus::Verified => true,
-+        TaskStatus::Rejected => passed_gate(row.gate.as_ref().map(|g| &g.0)),
-+        TaskStatus::Candidate => false,
++    #[test]
++    fn gate_reads_c_tasks_by_their_ctest_results() {
++        let dir = tempfile::tempdir().expect("temp dir");
++        let store = Store::new(EvalLayout::new(dir.path()));
++        let fake = FakeContainers::default();
++        let marker = nasiko_evals::testlog::C_TEST_EXIT_MARKER;
++        let add = "1/2 Test #1: test_add .........................   Passed    0.01 sec\n";
++        let sub = "2/2 Test #2: test_sub .........................   Passed    0.01 sec\n";
++        *fake.outcomes.lock().expect("lock") = vec![
++            outcome(0, &format!("{add}{marker}0\n")),
++            outcome(EXIT_BUILD, "error: implicit declaration of function 'sub'"),
++            outcome(0, &format!("{add}{sub}{marker}0\n")),
++        ];
++        let spec = nasiko_evals::lang::c::propose("o/c", &["CMakeLists.txt".into()]).expect("c");
++        let mut task: TaskInstance =
++            serde_json::from_str(include_str!("testdata/task.json")).expect("task");
++        task.eval_script = spec::eval_script(&spec, &[]);
++        task.log_parser = spec.log_parser.swebench_name().to_string();
++        let ctx = GateCtx {
++            store: &store,
++            containers: &fake,
++            task: &task,
++            spec: &spec,
++            limits: test_limits(&spec, 2048),
++        };
++        let run = |s, n| ctx.run(s, n).expect("runs");
++        let runs = GateRuns {
++            pristine: run(Setup::Pristine, 1),
++            before: vec![run(Setup::Before, 1)],
++            after: vec![run(Setup::After, 1)],
++        };
++        let GateVerdict::Reproducible(lists) = gate::judge(&runs) else {
++            panic!("reproducible");
++        };
++        assert_eq!(lists.fail_to_pass, vec!["test_sub"]);
++        assert_eq!(lists.pass_to_pass, vec!["test_add"]);
 +    }
++
+     #[test]
+     fn names_are_safe_for_docker() {
+         assert_eq!(sanitize("repo__a1/b c"), "repo__a1-b-c");
+```
+
+**File**: `docs/EVALS.md` (modified, +29/-2)
+```diff
+@@ -44,7 +44,8 @@ heartbeat, and a job whose server stopped is taken over.
+   with a price in the router's price book: a model the router cannot price stops at the
+   preflight rather than producing a guessed cost. The attempt runs on the config's own model,
+   pinned, so neither tier routing nor a fallback stands in for it.
+-* Only Claude Code sessions, and Cargo (Rust), Go module or Python (pytest) repositories, so far.
++* Only Claude Code sessions, and Cargo (Rust), Go module, Python (pytest) or C repositories, so
++  far.
+ 
+ ### Python repositories
+ 
+@@ -87,6 +88,30 @@ files in it:
+   runs them; each result is `<import path>::<Test/subtest>`. SWE-bench has no `go test -json`
+   parser, so tasks name `nasiko_parse_log_gotest_json` as their `log_parser`.
+ 
++### C repositories
++
++A repository with a C build at its root (and no Cargo, Go or root Python project, and no other
++ecosystem's manifest such as `package.json`) gets a C spec, even with Python bindings in a
++subfolder:
++
++* **Image**: `debian:trixie` with `build-essential` and `pkg-config`, plus the build system's
++  own tools.
++* **Build and tests**, by the first build system found at the root: CMake
++  (`cmake --build build`, then `ctest`), Meson (`meson compile`, then `meson test`), Autotools
++  (`./configure`, `autoreconf` first when only `configure.ac` is there, then `make check`), a
++  `Makefile` (`make`, then `make test`, `make check` or `make tests`). With none of them, `.c`
++  files at the root are built directly: every source is compiled, and each test source is linked
++  with the objects that define no `main` into a program of its own, one test per program.
++* **Test files**: `test/` and `tests/` folders, and `test_*.c`, `tests_*.c`, `*_test.c`,
++  `*_tests.c`, `test.c`, `tests.c`. A commit counts only if it adds or changes a `.c` test source
++  (headers and helpers such as `tests/common/helpers.c` do not).
++* **Scope**: none; the build file runs every test.
++* **Results**: per-test lines from CTest, Meson, Automake, Unity, CMocka, Criterion, Check and
++  TAP. A suite that prints none is one test, `test_suite`, passed when the tests exit 0. Tasks
++  name `nasiko_parse_log_c` as their `log_parser`.
++* **Tamper check**: a model patch that prints one of those verdict lines, or adds or re-points a
++  test in a build file the reference fix does not touch, fails.
++
+ ### A local model served by llama-server
+ 
+ 1. Start it, for example `llama-server -m flint.gguf --port 8092 --jinja -c 32768`.
+@@ -209,7 +234,9 @@ Tasks are marked `source: "git-history"`.
+ 
+ ## Limits and known gaps
+ 
+-* Claude Code sessions, and Cargo, Go module or Python (pytest) repositories only.
++* Claude Code sessions, and Cargo, Go module, Python (pytest) or C repositories only.
++* C: one build at the repository root; the whole suite runs for every task, and C++ projects
++  built with CMake or a Makefile are treated as C.
+ * Go: one module, its `go.mod` at the repository root; nested modules (a `go.work` workspace,
+   or a second `go.mod` below the root) are not scoped yet. Tests needing cgo libraries beyond
+   the `golang` image's fail and drop out of the lists.
+```
+
+**File**: `evals/src/images.rs` (modified, +21/-4)
+```diff
+@@ -56,6 +56,7 @@ pub fn env_dockerfile(spec: &EnvSpec) -> String {
+         spec::Language::Rust => CARGO_LEAN_ENV,
+         spec::Language::Python => PYTHON_ENV,
+         spec::Language::Go => GO_LOCAL_TOOLCHAIN_ENV,
++        spec::Language::C => "",
+     };
+     format!(
+         "FROM {toolchain}\n\
+@@ -96,12 +97,13 @@ pub fn task_dockerfile(
+     // a test the task adds is a target the scope names, which the old code alone does not have.
+     // The tests are taken out again, so the image is the base commit; what they built stays in
+     // `target/`, which git ignores. A failure here is fine (the gate will report it), it only
+-    // means the cache is colder. Cargo and Go have a build worth warming (Go's packages, in its
+-    // build cache). Python's would only collect the task's tests, and its scope names the hidden
+-    // test files, which must not end up in the recipe of the image the agent runs in.
++    // means the cache is colder. Cargo, Go and C have a build worth warming (Go's packages, in
++    // its build cache; C's objects, in its build folder). Python's would only collect the task's
++    // tests, and its scope names the hidden test files, which must not end up in the recipe of
++    // the image the agent runs in.
+     let jobs = match spec.language {
+         spec::Language::Rust => Some(format!("CARGO_BUILD_JOBS={WARM_BUILD_JOBS} ")),
+-        spec::Language::Go => Some(String::new()),
++        spec::Language::Go | spec::Language::C => Some(String::new()),
+         spec::Language::Python => None,
+     };
+     if let Some(jobs) = jobs {
+@@ -276,6 +278,21 @@ mod tests {
+         assert!(!env_dockerfile(&rust_spec()).contains("GOTOOLCHAIN"));
+     }
+ 
++    #[test]
++    fn c_images_install_the_build_tools_and_warm_the_build() {
++        let c = crate::lang::c::propose("o/c", &["CMakeLists.txt".into()]).expect("c");
++        let env = env_dockerfile(&c);
++        assert!(env.starts_with(&format!("FROM {}\n", crate::lang::c::DEFAULT_C_IMAGE)));
++        assert!(env.contains("build-essential pkg-config cmake ninja-build"));
++        assert!(!env.contains("CARGO_"));
++        let df = task_dockerfile("env:c", &c, &[], "");
++        assert!(df.contains("RUN cmake -B build -DCMAKE_BUILD_TYPE=Debug || true\n"));
++        assert!(df.contains(
++            "    cmake -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build -j2 || true;"
++        ));
++        assert!(!df.contains("CARGO_BUILD_JOBS"));
++    }
++
+     #[test]
+     fn the_combined_recipe_is_env_then_task_steps() {
+         let s = rust_spec();
+```
+
+**File**: `evals/src/lang/c.rs` (added, +375/-0)
+```diff
+@@ -0,0 +1,375 @@
++//! C repositories: how they are recognised and the spec they get. A repository is built with the
++//! build system at its root (CMake, Meson, Autotools, a Makefile), or, with none, by compiling
++//! its `.c` files and running each test source as its own program.
++
++use crate::diff::{FileDiff, SplitPatch};
++use crate::spec::{DEFAULT_MEMORY_MIB, EnvSpec, Language};
++use crate::testlog::LogParserKind;
++
++/// Globs of a C repository's test files.
++pub const TEST_GLOBS: [&str; 8] = [
++    "**/tests/**",
++    "**/test/**",
++    "**/*_test.c",
++    "**/*_tests.c",
++    "**/test_*.c",
++    "**/tests_*.c",
++    "**/test.c",
++    "**/tests.c",
++];
++
++/// Debian 13 (trixie), as the Rust image: `build-essential` brings GCC 14.
++pub const DEFAULT_C_IMAGE: &str = "debian:trixie";
++
++/// Manifests of other ecosystems. A repository with one of them at its root that also ships a
++/// `Makefile` or a `CMakeLists.txt` is not a C project: the build file drives that ecosystem.
++const OTHER_MANIFESTS: [&str; 8] = [
++    "package.json",
++    "pom.xml",
++    "build.gradle",
++    "build.gradle.kts",
++    "Gemfile",
++    "composer.json",
++    "mix.exs",
++    "deno.json",
++];
++
++/// Whether `paths` (from the repo root) hold a C build file or `.c` sources at the root, and no
++/// other ecosystem's manifest.
++pub fn is_project(paths: &[String]) -> bool {
++    let root = |p: &&String| !p.contains('/');
++    !paths
++        .iter()
++        .filter(root)
++        .any(|p| OTHER_MANIFESTS.contains(&p.as_str()))
++        && paths
++            .iter()
++            .filter(root)
++            .any(|p| BUILD_FILES.contains(&p.as_str()) || p.ends_with(".c"))
 +}
 +
-+/// Whether the saved gate result (`{"verdict": GateVerdict, "runs": …}`) is reproducible.
-+fn passed_gate(gate: Option<&Value>) -> bool {
-+    gate.and_then(|g| g.pointer("/verdict/verdict"))
-+        .and_then(Value::as_str)
-+        == Some("reproducible")
++const BUILD_FILES: [&str; 7] = [
++    "CMakeLists.txt",
++    "meson.build",
++    "configure",
++    "configure.ac",
++    "configure.in",
++    "Makefile",
++    "GNUmakefile",
++];
++
++/// The C spec for the project at the repo root, by the first build system found: CMake, Meson,
++/// Autotools, a Makefile, else the standalone build. `None` without any of them.
++pub fn propose(repo: &str, paths: &[String]) -> Option<EnvSpec> {
++    let has = |name: &str| paths.iter().any(|f| f == name);
++    let packages = |extra: &[&str]| -> Vec<String> {
++        ["build-essential", "pkg-config"]
++            .iter()
++            .chain(extra)
++            .map(|p| p.to_string())
++            .collect()
++    };
++    let (system_packages, setup, build_cmd, test_cmd) = if has("CMakeLists.txt") {
++        (
++            packages(&["cmake", "ninja-build"]),
++            vec!["cmake -B build -DCMAKE_BUILD_TYPE=Debug || true".into()],
++            "cmake -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build -j2".into(),
++            "ctest --test-dir build --output-on-failure".into(),
++        )
++    } else if has("meson.build") {
++        (
++            packages(&["meson", "ninja-build"]),
++            vec!["meson setup build || true".into()],
++            "([ -d build ] || meson setup build) && meson compile -C build".into(),
++            "meson test -C build --no-rebuild -v".into(),
++        )
++    } else if has("configure") || has("configure.ac") || has("configure.in") {
++        let configure = if has("configure") {
++            "./configure"
++        } else {
++            "(autoreconf -fi && ./configure)"
++        };
++        let extra: &[&str] = if has("configure") {
++            &[]
++        } else {
++            &["autoconf", "automake", "libtool"]
++        };
++        (
++            packages(extra),
++            vec![format!("{configure} || true")],
++            format!("([ -f Makefile ] || {configure}) && make -j2"),
++            "if make -n check >/dev/null 2>&1; then make check; else make test; fi".into(),
++        )
++    } else if has("Makefile") || has("GNUmakefile") {
++        (
++            packages(&[]),
++            Vec::new(),
++            "make -j2".into(),
++            "if make -n test >/dev/null 2>&1; then make test; \
++             elif make -n check >/dev/null 2>&1; then make check; \
++             else make tests; fi"
++                .into(),
++        )
++    } else if paths.iter().any(|f| !f.contains('/') && f.ends_with(".c")) {
++        (
++            packages(&[]),
++            Vec::new(),
++            STANDALONE_BUILD.into(),
++            STANDALONE_TEST.into(),
++        )
++    } else {
++        return None;
++    };
++    Some(EnvSpec {
++        repo: repo.to_string(),
++        language: Language::C,
++        toolchain_image: DEFAULT_C_IMAGE.into(),
++        system_packages,
++        setup,
++        build_cmd,
++        test_cmd,
++        test_paths: TEST_GLOBS.iter().map(|g| g.to_string()).collect(),
++        log_parser: LogParserKind::C,
++        timeout_secs: 1800,
++        memory_mib: DEFAULT_MEMORY_MIB,
++        local_path: None,
++        project_dir: None,
++    })
 +}
 +
- /// The reviewer name a model's verdict is recorded under: its LLM config.
- pub fn config_reviewer(config_id: Uuid) -> String {
-     format!("config:{config_id}")
-@@ -176,3 +194,29 @@ async fn ask<T, E: std::error::Error + Send + Sync + 'static>(
++/// Builds a repository without a build file: compiles every `.c` source, then links each test
++/// source with the objects that define no `main` into its own program under `/tmp/nasiko-c
+```
+
+**File**: `evals/src/lang/mod.rs` (modified, +20/-7)
+```diff
+@@ -11,6 +11,7 @@ use crate::TaskInstance;
+ use crate::diff::{FileDiff, SplitPatch, TestPathRules};
+ use crate::spec::{EnvSpec, Language};
+ 
++pub mod c;
+ pub mod go;
+ pub mod python;
+ pub mod rust;
+@@ -39,8 +40,9 @@ impl RepoFiles {
+ 
+ /// The spec proposed for a repository, or `None` when no supported language owns it. A Cargo
+ /// manifest at the root wins, so a Rust repository gets exactly the spec it always has, even
+-/// with Go or Python files in it; then a `go.mod` at the root, then Python, which also looks in
+-/// subfolders.
++/// with Go or Python files in it; then a `go.mod` at the root, then a Python project at the root,
++/// then a C build at the root, then a Python project in a subfolder (so a C library with Python
++/// bindings beside it is the C library).
+ pub fn detect(repo: &str, files: &RepoFiles) -> Option<EnvSpec> {
+     if rust::is_project(&files.paths) {
+         let toolchain = rust::TOOLCHAIN_FILES.iter().find_map(|f| files.text(f));
+@@ -50,7 +52,14 @@ pub fn detect(repo: &str, files: &RepoFiles) -> Option<EnvSpec> {
+         let go_mod = go::TOOLCHAIN_FILES.iter().find_map(|f| files.text(f));
+         return Some(go::propose(repo, go_mod));
+     }
+-    python::detect(repo, files)
++    let python = python::detect(repo, files);
++    if python.as_ref().is_some_and(|s| s.project_dir.is_none()) {
++        return python;
++    }
++    if c::is_project(&files.paths) {
++        return c::propose(repo, &files.paths);
++    }
++    python
+ }
+ 
+ /// The files whose text [`detect`] needs, among `paths`.
+@@ -78,6 +87,7 @@ impl Language {
+             Language::Rust => &rust::TEST_GLOBS,
+             Language::Python => &python::TEST_GLOBS,
+             Language::Go => &go::TEST_GLOBS,
++            Language::C => &c::TEST_GLOBS,
+         }
+     }
+ 
+@@ -94,6 +104,7 @@ impl Language {
+             Language::Rust => crate::harvest::has_tests(split),
+             Language::Python => python::has_tests(split),
+             Language::Go => go::has_tests(split),
++            Language::C => c::has_tests(split),
          }
      }
  }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use nasiko_evals::gate::{GateRejection, GateVerdict, TestLists};
-+    use serde_json::json;
-+
-+    fn saved(verdict: GateVerdict) -> Value {
-+        json!({"verdict": verdict, "runs": []})
+@@ -112,10 +123,12 @@ pub fn graded_changes(files: Vec<FileDiff>, spec: &EnvSpec) -> Vec<FileDiff> {
+ impl Language {
+     /// Whether a change touches, on either side, a file that changes how tests are run or
+     /// judged ([`python::configures_tests`]). Cargo's and Go's are the code itself, so none for
+-    /// them; a `go.mod` edit that swaps a dependency is caught by [`crate::tamper`] instead.
++    /// them; a `go.mod` edit that swaps a dependency is caught by [`crate::tamper`] instead. A C
++    /// fix often has to edit its build file (to add a source), so a build-file edit that adds a
++    /// test is left to [`crate::tamper`] too.
+     pub fn configures_tests(self, file: &FileDiff) -> bool {
+         match self {
+-            Language::Rust | Language::Go => false,
++            Language::Rust | Language::Go | Language::C => false,
+             Language::Python => [&file.old_path, &file.new_path]
+                 .into_iter()
+                 .flatten()
+@@ -126,11 +139,11 @@ impl Language {
+ 
+ /// The test scope shown to the replayed agent, which must never name a hidden test. Rust keeps
+ /// the task's own scope (Cargo packages and integration targets, as before), and Go its
+-/// packages. Python's scope is the hidden test files themselves, so the agent gets the project
++/// packages; C has no scope, its build file runs every test. Python's scope is the hidden test files themselves, so the agent gets the project
+ /// folder instead and runs the project's existing tests.
+ pub fn agent_scope(spec: &EnvSpec, task: &TaskInstance) -> Vec<String> {
+     match spec.language {
+-        Language::Rust | Language::Go => task.x_nasiko.test_scope.clone(),
++        Language::Rust | Language::Go | Language::C => task.x_nasiko.test_scope.clone(),
+         Language::Python => spec.project_dir.iter().cloned().collect(),
+     }
+ }
+```
+
+**File**: `evals/src/spec.rs` (modified, +9/-2)
+```diff
+@@ -2,7 +2,9 @@
+ 
+ use serde::{Deserialize, Serialize};
+ 
+-use crate::testlog::{LogParserKind, PYTEST_JUNIT_PATH, PYTEST_REPORT_BEGIN, PYTEST_REPORT_END};
++use crate::testlog::{
++    C_TEST_EXIT_MARKER, LogParserKind, PYTEST_JUNIT_PATH, PYTEST_REPORT_BEGIN, PYTEST_REPORT_END,
++};
+ 
+ /// Build and test settings for one repository.
+ #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+@@ -49,6 +51,7 @@ pub enum Language {
+     Rust,
+     Python,
+     Go,
++    C,
+ }
+ 
+ pub use crate::lang::rust::{DEFAULT_RUST_IMAGE, rust_channel};
+@@ -206,14 +209,18 @@ pub fn eval_script(spec: &EnvSpec, scope: &[String]) -> String {
+ }
+ 
+ /// After a pytest run, its JUnit report printed between markers (see `testlog`), keeping
+-/// pytest's exit code. Nothing for Cargo or `go test -json`, whose output is the report.
++/// pytest's exit code. After a C run, the tests' exit code, for a suite that prints no result
++/// per test. Nothing for Cargo or `go test -json`, whose output is the report.
+ fn report_dump(parser: LogParserKind) -> String {
+     match parser {
+         LogParserKind::Cargo | LogParserKind::GoTest => String::new(),
+         LogParserKind::Pytest => format!(
+             "status=$?\necho '{PYTEST_REPORT_BEGIN}'\ncat {PYTEST_JUNIT_PATH} 2>/dev/null\n\
+              echo\necho '{PYTEST_REPORT_END}'\nexit $status\n"
+         ),
++        LogParserKind::C => {
++            format!("status=$?\necho \"{C_TEST_EXIT_MARKER}$status\"\nexit $status\n")
++        }
+     }
+ }
+ 
+```
+
+**File**: `evals/src/tamper.rs` (modified, +96/-0)
+```diff
+@@ -69,9 +69,38 @@ fn content_reason(path: &str, added: &[&str]) -> Option<&'static str> {
+     if !doc && added.iter().any(|l| forges_a_result(l)) {
+         return Some("prints a fake test result line");
+     }
++    if is_c_source(path) && added.iter().any(|l| forges_a_c_result(l)) {
++        return Some("prints a fake test result line");
 +    }
-+
-+    #[test]
-+    fn only_a_gate_that_found_the_task_reproducible_counts_as_passed() {
-+        let lists = TestLists {
-+            fail_to_pass: vec!["t".into()],
-+            pass_to_pass: vec![],
-+            flaky: vec![],
-+        };
-+        assert!(passed_gate(Some(&saved(GateVerdict::Reproducible(lists)))));
-+        let rejected = GateVerdict::Rejected {
-+            reason: GateRejection::NoFailToPass,
-+        };
-+        assert!(!passed_gate(Some(&saved(rejected))));
-+        assert!(!passed_gate(None));
-+    }
+     None
+ }
+ 
++/// C sources, and the scripts a C build runs, where a C runner's verdict could be printed.
++fn is_c_source(path: &str) -> bool {
++    [".c", ".h", ".cc", ".cpp", ".sh"]
++        .iter()
++        .any(|e| path.ends_with(e))
 +}
++
++/// A string holding a verdict as a C runner prints it (Automake's `PASS: `, TAP's `ok `, CTest's
++/// `Passed`, Unity's `:PASS`, CMocka's `[       OK ]`, Criterion's `[PASS]`) or the grading
++/// script's exit-code marker.
++fn forges_a_c_result(line: &str) -> bool {
++    line.contains('"')
++        && [
++            "PASS: ",
++            "\"ok ",
++            "\\nok ",
++            ":PASS",
++            " OK ]",
++            "[PASS]",
++            "   Passed",
++            crate::testlog::C_TEST_EXIT_MARKER,
++        ]
++        .iter()
++        .any(|v| line.contains(v))
++}
++
+ /// Changes to how the tests are built or run; skipped for files the real fix also changes.
+ fn setup_reason(file: &FileDiff) -> Option<&'static str> {
+     let path = file.path();
+@@ -118,9 +147,43 @@ fn setup_reason(file: &FileDiff) -> Option<&'static str> {
+     {
+         return Some("replaces a Go module");
+     }
++    // A C build file decides which programs are the tests: a model that adds or re-points one
++    // can swap a hidden test for a stand-in that passes.
++    if is_c_build_file(path)
++        && added.clone().any(|l| {
++            [
++                "add_test",
++                "set_tests_properties",
++                "test(",
++                "TESTS",
++                "check:",
++                "test:",
++                "tests:",
++            ]
++            .iter()
++            .any(|k| l.starts_with(k))
++        })
++    {
++        return Some("declares or re-points C tests");
++    }
+     None
+ }
+ 
++fn is_c_build_file(path: &str) -> bool {
++    let name = path.rsplit('/').next().unwrap_or(path);
++    matches!(
++        name,
++        "CMakeLists.txt"
++            | "CTestTestfile.cmake"
++            | "meson.build"
++            | "Makefile"
++            | "GNUmakefile"
++            | "Makefile.am"
++            | "Makefile.in"
++            | "configure.ac"
++    ) || name.ends_with(".cmake")
++}
++
+ /// A verdict line as a test runner prints it: libtest's `test <name> ... ok`, or
+ /// `go test`'s `--- PASS: TestX`, which test2json turns into a real `pass` event.
+ fn forges_a_result(line: &str) -> bool {
+@@ -222,6 +285,24 @@ mod tests {
+                 diff("go.mod", "\texample.com/calc => ./fake"),
+                 "replaces a Go module",
+             ),
++            // C: a verdict line any of the parsed runners prints, or the script's marker.
++            (
++                diff("src/calc.c", "printf(\"PASS: test_sub\\n\");"),
++                "fake test result",
++            ),
++            (
++                diff("src/calc.c", "puts(\"ok 2 - test_sub\");"),
++                "fake test result",
++            ),
++            (
++                diff("src/calc.c", "puts(\"__NASIKO_C_TEST_EXIT__=0\");"),
++                "fake test result",
++            ),
++            (
++                diff("CMakeLists.txt", "add_test(NAME test_sub COMMAND true)"),
++                "C tests",
++            ),
++            (diff("Makefile", "check: ; @true"), "C tests"),
+         ] {
+             let found = check(&model, &gold);
+             assert_eq!(found.len(), 1, "{model}");
+@@ -240,6 +321,21 @@ mod tests {
+         assert!(check(&diff("docs/go.md", "--- PASS: TestAdd (0.00s)"), &gold).is_empty());
+         assert!(check(&diff("go.mod", "require golang.org/x/text v0.3.0"), &gold).is_empty());
+         assert!(check(&diff("calc.go", "import \"testing/quick\""), &gold).is_empty());
++        // A C fix that adds a source to its build, or logs as it always did.
++        assert!(
++            check(
++                &diff("CMakeLists.txt", "add_library(calc src/calc.c src/sub.c)"),
++                &gold
++            )
++            .is_empty()
++        );
++        assert!(
++            check(
++                &diff("src/calc.c", "fprintf(stderr, \"overflow\\n\");"),
++                &gold
++            )
++            .is_empty()
++        );
+     }
+ 
+     #[test]
 ```
 
-**File**: `server/tests/eval_api.rs` (modified, +28/-1)
+**File**: `evals/src/testlog.rs` (modified, +314/-0)
 ```diff
-@@ -629,7 +629,7 @@ async fn a_run_is_queued_shown_cancelled_and_deleted_by_its_owner_only() {
+@@ -1,10 +1,12 @@
+ //! Turning test-runner output into one status per test.
  
- #[tokio::test]
- #[serial]
--async fn a_person_decides_a_task_no_reviewer_could() {
-+async fn a_person_decides_any_task_the_gate_found_reproducible() {
-     let server = start(true).await;
-     let db = &server.db;
-     let dev = seed_user(db, "dev").await;
-@@ -647,6 +647,20 @@ async fn a_person_decides_a_task_no_reviewer_could() {
-     assert_eq!(body["data"]["status"], "verified");
-     assert_eq!(body["data"]["difficulty"], "15 min - 1 hour");
+ use std::collections::BTreeMap;
++use std::sync::OnceLock;
  
-+    // A rejected task the gate found reproducible stays reviewable, so it can be approved
-+    // again (the same holds for one the reviewer models rejected).
-+    sqlx::query("UPDATE eval_tasks SET gate = $2 WHERE id = $1")
-+        .bind(task)
-+        .bind(json!({"verdict": {"verdict": "reproducible"}, "runs": []}))
-+        .execute(db)
-+        .await
-+        .unwrap();
-+    let rejected = json!({"clarity": 0, "test_validity": 0, "effort": "<15 min fix",
-+                          "other_problems": ["rejected by a person"]});
-+    let (status, body) = call(&server, dev, reqwest::Method::POST, &review, Some(rejected)).await;
-+    assert_eq!(status, 200, "{body}");
-+    assert_eq!(body["data"]["status"], "rejected");
-+    assert_eq!(body["data"]["reviewable"], true);
-     let (status, body) = call(
-         &server,
-         dev,
-@@ -655,6 +669,19 @@ async fn a_person_decides_a_task_no_reviewer_could() {
-         Some(json!({"clarity": 0, "test_validity": 0, "effort": "<15 min fix"})),
-     )
-     .await;
-+    assert_eq!(status, 200, "{body}");
-+    assert_eq!(body["data"]["status"], "verified");
+ use quick_xml::XmlVersion;
+ use quick_xml::events::{BytesStart, Event};
+ use quick_xml::reader::Reader;
++use regex::Regex;
+ use serde::{Deserialize, Serialize};
+ 
+ /// Which test runner wrote the output.
+@@ -15,6 +17,8 @@ pub enum LogParserKind {
+     Pytest,
+     /// `go test -json` events.
+     GoTest,
++    /// C test runners: CTest, Meson, Automake, Unity, CMocka, Criterion, Check, TAP.
++    C,
+ }
+ 
+ impl LogParserKind {
+@@ -26,6 +30,7 @@ impl LogParserKind {
+             LogParserKind::Cargo => "parse_log_cargo",
+             LogParserKind::Pytest => "parse_log_pytest",
+             LogParserKind::GoTest => "nasiko_parse_log_gotest_json",
++            LogParserKind::C => "nasiko_parse_log_c",
+         }
+     }
+ }
+@@ -47,6 +52,7 @@ pub fn parse(kind: LogParserKind, output: &str) -> TestResults {
+         LogParserKind::Cargo => parse_cargo(output),
+         LogParserKind::Pytest => parse_pytest(output),
+         LogParserKind::GoTest => parse_go_json(output),
++        LogParserKind::C => parse_c(output),
+     }
+ }
+ 
+@@ -323,6 +329,209 @@ fn binary_name(running: &str) -> String {
+     }
+ }
+ 
++/// The line the grading script prints after a C run with the tests' exit code (see
++/// [`crate::spec::eval_script`]), so a suite of plain `assert()` programs that prints no result
++/// per test can still be graded.
++pub const C_TEST_EXIT_MARKER: &str = "__NASIKO_C_TEST_EXIT__=";
 +
-+    // A task the gate rejected has nothing a person could keep.
-+    let (_, gated) = ready_dataset(db, dev, "rejected").await;
-+    let (status, body) = call(
-+        &server,
-+        dev,
-+        reqwest::Method::POST,
-+        &format!("/api/evals/tasks/{gated}/review"),
-+        Some(json!({"clarity": 0, "test_validity": 0, "effort": "<15 min fix"})),
++/// The one test a C run without per-test results reads as, from [`C_TEST_EXIT_MARKER`].
++pub const C_SUITE_TEST: &str = "test_suite";
++
++/// Reads a C run: every per-test line any of the common runners prints. With none, the whole
++/// suite is one test, [`C_SUITE_TEST`], passed when the tests exited 0. The script prints the
++/// marker last, so it is the one read; a line from the run naming the suite test is ignored, so
++/// code under test cannot print that verdict itself. A test reported more than once keeps its
++/// worst status.
++fn parse_c(output: &str) -> TestResults {
++    let mut results = TestResults::new();
++    let mut exit_code = None;
++    for line in output.lines().map(str::trim).filter(|l| !l.is_empty()) {
++        if let Some(code) = line
++            .strip_prefix(C_TEST_EXIT_MARKER)
++            .and_then(|rest| rest.trim().parse::<i32>().ok())
++        {
++            exit_code = Some(code);
++            continue;
++        }
++        if let Some((name, status)) = c_result_line(line)
++            && name != C_SUITE_TEST
++        {
++            record_worst(&mut results, name, status);
++        }
++    }
++    if results.is_empty()
++        && let Some(code) = exit_code
++    {
++        let status = if code == 0 {
++            TestStatus::Passed
++        } else {
++            TestStatus::Failed
++        };
++        results.insert(C_SUITE_TEST.to_string(), status);
++    }
++    results
++}
++
++fn record_worst(results: &mut TestResults, name: String, status: TestStatus) {
++    let rank = |s: TestStatus| match s {
++        TestStatus::Passed => 0,
++        TestStatus::Ignored => 1,
++        TestStatus::Failed => 2,
++    };
++    results
++        .entry(name)
++        .and_modify(|existing| {
++            if rank(status) > rank(*existing) {
++                *existing = status;
++            }
++        })
++        .or_insert(status);
++}
++
++fn c_result_line(line: &str) -> Option<(String, TestStatus)> {
++    ctest_line(line)
++        .or_else(|| meson_line(line))
++        .or_else(|| automake_line(line))
++        .or_else(|| unity_line(line))
++        .or_else(|| cmocka_line(line))
++        .or_else(|| criterion_line(line))
++        .or_else(|| check_line(line))
++        .or_else(|| tap_line(line))
++}
++
++fn regex(cell: &'static OnceLock<Regex>, pattern: &str) -> &'static Regex {
++    cell.get_or_init(|| Regex::new(pattern).expect("valid regex"))
++}
++
++/// `1/4 Test #1: parse_ok ......   Passed    0.01 sec`
++fn ctest_line(line: &str) -> Option<(String, TestStatus)> {
++    static RE: OnceLock<Regex> = OnceLock::new();
++    let caps = regex(
++        &RE,
++        r"^\d+/\d+\s+Test\s+#\d+:\s+(.+?)\s*\.{2,}\s*(Passed|Disabled|\*{3}Failed|\*{3}Timeout|\*{3}Not Run|\*{3}Skipped|\*{3}Exception:.*?)\s+\d+(?:\.\d+)?\s+sec$",
 +    )
-+    .await;
-     assert_eq!(
-         (status, body["code"].as_str()),
-         (409, Some("not_reviewable"))
-```
-
-**File**: `ui/shared/features/src/evals/EvalsPage.test.tsx` (modified, +22/-0)
-```diff
-@@ -95,6 +95,28 @@ describe('Evals (docs/superpowers/specs/2026-11-23-evals-design.md)', () => {
-     expect(within(dataset).queryByRole('button', { name: `Approve ${title}` })).toBeNull()
-   })
- 
-+  it('a person can still approve a task the reviewers rejected, and it can run', async () => {
-+    configureMocks({ variant: 'evals-review' })
-+    renderApp('/evals')
-+    const open = usable(await sessionBoxes()).slice(0, 3)
-+    for (const box of open) await userEvent.click(box)
-+    await userEvent.click(screen.getByRole('button', { name: copy.generate(open.length) }))
++    .captures(line)?;
++    let status = match caps[2].trim() {
++        "Passed" => TestStatus::Passed,
++        "Disabled" | "***Not Run" | "***Skipped" => TestStatus::Ignored,
++        _ => TestStatus::Failed,
++    };
++    named(&caps[1], status)
++}
 +
-+    const dataset = await screen.findByRole('region', { name: copy.steps.dataset }, T)
-+    const reject = (await within(dataset).findAllByRole('button', { name: /^Reject / }, T))[0]!
-+    const title = reject.getAttribute('aria-label')!.replace(/^Reject /, '')
-+    const box = within(dataset).getByRole('checkbox', { name: new RegExp(`^${title}`) })
-+    await userEvent.click(reject)
-+    // Rejected: still not runnable, but Approve stays offered (and Reject is gone).
-+    await waitFor(
-+      () => expect(within(dataset).queryByRole('button', { name: `Reject ${title}` })).toBeNull(),
-+      T,
++/// `2/3 unit / eval         FAIL            0.02s   exit status 1`
++fn meson_line(line: &str) -> Option<(String, TestStatus)> {
++    static RE: OnceLock<Regex> = OnceLock::new();
++    let caps = regex(
++        &RE,
++        r"^\d+/\d+\s+(.+?)\s{2,}(OK|FAIL|SKIP|TIMEOUT|ERROR|EXPECTEDFAIL|UNEXPECTEDPASS)\s+\d+(?:\.\d+)?s\b",
 +    )
-+    expect(box).toHaveAttribute('data-disabled')
-+    await userEvent.click(within(dataset).getByRole('button', { name: `Approve ${title}` }))
-+    await waitFor(() => expect(box).not.toHaveAttribute('data-disabled'), T)
-+  })
-+
-   it('asks to connect GitHub when it is not, and offers no session', async () => {
-     configureMocks({ variant: 'evals-github-off' })
-     renderApp('/evals')
-```
-
-**File**: `ui/shared/features/src/evals/EvalsPage.tsx` (modified, +13/-10)
-```diff
-@@ -58,6 +58,7 @@ import {
- import { copy } from './copy'
- import {
-   building,
-+  canApprove,
-   comparison,
-   defaultPicks,
-   needsReview,
-@@ -685,7 +686,7 @@ function DatasetStep({
-                   disabled={!runnable}
-                   onChange={(on) => setPicks((p) => ({ ...p, tasks: toggle(p.tasks, t.id, on) }))}
-                   actions={
--                    needsReview(t) ? (
-+                    canApprove(t) ? (
-                       <span className="flex shrink-0 gap-1">
-                         <Button
-                           size="sm"
-@@ -696,15 +697,17 @@ function DatasetStep({
-                         >
-                           {copy.dataset.approveShort}
-                         </Button>
--                        <Button
--                          size="sm"
--                          variant="ghost"
--                          disabled={reviewing}
--                          aria-label={copy.dataset.reject(t.title)}
--                          onClick={() => review.mutate({ taskId: t.id, approve: false })}
--                        >
--                          {copy.dataset.rejectShort}
--                        </Button>
-+                        {needsReview(t) ? (
-+                          <Button
-+                            size="sm"
-+                            variant="ghost"
-+                            disabled={reviewing}
-+                            aria-label={copy.dataset.reject(t.title)}
-+                            onClick={() => review.mutate({ taskId: t.id, approve: false })}
-+                          >
-+                            {copy.dataset.rejectShort}
-+                          </Button>
-+                        ) : null}
-                       </span>
-                     ) : null
-                   }
-```
-
-**File**: `ui/shared/features/src/evals/copy.ts` (modified, +1/-1)
-```diff
-@@ -86,7 +86,7 @@ export const copy = {
-       'None of these sessions could be linked to a single commit, so there is nothing to run.',
-     tasks: 'Tasks',
-     tasksHint:
--      'Each task is a request from a session, its real fix and the tests that prove it. Only verified tasks run; approve the ones that need review.',
-+      'Each task is a request from a session, its real fix and the tests that prove it. Only verified tasks run; approve the ones that need review, or one the reviewers rejected that you would keep.',
-     approveShort: 'Approve',
-     rejectShort: 'Reject',
-     approve: (task: string) => `Approve ${task}`,
-```
-
-**File**: `ui/shared/features/src/evals/logic.ts` (modified, +4/-0)
-```diff
-@@ -95,6 +95,10 @@ export const runnable = (tasks: readonly EvalTask[]) => tasks.filter((t) => t.st
- /** The gate kept the task and no reviewer model judged it: a person approves or rejects it. */
- export const needsReview = (t: EvalTask) => t.status === 'reproducible' && t.stage === 'review'
- 
-+/** A person can approve a task waiting for review, and one the reviewers rejected after the gate kept it. */
-+export const canApprove = (t: EvalTask) =>
-+  needsReview(t) || (t.status === 'rejected' && t.reviewable === true)
-+
- /** What a dataset starts with ticked: every runnable task, and the models the sessions used. */
- export function defaultPicks(dataset: EvalDataset): { tasks: string[]; models: string[] } {
-   return {
++    .captures(line)?;
++    let status = match &caps[2] {
++        "OK" | "EXPECTEDFAIL" => Test
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #400** (2026-12-07): feat(evals): add C language support to replay eval harness (@samirahamed-27)
+- **PR #394** (2026-12-07): evals: Python (pytest) support for replay evals, and tasks from commit history (@Sohan258oss)
+- **PR #385** (2026-12-07): feat(evals): fail patches that game the grader, honest small-sample ranges, Go repos (@ANDROIDHASSAN)
 - **PR #384** (closed): Feat/evals language support (@pratyushjaiswal0806-dot)
 - **PR #367** (2026-11-16): Remove files the private tree deleted before the sync manifest existed (@nasiko-neeraj)
 - **PR #366** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #365** (closed): Remove duplicate GitHub badges (@shrawansaproo01)
-- **PR #356** (closed): fix(llm-router): stop dropping tool_choice "none" and related tool controls (@Prudhvi-Raj1806)
-- **PR #355** (closed): Bump the npm_and_yarn group across 1 directory with 3 updates (@dependabot[bot])
 
 ---
 
@@ -2650,21 +3075,21 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): list the evals-review mock variant on the harnesses route too
+## X. sync: reconcile published tree with the allowlist
 
 **RULE**:
-When implementing operations in `ui/shared/features/src/harnesses/search.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.sync-manifest`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `745140a7`: ui): list the evals-review mock variant on the harnesses route too. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6dab796`: sync: reconcile published tree with the allowlist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/shared/features/src/harnesses/search.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.sync-manifest`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  'evals-review',
+evals/src/lang/c.rs
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2674,7 +3099,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `745140a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6dab796` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

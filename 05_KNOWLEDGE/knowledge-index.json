@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T05:00:22.444Z",
+  "last_updated": "2026-12-08T05:12:16.705Z",
   "total_verified_learnings": 9259,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32307,
+  "total_items": 32314,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -256838,8 +256838,8 @@
       "slug": "nasiko-labs-nasiko",
       "platform": "github",
       "source_url": "https://github.com/Nasiko-Labs/nasiko",
-      "source_version": "b831ab1c",
-      "content_hash": "46558590824ed8009827d10930f7536b42f7ddb5e5cb0f5219d27c6180cc3e03",
+      "source_version": "c6dab796",
+      "content_hash": "4abf7229d8e083e321abbaf38499063abfafbbffbf967a98f2e36c471c151ba7",
       "dossier_path": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "promoted_rules": [
@@ -256882,6 +256882,11 @@
           "number": 11174,
           "title": "list the evals-review mock variant on the harnesses route too",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12889,
+          "title": "reconcile published tree with the allowlist",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256889,7 +256894,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:47:56.662Z",
+      "verified_at": "2026-12-08T05:11:55.458Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256931,10 +256936,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "b831ab1c",
-      "content_hash": "b65f5e130399c48740e6d3337180dc7b8c77693b40ee1b19502fa66dc5d5f0e7",
+      "source_version": "c6dab796",
+      "content_hash": "fe09896f986dd14f66c68eb4dcef588af4f3dd5436351ef7f75efb6c3b862091",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T23:47:57.620Z"
+      "persisted_at": "2026-12-08T05:11:56.706Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko",
@@ -256943,10 +256948,10 @@
       "relative_path": "08_VERIFICATION/nasiko-labs-nasiko-verification-protocol-empirical-defect-shield-for-nasiko-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for Nasiko-Labs/nasiko",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "983e2188",
-      "content_hash": "4c99bca4561cd41467629904a777063ad66064fb3527597e5dfb0ae601b911a5",
+      "source_version": "c6dab796",
+      "content_hash": "5f289217df65f12094be45cdbf928fcbf2ff300cde50e691fba7254881172ded",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T08:30:43.080Z"
+      "persisted_at": "2026-12-08T05:11:57.047Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -256956,9 +256961,9 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "15a436271992381f918c5c45dff52e58189ce74f45fc00219f61154be74db6d6",
+      "content_hash": "012b4027924c75d2724ec093b2b3bce92ddcdb20f4bca8498c7d706a108fed99",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T23:48:14.856Z"
+      "persisted_at": "2026-12-08T05:12:13.337Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings",
@@ -256968,9 +256973,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nasiko-labs-nasiko-learnings",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "7304f4562d919c9162ebec4d3d4f2960b83a1d2728abfb4a6b5a73ec8669d5ac",
+      "content_hash": "6044736ec7ba9d3aaa0f7403bb67707d3381724ac8aa6496de139c6e4849d918",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T08:31:19.252Z"
+      "persisted_at": "2026-12-08T05:12:13.671Z"
     },
     "rule-8612": {
       "learning_id": "rule-8612",
@@ -263005,8 +263010,8 @@
       "slug": "ehpanda-team-ehpanda",
       "platform": "github",
       "source_url": "https://github.com/EhPanda-Team/EhPanda",
-      "source_version": "e8c08208",
-      "content_hash": "29662f95497aac7cfaa052435fe938315da9bf35976e857d88dacfec810b0858",
+      "source_version": "61312719",
+      "content_hash": "be575717f8b02fb3b3649824d4d6b78eb35ad2ccc825d36b10571a7a1033b80d",
       "dossier_path": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "promoted_rules": [
@@ -263029,6 +263034,11 @@
           "number": 12373,
           "title": "publish the deltas an update's PAL ADP lists",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12890,
+          "title": "Empirical Invariant Guard in AltStorePAL.json",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263036,7 +263046,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:02:30.373Z",
+      "verified_at": "2026-12-08T05:11:59.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263078,10 +263088,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "e8c08208",
-      "content_hash": "41db996ef812d3091b4ee46d4e0e1c5bc37b97bc6b748f1c3d568f5db0c9bca8",
+      "source_version": "61312719",
+      "content_hash": "bdb9136dcc7ba6fd1f4293f08d72af3abcda4b7f5d6de39fd27af8dc151f03f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T07:02:31.168Z"
+      "persisted_at": "2026-12-08T05:12:01.131Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda",
@@ -263090,10 +263100,10 @@
       "relative_path": "08_VERIFICATION/ehpanda-team-ehpanda-verification-protocol-empirical-defect-shield-for-ehpanda-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for EhPanda-Team/EhPanda",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "e8c08208",
-      "content_hash": "40644479c0a191038f3c2d48b1c4ec6634b515012ac81539875a38c9db7f64f0",
+      "source_version": "61312719",
+      "content_hash": "7170503326fc33d06bf177858b77dd49d363583a649c3b736fab0fb6777001ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:02:31.387Z"
+      "persisted_at": "2026-12-08T05:12:01.781Z"
     },
     "learn-github-apache-shardingsphere": {
       "learning_id": "learn-github-apache-shardingsphere",
@@ -263317,9 +263327,9 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "f997366b572b7755edf0d913e6f3933e640d825b5a2fdd8330bf7d936421becd",
+      "content_hash": "61aad778fa87a1a5cfcad2dd8853f6f9f5800bae8ed042f55dbd476418d3879f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T07:03:05.461Z"
+      "persisted_at": "2026-12-08T05:12:16.077Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings",
@@ -263329,9 +263339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ehpanda-team-ehpanda-learnings",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "07e40fe4db3c5b250602e5a07f527445e55c6b3f437d8e5bfc0136df13f668e3",
+      "content_hash": "559986427125d20dca7a7479146fbf427727101e975fefc7d7851e8991eb7a1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:03:05.698Z"
+      "persisted_at": "2026-12-08T05:12:16.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",
@@ -288459,8 +288469,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "c608fff7",
-      "content_hash": "cb5d4e31d629d6109965d9dc3a9c839943a06de8daa202516d6c5fc3520b5856",
+      "source_version": "9679605c",
+      "content_hash": "23cccea9c93fc14ddd6cf0ec9021aee60cfc18072ba4cd4d237cef1861ffbe61",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -288488,6 +288498,11 @@
           "number": 12488,
           "title": "add Requesty memory provider preset",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12891,
+          "title": "harden hot-reload handoff and GUI after major updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -288495,7 +288510,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T22:32:24.313Z",
+      "verified_at": "2026-12-08T05:12:07.801Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288537,10 +288552,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "c608fff7",
-      "content_hash": "4209a5442b29a92edb6fb2551bdf48eb18e40e3d2be87da3c62c7b3f88b57dff",
+      "source_version": "9679605c",
+      "content_hash": "494856fa9cfa68eb4213c091901ed59035688d33324b93c43919c69a5fcd8cfb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:32:25.162Z"
+      "persisted_at": "2026-12-08T05:12:08.993Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -288549,10 +288564,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "c608fff7",
-      "content_hash": "979bc65e598ffc16444aba148833be12eee5c11d8cc3f55a96fa842826bf4b76",
+      "source_version": "9679605c",
+      "content_hash": "dd13e8bddd9e15353d11e06ade029d4b77b58c9cd5011cbe4e6338784cf0deb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:32:25.408Z"
+      "persisted_at": "2026-12-08T05:12:09.323Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -289738,7 +289753,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "dbd1ef64ab39d76b28fad57eb03756e3e570872ee3efebf460cd5aa876636cbc",
+      "content_hash": "1f174e10b41e8b816fd33cd48887fbdf0d113b765837badbe0318e8aafe6a07f",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "promoted_rules": [],
@@ -289747,7 +289762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:53:58.351Z",
+      "verified_at": "2026-12-08T05:11:52.107Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289764,9 +289779,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "20dfc5414a07b6865051fa27bce629b6f8f0054602cb5ddce01c9bd5acc36f8d",
+      "content_hash": "89f87715d15371ccfdfefcd84f1ddb7996869d7f737f822ff6008bfeeb215748",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:53:59.054Z"
+      "persisted_at": "2026-12-08T05:11:52.954Z"
     },
     "rule-9003": {
       "learning_id": "rule-9003",
@@ -289937,9 +289952,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "409a5a1ef8d35a21da43fa6a79daf6adc04a9ec2db49ea9ad325e4d8fbcf27a6",
+      "content_hash": "0e34ab51adf3a44e0c891585ac5248f15eb837fa88709e079434e4f0ba03dc06",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:54:19.808Z"
+      "persisted_at": "2026-12-08T05:12:14.477Z"
     },
     "learn-huggingface-sensenova-sensenova-loop-9b": {
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
@@ -338487,10 +338502,10 @@
       "relative_path": "12_DECISIONS/ADR-ehpanda-team-ehpanda-adr-subsystem-boundary-modular-decoupling-in-ehpanda-team-e.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in EhPanda-Team/EhPanda",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "0d2f52d4",
-      "content_hash": "9ebefa0fc749de58400beb36ef2c1cb11add7d8ea0d22b944a248401dd506e70",
+      "source_version": "61312719",
+      "content_hash": "f8fcebc713d37bb31e6786dc1c23414d98168cbc95db76d1e841144bc57ed4a0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T05:06:40.466Z"
+      "persisted_at": "2026-12-08T05:12:01.487Z"
     },
     "rule-10022": {
       "learning_id": "rule-10022",
@@ -338564,9 +338579,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in ehpanda-team-ehpanda-learnings",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc67ea616dbe90b323fd71c8bf7ed2b2ec5d8b59c72f8c23a74e100cf77605fa",
+      "content_hash": "5491cf0dc6b8452a4623d28f7f247cc538920f8d796698e7dc7b174b03187cd8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T05:06:52.469Z"
+      "persisted_at": "2026-12-08T05:12:16.408Z"
     },
     "rule-10024": {
       "learning_id": "rule-10024",
@@ -449352,6 +449367,96 @@
       "content_hash": "93e4d6c231251fbec4427fa759a695e81e755daa464a1fb084e184240c1e7339",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T05:00:20.329Z"
+    },
+    "rule-12889": {
+      "learning_id": "rule-12889",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12889,
+      "title": "reconcile published tree with the allowlist",
+      "source_url": "https://github.com/Nasiko-Labs/nasiko",
+      "source_version": "c6dab796",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:11:55.458Z"
+    },
+    "candidate_directive-reconcile-published-tree-with-the-allowlist": {
+      "item_id": "candidate_directive-reconcile-published-tree-with-the-allowlist",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SEYI-reconcile-published-tree-with-the-allowlist.md",
+      "title": "reconcile published tree with the allowlist",
+      "repository": "Nasiko-Labs/nasiko",
+      "source_version": "c6dab796",
+      "content_hash": "2e6d6227d08591625b9404bd6d9fb0d978abb030ed04e6b0f0a26c3829df8a55",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:11:56.355Z"
+    },
+    "rule-12890": {
+      "learning_id": "rule-12890",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12890,
+      "title": "Empirical Invariant Guard in AltStorePAL.json",
+      "source_url": "https://github.com/EhPanda-Team/EhPanda",
+      "source_version": "61312719",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:11:59.889Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-altstorepal-json": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-altstorepal-json",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-STW7-empirical-invariant-guard-in-altstorepal-json.md",
+      "title": "Empirical Invariant Guard in AltStorePAL.json",
+      "repository": "ehpanda-team-ehpanda-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55927d11b8ea2a6c10a299310113d98c12a3a22f331d3d8eae863e53b602beda",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T05:12:15.710Z"
+    },
+    "rule-12891": {
+      "learning_id": "rule-12891",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12891,
+      "title": "harden hot-reload handoff and GUI after major updates",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "9679605c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:12:07.801Z"
+    },
+    "candidate_directive-harden-hot-reload-handoff-and-gui-after-major-updates": {
+      "item_id": "candidate_directive-harden-hot-reload-handoff-and-gui-after-major-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SOFV-harden-hot-reload-handoff-and-gui-after-major-updates.md",
+      "title": "harden hot-reload handoff and GUI after major updates",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "9679605c",
+      "content_hash": "73ea6af031ac319be7fe6380fe99c7407e289c6bb94981a4e294c67cecc3c56a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T05:12:08.643Z"
+    },
+    "candidate_directive-sync-reconcile-published-tree-with-the-allowlist": {
+      "item_id": "candidate_directive-sync-reconcile-published-tree-with-the-allowlist",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SRSL-sync-reconcile-published-tree-with-the-allowlist.md",
+      "title": "sync: reconcile published tree with the allowlist",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da3553c161969644fdebfcb3c23ab4ce63fe0e5d7d01523f0d67c0ae5bfa95ae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T05:12:12.989Z"
     }
   },
   "ai-builder-brain": {

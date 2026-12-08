@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T05:00:22.667Z",
+  "last_updated": "2026-12-08T05:12:17.027Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T03:34:06.319Z",
@@ -688,9 +688,9 @@
       "staged_for_review": 1
     },
     "nasiko-labs-nasiko-learnings.md": {
-      "processed_at": "2026-12-05T08:31:16.718Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-08T05:12:12.505Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "fb55-htmlparser2-learnings.md": {
       "processed_at": "2026-12-07T07:27:29.705Z",
@@ -1543,7 +1543,7 @@
       "staged_for_review": 1
     },
     "hf-xhtoken-spark-x2.6-4b-learnings.md": {
-      "processed_at": "2026-12-03T17:54:19.439Z",
+      "processed_at": "2026-12-08T05:12:14.024Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3098,7 +3098,7 @@
       "staged_for_review": 1
     },
     "ehpanda-team-ehpanda-learnings.md": {
-      "processed_at": "2026-12-05T07:03:04.588Z",
+      "processed_at": "2026-12-08T05:12:14.883Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4598,7 +4598,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8814,
+  "total_dossiers_evaluated": 8817,
   "total_canonical_promoted": 814,
-  "total_staged_for_review": 6646
+  "total_staged_for_review": 6648
 }

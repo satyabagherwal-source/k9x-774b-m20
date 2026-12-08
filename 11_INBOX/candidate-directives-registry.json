@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T05:00:21.912Z",
+  "last_updated": "2026-12-08T05:12:15.710Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121542,6 +121542,59 @@
       "source_repo": "open-source-legal-opencontracts",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-601E3F-pin-first-party-packages-exactly-and-gua.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-SEYI",
+      "directive_title": "reconcile published tree with the allowlist",
+      "source_repo": "Nasiko-Labs/nasiko",
+      "source_commit": "c6dab796",
+      "staged_file": "11_INBOX/candidate-directives/CD-SEYI-reconcile-published-tree-with-the-allowlist.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-STW7",
+      "directive_title": "Empirical Invariant Guard in AltStorePAL.json",
+      "source_repo": "ehpanda-team-ehpanda-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-STW7-empirical-invariant-guard-in-altstorepal-json.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-SOFV",
+      "directive_title": "harden hot-reload handoff and GUI after major updates",
+      "source_repo": "tickernelz/opencode-mem",
+      "source_commit": "9679605c",
+      "staged_file": "11_INBOX/candidate-directives/CD-SOFV-harden-hot-reload-handoff-and-gui-after-major-updates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SRSL",
+      "directive_title": "sync: reconcile published tree with the allowlist",
+      "source_repo": "nasiko-labs-nasiko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SRSL-sync-reconcile-published-tree-with-the-allowlist.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-E7C73C",
+      "directive_title": "Empirical Invariant Guard in AltStorePAL.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ehpanda-team-ehpanda",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E7C73C-empirical-invariant-guard-in-altstorepal.md",
       "staged_date": "2026-12-08"
     }
   ]

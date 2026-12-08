@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T05:00:22.193Z",
+  "last_updated": "2026-12-08T05:12:16.077Z",
   "total_records": 3616,
   "domains": {
     "A": {
@@ -22594,8 +22594,8 @@
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "repository": "Nasiko-Labs/nasiko",
-      "content_hash": "b65f5e130399c48740e6d3337180dc7b8c77693b40ee1b19502fa66dc5d5f0e7",
-      "created_at": "2026-11-28T23:47:57.620Z"
+      "content_hash": "fe09896f986dd14f66c68eb4dcef588af4f3dd5436351ef7f75efb6c3b862091",
+      "created_at": "2026-12-08T05:11:56.706Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -22603,8 +22603,8 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-learnings-architecture-intelligence-nasiko-labs-nasiko-learni.md",
       "repository": "nasiko-labs-nasiko-learnings",
-      "content_hash": "15a436271992381f918c5c45dff52e58189ce74f45fc00219f61154be74db6d6",
-      "created_at": "2026-11-28T23:48:14.856Z"
+      "content_hash": "012b4027924c75d2724ec093b2b3bce92ddcdb20f4bca8498c7d706a108fed99",
+      "created_at": "2026-12-08T05:12:13.337Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants",
@@ -24370,8 +24370,8 @@
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "repository": "EhPanda-Team/EhPanda",
-      "content_hash": "41db996ef812d3091b4ee46d4e0e1c5bc37b97bc6b748f1c3d568f5db0c9bca8",
-      "created_at": "2026-12-05T07:02:31.168Z"
+      "content_hash": "bdb9136dcc7ba6fd1f4293f08d72af3abcda4b7f5d6de39fd27af8dc151f03f4",
+      "created_at": "2026-12-08T05:12:01.131Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants",
@@ -24397,8 +24397,8 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-learnings-architecture-intelligence-ehpanda-team-ehpanda-le.md",
       "repository": "ehpanda-team-ehpanda-learnings",
-      "content_hash": "f997366b572b7755edf0d913e6f3933e640d825b5a2fdd8330bf7d936421becd",
-      "created_at": "2026-12-05T07:03:05.461Z"
+      "content_hash": "61aad778fa87a1a5cfcad2dd8853f6f9f5800bae8ed042f55dbd476418d3879f",
+      "created_at": "2026-12-08T05:12:16.077Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",
@@ -29389,8 +29389,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "4209a5442b29a92edb6fb2551bdf48eb18e40e3d2be87da3c62c7b3f88b57dff",
-      "created_at": "2026-12-05T22:32:25.162Z"
+      "content_hash": "494856fa9cfa68eb4213c091901ed59035688d33324b93c43919c69a5fcd8cfb",
+      "created_at": "2026-12-08T05:12:08.993Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -29614,8 +29614,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-c.md",
       "repository": "XHToken/Spark-X2.6-4B",
-      "content_hash": "20dfc5414a07b6865051fa27bce629b6f8f0054602cb5ddce01c9bd5acc36f8d",
-      "created_at": "2026-12-03T17:53:59.054Z"
+      "content_hash": "89f87715d15371ccfdfefcd84f1ddb7996869d7f737f822ff6008bfeeb215748",
+      "created_at": "2026-12-08T05:11:52.954Z"
     },
     "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants",
@@ -29632,8 +29632,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-learnings-research-knowledge-intelligence-hf-xhtoken-sp.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
-      "content_hash": "409a5a1ef8d35a21da43fa6a79daf6adc04a9ec2db49ea9ad325e4d8fbcf27a6",
-      "created_at": "2026-12-03T17:54:19.808Z"
+      "content_hash": "0e34ab51adf3a44e0c891585ac5248f15eb837fa88709e079434e4f0ba03dc06",
+      "created_at": "2026-12-08T05:12:14.477Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants",
