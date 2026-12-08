@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T05:45:40.801Z",
+    "lastChecked": "2026-12-08T06:30:53.734Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T05:45:40.802Z"
+    "lastVerified": "2026-12-08T06:30:53.734Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T06:19:07.275Z",
-    "lastVerified": "2026-12-08T06:19:07.275Z",
+    "lastChecked": "2026-12-08T06:31:03.690Z",
+    "lastVerified": "2026-12-08T06:31:03.690Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -399,9 +399,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-08T01:18:36.611Z",
+    "lastChecked": "2026-12-08T06:30:48.777Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-08T01:18:36.611Z"
+    "lastVerified": "2026-12-08T06:30:48.777Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -4148,9 +4148,9 @@
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
-    "lastChecked": "2026-12-06T18:33:17.772Z",
+    "lastChecked": "2026-12-08T06:30:38.727Z",
     "revisionIdentifier": "d762d9bb",
-    "lastVerified": "2026-12-06T18:33:17.772Z"
+    "lastVerified": "2026-12-08T06:30:38.727Z"
   },
   "hf-compvis-stable-diffusion-v1-4": {
     "name": "CompVis/stable-diffusion-v1-4",
@@ -4365,9 +4365,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-07T04:01:32.200Z",
+    "lastChecked": "2026-12-08T06:30:46.290Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-07T04:01:32.200Z"
+    "lastVerified": "2026-12-08T06:30:46.290Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -7868,22 +7868,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
-    "name": "oracle-ai-developer-hub",
+    "name": "oracle-devrel/oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-07T02:14:13.503Z",
-    "lastVerified": "2026-12-07T02:14:13.503Z",
+    "lastChecked": "2026-12-08T06:30:58.686Z",
+    "lastVerified": "2026-12-08T06:30:58.686Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-    "contentHash": "31c9d32eb0d11d6c72efe5c6843226abfbc8b202e14e37d3a76b23e7e4b2cab8",
+    "contentHash": "ecb4ecc02bdf3272e9a9f15966c2fdf281df2cfbcf3d81709d5a8ca865e31a5f",
     "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "440232a3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "bgreenwell-doxx": {
     "name": "doxx",
@@ -10163,9 +10162,9 @@
   "kdchang-reactjs101": {
     "name": "reactjs101",
     "officialUrl": "https://github.com/kdchang/reactjs101",
-    "lastChecked": "2026-12-05T08:10:48.682Z",
+    "lastChecked": "2026-12-08T06:30:44.045Z",
     "revisionIdentifier": "9a6f238b",
-    "lastVerified": "2026-12-05T08:10:48.682Z"
+    "lastVerified": "2026-12-08T06:30:44.045Z"
   },
   "crawlcove-crawlcove-hreflang-checker": {
     "name": "crawlcove-hreflang-checker",
@@ -13193,12 +13192,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/Fibo-2.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T19:07:32.587Z",
-    "lastVerified": "2026-12-03T19:07:32.587Z",
+    "lastChecked": "2026-12-08T06:30:41.346Z",
+    "lastVerified": "2026-12-08T06:30:41.346Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-    "contentHash": "58a7ca0436d70eeb64c7921f795849ebc0acdb64b3ea014bf1c69f8ad300c83c",
+    "contentHash": "16a126220ba3fb63ef3997595825c66b885142728d0a557294ea6a6cdbe42fe4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

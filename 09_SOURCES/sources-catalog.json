@@ -10615,8 +10615,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Fibo-2.0",
     "sourceVersion": "hf-comfy-org-fibo-2.0",
     "license": "Open-Source",
-    "contentHash": "58a7ca0436d70eeb64c7921f795849ebc0acdb64b3ea014bf1c69f8ad300c83c",
-    "lastHarvestedAt": "2026-12-03T19:07:36.581Z",
+    "contentHash": "16a126220ba3fb63ef3997595825c66b885142728d0a557294ea6a6cdbe42fe4",
+    "lastHarvestedAt": "2026-12-08T06:30:42.379Z",
     "learningId": "learn-huggingface-comfy-org-fibo-2-0"
   },
   "hf-ornith-ai-ornith-1.5-122b": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "440232a3",
+    "sourceVersion": "ad195837",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "31c9d32eb0d11d6c72efe5c6843226abfbc8b202e14e37d3a76b23e7e4b2cab8",
-    "lastHarvestedAt": "2026-12-05T01:08:18.225Z",
+    "contentHash": "ecb4ecc02bdf3272e9a9f15966c2fdf281df2cfbcf3d81709d5a8ca865e31a5f",
+    "lastHarvestedAt": "2026-12-08T06:30:59.640Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {

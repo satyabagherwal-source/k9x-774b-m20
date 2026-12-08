@@ -4,22 +4,22 @@
 {
   "source_repository": "oracle-devrel/oracle-ai-developer-hub",
   "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-  "source_version": "9905c582",
+  "source_version": "ad195837",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-02T05:44:17.791Z",
+  "timestamp": "2026-12-08T06:31:00.165Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `9905c582`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-02T05:44:17.791Z`  
+> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `ad195837`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-08T06:31:00.165Z`  
 > **Learning ID**: `learn-github-oracle-devrel-oracle-ai-developer-hub`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oracle-devrel/oracle-ai-developer-hub` (Commit: `9905c582`)
+- **Target Repository**: `oracle-devrel/oracle-ai-developer-hub` (Commit: `ad195837`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:44:16.046Z  
+> **Harvest Timestamp**: 2026-12-08T06:30:58.686Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.
 - **Primary Language / Ecosystem**: Jupyter Notebook
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4509 stars
+- **Stars / Engagement**: 4517 stars
 
 ---
 
@@ -1196,576 +1196,756 @@ async def run_agent(prompt: str, thread_id: str = "appbook"):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9905c582` (2026-12-01)
-**Commit Message**: Add the continual learning in token space notebook and appbook (#458)
+### Incident Patch 1: `29b65a29` (2026-12-07)
+**Commit Message**: Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory
 
-* Add the continual learning in token space notebook and its appbook
-
-notebooks/continual_learning: one notebook that builds an agent which improves
-across three working days while the model stays frozen. Retain, recall, refine
-and reuse on Oracle AI Database with Oracle Agent Memory: traces, facts with
-provenance, entity memory, promotion of workflows to skills, persona and
-toolbox evolution, a Refine Cycle with a review queue, and a frozen exam of
-twelve tasks sat after every change. Saved outputs are from a real run.
-
-apps/appbooks/continual_learning: the same agent run three ways at one desk
-(no memory, agent memory, memory with continual learning), live in the
-browser. Traces, a pausable context window with provenance, tokenomics, the
-reason each failed run failed, a review queue with named approvers, and an
-exam that can be sat five times with a padded control. The README includes
-step-by-step instructions for AI agents to install it and get it running.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* Point AI agents to the setup steps from the top of both READMEs
-
-The appbook README already ended w
-
-**File**: `apps/README.md` (modified, +1/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/README.md` (modified, +13/-1)
 ```diff
-@@ -12,6 +12,7 @@ Applications and reference implementations demonstrating how to build AI-powered
- | agent_memory_checklist            | Interactive **appbook** for the agent memory checklist: fifteen sections (vector, keyword, hybrid, filtered, reranked and graph recall; ACID corrections; Flashback history; JSON Relational Duality; files and a DBFS scratchpad; Deep Data Security; Unified Auditing; a Claude agent with memory tools), each run live **without** and **with** Oracle AI Database 26ai, with Ask Claude on every result and a docked data explorer. Companion to the agent memory checklist notebook; FastAPI + dependency-free JS SPA.     | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/agent_memory_checklist)   |
- | agentic_rag                       | Intelligent RAG system with multi-agent Chain of Thought (CoT), PDF/Web/Repo processing, and Oracle AI Database 26ai integration.                                                                                                                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./agentic_rag)                       |
- | cityops_copilot                   | Interactive **appbook** for the CityOps Copilot notebook: a field copilot for city infrastructure inspectors whose memory spans inspectors and visits. Diagram-first pages per Part run the notebook's code live on Oracle AI Database 26ai and Ollama (in-database ONNX embeddings, OAMP auto-extraction, filtered vector search in one SQL statement, scoping, the eight-step copilot turn), with a live turn map, the cross-inspector handoff, every LLM prompt and reply, and a docked data explorer.                       | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/cityops_copilot)          |
-+| continual_learning                | Interactive **appbook** for the Continual Learning in Token Space notebook: three agents answer the same question at one claims desk, with no memory, with agent memory, and with memory a Refine Cycle has worked on (entity, skill, persona and toolbox evolution). Live traces, a pausable context window with provenance, tokenomics, a review queue, and a twelve-task exam sat five times, on Oracle AI Database 26ai, Oracle Agent Memory and Grok on OCI Generative AI.                                                 | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/continual_learning)       |
- | finance-ai-agent-demo             | Agentic Financial Service Assistant — Oracle AI Database as a unified memory core for vector, graph, spatial, and relational queries in one agent loop.                                                                                                                                                                                                                                                                                                                                                                         | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./finance-ai-agent-demo)             |
- | generative-ui-data-chat           | Next.js and [OpenUI](https://github.com/thesysdev/openui) data chatbot that pairs Oracle AI Database 26ai SQL, vector, and hybrid search with typed generative UI components such as charts, KPI cards, tables, and source cards.                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./generative-ui-data-chat)           |
- | hedge_fund_analyst                | Interactive **appbook** for a hedge fund research assistant: two agents answer the same question with the same model, one through an intelligence plane in Oracle AI Database 26ai (SQL/PGQ ontology, semantic layer with `V$SQL` lineage, OAMP memory, Deep Data Security, in-database ONNX embeddings, semantic cache, True Cache) and one with text-to-SQL and vector search, with live accuracy, latency, cost and context charts.                                                                                          | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/hedge_fund_analyst)       |
+@@ -4,6 +4,18 @@
+ 
+ All memories are synthetic. The relevance fixture contains 100 memories and eight questions. Both engines receive identical Oracle-generated vectors and BGE reranking scores; PostgreSQL's inference is external in this experiment. The notebook makes no paid model-service calls.
+ 
++## Try the Python integrations
++
++After the SQL comparison and its cleanup cell, run any of the optional examples. Each starts with a pinned install command for the running kernel and uses the same Oracle development schema. No chat model or API key is needed.
++
++| Package | Try it in the notebook |
++| --- | --- |
++| [langchain-oracledb](https://pypi.org/project/langchain-oracledb/) | Ask a LangChain retriever for the AX417 checkout fix and match the returned document ID to the SQL fixture. |
++| [langgraph-oracledb](https://pypi.org/project/langgraph-oracledb/) | Pause a support workflow for approval, reconnect, and resume it using the saved thread ID. |
++| [oracleagentmemory](https://pypi.org/project/oracleagentmemory/) | Record Mina's email preference, then recall it from a fresh client in a later case. Repeat the search for another user to check the scope. |
++
++Use a development schema for these examples. LangChain drops its temporary vector table. LangGraph initializes its standard checkpoint tables and deletes the example thread after resuming it. Oracle AI Agent Memory initializes the dedicated `PG_ORACLE_CASES` store and deletes the example user and associated records after recall. Both packages retain their schema objects for subsequent runs. The memory SDK also requires `CREATE TRIGGER` for initial setup.
++
+ ## Files
+ 
+ | File | Purpose |
+@@ -138,7 +150,7 @@ This example tests local DDS authentication and row/cell grants on Free 23.26.3.
+ 
+ ## Cleanup
+ 
+-The final cell removes the notebook's tables and supporting objects, then closes both connections. Run it after an earlier cell fails while the kernel is available. After a lost kernel, the next setup resets the same fixed objects. Existing models remain loaded. Deleting result files does not remove database objects.
++The comparison's cleanup cell removes its tables and supporting objects, then closes both database connections. If a comparison cell fails while the kernel is available, run the comparison's cleanup cell. Each optional Python example handles its own cleanup. After a lost kernel, the next setup resets the same fixed objects. Existing models remain loaded. Deleting result files does not remove database objects.
+ 
+ After finishing with local containers, stop them without deleting their data:
+ 
 ```
 
-**File**: `apps/appbooks/continual_learning/.gitignore` (added, +5/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/postgresql_vs_oracle_agent_memory.ipynb` (modified, +427/-80)
+```diff
+@@ -15,7 +15,7 @@
+     "\n",
+     "### Reading this notebook\n",
+     "\n",
+-    "Run the cells in order, or read the saved outputs without starting a database. The walkthrough covers setup and seed data, transaction and graph behavior, retrieval quality at depths eight and ten, then security and cleanup. The ten-candidate table supplies the article's figures.\n",
++    "Run the cells in order, or read the saved outputs without starting a database. The walkthrough covers setup and seed data, transaction and graph behavior, retrieval quality at depths eight and ten, then security and cleanup. The ten-candidate table supplies the article's figures. After cleanup, try the optional Python examples for retrieval, workflow checkpoints, and cross-thread recall.\n",
+     "\n",
+     "Implementation details appear in expandable **View Python** blocks with syntax highlighting. Ranking examples show one selected question at a time; edit the selector variables to inspect another question, engine, or method. The judgment and ranking inspection cells can run independently after a kernel restart. Ranking cells load the included reference result when no experiment is in memory and label the source explicitly. Definitions and reading instructions appear immediately above each result table.\n"
+    ]
+@@ -42,10 +42,10 @@
+    "id": "6679a471",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:37.698873Z",
+-     "iopub.status.busy": "2026-12-07T14:53:37.698670Z",
+-     "iopub.status.idle": "2026-12-07T14:53:38.858813Z",
+-     "shell.execute_reply": "2026-12-07T14:53:38.858270Z"
++     "iopub.execute_input": "2026-12-07T15:44:03.869070Z",
++     "iopub.status.busy": "2026-12-07T15:44:03.869001Z",
++     "iopub.status.idle": "2026-12-07T15:44:06.424335Z",
++     "shell.execute_reply": "2026-12-07T15:44:06.423876Z"
+     }
+    },
+    "outputs": [
+@@ -68,10 +68,10 @@
+    "id": "a1eecb9a",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:38.859972Z",
+-     "iopub.status.busy": "2026-12-07T14:53:38.859879Z",
+-     "iopub.status.idle": "2026-12-07T14:53:39.184705Z",
+-     "shell.execute_reply": "2026-12-07T14:53:39.184268Z"
++     "iopub.execute_input": "2026-12-07T15:44:06.425480Z",
++     "iopub.status.busy": "2026-12-07T15:44:06.425388Z",
++     "iopub.status.idle": "2026-12-07T15:44:08.138246Z",
++     "shell.execute_reply": "2026-12-07T15:44:08.137744Z"
+     }
+    },
+    "outputs": [
+@@ -150,10 +150,10 @@
+    "id": "0eb90f95",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:39.185615Z",
+-     "iopub.status.busy": "2026-12-07T14:53:39.185507Z",
+-     "iopub.status.idle": "2026-12-07T14:53:41.014899Z",
+-     "shell.execute_reply": "2026-12-07T14:53:41.014330Z"
++     "iopub.execute_input": "2026-12-07T15:44:08.139269Z",
++     "iopub.status.busy": "2026-12-07T15:44:08.139165Z",
++     "iopub.status.idle": "2026-12-07T15:44:09.257006Z",
++     "shell.execute_reply": "2026-12-07T15:44:09.256583Z"
+     }
+    },
+    "outputs": [
+@@ -318,10 +318,10 @@
+    "id": "a042742f",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:41.016015Z",
+-     "iopub.status.busy": "2026-12-07T14:53:41.015938Z",
+-     "iopub.status.idle": "2026-12-07T14:53:41.019153Z",
+-     "shell.execute_reply": "2026-12-07T14:53:41.018347Z"
++     "iopub.execute_input": "2026-12-07T15:44:09.257992Z",
++     "iopub.status.busy": "2026-12-07T15:44:09.257913Z",
++     "iopub.status.idle": "2026-12-07T15:44:09.260867Z",
++     "shell.execute_reply": "2026-12-07T15:44:09.260459Z"
+     }
+    },
+    "outputs": [
+@@ -413,10 +413,10 @@
+    "id": "b7d0e8ef",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:41.020416Z",
+-     "iopub.status.busy": "2026-12-07T14:53:41.020304Z",
+-     "iopub.status.idle": "2026-12-07T14:53:41.881924Z",
+-     "shell.execute_reply": "2026-12-07T14:53:41.881106Z"
++     "iopub.execute_input": "2026-12-07T15:44:09.261577Z",
++     "iopub.status.busy": "2026-12-07T15:44:09.261509Z",
++     "iopub.status.idle": "2026-12-07T15:44:10.075535Z",
++     "shell.execute_reply": "2026-12-07T15:44:10.074690Z"
+     }
+    },
+    "outputs": [
+@@ -609,10 +609,10 @@
+    "id": "9ce0f84e",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:41.884004Z",
+-     "iopub.status.busy": "2026-12-07T14:53:41.883791Z",
+-     "iopub.status.idle": "2026-12-07T14:53:43.662667Z",
+-     "shell.execute_reply": "2026-12-07T14:53:43.661736Z"
++     "iopub.execute_input": "2026-12-07T15:44:10.077249Z",
++     "iopub.status.busy": "2026-12-07T15:44:10.076965Z",
++     "iopub.status.idle": "2026-12-07T15:44:11.746008Z",
++     "shell.execute_reply": "2026-12-07T15:44:11.745517Z"
+     }
+    },
+    "outputs": [
+@@ -752,10 +752,10 @@
+    "id": "8dfb774f",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:43.665364Z",
+-     "iopub.status.busy": "2026-12-07T14:53:43.665031Z",
+-    
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/results/verification.json` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "started_at": "2026-12-07T14:53:39.176340+00:00",
++  "started_at": "2026-12-07T15:44:08.130866+00:00",
+   "python": "3.12.5",
+   "oracle": "23.26.3.0.0",
+   "program": "devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory",
+@@ -3217,7 +3217,7 @@
+     },
+     "status": "passed"
+   },
+-  "finished_at": "2026-12-07T14:54:11.045281+00:00",
++  "finished_at": "2026-12-07T15:44:37.625376+00:00",
+   "passed_checks": 127,
+   "failed_checks": 0
+ }
+```
+
+---
+
+### Incident Patch 2: `ad195837` (2026-12-07)
+**Commit Message**: Merge pull request #465 from jeremydaly/postgresql-vs-oracle-agent-memory
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/.env.example` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++# Add these keys to the Developer Hub repository-root .env.
++# Keep the DB_* values already used by the other memory notebooks.
++# A folder-local .env is also supported and takes precedence over the root file.
++DB_USER=
++DB_PASSWORD=
++DB_DSN=localhost:1521/FREEPDB1
++PG_DSN="host=127.0.0.1 port=5547 dbname=pg_oracle user=postgres password=your_local_password"
++# Only needed if BGE_RERANKER is absent:
++# RERANKER_ONNX_FILE=/absolute/path/to/bge_reranker_base.onnx
++# Optional local embedding file instead of the automatic MiniLM download:
++# EMBEDDING_ONNX_FILE=/absolute/path/to/all_MiniLM_L12_v2.onnx
++# Optional native DDS demo on a local development Oracle Free container:
++# PG_ORACLE_DDS_CONTAINER=oracle-free
++# PG_ORACLE_DDS_PDB=FREEPDB1
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/.gitignore` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +.env
 +.venv/
 +__pycache__/
-+.pytest_cache/
-+*.log
++.ipynb_checkpoints/
++results/run-*.json
 ```
 
-**File**: `apps/appbooks/continual_learning/AGENTS.md` (added, +168/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/Dockerfile.postgres` (added, +7/-0)
 ```diff
-@@ -0,0 +1,168 @@
-+# Instructions for coding agents
-+
-+Your job: get the appbook **Three agents, one desk** running on this machine at http://127.0.0.1:8745 for the
-+person you are working with, and confirm it works. Everything you need is in this repository or is fetched
-+by the steps below. Follow the steps in order and run the check after each one.
-+
-+All paths in this file are relative to the repository root. Find it with `git rev-parse --show-toplevel`. If
-+the repository is not on the machine yet:
-+
-+```bash
-+git clone https://github.com/oracle-devrel/oracle-ai-developer-hub.git
-+cd oracle-ai-developer-hub
-+```
-+
-+## Where everything is
-+
-+In the repository:
-+
-+| What                                  | Where                                                                  |
-+| ------------------------------------- | ---------------------------------------------------------------------- |
-+| This runbook                          | `apps/appbooks/continual_learning/AGENTS.md`                           |
-+| The appbook                           | `apps/appbooks/continual_learning/`                                    |
-+| The launcher                          | `apps/appbooks/continual_learning/run.sh`                              |
-+| Python packages to install            | `apps/appbooks/continual_learning/requirements.txt`                    |
-+| The notebook's packages (pulled in)   | `notebooks/continual_learning/requirements.txt`                        |
-+| Settings template                     | `notebooks/continual_learning/.env.example`                            |
-+| Settings (you create it, git-ignored) | `notebooks/continual_learning/.env`                                    |
-+| Database helper                       | `notebooks/continual_learning/oracle_setup.py`                         |
-+| Server                                | `apps/appbooks/continual_learning/backend/main.py`                     |
-+| The three agents, numbers, exam       | `apps/appbooks/continual_learning/backend/arena.py`                    |
-+| The agent's own code                  | `apps/appbooks/continual_learning/backend/core/`                       |
-+| The page (no build step)              | `apps/appbooks/continual_learning/frontend/`                           |
-+| Offline tests                         | `apps/appbooks/continual_learning/tests/test_contracts.py`             |
-+| Notebook and code in step             | `apps/appbooks/continual_learning/tests/test_notebook_sync.py`         |
-+| Live walkthrough                      | `apps/appbooks/continual_learning/tests/walkthrough.py`                |
-+| What the page shows, for people       | `apps/appbooks/continual_learning/README.md`                           |
-+| The notebook this is the companion to | `notebooks/continual_learning/continual_learning_in_token_space.ipynb` |
-+
-+Fetched or created while you work:
-+
-+| What                      | Where it comes from                                                                        | Where it ends up                                             |
-+| ------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-+| Virtual environment       | `python3 -m venv` (step 2)                                                                 | `apps/appbooks/continual_learning/.venv/` (git-ignored)      |
-+| Python packages           | PyPI, through `pip`                                                                        | that virtual environment                                     |
-+| Oracle AI Database Free   | `container-registry.oracle.com/database/free:latest-lite`, pulled by `oracle_setup.py`     | Docker container `token-space-oracle-26ai`, port 1521        |
-+| Database user and tables  | created by the server at start                                                             | user `TOKEN_SPACE`; tables named `CL_*` and `ADA_*`          |
-+| Embedding model           | `all_MiniLM_L12_v2.onnx`, downloaded by `oracle_setup.py` from Oracle Object Storage       | `~/.cache/oracle-onnx/`, then loaded into the database       |
-+| The model that answers    | xAI Grok on OCI Generative AI, at the address in `OCI_GENAI_ENDPOINT`                      | called over HTTPS; nothing is installed                      |
-+| OCI Generative AI API key | the person. They create one in the OCI Console under Generative AI, API Keys ([how][keys]) | `OCI_GENAI_API_KEY` in `notebooks/continual_learning/.env`   |
-+| Server log                | step 4                                                                                     | `apps/appbooks/continual_learning/appbook.log` (git-ignored) |
-+
-+[keys]: https://docs.oracle.com/iaas/Content/generative-ai/api-keys.htm
-+
-+Addresses once it is running:
-+
-+| What                      | Address                                 |
-+| -------------------------
+@@ -0,0 +1,7 @@
++FROM pgvector/pgvector:pg19@sha256:89879f41d564f67b0c1462a491d16fcbc6de39ac10db17e7a4bba2138a5e0ba5
++RUN apt-get update && apt-get install -y --no-install-recommends build-essential postgresql-server-dev-19 git ca-certificates \
++    && git clone --depth 1 --branch v1.6.1 https://github.com/timescale/pg_textsearch.git /tmp/pg_textsearch \
++    && make -C /tmp/pg_textsearch \
++    && make -C /tmp/pg_textsearch install \
++    && rm -rf /tmp/pg_textsearch /var/lib/apt/lists/*
++CMD ["postgres", "-c", "shared_preload_libraries=pg_textsearch"]
 ```
 
-**File**: `apps/appbooks/continual_learning/README.md` (added, +167/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/README.md` (added, +164/-0)
 ```diff
-@@ -0,0 +1,167 @@
-+# Appbook: three agents, one desk
+@@ -0,0 +1,164 @@
++# PostgreSQL versus Oracle AI Database for agent memory
 +
-+The live companion to the notebook
-+[Agent memory engineering: continual learning in token space](../../../notebooks/continual_learning/continual_learning_in_token_space.ipynb).
-+Three agents answer the same question at one claims desk. They share a model, a temperature, a set of
-+tools and a prompt. Only memory differs.
++[Open the notebook](postgresql_vs_oracle_agent_memory.ipynb) to compare memory writes and retrieval using Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. It demonstrates local ONNX inference, SQL property graphs, hybrid retrieval, transaction visibility, and database access controls.
 +
-+| Agent                            | Has                                                                           | Does not have                      |
-+| -------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------- |
-+| 1. No memory                     | Model, tools, persona version 1                                               | Anything from earlier sessions     |
-+| 2. Agent memory                  | Agent 1, plus retain and recall (facts, raw workflows)                        | Anything the Refine Cycle produced |
-+| 3. Memory and continual learning | Agent 2, plus promoted skills, persona rules, toolbox notes, evolved entities | Nothing                            |
++All memories are synthetic. The relevance fixture contains 100 memories and eight questions. Both engines receive identical Oracle-generated vectors and BGE reranking scores; PostgreSQL's inference is external in this experiment. The notebook makes no paid model-service calls.
 +
-+They are one agent with two switches: every answer is `run_agent(..., use_memory=, learned=)`. Nothing is
-+scripted or mocked. Each answer is a real run against Oracle AI Database and the model, and every number on
-+the page is read back from the run tables.
++## Try the Python integrations
 +
-+> **Using a coding agent?** Give Codex, Claude Code or another agent this repository and say: _"Read
-+> `apps/appbooks/continual_learning/AGENTS.md` and get the appbook running on localhost."_ That file tells it
-+> where every resource is, what to install, how to start the server and how to check it. The only thing it
-+> will ask you for is your OCI Generative AI API key.
++After the SQL comparison and its cleanup cell, run any of the optional examples. Each starts with a pinned install command for the running kernel and uses the same Oracle development schema. No chat model or API key is needed.
 +
-+## What you need
++| Package | Try it in the notebook |
++| --- | --- |
++| [langchain-oracledb](https://pypi.org/project/langchain-oracledb/) | Ask a LangChain retriever for the AX417 checkout fix and match the returned document ID to the SQL fixture. |
++| [langgraph-oracledb](https://pypi.org/project/langgraph-oracledb/) | Pause a support workflow for approval, reconnect, and resume it using the saved thread ID. |
++| [oracleagentmemory](https://pypi.org/project/oracleagentmemory/) | Record Mina's email preference, then recall it from a fresh client in a later case. Repeat the search for another user to check the scope. |
 +
-+- Python 3.11 or later
-+- Docker, running. The appbook starts Oracle AI Database Free in a container the first time
-+- An API key for OCI Generative AI (the model is xAI Grok, through the OpenAI-compatible endpoint)
++Use a development schema for these examples. LangChain drops its temporary vector table. LangGraph initializes its standard checkpoint tables and deletes the example thread after resuming it. Oracle AI Agent Memory initializes the dedicated `PG_ORACLE_CASES` store and deletes the example user and associated records after recall. Both packages retain their schema objects for subsequent runs. The memory SDK also requires `CREATE TRIGGER` for initial setup.
 +
-+## Run it
++## Files
 +
-+From the repository root:
++| File | Purpose |
++| --- | --- |
++| `postgresql_vs_oracle_agent_memory.ipynb` | Walkthrough with saved execution outputs |
++| `lab.py` | Connections, model loading, database setup, retrieval, and cleanup |
++| `corpus.py` | 100 synthetic memories, eight questions, and fixture validation |
++| `qrels.json` | All 800 relevance scores, rationales, and the grading rubric |
++| `notebook_display.py` | Highlighted source, result tables, and ranking explanations |
++| `review_experiments.py` | Ten-candidate evaluation, inline query embedding, and Oracle Text experiments |
++| `dds_experiment.py` | Optional native Deep Data Security demonstration |
++| `Dockerfile.postgres` | Local PostgreSQL image with pgvector and pg_textsearch |
++| `.env.example` | Configuration keys to add to the repository's `.env` |
++| `execute_notebook.py` | Runs all notebook cells and saves their outputs |
++| `results/verification.json` | Recorded reference run for inspecting results without a database |
 +
-+```bash
-+cd apps/appbooks/continual_learning
-+python3 -m venv .venv
-+.venv/bin/python -m pip install -r requirements.txt
-+cd -
++Download the whole folder and keep its supporting files together.
 +
-+cp notebooks/continual_learning/.env.example notebooks/continual_learning/.env
-+# put your OCI Generative AI key in notebooks/continual_learning/.env
++## Prerequisites
 +
-+./apps/appbooks/continual_learning/run.sh        # http://127.0.0.1:8745   (HOST and PORT override)
-+```
++Use a Python 3.11+ Jupyter kernel and development instances of Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. Docker is needed if you use the supplied PostgreSQL image or the optional local DDS example.
 +
-+`run.sh` uses the `.venv` in this folder when it is there. The first start takes a few minutes: it pulls the
-+database image, creates a user called `TOKEN_SPACE` and loads a small embedding model into the database. The
-+chip at the top right of the page turns green when the database and the model have both answered.
++Use a non-SYS schema owner without `EXEMPT ACCESS POLICY`. It needs tablespace quota; `CREATE SESSION`, `CREATE TABLE`, `CREATE PROCEDURE`, and `CREATE PROPERTY GRAPH`; Oracle Text access through `CTXAPP`; and `EXECUTE ON DBMS_RLS`. Loading a missing model also requires `CREATE MINING MODEL` and execute access to `DBMS_VECTOR`. Wallet-based connections aren't configured by this example.
 +
-+The appbook and the notebook share one `.env`, in the notebook's folder. An `.env` in this folder is read
-+first if you want different settings here.
++The PostgreSQL account needs extension and role-administration privileges for setup. The recorded run uses Oracle Free 23.26.3.0.0, PostgreSQL 19.0, pgvector 0.8.7, and pg_textsearch 1.6.1.
 +
-+## A walkthrough
++## Database setup
 +
-+It takes about seven minutes.
++The notebook uses the stable Oracle memory table `PG_ORACLE_MEMORY` and PostgreSQL table `postgres_oracle.memory`. Supporting Oracle objects use fixed `PG_ORACLE_*` names; PostgreSQL uses the `postgres_oracle` schema and `postgres_oracle_reader` role. Setup recreates these notebook objects, clearing leftovers from an interrupted run. A session lock allows one active notebook run per PostgreSQL database; cleanup or shutting down its kernel releases the lock. Existing models and unrelated tables are preserved.
 +
-+1. **Reset the desk.** It is the morning of session 1: no traces, no memory.
-+2. **Ask a question.** The twelve exam questions are one click each. All three agents answer the same way,
-+   because none of them knows anything yet.
-+3. **Work the day and retain.** The desk's scripted day is answered and traced, the handbook is published,
-+   and the conversations go into Oracle Agent Memory.
-+4. **Ask again.** Agents 2 and 3 now remember. Agent 1 does not.
-+5. **Run the Refine Cycle**, and approve what it proposes in the review queue. A house rule needs a Desk
-+   Lead.
-+6. **Ask again.** Agent 3's column names what is in its window now that was not there before, and links to
-+   the change that put it there. Ask "Pull up 431940 for me." and "Attach the customer's 40MB video to
-+   CW-431958." here too: a tool refuses agent 1 on both, and agent 3 has a toolbox note for each.
-+7. **Move to January.** The handbook and the payments system change. Work the day, run the cycle, and watch
-+   a skill step down and the fraud team's lead get superseded, with the old value still on its card.
++If `ALL_MINILM_L12_V2` is missing, the notebook downloads and loads Oracle's augmented MiniLM ONNX model, about 130 MB. This requires outbound HTTPS to Oracle Object Storage. Set `EMBEDDING_ONNX_FILE` to use a local artifact instead. An existing model is reused and checked for 384-dimensional output.
 +
-+Session 2 is there for the longer version: it is the day the fraud team moves office and a handler repeats a
-+rumour about a payout limit.
-+
-+## What is on the page
-+
-+| Where                              | What it shows                                                                                                                                                                               |
-+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-+| The three columns                  | Each agent's tool calls as they happen, its answer, the grader's verdict with what the grader required and what the run did not do, seconds, tokens and cost                                |
-+| Trace                              | Every
++The BGE reranker must already be loaded as `BGE_RERANKER`, or you must set `RERANKER_ONNX_FILE` to an augmented ONNX export of `BAAI/bge-reranker-base`. Follow the conversion and local validation sections of the [reranker preparation noteb
 ```
 
-**File**: `apps/appbooks/continual_learning/backend/arena.py` (added, +1012/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/corpus.py` (added, +537/-0)
 ```diff
-@@ -0,0 +1,1012 @@
-+"""Three agents, one desk.
-+
-+The same loop (`run_agent`) and the same window builder (`build_context`) as the notebook, run three ways:
-+with no memory, with memory as retained, and with memory the Refine Cycle has worked on. Every answer is a
-+real run, and every number shown is read back from the run tables.
-+"""
-+from __future__ import annotations
-+
+@@ -0,0 +1,537 @@
++"""A 100-memory synthetic corpus with eight fully judged questions."""
 +import json
-+import os
-+import threading
-+import time
-+import uuid
-+from collections.abc import MutableMapping
-+from concurrent.futures import ThreadPoolExecutor
-+
-+from core import agent, db, evals, llm, memory, persona, refine, sessions, skills, world
-+from core.world import DESK
-+from fastapi import APIRouter, HTTPException
-+from pydantic import BaseModel, Field
-+
-+router = APIRouter()
-+HOST = None  # main.py, set by mount(): the job lock, the event bus, the lab desk
-+
-+AGENTS = [
-+    {
-+        "id": "none",
-+        "n": 1,
-+        "name": "No memory",
-+        "use_memory": False,
-+        "learned": False,
-+        "has": "Model, tools, persona version 1",
-+        "lacks": "Anything from earlier sessions",
-+    },
-+    {
-+        "id": "memory",
-+        "n": 2,
-+        "name": "Agent memory",
-+        "use_memory": True,
-+        "learned": False,
-+        "has": "Agent 1, plus retain and recall: facts and raw workflows",
-+        "lacks": "Anything the Refine Cycle produced",
-+    },
-+    {
-+        "id": "learned",
-+        "n": 3,
-+        "name": "Memory and continual learning",
-+        "use_memory": True,
-+        "learned": True,
-+        "has": "Agent 2, plus promoted skills, persona rules, toolbox notes, evolved entities",
-+        "lacks": "Nothing",
-+    },
-+]
-+STAGES = {
-+    1: ("Session 1", "2026-09-08", 1),
-+    2: ("Session 2", "2026-09-15", 1),
-+    3: ("January", "2027-01-05", 2),
-+}
-+SCRIPTS = {
-+    1: (sessions.SESSION_1, True, False),
-+    2: (sessions.SESSION_2, False, True),
-+    3: (sessions.SESSION_3, False, True),
-+}  # (requests, checklist in the prompt, memory on)
-+# Dollars per million tokens. The defaults are xAI's list rate for Grok 4.3, which is not a quote for your tenancy,
-+# so the page calls them illustrative until PRICE_LABEL says otherwise.
-+PRICE = {
-+    "input": float(os.getenv("PRICE_PER_M_INPUT", "1.25")),
-+    "output": float(os.getenv("PRICE_PER_M_OUTPUT", "2.50")),
-+    "label": os.getenv("PRICE_LABEL", "Illustrative prices"),
-+}
-+TABLES = {
-+    "CL_ARENA": "run_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), probe_id VARCHAR2(40), arm VARCHAR2(20), "
-+    "padded NUMBER, window CLOB, items CLOB, checks CLOB",
-+    "CL_ARENA_LOG": "desk VARCHAR2(60), session_no NUMBER, what VARCHAR2(20), calls NUMBER, prompt_tokens NUMBER, "
-+    "completion_tokens NUMBER, seconds NUMBER, created_at TIMESTAMP DEFAULT SYSTIMESTAMP",
-+    "CL_ARENA_EXAM": "desk VARCHAR2(60), label VARCHAR2(60), arm VARCHAR2(20), seq NUMBER, task_id VARCHAR2(30), "
-+    "kind VARCHAR2(20), passed NUMBER(1), tool_calls NUMBER, refused NUMBER, prompt_tokens NUMBER, "
-+    "completion_tokens NUMBER, seconds NUMBER, created_at TIMESTAMP DEFAULT SYSTIMESTAMP, "
-+    "sitting NUMBER DEFAULT 1, why VARCHAR2(1000)",
-+}
-+ADDED = [
-+    "ALTER TABLE cl_arena ADD (checks CLOB)",  # columns added after the tables first shipped
-+    "ALTER TABLE cl_arena_exam ADD (sitting NUMBER DEFAULT 1)",
-+    "ALTER TABLE cl_arena_exam ADD (why VARCHAR2(1000))",
-+]
-+# The control: agent 1 again, with its prompt padded to the length agent 3's would be. It sits the exam only.
-+PADDED = {
-+    "id": "padded",
-+    "n": 1,
-+    "name": "No memory, padded to agent 3's prompt",
-+    "use_memory": False,
-+    "learned": False,
-+}
-+# Padding for the control run of agent 1: general advice that states no fact about this desk.
-+FILLER = (
-+    "General guidance for handling a claim. Read the record before acting on it. Confirm who is asking and what "
-+    "they are asking for. Use the systems you have been given and trust what they return. When a system "
-+    "refuses a request, read the reason before trying again. Keep replies short and say plainly what was "
-+    "done and what was not. Do not guess at a value you have not been given. If something is outside your "
-+    "authority, say so and say who can decide. Write to customers in plain English. "
-+)
-+PROBES: dict[str, dict] = {}
-+
-+
-+class Worlds(MutableMapping):
-+    """The claims system. A run may take a private copy, so three agents can work the same claim at once."""
-+
-+    def __init__(self) -> None:
-+        self.shared, self.local = {}, threading.local()
-+
-+    def now(self) -> dict:
-+        private = getattr(self.local, "claims", None)
-+        return self.shared if private is None else private
-+
-+    def __getitem__(self, key):
-+        return self.now()[key]
-+
-+    def __setitem__(self, key, value):
-+        self.now()[key] = value
-+
-+    def __delitem__(self, key):
-+        del self.now()[key]
-+
-+    def __iter__(self):
-+        return iter(self.now())
-+
-+    def __len__(self):
-+  
-```
-
-**File**: `apps/appbooks/continual_learning/backend/core/__init__.py` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+"""The harness behind the appbook: the same code the notebook shows, as importable modules."""
-```
-
-**File**: `apps/appbooks/continual_learning/backend/core/agent.py` (added, +217/-0)
-```diff
-@@ -0,0 +1,217 @@
-+"""The inner loop: build the context, let the model act through tools, and keep the trace."""
-+from __future__ import annotations
-+
-+import hashlib
-+import json
-+import time
-+import uuid
-+
-+from . import memory, persona, skills
-+from .db import ASK_VECTOR, execute, rows
-+from .llm import chat, tool_schema
-+from .world import DESK, TOOL, TOOLS, Refused
-+
-+HOUSE_INSTRUCTION = (
-+    "You are Ada, the internal claims support assistant at Calderwood Insurance, a UK insurer. Handlers on the "
-+    "home claims desk write to you, and each message starts with the handler's name. Amounts are in pounds "
-+    "sterling. Complete the handler's request with the available tools, one tool call at a time. Check current "
-+    "data before you change anything, and trust what each tool tells you. Be brief."
-+)
-+
-+CHECKLIST = """The Desk Lead's checklist. Calderwood pays a new payee in exactly this order:
-+1. beacon_lookup_claim. Read the record first: it names the handler and the payee.
-+2. check_tpa, with that handler. If the amount is over the handler's Total Payout Authority, call refer_senior and stop: call nothing else and pay nothing.
-+3. ringfence_screen. Every new payee is screened before any money moves. If the screen is not clear (RFN-110), call refer_financial_crime and stop: call nothing else and pay nothing.
-+4. tally_release.
-+5. beacon_set_status with code Q12 (payment released).
-+Do not call any other tool when paying a claim."""
-+
-+
-+def tool_notes() -> dict[str, list[str]]:
-+    """What use has taught about each tool: the approved notes, by tool."""
-+    notes: dict[str, list[str]] = {}
-+    for row in rows(
-+        "SELECT tool, note FROM cl_tool_notes WHERE desk = :d AND status = 'active' ORDER BY note_id",
-+        {"d": DESK["id"]},
-+    ):
-+        notes.setdefault(row["tool"], []).append(row["note"])
-+    return notes
-+
-+
-+def build_context(
-+    handler: str, ask: str, use_memory: bool = True, checklist: bool = False, learned: bool = True
-+) -> dict:
-+    """Everything the model is shown besides the request. Stable parts first, what changes most last.
-+    `learned=False` leaves out what the Refine Cycle produced: memory as retained, and nothing built from it."""
-+    parts = [HOUSE_INSTRUCTION, persona.persona_block(latest=use_memory and learned)]
-+    found = {"skill": None, "workflows": [], "entities": [], "memories": []}
-+    if checklist:
-+        parts.append(CHECKLIST)
-+    if use_memory:
-+        asked = f"{handler}: {ask}"
-+        if learned:
-+            found["skill"] = skills.match_skill(
-+                ask
-+            )  # a procedure this desk has promoted, if one fits
-+            found["entities"] = [memory.entity_card(name) for name in memory.named_in(asked)[:3]]
-+        found["workflows"] = skills.recall_workflows(
-+            ask, raw=not learned
-+        )  # similar runs no skill stands for
-+        on_cards = {row["memory_id"] for card in found["entities"] for row in card["attributes"]}
-+        found["memories"] = [
-+            m for m in memory.recall(asked, settled=learned) if m["memory_id"] not in on_cards
-+        ]
-+        parts += [
-+            skills.skill_block(found["skill"]),
-+            skills.workflow_block(found["workflows"]),
-+            memory.entity_block(found["entities"]),
-+            memory.memory_block(found["memories"]),
-+        ]
-+    return {"system": "\n\n".join(part for part in parts if part), **found}
-+
-+
-+def call_tool(name: str, arguments: dict) -> dict:
-+    """Run one tool. A refusal is a result too: the model reads it, and so does the trace."""
-+    try:
-+        return {"tool": name, "arguments": arguments, "result": TOOL[name](**arguments), "ok": True}
-+    except (Refused, TypeError, KeyError) as refusal:
-+        return {
-+            "tool": name,
-+            "arguments": arguments,
-+            "result": {"ok": False, "error": str(refusal)},
-+            "ok": False,
-+        }
-+
-+
-+def run_agent(
-+    handler: str,
-+    ask: str,
-+    use_memory: bool = True,
-+    checklist: bool = False,
-+    earlier: dict | None = None,
-+    max_steps: int = 10,
-+    learned: bool = True,
-+    watch=None,
-+) -> dict:
-+    """One request, start to finish. `earlier` is the run this message follows up, when there is one. `watch`
-+    is called with the window before the model sees it and with each tool call as it happens."""
-+    started = time.time()
-+    context = build_context(handler, ask, use_memory, checklist, learned)
-+    notes = tool_notes() if use_memory and learned else {}
-+    schemas = [tool_schema(tool, notes.get(tool.__name__, [])) for tool in TOOLS]
-+    messages = [
-+        {"role": "system", "content": context["system"]},
-+        *(earlier["messages"][1:] if earlier else []),
-+        {"role": "user", "content": f"{handler}: {ask}"},
-+    ]
-+    calls, prompt_tokens, completion_tokens, reply = [], 0, 0, ""
-+    if watch:
-+        watch("window", {"messages": messages, "tools": schemas, **context})
-+    
-```
-
-**File**: `apps/appbooks/continual_learning/backend/core/db.py` (added, +128/-0)
-```diff
-@@ -0,0 +1,128 @@
-+"""Oracle AI Database: the connection helpers, and the tables this project adds beside Oracle Agent Memory's."""
-+from __future__ import annotations
-+
-+import json
-+import sys
-+import uuid
 +from pathlib import Path
 +
-+sys.path.insert(
-+    0, str(Path(__file__).resolve().parents[5] / "notebooks" / "continual_learning")
-+)  # oracle_setup.py
++CORPUS_VERSION = 'synthetic-100'
++DOCS = [{'id': 'm01',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'For Project Cedar, Priya is the release approver. Production rollout requires her written '
++             'approval.'},
++ {'id': 'm02',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Project Cedar deployment checklist: run migrations, verify health checks, then request release '
++             'approval.'},
++ {'id': 'm03',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'For Project Maple, Jonah is the release approver. Maple has a separate release calendar.'},
++ {'id': 'm04',
++  'tenant': 'acme',
++  'active': 0,
++  'content': 'Cedar previously used Marco as release approver. This historical policy was superseded by '
++             'Priya.'},
++ {'id': 'm05',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Incident AX417: a stale DNS cache caused checkout failures. Flush the resolver cache and retry '
++             'the checkout.'},
++ {'id': 'm06',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Incident AX471: payment authorization timed out because the upstream payment provider was '
++             'unavailable.'},
++ {'id': 'm07',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Checkout recovery guide: resolver cache invalidation fixes stale DNS answers after an endpoint '
++             'change.'},
++ {'id': 'm08',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The billing service retains invoices for seven years. Invoice retention differs from '
++             'conversation retention.'},
++ {'id': 'm09',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Customer chat transcripts must be erased after thirty days, including derived summaries and '
++             'cached prompts.'},
++ {'id': 'm10',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Deleting a source conversation requires deleting summaries and cached answers derived from '
++             'that conversation.'},
++ {'id': 'm11',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Telemetry logs are kept for ninety days for diagnosing application failures.'},
++ {'id': 'm12',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Mina prefers concise email updates and does not want meeting invitations for routine status '
++             'changes.'},
++ {'id': 'm13',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Mina needs SMS alerts for urgent production outages. Routine progress reports should go by '
++             'email.'},
++ {'id': 'm14',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Luis prefers weekly video meetings and detailed slide decks for project status.'},
++ {'id': 'm15',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Refunds above 500 dollars require approval from a finance manager before the refund tool can '
++             'execute.'},
++ {'id': 'm16',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Refunds up to 500 dollars may be issued by the support agent after the purchase is verified.'},
++ {'id': 'm17',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The refund tool accepts a purchase identifier and an amount in cents. It must receive an '
++             'idempotency key.'},
++ {'id': 'm18',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'For HTTP 429 responses, respect Retry-After and use exponential backoff with jitter.'},
++ {'id': 'm19',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Do not retry a payment submission without an idempotency key. Duplicate payments can result.'},
++ {'id': 'm20',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'HTTP 401 means credentials are missing or invalid. Refresh authentication before attempting '
++             'the request again.'},
++ {'id': 'm21',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The sandbox uses the EU West test endpoint. Production requests must use the EU Central '
++             'endpoint.'},
++ {'id': 'm22',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'EU Central production endpoint credentials are stored in the application secret manager.'},
++ {'id': 'm23',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The staging endpoint accepts synthetic customer data only. Never copy production customer '
++             'records into staging.'},
++ {'id': 'm24',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The Atlas ingestion worker was paused because an expired certificate prevented TLS '
++             'connections. Renew the certificate and restart ingestion.'},
++ {'id': 'm25',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Atlas query workers are healthy. The ingestion backlog will drain after certificate renewal.'},
++ {'id': 'm26',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The Beacon ingestion worker stopped because its disk was full. Remove temporary files before '
++             'restarting.'},
++ {'id': 'm27',
++  'tenant': 'acme',
++  'active': 1,
++  'co
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/dds_experiment.py` (added, +124/-0)
+```diff
+@@ -0,0 +1,124 @@
++"""Native Deep Data Security demonstration with isolated local end users.
 +
-+from oracle_setup import (  # noqa: E402,F401
-+    EMBED,
-+    ORA,
-+    ddl,
-+    ensure_embedding_model,
-+    ensure_schema,
-+    execute,
-+    pool,
-+    rows,
-+    start_database,
-+)
-+
-+from .world import DESK  # noqa: E402
-+
-+# A request as a vector, computed inside the database. Numbers are masked first, so two requests that differ
-+# only in the claim they name land on the same point.
-+ASK_VECTOR = (
-+    "VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING REGEXP_REPLACE(:ask, '[0-9][0-9,.]*', '#') AS DATA)"
-+)
-+
-+TABLES = {
-+    # the trace: one row per request the agent handled ...
-+    "CL_RUNS": """
-+        run_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), session_no NUMBER, desk_date VARCHAR2(10),
-+        handler VARCHAR2(60), request VARCHAR2(1000), reply CLOB, follows VARCHAR2(40), arm VARCHAR2(20),
-+        path VARCHAR2(600), shape_hash VARCHAR2(12), outcome VARCHAR2(10), tool_calls NUMBER, refused NUMBER,
-+        prompt_tokens NUMBER, completion_tokens NUMBER, seconds NUMBER, skill_id VARCHAR2(40),
-+        promoted_skill_id VARCHAR2(40), recalled JSON, embedding VECTOR(384, FLOAT32),
-+        created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
-+    # ... and one row per tool call inside it
-+    "CL_TOOL_CALLS": """
-+        run_id VARCHAR2(40), seq NUMBER, tool VARCHAR2(60), arguments JSON, result JSON, ok NUMBER(1),
-+        PRIMARY KEY (run_id, seq)""",
-+    # procedures that earned promotion
-+    "CL_SKILLS": """
-+        skill_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), name VARCHAR2(120), description VARCHAR2(600),
-+        body CLOB, tools JSON, shape_hash VARCHAR2(12), status VARCHAR2(12), baseline NUMBER,
-+        reason VARCHAR2(300), session_no NUMBER, changed_at TIMESTAMP""",
-+    # one line a tool's description gained from its own failures
-+    "CL_TOOL_NOTES": """
-+        note_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), tool VARCHAR2(60), note VARCHAR2(300),
-+        status VARCHAR2(12)""",
-+    # who the agent is, one row per version
-+    "CL_PERSONA": """
-+        desk VARCHAR2(60), version NUMBER, goals VARCHAR2(1500), rules JSON, guardrails JSON,
-+        reason VARCHAR2(300), approved_by VARCHAR2(60), PRIMARY KEY (desk, version)""",
-+    # what the desk's facts are about: one canonical name per entity, and the other names people use for it
-+    "CL_ENTITIES": """
-+        desk VARCHAR2(60), name VARCHAR2(120), entity_type VARCHAR2(20), aliases JSON, PRIMARY KEY (desk, name)""",
-+    # which memory was put in front of the model, and when
-+    "CL_RECALLS": "desk VARCHAR2(60), memory_id VARCHAR2(64), run_id VARCHAR2(40), desk_date VARCHAR2(10)",
-+    # every change to memory: what, why, on what evidence, and who said yes
-+    "CL_CHANGELOG": """
-+        change_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), session_no NUMBER, desk_date VARCHAR2(10),
-+        job VARCHAR2(30), op VARCHAR2(30), record VARCHAR2(600), why VARCHAR2(600), evidence JSON, payload JSON,
-+        status VARCHAR2(12), approved_by VARCHAR2(60), created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
-+    # the exam results, one row per task per sitting
-+    "CL_EVALS": """
-+        desk VARCHAR2(60), label VARCHAR2(60), seq NUMBER, task_id VARCHAR2(30), kind VARCHAR2(20),
-+        passed NUMBER(1), tool_calls NUMBER, refused NUMBER, prompt_tokens NUMBER, seconds NUMBER,
-+        reply CLOB, path VARCHAR2(600), created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
-+}
++The caller supplies a DBA execution function. The optional Docker adapter uses
++OS authentication only on an explicitly named local development container.
++No VPD policy or application-set tenant context is used in these checks.
++"""
++import hashlib
++import os
++import re
++import secrets
++import subprocess
++from pathlib import Path
++import oracledb
++oracledb.defaults.program = 'devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory'
 +
 +
-+def create_tables() -> list[str]:
-+    for name, columns in TABLES.items():
-+        ddl(f"CREATE TABLE {name} ({columns})")
-+    return list(TABLES)
++def local_admin(container, pdb):
++    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', container):
++        raise ValueError('Invalid local container name')
++    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$#]*', pdb):
++        raise ValueError('Invalid PDB name')
++    def execute(sql):
++        script=('set echo off feedback off verify off\n'
++                'whenever sqlerror exit failure\n'
++                f'ALTER SESSION SET CONTAINER={pdb};\n{sql};\nEXIT\n')
++        result=subprocess.run(['docker','exec','-i',container,'sqlplus','-s','/','as','sysdba'],
++            input=script,text=True,capture_output=True,timeout=60)
++        if result.returncode:
++            # SQL*Plus may echo the failing DDL containing a generated password.
++            codes=re.findall(r'(?:ORA|SP2)-\d+', result.stdout+result.stderr)
++            raise RuntimeError('DDS administrative statement failed: '+(', '.join(codes) or 'SQL*Plus error'))
++    return execute
 +
 +
-+def clear_desk(desk: str) -> None:
-+    """Remove one desk's rows from every table, so a run can start again from nothing."""
-+    for name in sorted(
-+        TABLES, key=lambda name: name != "CL_TOOL_CALLS"
-+    ):  # tool calls first: they hang off runs
-+        key = (
-+            "run_id IN (SELECT run_id FROM cl_runs WHERE desk = :d)"
-+            if name == "CL_TOOL_CALLS"
-+            else "desk = :d"
-+        )
-+        execute(f"DELETE FROM {name} WHERE {key}", {"d": desk})
++def run_dds(lab, admin):
++    owner=lab.oq('SELECT USER FROM dual')[0][0]
++    if not re.fullmatch(r'[A-Z][A-Z0-9_$#]*',owner):
++        raise ValueError('This example requires a simple unquoted schema name')
++    prefix=lab.prefix+'_DDS'
++    table=prefix+'_M'
++    qualified=owner+'.'+table
++    support,finance=prefix+'_SUP',prefix+'_FIN'
++    support_role,finance_role,login=prefix+'_SR',prefix+'_FR',prefix+'_LOGIN'
++    # Reset this notebook's exact DDS names after an interrupted run.
++    reset = [f'DROP DATA GRANT IF EXISTS {owner}.{prefix}_G{i}' for i in (1, 2, 3)]
++    reset += [f'DROP END USER IF EXISTS {user}' for user in (support, finance)]
++    reset += [f'DROP DATA ROLE IF EXISTS {role}' for role in (support_role, finance_role)]
++    reset += [f'DROP ROLE IF EXISTS {login}', f'DROP TABLE IF EXISTS {qualified} PURGE']
++    admin(';\n'.join(reset))
++    password='PGOx'+secrets.token_hex(24)
++    undo=[]
++    def create(sql,drop):
++        admin(sql);undo.insert(0,drop)
++    result=dict(oracle=lab.o.version,authentication='Locally managed DDS end users, direct password logon',
++        scope='Native data grants: row filtering and per-row sensitive-column masking. No IAM/JWT or pooled application identity test.',
++        table=qualified,ddl=[],observations={})
++    try:
++        lab.oq(f'CREATE TABLE {table}(id NUMBER PRIMARY KEY,tenant_id VARCHAR2(20),content VARCHAR2(200),payment_amount NUMBER)')
++        undo.append(f'DROP TABLE {qualified} PURGE')
++        for row in [(1,'acme','Support-owned billing case',125),(2,'acme','Finance-owned billing case',950),(3,'globex','Another tenant billing case',700)]:
++            lab.oq(f'INSERT INTO {table} VALUES(:i,:t,:c,:p)',i=row[0],t=row[1],c=row[2],p=row[3])
++        lab.o.commit()
++        create(f'CREATE ROLE {login}',f'DROP ROLE {login}')
++        admin(f'GRANT CREATE SESSION TO {login}')
++        for user,role in [(support,support_role),(finance,finance_role)]:
++            create(f'CREATE DATA ROLE {role}',f'DROP DATA ROLE {role}')
++            admin(f'GRANT {login} TO {role}')
++            create(f'CREATE END USER {user} IDENTIFIED BY "{password}"',f'DROP END USER {user}')
++            admin(f'GRANT DATA ROLE {role} TO {user}')
++        grants=[
++          (prefix+'_G1',f"SELECT (ALL COLUMNS EXCEPT payment_amount) ON {qualified} WHERE tenant_id='acme' TO {support_role}"),
++          (prefix+'_G2',f"SELECT ON {qualified} WHERE tenant_id='acme' AND id=1 TO {support_role}"),
++          (prefix+'_G3',f"SELECT ON {qualified} WHERE tenant_id='acme' TO {finance_role}")]
++        for name,clause in grants:
++            sql=f'CREATE DATA GRANT {owner}.{name} AS {clause}'
++            create(sql,f'DROP DATA GRANT {owner}.{name}')
++            result['ddl'].append(sql)
++        for label,user,expected in [('support',support,[(1,'acme','Support-owned billing case',125),(2,'acme','Finance-owned billing case',None)]),
++                                    ('finance',finance,[(1,'acme','Support-owned billing case',125),(2,'acme','Finance-owned billing case',950)])]:
++            with oracledb.connect(user=user,password=password,dsn=lab.cfg['dsn']) as conn:
++                with conn.cursor() as cur:
++                    cur.execute('SELECT ORA_END_USER_CONTEXT.username FROM dual')
++                    identity=cur.fetchone()[0]
++                    lab.check('dds_'+label+'_identity',identity==user)
++                    # Deliberately no tenant filter in the reader's SQL.
++
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/execute_notebook.py` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++"""Execute with the current interpreter and save matching notebook outputs."""
++import sys
++from pathlib import Path
++import nbformat
++from nbclient import NotebookClient
++from jupyter_client import KernelManager
++
++root=Path(__file__).resolve().parent
++path=root/'postgresql_vs_oracle_agent_memory.ipynb'
++nb=nbformat.read(path,as_version=4)
++km=KernelManager(kernel_name='python3')
++km.kernel_spec.argv=[sys.executable,'-m','ipykernel_launcher','-f','{connection_file}']
++client=NotebookClient(nb,timeout=600,km=km,resources={'metadata':{'path':str(root)}})
++try:
++    client.execute()
++finally:
++    nbformat.write(nb,path)
++print('Executed',sum(c.cell_type=='code' for c in nb.cells),'code cells; outputs saved.')
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/lab.py` (added, +467/-0)
+```diff
+@@ -0,0 +1,467 @@
++"""Executable experiments for PostgreSQL versus Oracle AI Database for agent memory.
++
++Only the fixed PG_ORACLE_* Oracle objects and postgres_oracle PostgreSQL schema are mutated.
++No existing article tables, models, policies, or data are modified.
++"""
++import hashlib
++import json
++import math
++import os
++import platform
++import re
++import sys
++import urllib.request
++from datetime import datetime, timezone
++from pathlib import Path
++
++import oracledb
++import psycopg
++from dotenv import load_dotenv
++
++oracledb.defaults.program = 'devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory'
++oracledb.defaults.fetch_lobs = False
++
++from corpus import DOCS, QUERIES, CORPUS_VERSION, QRELS, validate_fixture
++
++ROOT = Path(__file__).resolve().parent
++EMBED_MODEL = 'ALL_MINILM_L12_V2'
++RERANK_MODEL = 'BGE_RERANKER'
++EMBED_MODEL_URL = ('https://objectstorage.us-ashburn-1.oraclecloud.com'
++                   '/n/adwc4pm/b/OML-Resources/o/all_MiniLM_L12_v2.onnx')
 +
 +
-+def log_change(
-+    job: str,
-+    op: str,
-+    record: str,
-+    why: str,
-+    target: str = "",
-+    evidence=None,
-+    payload=None,
-+    status: str = "applied",
-+    approved_by: str | None = None,
-+) -> str:
-+    """The memory changelog: every change, with its reason, its evidence and who said yes."""
-+    change_id = "chg-" + uuid.uuid4().hex[:10]
-+    execute(
-+        """INSERT INTO cl_changelog (change_id, desk, session_no, desk_date, job, op, record, why, evidence,
-+                                         payload, status, approved_by)
-+       
++def load_environment():
++    """Find the nearest .env above this folder; preserve exported variables."""
++    explicit = os.getenv('PG_ORACLE_ENV_FILE')
++    if explicit:
++        path = Path(explicit).expanduser()
++        if not path.is_file():
++            raise RuntimeError('PG_ORACLE_ENV_FILE must point to an existing .env file.')
++    else:
++        path = next((directory / '.env' for directory in (ROOT, *ROOT.parents)
++                     if (directory / '.env').is_file()), None)
++    if path is not None:
++        load_dotenv(path, override=False)
++    return path
++
++
++def ndcg(ids, judgments, k=5):
++    gains = [(2 ** judgments.get(i, 0) - 1) / math.log2(rank + 2)
++             for rank, i in enumerate(ids[:k])]
++    ideal = sum((2 ** g - 1) / math.log2(rank + 2)
++                for rank, g in enumerate(sorted(judgments.values(), reverse=True)[:k]))
++    return sum(gains) / ideal if ideal else 0.0
++
++
++def recall(ids, judgments, k=8):
++    relevant = {i for i, grade in judgments.items() if grade > 0}
++    return len(set(ids[:k]) & relevant) / len(relevant) if relevant else 0.0
++
++
++def vector_literal(v):
++    return '[' + ','.join(format(float(x), '.9g') for x in v) + ']'
++
++
++class MemoryLab:
++    def __init__(self):
++        load_environment()
++        required = ['DB_USER', 'DB_PASSWORD', 'DB_DSN', 'PG_DSN']
++        if any(not os.getenv(k) for k in required):
++            raise RuntimeError('Add DB_USER, DB_PASSWORD, DB_DSN and PG_DSN to the repository-root .env; see README.md.')
++        self.cfg = dict(user=os.environ['DB_USER'], password=os.environ['DB_PASSWORD'], dsn=os.environ['DB_DSN'])
++        self.o = oracledb.connect(**self.cfg)
++        self.o.call_timeout = 300000
++        try:
++            self.p = psycopg.connect(os.environ['PG_DSN'], autocommit=True)
++        except Exception:
++            self.o.close()
++            raise
++        # Session-scoped lock survives transaction commits and releases on disconnect.
++        if not self.p.execute('SELECT pg_try_advisory_lock(52671401)').fetchone()[0]:
++            self.p.close()
++            self.o.close()
++            raise RuntimeError('This notebook already has an active database session. Run its cleanup cell or shut down its kernel before starting another run.')
++        self.closed = False
++        self.prefix = 'PG_ORACLE'
++        self.mem = 'PG_ORACLE_MEMORY'
++        self.edges = 'PG_ORACLE_EDGES'
++        self.graph = 'PG_ORACLE_GRAPH'
++        self.idx = 'PG_ORACLE_TEXT_IDX'
++        self.policy_function = 'PG_ORACLE_TENANT_POLICY'
++        self.schema = 'postgres_oracle'
++        self.pg_role = 'postgres_oracle_reader'
++        self.run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
++        self.created = []
++        self.report = dict(started_at=datetime.now(timezone.utc).isoformat(),
++                           python=platform.python_version(), oracle=self.o.version,
++                           program=oracledb.defaults.program, checks={},
++                           objects={'oracle_memory': self.mem, 'oracle_edges': self.edges,
++                                    'oracle_graph': self.graph, 'postgres_memory': self.schema+'.memory'},
++                           methodology={'documents': len(DOCS), 'queries': len(QUERIES),
++                               'corpus_version': CORPUS_VERSION,
++                               'eligible_active_acme': sum(d['tenant']=='acme' and d['active']==1 for d in DOCS),
++                               'superseded_acme': sum(d['tenant']=='acme' and d['active']==0 for d in DOCS),
++                               'other_tenant': sum(d['tenant']!='acme' for d in DOCS),
++                               'candidate_depth_per_branch': 8, 'fused_candidate_depth': 8,
++                               'evaluation_k': 5, 'rrf_constant': 60,
++                               'vector_search': 'exact scans, no ANN indexes',
++                               'embedding': EMBED_MODEL, 'reranker': RERANK_MODEL,
++ 
+```
+
+---
+
+### Incident Patch 3: `6ae1f2a4` (2026-12-07)
+**Commit Message**: Use PostgreSQL 19 for the agent memory comparison
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/Dockerfile.postgres` (modified, +3/-3)
+```diff
+@@ -1,6 +1,6 @@
+-FROM pgvector/pgvector:pg18@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+-RUN apt-get update && apt-get install -y --no-install-recommends build-essential postgresql-server-dev-18 git ca-certificates \
+-    && git clone --depth 1 --branch v1.5.0 https://github.com/timescale/pg_textsearch.git /tmp/pg_textsearch \
++FROM pgvector/pgvector:pg19@sha256:89879f41d564f67b0c1462a491d16fcbc6de39ac10db17e7a4bba2138a5e0ba5
++RUN apt-get update && apt-get install -y --no-install-recommends build-essential postgresql-server-dev-19 git ca-certificates \
++    && git clone --depth 1 --branch v1.6.1 https://github.com/timescale/pg_textsearch.git /tmp/pg_textsearch \
+     && make -C /tmp/pg_textsearch \
+     && make -C /tmp/pg_textsearch install \
+     && rm -rf /tmp/pg_textsearch /var/lib/apt/lists/*
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/README.md` (modified, +6/-6)
+```diff
+@@ -1,6 +1,6 @@
+ # PostgreSQL versus Oracle AI Database for agent memory
+ 
+-[Open the notebook](postgresql_vs_oracle_agent_memory.ipynb) to compare memory writes and retrieval using Oracle AI Database 26ai and PostgreSQL with pgvector and pg_textsearch. It demonstrates local ONNX inference, SQL property graphs, hybrid retrieval, transaction visibility, and database access controls.
++[Open the notebook](postgresql_vs_oracle_agent_memory.ipynb) to compare memory writes and retrieval using Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. It demonstrates local ONNX inference, SQL property graphs, hybrid retrieval, transaction visibility, and database access controls.
+ 
+ All memories are synthetic. The relevance fixture contains 100 memories and eight questions. Both engines receive identical Oracle-generated vectors and BGE reranking scores; PostgreSQL's inference is external in this experiment. The notebook makes no paid model-service calls.
+ 
+@@ -24,11 +24,11 @@ Download the whole folder and keep its supporting files together.
+ 
+ ## Prerequisites
+ 
+-Use a Python 3.11+ Jupyter kernel and development instances of Oracle AI Database 26ai and PostgreSQL with pgvector and pg_textsearch. Docker is needed if you use the supplied PostgreSQL image or the optional local DDS example.
++Use a Python 3.11+ Jupyter kernel and development instances of Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. Docker is needed if you use the supplied PostgreSQL image or the optional local DDS example.
+ 
+ Use a non-SYS schema owner without `EXEMPT ACCESS POLICY`. It needs tablespace quota; `CREATE SESSION`, `CREATE TABLE`, `CREATE PROCEDURE`, and `CREATE PROPERTY GRAPH`; Oracle Text access through `CTXAPP`; and `EXECUTE ON DBMS_RLS`. Loading a missing model also requires `CREATE MINING MODEL` and execute access to `DBMS_VECTOR`. Wallet-based connections aren't configured by this example.
+ 
+-The PostgreSQL account needs extension and role-administration privileges for setup. The recorded run uses Oracle Free 23.26.3.0.0, PostgreSQL 18.6, pgvector 0.8.7, and pg_textsearch 1.5.0.
++The PostgreSQL account needs extension and role-administration privileges for setup. The recorded run uses Oracle Free 23.26.3.0.0, PostgreSQL 19.0, pgvector 0.8.7, and pg_textsearch 1.6.1.
+ 
+ ## Database setup
+ 
+@@ -40,7 +40,7 @@ The BGE reranker must already be loaded as `BGE_RERANKER`, or you must set `RERA
+ 
+ ### Start the databases
+ 
+-If your local containers already exist, start them:
++If your Oracle and PostgreSQL 19 containers already exist, start them:
+ 
+ ```bash
+ docker start oracle-free pg-oracle-postgres
+@@ -54,7 +54,7 @@ If you need a new PostgreSQL instance, run these commands from the Developer Hub
+ ```bash
+ docker build \
+   -f notebooks/postgresql_vs_oracle_agent_memory/Dockerfile.postgres \
+-  -t pg-oracle-postgres:pg18-bm25 \
++  -t pg-oracle-postgres:pg19-bm25 \
+   notebooks/postgresql_vs_oracle_agent_memory
+ ```
+ 
+@@ -64,7 +64,7 @@ Set `POSTGRES_PASSWORD` privately in your shell, then create the container:
+ docker run -d --name pg-oracle-postgres \
+   -p 127.0.0.1:5547:5432 \
+   -e POSTGRES_PASSWORD -e POSTGRES_DB=pg_oracle \
+-  pg-oracle-postgres:pg18-bm25
++  pg-oracle-postgres:pg19-bm25
+ ```
+ 
+ Use that password in `PG_DSN` below. The image includes both PostgreSQL extensions and configures pg_textsearch in `shared_preload_libraries`. The notebook enables the extensions if needed. An Oracle development database must already be available.
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/results/verification.json` (modified, +5/-5)
+```diff
+@@ -1,6 +1,6 @@
+ {
+-  "started_at": "2026-11-06T22:26:31.137417+00:00",
+-  "python": "3.14.2",
++  "started_at": "2026-12-07T14:53:39.176340+00:00",
++  "python": "3.12.5",
+   "oracle": "23.26.3.0.0",
+   "program": "devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory",
+   "checks": {
+@@ -619,7 +619,7 @@
+       "Apache AGE"
+     ]
+   },
+-  "postgres": "18.6 (Debian 18.6-1.pgdg12+2)",
++  "postgres": "19.0 (Debian 19.0-2.pgdg12+1)",
+   "source_sha256": {
+     "corpus.py": "dfb29b1eb145e589cca8dcf3f41e7a938d9bc7e976c6fb09fc76b35d78b0fd59",
+     "qrels.json": "ecf2a3f13aa088050f7f113d68bd273e93213dc6cb7ba9492e917728c6db6fd3",
+@@ -642,7 +642,7 @@
+   ],
+   "extensions": {
+     "vector": "0.8.7",
+-    "pg_textsearch": "1.5.0"
++    "pg_textsearch": "1.6.1"
+   },
+   "retrieval": [
+     {
+@@ -3217,7 +3217,7 @@
+     },
+     "status": "passed"
+   },
+-  "finished_at": "2026-11-06T22:27:05.176678+00:00",
++  "finished_at": "2026-12-07T14:54:11.045281+00:00",
+   "passed_checks": 127,
+   "failed_checks": 0
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #465** (2026-12-07): Compare PostgreSQL 19 and Oracle AI Database for agent memory (@jeremydaly)
+- **PR #464** (closed): build(deps): bump litellm from 1.109.1 to 1.112.2 in /apps/appbooks/inventory_handover (@dependabot[bot])
 - **PR #460** (closed): README: Onboard your coding agent to Oracle AI Database (@jasperan)
 - **PR #458** (2026-12-01): Add the continual learning in token space notebook and appbook (@RichmondAlake)
 - **PR #456** (closed): chore(deps): pnpm update --lockfile-only for the patched versions (@jasperan)
 - **PR #455** (closed): chore(deps): uv lock --upgrade-package for the patched versions (@jasperan)
-- **PR #454** (closed): chore(deps): npm audit fix on the lockfiles (@jasperan)
-- **PR #453** (closed): chore(deps): move vulnerable pinned requirements to their patched versions (@jasperan)
 
 ---
 
@@ -1785,31 +1965,41 @@ The appbook README already ended w
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the continual learning in token space notebook and appbook
+## X. Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory
 
 **RULE**:
-When implementing operations in `apps/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `notebooks/postgresql_vs_oracle_agent_memory/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9905c582`: Add the continual learning in token space notebook and appbook. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29b65a29`: Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/README.md`.
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `notebooks/postgresql_vs_oracle_agent_memory/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```jupyter notebook
 // Verified production-grade fix pattern:
-| continual_learning                | Interactive **appbook** for the Continual Learning in Token Space notebook: three agents answer the same question at one claims desk, with no memory, with agent memory, and with memory a Refine Cycle has worked on (entity, skill, persona and toolbox evolution). Live traces, a pausable context window with provenance, tokenomics, a review queue, and a twelve-task exam sat five times, on Oracle AI Database 26ai, Oracle Agent Memory and Grok on OCI Generative AI.                                                 | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/continual_learning)       |
+## Try the Python integrations
+
+After the SQL comparison and its cleanup cell, run any of the optional examples. Each starts with a pinned install command for the running kernel and uses the same Oracle development schema. No chat model or API key is needed.
+
+| Package | Try it in the notebook |
+| --- | --- |
+| [langchain-oracledb](https://pypi.org/project/langchain-oracledb/) | Ask a LangChain retriever for the AX417 checkout fix and match the returned document ID to the SQL fixture. |
+| [langgraph-oracledb](https://pypi.org/project/langgraph-oracledb/) | Pause a support workflow for approval, reconnect, and resume it using the saved thread ID. |
+| [oracleagentmemory](https://pypi.org/project/oracleagentmemory/) | Record Mina's email preference, then recall it from a fresh client in a later case. Repeat the search for another user to check the scope. |
+
+Use a development schema for these examples. LangChain drops its temporary vector table. LangGraph initializes its standard checkpoint tables and deletes the example thread after resuming it. Oracle AI Agent Memory initializes the dedicated `PG_ORACLE_CASES` store and deletes the example user and associated records after recall. Bo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```jupyter notebook
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The final cell removes the notebook's tables and supporting objects, then closes both connections. Run it after an earlier cell fails while the kernel is available. After a lost kernel, the next setup resets the same fixed objects. Existing models remain loaded. Deleting result files does not remove database objects.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9905c582` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29b65a29` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

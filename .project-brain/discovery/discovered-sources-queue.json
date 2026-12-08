@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T05:58:06.083Z",
+  "updated_at": "2026-12-08T06:31:06.492Z",
   "stats": {
-    "total_discovered": 15746,
-    "approved_pending_harvest": 14978,
+    "total_discovered": 15751,
+    "approved_pending_harvest": 14983,
     "harvested_count": 0,
     "rejected_count": 768,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14969,
+      "COMMUNITY_AND_EXPERT": 14974,
       "OFFICIAL_DOCUMENTATION": 441,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -341066,6 +341066,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pku-dair-autosci-learnings.md",
         "fileName": "pku-dair-autosci-learnings.md"
+      }
+    },
+    "SRC-E2FBE68E1AA1": {
+      "id": "SRC-E2FBE68E1AA1",
+      "url": "https://pypi.org/project/langchain-oracledb",
+      "title": "https://pypi.org/project/langchain-oracledb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T06:31:05.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-FB2FFE711976": {
+      "id": "SRC-FB2FFE711976",
+      "url": "https://pypi.org/project/langgraph-oracledb",
+      "title": "https://pypi.org/project/langgraph-oracledb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T06:31:06.013Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-15A6EC9CC00F": {
+      "id": "SRC-15A6EC9CC00F",
+      "url": "https://pypi.org/project/oracleagentmemory",
+      "title": "https://pypi.org/project/oracleagentmemory",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T06:31:06.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-A8A7906C9371": {
+      "id": "SRC-A8A7906C9371",
+      "url": "https://github.com/timescale/pg_textsearch.git",
+      "title": "https://github.com/timescale/pg_textsearch.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T06:31:06.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-36ED1E013106": {
+      "id": "SRC-36ED1E013106",
+      "url": "https://objectstorage.us-ashburn-1.oraclecloud.com/",
+      "title": "https://objectstorage.us-ashburn-1.oraclecloud.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T06:31:06.492Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
       }
     }
   }

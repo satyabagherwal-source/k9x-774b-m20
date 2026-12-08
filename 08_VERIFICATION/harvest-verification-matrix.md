@@ -17072,3 +17072,5 @@
 | `CYCLE-20261208-6EBF` | `2026-12-08T06:18:47.931Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md` | Yes (`01d9ff52...`) |
 | `CYCLE-20261208-6K98` | `2026-12-08T06:18:55.628Z` | `uzairansaruzi/hermex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12900` | Yes (`7e4757ac...`) |
 | `CYCLE-20261208-6Q9V` | `2026-12-08T06:19:03.427Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12901` | Yes (`a90ee66a...`) |
+| `CYCLE-20261208-LPL1` | `2026-12-08T06:30:42.373Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`16a12622...`) |
+| `CYCLE-20261208-M2WJ` | `2026-12-08T06:30:59.635Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | Yes (`ecb4ecc0...`) |

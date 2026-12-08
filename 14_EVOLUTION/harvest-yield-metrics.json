@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:19:03.443Z",
-  "total_cycles_completed": 16132,
-  "total_learnings_persisted": 16132,
+  "last_updated": "2026-12-08T06:30:59.739Z",
+  "total_cycles_completed": 16134,
+  "total_learnings_persisted": 16134,
   "total_rules_promoted": 13968,
   "history": [
-    {
-      "timestamp": "2026-12-07T12:27:40.762Z",
-      "repository": "aio-libs/aiohttp",
-      "learningId": "learn-github-aio-libs-aiohttp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T12:27:43.761Z",
-      "repository": "microsoft/react-native-windows",
-      "learningId": "learn-github-microsoft-react-native-windows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T12:27:51.407Z",
       "repository": "lioensky/VCPToolBox",
@@ -1403,6 +1389,20 @@
       "repository": "kividbio/kividb",
       "learningId": "learn-github-kividbio-kividb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T06:30:42.387Z",
+      "repository": "Comfy-Org/Fibo-2.0",
+      "learningId": "learn-huggingface-comfy-org-fibo-2-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T06:30:59.739Z",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

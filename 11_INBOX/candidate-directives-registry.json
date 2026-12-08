@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:19:10.220Z",
+  "last_updated": "2026-12-08T06:31:08.668Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RFEL",
+      "id": "CD-M9V9",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RFEL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-M9V9-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -121839,6 +121839,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-M8LP",
+      "directive_title": "Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory",
+      "source_repo": "oracle-devrel-oracle-ai-developer-hub-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M8LP-demonstrate-oracle-retrieval-workflow-checkpoints-and-cross-thread-memory.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-2E1065",
+      "directive_title": "Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oracle-devrel-oracle-ai-developer-hub",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2E1065-demonstrate-oracle-retrieval-workflow-ch.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-59A93A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-59A93A-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-08"
     }
   ]
 }

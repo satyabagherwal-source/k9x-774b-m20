@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T06:19:10.542Z",
-  "total_records": 3620,
+  "last_updated": "2026-12-08T06:31:09.008Z",
+  "total_records": 3621,
   "domains": {
     "A": {
       "total": 34,
@@ -3054,7 +3054,7 @@
       ]
     },
     "I": {
-      "total": 217,
+      "total": 218,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3272,7 +3272,8 @@
         "domain_intelligence-content-information-intelligence-exyte-popupview-core-invariants",
         "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants",
-        "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings"
       ]
     },
     "J": {
@@ -10353,8 +10354,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "32e80f25fdb38b0685cd20110f6a913b5d25b2f669e62bb65a589ea76d8b756e",
-      "created_at": "2026-12-08T02:23:12.828Z"
+      "content_hash": "dbf87b784bb82431eb85f007071bb90135eafb238ae84ef3cd51ec9de84e728b",
+      "created_at": "2026-12-08T06:31:09.008Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -29849,8 +29850,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-research-knowledge-intelligence-comfy-org-fibo-2-0-core-in.md",
       "repository": "Comfy-Org/Fibo-2.0",
-      "content_hash": "ab4b972dcfca39a882cb9607b6f92613e0e694e3abb69ec2b9af1b56adbf0287",
-      "created_at": "2026-12-03T19:07:36.900Z"
+      "content_hash": "6a0c76d1a1ac056df8a13f9f75c90f746c225e8ed8665753fedc2f06ade15506",
+      "created_at": "2026-12-08T06:30:42.789Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants",
@@ -29858,8 +29859,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-learnings-research-knowledge-intelligence-hf-comfy-org-fib.md",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
-      "content_hash": "f578427810d453756a1135df0f73d08d1671aa9fd5d22d01ce35b85024bfe853",
-      "created_at": "2026-12-03T19:07:55.773Z"
+      "content_hash": "1abffa4fe37ae9a4e26616748e1d05d139cebd4139e1181887701c8b8d8da183",
+      "created_at": "2026-12-08T06:31:04.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants",
@@ -51670,8 +51671,8 @@
       "title": "Content & Information Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-oracle-devrel-oracle-ai-developer-hub-content-information-intelligence-oracle-de.md",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "content_hash": "9663374de06e1623afc7222dbd8722c8f032d941ee50a00b29457095d4ca4db3",
-      "created_at": "2026-11-30T00:39:02.222Z"
+      "content_hash": "541d9864e648568ac10682eee015c4a6b53d89c3b312aa5e66b6655f1d89cac8",
+      "created_at": "2026-12-08T06:31:00.505Z"
     },
     "DOM-H-49FAA372": {
       "record_id": "DOM-H-49FAA372",
@@ -63087,6 +63088,15 @@
       "repository": "uzairansaruzi-hermex-learnings",
       "content_hash": "443771e047f76ff79cd3d371fcedad76f14b563c7582fdef392a285fd0133d72",
       "created_at": "2026-12-08T06:19:09.086Z"
+    },
+    "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings": {
+      "record_id": "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-oracle-devrel-oracle-ai-developer-hub-learnings-content-information-intelligence.md",
+      "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
+      "content_hash": "e403616386abadaf9fddae74c7909c6fa8931b0697f794a1156e98fe7e5f547b",
+      "created_at": "2026-12-08T06:31:07.387Z"
     }
   }
 }

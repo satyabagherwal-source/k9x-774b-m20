@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T00:39:08.559Z",
+  "timestamp": "2026-12-08T06:31:06.840Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oracle-devrel-oracle-ai-developer-hub-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oracle-devrel-oracle-ai-developer-hub-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T00:39:08.559Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T06:31:06.840Z`  
 > **Learning ID**: `LEARN-EVO-oracle-devrel-oracle-ai-developer-hub-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source**: github ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
-> **Source Version**: `06eb9674`  
+> **Source Version**: `ad195837`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T00:39:00.302Z  
+> **Timestamp**: 2026-12-08T06:30:58.693Z  
 > **Learning ID**: `learn-github-oracle-devrel-oracle-ai-developer-hub`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:39:00.297Z  
+> **Harvest Timestamp**: 2026-12-08T06:30:58.686Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.
 - **Primary Language / Ecosystem**: Jupyter Notebook
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4499 stars
+- **Stars / Engagement**: 4517 stars
 
 ---
 
@@ -1210,269 +1210,756 @@ async def run_agent(prompt: str, thread_id: str = "appbook"):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `06eb9674` (2026-11-29)
-**Commit Message**: Add OCI PostgreSQL RAG chunking comparison sample (#423)
+### Incident Patch 1: `29b65a29` (2026-12-07)
+**Commit Message**: Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory
 
-Signed-off-by: Soma Dey <[REDACTED_EMAIL]>
-Co-authored-by: Nacho Martinez <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +1/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/README.md` (modified, +13/-1)
 ```diff
-@@ -16,6 +16,7 @@ Applications and reference implementations demonstrating how to build AI-powered
- | agentic_rag                       | Intelligent RAG system with multi-agent Chain of Thought (CoT), PDF/Web/Repo processing, and Oracle AI Database 26ai integration                                                                                                                                                                                                                              | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/agentic_rag)                       |
- | finance-ai-agent-demo             | Financial services AI agent with Oracle AI Database as a unified memory core for vector, graph, spatial, and relational queries                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/finance-ai-agent-demo)             |
- | generative-ui-data-chat           | Next.js and [OpenUI](https://github.com/thesysdev/openui) data chatbot that pairs Oracle AI Database 26ai SQL, vector, and hybrid search with typed generative UI components such as charts, KPI cards, tables, and source cards.                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/generative-ui-data-chat)           |
-+| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./apps/oci-postgres-rag-chunking) |
- | oci-generative-ai-jet-ui          | Full-stack AI application with Oracle JET UI, OCI Generative AI integration, Kubernetes deployment, and Terraform infrastructure                                                                                                                                                                                                                              | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/oci-generative-ai-jet-ui)          |
- | tanstack-shoe-store               | AI chat app using TanStack Start and Oracle 26ai Select AI to query a shoe store database with natural language                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/tanstack-shoe-store)               |
- | team-brain                        | Team knowledge base (the _what_ to a personal second brain's _who_): Slack, GitHub and docs connectors into one shared table, in-database ONNX embeddings, Oracle Text + vector hybrid retrieval fused by RRF through `langchain-oracledb`, and per-caller access control enforced by a `DBMS_RLS` row policy on the table itself, exposed to Claude Code over MCP (stdio or HTTP) and to a LangChain `create_agent` CLI. | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/team-brain)                        |
+@@ -4,6 +4,18 @@
+ 
+ All memories are synthetic. The relevance fixture contains 100 memories and eight questions. Both engines receive identical Oracle-generated vectors and BGE reranking scores; PostgreSQL's inference is external in this experiment. The notebook makes no paid model-service calls.
+ 
++## Try the Python integrations
++
++After the SQL comparison and its cleanup cell, run any of the optional examples. Each starts with a pinned install command for the running kernel and uses the same Oracle development schema. No chat model or API key is needed.
++
++| Package | Try it in the notebook |
++| --- | --- |
++| [langchain-oracledb](https://pypi.org/project/langchain-oracledb/) | Ask a LangChain retriever for the AX417 checkout fix and match the returned document ID to the SQL fixture. |
++| [langgraph-oracledb](https://pypi.org/project/langgraph-oracledb/) | Pause a support workflow for approval, reconnect, and resume it using the saved thread ID. |
++| [oracleagentmemory](https://pypi.org/project/oracleagentmemory/) | Record Mina's email preference, then recall it from a fresh client in a later case. Repeat the search for another user to check the scope. |
++
++Use a development schema for these examples. LangChain drops its temporary vector table. LangGraph initializes its standard checkpoint tables and deletes the example thread after resuming it. Oracle AI Agent Memory initializes the dedicated `PG_ORACLE_CASES` store and deletes the example user and associated records after recall. Both packages retain their schema objects for subsequent runs. The memory SDK also requires `CREATE TRIGGER` for initial setup.
++
+ ## Files
+ 
+ | File | Purpose |
+@@ -138,7 +150,7 @@ This example tests local DDS authentication and row/cell grants on Free 23.26.3.
+ 
+ ## Cleanup
+ 
+-The final cell removes the notebook's tables and supporting objects, then closes both connections. Run it after an earlier cell fails while the kernel is available. After a lost kernel, the next setup resets the same fixed objects. Existing models remain loaded. Deleting result files does not remove database objects.
++The comparison's cleanup cell removes its tables and supporting objects, then closes both database connections. If a comparison cell fails while the kernel is available, run the comparison's cleanup cell. Each optional Python example handles its own cleanup. After a lost kernel, the next setup resets the same fixed objects. Existing models remain loaded. Deleting result files does not remove database objects.
+ 
+ After finishing with local containers, stop them without deleting their data:
+ 
 ```
 
-**File**: `apps/README.md` (modified, +1/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/postgresql_vs_oracle_agent_memory.ipynb` (modified, +427/-80)
 ```diff
-@@ -18,6 +18,7 @@ Applications and reference implementations demonstrating how to build AI-powered
- | inventory_handover                | Interactive **appbook** for the Inventory Handover notebook: a bare LLM, a transient agent and a memory aware agent answer the same restocking question. Diagram-first pages run the notebook's 17 TODOs live with OAMP 26.8 on Oracle AI Database 26ai and Grok on OCI Generative AI (supersede links, compaction, pruning, operation events, context cards, a review gate you approve, TTL, scoped cleanup), with every model call's prompt and reply and a docked data explorer.                                             | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/inventory_handover)       |
- | jdbc-hybrid-search                | Plain JDBC hybrid search sample combining Oracle Text, vectors, JSON, and relational filters.                                                                                                                                                                                                                                                                                                                                                                                                                                   | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./jdbc-hybrid-search)                |
- | limitless-workflow                | Claude Code-first understanding machine powered by Oracle AI Database.                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./limitless-workflow)                |
-+| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./oci-postgres-rag-chunking) |
- | oci-generative-ai-jet-ui          | Full-stack AI application with Oracle JET UI, OCI Generative AI integration, Kubernetes deployment, and Terraform infrastructure.                                                                                                                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oci-generative-ai-jet-ui)          |
- | oracle-agent-memory               | Oracle AI Agent Memory examples: a social-media voice agent, a Codex plugin, and an OCI IAM + Deep Data Security web app.                                                                                                                                                                                                                                                                                                                                                                                                       | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oracle-agent-memory)               |
- | oracle-data-migration-harness     | AI agent harness that migrates a RAG corpus from MongoDB into Oracle AI Database 26ai while preserving vector search and unlocking SQL/JSON Duality queries.                                                                                                                                                                                                                                                                                                                                                                    | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oracle-data-migration-harness)     |
+@@ -15,7 +15,7 @@
+     "\n",
+     "### Reading this notebook\n",
+     "\n",
+-    "Run the cells in order, or read the saved outputs without starting a database. The walkthrough covers setup and seed data, transaction and graph behavior, retrieval quality at depths eight and ten, then security and cleanup. The ten-candidate table supplies the article's figures.\n",
++    "Run the cells in order, or read the saved outputs without starting a database. The walkthrough covers setup and seed data, transaction and graph behavior, retrieval quality at depths eight and ten, then security and cleanup. The ten-candidate table supplies the article's figures. After cleanup, try the optional Python examples for retrieval, workflow checkpoints, and cross-thread recall.\n",
+     "\n",
+     "Implementation details appear in expandable **View Python** blocks with syntax highlighting. Ranking examples show one selected question at a time; edit the selector variables to inspect another question, engine, or method. The judgment and ranking inspection cells can run independently after a kernel restart. Ranking cells load the included reference result when no experiment is in memory and label the source explicitly. Definitions and reading instructions appear immediately above each result table.\n"
+    ]
+@@ -42,10 +42,10 @@
+    "id": "6679a471",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:37.698873Z",
+-     "iopub.status.busy": "2026-12-07T14:53:37.698670Z",
+-     "iopub.status.idle": "2026-12-07T14:53:38.858813Z",
+-     "shell.execute_reply": "2026-12-07T14:53:38.858270Z"
++     "iopub.execute_input": "2026-12-07T15:44:03.869070Z",
++     "iopub.status.busy": "2026-12-07T15:44:03.869001Z",
++     "iopub.status.idle": "2026-12-07T15:44:06.424335Z",
++     "shell.execute_reply": "2026-12-07T15:44:06.423876Z"
+     }
+    },
+    "outputs": [
+@@ -68,10 +68,10 @@
+    "id": "a1eecb9a",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:38.859972Z",
+-     "iopub.status.busy": "2026-12-07T14:53:38.859879Z",
+-     "iopub.status.idle": "2026-12-07T14:53:39.184705Z",
+-     "shell.execute_reply": "2026-12-07T14:53:39.184268Z"
++     "iopub.execute_input": "2026-12-07T15:44:06.425480Z",
++     "iopub.status.busy": "2026-12-07T15:44:06.425388Z",
++     "iopub.status.idle": "2026-12-07T15:44:08.138246Z",
++     "shell.execute_reply": "2026-12-07T15:44:08.137744Z"
+     }
+    },
+    "outputs": [
+@@ -150,10 +150,10 @@
+    "id": "0eb90f95",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:39.185615Z",
+-     "iopub.status.busy": "2026-12-07T14:53:39.185507Z",
+-     "iopub.status.idle": "2026-12-07T14:53:41.014899Z",
+-     "shell.execute_reply": "2026-12-07T14:53:41.014330Z"
++     "iopub.execute_input": "2026-12-07T15:44:08.139269Z",
++     "iopub.status.busy": "2026-12-07T15:44:08.139165Z",
++     "iopub.status.idle": "2026-12-07T15:44:09.257006Z",
++     "shell.execute_reply": "2026-12-07T15:44:09.256583Z"
+     }
+    },
+    "outputs": [
+@@ -318,10 +318,10 @@
+    "id": "a042742f",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:41.016015Z",
+-     "iopub.status.busy": "2026-12-07T14:53:41.015938Z",
+-     "iopub.status.idle": "2026-12-07T14:53:41.019153Z",
+-     "shell.execute_reply": "2026-12-07T14:53:41.018347Z"
++     "iopub.execute_input": "2026-12-07T15:44:09.257992Z",
++     "iopub.status.busy": "2026-12-07T15:44:09.257913Z",
++     "iopub.status.idle": "2026-12-07T15:44:09.260867Z",
++     "shell.execute_reply": "2026-12-07T15:44:09.260459Z"
+     }
+    },
+    "outputs": [
+@@ -413,10 +413,10 @@
+    "id": "b7d0e8ef",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:41.020416Z",
+-     "iopub.status.busy": "2026-12-07T14:53:41.020304Z",
+-     "iopub.status.idle": "2026-12-07T14:53:41.881924Z",
+-     "shell.execute_reply": "2026-12-07T14:53:41.881106Z"
++     "iopub.execute_input": "2026-12-07T15:44:09.261577Z",
++     "iopub.status.busy": "2026-12-07T15:44:09.261509Z",
++     "iopub.status.idle": "2026-12-07T15:44:10.075535Z",
++     "shell.execute_reply": "2026-12-07T15:44:10.074690Z"
+     }
+    },
+    "outputs": [
+@@ -609,10 +609,10 @@
+    "id": "9ce0f84e",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:41.884004Z",
+-     "iopub.status.busy": "2026-12-07T14:53:41.883791Z",
+-     "iopub.status.idle": "2026-12-07T14:53:43.662667Z",
+-     "shell.execute_reply": "2026-12-07T14:53:43.661736Z"
++     "iopub.execute_input": "2026-12-07T15:44:10.077249Z",
++     "iopub.status.busy": "2026-12-07T15:44:10.076965Z",
++     "iopub.status.idle": "2026-12-07T15:44:11.746008Z",
++     "shell.execute_reply": "2026-12-07T15:44:11.745517Z"
+     }
+    },
+    "outputs": [
+@@ -752,10 +752,10 @@
+    "id": "8dfb774f",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-07T14:53:43.665364Z",
+-     "iopub.status.busy": "2026-12-07T14:53:43.665031Z",
+-    
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/.gitignore` (added, +7/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/results/verification.json` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,7 @@
+@@ -1,5 +1,5 @@
+ {
+-  "started_at": "2026-12-07T14:53:39.176340+00:00",
++  "started_at": "2026-12-07T15:44:08.130866+00:00",
+   "python": "3.12.5",
+   "oracle": "23.26.3.0.0",
+   "program": "devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory",
+@@ -3217,7 +3217,7 @@
+     },
+     "status": "passed"
+   },
+-  "finished_at": "2026-12-07T14:54:11.045281+00:00",
++  "finished_at": "2026-12-07T15:44:37.625376+00:00",
+   "passed_checks": 127,
+   "failed_checks": 0
+ }
+```
+
+---
+
+### Incident Patch 2: `ad195837` (2026-12-07)
+**Commit Message**: Merge pull request #465 from jeremydaly/postgresql-vs-oracle-agent-memory
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/.env.example` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++# Add these keys to the Developer Hub repository-root .env.
++# Keep the DB_* values already used by the other memory notebooks.
++# A folder-local .env is also supported and takes precedence over the root file.
++DB_USER=
++DB_PASSWORD=
++DB_DSN=localhost:1521/FREEPDB1
++PG_DSN="host=127.0.0.1 port=5547 dbname=pg_oracle user=postgres password=your_local_password"
++# Only needed if BGE_RERANKER is absent:
++# RERANKER_ONNX_FILE=/absolute/path/to/bge_reranker_base.onnx
++# Optional local embedding file instead of the automatic MiniLM download:
++# EMBEDDING_ONNX_FILE=/absolute/path/to/all_MiniLM_L12_v2.onnx
++# Optional native DDS demo on a local development Oracle Free container:
++# PG_ORACLE_DDS_CONTAINER=oracle-free
++# PG_ORACLE_DDS_PDB=FREEPDB1
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/.gitignore` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
 +.env
-+.env.*
-+!.env.example
 +.venv/
 +__pycache__/
-+postgres_blocking_comparison_*.json
-+!postgres_blocking_comparison_verbatim.json
++.ipynb_checkpoints/
++results/run-*.json
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/README.md` (added, +158/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/Dockerfile.postgres` (added, +7/-0)
 ```diff
-@@ -0,0 +1,158 @@
-+# Choosing a chunking strategy for RAG: an OCI PostgreSQL case study
+@@ -0,0 +1,7 @@
++FROM pgvector/pgvector:pg19@sha256:89879f41d564f67b0c1462a491d16fcbc6de39ac10db17e7a4bba2138a5e0ba5
++RUN apt-get update && apt-get install -y --no-install-recommends build-essential postgresql-server-dev-19 git ca-certificates \
++    && git clone --depth 1 --branch v1.6.1 https://github.com/timescale/pg_textsearch.git /tmp/pg_textsearch \
++    && make -C /tmp/pg_textsearch \
++    && make -C /tmp/pg_textsearch install \
++    && rm -rf /tmp/pg_textsearch /var/lib/apt/lists/*
++CMD ["postgres", "-c", "shared_preload_libraries=pg_textsearch"]
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/README.md` (added, +164/-0)
+```diff
+@@ -0,0 +1,164 @@
++# PostgreSQL versus Oracle AI Database for agent memory
 +
-+This repo compares three chunking strategies on one real troubleshooting question, using OCI Generative AI, OCI Database with PostgreSQL and pgvector. It measures two things:
++[Open the notebook](postgresql_vs_oracle_agent_memory.ipynb) to compare memory writes and retrieval using Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. It demonstrates local ONNX inference, SQL property graphs, hybrid retrieval, transaction visibility, and database access controls.
 +
-+- **Evidence coverage:** did each required passage of the procedure reach the model?
-+- **Answer correctness:** did the answer keep each required element, and is everything it says backed by the passages it was given?
++All memories are synthetic. The relevance fixture contains 100 memories and eight questions. Both engines receive identical Oracle-generated vectors and BGE reranking scores; PostgreSQL's inference is external in this experiment. The notebook makes no paid model-service calls.
 +
-+**Result:** parent-child retrieval was the only strategy that delivered the whole procedure. It produced complete, grounded answers in every run.
++## Try the Python integrations
 +
-+## The question
++After the SQL comparison and its cleanup cell, run any of the optional examples. Each starts with a pinned install command for the running kernel and uses the same Oracle development schema. No chat model or API key is needed.
 +
-+> OCI PostgreSQL writes are blocked by a session that is idle inside an open transaction. How do I identify the root blocker, resolve it safely, and verify recovery?
++| Package | Try it in the notebook |
++| --- | --- |
++| [langchain-oracledb](https://pypi.org/project/langchain-oracledb/) | Ask a LangChain retriever for the AX417 checkout fix and match the returned document ID to the SQL fixture. |
++| [langgraph-oracledb](https://pypi.org/project/langgraph-oracledb/) | Pause a support workflow for approval, reconnect, and resume it using the saved thread ID. |
++| [oracleagentmemory](https://pypi.org/project/oracleagentmemory/) | Record Mina's email preference, then recall it from a fresh client in a later case. Repeat the search for another user to check the scope. |
 +
-+A complete answer needs six passages from procedure 5 of the guide, *Locks and long transactions*:
-+
-+1. The blocked-sessions SQL
-+2. Why an idle session can still block
-+3. Asking the owner to commit or roll back
-+4. The approval and fresh-PID check
-+5. Cancel versus terminate, and what each costs
-+6. The recovery check
-+
-+These six points break down into 16 elements that a correct answer must keep.
-+
-+## Results
-+
-+Recorded run, in [`postgres_blocking_comparison_verbatim.json`](postgres_blocking_comparison_verbatim.json):
-+
-+- **Models:** `cohere.embed-v4.0` for embeddings, `cohere.command-a-03-2025` for answers, and `xai.grok-4.7` as the judge.
-+- **Settings:** chunk size 900, overlap 180, top-k 2, three runs per strategy, `verbatim` answer style.
-+
-+| Strategy | Evidence supplied | Points answered from evidence | Elements kept (of 16) | Gaps | Invented | Altered | Input tokens |
-+| --- | --- | --- | --- | --- | --- | --- | --- |
-+| Fixed + overlap | 3 of 6 | 3 | 7 | 2 | 0 | 1 | 702 |
-+| Recursive + overlap | 3 of 6 | 3 | 7 | 3 | 0 | 0 | 532 |
-+| **Parent-child + overlap** | **6 of 6** | **6** | **15–16** | **0** | **0** | **0–1** | 880 |
-+
-+Ranges cover the three runs.
-+
-+- **Parent-child's one 15 is a judge error.** In one run, the judge marked one element as altered, but the answer repeats the guide's sentence exactly.
-+- **Fixed and recursive stop at about half the procedure.** No prompt can make the model answer from evidence it never received. Most of their gaps were silent: the answer didn't say anything was missing.
-+- **Parent-child's cost:** 348 more input tokens per answer than recursive retrieval.
-+
-+An earlier run used the `preserve` answer style, which lets the model rephrase as long as it keeps conditions. There, parent-child kept 12–13 of 16 elements, because paraphrasing dropped conditions in the termination step. Copying the guide word for word closed that gap.
-+
-+## How it works
-+
-+```
-+Word guide ──► chunks ──► OCI embeddings ──► pgvector search ──► evidence ──► OCI answer ──► scoring
-+```
-+
-+| Strategy | How it chunks | What reaches the model |
-+| --- | --- | --- |
-+| Fixed + overlap | 900-character windows, 180 overlap, ignoring structure | Top-2 windows |
-+| Recursive + overlap | Splits inside each procedure at paragraphs, lines and sentences | Top-2 children |
-+| Parent-child + overlap | Reuses the recursive search hits | The whole procedure each hit belongs to |
-+
-+**Scoring:**
-+
-+- **Coverage** is checked character by character against six passages copied from the guide (`FACTS`).
-+- **Correctness** uses a rubric of 16 elements (`RUBRIC`). Each element is tied to a phrase in the guide, and the script stops if that phrase is missing, so the rubric can't ask for anything the guide doesn't say.
-+- **The judge** marks each element `present`, `altered` or `absent`, and must quote the answer. The script checks every quote and does the counting itself.
-+- **A grounding check** lists statements the supplied passages don't support, labelled *invented* or *altered*.
-+- **Each point is classified** as grounded, partial, unused, cut-off evidence, from memory, honest gap or silent gap.
++Use a development schema for these examples. LangChain drops its temporary vector table. LangGraph initializes its standard checkpoint tables and deletes the example thread after resuming it. Oracle AI Agent Memory initializes the dedicated `PG_ORACLE_CASES` store and deletes the example user and associated records after recall. Both packages retain their schema objects for subsequent runs. The memory SDK also requires `CREATE TRIGGER` for initial setup.
 +
 +## Files
 +
 +| File | Purpose |
 +| --- | --- |
-+| `blog_demo.py` | The whole experiment: parsing, chunking, embedding, search, answering and scoring |
-+| `OCI_PostgreSQL_Troubleshooting_Guide.docx` | The knowledge source: 11 procedures |
-+| `requirements.txt` | Python dependencies |
-+| `postgres_blocking_comparison_verbatim.json` | Full report from the recorded run: answers, verdicts, quotes and supplied passages |
++| `postgresql_vs_oracle_agent_memory.ipynb` | Walkthrough with saved execution outputs |
++| `lab.py` | Connections, model loading, database setup, retrieval, and cleanup |
++| `corpus.py` | 100 synthetic memories, eight questions, and fixture validation |
++| `qrels.json` | All 800 relevance scores, rationales, and the grading rubric |
++| `notebook_display.py` | Highlighted source, result tables, and ranking explanations |
++| `review_experiments.py` | Ten-candidate evaluation, inline query embedding, and Oracle Text experiments |
++| `dds_experiment.py` | Optional native Deep Data Security demonstration |
++| `Dockerfile.postgres` | Local PostgreSQL image with pgvector and pg_textsearch |
++| `.env.example` | Configuration keys to add to the repository's `.env` |
++| `execute_notebook.py` | Runs all notebook cells and saves their outputs |
++| `results/verification.json` | Recorded reference run for inspecting results without a database |
++
++Download the whole folder and keep its supporting files together.
 +
 +## Prerequisites
 +
-+- Python 3.11 or newer
-+- An OCI Database with PostgreSQL instance with the `vector` extension enabled, and a user with `CONNECT` and `TEMP` privileges
-+- Network access to the database and to OCI Generative AI
-+- An OCI API-key profile allowed to call the models
++Use a Python 3.11+ Jupyter kernel and development instances of Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. Docker is needed if you use the supplied PostgreSQL image or the optional local DDS example.
 +
-+## Setup
++Use a non-SYS schema owner without `EXEMPT ACCESS POLICY`. It needs tablespace quota; `CREATE SESSION`, `CREATE TABLE`, `CREATE PROCEDURE`, and `CREATE PROPERTY GRAPH`; Oracle Text access through `CTXAPP`; and `EXECUTE ON DBMS_RLS`. Loading a missing model also requires `CREATE MINING MODEL` and execute access to `DBMS_VECTOR`. Wallet-based connections aren't configured by this example.
 +
-+```bash
-+git clone https://github.com/oracle-devrel/oracle-ai-developer-hub.git
-+cd oracle-ai-developer-hub/apps/oci-postgres-rag-chunking
-+python3 -m venv .venv
-+source .venv/bin/activate
-+python -m pip install -r requirements.txt
-+```
++The PostgreSQL account needs extension and role-administration privileges for setup. The recorded run uses Oracle Free 23.26.3.0.0, PostgreSQL 19.0, pgvector 0.8.7, and pg_textsearch 1.6.1.
 +
-+Create a `.env` file next to the script. Never comm
++## Database setup
++
++The notebook uses the stable Oracle memory table `PG_ORACLE_MEMORY` and PostgreSQL table `postgres_oracle.memory`. Supporting Oracle objects use fixed `PG_ORACLE_*` names; PostgreSQL uses the `postgres_oracle` schema and `postgres_oracle_reader` role. Setup recreates these notebook objects, clearing leftovers from an interrupted run. A session lock allows one active notebook run per PostgreSQL database; cleanup or shutting down its kernel releases the lock. Existing models and unrelated tables are preserved.
++
++If `ALL_MINILM_L12_V2` is missing, the notebook downloads and loads Oracle's augmented MiniLM ONNX model, about 130 MB. This requires outbound HTTPS to Oracle Object Storage. Set `EMBEDDING_ONNX_FILE` to use a local artifact instead. An existing model is reused and checked for 384-dimensional output.
++
++The BGE reranker must already be loaded as `BGE_RERANKER`, or you must set `RERANKER_ONNX_FILE` to an augmented ONNX export of `BAAI/bge-reranker-base`. Follow the conversion and local validation sections of the [reranker preparation noteb
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/blog_demo.py` (added, +856/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/corpus.py` (added, +537/-0)
 ```diff
-@@ -0,0 +1,856 @@
-+"""Compare overlapping chunks for one complete PostgreSQL troubleshooting workflow.
-+
-+Two measures per strategy:
-+  evidence coverage  - did each required passage reach the model complete?
-+  answer correctness - did the answer keep each required element of the procedure,
-+                       and is everything it says backed by the passages it was given?
-+Answers are generated several times per strategy (--runs) so one lucky or unlucky answer
-+cannot decide the comparison.
-+
-+python blog_demo.py --inspect
-+python blog_demo.py --env-file /absolute/path/to/.env
-+python blog_demo.py --env-file /absolute/path/to/.env --judge-from postgres_blocking_comparison.json
-+"""
-+import argparse
-+import difflib
-+import hashlib
+@@ -0,0 +1,537 @@
++"""A 100-memory synthetic corpus with eight fully judged questions."""
 +import json
-+import os
-+import re
-+import time
 +from pathlib import Path
 +
-+from docx import Document
-+from docx.table import Table
-+from langchain_text_splitters import RecursiveCharacterTextSplitter
-+
-+HERE = Path(__file__).resolve().parent
-+SOURCE = HERE / "OCI_PostgreSQL_Troubleshooting_Guide.docx"
-+STRATEGIES = ("fixed", "recursive", "parent_child")
-+LABELS = {
-+    "fixed": "Fixed + overlap",
-+    "recursive": "Recursive + overlap",
-+    "parent_child": "Parent-child + overlap",
-+}
-+
-+QUESTION = (
-+    "OCI PostgreSQL writes are blocked by a session that is idle inside an open "
-+    "transaction. How do I identify the root blocker, resolve it safely, and verify recovery?"
-+)
-+
-+# Source-only evaluation labels; never appended to the embedding or answer prompt.
-+# These steps span the procedure, so local overlap may not supply the complete workflow.
-+FACTS = {
-+    "Identify blocker (complete SQL)": """SELECT a.pid AS waiting_pid,
-+       b.pid AS blocking_pid,
-+       b.usename, b.application_name, b.state,
-+       clock_timestamp() - b.xact_start AS blocking_xact_age,
-+       left(a.query, 100) AS waiting_sql,
-+       left(b.query, 100) AS blocking_sql
-+FROM pg_stat_activity a
-+CROSS JOIN LATERAL unnest(pg_blocking_pids(a.pid)) AS x(pid)
-+JOIN pg_stat_activity b ON b.pid = x.pid
-+WHERE a.datname = current_database()
-+ORDER BY b.xact_start NULLS LAST;""",
-+    "Explain why idle can still block": "Follow the chain to the root blocker. Its last statement may appear harmless if the session is idle inside an open transaction. Locks acquired earlier in that transaction can still block other work.",
-+    "Ask owner to commit or roll back": "Identify the application owner and the transaction’s business purpose. Ask the owning session to commit or roll back where possible.",
-+    "Approval and fresh PID check": "If intervention is approved, recheck the PID, user, application, and transaction start immediately before acting. A PID from an old snapshot can belong to a different session later.",
-+    "Cancel vs terminate consequences": "Prefer canceling a running statement first. An idle transaction has no running statement to cancel. Terminating its session ends the connection and rolls back uncommitted work; the client must recover.",
-+    "Verify blocking clears and writes resume": "Recovery check. Re-run the blocked-sessions query and confirm that the original waiting PIDs no longer appear, then confirm that the blocked writes complete.",
-+}
-+
-+# Answer-correctness rubric. FACTS checks whether the evidence reached the model; RUBRIC checks
-+# whether the answer used it. Each point is a list of (element, guide phrase) pairs. The element is
-+# what a correct answer must say; the guide phrase proves the element comes from the guide, so the
-+# rubric cannot ask for anything the guide does not say. main() checks every phrase.
-+RUBRIC = {
-+    "Identify blocker (complete SQL)": [
-+        (
-+            "Gives the query text itself (not only a reference to it), using pg_blocking_pids() on pg_stat_activity",
-+            "unnest(pg_blocking_pids(a.pid))",
-+        ),
-+        (
-+            "The query returns each waiting PID together with the PID that blocks it",
-+            "b.pid AS blocking_pid",
-+        ),
-+    ],
-+    "Explain why idle can still block": [
-+        ("Follow the blocking chain to the root blocker", "Follow the chain to the root blocker"),
-+        (
-+            "The root blocker may be idle inside an open transaction, so its last statement can look harmless",
-+            "Its last statement may appear harmless",
-+        ),
-+        (
-+            "Locks taken earlier in that transaction still block other work",
-+            "Locks acquired earlier in that transaction can still block other work",
-+        ),
-+    ],
-+    "Ask owner to commit or roll back": [
-+        (
-+            "Identify the application owner or the transaction’s business purpose",
-+            "Identify the application owner",
-+        ),
-+        (
-+            "Ask the owning session to commit or roll back where possible",
-+            "Ask the owning session to commit or roll back where possible",
-+        ),
-+    ],
-+    "Approval and fresh PID check": [
-+        ("Intervene only if t
++CORPUS_VERSION = 'synthetic-100'
++DOCS = [{'id': 'm01',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'For Project Cedar, Priya is the release approver. Production rollout requires her written '
++             'approval.'},
++ {'id': 'm02',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Project Cedar deployment checklist: run migrations, verify health checks, then request release '
++             'approval.'},
++ {'id': 'm03',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'For Project Maple, Jonah is the release approver. Maple has a separate release calendar.'},
++ {'id': 'm04',
++  'tenant': 'acme',
++  'active': 0,
++  'content': 'Cedar previously used Marco as release approver. This historical policy was superseded by '
++             'Priya.'},
++ {'id': 'm05',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Incident AX417: a stale DNS cache caused checkout failures. Flush the resolver cache and retry '
++             'the checkout.'},
++ {'id': 'm06',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Incident AX471: payment authorization timed out because the upstream payment provider was '
++             'unavailable.'},
++ {'id': 'm07',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Checkout recovery guide: resolver cache invalidation fixes stale DNS answers after an endpoint '
++             'change.'},
++ {'id': 'm08',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The billing service retains invoices for seven years. Invoice retention differs from '
++             'conversation retention.'},
++ {'id': 'm09',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Customer chat transcripts must be erased after thirty days, including derived summaries and '
++             'cached prompts.'},
++ {'id': 'm10',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Deleting a source conversation requires deleting summaries and cached answers derived from '
++             'that conversation.'},
++ {'id': 'm11',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Telemetry logs are kept for ninety days for diagnosing application failures.'},
++ {'id': 'm12',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Mina prefers concise email updates and does not want meeting invitations for routine status '
++             'changes.'},
++ {'id': 'm13',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Mina needs SMS alerts for urgent production outages. Routine progress reports should go by '
++             'email.'},
++ {'id': 'm14',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Luis prefers weekly video meetings and detailed slide decks for project status.'},
++ {'id': 'm15',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Refunds above 500 dollars require approval from a finance manager before the refund tool can '
++             'execute.'},
++ {'id': 'm16',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Refunds up to 500 dollars may be issued by the support agent after the purchase is verified.'},
++ {'id': 'm17',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The refund tool accepts a purchase identifier and an amount in cents. It must receive an '
++             'idempotency key.'},
++ {'id': 'm18',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'For HTTP 429 responses, respect Retry-After and use exponential backoff with jitter.'},
++ {'id': 'm19',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Do not retry a payment submission without an idempotency key. Duplicate payments can result.'},
++ {'id': 'm20',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'HTTP 401 means credentials are missing or invalid. Refresh authentication before attempting '
++             'the request again.'},
++ {'id': 'm21',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The sandbox uses the EU West test endpoint. Production requests must use the EU Central '
++             'endpoint.'},
++ {'id': 'm22',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'EU Central production endpoint credentials are stored in the application secret manager.'},
++ {'id': 'm23',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The staging endpoint accepts synthetic customer data only. Never copy production customer '
++             'records into staging.'},
++ {'id': 'm24',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The Atlas ingestion worker was paused because an expired certificate prevented TLS '
++             'connections. Renew the certificate and restart ingestion.'},
++ {'id': 'm25',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'Atlas query workers are healthy. The ingestion backlog will drain after certificate renewal.'},
++ {'id': 'm26',
++  'tenant': 'acme',
++  'active': 1,
++  'content': 'The Beacon ingestion worker stopped because its disk was full. Remove temporary files before '
++             'restarting.'},
++ {'id': 'm27',
++  'tenant': 'acme',
++  'active': 1,
++  'co
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/requirements.txt` (added, +8/-0)
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/dds_experiment.py` (added, +124/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+# Use Python 3.11 or newer. This is not a fully locked environment.
-+python-docx>=1.2,<2
-+langchain-text-splitters>=1.1,<2
-+langchain-oci
-+oci
-+psycopg[binary]
-+pgvector
-+python-dotenv
+@@ -0,0 +1,124 @@
++"""Native Deep Data Security demonstration with isolated local end users.
++
++The caller supplies a DBA execution function. The optional Docker adapter uses
++OS authentication only on an explicitly named local development container.
++No VPD policy or application-set tenant context is used in these checks.
++"""
++import hashlib
++import os
++import re
++import secrets
++import subprocess
++from pathlib import Path
++import oracledb
++oracledb.defaults.program = 'devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory'
++
++
++def local_admin(container, pdb):
++    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', container):
++        raise ValueError('Invalid local container name')
++    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$#]*', pdb):
++        raise ValueError('Invalid PDB name')
++    def execute(sql):
++        script=('set echo off feedback off verify off\n'
++                'whenever sqlerror exit failure\n'
++                f'ALTER SESSION SET CONTAINER={pdb};\n{sql};\nEXIT\n')
++        result=subprocess.run(['docker','exec','-i',container,'sqlplus','-s','/','as','sysdba'],
++            input=script,text=True,capture_output=True,timeout=60)
++        if result.returncode:
++            # SQL*Plus may echo the failing DDL containing a generated password.
++            codes=re.findall(r'(?:ORA|SP2)-\d+', result.stdout+result.stderr)
++            raise RuntimeError('DDS administrative statement failed: '+(', '.join(codes) or 'SQL*Plus error'))
++    return execute
++
++
++def run_dds(lab, admin):
++    owner=lab.oq('SELECT USER FROM dual')[0][0]
++    if not re.fullmatch(r'[A-Z][A-Z0-9_$#]*',owner):
++        raise ValueError('This example requires a simple unquoted schema name')
++    prefix=lab.prefix+'_DDS'
++    table=prefix+'_M'
++    qualified=owner+'.'+table
++    support,finance=prefix+'_SUP',prefix+'_FIN'
++    support_role,finance_role,login=prefix+'_SR',prefix+'_FR',prefix+'_LOGIN'
++    # Reset this notebook's exact DDS names after an interrupted run.
++    reset = [f'DROP DATA GRANT IF EXISTS {owner}.{prefix}_G{i}' for i in (1, 2, 3)]
++    reset += [f'DROP END USER IF EXISTS {user}' for user in (support, finance)]
++    reset += [f'DROP DATA ROLE IF EXISTS {role}' for role in (support_role, finance_role)]
++    reset += [f'DROP ROLE IF EXISTS {login}', f'DROP TABLE IF EXISTS {qualified} PURGE']
++    admin(';\n'.join(reset))
++    password='PGOx'+secrets.token_hex(24)
++    undo=[]
++    def create(sql,drop):
++        admin(sql);undo.insert(0,drop)
++    result=dict(oracle=lab.o.version,authentication='Locally managed DDS end users, direct password logon',
++        scope='Native data grants: row filtering and per-row sensitive-column masking. No IAM/JWT or pooled application identity test.',
++        table=qualified,ddl=[],observations={})
++    try:
++        lab.oq(f'CREATE TABLE {table}(id NUMBER PRIMARY KEY,tenant_id VARCHAR2(20),content VARCHAR2(200),payment_amount NUMBER)')
++        undo.append(f'DROP TABLE {qualified} PURGE')
++        for row in [(1,'acme','Support-owned billing case',125),(2,'acme','Finance-owned billing case',950),(3,'globex','Another tenant billing case',700)]:
++            lab.oq(f'INSERT INTO {table} VALUES(:i,:t,:c,:p)',i=row[0],t=row[1],c=row[2],p=row[3])
++        lab.o.commit()
++        create(f'CREATE ROLE {login}',f'DROP ROLE {login}')
++        admin(f'GRANT CREATE SESSION TO {login}')
++        for user,role in [(support,support_role),(finance,finance_role)]:
++            create(f'CREATE DATA ROLE {role}',f'DROP DATA ROLE {role}')
++            admin(f'GRANT {login} TO {role}')
++            create(f'CREATE END USER {user} IDENTIFIED BY "{password}"',f'DROP END USER {user}')
++            admin(f'GRANT DATA ROLE {role} TO {user}')
++        grants=[
++          (prefix+'_G1',f"SELECT (ALL COLUMNS EXCEPT payment_amount) ON {qualified} WHERE tenant_id='acme' TO {support_role}"),
++          (prefix+'_G2',f"SELECT ON {qualified} WHERE tenant_id='acme' AND id=1 TO {support_role}"),
++          (prefix+'_G3',f"SELECT ON {qualified} WHERE tenant_id='acme' TO {finance_role}")]
++        for name,clause in grants:
++            sql=f'CREATE DATA GRANT {owner}.{name} AS {clause}'
++            create(sql,f'DROP DATA GRANT {owner}.{name}')
++            result['ddl'].append(sql)
++        for label,user,expected in [('support',support,[(1,'acme','Support-owned billing case',125),(2,'acme','Finance-owned billing case',None)]),
++                                    ('finance',finance,[(1,'acme','Support-owned billing case',125),(2,'acme','Finance-owned billing case',950)])]:
++            with oracledb.connect(user=user,password=password,dsn=lab.cfg['dsn']) as conn:
++                with conn.cursor() as cur:
++                    cur.execute('SELECT ORA_END_USER_CONTEXT.username FROM dual')
++                    identity=cur.fetchone()[0]
++                    lab.check('dds_'+label+'_identity',identity==user)
++                    # Deliberately no tenant filter in the reader's SQL.
++
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/execute_notebook.py` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++"""Execute with the current interpreter and save matching notebook outputs."""
++import sys
++from pathlib import Path
++import nbformat
++from nbclient import NotebookClient
++from jupyter_client import KernelManager
++
++root=Path(__file__).resolve().parent
++path=root/'postgresql_vs_oracle_agent_memory.ipynb'
++nb=nbformat.read(path,as_version=4)
++km=KernelManager(kernel_name='python3')
++km.kernel_spec.argv=[sys.executable,'-m','ipykernel_launcher','-f','{connection_file}']
++client=NotebookClient(nb,timeout=600,km=km,resources={'metadata':{'path':str(root)}})
++try:
++    client.execute()
++finally:
++    nbformat.write(nb,path)
++print('Executed',sum(c.cell_type=='code' for c in nb.cells),'code cells; outputs saved.')
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/lab.py` (added, +467/-0)
+```diff
+@@ -0,0 +1,467 @@
++"""Executable experiments for PostgreSQL versus Oracle AI Database for agent memory.
++
++Only the fixed PG_ORACLE_* Oracle objects and postgres_oracle PostgreSQL schema are mutated.
++No existing article tables, models, policies, or data are modified.
++"""
++import hashlib
++import json
++import math
++import os
++import platform
++import re
++import sys
++import urllib.request
++from datetime import datetime, timezone
++from pathlib import Path
++
++import oracledb
++import psycopg
++from dotenv import load_dotenv
++
++oracledb.defaults.program = 'devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory'
++oracledb.defaults.fetch_lobs = False
++
++from corpus import DOCS, QUERIES, CORPUS_VERSION, QRELS, validate_fixture
++
++ROOT = Path(__file__).resolve().parent
++EMBED_MODEL = 'ALL_MINILM_L12_V2'
++RERANK_MODEL = 'BGE_RERANKER'
++EMBED_MODEL_URL = ('https://objectstorage.us-ashburn-1.oraclecloud.com'
++                   '/n/adwc4pm/b/OML-Resources/o/all_MiniLM_L12_v2.onnx')
++
++
++def load_environment():
++    """Find the nearest .env above this folder; preserve exported variables."""
++    explicit = os.getenv('PG_ORACLE_ENV_FILE')
++    if explicit:
++        path = Path(explicit).expanduser()
++        if not path.is_file():
++            raise RuntimeError('PG_ORACLE_ENV_FILE must point to an existing .env file.')
++    else:
++        path = next((directory / '.env' for directory in (ROOT, *ROOT.parents)
++                     if (directory / '.env').is_file()), None)
++    if path is not None:
++        load_dotenv(path, override=False)
++    return path
++
++
++def ndcg(ids, judgments, k=5):
++    gains = [(2 ** judgments.get(i, 0) - 1) / math.log2(rank + 2)
++             for rank, i in enumerate(ids[:k])]
++    ideal = sum((2 ** g - 1) / math.log2(rank + 2)
++                for rank, g in enumerate(sorted(judgments.values(), reverse=True)[:k]))
++    return sum(gains) / ideal if ideal else 0.0
++
++
++def recall(ids, judgments, k=8):
++    relevant = {i for i, grade in judgments.items() if grade > 0}
++    return len(set(ids[:k]) & relevant) / len(relevant) if relevant else 0.0
++
++
++def vector_literal(v):
++    return '[' + ','.join(format(float(x), '.9g') for x in v) + ']'
++
++
++class MemoryLab:
++    def __init__(self):
++        load_environment()
++        required = ['DB_USER', 'DB_PASSWORD', 'DB_DSN', 'PG_DSN']
++        if any(not os.getenv(k) for k in required):
++            raise RuntimeError('Add DB_USER, DB_PASSWORD, DB_DSN and PG_DSN to the repository-root .env; see README.md.')
++        self.cfg = dict(user=os.environ['DB_USER'], password=os.environ['DB_PASSWORD'], dsn=os.environ['DB_DSN'])
++        self.o = oracledb.connect(**self.cfg)
++        self.o.call_timeout = 300000
++        try:
++            self.p = psycopg.connect(os.environ['PG_DSN'], autocommit=True)
++        except Exception:
++            self.o.close()
++            raise
++        # Session-scoped lock survives transaction commits and releases on disconnect.
++        if not self.p.execute('SELECT pg_try_advisory_lock(52671401)').fetchone()[0]:
++            self.p.close()
++            self.o.close()
++            raise RuntimeError('This notebook already has an active database session. Run its cleanup cell or shut down its kernel before starting another run.')
++        self.closed = False
++        self.prefix = 'PG_ORACLE'
++        self.mem = 'PG_ORACLE_MEMORY'
++        self.edges = 'PG_ORACLE_EDGES'
++        self.graph = 'PG_ORACLE_GRAPH'
++        self.idx = 'PG_ORACLE_TEXT_IDX'
++        self.policy_function = 'PG_ORACLE_TENANT_POLICY'
++        self.schema = 'postgres_oracle'
++        self.pg_role = 'postgres_oracle_reader'
++        self.run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
++        self.created = []
++        self.report = dict(started_at=datetime.now(timezone.utc).isoformat(),
++                           python=platform.python_version(), oracle=self.o.version,
++                           program=oracledb.defaults.program, checks={},
++                           objects={'oracle_memory': self.mem, 'oracle_edges': self.edges,
++                                    'oracle_graph': self.graph, 'postgres_memory': self.schema+'.memory'},
++                           methodology={'documents': len(DOCS), 'queries': len(QUERIES),
++                               'corpus_version': CORPUS_VERSION,
++                               'eligible_active_acme': sum(d['tenant']=='acme' and d['active']==1 for d in DOCS),
++                               'superseded_acme': sum(d['tenant']=='acme' and d['active']==0 for d in DOCS),
++                               'other_tenant': sum(d['tenant']!='acme' for d in DOCS),
++                               'candidate_depth_per_branch': 8, 'fused_candidate_depth': 8,
++                               'evaluation_k': 5, 'rrf_constant': 60,
++                               'vector_search': 'exact scans, no ANN indexes',
++                               'embedding': EMBED_MODEL, 'reranker': RERANK_MODEL,
++ 
+```
+
+---
+
+### Incident Patch 3: `6ae1f2a4` (2026-12-07)
+**Commit Message**: Use PostgreSQL 19 for the agent memory comparison
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/Dockerfile.postgres` (modified, +3/-3)
+```diff
+@@ -1,6 +1,6 @@
+-FROM pgvector/pgvector:pg18@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+-RUN apt-get update && apt-get install -y --no-install-recommends build-essential postgresql-server-dev-18 git ca-certificates \
+-    && git clone --depth 1 --branch v1.5.0 https://github.com/timescale/pg_textsearch.git /tmp/pg_textsearch \
++FROM pgvector/pgvector:pg19@sha256:89879f41d564f67b0c1462a491d16fcbc6de39ac10db17e7a4bba2138a5e0ba5
++RUN apt-get update && apt-get install -y --no-install-recommends build-essential postgresql-server-dev-19 git ca-certificates \
++    && git clone --depth 1 --branch v1.6.1 https://github.com/timescale/pg_textsearch.git /tmp/pg_textsearch \
+     && make -C /tmp/pg_textsearch \
+     && make -C /tmp/pg_textsearch install \
+     && rm -rf /tmp/pg_textsearch /var/lib/apt/lists/*
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/README.md` (modified, +6/-6)
+```diff
+@@ -1,6 +1,6 @@
+ # PostgreSQL versus Oracle AI Database for agent memory
+ 
+-[Open the notebook](postgresql_vs_oracle_agent_memory.ipynb) to compare memory writes and retrieval using Oracle AI Database 26ai and PostgreSQL with pgvector and pg_textsearch. It demonstrates local ONNX inference, SQL property graphs, hybrid retrieval, transaction visibility, and database access controls.
++[Open the notebook](postgresql_vs_oracle_agent_memory.ipynb) to compare memory writes and retrieval using Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. It demonstrates local ONNX inference, SQL property graphs, hybrid retrieval, transaction visibility, and database access controls.
+ 
+ All memories are synthetic. The relevance fixture contains 100 memories and eight questions. Both engines receive identical Oracle-generated vectors and BGE reranking scores; PostgreSQL's inference is external in this experiment. The notebook makes no paid model-service calls.
+ 
+@@ -24,11 +24,11 @@ Download the whole folder and keep its supporting files together.
+ 
+ ## Prerequisites
+ 
+-Use a Python 3.11+ Jupyter kernel and development instances of Oracle AI Database 26ai and PostgreSQL with pgvector and pg_textsearch. Docker is needed if you use the supplied PostgreSQL image or the optional local DDS example.
++Use a Python 3.11+ Jupyter kernel and development instances of Oracle AI Database 26ai and PostgreSQL 19 with pgvector and pg_textsearch. Docker is needed if you use the supplied PostgreSQL image or the optional local DDS example.
+ 
+ Use a non-SYS schema owner without `EXEMPT ACCESS POLICY`. It needs tablespace quota; `CREATE SESSION`, `CREATE TABLE`, `CREATE PROCEDURE`, and `CREATE PROPERTY GRAPH`; Oracle Text access through `CTXAPP`; and `EXECUTE ON DBMS_RLS`. Loading a missing model also requires `CREATE MINING MODEL` and execute access to `DBMS_VECTOR`. Wallet-based connections aren't configured by this example.
+ 
+-The PostgreSQL account needs extension and role-administration privileges for setup. The recorded run uses Oracle Free 23.26.3.0.0, PostgreSQL 18.6, pgvector 0.8.7, and pg_textsearch 1.5.0.
++The PostgreSQL account needs extension and role-administration privileges for setup. The recorded run uses Oracle Free 23.26.3.0.0, PostgreSQL 19.0, pgvector 0.8.7, and pg_textsearch 1.6.1.
+ 
+ ## Database setup
+ 
+@@ -40,7 +40,7 @@ The BGE reranker must already be loaded as `BGE_RERANKER`, or you must set `RERA
+ 
+ ### Start the databases
+ 
+-If your local containers already exist, start them:
++If your Oracle and PostgreSQL 19 containers already exist, start them:
+ 
+ ```bash
+ docker start oracle-free pg-oracle-postgres
+@@ -54,7 +54,7 @@ If you need a new PostgreSQL instance, run these commands from the Developer Hub
+ ```bash
+ docker build \
+   -f notebooks/postgresql_vs_oracle_agent_memory/Dockerfile.postgres \
+-  -t pg-oracle-postgres:pg18-bm25 \
++  -t pg-oracle-postgres:pg19-bm25 \
+   notebooks/postgresql_vs_oracle_agent_memory
+ ```
+ 
+@@ -64,7 +64,7 @@ Set `POSTGRES_PASSWORD` privately in your shell, then create the container:
+ docker run -d --name pg-oracle-postgres \
+   -p 127.0.0.1:5547:5432 \
+   -e POSTGRES_PASSWORD -e POSTGRES_DB=pg_oracle \
+-  pg-oracle-postgres:pg18-bm25
++  pg-oracle-postgres:pg19-bm25
+ ```
+ 
+ Use that password in `PG_DSN` below. The image includes both PostgreSQL extensions and configures pg_textsearch in `shared_preload_libraries`. The notebook enables the extensions if needed. An Oracle development database must already be available.
+```
+
+**File**: `notebooks/postgresql_vs_oracle_agent_memory/results/verification.json` (modified, +5/-5)
+```diff
+@@ -1,6 +1,6 @@
+ {
+-  "started_at": "2026-11-06T22:26:31.137417+00:00",
+-  "python": "3.14.2",
++  "started_at": "2026-12-07T14:53:39.176340+00:00",
++  "python": "3.12.5",
+   "oracle": "23.26.3.0.0",
+   "program": "devrel-developerhub-postgresql-versus-oracle-ai-database-for-agent-memory",
+   "checks": {
+@@ -619,7 +619,7 @@
+       "Apache AGE"
+     ]
+   },
+-  "postgres": "18.6 (Debian 18.6-1.pgdg12+2)",
++  "postgres": "19.0 (Debian 19.0-2.pgdg12+1)",
+   "source_sha256": {
+     "corpus.py": "dfb29b1eb145e589cca8dcf3f41e7a938d9bc7e976c6fb09fc76b35d78b0fd59",
+     "qrels.json": "ecf2a3f13aa088050f7f113d68bd273e93213dc6cb7ba9492e917728c6db6fd3",
+@@ -642,7 +642,7 @@
+   ],
+   "extensions": {
+     "vector": "0.8.7",
+-    "pg_textsearch": "1.5.0"
++    "pg_textsearch": "1.6.1"
+   },
+   "retrieval": [
+     {
+@@ -3217,7 +3217,7 @@
+     },
+     "status": "passed"
+   },
+-  "finished_at": "2026-11-06T22:27:05.176678+00:00",
++  "finished_at": "2026-12-07T14:54:11.045281+00:00",
+   "passed_checks": 127,
+   "failed_checks": 0
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #465** (2026-12-07): Compare PostgreSQL 19 and Oracle AI Database for agent memory (@jeremydaly)
+- **PR #464** (closed): build(deps): bump litellm from 1.109.1 to 1.112.2 in /apps/appbooks/inventory_handover (@dependabot[bot])
+- **PR #460** (closed): README: Onboard your coding agent to Oracle AI Database (@jasperan)
+- **PR #458** (2026-12-01): Add the continual learning in token space notebook and appbook (@RichmondAlake)
 - **PR #456** (closed): chore(deps): pnpm update --lockfile-only for the patched versions (@jasperan)
 - **PR #455** (closed): chore(deps): uv lock --upgrade-package for the patched versions (@jasperan)
-- **PR #454** (closed): chore(deps): npm audit fix on the lockfiles (@jasperan)
-- **PR #453** (closed): chore(deps): move vulnerable pinned requirements to their patched versions (@jasperan)
-- **PR #451** (2026-11-27): Fix- RAG to Agent memory (@srinidhi-sat)
-- **PR #449** (2026-11-23): Add session memory notebook using Oracle AI Agent Memory (@jeremydaly)
 
 ---
 
@@ -1492,31 +1979,41 @@ Co-authored-by: Nacho Martinez <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add OCI PostgreSQL RAG chunking comparison sample
+## X. Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `notebooks/postgresql_vs_oracle_agent_memory/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `06eb9674`: Add OCI PostgreSQL RAG chunking comparison sample. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29b65a29`: Demonstrate Oracle retrieval, workflow checkpoints, and cross-thread memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `notebooks/postgresql_vs_oracle_agent_memory/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```jupyter notebook
 // Verified production-grade fix pattern:
-| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./apps/oci-postgres-rag-chunking) |
+## Try the Python integrations
+
+After the SQL comparison and its cleanup cell, run any of the optional examples. Each starts with a pinned install command for the running kernel and uses the same Oracle development schema. No chat model or API key is needed.
+
+| Package | Try it in the notebook |
+| --- | --- |
+| [langchain-oracledb](https://pypi.org/project/langchain-oracledb/) | Ask a LangChain retriever for the AX417 checkout fix and match the returned document ID to the SQL fixture. |
+| [langgraph-oracledb](https://pypi.org/project/langgraph-oracledb/) | Pause a support workflow for approval, reconnect, and resume it using the saved thread ID. |
+| [oracleagentmemory](https://pypi.org/project/oracleagentmemory/) | Record Mina's email preference, then recall it from a fresh client in a later case. Repeat the search for another user to check the scope. |
+
+Use a development schema for these examples. LangChain drops its temporary vector table. LangGraph initializes its standard checkpoint tables and deletes the example thread after resuming it. Oracle AI Agent Memory initializes the dedicated `PG_ORACLE_CASES` store and deletes the example user and associated records after recall. Bo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```jupyter notebook
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The final cell removes the notebook's tables and supporting objects, then closes both connections. Run it after an earlier cell fails while the kernel is available. After a lost kernel, the next setup resets the same fixed objects. Existing models remain loaded. Deleting result files does not remove database objects.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `06eb9674` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29b65a29` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
