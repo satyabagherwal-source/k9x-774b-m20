@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
   "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T04:55:44.244Z",
+  "timestamp": "2026-12-08T21:36:09.774Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unsloth/Qwen3.8-Flash-Next-GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) (Revision: `hf-unsloth`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T04:55:44.244Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T21:36:09.774Z`  
 > **Learning ID**: `learn-huggingface-unsloth-qwen3-8-flash-next-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:55:43.230Z  
+> **Harvest Timestamp**: 2026-12-08T21:36:08.434Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 6103273 downloads | 1830 likes
+- **Stars / Engagement**: 6985009 downloads | 1851 likes
 
 ---
 

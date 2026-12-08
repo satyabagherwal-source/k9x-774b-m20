@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T21:24:58.662Z",
-  "total_records": 3647,
+  "last_updated": "2026-12-08T21:37:05.937Z",
+  "total_records": 3650,
   "domains": {
     "A": {
       "total": 34,
@@ -3377,7 +3377,7 @@
       ]
     },
     "K": {
-      "total": 272,
+      "total": 275,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3650,7 +3650,10 @@
         "domain_intelligence-quality-verification-intelligence-vitejs-vite-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants",
         "DOM-K-E64933D3",
-        "DOM-K-CD839050"
+        "DOM-K-CD839050",
+        "domain_intelligence-quality-verification-intelligence-materializeinc-materialize-core-invariants",
+        "DOM-K-E75F0C1D",
+        "domain_intelligence-quality-verification-intelligence-materializeinc-materialize-learnings-core-inva"
       ]
     },
     "L": {
@@ -24533,8 +24536,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-research-knowledge-intelligence-unsloth-qwen3.md",
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-      "content_hash": "3da6a3098854b2b33dbcb9a2de7ab3b8bbed3e93d839f219d008469849996484",
-      "created_at": "2026-12-04T04:55:44.245Z"
+      "content_hash": "f03b27d29e4c002a24989cca10eab09aa41b098193b1f6760be25ea9306003a3",
+      "created_at": "2026-12-08T21:36:09.775Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor",
@@ -24542,8 +24545,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
-      "content_hash": "1b30c714bc50087e13f7d80b1d735acd3b96f2b8a3db4f6414c386907f1ec0f3",
-      "created_at": "2026-12-04T04:55:55.791Z"
+      "content_hash": "2ef8d0d63afa63395824eab92a77e10e94d62ce8b55fedd8b84c081d73f83c89",
+      "created_at": "2026-12-08T21:36:31.429Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants",
@@ -34777,8 +34780,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ca91d955a48779b9072129a402443e82225db6e40b81051ea1436ee5a454aded",
-      "created_at": "2026-12-08T21:14:22.544Z"
+      "content_hash": "74c8490b20fef3157cb6a4bb9623026f1448b86a9e202c267cab1538c095d247",
+      "created_at": "2026-12-08T21:37:05.937Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -63679,6 +63682,66 @@
       "repository": "rerun-io-rerun-learnings",
       "content_hash": "0ab3c905540f2c77b213b25542a47bb6739f57a8139d5adfec47ff9b9d9946ff",
       "created_at": "2026-12-08T20:42:29.112Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-materializeinc-materialize-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-materializeinc-materialize-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: MaterializeInc/materialize Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-materializeinc-materialize-quality-verification-intelligence-materializeinc-mate.md",
+      "repository": "MaterializeInc/materialize",
+      "content_hash": "70a8a74b52b3fe48bc525a4928148a01c127bf1bcfc231f2331d70189248e7c8",
+      "created_at": "2026-12-08T21:36:27.580Z"
+    },
+    "DOM-K-E75F0C1D": {
+      "record_id": "DOM-K-E75F0C1D",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test: Add a filter-pushdown regression test, fix stale statement-logging checks",
+      "content": "When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "bdf2ca1252a08cfcf04f83618c55d84cb59936f4497519cf5e1215fb563ee889",
+      "summary": "Prevents defects observed in production commit `e40af0b3`: test: Add a filter-pushdown regression test, fix stale statement-logging checks.  -> When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, an",
+      "provenance": {
+        "source_uri": "project://materializeinc-materialize/materializeinc-materialize-learnings.md",
+        "source_version": "0a6deca2",
+        "observed_at": "2026-12-08T21:36:25.206Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (materializeinc-materialize)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of materializeinc-materialize"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.83,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T21:37:01.681Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-materializeinc-materialize-learnings-core-inva": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-materializeinc-materialize-learnings-core-inva",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: materializeinc-materialize-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-materializeinc-materialize-learnings-quality-verification-intelligence-materiali.md",
+      "repository": "materializeinc-materialize-learnings",
+      "content_hash": "69ddc216a7c4730fa5663890505c28081623620bae738c928c49cfe21b94adb0",
+      "created_at": "2026-12-08T21:37:03.800Z"
     }
   }
 }

@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T20:52:54.059Z",
+    "lastChecked": "2026-12-08T21:36:20.818Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T20:52:54.059Z"
+    "lastVerified": "2026-12-08T21:36:20.818Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T21:24:55.665Z",
-    "lastVerified": "2026-12-08T21:24:55.665Z",
+    "lastChecked": "2026-12-08T21:36:30.836Z",
+    "lastVerified": "2026-12-08T21:36:30.836Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -764,8 +764,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T15:49:30.669Z",
-    "lastVerified": "2026-12-08T15:49:30.669Z",
+    "lastChecked": "2026-12-08T21:36:15.866Z",
+    "lastVerified": "2026-12-08T21:36:15.866Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -1075,9 +1075,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-07T17:40:25.042Z",
+    "lastChecked": "2026-12-08T21:36:13.313Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-07T17:40:25.042Z"
+    "lastVerified": "2026-12-08T21:36:13.313Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -4375,14 +4375,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T16:00:12.456Z",
-    "lastVerified": "2026-12-07T16:00:12.456Z",
+    "lastChecked": "2026-12-08T21:36:25.201Z",
+    "lastVerified": "2026-12-08T21:36:25.201Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "0d6c4d8e1da259efc6674e1141341e704ffea3da5583aa0de0e607eb08eca22d",
+    "contentHash": "49ffb435ed1fe1ccdf1f230a5a8fc0f8b0b41fa744b3cd3f9f76e0408ee4478f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7889,9 +7889,9 @@
   "bgreenwell-doxx": {
     "name": "doxx",
     "officialUrl": "https://github.com/bgreenwell/doxx",
-    "lastChecked": "2026-12-07T06:21:44.567Z",
+    "lastChecked": "2026-12-08T21:36:05.841Z",
     "revisionIdentifier": "062819a1",
-    "lastVerified": "2026-12-07T06:21:44.567Z"
+    "lastVerified": "2026-12-08T21:36:05.841Z"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
     "name": "autotrust/GEV-26B-Decide-NVFP4",
@@ -11445,9 +11445,9 @@
   "jtrivedi-wave": {
     "name": "Wave",
     "officialUrl": "https://github.com/jtrivedi/Wave",
-    "lastChecked": "2026-12-05T20:42:38.070Z",
+    "lastChecked": "2026-12-08T21:36:10.928Z",
     "revisionIdentifier": "27b7e1d2",
-    "lastVerified": "2026-12-05T20:42:38.070Z"
+    "lastVerified": "2026-12-08T21:36:10.928Z"
   },
   "digitalbazaar-pyld": {
     "name": "pyld",
@@ -14251,12 +14251,12 @@
     "officialUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T04:55:43.230Z",
-    "lastVerified": "2026-12-04T04:55:43.230Z",
+    "lastChecked": "2026-12-08T21:36:08.434Z",
+    "lastVerified": "2026-12-08T21:36:08.434Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-    "contentHash": "dbdc5fd1f79dbff110a1ed9b42910a8bdbec2eb82edca73b32134e428cebe95d",
+    "contentHash": "d36182174233b72f8e8c7c660d42d66490267526a8aaacf9557727f314517141",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

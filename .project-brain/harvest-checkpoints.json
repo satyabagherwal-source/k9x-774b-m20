@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T21:24:52.154Z",
+  "last_updated": "2026-12-08T21:36:26.849Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "0d6c4d8e1da259efc6674e1141341e704ffea3da5583aa0de0e607eb08eca22d",
-      "verified_at": "2026-12-07T16:00:13.973Z",
+      "content_hash": "49ffb435ed1fe1ccdf1f230a5a8fc0f8b0b41fa744b3cd3f9f76e0408ee4478f",
+      "verified_at": "2026-12-08T21:36:26.848Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T16:00:13.973Z"
+      "last_updated": "2026-12-08T21:36:26.848Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -18171,14 +18171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-      "content_hash": "dbdc5fd1f79dbff110a1ed9b42910a8bdbec2eb82edca73b32134e428cebe95d",
-      "verified_at": "2026-12-04T04:55:43.986Z",
+      "content_hash": "d36182174233b72f8e8c7c660d42d66490267526a8aaacf9557727f314517141",
+      "verified_at": "2026-12-08T21:36:09.464Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:55:43.986Z"
+      "last_updated": "2026-12-08T21:36:09.464Z"
     },
     "baidu/ERNIE-5.5-Flash-Base": {
       "repository": "baidu/ERNIE-5.5-Flash-Base",

@@ -17286,3 +17286,6 @@ Every entry in this ledger must capture:
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `d91c8ae0` | Multi-dimensional audit evidence | 2026-12-08T21:14:17.319Z |
 | `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-12-08T21:24:43.255Z |
 | `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `533d99de` | Multi-dimensional audit evidence | 2026-12-08T21:24:52.145Z |
+| `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T21:36:09.455Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `0a6deca2` | Multi-dimensional audit evidence | 2026-12-08T21:36:26.839Z |
+| `learn-dom-k-e75f0c1d` | `project://materializeinc-materialize` | `0a6deca2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md` | 2026-12-08T21:37:01.739Z |

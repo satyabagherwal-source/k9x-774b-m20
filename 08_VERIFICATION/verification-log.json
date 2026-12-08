@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-MUEV",
-    "timestamp": "2026-12-06T14:24:08.311Z",
-    "repository": "callstack/react-native-paper",
-    "learningId": "learn-github-callstack-react-native-paper",
-    "contentHash": "95f61104e49d929db72e5f67a86e5eb028d023c4b6d83c17f6d9e085e1c1ded6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-MVUR",
-    "timestamp": "2026-12-06T14:24:10.179Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "c6c6bb96a7cb8fbfa873939e246464255ef8147f61a38bdc94f7114e8cb37073",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-6Y4N",
     "timestamp": "2026-12-06T14:39:46.247Z",
     "repository": "ClementTsang/bottom",
@@ -7490,6 +7460,36 @@
     "repository": "iPlug2/iPlug2",
     "learningId": "learn-github-iplug2-iplug2",
     "contentHash": "a11cecc59499452bdb186ee6447d1e2d7dfcb1f9aa0b88c686f8d006bef0b32e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-Y4MJ",
+    "timestamp": "2026-12-08T21:36:09.451Z",
+    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+    "contentHash": "d36182174233b72f8e8c7c660d42d66490267526a8aaacf9557727f314517141",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-YI1D",
+    "timestamp": "2026-12-08T21:36:26.833Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "49ffb435ed1fe1ccdf1f230a5a8fc0f8b0b41fa744b3cd3f9f76e0408ee4478f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

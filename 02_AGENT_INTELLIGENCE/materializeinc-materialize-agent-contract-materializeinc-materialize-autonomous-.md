@@ -4,17 +4,17 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "56b6ef4d",
+  "source_version": "0a6deca2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T16:00:14.274Z",
+  "timestamp": "2026-12-08T21:36:27.200Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `56b6ef4d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T16:00:14.274Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `0a6deca2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T21:36:27.200Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:00:12.456Z  
+> **Harvest Timestamp**: 2026-12-08T21:36:25.201Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6420 stars
+- **Stars / Engagement**: 6422 stars
 
 ---
 
@@ -1093,11 +1093,13 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41469** (2026-12-07): **tracing test: expect non-ASCII header values to be rejected**
-  *Symptoms*: http 1.6.0 (#41429) rejects non-ASCII characters in `HeaderValue` string conversions, so the CLI now refuses `--opentelemetry-header` values like `café` and the non-ascii-header workflow failed: https://buildkite.com/materialize/nightly/builds/19217#01a248c2-437f-4174-9224-bb10b4afbfb0  Assert the rejection and drop the now unused replica.slt.  https://github.com/MaterializeInc/materialize/pull/41294 didn't survive long, but I mostly cared about the panic not being there anymore, so this seems fine to me.
+- **Issue #41505** (2026-12-08): **Redact role passwords from activity log**
+  *Symptoms*: Redacts role passwords from the activity log by turning it into a redacted AST string via `is_sensitive`  ### Motivation  Fixes sql-959  ### Verification  Created a SLT to test redaction
+  **Post-Mortem & Fix Analysis**:
+  > <!-- linear-linkback --> <p><a href="https://linear.app/materializeinc/issue/SQL-959">SQL-959</a></p>
 
-- **Issue #41467** (2026-12-06): **sqllogictest: import and activate CockroachDB v23.1 prepare test**
-  *Symptoms*: ### Motivation  Materialize runs no copy of CockroachDB's logic test for prepared statements, which covers `PREPARE`, `EXECUTE`, `DEALLOCATE` and what invalidates a prepared statement. The old copy was halted at its top, and #37459 deleted it when it imported the v23.1 versions of the other files.  ### Description  - Imports `prepare.slt` from CockroachDB v23.1 in the same way as #37459 imported the other files, and adds it to the fast SLT job. - 174 records need CockroachDB-only syntax or a feature that Materialize lacks. They are marked `onlyif cockroach`, as in the other imported files. - Eight records are Materialize counterparts of such CockroachDB-only records, because later original records depend on them: `::` for CockroachDB's `:::` type annotation, `CREATE ROLE testuser`, `SET database = materialize`, and a `CREATE INDEX` for an inline `INDEX`. Each has a comment that says what was changed. - 19 error expectations that differ only in wording use Materialize's message, and two results follow PostgreSQL where CockroachDB differs.  No original line is removed.  A second commit adds three cases to our own `test/sqllogictest/prepare.slt`, which the imported file cannot check on Materialize: a duplicate `PREPARE` with another definition, and name resolution after `SET database` and after a new table appears earlier in the search path.  ### Verification  Both files pass on `main`, with and without `--auto-index-selects`.  🤖 Generated with [Claude Code](https://claude.com/
+- **Issue #41504** (2026-12-08): **ci: bump boto3 and boto3-stubs to 1.44.19**
+  *Symptoms*: Bumps the ci-builder's pinned `boto3` and `boto3-stubs` from 1.44.2 to 1.44.19. `botocore` moves from 1.44.17 to 1.44.19 with them. `requirements.txt` is regenerated from `requirements.in` with the command in its header.  boto3 1.44.19 is the first release with the AWS Context (`context`) client. With boto3-stubs 1.44.2, pyright rejects `boto3.client("context")`, because the stubs have no overload for that service. This blocks #41500, whose downloadable scripts create that client. I checked this with pyright 1.1.407 against both stub versions: 1.44.2 reports the four errors CI showed on #41500, and 1.44.19 reports none.  1.44.19 rather than the latest release (1.44.20): `--exclude-newer=P3D` rules out 1.44.20 for now.  Both pins carried the comment "Pulls in dependencies that make launchdarkly/cloud tests fail, keep for now" and `# renovate: ignore`. Nightly [19293](https://buildkite.com/materialize/nightly/builds/19293) passed on this branch, including the LaunchDarkly and Cloudtest jobs, so this PR removes the comment and the ignores, and Renovate manages boto3 again.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1114,249 +1116,322 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dcae16ec` (2026-12-06)
-**Commit Message**: cluster-spec-sheet: Fix the QPS sweep on the Docker target (#41464)
+### Incident Patch 1: `e40af0b3` (2026-12-08)
+**Commit Message**: test: Add a filter-pushdown regression test, fix stale statement-logging checks (#41497)
 
-### Motivation
+More test-only changes for bugs that are already fixed.
 
-On the Docker target, the QPS sweep (`qps_envd_strong_scaling`) fails at
-its first point. Setup creates the view and the query clusters as
-`mz_system`, but pgbench connects as `materialize`, so the sweep's
-preflight query fails with a permission error.
+- **Filter pushdown over an `ARRAY` of `ROW`s**
+([SQL-883](https://linear.app/materializeinc/issue/SQL-883), fixed by
+#40510). `ARRAY[ROW(1), ROW(a)]` took its element type from `ROW(1)`, so
+a NULL `a` gave a value outside that type, and the pushdown interpreter
+panicked. `explain/pushdown.slt` now runs the issue's `EXPLAIN FILTER
+PUSHDOWN` and `SELECT` on a part where `a` is NULL in every row. Fails
+on v26.48.0 with soft assertions on, as in CI.
+- **Duplicate ends in statement logging**
+([SQL-377](https://linear.app/materializeinc/issue/SQL-377), fixed by
+#36956). Three workflows in `test/cluster/mzcompose.py` check that no
+statement execution was ended twice, by looking for a log line. #40894
+reworded that line, so the checks could no longer fail. They now look
+for the current text.
 
-### Description
+Closes [SQL-883](https://linear.app/materializeinc/issue/SQL-883):
+#40510 fixed the bug, and this PR adds its test.
+Closes [SQL-377](https://linear.app/materializeinc/issue/SQL-377):
+#36956 fixed the bug, and this PR repairs its checks.
 
-On the Docker target, setup now grants `materialize` `SELECT` on the
-view and `USAGE` on each query cluster. pgbench keeps connecting as
-`materialize`, because statements of `mz_system` are not logged by
-default, which would void the sweep's default-logging series. Cloud
-targets are unchanged, because there setup and pgbench use the same
-role.
+🤖 Generated with 
 
-### Verification
-
-- A local run on the Docker target fails at the preflight on `main` and
-passes with this change.
-- The sweep's unit tests now check that the grants are issued on the
-Docker target and not on a Cloud target.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `misc/python/materialize/test_cluster_spec_sheet_qps.py` (modified, +6/-0)
+**File**: `test/cluster/mzcompose.py` (modified, +3/-3)
 ```diff
-@@ -185,6 +185,11 @@ def run_query(self, query, **kwargs):
-         for i in range(1, 2)
-     ]
-     assert sum("DROP CLUSTER IF EXISTS qps_" in q for q in runner.sql) == 6
-+    assert [q for q in runner.sql if q.startswith("GRANT")] == [
-+        "GRANT SELECT ON qps_gen_view TO materialize",
-+        "GRANT USAGE ON CLUSTER c TO materialize",
-+        "GRANT USAGE ON CLUSTER qps_1 TO materialize",
-+    ] * 6
+@@ -5097,7 +5097,7 @@ def churn_loop() -> None:
+         # but it means the end-of-execution ownership handoff regressed.
+         logs = c.invoke("logs", "materialized", capture=True)
+         assert (
+-            "duplicate end_statement_execution" not in logs.stdout
++            "duplicate end of statement execution" not in logs.stdout
+         ), "statement execution was ended twice; end-of-execution ownership handoff regressed"
  
  
- def test_ten_query_clusters_fit_ten_cluster_account(monkeypatch, tmp_path):
-@@ -202,6 +207,7 @@ class Runner:
-         resized = False
+@@ -5228,7 +5228,7 @@ def peeker() -> None:
+         # survives it, but it means the ownership handoff regressed.
+         logs = c.invoke("logs", "materialized", capture=True)
+         assert (
+-            "duplicate end_statement_execution" not in logs.stdout
++            "duplicate end of statement execution" not in logs.stdout
+         ), "statement execution was ended twice; end-of-execution ownership handoff regressed"
  
-         def run_query(self, query, **kwargs):
-+            assert not query.startswith("GRANT")
-             if query.startswith("CREATE CLUSTER"):
-                 assert len(self.clusters) < 10
-                 self.clusters.add(query.split()[2])
+ 
+@@ -5333,7 +5333,7 @@ def subscriber() -> None:
+         # (the frontend logs the error end; the coordinator defuses its guard).
+         logs = c.invoke("logs", "materialized", capture=True)
+         assert (
+-            "duplicate end_statement_execution" not in logs.stdout
++            "duplicate end of statement execution" not in logs.stdout
+         ), "statement execution was ended twice; end-of-execution ownership handoff regressed"
+ 
+ 
 ```
 
-**File**: `test/cluster-spec-sheet/mzcompose.py` (modified, +6/-0)
+**File**: `test/sqllogictest/explain/pushdown.slt` (modified, +20/-0)
 ```diff
-@@ -1940,12 +1940,18 @@ def run(self, runner: ScenarioRunner) -> None:
-             runner.run_query(
-                 "CREATE VIEW qps_gen_view AS SELECT generate_series AS x FROM generate_series(1, 10)"
-             )
-+            # On Docker, setup runs as mz_system and pgbench connects as materialize.
-+            grant = isinstance(runner.target, DockerTarget)
-+            if grant:
-+                runner.run_query("GRANT SELECT ON qps_gen_view TO materialize")
-             for i in range(self.options.clusters):
-                 cluster = "c" if i == 0 else f"qps_{i}"
-                 if i != 0:
-                     runner.run_query(
-                         f"CREATE CLUSTER {cluster} SIZE '{size}', REPLICATION FACTOR 1"
-                     )
-+                if grant:
-+                    runner.run_query(f"GRANT USAGE ON CLUSTER {cluster} TO materialize")
-                 runner.run_query(
-                     f"CREATE INDEX qps_idx_{i} IN CLUSTER {cluster} ON qps_gen_view (x)"
-                 )
+@@ -236,6 +236,26 @@ SELECT count(*) FROM rt WHERE lower(r) IS NULL
+ ----
+ 2
+ 
++# The element type of `ARRAY[ROW(1), ROW(a)]` has to allow the NULL field
++# that `ROW(a)` holds when `a` is NULL. Otherwise the pushdown interpreter
++# panics on a part where `a` is NULL in every row.
++
++statement ok
++CREATE TABLE null_rows (a int)
++
++statement ok
++INSERT INTO null_rows VALUES (NULL)
++
++query TIIII
++EXPLAIN FILTER PUSHDOWN FOR SELECT * FROM null_rows WHERE array_length(ARRAY[ROW(1), ROW(a)], 1) = 2
++----
++materialize.public.null_rows  1298  1298  1  1
++
++query I
++SELECT count(*) FROM null_rows WHERE array_length(ARRAY[ROW(1), ROW(a)], 1) = 2
++----
++1
++
+ # EXPLAIN FILTER PUSHDOWN FOR MATERIALIZED VIEW is also supported
+ 
+ statement ok
 ```
 
 ---
 
-### Incident Patch 2: `0dd0c73c` (2026-12-07)
-**Commit Message**: test: run upsert-source-race.td for 60 iterations instead of 249 (#41451)
+### Incident Patch 2: `0bcfe617` (2026-12-08)
+**Commit Message**: test: Add regression tests for four bugs that were fixed without one (#41354)
 
-It's been the slowest path in a bunch of PR runs, so would be great to
-cut it down. We also have coverage in other tests for this, so I'm not
-too worried.
+This came from working on the bug triage skill, specifically from the
+items where the skill suggested closing an issue with adding a test.
+Several of these somehow ended up closed without actually adding the
+tests.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Adds regression tests for four fixed bugs. The statements of each test
+fail on the version that its bullet names.
 
-**File**: `test/testdrive/upsert-source-race.td` (modified, +0/-2646)
+- **`FETCH ... WITH (TIMEOUT ...)` on a `SELECT` cursor**
+([SQL-844](https://linear.app/materializeinc/issue/SQL-844), fixed by
+#32335). The `FETCH` waited for the whole result of a slow `SELECT`.
+`test_select_fetch_timeout` fetches with a 1 s timeout from a cursor
+whose peek never answers. It is a Rust test because sqllogictest has no
+per-statement timeout. Fails on v0.146.5.
+- **Role names in `SHOW`**
+([SQL-297](https://linear.app/materializeinc/issue/SQL-297), fixed by
+#35191). `SHOW ROLE MEMBERSHIP`, `SHOW PRIVILEGES` and `SHOW DEFAULT
+PRIVILEGES` put the role name unescaped into their generated query, so a
+crafted name panicked environmentd. `rbac_views.slt` runs the three
+statements with such names. Fails on v26.28.1.
+- **`SUBSCRIBE` in a transaction**
+([SQL-437](https://li
+
+**File**: `src/environmentd/tests/sql.rs` (modified, +29/-0)
 ```diff
-@@ -906,2649 +906,3 @@ $ kafka-ingest format=avro topic=dbzupsert key-format=avro key-schema=${keyschem
+@@ -1090,6 +1090,35 @@ fn test_subscribe_fetch_timeout() {
+     }
+ }
  
- > CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
- > CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAULT INDEX ON mv
--
--> DROP SOURCE upsert CASCADE
--> BEGIN
--> CREATE SOURCE upsert
--  IN CLUSTER ${arg.single-replica-cluster}
--  FROM KAFKA CONNECTION kafka_conn (TOPIC 'testdrive-dbzupsert-${testdrive.seed}')
--
--> CREATE TABLE upsert_tbl FROM SOURCE upsert (REFERENCE "testdrive-dbzupsert-${testdrive.seed}")
--  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_conn
--  ENVELOPE DEBEZIUM
--> COMMIT
--
--> CREATE MATERIALIZED VIEW mv AS SELECT * FROM upsert_tbl
--> CREATE DEFAU
++#[mz_ore::test(tokio::test(flavor = "multi_thread", worker_threads = 1))]
++#[allow(clippy::disallowed_methods)]
++async fn test_select_fetch_timeout() {
++    let server = test_util::TestHarness::default().start().await;
++    let client = server.connect().await.unwrap();
++
++    client
++        .batch_execute("CREATE TABLE t (i INT8)")
++        .await
++        .unwrap();
++    client
++        .batch_execute("INSERT INTO t VALUES (1)")
++        .await
++        .unwrap();
++    client.batch_execute("BEGIN").await.unwrap();
++    // The table's upper never passes this timestamp, so the cursor's peek never answers.
++    client
++        .batch_execute("DECLARE c CURSOR FOR SELECT * FROM t AS OF 9223372036854775807")
++        .await
++        .unwrap();
++
++    let fetch = client.query("FETCH ALL c WITH (TIMEOUT = '1s')", &[]);
++    let rows = tokio::time::timeout(Duration::from_secs(60), fetch)
++        .await
++        .expect("FETCH waited for the peek past its TIMEOUT")
++        .unwrap();
++    assert_eq!(rows.len(), 0);
++}
++
+ #[mz_ore::test]
+ #[allow(clippy::disallowed_methods)]
+ fn test_subscribe_fetch_wait() {
+```
+
+**File**: `test/pgtest-mz/parse-started.pt` (modified, +24/-0)
+```diff
+@@ -68,3 +68,27 @@ BindComplete
+ DataRow {"fields":["1"]}
+ CommandComplete {"tag":"SELECT 1"}
+ ReadyForQuery {"status":"I"}
++
++# The statements of a simple query that follows an unsynced Parse must share
++# one timestamp too. The Parse leaves the session in a single-statement
++# transaction, and the sleep moves the global timestamp forward between the
++# first and the last read.
++send
++Parse {"query": "SELECT 1"}
++Query {"query": "SELECT 1 FROM pg_type LIMIT 1; SELECT mz_unsafe.mz_sleep(1) FROM pg_type LIMIT 1; SELECT 1 FROM pg_type LIMIT 1"}
++----
++
++until
++ReadyForQuery
++----
++ParseComplete
++RowDescription {"fields":[{"name":"?column?"}]}
++DataRow {"fields":["1"]}
++CommandComplete {"tag":"SELECT 1"}
++RowDescription {"fields":[{"name":"?column?"}]}
++DataRow {"fields":["NULL"]}
++CommandComplete {"tag":"SELECT 1"}
++RowDescription {"fields":[{"name":"?column?"}]}
++DataRow {"fields":["1"]}
++CommandComplete {"tag":"SELECT 1"}
++ReadyForQuery {"status":"I"}
+```
+
+**File**: `test/sqllogictest/rbac_views.slt` (modified, +26/-0)
+```diff
+@@ -531,6 +531,32 @@ materialize  NULL         NULL  table       r1      INSERT
+ materialize  NULL         NULL  table       r1      SELECT
+ PUBLIC       NULL         NULL  type        PUBLIC  USAGE
+ 
++# SHOW ROLE MEMBERSHIP, SHOW PRIVILEGES and SHOW DEFAULT PRIVILEGES generate a
++# query that holds the role name in a string literal. If the name were not
++# escaped, each role name below would end the literal and append a second
++# statement.
++
++statement ok
++CREATE ROLE "x', member, 'USAGE')) q WHERE true ORDER BY q.*; SELECT 1; --"
++
++statement ok
++SHOW ROLE MEMBERSHIP FOR "x', member, 'USAGE')) q WHERE true ORDER BY q.*; SELECT 1; --"
++
++statement ok
++DROP ROLE "x', member, 'USAGE')) q WHERE true ORDER BY q.*; SELECT 1; --"
++
++statement ok
++CREATE ROLE "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
++
++statement ok
++SHOW PRIVILEGES FOR "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
++
++statement ok
++SHOW DEFAULT PRIVILEGES FOR "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
++
++statement ok
++DROP ROLE "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
++
+ # Prepration to be able to drop roles
+ statement ok
+ REVOKE r2 FROM r1
+```
+
+**File**: `test/sqllogictest/transactions.slt` (modified, +27/-0)
+```diff
+@@ -1549,6 +1549,33 @@ COMPLETE 0
+ 1
+ COMPLETE 1
+ 
++# A SUBSCRIBE in a transaction must not release the read holds that an earlier
++# SELECT of the transaction took: the second SELECT needs them.
++
++statement ok
++CREATE TABLE subscribe_txn_holds (a int)
++
++statement ok
++BEGIN
++
++query I
++SELECT * FROM subscribe_txn_holds
++----
++
++statement ok
++DECLARE c CURSOR FOR SUBSCRIBE (SELECT 1) AS OF 0
++
++query III
++FETCH 0 c
++----
++
++query I
++SELECT * FROM subscribe_txn_holds
++----
++
++statement ok
++ROLLBACK
++
+ # Cleanup.
+ 
+ statement ok
+```
+
+---
+
+### Incident Patch 3: `cca10623` (2026-12-08)
+**Commit Message**: arrow-util: Reject overflowing Decimal128 scale factors (#41009)
+
+Parquet exports could silently write the wrong number when rescaling a
+numeric value overflowed the Decimal128 scale factor. Check the power of
+ten before multiplying by the coefficient and report the existing
+out-of-range error.
+
+The Parquet testdrive suite checks that exporting `1E+30` as an
+unconstrained numeric returns that error.
+
+Closes: [SS-167](https://linear.app/materializeinc/issue/SS-167)
+
+**File**: `src/arrow-util/src/builder.rs` (modified, +3/-2)
+```diff
+@@ -1108,8 +1108,9 @@ impl ArrowColumn {
+                         )
+                     })?;
+ 
+-                    let value = coefficient
+-                        .checked_mul(10_i128.pow(scale_diff))
++                    let value = 10_i128
++                        .checked_pow(scale_diff)
++                        .and_then(|factor| coefficient.checked_mul(factor))
+                         .ok_or_else(|| {
+                             anyhow::anyhow!("Decimal value {} out of range for parquet", dec)
+                         })?;
+```
+
+**File**: `test/testdrive/copy-s3-roundtrip-minio.td` (modified, +4/-0)
+```diff
+@@ -350,6 +350,10 @@ contains:Cannot represent special numeric value
+   WITH (AWS CONNECTION = aws_conn, FORMAT = 'parquet');
+ contains:cannot represent decimal value
+ 
++! COPY (SELECT '1E+30'::numeric) TO 's3://copytos3/parquet_test/numeric_overflow'
++  WITH (AWS CONNECTION = aws_conn, FORMAT = 'parquet');
++contains:out of range for parquet
++
+ > CREATE TABLE t2 (a NUMERIC, b NUMERIC(38, 15), c NUMERIC(38, 0), d NUMERIC(38, 5));
+ > INSERT INTO t2 VALUES (1234, -1234, 1234, 1234);
+ > INSERT INTO t2 VALUES (123456789.123456789, -123456789.12345678912345, 1234567890000, 123456789.12345);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41469** (2026-12-07): tracing test: expect non-ASCII header values to be rejected (@def-)
-- **PR #41467** (2026-12-06): sqllogictest: import and activate CockroachDB v23.1 prepare test (@ggevay)
-- **PR #41464** (2026-12-06): cluster-spec-sheet: Fix the QPS sweep on the Docker target (@ggevay)
-- **PR #41462** (2026-12-07): testdrive: Pass in CI env. flag (@def-)
-- **PR #41460** (2026-12-06): chore(deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88e2 (@materialize-renovate[bot])
-- **PR #41458** (2026-12-06): chore(deps): update ci-and-tests (@materialize-renovate[bot])
+- **PR #41505** (2026-12-08): Redact role passwords from activity log (@SangJunBak)
+- **PR #41504** (2026-12-08): ci: bump boto3 and boto3-stubs to 1.44.19 (@sjwiesman)
+- **PR #41499** (2026-12-08): mysql-cdc: Restore GTID settings after a failed test file (@peterdukelarsen)
+- **PR #41498** (2026-12-08): sql-parser: Document the `TableFactor` variants (@ggevay)
+- **PR #41497** (2026-12-08): test: Add a filter-pushdown regression test, fix stale statement-logging checks (@ggevay)
+- **PR #41494** (2026-12-08): adapter: Correct two comments on upgrading a Started transaction (@ggevay)
 
 ---
 
@@ -1376,36 +1451,35 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cluster-spec-sheet: Fix the QPS sweep on the Docker target
+## X. test: Add a filter-pushdown regression test, fix stale statement-logging checks
 
 **RULE**:
-When implementing operations in `misc/python/materialize/test_cluster_spec_sheet_qps.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dcae16ec`: cluster-spec-sheet: Fix the QPS sweep on the Docker target. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e40af0b3`: test: Add a filter-pushdown regression test, fix stale statement-logging checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/python/materialize/test_cluster_spec_sheet_qps.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/cluster/mzcompose.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    assert [q for q in runner.sql if q.startswith("GRANT")] == [
-        "GRANT SELECT ON qps_gen_view TO materialize",
-        "GRANT USAGE ON CLUSTER c TO materialize",
-        "GRANT USAGE ON CLUSTER qps_1 TO materialize",
-    ] * 6
-            assert not query.startswith("GRANT")
+            "duplicate end of statement execution" not in logs.stdout
+            "duplicate end of statement execution" not in logs.stdout
+            "duplicate end of statement execution" not in logs.stdout
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            "duplicate end_statement_execution" not in logs.stdout
+            "duplicate end_statement_execution" not in logs.stdout
+            "duplicate end_statement_execution" not in logs.stdout
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dcae16ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e40af0b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

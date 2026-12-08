@@ -17253,3 +17253,6 @@
 | `CYCLE-20261208-6069` | `2026-12-08T21:14:17.313Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12984` | Yes (`3f615aad...`) |
 | `CYCLE-20261208-JF5E` | `2026-12-08T21:24:43.250Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`a1c36ace...`) |
 | `CYCLE-20261208-JM0B` | `2026-12-08T21:24:52.139Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12985` | Yes (`a11cecc5...`) |
+| `CYCLE-20261208-Y4MJ` | `2026-12-08T21:36:09.451Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`d3618217...`) |
+| `CYCLE-20261208-YI1D` | `2026-12-08T21:36:26.833Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12986` | Yes (`49ffb435...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T21:37:01.739Z` | `materializeinc-materialize` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E75F0C1D` [Domain K] | Yes (`bdf2ca12...`) |

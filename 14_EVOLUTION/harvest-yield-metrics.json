@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T21:24:52.151Z",
-  "total_cycles_completed": 16303,
-  "total_learnings_persisted": 16303,
-  "total_rules_promoted": 14064,
+  "last_updated": "2026-12-08T21:36:26.845Z",
+  "total_cycles_completed": 16305,
+  "total_learnings_persisted": 16305,
+  "total_rules_promoted": 14065,
   "history": [
-    {
-      "timestamp": "2026-12-08T04:38:37.894Z",
-      "repository": "tursodatabase/libsql",
-      "learningId": "learn-github-tursodatabase-libsql",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T04:48:49.499Z",
-      "repository": "GensPI/Vidu-S3",
-      "learningId": "learn-huggingface-genspi-vidu-s3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T04:48:52.076Z",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T21:24:52.151Z",
       "repository": "iPlug2/iPlug2",
       "learningId": "learn-github-iplug2-iplug2",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T21:36:09.462Z",
+      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T21:36:26.845Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "56b6ef4d",
+    "sourceVersion": "0a6deca2",
     "license": "NOASSERTION",
-    "contentHash": "0d6c4d8e1da259efc6674e1141341e704ffea3da5583aa0de0e607eb08eca22d",
-    "lastHarvestedAt": "2026-12-07T16:00:13.965Z",
+    "contentHash": "49ffb435ed1fe1ccdf1f230a5a8fc0f8b0b41fa744b3cd3f9f76e0408ee4478f",
+    "lastHarvestedAt": "2026-12-08T21:36:26.839Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -12075,8 +12075,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-flash-next-gguf",
     "license": "Open-Source",
-    "contentHash": "dbdc5fd1f79dbff110a1ed9b42910a8bdbec2eb82edca73b32134e428cebe95d",
-    "lastHarvestedAt": "2026-12-04T04:55:43.977Z",
+    "contentHash": "d36182174233b72f8e8c7c660d42d66490267526a8aaacf9557727f314517141",
+    "lastHarvestedAt": "2026-12-08T21:36:09.455Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf"
   },
   "hf-baidu-ernie-5.5-flash-base": {

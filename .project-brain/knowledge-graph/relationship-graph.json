@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-08T20:02:35.507Z",
+  "updated_at": "2026-12-08T21:37:01.735Z",
   "statistics": {
-    "total_nodes": 828,
-    "total_edges": 307,
+    "total_nodes": 829,
+    "total_edges": 308,
     "domain_distribution": {
       "D": 458,
       "M": 1,
       "H": 181,
       "J": 27,
-      "K": 67,
+      "K": 68,
       "L": 14,
       "G": 1,
       "F": 47,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 299,
+      "CONSTRAINED_BY_ARCHITECTURE": 300,
       "VERIFIED_BY_TEST": 4,
       "STYLED_BY_DESIGN": 4
     }
@@ -18469,6 +18469,29 @@
       ],
       "created_at": "2026-12-08T20:02:35.507Z",
       "updated_at": "2026-12-08T20:02:35.507Z"
+    },
+    "DOM-K-E75F0C1D": {
+      "id": "DOM-K-E75F0C1D",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test: Add a filter-pushdown regression test, fix stale statement-logging checks",
+      "summary": "Prevents defects observed in production commit `e40af0b3`: test: Add a filter-pushdown regression test, fix stale statement-logging checks.  -> When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, an",
+      "confidence": 0.83,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://materializeinc-materialize/materializeinc-materialize-learnings.md",
+        "source_version": "0a6deca2",
+        "observed_at": "2026-12-08T21:36:25.206Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (materializeinc-materialize)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-08T21:37:01.735Z",
+      "updated_at": "2026-12-08T21:37:01.735Z"
     }
   },
   "edges": [
@@ -21541,6 +21564,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-97D7F08E [H] with Domain G",
       "created_at": "2026-12-08T13:22:27.336Z"
+    },
+    {
+      "id": "EDGE-AB09EFC52F56",
+      "sourceId": "DOM-K-E75F0C1D",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-E75F0C1D [K] with Domain G",
+      "created_at": "2026-12-08T21:37:01.735Z"
     }
   ]
 }
