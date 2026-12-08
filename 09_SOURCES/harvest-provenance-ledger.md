@@ -17253,3 +17253,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen4-35b-a3b-gguf` | `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T19:13:58.186Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `f6ed5718` | Multi-dimensional audit evidence | 2026-12-08T19:14:08.649Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `ab8bc7fc` | Multi-dimensional audit evidence | 2026-12-08T19:14:11.228Z |
+| `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-08T19:29:36.980Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `c8736462` | Multi-dimensional audit evidence | 2026-12-08T19:29:39.788Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `fe234d14` | Multi-dimensional audit evidence | 2026-12-08T19:29:49.250Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `d83b5cd2` | Multi-dimensional audit evidence | 2026-12-08T19:29:52.523Z |

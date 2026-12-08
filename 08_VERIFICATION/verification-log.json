@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-5L6I",
-    "timestamp": "2026-12-06T10:26:46.266Z",
-    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-    "contentHash": "52430e508ac615b55db0bc96a3f92508d8fde995498cf7e5093aa0b50ac0174f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-66SI",
-    "timestamp": "2026-12-06T10:27:14.274Z",
-    "repository": "NervJS/taro",
-    "learningId": "learn-github-nervjs-taro",
-    "contentHash": "fb57cc954fc2aa249595b1fec284c7b496dfa15fb7ba9a870ad339beefa1de79",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-P2RR",
-    "timestamp": "2026-12-06T10:41:55.527Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-Base",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "c71afaa9d5679976b3c8d4b5403f64ad7d61bed249eab8ec5fb529ae7c787ecc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-P6SX",
-    "timestamp": "2026-12-06T10:42:00.753Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-H4DS",
     "timestamp": "2026-12-06T11:03:43.984Z",
     "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -7490,6 +7430,66 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-FE8E",
+    "timestamp": "2026-12-08T19:29:36.974Z",
+    "repository": "microsoft/Mage-VL-Cowork",
+    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+    "contentHash": "7c6fccee4429865f21c190d56042fc9e5d72b9bb84e80017ef6a77f33c3fe16f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-FGEE",
+    "timestamp": "2026-12-08T19:29:39.782Z",
+    "repository": "domcyrus/rustnet",
+    "learningId": "learn-github-domcyrus-rustnet",
+    "contentHash": "f3122059a7184044e17120b14149b6ab9a29fa7bf58891d4669865a2ac029379",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-FNP8",
+    "timestamp": "2026-12-08T19:29:49.244Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "cf0939e9e46862e5506e571d4945feeca3af9d894465922d3a8feacc6249680a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-FQ85",
+    "timestamp": "2026-12-08T19:29:52.517Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "1191238d9a659dceec776774c96411e7d47fa271c894aa7c5c8853371fb6ecfb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

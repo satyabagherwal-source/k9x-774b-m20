@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T19:14:18.459Z",
+  "last_updated": "2026-12-08T19:30:04.113Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32531,
+  "total_items": 32538,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216017,9 +216017,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity-trufflehog-learnings",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d601e1ad63b7881a64a973a17954d9be26e38f10318b2138d28481e18619a5f",
+      "content_hash": "e3ea7022ac50014afe99faeeeaeb5e8d6b42f86573a7971fc62428a56310f083",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:35:07.032Z"
+      "persisted_at": "2026-12-08T19:30:04.113Z"
     },
     "learn-huggingface-cloudflare-clef-flash": {
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -226362,8 +226362,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "a6483ef0",
-      "content_hash": "2daa6789cda8575fd82c7f6eddbea593ecf87fc1651c2f1a794e0f1ef4d418ee",
+      "source_version": "fe234d14",
+      "content_hash": "cf0939e9e46862e5506e571d4945feeca3af9d894465922d3a8feacc6249680a",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -226466,6 +226466,11 @@
           "number": 12933,
           "title": "remove every copy of an item without panicking",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12972,
+          "title": "Changed secret locator for OpenAI secrets to be the last 4 characters, matching",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226473,7 +226478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:34:52.555Z",
+      "verified_at": "2026-12-08T19:29:48.821Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226515,10 +226520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "a6483ef0",
-      "content_hash": "c7f044b82e63e9f9cbe91d45459569a283001a3dca3f83e86c4ed034b79aaa3d",
+      "source_version": "fe234d14",
+      "content_hash": "05d34c2bbd9b5de99d8ab8be64b2ae2868f78eea87d7603d56313e19de948b04",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T13:34:53.769Z"
+      "persisted_at": "2026-12-08T19:29:50.081Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog",
@@ -226527,10 +226532,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "a6483ef0",
-      "content_hash": "6025b66abe13c1f8ca2f445993712df2fc55c647b6884c78dc7194cfdce6e4dd",
+      "source_version": "fe234d14",
+      "content_hash": "f9218071704f015c3c3556acf06aa8ba3741e14796c94689d68b64e5664979c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:34:54.127Z"
+      "persisted_at": "2026-12-08T19:29:50.439Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -227986,8 +227991,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "820c7f00",
-      "content_hash": "39e8f3d64c14a0dfa0b78fa6805f6a8c1099215f292099e0e6b0347bd3931530",
+      "source_version": "d83b5cd2",
+      "content_hash": "1191238d9a659dceec776774c96411e7d47fa271c894aa7c5c8853371fb6ecfb",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -228115,6 +228120,11 @@
           "number": 12764,
           "title": "reject invalid tag_match values on HTTP MCP calls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12973,
+          "title": "route search helpers through MemoryClient",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228122,7 +228132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T13:57:32.884Z",
+      "verified_at": "2026-12-08T19:29:52.100Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228164,10 +228174,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "820c7f00",
-      "content_hash": "332717a3b71de2d1d93798633f055cddcd2f81239f51b7561ef8c51acca0fdfd",
+      "source_version": "d83b5cd2",
+      "content_hash": "f62c229bb65cb08ef7684372c40a569064428ba8a4af67b60dde2e5156a056ba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:57:33.761Z"
+      "persisted_at": "2026-12-08T19:29:53.365Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -228176,10 +228186,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "820c7f00",
-      "content_hash": "01192ebad81649006a8660e19b0aa31d85705f23fa54d76885e20407553585ff",
+      "source_version": "d83b5cd2",
+      "content_hash": "fe5ff29449bb8492f7403dfa1867c3319c55306debe17f5fac4cb5f3f4882a4a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:57:34.004Z"
+      "persisted_at": "2026-12-08T19:29:53.742Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -228188,10 +228198,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "820c7f00",
-      "content_hash": "725841af37d253fe792f81680ef545058f764aacaccc101caa73a3076eac70b8",
+      "source_version": "d83b5cd2",
+      "content_hash": "c88b11b1f0914318991a0afecbb2d0ca2cdbe0fc2d80bd1d1801c7b8385b91ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:57:34.220Z"
+      "persisted_at": "2026-12-08T19:29:54.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -228426,8 +228436,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "bd21f6e2",
-      "content_hash": "66ffad56392b97498d6941c9f3f080c43b3c06d579379e3f12f079c495997dd6",
+      "source_version": "c8736462",
+      "content_hash": "f3122059a7184044e17120b14149b6ab9a29fa7bf58891d4669865a2ac029379",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -228495,6 +228505,11 @@
           "number": 12695,
           "title": "check Linux CapEff CAP_NET_RAW even for UID 0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12971,
+          "title": "move a passive open to ESTABLISHED on the peer's ACK",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228502,7 +228517,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T04:21:48.324Z",
+      "verified_at": "2026-12-08T19:29:39.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228544,10 +228559,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "bd21f6e2",
-      "content_hash": "8d6fb9fb61a731fc8bde78db6a584f1ae4a7116cb8e4a819aeca9cd64436db77",
+      "source_version": "c8736462",
+      "content_hash": "8e76f9fb861d9b7ba806cfba460f2d4185330d430dc9e2d596f399ab2c3ffd09",
       "domain_letter": "B",
-      "persisted_at": "2026-12-07T04:21:49.227Z"
+      "persisted_at": "2026-12-08T19:29:40.702Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -228556,10 +228571,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "bd21f6e2",
-      "content_hash": "143e22c38cc1b23e855fd198f7bdf7f6a616e1dd905a9df75aa8b7253d247d4a",
+      "source_version": "c8736462",
+      "content_hash": "314a1e820f00474c813c90988a8b5c9e7e7b7d6d7d94c5a953a60c4f03532c35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:21:49.470Z"
+      "persisted_at": "2026-12-08T19:29:41.054Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -228672,9 +228687,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fee0b90b9718dcbb931d7794e04863d282abec7ecf6bbca532108755d52a154",
+      "content_hash": "2d762728c8527e8167a2eb10a21a698f55efc4448ab739c08dabd4116e2bd592",
       "domain_letter": "B",
-      "persisted_at": "2026-12-07T04:21:59.518Z"
+      "persisted_at": "2026-12-08T19:29:59.871Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -228684,9 +228699,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a26606121563b001708fca88b2fc1b7a8c65d2d742ab69edb7ac04035319fb1",
+      "content_hash": "339041b76817fccdbe6368b5c3d3b076add29773d9b1f9d392b6b954cd3befe7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:21:59.768Z"
+      "persisted_at": "2026-12-08T19:30:00.227Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -262263,9 +262278,9 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b9fbe09a051d737f896d8d0e7eb37c9387d34690f197e9673ffcd28bd106b62",
+      "content_hash": "b4f02a506d5e15ef23a15203ecdd391a7b26902d099b337db84ec4864e112003",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T13:35:06.621Z"
+      "persisted_at": "2026-12-08T19:30:03.733Z"
     },
     "learn-huggingface-microsoft-florence-2-base": {
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
@@ -278744,7 +278759,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/Mage-VL-Cowork",
       "source_version": "hf-microsoft-mage-vl-cowork",
-      "content_hash": "3cbc8c049604423d916661ae2cbe50b452ec9ff03c3e686c7b30195606125abc",
+      "content_hash": "7c6fccee4429865f21c190d56042fc9e5d72b9bb84e80017ef6a77f33c3fe16f",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md",
       "promoted_rules": [],
@@ -278753,7 +278768,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T03:02:56.948Z",
+      "verified_at": "2026-12-08T19:29:36.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278770,9 +278785,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "repository": "microsoft/Mage-VL-Cowork",
       "source_version": "hf-microsoft-mage-vl-cowork",
-      "content_hash": "38c888a5d19fa0a22e0ed6c2912bb01aaefb18397897ad73fa6cfcc7c729f126",
+      "content_hash": "50425bd2d6c73b3d3add6e1ca4dc9685ff92f61581180ce347bce636d5854a2f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:02:57.549Z"
+      "persisted_at": "2026-12-08T19:29:37.428Z"
     },
     "learn-github-sweetpad-dev-sweetpad": {
       "learning_id": "learn-github-sweetpad-dev-sweetpad",
@@ -278916,9 +278931,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
       "source_version": "HEAD",
-      "content_hash": "b40c8df483bed77796e7b7d1e9aec258b6da2efae11f4204c330e2c462c556c3",
+      "content_hash": "4fb99c57a020ed6e12a8303f570ccff8c006e89b45f69d3657fed5ba4a663e42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T03:03:41.981Z"
+      "persisted_at": "2026-12-08T19:30:01.092Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
@@ -452694,6 +452709,96 @@
       "content_hash": "96df4a4d6ffc2ae292ddf0ac8c8d2412416bf7900908a040b503affb66b6a585",
       "domain_letter": "D",
       "persisted_at": "2026-12-08T19:14:16.039Z"
+    },
+    "rule-12971": {
+      "learning_id": "rule-12971",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12971,
+      "title": "move a passive open to ESTABLISHED on the peer's ACK",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "c8736462",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:29:39.358Z"
+    },
+    "candidate_directive-move-a-passive-open-to-established-on-the-peer-s-ack": {
+      "item_id": "candidate_directive-move-a-passive-open-to-established-on-the-peer-s-ack",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FGRI-move-a-passive-open-to-established-on-the-peer-s-ack.md",
+      "title": "move a passive open to ESTABLISHED on the peer's ACK",
+      "repository": "domcyrus/rustnet",
+      "source_version": "c8736462",
+      "content_hash": "31797ea0b4b2b8f888656ff6d8b1cec1ed736a55e1fca1454612fc7cb0b15314",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T19:29:40.262Z"
+    },
+    "rule-12972": {
+      "learning_id": "rule-12972",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12972,
+      "title": "Changed secret locator for OpenAI secrets to be the last 4 characters, matching",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "fe234d14",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:29:48.821Z"
+    },
+    "candidate_directive-changed-secret-locator-for-openai-secrets-to-be-the-last-4-characters-matching": {
+      "item_id": "candidate_directive-changed-secret-locator-for-openai-secrets-to-be-the-last-4-characters-matching",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FYLD-changed-secret-locator-for-openai-secrets-to-be-the-last-4-characters-matching.md",
+      "title": "Changed secret locator for OpenAI secrets to be the last 4 characters, matching",
+      "repository": "trufflesecurity-trufflehog-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6fe124c56ec6b0f8af3f7ce63faa08de9ca1f29c088b4eda4c5038fdd2c8946e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T19:30:03.362Z"
+    },
+    "rule-12973": {
+      "learning_id": "rule-12973",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12973,
+      "title": "route search helpers through MemoryClient",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "d83b5cd2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:29:52.100Z"
+    },
+    "candidate_directive-route-search-helpers-through-memoryclient": {
+      "item_id": "candidate_directive-route-search-helpers-through-memoryclient",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FQL3-route-search-helpers-through-memoryclient.md",
+      "title": "route search helpers through MemoryClient",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "d83b5cd2",
+      "content_hash": "47d1a24bafd5bc5b2a3333e12288f027f7069aa30011757c6bba2340029a0565",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-08T19:29:52.992Z"
+    },
+    "candidate_directive-tcp-move-a-passive-open-to-established-on-the-peer-s-ack": {
+      "item_id": "candidate_directive-tcp-move-a-passive-open-to-established-on-the-peer-s-ack",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FVLT-tcp-move-a-passive-open-to-established-on-the-peer-s-ack.md",
+      "title": "tcp): move a passive open to ESTABLISHED on the peer's ACK",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2337185fa4dad8633a55344b94e429a5e9694ad5e3a35eee1cb7676f912ea075",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T19:29:59.491Z"
     }
   },
   "ai-builder-brain": {

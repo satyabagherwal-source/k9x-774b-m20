@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T19:14:18.191Z",
+  "last_updated": "2026-12-08T19:30:03.733Z",
   "total_records": 3639,
   "domains": {
     "A": {
@@ -14353,8 +14353,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "c7f044b82e63e9f9cbe91d45459569a283001a3dca3f83e86c4ed034b79aaa3d",
-      "created_at": "2026-12-08T13:34:53.769Z"
+      "content_hash": "05d34c2bbd9b5de99d8ab8be64b2ae2868f78eea87d7603d56313e19de948b04",
+      "created_at": "2026-12-08T19:29:50.081Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -14589,8 +14589,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "332717a3b71de2d1d93798633f055cddcd2f81239f51b7561ef8c51acca0fdfd",
-      "created_at": "2026-12-07T13:57:33.761Z"
+      "content_hash": "f62c229bb65cb08ef7684372c40a569064428ba8a4af67b60dde2e5156a056ba",
+      "created_at": "2026-12-08T19:29:53.365Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -14760,8 +14760,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "8d6fb9fb61a731fc8bde78db6a584f1ae4a7116cb8e4a819aeca9cd64436db77",
-      "created_at": "2026-12-07T04:21:49.227Z"
+      "content_hash": "8e76f9fb861d9b7ba806cfba460f2d4185330d430dc9e2d596f399ab2c3ffd09",
+      "created_at": "2026-12-08T19:29:40.702Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -14778,8 +14778,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "9fee0b90b9718dcbb931d7794e04863d282abec7ecf6bbca532108755d52a154",
-      "created_at": "2026-12-07T04:21:59.518Z"
+      "content_hash": "2d762728c8527e8167a2eb10a21a698f55efc4448ab739c08dabd4116e2bd592",
+      "created_at": "2026-12-08T19:29:59.871Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -24097,8 +24097,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "5b9fbe09a051d737f896d8d0e7eb37c9387d34690f197e9673ffcd28bd106b62",
-      "created_at": "2026-12-08T13:35:06.621Z"
+      "content_hash": "b4f02a506d5e15ef23a15203ecdd391a7b26902d099b337db84ec4864e112003",
+      "created_at": "2026-12-08T19:30:03.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -27096,8 +27096,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-research-knowledge-intelligence-microsoft-mage-vl-co.md",
       "repository": "microsoft/Mage-VL-Cowork",
-      "content_hash": "38c888a5d19fa0a22e0ed6c2912bb01aaefb18397897ad73fa6cfcc7c729f126",
-      "created_at": "2026-12-04T03:02:57.549Z"
+      "content_hash": "50425bd2d6c73b3d3add6e1ca4dc9685ff92f61581180ce347bce636d5854a2f",
+      "created_at": "2026-12-08T19:29:37.428Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -27114,8 +27114,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-learnings-research-knowledge-intelligence-hf-microso.md",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
-      "content_hash": "b40c8df483bed77796e7b7d1e9aec258b6da2efae11f4204c330e2c462c556c3",
-      "created_at": "2026-12-04T03:03:41.981Z"
+      "content_hash": "4fb99c57a020ed6e12a8303f570ccff8c006e89b45f69d3657fed5ba4a663e42",
+      "created_at": "2026-12-08T19:30:01.092Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",

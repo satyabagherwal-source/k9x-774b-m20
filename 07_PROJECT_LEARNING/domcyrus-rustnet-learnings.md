@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `bd21f6e2`  
+> **Source Version**: `c8736462`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T04:21:47.169Z  
+> **Timestamp**: 2026-12-08T19:29:37.768Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T04:21:46.984Z  
+> **Harvest Timestamp**: 2026-12-08T19:29:37.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5577 stars
+- **Stars / Engagement**: 5612 stars
 
 ---
 
@@ -2530,247 +2530,261 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a893f20e` (2026-12-06)
-**Commit Message**: fix(privileges): check Linux CapEff CAP_NET_RAW even for UID 0 (#780)
+### Incident Patch 1: `c8736462` (2026-12-08)
+**Commit Message**: fix(tcp): move a passive open to ESTABLISHED on the peer's ACK (#787)
 
-* fix(privileges): check Linux CapEff CAP_NET_RAW even for UID 0
-
-* Clarify container capture permissions and fix changelog placement
-
-* Apply rustfmt to the shared capture hint
+A connection a local listener accepts went SYN_RECEIVED on the peer's
+SYN, but only an outgoing ACK moved it to ESTABLISHED. The ACK that
+completes a passive open is the peer's, inbound (RFC 9293 section
+3.10.7.4), so a peer that connected and closed before this host sent
+anything stayed SYN_RECEIVED to the end.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Add a `w` shortcut on the Graph and Details tabs to toggle scrolling traffic and lifecycle waves between `60s` (default) and zoomed `30s` windows with independent per-window vertical scaling, plus `[view] graph_window` (`"60s"` or `"30s"`) in `config.toml` (#776)
+@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Buffer TUI frame writes and bracket non-empty updates with DEC Mode 2026 synchronized updates when the terminal supports ANSI escape sequences, skipping writes on unchanged frames (#776)
+ - Keep scrolling graphs animating at the 20 fps heartbeat while the Help overlay is open instead of throttling visible background graphs to 500 ms (#776)
+ - Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
++- Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
  
- ### Fixed
-+- Check Linux effective `CAP_NET_RAW` capability during startup privilege preflight even when running as UID 0 (such as restricted containers), unifying the capability check with `--doctor`
+ ### Documentation
+ - Refresh the README positioning (English, Simplified Chinese, Japanese), surface official distribution repositories (including Arch Linux `extra`, Void Linux, Homebrew Core, Alpine `community`, Nixpkgs, WinGet, Scoop Main, and `cargo binstall`), and document Void Linux and `--doctor` in the installation and usage guides
+```
+
+**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +35/-1)
+```diff
+@@ -30,7 +30,10 @@ fn update_tcp_state(current_state: TcpState, flags: &TcpFlags, is_outgoing: bool
+         (TcpState::Unknown, true, false, false, false) if !is_outgoing => TcpState::SynReceived,
+         (TcpState::Unknown, true, false, false, false) if is_outgoing => TcpState::SynSent,
+         (TcpState::SynSent, true, true, false, false) if !is_outgoing => TcpState::Established,
+-        (TcpState::SynReceived, false, true, false, false) if is_outgoing => TcpState::Established,
++        // The peer's ACK of our SYN-ACK completes a passive open (RFC 9293
++        // §3.10.7.4). An ACK of ours shows it completed too, when the peer's
++        // ACK was not captured.
++        (TcpState::SynReceived, false, true, false, false) => TcpState::Established,
+ 
+         // This might happen if we start parsing connections after the SYN-ACK
+         (TcpState::Unknown, false, true, false, false) => TcpState::Established,
+@@ -1507,6 +1510,37 @@ mod tests {
+         assert_eq!(new_state, TcpState::Closed);
+     }
+ 
++    #[test]
++    fn test_tcp_passive_open_and_close() {
++        // A local listener: the peer connects, then closes first, with no
++        // data sent by this host in between.
++        let flags = |syn, ack, fin| TcpFlags {
++            syn,
++            ack,
++            fin,
++            rst: false,
++        };
++        let steps = [
++            (flags(true, false, false), false, TcpState::SynReceived),
++            (flags(true, true, false), true, TcpState::SynReceived),
++            // the peer's ACK of the SYN-ACK completes the handshake
++            (flags(false, true, false), false, TcpState::Established),
++            (flags(false, true, true), false, TcpState::CloseWait),
++            (flags(false, true, true), true, TcpState::LastAck),
++            (flags(false, true, false), false, TcpState::Closed),
++        ];
++        let mut state = TcpState::Unknown;
++        for (i, (flags, is_outgoing, expected)) in steps.iter().enumerate() {
++            state = update_tcp_state(state, flags, *is_outgoing);
++            assert_eq!(state, *expected, "step {i}");
++        }
++
++        // An ACK of ours also shows the handshake completed, when the peer's
++        // ACK was not captured.
++        let state = update_tcp_state(TcpState::SynReceived, &flags(false, true, false), true);
++        assert_eq!(state, TcpState::Established);
++    }
++
+     use crate::network::types::TcpAnalytics;
+ 
+     /// Fixed capture-time base for segment tests that don't care about time.
+```
+
+---
+
+### Incident Patch 2: `5e646de4` (2026-12-07)
+**Commit Message**: fix(dpi): classify SSH and OpenVPN on port 443 instead of HTTPS (#782)
+
+analyze_tcp_packet sent every payload on port 443 to analyze_https, which
+answers HTTPS for any payload of five bytes or more, TLS record or not.
+That check runs before the SSH and OpenVPN ones, so SSH served on 443
+(ssh.github.com:443, for one) and OpenVPN over TCP on 443 were labelled
+HTTPS, and the connection kept the first label.
+
+On port 443, leave payloads that the SSH check recognises (the
+identification string or a binary packet) and OpenVPN hard resets to
+their own checks. TLS handshakes and alerts are still classified as
+before on any port, and other payloads on 443 are still HTTPS.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - Eliminate braille graph shimmering by quantizing scrolling lookups to whole horizontal dot steps in absolute sample space across Graph, Details, and Overview mini-waves, and avoid flat-segment `.ceil()` height blips (#776)
  - Buffer TUI frame writes and bracket non-empty updates with DEC Mode 2026 synchronized updates when the terminal supports ANSI escape sequences, skipping writes on unchanged frames (#776)
  - Keep scrolling graphs animating at the 20 fps heartbeat while the Help overlay is open instead of throttling visible background graphs to 500 ms (#776)
++- Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
+ 
+ ### Documentation
+ - Refresh the README positioning (English, Simplified Chinese, Japanese), surface official distribution repositories (including Arch Linux `extra`, Void Linux, Homebrew Core, Alpine `community`, Nixpkgs, WinGet, Scoop Main, and `cargo binstall`), and document Void Linux and `--doctor` in the installation and usage guides
 ```
 
-**File**: `src/doctor.rs` (modified, +10/-33)
+**File**: `crates/rustnet-core/src/network/dpi/mod.rs` (modified, +52/-12)
 ```diff
-@@ -14,13 +14,16 @@ use std::path::Path;
- #[cfg(target_os = "freebsd")]
- use std::path::PathBuf;
+@@ -114,11 +114,14 @@ pub(crate) fn analyze_tcp_packet(
+         });
+     }
  
-+#[cfg(target_os = "linux")]
-+use crate::network::privileges::is_running_in_container;
-+#[cfg(any(test, target_os = "linux"))]
-+use crate::network::privileges::{CAP_NET_RAW, CONTAINER_CAPTURE_HINT};
+-    // 2. Check for TLS/HTTPS (port 443, TLS handshake, or cleartext TLS alert)
+-    if (local_port == PORT_HTTPS
+-        || remote_port == PORT_HTTPS
+-        || https::is_tls_handshake(payload)
+-        || https::is_tls_alert(payload))
++    // 2. Check for TLS/HTTPS (port 443, TLS handshake, or cleartext TLS alert).
++    //    SSH and OpenVPN are often run on port 443 to get through firewalls.
++    //    SSH packets and OpenVPN hard resets have signatures of their own, so
++    //    leave those to the checks below rather than call them HTTPS by port.
++    if (https::is_tls_handshake(payload)
++        || https::is_tls_alert(payload)
++        || ((local_port == PORT_HTTPS || remote_port == PORT_HTTPS)
++            && !is_ssh_or_openvpn_signature(payload)))
+         && let Some(tls_result) = https::analyze_https(payload)
+     {
+         return Some(DpiResult {
+@@ -183,6 +186,12 @@ pub(crate) fn analyze_tcp_packet(
+     None
+ }
+ 
++/// Whether a TCP payload is recognisably SSH (an identification string or a
++/// binary packet) or an OpenVPN hard reset, whichever port it is on.
++fn is_ssh_or_openvpn_signature(payload: &[u8]) -> bool {
++    ssh::is_likely_ssh(payload) || openvpn::analyze_openvpn_tcp(payload, false).is_some()
++}
 +
- #[cfg(any(test, target_os = "linux"))]
- const CAP_SETGID: u64 = 6;
- #[cfg(any(test, target_os = "linux"))]
- const CAP_SETUID: u64 = 7;
- #[cfg(any(test, target_os = "linux"))]
--const CAP_NET_RAW: u64 = 13;
--#[cfg(any(test, target_os = "linux"))]
- const CAP_SYS_ADMIN: u64 = 21;
- #[cfg(any(test, target_os = "linux"))]
- const CAP_PERFMON: u64 = 38;
-@@ -471,11 +474,7 @@ fn evaluate_linux_capture_privileges(
+ /// Analyze a UDP packet payload
+ pub(crate) fn analyze_udp_packet(
+     payload: &[u8],
+@@ -339,11 +348,17 @@ pub(crate) fn analyze_udp_packet(
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    use crate::network::types::{OpenVpnPacketType, WireGuardPacketType};
++    use crate::network::types::{OpenVpnPacketType, SshConnectionState, WireGuardPacketType};
  
-     if is_root {
-         if in_container {
--            hints.push(
--                "If running in Docker/Kubernetes, add capabilities:\n  \
--                 --cap-add=NET_RAW --cap-add=BPF --cap-add=PERFMON --net=host --pid=host"
--                    .to_string(),
--            );
-+            hints.push(CONTAINER_CAPTURE_HINT.to_string());
-         } else {
-             hints.push(
-                 "Grant CAP_NET_RAW in the process capability set (UID 0 alone is not sufficient when capabilities are dropped)"
-@@ -507,11 +506,7 @@ fn evaluate_linux_capture_privileges(
-             "Set capabilities (packet capture only, no eBPF): sudo setcap 'cap_net_raw+eip' {exe_hint}"
-         ));
-         if in_container {
--            hints.push(
--                "If running in Docker, add these flags:\n  \
--                 --cap-add=NET_RAW --cap-add=BPF --cap-add=PERFMON --net=host --pid=host"
--                    .to_string(),
--            );
-+            hints.push(CONTAINER_CAPTURE_HINT.to_string());
-         }
-         DoctorCheck {
-             id: "capture_privileges",
-@@ -1693,28 +1688,9 @@ fn find_in_path(program: &str) -> Option<PathBuf> {
-         .find(|candidate| candidate.is_file())
- }
- 
--#[cfg(target_os = "linux")]
--fn is_running_in_container() -> bool {
--    if std::fs::metadata("/.dockerenv").is_ok() {
--        return true;
--    }
--    std::fs::read_to_string("/proc/self/cgroup")
--        .is_ok_and(|c| c.contains("docker") || c.contains("kubepods") || c.contains("lxc"))
--}
--
- #[cfg(target_os = "linux")]
- fn read_linux_cap_eff() -> Option<u64> {
--    let status = std::fs::read_to_string("/proc/self/status").ok()?;
--    parse_cap_eff_from_status(&status)
--}
--
--#[cfg(any(test, target_os = "linux"))]
--fn parse_cap_eff_from_status(status: &str) -> Option<u64> {
--    status
--        .lines()
--        .find(|line| line.starts_with("CapEff:"))
--        .and_then(|line| line.split_whitespace().nth(1))
--        .and_then(|hex| u64::from_str_radix(hex, 16).ok())
-+    network::privileges::read_linux_cap_eff().ok()
- }
- 
- #[cfg(target_os = "linux")]
-@@ -1833,7 +1809,8 @@ mod tests {
      #[test]
-     fn parse_cap_eff_extracts_hex_capability_mask() {
-         let status = "Name:\trustnet\nCapPrm:\t0000000000002000\nCapEff:\t000000c000002000\n";
--        let mask = parse_cap_eff_from_status(status).expect("CapEff should parse");
-+        let mask =
-+            network::privileges::parse_cap_eff_from_status(status).expect("CapEff should parse");
-         assert!(cap_is_set(mask, CAP_NET_RAW));
-         assert!(cap_is_set(mask, CAP_PERFMON));
-         assert!(cap_is_set(mask, CAP_BPF));
-```
-
-**File**: `src/network/privileges.rs` (modified, +109/-38)
-```diff
-@@ -113,66 +113,93 @@ pub fn check_packet_capture_privileges() -> Result<PrivilegeStatus> {
+     fn dispatches_ssh_signatures_on_standard_and_alternate_ports() {
+-        for (local, remote) in [(50_000, 22), (22, 50_000), (50_000, 2222)] {
++        for (local, remote) in [
++            (50_000, 22),
++            (22, 50_000),
++            (50_000, 2222),
++            (50_000, PORT_HTTPS),
++            (PORT_HTTPS, 50_000),
++        ] {
+             for outgoing in [false, true] {
+                 let result =
+                     analyze_tcp_packet(b"SSH-2.0-OpenSSH_8.9\r\n", local, remote, outgoing)
+@@ -360,6 +375,16 @@ mod tests {
+                     (!outgoing).then_some("OpenSSH_8.9")
+                 );
+                 assert!(analyze_tcp_packet(b"SSH", local, remote, outgoing).is_none());
++
++                // The key exchange that follows the banners.
++                let mut kexinit = vec![0, 0, 0, 100, 10, 20];
++                kexinit.resize(104, 0);
++                let result = analyze_tcp_packet(&kexinit, local, remote, outgoing)
++                    .expect("SSH packet should be classified");
++                let ApplicationProtocol::Ssh(info) = result.application else {
++                    panic!("expected SSH KEXINIT on {local}:{remote}");
++                };
++                assert_eq!(info.connection_state, SshConnectionState::KeyExchange);
+             }
+         }
      }
- }
+@@ -443,11 +468,26 @@ mod tests {
+         frame.extend_from_slice(&14u16.to_be_bytes());
+         frame.extend_from_slice(&packet);
  
--#[cfg(target_os = "linux")]
--fn check_linux_privileges() -> Result<PrivilegeStatus> {
--    use std::fs;
--
--    let is_root = is_root_user();
--
--    if is_root {
--        info!("Running as root - all privileges available");
--        return Ok(PrivilegeStatus::sufficient());
--    }
-+/// Linux `CAP_NET_RAW` capability bit (required for read-only packet capture).
-+#[cfg(any(test, target_os = "linux"))]
-+pub(crate) const CAP_NET_RAW: u64 = 13;
- 
--    debug!("Not running as root, checking capabilities");
-+#[cfg(any(test, target_os = "linux"))]
-+pub(crate) const CONTAINER_CAPTURE_HINT: &str = "For Docker, add --cap-add=NET_RAW. For Kubernetes, add NET_RAW to the container's securityContext.capabilities.add list.";
- 
--    let status = fs::read_to_string("/proc/self/status")
--        .map_err(|e| anyhow!("Failed to read /proc/self/status: {}", e))?;
--
--    // Parse CapEff (effective capabilities) line
--    let cap_value = status
-+/// Parse the hexadecimal `CapEff` bitmask from Linux `/proc/self/status` contents.
-+#[cfg(any(test, target_os = "linux"))]
-+pub(crate) fn parse_cap_eff_from_status(status: &str) -> Option<u64> {
-+    status
-         .lines()
-         .find(|line| line.starts_with("CapEff:"))
-         .and_then(|line| line.split_whitespace().nth(1))
-         .and_then(|cap_hex| u64::from_str_radix(cap_hex, 16).ok())
--        .ok_or_else(|| anyhow!("Failed to parse effective capabilities"))?;
--
--    debug!("Current effective capabilities: 0x{:x}", cap_value);
--
--    // Required capability for read-only packet capture (no promiscuous mode)
--    const CAP_NET_RAW: u64 = 13; // For packet capture
-+}
- 
--    let mut missing = Vec::new();
-+/// Read the current process's effective Linux capability mask from `/proc/self/status`.
-+#[cfg(target_os = "linux")]
-+pub(crate) fn read_linux_cap_eff() -> Result<u64> {
-+    let status = std::fs::read_to_string("/proc/self/status")
-+        .map_err(|e| anyhow!("Failed to read /proc/self/status: {}", e))?;
-+    parse_cap_eff_from_status(&status)
-+        .ok_or_else(|| anyhow!("Failed to parse effective capabilities"))
-+}
- 
-+#[cfg(any(test, target_os = "linux"))]
-+fn evaluate_linux_privileges(is_root: bool, cap_value: u64, in_container: bool) -> PrivilegeStatus {
-+    // Always verify CAP_NET_RAW in CapEff, even for UID 0: containers
-+    // frequently run as root with raw-socket capabilities dropped.
-     if (cap_value & (1u64 << CAP_NET_RAW)) != 0 {
--        debug!("CAP_NET_RAW: present");
--        return Ok(PrivilegeStatus::sufficient());
--    } else {
--        debug!("CAP_NET_RAW: missing");
--        missing.push("CAP_NET_RAW capability (required for packet capture)".to_string());
-+        return PrivilegeStatus::sufficient();
-     }
- 
-+    if is_root {
-+        let missing = vec![
-+            "CAP_NET_RAW capability (required for packet capture; running as UID 0 without CAP_NET_RAW)"
-+                .to_string(),
-+        ];
-+        let instructions = if in_container {
-+            vec![CONTAINER_CAPTURE_HINT.to_string()]
-+        } else {
-+            vec![
-+                "Grant CAP_NET_RAW in the process capability set (UID 0 alone is not sufficient when capabilities are dropped)"
-+                    .to_string(),
-+            ]
-+        };
-+        return PrivilegeStatus::insufficient(missing, instructions);
-+    }
-+
-+    let missing = vec!["CAP_NET_RAW capability (required for packet capture)".to_string()];
-     let mut instructions = vec![
-         "Run with sudo: sudo rustnet".to_string(),
-         "Set capabilities (modern Linux 5.8+, with eBPF): sudo setcap 'cap_net_raw,cap_bpf,cap_perfmon+eip' $(which rustnet)".to_string(),
-         "Set capabilities (packet capture only, no eBPF): sudo setcap 'cap_net_raw+eip' $(which rustnet)".to_string(),
-     ];
- 
--    // Add Docker-specific instructions if it looks like we're in a container
--    if is_running_in_container() {
--        instructions.push(
--            "If running in Docker, add these flags:\n  \
--             --cap-add=NET_RAW --cap-add=BPF --cap-add=PERFMON \
--             --net=host --pid=host"
--                .to_string(),
--        );
-+    if in_container {
-+        instructions.push(CONTAINER_CAPTURE_HINT.to_string());
-     }
- 
--    Ok(PrivilegeStatus::insufficient(missing, instructions))
-+    PrivilegeStatus::insufficient(missing, instructions)
-+}
-+
-+#[cfg(target_os = "linux")]
-+fn check_linux_privileges() -> Result<PrivilegeStatus> {
-+    let is_root = is_root_user();
-+    let cap_value = read_linux_cap_eff()?;
-+
-+    debug!("Current effective capabilities: 0x{:x}", cap_value);
-+
-+    let status = evaluate_linux_privileges(is_root, cap_value, is_running_in_container());
-+    if status.has_privileges {
-+        if is_root {
-+            info!("Running as root with CAP_NET_RAW - packet capture privileges available");
-+        } else {
-+            debug!("CAP_NET_RAW: present");
+-        let result = analyze_tcp_packet(&frame, 50_000, PORT_OPENVPN, true).unwrap();
+-        assert!(matches!(
+-            result.application,
+-            ApplicationProtocol::OpenVpn(_)
+-        ));
++        // OpenVPN is often run on the HTTPS port as well.
++        for port in [PORT_OPENVPN, PORT_HTTPS] {
++            let result = analyze_tcp_packet(&frame, 50_000, port, true).unwrap();
++            assert!(matches!(
++                result.application,
++                ApplicationProtocol::OpenVpn(_)
++            ));
 +        }
 +    }
++
++    #[test]
++    fn other_payloads_on_https_port_stay_https() {
++        // A TLS application data record, and bytes from the middle of one.
++        for payload in [
++            &[0x17, 0x03, 0x03, 0x00, 0x05, 1, 2, 3, 4, 5][..],
++            &[0x9c; 32][..],
++        ] {
++            let result = analyze_tcp_packet(payload, 50_000, PORT_HTTPS, true).unwrap();
++            assert!(matches!(result.application, ApplicationProtocol::Https(_)));
++        }
+     }
+ 
+     #[test]
+```
+
+---
+
+### Incident Patch 3: `ff5e42f2` (2026-12-07)
+**Commit Message**: fix(deps): update serde_json to 1.0.157 (#784)
+
+* fix(deps): update serde_json to 1.0.157
+
+* Keep the existing serde_json manifest requirement
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## [Unreleased]
+ 
++### Security
++- Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650
++
+ ### Added
+ - Add `--doctor` (with `--doctor-format text|json`) to perform a read-only check of packet capture privileges, interface selection, process attribution (`eBPF`/`PKTAP`/`ETW`/`sockstat`), platform sandboxing, `config.toml`, and optional GeoIP/Kubernetes setup without opening a live capture
+ - Add a `w` shortcut on the Graph and Details tabs to toggle scrolling traffic and lifecycle waves between `60s` (default) and zoomed `30s` windows with independent per-window vertical scaling, plus `[view] graph_window` (`"60s"` or `"30s"`) in `config.toml` (#776)
+```
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -2755,9 +2755,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #781** (2026-12-06): Remove em dash from README tagline (@domcyrus)
-- **PR #780** (2026-12-06): fix(privileges): check Linux CapEff CAP_NET_RAW even for UID 0 (@domcyrus)
-- **PR #779** (2026-12-05): docs: fix Windows Terminal glyph troubleshooting (@domcyrus)
-- **PR #778** (2026-12-05): Anchor relative Unix output paths to the working directory (@domcyrus)
-- **PR #777** (2026-12-05): feat: add --doctor setup diagnostics and refresh README positioning (@domcyrus)
-- **PR #776** (2026-12-05): fix(ui): eliminate braille graph shimmer and add 30s/60s window toggle (@domcyrus)
+- **PR #787** (2026-12-08): fix(tcp): move a passive open to ESTABLISHED on the peer's ACK (@IamYipi)
+- **PR #786** (2026-12-08): chore(deps): bump rustc-hash from 2.1.3 to 2.1.4 in the rust-dependencies group (@dependabot[bot])
+- **PR #785** (2026-12-08): chore(deps): bump rust from 1.99-slim to 1.100-slim in the docker group (@dependabot[bot])
+- **PR #784** (2026-12-07): fix(deps): update serde_json to 1.0.157 (@domcyrus)
+- **PR #783** (2026-12-07): chore(deps): bump the rust-dependencies group with 2 updates (@dependabot[bot])
+- **PR #782** (2026-12-07): fix(dpi): classify SSH and OpenVPN on port 443 instead of HTTPS (@IamYipi)
 
 ---
 
@@ -2790,13 +2804,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. privileges): check Linux CapEff CAP_NET_RAW even for UID 0
+## X. tcp): move a passive open to ESTABLISHED on the peer's ACK
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a893f20e`: privileges): check Linux CapEff CAP_NET_RAW even for UID 0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8736462`: tcp): move a passive open to ESTABLISHED on the peer's ACK. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2804,7 +2818,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Check Linux effective `CAP_NET_RAW` capability during startup privilege preflight even when running as UID 0 (such as restricted containers), unifying the capability check with `--doctor`
+- Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2814,4 +2828,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a893f20e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8736462` are properly handled with clean fallback behavior.

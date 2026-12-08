@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T19:14:17.576Z",
+  "updated_at": "2026-12-08T19:29:58.922Z",
   "stats": {
-    "total_discovered": 15915,
-    "approved_pending_harvest": 15131,
+    "total_discovered": 15916,
+    "approved_pending_harvest": 15132,
     "harvested_count": 0,
     "rejected_count": 784,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 15132,
       "OFFICIAL_DOCUMENTATION": 446,
-      "STANDARDS_AND_SPECIFICATIONS": 203,
+      "STANDARDS_AND_SPECIFICATIONS": 204,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 108,
       "LEGAL_AND_REGULATORY": 3,
@@ -344672,6 +344672,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
         "fileName": "projectdiscovery-nuclei-learnings.md"
+      }
+    },
+    "SRC-4414E131C177": {
+      "id": "SRC-4414E131C177",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293",
+      "title": "IETF RFC 9293",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:29:58.922Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
+        "fileName": "domcyrus-rustnet-learnings.md"
       }
     }
   }

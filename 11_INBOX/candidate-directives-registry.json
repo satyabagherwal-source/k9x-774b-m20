@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T19:14:17.930Z",
+  "last_updated": "2026-12-08T19:30:03.362Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123608,6 +123608,59 @@
       "source_repo": "projectdiscovery-nuclei",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9E7FDF-offlinehttp-panic.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-FGRI",
+      "directive_title": "move a passive open to ESTABLISHED on the peer's ACK",
+      "source_repo": "domcyrus/rustnet",
+      "source_commit": "c8736462",
+      "staged_file": "11_INBOX/candidate-directives/CD-FGRI-move-a-passive-open-to-established-on-the-peer-s-ack.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-FYLD",
+      "directive_title": "Changed secret locator for OpenAI secrets to be the last 4 characters, matching",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FYLD-changed-secret-locator-for-openai-secrets-to-be-the-last-4-characters-matching.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FQL3",
+      "directive_title": "route search helpers through MemoryClient",
+      "source_repo": "doobidoo/mcp-memory-service",
+      "source_commit": "d83b5cd2",
+      "staged_file": "11_INBOX/candidate-directives/CD-FQL3-route-search-helpers-through-memoryclient.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-FVLT",
+      "directive_title": "tcp): move a passive open to ESTABLISHED on the peer's ACK",
+      "source_repo": "domcyrus-rustnet-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FVLT-tcp-move-a-passive-open-to-established-on-the-peer-s-ack.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-F811DF",
+      "directive_title": "Changed secret locator for OpenAI secrets to be the last 4 characters, matching",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F811DF-changed-secret-locator-for-openai-secret.md",
       "staged_date": "2026-12-08"
     }
   ]

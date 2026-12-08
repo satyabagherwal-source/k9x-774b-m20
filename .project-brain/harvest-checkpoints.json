@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T19:14:11.237Z",
+  "last_updated": "2026-12-08T19:29:52.537Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "39e8f3d64c14a0dfa0b78fa6805f6a8c1099215f292099e0e6b0347bd3931530",
-      "verified_at": "2026-12-07T13:57:33.208Z",
+      "content_hash": "1191238d9a659dceec776774c96411e7d47fa271c894aa7c5c8853371fb6ecfb",
+      "verified_at": "2026-12-08T19:29:52.536Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T13:57:33.208Z"
+      "last_updated": "2026-12-08T19:29:52.536Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "2daa6789cda8575fd82c7f6eddbea593ecf87fc1651c2f1a794e0f1ef4d418ee",
-      "verified_at": "2026-12-08T13:34:52.999Z",
+      "content_hash": "cf0939e9e46862e5506e571d4945feeca3af9d894465922d3a8feacc6249680a",
+      "verified_at": "2026-12-08T19:29:49.263Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:34:52.999Z"
+      "last_updated": "2026-12-08T19:29:49.263Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "66ffad56392b97498d6941c9f3f080c43b3c06d579379e3f12f079c495997dd6",
-      "verified_at": "2026-12-07T04:21:48.651Z",
+      "content_hash": "f3122059a7184044e17120b14149b6ab9a29fa7bf58891d4669865a2ac029379",
+      "verified_at": "2026-12-08T19:29:39.801Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T04:21:48.651Z"
+      "last_updated": "2026-12-08T19:29:39.802Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -17841,14 +17841,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-mage-vl-cowork",
-      "content_hash": "3cbc8c049604423d916661ae2cbe50b452ec9ff03c3e686c7b30195606125abc",
-      "verified_at": "2026-12-04T03:02:57.288Z",
+      "content_hash": "7c6fccee4429865f21c190d56042fc9e5d72b9bb84e80017ef6a77f33c3fe16f",
+      "verified_at": "2026-12-08T19:29:36.993Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:02:57.288Z"
+      "last_updated": "2026-12-08T19:29:36.993Z"
     },
     "Qwen/Qwen3-Embedding-0.6B": {
       "repository": "Qwen/Qwen3-Embedding-0.6B",

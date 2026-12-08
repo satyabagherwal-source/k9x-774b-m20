@@ -17220,3 +17220,7 @@
 | `CYCLE-20261208-V9US` | `2026-12-08T19:13:58.180Z` | `unsloth/Qwen4-35B-A3B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | Yes (`6c76863b...`) |
 | `CYCLE-20261208-VHXH` | `2026-12-08T19:14:08.645Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12969` | Yes (`9832de5e...`) |
 | `CYCLE-20261208-VJX3` | `2026-12-08T19:14:11.223Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12970` | Yes (`537d3311...`) |
+| `CYCLE-20261208-FE8E` | `2026-12-08T19:29:36.974Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`7c6fccee...`) |
+| `CYCLE-20261208-FGEE` | `2026-12-08T19:29:39.782Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12971` | Yes (`f3122059...`) |
+| `CYCLE-20261208-FNP8` | `2026-12-08T19:29:49.244Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12972` | Yes (`cf0939e9...`) |
+| `CYCLE-20261208-FQ85` | `2026-12-08T19:29:52.517Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12973` | Yes (`1191238d...`) |
