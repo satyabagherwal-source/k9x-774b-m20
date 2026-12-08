@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
   "source_version": "hf-tencent-hy-simulmt-30b-a3b-fp8",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T21:32:30.231Z",
+  "timestamp": "2026-12-08T11:45:09.102Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tencent/Hy-SimulMT-30B-A3B-FP8](https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8) (Revision: `hf-tencent`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T21:32:30.231Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T11:45:09.102Z`  
 > **Learning ID**: `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8](https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:32:29.035Z  
+> **Harvest Timestamp**: 2026-12-08T11:45:07.535Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: translation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 367 downloads | 39 likes
+- **Stars / Engagement**: 375 downloads | 40 likes
 
 ---
 

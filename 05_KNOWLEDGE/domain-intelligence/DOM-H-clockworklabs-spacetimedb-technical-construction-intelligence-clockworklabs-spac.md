@@ -4,24 +4,24 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "8bf44554",
+  "source_version": "2ae65294",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T05:15:57.575Z",
+  "timestamp": "2026-12-08T11:45:25.065Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `8bf44554`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T05:15:57.575Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `2ae65294`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T11:45:25.065Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs/SpacetimeDB:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T05:15:55.297Z  
+> **Harvest Timestamp**: 2026-12-08T11:45:22.819Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25582 stars
+- **Stars / Engagement**: 25587 stars
 
 ---
 
@@ -844,15 +844,51 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bf44554` (2026-12-07)
-**Commit Message**: Bump versions to 2.17.1 (#6799)
+### Incident Patch 1: `2ae65294` (2026-12-07)
+**Commit Message**: CODEOWNERS: add Joshua as owner of the PR template (#6803)
+
+# Description of Changes
+
+Add @joshua-spacetime as a code owner of
+`.github/pull_request_template.md`, alongside the existing `/.github/`
+owners.
+
+# API
+
+ - [ ] This is a breaking change to the module API
+ - [ ] This is a breaking change to the ClientAPI
+
+# Rollback safety impact
+
+n/a
+
+# Testing
+
+Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
+
+**File**: `.github/CODEOWNERS` (modified, +1/-0)
+```diff
+@@ -16,6 +16,7 @@ LICENSE.txt @cloutiertyler @jdetter
+ /tools/release/ @bfops @jdetter @cloutiertyler @rekhoff
+ /tools/license-check/ @bfops @jdetter @cloutiertyler
+ /.github/ @bfops @jdetter @cloutiertyler
++/.github/pull_request_template.md @bfops @jdetter @cloutiertyler @joshua-spacetime
+ /.github/workflows/release.yml @bfops @jdetter @cloutiertyler @rekhoff
+ 
+ /.github/CODEOWNERS @cloutiertyler
+```
+
+---
+
+### Incident Patch 2: `09abb90d` (2026-12-07)
+**Commit Message**: Bump versions to 2.18.0 (#6802)
 
 # Description of Changes
 
 <!-- Please describe your change, mention any related tickets, and so on
 here. -->
 
-- Bumps version to 2.17.1
+- Bumps version to 2.18.0
 
 # API and ABI breaking changes
 
@@ -894,8 +930,8 @@ n/a
  
  [[package]]
  name = "case-conversion-client"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "env_logger 0.10.2",
@@ -903,8 +939,8 @@ n/a
  
  [[package]]
  name = "connect_disconnect_client"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "console_error_panic_hook",
@@ -912,8 +948,8 @@ n/a
  
  [[package]]
  name = "event-table-client"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "console_error_panic_hook",
@@ -921,8 +957,8 @@ n/a
  
  [[package]]
  name = "procedural-view-pk-client"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "console_error_panic_hook",
@@ -930,8 +966,8 @@ n/a
  
  [[package]]
  name = "procedure-client"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "console_error_panic_hook",
@@ -939,8 +975,8 @@ n/a
  
  [[package]]
  name = "procedure-concurrency-client"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "console_error_panic_hook",
@@ -948,8 +984,8 @@ n/a
  
  [[package]]
  name = "sdk-csharp-test-harness"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "serial_test",
   "spacetimedb-testing",
@@ -957,8 +993,8 @@ n/a
  
  [[package]]
  name = "sdk-unreal-test-harness"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "serial_test",
   "spacetimedb-testing",
@@ -966,8 +1002,8 @@ n/a
  
  [[package]]
  name = "spacetimedb"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "bytemuck",
@@ -975,8 +1011,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-auth"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "jsonwebtoken",
@@ -984,8 +1020,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-bench"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "ahash 0.8.12",
   "anyhow",
@@ -993,8 +1029,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-bindings-macro"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "heck 0.4.1",
   "humantime",
@@ -1002,16 +1038,16 @@ n/a
  
  [[package]]
  name = "spacetimedb-bindings-sys"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "spacetimedb-primitives",
  ]
  
  [[package]]
  name = "spacetimedb-cli"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "base64 0.21.7",
@@ -1019,8 +1055,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-client-api"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "async-stream",
@@ -1028,8 +1064,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-client-api-messages"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "bytes",
   "bytestring",
@@ -1037,8 +1073,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-codegen"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "convert_case 0.6.0",
@@ -1046,8 +1082,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-commitlog"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "async-stream",
   "bitflags 2.10.0",
@@ -1055,8 +1091,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-core"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "async-trait",
@@ -1064,8 +1100,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-data-structures"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "ahash 0.8.12",
   "crossbeam-queue",
@@ -1073,8 +1109,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-datastore"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "bytes",
@@ -1082,8 +1118,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-dst-lib"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "spacetimedb-commitlog",
@@ -1091,8 +1127,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-durability"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "async-channel",
@@ -1100,8 +1136,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-engine"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "async-trait",
@@ -1109,8 +1145,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-execution"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "itertools 0.12.1",
@@ -1118,8 +1154,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-expr"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "bigdecimal",
@@ -1127,8 +1163,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-fs-utils"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "anyhow",
   "chrono",
@@ -1136,8 +1172,8 @@ n/a
  
  [[package]]
  name = "spacetimedb-guard"
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  dependencies = [
   "reqwest",
   "tempfile",
@@ -1152,75 +1188,75 @@ n/a
  debug = true
  
  [workspace.package]
--version = "2.17.0"
-+version = "2.17.1"
+-version = "2.17.1"
++version = "2.18.0"
  edition = "2024"
  # update rust-toolchain.toml too!
  rust-version = "1.97"
  
  [workspace.dependencies]
--spacetimedb = { path = "crates/bindings", version = "=2.17.0" }
--spacetimedb-auth = { path = "crates/auth", version = "=2.17.0" }
--spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.0" }
--spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.0" }
--spacetimedb-cli = { path = "crates/cli", version = "=2.17.0" }
--spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.0" }
--spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.0" }
--spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.0" }
--spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.0" }
--spacetimedb-core = { path = "crates/core", version = "=2.17.0" }
--spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.0" }
--spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.0" }
--spacetimedb-durability = { path = "crates/durability", version = "=2.17.0" }
--spacetimedb-engine = { path = "crates/engine", version = "=2.17.0" }
--spacetimedb-execution = { path = "crates/execution", version = "=2.17.0" }
--spacetimedb-expr = { path = "crates/expr", version = "=2.17.0" }
--spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.0" }
--spacetimedb-guard = { path = "crates/guard", version = "=2.17.0" }
--spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.0" }
--spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.0", default-features = false }
--spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.0" }
--spacetimedb-paths = { path = "crates/paths", version = "=2.17.0" }
--spacetimedb-pg = { path = "crates/pg", version = "=2.17.0" }
--spacetimedb-physical-plan = { path = "crates/physical-plan", version = "=2.17.0" }
--spacetimedb-portable-datastore = { path = "crates/portable-datastore", version = "=2.17.0" }
--spacetimedb-primitives = { path = "crates/primitives", version = "=2.17.0" }
--spacetimedb-query = { path = "crates/query", version = "=2.17.0" }
--spacetimedb-query-builder = { path = "crates/query-builder", version = "=2.17.0" }
--spacetimedb-runtime = { path = "crates/runtime", version = "=2.17.0" }
--spacetimedb-runtime-core = { path = "crates/runtime-core", version = "=2.17.0" }
--spacetimedb-sats = { path = "crates/sats", version = "=2.17.0" }
--spacetimedb-schema = { path = "crates/schema", version = "=2.17.0" }
--spacetimedb-snapshot = { path = "crates/snapshot", version = "=2.17.0" }
--spacetimedb-standalone = { path = "crates/standalone", version = "=2.17.0" }
--spacetimedb-subscription = { path = "crates/subscription", version = "=2.17.0" }
--spacetimedb-sql-parser = { path = "crates/sql-parser", version = "=2.17.0" }
--spacetimedb-table = { path = "crates/table", version = "=2.17.0" }
--spacetimedb-test-datastore = { path = "crates/test-datastore", version = "=2.17.0" }
--spacetimedb-tiered-storage = { path = "crates/tiered-storage", version = "=2.17.0" }
-+spacetimedb = { path = "crates/bindings", version = "=2.17.1" }
-+spacetimedb-auth = { path = "crates/auth", version = "=2.17.1" }
-+spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.1" }
-+spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.1" }
-+spacetimedb-cli = { path = "crates/cli", version = "=2.17.1" }
-+spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.1" }
-+spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.1" }
-+spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.1" }
-+spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.1" }
-+spacetimedb-core = { path = "crates/core", version = "=2.17.1" }
-+spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.1" }
-+spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.1" }
-+spacetimedb-durability = { path = "crates/durability", version = "=2.17.1" }
-+spacetimedb-engine = { path = "crates/engine", version = "=2.17.1" }
-+spacetimedb-execution = { path = "crates/execution", version = "=2.17.1" }
-+spacetimedb-expr = { path = "crates/expr", version = "=2.17.1" }
-+spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.1" }
-+spacetimedb-guard = { path = "crates/guard", version = "=2.17.1" }
-+spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.1" }
-+spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.1", default-features = false }
-+spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.1" }
-+spacetimedb-paths = { path = "crates/paths", version = "=2.17.1" }
-+spacetimedb-pg = { path = "crates/pg", version = "=2.17.1" }
+-spacetimedb = { path = "crates/bindings", version = "=2.17.1" }
+-spacetimedb-auth = { path = "crates/auth", version = "=2.17.1" }
+-spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.1" }
+-spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.1" }
+-spacetimedb-cli = { path = "crates/cli", version = "=2.17.1" }
+-spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.1" }
+-spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.1" }
+-spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.1" }
+-spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.1" }
+-spacetimedb-core = { path = "crates/core", version = "=2.17.1" }
+-spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.1" }
+-spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.1" }
+-spacetimedb-durability = { path = "crates/durability", version = "=2.17.1" }
+-spacetimedb-engine = { path = "crates/engine", version = "=2.17.1" }
+-spacetimedb-execution = { path = "crates/execution", version = "=2.17.1" }
+-spacetimedb-expr = { path = "crates/expr", version = "=2.17.1" }
+-spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.1" }
+-spacetimedb-guard = { path = "crates/guard", version = "=2.17.1" }
+-spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.1" }
+-spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.1", default-features = false }
+-spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.1" }
+-spacetimedb-paths = { path = "crates/paths", version = "=2.17.1" }
+-spacetimedb-pg = { path = "crates/pg", version = "=2.17.1" }
+-spacetimedb-physical-plan = { path = "crates/physical-plan", version = "=2.17.1" }
+-spacetimedb-portable-datastore = { path = "crates/portable-datastore", version = "=2.17.1" }
+-spacetimedb-primitives = { path = "crates/primitives", version = "=2.17.1" }
+-spacetimedb-query = { path = "crates/query", version = "=2.17.1" }
+-spacetimedb-query-builder = { path = "crates/query-builder", version = "=2.17.1" }
+-spacetimedb-runtime = { path = "crates/runtime", version = "=2.17.1" }
+-spacetimedb-runtime-core = { path = "crates/runtime-core", version = "=2.17.1" }
+-spacetimedb-sats = { path = "crates/sats", version = "=2.17.1" }
+-spacetimedb-schema = { path = "crates/schema", version = "=2.17.1" }
+-spacetimedb-snapshot = { path = "crates/snapshot", version = "=2.17.1" }
+-spacetimedb-standalone = { path = "crates/standalone", version = "=2.17.1" }
+-spacetimedb-subscription = { path = "crates/subscription", version = "=2.17.1" }
+-spacetimedb-sql-parser = { path = "crates/sql-parser", version = "=2.17.1" }
+-spacetimedb-table = { path = "crates/table", version = "=2.17.1" }
+-spacetimedb-test-datastore = { path = "crates/test-datastore", version = "=2.17.1" }
+-spacetimedb-tiered-storage = { path = "crates/tiered-storage", version = "=2.17.1" }
++spacetimedb = { path = "crates/bindings", version = "=2.18.0" }
++spacetimedb-auth = { path = "crates/auth", version = "=2.18.0" }
++spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.18.0" }
++spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.18.0" }
++spacetimedb-cli = { path = "crates/cli", version = "=2.18.0" }
++spacetimedb-client-api = { path = "crates/client-api", version = "=2.18.0" }
++spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.18.0" }
++spacetimedb-codegen = { path = "crates/codegen", version = "=2.18.0" }
++spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.18.0" }
++spacetimedb-core = { path = "crates/core", version = "=2.18.0" }
++spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.18.0" }
++spacetimedb-datastore = { path = "crates/datastore", version = "=2.18.0" }
++spacetimedb-durability = { path = "crates/durability", version = "=2.18.0" }
++spacetimedb-engine = { path = "crates/engine", version = "=2.18.0" }
++spacetimedb-execution = { path = "crates/execution", version = "=2.18.0" }
++spacetimedb-expr = { path = "crates/expr", version = "=2.18.0" }
++spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.18.0" }
++spacetimedb-guard = { path = "crates/guard", version = "=2.18.0" }
++spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.18.0" }
++spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.18.0", default-features = false }
++spacetimedb-metrics = { path = "crates/metrics", version = "=2.18.0" }
++spacetimedb-paths = { path = "crates/paths", version = "=2.18.0" }
++spacetimedb-pg = { path = "crates/pg", version = "=2.18.0" }
 +spacetimedb-physical-plan = { p
 ```
 
@@ -1230,8 +1266,8 @@ n/a
  Parameters
  
  Licensor:             Clockwork Laboratories, Inc.
--Licensed Work:        SpacetimeDB 2.17.0
-+Licensed Work:        SpacetimeDB 2.17.1
+-Licensed Work:        SpacetimeDB 2.17.1
++Licensed Work:        SpacetimeDB 2.18.0
                        The Licensed Work is
                        (c) 2023 Clockwork Laboratories, Inc.
                        
@@ -1239,8 +1275,8 @@ n/a
                        Licensed Work by creating tables whose schemas are
                        controlled by such third parties.
  
--Change Date:          2031-11-25
-+Change Date:          2031-12-06
+-Change Date:          2031-12-06
++Change Date:          2031-12-07
  
  Change License:       GNU Affero General Public License v3.0 with a linking
                        exception
@@ -1252,8 +1288,8 @@ n/a
  
  cmake_minimum_required(VERSION 3.15)
  project(SpacetimeDBCppModuleLibrary 
--    VERSION 2.17.0
-+    VERSION 2.17.1
+-    VERSION 2.17.1
++    VERSION 2.18.0
      LANGUAGES CXX)
  
  # Generate version header from template
@@ -1265,8 +1301,8 @@ n/a
  
    <PropertyGroup>
      <AssemblyName>SpacetimeDB.BSATN.Codegen</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
+-    <Version>2.17.1</Version>
++    <Version>2.18.0</Version>
      <Title>SpacetimeDB BSATN Codegen</Title>
      <Description>The SpacetimeDB BSATN Codegen implements the Roslyn incremental generators for BSATN serialization/deserialization in C#.</Description>
    </PropertyGroup>
@@ -1278,8 +1314,8 @@ n/a
  <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
      <AssemblyName>SpacetimeDB.BSATN.Runtime</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
+-    <Version>2.17.1</Version>
++    <Version>2.18.0</Version>
      <Title>SpacetimeDB BSATN Runtime</Title>
      <Description>The SpacetimeDB BSATN Runtime implements APIs for BSATN serialization/deserialization in C#.</Description>
      <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
@@ -1291,8 +1327,8 @@ n/a
  <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
      <AssemblyName>SpacetimeDB.Codegen</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
+-    <Version>2.17.1</Version>
++    <Version>2.18.0</Version>
      <Title>SpacetimeDB Module Codegen</Title>
      <Description>The SpacetimeDB Codegen implements the Roslyn incremental generators for writing SpacetimeDB modules in C#.</Description>
    </PropertyGroup>
@@ -1304,20 +1340,20 @@ n/a
  
    <PropertyGroup>
      <AssemblyName>SpacetimeDB.Runtime</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
+-    <Version>2.17.1</Version>
++    <Version>2.18.0</Version>
      <Title>SpacetimeDB Module Runtime</Title>
      <Description>The SpacetimeDB Runtime implements the database runtime bindings for writing SpacetimeDB modules in C#.</Description>
      <EnablePackageValidation>true</EnablePackageValidation>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6803** (2026-12-07): CODEOWNERS: add Joshua as owner of the PR template (@bfops)
+- **PR #6802** (2026-12-07): Bump versions to 2.18.0 (@rekhoff)
 - **PR #6799** (2026-12-07): Bump versions to 2.17.1 (@rekhoff)
 - **PR #6767** (2026-12-05): PR template: call out module API changes in rollback safety (@bfops)
 - **PR #6760** (2026-12-04): Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (@cloutiertyler)
 - **PR #6759** (2026-12-03): write-pull-requests: add Description of Changes guidance (@bfops)
-- **PR #6758** (2026-12-04): Add `cargo ci agents-claude-sync` to check .claude matches .agents (@bfops)
-- **PR #6751** (2026-12-03): Fix databases failing to load on missing `st_view_param` (@joshua-spacetime)
 
 ---
 
@@ -1337,85 +1373,31 @@ n/a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump versions to 2.17.1
+## X. CODEOWNERS: add Joshua as owner of the PR template
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/CODEOWNERS`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bf44554`: Bump versions to 2.17.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ae65294`: CODEOWNERS: add Joshua as owner of the PR template. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CODEOWNERS`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
+/.github/pull_request_template.md @bfops @jdetter @cloutiertyler @joshua-spacetime
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bf44554` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ae65294` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

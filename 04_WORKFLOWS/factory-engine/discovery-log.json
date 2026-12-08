@@ -23638,5 +23638,17 @@
     "downloads": 5226,
     "qualityScore": 3530,
     "discoveredAt": "2026-12-08T10:18:36.484Z"
+  },
+  {
+    "name": "CohereLabs/cohere-transcribe-2.0-nano",
+    "fullName": "CohereLabs/cohere-transcribe-2.0-nano",
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: CohereLabs/cohere-transcribe-2.0-nano (152 likes, 10 downloads)",
+    "likes": 152,
+    "downloads": 10,
+    "qualityScore": 1530,
+    "discoveredAt": "2026-12-08T11:42:50.654Z"
   }
 ]

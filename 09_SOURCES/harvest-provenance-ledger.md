@@ -17147,3 +17147,8 @@ Every entry in this ledger must capture:
 | `learn-dom-d-995f7f45` | `project://hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md` | 2026-12-08T10:21:42.785Z |
 | `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-08T10:47:30.267Z |
 | `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T11:13:19.483Z |
+| `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-08T11:45:08.680Z |
+| `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `dceb7f1f` | Multi-dimensional audit evidence | 2026-12-08T11:45:15.619Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `2ae65294` | Multi-dimensional audit evidence | 2026-12-08T11:45:24.685Z |
+| `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano` | `hf-coherel` | Multi-dimensional audit evidence | 2026-12-08T11:47:20.291Z |
+| `learn-dom-d-bca6a21a` | `project://hf-coherelabs-cohere-transcribe-2.0-nano` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md` | 2026-12-08T11:48:02.828Z |

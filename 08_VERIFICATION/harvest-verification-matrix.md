@@ -17114,3 +17114,8 @@
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T10:21:42.785Z` | `hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-995F7F45` [Domain D] | Yes (`3e9deadf...`) |
 | `CYCLE-20261208-RYDZ` | `2026-12-08T10:47:30.263Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`9ee6c274...`) |
 | `CYCLE-20261208-P5RQ` | `2026-12-08T11:13:19.478Z` | `LiquidAI/LFM3-1.7B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md` | Yes (`3e86aaf7...`) |
+| `CYCLE-20261208-U2WY` | `2026-12-08T11:45:08.674Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`34fc2eea...`) |
+| `CYCLE-20261208-U89O` | `2026-12-08T11:45:15.612Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`b61a2a80...`) |
+| `CYCLE-20261208-UF9I` | `2026-12-08T11:45:24.678Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12919` | Yes (`8b16d713...`) |
+| `CYCLE-20261208-WWGS` | `2026-12-08T11:47:20.284Z` | `CohereLabs/cohere-transcribe-2.0-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md` | Yes (`3de01d42...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T11:48:02.828Z` | `hf-coherelabs-cohere-transcribe-2.0-nano` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-BCA6A21A` [Domain D] | Yes (`b3825a01...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T11:13:33.375Z",
+  "last_updated": "2026-12-08T11:48:06.413Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3601,14 +3601,14 @@
       "learning_id": "learn-github-nucleoidai-nucleoid"
     },
     {
-      "id": "CD-I1XM",
+      "id": "CD-XW25",
       "directive_title": "Empirical Invariant Guard in ci.yml",
-      "source_repo": "crossplane-crossplane-learnings",
+      "source_repo": "mikepenz-multiplatform-markdown-renderer-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-I1XM-empirical-invariant-guard-in-ci-yml.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XW25-empirical-invariant-guard-in-ci-yml.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-29",
+      "date_staged": "2026-12-08",
       "domain_letter": "D"
     },
     {
@@ -122316,6 +122316,26 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-97FF52-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-UFK9",
+      "directive_title": "add Joshua as owner of the PR template",
+      "source_repo": "clockworklabs/SpacetimeDB",
+      "source_commit": "2ae65294",
+      "staged_file": "11_INBOX/candidate-directives/CD-UFK9-add-joshua-as-owner-of-the-pr-template.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-18CE74",
+      "directive_title": "Empirical Invariant Guard in ci.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mikepenz-multiplatform-markdown-renderer",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-18CE74-empirical-invariant-guard-in-ci-yml.md",
       "staged_date": "2026-12-08"
     }
   ]

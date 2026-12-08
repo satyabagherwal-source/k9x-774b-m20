@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T11:13:33.918Z",
-  "total_verified_learnings": 9262,
+  "last_updated": "2026-12-08T11:48:07.277Z",
+  "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32398,
+  "total_items": 32403,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213103,8 +213103,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "8bf44554",
-      "content_hash": "dd1db79890bf8e5ab3339e914e060dc3be3fb7a3c28402be1f72c31dd57d553d",
+      "source_version": "2ae65294",
+      "content_hash": "8b16d713fcc0f4d1e904496ddbea3519a59c6c3d83d70b39bfc45f9acf6dd863",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213192,6 +213192,11 @@
           "number": 12701,
           "title": "Bump versions to 2.17.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12919,
+          "title": "add Joshua as owner of the PR template",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213199,7 +213204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T05:15:56.794Z",
+      "verified_at": "2026-12-08T11:45:24.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213253,10 +213258,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "8bf44554",
-      "content_hash": "d804bb0ef1936da168529dd72f501b0ee2721a4ec2af56e3e7c589f63df2a9dd",
+      "source_version": "2ae65294",
+      "content_hash": "b637edc904c8a9a6765cc2bcf6b907b24ca126bb7dc4ed7dd2b958b3e1b6e130",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:15:58.239Z"
+      "persisted_at": "2026-12-08T11:45:25.829Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -266915,8 +266920,8 @@
       "slug": "mikepenz-multiplatform-markdown-renderer",
       "platform": "github",
       "source_url": "https://github.com/mikepenz/multiplatform-markdown-renderer",
-      "source_version": "014997b0",
-      "content_hash": "b8d71a520b14853667859d5e8a6c7059a9bc03480f51d32b62d4b0c78f85dcc7",
+      "source_version": "dceb7f1f",
+      "content_hash": "b61a2a807dfb47a5d5b62045ec0aa35b5c18f97c80ccdc1e9457eaae73bab77c",
       "dossier_path": "07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
       "promoted_rules": [
@@ -266924,6 +266929,11 @@
           "number": 8715,
           "title": "update dependency dev.snipme:highlights to v1.2.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 8826,
+          "title": "Empirical Invariant Guard in ci.yml",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11848,
@@ -266941,7 +266951,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T11:47:49.226Z",
+      "verified_at": "2026-12-08T11:45:15.148Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266983,10 +266993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-content-information-intelligence-mikepe.md",
       "title": "Content & Information Intelligence: mikepenz/multiplatform-markdown-renderer Core Invariants",
       "repository": "mikepenz/multiplatform-markdown-renderer",
-      "source_version": "014997b0",
-      "content_hash": "3f21e3fac6ad82c20781bc597340df40a7c3a2f0283b7a861824b956cd9a2763",
+      "source_version": "dceb7f1f",
+      "content_hash": "4a6a513031f3afc0c1537f9a5d63581cea488fcd41dd3acc92124b9765627ce2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T11:47:50.323Z"
+      "persisted_at": "2026-12-08T11:45:16.413Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-multiplatform-markdow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-multiplatform-markdow",
@@ -266996,9 +267006,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mikepenz-multiplatform-markdown-renderer-learnings",
       "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
       "source_version": "HEAD",
-      "content_hash": "23e9968d4ad1675512609207bd72d018a5d431817f06c2eb4304d3e5d85f87dc",
+      "content_hash": "0a80e67cc61a5cae3161d51c2f20076ea3d708b5ccfb4da83a21f5bd2f57efae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T11:47:58.996Z"
+      "persisted_at": "2026-12-08T11:48:07.277Z"
     },
     "candidate_directive-empirical-invariant-guard-in-attributions-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-attributions-md",
@@ -267032,9 +267042,9 @@
       "title": "Content & Information Intelligence: mikepenz-multiplatform-markdown-renderer-learnings Core Invariants",
       "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
       "source_version": "HEAD",
-      "content_hash": "70069e5617b4902ccf674ebd7c50d75daf47062309a447fd83102b120b299168",
+      "content_hash": "81c228d0984a16076b808eef02ba5c513edde68ad9d06b2829b896842ea264ea",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T11:47:58.661Z"
+      "persisted_at": "2026-12-08T11:48:06.874Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants",
@@ -276547,26 +276557,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8826,
       "title": "Empirical Invariant Guard in ci.yml",
-      "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "2c94600e",
+      "source_url": "https://github.com/mikepenz/multiplatform-markdown-renderer",
+      "source_version": "dceb7f1f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-29T04:34:45.045Z"
+      "verified_at": "2026-12-08T11:45:15.148Z"
     },
     "candidate_directive-empirical-invariant-guard-in-ci-yml": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-ci-yml",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I1XM-empirical-invariant-guard-in-ci-yml.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XW25-empirical-invariant-guard-in-ci-yml.md",
       "title": "Empirical Invariant Guard in ci.yml",
-      "repository": "crossplane-crossplane-learnings",
+      "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef0fb7f86b8b565194a3336a7fd1975be05ace8a58180decdc0ecb2122b45648",
+      "content_hash": "5196ee3fc7cf1d0af324920b2233a6ec0d583e1a0d6627c3b2fa50055fda9357",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:34:51.085Z"
+      "persisted_at": "2026-12-08T11:48:06.413Z"
     },
     "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona",
@@ -291300,10 +291310,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "8bf44554",
-      "content_hash": "6531d5aeee73270f99857e9cf8df4ad595db6488ddeffde3eb834e97af2553da",
+      "source_version": "2ae65294",
+      "content_hash": "e35317d4d8c890fad4ca0fb786858ce19ef223039fd20af644193092aa4d2748",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:15:57.916Z"
+      "persisted_at": "2026-12-08T11:45:25.463Z"
     },
     "candidate_directive-docs-fix-daily-docs-audit-drift": {
       "item_id": "candidate_directive-docs-fix-daily-docs-audit-drift",
@@ -294353,7 +294363,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
       "source_version": "hf-tencent-hy-simulmt-30b-a3b-fp8",
-      "content_hash": "0611f4c01457355afa7669657239e134d1f71be6781de364f45c1df3a8d75e81",
+      "content_hash": "34fc2eea7f9192ae4ce910639c77c22586be353b2dc8d6bad5c21b49307b9d10",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md",
       "promoted_rules": [
@@ -294373,7 +294383,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T21:32:29.588Z",
+      "verified_at": "2026-12-08T11:45:08.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294390,9 +294400,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-SimulMT-30B-A3B-FP8 Core Invariants",
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
       "source_version": "hf-tencent-hy-simulmt-30b-a3b-fp8",
-      "content_hash": "679a0e11185b9901cd8fbe7c5dbde3c906bf2d46e1c3cf399e822e5db5d36e3f",
+      "content_hash": "a7bccf0d9c5073f89191e20d431492eb5adbf766b4b09dfe685c6a173beef232",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T21:32:30.232Z"
+      "persisted_at": "2026-12-08T11:45:09.103Z"
     },
     "rule-9074": {
       "learning_id": "rule-9074",
@@ -294452,9 +294462,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-simulmt-30b-a3b-fp8-learnings Core Invariants",
       "repository": "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings",
       "source_version": "HEAD",
-      "content_hash": "8db15973529c186f35dbcc644912aa4072248805099549c7fbbd22c040d251ad",
+      "content_hash": "d0d65f08f616fbe27f5d231abfb92a56ebb2e4bb4ea96d69ef9d26cc43763218",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T21:32:54.182Z"
+      "persisted_at": "2026-12-08T11:48:04.409Z"
     },
     "learn-huggingface-audio-cpp-audio-cpp-gguf": {
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
@@ -450716,6 +450726,83 @@
       "content_hash": "303f5a63499c96c68c732b25976e12536c73c331ac24e74f15ef24ceaeb1c82b",
       "domain_letter": "D",
       "persisted_at": "2026-12-08T10:21:43.264Z"
+    },
+    "rule-12919": {
+      "learning_id": "rule-12919",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12919,
+      "title": "add Joshua as owner of the PR template",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "2ae65294",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T11:45:24.244Z"
+    },
+    "candidate_directive-add-joshua-as-owner-of-the-pr-template": {
+      "item_id": "candidate_directive-add-joshua-as-owner-of-the-pr-template",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UFK9-add-joshua-as-owner-of-the-pr-template.md",
+      "title": "add Joshua as owner of the PR template",
+      "repository": "clockworklabs/SpacetimeDB",
+      "source_version": "2ae65294",
+      "content_hash": "f1db8dedaf0d0651b190a8214ba13218ac518c1ad3344812c1f1f6e24a3a2d99",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T11:45:25.066Z"
+    },
+    "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano": {
+      "learning_id": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "CohereLabs/cohere-transcribe-2.0-nano",
+      "repository": "CohereLabs/cohere-transcribe-2.0-nano",
+      "slug": "hf-coherelabs-cohere-transcribe-2.0-nano",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "source_version": "hf-coherelabs-cohere-transcribe-2.0-nano",
+      "content_hash": "3de01d42484f768ea9039d69a93011f56fdea96777b7cf07189bd0e4d023f54e",
+      "dossier_path": "07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T11:47:19.841Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-nano-research-knowledge-intelligence-coherel.md",
+      "title": "Research & Knowledge Intelligence: CohereLabs/cohere-transcribe-2.0-nano Core Invariants",
+      "repository": "CohereLabs/cohere-transcribe-2.0-nano",
+      "source_version": "hf-coherelabs-cohere-transcribe-2.0-nano",
+      "content_hash": "95df0a362a2eed6e8a6d955513fcd6136473e8d5ed1f5d42ddd965341f659b73",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T11:47:20.668Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-nano-learnin": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-nano-learnin",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-nano-learnings-research-knowledge-intelligen.md",
+      "title": "Research & Knowledge Intelligence: hf-coherelabs-cohere-transcribe-2.0-nano-learnings Core Invariants",
+      "repository": "hf-coherelabs-cohere-transcribe-2.0-nano-learnings",
+      "source_version": "HEAD",
+      "content_hash": "255a228b62e9ece3d157b3cac002d5ff0af914de286aea3b29d2a24f3bf69101",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T11:48:03.449Z"
     }
   },
   "ai-builder-brain": {

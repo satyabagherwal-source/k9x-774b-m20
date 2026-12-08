@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T11:13:19.489Z",
-  "total_cycles_completed": 16172,
-  "total_learnings_persisted": 16172,
-  "total_rules_promoted": 13989,
+  "last_updated": "2026-12-08T11:47:20.299Z",
+  "total_cycles_completed": 16176,
+  "total_learnings_persisted": 16176,
+  "total_rules_promoted": 13991,
   "history": [
-    {
-      "timestamp": "2026-12-07T15:24:16.603Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:24:18.586Z",
-      "repository": "solidjs/solid",
-      "learningId": "learn-github-solidjs-solid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:24:23.901Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T15:24:30.051Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T15:38:13.793Z",
       "repository": "indexable-inc/blaze",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-08T11:13:19.489Z",
       "repository": "LiquidAI/LFM3-1.7B",
       "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T11:45:08.688Z",
+      "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
+      "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T11:45:15.626Z",
+      "repository": "mikepenz/multiplatform-markdown-renderer",
+      "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T11:45:24.693Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T11:47:20.299Z",
+      "repository": "CohereLabs/cohere-transcribe-2.0-nano",
+      "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

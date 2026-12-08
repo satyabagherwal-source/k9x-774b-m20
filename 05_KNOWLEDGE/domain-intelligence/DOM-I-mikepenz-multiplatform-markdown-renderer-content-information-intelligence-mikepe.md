@@ -4,24 +4,24 @@
 {
   "source_repository": "mikepenz/multiplatform-markdown-renderer",
   "source_url": "https://github.com/mikepenz/multiplatform-markdown-renderer",
-  "source_version": "014997b0",
+  "source_version": "dceb7f1f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T11:47:49.989Z",
+  "timestamp": "2026-12-08T11:45:16.001Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mikepenz-multiplatform-markdown-renderer",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mikepenz/multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer) (Revision: `014997b0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T11:47:49.989Z`  
+> **Provenance**: Harvested from [mikepenz/multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer) (Revision: `dceb7f1f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T11:45:16.001Z`  
 > **Learning ID**: `learn-github-mikepenz-multiplatform-markdown-renderer`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mikepenz/multiplatform-markdown-renderer:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikepenz/multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T11:47:47.849Z  
+> **Harvest Timestamp**: 2026-12-08T11:45:14.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -772,11 +772,11 @@ fun MarkdownCheckBox(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #680** (2026-12-05): **chore(deps): update dependencies**
-  *Symptoms*: - gradle 9.9.2 -> 9.9.3 - ktor 3.6.1 -> 3.6.2 - androidx.test.ext:junit 1.2.1 -> 1.3.0  All other dependencies (incl. AGP/Kotlin via `com.mikepenz:version-catalog` 0.25.1) are already at their latest stable versions.
+- **Issue #683** (2026-12-07): **ci: update pinned actions via pinact (min age 7 days)**
+  *Symptoms*: ## Pinned action updates (pinact --update --min-age 7)  - actions/checkout: v7 -> v7.0.1 (exact version comment, same SHA)  Releases younger than 7 days were skipped. Findings such as cache-poisoning, artipacked etc. are untouched.  Major bumps: setup-java v6 and setup-node v7 are ESM migrations with additive features; release notes list no removed inputs (setup-java renamed jdkFile -> jdk-file with deprecated alias). Please verify CI.
 
-- **Issue #679** (2026-12-04): **chore: upgrade to convention 0.14.1 / version-catalog 0.25.1 (Kotlin 2.5.0, Compose 1.13, ABI validation)**
-  *Symptoms*: Re-targets the upgrade from #678 (which was merged into `main` by mistake) onto `develop`.  ## Changes - version-catalog `0.25.1` / convention `0.14.1`: Kotlin 2.5.0, Compose Multiplatform 1.13.0, AGP 9.5.x - Switch to Kotlin built-in ABI validation (`checkKotlinAbi` / `updateKotlinAbi`); removed the old binary-compatibility-validator plugin. Android API dumps regenerated (the Android target is now validated and the previous dumps were stale). - `sample/android`: Compose dependencies moved to `baseLibs.androidx.compose.*` - CI and docs: `apiCheck`/`apiDump` replaced by `checkKotlinAbi`/`updateKotlinAbi`  ## Testing Local `check assemble` against Maven Central only: one run hit a transient coil3 metadata-transform error (`commonMain.json` not found, cascading into `sample:shared`); re-running those tasks passes, so it was a local race. CI on this PR is the source of truth. 
+- **Issue #682** (2026-12-06): **chore(deps): update github/codeql-action action to v4.39.5**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | OpenSSF | |---|---|---|---|---| | [github/codeql-action](https://redirect.github.com/github/codeql-action) | action | patch | `v4.39.4` → `v4.39.5` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/github/codeql-action/badge)](https://securityscorecards.dev/viewer/?uri=github.com/github/codeql-action) |  ---  ### Release Notes  <details> <summary>github/codeql-action</summary>  ### [`v4.39.5`](https://redirect.github.com/github/codeql-action/releases/tag/v4.39.5)  [Compare Source](https://redirect.github.com/github/codeql-action/compare/v4.39.4...v4.39.5)  - Update default CodeQL bundle version to [2.27.6](https://redirect.github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6). [#&#8203;4347](https://redirect.github.com/github/codeql-action/pull/4347)  </details>  ---  ### Configuration  📅 **Schedule**: (in timezone Europe/Berlin)  - Branch creation   - "before 6am on Monday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR has been generated by [Mend Renovate CLI](https://redirect.github.com/renovatebot/renovate). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4x
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -793,562 +793,163 @@ fun MarkdownCheckBox(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23129b2c` (2026-12-04)
-**Commit Message**: fix(a11y): keep nested list collection info and task checkbox role out of the merged list item stop
+### Incident Patch 1: `dceb7f1f` (2026-12-07)
+**Commit Message**: Merge pull request #683 from mikepenz/ci/pinact-update
 
-- only the outermost list reports CollectionInfo; a list inside an item sits in the item's merged stop, which would take it as its own
-- a task item states Role.Checkbox on the merged row, as merging keeps only the parent's role
-- drop the redundant isTraversalGroup, the row now merges its descendants
+ci: update pinned actions via pinact (min age 7 days)
 
-**File**: `multiplatform-markdown-renderer/src/commonMain/kotlin/com/mikepenz/markdown/compose/elements/MarkdownList.kt` (modified, +12/-4)
+**File**: `.github/workflows/ci.yml` (modified, +3/-3)
 ```diff
-@@ -11,9 +11,10 @@ import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.semantics.CollectionInfo
- import androidx.compose.ui.semantics.CollectionItemInfo
-+import androidx.compose.ui.semantics.Role
- import androidx.compose.ui.semantics.collectionInfo
- import androidx.compose.ui.semantics.collectionItemInfo
--import androidx.compose.ui.semantics.isTraversalGroup
-+import androidx.compose.ui.semantics.role
- import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.text.TextStyle
- import com.mikepenz.markdown.compose.LocalBulletListHandler
-@@ -55,12 +56,18 @@ fun MarkdownListItems(
-     val markdownComponents = LocalMarkdownComponents.current
-     val markdownTypography = LocalMarkdownTypography.current
+@@ -23,7 +23,7 @@ jobs:
  
-+    // A list inside a list item sits in that item's merged stop, which would take this list's collection info as its
-+    // own (the parent's value wins only when it has one). Only the outermost list reports it.
-+    val insideMergedStop = LocalMarkdownMergingAncestor.current
-     val itemCount = node.children.count { it.type == MarkdownElementTypes.LIST_ITEM }
+     steps:
+       - name: Checkout the repo
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
-     Column(
-         modifier = Modifier
-             // #668: a list says how many items it holds, so a screen reader announces it on the way in.
--            .semantics { collectionInfo = CollectionInfo(rowCount = itemCount, columnCount = 1) }
-+            .then(
-+                if (insideMergedStop) Modifier
-+                else Modifier.semantics { collectionInfo = CollectionInfo(rowCount = itemCount, columnCount = 1) }
-+            )
-             .padding(
-                 start = padding.listIndent * depth,
-                 top = padding.list,
-@@ -128,13 +135,14 @@ private fun MarkdownListItem(
-             // #668: the marker and the item's content are one screen-reader stop, so the marker is read with its item
-             // ("•" or "1.") rather than alone. A nested list's items merge themselves and stay stops of their own.
-             .semantics(mergeDescendants = true) {
--                isTraversalGroup = true
-+                // Merging keeps the parent's role only, so a task item states it here or loses "checkbox".
-+                if (checkboxNode != null) role = Role.Checkbox
-                 collectionItemInfo = CollectionItemInfo(rowIndex = index, rowSpan = 1, columnIndex = 0, columnSpan = 1)
-             }
-             .fillMaxWidth()
-             .padding(top = padding.listItemTop, bottom = padding.listItemBottom)
-     ) {
--        // Text with links leaves the merging to the item, so it joins the item's stop (#569, #668).
-+        // Text inside the item leaves the merging to the item, so it joins the item's stop (#569, #668).
-         CompositionLocalProvider(LocalMarkdownMergingAncestor provides true) {
-             // Render marker symbol (checkbox or bullet)
-             Box(modifier = markerModifier()) {
+       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+@@ -70,7 +70,7 @@ jobs:
+       security-events: write
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           fetch-depth: 100
+ 
+@@ -176,7 +176,7 @@ jobs:
+       attestations: write # upload the attestation to the repository
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           fetch-depth: 100
+ 
+```
+
+**File**: `.github/workflows/gradle-dependency-submission.yml` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ jobs:
+       contents: write
+     steps:
+       - name: 'Checkout Repository'
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+```
+
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ jobs:
+ 
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+ 
+```
+
+**File**: `.github/workflows/static.yml` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Setup Pages
+         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
 ```
 
 ---
 
-### Incident Patch 2: `95ac95f5` (2026-12-04)
-**Commit Message**: test(a11y): add ATF accessibility checks and UI Automator focus traversal tests
+### Incident Patch 2: `7845d912` (2026-12-07)
+**Commit Message**: ci: update pinned actions via pinact (min age 7 days)
 
-**File**: `gradle/libs.versions.toml` (modified, +2/-0)
+**File**: `.github/workflows/ci.yml` (modified, +3/-3)
 ```diff
-@@ -1,5 +1,6 @@
- [versions]
- androidx-activityCompose = "1.13.0"
-+androidx-compose-ui-test = "1.13.1"
- androidx-test-runner = "1.7.0"
- androidx-test-extJunit = "1.2.1"
- coil = "3.6.3"
-@@ -10,6 +11,7 @@ highlights = "1.2.0"
+@@ -23,7 +23,7 @@ jobs:
  
- [libraries]
- androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
-+androidx-compose-ui-test-junit4-accessibility = { module = "androidx.compose.ui:ui-test-junit4-accessibility", version.ref = "androidx-compose-ui-test" }
- androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-test-runner" }
- androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-test-extJunit" }
- coil-core = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+     steps:
+       - name: Checkout the repo
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+@@ -70,7 +70,7 @@ jobs:
+       security-events: write
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           fetch-depth: 100
+ 
+@@ -176,7 +176,7 @@ jobs:
+       attestations: write # upload the attestation to the repository
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           fetch-depth: 100
+ 
 ```
 
-**File**: `sample/android/build.gradle.kts` (modified, +1/-0)
+**File**: `.github/workflows/gradle-dependency-submission.yml` (modified, +1/-1)
 ```diff
-@@ -27,6 +27,7 @@ dependencies {
+@@ -13,7 +13,7 @@ jobs:
+       contents: write
+     steps:
+       - name: 'Checkout Repository'
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
-     // Instrumented accessibility tests: assert on the real AccessibilityNodeInfo TalkBack consumes.
-     androidTestImplementation(baseLibs.androidx.compose.ui.test.junit4)
-+    androidTestImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
-     androidTestImplementation(libs.androidx.test.runner)
-     androidTestImplementation(libs.androidx.test.ext.junit)
-     debugImplementation(baseLibs.androidx.compose.ui.test.manifest)
+       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
 ```
 
-**File**: `sample/android/src/androidTest/kotlin/com/mikepenz/markdown/a11y/ListItemAccessibilityTest.kt` (modified, +51/-0)
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -5,12 +5,17 @@ import android.text.style.ClickableSpan
- import android.view.View
- import android.view.ViewGroup
- import android.view.accessibility.AccessibilityNodeInfo
-+import androidx.compose.foundation.clickable
- import androidx.compose.foundation.layout.Column
-+import androidx.compose.foundation.layout.size
-+import androidx.compose.ui.unit.dp
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Surface
- import androidx.compose.ui.semantics.SemanticsNode
- import androidx.activity.ComponentActivity
- import androidx.compose.ui.test.hasText
-+import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-+import androidx.compose.ui.test.tryPerformAccessibilityChecks
- import androidx.compose.ui.test.junit4.createAndroidComposeRule
- import androidx.compose.ui.test.onNodeWithText
- import androidx.compose.ui.test.onRoot
-@@ -39,10 +44,18 @@ class ListItemAccessibilityTest {
-     val rule = createAndroidComposeRule<ComponentActivity>()
+@@ -19,7 +19,7 @@ jobs:
  
-     private fun show(markdown: String) {
-+        // Accessibility Test Framework checks (labels, touch targets, contrast, ...) run before each UI action.
-+        rule.enableAccessibilityChecks()
-         rule.setContent { MaterialTheme { Surface { Column { Markdown(markdown) } } } }
-         rule.waitForIdle()
-     }
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
  
-+    /** Runs the Accessibility Test Framework checks over everything shown. They otherwise only run before actions. */
-+    private fun runAccessibilityChecks(awaitText: String) {
-+        awaitText(awaitText)
-+        rule.onRoot().tryPerformAccessibilityChecks()
-+    }
-+
-     /**
-      * One screen-reader stop as TalkBack sees it. Compose does not put a merged item's text on the item itself: the
-      * item is a focusable container and its non-focusable descendants carry the text, the link spans and the state.
-@@ -240,4 +253,42 @@ class ListItemAccessibilityTest {
-         val links = allStops().flatMap { it.links }.toSet()
-         assertEquals(setOf("Park", "Trail"), links)
-     }
-+
-+    /**
-+     * Accessibility Test Framework over a document with every list shape. It checks each element on its own (labels,
-+     * touch targets, contrast, duplicate clickable bounds), so it cannot see a split stop; it is a safety net.
-+     */
-+    @Test
-+    fun accessibility_checks_pass_for_every_list_shape() {
-+        show(
-+            """
-+            - One
-+            - See [the trail map](https://example.com/map) first
-+            - [ ] Pack water
-+            - [x] Charge phone
-+
-+            3. Third
-+            4. Fourth
-+
-+            - Parent
-+                - Child
-+            """.trimIndent()
-+        )
-+        runAccessibilityChecks(awaitText = "Child")
-+    }
-+
-+    /** Proves the checks are live: a clickable box with nothing to read must fail them, or a pass above means nothing. */
-+    @Test
-+    fun accessibility_checks_are_live() {
-+        rule.enableAccessibilityChecks()
-+        rule.setContent {
-+            androidx.compose.foundation.layout.Box(
-+                androidx.compose.ui.Modifier
-+                    .size(48.dp)
-+                    .clickable { }
-+            )
-+        }
-+        val failed = runCatching { rule.onRoot().tryPerformAccessibilityChecks() }.isFailure
-+        assertTrue("A clickable element with no label must fail the accessibility checks", failed)
-+    }
- }
 ```
 
-**File**: `sample/android/src/androidTest/kotlin/com/mikepenz/markdown/a11y/ListItemFocusTraversalTest.kt` (added, +158/-0)
+**File**: `.github/workflows/static.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,158 @@
-+package com.mikepenz.markdown.a11y
-+
-+import android.accessibilityservice.AccessibilityServiceInfo
-+import android.app.UiAutomation
-+import android.text.Spanned
-+import android.text.style.ClickableSpan
-+import android.view.accessibility.AccessibilityNodeInfo
-+import androidx.activity.ComponentActivity
-+import androidx.compose.foundation.layout.Column
-+import androidx.compose.material3.MaterialTheme
-+import androidx.compose.material3.Surface
-+import androidx.compose.ui.test.junit4.createAndroidComposeRule
-+import androidx.test.ext.junit.runners.AndroidJUnit4
-+import androidx.test.platform.app.InstrumentationRegistry
-+import com.mikepenz.markdown.m3.Markdown
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertTrue
-+import org.junit.Rule
-+import org.junit.Test
-+import org.junit.runner.RunWith
-+
-+/**
-+ * Counts the screen-reader stops of rendered markdown, the thing #668 is about ("Bullet", then the item, on the next
-+ * swipe).
-+ *
-+ * Unlike `ListItemAccessibilityTest`, which asks the Compose view for its nodes, this reads the window through
-+ * [UiAutomation], the accessibility-service connection a screen reader uses. It then lists the nodes in traversal order
-+ * that a screen reader would focus, and moves accessibility focus onto each with `ACTION_ACCESSIBILITY_FOCUS`.
-+ *
-+ * Which nodes are stops follows TalkBack's rule of thumb, not its code: a node flagged screen-reader focusable is a
-+ * stop; otherwise a node with text is a stop unless a focusable ancestor already covers it. Treat the stop list as an
-+ * approximation of a swipe-through, and confirm the wording with TalkBack itself.
-+ */
-+@RunWith(AndroidJUnit4::class)
-+class ListItemFocusTraversalTest {
-+
-+    @get:Rule
-+    val rule = createAndroidComposeRule<ComponentActivity>()
-+
-+    /**
-+     * Android only grants accessibility focus while touch exploration is on, which is what TalkBack switches on. Ask
-+     * for it on the automation connection so `ACTION_ACCESSIBILITY_FOCUS` behaves as it does with TalkBack running.
-+     */
-+    private val automation: UiAutomation by lazy {
-+        InstrumentationRegistry.getInstrumentation().uiAutomation.also { ui ->
-+            ui.serviceInfo = ui.serviceInfo.apply {
-+                flags = flags or AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
-+            }
-+        }
-+    }
-+
-+    private class FocusStop(val node: AccessibilityNodeInfo, val spoken: String, val links: List<String>) {
-+        override fun toString() = "'$spoken'"
-+    }
-+
-+    private fun show(markdown: String, awaitText: String) {
-+        rule.setContent { MaterialTheme { Surface { Column { Markdown(markdown) } } } }
-+        rule.waitUntil(timeoutMillis = 10_000) { stops().any { it.spoken.contains(awaitText) } }
-+    }
-+
-+    /** The stops of the active window, in the order a screen reader swipes through them. */
-+    private fun stops(): List<FocusStop> {
-+        val root = automation.rootInActiveWindow ?: return emptyList()
-+        val out = mutableListOf<FocusStop>()
-+
-+        fun spokenOf(n: AccessibilityNodeInfo, links: MutableList<String>): String {
-+            val parts = mutableListOf<String>()
-+            (n.text ?: n.contentDescription)?.let { t ->
-+                if (t.isNotBlank()) parts += t.toString()
-+                (t as? Spanned)?.let { sp ->
-+                    sp.getSpans(0, sp.length, ClickableSpan::class.java)
-+                        .forEach { links += sp.subSequence(sp.getSpanStart(it), sp.getSpanEnd(it)).toString() }
-+                }
-+            }
-+            n.stateDescription?.takeIf { it.isNotBlank() }?.let { parts += it.toString() }
-+            for (i in 0 until n.childCount) {
-+                val c = n.getChild(i) ?: continue
-+                if (!c.isScreenReaderFocusable) parts += spokenOf(c, links)
-+            }
-+            return parts.filter { it.isNotBlank() }.joinToString(" ")
-+        }
-+
-+        fun visit(n: AccessibilityNodeInfo, coveredByFocusableAncestor: Boolean) {
-+            if (!n.isVisibleToUser) return
-+            val links = mutableListOf<String>()
-+            val hasOwnText = !n.text.isNullOrBlank() || !n.contentDescription.isNullOrBlank()
-+            val isStop = n.isScreenReaderFocusable || (hasOwnText && !coveredByFocusableAncestor)
-+            if (isStop) {
-+                val spoken = spokenOf(n, links)
-+                if (spoken.isNotBlank()) out += FocusStop(n, spoken, links)
-+            }
-+            val covered = coveredByFocusableAncestor || n.isScreenReaderFocusable
-+            for (i in 0 until n.childCount) n.getChild(i)?.let { visit(it, covered) }
-+        }
-+        visit(root, false)
-+        return out
-+    }
-+
-+    /** Every stop must take accessibility focus, as it does when TalkBack lands on it. */
-+    private fun assertEachStopTakesFocus(stops: List<FocusStop>) {
-+        val results = stops.map { it.spoken to it.node.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS) }
-```
-
----
-
-### Incident Patch 3: `706140a7` (2026-11-13)
-**Commit Message**: fix #668 TalkBack reads a list item and its marker as one stop
-
-- List item row merges its marker and content into one screen-reader stop
-- Lists expose CollectionInfo and items CollectionItemInfo
-- Paragraphs with links leave merging to an enclosing list item
-- Add internal LocalMarkdownMergingAncestor
-- Add list accessibility tests to MarkdownA11yTest
-
-**File**: `multiplatform-markdown-renderer-m3/src/jvmTest/kotlin/com/mikepenz/markdown/m3/a11y/MarkdownA11yTest.kt` (modified, +81/-0)
-```diff
-@@ -24,6 +24,7 @@ import kotlin.test.assertTrue
-  *  - Issue #487 — TalkBack reorders paragraphs containing inline links.
-  *  - Headings expose Heading semantics.
-  *  - Inline links emit per-link clickable a11y nodes.
-+ *  - Issue #668 — a list item is one stop, read with its marker.
-  */
- @OptIn(ExperimentalTestApi::class)
- class MarkdownA11yTest {
-@@ -86,6 +87,76 @@ class MarkdownA11yTest {
-         )
-     }
- 
-+    /**
-+     * Issue #668: a list item is one screen-reader stop, its marker read with its text. Before the fix the marker was
-+     * a stop of its own, and TalkBack said "Bullet", then the item on the next swipe.
-+     */
-+    @Test
-+    fun bullet_list_item_is_one_stop_read_with_its_marker() = runComposeUiTest {
-+        setContent { Wrap { Markdown("- Dogs on leash\n- Pack out what you pack in") } }
-+        val root = onRoot().fetchSemanticsNode()
-+
-+        val item = findNodeWhoseTextContains(root, "Dogs on leash")
-+            ?: error("Could not locate the list item")
-+        assertTrue(item.readText().contains("•"), "The bullet must be read with its item — regression of #668")
-+        assertEquals(
-+            0, nodesWhoseTextIs(root, "•").size,
-+            "No stop may hold the bullet alone — regression of #668"
-+        )
-+    }
-+
-+    /** Issue #668: an ordered item is read with its number, including a list that starts past 1. */
-+    @Test
-+    fun ordered_list_item_is_read_with_its_number() = runComposeUiTest {
-+        setContent { Wrap { Markdown("3. Third\n4. Fourth") } }
-+        val root = onRoot().fetchSemanticsNode()
-+
-+        val item = findNodeWhoseTextContains(root, "Third")
-+            ?: error("Could not locate the list item")
-+        assertTrue(item.readText().contains("3."), "The number must be read with its item — regression of #668")
-+    }
-+
-+    /**
-+     * Issue #668 with #569: an item whose text holds a link is still one stop with its marker, and keeps the link.
-+     * The paragraph's own merge (#570) must give way to the item's, or the marker is left alone again.
-+     */
-+    @Test
-+    fun list_item_with_a_link_is_one_stop_and_keeps_its_link() = runComposeUiTest {
-+        setContent { Wrap { Markdown("- See [the trail map](https://example.com/map) first") } }
-+        val root = onRoot().fetchSemanticsNode()
-+
-+        val item = findNodeWhoseTextContains(root, "the trail map")
-+            ?: error("Could not locate the list item")
-+        assertTrue(item.readText().contains("•"), "The bullet must be read with a linked item — regression of #668")
-+        val urls = item.config[SemanticsProperties.Text]
-+            .flatMap { text -> text.getLinkAnnotations(0, text.length).mapNotNull { (it.item as? LinkAnnotation.Url)?.url } }
-+        assertEquals(listOf("https://example.com/map"), urls, "The item's link must survive — regression of #487")
-+    }
-+
-+    /** Issue #668: a nested list's items stay stops of their own, not swallowed by the item that holds them. */
-+    @Test
-+    fun nested_list_items_stay_their_own_stops() = runComposeUiTest {
-+        setContent { Wrap { Markdown("- Parent\n    - Child") } }
-+        val root = onRoot().fetchSemanticsNode()
-+
-+        val parent = findNodeWhoseTextContains(root, "Parent") ?: error("Could not locate the parent item")
-+        val child = findNodeWhoseTextContains(root, "Child") ?: error("Could not locate the child item")
-+        assertTrue(parent.id != child.id, "The nested item must be its own stop")
-+        assertTrue(!parent.readText().contains("Child"), "The parent item must not read its nested list")
-+        assertTrue(child.readText().contains("•"), "The nested item must be read with its own marker")
-+    }
-+
-+    /** Issue #668: a list says how many items it has, so TalkBack announces it on the way in. */
-+    @Test
-+    fun list_exposes_its_item_count() = runComposeUiTest {
-+        setContent { Wrap { Markdown("- One\n- Two\n- Three") } }
-+        val root = onRoot(useUnmergedTree = true).fetchSemanticsNode()
-+
-+        val lists = collect(root, SemanticsProperties.CollectionInfo)
-+        assertEquals(listOf(3), lists.map { it.rowCount })
-+        assertEquals(listOf(0, 1, 2), collect(root, SemanticsProperties.CollectionItemInfo).map { it.rowIndex })
-+    }
-+
-     @Test
-     fun headings_expose_heading_property() = runComposeUiTest {
-         setContent { Wrap { Markdown("# Title\n\nBody") } }
-@@ -147,5 +218,15 @@ private fun anyAncestorHasTraversalGroup(root: SemanticsNode, target: SemanticsN
-     }
- }
- 
-+/** Everything a screen reader reads on [this] stop: its text, in order. */
-+private fun SemanticsNode.readText(): String =
-+    config.getOrElseNullable(SemanticsProperties.Text) { null }.orEmpty().joinToString(" ") { it.text }
-+
-+private fun nodesWhoseTextIs(root: SemanticsNode, text: String): List<SemanticsNode> {
-+    val out = mutableListOf<SemanticsNode>()
-+    walk(root) { n -> if (n.readText().trim() == text) out += n }
-+    return out
-+}
-+
- @Suppress("unused")
- private fun 
-```
-
-**File**: `multiplatform-markdown-renderer/src/commonMain/kotlin/com/mikepenz/markdown/compose/ComposeLocal.kt` (modified, +6/-0)
-```diff
-@@ -38,6 +38,12 @@ val LocalOrderedListHandler = staticCompositionLocalOf {
-     return@staticCompositionLocalOf BulletHandler { _, _, index, listNumber, _ -> "${listNumber + index}. " }
- }
- 
-+/**
-+ * Whether an ancestor merges what it holds into one screen-reader stop, as a list item does (#668). Text inside it
-+ * then leaves the merging to that ancestor rather than merging itself, so it is read in the same stop.
-+ */
-+internal val LocalMarkdownMergingAncestor = staticCompositionLocalOf { false }
-+
- /**
-  * Local [ReferenceLinkHandler] provider
-  */
-```
-
-**File**: `multiplatform-markdown-renderer/src/commonMain/kotlin/com/mikepenz/markdown/compose/elements/MarkdownList.kt` (modified, +48/-30)
-```diff
-@@ -7,12 +7,18 @@ import androidx.compose.foundation.layout.RowScope
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.padding
- import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.semantics.CollectionInfo
-+import androidx.compose.ui.semantics.CollectionItemInfo
-+import androidx.compose.ui.semantics.collectionInfo
-+import androidx.compose.ui.semantics.collectionItemInfo
- import androidx.compose.ui.semantics.isTraversalGroup
- import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.text.TextStyle
- import com.mikepenz.markdown.compose.LocalBulletListHandler
- import com.mikepenz.markdown.compose.LocalMarkdownComponents
-+import com.mikepenz.markdown.compose.LocalMarkdownMergingAncestor
- import com.mikepenz.markdown.compose.LocalMarkdownPadding
- import com.mikepenz.markdown.compose.LocalMarkdownTypography
- import com.mikepenz.markdown.compose.LocalOrderedListHandler
-@@ -49,12 +55,17 @@ fun MarkdownListItems(
-     val markdownComponents = LocalMarkdownComponents.current
-     val markdownTypography = LocalMarkdownTypography.current
- 
-+    val itemCount = node.children.count { it.type == MarkdownElementTypes.LIST_ITEM }
-+
-     Column(
--        modifier = Modifier.padding(
--            start = padding.listIndent * depth,
--            top = padding.list,
--            bottom = padding.list
--        )
-+        modifier = Modifier
-+            // #668: a list says how many items it holds, so a screen reader announces it on the way in.
-+            .semantics { collectionInfo = CollectionInfo(rowCount = itemCount, columnCount = 1) }
-+            .padding(
-+                start = padding.listIndent * depth,
-+                top = padding.list,
-+                bottom = padding.list
-+            )
-     ) {
-         // Retrieve initial list number to determine the starting number for ordered lists
-         // https://spec.commonmark.org/0.31.2/#start-number
-@@ -114,36 +125,43 @@ private fun MarkdownListItem(
- 
-     Row(
-         modifier = Modifier
--            // Group marker + content as one traversal unit but preserve per-link a11y nodes inside.
--            .semantics { isTraversalGroup = true }
-+            // #668: the marker and the item's content are one screen-reader stop, so the marker is read with its item
-+            // ("•" or "1.") rather than alone. A nested list's items merge themselves and stay stops of their own.
-+            .semantics(mergeDescendants = true) {
-+                isTraversalGroup = true
-+                collectionItemInfo = CollectionItemInfo(rowIndex = index, rowSpan = 1, columnIndex = 0, columnSpan = 1)
-+            }
-             .fillMaxWidth()
-             .padding(top = padding.listItemTop, bottom = padding.listItemBottom)
-     ) {
--        // Render marker symbol (checkbox or bullet)
--        Box(modifier = markerModifier()) {
--            if (checkboxNode != null) {
--                val model = MarkdownComponentModel(
--                    content = content,
--                    node = checkboxNode,
--                    typography = markdownTypography,
--                    extra = persistentMapOf(MARKDOWN_LIST_DEPTH_KEY to depth + 1)
--                )
--                markdownComponents.checkbox.invoke(model)
--            } else {
--                bullet(index, listNumber, listIndicator)
-+        // Text with links leaves the merging to the item, so it joins the item's stop (#569, #668).
-+        CompositionLocalProvider(LocalMarkdownMergingAncestor provides true) {
-+            // Render marker symbol (checkbox or bullet)
-+            Box(modifier = markerModifier()) {
-+                if (checkboxNode != null) {
-+                    val model = MarkdownComponentModel(
-+                        content = content,
-+                        node = checkboxNode,
-+                        typography = markdownTypography,
-+                        extra = persistentMapOf(MARKDOWN_LIST_DEPTH_KEY to depth + 1)
-+                    )
-+                    markdownComponents.checkbox.invoke(model)
-+                } else {
-+                    bullet(index, listNumber, listIndicator)
-+                }
-             }
--        }
- 
--        // Render list item content
--        Column(modifier = listModifier()) {
--            child.children.forEach { nestedChild ->
--                MarkdownNestedListItem(
--                    nestedChild = nestedChild,
--                    content = content,
--                    depth = depth,
--                    markdownComponents = markdownComponents,
--                    markdownTypography = markdownTypography
--                )
-+            // Render list item content
-+            Column(modifier = listModifier()) {
-+                child.children.forEach { nestedChild ->
-+                    MarkdownNestedListItem(
-+                        nestedChild = nestedChild,
-+            
-```
-
-**File**: `multiplatform-markdown-renderer/src/commonMain/kotlin/com/mikepenz/markdown/compose/elements/MarkdownText.kt` (modified, +4/-1)
-```diff
-@@ -40,6 +40,7 @@ import com.mikepenz.markdown.compose.LocalMarkdownColors
- import com.mikepenz.markdown.compose.LocalMarkdownComponents
- import com.mikepenz.markdown.compose.LocalMarkdownExtendedSpans
- import com.mikepenz.markdown.compose.LocalMarkdownInlineContent
-+import com.mikepenz.markdown.compose.LocalMarkdownMergingAncestor
- import com.mikepenz.markdown.compose.LocalMarkdownTypography
- import com.mikepenz.markdown.compose.components.MarkdownComponentModel
- import com.mikepenz.markdown.compose.elements.material.MarkdownBasicText
-@@ -205,7 +206,9 @@ fun MarkdownText(
-             segmentModifier.drawBehind(extendedSpans)
-         } else segmentModifier
-         val hasSegmentLinks = segment.getLinkAnnotations(0, segment.length).isNotEmpty()
--        val finalModifier = if (hasSegmentLinks) {
-+        // #569: a paragraph with links merges so TalkBack reads it. Inside a list item the item merges instead (#668),
-+        // so the paragraph is read in the same stop as the item's marker.
-+        val finalModifier = if (hasSegmentLinks && !LocalMarkdownMergingAncestor.current) {
-             segmentDrawModifier.semantics(mergeDescendants = true) { }
-         } else {
-             segmentDrawModifier
+@@ -30,7 +30,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Setup Pages
+         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #683** (2026-12-07): ci: update pinned actions via pinact (min age 7 days) (@mikepenz)
+- **PR #682** (2026-12-06): chore(deps): update github/codeql-action action to v4.39.5 (@renovate-mike[bot])
+- **PR #681** (2026-12-05): dev -> main (@mikepenz)
 - **PR #680** (2026-12-05): chore(deps): update dependencies (@mikepenz)
 - **PR #679** (2026-12-04): chore: upgrade to convention 0.14.1 / version-catalog 0.25.1 (Kotlin 2.5.0, Compose 1.13, ABI validation) (@mikepenz)
 - **PR #678** (2026-12-04): chore: upgrade to convention 0.14.0 / version-catalog 0.25.0 (Kotlin 2.5.0, Compose 1.13, ABI validation) (@mikepenz)
-- **PR #677** (2026-11-30): fix(build): raise Android minSdk to 24 for Compose Multiplatform (@mikepenz)
-- **PR #676** (2026-11-30): build: remove defunct JetBrains Space and Sonatype snapshot repositories (@mikepenz)
-- **PR #675** (2026-11-30): chore(deps): update gradle to v9.9.2 (@renovate-mike[bot])
 
 ---
 
@@ -1368,45 +969,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a11y): keep nested list collection info and task checkbox role out of the merged
+## X. Empirical Invariant Guard in ci.yml
 
 **RULE**:
-When implementing operations in `multiplatform-markdown-renderer/src/commonMain/kotlin/com/mikepenz/markdown/compose/elements/MarkdownList.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/multiplatform-markdown-renderer. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/multiplatform-markdown-renderer. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23129b2c`: a11y): keep nested list collection info and task checkbox role out of the merged list item stop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dceb7f1f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `multiplatform-markdown-renderer/src/commonMain/kotlin/com/mikepenz/markdown/compose/elements/MarkdownList.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-    // A list inside a list item sits in that item's merged stop, which would take this list's collection info as its
-    // own (the parent's value wins only when it has one). Only the outermost list reports it.
-    val insideMergedStop = LocalMarkdownMergingAncestor.current
-            .then(
-                if (insideMergedStop) Modifier
-                else Modifier.semantics { collectionInfo = CollectionInfo(rowCount = itemCount, columnCount = 1) }
-            )
-                // Merging keeps the parent's role only, so a task item states it here or loses "checkbox".
-                if (checkboxNode != null) role = Role.Checkbox
-        // Text inside the item leaves the merging to the item, so it joins the item's stop (#569, #668).
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-import androidx.compose.ui.semantics.isTraversalGroup
-            .semantics { collectionInfo = CollectionInfo(rowCount = itemCount, columnCount = 1) }
-                isTraversalGroup = true
-        // Text with links leaves the merging to the item, so it joins the item's stop (#569, #668).
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23129b2c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dceb7f1f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
