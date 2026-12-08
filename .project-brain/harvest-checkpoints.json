@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T17:06:30.872Z",
+  "last_updated": "2026-12-08T17:18:50.228Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
-      "verified_at": "2026-12-08T01:08:17.044Z",
+      "content_hash": "ee5bebe6abb6c6aeab7171df4298bc2d6c684042a1f633093b58dc3db5f62784",
+      "verified_at": "2026-12-08T17:18:50.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:08:17.044Z"
+      "last_updated": "2026-12-08T17:18:50.227Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -13956,14 +13956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-0xcub3-wblock",
-      "content_hash": "907a59c6f24fae333ecbec16734a2d43388e87d849a412481003c2f04922c503",
-      "verified_at": "2026-12-05T16:49:04.077Z",
+      "content_hash": "ef202372c231f4c14bab5cc74b93b82329766b46e3503c0f0846fd800eef59d8",
+      "verified_at": "2026-12-08T17:18:40.200Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T16:49:04.077Z"
+      "last_updated": "2026-12-08T17:18:40.200Z"
     },
     "ArchiveBox/ArchiveBox": {
       "repository": "ArchiveBox/ArchiveBox",
@@ -19820,15 +19820,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-sulphurai-sulphur-3",
-      "content_hash": "7a3c1ac8f50cd07ae85a78764de1ce7f909f5ed5e079a75af8ab42289a9148fb",
-      "verified_at": "2026-12-04T22:43:17.959Z",
+      "learning_id": "learn-huggingface-fusioncow-sulphur-3",
+      "content_hash": "7d9beced7dc940b6b606e65490e6eae390f6e94a67e7ab202107afd0f60f022a",
+      "verified_at": "2026-12-08T17:18:32.696Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:43:17.959Z"
+      "last_updated": "2026-12-08T17:18:32.696Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",

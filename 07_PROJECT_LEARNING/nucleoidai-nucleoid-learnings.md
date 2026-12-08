@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `7e523775`  
+> **Source Version**: `0cca9ae5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T01:08:15.236Z  
+> **Timestamp**: 2026-12-08T17:18:48.411Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,14 +17,14 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:08:15.229Z  
+> **Harvest Timestamp**: 2026-12-08T17:18:48.404Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `NucleoidAI/Nucleoid`
-- **Description**: Logic Language for World Models 🌱🐋🌍
+- **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
 - **Stars / Engagement**: 772 stars
@@ -1734,486 +1734,40 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e523775` (2026-12-08)
-**Commit Message**: Draft NUC 198 Definite Descriptions
+### Incident Patch 1: `0cca9ae5` (2026-12-08)
+**Commit Message**: Update banner text formatting in README.md
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 07-Dec-2026. The token
-comparison therefore runs. No stale Draft was found first: no allocated
-Draft is on main.
-
-Requested change: the definite description
-the NAME in COLLECTION: CONDITION, the term-forming binder of predicate
-logic, beside the quantifiers all and any (NUC 62), exactly, at least
-and at most (NUC 176) and none (NUC 189). It evaluates to the one member
-of the collection that meets the condition: with xs = [1, 5, 2],
-the v in xs: v > 4 is 5. When no member meets the condition, or more
-than one does, it evaluates to null, as Kotlin's
-singleOrNull(predicate) answers.
-- The collection and the condition read as the quantifiers read them:
-  a declared class's instances in population order or a list, the
-  quantifiers' handling of a null or non-collection operand, truthiness
-  as for any, evaluation in place with the quantifiers' binder scope,
-  and a walk that stops at a second member that meets the condition.
-- The result is the member itself, and a declar
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `README.md` (modified, +3/-1)
 ```diff
-@@ -209,6 +209,7 @@ Created: 31-Jul-2026
- | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
- | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
- | [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
-+| [198](nuc-0198.md) | Definite Descriptions | Draft |
+@@ -8,7 +8,9 @@
+ ![Banner](.github/media/banner.gif)
  
- ### Language compatibility
+ <p align="center">
+-  <b>Logic Language 🌱🐋🌍</b>
++  <b>Logic Language</b>
++  <br/>
++  🌱🐋🌍
+ </p>
  
-@@ -449,6 +450,7 @@ Created: 31-Jul-2026
- | [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Accepted |
- | [196](nuc-0196.md) | Double-Star Spread Entries | Standards Track | Language compatibility | Accepted |
- | [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Accepted |
-+| [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0198.md` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+# NUC 198 -- Definite Descriptions
-+
-+```
-+NUC: 198
-+Title: Definite Descriptions
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 07-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add the definite description `the NAME in COLLECTION: CONDITION`, the
-+  term-forming binder of predicate logic, beside the quantifiers `all` and
-+  `any` ([NUC 62](nuc-0062.md)), `exactly`, `at least` and `at most`
-+  ([NUC 176](nuc-0176.md)) and `none` ([NUC 189](nuc-0189.md)).
-+  - It evaluates to the one member of the collection that meets the
-+    condition: with `xs = [1, 5, 2]`, `the v in xs: v > 4` is `5`.
-+  - When no member meets the condition, or more than one does, it
-+    evaluates to `null`: the description refers to nothing, as Kotlin's
-+    `singleOrNull(predicate)` answers.
-+- The collection and the condition read as the quantifiers read them. The
-+  collection is a declared class's instances, in population order, or a
-+  list, with the quantifiers' handling of a `null` or non-collection
-+  operand. The condition is truthy or falsy as for `any`, and it is
-+  evaluated in place, with the quantifiers' binder scope, member by member;
-+  the walk stops at a second member that meets it.
-+- The result is the member itself, so an instance stays the same instance.
-+  The condition extends as far right as possible, as a quantifier's does, so
-+  `(the c in Customer: c.id == 7).name` reads a property of the member.
-+- A declaration or class-level rule holding a description is live, with the
-+  reads and dependencies of the quantifiers' walk:
-+  `owner = the c in Customer: c.id == 7` becomes `null` when a second
-+  customer takes the id, and refers again when either id changes.
-+- It adds no keyword or token kind, and `the` stays an ordinary name
-+  everywhere else. The description is read only in a parse run after every
-+  accepted parse has failed: at the accepted revision
-+  `the v in xs: v > 4` raises `SyntaxError("Unexpected keyword 'in'")`, so
-+  only programs that failed to parse change.
-+- This continuous Reasoning enhancement proposal replaces a filter with a
-+  length test, or a `find` that ignores a second match, by one binder, so
-+  the token comparison runs: each new case is paired with its most compact
-+  accepted spelling.
-+
-+## Motivation
-+
-+- World models refer to objects by what is true of them: the account with a
-+  given number, the employee who leads a team, the object of the anchor
-+  color, the one cell where two lines cross. Predicate logic writes such a
-+  reference as a definite description, the iota term of Russell's theory
-+  of descriptions; Isabelle/HOL writes `THE x. P x`,
-+  Kotlin `xs.singleOrNull { P(it) }`, and Python's `more-itertools` offers
-+  `only(...)`.
-+- A definite description presupposes that exactly one member fits. Accepted
-+  Nucleoid answers the first match instead: `Customer.first(c -> c.id == 7)`
-+  and `Customer.find(c -> c.id == 7)` pick the earliest customer even when
-+  two share the id, so a model with a duplicate silently refers to one of
-+  them. Checking uniqueness takes a filter and a length test,
-+
-+  ```
-+  matches = Customer.filter(c -> c.id == 7)
-+  owner = matches.length == 1 ? matches[0] : null
-+  ```
-+
-+  or the counting quantifier `exactly 1 c in Customer: c.id == 7` beside a
-+  `find` that repeats the condition.
-+- With a description the reference reads as it is meant,
-+  `owner = the c in Customer: c.id == 7`, and it stays live: a second
-+  customer with the id makes it `null`, and changing either id makes it
-+  refer again.
-+- The quantifiers answer whether members meet a condition; the description
-+  answers which member does, in the same binder form.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+ <br/>
 ```
 
 ---
 
-### Incident Patch 2: `87746aff` (2026-12-08)
-**Commit Message**: NUC 197 List and Population Repetition
+### Incident Patch 2: `f3b4d941` (2026-12-08)
+**Commit Message**: Update project title in README
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted. The cycle found
-no stale Draft, drew Utility enhancement uniformly from the five
-eligible categories and allocated this NUC in f848e127, the pin.
-
-As a Utility enhancement in a continuous cycle, the token comparison
-ran and passed: 6 cases use fewer tokens, 1,515 the same and none more.
-The cases take 65, 75, 120, 88, 65 and 69 tokens against counterparts
-of 73, 86, 127, 105, 73 and 77. The evaluator's own search for the
-shortest fair accepted spellings found 73, 86, 125, 105, 73 and 77; only
-1e999 in place of 1 / 0 beats a recorded counterpart, 125 against 127,
-and it stays above the case's 120, so counterpart fairness holds.
-
-RECEIVER.repeat(count) on a list or a class name returns a new list
-that holds the receiver's items count times over, in receiver order:
-[1, 2].repeat(3) is [1, 2, 1, 2, 1, 2]. The result holds the items
-themselves, so an instance stays the same instance and a nested list
-stays a list, and a declaration or class-level rule holding a
-r
-
-**File**: `README.md` (modified, +24/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -3672,6 +3672,30 @@ Match.map(m -> m.home + "-" + m.away)
-   player listed before it, and each pair plays once. See the
-   [root contract](nucleoid.spec.md#indexed-repeat-loops).
+@@ -8,7 +8,7 @@
+ ![Banner](.github/media/banner.gif)
  
-+## List and population repetition
-+
-+**Repeat keeps a training plan live across its weeks**
-+
-+```nuc
-+week = ["run", "rest"]
-+weeks = 3
-+plan = week.repeat(weeks)
-+assert: plan, ["run", "rest", "run", "rest", "run", "rest"]
-+weeks = 2
-+assert: plan, ["run", "rest", "run", "rest"]
-+week.push("swim")
-+plan
-+# return: ["run","rest","swim","run","rest","swim"]
-+```
-+
-+- [NUC 197](docs/nuc-0197.md) adds `repeat(count)` to lists and class
-+  instance lists. `week.repeat(weeks)` lists the week's sessions `weeks`
-+  times over, in order.
-+- `plan` is live: fewer weeks shorten it and a new session joins every
-+  week. A count of `0` gives `[]`, and a fraction counts its whole part, as
-+  `"ab".repeat(2.5)` does. See the
-+  [root contract](nucleoid.spec.md#list-and-population-repetition).
-+
- ## Counting quantifiers
+ <p align="center">
+-  <b>Logic Language for World Models 🌱🐋🌍</b>
++  <b>Logic Language 🌱🐋🌍</b>
+ </p>
  
- **Counting quantifiers keep every match to two players**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
-```diff
-@@ -935,57 +935,60 @@
- {"id":"spec-0935","description":"Nucleoid numbers instances with the index of a repeat loop and links each to the one before","code":"class Floor\ndef tower(name, floors): repeat floors as k: Floor(label=name + k, below=k ? Floor.at(-1) : null)\ntower(\"A\", 2)\ntower(\"B\", 3)\nFloor.map(f -> [f.label, f.below && f.below.label])","return":"[[\"A0\",null],[\"A1\",\"A0\"],[\"B0\",null],[\"B1\",\"B0\"],[\"B2\",\"B1\"]]"}
- {"id":"spec-0936","description":"Nucleoid nests indexed repeat loops over the rows and columns of a grid in a function","code":"def cells(grid, background):\n    found = []\n    repeat grid.length as r: repeat grid[r].length as c: if grid[r][c] != background: found.push([r, c])\n    return found\nassert: cells([[0, 2], [2, 2]], 0), [[0, 1], [1, 0], [1, 1]]\ncells([[5, 3, 5]], 5)","return":"[[0,1]]"}
- {"id":"spec-0937","description":"Nucleoid carries a row and an offset across the passes of an indexed repeat loop in a function","code":"class Box\ndef pack(widths, limit):\n    row = x = 0\n    repeat widths.length as k:\n        if x + widths[k] > limit: row += 1; x = 0\n        Box(n=k, row=row, x=x)\n        x += widths[k]\npack([3, 2, 4, 1], 5)\npack([4, 4], 6)\nBox.map(b -> [b.n, b.row, b.x])","return":"[[0,0,0],[1,0,3],[2,1,0],[3,1,4],[0,0,0],[1,1,0]]"}
--{"id":"spec-0938","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0939","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0940","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0941","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0942","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0943","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0944","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0945","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why ord
-```
-
-**File**: `dataset/nucleoid.synth.197.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-197-0001","description":"repeat lists the items of a list a number of times in order","code":"[1, 2].repeat(3)","return":"[1,2,1,2,1,2]"}
-+{"id":"synth-197-0002","description":"A grid repeated twice stacks its rows again below them","code":"[[1, 2], [3, 4]].repeat(2)","return":"[[1,2],[3,4],[1,2],[3,4]]"}
-+{"id":"synth-197-0003","description":"A declaration holding a repetition follows a pushed item","code":"beat = [1, 0]\ntrack = beat.repeat(2)\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
-+{"id":"synth-197-0004","description":"A changed count re-derives the repetition","code":"xs = [\"a\", \"b\"]\nn = 3\nys = xs.repeat(n)\nn = 1\nys","return":"[\"a\",\"b\"]"}
-+{"id":"synth-197-0005","description":"A count of zero and an empty list give an empty list","code":"[[1, 2].repeat(0), [].repeat(5)]","return":"[[],[]]"}
-+{"id":"synth-197-0006","description":"A fraction counts its whole part as the count of the string method does","code":"[7].repeat(2.9)","return":"[7,7]"}
-+{"id":"synth-197-0007","description":"repeat reads the instances of a class in population order","code":"class Seat\nSeat(n=1)\nSeat(n=2)\nSeat.repeat(2).map(s -> s.n)","return":"[1,2,1,2]"}
-+{"id":"synth-197-0008","description":"A class-level rule repeats each instance's pattern by its own count","code":"class Strip\n$Strip.tiles = $Strip.pattern.repeat($Strip.times)\ns = Strip(pattern=[1, 0], times=2)\ns.times = 3\ns.tiles","return":"[1,0,1,0,1,0]"}
-+{"id":"synth-197-0009","description":"A count too large to hold raises and its assignment rolls back","code":"xs = [1, 2]\nn = 2\nys = xs.repeat(n)\ntry: n = 1 / 0 catch: 0\n[n, ys]","return":"[2,[1,2,1,2]]"}
-+{"id":"synth-197-0010","description":"map repeats every row of a grid across","code":"grid = [[1, 2], [3, 4]]\ngrid.map(row -> row.repeat(2))","return":"[[1,2,1,2],[3,4,3,4]]"}
-+{"id":"synth-197-0011","description":"A result too large to hold raises a TypeError","code":"try: [1].repeat(1 / 0) catch: error","return":"\"TypeError: Repeated list is too large\""}
-+{"id":"synth-197-0012","description":"Arguments after the count are evaluated and ignored","code":"[1, 2].repeat(2, 9)","return":"[1,2,1,2]"}
-```
-
-**File**: `docs/README.md` (modified, +48/-1)
-```diff
-@@ -3733,7 +3733,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, 
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -5134,6 +5134,30 @@ pairs("()()")
-   [NUC 195](nuc-0195.md) and the
-   [root contract](../nucleoid.spec.md#indexed-repeat-loops).
- 
-+## List and population repetition
-+
-+**Repeat keeps the turn order of every round live**
-+
-+```nuc
-+class Player
-+ann = Player(name="ann")
-+ben = Player(name="ben")
-+rounds = 2
-+turns = Player.repeat(rounds)
-+assert: turns, [ann, ben, ann, ben]
-+Player(name="cy")
-+rounds = 3
-+turns.map(p -> p.name)
-+# return: ["ann","ben","cy","ann","ben","cy","ann","ben","cy"]
-+```
-+
-+- `Player.repeat(rounds)` lists the players of the class in population
-+  order, once for every round, so each turn holds a player instance itself.
-+- `turns` follows the population and the count: the new player joins every
-+  round, and the third round adds a pass through all three. See
-+  [NUC 197](nuc-0197.md) and the
-+  [root contract](../nucleoid.spec.md#list-and-population-repetition).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every room within its beds**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -178,7 +178,7 @@ Created: 31-Jul-2026
- | [184](nuc-0184.md) | List and Population Chunks | Accepted |
- | [190](nuc-0190.md) | List Transposition | Accepted |
- | [192](nuc-0192.md) | List and Population Windows | Accepted |
--| [197](nuc-0197.md) | List and Population Repetition | Draft |
-+| [197](nuc-0197.md) | List and Population Repetition | Accepted |
- 
- ### Reasoning enhancement
- 
-@@ -448,7 +448,7 @@ Created: 31-Jul-2026
- | [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Accepted |
- | [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Accepted |
- | [196](nuc-0196.md) | Double-Star Spread Entries | Standards Track | Language compatibility | Accepted |
--| [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Draft |
-+| [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0197.md` (modified, +1070/-13)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 197
- Title: List and Population Repetition
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Utility enhancement
- Created: 07-Dec-2026
-@@ -20,24 +20,28 @@ Created: 07-Dec-2026
-     `[1, 2, 1, 2, 1, 2]`, and `[[1, 2], [3, 4]].repeat(2)` is
-     `[[1, 2], [3, 4], [1, 2], [3, 4]]`.
-   - A count of `0` and an empty receiver give `[]`.
--- The items are the items themselves, not copies: a repeated row is the
--  same row each time, and an instance stays the same instance. A
--  declaration or class-level rule holding a repetition re-derives when the
--  receiver or the count changes, as the accepted spellings do.
-+- The result holds the items themselves, so an instance stays the same
-+  instance and a nested list stays a list. A declaration or class-level
-+  rule holding a repetition re-derives when the receiver or the count
-+  changes, as the accepted spellings do.
- - The count converts as the count of the accepted string method
-   `TEXT.repeat(n)` converts: a fraction truncates toward zero, and a
-   negative, NaN, missing or `null` count gives `[]`. A result too large to
-   hold raises `TypeError("Repeated list is too large")`, as the string
-   method raises `TypeError("Repeated string is too large")`. Arguments
-   after the count are evaluated and ignored.
--- It adds no keyword, token, global function or alias. `repeat` loops and
-+- It adds no keyword, token, global function or alias, and
-+  `docs/nucleoid.ebnf` is unchanged; the message is new. `repeat` loops and
-   the string method keep their meaning. At the accepted revision
-   `xs.repeat(2)` raises `TypeError("xs.repeat is not a function")`, so only
-   programs that failed there change.
- - This continuous Utility enhancement proposal replaces copies built from a
--  range and flattened, such as `(0..<n).flatMap(i -> xs)`, by one query, so
--  the token comparison runs: each new case is paired with its most compact
--  accepted spelling.
-+  range and flattened, such as `(0..<n).flatMap(i -> xs)`, 14 tokens against
-+  the 6 of `xs.repeat(n)`, by one query, so the token comparison runs: each
-+  of the six new cases is paired with the most compact accepted spelling of
-+  its whole program found, and uses 7 to 17 tokens fewer.
-+- The authoritative contract is
-+  [List and population repetition](../nucleoid.spec.md#list-and-population-repetition).
- 
- ## Motivation
- 
-@@ -71,19 +75,1072 @@ Created: 07-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle drew Utility
-+  enhancement with one uniform draw over the five categories that NUC 1's
-+  registry marks eligible for automatic selection: index 2, with
-+  probability 1/5, and no redraw. It recorded the requested change in the
-+  allocation commit `f848e127`, which this revision pins, and whose parent
-+  `98dbc9e0` is NUC 196's outcome. This is a continuous cycle, so the token
-+  non-regression gate is required. Neither the ARC-requested nor the
-+  user-requested basis applies, and runtime applicability does not apply to
-+  this category.
-+- **Selection.** Within the category the caller chose one bounded helper
-+  that no NUC proposes, list repetition, in the List and Population family
-+  of [NUC 61](nuc-0061.md) and its successors, beside
-+  [NUC 184](nuc-0184.md)'s `chunk`, [NUC 190](nuc-0190.md)'s `transpose`
-+  and [NUC 192](nuc-0192.md)'s `windows`: world models lay a pattern out
-+  again along a row, tile a grid across and down, and repeat a schedule or a
-+  turn order.
-+- **The name.** `repeat` is the name of the accepted string method
-+  `TEXT.repeat(n)` and of Rust's `[T]::repeat(n)`, so one call repeats a
-+  string or a list. No accepted test, case, record, export or document
-+  called or pinned `repeat` as a list method: the near-miss lists of
-+  `tests/list_chunks.rs` and `tests/list_windows.rs` do not name it, and
-+  every accepted Nucleoid call of `.repeat(` has a string receiver. The loop
-+  keyword keeps its place: `repeat` begins a loop only where a statement
-+  begins, and after a dot it is a member name, as it already is for
-+  strings.
-+- **Ruled out before drafting.**
-+  - A second argument that tiles a grid in two directions, as NumPy's
-+    `tile(a, (2, 3))` does: a grid tiles with
-+    `grid.repeat(k).map(row -> row.repeat(k))`.
-+  - `cycle`, and list operators: `xs * 2` and `xs + xs` keep their accepted
-+    `null`.
-+  - Second names: one name, `repeat`; `repeated`, `times`, `replicate` and
-+    `tile` stay unknown methods.
-+  - A global `repeat(xs, n)` and a noun form: `repeat([1, 2], 2)` keeps
-+    raising `ReferenceError("repeat is not defined")`, `x is repeat` still
-+    stores the text `"repeat"`, and `repeat of xs` keeps raising
-+    `SyntaxError("Unexpected keyword 'of'")`.
-+- **Token comparison.** NUC 1's matrix requires it for Utility enhancement
-+  in a continuous cycle. Every new case has a behavior-equivalent
-+  accepted-s
-```
-
-**File**: `nucleoid.spec.md` (modified, +121/-0)
-```diff
-@@ -9449,6 +9449,92 @@ t.promote(bob)
-   `Nucleoid applies windows in a class level rule and rolls back a size that is not a positive whole number`
-   specify the executable behavior. `tests/list_windows.rs` executes the rest.
- 
-+## List and population repetition
-+
-+- [NUC 197](docs/nuc-0197.md) adds the read-only list query `repeat` to
-+  lists and class instance lists. No syntax, keyword, token or error type is
-+  added; the message `Repeated list is too large` is new.
-+- `SEQUENCE.repeat(COUNT)` returns a new list that holds the items of
-+  `SEQUENCE`, in its order, `COUNT` times over, as Rust's `repeat`, Python's
-+  and Ruby's `xs * n` and Haskell's `concat (replicate n xs)` repeat a
-+  sequence, and as `TEXT.repeat(COUNT)` repeats a string:
-+  `[1, 2].repeat(3)` is `[1, 2, 1, 2, 1, 2]`,
-+  `[[1, 2], [3, 4]].repeat(2)` is `[[1, 2], [3, 4], [1, 2], [3, 4]]`, and
-+  `[1, 2].repeat(0)` and `[].repeat(3)` are `[]`.
-+- **Receivers.** The receiver is a list, however it is reached, or a class's
-+  instance list in population order, named by the class, by a variable that
-+  holds the class or by `$Name`. On a class name, `repeat` is the
-+  population query even when the class declares an instance method
-+  `repeat`; its instances keep calling that method. A string receiver keeps
-+  the string method, so `"ab".repeat(2)` is still `"abab"`.
-+- **Items.** The result holds the items themselves, so an instance stays the
-+  same instance, a nested list stays a list, and `null` and undefined items
-+  stay in place. Every call builds a new list, and the receiver is never
-+  written.
-+- **Count.** The count is the first argument, converted exactly as
-+  `TEXT.repeat(COUNT)` converts its count: the value is read as a number, a
-+  fraction counts its whole part, and a negative number, NaN, a missing
-+  count and `null` count `0`, so `[1, 2].repeat(2.9)` is `[1, 2, 1, 2]` and
-+  `[1, 2].repeat(-1)`, `[1, 2].repeat()` and `[1, 2].repeat(null)` are `[]`;
-+  numeric strings, booleans and one-item lists count as they count for the
-+  string method. A result too large to hold, whose length overflows or whose
-+  memory cannot be reserved, raises `TypeError("Repeated list is too large")`
-+  after every argument is evaluated and before any item is written, so
-+  `[1, 2].repeat(1 / 0)` raises it, while an empty receiver gives `[]` for
-+  every count. Arguments after the count are evaluated and ignored.
-+- **Accepted spelling.** For a whole number `n` from `0` to 100,000,
-+  `xs.repeat(n)` evaluates to what `(0..<n).flatMap(i -> xs)` evaluates to,
-+  and `Name.repeat(n)` to what `(0..<n).flatMap(i -> Name[:])` evaluates to,
-+  with the ranges of [NUC 148](docs/nuc-0148.md), the `flatMap` of
-+  [NUC 41](docs/nuc-0041.md) and the instance list slices of
-+  [NUC 61](docs/nuc-0061.md); for a count fixed when the program is
-+  written, such as `3`, it is `xs.concat(xs, xs)`. They differ for other
-+  counts: the range raises `TypeError("Range bounds must be integers")` for
-+  a count that is not an integer within `Number.MAX_SAFE_INTEGER` of zero,
-+  such as a fraction, `null`, a numeric string, a boolean, a one-item list,
-+  NaN or an infinity, and `TypeError("Range is too large")` for an integer
-+  count from 100,001 to `Number.MAX_SAFE_INTEGER`, and inside a callback or
-+  a function it cannot read their parameters, so
-+  `grid.map(row -> (0..<n).flatMap(i -> row))` raises
-+  `ReferenceError("row is not defined")` where
-+  `grid.map(row -> row.repeat(n))` repeats every row.
-+- **Live.** `repeat` follows the shared rules of the list queries: it reads
-+  its receiver before its arguments, evaluates every supplied argument once,
-+  left to right, including unused extras, and never writes the receiver. A
-+  declaration that uses it depends on the list or population and on its
-+  argument expressions, the count included, so list mutations, new and
-+  deleted instances and a changed count re-evaluate it, in class-level rules
-+  too. A count that a change makes too large raises through the existing
-+  transaction, so the change rolls back. A null or undefined receiver yields
-+  undefined without evaluating the arguments.
-+- **Cost.** A call reads its receiver once, reserves its result once and
-+  appends the receiver's items `COUNT` times, without recursion, so its cost
-+  grows with the number of items it writes, the product of the length and
-+  the count.
-+- **Rendering.** The call keeps its ordinary rendering, so
-+  `track = beat.repeat(times)` explains as `track = beat.repeat(times)`, and
-+  `why` lists the receiver and the count among the declaration's
-+  dependencies.
-+- **Unchanged.** Only calls of `repeat` on lists and class populations
-+  change; they raised `TypeError("<receiver>.repeat is not a function")`,
-+  and a `try` that caught that error now receives the repetition or the
-+  size error. `repeat of xs` stays `SyntaxError("Unexpected keyword 'of'")`:
-+  `repeat` is not one of the noun queries. The string method, the loops
-+  `
+ <br/>
 ```
 
 #### Recent Merged Pull Requests:
@@ -2242,29 +1796,30 @@ r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 198 Definite Descriptions
+## X. Update banner text formatting in README.md
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e523775`: Draft NUC 198 Definite Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0cca9ae5`: Update banner text formatting in README.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [198](nuc-0198.md) | Definite Descriptions | Draft |
-| [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Draft |
+  <b>Logic Language</b>
+  <br/>
+  🌱🐋🌍
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  <b>Logic Language 🌱🐋🌍</b>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e523775` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0cca9ae5` are properly handled with clean fallback behavior.

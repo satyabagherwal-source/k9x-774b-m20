@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T17:06:34.842Z",
-    "lastVerified": "2026-12-08T17:06:34.842Z",
+    "lastChecked": "2026-12-08T17:18:54.190Z",
+    "lastVerified": "2026-12-08T17:18:54.190Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -320,22 +320,21 @@
     "lastVerified": "2026-12-08T07:12:38.188Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T16:31:55.917Z",
-    "lastVerified": "2026-12-08T16:31:55.917Z",
+    "lastChecked": "2026-12-08T17:18:48.404Z",
+    "lastVerified": "2026-12-08T17:18:48.404Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
+    "contentHash": "ee5bebe6abb6c6aeab7171df4298bc2d6c684042a1f633093b58dc3db5f62784",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7e523775"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1360,9 +1359,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-08T09:51:02.340Z",
+    "lastChecked": "2026-12-08T17:18:38.111Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-08T09:51:02.340Z"
+    "lastVerified": "2026-12-08T17:18:38.111Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3079,9 +3078,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-07T11:43:41.144Z",
+    "lastChecked": "2026-12-08T17:18:40.824Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-07T11:43:41.144Z"
+    "lastVerified": "2026-12-08T17:18:40.824Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -6664,9 +6663,9 @@
   "ataraxy-labs-sem": {
     "name": "sem",
     "officialUrl": "https://github.com/Ataraxy-Labs/sem",
-    "lastChecked": "2026-12-07T02:14:01.001Z",
+    "lastChecked": "2026-12-08T17:18:28.205Z",
     "revisionIdentifier": "099315b0",
-    "lastVerified": "2026-12-07T02:14:01.001Z"
+    "lastVerified": "2026-12-08T17:18:28.205Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -6880,9 +6879,9 @@
   "kubeshark-kubeshark": {
     "name": "kubeshark",
     "officialUrl": "https://github.com/kubeshark/kubeshark",
-    "lastChecked": "2026-12-07T13:41:48.180Z",
+    "lastChecked": "2026-12-08T17:18:35.893Z",
     "revisionIdentifier": "b79aa01a",
-    "lastVerified": "2026-12-07T13:41:48.180Z"
+    "lastVerified": "2026-12-08T17:18:35.893Z"
   },
   "postgresml-postgresml": {
     "name": "postgresml",
@@ -10986,14 +10985,14 @@
     "officialUrl": "https://github.com/0xCUB3/wBlock",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-05T16:49:02.259Z",
-    "lastVerified": "2026-12-05T16:49:02.259Z",
+    "lastChecked": "2026-12-08T17:18:38.349Z",
+    "lastVerified": "2026-12-08T17:18:38.349Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-0xcub3-wblock",
-    "contentHash": "907a59c6f24fae333ecbec16734a2d43388e87d849a412481003c2f04922c503",
+    "contentHash": "ef202372c231f4c14bab5cc74b93b82329766b46e3503c0f0846fd800eef59d8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 22,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13891,12 +13890,12 @@
     "officialUrl": "https://huggingface.co/FusionCow/Sulphur-3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T01:38:09.633Z",
-    "lastVerified": "2026-12-04T01:38:09.633Z",
+    "lastChecked": "2026-12-08T17:18:31.630Z",
+    "lastVerified": "2026-12-08T17:18:31.630Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fusioncow-sulphur-3",
-    "contentHash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
+    "contentHash": "7d9beced7dc940b6b606e65490e6eae390f6e94a67e7ab202107afd0f60f022a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

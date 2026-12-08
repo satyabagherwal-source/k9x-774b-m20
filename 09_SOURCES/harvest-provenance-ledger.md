@@ -17225,3 +17225,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T17:06:16.707Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `c8bb7436` | Multi-dimensional audit evidence | 2026-12-08T17:06:26.855Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3c9e996f` | Multi-dimensional audit evidence | 2026-12-08T17:06:30.860Z |
+| `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-08T17:18:32.685Z |
+| `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `e1563b0c` | Multi-dimensional audit evidence | 2026-12-08T17:18:40.189Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0cca9ae5` | Multi-dimensional audit evidence | 2026-12-08T17:18:50.217Z |

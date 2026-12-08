@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-ZLCQ",
-    "timestamp": "2026-12-06T07:06:09.242Z",
-    "repository": "GeoPortApp/geoport-desktop",
-    "learningId": "learn-github-geoportapp-geoport-desktop",
-    "contentHash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-E3D0",
-    "timestamp": "2026-12-06T07:17:25.764Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
-    "contentHash": "14c3a62198b8b4015fb042dca1e3abcbd0dafe0f9ed0515e934eb46d8df5c41d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-E8VZ",
-    "timestamp": "2026-12-06T07:17:32.927Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-S5JF",
     "timestamp": "2026-12-06T07:28:21.771Z",
     "repository": "LiquidAI/LFM2.5-24B-A2B",
@@ -7490,6 +7445,51 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-QU3S",
+    "timestamp": "2026-12-08T17:18:32.680Z",
+    "repository": "SulphurAI/Sulphur-3",
+    "learningId": "learn-huggingface-fusioncow-sulphur-3",
+    "contentHash": "7d9beced7dc940b6b606e65490e6eae390f6e94a67e7ab202107afd0f60f022a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-QZW7",
+    "timestamp": "2026-12-08T17:18:40.183Z",
+    "repository": "0xCUB3/wBlock",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "ef202372c231f4c14bab5cc74b93b82329766b46e3503c0f0846fd800eef59d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R7MP",
+    "timestamp": "2026-12-08T17:18:50.209Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "ee5bebe6abb6c6aeab7171df4298bc2d6c684042a1f633093b58dc3db5f62784",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

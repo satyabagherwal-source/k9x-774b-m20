@@ -17192,3 +17192,6 @@
 | `CYCLE-20261208-B27X` | `2026-12-08T17:06:16.701Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`730b42fc...`) |
 | `CYCLE-20261208-BA1S` | `2026-12-08T17:06:26.848Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`25e166e6...`) |
 | `CYCLE-20261208-BD52` | `2026-12-08T17:06:30.854Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12953` | Yes (`0a0ac8f3...`) |
+| `CYCLE-20261208-QU3S` | `2026-12-08T17:18:32.680Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md` | Yes (`7d9beced...`) |
+| `CYCLE-20261208-QZW7` | `2026-12-08T17:18:40.183Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12954` | Yes (`ef202372...`) |
+| `CYCLE-20261208-R7MP` | `2026-12-08T17:18:50.209Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12955` | Yes (`ee5bebe6...`) |

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7e523775",
+    "sourceVersion": "0cca9ae5",
     "license": "Apache-2.0",
-    "contentHash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
-    "lastHarvestedAt": "2026-12-08T01:08:17.033Z",
+    "contentHash": "ee5bebe6abb6c6aeab7171df4298bc2d6c684042a1f633093b58dc3db5f62784",
+    "lastHarvestedAt": "2026-12-08T17:18:50.217Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -9273,10 +9273,10 @@
     "repository": "0xCUB3/wBlock",
     "platform": "github",
     "sourceUrl": "https://github.com/0xCUB3/wBlock",
-    "sourceVersion": "2123441a",
+    "sourceVersion": "e1563b0c",
     "license": "GPL-3.0",
-    "contentHash": "907a59c6f24fae333ecbec16734a2d43388e87d849a412481003c2f04922c503",
-    "lastHarvestedAt": "2026-12-05T16:49:04.065Z",
+    "contentHash": "ef202372c231f4c14bab5cc74b93b82329766b46e3503c0f0846fd800eef59d8",
+    "lastHarvestedAt": "2026-12-08T17:18:40.189Z",
     "learningId": "learn-github-0xcub3-wblock"
   },
   "archivebox-archivebox": {
@@ -11715,8 +11715,8 @@
     "sourceUrl": "https://huggingface.co/FusionCow/Sulphur-3",
     "sourceVersion": "hf-fusioncow-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
-    "lastHarvestedAt": "2026-12-04T01:38:10.525Z",
+    "contentHash": "7d9beced7dc940b6b606e65490e6eae390f6e94a67e7ab202107afd0f60f022a",
+    "lastHarvestedAt": "2026-12-08T17:18:32.685Z",
     "learningId": "learn-huggingface-fusioncow-sulphur-3"
   },
   "hf-xiaomi-research-xiaomi-ocr-0": {

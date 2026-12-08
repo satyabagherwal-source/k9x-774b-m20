@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T17:06:38.908Z",
+  "last_updated": "2026-12-08T17:19:00.447Z",
   "total_records": 3637,
   "domains": {
     "A": {
@@ -16716,8 +16716,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "9bdce5e431aa177ba019bc4bfe97af93f155973b9132ac8f826ab340d3eb0b7f",
-      "created_at": "2026-12-08T01:08:17.796Z"
+      "content_hash": "7b58a3b3ef2c785e0570a83e3261d8ab6c8ab3020fa5c43b214b15aab98a8441",
+      "created_at": "2026-12-08T17:18:50.976Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17166,8 +17166,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "3aa30e41b771d86c7a3fd96b68ba28a83985bf3a54c3885f66f220a344f9373c",
-      "created_at": "2026-12-08T01:09:03.655Z"
+      "content_hash": "1badc3af0f77d26d1c0b84b978a7479ea226c46e60e57631a92a1d21850032d0",
+      "created_at": "2026-12-08T17:19:00.447Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -22408,8 +22408,8 @@
       "title": "Research & Knowledge Intelligence: hf-fusioncow-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-learnings-research-knowledge-intelligence-hf-fusioncow-su.md",
       "repository": "hf-fusioncow-sulphur-3-learnings",
-      "content_hash": "6df96171871c78fbb51678a7c529502272914df24c7cacec7cb9b183bb35b43d",
-      "created_at": "2026-12-04T01:38:25.780Z"
+      "content_hash": "af2e47ec3d09b1a78efbdd3263c0df5a2aff15c473d6c888307d99a65ebf523c",
+      "created_at": "2026-12-08T17:18:54.876Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria",
@@ -39800,10 +39800,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "06337bafe12fedee637a7f6965a57ff4ffc3733387521e4f4028f313fb125129",
-      "created_at": "2026-12-04T22:43:18.227Z"
+      "content_hash": "fc0e6d5896b2992074931f8d4bb88c9e8a6c8b49e02791a860cd035124e9f220",
+      "created_at": "2026-12-08T17:18:33.126Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -55420,8 +55420,8 @@
       "title": "Product Intelligence: 0xCUB3/wBlock Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-0xcub3-wblock-product-intelligence-0xcub3-wblock-core-invariants.md",
       "repository": "0xCUB3/wBlock",
-      "content_hash": "5fe6f0d1422a8d0930eb09a4a4582d3e0396c885c6abdfdf149789276deaea10",
-      "created_at": "2026-12-03T02:41:41.196Z"
+      "content_hash": "79fb864186b235a5f7a49007ea01de40af42393135d06bd53906e709d100cf8a",
+      "created_at": "2026-12-08T17:18:40.998Z"
     },
     "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants",
@@ -55429,8 +55429,8 @@
       "title": "Product Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-0xcub3-wblock-learnings-product-intelligence-0xcub3-wblock-learnings-core-invari.md",
       "repository": "0xcub3-wblock-learnings",
-      "content_hash": "f5cb78fa88f0eacb935b08b562ecdee0137b2e94627eff6f57fb6d01f9208c25",
-      "created_at": "2026-12-03T02:41:52.417Z"
+      "content_hash": "ce401197ec7a59b8d3ef74c7e985eb0f097317a24088e2e67d3b93e1f0e67390",
+      "created_at": "2026-12-08T17:18:58.243Z"
     },
     "DOM-H-E43BA3BD": {
       "record_id": "DOM-H-E43BA3BD",

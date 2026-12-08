@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T17:06:30.868Z",
-  "total_cycles_completed": 16244,
-  "total_learnings_persisted": 16244,
-  "total_rules_promoted": 14030,
+  "last_updated": "2026-12-08T17:18:50.224Z",
+  "total_cycles_completed": 16247,
+  "total_learnings_persisted": 16247,
+  "total_rules_promoted": 14032,
   "history": [
-    {
-      "timestamp": "2026-12-08T00:44:19.162Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T00:44:24.339Z",
-      "repository": "igorescodro/alkaa",
-      "learningId": "learn-github-igorescodro-alkaa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T00:44:28.638Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T00:55:38.796Z",
       "repository": "fastapi/fastapi",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T17:06:30.868Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T17:18:32.693Z",
+      "repository": "SulphurAI/Sulphur-3",
+      "learningId": "learn-huggingface-fusioncow-sulphur-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T17:18:40.196Z",
+      "repository": "0xCUB3/wBlock",
+      "learningId": "learn-github-0xcub3-wblock",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T17:18:50.224Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
