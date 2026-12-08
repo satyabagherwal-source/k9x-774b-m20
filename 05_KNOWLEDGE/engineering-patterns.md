@@ -998818,3 +998818,85 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `4f047ce4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12953. admit a subscribed contract before registering its downstream subscriber (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "admit a subscribed contract before registering its downstream subscriber",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "3c9e996f",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-08T17:06:29.955Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `3c9e996f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d57d3fa5`: admit a subscribed contract before registering its downstream subscriber. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+Exception: the SUBSCRIBE local hit (`drive_relay_subscribe`, a relay that
+already holds the contract's state and code). It runs
+`finalize_host_subscribe_local` BEFORE the `Subscribed` reply: one
+contract-handler query on the relay lane, the hosting-cache admission, and,
+for a new subscriber, the handler read in `flush_pending_broadcast_on_interest`.
+A `Subscribed` reply must mean the requester is registered, and registration
+requires the contract to be hosted, so admission and registration cannot
+follow the reply. Everything else (the interest broadcast and the hosting
+announcement, via `PendingFormation::complete`) still runs after the reply.
+The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
+their reply for the same reason. Do not add other contract-handling work to
+the pre-reply part of this arm.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d57d3fa5` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T16:54:35.616Z",
+  "last_updated": "2026-12-08T17:06:38.908Z",
   "total_records": 3637,
   "domains": {
     "A": {
@@ -11003,8 +11003,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "0e4d0dce43b172b88d39c9f5686972617f0cd1784a1f2054fefc76f96e3548a5",
-      "created_at": "2026-12-08T09:09:29.570Z"
+      "content_hash": "70a104e7fbc579c008358bf242a5ded23b24533feb792e9ced80294fa48aa2f8",
+      "created_at": "2026-12-08T17:06:31.684Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11081,8 +11081,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "fe2a47b5b59b80518b606bff1a30bd07f068de47a8374bce90852e408256ed37",
-      "created_at": "2026-12-08T03:11:48.941Z"
+      "content_hash": "35b3f8b5838b3180d7934942bb3411196aa323dcd8e0dc8847a200ffab56608d",
+      "created_at": "2026-12-08T17:06:38.908Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -11669,8 +11669,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "68c2b9a4e9238c170e194fbe8cc88ac6c64dedea87e815f4602d903b4e0d5060",
-      "created_at": "2026-12-07T13:29:46.578Z"
+      "content_hash": "0b5e376af95b4dd6bd57b4bfc7123dc872c574e28e0c91002aa2ef543ddb3358",
+      "created_at": "2026-12-08T17:06:27.640Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11738,8 +11738,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "c736a97c110d69d1728fcedfa6cdcaab0062f64d06a952f5035501ba6b9419cd",
-      "created_at": "2026-12-07T13:30:00.725Z"
+      "content_hash": "2e5c65909935117abda9cff3bfb6a341e1dca186f1a590f0e67bd0bed830f4ea",
+      "created_at": "2026-12-08T17:06:37.131Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -22219,8 +22219,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-research-knowledge-intelligence-liquidai-d1-2b-core-invariants.md",
       "repository": "LiquidAI/d1-2B",
-      "content_hash": "489416586048cb765f5db5dfd0e3ffdf049599cdb163c135e8390aa2eb159937",
-      "created_at": "2026-12-04T01:28:14.436Z"
+      "content_hash": "ee806edcb9928ae0cd5c7ead0975f12a2319d3a5f5a847a876becb0cd2e2b5f2",
+      "created_at": "2026-12-08T17:06:17.115Z"
     },
     "DOM-D-4EE8ADE1": {
       "record_id": "DOM-D-4EE8ADE1",
@@ -22270,8 +22270,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-learnings-research-knowledge-intelligence-hf-liquidai-d1-2b-le.md",
       "repository": "hf-liquidai-d1-2b-learnings",
-      "content_hash": "b86224ae91db62bf80d3f2dd867e756a367ff4af1d6136e1938bf8c732571208",
-      "created_at": "2026-12-04T01:28:26.227Z"
+      "content_hash": "43b4b59b7de88dc94640af464225187efd5aa549be8d88f233c4c9d6888eee05",
+      "created_at": "2026-12-08T17:06:35.541Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants",

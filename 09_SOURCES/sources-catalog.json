@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "14199c90",
+    "sourceVersion": "3c9e996f",
     "license": "NOASSERTION",
-    "contentHash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
-    "lastHarvestedAt": "2026-12-08T09:09:29.021Z",
+    "contentHash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
+    "lastHarvestedAt": "2026-12-08T17:06:30.860Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "d31df678",
+    "sourceVersion": "c8bb7436",
     "license": "Apache-2.0",
-    "contentHash": "6ba788ceaf404bc504bb212044ace43a69b3dc1770d8cec1b33af4b65601110c",
-    "lastHarvestedAt": "2026-12-07T13:29:46.001Z",
+    "contentHash": "25e166e6f288b35880e7dac60fac7718ad8247c17b5fbe8180e45b082b9f5a02",
+    "lastHarvestedAt": "2026-12-08T17:06:26.855Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -11735,8 +11735,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-2B",
     "sourceVersion": "hf-liquidai-d1-2b",
     "license": "Open-Source",
-    "contentHash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
-    "lastHarvestedAt": "2026-12-04T01:28:14.172Z",
+    "contentHash": "730b42fc4a301eff7779381bd7af76a0a978d90fa949166fc9a18676fea4233b",
+    "lastHarvestedAt": "2026-12-08T17:06:16.707Z",
     "learningId": "learn-huggingface-liquidai-d1-2b"
   },
   "hf-sensenova-sensenova-loop-9b-preview": {

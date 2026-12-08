@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T16:54:35.892Z",
+  "last_updated": "2026-12-08T17:06:39.242Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32486,
+  "total_items": 32488,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "14199c90",
-      "content_hash": "0e4d0dce43b172b88d39c9f5686972617f0cd1784a1f2054fefc76f96e3548a5",
+      "source_version": "3c9e996f",
+      "content_hash": "70a104e7fbc579c008358bf242a5ded23b24533feb792e9ced80294fa48aa2f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T09:09:29.570Z"
+      "persisted_at": "2026-12-08T17:06:31.684Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "14199c90",
-      "content_hash": "ef64ee4e806a08faee1077df3ad2f5d631230fe67546eb3e90a01ed42c93bc2f",
+      "source_version": "3c9e996f",
+      "content_hash": "132690b28e709f5bdea11e466af56acea1b31fedf475022a876ae9d828d51283",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T09:09:29.806Z"
+      "persisted_at": "2026-12-08T17:06:32.012Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe2a47b5b59b80518b606bff1a30bd07f068de47a8374bce90852e408256ed37",
+      "content_hash": "35b3f8b5838b3180d7934942bb3411196aa323dcd8e0dc8847a200ffab56608d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T03:11:48.941Z"
+      "persisted_at": "2026-12-08T17:06:38.908Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "41f2c63dd32a92003a6c57d6f480baac016792931a15cabaee2731485c133990",
+      "content_hash": "6a1d7ef5c03e2aa707da7a81e75cfd8a88edef52ad1da5a3838a51997a618ce9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:11:49.363Z"
+      "persisted_at": "2026-12-08T17:06:39.242Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -214805,8 +214805,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "d31df678",
-      "content_hash": "6ba788ceaf404bc504bb212044ace43a69b3dc1770d8cec1b33af4b65601110c",
+      "source_version": "c8bb7436",
+      "content_hash": "25e166e6f288b35880e7dac60fac7718ad8247c17b5fbe8180e45b082b9f5a02",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -214886,7 +214886,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T13:29:45.724Z",
+      "verified_at": "2026-12-08T17:06:26.456Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214928,10 +214928,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "d31df678",
-      "content_hash": "68c2b9a4e9238c170e194fbe8cc88ac6c64dedea87e815f4602d903b4e0d5060",
+      "source_version": "c8bb7436",
+      "content_hash": "0b5e376af95b4dd6bd57b4bfc7123dc872c574e28e0c91002aa2ef543ddb3358",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:29:46.578Z"
+      "persisted_at": "2026-12-08T17:06:27.640Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -214940,10 +214940,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "d31df678",
-      "content_hash": "4163268e2a2fc9dc1a93ab2ed1c2b323dbbc037a6d5d5689f5f0c073733db0ec",
+      "source_version": "c8bb7436",
+      "content_hash": "47b9f14fce22153d42259ceeab16a99c59b00a7b2c3faa5795484f2c4f486e06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:29:46.872Z"
+      "persisted_at": "2026-12-08T17:06:27.999Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -215519,9 +215519,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "c736a97c110d69d1728fcedfa6cdcaab0062f64d06a952f5035501ba6b9419cd",
+      "content_hash": "2e5c65909935117abda9cff3bfb6a341e1dca186f1a590f0e67bd0bed830f4ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:30:00.725Z"
+      "persisted_at": "2026-12-08T17:06:37.131Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -215531,9 +215531,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "fba035ce3b38f8a79d23f548f20c643c7c4ab6a0b6c04f8f57a098448c2bdcea",
+      "content_hash": "5b5cfad8f5c77800680a364a79c2b11a70ecfbb35bd3bc0e260b6edbd7daccdc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:30:00.952Z"
+      "persisted_at": "2026-12-08T17:06:37.483Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -223207,8 +223207,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "14199c90",
-      "content_hash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
+      "source_version": "3c9e996f",
+      "content_hash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223631,6 +223631,11 @@
           "number": 12913,
           "title": "use 4 GiB linear-memory reservation for delegates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12953,
+          "title": "admit a subscribed contract before registering its downstream subscriber",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223638,7 +223643,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T09:09:28.723Z",
+      "verified_at": "2026-12-08T17:06:30.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256490,7 +256495,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
+      "content_hash": "730b42fc4a301eff7779381bd7af76a0a978d90fa949166fc9a18676fea4233b",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "promoted_rules": [],
@@ -256499,7 +256504,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T01:28:13.866Z",
+      "verified_at": "2026-12-08T17:06:16.281Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256516,9 +256521,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "repository": "LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "489416586048cb765f5db5dfd0e3ffdf049599cdb163c135e8390aa2eb159937",
+      "content_hash": "ee806edcb9928ae0cd5c7ead0975f12a2319d3a5f5a847a876becb0cd2e2b5f2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T01:28:14.436Z"
+      "persisted_at": "2026-12-08T17:06:17.115Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants",
@@ -256528,9 +256533,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "b86224ae91db62bf80d3f2dd867e756a367ff4af1d6136e1938bf8c732571208",
+      "content_hash": "43b4b59b7de88dc94640af464225187efd5aa549be8d88f233c4c9d6888eee05",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T01:28:26.227Z"
+      "persisted_at": "2026-12-08T17:06:35.541Z"
     },
     "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on": {
       "item_id": "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on",
@@ -370222,13 +370227,13 @@
       "item_id": "candidate_directive-update-builtin-availability-in-other-interpreters",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NODC-update-builtin-availability-in-other-interpreters.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BAE0-update-builtin-availability-in-other-interpreters.md",
       "title": "Update builtin availability in other interpreters",
       "repository": "open-policy-agent/opa",
-      "source_version": "3dc49738",
-      "content_hash": "c0a72f1ff0858f9694621db4a948c2a4832c49a746fe15799bcfeb54d4937e19",
+      "source_version": "c8bb7436",
+      "content_hash": "3c8a2c602f8f3c74ca839296923d9ea208edcd32bcbc5bf4250287f076d7d8a0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T22:59:57.601Z"
+      "persisted_at": "2026-12-08T17:06:27.290Z"
     },
     "rule-10788": {
       "learning_id": "rule-10788",
@@ -370260,13 +370265,13 @@
       "item_id": "candidate_directive-docs-update-builtin-availability-in-other-interpreters",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NVXM-docs-update-builtin-availability-in-other-interpreters.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BHPQ-docs-update-builtin-availability-in-other-interpreters.md",
       "title": "docs: Update builtin availability in other interpreters",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaa1ece66d021b4eeb38cc4fdb20dd87791bd293cf6cceb7dc7e361aabb12bdb",
+      "content_hash": "01df954e0d8fc698d5be1abb4e314c75c2fad876d4ada6548e8996701fe325c2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T23:00:07.403Z"
+      "persisted_at": "2026-12-08T17:06:36.782Z"
     },
     "rule-10789": {
       "learning_id": "rule-10789",
@@ -452035,6 +452040,32 @@
       "content_hash": "fa76c1888f13be3c3b98d72c8137561c98ffa3416e28f6ba8be48682e1475108",
       "domain_letter": "D",
       "persisted_at": "2026-12-08T16:44:00.494Z"
+    },
+    "rule-12953": {
+      "learning_id": "rule-12953",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12953,
+      "title": "admit a subscribed contract before registering its downstream subscriber",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "3c9e996f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T17:06:30.457Z"
+    },
+    "candidate_directive-admit-a-subscribed-contract-before-registering-its-downstream-subscriber": {
+      "item_id": "candidate_directive-admit-a-subscribed-contract-before-registering-its-downstream-subscriber",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BJ29-admit-a-subscribed-contract-before-registering-its-downstream-subscriber.md",
+      "title": "admit a subscribed contract before registering its downstream subscriber",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4c98e8a23668dee73ec7c244b2664b8c03167fbc97bf6276a1e4890ba1dc054",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T17:06:38.536Z"
     }
   },
   "ai-builder-brain": {

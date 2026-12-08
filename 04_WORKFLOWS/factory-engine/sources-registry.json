@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T16:54:31.887Z",
-    "lastVerified": "2026-12-08T16:54:31.887Z",
+    "lastChecked": "2026-12-08T17:06:34.842Z",
+    "lastVerified": "2026-12-08T17:06:34.842Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T16:15:08.431Z",
+    "lastChecked": "2026-12-08T17:06:28.486Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T16:15:08.431Z"
+    "lastVerified": "2026-12-08T17:06:28.486Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1259,12 +1259,12 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T09:09:27.551Z",
-    "lastVerified": "2026-12-08T09:09:27.551Z",
+    "lastChecked": "2026-12-08T17:06:29.035Z",
+    "lastVerified": "2026-12-08T17:06:29.035Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
+    "contentHash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
     "promotedRulesCount": 1,
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
@@ -3004,8 +3004,8 @@
     "officialUrl": "https://github.com/pingcap/autoflow",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-07T11:32:26.258Z",
-    "lastVerified": "2026-12-07T11:32:26.258Z",
+    "lastChecked": "2026-12-08T17:06:25.592Z",
+    "lastVerified": "2026-12-08T17:06:25.592Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-autoflow",
@@ -6599,9 +6599,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-07T02:03:08.732Z",
+    "lastChecked": "2026-12-08T17:06:13.086Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-07T02:03:08.732Z"
+    "lastVerified": "2026-12-08T17:06:13.086Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -6817,14 +6817,14 @@
     "officialUrl": "https://github.com/open-policy-agent/opa",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T13:29:44.716Z",
-    "lastVerified": "2026-12-07T13:29:44.716Z",
+    "lastChecked": "2026-12-08T17:06:25.557Z",
+    "lastVerified": "2026-12-08T17:06:25.557Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "6ba788ceaf404bc504bb212044ace43a69b3dc1770d8cec1b33af4b65601110c",
+    "contentHash": "25e166e6f288b35880e7dac60fac7718ad8247c17b5fbe8180e45b082b9f5a02",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10960,9 +10960,9 @@
   "pointfreeco-isowords": {
     "name": "isowords",
     "officialUrl": "https://github.com/pointfreeco/isowords",
-    "lastChecked": "2026-12-05T16:34:54.171Z",
+    "lastChecked": "2026-12-08T17:06:18.261Z",
     "revisionIdentifier": "c727d3a7",
-    "lastVerified": "2026-12-05T16:34:54.171Z"
+    "lastVerified": "2026-12-08T17:06:18.261Z"
   },
   "fb55-htmlparser2": {
     "name": "fb55/htmlparser2",
@@ -13874,12 +13874,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/d1-2B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T01:28:13.405Z",
-    "lastVerified": "2026-12-04T01:28:13.405Z",
+    "lastChecked": "2026-12-08T17:06:15.631Z",
+    "lastVerified": "2026-12-08T17:06:15.631Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-d1-2b",
-    "contentHash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
+    "contentHash": "730b42fc4a301eff7779381bd7af76a0a978d90fa949166fc9a18676fea4233b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

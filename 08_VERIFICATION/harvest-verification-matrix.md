@@ -17189,3 +17189,6 @@
 | `CYCLE-20261208-VM4U` | `2026-12-08T16:54:16.014Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`75b22616...`) |
 | `CYCLE-20261208-VNMI` | `2026-12-08T16:54:17.946Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`a176cf92...`) |
 | `CYCLE-20261208-VVL6` | `2026-12-08T16:54:28.266Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`e806a3cd...`) |
+| `CYCLE-20261208-B27X` | `2026-12-08T17:06:16.701Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`730b42fc...`) |
+| `CYCLE-20261208-BA1S` | `2026-12-08T17:06:26.848Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`25e166e6...`) |
+| `CYCLE-20261208-BD52` | `2026-12-08T17:06:30.854Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12953` | Yes (`0a0ac8f3...`) |

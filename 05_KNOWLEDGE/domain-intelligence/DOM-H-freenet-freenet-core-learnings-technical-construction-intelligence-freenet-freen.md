@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T03:11:48.315Z",
+  "timestamp": "2026-12-08T17:06:38.347Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T03:11:48.315Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T17:06:38.347Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet-freenet-core-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `90d7f7ec`  
+> **Source Version**: `3c9e996f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T03:11:37.953Z  
+> **Timestamp**: 2026-12-08T17:06:29.043Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:11:37.945Z  
+> **Harvest Timestamp**: 2026-12-08T17:06:29.035Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1766,13 +1766,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6711** (2026-12-08): **build: sync main to 0.2.174 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.174** (freenet 0.2.174, fdev 0.3.336).  release.yml ships the soaked commit plus a version bump on `release/v0.2.174`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR is a version-sync bump, `build: sync main to 0.2.174 after release`. It changes only these files: - `Cargo.lock` - `apps/freenet-ping/Cargo.lock` - `crates/core/Cargo.toml` - `crates/fdev/Cargo.toml`  It changes no production code, so none of the testing rules apply. It is not a `fix:` PR, so no regression test is needed. The version numbers agree across all four files: freenet 0.2.174, fdev 0.3.336, and the binstall `pkg-url` entries. I couldn't check the PR description sections, because only the title and commit summary are available to me.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
+- **Issue #6734** (2026-12-08): **ci(release): add standing workflow_dispatch cold-install E2E check**
+  *Symptoms*: Closes #6732.  ## Summary  Ports and hardens the macOS and Windows cold-install E2E workflow from closed draft #6706 into a standing `workflow_dispatch` workflow (`.github/workflows/install-e2e.yml`) and documents it in `docs/RELEASING.md` and `AGENTS.md`.  ### Changes  - **`.github/workflows/install-e2e.yml`**:   - `workflow_dispatch` inputs: `freenet_release_tag` (default `latest`, or a specific `vX.Y.Z` tag >= `v0.2.172`) and `river_desktop_version` (default `latest` resolved from `https://freenet.org/river/update/stable/manifest.json`, or an explicit `X.Y.Z`). Also triggers on `pull_request` touching `.github/workflows/install-e2e.yml`.   - Uses `permissions: contents: read`, `persist-credentials: false` on `actions/checkout@v7`, and per-run concurrency groups for manual dispatches.   - **macOS (`macos-install-e2e`)**: resolves `latest` once via redirect; downloads `Freenet.dmg` and `SHA256SUMS.txt{,.sig,.sigset}`; verifies Ed25519 `.sig` fail-closed with OpenSSL >= 3.0 against `docker/freenet-node/release-signing-key.der`, SHA-256, Apple notarization (`xcrun stapler validate`), `codesign` (pinned to Team ID `R55ZESJCXG` and `Developer ID Application: Ian CLARKE (R55ZESJCXG)`, plus hardened runtime on `.app`), and Gatekeeper `Notarized Developer ID` on both DMG and `Freenet.app`; verifies universal `x86_64` + `arm64` slices via `lipo -archs` for both `freenet-bin` and `fdev`, hybrid `.sigset` via `freenet-bin verify-release --expect release`, and exact `--version` match; 
 
-- **Issue #6709** (2026-12-08): **fix(install): fix unset SHELL crash in install.sh, system start hint path, and Windows service status self-match**
-  *Symptoms*: Fixes three issues found during cold end-to-end install verification on Linux and Windows:  1. **`scripts/install.sh` crashes when `SHELL` is unset (or leading-dash / empty `PATH`)**: `print_path_instructions()` ran `basename "$SHELL"` under `set -eu`, aborting with exit code 2 right after copying binaries in minimal containers, cron, and non-login shells (skipping PATH instructions and service setup). Guard `PATH` with `${PATH:-}` in `check_path()`, replace `basename "$SHELL"` with pure POSIX parameter expansion (`${SHELL:-}`, `${shell%/}`, `${shell##*/}`), and add POSIX regression tests in `scripts/test-install-sh.sh`. 2. **Linux `sudo freenet service ... --system` hints fail under `sudo`**: `install_system_service()` and three sibling hints (`write_system_service_files`, `systemctl_with_hint`, `enable_linger`) printed bare `sudo freenet service ... --system`, which fails with `command not found` when `freenet` lives in `~/.local/bin` because `sudo` drops it from `secure_path`. Add cross-platform helper `system_service_command()` to print the resolved executable path (shell-quoted when needed, with `--` for leading-dash paths) plus `sudo systemctl start freenet` on install. 3. **Windows `freenet service status` always reports running**: `service_status()` checked `tasklist /fi "imagename eq freenet.exe"` for any line containing `freenet.exe`, which always matched the `freenet.exe service status` process itself. Check via `list_freenet_processes()` (adding `-ErrorAction Stop
+- **Issue #6732** (2026-12-08): **ci(release): add standing workflow_dispatch cold-install E2E check for macOS and Windows**
+  *Symptoms*: Add a standing `workflow_dispatch` GitHub Actions workflow (`.github/workflows/install-e2e.yml`), ported and hardened from closed draft #6706, so the release process can verify the cold new-user install paths on macOS and Windows on demand:  - **macOS**: `Freenet.dmg` (Ed25519 `SHA256SUMS.txt.sig`, SHA-256, hybrid `.sigset` via `freenet verify-release`, notarization staple, `codesign`, Gatekeeper `spctl`, cold node start, live network connection, River contract fetch, restart Peer ID persistence), `install.sh`, and River desktop DMG. - **Windows**: `freenet.exe` (SHA-256, Authenticode with timestamp and `CN=Freenet Project Inc`, hybrid `.sigset` via `freenet verify-release`, cold node start, live network connection, River contract fetch, restart Peer ID persistence), `install.ps1` + `service install/status/uninstall`, and River desktop installer + zip. - Document how and when to dispatch the workflow in `docs/RELEASING.md`.  [AI-assisted - Gemini]
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1789,924 +1787,1417 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `685a0fb2` (2026-12-08)
-**Commit Message**: fix(install): fix unset SHELL crash in install.sh, system start hint path, and Windows service status self-match (#6709)
+### Incident Patch 1: `d57d3fa5` (2026-12-08)
+**Commit Message**: fix: admit a subscribed contract before registering its downstream subscriber (#6725)
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +98/-0)
+**File**: `.claude/rules/operations.md` (modified, +13/-0)
 ```diff
-@@ -934,6 +934,104 @@ mod tests {
+@@ -473,6 +473,19 @@ drivers. The source-scrape pin tests
+ pin tests should be added if a relay driver in another op grows a
+ post-forward contract-handling step.
+ 
++Exception: the SUBSCRIBE local hit (`drive_relay_subscribe`, a relay that
++already holds the contract's state and code). It runs
++`finalize_host_subscribe_local` BEFORE the `Subscribed` reply: one
++contract-handler query on the relay lane, the hosting-cache admission, and,
++for a new subscriber, the handler read in `flush_pending_broadcast_on_interest`.
++A `Subscribed` reply must mean the requester is registered, and registration
++requires the contract to be hosted, so admission and registration cannot
++follow the reply. Everything else (the interest broadcast and the hosting
++announcement, via `PendingFormation::complete`) still runs after the reply.
++The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
++their reply for the same reason. Do not add other contract-handling work to
++the pre-reply part of this arm.
++
+ The originator (`drive_client_get_inner`, `drive_client_put_inner`,
+ etc.) and sub-op drivers must STILL cache before completing to the
+ client — they validate the state for the local client, and skipping
+```
+
+**File**: `.claude/rules/ring.md` (modified, +20/-0)
+```diff
+@@ -601,6 +601,26 @@ shared handle_peer_interests_hashes helper):
+     downstream map is still load-bearing for UPDATE forwarding through chain
+     hops; the fix is fetch-then-register, not never-register and not
+     repair-or-drop.
++  → admit-before-register: the downstream subscriber is registered only for a
++    contract that is in the hosting cache. finalize_host_subscribe fetches,
++    admits (ensure_subscribed_contract_hosted, which returns the pending
++    formation or an UnadmittedCause: lane overload, cannot host, evicted),
++    then registers; the registration itself re-checks hosting under the
++    hosting-cache lock that eviction takes (add_downstream_subscriber_if_hosted),
++    so a contract evicted since admission gains no subscriber. A refused
++    admission registers nothing and the requester gets the fetch-failure
++    answer, so its next renewal retries. A local-hit SUBSCRIBE requires state
++    AND code (has_contract_for_relay treats state without code as Missing and
++    the request routes onward). The relay GET paths register a subscribe=true
++    requester through the same hosted-only call, after the hosting step; that
++    check is on hosting, not code. Never add a downstream subscriber through
++    ring.add_downstream_subscriber (test-only); pins in subscribe/tests.rs and
++    the GET and subscribe drivers forbid it.
++  → in_use_unhosted_contracts (router snapshot and OTLP) gauges contracts with a
++    downstream subscriber that are not in the hosting cache, and
++    subscribe_unadmitted_{lane_overload,cannot_host,evicted}_total count
++    requests that ended unregistered. The gauge should read 0; a persistent
++    non-zero value means a registration path bypassed admission.
+ ```
+ 
+ ### Cleanup Exemptions Must Be Bounded
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +3/-9)
+```diff
+@@ -4788,16 +4788,10 @@ mod tests {
+             holder.public().clone(),
+             false,
+         ));
+-        crate::operations::subscribe::register_downstream_subscriber(
+-            &op_manager,
++        op_manager.ring.add_downstream_subscriber(
+             &key,
+-            holder_addr,
+-            Some(holder.public()),
+-            None,
+-            &crate::message::Transaction::new::<crate::operations::subscribe::SubscribeMsg>(),
+-            "",
+-        )
+-        .await;
++            crate::ring::interest::PeerKey::from(holder.public().clone()),
++        );
+         assert!(
+             op_manager
+                 .build_reconcile_inputs(&key)
+```
+
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +10/-0)
+```diff
+@@ -821,6 +821,16 @@ impl ControlledSimulationResult {
+             .unwrap_or(0)
+     }
+ 
++    /// Number of contracts `label`'s node had a downstream subscriber for while
++    /// not hosting them, at the end of the run (0 is correct). `None` when the
++    /// node never published its Ring. See
++    /// [`Ring::in_use_unhosted_count`](crate::ring::Ring::in_use_unhosted_count).
++    pub fn node_in_use_unhosted_count(&self, label: &NodeLabel) -> Option<u64> {
++        self.node_rings
++            .get(label)
++            .map(|ring| ring.in_use_unhosted_count())
++    }
++
+     /// Number of active network subscription leases `label`'s node held at the
+     /// end of the run. Returns 0 if the node never published its Ring. See
+     /// [`Ring::active_subscription_count`](crate::ring::Ring::active_subscription_count).
+```
+
+**File**: `crates/core/src/operations.rs` (modified, +62/-15)
+```diff
+@@ -350,16 +350,57 @@ pub(crate) async fn admit_hosted_contract(
+     verify_code_on_rehost: bool,
+     is_relay: bool,
+ ) -> AdmitHostedOutcome {
++    let (outcome, pending) = admit_hosted_contract_deferred(
++        op_manager,
++        key,
++        size_bytes,
++        access_type,
++        cause,
++        origin,
++        policy,
++        mark_local_client,
++        state_persisted_now,
++        verify_code_on_rehost,
++        is_relay,
++    )
++    .await;
++    if let Some(removed) = pending {
++        complete_host_formation(op_manager, key, removed).await;
++    }
++    outcome
++}
++
++/// [`admit_hosted_contract`] without the final [`complete_host_formation`]:
++/// the second value is `Some(removed)` when host formation is still to run
++/// (the caller then calls [`complete_host_formation`] with `removed`), so a
++/// caller that must reply first can do so before the network-bound announce.
++#[allow(clippy::too_many_arguments)]
++pub(crate) async fn admit_hosted_contract_deferred(
++    op_manager: &OpManager,
++    key: ContractKey,
++    size_bytes: u64,
++    access_type: crate::ring::AccessType,
++    cause: crate::ring::HostingCause,
++    origin: crate::ring::DemandOrigin,
++    policy: crate::ring::AdmissionPolicy,
++    mark_local_client: bool,
++    state_persisted_now: bool,
++    verify_code_on_rehost: bool,
++    is_relay: bool,
++) -> (AdmitHostedOutcome, Option<Vec<ContractKey>>) {
+     let access_result =
+         op_manager
+             .ring
+             .admit_contract(key, size_bytes, access_type, cause, origin, policy);
+     if !access_result.admitted {
+-        return AdmitHostedOutcome {
+-            admitted: false,
+-            is_new: false,
+-            forms_host: false,
+-        };
++        return (
++            AdmitHostedOutcome {
++                admitted: false,
++                is_new: false,
++                forms_host: false,
++            },
++            None,
++        );
+     }
+ 
+     if mark_local_client {
+@@ -410,17 +451,23 @@ pub(crate) async fn admit_hosted_contract(
+         && (state_persisted_now || rehost_has_code)
+         && op_manager.ring.is_hosting_contract(&key);
+ 
+-    if forms_host {
+-        complete_host_formation(op_manager, key, removed_contracts).await;
+-    } else if !removed_contracts.is_empty() {
+-        broadcast_change_interests(op_manager, Vec::new(), removed_contracts).await;
+-    }
++    let pending = if forms_host {
++        Some(removed_contracts)
++    } else {
++        if !removed_contracts.is_empty() {
++            broadcast_change_interests(op_manager, Vec::new(), removed_contracts).await;
++        }
++        None
++    };
+ 
+-    AdmitHostedOutcome {
+-        admitted: true,
+-        is_new: access_result.is_new,
+-        forms_host,
+-    }
++    (
++        AdmitHostedOutcome {
++            admitted: true,
++            is_new: access_result.is_new,
++            forms_host,
++        },
++        pending,
++    )
+ }
+ 
+ /// Side effects of a contract becoming hosted with its state held locally
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +162/-33)
+```diff
+@@ -6211,26 +6211,14 @@ where
+             );
+         }
+ 
+-        // Register interest for the requester (mirrors get.rs:1447-1476).
+-        // register-after-state (step 10 §1a): safe to register BEFORE the cache
+-        // call below because this is the local-hit arm — `local_value` is
+-        // `Some`, so the contract's state is already present on disk. The
+-        // phantom (contract_in_use && !state) is impossible here.
+-        if subscribe {
+-            crate::operations::subscribe::register_downstream_subscriber(
+-                op_manager,
+-                &key,
+-                upstream_addr,
+-                None,
+-                None,
+-                &incoming_tx,
+-                " (relay loopback, piggybacked on GET)",
+-            )
+-            .await;
+-        } else if let Some(pkl) = op_manager
+-            .ring
+-            .connection_manager
+-            .get_peer_by_addr(upstream_addr)
++        // Register interest for the requester (mirrors get.rs:1447-1476). A
++        // `subscribe=true` requester is registered as a downstream subscriber
++        // after the cache call below instead, only if the contract is hosted.
++        if !subscribe
++            && let Some(pkl) = op_manager
++                .ring
++                .connection_manager
++                .get_peer_by_addr(upstream_addr)
+         {
+             let peer_key = crate::ring::interest::PeerKey::from(pkl.pub_key);
+             // Refresh-if-present, register-if-absent (#4672). A bare
+@@ -6334,6 +6322,19 @@ where
+             )
+             .await;
+         }
++        // The subscriber is registered only for a contract this node hosts, so
++        // it follows the cache call (which admits it).
++        if subscribe {
++            crate::operations::subscribe::register_downstream_subscriber_if_hosted(
++                op_manager,
++                &key,
++                upstream_addr,
++                None,
++                &incoming_tx,
++                " (relay loopback, piggybacked on GET)",
++            )
++            .await;
++        }
+         send_result?;
+         return Ok(());
+     }
+@@ -7164,12 +7165,11 @@ where
+                 // On cache failure (put rejected / no contract code) we register
+                 // NOTHING; the chain hole heals on the requester's next renewal.
+                 if subscribe && state_present {
+-                    crate::operations::subscribe::register_downstream_subscriber(
++                    crate::operations::subscribe::register_downstream_subscriber_if_hosted(
+                         op_manager,
+                         &key,
+                         upstream_addr,
+                         None,
+-                        None,
+                         &incoming_tx,
+                         " (relay, inline Found GET response)",
+                     )
+@@ -7579,12 +7579,11 @@ where
+                 //    assembly failure); the chain hole heals on the requester's
+                 //    next renewal — acceptable (D-CACHE-RET).
+                 if subscribe && state_present {
+-                    crate::operations::subscribe::register_downstream_subscriber(
++                    crate::operations::subscribe::register_downstream_subscriber_if_hosted(
+                         op_manager,
+                         &key,
+                         upstream_addr,
+                         None,
+-                        None,
+                         &incoming_tx,
+                         " (relay, streamed GET response)",
+                     )
+@@ -9205,7 +9204,10 @@ mod tests {
+             "GET cache path must route admission through operations::admit_hosted_contract"
          );
-     }
- 
-+    #[test]
-+    fn has_running_service_process_ignores_self_and_cli_commands() {
-+        assert!(!has_running_service_process(&[], 4242));
-+
-+        let only_self = vec![(
-+            4242u32,
-+            "\"C:\\Users\\me\\AppData\\Local\\Freenet\\bin\\freenet.exe\" service status"
-+                .to_string(),
-+        )];
-+        assert!(!has_running_service_process(&only_self, 4242));
-+
-+        let installer_and_cli = vec![
-+            (
-+                4242u32,
-+                "\"C:\\bin\\freenet.exe\" service status".to_string(),
-+            ),
-+            (
-+                5000u32,
-+                "\"C:\\Users\\me\\Downloads\\freenet.exe\"".to_string(),
-+            ),
-+            (5001u32, "\"C:\\bin\\freenet.exe\" update".to_string()),
-+            // Unreadable CommandLine (e.g. another user) yields an empty string.
-+            (5002u32, String::new()),
-+        ];
-+        assert!(!has_running_service_process(&installer_and_cli, 4242));
-+
-+        let with_wrapper = vec![
-+            (
-+                4242u32,
-+                "\"C:\\bin\\freenet.exe\" service status".to_string(),
-+            ),
-+            (
-+                6000u32,
-+                "\"C:\\bin\\freenet.exe\" service run-wrapper".to_string(),
-+            ),
-+        ];
-+        assert!(has_running_service_process(&with_wrapper, 4242));
-+
-+        let with_node = vec![(7000u32, "\"C:\\bin\\freenet.exe\" network".to_string())];
-+        assert!(has_running_service_process(&with_node, 4242));
-+        // Defensive: never report our own PID even if its command line looked like a node.
-+        assert!(!has_running_service_process(&with_node, 7000));
-+    }
-+
-+    #[test]
-+    fn tasklist_csv_has_other_freenet_excludes_current_pid() {
-+        assert!(!tasklist_csv_has_other_freenet("", 4242));
-+
-+        let only_self = "\"freenet.exe\",\"4242\",\"Console\",\"1\",\"12,345 K\"\r\n";
-+        assert!(!tasklist_csv_has_other_freenet(only_self, 4242));
-+
-+        let other_images = "\"notepad.exe\",\"9999\",\"Console\",\"1\",\"5,000 K\"\r\n\
-+                            \"freenet-helper.exe\",\"8888\",\"Console\",\"1\",\"5,000 K\"\r\n";
-+        assert!(!tasklist_csv_has_other_freenet(other_images, 4242));
-+
-+        let no_tasks = "INFO: No tasks are running which match the specified criteria.\r\n";
-+        assert!(!tasklist_csv_has_other_freenet(no_tasks, 4242));
-+
-+        let with_other = "\"freenet.exe\",\"4242\",\"Console\",\"1\",\"12,345 K\"\r\n\
-+                          \"FREENET.EXE\",\"9999\",\"Console\",\"1\",\"64,000 K\"\r\n";
-+        assert!(tasklist_csv_has_other_freenet(with_other, 4242));
-+
-+        let malformed = "\"freenet.exe\",\"not-a-pid\",\"Console\"\r\n\r\n";
-+        assert!(!tasklist_csv_has_other_freenet(malformed, 4242));
-+    }
-+
-+    #[test]
-+    fn system_service_start_command_uses_full_path_and_quotes_when_needed() {
-+        assert_eq!(
-+            system_service_start_command(Path::new("/home/alice/.local/bin/freenet")),
-+            "sudo /home/alice/.local/bin/freenet service start --system"
-+        );
-+        assert_eq!(
-+            system_service_command(Path::new("/home/alice/.local/bin/freenet"), "install"),
-+            "sudo /home/alice/.local/bin/freenet service install --system"
-+        );
-+        assert_eq!(
-+            system_service_start_command(Path::new("/home/alice smith/.local/bin/freenet")),
-+            "sudo '/home/alice smith/.local/bin/freenet' service start --system"
-+        );
-+        assert_eq!(
-+            system_service_start_command(Path::new("/home/o'brien/.local/bin/freenet")),
-+            "sudo '/home/o'\\''brien/.local/bin/freenet' service start --system"
-+        );
-+        assert_eq!(
-+            system_service_start_command(Path::new("/tmp/$HOME;id/freenet")),
-+            "sudo '/tmp/$HOME;id/freenet' service start --system"
-+        );
-+        assert_eq!(
-+            system_service_start_command(Path::new("")),
-+            "sudo '' service start --system"
-+        );
-+        assert_eq!(
-+            system_service_start_command(Path::new("-weird")),
-+            "sudo -- -weird service start --system"
-+        );
-+    }
-+
-     /// Flock-level regression test for the dup-tray bug observed in
-     /// phase-1 smoke test 2026-04-22. Uses a dedicated path inside a
-     /// temp directory instead of `~/Library/Caches/Freenet/wrapper.lock`
+         const OPS: &str = include_str!("../../operations.rs");
+-        let admit_body = extract_fn_body(OPS, "pub(crate) async fn admit_hosted_contract(");
++        let admit_body = code_only(extract_fn_body(
++            OPS,
++            "pub(crate) async fn admit_hosted_contract_deferred(",
++        ));
+         assert!(
+             admit_body.contains("evicted_in_use_teardown"),
+             "shared admission chokepoint must consume access_result.evicted_in_use_teardown"
+@@ -9246,7 +9248,7 @@ mod tests {
+         const OPS: &str = include_str!("../../operations.rs");
+         let body = code_only(extract_fn_body(
+             OPS,
+-            "pub(crate) async fn admit_hosted_contract(",
++            "pub(crate) async fn admit_hosted_contract_deferred(",
+         ));
+         let gate = concat!(
+             "letforms_host=access_result.is_new&&(state_persisted_now||rehost_has_code)",
+@@ -9273,10 +9275,41 @@ mod tests {
+             body.contains(gate),
+             "forms_host must require is_new, held state and still hosted"
+         );
+-        let call = concat!("ifforms_host{", "complete_host_formation(");
++        // A forming host hands its formation back to the wrapper, which is the
++        // only place that runs the shared host-formation helper.
+         assert!(
+-            body
 ```
 
-**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +48/-11)
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +653/-58)
 ```diff
-@@ -1,8 +1,8 @@
--// Every item in this module is `#[cfg(target_os = "linux")]`, so gate the
--// imports too — otherwise they are unused on macOS/Windows builds.
-+// Most items in this module are `#[cfg(target_os = "linux")]`, so gate Linux-only
-+// imports (`anyhow`) while keeping `Path` ungated for cross-platform unit-tested
-+// helpers such as `system_service_command`.
- #[cfg(target_os = "linux")]
- use anyhow::{Context, Result};
--#[cfg(target_os = "linux")]
- use std::path::Path;
+@@ -64,9 +64,82 @@ pub(super) const RETRY_BASE_DELAY: Duration = Duration::from_millis(50);
+ /// Used when a subscription arrives before the contract has been propagated via PUT.
+ pub(super) const CONTRACT_WAIT_TIMEOUT_MS: u64 = 2_000;
  
- /// Path to the system-wide systemd service file.
-@@ -961,10 +961,12 @@ fn write_system_service_files(
-         Some(SYSTEM_UNIT_FILE_MODE),
-     )
-     .with_context(|| {
-+        let exe = std::env::current_exe().unwrap_or_else(|_| std::path::PathBuf::from("freenet"));
-         format!(
-             "Failed to write service file to {}. \
--             Are you running as root? Try: sudo freenet service install --system",
--            service_path.display()
-+             Are you running as root? Try: {}",
-+            service_path.display(),
-+            system_service_command(&exe, "install")
-         )
-     })?;
- 
-@@ -1039,15 +1041,18 @@ fn systemctl_with_hint(system_mode: bool, args: &[&str], action: &str) -> Result
-                 || stderr.contains("XDG_RUNTIME_DIR")
-                 || stderr.contains("Failed to connect")
-             {
--                Some(
-+                let exe =
-+                    std::env::current_exe().unwrap_or_else(|_| std::path::PathBuf::from("freenet"));
-+                Some(format!(
-                     "\n\nHint: User systemd session not available (common in containers/LXC).\n\
--                     Try: sudo freenet service install --system",
--                )
-+                     Try: {}",
-+                    system_service_command(&exe, "install")
-+                ))
-             } else {
-                 None
-             }
-         })
--        .unwrap_or("");
-+        .unwrap_or_default();
- 
-     anyhow::bail!("Failed to {action}{hint}");
- }
-@@ -1152,13 +1157,16 @@ fn enable_linger(username: &str) {
-             );
-         }
-         _ => {
-+            let exe =
-+                std::env::current_exe().unwrap_or_else(|_| std::path::PathBuf::from("freenet"));
-             eprintln!(
-                 "Warning: could not enable systemd lingering for user '{username}'.\n\
-                  The user service will run ONLY while you are logged in, so it will\n\
-                  NOT auto-update on a headless server. Enable it manually with:\n  \
-                  sudo loginctl enable-linger {username}\n\
-                  Or reinstall as a system service:\n  \
--                 sudo freenet service install --system"
-+                 {}",
-+                system_service_command(&exe, "install")
-             );
-         }
-     }
-@@ -1263,6 +1271,34 @@ fn install_user_service(no_linger: bool) -> Result<()> {
-     Ok(())
- }
- 
-+/// Build the shell command to run `freenet service <subcommand> --system` via `sudo`.
-+///
-+/// Uses the binary's full path because `sudo`'s `secure_path` usually excludes
-+/// `~/.local/bin`, where `install.sh` places `freenet` (so a bare
-+/// `sudo freenet` fails with `command not found`). Quotes the path when it
-+/// contains whitespace or shell metacharacters, and inserts `--` if the path
-+/// begins with `-`.
-+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-+pub(super) fn system_service_command(exe_path: &Path, subcommand: &str) -> String {
-+    let raw = exe_path.to_string_lossy();
-+    let needs_quotes = raw.is_empty()
-+        || !raw.bytes().all(|b| {
-+            b.is_ascii_alphanumeric() || matches!(b, b'/' | b'.' | b'_' | b'-' | b'+' | b':')
-+        });
-+    let dash_sep = if raw.starts_with('-') { "-- " } else { "" };
-+    if needs_quotes {
-+        let escaped = raw.replace('\'', "'\\''");
-+        format!("sudo {dash_sep}'{escaped}' service {subcommand} --system")
-+    } else {
-+        format!("sudo {dash_sep}{raw} service {subcommand} --system")
++/// Why a relayed SUBSCRIBE ended with no downstream subscriber registered
++/// although this node held, or was handed, the contract. A refusal on the local
++/// hit that the forwarded path later registers is not counted. Each cause has
++/// its own remedy, so the router snapshot counts them separately.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum UnadmittedCause {
++    /// The relay-lane contract-handler query was refused or timed out.
++    LaneOverload,
++    /// The stored state and code do not match, or the code is missing.
++    CannotHost,
++    /// The contract was evicted from the hosting cache before the
++    /// registration completed.
++    EvictedDuringRegistration,
++}
++
++impl UnadmittedCause {
++    /// Position in the per-cause counter arrays: `[lane overload, cannot
++    /// host, evicted during registration]`.
++    pub(crate) const fn index(self) -> usize {
++        match self {
++            Self::LaneOverload => 0,
++            Self::CannotHost => 1,
++            Self::EvictedDuringRegistration => 2,
++        }
 +    }
 +}
 +
-+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-+pub(super) fn system_service_start_command(exe_path: &Path) -> String {
-+    system_service_command(exe_path, "start")
++/// Result of [`finalize_host_subscribe`].
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(super) enum HostFormation {
++    /// The requester was registered and the node hosts the contract.
++    Registered,
++    /// The body did not arrive; nothing was registered.
++    FetchFailed,
++    /// The contract could not be admitted; nothing was registered.
++    Unadmitted(UnadmittedCause),
 +}
 +
- #[cfg(target_os = "linux")]
- fn install_system_service() -> Result<()> {
-     let exe_path = std::env::current_exe().context("Failed to get current executable path")?;
-@@ -1339,7 +1375,8 @@ fn install_system_service() -> Result<()> {
-     println!("  Service runs as user: {username}");
-     println!();
-     println!("To start the service now:");
--    println!("  sudo freenet service start --system");
-+    println!("  {}", system_service_start_command(&exe_path));
-+    println!("  (equivalently: sudo systemctl start freenet)");
-     println!();
-     println!("The service will start automatically on boot.");
-     println!("Logs will be written to: {}", log_dir.display());
++/// Records at most one unadmitted-subscribe cause per relayed request, when
++/// dropped, so a request that fails on the local hit and again on the
++/// forwarded path is counted once.
++pub(super) struct UnadmittedRecorder<'a> {
++    op_manager: &'a OpManager,
++    cause: Option<UnadmittedCause>,
++}
++
++impl<'a> UnadmittedRecorder<'a> {
++    pub(super) fn new(op_manager: &'a OpManager) -> Self {
++        Self {
++            op_manager,
++            cause: None,
++        }
++    }
++
++    /// Forget the noted cause: the request was registered after all.
++    pub(super) fn clear(&mut self) {
++        self.cause = None;
++    }
++
++    /// Note the cause; the first one wins.
++    pub(super) fn note(&mut self, cause: UnadmittedCause) {
++        self.cause.get_or_insert(cause);
++    }
++}
++
++impl Drop for UnadmittedRecorder<'_> {
++    fn drop(&mut self) {
++        if let Some(cause) = self.cause {
++            self.op_manager.ring.record_subscribe_unadmitted(cause);
++        }
++    }
++}
++
+ /// Outcome of a local contract presence check in relay subscribe paths.
+ pub(super) enum LocalContractWait {
+-    /// Contract state is stored locally.
++    /// Contract state and code are both stored locally.
+     Found(ContractKey),
+     /// Contract is not present locally.
+     Missing,
+@@ -75,14 +148,35 @@ pub(super) enum LocalContractWait {
+     HandlerOverloaded,
+ }
+ 
++/// Whether this node holds the contract: its state AND its code. A copy
++/// without code is not one this node can host, so it counts as `Missing`.
+ pub(super) async fn has_contract_for_relay(
+     op_manager: &OpManager,
+     instance_id: ContractInstanceId,
+     originator_loopback: bool,
++) -> Result<LocalContractWait, OpError> {
++    local_contract_lookup(op_manager, instance_id, originator_loopback, true).await
++}
++
++/// [`has_contract_for_relay`] for callers that only need the state (an inbound
++/// `Unsubscribe` removes a registration whatever the node still stores).
++async fn has_contract_state_for_relay(
++    op_manager: &OpManager,
++    instance_id: ContractInstanceId,
++    originator_loopback: bool,
++) -> Result<LocalContractWait, OpError> {
++    local_contract_lookup(op_manager, instance_id, originator_loopback, false).await
++}
++
++async fn local_contract_lookup(
++    op_manager: &OpManager,
++    instance_id: ContractInstanceId,
++    originator_loopback: bool,
++    require_code: bool,
+ ) -> Result<LocalContractWait, OpError> {
+     let query = crate::contract::ContractHandlerEvent::GetQuery {
+         instance_id,
+-        return_contract_code: false,
++        return_contract_code: require_code,
+     };
+     let result = if originator_loopback {
+         op_manager
+@@ -103,8 +197,13 @@ pub(super) async fn has_contract_for_relay(
+     };
+     if let crate::contract::ContractHandlerEvent::GetResponse { key, response } = event {
+         match response {
+-            Ok(crate::contract::StoreResponse { state: Some(_), .. }) => {
+-                if let Some(key) = key {
++            Ok(crate::contract::StoreResponse {
++                state: Some(_),
++                contract,
++            }) => {
++                if let Some(key) = key
++                    && (contract.is_some() || !require_code)
++                {
+                     return Ok(LocalContractWait::Found(key));
+  
 ```
 
-**File**: `crates/core/src/bin/commands/service/windows.rs` (modified, +44/-10)
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +605/-97)
 ```diff
-@@ -145,19 +145,30 @@ pub(super) fn service_status(system: bool) -> Result<()> {
+@@ -1813,6 +1813,8 @@ async fn drive_relay_subscribe(
+     // anything reads it, as the GET relay does (ANT-2026-QLQ8OSNJ). The visited
+     // bloom alone does not stop a long walk.
+     let htl = htl.min(op_manager.ring.max_hops_to_live);
++    // Counts at most one unadmitted cause for this request when it ends.
++    let mut unadmitted = super::UnadmittedRecorder::new(op_manager);
  
-     if registered {
-         println!("Freenet autostart is registered.");
--        // Check if actually running
--        let running = std::process::Command::new("tasklist")
--            .args(["/fi", "imagename eq freenet.exe", "/fo", "csv", "/nh"])
--            .output()
--            .map(|o| {
--                let stdout = String::from_utf8_lossy(&o.stdout);
--                stdout.contains("freenet.exe")
--            })
--            .unwrap_or(false);
-+        // Check if a service process (wrapper or node) is running, excluding
-+        // this `service status` process itself. Falling back to `tasklist`
-+        // (also excluding our own PID) keeps status working if PowerShell
-+        // cannot enumerate processes.
-+        let our_pid = std::process::id();
-+        let running = match list_freenet_processes() {
-+            Some(processes) => has_running_service_process(&processes, our_pid),
-+            None => std::process::Command::new("tasklist")
-+                .args(["/fi", "imagename eq freenet.exe", "/fo", "csv", "/nh"])
-+                .output()
-+                .map(|o| {
-+                    o.status.success()
-+                        && tasklist_csv_has_other_freenet(
-+                            &String::from_utf8_lossy(&o.stdout),
-+                            our_pid,
-+                        )
-+                })
-+                .unwrap_or(false),
+     tracing::info!(
+         tx = %incoming_tx,
+@@ -1840,45 +1842,71 @@ async fn drive_relay_subscribe(
+                 contract = %key,
+                 is_renewal,
+                 phase = "relay_subscribe_local_hit",
+-                "SUBSCRIBE relay: fulfilled locally, sending Response"
++                "SUBSCRIBE relay: local copy found, becoming host"
+             );
+-            // Local-hit storer arm: this node hosts the contract.
+-            // hop_count = max_htl - htl_we_received.
++            // Local-hit storer arm: the node holds the state and the code, so
++            // host formation is local. Admit and register FIRST and answer
++            // `Subscribed` only if that succeeded, so the requester is never
++            // told it is subscribed by a node that registered nothing; the
++            // network-bound formation and announce run AFTER the reply (the
++            // forward-before-handler-work rule; the work before the reply is
++            // one contract-handler query, the local cache write, and the
++            // handler read when the subscriber is new). A node that cannot
++            // admit the contract treats the request as a local miss and routes
++            // it onward below, except on lane overload, which answers
++            // `NotFound` without forwarding like the overload arm below. The
++            // relay driver path does not know the requester's
++            // `TransportPublicKey`; the addr-based fallback in
++            // `register_downstream_subscriber_if_hosted` is adequate for relay
++            // hops.
+             let hop_count = op_manager.ring.max_hops_to_live.saturating_sub(htl);
+-            // Forward-Upstream-Before-Contract-Handling-Work (Fix A / operations.md):
+-            // send the Subscribed ACK upstream FIRST, THEN become a real subscribed
+-            // host. `finalize_host_subscribe` registers the requester as our downstream,
+-            // installs our own subscription lease, and announces hosting (register-
+-            // after-state — it fetches first, a no-op here since state is present, so
+-            // it can never leave a phantom). Deferring it past the send keeps any
+-            // contract-handling work off the upstream critical path (uniform with the
+-            // forwarded path, where the fetch can take up to CONTRACT_WAIT_TIMEOUT_MS
+-            // and must not stack across a multi-hop chain). The relay driver path does
+-            // not know the requester's `TransportPublicKey`; the addr-based fallback in
+-            // `register_downstream_subscriber` is adequate for relay hops.
+-            let send_result = relay_subscribe_send_response(
+-                op_manager,
+-                incoming_tx,
+-                instance_id,
+-                SubscribeMsgResult::Subscribed { key },
+-                upstream_addr,
+-                hop_count,
+-            )
+-            .await;
+-            super::finalize_host_subscribe(
++            let local = super::finalize_host_subscribe_local(
+                 op_manager,
+                 key,
+                 upstream_addr,
+                 Some(upstream_addr),
+-                // Local hit: state is already present, so the fetch is a no-op — no
+-                // directed holder needed.
+-                None,
+                 originator_loopback,
+                 &incoming_tx,
+                 " (driver relay local hit)",
+             )
+             .await;
+-            return send_result;
++            match local {
++                Ok(pending) => {
++                    let send_result = relay_subscribe_send_response(
++                        op_manager,
++                        incoming_tx,
++                        instance_id,
++                        SubscribeMsgResult::Subscribed { key },
++                        upstream_addr,
++                        hop_count,
++                    )
++                    .await;
++                    super::announce_local_host(op_manager, &key, pending).await;
++                    return send_result;
++                }
++                Err(cause @ super::UnadmittedCause::LaneOverload) if !originator_loopback => {
++                    unadmitted.note(cause);
++                    return relay_subscribe_send_response(
++                        op_manager,
++                        incoming_tx,
++                        instance_id,
++                        SubscribeMsgResult::NotFound,
++                        upstream_addr,
++                        hop_count,
++                    )
++                    .await;
++                }
++                Err(ca
+```
+
+---
+
+### Incident Patch 2: `2c6e0c20` (2026-12-08)
+**Commit Message**: fix: refuse an all-zero X25519 shared secret on intro decrypt (#6731)
+
+**File**: `.claude/rules/transport.md` (modified, +3/-0)
+```diff
+@@ -15,6 +15,9 @@ This file holds the rules, invariants and prohibitions, each with its reason. Th
+ Handshake phase:
+   → USE: X25519 key exchange + ChaCha20Poly1305
+   → Keys: Ephemeral X25519 keypair per connection
++  → Refuse a non-contributory (all-zero) X25519 shared secret when deriving
++    a key from a peer's ephemeral key (crypto.rs `decrypt`,
++    quic/hybrid_kx.rs), RFC 7748 6.1
+ 
+ Data phase:
+   → USE: AES-128-GCM for all data packets
+```
+
+**File**: `crates/core/src/transport/connection_handler/legacy_responder.rs` (modified, +21/-0)
+```diff
+@@ -242,6 +242,27 @@ mod tests {
+         ));
+     }
+ 
++    /// An intro whose ephemeral key is a small-order point gets no reply,
++    /// even though its payload (a version and a key) is well formed.
++    #[test]
++    fn an_intro_with_a_small_order_ephemeral_key_gets_no_reply() {
++        use crate::transport::crypto::contributory_tests::{
++            intro_sealed_under_zero_key, small_order_encodings,
 +        };
-         if running {
-             println!("Freenet is currently running.");
-         } else {
-             println!("Freenet is not currently running.");
-+            std::process::exit(3);
-         }
-     } else {
-         println!("Freenet autostart is not registered.");
-@@ -274,6 +285,29 @@ pub(super) fn parse_freenet_process_listing(stdout: &str) -> Vec<(u32, String)>
-         .collect()
- }
- 
-+/// Return whether any listed process (other than `current_pid`) is a running
-+/// Freenet service process (`service run-wrapper` or `network`).
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+pub(super) fn has_running_service_process(processes: &[(u32, String)], current_pid: u32) -> bool {
-+    processes
-+        .iter()
-+        .any(|(pid, cmdline)| *pid != current_pid && classify_freenet_process(cmdline).is_some())
-+}
-+
-+/// Parse `tasklist /fi "imagename eq freenet.exe" /fo csv /nh` output and
-+/// return whether any `freenet.exe` process other than `current_pid` is listed.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+pub(super) fn tasklist_csv_has_other_freenet(stdout: &str, current_pid: u32) -> bool {
-+    stdout.lines().any(|line| {
-+        let mut cols = line.trim().split(',');
-+        let image = cols.next().map(|c| c.trim_matches('"')).unwrap_or("");
-+        let pid = cols
-+            .next()
-+            .and_then(|c| c.trim_matches('"').parse::<u32>().ok());
-+        image.eq_ignore_ascii_case("freenet.exe") && pid.is_some_and(|p| p != current_pid)
-+    })
-+}
-+
- /// Enumerate `freenet.exe` processes and their command lines via PowerShell.
- ///
- /// Uses `Get-CimInstance` rather than `wmic`, which is deprecated and no
-@@ -295,7 +329,7 @@ fn list_freenet_processes() -> Option<Vec<(u32, String)>> {
-             "-NoProfile",
-             "-NonInteractive",
-             "-Command",
--            "Get-CimInstance Win32_Process -Filter \"Name='freenet.exe'\" | \
-+            "Get-CimInstance Win32_Process -Filter \"Name='freenet.exe'\" -ErrorAction Stop | \
-              ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }",
-         ])
-         .output()
-```
-
-**File**: `scripts/install.sh` (modified, +4/-2)
-```diff
-@@ -460,7 +460,7 @@ get_latest_version() {
- # Check if directory is in PATH
- check_path() {
-     dir=$1
--    case ":$PATH:" in
-+    case ":${PATH:-}:" in
-         *":$dir:"*)
-             return 0
-             ;;
-@@ -473,7 +473,9 @@ check_path() {
- # Provide shell-specific PATH instructions
- print_path_instructions() {
-     dir=$1
--    shell=$(basename "$SHELL")
-+    shell=${SHELL:-}
-+    shell=${shell%/}
-+    shell=${shell##*/}
- 
-     warn "$dir is not in your PATH"
-     echo ""
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +96/-0)
-```diff
-@@ -714,6 +714,102 @@ fi
- GW_KEY_HEX=$(sed -n 's/^RELEASE_PUBKEY_HEX="\([0-9a-f]\{64\}\)"$/\1/p' "$GATEWAY_UPDATE_SH")
- check_eq "key parity: gateway-auto-update.sh matches install.sh" "$INSTALL_KEY_HEX" "$GW_KEY_HEX"
- 
-+# ── print_path_instructions / check_path with unset SHELL or PATH ─────────
-+# Minimal containers, cron, and non-login shells may leave SHELL unset.
-+# Under `set -eu`, `basename "$SHELL"` used to abort with "SHELL: parameter not set"
-+# right after installing binaries, skipping PATH instructions and service setup.
-+
-+# shellcheck disable=SC2016
-+unset_shell_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
-+    . "$INSTALL"
-+    unset SHELL
-+    print_path_instructions "/tmp/freenet-test-bin"
-+' 2>&1)
-+unset_shell_rc=$?
-+check_eq "print_path_instructions: succeeds with SHELL unset under set -eu" "0" "$unset_shell_rc"
-+case "$unset_shell_out" in
-+    *"Add this line to your shell's configuration file."*)
-+        pass "print_path_instructions: unset SHELL prints generic PATH fallback"
-+        ;;
-+    *)
-+        fail "print_path_instructions: unset SHELL prints generic PATH fallback" "output was: $unset_shell_out"
-+        ;;
-+esac
-+
-+# shellcheck disable=SC2016
-+empty_shell_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" SHELL="" sh -eu -c '
-+    . "$INSTALL"
-+    print_path_instructions "/tmp/freenet-test-bin"
-+' 2>&1)
-+empty_shell_rc=$?
-+check_eq "print_path_instructions: succeeds with empty SHELL under set -eu" "0" "$empty_shell_rc"
-+case "$empty_shell_out" in
-+    *"Add this line to your shell's configuration file."*)
-+        pass "print_path_instructions: empty SHELL prints generic PATH fallback"
-+        ;;
-+    *)
-+        fail "print_path_instructions: empty SHELL prints generic PATH fallback" "output was: $empty_shell_out"
-+        ;;
-+esac
-+
-+# Leading '-' (e.g. login-shell style `-bash`) and empty PATH must not abort
-+# (using POSIX parameter expansion avoids calling external `basename`).
-+# shellcheck disable=SC2016
-+dash_shell_rc=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" SHELL="-bash" sh -eu -c '
-+    . "$INSTALL"
-+    print_path_instructions "/tmp/freenet-test-bin" >/dev/null
-+' 2>&1; echo $?)
-+check_eq "print_path_instructions: handles leading-dash SHELL under set -eu" "0" "$dash_shell_rc"
-+
-+# shellcheck disable=SC2016
-+bash_no_path_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" SHELL="/bin/bash/" sh -eu -c '
-+    . "$INSTALL"
-+    PATH=""
-+    print_path_instructions "/tmp/freenet-test-bin"
-+' 2>&1)
-+bash_no_path_rc=$?
-+check_eq "print_path_instructions: succeeds for bash with empty PATH under set -eu" "0" "$bash_no_path_rc"
-+case "$bash_no_path_out" in
-+    *"~/.bashrc"*)
-+        pass "print_path_instructions: bash SHELL prints ~/.bashrc instructions"
-+        ;;
-+    *)
-+        fail "print_path_instructions: bash SHELL prints ~/.bashrc instructions" "output was: $bash_no_path_out"
-+        ;;
-+esac
-+
-+# shellcheck disable=SC2016
-+unset_path_rc=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
-+    . "$INSTALL"
-+    unset PATH
-+    if check_path "/tmp/freenet-test-bin"; then exit 2; fi
-+' >/dev/null 2>&1; echo $?)
-+check_eq "check_path: returns 1 cleanly with PATH unset under set -eu" "0" "$unset_path_rc"
-+
-+# shellcheck disable=SC2016
-+path_match_rc=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
-+    . "$INSTALL"
-+    PATH="/usr/bin:/tmp/freenet-test-bin:/bin"
-+    check_path "/tmp/freenet-test-bin"
-+' >/dev/null 2>&1; echo $?)
-+check_eq "check_path: returns 0 when dir is present in PATH" "0" "$path_match_rc"
-+
-+# shellcheck disable=SC2016
-+path_prefix_rc=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
-+    . "$INSTALL"
-+    PATH="/tmp/freenet-test-bin2"
-+    if check_path "/tmp/freenet-test-bin"; then exit 2; fi
-+' >/dev/null 2>&1; echo $?)
-+check_eq "check_path: does not match partial directory prefix" "0" "$path_prefix_rc"
-+
-+# shellcheck disable=SC2016
-+path_empty_rc=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
-+    . "$INSTALL"
-+    PATH=""
-+    if check_path "/tmp/freenet-test-bin"; then exit 2; fi
-+' >/dev/null 2>&1; echo $?)
-+check_eq "check_path: returns 1 cleanly when PATH is empty" "0" "$path_empty_rc"
-+
- echo
- if [ "$fails" -eq 0 ]; then
-     echo "All install.sh smoke tests passed."
-```
-
----
-
-### Incident Patch 2: `4cef3d1b` (2026-12-08)
-**Commit Message**: fix(netcheck): record a failed getter join in the GET phase report (#6708)
-
-**File**: `crates/netcheck/README.md` (modified, +19/-1)
-```diff
-@@ -153,7 +153,25 @@ What the split changes for anyone reading the series:
-   120 s) comes on top. `duration_ms` covers only the time spent in either
-   phase.
- - The getter's address, and so its ring location, changes every night. The
--  run line records both (`ephemeral_addr`, `ephemeral_location`).
-+  run line records both (`ephemeral_addr`, `ephemeral_location`), also on a
-+  night the getter could not join.
-+- The getter's join is a record of its own (`op: "join"`), with how long it
-+  took from the node's start, including the wait for its websocket API. That
-+  wait and the ring join share one `--join-timeout-secs` budget.
-+  When the getter was seen running with an empty ring and still has no ring
-+  connection at the deadline, the record fails under dimension `ring`, with the
-+  reason and the number of GETs not attempted, and the night is a `fail`: a
-+  fresh peer that cannot join may be what a new user's node behind a
-+  similar NAT would hit. When the
-+  harness loses the getter instead (it did not start, or its API did not
-+  answer), the record fails under dimension `getter` and the night is an
-+  `error`. Either way no GET is recorded that night, so the retention
-+  windows' success rates do not count it.
-+  The getter never joined on 2026-12-01 and 2026-12-07. On both nights every
-+  hole punch to a NATed acceptor went unanswered, which is consistent with
-+  the endpoint-dependent NAT problem in #6247; the mechanism is not
-+  confirmed. Compare `ephemeral_addr` across nights before reading a join
-+  failure as a change in the network.
- - The PUTs are recorded in the manifest before the GETs run, whatever they
-   find, and a manifest that cannot be written no longer ends the night early:
-   the GETs still run, and the run fails afterwards so the gap in later
-```
-
-**File**: `crates/netcheck/src/client.rs` (modified, +354/-65)
-```diff
-@@ -3,7 +3,7 @@
- 
- use std::time::{Duration, Instant};
- 
--use anyhow::{Result, anyhow, bail, ensure};
-+use anyhow::{Result, anyhow, bail};
- use freenet_stdlib::client_api::{
-     ClientError, ClientRequest, ContractError, ContractRequest, ContractResponse, ErrorKind,
-     HostResponse, NodeDiagnosticsConfig, NodeQuery, QueryResponse, RequestError, WebApi,
-@@ -486,56 +486,210 @@ pub struct Joined {
- /// One ring connection is the minimum bar, not proof of a well-joined peer:
- /// it may be the bootstrap gateway itself, accepted as a neighbour. The
- /// returned addresses (the report's `ephemeral_peers`) say which.
--pub async fn wait_for_ring_join(client: &mut WebApi, timeout: Duration) -> Result<Joined> {
-+pub async fn wait_for_ring_join(
-+    client: &mut WebApi,
-+    timeout: Duration,
-+) -> Result<Joined, NotJoined> {
-     let deadline = Instant::now() + timeout;
-+    // The getter's own address, from the last poll that reported one. The
-+    // node learns it from the gateway handshake, before and regardless of a
-+    // ring join, so a failed join can still say where the getter was.
-+    let (mut own_addr, mut own_location) = (None, None);
-+    // Whether any poll in the window saw the node running with an empty ring.
-+    // Once it has, a later poll the node fails to answer cleanly does not
-+    // turn the night into a harness failure: the node was up and not joining.
-+    let mut saw_empty_ring = false;
-     loop {
--        client.send(ring_connections_query()).await?;
--        let last_seen = match tokio::time::timeout(Duration::from_secs(5), client.recv()).await {
--            Ok(Ok(HostResponse::QueryResponse(QueryResponse::NodeDiagnostics(diag)))) => {
--                let peers = diag.network_info.map(|n| n.connected_peers);
--                if let Some(peers) = peers.filter(|p| !p.is_empty()) {
--                    let addrs: Vec<String> = peers.into_iter().map(|(_, addr)| addr).collect();
--                    let (own_addr, own_location) = diag
--                        .node_info
--                        .map_or((None, None), |n| (n.listening_address, n.location));
--                    eprintln!(
--                        "ephemeral node joined the ring ({} connection(s): {}) as {} at location {}",
--                        addrs.len(),
--                        addrs.join(", "),
--                        own_addr.as_deref().unwrap_or("an unreported address"),
--                        own_location.as_deref().unwrap_or("unreported")
--                    );
--                    return Ok(Joined {
--                        peers: addrs,
--                        own_addr,
--                        own_location,
--                    });
--                }
--                "the node reported an empty ring".to_string()
--            }
--            Ok(Ok(other)) => {
--                eprintln!("unexpected response to NodeDiagnostics: {other:?}");
--                "an unexpected response".to_string()
--            }
--            Ok(Err(e)) => {
--                eprintln!("NodeDiagnostics query error: {e}");
--                format!("a query error ({e})")
--            }
--            Err(_) => {
--                eprintln!("NodeDiagnostics query timed out");
--                "a query that timed out".to_string()
-+        let last_poll = match client.send(ring_connections_query()).await {
-+            // The API connection is gone, so no later poll can succeed.
-+            Err(e) => {
-+                return Err(NotJoined {
-+                    last_poll: LastPoll::SendFailed(e.to_string()),
-+                    saw_empty_ring,
-+                    own_addr,
-+                    own_location,
-+                });
-             }
-+            Ok(()) => match tokio::time::timeout(Duration::from_secs(5), client.recv()).await {
-+                Ok(Ok(HostResponse::QueryResponse(QueryResponse::NodeDiagnostics(diag)))) => {
-+                    if let Some(info) = diag.node_info {
-+                        own_addr = info
-+                            .listening_address
-+                            .filter(|a| is_observed_address(a))
-+                            .or(own_addr);
-+                        own_location = info.location.or(own_location);
-+                    }
-+                    let Some(network) = diag.network_info else {
-+                        // Answered, but without the one section that says
-+                        // whether it joined: not evidence of an empty ring.
-+                        eprintln!("NodeDiagnostics answer carried no network info");
-+                        let last_poll = LastPoll::UnexpectedResponse;
-+                        if Instant::now() >= deadline {
-+                            return Err(NotJoined {
-+                                last_poll,
-+                                saw_empty_ring,
-+                                own_addr,
-+                                own_location,
-+                            });
-+                        }
-+                        tokio::time:
-```
-
-**File**: `crates/netcheck/src/emit.rs` (modified, +44/-1)
-```diff
-@@ -47,6 +47,18 @@ fn soft_dimensions(scenario: &str) -> &'static [&'static str] {
-     }
- }
- 
-+/// Dimensions whose failure is the harness's own, per scenario: the check
-+/// could not take its measurement, so the night says nothing about the
-+/// network. Such a failure publishes as `error`, unless a hard failure
-+/// elsewhere in the run already makes it a `fail`.
-+fn harness_dimensions(scenario: &str) -> &'static [&'static str] {
-+    if scenario == put_get::SCENARIO {
-+        &[put_get::JOIN_HARNESS_DIMENSION]
-+    } else {
-+        &[]
++        let gw = TransportKeypair::new();
++        let mut plain = vec![7u8; 24];
++        plain[..8].copy_from_slice(&version_cmp::PROTOC_VERSION);
++        for (i, point) in small_order_encodings().iter().enumerate() {
++            let vt = VirtualTime::new();
++            let mut r = responder(&vt);
++            let intro = intro_sealed_under_zero_key(point, &plain);
++            assert!(
++                matches!(r.respond(&gw.secret, &intro), Outcome::Invalid),
++                "encoding {i} must get no reply"
++            );
++        }
 +    }
-+}
 +
- #[derive(Debug, PartialEq, Eq, Serialize)]
- #[serde(rename_all = "lowercase")]
- pub enum Verdict {
-@@ -150,16 +162,23 @@ pub fn parse_report(input: &str) -> ParsedReport {
+     /// Past 20 intros a second the responder drops without decrypting. A
+     /// garbage intro is `Invalid` when it reaches the decrypt and
+     /// `RateLimited` when it does not, so the outcome shows which.
+```
+
+**File**: `crates/core/src/transport/crypto.rs` (modified, +103/-1)
+```diff
+@@ -345,8 +345,12 @@ impl TransportSecretKey {
+             .copy_from_slice(&data[PACKET_TYPE_SIZE..PACKET_TYPE_SIZE + X25519_PUBLIC_KEY_SIZE]);
+         let ephemeral_public = PublicKey::from(ephemeral_bytes);
  
- pub fn verdict(scenario: &str, ops: &[OpReport], exit_code: i32) -> Verdict {
-     let soft = soft_dimensions(scenario);
--    let (mut hard, mut degraded) = (0usize, 0usize);
-+    let harness = harness_dimensions(scenario);
-+    let (mut hard, mut degraded, mut harness_failed) = (0usize, 0usize, 0usize);
-     for op in ops.iter().filter(|o| !o.ok) {
-         if soft.contains(&op.age.as_str()) {
-             degraded += 1;
-+        } else if harness.contains(&op.age.as_str()) {
-+            harness_failed += 1;
-         } else {
-             hard += 1;
+-        // Compute shared secret
++        // Compute shared secret, refusing an all-zero result (RFC 7748
++        // section 6.1), as the QUIC key exchange does (quic/hybrid_kx.rs).
+         let shared_secret = self.0.diffie_hellman(&ephemeral_public);
++        if !shared_secret.was_contributory() {
++            return Err(DecryptionError::DecryptionFailed);
++        }
+ 
+         // Use shared secret as ChaCha20Poly1305 key
+         let cipher = ChaCha20Poly1305::new(shared_secret.as_bytes().into());
+@@ -751,3 +755,101 @@ mod packet_type_tests {
          }
      }
-     if hard > 0 {
-         Verdict::Fail
-+    } else if harness_failed > 0 {
-+        // The measurement was not taken, so a soft failure alongside it
-+        // cannot describe the night either.
-+        Verdict::Error
-     } else if degraded > 0 {
-         Verdict::Degraded
-     } else if exit_code != 0 {
-@@ -433,6 +452,30 @@ mod tests {
-         assert_eq!(verdict(put_get::SCENARIO, &[], 1), Verdict::Error);
-     }
- 
-+    /// A getter that could not take the measurement is an `error`; one that
-+    /// ran and could not join is a `fail`. A failed PUT still makes the night
-+    /// a `fail` whatever the getter did.
+ }
++
++#[cfg(test)]
++pub(crate) mod contributory_tests {
++    use super::*;
++
++    /// The u-coordinate encodings below 2^255 of the small-order Curve25519
++    /// points (the list libsodium blocks): 0, 1, the two points of order 8,
++    /// p - 1, and p and p + 1 (non-canonical encodings of 0 and 1). With any
++    /// of them as the ephemeral key X25519 yields the all-zero shared secret,
++    /// which RFC 7748 section 6.1 says to refuse.
++    const SMALL_ORDER_U: [[u8; 32]; 7] = {
++        let mut p = [[0u8; 32]; 7];
++        // 0, then 1
++        p[1][0] = 1;
++        // order 8
++        p[2] = [
++            0xe0, 0xeb, 0x7a, 0x7c, 0x3b, 0x41, 0xb8, 0xae, 0x16, 0x56, 0xe3, 0xfa, 0xf1, 0x9f,
++            0xc4, 0x6a, 0xda, 0x09, 0x8d, 0xeb, 0x9c, 0x32, 0xb1, 0xfd, 0x86, 0x62, 0x05, 0x16,
++            0x5f, 0x49, 0xb8, 0x00,
++        ];
++        p[3] = [
++            0x5f, 0x9c, 0x95, 0xbc, 0xa3, 0x50, 0x8c, 0x24, 0xb1, 0xd0, 0xb1, 0x55, 0x9c, 0x83,
++            0xef, 0x5b, 0x04, 0x44, 0x5c, 0xc4, 0x58, 0x1c, 0x8e, 0x86, 0xd8, 0x22, 0x4e, 0xdd,
++            0xd0, 0x9f, 0x11, 0x57,
++        ];
++        // p - 1, p, p + 1
++        let mut i = 0;
++        while i < 3 {
++            let mut v = [0xffu8; 32];
++            v[0] = 0xec + i as u8;
++            v[31] = 0x7f;
++            p[4 + i] = v;
++            i += 1;
++        }
++        p
++    };
++
++    /// Every encoding of a small-order point: each u-coordinate with bit 255
++    /// clear and set (X25519 ignores that bit, so both reach the same point).
++    pub(crate) fn small_order_encodings() -> Vec<[u8; 32]> {
++        SMALL_ORDER_U
++            .iter()
++            .flat_map(|u| {
++                let mut high = *u;
++                high[31] |= 0x80;
++                [*u, high]
++            })
++            .collect()
++    }
++
++    /// An intro whose ephemeral key is `point`, sealed under the all-zero key
++    /// that a small-order point produces.
++    pub(crate) fn intro_sealed_under_zero_key(point: &[u8; 32], payload: &[u8]) -> Vec<u8> {
++        let cipher = ChaCha20Poly1305::new(&[0u8; 32].into());
++        let ciphertext = cipher
++            .encrypt(&Nonce::default(), payload)
++            .expect("encryption");
++        let mut packet = vec![PACKET_TYPE_INTRO];
++        packet.extend_from_slice(point);
++        packet.extend_from_slice(&ciphertext);
++        packet
++    }
++
 +    #[test]
-+    fn a_harness_join_failure_is_an_error_and_a_network_one_a_failure() {
-+        let harness = op(put_get::JOIN_OP, put_get::JOIN_HARNESS_DIMENSION, false);
-+        let network = op(put_get::JOIN_OP, put_get::JOIN_DIMENSION, false);
-+        assert_eq!(
-+            verdict(put_get::SCENARIO, std::slice::from_ref(&harness), 1),
-+            Verdict::Error
-+        );
-+        assert_eq!(verdict(put_get::SCENARIO, &[network], 1), Verdict::Fail);
-+        assert_eq!(
-+            verdict(
-+                put_get::SCENARIO,
-+                &[harness.clone(), op("put", "0h", false)],
-+                1
-+            ),
-+            Verdict::Fail
-+        );
-+        // Another scenario reusing the label does not inherit the exemption.
-+        assert_eq!(verdict("update_propagation", &[harness], 1), Verdict::Fail);
++    fn an_intro_with_a_small_order_ephemeral_key_is_refused() {
++        let keypair = TransportKeypair::new();
++        let encodings = small_order_encodings();
++        assert_eq!(encodings.len(), 14);
++        for (i, point) in encodings.iter().enumerate() {
++            // The fixture really is small order: without this, a mistyped
++            // point would also fail to decrypt (under a non-zero key) and the
++            // assertion below would pass without the refusal.
++            assert!(
++                !keypair
++                    .secret
++                    .0
++                    .diffie_hellman(&PublicKey::from(*point))
++                    .was_contributory(),
++                "encoding {i} is not a small-order point"
++            );
++            let packet = intro_sealed_under_zero_key(point, b"intro payload");
++            assert_eq!(
++                keypair.secret.decrypt(&packet),
++                Err(DecryptionError::DecryptionFailed),
++                "encoding {i} must not yield a usable shared secret"
++            );
++        }
 +    }
 +
-     /// A scenario nobody has classified must not inherit another's leniency.
-     #[test]
-     fn an_unknown_scenario_has_no_soft_dimensions() {
-```
-
-**File**: `crates/netcheck/src/main.rs` (modified, +15/-4)
-```diff
-@@ -122,10 +122,21 @@ pub struct GetArgs {
-     pub gateway_spec: Vec<String>,
- 
-     /// Deadline for the ephemeral node to join the ring, seconds. Joined means
--    /// at least one ring connection, not just the gateway handshake. Missing it
--    /// ends the run before any GET. If every PUT succeeded, the run is published
--    /// as an error (the check could not run) rather than a findability failure;
--    /// a failed PUT still makes it a failure.
-+    /// at least one ring connection, not just the gateway handshake. One
-+    /// budget, counted from the node's start, covers both the wait for the
-+    /// node's websocket API to answer and the wait for a ring connection (the
-+    /// last poll can start up to one poll interval past it and run up to 5 s, so
-+    /// about 7.5 s of overshoot). Missing it ends the run before
-+    /// any GET and leaves a failed `join` record in the report saying why. If
-+    /// the node was seen running with an empty ring, the record is under
-+    /// dimension `ring` and the night is a `fail`, treated as a network
-+    /// finding (#6247). If the harness lost the node (it did not start, its
-+    /// API did not answer, its API connection dropped, or it never gave a
-+    /// clean empty-ring answer), the record is under `getter` and the night
-+    /// is an `error`.
-+    ///
-+    /// The join's latency is recorded on successful nights too, so the
-+    /// published series shows whether this budget is tight.
-     #[arg(long, default_value_t = 120)]
-     pub join_timeout_secs: u64,
- }
-```
-
-**File**: `crates/netcheck/src/scenarios/put_get.rs` (modified, +512/-11)
-```diff
-@@ -195,20 +195,30 @@ pub async fn run_get(args: GetCmd) -> Result<bool> {
- 
- /// The GET phase, then the PUT host's manifest error if it had one: the GETs
- /// ran and were reported, but a night whose run is missing from the manifest
--/// must not end clean.
-+/// must not end clean. When the GET phase itself fails (a failed join, say),
-+/// the manifest error is appended to its error rather than lost behind it.
- async fn finish_get(
-     handoff: &Handoff,
-     args: &GetArgs,
-     op_timeout: Duration,
--    report: Report,
-+    mut report: Report,
- ) -> Result<bool> {
--    let all_ok = get_phase(handoff, args, op_timeout, report).await?;
-+    let all_ok = get_phase(handoff, args, op_timeout, &mut report)
-+        .await
-+        .map_err(|e| match &handoff.manifest_error {
-+            Some(m) => anyhow::anyhow!("{e:#}; also, {}", manifest_error_message(m)),
-+            None => e,
-+        })?;
-     if let Some(e) = &handoff.manifest_error {
--        anyhow::bail!("the PUT host could not record this run for later retention windows: {e}");
-+        anyhow::bail!("{}", manifest_error_message(e));
-     }
-     Ok(all_ok)
- }
- 
-+fn manifest_error_message(e: &str) -> String {
-+    format!("the PUT host could not record this run for later retention windows: {e}")
++    #[test]
++    fn an_intro_from_an_honest_ephemeral_key_still_decrypts() {
++        let keypair = TransportKeypair::new();
++        for _ in 0..64 {
++            let packet = keypair.public.encrypt(b"intro payload");
++            assert_eq!(keypair.secret.decrypt(&packet).unwrap(), b"intro payload");
++        }
++    }
 +}
-+
- /// A run's id: its start time, which is also what the GET order's seed is
- /// derived from.
- fn new_run_id() -> String {
-@@ -457,7 +467,7 @@ async fn get_phase(
-     handoff: &Handoff,
-     args: &GetArgs,
-     op_timeout: Duration,
--    mut report: Report,
-+    report: &mut Report,
- ) -> Result<bool> {
-     let started = Instant::now();
-     let run_id = &handoff.run_id;
-@@ -493,38 +503,76 @@ async fn get_phase(
-     {
-         Ok(node) => node,
-         Err(e) => {
-+            let reason = record_join_failure(
-+                &mut meta,
-+                report,
-+                &args.gateway_spec,
-+                Duration::ZERO,
-+                JoinFailed::harness(format!("could not start the getter node: {e:#}")),
-+                handoff.targets.len(),
-+            );
-             meta.duration_ms = duration(started);
-             meta.print();
-             report.print_summary();
--            return Err(e.context("booting the ephemeral getter"));
-+            anyhow::bail!(reason);
-         }
-     };
+```
+
+**File**: `crates/core/src/transport/peer_connection.rs` (modified, +3/-1)
+```diff
+@@ -1828,7 +1828,9 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+                             match self.remote_conn.transport_secret_key.decrypt(packet_data.data()) {
+                                 Ok(_decrypted_intro) => {
+                                     // Authenticated by asymmetric decryption (peer
+-                                    // restart-detection path). Meter as a normal
++                                    // restart-detection path; success means the
++                                    // sender encrypted to our public key, it does
++                                    // not identify the sender). Meter as a normal
+                                     // received packet — bytes still represent real
+                                     // authenticated traffic on the wire (#3999).
+                                     super::TRANSPORT_METRICS.record_packet_received(
+```
+
+**File**: `docs/architecture/transport/security.md` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ Alice                                                Bob
  
-+    // One budget for the whole join, counted from the node's start: the wait
-+    // for its API and the wait for a ring connection share it, so the join
-+    // cannot take longer than `--join-timeout-secs`, plus up to one poll interval
-+    // and one poll (about 7.5 s).
-     let join_timeout = Duration::from_secs(args.join_timeout_secs);
-+    let join_started = Instant::now();
-+    let join_deadline = join_started + join_timeout;
-     let mut peer = match client::connect(&node.ws_base, join_timeout).await {
-         Ok(p) => p,
-         Err(e) => {
-             eprintln!("ephemeral node log tail:\n{}", node.log_tail());
-+            let reason = record_join_failure(
-+                &mut meta,
-+                report,
-+                &args.gateway_spec,
-+                join_started.elapsed(),
-+                JoinFailed::harness(format!(
-+                    "the getter node's API did not answer within {join_timeout:?}: {e:#}"
-+                )),
-+                handoff.targets.len(),
-+            );
-             meta.duration_ms = duration(started);
-             meta.print();
-             report.print_summary();
-             node.shutdown().await;
--            return Err(e.context("connecting to ephemeral node ws api"));
-+            anyhow::bail!(reason);
-         }
-     };
--    match client::wait_for_ring_join(&mut peer, join_timeout).await {
-+    let join_remaining = join_deadline.saturating_duration_since(Instant::now());
-+    match client::wait_for_ring_join(&mut peer, join_remaining).await {
-         Ok(joined) => {
-             meta.ephemeral_peers = joined.peers;
-             meta.ephemeral_addr = joined.own_addr;
-             meta.ephemeral_location = joined.own_location;
-+            report.push(join_report(
-+                &args.gateway_spec,
-+                join_started.elapsed(),
-+                Ok(()),
-+            ));
-         }
--        Err(e) => {
-+        Err(not_joined) => {
-             eprintln!("ephemeral node log tail:\n{}", node.log_tail());
-+            let reason = record_join_failure(
-+                &mut meta,
-+                report,
-+                &args.gateway_spec,
-+                join_started.elapsed(),
-+                JoinFailed::from_wait(&not_joined, join_timeout),
-+                handoff.targets.len(),
-+            );
-             meta.duration_ms = duration(started);
-             meta.print();
-             report.print_summary();
-             node.shutdown().await;
--            return Err(e);
-+            anyhow::bail!(reason);
-         }
-     }
+ ✅ **Authentication**
+ - AEAD tags on every packet (128-bit)
+-- Intro packets prove possession of private key
++- Intro packets decrypt only under the recipient's private key; a non-contributory X25519 shared secret is refused (RFC 7748 section 6.1)
+ - Failed authentication → packet dropped
  
-@@ -546,7 +594,7 @@ async fn get_phase(
-             .await
-             .and_then(|(contract, state)| verify_get(op, &contract, &state))
+ ✅ **Integrity**
 ```
 
 ---
 
-### Incident Patch 3: `90d7f7ec` (2026-12-08)
-**Commit Message**: build: sync main to 0.2.174 after release (#6711)
+### Incident Patch 3: `b2c0f239` (2026-12-08)
+**Commit Message**: fix(connect): probe gateway version via handshake-only transient dial and close promptly (#6727)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.claude/rules/operations.md` (modified, +1/-1)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -34,7 +34,7 @@ Driver entry points:
  
- [[package]]
- name = "fdev"
--version = "0.3.335"
-+version = "0.3.336"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.173"
-+version = "0.2.174"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+ | Op | Entry points |
+ |----|--------------|
+-| CONNECT | `connect/op_ctx_task.rs::start_client_connect` (`ClientConnectKind::{Standard, LatticeProbe, VersionProbe, Bootstrap}`), `start_client_connect_counted`, `start_relay_connect` |
++| CONNECT | `connect/op_ctx_task.rs::start_client_connect` (`ClientConnectKind::{Standard, LatticeProbe, Bootstrap}`), `start_client_connect_counted`, `start_relay_connect`; `connect.rs::gateway_version_probe` uses `NodeEvent::ProbeGatewayVersion` (handshake-only transient dial) |
+ | GET | `get/op_ctx_task.rs::start_client_get`, `start_relay_get`, `start_sub_op_get`, `start_delegate_sub_op_get`, `start_targeted_sub_op_get`, `start_pinned_sub_op_get` |
+ | PUT | `put/op_ctx_task.rs::start_client_put`, `start_relay_put`, `start_relay_put_streaming` |
+ | UPDATE | `update/op_ctx_task.rs::start_client_update`, `start_relay_request_update`, `start_relay_broadcast_to`, `start_relay_request_update_streaming`, `start_relay_broadcast_to_streaming` |
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
+**File**: `.config/nextest.toml` (modified, +11/-0)
 ```diff
-@@ -1704,7 +1704,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.173"
-+version = "0.2.174"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+@@ -277,6 +277,17 @@ retries = 0
+ [[profile.ci.overrides]]
+ filter = "binary(quic_breaker_windows)"
+ retries = 0
++
++# #6703 short-interval gateway version probe simulations on virtual time with
++# fixed seeds: deterministic, so retries waste runner time on real failures or
++# hide regressions. `native_gateway_version_probes_at_short_interval_bound_evictions`
++# runs 24 joiners through saturation plus 120 s of 10 s probing (measured 104-159 s
++# wall-clock locally in debug builds; `gateway_version_probes_do_not_promote_into_unsaturated_gateway_ring`
++# measured 14 s), so a 300 s period gives headroom on contended CI runners.
++[[profile.ci.overrides]]
++filter = "test(native_gateway_version_probes_at_short_interval_bound_evictions) | test(gateway_version_probes_do_not_promote_into_unsaturated_gateway_ring)"
++slow-timeout = { period = "300s", terminate-after = 2 }
++retries = 0
+ # #6138 the QUIC data ramp over a 26 h virtual day: 772 s alone on nova and
+ # 1536 s beside other simulations, against the profile's 1800 s cap. The
+ # nightly step runs one test at a time, but give it room.
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+**File**: `crates/core/src/message.rs` (modified, +25/-0)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.173"
-+version = "0.2.174"
- edition = "2024"
- rust-version = "1.95"
- publish = true
+@@ -959,6 +959,25 @@ pub(crate) enum NodeEvent {
+         addr: SocketAddr,
+         done: tokio::sync::mpsc::Sender<()>,
+     },
++    /// Open a transient transport connection to `gateway` solely to learn its
++    /// protocol version during the transport handshake (#3677, #6703), without
++    /// sending a `ConnectMsg::Request` or promoting the link into the ring.
++    /// Replies on `callback` once the handshake finishes (or `Err(None)` if
++    /// skipped or failed).
++    ProbeGatewayVersion {
++        gateway: PeerKeyLocation,
++        tx: Transaction,
++        callback: tokio::sync::mpsc::Sender<ConnectResult>,
++    },
++    /// Drop a non-ring gateway link opened exclusively by a periodic version
++    /// probe (#6703), unless another caller claimed or promoted it, the gateway
++    /// is now in the ring or has a pending ring reservation, a native upgrade
++    /// is held, or another caller is actively dialing or awaiting replies on
++    /// it. `done` is signalled either way.
++    DropProbeGatewayLink {
++        addr: SocketAddr,
++        done: tokio::sync::mpsc::Sender<()>,
++    },
+     /// Drop all connections (ring + transient). Used after suspend/resume
+     /// to force fresh transport reconnection to gateways.
+     DropAllConnections,
+@@ -1131,6 +1150,12 @@ impl Display for NodeEvent {
+             NodeEvent::DropStaleGatewayLink { addr, .. } => {
+                 write!(f, "DropStaleGatewayLink (from {addr})")
+             }
++            NodeEvent::ProbeGatewayVersion { gateway, .. } => {
++                write!(f, "ProbeGatewayVersion (to {gateway})")
++            }
++            NodeEvent::DropProbeGatewayLink { addr, .. } => {
++                write!(f, "DropProbeGatewayLink (from {addr})")
++            }
+             NodeEvent::DropAllConnections => {
+                 write!(f, "DropAllConnections")
+             }
 ```
 
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +77/-0)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.335"
-+version = "0.3.336"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.173/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.174/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
+@@ -2388,6 +2388,9 @@ impl P2pConnManager {
  
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.173/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.174/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
+                             match peer_connection {
+                                 Some(peer_connection) => {
++                                    // Any outbound message sent over a connection claims it
++                                    // away from version-probe-only ownership (#6703).
++                                    state.claim_probe_only_link(target_addr);
+                                     // Short timeout avoids head-of-line blocking: if
+                                     // the channel doesn't drain within 500ms the peer
+                                     // is congested/dead, so we drop the message and
+@@ -2751,6 +2754,7 @@ impl P2pConnManager {
+                             const SEND_TIMEOUT: std::time::Duration =
+                                 std::time::Duration::from_millis(500);
+                             if let Some(peer_connection) = ctx.connections.get(&target_addr) {
++                                state.claim_probe_only_link(target_addr);
+                                 match tokio::time::timeout(
+                                     SEND_TIMEOUT,
+                                     peer_connection.sender.reserve(),
+@@ -2831,6 +2835,7 @@ impl P2pConnManager {
+                             const SEND_TIMEOUT: std::time::Duration =
+                                 std::time::Duration::from_millis(500);
+                             if let Some(peer_connection) = ctx.connections.get(&target_addr) {
++                                state.claim_probe_only_link(target_addr);
+                                 match tokio::time::timeout(
+                                     SEND_TIMEOUT,
+                                     peer_connection.sender.reserve(),
+@@ -3088,7 +3093,37 @@ impl P2pConnManager {
+                                     );
+                                 }
+                             }
++                            NodeEvent::ProbeGatewayVersion {
++                                gateway,
++                                tx,
++                                callback,
++                            } => {
++                                ctx.probe_gateway_version(
++                                    gateway,
++                                    tx,
++                                    Box::new(callback),
++                                    &handshake_cmd_sender,
++                                    &mut state,
++                                )
++                                .await?;
++                            }
++                            NodeEvent::DropProbeGatewayLink { addr, done } => {
++                                ctx.drop_probe_gateway_link(
++                                    addr,
++                                    &mut state,
++                                    &handshake_cmd_sender,
++                                )
++                                .await;
++                                // The sender waits on this with a timeout.
++                                if done.try_send(()).is_err() {
++                                    tracing::debug!(
++                                        peer_addr = %addr,
++                                        "Probe gateway link handled after its sender stopped waiting"
++                                    );
++                                }
++                            }
+                             NodeEvent::DropAllConnections => {
++                                state.clear_probe_only_links();
+                                 let all_addrs: Vec<SocketAddr> =
+                                     ctx.connections.keys().copied().collect();
+                                 tracing::warn!(
+@@ -3689,6 +3724,8 @@ trait ConnectResultSender: Send {
+         &mut self,
+         result: crate::message::ConnectResult,
+     ) -> Pin<Box<dyn Future<Output = Result<(), ()>> + Send + '_>>;
++
++    fn is_closed(&self) -> bool;
+ }
  
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
+ impl ConnectResultSender for mpsc::Sender<crate::message::ConnectResult> {
+@@ -3698,6 +3735,10 @@ impl ConnectResultSender for mpsc::Sender<crate::message::ConnectResult> {
+     ) -> Pin<Box<dyn Future<Output = Result<(), ()>> + Send + '_>> {
+         async move { self.send(result).await.map_err(|_| ()) }.boxed()
+     }
++
++    fn is_closed(&self) -> bool {
++        mpsc::Sender::is_closed(self)
++    }
+ }
  
- # internal
--freenet = { path = "../core", version = "0.2.173", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.174", features = ["testing"] }
- freenet-stdlib = { workspace = true }
+ /// End `tx`'s driver because the peer it waits on is gone (#4313) or its
+@@ -3849,6 +3890,8 @@ async fn fail_awaiting_connection(
+ ) {
+     // (2) drain both maps in lock-step.
+     let pending_txs = state.awaiting_connection_txs.remove(&peer_addr);
++    state.probe_only_dials.remove(&peer_addr);
++    state.awaiting_promote.remove(&peer_addr);
  
- [dev-dependencies]
+     // (1) fail every awaiting callback — never leave one parked.
+     if let Some(callbacks) = state.awaiting_connection.remove(&peer_addr) {
+@@ -3896,6 +3939,25 @@ struct EventListenerState {
+     awaiting_connection:
+         crate::util::DecisionHashMap<SocketAddr, Vec<Box<dyn Connect
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +217/-1)
+```diff
+@@ -506,6 +506,165 @@ impl P2pConnManager {
+         true
+     }
+ 
++    /// Open a transient transport connection to `gateway` solely to learn its
++    /// protocol version during the transport handshake (#3677, #6703), without
++    /// sending a `ConnectMsg::Request` or promoting the connection into either
++    /// peer's ring.
++    ///
++    /// Skips dialing (and replies `Err(None)` on `callback`) when `callback` is
++    /// already closed (caller cancelled), this node is a gateway, `gateway` has
++    /// no socket address, the gateway is already in the ring or has a pending
++    /// ring reservation, an open transport already exists (by address or public
++    /// key), a native upgrade is held (`held_native`), or a dial is already in
++    /// flight (the existing dial will run the transport handshake on its own).
++    pub(super) async fn probe_gateway_version(
++        &mut self,
++        gateway: PeerKeyLocation,
++        tx: Transaction,
++        mut callback: Box<dyn ConnectResultSender>,
++        handshake_commands: &HandshakeCommandSender,
++        state: &mut EventListenerState,
++    ) -> anyhow::Result<()> {
++        if callback.is_closed() {
++            tracing::debug!(%tx, "probe_gateway_version: caller already cancelled; skipping");
++            return Ok(());
++        }
++        let Some(addr) = gateway.socket_addr() else {
++            // Fresh capacity-1 channel owned solely by this caller; single send cannot block.
++            if callback.send_result(Err(None)).await.is_err() {
++                tracing::debug!(%tx, "probe_gateway_version: callback dropped before skip reply");
++            }
++            return Ok(());
++        };
++        let cm = &self.bridge.op_manager.ring.connection_manager;
++        if cm.is_gateway()
++            || cm.has_connection_or_pending(addr)
++            || self.connections.contains_key(&addr)
++            || self
++                .connection_entry_by_pub_key(gateway.pub_key())
++                .is_some()
++            || self.held_native.contains_key(&addr)
++            || has_in_flight_dial(state, &addr)
++            || state.awaiting_connection_txs.contains_key(&addr)
++        {
++            tracing::debug!(
++                %tx,
++                gateway = %addr,
++                "probe_gateway_version: gateway already connected or dial in flight; skipping"
++            );
++            // Fresh capacity-1 channel owned solely by this caller; single send cannot block.
++            if callback.send_result(Err(None)).await.is_err() {
++                tracing::debug!(
++                    %tx,
++                    gateway = %addr,
++                    "probe_gateway_version: callback dropped before skip reply"
++                );
++            }
++            return Ok(());
++        }
++        self.handle_connect_peer(
++            gateway,
++            callback,
++            tx,
++            handshake_commands,
++            state,
++            true,
++            crate::transport::NatAttemptOrigin::Gateway,
++            crate::operations::connect::native::DialTransport::Udp,
++        )
++        .await?;
++        if state.awaiting_connection.contains_key(&addr) {
++            state.probe_only_dials.insert(addr);
++        }
++        Ok(())
++    }
++
++    /// Drop a non-ring gateway connection opened exclusively by a version probe
++    /// (#6703), unless another caller claimed or promoted it, the gateway has
++    /// entered the ring or has a pending ring reservation, a native upgrade is
++    /// held, or another caller is actively dialing or awaiting replies on it.
++    pub(super) async fn drop_probe_gateway_link(
++        &mut self,
++        addr: SocketAddr,
++        state: &mut EventListenerState,
++        handshake_cmd_sender: &HandshakeCommandSender,
++    ) -> bool {
++        let Some(&owned_conn_id) = state.probe_only_links.get(&addr) else {
++            tracing::debug!(
++                peer_addr = %addr,
++                "Probe gateway link is not owned by a version probe - keeping it"
++            );
++            return false;
++        };
++        if self
++            .connections
++            .get(&addr)
++            .is_none_or(|entry| entry.connection_id != owned_conn_id)
++        {
++            state.probe_only_links.remove(&addr);
++            tracing::debug!(
++                peer_addr = %addr,
++                "Probe gateway link already gone or replaced - ignoring"
++            );
++            return false;
++        }
++        let ring = &self.bridge.op_manager.ring;
++        if ring.connection_manager.has_connection_or_pending(addr) {
++            state.probe_only_links.remove(&addr);
++            tracing::debug!(
++                peer_addr = %addr,
++                "Probe gateway link is in ring or has a pending reservation - keeping it"
++            );
++            return false;
++        }
++        if has_in_flight_dial(state, &addr)
++            || state.awaiting_connection_txs.contains_key(&addr)
++            || self.held_native.contains_key
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +1180/-8)
+```diff
+@@ -8392,9 +8392,7 @@ fn gateway_version_probes_run_at_the_production_interval_unless_set() {
+             .all(|(interval, _)| *interval == Duration::from_secs(10)),
+         "the interval set on the network reaches every peer (interval and probes per peer: {set:?})"
+     );
+-    // Measured [1, 1, 1, 7]: the maintenance loop awaits each probe's
+-    // CONNECT, so one slow probe holds a peer past the interval. Every peer
+-    // probes, and the network more than once per peer.
++    // At a 10 s interval, every peer probes repeatedly in 150 s.
+     assert!(
+         set.iter().all(|(_, probes)| *probes >= 1)
+             && set.iter().map(|(_, probes)| probes).sum::<u64>() > set.len() as u64,
+@@ -8521,11 +8519,12 @@ fn joiners_behind_one_address_recover_from_saturation(
+ /// At the production probe interval seeds 1 to 5 join in 70, 35, 45, 65 and
+ /// 35 s with 9 to 12 evictions and at most 1 of one joiner in the CI build,
+ /// and in 65, 35, 45, 65 and 95 s with 9 to 12 and at most 1 in the other.
+-/// Each run takes 16 to 53 s of wall time in the CI build. Putting the 10 s
+-/// interval back fails seed 5 in the CI build (33 evictions); the other seeds
+-/// then evict 9 to 14 times, so the eviction bound is a coarse guard, and
+-/// `gateway_version_probes_run_at_the_production_interval_unless_set` is the
+-/// one that pins the interval.
++/// Each run takes 16 to 53 s of wall time in the CI build. Prior to #6703,
++/// putting the 10 s interval back failed seed 5 in the CI build (33 evictions)
++/// while the other seeds evicted 9 to 14 times; #6703 fixed probe link
++/// retention and added `native_gateway_version_probes_at_short_interval_bound_evictions`
++/// below, while `gateway_version_probes_run_at_the_production_interval_unless_set`
++/// still pins the default interval.
+ ///
+ /// These runs end once every node has a ring connection. Run on for 900 s,
+ /// with every joiner still below its connection threshold and dialing, seeds
+@@ -8609,6 +8608,1179 @@ fn joiners_behind_one_address_recover_from_saturation_on_udp_gateway_joins() {
+     );
+ }
+ 
++/// Native gateway joins with a short gateway version probe interval (10 s)
++/// against a saturated transient budget (8) and a gateway whose own ring is
++/// held full (`max_connections = 2`), followed by 120 s of sustained probing
++/// after every peer joins (#6703).
++///
++/// Without #6703's fix, every non-gateway peer without a gateway ring link
++/// holds a gateway transient slot for ~2 minutes per probe, turning short
++/// probes into the #6626 eviction chain. With the fix, each probe drops its
++/// non-ring gateway link as soon as it completes, keeping transient evictions
++/// bounded even when probes fire every 10 s.
++#[test]
++fn native_gateway_version_probes_at_short_interval_bound_evictions() {
++    use crate::node::testing_impl::{NodeLabel, SimNetwork};
++    use crate::ring::PeerConnectionBackoff;
++
++    const NAME: &str = "one-address-saturated-native-short-probe";
++    const SEED: u64 = 5;
++    const NODES: usize = 24;
++    const BUDGET: usize = 8;
++    let allowed = join_time_budget(NODES, BUDGET);
++    let post_join = Duration::from_secs(120);
++
++    let rt = tokio::runtime::Builder::new_current_thread()
++        .enable_all()
++        .build()
++        .unwrap();
++    let mut sim = rt.block_on(SimNetwork::new(NAME, 1, NODES, 7, 3, 10, 2, SEED));
++    sim.with_start_backoff(Duration::ZERO);
++    sim.with_transient_budget(BUDGET);
++    sim.with_gateway_max_connections(2);
++    sim.with_gateway_version_probe_interval(Duration::from_secs(10));
++    sim.with_connect_backoff_base(PeerConnectionBackoff::DEFAULT_BASE_INTERVAL);
++    sim.wait_for_join_convergence_before_ops(1.0, allowed);
++
++    let result = sim.run_controlled_simulation(
++        SEED,
++        Vec::new(),
++        allowed + post_join + Duration::from_secs(60),
++        post_join,
++    );
++    assert!(
++        result.turmoil_result.is_ok(),
++        "[{NAME}] simulation must complete: {:?}",
++        result.turmoil_result.err()
++    );
++    assert_eq!(
++        result.node_rings.len(),
++        NODES + 1,
++        "[{NAME}] every node started"
++    );
++
++    let gateway = NodeLabel::gateway(NAME, 0);
++    let gw_cm = &result
++        .node_rings
++        .get(&gateway)
++        .expect("the gateway started")
++        .connection_manager;
++    let gw_ring_conns = gw_cm.connection_count();
++    assert!(
++        (1..=2).contains(&gw_ring_conns),
++        "[{NAME}] premise: gateway ring must stay capped at max_connections=2 \
++         (observed {gw_ring_conns} ring connections)"
++    );
++    let evicted = gw_cm.transient_evictions();
++    let evicted_by_all: u64 = result
++        .node_rings
++        .values()
++        .map(|ring| ring.connection_manager.transient_evictions())
++        .sum();
++    let most_evictions_of_one_joiner = gw_cm.max_transient_evictions_of_one_victim();
++    let probes_total: u64 = result
++        .node_rings
++        .iter()
++        .filter(|(label, _)| !label.i
+```
+
+**File**: `crates/core/src/operations/connect.rs` (modified, +165/-22)
+```diff
+@@ -2895,33 +2895,176 @@ pub(crate) fn resolve_probe_gateway_addr(
+     })
+ }
+ 
+-/// Initiate a CONNECT to a gateway for version discovery (#3677).
++/// Maximum time a periodic gateway version probe waits for the transient
++/// transport handshake to complete (#6703). Exceeds `GATEWAY_JOIN_BUDGET`
++/// (16 s) so a native-first dial that falls back to UDP completes before the
++/// probe times out.
++pub(crate) const GATEWAY_VERSION_PROBE_TIMEOUT: Duration = Duration::from_secs(20);
++
++/// Bound on waiting for the event loop to drop a version probe's transient
++/// gateway link (#6703).
++const PROBE_LINK_DROP_WAIT: Duration = Duration::from_secs(2);
++
++/// RAII guard that queues a best-effort `NodeEvent::DropProbeGatewayLink` if
++/// [`gateway_version_probe`] is cancelled while awaiting the dial callback.
++struct ProbeLinkCleanupGuard<'a> {
++    op_manager: &'a OpManager,
++    gateway_addr: SocketAddr,
++    armed: bool,
++}
++
++impl Drop for ProbeLinkCleanupGuard<'_> {
++    fn drop(&mut self) {
++        if self.armed
++            && !self
++                .op_manager
++                .ring
++                .connection_manager
++                .has_connection_or_pending(self.gateway_addr)
++        {
++            let (done, _rx) = tokio::sync::mpsc::channel(1);
++            if let Err(e) = self
++                .op_manager
++                .try_notify_node_event(NodeEvent::DropProbeGatewayLink {
++                    addr: self.gateway_addr,
++                    done,
++                })
++            {
++                tracing::debug!(
++                    gateway = %self.gateway_addr,
++                    error = %e,
++                    "gateway version probe: could not queue link drop on cancellation"
++                );
++            }
++        }
++    }
++}
++
++/// Release a non-ring gateway link opened for a periodic version probe (#6703),
++/// so the gateway does not hold a transient slot until the zombie sweep. Never
++/// drops a ring connection, a pending ring reservation, or a link with another
++/// active dial or transaction (checked on the event loop).
++async fn drop_probe_gateway_link(
++    op_manager: &OpManager,
++    tx: Transaction,
++    gateway_addr: SocketAddr,
++) {
++    if op_manager
++        .ring
++        .connection_manager
++        .has_connection_or_pending(gateway_addr)
++    {
++        return;
++    }
++    let (done, mut dropped) = tokio::sync::mpsc::channel(1);
++    if let Err(e) = op_manager.try_notify_node_event(NodeEvent::DropProbeGatewayLink {
++        addr: gateway_addr,
++        done,
++    }) {
++        tracing::debug!(
++            %tx,
++            gateway = %gateway_addr,
++            error = %e,
++            "gateway version probe: could not queue drop of probe gateway link"
++        );
++        return;
++    }
++    if tokio::time::timeout(PROBE_LINK_DROP_WAIT, dropped.recv())
++        .await
++        .is_err()
++    {
++        tracing::debug!(
++            %tx,
++            gateway = %gateway_addr,
++            "gateway version probe: probe gateway link drop not confirmed in time; continuing"
++        );
++    }
++}
++
++/// Probe a gateway for its protocol version via a handshake-only transient
++/// transport dial (#3677, #6703).
++///
++/// Both QUIC-native (`Hello` exchange, via `report_peer_version()` /
++/// `signal_urgent_update()`, or `signal_version_mismatch()` on
++/// `VersionIncompatible`) and legacy UDP (`AckConnectionV2` via
++/// `report_peer_version()`, or `SymmetricMessage::ack_error` via
++/// `signal_version_mismatch()`) exchange version info during the transport
++/// handshake before any application message is sent. Probing at the transport
++/// layer skips `ConnectMsg::Request` (so unsaturated or lattice-active gateways
++/// never promote the prober into their ring) and closes the probe-only
++/// transient link as soon as the handshake finishes, freeing the gateway's
++/// transient slot in ~1 RTT over QUIC-native instead of holding it until the
++/// zombie sweep.
++///
++/// Called periodically from `Ring::connection_maintenance`. Skips dialing when
++/// the gateway is already connected or has a pending dial.
+ ///
+-/// Skips `should_accept()` so the probe runs even when the ring is full.
+-/// The transport handshake exchanges version info via `report_peer_version()`
+-/// / `signal_urgent_update()`. Called periodically from `connection_maintenance`.
++/// # Cancellation safety
++///
++/// Cancellation-safe: `ProbeLinkCleanupGuard` is declared before the dial
++/// callback receiver `rx`, so dropping the future closes `rx` before queuing
++/// `NodeEvent::DropProbeGatewayLink`. If the dial is still in flight when
++/// cancelled, `handle_successful_connection` sees the closed callback and
++/// closes the probe-only link immediately on establishment.
+ #[tracing::instrument(fields(peer = %op_manager.ring.connection_manager.pub_key), skip_all)]
+ pub(crate) async fn gateway_version_probe(
+     gateway: &PeerKeyLocation,
+     op_manager: &OpManager,
+ ) -> Result<(), OpError> {
+     let gate
+```
+
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +234/-14)
+```diff
+@@ -113,11 +113,6 @@ pub(crate) enum ClientConnectKind {
+     /// where the first hop may not be in `connection_manager` or
+     /// `configured_gateways` and must be registered for unconnected outbound dialing.
+     Bootstrap,
+-    /// Periodic gateway version probe (#3677). Never treated as a bootstrap
+-    /// join: it runs outside the bootstrap pacer (and is skipped while this
+-    /// peer has no connection), so a probe that hears nothing does not count
+-    /// toward redialling the gateway link.
+-    VersionProbe,
+     /// Route-to-self nearest-neighbor lattice probe (`Ring::connection_maintenance`),
+     /// issued in scheduler `generation`: an acceptor that is not a lattice edge
+     /// is reported as a probe miss for that generation
+@@ -235,9 +230,8 @@ pub(crate) async fn start_client_connect_counted(
+ ) -> Result<usize, OpError> {
+     // Count this CONNECT toward the connection_maintenance acquisition throttle.
+     // `start_client_connect` is the single entry for every *self-initiated*
+-    // (originator) CONNECT — ring acquisition (`Ring::acquire_new`), gateway
+-    // joins (`join_ring_request`), and version probes (`gateway_version_probe`)
+-    // all route through here — so registering once here keeps the throttle's
++    // (originator) CONNECT (ring acquisition `Ring::acquire_new` and gateway
++    // joins `join_ring_request`), so registering once here keeps the throttle's
+     // storm-safety cap honest across all of them. Relayed CONNECTs go through
+     // `start_relay_connect` and are deliberately NOT counted (#4348). Registered
+     // before the first send below so it precedes any reply or completion.
+@@ -4119,20 +4113,246 @@ mod driver_timing_tests {
+         let gateway = peer(24868);
+         let gateway_addr = gateway.socket_addr().unwrap();
+         let script = scripted_gateway(op_execution, |_| None);
+-        for kind in [
+-            ClientConnectKind::VersionProbe,
+-            ClientConnectKind::VersionProbe,
+-            ClientConnectKind::Standard,
+-        ] {
+-            connect_once(&op_manager, &gateway, kind).await;
++        for _ in 0..2 {
++            super::super::gateway_version_probe(&gateway, &op_manager)
++                .await
++                .expect("silent version probe exits cleanly on timeout");
+         }
++        connect_once(&op_manager, &gateway, ClientConnectKind::Standard).await;
+         assert!(
+             !drops_link(&mut events, gateway_addr),
+             "a probe's silence redialled the gateway link"
+         );
+         script.abort();
+     }
+ 
++    /// `gateway_version_probe` (#6703) probes via a handshake-only transient
++    /// transport dial (`NodeEvent::ProbeGatewayVersion`) without issuing a
++    /// `ConnectMsg::Request`, immediately drops the transient link via
++    /// `NodeEvent::DropProbeGatewayLink` once the handshake completes, skips
++    /// when the gateway is already in the ring or has a pending reservation,
++    /// bounds an unresponsive gateway by `GATEWAY_VERSION_PROBE_TIMEOUT`, and
++    /// triggers best-effort teardown if cancelled mid-flight.
++    #[tokio::test(start_paused = true)]
++    async fn gateway_version_probe_handshake_only_drop_timeout_and_cancel() {
++        let (op_manager, mut events, mut op_execution) =
++            unaddressed_op_manager("version-probe-handshake-only").await;
++        let gateway = peer(24868);
++        let gateway_addr = gateway.socket_addr().unwrap();
++
++        // Case 1: Successful handshake emits ProbeGatewayVersion (zero
++        // ConnectMsg::Request on op_execution) followed by DropProbeGatewayLink.
++        let probe_handle = tokio::spawn({
++            let op_manager = op_manager.clone();
++            let gateway = gateway.clone();
++            async move { super::super::gateway_version_probe(&gateway, &op_manager).await }
++        });
++        let probe_ev = tokio::time::timeout(Duration::from_secs(1), events.recv())
++            .await
++            .expect("ProbeGatewayVersion emitted")
++            .expect("channel open");
++        let Either::Right(NodeEvent::ProbeGatewayVersion {
++            gateway: ev_gw,
++            callback,
++            ..
++        }) = probe_ev
++        else {
++            panic!("expected ProbeGatewayVersion, got {probe_ev:?}");
++        };
++        assert_eq!(ev_gw.socket_addr(), Some(gateway_addr));
++        callback
++            .send(Ok((gateway_addr, None)))
++            .await
++            .expect("deliver handshake success");
++        let drop_ev = tokio::time::timeout(Duration::from_secs(1), events.recv())
++            .await
++            .expect("DropProbeGatewayLink emitted after handshake")
++            .expect("channel open");
++        let Either::Right(NodeEvent::DropProbeGatewayLink { addr, done }) = drop_ev else {
++            panic!("expected DropProbeGatewayLink, got {drop_ev:?}");
++        };
++        assert_eq!(addr, gateway_addr);
++        done.try_send(()).expect("signal drop done");
++        probe_handle.await.expect
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6711** (2026-12-08): build: sync main to 0.2.174 after release (@sanity)
-- **PR #6709** (2026-12-08): fix(install): fix unset SHELL crash in install.sh, system start hint path, and Windows service status self-match (@sanity)
-- **PR #6708** (2026-12-08): fix(netcheck): record a failed getter join in the GET phase report (@sanity)
-- **PR #6706** (closed): ci: add workflow_dispatch cold install E2E for macOS and Windows (@sanity)
-- **PR #6705** (2026-12-08): fix(quic): without UDP, decline a joiner whose native setup can't fit (@sanity)
-- **PR #6704** (2026-12-07): fix: run the gateway version probe at its production interval in tests (@sanity)
+- **PR #6734** (2026-12-08): ci(release): add standing workflow_dispatch cold-install E2E check (@sanity)
+- **PR #6731** (2026-12-08): fix: refuse an all-zero X25519 shared secret on intro decrypt (@sanity)
+- **PR #6730** (2026-12-08): test: pin connect backoff in the single-host GET sims (@sanity)
+- **PR #6727** (2026-12-08): fix(connect): probe gateway version via handshake-only transient dial and close promptly (@sanity)
+- **PR #6725** (2026-12-08): fix: admit a subscribed contract before registering its downstream subscriber (@sanity)
+- **PR #6724** (2026-12-08): fix(config): write only chosen settings to config.toml (@sanity)
 
 ---
 
@@ -2726,54 +3217,33 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. install): fix unset SHELL crash in install.sh, system start hint path, and Windo
+## X. admit a subscribed contract before registering its downstream subscriber
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/service.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `685a0fb2`: install): fix unset SHELL crash in install.sh, system start hint path, and Windows service status self-match. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d57d3fa5`: admit a subscribed contract before registering its downstream subscriber. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    #[test]
-    fn has_running_service_process_ignores_self_and_cli_commands() {
-        assert!(!has_running_service_process(&[], 4242));
+Exception: the SUBSCRIBE local hit (`drive_relay_subscribe`, a relay that
+already holds the contract's state and code). It runs
+`finalize_host_subscribe_local` BEFORE the `Subscribed` reply: one
+contract-handler query on the relay lane, the hosting-cache admission, and,
+for a new subscriber, the handler read in `flush_pending_broadcast_on_interest`.
+A `Subscribed` reply must mean the requester is registered, and registration
+requires the contract to be hosted, so admission and registration cannot
+follow the reply. Everything else (the interest broadcast and the hosting
+announcement, via `PendingFormation::complete`) still runs after the reply.
+The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
+their reply for the same reason. Do not add other contract-handling work to
+the pre-reply part of this arm.
 
-        let only_self = vec![(
-            4242u32,
-            "\"C:\\Users\\me\\AppData\\Local\\Freenet\\bin\\freenet.exe\" service status"
-                .to_string(),
-        )];
-        assert!(!has_running_service_process(&only_self, 4242));
-
-        let installer_and_cli = vec![
-            (
-                4242u32,
-                "\"C:\\bin\\freenet.exe\" service status".to_string(),
-            ),
-            (
-                5000u32,
-                "\"C:\\Users\\me\\Downloads\\freenet.exe\"".to_string(),
-            ),
-            (5001u32, "\"C:\\bin\\freenet.exe\" update".to_string()),
-            // Unreadable CommandLine (e.g. another user) yields an empty string.
-            (5002u32, String::new()),
-        ];
-        assert!(!has_running_service_process(&installer_and_cli, 4242));
-
-        let with_wrapper = vec![
-            (
-                4242u32,
-                "\"C:\\bin\\freenet.exe\" service status".to_string(),
-            ),
-            (
-                6000u32,
-                "\"C:\\bin\\freenet.exe\" servic
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2783,7 +3253,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `685a0fb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d57d3fa5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

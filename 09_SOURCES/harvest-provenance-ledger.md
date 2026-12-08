@@ -17222,3 +17222,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated` | `https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-08T16:54:16.020Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `0de6ac0e` | Multi-dimensional audit evidence | 2026-12-08T16:54:17.952Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `5ae00f47` | Multi-dimensional audit evidence | 2026-12-08T16:54:28.272Z |
+| `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T17:06:16.707Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `c8bb7436` | Multi-dimensional audit evidence | 2026-12-08T17:06:26.855Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3c9e996f` | Multi-dimensional audit evidence | 2026-12-08T17:06:30.860Z |
