@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T21:37:03.058Z",
+  "updated_at": "2026-12-08T22:32:53.560Z",
   "stats": {
-    "total_discovered": 16006,
-    "approved_pending_harvest": 15206,
+    "total_discovered": 16007,
+    "approved_pending_harvest": 15207,
     "harvested_count": 0,
     "rejected_count": 800,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 15219,
-      "OFFICIAL_DOCUMENTATION": 447,
+      "OFFICIAL_DOCUMENTATION": 448,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 108,
@@ -346562,6 +346562,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
         "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-0AA9C728D234": {
+      "id": "SRC-0AA9C728D234",
+      "url": "https://docs.rs/object_store",
+      "title": "https://docs.rs/object_store",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T22:32:53.559Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
       }
     }
   }

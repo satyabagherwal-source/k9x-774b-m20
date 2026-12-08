@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T22:22:22.625Z",
-    "lastVerified": "2026-12-08T22:22:22.625Z",
+    "lastChecked": "2026-12-08T22:32:52.352Z",
+    "lastVerified": "2026-12-08T22:32:52.352Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T21:46:35.492Z",
-    "lastVerified": "2026-12-08T21:46:35.492Z",
+    "lastChecked": "2026-12-08T22:32:48.190Z",
+    "lastVerified": "2026-12-08T22:32:48.190Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1157,14 +1157,14 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T16:54:27.201Z",
-    "lastVerified": "2026-12-08T16:54:27.201Z",
+    "lastChecked": "2026-12-08T22:32:47.687Z",
+    "lastVerified": "2026-12-08T22:32:47.687Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "e806a3cd1d27a2f02ce00eaf033ea227f25d85cd8f2e2a82818ee7fdaca467d5",
+    "contentHash": "06b39decb41f0bd024a72194efab12e312930ead9ee702e5bf4d205aced8270d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1519,9 +1519,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-07T18:35:38.665Z",
+    "lastChecked": "2026-12-08T22:32:40.619Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-07T18:35:38.665Z"
+    "lastVerified": "2026-12-08T22:32:40.619Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -4691,9 +4691,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-07T16:57:27.109Z",
+    "lastChecked": "2026-12-08T22:32:45.614Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-07T16:57:27.109Z"
+    "lastVerified": "2026-12-08T22:32:45.614Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -8096,9 +8096,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-07T07:15:07.020Z",
+    "lastChecked": "2026-12-08T22:32:33.129Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-07T07:15:07.020Z"
+    "lastVerified": "2026-12-08T22:32:33.129Z"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
     "name": "Phocinae/Phocinae-Largha-150M-v1",
@@ -11546,9 +11546,9 @@
   "alexdrone-render": {
     "name": "Render",
     "officialUrl": "https://github.com/alexdrone/Render",
-    "lastChecked": "2026-12-05T21:39:58.376Z",
+    "lastChecked": "2026-12-08T22:32:38.303Z",
     "revisionIdentifier": "0955baef",
-    "lastVerified": "2026-12-05T21:39:58.376Z"
+    "lastVerified": "2026-12-08T22:32:38.303Z"
   },
   "miso-belica-justext": {
     "name": "miso-belica/jusText",
@@ -14331,11 +14331,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-viggle-viggle-remake": {
-    "name": "Viggle-Remake",
+    "name": "Viggle/Viggle-Remake",
     "officialUrl": "https://huggingface.co/Viggle/Viggle-Remake",
-    "lastChecked": "2026-12-04T05:45:04.738Z",
-    "revisionIdentifier": "hf-viggle-vi",
-    "lastVerified": "2026-12-04T05:45:04.738Z"
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-08T22:32:35.623Z",
+    "lastVerified": "2026-12-08T22:32:35.623Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-viggle-viggle-remake",
+    "contentHash": "2400d06c5e8a259706fa406955db3fca9fa7a004ee226ac07ccd9f3907066000",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ink-q-agy-fast": {
     "name": "INK-Q/agy-fast",

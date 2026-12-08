@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/ProvableHQ/snarkOS",
-  "source_version": "ef68e680",
+  "source_version": "8d41a4ed",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-22T20:27:43.441Z",
+  "timestamp": "2026-12-08T22:32:49.048Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `ef68e680`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-22T20:27:43.441Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `8d41a4ed`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T22:32:49.048Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T20:27:42.185Z  
+> **Harvest Timestamp**: 2026-12-08T22:32:47.687Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4526 stars
+- **Stars / Engagement**: 4524 stars
 
 ---
 
@@ -178,8 +178,16 @@ use crate::{
     helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
     spawn_blocking,
 };
-use snarkos_node_bft_ledger_service::{LedgerService, deserialize_transaction_strict};
-use snarkos_utilities::locks::parking_lot::{Mutex, RwLock};
+use snarkos_node_bft_ledger_service::{
+    LedgerService,
+    check_deployment_not_frozen,
+    deserialize_transaction_strict,
+    is_deployment,
+};
+use snarkos_utilities::{
+    locks::parking_lot::{Mutex, RwLock},
+    time::timeout,
+};
 use snarkvm::{
     console::prelude::*,
     ledger::{
@@ -194,7 +202,17 @@ use indexmap::{IndexMap, IndexSet};
 use rand::seq::IteratorRandom;
 
 use std::{future::Future, net::SocketAddr, sync::Arc};
-use tokio::{sync::oneshot, task::JoinHandle, time::timeout};
+use tokio::{sync::oneshot, task::JoinHandle};
+
+/// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+enum TransmissionSource {
+    /// Fetched in response to a worker ping. The ready-queue capacity limit applies, and deployments
+    /// are turned away while they are frozen.
+    Ping,
+    /// Fetched to materialize a peer's batch proposal before signing it. Every transmission is kept.
+    PeerProposal,
+}
 
 /// A worker's main role is maintaining a queue of verified ("ready") transmissions,
 /// which will eventually be fetched by the primary when the primary generates a new batch.
@@ -393,17 +411,7 @@ impl<N: Network> Worker<N> {
         self.ready.write().insert_front(key, value);
     }
 
-    /// Removes and returns the transmission at the front of the ready queue.
-    pub(crate) fn remove_front(&self) -> Option<(TransmissionID<N>, Transmission<N>)> {
-        self.ready.write().remove_front()
-    }
-
-    /// Reinserts the specified transmission into the ready queue.
-    pub(crate) fn reinsert(&self, transmission_id: TransmissionID<N>, transmission: Transmission<N>) -> bool {
-        // Check if the transmission ID exists.
-        if !self.contains_transmission(transmission_id) {
-            // Insert the transmission into the ready queue.
-            return self.ready.write().insert(transmission_
+    /// Removes and returns the transmission at the front of the re
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -437,13 +445,23 @@ use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS};
 
 /// The result of a successful insertion into the transactions queue.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum QueueInsertion {
+pub enum QueueInsertion<ID> {
     /// The transaction was added to the queue.
     Inserted,
-    /// The transaction was added to the queue, and a lower-priority transaction was evicted.
-    InsertedWithEviction,
+    /// The transaction was added to the queue, and the lower-priority transaction with this ID was evicted.
+    InsertedWithEviction(ID),
     /// The transaction was already in the queue; nothing changed.
     Duplicate,
+}
+
+/// Runs once the BFT worker has checked a queued transaction and added it to its ready queue.
+pub type OnVerified = Box<dyn FnOnce() + Send + Sync>;
+
+/// A queued transaction, and the callback to run once the BFT worker verifies it.
+/// Evicting the entry drops the callback.
+pub struct Queued<N: Network> {
+    pub transaction: Transaction<N>,
+    pub on_verified: OnVerified,
 }
 
 pub struct TransactionsQueue<N: Network> {
@@ -465,22 +483,32 @@ impl<N: Network> TransactionsQueue<N> {
         self.executions.contains(transaction_id) || self.deployments.contains(transaction_id)
     }
 
+    /// Returns `true` if [`Self::insert`] would now admit a new transaction of the given kind and priority
+    /// fee: the queue has room, or the priority fee is at least the lowest queued one, which it evicts.
+    pub fn would_admit(&self, is_execute: bool, priority_fee: U64<N>) -> bool {
+        match is_execute {
+            true => self.executions.would_admit(priority_fee),
+            false => self.deployments.would_admit(priority_fee),
+        }
+    }
+
     pub fn insert(
         &mut self,
         transaction_id: N::TransactionID,
         transaction: Transaction<N>,
         priority_fee: U64<N>,
-    ) -> Result<QueueInsertion> {
+        on_verified: OnVerified,
+    ) -> Result<QueueInsertion<N::TransactionID>> {
         let is_execute = transaction.is_execute();
         let result = if is_execute {
-            self.executions.insert(transaction_id, transaction, priority_fee)
+            self.executions.insert(transaction_id, transaction, priority_fee, on_verified)
         } else {
-            self.deployments.insert(transaction_id, transaction, priority_fee)
+            self.deployments.insert(transaction_id, transaction, priority_fee, on_verified)
         };
 
         #[cfg(feature = "metrics")]
         {
-            if let Ok(QueueInsertion::InsertedWithEviction) = result {
+            if let Ok(QueueInsertion::InsertedWithEviction(_)) = result {
                 let kind = if is_execute { "execute" } else { "deploy" };
                 metrics::increment_counter_1(metrics::consensus::MEMPOOL_EVICTED, "kind", kind);
             }
@@ -494,20 +522,13 @@ impl<N: Network> TransactionsQueue<N> {
     }
 
     pub fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + use<N> {
-        self.deployments
-            .priority_queue
-            .transactions
-            .clone()
-            .into_iter()
-            .chain(self.deployments.fifo_queue.clone())
-            .chain(self.executions.priority_queue.transactions.clone())
-            .chain(self.executions.fifo_queue.clone())
+        self.deployments.transactions().chain(self.executions.transactions()).collect::<Vec<_>>().into_iter()
     }
 }
 
 pub struct TransactionsQueueInner<N: Network> {
     capacity: usize,
-    fifo_queue: LruCache<N::TransactionID, Transaction<N>>,
+    fifo_queue: LruCache<N::TransactionID, Queued<N>>,
     priority_queue: PriorityQueue<N>,
 }
 
@@ -540,12 +561,35 @@ impl<N: Network> TransactionsQueueInner<N> {
         self.fifo_queue.contains(transaction_id) || self.priority_queue.transactions.contains_key(transaction_id)
     }
 
+    /// Returns the queued transactions.
+    fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + '_ {
+        self.priority_queue
+            .transactions
+            .iter()
+            .chain(self.fifo_queue.iter())
+            .map(|(id, queued)| (*id, queued.transaction.clone()))
+    }
+
+    /// Returns `true` if `insert` would admit a new transaction with the given priority fee.
+    fn would_admit(&self, priority_fee: U64<N>) -> bool {
+        if self.len() < self.capacity {
+            return true;
+        }
+        match (self.priority_queue.len() < self.capacity, *priority_fee) {
+            (_, 0) => false,
+            (true, _) => true,
+            (false, _) => self.priority_queue.would_admit(priority_fee),
+        }
+    }
+
     fn insert(
         &mut self,
         transaction_id: N::TransactionID,
         transaction: Transaction<N>,
         priority_fee: U64<N>,
-    ) -> Result<QueueInsertion> {
+        on_verified: OnVerified,
+    ) -> Result<QueueInsertion<N::TransactionID>> {
+        let queued = Queued { transaction, on_verified };
         // Duplicates are a no-op: they must not evict anything or refresh recency.
         // Note: the transaction ID is the root of the transaction tree, which includes a leaf for the fee
         // transition. A transaction with the same ID therefore always has the same priority fee, and a
@@ -557,9 +601,9 @@ impl<N: Network> TransactionsQueueInner<N> {
         // If the queue is not full, insert in the appropriate queue.
         if self.len() < self.capacity {
             if priority_fee.is_zero() {
-                self.fifo_queue.put(transaction_id, transaction);
+                self.fifo_queue.put(transaction_id, queued);
             } else {
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
+                self.priority_queue.insert(transaction_id, queued, priority_fee);
             }
 
             debug_assert!(self.len() <= self.capacity, "The mempool exceeded its capacity");
@@ -582,14 +626,14 @@ impl<N: Network> TransactionsQueueInner<N> {
                 );
 
                 // Remove an entry from the low-priority queue to make room for the high-priority transaction.
-                let evicted = self.fifo_queue.pop_lru().is_some();
-                if evicted {
+                let evicted = self.fifo_queue.pop_lru().map(|(evicted_id, _)| evicted_id);
+                if evicted.is_some() {
                     #[cfg(feature = "metrics")]
                     metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
                 }
 
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
-                if evicted { QueueInsertion::InsertedWithEviction } else { QueueInsertion::Inserted }
+                self.priority_queue.insert(transaction_id, queued, priority_fee);
+                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
             }
             // Invariant: if the queue is at capacity but the priority queue is
             // equal to the capacity, the low-priority queue must be empty.
@@ -599,8 +643,8 @@ impl<N: Network> TransactionsQueueInner<N> {
                     "The low-priority queue must be empty when the priority queue is full"
                 );
 
-                self.priority_queue.compare_insert(transaction_id, transaction, priority_fee)?;
-                QueueInsertion::InsertedWithEviction
+                let evicted = self.priority_queue.compare_insert(transaction_id, queued, priority_fee)?;
+                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
             }
         };
 
@@ -608,63 +652,19 @@ impl<N: Network> TransactionsQueueInner<N> {
         Ok(insertion)
     }
 
-    pub fn pop(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
+    pub fn pop(&mut self) -> Option<(N::TransactionID, Queued<N>)> {
         self.priority_queue.pop().or_else(|| self.fifo_queue.pop_lru())
     }
-}
 
-struct PriorityQueue<N: Network> {
-    /// A counter to ensure fifo ordering for transmissions with the same fee.
-    counter: u64,
-    /// A map of transmissions ordered by fee and by fifo sequence.
-    transaction_ids: BTreeMap<(Reverse<U64<N>>, u64), N::TransactionID>,
-    /// A map of transmission IDs to transmissions.
-    transactions: HashMap<N::TransactionID, Transaction<N>>,
-}
-
-impl<N: Network> Default for PriorityQueue<N> {
-    /// Initializes a new instance of the priority queue.
-    fn default() -> Self {
-        Self { counter: Default::default(), transaction_ids: Default::default(), transactions: Default::default() }
-    }
-}
-
-impl<N: Network> PriorityQueue<N> {
-    fn len(&self) -> usize {
-        self.transactions.len()
+    /// Pops the next transaction, without its callback.
+    #[cfg(test)]
+    fn pop_transaction(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
+        self.pop().map(|(id, queued)| (id, queued.transaction))
     }
 
-    fn insert(&mut self, transaction_id: N::TransactionID, transaction: Transaction<N>, fee: U64<N>) {
-        if let Entry::Vacant(entry) = self.transactions.entry(transaction_id) {
-            // Insert the transaction into the map.
-            entry.insert(transaction);
-            // Sort by fee (highest first) and counter (fifo).
-            self.transaction_ids.insert((Reverse(fee), self.counter), transaction_id);
-            // Increment the counter.
-            self.counter += 1;
-        }
-    }
+    /// Removes every transaction, and returns the IDs of those removed.
+    pub fn clear(&mut self) -> Vec<N::TransactionID> {
 
-    fn compare_insert(
-        &mut self,
-        transaction_id: N::TransactionID,
-        transaction: Transaction<N>,
-        fee: U64<N>,
-    ) -> Result<()> {
-        // Make sure the collection isn't empty.
-        if self.transaction_ids.is_empty() {
-            return Ok(());
-        }
-
-        // If the lowest fee in the collection is higher than the new fee, reject the new transaction.
-        //
-        // SAFETY: the empty check guarantees an item will be returned
-        let ((Reverse(lowest_fee), _), _) = self.transaction_ids.last_key_value().expect("item must be present");
-        if lowest_fee > &fee {
-            #[cfg(feature = "metrics")]
-            metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-
-            bail!("The memory pool 
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -936,6 +936,44 @@ mod tests {
         
 ```
 
+### Core Architecture Module: `utilities/src/atomic.rs`
+```
+// Copyright (c) 2019-2026 Provable Inc.
+// This file is part of the snarkOS library.
+
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at:
+
+// http://www.apache.org/licenses/LICENSE-2.0
+
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//! Atomic types for state that a shuttle test covers.
+//!
+//! These are the types of `std::sync::atomic`. Building with `--cfg shuttle` swaps them for the
+//! ones of the `shuttle` concurrency testing tool, which can switch threads at each operation on
+//! them; see [`crate::locks`] for that build.
+//!
+//! Hazard: shuttle does not see an atomic that comes from `std` directly, so a test never switches
+//! threads at an operation on it.
+//!
+//! Hazard: shuttle runs every operation as `SeqCst`. A test cannot find a bug that needs a weaker
+//! ordering.
+
+#[cfg(shuttle)]
+use ::shuttle::sync::atomic as backend;
+#[cfg(not(shuttle))]
+use std::sync::atomic as backend;
+
+pub use backend::{AtomicU32, AtomicU64, Ordering};
+
+```
+
 ### Core Architecture Module: `utilities/src/callback_handle.rs`
 ```
 // Copyright (c) 2019-2026 Provable Inc.
@@ -955,6 +993,7 @@ mod tests {
 
 use crate::locks::parking_lot::{RwLock, RwLockReadGuard};
 use anyhow::{Result, bail};
+use std::sync::{Arc, Weak};
 
 /// Helper struct to hold a reference to a callback struct.
 pub struct CallbackHandle<C: Clone + Send + Sync> {
@@ -995,9 +1034,16 @@ impl<C: Send + Sync + Clone> CallbackHandle<C> {
     }
 
     /// Remove the callback.
-    /// Used during shutdown to resolve circular dependencies between types.
+    /// Used during shutdown, after which the callback is no longer invoked.
     pub fn clear(&self) {
         let _ = self.callback.write().take();
+    }
+}
+
+impl<T: ?Sized + Send + Sync> CallbackHandle<Weak<T>> {
+    /// Get the callback, if it is set and still alive.
+    pub fn upgrade(&self) -> Option<Arc<T>> {
+        self.callback.read().as_ref().and_then(Weak::upgrade)
     }
 }
 
@@ -1052,9 +1098,22 @@ mod tests {
         handle.clear();
         assert!(handle.get().is_none());
 
-        // This is what lets shutdown break the circular references and then rebuild them.
+        // A cleared handle can be set again.
         assert!(handle.set("second".to_string()).is_ok());
         assert_eq!(handle.get(), Some("second".to_string()));
+    }
+
+    #[test]
+    fn a_weak_callback_upgrades_while_its_owner_is_alive() {
+        let handle = CallbackHandle::<Weak<String>>::default();
+        assert!(handle.upgrade().is_none());
+
+        let owner = Arc::new("callback".to_string());
+        handle.set(Arc::downgrade(&owner)).unwrap();
+        assert!(handle.upgrade().is_some_and(|callback| Arc::ptr_eq(&callback, &owner)));
+
+        drop(owner);
+        assert!(handle.upgrade().is_none());
     }
 
     #[test]
@@ -1095,7 +1154,18 @@ pub use signals::*;
 pub mod node_data;
 pub use node_data::*;
 
+pub mod atomic;
+
 pub mod locks;
+
+/// The `shuttle` concurrency testing tool, for the tests of a `--cfg shuttle` build; see [`locks`].
+#[cfg(shuttle)]
+pub use ::shuttle;
+
+#[cfg(shuttle)]
+pub mod shuttle_test;
+
+pub mod time;
 
 mod callback_handle;
 pub use callback_handle::CallbackHandle;
@@ -1143,16 +1213,48 @@ pub struct DevHotswapConfig {
 //! direct dependency on `locktick` can build a second copy, whose `lock_snapshots` misses
 //! snarkVM's locks.
 //!
+//! Building with `--cfg shuttle` swaps the `parking_lot` locks for the ones of the `shuttle`
+//! concurrency testing tool, and the types of [`crate::atomic`] with them. A shuttle test runs
+//! its threads and tasks one at a time, and picks which one runs next at each operation on these
+//! types.
+//!
+//! In that build, the `tokio` dependency of a workspace crate is the package
+//! `shuttle-tokio-impl`: its `Cargo.toml` names one package for `cfg(shuttle)` and the other
+//! one for `cfg(not(shuttle))`. The [`tokio`] locks are thus shuttle's as well, and so are the
+//! tasks, the channels and the timers. The exceptions are `snarkos-cli` and
+//! `snarkos-ledger-distribution`, which build a `tokio` runtime with options that shuttle's
+//! runtime does not have. `snarkos-cli` and the `snarkos` binary do not compile in that build.
+//!
+//! Hazards of that build:
+//! - These types panic outside a shuttle test, so the build can run no test that takes a lock
+//!   without one. A `#[tokio::test]` is a shuttle test there.
+//! - A `tokio` type of a crate that has the two entries is not the type of the same name in a
+//!   crate that does not. A new crate that exchanges such a type with them needs the entries too.
+//! - `tokio::time` has no clock: its `sleep` ends as soon as shuttle runs the task again, and its
+//!   `timeout` ends only when the test expires it. [`crate::time`] has one, for the code that
+//!   takes its timers from there.
+//! - snarkVM keeps its own locks and the real `tokio`. Shuttle does not see them: no switch
+//!   happens at them, and a test deadlocks if one thread waits for such a lock while its holder
+//!   is switched out.
+//! - `tokio::io`, `tokio::net`, `tokio::fs` and `tokio::signal` stay the real ones, and so do the
+//!   types of `tokio-util` and `tokio-stream`. Shuttle does not see them either, and a socket or
+//!   a signal handler has no `tokio` runtime to register with.
+//! - The two cfgs are mutually exclusive.
+//!
 //! The submodules mirror the layout of `locktick`. A lock's methods return the guard alias of
-//! its submodule in both builds. Under `--cfg locktick` that guard is a `locktick::LockGuard`
-//! that dereferences to the plain guard. Code that passes a guard to an associated function of
-//! the plain guard type, such as `parking_lot::MutexGuard::map`, compiles only without the cfg.
+//! its submodule in every build. Under `--cfg locktick` that guard is a `locktick::LockGuard`
+//! that dereferences to the plain guard, and under `--cfg shuttle` it is the guard of shuttle's
+//! lock. Code that passes a guard to an associated function of the plain guard type, such as
+//! `parking_lot::MutexGuard::map`, compiles only without the cfgs.
 //!
 //! `clippy.toml` disallows the lock types of `parking_lot`, `tokio` and `locktick` everywhere
 //! else. Turning these type aliases into `pub use` re-exports would make that lint flag every
 //! user of them.
 
 #![allow(clippy::disallowed_types)]
+
+#[cfg(all(locktick, shuttle))]
+compile_error!("`--cfg locktick` and `--cfg shuttle` both replace the locks of `snarkos_utilities::locks`: set one");
 
 #[cfg(not(locktick))]
 type Guard<G> = G;
@@ -1163,16 +1265,22 @@ type Guard<G> = ::snarkvm::utilities::locktick::LockGuard<G>;
 pub mod parking_lot {
     use super::Guard;
 
-    #[cfg(not(locktick))]
-    use ::parking_lot as backend;
+    /// The crate whose guards the locks of `backend` hand out, wrapped or not.
+    #[cfg(not(shuttle))]
+    use ::parking_lot as guards;
+    #[cfg(shuttle)]
+    use ::shuttle_parking_lot as guards;
+
     #[cfg(locktick)]
     use ::snarkvm::utilities::locktick::parking_lot as backend;
+    #[cfg(not(locktick))]
+    use guards as backend;
 
     pub type Mutex<T> = backend::Mutex<T>;
     pub type RwLock<T> = backend::RwLock<T>;
-    pub type MutexGuard<'a, T> = Guard<::parking_lot::MutexGuard<'a, T>>;
-    pub type RwLockReadGuard<'a, T> = Guard<::parking_lot::RwLockReadGuard<'a, T>>;
-    pub type RwLockWriteGuard<'a, T> = Guard<::parking_lot::RwLockWriteGuard<'a, T>>;
+    pub type MutexGuard<'a, T> = Guard<guards::MutexGuard<'a, T>>;
+    pub type RwLockReadGuard<'a, T> = Guard<guards::RwLockReadGuard<'a, T>>;
+    pub type RwLockWriteGuard<'a, T> = Guard<guards::RwLockWriteGuard<'a, T>>;
 }
 
 /// Asynchronous locks from `tokio::sync`.
@@ -1266,7 +1374,6 @@ pub const CURRENT_PROPOSAL_CACHE_FILE: &str = "current-proposal-cache";
 pub const REQUIRED_CONSENSUS_UPGRADE_FILE: &str = "required-consensus-upgrade";
 
 /// The filename used to persist the hotswapped dev committee's starting round.
-#[cfg(feature = "dev-network")]
 pub const DEV_COMMITTEE_STATE_FILE: &str = "dev-committee-state";
 
 /// The filename of the JWT secret for a given address.
@@ -1339,7 +1446,6 @@ impl NodeDataDir {
     }
 
     /// The location used to persist the hotswapped dev committee's starting round.
-    #[cfg(feature = "dev-network")]
     pub fn dev_committee_state_path(&self) -> PathBuf {
         self.path.join(DEV_COMMITTEE_STATE_FILE)
     }
@@ -1704,179 +1810,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `.ci/rest_api_helper.py`
-```
-#!/usr/bin/env python3
-
-import asyncio
-import aiohttp
-import random
-import time
-import sys
-
-from sys import argv
-
-BLOCK_HEIGHT_URL = "http://localhost:3030/v2/testnet/block/height/latest"
-GET_BLOCK_BASE_URL = "http://localhost:3030/v2/testnet/block"
-MIN_BLOCK = 1
-MAX_BLOCK = 250
-NUM_WORKERS = 8
-
-# Statistics
-stats = {
-    'successful_requests': 0,
-    'failed_requests': 0,
-}
-
-
-def write_results(mode, total_wait, endpoint):
-    num_ops = stats['successful_requests']
-    throughput = num_ops / total_wait
-
-    print(f'🎉 REST benchmark "{mode}" done! It took {total_wait} seconds'
-          f' for {num_ops} ops. Throughput was {throughput} ops/s.')
-
-    with open('info.txt', 'r') as f:
-        snapshot_info = f.read().replace('\n', '')
-
-    with open("results.json", "a") as f:
-        f.write(f'{{ "name": "rest-{mode}", "unit": "ops/s", '
-                f'"value": {throughput}, "extra": "num_ops={num_ops}, '
-                f'total_wait={total_wait}, endpoint={endpoint}, '
-                f'{snapshot_info}" }},\n')
-
-
-async def make_request(session, worker_id, mode):
-    """Make a single async request to the block endpoint"""
-
-    if mode == "get-block":
-        # Checks that any block can be retrieved in a reasonable time.
-        block_id = random.randint(MIN_BLOCK, MAX_BLOCK)
-        url = f"{GET_BLOCK_BASE_URL}/{block_id}"
-    elif mode == "get-latest-block":
-        # Tests that the most recent block(s) are cached and can be retrieved even quicker.
-        url = f"{GET_BLOCK_BASE_URL}/{MAX_BLOCK}"
-    elif mode == "block-height":
-        # Fetches the current block height as a basline for the REST API speed.
-        url = BLOCK_HEIGHT_URL
-    else:
-        raise RuntimeError(f'Unknown REST mode "{mode}"')
-
-    try:
-        async with session.get(url, timeout=aiohttp.ClientTimeout(total=100)) as response:
-            content = await response.read()
-
-            if response.status == 200:
-                stats['successful_requests'] += 1
-                return True
-            else:
-                print(f"Request failed: {content}")
-                stats['failed_requests'] += 1
-                return False
-
-    except asyncio.TimeoutError:
-        print("ERROR: Request timed out!")
-        stats['failed_requests'] += 1
-        return False
-
-    except Exception as err:
-        print(f"ERROR: Got exception: {err}")
-        stats['failed_requests'] += 1
-        return False
-
-
-async def worker(session, worker_id, mode, reqs_per_worker):
-    """Worker coroutine that makes multiple requests"""
-    print(f"Worker {worker_id} starting...")
-    worker_successful = 0
-    worker_failed = 0
-
-    for i in range(reqs_per_worker):
-        success = await make_request(session, worker_id, mode)
-
-        if success:
-            worker_successful += 1
-            if (i+1) % 10 == 0:  # Log every 10th request
-                print(f'Worker {worker_id}: Finished {i+1} of '
-                      f'{reqs_per_worker} requests')
-        else:
-            worker_failed += 1
-            break
-
-    return worker_successful, worker_failed
-
-
-async def main(mode, num_workers, reqs_per_worker):
-    """Main async function to coordinate the workers"""
-
-    if mode in ["get-block", "get-latest-block"]:
-        base_url = GET_BLOCK_BASE_URL
-    elif mode == "block-height":
-        base_url = BLOCK_HEIGHT_URL
-    else:
-        raise RuntimeError(f'Unknown REST mode "{mode}"')
-
-    print(f'Starting {num_workers} async workers for "{mode}", '
-          f' each making {reqs_per_worker} requests...')
-    print(f"Target endpoint: {base_url}")
-    print("")
-
-    start_time = time.time()
-
-    # Create HTTP session with connection pooling
-    connector = aiohttp.TCPConnector(
-        limit=100,  # Total connection pool size
-        limit_per_host=50,  # Max connections per host
-        keepalive_timeout=30,
-        enable_cleanup_closed=True
-    )
-
-    async with aiohttp.ClientSession(connector=connector) as session:
-        # Create and run all workers concurrently
-        tasks = [worker(session, i+1, mode, reqs_per_worker) for i in range(num_workers)]
-        results = await asyncio.gather(*tasks, return_exceptions=True)
-
-        # Process results
-        for i, result in enumerate(results):
-            if isinstance(result, Exception):
-                print(f"Worker {i+1} failed with exception: {result}")
-            else:
-                worker_successful, worker_failed = result
-
-    end_time = time.time()
-    duration = end_time - start_time
-
-    if stats['failed_requests'] > 0:
-        print(f'REST benchmark "{mode}" failed')
-        sys.exit(1)
-    else:
-        write_results(mode, duration, base_url)
-        sys.exit(0)
-
-if __name__ == "__main__":
-    # what type of benchmark to run?
-    mode = argv[1]
-    # how many client tasks?
-    num_workers = int(argv[2])
-    # how many requests per client task?
-    reqs_per_worker = int(argv[3])
-
-    # Run the async main function
-    asyncio.run(main(mode, num_workers, reqs_per_worker))
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4715** (2026-11-20): **Release a connecting peer however its handshake ends**
-  *Symptoms*: ## Motivation  Under 50% or 70% packet loss, the chain halts. It does not recover after the loss stops: the validators' gateway connections never re-form.  The cause is a handshake that times out. The TCP layer runs each handshake under a 10 s timeout (`Handshake::TIMEOUT_MS`), and enforces it by dropping the handshake future. The handshake marks the peer as connecting in the peer pool, and returns it to the candidates only after the handshake returns. A dropped future never gets there, and nothing else clears the entry. From then on:  - `connect()` to the peer fails with `AlreadyConnecting`. The heartbeats skip that error without a log, so the node never dials the peer again. - Every inbound handshake from the peer fails the same way.  One stuck entry on either side breaks the pair for good. Under heavy loss, many handshakes take longer than 10 s, so many pairs get stuck. The router and the bootstrap client have the same pattern.  This PR makes `add_connecting_peer` return a `ConnectingPeerGuard`. Dropping the guard returns the peer to the candidates, unless the handshake has upgraded it to connected. This covers the timeout, every early error return, and task abort. The gateway, the router and the bootstrap client hold the guard until they upgrade the peer. The rollback after the handshake goes away, and so does the out-parameter that carried the listening address to it.  The router and the bootstrap client recorded the listening address before `add_connecting_peer`. A hand
+- **Issue #4859** (2026-12-05): **Do not lose the first message behind the router handshake**
+  *Symptoms*: ## Motivation  A node can lose the first message that a peer sends after the router handshake. If that message is the first `Ping`, the peer never learns the sender's block locators.  - The router handshake read through a `Framed` over the connection's stream. A `Framed` reads all bytes that the socket holds. - The handshake dropped the `Framed` and its buffer when it returned. The connection's reader then started with an empty buffer. - A dialing node sends its first `Ping` directly after its `ChallengeResponse`. When both arrive in one read, the `Ping` is lost. - `Ping` scheduled a peer again only when a `Pong` arrived. When a `Ping` or a `Pong` was lost, the node never pinged that peer again on that connection.  A client that only one validator dials can then stay at genesis. In Gauntlet devnets with 16 validators, both REST clients stayed at genesis in 5 of 6 stockpile replay runs on one commit. The node logs fit this cause, but no devnet run confirmed it yet.  Commits:  - `Ping a peer again even if it does not Pong`: a peer stays in the schedule until a ping to it fails to send. A new block pings the peers that answered their last ping. `MAX_PING_INTERVAL` after its last ping, a peer is pinged whether or not it answered. - `Read router handshake messages exactly`: the handshake reads the length prefix, checks the body size against the handshake limit, then reads exactly the body of the frame. - `Describe what the Pong handlers do`: the doc comments of the `pong` handlers
 
-- **Issue #4713** (2026-11-19): **Fix the storage-service test imports for the memory feature alone**
-  *Symptoms*: ## Motivation  The shared storage-service tests in `node/bft/storage-service/src/tests.rs` do not compile with the `memory` feature alone:  ``` cargo test -p snarkos-node-bft-storage-service --features memory error[E0433]: cannot find type `Bytes` in this scope   --> node/bft/storage-service/src/tests.rs:51:44 ```  `sample_transmission` uses `Bytes` for every service. The `use bytes::Bytes;` import is behind `#[cfg(feature = "persistent")]`. So the import is missing when only `memory` is on. The `test` feature turns on `memory` only, so `--features test` also fails.  CI does not see the error. The node job tests the crate with `memory` and `persistent` together. In workspace builds, `snarkos-node-consensus` turns on `persistent` and `snarkos-node-bft` turns on `memory`, so feature unification turns on both.  This PR fixes the imports in `tests.rs`:  - It removes the `cfg` from `use bytes::Bytes;`. `bytes` is a dev-dependency of the crate, so it is always available to the tests. - It puts `StorageMode` behind `#[cfg(feature = "persistent")]`. Only the persistent service uses it. With `memory` alone, the import is unused, and `clippy -D warnings` fails.  ## Test Plan  `cargo clippy -p snarkos-node-bft-storage-service --all-targets -- -D warnings` passes with each of these feature sets: `memory`, `persistent`, `memory,persistent` and `test`. Before this change, the tests do not compile with `memory` or `test`.  `cargo nextest run -p snarkos-node-bft-storage-service` passes with 
+- **Issue #4825** (2026-12-02): **Tear down a banned peer when its connection closes**
+  *Symptoms*: ## Motivation  Part of #4818.  [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/network/src/peering.rs#L593-L609) removed the peer pool entry before the connection closed. The disconnect callback then got `false` from `downgrade_peer_to_candidate`. As a result, the resolver kept the peer's entries, and each node skipped its own cleanup. Nothing removed this state later.  The effects:  - Client: block sync kept the locators of the banned peer and could keep selecting it. - Validator: the gateway kept the banned validator's Aleo address in the resolver. The [handshake](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/bft/src/gateway.rs#L2162) then rejected that validator with `AlreadyConnectedToAleoAddress` after the ban expired. The gateway also skipped the block sync removal.  ### Design  - [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/4a0eb075a/node/network/src/peering.rs#L599-L622) bans the IP and disconnects the peer. It leaves the pool entry of a peer with an open connection in place. The disconnect callback resolves the peer through that entry. - [`downgrade_peer_to_candidate`](https://github.com/aleo-labs-protocol/snarkOS/blob/00d0e79cc/node/network/src/peering.rs#L197-L232) takes its normal branch in the callback. It removes the resolver entries, including the BootstrapClient exception, and returns `true`. Each node then runs its own clea
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1893,219 +1837,976 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bea875ce` (2026-11-22)
-**Commit Message**: Merge pull request #4756 from aleo-labs-protocol/ci/share-node-test-build
+### Incident Patch 1: `8d41a4ed` (2026-12-08)
+**Commit Message**: Merge pull request #4612 from aleo-labs-protocol/feat/ledger-distribution-recovery
 
-**File**: `.github/workflows/ci.yml` (modified, +14/-10)
+ledger-distribution: repair interrupted and stale buckets
+
+**File**: `ledger-distribution/README.md` (modified, +16/-8)
 ```diff
-@@ -220,9 +220,11 @@ jobs:
-         run: cargo locktick-clippy -q -p snarkos-utilities --message-format=json | grep '"name":"locktick"' > /dev/null
-       - run: cargo locktick-clippy --workspace --all-targets --all-features -- -D warnings
+@@ -31,7 +31,7 @@ The binary reads its credentials and its targets from the environment:
+ | `BUCKET_URL` | yes | — | Target bucket: `gs://<bucket>` for Google Cloud Storage, or `s3://<bucket>` for an S3-compatible service. Objects go under `v0/` at the bucket's root; a path in the URL is rejected |
+ | `LEDGER_PATH` | yes | — | The node's ledger directory, e.g. `~/.aleo/storage/ledger-0` |
+ | `LEDGER_SECONDARY_PATH` | yes | — | A directory of its own, where RocksDB keeps the files of the read-only instance |
+-| `GENESIS_PATH` | no | the network's genesis block | File holding the genesis block (as written by `snarkos start --dev`) that an empty bucket must start with |
++| `GENESIS_PATH` | no | the network's genesis block | File holding the genesis block (as written by `snarkos start --dev`) that the ledger and the bucket must start with |
  
--  # Each line of `runs` is one build. `cargo test -p a -p b` unifies the
--  # features of a and b, and several crates enable features on their
--  # dependencies that change what those dependencies do:
-+  # Each line of `runs` is one cargo command. Lines with the same `-p` set and
-+  # cargo flags share one build; nextest's `-E` and `--no-tests` are not cargo
-+  # flags. `cargo test -p a -p b` unifies the features of a and b, and several
-+  # crates enable features on their dependencies that change what those
-+  # dependencies do:
-   # `snarkos-node-router/test-helpers`, `snarkos-node-network/test-helpers` and
-   # `snarkvm-ledger-block/test` skip checks, and `rocks` and `metrics` select
-   # other code paths. Crates share a line only where that unification enables
-@@ -327,11 +329,16 @@ jobs:
-       matrix:
-         include:
-           - name: services
-+            runs: nextest run -p snarkos-node-consensus -p snarkos-cli
-+          # Both lines name the same packages, so they share one build, and the
-+          # filters split the run in two. A package named in `-p` but in neither
-+          # filter is built and never tested. `--no-tests=fail` makes a filter
-+          # that stops matching fail. Builds RocksDB, whose bindings need
-+          # libclang, which hosted runners lack.
-+          - name: node-rest-distribution
-             runs: |
--              nextest run -p snarkos-node-consensus -p snarkos-cli
--              nextest run -p snarkos-node-rest
--          - name: node
--            runs: nextest run -p snarkos-node -p snarkos-node-bft-storage-service
-+              nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node)|package(=snarkos-node-bft-storage-service) --no-tests=fail
-+              nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node-rest)|package(=snarkos-ledger-distribution) --no-tests=fail
-           # Both lines use `metrics`, which the `snarkos` binary enables by
-           # default. `helpers::telemetry` compiles only under it, and a line
-           # without it rebuilds the snarkvm and bft crates. nextest skips the
-@@ -349,9 +356,6 @@ jobs:
-             runs: |
-               nextest run -p snarkos-node-router
-               nextest run -p snarkos-node-sync
--          # Builds RocksDB, whose bindings need libclang, which hosted runners lack.
--          - name: ledger-distribution
--            runs: nextest run -p snarkos-ledger-distribution
-     name: test (${{ matrix.name }})
-     steps: *test-steps
+ The bucket's credentials and other settings come from the environment variables that the
+ [`object_store`](https://docs.rs/object_store) builders read:
+@@ -60,17 +60,25 @@ touching the bucket.
+ cargo test -p snarkos-ledger-distribution
+ ```
+ 
+-The test reads a ledger that another process keeps writing, uploads it to an in-process S3 server,
+-then loads it back with `snarkos-node-cdn`, the client snarkOS nodes sync from the CDN with.
++`round_trip` reads a ledger that another process keeps writing, uploads it to an in-process S3
++server, then loads it back with `snarkos-node-cdn`, the client snarkOS nodes sync from the CDN with.
++`recovery` sets up the bucket states that an interrupted pass or a rollback of the ledger leaves
++behind, and checks that one pass repairs each.
+ 
+ ## Procedure
+ 
+-1. Catches up with the node's ledger, and checks its latest block height and that of the stored blocks in the bucket.
+-    - If the ledger is ahead by more than 50 blocks, then continue.
+-2. Read 50 blocks at a time from the ledger.
+-3. Upload the 50 blocks and their checksum to the bucket.
++1. Catches up with the node's ledger, and checks its latest block height.
++2. Repairs the bucket, so that it holds complete chunks from height 0 that match the ledger:
++    - If the bucket goes past the ledger, it is left as it is until the ledger catches up.
++    - Looks down from the bucket's highest chunk file for the highest chunk that can be read and matches the ledger.
++    - If there are chunks above that one (stale after a rollback of the ledger, or broken), lowers `latest.json` to it. The upload steps below then replace those chunks in place.
++    - Uploads again any chunk below it that is missing, or missing either of its files.
++    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or cannot be read, with or without its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
++3. If the ledger is ahead of the chunks that match it by more than 50 blocks, reads 50 blocks at a time from the ledger.
++4. Uploads the 50 blocks and their checksum to the bucket.
+     - e.g. 0.50.blocks and 0.50.blocks.sum
+     - Checksum is sha256(block_bytes)
+-4. Fetch the newly uploaded blocks and checksum from the bucket and check that they are equivalent to the ledger's blocks.
++5. Fetches the newly uploaded blocks and checksum from the bucket, checks that they are equivalent to the ledger's blocks, and updates `latest.json`.
++6. Corrects `latest.json` if it does not describe the bucket's highest chunk, even when nothing was uploaded.
+ 
+ When the bucket has caught up to the ledger, it checks every 30 seconds whether it needs to upload more block chunks.
+```
+
+**File**: `ledger-distribution/src/blocks_bucket.rs` (modified, +182/-89)
+```diff
+@@ -18,21 +18,84 @@ use snarkvm::{ledger::block::Block, prelude::*};
+ 
+ use core::marker::PhantomData;
+ use sha2::{Digest, Sha256};
+-use std::time::Instant;
++use std::{collections::BTreeMap, time::Instant};
+ 
+ /// The name of the directory containing blocks in the bucket.
+ pub const DIRECTORY_NAME: &str = "v0/";
+ 
+ /// The number of blocks to store in each chunk.
+ pub const NUM_BLOCKS_PER_CHUNK: u32 = 50;
+ 
+-#[derive(Deserialize, Serialize, Debug)]
++/// The path of the file that describes the bucket's highest chunk.
++const LATEST_STATE_PATH: &str = "v0/latest.json";
++
++#[derive(Deserialize, Serialize, Debug, PartialEq, Eq)]
+ pub struct LatestState<N: Network> {
+     pub exclusive_height: u32,
+     pub inclusive_height: u32,
+     pub hash: N::BlockHash,
+ }
+ 
++impl<N: Network> LatestState<N> {
++    /// Returns the state of a bucket whose highest chunk ends with `latest_block`.
++    pub fn from_block(latest_block: &Block<N>) -> Self {
++        Self {
++            exclusive_height: latest_block.height().saturating_add(1),
++            inclusive_height: latest_block.height(),
++            hash: latest_block.hash(),
++        }
++    }
++}
++
++/// The files of one chunk that are present in the bucket.
++#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
++pub struct ChunkFiles {
++    /// The `.blocks` file, holding the chunk's blocks.
++    pub blocks: bool,
++    /// The `.blocks.sum` file, holding the checksum of the `.blocks` file.
++    pub checksum: bool,
++}
++
++impl ChunkFiles {
++    /// Returns `true` if both of the chunk's files are present.
++    pub fn is_complete(&self) -> bool {
++        self.blocks && self.checksum
++    }
++}
++
++/// Returns the path of the `.blocks` file of the chunk starting at `start_height`. Its checksum is
++/// at the same path with `.sum` appended.
++pub fn chunk_path(start_height: u32) -> String {
++    format!("{DIRECTORY_NAME}{}.{}.blocks", start_height, start_height + NUM_BLOCKS_PER_CHUNK)
++}
++
++/// Returns the start height of the chunk that a `.blocks` or `.blocks.sum` path belongs to, and
++/// whether the path is the checksum, or `None` for any other path.
++///
++/// A chunk path that does not name a whole chunk, such as `v0/foo.blocks`, is an error.
++fn parse_chunk_path(path: &str) -> Result<Option<(u32, bool)>> {
++    let Some(name) = path.strip_prefix(DIRECTORY_NAME) else {
++        return Ok(None);
++    };
++    let (range, is_checksum) = match (name.strip_suffix(".blocks.sum"), name.strip_suffix(".blocks")) {
++        (Some(range), _) => (range, true),
++        (None, Some(range)) => (range, false),
++        (None, None) => return Ok(None),
++    };
++
++    let start = range.split_once('.').and_then(|(start, _)| start.parse::<u32>().ok());
++    match start {
++        Some(start)
++            if start.is_multiple_of(NUM_BLOCKS_PER_CHUNK)
++                && start.checked_add(NUM_BLOCKS_PER_CHUNK).is_some()
++                && path.strip_suffix(".sum").unwrap_or(path) == chunk_path(start) =>
++        {
++            Ok(Some((start, is_checksum)))
++        }
++        _ => bail!("Unexpected chunk file in the bucket: '{path}'"),
++    }
++}
++
+ #[derive(Clone)]
+ pub struct BlocksBucket<N: Network> {
+     /// The storage bucket.
+@@ -52,42 +115,42 @@ impl<N: Network> BlocksBucket<N> {
+         self.bucket.name()
+     }
+ 
+-    /// Fetches the latest block height.
+-    pub async fn latest_height(&self) -> Result<u32> {
+-        // List all of the files.
+-        let files = self.bucket.list_files().await?;
++    /// Returns the files present for each chunk in the bucket, by the chunk's start height.
++    pub async fn chunks(&self) -> Result<BTreeMap<u32, ChunkFiles>> {
++        let mut chunks = BTreeMap::<u32, ChunkFiles>::new();
++        for file in self.bucket.list_files().await? {
++            if let Some((start_height, is_checksum)) = parse_chunk_path(&file.file_path)? {
++                let files = chunks.entry(start_height).or_default();
++                if is_checksum {
++                    files.checksum = true;
++                } else {
++                    files.blocks = true;
++                }
++            }
++        }
++        Ok(chunks)
++    }
+ 
+-        // Parse the block heights.
+-        let block_heights = files
++    /// Fetches the latest block height: the exclusive end height of the highest `.blocks` file.
++    pub async fn latest_height(&self) -> Result<u32> {
++        let chunks = self.chunks().await?;
++        Ok(chunks
+             .iter()
+-            .filter(|file| file.file_path.starts_with(DIRECTORY_NAME))
+-            .filter(|file| file.file_path.ends_with(".blocks"))
+-            .map(|file| {
+-                let sanitized_path = file.file_path.replace(DIRECTORY_NAME, "").replace(".blocks", "");
+-                let block_range: Vec<_> = sanitized_path.split('.').collect();
+-
+-                block_range[1].parse::<u32>()
+-            })
+-            .collect::<Result<Vec<_>, _>>()?;
+-
+-        // Find the latest height of the stored blocks.
+-        let latest_hei
+```
+
+**File**: `ledger-distribution/src/bucket.rs` (modified, +11/-14)
+```diff
+@@ -13,7 +13,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use anyhow::{Result, anyhow, bail};
++use anyhow::{Result, anyhow};
+ use futures::TryStreamExt;
+ use object_store::{
+     Attribute,
+@@ -110,13 +110,13 @@ impl Bucket {
+         Ok(self.store.get(&Path::from(file_path)).await?.bytes().await?.to_vec())
+     }
+ 
+-    /// Inserts a new file at the given file path, if it does not exist.
+-    pub async fn insert(&self, file_path: &str, file: &[u8]) -> Result<()> {
+-        if self.exists(file_path).await? {
+-            bail!("File already exists: {file_path}")
++    /// Returns a copy of an object at the given file path, or `None` if it does not exist.
++    pub async fn get_if_exists(&self, file_path: &str) -> Result<Option<Vec<u8>>> {
++        match self.get(file_path).await {
++            Ok(file) => Ok(Some(file)),
++            Err(error) if matches!(error.downcast_ref(), Some(object_store::Error::NotFound { .. })) => Ok(None),
++            Err(error) => Err(error),
+         }
+-
+-        self.insert_or_update(file_path, file).await
+     }
+ 
+     /// Updates a file at the given file path, if it does not exist, create one.
+@@ -130,15 +130,12 @@ impl Bucket {
+         Ok(())
+     }
+ 
+-    /// Removes the object corresponding to the given file path.
++    /// Removes the object at the given file path, if it exists.
+     pub async fn remove(&self, file_path: &str) -> Result<()> {
+-        if !self.exists(file_path).await? {
+-            bail!("File does not exist: {file_path}")
++        match self.store.delete(&Path::from(file_path)).await {
++            Ok(()) | Err(object_store::Error::NotFound { .. }) => Ok(()),
++            Err(error) => Err(error.into()),
+         }
+-
+-        self.store.delete(&Path::from(file_path)).await?;
+-
+-        Ok(())
+     }
+ }
  
 ```
 
-**File**: `CI.md` (modified, +10/-6)
+**File**: `ledger-distribution/src/main.rs` (modified, +2/-2)
 ```diff
-@@ -79,8 +79,8 @@ jobs run on every event.
- | `test (light)` | hosted | all | 90 | `snarkos-account`, `-utilities`, `-node-tcp`, `-node-sync-locators`, `-node-network` |
- | `test (cdn)` | hosted | all | 90 | `snarkos-node-cdn` |
- | `test (messages)` | hosted | all | 90 | `snarkos-node-bft-events`, `-node-router-messages`, `-node-bft-ledger-service` |
--| `test (services)` | `cpu` | all | 90 | `snarkos-node-consensus`, `-cli`; then `-node-rest` |
--| `test (node)` | `cpu` | all | 90 | `snarkos-node`, `-node-bft-storage-service` |
-+| `test (services)` | `cpu` | all | 90 | `snarkos-node-consensus`, `-cli` |
-+| `test (node-rest-distribution)` | `cpu` | all | 90 | `snarkos-node`, `-node-bft-storage-service`; then `-node-rest`, `snarkos-ledger-distribution`; one build |
- | `test (bft)` | `cpu` | all | 90 | `snarkos-node-bft` with `metrics` |
- | `test (router-sync)` | `cpu` | all | 90 | `snarkos-node-router`; then `-node-sync` |
- | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `test_network`, as an artifact |
-@@ -110,8 +110,11 @@ such a pull request cannot merge until a workflow reports that check for it.
+@@ -43,7 +43,7 @@ fn open_ledger<N: Network>() -> Result<LedgerReader<N>> {
+     LedgerReader::open(ledger_path, secondary_path)
+ }
  
- ## Test groups
+-/// The genesis block the bucket must start with: the block in the file at `GENESIS_PATH` if it
++/// The genesis block the ledger and the bucket must start with: the block in the file at `GENESIS_PATH` if it
+ /// is set, which a development network needs, and the network's genesis block otherwise.
+ fn genesis_block<N: Network>() -> Result<Block<N>> {
+     match env::var("GENESIS_PATH") {
+@@ -97,7 +97,7 @@ async fn main() -> Result<()> {
+     // Check for dry-run flag
+     let dry_run = args.iter().any(|arg| arg == "--dry-run");
+     if dry_run {
+-        info!("Running in DRY-RUN mode - no chunks will be removed from the bucket");
++        info!("Running in DRY-RUN mode - the bucket will not be repaired, but new chunks are still uploaded");
+     }
  
--Each line of a `test` entry is one cargo build. `cargo test -p a -p b` unifies
--the features of `a` and `b`, and several crates enable features on their
-+Each line of a `test` entry is one cargo command. Lines with the same `-p` set
-+and cargo flags share one build, as the two lines of
-+`test (node-rest-distribution)` do: nextest's `-E` filters split that build's
-+tests between them. `cargo test -p a -p b` unifies the features of `a` and
-+`b`, and several crates enable features on their
- dependencies that change what those dependencies do, such as
- `snarkos-node-router/test-helpers` and `snarkvm-ledger-block/test`. So crates
- share a line only where that unification enables no such feature on any crate.
-@@ -123,8 +126,9 @@ this before moving a crate between lines, for example by comparing
+     // Initialize the bucket.
+```
+
+**File**: `ledger-distribution/src/sync.rs` (modified, +156/-88)
+```diff
+@@ -13,88 +13,174 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
- `test (bft)` runs with `metrics`, which the `snarkos` binary enables by
- default, so the tests in `helpers::telemetry` compile. The `each-feature` job
--checks the crate without `metrics`. The `simple_node` line passes
--`--no-tests=fail`, because the step otherwise lets a command match no tests.
-+checks the crate without `metrics`. The `simple_node` line and the two
-+`node-rest-distribution` lines pass `--no-tests=fail`, because the step
-+otherwise lets a command match no tests.
+-use crate::{BlocksBucket, LedgerReader, NUM_BLOCKS_PER_CHUNK};
++use crate::{BlocksBucket, LatestState, LedgerReader, NUM_BLOCKS_PER_CHUNK};
+ use snarkvm::{ledger::block::Block, prelude::*};
  
- [`.config/nextest.toml`](.config/nextest.toml) sets two test threads, which
- the hosted entries use. The fleet entries run 16 tests at a time through
+-use std::sync::{
+-    Arc,
+-    atomic::{AtomicBool, Ordering},
++use std::{
++    ops::ControlFlow,
++    sync::{
++        Arc,
++        atomic::{AtomicBool, Ordering},
++    },
+ };
+ 
+-/// Detect and recover from a blockchain rollback.
+-async fn detect_and_recover_from_rollback<N: Network>(
++/// Returns `true` if the ledger, whose latest block is at `latest_ledger_height`, is past the
++/// chunk starting at `start_height`, which is when that chunk is uploaded.
++fn ledger_has_chunk(start_height: u32, latest_ledger_height: u32) -> bool {
++    start_height + NUM_BLOCKS_PER_CHUNK <= latest_ledger_height
++}
++
++/// Uploads a chunk of blocks, and checks that it reads back the same.
++async fn upload_chunk<N: Network>(blocks_bucket: &BlocksBucket<N>, blocks: &[Block<N>]) -> Result<()> {
++    blocks_bucket.insert_blocks(blocks).await?;
++    debug!("Checking that the bucket and ledger blocks match...");
++    ensure!(
++        blocks_bucket.get_blocks(blocks[0].height()).await? == blocks,
++        "The blocks from the bucket do not match the blocks from the ledger"
++    );
++    Ok(())
++}
++
++/// Writes `latest.json` for a bucket whose chunks end with `end_block`, or removes it if the
++/// bucket has no chunks.
++async fn write_latest_state<N: Network>(blocks_bucket: &BlocksBucket<N>, end_block: Option<&Block<N>>) -> Result<()> {
++    match end_block {
++        Some(block) => blocks_bucket.update_latest_state(block).await,
++        None => blocks_bucket.remove_latest_state().await,
++    }
++}
++
++/// Checks the blocks read from the bucket's first chunk, for a pass in which no chunk above it
++/// matches the ledger: the chunk must have been read, and must start with `genesis`.
++fn ensure_first_chunk_starts_with<N: Network>(blocks: Option<&[Block<N>]>, genesis: &Block<N>) -> Result<()> {
++    let Some(blocks) = blocks else {
++        bail!("The first chunk cannot be read, and no chunk above it matches the ledger");
++    };
++    ensure!(blocks[0].hash() == genesis.hash(), "The bucket's first block is not the genesis block");
++    Ok(())
++}
++
++/// Repairs what an interrupted pass or a rollback of the ledger leaves in the bucket.
++///
++/// It looks down from the bucket's highest chunk file for the highest chunk that can be read and
++/// matches the ledger. The chunks above that one are stale or broken, and the upload loop replaces
++/// them in place, once `latest.json` no longer points at them. A chunk below it that is missing,
++/// or missing either of its files, is written from the ledger. No chunk is removed.
++///
++/// A bucket that goes past the ledger is left as it is until the ledger catches up. If no chunk
++/// above the first one matches, a first chunk whose `.blocks` file starts with another block than
++/// `genesis`, or cannot be read, is an error, and the bucket is left as it is. With `dry_run`, the
++/// first repair needed is reported instead of made.
++///
++/// Returns the last block of the chunks that match the ledger, or `None` if none does, or `Break`
++/// if the pass stops here.
++async fn reconcile_bucket<N: Network>(
+     blocks_bucket: &BlocksBucket<N>,
+     ledger: &LedgerReader<N>,
+-    latest_bucket_height: u32,
++    genesis: &Block<N>,
++    latest_ledger_height: u32,
++    shutdown_started: &AtomicBool,
+     dry_run: bool,
+-) -> Result<u32> {
+-    if latest_bucket_height == 0 {
+-        return Ok(0);
++) -> Result<ControlFlow<(), Option<Block<N>>>> {
++    let chunks = blocks_bucket.chunks().await?;
++    let Some(top_start) = chunks.last_key_value().map(|(start_height, _)| *start_height) else {
++        return Ok(ControlFlow::Continue(None));
++    };
++    let top_end = top_start + NUM_BLOCKS_PER_CHUNK;
++    if !ledger_has_chunk(top_start, latest_ledger_height) {
++        warn!(
++            "The bucket goes up to height {top_end}, past the ledger at height {latest_ledger_height}; waiting for the ledger"
++        );
++        return Ok(ControlFlow::Break(()));
+     }
+ 
+     info!("Checking for blockchain rollback...");
+ 
+-    let mut current_height = latest_bucket_height;
+-    let mut chunks_to_remove = Vec::new();
+-
+-    loop {
+-        let chunk_start = current_height.saturating_sub(NUM_BLOCKS_PER_CHUNK);
+-
+-        let blocks = blocks_bucket.get_blocks(chunk_start).await?;
+-        let bucket_block = blocks.last().unwrap().clone();
+-        let bucket_block_height = bucket_block.height();
+-        let ledger_block = ledger.get_block(bucket_block_height).await?;
+-
+-        if bucket_block.hash() == ledger_block.hash() {
+-            info!("Found fork point at height {}", bucket_block_height);
+-            break;
+-        }
+-
+-        warn!("Hash mismatch at height {}.", bucket_block_height);
+-  
+```
+
+**File**: `ledger-distribution/tests/common/mod.rs` (added, +263/-0)
+```diff
+@@ -0,0 +1,263 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! The node process, S3 server and bucket helpers that the integration tests share.
++
++#![allow(dead_code)]
++
++use snarkos_ledger_distribution::Bucket;
++use snarkvm::{
++    ledger::{
++        Ledger,
++        store::{
++            ConsensusStorage,
++            ConsensusStore,
++            StorageMode,
++            helpers::{memory::ConsensusMemory, rocksdb::ConsensusDB},
++        },
++    },
++    prelude::*,
++    synthesizer::VM,
++    utilities::TestRng,
++};
++
++use hyper_util::{
++    rt::{TokioExecutor, TokioIo},
++    server::conn::auto::Builder as ConnBuilder,
++};
++use object_store::aws::{AmazonS3, AmazonS3Builder};
++use s3s::{
++    S3Request,
++    S3Result,
++    access::{S3Access, S3AccessContext},
++    auth::SimpleAuth,
++    dto::DeleteObjectsInput,
++    path::S3Path,
++    s3_error,
++    service::S3ServiceBuilder,
++};
++use s3s_fs::FileSystem;
++use std::{
++    io::BufRead,
++    path::Path,
++    process::Stdio,
++    sync::{
++        Arc,
++        Mutex,
++        atomic::{AtomicBool, Ordering},
++    },
++};
++use tokio::{
++    io::{AsyncBufReadExt, AsyncWriteExt, BufReader, Lines},
++    process::{Child, ChildStdout, Command},
++};
++
++pub type CurrentNetwork = MainnetV0;
++
++/// The variable that gives the node process its ledger directory.
++const LEDGER_DIR_VAR: &str = "LEDGER_DISTRIBUTION_TEST_LEDGER_DIR";
++/// The prefix of the line the node process prints once it has written up to a height.
++const NODE_HEIGHT_PREFIX: &str = "ledger-distribution-test node height";
++/// The heights the node process writes up to, pausing after each: one full chunk of 50 blocks
++/// and part of the next, then two full chunks and part of a third.
++pub const NODE_HEIGHTS: [u32; 2] = [60, 110];
++
++pub const BUCKET_NAME: &str = "blocks";
++pub const ACCESS_KEY: &str = "access-key";
++pub const SECRET_KEY: &str = "secret-key";
++
++/// The seed of the genesis block of the node's chain, and of the forks of it.
++pub const NODE_GENESIS_SEED: u64 = 1;
++
++/// A chain, and the key and randomness that extend it.
++pub struct Chain<C: ConsensusStorage<CurrentNetwork>> {
++    pub ledger: Ledger<CurrentNetwork, C>,
++    private_key: PrivateKey<CurrentNetwork>,
++    rng: TestRng,
++}
++
++impl<C: ConsensusStorage<CurrentNetwork>> Chain<C> {
++    /// Starts a chain, with its ledger in `storage`. Chains with the same `genesis_seed` start with
++    /// the same genesis block, and then differ.
++    pub fn new(storage: StorageMode, genesis_seed: u64) -> Self {
++        let mut rng = TestRng::fixed(genesis_seed);
++        let private_key = PrivateKey::<CurrentNetwork>::new(&mut rng).unwrap();
++        let store =
++            ConsensusStore::<CurrentNetwork, ConsensusMemory<CurrentNetwork>>::open(StorageMode::new_test(None));
++        let genesis = VM::from(store.unwrap()).unwrap().genesis_beacon(&private_key, &mut rng).unwrap();
++        let ledger = Ledger::load(genesis, storage).unwrap();
++        Self { ledger, private_key, rng: TestRng::default() }
++    }
++
++    /// Extends the chain with empty blocks up to `height`.
++    pub fn advance_to(&mut self, height: u32) {
++        while self.ledger.latest_height() < height {
++            let block = self
++                .ledger
++                .prepare_advance_to_next_beacon_block(&self.private_key, vec![], vec![], vec![], &mut self.rng)
++                .unwrap();
++            self.ledger.advance_to_next_block(&block).unwrap();
++        }
++    }
++}
++
++/// Plays the node: writes a ledger to the directory in `LEDGER_DIR_VAR`, up to each height in
++/// `NODE_HEIGHTS` in turn. After each, it prints the height and waits for a line on stdin.
++///
++/// The ledger has to be written by another process, since snarkVM allows one open ledger
++/// database per process and `LedgerReader` opens one of its own.
++#[test]
++#[ignore = "run as a child process by the tests that spawn a `Node`"]
++fn node_writing_a_ledger() {
++    let Ok(ledger_dir) = std::env::var(LEDGER_DIR_VAR) else {
++        return;
++    };
++
++    let mut chain =
++        Chain::<ConsensusDB<CurrentNetwork>>::new(StorageMode::Custom(ledger_dir.into(), None), NODE_GENESIS_SEED);
++    let mut stdin = std::io::stdin().lock().lines();
++    for height in NODE_HEIGHTS {
++        chain.advance_to(height);
++        println!("{NODE_HEIGHT_PREFIX} {height}");
++        stdin.next();
++    }
++}
++
++/// The node pr
+```
+
+**File**: `ledger-distribution/tests/recovery.rs` (added, +287/-0)
+```diff
+@@ -0,0 +1,287 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! Repairs of the bucket states that an interrupted pass, or a rollback of the ledger, leaves
++//! behind. Each case sets up a bucket the way the interruption would leave it, and checks that
++//! one pass makes it match the ledger again.
++
++mod common;
++use common::*;
++
++use snarkos_ledger_distribution::{BlocksBucket, Bucket, LatestState, LedgerReader, sync_with_ledger};
++use snarkvm::{
++    ledger::{
++        block::Block,
++        store::{StorageMode, helpers::memory::ConsensusMemory},
++    },
++    prelude::*,
++};
++
++use std::sync::{
++    Arc,
++    atomic::{AtomicBool, Ordering},
++};
++
++/// The objects of a bucket holding the ledger's first two chunks.
++const SYNCED_PATHS: [&str; 5] =
++    ["v0/0.50.blocks", "v0/0.50.blocks.sum", "v0/50.100.blocks", "v0/50.100.blocks.sum", "v0/latest.json"];
++
++/// Returns the blocks of a chain up to height 149, which is past the node's ledger. With
++/// `NODE_GENESIS_SEED` it is a fork of the node's chain from its genesis block.
++fn chain_blocks(genesis_seed: u64) -> Vec<Block<CurrentNetwork>> {
++    let mut chain = Chain::<ConsensusMemory<CurrentNetwork>>::new(StorageMode::new_test(None), genesis_seed);
++    chain.advance_to(149);
++    (0..150).map(|height| chain.ledger.get_block(height).unwrap()).collect()
++}
++
++/// The node's ledger, and the S3 server the cases' buckets live on.
++struct Fixture {
++    ledger: LedgerReader<CurrentNetwork>,
++    /// The ledger's blocks up to height 99, which the bucket must hold after a pass.
++    blocks: Vec<Block<CurrentNetwork>>,
++    s3_root: tempfile::TempDir,
++    s3_url: String,
++    s3_faults: Arc<S3Faults>,
++}
++
++impl Fixture {
++    /// Returns an empty bucket of its own for the case named `name`.
++    fn bucket(&self, name: &str) -> (Bucket, BlocksBucket<CurrentNetwork>) {
++        let (_, bucket) = new_bucket(self.s3_root.path(), &self.s3_url, name);
++        (bucket.clone(), BlocksBucket::new(bucket))
++    }
++
++    /// Returns a bucket of its own for the case named `name`, after a pass from empty.
++    async fn synced_bucket(&self, name: &str) -> (Bucket, BlocksBucket<CurrentNetwork>) {
++        let (bucket, blocks_bucket) = self.bucket(name);
++        self.sync(&blocks_bucket).await.unwrap();
++        assert_eq!(object_paths(&bucket).await, SYNCED_PATHS);
++        (bucket, blocks_bucket)
++    }
++
++    async fn sync(&self, blocks_bucket: &BlocksBucket<CurrentNetwork>) -> anyhow::Result<()> {
++        self.sync_expecting_genesis(blocks_bucket, &self.blocks[0]).await
++    }
++
++    async fn sync_expecting_genesis(
++        &self,
++        blocks_bucket: &BlocksBucket<CurrentNetwork>,
++        genesis: &Block<CurrentNetwork>,
++    ) -> anyhow::Result<()> {
++        sync_with_ledger(blocks_bucket, &self.ledger, genesis, Arc::new(AtomicBool::new(false)), false).await
++    }
++
++    /// Runs a pass that may not delete any chunk's files, and checks that the bucket then holds the
++    /// ledger's first two chunks and a `latest.json` that describes them.
++    async fn assert_sync_repairs(&self, case: &str, bucket: &Bucket, blocks_bucket: &BlocksBucket<CurrentNetwork>) {
++        self.s3_faults.fail_chunk_deletes.store(true, Ordering::Relaxed);
++        let result = self.sync(blocks_bucket).await;
++        self.s3_faults.fail_chunk_deletes.store(false, Ordering::Relaxed);
++        if let Err(error) = result {
++            panic!("{case}: the pass failed: {error}");
++        }
++        assert_eq!(object_paths(bucket).await, SYNCED_PATHS, "{case}");
++        assert_eq!(blocks_bucket.get_blocks(0).await.unwrap(), self.blocks[0..50], "{case}");
++        assert_eq!(blocks_bucket.get_blocks(50).await.unwrap(), self.blocks[50..100], "{case}");
++        let expected = LatestState::from_block(&self.blocks[99]);
++        assert_eq!(blocks_bucket.get_latest_state().await.unwrap(), expected, "{case}");
++    }
++}
++
++/// Uploads the given blocks to the bucket as chunks of 50.
++async fn insert_chunks(blocks_bucket: &BlocksBucket<CurrentNetwork>, blocks: &[Block<CurrentNetwork>]) {
++    for chunk in blocks.chunks(50) {
++        blocks_bucket.insert_blocks(chunk).await.unwrap();
++    }
++}
++
++#[tokio::test(flavor = "multi_thread")]
++async fn sync_repairs_interrupted_and_stale_buckets() {
++    let ledger_dir = tempfile::tempdir().unwrap();
++    let secondary_dir = tempfile::tempdir().unwrap();
++ 
+```
+
+**File**: `ledger-distribution/tests/round_trip.rs` (modified, +9/-182)
+```diff
+@@ -17,177 +17,16 @@
+ //! reading the ledger as the binary does, and loads them back with the client snarkOS nodes sync
+ //! from the CDN with.
+ 
+-use snarkos_ledger_distribution::{BlocksBucket, Bucket, LedgerReader, sync_with_ledger};
++mod common;
++use common::*;
++
++use snarkos_ledger_distribution::{BlocksBucket, LedgerReader, sync_with_ledger};
+ use snarkos_node_cdn::load_blocks;
+ use snarkos_utilities::SimpleStoppable;
+-use snarkvm::{
+-    ledger::{
+-        Ledger,
+-        store::{
+-            BlockStorage,
+-            ConsensusStore,
+-            StorageMode,
+-            helpers::{
+-                memory::ConsensusMemory,
+-                rocksdb::{BlockDB, ConsensusDB},
+-            },
+-        },
+-    },
+-    prelude::*,
+-    synthesizer::VM,
+-    utilities::TestRng,
+-};
+-
+-use hyper_util::{
+-    rt::{TokioExecutor, TokioIo},
+-    server::conn::auto::Builder as ConnBuilder,
+-};
+-use object_store::{Attribute, ObjectStoreExt, aws::AmazonS3Builder, path::Path as ObjectPath};
+-use s3s::{
+-    S3Result,
+-    access::{S3Access, S3AccessContext},
+-    auth::SimpleAuth,
+-    s3_error,
+-    service::S3ServiceBuilder,
+-};
+-use s3s_fs::FileSystem;
+-use std::{
+-    io::BufRead,
+-    path::Path,
+-    process::Stdio,
+-    sync::{Arc, Mutex, atomic::AtomicBool},
+-};
+-use tokio::{
+-    io::{AsyncBufReadExt, AsyncWriteExt, BufReader, Lines},
+-    process::{Child, ChildStdout, Command},
+-};
+-
+-type CurrentNetwork = MainnetV0;
+-
+-/// The variable that gives the node process its ledger directory.
+-const LEDGER_DIR_VAR: &str = "LEDGER_DISTRIBUTION_TEST_LEDGER_DIR";
+-/// The prefix of the line the node process prints once it has written up to a height.
+-const NODE_HEIGHT_PREFIX: &str = "ledger-distribution-test node height";
+-/// The heights the node process writes up to, pausing after each: one full chunk of 50 blocks
+-/// and part of the next, then two full chunks and part of a third.
+-const NODE_HEIGHTS: [u32; 2] = [60, 110];
+-
+-const BUCKET_NAME: &str = "blocks";
+-const ACCESS_KEY: &str = "access-key";
+-const SECRET_KEY: &str = "secret-key";
+-
+-/// Plays the node: writes a ledger to the directory in `LEDGER_DIR_VAR`, up to each height in
+-/// `NODE_HEIGHTS` in turn. After each, it prints the height and waits for a line on stdin.
+-///
+-/// The ledger has to be written by another process, since snarkVM allows one open ledger
+-/// database per process and `LedgerReader` opens one of its own.
+-#[test]
+-#[ignore = "run as a child process by `uploaded_blocks_load_through_the_cdn_client`"]
+-fn node_writing_a_ledger() {
+-    let Ok(ledger_dir) = std::env::var(LEDGER_DIR_VAR) else {
+-        return;
+-    };
+-
+-    let rng = &mut TestRng::default();
+-    let private_key = PrivateKey::<CurrentNetwork>::new(rng).unwrap();
+-    let store = ConsensusStore::<CurrentNetwork, ConsensusMemory<CurrentNetwork>>::open(StorageMode::new_test(None));
+-    let genesis = VM::from(store.unwrap()).unwrap().genesis_beacon(&private_key, rng).unwrap();
+-    let ledger = Ledger::<CurrentNetwork, ConsensusDB<CurrentNetwork>>::load(
+-        genesis,
+-        StorageMode::Custom(ledger_dir.into(), None),
+-    )
+-    .unwrap();
++use snarkvm::ledger::store::{BlockStorage, StorageMode, helpers::rocksdb::BlockDB};
+ 
+-    let mut stdin = std::io::stdin().lock().lines();
+-    for height in NODE_HEIGHTS {
+-        while ledger.latest_height() < height {
+-            let block = ledger.prepare_advance_to_next_beacon_block(&private_key, vec![], vec![], vec![], rng).unwrap();
+-            ledger.advance_to_next_block(&block).unwrap();
+-        }
+-        println!("{NODE_HEIGHT_PREFIX} {height}");
+-        stdin.next();
+-    }
+-}
+-
+-/// The node process, running `node_writing_a_ledger`.
+-struct Node {
+-    child: Child,
+-    stdout: Lines<BufReader<ChildStdout>>,
+-}
+-
+-impl Node {
+-    fn spawn(ledger_dir: &Path) -> Self {
+-        let mut child = Command::new(std::env::current_exe().unwrap())
+-            .args(["node_writing_a_ledger", "--exact", "--ignored", "--nocapture"])
+-            .env(LEDGER_DIR_VAR, ledger_dir)
+-            .stdin(Stdio::piped())
+-            .stdout(Stdio::piped())
+-            .kill_on_drop(true)
+-            .spawn()
+-            .unwrap();
+-        let stdout = BufReader::new(child.stdout.take().unwrap()).lines();
+-        Self { child, stdout }
+-    }
+-
+-    /// Waits until the node has written up to the given height of `NODE_HEIGHTS`.
+-    async fn wait_for_height(&mut self, height: u32) {
+-        let expected = format!("{NODE_HEIGHT_PREFIX} {height}");
+-        while let Some(line) = self.stdout.next_line().await.unwrap() {
+-            if line == expected {
+-                return;
+-            }
+-        }
+-        panic!("The node process exited before reaching height {height}: {:?}", self.child.wait().await);
+-    }
+-
+-    /// Lets the node write up to its next height.
+-    async fn resume(&mut self) {
+-        self.child.stdin.as_mut().unwrap().write_all(b"\n").await.unwrap();
+-    }
+-}
+-
+-/// Admits signed requests,
 ```
 
 ---
 
-### Incident Patch 2: `42927119` (2026-11-22)
-**Commit Message**: Test node, rest and ledger-distribution from one build
+### Incident Patch 2: `f4386369` (2026-12-08)
+**Commit Message**: Check a first chunk without its checksum against the genesis block
 
-The new test (node-rest-distribution) leg replaces test (node), the
-second line of test (services) and test (ledger-distribution). Its two
-lines name the same four packages, so cargo builds once and the second
-line's build is fresh. nextest filters split the run: snarkos-node and
-snarkos-node-bft-storage-service in the first line, snarkos-node-rest
-and snarkos-ledger-distribution in the second.
+When no chunk above the first one matched the ledger, the pass checked
+the bucket's first block against the genesis block only if the first
+chunk had both of its files. A bucket of another chain whose first chunk
+had lost its checksum skipped the check, and the pass replaced all of
+its chunks from the ledger.
 
-The merged build enables the same features on every snarkos and snarkvm
-crate as the separate commands did, checked with --unit-graph. Only
-third-party crates such as tokio, regex and time gain features.
+The check now runs whenever the first chunk's .blocks file is there. A
+file that starts with another block, or does not decode, fails the pass
+and leaves the bucket as it is. On the same chain the chunk is replaced
+as before.
 
-This drops one fleet job and two of the leg's three snarkvm builds.
+Also correct the upload threshold in the README: a chunk is uploaded
+once the ledger is more than 50 blocks ahead of the chunks that match
+it, not 50 or more.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmPXcqUXUXgnbBMbC5a
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/ci.yml` (modified, +14/-10)
+**File**: `ledger-distribution/README.md` (modified, +2/-2)
 ```diff
-@@ -220,9 +220,11 @@ jobs:
-         run: cargo locktick-clippy -q -p snarkos-utilities --message-format=json | grep '"name":"locktick"' > /dev/null
-       - run: cargo locktick-clippy --workspace --all-targets --all-features -- -D warnings
+@@ -73,8 +73,8 @@ behind, and checks that one pass repairs each.
+     - Looks down from the bucket's highest chunk file for the highest chunk that can be read and matches the ledger.
+     - If there are chunks above that one (stale after a rollback of the ledger, or broken), lowers `latest.json` to it. The upload steps below then replace those chunks in place.
+     - Uploads again any chunk below it that is missing, or missing either of its files.
+-    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk is complete and either starts with another block or cannot be read. A bucket without a complete first chunk has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
+-3. If the ledger is ahead of the chunks that match it by 50 blocks or more, reads 50 blocks at a time from the ledger.
++    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or cannot be read, with or without its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
++3. If the ledger is ahead of the chunks that match it by more than 50 blocks, reads 50 blocks at a time from the ledger.
+ 4. Uploads the 50 blocks and their checksum to the bucket.
+     - e.g. 0.50.blocks and 0.50.blocks.sum
+     - Checksum is sha256(block_bytes)
+```
+
+**File**: `ledger-distribution/src/blocks_bucket.rs` (modified, +8/-0)
+```diff
+@@ -215,6 +215,14 @@ impl<N: Network> BlocksBucket<N> {
+         Ok(blocks.inspect_err(|error| warn!("The chunk at height {start_height} cannot be read: {error}")).ok())
+     }
  
--  # Each line of `runs` is one build. `cargo test -p a -p b` unifies the
--  # features of a and b, and several crates enable features on their
--  # dependencies that change what those dependencies do:
-+  # Each line of `runs` is one cargo command. Lines with the same `-p` set and
-+  # cargo flags share one build; nextest's `-E` and `--no-tests` are not cargo
-+  # flags. `cargo test -p a -p b` unifies the features of a and b, and several
-+  # crates enable features on their dependencies that change what those
-+  # dependencies do:
-   # `snarkos-node-router/test-helpers`, `snarkos-node-network/test-helpers` and
-   # `snarkvm-ledger-block/test` skip checks, and `rocks` and `metrics` select
-   # other code paths. Crates share a line only where that unification enables
-@@ -327,11 +329,16 @@ jobs:
-       matrix:
-         include:
-           - name: services
-+            runs: nextest run -p snarkos-node-consensus -p snarkos-cli
-+          # Both lines name the same packages, so they share one build, and the
-+          # filters split the run in two. A package named in `-p` but in neither
-+          # filter is built and never tested. `--no-tests=fail` makes a filter
-+          # that stops matching fail. Builds RocksDB, whose bindings need
-+          # libclang, which hosted runners lack.
-+          - name: node-rest-distribution
-             runs: |
--              nextest run -p snarkos-node-consensus -p snarkos-cli
--              nextest run -p snarkos-node-rest
--          - name: node
--            runs: nextest run -p snarkos-node -p snarkos-node-bft-storage-service
-+              nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node)|package(=snarkos-node-bft-storage-service) --no-tests=fail
-+              nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node-rest)|package(=snarkos-ledger-distribution) --no-tests=fail
-           # Both lines use `metrics`, which the `snarkos` binary enables by
-           # default. `helpers::telemetry` compiles only under it, and a line
-           # without it rebuilds the snarkvm and bft crates. nextest skips the
-@@ -349,9 +356,6 @@ jobs:
-             runs: |
-               nextest run -p snarkos-node-router
-               nextest run -p snarkos-node-sync
--          # Builds RocksDB, whose bindings need libclang, which hosted runners lack.
--          - name: ledger-distribution
--            runs: nextest run -p snarkos-ledger-distribution
-     name: test (${{ matrix.name }})
-     steps: *test-steps
++    /// Fetches the block chunk with the given starting block height from its `.blocks` file alone,
++    /// without its checksum, or returns `None` if the file does not decode. Failing to fetch the
++    /// file is an error.
++    pub async fn get_blocks_without_checksum(&self, start_height: u32) -> Result<Option<Vec<Block<N>>>> {
++        let blocks = Self::decode_blocks(&self.bucket.get(&chunk_path(start_height)).await?);
++        Ok(blocks.inspect_err(|error| warn!("The chunk at height {start_height} cannot be read: {error}")).ok())
++    }
++
+     fn decode_blocks(block_bytes: &[u8]) -> Result<Vec<Block<N>>> {
+         let blocks: Vec<Block<N>> = bincode::deserialize(block_bytes)?;
  
 ```
 
-**File**: `CI.md` (modified, +10/-6)
+**File**: `ledger-distribution/src/sync.rs` (modified, +26/-14)
 ```diff
-@@ -79,8 +79,8 @@ jobs run on every event.
- | `test (light)` | hosted | all | 90 | `snarkos-account`, `-utilities`, `-node-tcp`, `-node-sync-locators`, `-node-network` |
- | `test (cdn)` | hosted | all | 90 | `snarkos-node-cdn` |
- | `test (messages)` | hosted | all | 90 | `snarkos-node-bft-events`, `-node-router-messages`, `-node-bft-ledger-service` |
--| `test (services)` | `cpu` | all | 90 | `snarkos-node-consensus`, `-cli`; then `-node-rest` |
--| `test (node)` | `cpu` | all | 90 | `snarkos-node`, `-node-bft-storage-service` |
-+| `test (services)` | `cpu` | all | 90 | `snarkos-node-consensus`, `-cli` |
-+| `test (node-rest-distribution)` | `cpu` | all | 90 | `snarkos-node`, `-node-bft-storage-service`; then `-node-rest`, `snarkos-ledger-distribution`; one build |
- | `test (bft)` | `cpu` | all | 90 | `snarkos-node-bft` with `metrics` |
- | `test (router-sync)` | `cpu` | all | 90 | `snarkos-node-router`; then `-node-sync` |
- | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `test_network`, as an artifact |
-@@ -110,8 +110,11 @@ such a pull request cannot merge until a workflow reports that check for it.
+@@ -50,6 +50,16 @@ async fn write_latest_state<N: Network>(blocks_bucket: &BlocksBucket<N>, end_blo
+     }
+ }
  
- ## Test groups
++/// Checks the blocks read from the bucket's first chunk, for a pass in which no chunk above it
++/// matches the ledger: the chunk must have been read, and must start with `genesis`.
++fn ensure_first_chunk_starts_with<N: Network>(blocks: Option<&[Block<N>]>, genesis: &Block<N>) -> Result<()> {
++    let Some(blocks) = blocks else {
++        bail!("The first chunk cannot be read, and no chunk above it matches the ledger");
++    };
++    ensure!(blocks[0].hash() == genesis.hash(), "The bucket's first block is not the genesis block");
++    Ok(())
++}
++
+ /// Repairs what an interrupted pass or a rollback of the ledger leaves in the bucket.
+ ///
+ /// It looks down from the bucket's highest chunk file for the highest chunk that can be read and
+@@ -58,7 +68,7 @@ async fn write_latest_state<N: Network>(blocks_bucket: &BlocksBucket<N>, end_blo
+ /// or missing either of its files, is written from the ledger. No chunk is removed.
+ ///
+ /// A bucket that goes past the ledger is left as it is until the ledger catches up. If no chunk
+-/// above the first one matches, a complete first chunk that starts with another block than
++/// above the first one matches, a first chunk whose `.blocks` file starts with another block than
+ /// `genesis`, or cannot be read, is an error, and the bucket is left as it is. With `dry_run`, the
+ /// first repair needed is reported instead of made.
+ ///
+@@ -93,24 +103,26 @@ async fn reconcile_bucket<N: Network>(
+         let start_height = end_height - NUM_BLOCKS_PER_CHUNK;
+         let files = chunks.get(&start_height).copied().unwrap_or_default();
+         if files.is_complete() {
+-            let Some(blocks) = blocks_bucket.get_blocks_if_valid(start_height).await? else {
+-                ensure!(start_height > 0, "The first chunk cannot be read, and no chunk above it matches the ledger");
+-                end_height = start_height;
+-                continue;
+-            };
++            let blocks = blocks_bucket.get_blocks_if_valid(start_height).await?;
+             if start_height == 0 {
+-                ensure!(blocks[0].hash() == genesis.hash(), "The bucket's first block is not the genesis block");
++                ensure_first_chunk_starts_with(blocks.as_deref(), genesis)?;
+             }
+-            let bucket_block = blocks.into_iter().last().unwrap();
+-            let ledger_block = ledger.get_block(bucket_block.height()).await?;
+-            if bucket_block.hash() == ledger_block.hash() {
+-                info!("Found fork point at height {}", bucket_block.height());
+-                end_block = Some(bucket_block);
+-                break;
++            if let Some(blocks) = blocks {
++                let bucket_block = blocks.into_iter().last().unwrap();
++                let ledger_block = ledger.get_block(bucket_block.height()).await?;
++                if bucket_block.hash() == ledger_block.hash() {
++                    info!("Found fork point at height {}", bucket_block.height());
++                    end_block = Some(bucket_block);
++                    break;
++                }
++                warn!("Hash mismatch at height {}.", bucket_block.height());
+             }
+-            warn!("Hash mismatch at height {}.", bucket_block.height());
+         } else {
+             warn!("The chunk at height {start_height} is incomplete ({files:?})");
++            if start_height == 0 && files.blocks {
++                let blocks = blocks_bucket.get_blocks_without_checksum(start_height).await?;
++                ensure_first_chunk_starts_with(blocks.as_deref(), genesis)?;
++            }
+         }
+         end_height = start_height;
+     }
+```
+
+**File**: `ledger-distribution/tests/recovery.rs` (modified, +28/-0)
+```diff
+@@ -175,6 +175,14 @@ async fn sync_repairs_interrupted_and_stale_buckets() {
+     blocks_bucket.update_latest_state(&fork[99]).await.unwrap();
+     fixture.assert_sync_repairs(case, &bucket, &blocks_bucket).await;
  
--Each line of a `test` entry is one cargo build. `cargo test -p a -p b` unifies
--the features of `a` and `b`, and several crates enable features on their
-+Each line of a `test` entry is one cargo command. Lines with the same `-p` set
-+and cargo flags share one build, as the two lines of
-+`test (node-rest-distribution)` do: nextest's `-E` filters split that build's
-+tests between them. `cargo test -p a -p b` unifies the features of `a` and
-+`b`, and several crates enable features on their
- dependencies that change what those dependencies do, such as
- `snarkos-node-router/test-helpers` and `snarkvm-ledger-block/test`. So crates
- share a line only where that unification enables no such feature on any crate.
-@@ -123,8 +126,9 @@ this before moving a crate between lines, for example by comparing
++    // The same, after an upload of the first chunk that stopped before its checksum.
++    let case = "rollback to genesis without the first checksum";
++    let (bucket, blocks_bucket) = fixture.bucket("rollback-to-genesis-without-checksum");
++    insert_chunks(&blocks_bucket, &fork[..100]).await;
++    blocks_bucket.update_latest_state(&fork[99]).await.unwrap();
++    bucket.remove("v0/0.50.blocks.sum").await.unwrap();
++    fixture.assert_sync_repairs(case, &bucket, &blocks_bucket).await;
++
+     // A stale chunk above a hole, and no chunk that matches the ledger.
+     let case = "stale chunk above a hole";
+     let (bucket, blocks_bucket) = fixture.bucket("stale-above-hole");
+@@ -238,6 +246,18 @@ async fn sync_repairs_interrupted_and_stale_buckets() {
+     assert_eq!(blocks_bucket.get_blocks(50).await.unwrap(), other_chain[50..100]);
+     assert_eq!(blocks_bucket.get_latest_state().await.unwrap(), LatestState::from_block(&other_chain[99]));
  
- `test (bft)` runs with `metrics`, which the `snarkos` binary enables by
- default, so the tests in `helpers::telemetry` compile. The `each-feature` job
--checks the crate without `metrics`. The `simple_node` line passes
--`--no-tests=fail`, because the step otherwise lets a command match no tests.
-+checks the crate without `metrics`. The `simple_node` line and the two
-+`node-rest-distribution` lines pass `--no-tests=fail`, because the step
-+otherwise lets a command match no tests.
++    // The same, when the first chunk is missing its checksum.
++    let (bucket, blocks_bucket) = fixture.bucket("other-bucket-without-checksum");
++    insert_chunks(&blocks_bucket, &other_chain[..100]).await;
++    blocks_bucket.update_latest_state(&other_chain[99]).await.unwrap();
++    bucket.remove("v0/0.50.blocks.sum").await.unwrap();
++    let paths = object_paths(&bucket).await;
++    assert!(fixture.sync(&blocks_bucket).await.is_err());
++    assert_eq!(object_paths(&bucket).await, paths);
++    assert_eq!(blocks_bucket.get_blocks_without_checksum(0).await.unwrap().unwrap(), other_chain[0..50]);
++    assert_eq!(blocks_bucket.get_blocks(50).await.unwrap(), other_chain[50..100]);
++    assert_eq!(blocks_bucket.get_latest_state().await.unwrap(), LatestState::from_block(&other_chain[99]));
++
+     // A first chunk that cannot be read, under chunks that do not match, could be of another chain.
+     let (bucket, blocks_bucket) = fixture.bucket("first-chunk-unreadable");
+     insert_chunks(&blocks_bucket, &fork[..100]).await;
+@@ -248,6 +268,14 @@ async fn sync_repairs_interrupted_and_stale_buckets() {
+     assert_eq!(blocks_bucket.get_blocks(50).await.unwrap(), fork[50..100]);
+     assert_eq!(blocks_bucket.get_latest_state().await.unwrap(), LatestState::from_block(&fork[99]));
  
- [`.config/nextest.toml`](.config/nextest.toml) sets two test threads, which
- the hosted entries use. The fleet entries run 16 tests at a time through
++    // The same, when the first chunk is also missing its checksum.
++    bucket.remove("v0/0.50.blocks.sum").await.unwrap();
++    let paths = object_paths(&bucket).await;
++    assert!(fixture.sync(&blocks_bucket).await.is_err());
++    assert_eq!(object_paths(&bucket).await, paths);
++    assert_eq!(blocks_bucket.get_blocks(50).await.unwrap(), fork[50..100]);
++    assert_eq!(blocks_bucket.get_latest_state().await.unwrap(), LatestState::from_block(&fork[99]));
++
+     // A `.blocks` name that is not a chunk is reported, rather than panicking.
+     let (bucket, blocks_bucket) = fixture.synced_bucket("unexpected-name").await;
+     bucket.insert_or_update("v0/foo.blocks", b"").await.unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4758** (2026-11-22): Bump snarkVM to a33f170b2 and rename test_network to dev-network (@cbeck88)
-- **PR #4757** (2026-11-22): Take the metrics crate from snarkVM's re-export (@cbeck88)
-- **PR #4756** (2026-11-22): CI: test node, rest and ledger-distribution from one build (@cbeck88)
-- **PR #4754** (2026-11-21): Check staging on a 6-hourly schedule instead of on every push (@cbeck88)
-- **PR #4753** (2026-11-21): Bump snarkVM to aleo-labs-protocol/snarkVM@1757a9b84 (@cbeck88)
-- **PR #4752** (2026-11-21): Take locktick from snarkVM's re-export (@cbeck88)
+- **PR #4873** (2026-12-08): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
+- **PR #4872** (2026-12-08): Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee (@aleo-labs-merge-bot[bot])
+- **PR #4871** (2026-12-08): Sync the missing previous certificates in the order of the batch header (@cbeck88)
+- **PR #4870** (2026-12-07): build(deps): bump http from 1.5.0 to 1.6.0 in the cargo-minor group across 1 directory (@dependabot[bot])
+- **PR #4869** (2026-12-07): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
+- **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2125,53 +2826,49 @@ Claude-Session: https://claude.ai/code/session_01UYfmmPXcqUXUXgnbBMbC5a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ci.yml
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ledger-distribution/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bea875ce`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d41a4ed`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ledger-distribution/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  # Each line of `runs` is one cargo command. Lines with the same `-p` set and
-  # cargo flags share one build; nextest's `-E` and `--no-tests` are not cargo
-  # flags. `cargo test -p a -p b` unifies the features of a and b, and several
-  # crates enable features on their dependencies that change what those
-  # dependencies do:
-            runs: nextest run -p snarkos-node-consensus -p snarkos-cli
-          # Both lines name the same packages, so they share one build, and the
-          # filters split the run in two. A package named in `-p` but in neither
-          # filter is built and never tested. `--no-tests=fail` makes a filter
-          # that stops matching fail. Builds RocksDB, whose bindings need
-          # libclang, which hosted runners lack.
-          - name: node-rest-distribution
-              nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node)|package(=snarkos-node-bft-storage-service) --no-tests=fail
-              nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node-rest)|package(=snarkos-le
+| `GENESIS_PATH` | no | the network's genesis block | File holding the genesis block (as written by `snarkos start --dev`) that the ledger and the bucket must start with |
+`round_trip` reads a ledger that another process keeps writing, uploads it to an in-process S3
+server, then loads it back with `snarkos-node-cdn`, the client snarkOS nodes sync from the CDN with.
+`recovery` sets up the bucket states that an interrupted pass or a rollback of the ledger leaves
+behind, and checks that one pass repairs each.
+1. Catches up with the node's ledger, and checks its latest block height.
+2. Repairs the bucket, so that it holds complete chunks from height 0 that match the ledger:
+    - If the bucket goes past the ledger, it is left as it is until the ledger catches up.
+    - Looks down from the bucket's highest chunk file for the highest chunk that can be read and matches the ledger.
+    - If there are chunks above that one (stale after a rollback of the ledger, or broken), lowers `latest.json` to it. The upload steps below then replace those chunks in place.
+    - Uploads again any chunk below it that is missing, or missing either of its files.
+    - Fails, and changes nothing, if the ledge
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  # Each line of `runs` is one build. `cargo test -p a -p b` unifies the
-  # features of a and b, and several crates enable features on their
-  # dependencies that change what those dependencies do:
-              nextest run -p snarkos-node-consensus -p snarkos-cli
-              nextest run -p snarkos-node-rest
-          - name: node
-            runs: nextest run -p snarkos-node -p snarkos-node-bft-storage-service
-          # Builds RocksDB, whose bindings need libclang, which hosted runners lack.
-          - name: ledger-distribution
-            runs: nextest run -p snarkos-ledger-distribution
+| `GENESIS_PATH` | no | the network's genesis block | File holding the genesis block (as written by `snarkos start --dev`) that an empty bucket must start with |
+The test reads a ledger that another process keeps writing, uploads it to an in-process S3 server,
+then loads it back with `snarkos-node-cdn`, the client snarkOS nodes sync from the CDN with.
+1. Catches up with the node's ledger, and checks its latest block height and that of the stored blocks in the bucket.
+    - If the ledger is ahead by more than 50 blocks, then continue.
+2. Read 50 blocks at a time from the ledger.
+3. Upload the 50 blocks and their checksum to the bucket.
+4. Fetch the newly uploaded blocks and checksum from the bucket and check that they are equivalent to the ledger's blocks.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bea875ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d41a4ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

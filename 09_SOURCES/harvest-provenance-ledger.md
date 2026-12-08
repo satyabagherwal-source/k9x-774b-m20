@@ -17301,3 +17301,5 @@ Every entry in this ledger must capture:
 | `learn-dom-f-8753f02f` | `project://sozercan-kaset` | `8d39ad05` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sozercan-kaset-learnings.md` | 2026-12-08T22:11:33.794Z |
 | `learn-huggingface-prunaai-p-h3-image` | `https://huggingface.co/PrunaAI/P-H3-Image` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-08T22:22:04.346Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `9a82d4eb` | Multi-dimensional audit evidence | 2026-12-08T22:22:19.107Z |
+| `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-08T22:32:36.469Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `8d41a4ed` | Multi-dimensional audit evidence | 2026-12-08T22:32:48.733Z |

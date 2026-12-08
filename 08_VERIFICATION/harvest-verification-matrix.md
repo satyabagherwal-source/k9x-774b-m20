@@ -17268,3 +17268,5 @@
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T22:11:33.794Z` | `sozercan-kaset` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-8753F02F` [Domain F] | Yes (`d0240c50...`) |
 | `CYCLE-20261208-L6B9` | `2026-12-08T22:22:04.341Z` | `PrunaAI/P-Image-OSS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md` | Yes (`98559652...`) |
 | `CYCLE-20261208-LHP9` | `2026-12-08T22:22:19.101Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12993` | Yes (`e68f53ab...`) |
+| `CYCLE-20261208-YQ27` | `2026-12-08T22:32:36.463Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`2400d06c...`) |
+| `CYCLE-20261208-YZIV` | `2026-12-08T22:32:48.727Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`06b39dec...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T22:22:19.116Z",
+  "last_updated": "2026-12-08T22:32:48.742Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "c523ae9426e4ef6228123015e32a99e213750e134e0dbccd04280f216c19f7be",
-      "verified_at": "2026-12-08T20:02:00.514Z",
+      "content_hash": "06b39decb41f0bd024a72194efab12e312930ead9ee702e5bf4d205aced8270d",
+      "verified_at": "2026-12-08T22:32:48.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:02:00.514Z"
+      "last_updated": "2026-12-08T22:32:48.741Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -18276,14 +18276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-viggle-viggle-remake",
-      "content_hash": "54c99a8adee4c268e453fb7d29c1d0b185b8c266f22135ecdb6190e19d7eb88d",
-      "verified_at": "2026-11-29T10:04:26.078Z",
+      "content_hash": "2400d06c5e8a259706fa406955db3fca9fa7a004ee226ac07ccd9f3907066000",
+      "verified_at": "2026-12-08T22:32:36.478Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T10:04:26.078Z"
+      "last_updated": "2026-12-08T22:32:36.478Z"
     },
     "alchaincyf/nuwa-skill": {
       "repository": "alchaincyf/nuwa-skill",

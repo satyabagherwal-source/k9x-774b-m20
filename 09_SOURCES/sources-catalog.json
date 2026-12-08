@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "5ae00f47",
+    "sourceVersion": "8d41a4ed",
     "license": "Apache-2.0",
-    "contentHash": "e806a3cd1d27a2f02ce00eaf033ea227f25d85cd8f2e2a82818ee7fdaca467d5",
-    "lastHarvestedAt": "2026-12-08T16:54:28.272Z",
+    "contentHash": "06b39decb41f0bd024a72194efab12e312930ead9ee702e5bf4d205aced8270d",
+    "lastHarvestedAt": "2026-12-08T22:32:48.733Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -12145,8 +12145,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Viggle-Remake",
     "sourceVersion": "hf-viggle-viggle-remake",
     "license": "Open-Source",
-    "contentHash": "54c99a8adee4c268e453fb7d29c1d0b185b8c266f22135ecdb6190e19d7eb88d",
-    "lastHarvestedAt": "2026-11-29T10:04:26.069Z",
+    "contentHash": "2400d06c5e8a259706fa406955db3fca9fa7a004ee226ac07ccd9f3907066000",
+    "lastHarvestedAt": "2026-12-08T22:32:36.469Z",
     "learningId": "learn-huggingface-viggle-viggle-remake"
   },
   "alchaincyf-nuwa-skill": {

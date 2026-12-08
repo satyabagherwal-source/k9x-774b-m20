@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T22:22:26.232Z",
+  "last_updated": "2026-12-08T22:32:55.882Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-08T20:27:02.810Z",
+      "processed_at": "2026-12-08T22:32:54.703Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1008,7 +1008,7 @@
       "staged_for_review": 1
     },
     "hf-viggle-viggle-remake-learnings.md": {
-      "processed_at": "2026-11-29T10:04:29.237Z",
+      "processed_at": "2026-12-08T22:32:52.538Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2058,7 +2058,7 @@
       "staged_for_review": 0
     },
     "provablehq-snarkos-learnings.md": {
-      "processed_at": "2026-12-08T16:54:34.539Z",
+      "processed_at": "2026-12-08T22:32:53.186Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9030,
+  "total_dossiers_evaluated": 9033,
   "total_canonical_promoted": 826,
-  "total_staged_for_review": 6786
+  "total_staged_for_review": 6788
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T22:22:26.034Z",
+  "last_updated": "2026-12-08T22:32:55.662Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112835,13 +112835,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "5ae00f47",
-      "content_hash": "f989025655de150f0e8b91ad0b0dbb86b7c93ded6d20d421c612d55e1f2d9589",
+      "source_version": "8d41a4ed",
+      "content_hash": "15328adab09bdce3752ac2d6eb798029b0c35cce56de3d58e2896299e2c2c1c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:02:01.316Z"
+      "persisted_at": "2026-12-08T22:32:49.587Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9332b37e69915ba9f322e3e1f741c8d1279162e5472bb65278286f6d319e374",
+      "content_hash": "ffc785689b360a5d794fc9958819d206d46923c84b50021a5ef1d46d1e2b820a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T20:27:03.690Z"
+      "persisted_at": "2026-12-08T22:32:55.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ae427cf5b36a468a3e2abdf3d91b78f867a3a8e703b1ce54d3949e1d4d9e906",
+      "content_hash": "fe07d5532cffac8ae01be4f87340b31ef4cd4e170152271230b7e8934ba9df16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:27:03.963Z"
+      "persisted_at": "2026-12-08T22:32:55.662Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -217274,17 +217274,22 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "5ae00f47",
-      "content_hash": "c523ae9426e4ef6228123015e32a99e213750e134e0dbccd04280f216c19f7be",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "8d41a4ed",
+      "content_hash": "06b39decb41f0bd024a72194efab12e312930ead9ee702e5bf4d205aced8270d",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
           "title": "Bump crates with security advisories",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -217488,7 +217493,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T20:02:00.194Z",
+      "verified_at": "2026-12-08T22:32:48.413Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222938,9 +222943,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "4657fad75e0c736dfbd3bc32c0c95641ae49f9d42a5a78bd3f458c42e1b9fde3",
+      "content_hash": "aa09771baf71cdf93b82674b76b0465cdda3231a013c7c89703655dd7b8f88c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:54:35.892Z"
+      "persisted_at": "2026-12-08T22:32:54.441Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -253935,26 +253940,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "b2d1a6af",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "8d41a4ed",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T12:27:50.944Z"
+      "verified_at": "2026-12-08T22:32:48.413Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X5YG-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z3J1-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "lioensky/VCPToolBox",
-      "source_version": "b2d1a6af",
-      "content_hash": "dd467be29a6b623042e862224f7da1e75a47c67efac56d8978fed89d73c3bfb9",
+      "repository": "provablehq-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0b54db94b0202f8fb0e34cccd205d1cb794372431ab8e48accbcf43e38d3dbac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T12:27:51.789Z"
+      "persisted_at": "2026-12-08T22:32:53.921Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -277995,9 +278000,9 @@
       "title": "Research & Knowledge Intelligence: Viggle/Viggle-Remake Core Invariants",
       "repository": "Viggle/Viggle-Remake",
       "source_version": "hf-viggle-viggle-remake",
-      "content_hash": "14944995699d01570a138fb62a9c706d29e2c1247c0d080c91092ec007bdc036",
+      "content_hash": "d1c4ed025dc546e6220a546eb4fa465120a83519f733f7bc47f5af5d26aa9804",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T10:04:26.318Z"
+      "persisted_at": "2026-12-08T22:32:36.767Z"
     },
     "candidate_directive-fail-stalled-node-blob-cache-downloads-within-seconds": {
       "item_id": "candidate_directive-fail-stalled-node-blob-cache-downloads-within-seconds",
@@ -278156,9 +278161,9 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-viggle-remake-learnings Core Invariants",
       "repository": "hf-viggle-viggle-remake-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f45178452cee3eabd94e3b35f0aa88c9dc643ef07a9b9bb5eb35d38deb08abe",
+      "content_hash": "29d14c2d9f2430de6d6a080e70624126b64541587f905ad1fd7492e3efbb5417",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T10:04:29.513Z"
+      "persisted_at": "2026-12-08T22:32:52.880Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants",
@@ -316498,10 +316503,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-provablehq-snarkos-quality-verification-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Quality & Verification Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "ef68e680",
-      "content_hash": "3f96688d321d22d7b5d08204625c481d2acee5c045e623315442e0ee6a5ec462",
+      "source_version": "8d41a4ed",
+      "content_hash": "bfa9ff48a122268ea64733d737e393a4239e07b5e70b67b6806963b886aa7b07",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T20:27:43.664Z"
+      "persisted_at": "2026-12-08T22:32:49.325Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-learnings-core-inva": {
       "item_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-learnings-core-inva",
@@ -321105,9 +321110,9 @@
       "title": "Quality & Verification Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "3aae7512cdd7f9c0e9179cb63e745efcd6267efc3bafa74673e22d6f3dfb3bc8",
+      "content_hash": "14846f9e8b6844bc660f1642183a320e247e15c5fc4303a99306a62bfe4a0c40",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T20:27:50.833Z"
+      "persisted_at": "2026-12-08T22:32:54.176Z"
     },
     "agent_contract-agent-contract-provablehq-snarkos-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-provablehq-snarkos-learnings-autonomous-specialist-persona",
@@ -333625,7 +333630,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Viggle/Viggle-Remake",
       "source_version": "hf-viggle-viggle-remake",
-      "content_hash": "54c99a8adee4c268e453fb7d29c1d0b185b8c266f22135ecdb6190e19d7eb88d",
+      "content_hash": "2400d06c5e8a259706fa406955db3fca9fa7a004ee226ac07ccd9f3907066000",
       "dossier_path": "07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md",
       "promoted_rules": [],
@@ -333634,7 +333639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T10:04:25.758Z",
+      "verified_at": "2026-12-08T22:32:36.124Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -371202,13 +371207,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-H9GC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z4GR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ad54b9fc55cd31940a3dc64ffba4fe362f96ce0345369f7f9215e36c51356a0",
+      "content_hash": "a3ec6f458e39dc04ab045d0c04eb41e3ee66386614c4e0386db25afc63586d8d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T20:27:03.330Z"
+      "persisted_at": "2026-12-08T22:32:55.134Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
