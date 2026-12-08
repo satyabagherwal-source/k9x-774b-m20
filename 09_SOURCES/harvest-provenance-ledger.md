@@ -17122,3 +17122,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-08T07:48:17.068Z |
 | `learn-github-jonnyoo-glance` | `https://github.com/jonnyoo/glance` | `2e85c532` | Multi-dimensional audit evidence | 2026-12-08T07:48:19.832Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `778d97b5` | Multi-dimensional audit evidence | 2026-12-08T07:48:32.585Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `0ff2aa5e` | Multi-dimensional audit evidence | 2026-12-08T08:00:58.229Z |
+| `learn-huggingface-openuncensored-ergo-uncensored` | `https://huggingface.co/OpenUncensored/Ergo-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-08T08:00:59.380Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `3fa6cd82` | Multi-dimensional audit evidence | 2026-12-08T08:01:01.824Z |
+| `learn-github-hashicorp-terraform` | `https://github.com/hashicorp/terraform` | `05569c58` | Multi-dimensional audit evidence | 2026-12-08T08:01:37.776Z |

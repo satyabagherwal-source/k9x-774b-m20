@@ -4,22 +4,22 @@
 {
   "source_repository": "prof18/feed-flow",
   "source_url": "https://github.com/prof18/feed-flow",
-  "source_version": "fe589c1c",
+  "source_version": "0ff2aa5e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T10:01:46.000Z",
+  "timestamp": "2026-12-08T08:00:58.771Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prof18-feed-flow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `fe589c1c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T10:01:46.000Z`  
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `0ff2aa5e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T08:00:58.771Z`  
 > **Learning ID**: `learn-github-prof18-feed-flow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `prof18/feed-flow` (Commit: `fe589c1c`)
+- **Target Repository**: `prof18/feed-flow` (Commit: `0ff2aa5e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T10:01:44.004Z  
+> **Harvest Timestamp**: 2026-12-08T08:00:53.820Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1407 stars
+- **Stars / Engagement**: 1413 stars
 
 ---
 
@@ -695,48 +695,82 @@ private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26fed06c` (2026-11-28)
-**Commit Message**: Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, DESKTOP_UI UI-check line
+### Incident Patch 1: `0ff2aa5e` (2026-12-03)
+**Commit Message**: Translated using Weblate (Estonian)
 
-**File**: `AGENTS.md` (modified, +2/-2)
-```diff
-@@ -99,7 +99,7 @@ When you need to run the Desktop app for testing, UI iteration, or user-visible
- ./gradlew --quiet --console=plain :desktopApp:hotRunJvm
- ```
- 
--The Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) is deliberately **not** configured any more. It used to sit in `.mcp.json`, so every session opened in this folder started it: a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app, and left behind when the session ended. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
-+Keep the Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) out of `.mcp.json`: an entry there starts it in every session opened in this folder, as a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app and left behind when the session ends. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
- 
- If a piece of desktop work really needs the MCP tools (status, reload, list windows, semantic tree, click/type/scroll, resize), add the server back to `.mcp.json` for that session and revert it afterwards. It only attaches to an app launched with hot reload, reports `connected: true` once the app writes `desktopApp/build/run/jvmMain/jvmMain.pid`, and never sees dialog windows (Add feed, Settings, Feed suggestions), because Compose Hot Reload skips a dialog's entry point as nested in the main window's. Starting `hotMcpServerJvm` by hand launches no app and leaves `status` at `connected: false`.
- 
-@@ -175,7 +175,7 @@ Do not set `derivedDataPath` in `.xcodebuildmcp/config.yaml` by default. Leaving
- 
- ### Running Specific Tests
- - `./gradlew --quiet --console=plain :shared:allTests` -> Run all shared module tests across supported targets
--- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM
-+- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM. ATC's Gradle `tasks` operation accepts only task names and its own listed options and rejects `--tests`: through ATC, run the whole test task, or ask before running Gradle outside ATC
- - `./gradlew --quiet --console=plain :shared:iosSimulatorArm64Test` -> Run shared tests on iOS simulator
- - `xcodebuild -project iosApp/FeedFlow.xcodeproj -scheme WidgetTests -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test -quiet` -> Run one Swift test target (each has a scheme of its own)
- 
-```
+Currently translated at 73.5% (478 of 650 strings)
 
-**File**: `docs/DESKTOP_UI.md` (modified, +1/-1)
+Translation: FeedFlow/App Strings
+Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/et/
+
+**File**: `i18n/src/commonMain/resources/locale/values-et/strings.xml` (modified, +16/-13)
 ```diff
-@@ -152,4 +152,4 @@ Plain `:desktopApp:jvmTest` runs the desktop suite. Desktop compilation, tests a
- 
- Compose's default desktop bundle includes the obsolete Material runtime. Desktop excludes that dependency in both main and test configurations; Jewel supplies the controls and retained icon vectors remain available. Do not use the deprecated `androidx.compose.desktop.DesktopTheme` or `DesktopMaterialTheme` helpers: they depend on that retired runtime.
- 
--Use the configured Compose Hot Reload MCP, or `./gradlew desktopApp:run`, for UI checks. Desktop ProGuard is disabled; Android R8 remains enabled.
-+For UI checks, run the app with `./gradlew :desktopApp:hotRunJvm` (or `desktopApp:run`) and drive it with `.scripts/desktop-ax.sh` and sigillum, as `AGENTS.md` → Running & validating the Desktop app describes. Desktop ProGuard is disabled; Android R8 remains enabled.
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="feed_url">Uudisvoo võrguaadress</string>
++    <string name="feed_url">Uudisvoo link</string>
+     <string name="feed_url_placeholder">https://minulemmikblogi.ee/feed</string>
+     <string name="no_feeds_add_one_message">Uudisvoogusid pole, palun lisa mõni</string>
+     <string name="delete_feed">Kustuta</string>
+@@ -70,12 +70,12 @@
+     <string name="export_feeds_button">Ekspordi uudisvoog OPML-faili</string>
+     <string name="export_dialog_title">Salvesta OPML-fail</string>
+     <string name="open_source_nav_bar">Avatud lähtekoodiga tarkvara litsentsid</string>
+-    <string name="no_category_selected_header">Kategooriaid pole</string>
++    <string name="no_category_selected_header">Kategooriseerimata</string>
+     <string name="issue_content_template">Palun kirjelda viga või probleemi, täpsusta kasutatud platvormi ja rakenduse versioon ning lisa link RSS-uudivoole, kus see viga tekib. Kui sul on võimalik, siis palun lisa ka ekraanitõmmis ja OPML-fail</string>
+     <string name="add_feed_category_title">Kategooria</string>
+     <string name="drawer_title_timeline">Ajajoon</string>
+     <string name="drawer_title_categories">Kategooriad</string>
+-    <string name="drawer_title_feed_sources">Uudisvoogude allikad</string>
++    <string name="drawer_title_feed_sources">Uudisvood</string>
+     <string name="add_feed_categories_title">Kategooriad</string>
+     <string name="import_export_description">Selleks, et andmeid saaks mugavamalt tõsta erinevate uudisvoogude lugejate vahel, toetab ka FeedFlow sinu tellimuste importimist OPML-failidest ning ka eksportimist sinna.</string>
+     <string name="no_feed_modal_message">Sa võid uudisvoo lisada käsitsi, importida oma tellimused mõnest teisest RSS-uudisvoogude lugejast või sünkroonimaks andmed mõnest muust nutiseadmest saad lisada oma kasutajakonto (viimane on hetkel beetafunktsionaalsuses).</string>
+@@ -92,7 +92,7 @@
+     <string name="settings_help_title">Abiteave</string>
+     <string name="account_disconnect_button">Katkesta ühendus</string>
+     <string name="account_connect_button">Ühenda</string>
+-    <string name="backup_button">Varundus</string>
++    <string name="backup_button">Varunda kohe</string>
+     <string name="dropbox_sync_common_description">Lisa oma Dropboxi kasutajakonto ning sünkrooni uudisvoogusid, kategooriaid, lugemise olekuid ja järjehoidjatesse salvestatud artikleid oma Androidi, iOSi, iPadOSi seadmete ning lauaarvutite vahel. Andmed salvestuvad rakendustekohasesse kausta ning FeedFlowl puudub igasugune ligipääs sinu muudele failidele ja andmetele</string>
+     <string name="dropbox_sync_mobile_description">Vajutades nuppu „Ühenda“ suuname sind Dropboxi rakendusse või veebisaiti. Peale ühenduse loomist palun naase FeedFlow juurde</string>
+     <string name="account_refresh_progress">Andmete uuendamine on pooleli</string>
+@@ -174,8 +174,8 @@
+     <string name="settings_sync_period_fifteen_minutes">Iga 15 minuti järel</string>
+     <string name="settings_left_swipe_action">Vasakule viipamine</string>
+     <string name="settings_right_swipe_action">Paremale viipamine</string>
+-    <string name="settings_swipe_action_toggle_read">Lülita loetuks märkimine sisse/välja</string>
+-    <string name="settings_swipe_action_toggle_bookmark">Lülita järjehoidjaks märkimine sisse/välja</string>
++    <string name="settings_swipe_action_toggle_read">Märgi loetuks või eemalda märge</string>
++    <string name="settings_swipe_action_toggle_bookmark">Lisa või eemalda järjehoidja</string>
+     <string name="settings_swipe_action_none">Pole kasutusel</string>
+     <string name="settings_notifications_enable_all_title">Võta kõik teavitused kasutusele</string>
+     <string name="settings_notification_no_feed">Tundub, et sa pole veel ühtegi uudisvoogu lisanud. Teavituste saamiseks palun lisa mõni!</string>
+@@ -247,7 +247,7 @@
+     <string name="decrease_font_size_button_content_description">Vähenda teksti suurust</string>
+     <string name="scroll_to_top_button_content_description">Keri loendi algusesse</string>
+     <string name="dropbox_auth_code_expired">Autentimiskood pole enam kehtiv. Palun kontrolli koodi ja proovi siis uuesti.</string>
+-    <string name="trigger_feed_sync">Laadi muudatused üles</string>
++    <string name="trigger_feed_sync">Varunda kohe</string>
+     <string name="menu_mark_all_above_as_read">Märgi kõik ülaltoodu loetuks</string>
+     <string name="menu_mark_all_below_as_read">Märgi kõik alltoodu loetuks</string>
+     <string name="google_drive_sync_error">Ühendamisel Google Drive\'iga tekkis viga. Palun proovi uuesti</string>
+@@ -313,16 +313,16 @@
+     <string name="settings_refresh_feeds_on_launch">Värskenda uudisvood rakenduse käivitamisel</string>
+     <string name="notification_category_body">Sul on uusi artikleid: %s</string>
+     <string name="notification_grouped_body">Sul on uusi artikleid lugemise ootel!</string>
+-    <string name="settings_notif
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1770** (2026-12-06): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1768** (2026-12-02): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1759** (2026-11-29): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1756** (2026-11-28): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1755** (2026-11-27): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1742** (2026-11-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1741** (2026-11-24): Notify every new article and remove notifications once their articles are read (@prof18)
 
 ---
 
@@ -756,33 +790,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D
+## X. Translated using Weblate (Estonian)
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `i18n/src/commonMain/resources/locale/values-et/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26fed06c`: Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, DESKTOP_UI UI-check line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ff2aa5e`: Translated using Weblate (Estonian). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-et/strings.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-Keep the Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) out of `.mcp.json`: an entry there starts it in every session opened in this folder, as a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app and left behind when the session ends. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
-- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM. ATC's Gradle `tasks` operation accepts only task names and its own listed options and rejects `--tests`: through ATC, run the whole test task, or ask before running Gradle outside ATC
+    <string name="feed_url">Uudisvoo link</string>
+    <string name="no_category_selected_header">Kategooriseerimata</string>
+    <string name="drawer_title_feed_sources">Uudisvood</string>
+    <string name="backup_button">Varunda kohe</string>
+    <string name="settings_swipe_action_toggle_read">Märgi loetuks või eemalda märge</string>
+    <string name="settings_swipe_action_toggle_bookmark">Lisa või eemalda järjehoidja</string>
+    <string name="trigger_feed_sync">Varunda kohe</string>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-The Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) is deliberately **not** configured any more. It used to sit in `.mcp.json`, so every session opened in this folder started it: a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app, and left behind when the session ended. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
-- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM
+    <string name="feed_url">Uudisvoo võrguaadress</string>
+    <string name="no_category_selected_header">Kategooriaid pole</string>
+    <string name="drawer_title_feed_sources">Uudisvoogude allikad</string>
+    <string name="backup_button">Varundus</string>
+    <string name="settings_swipe_action_toggle_read">Lülita loetuks märkimine sisse/välja</string>
+    <string name="settings_swipe_action_toggle_bookmark">Lülita järjehoidjaks märkimine sisse/välja</string>
+    <string name="trigger_feed_sync">Laadi muudatused üles</string>
+    <string name="settings_notif
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26fed06c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ff2aa5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

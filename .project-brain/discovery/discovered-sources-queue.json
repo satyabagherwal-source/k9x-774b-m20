@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T07:48:36.672Z",
+  "updated_at": "2026-12-08T08:01:45.378Z",
   "stats": {
-    "total_discovered": 15772,
-    "approved_pending_harvest": 14999,
+    "total_discovered": 15777,
+    "approved_pending_harvest": 15004,
     "harvested_count": 0,
     "rejected_count": 773,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14995,
+      "COMMUNITY_AND_EXPERT": 15000,
       "OFFICIAL_DOCUMENTATION": 441,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -341603,6 +341603,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jonnyoo-glance-learnings.md",
         "fileName": "jonnyoo-glance-learnings.md"
+      }
+    },
+    "SRC-EAE339B2CD87": {
+      "id": "SRC-EAE339B2CD87",
+      "url": "https://github.com/mtkennerly/ludusavi/issues/669",
+      "title": "https://github.com/mtkennerly/ludusavi/issues/669",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T08:01:41.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-86F01B9BB7B0": {
+      "id": "SRC-86F01B9BB7B0",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/672",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/672",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T08:01:41.808Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-94B4452F92DD": {
+      "id": "SRC-94B4452F92DD",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/655",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/655",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T08:01:41.992Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-E68B7B567ACB": {
+      "id": "SRC-E68B7B567ACB",
+      "url": "https://hosted.weblate.org/projects/feedflow/app-strings/et",
+      "title": "https://hosted.weblate.org/projects/feedflow/app-strings/et",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T08:01:45.211Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
+        "fileName": "prof18-feed-flow-learnings.md"
+      }
+    },
+    "SRC-D68DBCD4D85D": {
+      "id": "SRC-D68DBCD4D85D",
+      "url": "https://minulemmikblogi.ee/feed",
+      "title": "https://minulemmikblogi.ee/feed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T08:01:45.378Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
+        "fileName": "prof18-feed-flow-learnings.md"
       }
     }
   }

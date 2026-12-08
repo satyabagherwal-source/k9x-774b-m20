@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T07:48:32.594Z",
+  "last_updated": "2026-12-08T08:01:37.788Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7041,14 +7041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-hashicorp-terraform",
-      "content_hash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
-      "verified_at": "2026-12-01T22:01:45.012Z",
+      "content_hash": "b2ac9a5f59582bf2cceeb5b48ee47bd248ea5776bd25042493af3148a12b6f81",
+      "verified_at": "2026-12-08T08:01:37.787Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:01:45.012Z"
+      "last_updated": "2026-12-08T08:01:37.787Z"
     },
     "TaKO8Ki/gobang": {
       "repository": "TaKO8Ki/gobang",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "7818e1061374326fb618840cbf7bda415fa5061b1a416b18415f620faccc003a",
-      "verified_at": "2026-12-06T20:25:55.057Z",
+      "content_hash": "3fa82efa34a54ecc49e9e333737a3c4de617ce02b1f87a464d27dd2e0d521385",
+      "verified_at": "2026-12-08T08:01:01.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T20:25:55.057Z"
+      "last_updated": "2026-12-08T08:01:01.835Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
-      "verified_at": "2026-12-05T10:01:45.660Z",
+      "content_hash": "a6c248284d332ee575e54e801bd7fe84e52b6f76d4d8e713b190ab4dab029a35",
+      "verified_at": "2026-12-08T08:00:58.240Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:01:45.660Z"
+      "last_updated": "2026-12-08T08:00:58.240Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",
@@ -21231,14 +21231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openuncensored-ergo-uncensored",
-      "content_hash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
-      "verified_at": "2026-12-03T20:36:31.618Z",
+      "content_hash": "47d05e798ff03b0732879257961e7c1f65ddeeed6f9ac959a4de36c422423c59",
+      "verified_at": "2026-12-08T08:00:59.392Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:36:31.618Z"
+      "last_updated": "2026-12-08T08:00:59.392Z"
     },
     "RecursiveSI/flint-v1.1": {
       "repository": "RecursiveSI/flint-v1.1",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T07:48:39.098Z",
+  "last_updated": "2026-12-08T08:01:46.233Z",
   "total_records": 3623,
   "domains": {
     "A": {
@@ -18898,8 +18898,8 @@
       "title": "Architecture Intelligence: hashicorp/terraform Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-architecture-intelligence-hashicorp-terraform-core-invariant.md",
       "repository": "hashicorp/terraform",
-      "content_hash": "46b45be0891e558ed89994c89d10ae20f4b4ed08e203521f318e5fe047d7f9eb",
-      "created_at": "2026-12-01T22:01:45.537Z"
+      "content_hash": "a1e60b9ad43cbfc62b82e96f00e46813a637c91b6112237fe83f19e280919a98",
+      "created_at": "2026-12-08T08:01:38.169Z"
     },
     "DOM-D-666917A5": {
       "record_id": "DOM-D-666917A5",
@@ -41567,8 +41567,8 @@
       "title": "Architecture Intelligence: prof18/feed-flow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-prof18-feed-flow-architecture-intelligence-prof18-feed-flow-core-invariants.md",
       "repository": "prof18/feed-flow",
-      "content_hash": "33e992d90aa019eaf629582e3f3510a36bc308a0992b6b425c3a49c960032505",
-      "created_at": "2026-12-02T21:19:42.423Z"
+      "content_hash": "a152c00890216fa31622671204a2fbdb7aa14d50bc931781d667c895bf21672c",
+      "created_at": "2026-12-08T08:00:59.276Z"
     },
     "domain_intelligence-architecture-intelligence-prof18-feed-flow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prof18-feed-flow-learnings-core-invariants",
@@ -41576,8 +41576,8 @@
       "title": "Architecture Intelligence: prof18-feed-flow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-prof18-feed-flow-learnings-architecture-intelligence-prof18-feed-flow-learnings-.md",
       "repository": "prof18-feed-flow-learnings",
-      "content_hash": "4130631c9d3da27b9d2fbb4b8b25839f75fe5a337a4bebf83921db280554c121",
-      "created_at": "2026-12-02T21:19:54.645Z"
+      "content_hash": "cab76d9cdb3187816abc73cd49c079d203d7f3349c5468145b6e9d20ef14ee73",
+      "created_at": "2026-12-08T08:01:46.233Z"
     },
     "domain_intelligence-technical-construction-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-defguard-defguard-learnings-core-invariants",
@@ -56355,8 +56355,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Ergo-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-research-knowledge-intelligence-openuncensored.md",
       "repository": "OpenUncensored/Ergo-Uncensored",
-      "content_hash": "04f4c8a3c643d943cb4fd665b069fb9f7c4c38270a04c06d5d84e6c60395082d",
-      "created_at": "2026-12-03T20:36:31.876Z"
+      "content_hash": "bf254a2302ecabaf406d34d5f5c721281702c01fa76ec643f9102ac565fa71fb",
+      "created_at": "2026-12-08T08:00:59.797Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants",
@@ -56415,8 +56415,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-ergo-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-learnings-research-knowledge-intelligence-hf-o.md",
       "repository": "hf-openuncensored-ergo-uncensored-learnings",
-      "content_hash": "6e5c48eed0e3d061db97875cc7bcd89122d3a53866c7d2e271335558d63872aa",
-      "created_at": "2026-12-03T20:37:26.328Z"
+      "content_hash": "a022d6685bfdc16a50e3b26c8f62d08a5d419e14e89089a51929c8d020a002cf",
+      "created_at": "2026-12-08T08:01:44.365Z"
     },
     "DOM-L-613F0FE1": {
       "record_id": "DOM-L-613F0FE1",
@@ -59545,8 +59545,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "5fa6434a8bf5566e86c6d3a4ff80cb687fc34bef14fdc57a4c81899d1d223332",
-      "created_at": "2026-12-06T20:25:55.614Z"
+      "content_hash": "5581a2fc3c9c2d97d17ed7b27a9ca8bc74eab4a527c7a12214b23ef76c5f103c",
+      "created_at": "2026-12-08T08:01:02.588Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -59554,8 +59554,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "5d3d9f275fb859ad1ce02fd35fb2d85defe4fa764aa6e6c7bb9b352679a85d38",
-      "created_at": "2026-12-06T20:26:14.211Z"
+      "content_hash": "46009575447481a7b52a29fa89ee2785502c293e13e23e440fbfb611ef656932",
+      "created_at": "2026-12-08T08:01:42.837Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",

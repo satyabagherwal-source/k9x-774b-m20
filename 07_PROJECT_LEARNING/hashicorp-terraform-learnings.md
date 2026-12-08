@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hashicorp-terraform-learnings.md`  
 > **Source**: github ([https://github.com/hashicorp/terraform](https://github.com/hashicorp/terraform))  
-> **Source Version**: `443ebd73`  
+> **Source Version**: `05569c58`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T22:01:44.031Z  
+> **Timestamp**: 2026-12-08T08:01:36.768Z  
 > **Learning ID**: `learn-github-hashicorp-terraform`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hashicorp-terraform-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/hashicorp/terraform](https://github.com/hashicorp/terraform))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:01:44.026Z  
+> **Harvest Timestamp**: 2026-12-08T08:00:56.984Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 50435 stars
+- **Stars / Engagement**: 50529 stars
 
 ---
 
@@ -2260,11 +2260,11 @@ func (c *RemoteClient) getLockInfo() (*statemgr.LockInfo, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #39589** (2026-12-07): **state migrate: panic (unsupported view type: none) on invalid CLI flag**
+  *Symptoms*: ### Terraform Version  ```shell Terraform v1.18.0-dev on darwin_arm64 (built with -ldflags="-X 'main.experimentsAllowed=yes'") ```  ### Terraform Configuration Files  ```terraform # No configuration files required ```  ### Debug Output  ```text !!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!  Terraform crashed! This is always indicative of a bug within Terraform. Please report the crash with Terraform[1] so that we can fix this.  When reporting bugs, please include your terraform version, the stack trace shown below, and any additional information which may help replicate the issue.  [1]: https://github.com/hashicorp/terraform/issues  !!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!  panic: unsupported view type: none goroutine 1 [running]: runtime/debug.Stack() 	.../runtime/debug/stack.go:26 +0x64 github.com/hashicorp/terraform/internal/logging.PanicHandler() 	.../internal/logging/panic.go:84 +0x164 panic(...) 	.../runtime/panic.go:859 +0x120 github.com/hashicorp/terraform/internal/command/views.NewStateMigrate(0x0?, 0x1?) 	.../internal/command/views/state_migrate.go:105 +0x11c github.com/hashicorp/terraform/internal/command.(*StateMigrateCommand).Run(...) 	.../internal/command/state_migrate.go:53 +0x1f8 ```  ### Expected Behavior  Passing an unknown or invalid flag to `terraform state migrate` should print the flag-parsing error diagnostic and exit with status `1`, without crashing.  ### Actual Behavior  `terraform state migr
+
 - **Issue #39501** (2026-11-06): **`Error: Cycle` when forgetting a resource with `destroy = false` if a provider configuration depends on it**
   *Symptoms*: ### Terraform Version  ```shell Terraform v1.17.1                                                                                                                                                                                                                                             on linux_amd64                                                                                                                                                                                                                                                + provider registry.terraform.io/hashicorp/tls v4.4.2 ```  ### Terraform Configuration Files  ```terraform terraform {   required_version = "1.17.1"   required_providers {     tls = {       version = "4.4.2"     }   } }  resource "terraform_data" "test" {   input = null    lifecycle {     destroy = false   } }  provider "tls" {   proxy {     url = terraform_data.test.output   } }  # The issue does not occur if the provider does not define any resources resource "tls_private_key" "test" {   algorithm = "ED25519" } ```   ### Debug Output  https://gist.github.com/zanecodes/35d1f0b073dd3a07f0dbb6456fb00a7e  ### Expected Behavior  `terraform destroy` should work when `destroy = false` lifecycle meta-argument is specified on a resource upon which a provider configuration depends, as it does when `destroy = true`  ### Actual Behavior  `terraform destroy` fails validation with the following error:  ``` Error: Cycle:   terraform_data.test (forget)   tls_p
-
-- **Issue #39478** (2026-11-11): **init: repeated unavailable-provider schema warnings during module loading with TF_LOG=INFO on 1.15+**
-  *Symptoms*: ### Terraform Version  ```shell Affected versions observed: - **Terraform v1.17.1, linux_amd64:** observed in CI. - **Terraform v1.15.2, windows_amd64:** reproduced with the minimal configuration below.  Comparison using the same minimal configuration with `TF_LOG=INFO`:  | Terraform Version | Platform | Matching Schema Warnings | Init Result | |---|---|---:|---| | 1.17.1 | linux_amd64 | 2,608 in the larger CI configuration | Success | | 1.15.2 | windows_amd64 | 2 in the minimal reproduction | Success | | 1.14.9 | windows_amd64 | 0 in the minimal reproduction | Success | | 1.11.4 | windows_amd64 | 0 in the minimal reproduction | Success |  The Linux and Windows warning counts are from different configurations, not a platform comparison. ```  ### Terraform Configuration Files   Root `main.tf`:  ```hcl terraform {   required_providers {     random = {       source  = "hashicorp/random"       version = "3.7.2"     }   } }  module "child" {   source = "./child" } ```  `child/main.tf`:  ```hcl output "value" {   value = "fixture" } ```  No backend, existing state, cloud credentials, provider configuration, or resources are required. The child module has no `terraform` block, and the module source is a literal string.   ### Debug Output  Relevant excerpt from the minimal reproduction on Terraform v1.15.2 with `TF_LOG=INFO`, with timestamps omitted:  ```text [INFO] Terraform version: 1.15.2 Initializing modules... [WARN] Error loading schema for registry.terraform.io/hashicorp/rando
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2281,157 +2281,57 @@ func (c *RemoteClient) getLockInfo() (*statemgr.LockInfo, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `443ebd73` (2026-12-01)
-**Commit Message**: chore(deps): Bump actions/setup-go
+### Incident Patch 1: `05569c58` (2026-12-07)
+**Commit Message**: fix: Enable `state migrate` to handle invalid flags while returning best effort interpretation of CLI flags and args (#39602)
 
-Bumps the github-actions-backward-compatible group with 1 update: [actions/setup-go](https://github.com/actions/setup-go).
+* test: Add test case for parsing an invalid flag
 
+* fix: Remove early return in `state migrate` command's argument parsing logic
 
-Updates `actions/setup-go` from 7.0.0 to 7.1.0
-- [Release notes](https://github.com/actions/setup-go/releases)
-- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
-
----
-updated-dependencies:
-- dependency-name: actions/setup-go
-  dependency-version: 7.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: github-actions-backward-compatible
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/build-terraform-cli.yml` (modified, +1/-1)
+**File**: `internal/command/arguments/state_migrate.go` (modified, +0/-1)
 ```diff
-@@ -42,7 +42,7 @@ jobs:
-     name: Terraform ${{ inputs.goos }} ${{ inputs.goarch }} v${{ inputs.product-version }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ inputs.go-version }}
-       - name: Build Terraform
+@@ -48,7 +48,6 @@ func ParseStateMigrate(args []string) (*StateMigrate, tfdiags.Diagnostics) {
+ 			"Failed to parse command-line flags",
+ 			err.Error(),
+ 		))
+-		return migrate, diags
+ 	}
+ 
+ 	migrate.Upgrade = upgrade
 ```
 
-**File**: `.github/workflows/build.yml` (modified, +2/-2)
+**File**: `internal/command/arguments/state_migrate_test.go` (modified, +14/-0)
 ```diff
-@@ -194,7 +194,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ needs.get-go-version.outputs.go-version }}
- 
-@@ -304,7 +304,7 @@ jobs:
- 
-     steps:
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ needs.get-go-version.outputs.go-version }}
-       - name: Download Terraform CLI package
-```
-
-**File**: `.github/workflows/checks.yml` (modified, +5/-5)
-```diff
-@@ -48,7 +48,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -73,7 +73,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -101,7 +101,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -125,7 +125,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -173,7 +173,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-```
-
-**File**: `.github/workflows/equivalence-test-diff.yml` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-```
-
-**File**: `.github/workflows/equivalence-test-manual-update.yml` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-```
-
-**File**: `.github/workflows/equivalence-test-update.yml` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
+@@ -92,6 +92,20 @@ func TestStateMigrateArgs_invalid(t *testing.T) {
+ 		expectedArgs  *StateMigrate
+ 		expectedDiags tfdiags.Diagnostics
+ 	}{
++		{
++			rawArgs: []string{"-invalid"},
++			expectedArgs: &StateMigrate{
++				InputEnabled: true,
++				ViewType:     ViewHuman,
++			},
++			expectedDiags: tfdiags.Diagnostics{
++				tfdiags.Sourceless(
++					tfdiags.Error,
++					"Failed to parse command-line flags",
++					"flag provided but not defined: -invalid",
++				),
++			},
++		},
+ 		{
+ 			rawArgs: []string{"-input=false", "-source-provider-lock-file", invalidLockFilePath},
+ 			expectedArgs: &StateMigrate{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39609** (2026-12-02): Cleanup after 1.17.3 release (@hc-github-team-tf-core)
+- **PR #39608** (2026-12-07): Update CHANGELOG for version 1.17.3 (@SarahFrench)
+- **PR #39607** (2026-12-02): Prepare for 1.17.3 release (@hc-github-team-tf-core)
 - **PR #39606** (closed): 🤖🤖🤖 Reuse resource expansion for each.key and each.value instead of re-evaluating for_each per instance (@internetcoffeephone)
 - **PR #39604** (2026-12-01): chore(deps): Bump actions/setup-go from 7.0.0 to 7.1.0 in the github-actions-backward-compatible group (@dependabot[bot])
-- **PR #39601** (closed): 🤖🤖🤖 fix(provisioner/local-exec): report null command (@imharjot)
-- **PR #39600** (closed): init: allow -from-module with dynamic sources (@irajatpandey)
-- **PR #39598** (closed): templatestring: preserve marks on unknown templates (@irajatpandey)
-- **PR #39597** (closed): lookup: redact sensitive keys in object errors (@irajatpandey)
+- **PR #39602** (2026-12-07): fix: Enable `state migrate` to handle invalid flags while returning best effort interpretation of CLI flags and args (@SarahFrench)
 
 ---
 
@@ -2445,34 +2345,3 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. deps): Bump actions/setup-go
-
-**RULE**:
-When implementing operations in `.github/workflows/build-terraform-cli.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hashicorp/terraform. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `443ebd73`: deps): Bump actions/setup-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-terraform-cli.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `443ebd73` are properly handled with clean fallback behavior.

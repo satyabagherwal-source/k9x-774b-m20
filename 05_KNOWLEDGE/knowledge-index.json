@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T07:48:39.323Z",
+  "last_updated": "2026-12-08T08:01:46.593Z",
   "total_verified_learnings": 9261,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32369,
+  "total_items": 32373,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243228,8 +243228,8 @@
       "slug": "hashicorp-terraform",
       "platform": "github",
       "source_url": "https://github.com/hashicorp/terraform",
-      "source_version": "443ebd73",
-      "content_hash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
+      "source_version": "05569c58",
+      "content_hash": "b2ac9a5f59582bf2cceeb5b48ee47bd248ea5776bd25042493af3148a12b6f81",
       "dossier_path": "07_PROJECT_LEARNING/hashicorp-terraform-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hashicorp-terraform-learnings.md",
       "promoted_rules": [
@@ -243304,7 +243304,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:01:44.701Z",
+      "verified_at": "2026-12-08T08:01:37.283Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243346,10 +243346,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-architecture-intelligence-hashicorp-terraform-core-invariant.md",
       "title": "Architecture Intelligence: hashicorp/terraform Core Invariants",
       "repository": "hashicorp/terraform",
-      "source_version": "443ebd73",
-      "content_hash": "46b45be0891e558ed89994c89d10ae20f4b4ed08e203521f318e5fe047d7f9eb",
+      "source_version": "05569c58",
+      "content_hash": "a1e60b9ad43cbfc62b82e96f00e46813a637c91b6112237fe83f19e280919a98",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T22:01:45.537Z"
+      "persisted_at": "2026-12-08T08:01:38.169Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform",
@@ -265350,8 +265350,8 @@
       "slug": "prof18-feed-flow",
       "platform": "github",
       "source_url": "https://github.com/prof18/feed-flow",
-      "source_version": "fe589c1c",
-      "content_hash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
+      "source_version": "0ff2aa5e",
+      "content_hash": "a6c248284d332ee575e54e801bd7fe84e52b6f76d4d8e713b190ab4dab029a35",
       "dossier_path": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "promoted_rules": [
@@ -265384,6 +265384,11 @@
           "number": 12412,
           "title": "Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12908,
+          "title": "Translated using Weblate (Estonian)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265391,7 +265396,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:01:45.267Z",
+      "verified_at": "2026-12-08T08:00:57.771Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265548,9 +265553,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prof18-feed-flow-learnings",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "274d58e10a8f0f756888a9f309446b00ddf4f9b459db521fb06c76bbccf8edf2",
+      "content_hash": "40cefe9aa5c54a81b25a4e91c54778ed2d155c72c5361028f54723976a07465d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:06:22.223Z"
+      "persisted_at": "2026-12-08T08:01:46.593Z"
     },
     "learn-github-crawlcove-robots-txt-tester": {
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
@@ -339311,10 +339316,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-prof18-feed-flow-architecture-intelligence-prof18-feed-flow-core-invariants.md",
       "title": "Architecture Intelligence: prof18/feed-flow Core Invariants",
       "repository": "prof18/feed-flow",
-      "source_version": "7b400055",
-      "content_hash": "33e992d90aa019eaf629582e3f3510a36bc308a0992b6b425c3a49c960032505",
+      "source_version": "0ff2aa5e",
+      "content_hash": "a152c00890216fa31622671204a2fbdb7aa14d50bc931781d667c895bf21672c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T21:19:42.423Z"
+      "persisted_at": "2026-12-08T08:00:59.276Z"
     },
     "rule-10038": {
       "learning_id": "rule-10038",
@@ -339362,9 +339367,9 @@
       "title": "Architecture Intelligence: prof18-feed-flow-learnings Core Invariants",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "4130631c9d3da27b9d2fbb4b8b25839f75fe5a337a4bebf83921db280554c121",
+      "content_hash": "cab76d9cdb3187816abc73cd49c079d203d7f3349c5468145b6e9d20ef14ee73",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T21:19:54.645Z"
+      "persisted_at": "2026-12-08T08:01:46.233Z"
     },
     "agent_contract-agent-contract-saltstack-salt-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-saltstack-salt-learnings-autonomous-specialist-persona",
@@ -418756,7 +418761,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
       "source_version": "hf-openuncensored-ergo-uncensored",
-      "content_hash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
+      "content_hash": "47d05e798ff03b0732879257961e7c1f65ddeeed6f9ac959a4de36c422423c59",
       "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md",
       "promoted_rules": [],
@@ -418765,7 +418770,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:36:31.285Z",
+      "verified_at": "2026-12-08T08:00:58.941Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -418782,9 +418787,9 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Ergo-Uncensored Core Invariants",
       "repository": "OpenUncensored/Ergo-Uncensored",
       "source_version": "hf-openuncensored-ergo-uncensored",
-      "content_hash": "04f4c8a3c643d943cb4fd665b069fb9f7c4c38270a04c06d5d84e6c60395082d",
+      "content_hash": "bf254a2302ecabaf406d34d5f5c721281702c01fa76ec643f9102ac565fa71fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:36:31.876Z"
+      "persisted_at": "2026-12-08T08:00:59.797Z"
     },
     "rule-12097": {
       "learning_id": "rule-12097",
@@ -418846,9 +418851,9 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-ergo-uncensored-learnings Core Invariants",
       "repository": "hf-openuncensored-ergo-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e5c48eed0e3d061db97875cc7bcd89122d3a53866c7d2e271335558d63872aa",
+      "content_hash": "a022d6685bfdc16a50e3b26c8f62d08a5d419e14e89089a51929c8d020a002cf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:37:26.328Z"
+      "persisted_at": "2026-12-08T08:01:44.365Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants",
@@ -431726,10 +431731,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "831208df",
-      "content_hash": "5fa6434a8bf5566e86c6d3a4ff80cb687fc34bef14fdc57a4c81899d1d223332",
+      "source_version": "3fa6cd82",
+      "content_hash": "5581a2fc3c9c2d97d17ed7b27a9ca8bc74eab4a527c7a12214b23ef76c5f103c",
       "domain_letter": "L",
-      "persisted_at": "2026-12-06T20:25:55.614Z"
+      "persisted_at": "2026-12-08T08:01:02.588Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -431738,10 +431743,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "831208df",
-      "content_hash": "f3cabe71f48f491e7d677ae2fccb98867076d56b8a89d902ff83cb15600c6938",
+      "source_version": "3fa6cd82",
+      "content_hash": "57bfac0e94c17534bf1713139de1e7f5eacf3c28238cb068561230a9872944af",
       "domain_letter": "L",
-      "persisted_at": "2026-12-06T20:25:55.859Z"
+      "persisted_at": "2026-12-08T08:01:02.983Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -431750,10 +431755,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "831208df",
-      "content_hash": "7f6d403a807eb750fd849279a44e705958bde8c70fa5c004836177d416af03b6",
+      "source_version": "3fa6cd82",
+      "content_hash": "3e4ee64e1b79983fd27af08c0ee1b34331f239da35151d28ed31c0aa2f3a5135",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:25:56.089Z"
+      "persisted_at": "2026-12-08T08:01:03.321Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -431789,9 +431794,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d3d9f275fb859ad1ce02fd35fb2d85defe4fa764aa6e6c7bb9b352679a85d38",
+      "content_hash": "46009575447481a7b52a29fa89ee2785502c293e13e23e440fbfb611ef656932",
       "domain_letter": "L",
-      "persisted_at": "2026-12-06T20:26:14.211Z"
+      "persisted_at": "2026-12-08T08:01:42.837Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -431801,9 +431806,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1d7d892f50cd8d31a040950f5bce59cefc757aa550591827ce9132d6c427ebe",
+      "content_hash": "b255939cd8ef16b3ec3a60224ffce6a8a481a643381b625cabedc92ef39234e4",
       "domain_letter": "L",
-      "persisted_at": "2026-12-06T20:26:14.451Z"
+      "persisted_at": "2026-12-08T08:01:43.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -431813,9 +431818,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9d8251d9df35cc47ff747d365301b8b0fda498a476d70f00af80123b544b6da",
+      "content_hash": "82a25df3daaca9f8196fd18c0e7fe28402afc371837ad8b585380beb01af001a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:26:14.661Z"
+      "persisted_at": "2026-12-08T08:01:43.558Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -440358,14 +440363,19 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "831208df",
-      "content_hash": "7818e1061374326fb618840cbf7bda415fa5061b1a416b18415f620faccc003a",
+      "source_version": "3fa6cd82",
+      "content_hash": "3fa82efa34a54ecc49e9e333737a3c4de617ce02b1f87a464d27dd2e0d521385",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
         {
           "number": 12656,
           "title": "Empirical Invariant Guard in parse.rs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12909,
+          "title": "#672: Fix more edge cases with invalid mapping.yaml",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -440374,7 +440384,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T20:25:54.737Z",
+      "verified_at": "2026-12-08T08:01:01.364Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -450266,6 +450276,58 @@
       "content_hash": "7d2d8d50d81aa309f44304963113148ad03ae622b64dd0a5f57437422288d756",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T07:48:37.579Z"
+    },
+    "rule-12908": {
+      "learning_id": "rule-12908",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12908,
+      "title": "Translated using Weblate (Estonian)",
+      "source_url": "https://github.com/prof18/feed-flow",
+      "source_version": "0ff2aa5e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T08:00:57.771Z"
+    },
+    "rule-12909": {
+      "learning_id": "rule-12909",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12909,
+      "title": "#672: Fix more edge cases with invalid mapping.yaml",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "3fa6cd82",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T08:01:01.364Z"
+    },
+    "candidate_directive-672-fix-more-edge-cases-with-invalid-mapping-yaml": {
+      "item_id": "candidate_directive-672-fix-more-edge-cases-with-invalid-mapping-yaml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UQLT-672-fix-more-edge-cases-with-invalid-mapping-yaml.md",
+      "title": "#672: Fix more edge cases with invalid mapping.yaml",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "20a87bc86719d0a634d34b6951b0034461540fc069dee6364851cd82fb3eb99c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T08:01:42.454Z"
+    },
+    "candidate_directive-translated-using-weblate-estonian": {
+      "item_id": "candidate_directive-translated-using-weblate-estonian",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UT7M-translated-using-weblate-estonian.md",
+      "title": "Translated using Weblate (Estonian)",
+      "repository": "prof18-feed-flow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "063a15f745999127f5a5e29f71635ec8d0ef462d539e81ac5295672b06ddefce",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T08:01:45.827Z"
     }
   },
   "ai-builder-brain": {

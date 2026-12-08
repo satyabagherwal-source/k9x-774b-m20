@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T07:48:38.808Z",
+  "last_updated": "2026-12-08T08:01:45.827Z",
   "directives": [
     {
       "id": "CD-001",
@@ -122070,6 +122070,46 @@
       "source_repo": "vectifyai-pageindex",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-25D978-build-outline-and-uploads-that-wait-retu.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-UT7M",
+      "directive_title": "Translated using Weblate (Estonian)",
+      "source_repo": "prof18-feed-flow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UT7M-translated-using-weblate-estonian.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-UQLT",
+      "directive_title": "#672: Fix more edge cases with invalid mapping.yaml",
+      "source_repo": "mtkennerly-ludusavi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UQLT-672-fix-more-edge-cases-with-invalid-mapping-yaml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-120F05",
+      "directive_title": "#672: Fix more edge cases with invalid mapping.yaml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mtkennerly-ludusavi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-120F05--672-fix-more-edge-cases-with-invalid-ma.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-A8CFE4",
+      "directive_title": "Translated using Weblate (Estonian)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prof18-feed-flow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A8CFE4-translated-using-weblate-estonian-.md",
       "staged_date": "2026-12-08"
     }
   ]

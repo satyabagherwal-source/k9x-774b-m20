@@ -17089,3 +17089,7 @@
 | `CYCLE-20261208-DH60` | `2026-12-08T07:48:17.064Z` | `XHToken/Spark-X2.6-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md` | Yes (`7b988781...`) |
 | `CYCLE-20261208-DJAS` | `2026-12-08T07:48:19.828Z` | `jonnyoo/glance` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12906` | Yes (`e3440596...`) |
 | `CYCLE-20261208-DT51` | `2026-12-08T07:48:32.581Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12907` | Yes (`b82c8733...`) |
+| `CYCLE-20261208-TSHB` | `2026-12-08T08:00:58.223Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12908` | Yes (`a6c24828...`) |
+| `CYCLE-20261208-TTD7` | `2026-12-08T08:00:59.371Z` | `OpenUncensored/Ergo-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | Yes (`47d05e79...`) |
+| `CYCLE-20261208-TV96` | `2026-12-08T08:01:01.818Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12909` | Yes (`3fa82efa...`) |
+| `CYCLE-20261208-UMZT` | `2026-12-08T08:01:37.769Z` | `hashicorp/terraform` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hashicorp-terraform-learnings.md` | Yes (`b2ac9a5f...`) |

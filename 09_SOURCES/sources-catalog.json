@@ -4613,10 +4613,10 @@
     "repository": "hashicorp/terraform",
     "platform": "github",
     "sourceUrl": "https://github.com/hashicorp/terraform",
-    "sourceVersion": "443ebd73",
+    "sourceVersion": "05569c58",
     "license": "NOASSERTION",
-    "contentHash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
-    "lastHarvestedAt": "2026-12-01T22:01:45.004Z",
+    "contentHash": "b2ac9a5f59582bf2cceeb5b48ee47bd248ea5776bd25042493af3148a12b6f81",
+    "lastHarvestedAt": "2026-12-08T08:01:37.776Z",
     "learningId": "learn-github-hashicorp-terraform"
   },
   "tako8ki-gobang": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "831208df",
+    "sourceVersion": "3fa6cd82",
     "license": "MIT",
-    "contentHash": "7818e1061374326fb618840cbf7bda415fa5061b1a416b18415f620faccc003a",
-    "lastHarvestedAt": "2026-12-06T20:25:55.049Z",
+    "contentHash": "3fa82efa34a54ecc49e9e333737a3c4de617ce02b1f87a464d27dd2e0d521385",
+    "lastHarvestedAt": "2026-12-08T08:01:01.824Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "fe589c1c",
+    "sourceVersion": "0ff2aa5e",
     "license": "Apache-2.0",
-    "contentHash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
-    "lastHarvestedAt": "2026-12-05T10:01:45.651Z",
+    "contentHash": "a6c248284d332ee575e54e801bd7fe84e52b6f76d4d8e713b190ab4dab029a35",
+    "lastHarvestedAt": "2026-12-08T08:00:58.229Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {
@@ -14045,8 +14045,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
     "sourceVersion": "hf-openuncensored-ergo-uncensored",
     "license": "Open-Source",
-    "contentHash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
-    "lastHarvestedAt": "2026-12-03T20:36:31.609Z",
+    "contentHash": "47d05e798ff03b0732879257961e7c1f65ddeeed6f9ac959a4de36c422423c59",
+    "lastHarvestedAt": "2026-12-08T08:00:59.380Z",
     "learningId": "learn-huggingface-openuncensored-ergo-uncensored"
   },
   "hf-recursivesi-flint-v1.1": {

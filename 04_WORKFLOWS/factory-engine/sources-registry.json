@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T07:12:40.690Z",
+    "lastChecked": "2026-12-08T08:00:59.321Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T07:12:40.690Z"
+    "lastVerified": "2026-12-08T08:00:59.321Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T07:48:36.272Z",
-    "lastVerified": "2026-12-08T07:48:36.272Z",
+    "lastChecked": "2026-12-08T08:01:41.093Z",
+    "lastVerified": "2026-12-08T08:01:41.094Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -601,9 +601,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-07T03:45:46.711Z",
+    "lastChecked": "2026-12-08T08:00:56.638Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-07T03:45:46.711Z"
+    "lastVerified": "2026-12-08T08:00:56.638Z"
   },
   "hf-qwen-qwen3.8-27b": {
     "name": "Qwen/Qwen3.8-27B",
@@ -1076,9 +1076,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-08T02:45:36.423Z",
+    "lastChecked": "2026-12-08T08:00:54.033Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-08T02:45:36.423Z"
+    "lastVerified": "2026-12-08T08:00:54.033Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4558,14 +4558,14 @@
     "officialUrl": "https://github.com/mtkennerly/ludusavi",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T20:25:53.343Z",
-    "lastVerified": "2026-12-06T20:25:53.343Z",
+    "lastChecked": "2026-12-08T08:00:49.060Z",
+    "lastVerified": "2026-12-08T08:00:49.060Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "7818e1061374326fb618840cbf7bda415fa5061b1a416b18415f620faccc003a",
+    "contentHash": "3fa82efa34a54ecc49e9e333737a3c4de617ce02b1f87a464d27dd2e0d521385",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4839,22 +4839,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "hashicorp-terraform": {
-    "name": "terraform",
+    "name": "hashicorp/terraform",
     "officialUrl": "https://github.com/hashicorp/terraform",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T05:42:52.218Z",
-    "lastVerified": "2026-12-07T05:42:52.218Z",
+    "lastChecked": "2026-12-08T08:00:56.984Z",
+    "lastVerified": "2026-12-08T08:00:56.984Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-hashicorp-terraform",
-    "contentHash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "b2ac9a5f59582bf2cceeb5b48ee47bd248ea5776bd25042493af3148a12b6f81",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "443ebd73"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
@@ -10341,14 +10340,14 @@
     "officialUrl": "https://github.com/prof18/feed-flow",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-05T10:01:44.004Z",
-    "lastVerified": "2026-12-05T10:01:44.004Z",
+    "lastChecked": "2026-12-08T08:00:53.820Z",
+    "lastVerified": "2026-12-08T08:00:53.820Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-prof18-feed-flow",
-    "contentHash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
+    "contentHash": "a6c248284d332ee575e54e801bd7fe84e52b6f76d4d8e713b190ab4dab029a35",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13341,12 +13340,12 @@
     "officialUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T20:36:30.780Z",
-    "lastVerified": "2026-12-03T20:36:30.780Z",
+    "lastChecked": "2026-12-08T08:00:46.688Z",
+    "lastVerified": "2026-12-08T08:00:46.688Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
-    "contentHash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
+    "contentHash": "47d05e798ff03b0732879257961e7c1f65ddeeed6f9ac959a4de36c422423c59",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

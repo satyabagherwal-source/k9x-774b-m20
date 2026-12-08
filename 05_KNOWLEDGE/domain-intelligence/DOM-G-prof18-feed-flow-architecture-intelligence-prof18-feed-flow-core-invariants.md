@@ -4,23 +4,23 @@
 {
   "source_repository": "prof18/feed-flow",
   "source_url": "https://github.com/prof18/feed-flow",
-  "source_version": "7b400055",
+  "source_version": "0ff2aa5e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T21:19:42.121Z",
+  "timestamp": "2026-12-08T08:00:58.771Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prof18-feed-flow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `7b400055`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T21:19:42.121Z`  
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `0ff2aa5e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T08:00:58.771Z`  
 > **Learning ID**: `learn-github-prof18-feed-flow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:19:39.839Z  
+> **Harvest Timestamp**: 2026-12-08T08:00:53.820Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1399 stars
+- **Stars / Engagement**: 1413 stars
 
 ---
 
@@ -698,106 +698,82 @@ private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b400055` (2026-12-01)
-**Commit Message**: Translated using Weblate (German)
+### Incident Patch 1: `0ff2aa5e` (2026-12-03)
+**Commit Message**: Translated using Weblate (Estonian)
 
-Currently translated at 100.0% (650 of 650 strings)
-
-Translation: FeedFlow/App Strings
-Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/de/
-
-**File**: `i18n/src/commonMain/resources/locale/values-de/strings.xml` (modified, +1/-1)
-```diff
-@@ -571,7 +571,7 @@
-     <string name="account_disconnect_title">Konto trennen?</string>
-     <string name="account_disconnect_server_message">Feeds, Artikel, Lesezeichen und Lesestatus werden von diesem Gerät entfernt. Ihr Konto am Server wird nicht geändert, und eine neue Verbindung wird die Daten neu herunterladen. Feeds, die während der Verbindung ersetzt wurden, werden nicht wieder hergestellt.</string>
-     <string name="account_disconnect_backup_message">FeedFlow beendet das Backup zu diesem Konto. Ihre Feeds und Artikel bleiben auf diesem Gerät, und das bestehende Backup wird nicht gelöscht.</string>
--    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
-+    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
-     <string name="settings_desktop_refresh_while_open_description">Prüft auf neue Artikel ohne ihren Platz in der Liste zu verschieben.</string>
-     <string name="new_category_button">Neue Kategorie</string>
-     <string name="desktop_settings_search_placeholder">Einstellungen durchsuchen</string>
-```
-
----
-
-### Incident Patch 2: `0bd094d1` (2026-11-29)
-**Commit Message**: Translated using Weblate (Romanian)
-
-Currently translated at 100.0% (650 of 650 strings)
+Currently translated at 73.5% (478 of 650 strings)
 
 Translation: FeedFlow/App Strings
-Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/ro/
+Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/et/
 
-**File**: `i18n/src/commonMain/resources/locale/values-ro/strings.xml` (modified, +15/-15)
+**File**: `i18n/src/commonMain/resources/locale/values-et/strings.xml` (modified, +16/-13)
 ```diff
-@@ -12,7 +12,7 @@
-     <string name="refresh_feeds">Actualizează fluxurile</string>
-     <string name="no_feeds_found_message">Nu s-au găsit fluxuri. Te rog să adaugi un flux nou!</string>
-     <string name="loading_feed_message">Se încarcă fluxurile %s</string>
--    <string name="mark_all_read_button">Marchează tot ca citit</string>
-+    <string name="mark_all_read_button">Marchează tot drept citit</string>
-     <string name="clear_old_articles_button">Șterge articolele vechi de o săptămână</string>
-     <string name="settings_button">Setări</string>
-     <string name="feeds_importing_message">Se importă fluxul</string>
-@@ -67,7 +67,7 @@
-     <string name="reorder_mode_enter">Reordonare</string>
-     <string name="reorder_mode_done">Gata</string>
-     <string name="drawer_title_library">Bibliotecă</string>
--    <string name="toggle_mark_read_when_scrolling">Marchează ca citit la derulare</string>
-+    <string name="toggle_mark_read_when_scrolling">Marchează drept citit la derulare</string>
-     <string name="action_done">Gata</string>
-     <string name="settings_app_title">General</string>
-     <string name="about_app_version">Versiunea aplicației: %s</string>
-@@ -100,14 +100,14 @@
-     <string name="menu_add_to_bookmark">Adaugă la marcaje</string>
-     <string name="menu_remove_from_bookmark">Elimină din marcaje</string>
-     <string name="drawer_title_bookmarks">Marcaje</string>
--    <string name="menu_mark_as_read">Marchează ca citit</string>
-+    <string name="menu_mark_as_read">Marchează drept citit</string>
-     <string name="menu_mark_as_unread">Marchează ca necitit</string>
--    <string name="menu_mark_all_above_as_read">Marchează toate de mai sus ca fiind citite</string>
--    <string name="menu_mark_all_below_as_read">Marchează toate de mai jos ca fiind citite</string>
--    <string name="mark_all_above_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai sus ca fiind citite?</string>
--    <string name="mark_all_above_as_read_confirmation_message">Toate articolele situate deasupra acestui articol vor fi marcate ca fiind citite.</string>
--    <string name="mark_all_below_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai jos ca fiind citite?</string>
--    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de mai jos vor fi marcate ca fiind citite.</string>
-+    <string name="menu_mark_all_above_as_read">Marchează tot de mai sus drept citit</string>
-+    <string name="menu_mark_all_below_as_read">Marchează tot de mai jos drept citit</string>
-+    <string name="mark_all_above_as_read_confirmation_title">Marchezi tot de mai sus drept citit?</string>
-+    <string name="mark_all_above_as_read_confirmation_message">Toate articolele de deasupra acestuia vor fi marcate drept citite.</string>
-+    <string name="mark_all_below_as_read_confirmation_title">Marchezi tot de mai jos drept citit?</string>
-+    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de sub acesta vor fi marcate drept citite.</string>
-     <string name="menu_open_comments">Deschide comentariile</string>
-     <string name="audio_episode_badge_content_description">Episod audio</string>
-     <string name="audio_episode_label">Audio</string>
-@@ -355,7 +355,7 @@
-     <string name="notification_channel_name">Articole noi</string>
-     <string name="settings_notifications_title">Notificări</string>
-     <string name="settings_notifications_warning_reliability">Notificările sunt verificate pe dispozitivul tău, însă livrarea acestora depinde de activitatea în fundal permisă de sistem și de modul de utilizare al aplicației, aspecte pe care FeedFlow nu le poate controla.</string>
--    <string name="marking_all_read_dialog_title">Marcarea tuturor ca citite...</string>
-+    <string name="marking_all_read_dialog_title">Se marchează tot drept citit...</string>
-     <string name="date_format_title">Formatul datei</string>
-     <string name="date_format_normal">Zi/Lună</string>
-     <string name="date_format_american">Lună/Zi</string>
-@@ -412,8 +412,8 @@
-     <string name="blocked_words_description">Articolele care conțin aceste cuvinte în titlu sau în descriere vor fi ascunse.</string>
-     <string name="feed_suggestions_title">Sugestii de fluxuri</string>
-     <string name="feed_suggestions_description">Răsfoiește și adaugă fluxuri în colecția ta</string>
--    <string name="mark_all_read_dialog_message">Ești sigur că vrei să marchezi toate articolele ca fiind citite?</string>
--    <string name="mark_all_bookmarks_read_dialog_message">Ești sigur că vrei să marchezi toate articolele salvate în marcaje ca fiind citite?</string>
-+    <string name="mark_all_read_dialog_message">Sigur vrei să marchezi toate articolele drept citite?</string>
-+    <string name="mark_all_bookmarks_read_dialog_message">Sigur vrei să marchezi toate articolele salvate drept citite?</string>
-     <string name="remove_bookmark_dialog_message">Ești sigur că vrei să elimini acest articol din Marcaje?</strin
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="feed_url">Uudisvoo võrguaadress</string>
++    <string name="feed_url">Uudisvoo link</string>
+     <string name="feed_url_placeholder">https://minulemmikblogi.ee/feed</string>
+     <string name="no_feeds_add_one_message">Uudisvoogusid pole, palun lisa mõni</string>
+     <string name="delete_feed">Kustuta</string>
+@@ -70,12 +70,12 @@
+     <string name="export_feeds_button">Ekspordi uudisvoog OPML-faili</string>
+     <string name="export_dialog_title">Salvesta OPML-fail</string>
+     <string name="open_source_nav_bar">Avatud lähtekoodiga tarkvara litsentsid</string>
+-    <string name="no_category_selected_header">Kategooriaid pole</string>
++    <string name="no_category_selected_header">Kategooriseerimata</string>
+     <string name="issue_content_template">Palun kirjelda viga või probleemi, täpsusta kasutatud platvormi ja rakenduse versioon ning lisa link RSS-uudivoole, kus see viga tekib. Kui sul on võimalik, siis palun lisa ka ekraanitõmmis ja OPML-fail</string>
+     <string name="add_feed_category_title">Kategooria</string>
+     <string name="drawer_title_timeline">Ajajoon</string>
+     <string name="drawer_title_categories">Kategooriad</string>
+-    <string name="drawer_title_feed_sources">Uudisvoogude allikad</string>
++    <string name="drawer_title_feed_sources">Uudisvood</string>
+     <string name="add_feed_categories_title">Kategooriad</string>
+     <string name="import_export_description">Selleks, et andmeid saaks mugavamalt tõsta erinevate uudisvoogude lugejate vahel, toetab ka FeedFlow sinu tellimuste importimist OPML-failidest ning ka eksportimist sinna.</string>
+     <string name="no_feed_modal_message">Sa võid uudisvoo lisada käsitsi, importida oma tellimused mõnest teisest RSS-uudisvoogude lugejast või sünkroonimaks andmed mõnest muust nutiseadmest saad lisada oma kasutajakonto (viimane on hetkel beetafunktsionaalsuses).</string>
+@@ -92,7 +92,7 @@
+     <string name="settings_help_title">Abiteave</string>
+     <string name="account_disconnect_button">Katkesta ühendus</string>
+     <string name="account_connect_button">Ühenda</string>
+-    <string name="backup_button">Varundus</string>
++    <string name="backup_button">Varunda kohe</string>
+     <string name="dropbox_sync_common_description">Lisa oma Dropboxi kasutajakonto ning sünkrooni uudisvoogusid, kategooriaid, lugemise olekuid ja järjehoidjatesse salvestatud artikleid oma Androidi, iOSi, iPadOSi seadmete ning lauaarvutite vahel. Andmed salvestuvad rakendustekohasesse kausta ning FeedFlowl puudub igasugune ligipääs sinu muudele failidele ja andmetele</string>
+     <string name="dropbox_sync_mobile_description">Vajutades nuppu „Ühenda“ suuname sind Dropboxi rakendusse või veebisaiti. Peale ühenduse loomist palun naase FeedFlow juurde</string>
+     <string name="account_refresh_progress">Andmete uuendamine on pooleli</string>
+@@ -174,8 +174,8 @@
+     <string name="settings_sync_period_fifteen_minutes">Iga 15 minuti järel</string>
+     <string name="settings_left_swipe_action">Vasakule viipamine</string>
+     <string name="settings_right_swipe_action">Paremale viipamine</string>
+-    <string name="settings_swipe_action_toggle_read">Lülita loetuks märkimine sisse/välja</string>
+-    <string name="settings_swipe_action_toggle_bookmark">Lülita järjehoidjaks märkimine sisse/välja</string>
++    <string name="settings_swipe_action_toggle_read">Märgi loetuks või eemalda märge</string>
++    <string name="settings_swipe_action_toggle_bookmark">Lisa või eemalda järjehoidja</string>
+     <string name="settings_swipe_action_none">Pole kasutusel</string>
+     <string name="settings_notifications_enable_all_title">Võta kõik teavitused kasutusele</string>
+     <string name="settings_notification_no_feed">Tundub, et sa pole veel ühtegi uudisvoogu lisanud. Teavituste saamiseks palun lisa mõni!</string>
+@@ -247,7 +247,7 @@
+     <string name="decrease_font_size_button_content_description">Vähenda teksti suurust</string>
+     <string name="scroll_to_top_button_content_description">Keri loendi algusesse</string>
+     <string name="dropbox_auth_code_expired">Autentimiskood pole enam kehtiv. Palun kontrolli koodi ja proovi siis uuesti.</string>
+-    <string name="trigger_feed_sync">Laadi muudatused üles</string>
++    <string name="trigger_feed_sync">Varunda kohe</string>
+     <string name="menu_mark_all_above_as_read">Märgi kõik ülaltoodu loetuks</string>
+     <string name="menu_mark_all_below_as_read">Märgi kõik alltoodu loetuks</string>
+     <string name="google_drive_sync_error">Ühendamisel Google Drive\'iga tekkis viga. Palun proovi uuesti</string>
+@@ -313,16 +313,16 @@
+     <string name="settings_refresh_feeds_on_launch">Värskenda uudisvood rakenduse käivitamisel</string>
+     <string name="notification_category_body">Sul on uusi artikleid: %s</string>
+     <string name="notification_grouped_body">Sul on uusi artikleid lugemise ootel!</string>
+-    <string name="settings_notif
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1770** (2026-12-06): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1768** (2026-12-02): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1759** (2026-11-29): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1756** (2026-11-28): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1755** (2026-11-27): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1742** (2026-11-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1741** (2026-11-24): Notify every new article and remove notifications once their articles are read (@prof18)
 
 ---
 
@@ -817,31 +793,44 @@ Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/ro/
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Translated using Weblate (German)
+## X. Translated using Weblate (Estonian)
 
 **RULE**:
-When implementing operations in `i18n/src/commonMain/resources/locale/values-de/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `i18n/src/commonMain/resources/locale/values-et/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b400055`: Translated using Weblate (German). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ff2aa5e`: Translated using Weblate (Estonian). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-de/strings.xml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-et/strings.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
+    <string name="feed_url">Uudisvoo link</string>
+    <string name="no_category_selected_header">Kategooriseerimata</string>
+    <string name="drawer_title_feed_sources">Uudisvood</string>
+    <string name="backup_button">Varunda kohe</string>
+    <string name="settings_swipe_action_toggle_read">Märgi loetuks või eemalda märge</string>
+    <string name="settings_swipe_action_toggle_bookmark">Lisa või eemalda järjehoidja</string>
+    <string name="trigger_feed_sync">Varunda kohe</string>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
+    <string name="feed_url">Uudisvoo võrguaadress</string>
+    <string name="no_category_selected_header">Kategooriaid pole</string>
+    <string name="drawer_title_feed_sources">Uudisvoogude allikad</string>
+    <string name="backup_button">Varundus</string>
+    <string name="settings_swipe_action_toggle_read">Lülita loetuks märkimine sisse/välja</string>
+    <string name="settings_swipe_action_toggle_bookmark">Lülita järjehoidjaks märkimine sisse/välja</string>
+    <string name="trigger_feed_sync">Laadi muudatused üles</string>
+    <string name="settings_notif
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b400055` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ff2aa5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

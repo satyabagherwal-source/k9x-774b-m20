@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T07:48:39.556Z",
+  "last_updated": "2026-12-08T08:01:46.914Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T03:34:06.319Z",
@@ -1253,9 +1253,9 @@
       "staged_for_review": 1
     },
     "prof18-feed-flow-learnings.md": {
-      "processed_at": "2026-12-05T10:06:20.745Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-08T08:01:44.815Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "medialab-xan-learnings.md": {
       "processed_at": "2026-12-03T07:06:23.799Z",
@@ -4323,8 +4323,8 @@
       "staged_for_review": 1
     },
     "hf-openuncensored-ergo-uncensored-learnings.md": {
-      "processed_at": "2026-12-03T20:37:25.908Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-08T08:01:43.937Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-recursivesi-flint-v1.1-learnings.md": {
@@ -4438,7 +4438,7 @@
       "staged_for_review": 0
     },
     "mtkennerly-ludusavi-learnings.md": {
-      "processed_at": "2026-12-06T20:26:13.290Z",
+      "processed_at": "2026-12-08T08:01:41.388Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4608,7 +4608,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8859,
+  "total_dossiers_evaluated": 8862,
   "total_canonical_promoted": 814,
-  "total_staged_for_review": 6678
+  "total_staged_for_review": 6680
 }
