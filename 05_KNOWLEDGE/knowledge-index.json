@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T14:35:24.992Z",
+  "last_updated": "2026-12-08T14:47:15.765Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "28c05816a9677fa9e1163e485b58846c7ba86488f9094877a38f4b66f2f2e94e",
+      "content_hash": "90384d56ef14cb50270f25ac60feaac237534db78a0c1c66872d48056a86c332",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T11:13:33.647Z"
+      "persisted_at": "2026-12-08T14:47:15.403Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "784d07d66a734197e840f4e770ecba9657759a20d04e1ff490cc68a79ed64293",
+      "content_hash": "3554d7bed64d47165b62c72df1ca77d6f961ba5711c1351973001e6343e28680",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T11:13:33.918Z"
+      "persisted_at": "2026-12-08T14:47:15.765Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1feababc557b1475b6b1d7b7913e6e50587e0996a3b7727ac93c86e64ddf90df",
+      "content_hash": "d95e2df942082b2e3d9203d95abe64f7de55c0c47fe6aa5ed438a489deba1d79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T11:13:32.330Z"
+      "persisted_at": "2026-12-08T14:47:13.668Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "39ed4397d0fa519af1ef6aa138eda993733aac32a7fd11f7fd6c24ee20c53c44",
+      "content_hash": "c525559431077b65c9cd0bd48765f6b8bfa2b9feb748a0127716123947cdf3be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T11:13:32.604Z"
+      "persisted_at": "2026-12-08T14:47:14.022Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -277402,7 +277402,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
+      "content_hash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
       "dossier_path": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "promoted_rules": [],
@@ -277411,7 +277411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:39:43.639Z",
+      "verified_at": "2026-12-08T14:46:59.775Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277428,9 +277428,9 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "4cd07d2d7bc8bc5acc7d0a8bcc70fbe4b48a9bb657d3964ece690e111aae81b9",
+      "content_hash": "fdf00034123cbdc868a5c55987cef335d34778f8c8106eaa0159de77063fc9a2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:39:44.225Z"
+      "persisted_at": "2026-12-08T14:47:00.642Z"
     },
     "learn-github-keyboardkit-keyboardkit": {
       "learning_id": "learn-github-keyboardkit-keyboardkit",
@@ -331142,9 +331142,9 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "f69e9bec6220f0914cba322c07b6e0fc9f2d00037ca8976260ba0303e683440f",
+      "content_hash": "a0982e27eb12fad3d2daff0ce66fa4f159d52f7413bc9829b4bedfb4ad6e9130",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:40:00.495Z"
+      "persisted_at": "2026-12-08T14:47:12.304Z"
     },
     "rule-9852": {
       "learning_id": "rule-9852",
@@ -370932,13 +370932,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PFH9-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C8F8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3399bc27a076dc807f8315b929868fc573a26730984c427246246314c2a4f1f9",
+      "content_hash": "f73cfa87f27146db85e039cd8727659cbca06f10b414869f207c888cbb80cb22",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T11:13:32.065Z"
+      "persisted_at": "2026-12-08T14:47:13.323Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -438461,13 +438461,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PGHQ-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C9RF-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff4dfb6dabbd1c3ec3b328e5ff9c8d23d6eb56fa00df1b0563a1e2146db43434",
+      "content_hash": "93550901d889fbc9306cb27b13eb13afd5de698a1bd45fa44600227dd271f471",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T11:13:33.375Z"
+      "persisted_at": "2026-12-08T14:47:15.052Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",

@@ -11585,8 +11585,8 @@
     "sourceUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
     "sourceVersion": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
     "license": "Open-Source",
-    "contentHash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
-    "lastHarvestedAt": "2026-12-03T23:39:43.955Z",
+    "contentHash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
+    "lastHarvestedAt": "2026-12-08T14:47:00.216Z",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism"
   },
   "hf-liquidai-lfm3-1.7b-gguf": {

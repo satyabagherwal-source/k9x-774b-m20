@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T14:35:20.584Z",
-    "lastVerified": "2026-12-08T14:35:20.584Z",
+    "lastChecked": "2026-12-08T14:47:11.575Z",
+    "lastVerified": "2026-12-08T14:47:11.575Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -299,8 +299,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-08T06:18:53.948Z",
-    "lastVerified": "2026-12-08T06:18:53.948Z",
+    "lastChecked": "2026-12-08T14:47:06.596Z",
+    "lastVerified": "2026-12-08T14:47:06.596Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -324,8 +324,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T13:56:34.497Z",
-    "lastVerified": "2026-12-08T13:56:34.497Z",
+    "lastChecked": "2026-12-08T14:47:11.561Z",
+    "lastVerified": "2026-12-08T14:47:11.561Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2219,9 +2219,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-07T07:39:01.557Z",
+    "lastChecked": "2026-12-08T14:47:09.095Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-07T07:39:01.557Z"
+    "lastVerified": "2026-12-08T14:47:09.095Z"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
     "name": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -5835,9 +5835,9 @@
   "mlua-rs-mlua": {
     "name": "mlua",
     "officialUrl": "https://github.com/mlua-rs/mlua",
-    "lastChecked": "2026-12-06T23:56:19.760Z",
+    "lastChecked": "2026-12-08T14:46:56.592Z",
     "revisionIdentifier": "cbd45a79",
-    "lastVerified": "2026-12-06T23:56:19.760Z"
+    "lastVerified": "2026-12-08T14:46:56.592Z"
   },
   "hf-naiveai-naive-n0.5-flash": {
     "name": "NaiveAI/Naive-N0.5-Flash",
@@ -6131,9 +6131,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-07T11:01:46.350Z",
+    "lastChecked": "2026-12-08T14:47:04.054Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-07T11:01:46.350Z"
+    "lastVerified": "2026-12-08T14:47:04.054Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -10703,9 +10703,9 @@
   "oblador-hush": {
     "name": "hush",
     "officialUrl": "https://github.com/oblador/hush",
-    "lastChecked": "2026-12-05T14:10:07.271Z",
+    "lastChecked": "2026-12-08T14:47:01.724Z",
     "revisionIdentifier": "2e96f4f7",
-    "lastVerified": "2026-12-05T14:10:07.271Z"
+    "lastVerified": "2026-12-08T14:47:01.724Z"
   },
   "scrapy-plugins-scrapy-splash": {
     "name": "scrapy-splash",
@@ -13684,12 +13684,12 @@
     "officialUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T23:39:43.175Z",
-    "lastVerified": "2026-12-03T23:39:43.175Z",
+    "lastChecked": "2026-12-08T14:46:59.082Z",
+    "lastVerified": "2026-12-08T14:46:59.082Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-    "contentHash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
+    "contentHash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

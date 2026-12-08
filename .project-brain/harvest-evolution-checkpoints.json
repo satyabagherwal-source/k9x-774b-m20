@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T14:35:25.287Z",
+  "last_updated": "2026-12-08T14:47:16.076Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-08T11:13:32.868Z",
+      "processed_at": "2026-12-08T14:47:14.372Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-08T11:13:31.619Z",
+      "processed_at": "2026-12-08T14:47:12.700Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3673,7 +3673,7 @@
       "staged_for_review": 0
     },
     "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md": {
-      "processed_at": "2026-12-03T23:40:00.202Z",
+      "processed_at": "2026-12-08T14:47:11.847Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4623,7 +4623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8916,
+  "total_dossiers_evaluated": 8919,
   "total_canonical_promoted": 818,
-  "total_staged_for_review": 6713
+  "total_staged_for_review": 6716
 }

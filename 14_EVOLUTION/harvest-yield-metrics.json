@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T14:35:12.182Z",
-  "total_cycles_completed": 16209,
-  "total_learnings_persisted": 16209,
+  "last_updated": "2026-12-08T14:47:00.224Z",
+  "total_cycles_completed": 16210,
+  "total_learnings_persisted": 16210,
   "total_rules_promoted": 14011,
   "history": [
-    {
-      "timestamp": "2026-12-07T18:02:03.274Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T18:14:50.727Z",
       "repository": "github/CopilotForXcode",
@@ -1403,6 +1396,13 @@
       "repository": "NVIDIA/cuda-rust",
       "learningId": "learn-github-nvidia-cuda-rust",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T14:47:00.224Z",
+      "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+      "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

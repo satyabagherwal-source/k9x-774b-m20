@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-61ZU",
-    "timestamp": "2026-12-06T04:51:12.666Z",
-    "repository": "sceneview/sceneview",
-    "learningId": "learn-github-sceneview-sceneview",
-    "contentHash": "ade8da2745b5f7207195483e1f204842c263de1d6e71fcc96cf4d91d717e7bfb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-63N0",
     "timestamp": "2026-12-06T04:51:14.796Z",
     "repository": "pulumi/pulumi",
@@ -7492,6 +7477,21 @@
     "contentHash": "eb4aca31a019160ce0efe8a87d5696b6260577910a08392a630ba12a150fd25c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-BYB6",
+    "timestamp": "2026-12-08T14:47:00.210Z",
+    "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+    "contentHash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

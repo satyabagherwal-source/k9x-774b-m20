@@ -17153,3 +17153,4 @@
 | `CYCLE-20261208-HH4B` | `2026-12-08T14:23:18.251Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12936` | Yes (`9d6a6976...`) |
 | `CYCLE-20261208-WPOT` | `2026-12-08T14:35:09.197Z` | `LiquidAI/LFM3-Audio-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md` | Yes (`452d86fa...`) |
 | `CYCLE-20261208-WRZD` | `2026-12-08T14:35:12.169Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12937` | Yes (`eb4aca31...`) |
+| `CYCLE-20261208-BYB6` | `2026-12-08T14:47:00.210Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`a612b34a...`) |

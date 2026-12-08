@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T14:35:24.656Z",
+  "last_updated": "2026-12-08T14:47:15.403Z",
   "total_records": 3633,
   "domains": {
     "A": {
@@ -9448,8 +9448,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "28c05816a9677fa9e1163e485b58846c7ba86488f9094877a38f4b66f2f2e94e",
-      "created_at": "2026-12-08T11:13:33.647Z"
+      "content_hash": "90384d56ef14cb50270f25ac60feaac237534db78a0c1c66872d48056a86c332",
+      "created_at": "2026-12-08T14:47:15.403Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10366,8 +10366,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1feababc557b1475b6b1d7b7913e6e50587e0996a3b7727ac93c86e64ddf90df",
-      "created_at": "2026-12-08T11:13:32.330Z"
+      "content_hash": "d95e2df942082b2e3d9203d95abe64f7de55c0c47fe6aa5ed438a489deba1d79",
+      "created_at": "2026-12-08T14:47:13.668Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -26776,8 +26776,8 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-research-knowledge-inte.md",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "content_hash": "4cd07d2d7bc8bc5acc7d0a8bcc70fbe4b48a9bb657d3964ece690e111aae81b9",
-      "created_at": "2026-12-03T23:39:44.225Z"
+      "content_hash": "fdf00034123cbdc868a5c55987cef335d34778f8c8106eaa0159de77063fc9a2",
+      "created_at": "2026-12-08T14:47:00.642Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants",
@@ -39729,8 +39729,8 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings-research-know.md",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
-      "content_hash": "f69e9bec6220f0914cba322c07b6e0fc9f2d00037ca8976260ba0303e683440f",
-      "created_at": "2026-12-03T23:40:00.495Z"
+      "content_hash": "a0982e27eb12fad3d2daff0ce66fa4f159d52f7413bc9829b4bedfb4ad6e9130",
+      "created_at": "2026-12-08T14:47:12.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants",
