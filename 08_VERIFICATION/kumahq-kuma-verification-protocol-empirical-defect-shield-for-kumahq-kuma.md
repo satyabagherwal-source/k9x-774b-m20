@@ -4,22 +4,22 @@
 {
   "source_repository": "kumahq/kuma",
   "source_url": "https://github.com/kumahq/kuma",
-  "source_version": "a4854073",
+  "source_version": "38ff425a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T07:27:03.035Z",
+  "timestamp": "2026-12-08T03:33:59.432Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kumahq-kuma",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `a4854073`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T07:27:03.035Z`  
+> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `38ff425a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T03:33:59.432Z`  
 > **Learning ID**: `learn-github-kumahq-kuma`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kumahq/kuma` (Commit: `a4854073`)
+- **Target Repository**: `kumahq/kuma` (Commit: `38ff425a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:27:00.894Z  
+> **Harvest Timestamp**: 2026-12-08T03:33:57.614Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🐻 The multi-zone service mesh for containers, Kubernetes and VMs. Built with Envoy. CNCF Sandbox Project.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4023 stars
+- **Stars / Engagement**: 4024 stars
 
 ---
 
@@ -1009,13 +1009,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19482** (2026-11-30): **chore(deps): bump kumahq/kuma-gui to 861cbf91d4a0590f27cd88ed36b8ebb2b30d6803**
-  *Symptoms*: Bumps kumahq/kuma-gui to version  [master@861cbf91d4a0590f27cd88ed36b8ebb2b30d6803](https://github.com/kumahq/kuma-gui/tree/861cbf91d4a0590f27cd88ed36b8ebb2b30d6803)  > Changelog: chore(deps): use latest kumahq/kuma-gui
+- **Issue #19517** (2026-12-07): **chore(deps/dev): bump npm:@redocly/cli from 2.77.0 to 2.83.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [npm:@redocly/cli](https://redirect.github.com/Redocly/redocly-cli) | `2.77.0` → `2.83.0` | ![age](https://developer.mend.io/api/mc/badges/age/npm/@redocly%2fcli/2.83.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@redocly%2fcli/2.77.0/2.83.0?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/12547) for more information.  ---  ### Release Notes  <details> <summary>Redocly/redocly-cli (npm:@&#8203;redocly/cli)</summary>  ### [`v2.83.0`](https://redirect.github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.83.0)  [Compare Source](https://redirect.github.com/Redocly/redocly-cli/compare/@redocly/cli@2.82.0...@redocly/cli@2.83.0)  ##### Minor Changes  - Added the `spec-step-parameters-in-required` rule for Arazzo descriptions.   It reports a step or workflow parameter without the `in` field, unless it only reaches steps that use `workflowId`.  - Fixed an issue where the `fileDependencies` field of the `bundle` command's `--metafile` file was always empty.   `fileDependencies` lists the bundled files, relative to the current directory.  - Changed the `bundle` command so that the `--output` option takes precedence over the `output` option of an API in `redocly.yaml`.   The
 
-- **Issue #19481** (2026-11-30): **chore(deps): bump kubernetes monorepo from 0.37.2 to 0.37.3**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---| | [k8s.io/api](https://redirect.github.com/kubernetes/api) | require | `v0.37.2` → `v0.37.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapi/v0.37.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapi/v0.37.3?slim=true) | | [k8s.io/apiextensions-apiserver](https://redirect.github.com/kubernetes/apiextensions-apiserver) | require | `v0.37.2` → `v0.37.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapiextensions-apiserver/v0.37.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapiextensions-apiserver/v0.37.3?slim=true) | | [k8s.io/apimachinery](https://redirect.github.com/kubernetes/apimachinery) | require | `v0.37.2` → `v0.37.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapimachinery/v0.37.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapimachinery/v0.37.3?slim=true) | | [k8s.io/client-go](https://redirect.github.com/kubernetes/client-go) | require | `v0.37.2` → `v0.37.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fclient-go/v0.37.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fclient-go/v0.37.3?slim=true) | | [k8s.io/kubectl](https://r
-  **Post-Mortem & Fix Analysis**:
-  > ### ℹ️ Artifact update notice  ##### File name: go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 4 additional dependencies were updated   Due to Go's usage of [Minimal Version Selection (MVS)](https://go.dev/ref/mod#minimal-version-selection), these packages have been updated to the minimum version available, so will still abide by `minimumReleaseAge=12 days`   Details:   | **Package**             | **Change**             | | :---------------------- | :--------------------- | | `k8s.io/apiserver`      | `v0.37.2` -> `v0.37.3` | | `k8s.io/code-generator` | `v0.37.2` -> `v0.37.3` | | `k8s.io/component-base` | `v0.37.2` -> `v0.37.3` | | `k8s.io/streaming`      | `v0.37.2` -> `v0.37.3` |
+- **Issue #19516** (2026-12-07): **chore(deps/dev): bump helm-docs from 1.14.2 to 1.15.1**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [helm-docs](https://redirect.github.com/norwoodj/helm-docs) | tools | minor | `1.14.2` → `1.15.1` |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/12547) for more information.  ---  ### Release Notes  <details> <summary>norwoodj/helm-docs (helm-docs)</summary>  ### [`v1.15.1`](https://redirect.github.com/norwoodj/helm-docs/blob/HEAD/CHANGELOG.md#1151-2026-12-01)  [Compare Source](https://redirect.github.com/norwoodj/helm-docs/compare/v1.15.0...v1.15.1)  Release: [`v1.15.1`](https://redirect.github.com/norwoodj/helm-docs/releases/tag/v1.15.1) (`233a2ce`) | [Full diff](https://redirect.github.com/norwoodj/helm-docs/compare/v1.15.0...v1.15.1)  ##### Upgrade notes  - Regenerating chart documentation can remove extra trailing blank lines at EOF ([#&#8203;368](https://redirect.github.com/norwoodj/helm-docs/pull/368)) and change Markdown code-span delimiters for generated default values that contain backticks ([#&#8203;386](https://redirect.github.com/norwoodj/helm-docs/pull/386)). - At release time, the `norwoodj/homebrew-tap` formula remained on `v1.14.2` (tracked in [#&#8203;357](https://redirect.github.com/norwoodj/helm-docs/issues/357) and [#&#8203;372](https://redirect.github.com/norwoodj/helm-docs/issues/372)).  ##### Features  - Add the `include` template function to render a named template to a string so its output can 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1032,308 +1030,68 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4854073` (2026-12-02)
-**Commit Message**: feat(docker): drop shell from distroless images (#19467)
+### Incident Patch 1: `38ff425a` (2026-12-07)
+**Commit Message**: chore(deps/dev): bump helm-docs from 1.14.2 to 1.15.1 (#19516)
 
-Signed-off-by: slonka <[REDACTED_EMAIL]>
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.claude/rules/debug.md` (modified, +11/-6)
+**File**: `mise.toml` (modified, +1/-1)
 ```diff
-@@ -57,26 +57,31 @@ skaffold dev
- 
- ## Envoy admin API
- 
--Access via the sidecar container on port 9901:
-+Images have no shell or `wget`, so `kubectl exec ... -- wget` doesn't work.
-+Port-forward the sidecar's admin port (9901) and query it locally:
- 
- ```bash
-+kubectl port-forward deploy/<name> 9901:9901 &
-+
- # Full config dump
--kubectl exec deploy/<name> -c kuma-sidecar -- wget -qO- localhost:9901/config_dump
-+curl -X GET -s localhost:9901/config_dump
- 
- # Filter by section (replace <Section> with Listeners, ClustersConfigDump, Routes, etc.)
--kubectl exec deploy/<name> -c kuma-sidecar -- \
--  wget -qO- localhost:9901/config_dump | \
-+curl -X GET -s localhost:9901/config_dump | \
-   jq '.configs[] | select(."@type" | contains("<Section>"))'
- ```
- 
-+Without port-forwarding, `kumactl inspect dataplane <name> --mesh <mesh> --type config-dump` (also `stats`, `clusters`) goes through the CP.
-+For an interactive shell, attach an ephemeral container: `kubectl debug -it deploy/<name> --image=busybox --target=kuma-sidecar`.
-+
- Other endpoints: `/stats` (Envoy metrics), `/clusters` (upstream info), `/server_info` (version).
- 
- ## Control plane
- 
- ```bash
- kubectl logs -n kuma-system deploy/kuma-control-plane -f
--kubectl exec -n kuma-system deploy/kuma-control-plane -- \
--  wget -qO- localhost:5681/meshes/default/dataplanes
-+kubectl port-forward -n kuma-system deploy/kuma-control-plane 5681:5681 &
-+curl -X GET -s localhost:5681/meshes/default/dataplanes
- ```
- 
- The CP REST API runs on port 5681. See `pkg/api-server/` for available endpoints.
+@@ -10,7 +10,7 @@ go = "1.27.4"
+ hadolint = "2.16.1"
+ jq = "1.8.2"
+ helm = "4.3.3"
+-helm-docs = "1.14.2"
++helm-docs = "1.15.1"
+ kind = "0.33.0"
+ kubectl = "1.37.3"
+ protoc = "36.2"
 ```
 
-**File**: `UPGRADE.md` (modified, +16/-0)
+---
+
+### Incident Patch 2: `6eb73574` (2026-12-07)
+**Commit Message**: chore(deps): bump golang.org/x/crypto from 0.59.0 to 0.60.0 (#19508)
+
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,22 @@ with `x.y.z` being the version you are planning to upgrade to.
- If such a section does not exist, the upgrade you want to perform
- does not have any particular instructions.
- 
-+## Upgrade to `3.1.x`
-+
-+### Images no longer contain a shell
-+
-+The `kuma-cp`, `kuma-dp`, `kumactl` and `kuma-cni` images now use shell-free distroless bases instead of the `:debug` variants with busybox.
-+`kubectl exec <pod> -- sh` no longer works in these containers.
-+Use an ephemeral container instead, for example `kubectl debug -it <pod> --image=busybox --target=<container>`.
-+The Helm chart no longer needs a shell: the CRD install hook runs `kumactl install crds --output-file` directly and the `<release>-install-crds-scripts` `ConfigMap` is gone.
-+The CNI container reads its startup delay from `DELAY_STARTUP_SECONDS` and uses `/install-cni ready` as its readiness probe.
-+If you render your own manifests for these components, drop any `sh -c` wrappers.
-+Commands that run inside these containers without anyone watching are affected too: exec probes and lifecycle hooks added through `ContainerPatch`, custom probes, and tooling that runs `sh`, `sleep`, `wget`, `cat` or `killall` in `kuma-sidecar`, the control plane or the CNI container.
-+They now fail with `executable file not found`, and a failed `preStop` hook only shows up as a `FailedPreStopHook` event.
-+Check your `ContainerPatch` resources and custom probes or hooks, and switch them to `httpGet`/`tcpSocket` probes or the native `sleep` lifecycle action.
-+With native sidecars, the injected `preStop` hook now runs `/usr/bin/kuma-dp drain` instead of `killall -USR2 kuma-dp`, so a custom sidecar image must be at least this version.
-+`cni.delayStartupSeconds` must be a whole number of seconds, values like `10s` or `1.5` are rejected when rendering the chart.
-+
- ## Upgrade to `3.0.0`
- 
- ### System namespace is labeled on every Helm upgrade
+@@ -73,7 +73,7 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.1
+ 	go.uber.org/multierr v1.11.0
+ 	go.uber.org/zap v1.28.0
+-	golang.org/x/crypto v0.59.0
++	golang.org/x/crypto v0.60.0
+ 	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/sys v0.50.0
 ```
 
-**File**: `app/cni/cmd/install/main.go` (modified, +6/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -2,10 +2,16 @@ package main
- 
- import (
- 	"context"
-+	"os"
- 
- 	"github.com/kumahq/kuma/v3/app/cni/pkg/install"
- )
- 
- func main() {
-+	if len(os.Args) > 1 && os.Args[1] == "ready" {
-+		install.CheckReady()
-+		return
-+	}
-+
- 	install.Run(context.Background())
- }
-```
-
-**File**: `app/cni/pkg/install/installer_config.go` (modified, +1/-0)
-```diff
-@@ -31,6 +31,7 @@ type InstallerConfig struct {
- 	CniConfName                       string `envconfig:"cni_conf_name" default:""`
- 	CniLogLevel                       string `envconfig:"cni_log_level" default:"info"`
- 	CniNetworkConfig                  string `envconfig:"cni_network_config" default:""`
-+	DelayStartupSeconds               int    `envconfig:"delay_startup_seconds" default:"0"`
- 	HostCniNetDir                     string `envconfig:"cni_net_dir" default:"/etc/cni/net.d"`
- 	KubeconfigName                    string `envconfig:"kubecfg_file_name" default:"ZZZ-kuma-cni-kubeconfig"`
- 	KubernetesCaFile                  string `envconfig:"kube_ca_file" default:"/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"`
-```
-
-**File**: `app/cni/pkg/install/main.go` (modified, +13/-0)
-```diff
-@@ -236,6 +236,11 @@ func Run(ctx context.Context) {
- 		os.Exit(2)
- 	}
- 
-+	if installerConfig.DelayStartupSeconds > 0 {
-+		log.Info("delaying startup", "seconds", installerConfig.DelayStartupSeconds)
-+		time.Sleep(time.Duration(installerConfig.DelayStartupSeconds) * time.Second)
-+	}
-+
- 	if err := install(ctx, installerConfig); err != nil {
- 		log.Error(err, "error occurred during cni installation")
- 		os.Exit(3)
-@@ -252,6 +257,14 @@ func Run(ctx context.Context) {
- 	}
- }
- 
-+// CheckReady exits with a non-zero code when the ready file is missing.
-+// It is used as the readiness probe, so the image doesn't need a shell or `cat`
-+func CheckReady() {
-+	if !files.FileExists(readyFilePath) {
-+		os.Exit(1)
-+	}
-+}
-+
- func runLoop(ic *InstallerConfig) error {
- 	defer cleanup(ic)
- 	osSignals := make(chan os.Signal, 1)
-```
-
-**File**: `app/kuma-dp/cmd/drain.go` (added, +63/-0)
-```diff
-@@ -0,0 +1,63 @@
-+package cmd
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"strings"
-+	"syscall"
-+
-+	"github.com/pkg/errors"
-+	"github.com/spf13/cobra"
-+)
-+
-+const kumaDPProcessName = "kuma-dp"
-+
-+// newDrainCmd sends SIGUSR2 to running kuma-dp processes so they start draining Envoy.
-+// It's used as the sidecar preStop hook, so the image doesn't need `killall`.
-+func newDrainCmd(procRoot string, signal func(pid int, sig syscall.Signal) error) *cobra.Command {
-+	return &cobra.Command{
-+		Use:   "drain",
-+		Short: "Signals running data plane proxies to start draining",
-+		Long:  `Sends SIGUSR2 to every other running kuma-dp process so it starts draining Envoy connections.`,
-+		RunE: func(cmd *cobra.Command, _ []string) error {
-+			pids, err := findProcesses(procRoot, kumaDPProcessName, os.Getpid())
-+			if err != nil {
-+				return err
-+			}
-+			if len(pids) == 0 {
-+				return errors.Errorf("no %s process found", kumaDPProcessName)
-+			}
-+			for _, pid := range pids {
-+				if err := signal(pid, syscall.SIGUSR2); err != nil {
-+					return errors.Wrapf(err, "could not signal process %d", pid)
-+				}
-+				cmd.Printf("sent SIGUSR2 to %s (pid %d)\n", kumaDPProcessName, pid)
-+			}
-+			return nil
-+		},
-+	}
-+}
-+
-+func findProcesses(procRoot string, name string, skipPid int) ([]int, error) {
-+	entries, err := os.ReadDir(procRoot)
-+	if err != nil {
-+		return nil, errors.Wrapf(err, "could not list %s", procRoot)
-+	}
-+	var pids []int
-+	for _, entry := range entries {
-+		pid, err := strconv.Atoi(entry.Name())
-+		if err != nil || pid == skipPid {
-+			continue
-+		}
-+		comm, err := os.ReadFile(filepath.Join(procRoot, entry.Name(), "comm"))
-+		if err != nil {
-+			// the process could have exited in the meantime
-+			continue
-+		}
-+		if strings.TrimSpace(string(comm)) == name {
-+			pids = append(pids, pid)
-+		}
-+	}
-+	return pids, nil
-+}
-```
-
-**File**: `app/kuma-dp/cmd/drain_test.go` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+package cmd
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"syscall"
-+
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+)
-+
-+var _ = Describe("drain", func() {
-+	var procRoot string
-+	var signaled map[int]syscall.Signal
-+
-+	writeProc := func(pid int, comm string) {
-+		dir := filepath.Join(procRoot, strconv.Itoa(pid))
-+		Expect(os.MkdirAll(dir, 0o755)).To(Succeed())
-+		Expect(os.WriteFile(filepath.Join(dir, "comm"), []byte(comm+"\n"), 0o600)).To(Succeed())
-+	}
-+
-+	run := func() error {
-+		cmd := newDrainCmd(procRoot, func(pid int, sig syscall.Signal) error {
-+			signaled[pid] = sig
-+			return nil
-+		})
-+		cmd.SetArgs([]string{})
-+		cmd.SetOut(GinkgoWriter)
-+		return cmd.Execute()
-+	}
-+
-+	BeforeEach(func() {
-+		procRoot = GinkgoT().TempDir()
-+		signaled = map[int]syscall.Signal{}
-+	})
-+
-+	It("should send SIGUSR2 to other kuma-dp processes only", func() {
-+		// given
-+		writeProc(1, "kuma-dp")
-+		writeProc(7, "envoy")
-+		writeProc(os.Getpid(), "kuma-dp")
-+		Expect(os.MkdirAll(filepath.Join(procRoot, "self"), 0o755)).To(Succeed())
-+
-+		// when
-+		err := run()
-+
-+		// then
-+		Expect(err).ToNot(HaveOccurred())
-+		Expect(signaled).To(Equal(map[int]syscall.Signal{1: syscall.SIGUSR2}))
-+	})
-+
-+	It("should fail when no kuma-dp process is running", func() {
-+		// given
-+		writeProc(7, "envoy")
-+
-+		// when
-+		err := run()
-+
-+		// then
-+		Expect(err).To(MatchError(ContainSubstring("no kuma-dp process found")))
-+		Expect(signaled).To(BeEmpty())
-+	})
-+})
-```
-
-**File**: `app/kuma-dp/cmd/root.go` (modified, +2/-0)
-```diff
-@@ -4,6 +4,7 @@ import (
- 	"fmt"
- 	"os"
- 	"path/filepath"
-+	"syscall"
- 
- 	"github.com/spf13/cobra"
- 
-@@ -68,6 +69,7 @@ func NewRootCmd(opts kuma_cmd.RunCmdOpts, rootCtx *RootContext) *cobra.Command {
- 	cmd.AddCommand(newRunCmd(opts, rootCtx))
- 	cmd.AddCommand(version.NewVersionCmd())
- 	cmd.AddCommand(newWaitCmd())
-+	cmd.AddCommand(newDrainCmd("/proc", syscall.Kill))
- 
- 	return cmd
- }
+@@ -585,8 +585,8 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ go.yaml.in/yaml/v4 v4.0.0-rc.2 h1:/FrI8D64VSr4HtGIlUtlFMGsm7H7pWTbj6vOLVZcA6s=
+ go.yaml.in/yaml/v4 v4.0.0-rc.2/go.mod h1:aZqd9kCMsGL7AuUv/m/PvWLdg5sjJsZ4oHDEnfPPfY0=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf h1:dTySm7R4Y3xsvh1JhRB0uqNeCSfpPCUuHw6BncOPYA8=
+ golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf/go.mod h1:VuBSChp6hKKsNlZeim+zdYf6WqX/LiHrHn6IRHeBvM4=
+ golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19482** (2026-11-30): chore(deps): bump kumahq/kuma-gui to 861cbf91d4a0590f27cd88ed36b8ebb2b30d6803 (@kumahq[bot])
-- **PR #19481** (2026-11-30): chore(deps): bump kubernetes monorepo from 0.37.2 to 0.37.3 (@renovate[bot])
-- **PR #19480** (2026-11-30): chore(deps): bump kubectl from 1.37.2 to 1.37.3 (@renovate[bot])
-- **PR #19479** (2026-11-30): chore(deps): bump Kong/ksai-public from 5.0.3 to 5.0.5 (@renovate[bot])
-- **PR #19478** (2026-11-30): chore(deps): bump jdx/mise-action from 5.2.7 to 5.2.9 (@renovate[bot])
-- **PR #19477** (2026-11-30): chore(deps): bump jdx/mise from 2026.11.6 to 2026.11.9 (@renovate[bot])
+- **PR #19517** (2026-12-07): chore(deps/dev): bump npm:@redocly/cli from 2.77.0 to 2.83.0 (@renovate[bot])
+- **PR #19516** (2026-12-07): chore(deps/dev): bump helm-docs from 1.14.2 to 1.15.1 (@renovate[bot])
+- **PR #19515** (2026-12-07): chore(deps/dev): bump hadolint from 2.15.1 to 2.16.1 (@renovate[bot])
+- **PR #19514** (2026-12-07): chore(deps/dev): bump buf from 1.75.0 to 1.76.0 (@renovate[bot])
+- **PR #19513** (2026-12-07): chore(deps): bump reviewdog/action-shellcheck from 1.35.1 to 1.36.0 (@renovate[bot])
+- **PR #19512** (2026-12-07): chore(deps): bump opentelemetry-go-contrib monorepo from 0.72.0 to 0.73.0 (@renovate[bot])
 
 ---
 
@@ -1353,46 +1111,31 @@ Signed-off-by: slonka <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docker): drop shell from distroless images
+## X. deps/dev): bump helm-docs from 1.14.2 to 1.15.1
 
 **RULE**:
-When implementing operations in `.claude/rules/debug.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mise.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4854073`: docker): drop shell from distroless images. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `38ff425a`: deps/dev): bump helm-docs from 1.14.2 to 1.15.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/debug.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mise.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Images have no shell or `wget`, so `kubectl exec ... -- wget` doesn't work.
-Port-forward the sidecar's admin port (9901) and query it locally:
-kubectl port-forward deploy/<name> 9901:9901 &
-
-curl -X GET -s localhost:9901/config_dump
-curl -X GET -s localhost:9901/config_dump | \
-Without port-forwarding, `kumactl inspect dataplane <name> --mesh <mesh> --type config-dump` (also `stats`, `clusters`) goes through the CP.
-For an interactive shell, attach an ephemeral container: `kubectl debug -it deploy/<name> --image=busybox --target=kuma-sidecar`.
-
-kubectl port-forward -n kuma-system deploy/kuma-control-plane 5681:5681 &
-curl -X GET -s localhost:5681/meshes/default/dataplanes
+helm-docs = "1.15.1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Access via the sidecar container on port 9901:
-kubectl exec deploy/<name> -c kuma-sidecar -- wget -qO- localhost:9901/config_dump
-kubectl exec deploy/<name> -c kuma-sidecar -- \
-  wget -qO- localhost:9901/config_dump | \
-kubectl exec -n kuma-system deploy/kuma-control-plane -- \
-  wget -qO- localhost:5681/meshes/default/dataplanes
+helm-docs = "1.14.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4854073` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `38ff425a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

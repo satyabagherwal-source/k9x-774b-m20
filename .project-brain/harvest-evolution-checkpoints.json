@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T03:23:40.907Z",
+  "last_updated": "2026-12-08T03:34:07.555Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-08T02:12:34.720Z",
+      "processed_at": "2026-12-08T03:34:06.319Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -718,7 +718,7 @@
       "staged_for_review": 1
     },
     "kumahq-kuma-learnings.md": {
-      "processed_at": "2026-12-03T07:27:15.129Z",
+      "processed_at": "2026-12-08T03:34:03.533Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1473,7 +1473,7 @@
       "staged_for_review": 1
     },
     "hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md": {
-      "processed_at": "2026-12-03T16:25:51.433Z",
+      "processed_at": "2026-12-08T03:34:02.893Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4583,7 +4583,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8787,
+  "total_dossiers_evaluated": 8790,
   "total_canonical_promoted": 812,
-  "total_staged_for_review": 6629
+  "total_staged_for_review": 6631
 }

@@ -17052,3 +17052,5 @@ Every entry in this ledger must capture:
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `faeba1da` | Multi-dimensional audit evidence | 2026-12-08T03:11:42.737Z |
 | `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-08T03:23:16.313Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `fb9c0bdc` | Multi-dimensional audit evidence | 2026-12-08T03:23:31.232Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-08T03:33:48.701Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `38ff425a` | Multi-dimensional audit evidence | 2026-12-08T03:33:59.121Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T03:23:39.977Z",
+  "last_updated": "2026-12-08T03:34:07.066Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -9422,8 +9422,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "0e2fb01b9b6e756897439f202a68847fbfa1e15cea9dc1332dde86ff5310cd4c",
-      "created_at": "2026-12-08T02:12:35.417Z"
+      "content_hash": "9bba5fdaa28a4e53b4e071be189798bd91922500d21ae781e84a2a8bb4a84967",
+      "created_at": "2026-12-08T03:34:07.066Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -29371,8 +29371,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-research-knowledge-intelligence-m.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-      "content_hash": "3f03e01d6c8a8dc5dbf65ff4ced4bb5abb40475f2b4196d555232564d34b4d07",
-      "created_at": "2026-12-03T16:25:35.196Z"
+      "content_hash": "41371cf9c93800bcffe36f84f771a00f3cf45bea4bdae654fd23abf983385aac",
+      "created_at": "2026-12-08T03:33:48.998Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants",
@@ -29389,8 +29389,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings-research-knowledge-inte.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings",
-      "content_hash": "26910c0f3543432e63ed049cd1c2ff386e58ac9fe4981362e935d7b7f3aaffbd",
-      "created_at": "2026-12-03T16:25:51.851Z"
+      "content_hash": "c41ff66cb37341f4de90c023c8be983b1036133038e3a50e8c02b0a3a5a12586",
+      "created_at": "2026-12-08T03:34:03.235Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar",
@@ -42637,8 +42637,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "2ce130d12bf0c316f4b0d3c0ed0c56e748c19f965ec1d226fa701df36576eac2",
-      "created_at": "2026-12-03T07:27:03.405Z"
+      "content_hash": "43f8b857ee4470e35a4add9fb50056347c472efff3a854b1be0f5eabf14c8413",
+      "created_at": "2026-12-08T03:33:59.702Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -42646,8 +42646,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "6e5a7ac2e29c2a347ee7eb3fed88833fdba04a55a880ba8903975e44baffa094",
-      "created_at": "2026-12-03T07:27:16.949Z"
+      "content_hash": "2a662a784b27dc7bc7a7b6e71e25d9cf6d2ddb2d476717d8c6b76f8c39beff6b",
+      "created_at": "2026-12-08T03:34:05.794Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",
